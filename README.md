@@ -1,1 +1,27 @@
-# pokemon-sunset-Arise-
+# Pokémon Sunset Arise
+
+Nouveau projet de fangame Pokémon, indépendant de l'ancien projet Toryguite.
+
+## Objectif
+Préparer une aventure Pokémon classique jouable dans un navigateur mobile : région et cartes personnalisées, scénario déjà conçu, personnages, dialogues, événements, quêtes, exploration, combats, captures, progression, arènes et Ligue.
+
+Le projet commence par un audit comparatif des moteurs, projets existants et outils. Aucune technologie ni durée n'est considérée comme validée avant vérification et prototype.
+
+## Gouvernance
+- **Porteur du projet** : décisions créatives, arbitrages et autorisations explicites (« GO »).
+- **IA n°1 — Direction technique** : analyse, architecture, arbitrage, validation, synthèse et instructions.
+- **IA n°2 — Développement** : exécution des tâches autorisées, intégration, tests, corrections et documentation.
+- Les deux IA suivent les décisions de l'IA n°1 ; l'IA n°2 ne commence aucune tâche sans ordre explicite autorisé.
+- Aucune modification de l'ancien projet Toryguite depuis ce dépôt.
+
+## Démarrage
+Lire dans cet ordre :
+1. `docs/CHARTER.md`
+2. `docs/PROJECTS_TO_AUDIT.md`
+3. `docs/TOOLS_TO_AUDIT.md`
+4. `docs/INITIAL_WORK_REPORT.md`
+5. `AI_1_DIRECTOR_BRIEF.md`
+6. `AI_2_DEVELOPER_INSTRUCTIONS.md`
+
+## État
+**Phase actuelle : inventaire et audit préalable.** Aucun moteur n'a encore été adopté, aucun prototype n'a été validé et aucune mission de développement n'est autorisée.
