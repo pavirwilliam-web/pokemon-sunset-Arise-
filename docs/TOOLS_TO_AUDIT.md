@@ -29,6 +29,12 @@ Outil général de génération/édition vidéo et médias. Utilité possible po
 https://tallgrass.games/
 Éditeur/moteur DS-like en 3D, annoncé MIT, alpha et source/téléchargement à venir. Le jeu peut exporter vers le web et Android, mais l'éditeur tourne sur macOS/Windows/Linux. L'import de contenu s'appuie sur des ROMs détenues par le créateur. À surveiller, pas utilisable dans le flux téléphone uniquement aujourd'hui.
 
+## Résultats des audits d'outils
+- PokéAPI et Pokémon Showdown : rapport `docs/DATA_AND_MAP_TOOLS_AUDIT.md`. Le premier est une API de données GET à mettre en cache ; le second un simulateur de combat côté Node, non directement navigateur.
+- PixLab : même rapport. Export Tiled TMX/TMJ confirmé ; réimport TMX non disponible, seul son JSON backup est réimportable. Données locales navigateur avec risque de purge Safari après inactivité.
+- GenPKM : outil de création de Pokémon pour jeux existants, pas pipeline de fangame.
+- Bylo.ai et VEED : outils médias optionnels, hors moteur.
+
 ## Outils desktop / développement
 
 ### PokeBuilder
