@@ -180,3 +180,47 @@ Le prototype minimal à préparer après autorisation devra tester le chemin cri
 Le test devra aussi mesurer le nombre de cartes nécessaire à un extrait réaliste du scénario. Si le plafond de 40 cartes est trop contraignant, DreamMist ne peut pas être retenu sans solution démontrée.
 
 Aucune estimation de calendrier n'est justifiée avant ce prototype.
+
+
+## 12. Vérifications complémentaires — cartes, scripts, badges et sauvegardes (19 décembre 2026)
+
+Cette passe s'appuie sur les pages de documentation du dépôt et sur l'inspection statique de modules sources. Elle ne remplace pas un test dans l'éditeur hébergé.
+
+### Correction importante : limite de cartes
+
+La page officielle `content/docs/limits.mdx` indique **40 intérieurs par ville**. La page « Routes and the region » décrit séparément des cartes extérieures additionnelles (routes et autres villes) placées sur une carte de région, tandis que la carte extérieure principale est distincte. Les structures regroupent techniquement les cartes secondaires dans `city.interiors`, avec un indicateur `outdoor` pour les cartes extérieures.
+
+Il faut donc éviter l'affirmation trop catégorique « 40 cartes au total extérieurs et intérieurs confondus » : la documentation de limites libelle la valeur comme « Interiors per city: 40 » et n'explicite pas clairement si les routes/villes extérieures consomment le même quota. **Le plafond réel applicable aux cartes extérieures reste à confirmer dans l'interface ou le code de validation.** La page annonce aussi des cartes de 6 à 128 tuiles de largeur et hauteur, et jusqu'à 50 villes par compte.
+
+### Arènes, badges, histoire et événements
+
+`content/docs/trainers.mdx` confirme qu'un dresseur peut être marqué « Gym leader » et remettre un badge à sa défaite. Le nom du badge est personnalisable. Les badges sont visibles sur la carte du dresseur et les scripts peuvent vérifier le nombre de badges de la ville. Aucun système dédié à huit badges ou à la Ligue n'est documenté.
+
+`content/docs/story.mdx` confirme plusieurs chaînes d'étapes, des quêtes secondaires avec condition de démarrage, un journal d'objectifs, des personnages conditionnels, des gates et des récompenses. `src/game/story.ts` confirme le calcul de progression de la trame principale et des quêtes secondaires.
+
+`content/docs/events.mdx` confirme les zones de déclenchement par entrée, scripts joués une fois ou de manière répétée, conditions de début/fin, dialogues, questions oui/non, conditions, déplacements, orientation, attente, combat, don/retrait d'objets, don de Pokémon, choix du starter, argent, soin, validation d'étape et téléportation. Les conditions natives sont bornées : objet, étape d'histoire, argent, espèce présente dans l'équipe et nombre de badges de la ville. Aucun système général de variables/flags libres n'est démontré dans cette documentation.
+
+### Sauvegardes et publication : distinction locale/cloud
+
+`content/docs/saving.mdx` confirme :
+- sans compte : villes et progression dans le navigateur uniquement ; liens de partage contenant la ville ; pas de publication, likes ou forks ;
+- avec compte : villes et progression en ligne et accessibles sur plusieurs appareils ; liens courts ; publication, likes, forks et salles live ;
+- connexion via Google ; jusqu'à 50 villes par compte ;
+- historique des villes en ligne : une copie au plus toutes les 30 minutes et conservation des 20 dernières ;
+- export complet d'une ville en JSON et import depuis un fichier JSON.
+
+Le code `src/game/cloud.ts` confirme les appels Supabase pour comptes, données du dresseur, villes, publication, récupération et fork. Leur présence dans le code ne prouve pas les quotas ni la disponibilité effective de toutes les fonctions sur l'instance hébergée.
+
+### Conclusion mise à jour
+
+DreamMist reste le candidat prioritaire pour un prototype de validation. Les systèmes de progression, scripts, arènes, badges, routes et quêtes sont bien documentés. Deux points restent non négociables avant adoption : (1) déterminer le vrai plafond de cartes secondaires, en distinguant intérieurs et cartes extérieures ; (2) construire et tester un parcours de Ligue jusqu'au Champion et à une scène de fin. L'ergonomie iPhone et la sauvegarde cloud réelle doivent également être testées en pratique.
+
+Sources principales :
+- https://github.com/MihirJaiswal/dream-mist/blob/main/content/docs/limits.mdx
+- https://github.com/MihirJaiswal/dream-mist/blob/main/content/docs/routes.mdx
+- https://github.com/MihirJaiswal/dream-mist/blob/main/content/docs/trainers.mdx
+- https://github.com/MihirJaiswal/dream-mist/blob/main/content/docs/story.mdx
+- https://github.com/MihirJaiswal/dream-mist/blob/main/content/docs/events.mdx
+- https://github.com/MihirJaiswal/dream-mist/blob/main/content/docs/saving.mdx
+- https://github.com/MihirJaiswal/dream-mist/blob/main/src/game/story.ts
+- https://github.com/MihirJaiswal/dream-mist/blob/main/src/game/cloud.ts
