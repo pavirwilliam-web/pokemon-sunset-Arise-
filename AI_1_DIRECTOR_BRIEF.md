@@ -17,6 +17,11 @@ Identifier le socle le plus réutilisable pour produire une aventure Pokémon cl
 ## État connu
 DreamMist est le premier candidat à auditer en profondeur. OpenMon (MickaelVanhoutte) est le second. Kanto Open World est un candidat spécialisé exploration. Les autres projets et outils sont consignés dans les registres. Aucune base n'est approuvée.
 
+## Résultats d'audit déjà consignés
+- DreamMist : rapport `docs/DREAMMIST_AUDIT.md`. Candidat prioritaire pour prototype, mais non adopté ; plafond de 40 cartes, Ligue native non démontrée, sauvegarde cloud et test iPhone à vérifier.
+- OpenMon : rapport `docs/OPENMON_AUDIT.md`. Référence technique secondaire ; donjons procéduraux dominants, pipeline d'édition no-code non démontré, sauvegardes encore en stabilisation.
+- Tallgrass : inscrit comme candidat de veille dans `docs/PROJECTS_TO_AUDIT.md`. Alpha non publiquement téléchargeable, éditeur desktop et import basé sur ROMs ; non adapté au flux téléphone actuel.
+
 ## Missions prioritaires de direction
 1. Vérifier les versions, commits, licences, dépendances et état réel de DreamMist.
 2. Examiner ses fichiers de documentation et modules moteur : cartes, scripts, story, battles, data, sauvegardes, publication et validation.
