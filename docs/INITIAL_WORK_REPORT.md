@@ -142,3 +142,31 @@ Les cartes disposent d'une structure avec jonctions, PNJ, scripts, zones de comb
 La gestion des quêtes est codée, mais le tableau de quêtes `QUESTS` est vide dans le fichier consulté. La sauvegarde comprend un commentaire TODO pour l'état des scripts ; la roadmap prévoit encore le durcissement des sauvegardes, l'export/import, des capacités inachevées et une synchronisation cloud future.
 
 **Conclusion :** OpenMon est une référence technique secondaire pour ses systèmes, pas une fondation directe validée pour Sunset Arise. Rapport complet : `docs/OPENMON_AUDIT.md`.
+
+
+## 14. Audit Kanto Open World
+
+Rapport : `docs/KANTO_OPEN_WORLD_AUDIT.md`.
+
+Kanto Open World fournit un moteur navigateur d'exploration de Kanto : overworld continu, intérieurs par transitions, PNJ, collisions, déplacements et effets de terrain. Il exige Node, Python et une copie locale du dépôt de décompilation pret/pokefirered pour extraire cartes et ressources. Le README ne démontre pas de combats, captures, équipe, histoire, quêtes, badges ou sauvegardes de campagne. Le projet n'est donc pas un jeu complet ni un outil de région originale. Décision : référence d'exploration uniquement, écartée comme fondation.
+
+## 15. Audit des moteurs desktop
+
+Rapport : `docs/DESKTOP_ENGINES_AUDIT.md`.
+
+- Pokémon Studio/PSDK : moteur 2D Pokémon riche ; la documentation actuelle confirme encore RMXP requis pour les événements jusqu'à la sortie effective de Studio 3.0. La v3 annonce un éditeur d'événements intégré. Tiled est déjà recommandé pour les cartes.
+- PokeBuilder : framework Godot 4.6 avec SQLite, systèmes de combat et éditeurs de données/animations ; le renderer mobile ne prouve pas un workflow de création sur iPhone ou un export navigateur.
+- Reliqui Studio : éditeur Essentials très riche (cartes, événements, quêtes, animations, traduction), mais Windows 10/11.
+- RPG Studio MK : environnement desktop cross-platform, fonctions Pokémon spécifiques et export web non établis.
+- OpMon Lazuli : son README indique que le jeu n'est pas jouable et qu'aucun exécutable n'est distribué ; développement incertain, projet Pokémon-inspired avec ressources séparées.
+
+## 16. Audit des services de données et outils de cartes
+
+Rapport : `docs/DATA_AND_MAP_TOOLS_AUDIT.md`.
+
+- PokéAPI : API REST GET sans clé, données structurées riches, fair use demandant la mise en cache locale. Source de données, pas moteur.
+- Pokémon Showdown : simulateur de combats générations 1 à 9, code MIT, mais package Node non directement compatible navigateur selon son guide API. Référence combat potentielle, intégration à étudier.
+- PixLab : éditeur de cartes web jusqu'à 500 × 500, calques et export Tiled TMX/TMJ. Correction : il ne réimporte pas TMX ; il réimporte son propre JSON backup. Les projets restent en IndexedDB navigateur et Safari peut effacer les données après 7 jours d'inactivité.
+- GenPKM : éditeur de créatures pour jeux compatibles, pas outil de développement.
+- Bylo.ai/VEED : outils de médias, hors chemin critique du moteur.
+
