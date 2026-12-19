@@ -1,0 +1,150 @@
+# Vision globale et inventaire des moyens — Pokémon Sunset Arise
+
+Date : 19 décembre 2026  
+Statut : état des lieux documentaire. Aucun moteur adopté, aucun prototype lancé, aucun développement du jeu commencé.
+
+## 1. Vision et méthode
+
+Pokémon Sunset Arise doit être une aventure Pokémon classique entièrement personnalisée selon la vision de son créateur : région et cartes sur mesure, personnages, dialogues, événements, quêtes, exploration, Pokémon officiels, combats, captures, progression, arènes, badges, Ligue, Conseil 4, Champion et conclusion narrative.
+
+Le scénario est déjà préparé par le porteur du projet. Il ne faut ni le remplacer ni le réécrire. Il reste à l'intégrer et le structurer dans le dépôt avant de produire les cartes et événements correspondants.
+
+Le porteur travaille depuis un iPhone et ne programme pas. Le flux doit privilégier les outils web/cloud et l'assistance IA. La première cible est un jeu jouable dans un navigateur mobile.
+
+La priorité est la fidélité à la vision, pas la vitesse. Six mois ou davantage ne posent aucun problème si le projet avance dans la bonne direction. La création réelle ne commence qu'après inventaire des besoins, ressources, outils, formats et validation du socle.
+
+## 2. Ce que nous avons déjà
+
+### Vision, décisions et organisation
+- Nom : Pokémon Sunset Arise.
+- Dépôt GitHub dédié : https://github.com/pavirwilliam-web/pokemon-sunset-Arise-
+- Projet séparé de Toryguite ; l'ancien projet doit rester intact.
+- Scénario déjà préparé par le porteur, mais son contenu détaillé n'est pas encore répertorié dans ce dépôt.
+- Gameplay visé : aventure Pokémon traditionnelle, pas un roguelike.
+- Contraintes : création depuis iPhone, aucune programmation manuelle demandée au porteur, jeu d'abord jouable sur navigateur mobile.
+- IA n°1 : direction technique, analyse, architecture, audit et validation.
+- IA n°2 : développement uniquement sur consigne précise et autorisation explicite du porteur.
+- Dépôt, documents de cadrage, rapports d'audit, brief de direction et registre des outils déjà créés.
+
+### Projets et moteurs étudiés
+- DreamMist : candidat le plus proche d'un studio web intégré ; éditeur, cartes, entités, scripts, histoire, combats, capture, badges, sauvegardes et partage sont documentés. Non validé en pratique.
+- OpenMon : jeu web avec combats, capture, données, cartes, scripts, quêtes et sauvegardes locales ; exige du développement TypeScript et ne fournit pas de studio no-code adapté au workflow visé.
+- Kanto Open World : référence technique d'exploration, pas un jeu complet.
+- Pokémon Studio / PSDK : référence fonctionnelle de fangame, mais chaîne desktop.
+- PokeBuilder, Reliqui Studio, RPG Studio MK, Pokémon Essentials/RPG Maker XP, Tallgrass et OpMon : références, pistes de veille ou solutions desktop selon les audits ; aucun n'est adopté.
+
+### Outils et ressources techniques documentés
+- PixLab Online Tilemap Editor : création de cartes 2D dans le navigateur, export PNG et Tiled TMX/TMJ ; pas d'événements Pokémon, compatibilité iPhone non testée.
+- Tiled : éditeur de cartes desktop, formats TMX/JSON.
+- PokéAPI : données structurées Pokémon, potentiellement exportables et mises en cache.
+- Pokémon Showdown : référence/simulateur de combats générations 1 à 9 ; package principal non directement utilisable dans le navigateur selon sa documentation.
+- GenPKM / PKHeX Online : édition de Pokémon pour jeux existants, pas pipeline de fangame.
+- Bylo.ai et VEED.IO : outils de concepts et médias, pas outils de construction du jeu.
+- PokéWebKit : toolkit de modification de ROM GBA, écarté comme base du jeu indépendant.
+- GitHub : dépôt de référence et versionnement.
+- Codespaces et Replit : environnements cloud à évaluer seulement si le moteur les exige ; non configurés et non validés.
+
+## 3. Ce qui nous manque
+
+### Ressources de contenu à réunir et organiser
+Les éléments ci-dessous ne sont pas encore inventoriés de manière exploitable dans le dépôt. Cela ne signifie pas forcément qu'ils n'existent pas déjà chez le porteur : leur présence, leur version et leur format restent à intégrer ou confirmer.
+
+- Copie structurée du scénario complet, chapitres, séquences et conditions.
+- Liste des lieux : villes, routes, grottes, bâtiments, intérieurs, donjons et connexions.
+- Plans, croquis ou références de cartes, dimensions et transitions.
+- Liste des personnages : héros, rival, professeur, PNJ, antagonistes, dresseurs, chefs d'arène et Ligue.
+- Dialogues et textes contextuels.
+- Inventaire des événements, quêtes principales/secondaires, déclencheurs, conditions, récompenses et conséquences.
+- Liste des Pokémon, formes, évolutions, rencontres, équipes de dresseurs et niveaux.
+- Attaques, capacités, objets, boutiques, récompenses et règles de progression souhaitées.
+- Direction artistique : style visuel, palettes, tilesets, sprites, portraits, animations et interface.
+- Musiques, ambiances et effets sonores.
+- Écran titre, menus, icônes, crédits et identité visuelle.
+- Fichiers sources et provenance/licences des ressources.
+
+Le scénario préparé est bien une ressource existante déclarée par le porteur. Son absence du dépôt signifie qu'il reste à intégrer, pas qu'il faut le réécrire.
+
+### Capacités techniques non garanties
+- Moteur définitivement choisi et testé.
+- Éditeur de région/cartes réellement confortable sur iPhone.
+- Système d'événements, variables et états assez puissant pour tout le scénario.
+- Capacité de créer toutes les cartes nécessaires sans quota bloquant.
+- Compatibilité des cartes et ressources avec le moteur final.
+- Systèmes de combat correspondant à la génération et aux mécaniques voulues.
+- Sauvegarde fiable d'une longue campagne et reprise après fermeture du navigateur.
+- Arènes, badges, Conseil 4, Champion et fin de campagne validés de bout en bout.
+- Import/export et versionnement robustes de tous les contenus.
+- Hébergement, publication, partage, coûts et quotas confirmés.
+- Tests réels sur iPhone Safari, pour l'éditeur et pour le jeu.
+- Pipeline de création/distribution d'un APK Android.
+- Pipeline éventuel d'une version Windows .exe.
+
+### Livrables de distribution absents
+- Aucun build web de Sunset Arise.
+- Aucun prototype jouable.
+- Aucun APK Sunset Arise.
+- Aucun exécutable Windows .exe Sunset Arise.
+- Aucune version publiée.
+
+## 4. Outils : existants, candidats et manquants
+
+« Documenté » ne signifie pas « installé », « testé », « gratuit », « compatible iPhone » ou « adopté ».
+
+| Besoin | Outil/piste | État |
+|---|---|---|
+| Studio web intégré | DreamMist | Candidat prioritaire, non testé en pratique |
+| Référence moteur web | OpenMon | Audité, nécessite du code |
+| Cartes web | PixLab | Documenté, iPhone et import à tester |
+| Cartes desktop | Tiled | Documenté, inadapté au flux iPhone seul |
+| Données Pokémon | PokéAPI | Source documentée, extraction/intégration à faire |
+| Simulation de combat | Pokémon Showdown | Référence, intégration navigateur non prête |
+| Pokémon pour jeux existants | GenPKM | Hors pipeline principal |
+| Concepts et médias | Bylo.ai, VEED.IO | Compléments optionnels |
+| ROM GBA | PokéWebKit | Écarté comme base |
+| Dépôt et coordination | GitHub | Créé et utilisé pour les documents |
+| Environnement cloud | Codespaces, Replit | Pistes non configurées/non validées |
+| Packaging Android | À choisir selon le moteur | Aucun pipeline choisi |
+| Packaging Windows | À choisir selon le moteur | Aucun pipeline choisi |
+
+Outils ou ressources complémentaires à trouver selon le moteur : éditeur d'événements avancé, gestionnaire de variables/flags, pipeline d'assets (tilesets, sprites, animations, audio), gestionnaire/validateur de campagne et solution de sauvegarde cloud si le moteur ne la fournit pas.
+
+## 5. APK PokéRogue et futur .exe
+
+### APK de PokéRogue
+Le porteur souhaite éventuellement transmettre un APK de PokéRogue pour examiner la possibilité d'avoir aussi une application Android. Cette idée est enregistrée comme piste exploratoire, pas comme méthode retenue.
+
+Un APK est un paquet d'application déjà compilé. Le modifier pour remplacer son jeu par Sunset Arise n'est généralement pas une simple insertion : il faudrait comprendre son architecture, ses dépendances, ses ressources, son lancement et sa signature. Le résultat pourrait être fragile et difficile à maintenir, et rester soumis aux licences et droits du projet d'origine.
+
+Approche privilégiée : construire Sunset Arise comme jeu web autonome, puis étudier un emballage Android propre qui ouvre ou embarque notre propre jeu et produire notre propre APK signé. L'APK PokéRogue pourra éventuellement servir à une inspection technique limitée s'il est fourni, mais ne sera pas considéré comme la base à détourner ni comme une source de contenu.
+
+### Fichier Windows .exe
+Une version Windows .exe est enregistrée comme objectif de distribution ultérieur éventuel. Elle ne remplace pas la version navigateur et n'est pas prioritaire avant la réalisation du jeu web. La méthode dépendra du moteur final.
+
+## 6. Ordre de travail et portes de validation
+
+Ces étapes préparent le chemin ; elles ne constituent pas une autorisation automatique de développer.
+
+1. Consolider les ressources existantes : intégrer le scénario et inventorier lieux, personnages, dialogues, cartes, événements et assets déjà préparés.
+2. Définir les besoins de contenu : traduire le scénario en liste exhaustive de cartes, PNJ, événements, quêtes, combats, objets et progression, sans modifier l'intention créative.
+3. Combler les ressources manquantes : déterminer ce qu'il faut créer, dessiner, écrire, obtenir ou remplacer.
+4. Combler les outils manquants : vérifier éditeurs, formats, gestionnaires et pipelines non fournis par le moteur candidat.
+5. Valider le moteur et le workflow : tests iPhone, cartes, événements, combats, sauvegardes, publication et limites. DreamMist est le premier candidat à éprouver, pas un choix définitif.
+6. Revue de préparation : présenter les ressources et outils réunis, les lacunes, risques et coûts.
+7. GO explicite de démarrage : seulement alors, commencer la création réelle et, si nécessaire, donner à l'IA n°2 une mission précise avec autorisation explicite.
+8. Distribution ultérieure : stabiliser le jeu web, puis étudier l'APK Android et éventuellement le .exe.
+
+Ne pas inventer de contenu de scénario, ne pas démarrer le prototype ou le jeu sans autorisation, ne pas demander au porteur de programmer et ne pas envoyer de mission à Lia sans autorisation.
+
+## 7. État de préparation actuel
+
+- Vision et contraintes : connues.
+- Scénario : déjà préparé par le porteur, à intégrer/structurer.
+- Outils et projets : largement documentés.
+- Moteur : aucun choix définitif.
+- Ressources graphiques/audio et contenu détaillé : inventaire incomplet.
+- Pipeline de création iPhone : non validé.
+- Prototype : non commencé.
+- Version web : non commencée.
+- APK et .exe : objectifs futurs, pas immédiats.
+
+La règle de réussite n'est pas d'aller vite : c'est de ne passer à l'étape suivante que lorsque les éléments nécessaires à la direction créative et technique sont réunis et vérifiés.
