@@ -30,6 +30,14 @@ Ce registre rassemble les projets évoqués et les candidats identifiés. Être 
 - Limites déterminantes : l'éditeur nécessite macOS, Windows ou Linux ; le flux d'import demande des ROMs Platinum, HeartGold/SoulSilver et Black 2/White 2 que l'utilisateur possède ; la version alpha n'est pas encore téléchargeable publiquement ; la sauvegarde web et les tests téléphoniques sont encore « in progress » ; iOS n'est pas encore une cible d'export directe.
 - Statut : À SURVEILLER / COMPARATEUR TECHNIQUE IMPORTANT, mais ne répond pas actuellement au flux de création uniquement sur téléphone. Ne pas demander de ROM à l'utilisateur.
 
+### Kanto Open World
+- Rapport : `docs/KANTO_OPEN_WORLD_AUDIT.md`.
+- Résultat : moteur d'exploration Kanto navigateur uniquement ; pas de combats, captures, progression, scénario ou éditeur de région personnalisée démontrés. Écarté comme fondation complète.
+
+### Pokémon Studio / PSDK, PokeBuilder, Reliqui Studio, RPG Studio MK et OpMon
+- Rapport comparatif : `docs/DESKTOP_ENGINES_AUDIT.md`.
+- Résultat : références de systèmes et d'éditeurs desktop. Pokémon Studio 3.0 annonce un éditeur d'événements intégré, mais le PSDK actuel dépend encore de RPG Maker XP. PokeBuilder est un framework Godot en développement ; Reliqui est Windows/Essentials ; RPG Studio MK desktop ; OpMon indique ne pas être jouable/distribuable actuellement.
+
 ## Résultats provisoires des audits
 
 ### DreamMist
