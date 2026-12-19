@@ -25,7 +25,23 @@ Génération d'images/concepts. Outil artistique éventuel, pas moteur, éditeur
 https://www.veed.io/
 Outil général de génération/édition vidéo et médias. Utilité possible pour promotion/vidéos, pas pour construire le jeu lui-même. Vérifier les plans, export et droits si utilisé.
 
+### Tallgrass
+https://tallgrass.games/
+Éditeur/moteur DS-like en 3D, annoncé MIT, alpha et source/téléchargement à venir. Le jeu peut exporter vers le web et Android, mais l'éditeur tourne sur macOS/Windows/Linux. L'import de contenu s'appuie sur des ROMs détenues par le créateur. À surveiller, pas utilisable dans le flux téléphone uniquement aujourd'hui.
+
 ## Outils desktop / développement
+
+### PokeBuilder
+https://github.com/Mu-L/PokeBuilder
+Framework Godot 4.6 inspiré de Pokémon Essentials, avec SQLite et outils visuels. À auditer pour ses systèmes et sa licence, mais pas une solution navigateur hébergée.
+
+### Reliqui Studio
+https://github.com/andyu19/Reliqui-Studio
+Éditeur Windows pour Pokémon Essentials ; cartes, données, événements et animations. Non compatible avec le flux téléphone seul.
+
+### RPG Studio MK
+https://github.com/Marijnher/RPG-Studio-MK
+Éditeur desktop C# pour RPG 2D de style Pokémon, en développement. À comparer comme outil desktop seulement.
 
 ### Tiled
 https://www.mapeditor.org/
