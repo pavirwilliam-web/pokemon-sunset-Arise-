@@ -22,6 +22,14 @@ Ce registre rassemble les projets évoqués et les candidats identifiés. Être 
 - Points critiques : forte orientation dungeon/roguelike ; vérifier si une campagne fixe, des cartes dessinées à la main, une progression scénarisée, des arènes et une Ligue peuvent être construites sans réécriture importante. Vérifier maturité, bugs, mobile, sauvegardes et statut des fonctions listées.
 - Statut : SECOND CANDIDAT ; les fonctionnalités annoncées dans le README ne valent pas validation d'exécution.
 
+### 2. Tallgrass (nouveau candidat de veille)
+- Site : https://tallgrass.games/
+- Statut public affiché : alpha, téléchargement et code source annoncés « coming soon ».
+- Hypothèse : moteur/éditeur 3D de jeu Pokémon DS-like, avec overworld HeartGold, combats Black 2/White 2, systèmes secondaires, export web et Android.
+- Points forts annoncés : éditeur visuel de cartes 3D, événements par menus, données 1 025 espèces, système de combat inspiré des scripts Pokémon Essentials, arènes, tournois et Hall of Fame.
+- Limites déterminantes : l'éditeur nécessite macOS, Windows ou Linux ; le flux d'import demande des ROMs Platinum, HeartGold/SoulSilver et Black 2/White 2 que l'utilisateur possède ; la version alpha n'est pas encore téléchargeable publiquement ; la sauvegarde web et les tests téléphoniques sont encore « in progress » ; iOS n'est pas encore une cible d'export directe.
+- Statut : À SURVEILLER / COMPARATEUR TECHNIQUE IMPORTANT, mais ne répond pas actuellement au flux de création uniquement sur téléphone. Ne pas demander de ROM à l'utilisateur.
+
 ## Priorité 2 — moteurs, éditeurs et projets voisins
 
 ### 3. Kanto Open World — blixxurd/kanto
@@ -56,7 +64,26 @@ Ce registre rassemble les projets évoqués et les candidats identifiés. Être 
 - Points à vérifier : identité des créatures, état réel du projet, stabilité, licence, support navigateur et mobile.
 - Statut : candidat secondaire non audité en profondeur.
 
-### 8. RPG Weaver
+### 8. PokeBuilder
+- Dépôt : https://github.com/Mu-L/PokeBuilder
+- Hypothèse : framework Godot 4.6 inspiré de Pokémon Essentials v21.1, avec base SQLite, outils visuels et fonctions de combat.
+- Points à vérifier : maturité, licences et droits des assets, éditeur de cartes/événements, export web/mobile et effort pour une campagne complète.
+- Limite connue au premier regard : Godot/framework de projet, pas studio navigateur hébergé ; probablement workflow de développement desktop.
+- Statut : référence technique secondaire, non validée pour notre contrainte mobile.
+
+### 9. Reliqui Studio
+- Dépôt : https://github.com/andyu19/Reliqui-Studio
+- Hypothèse : éditeur desktop tout-en-un pour projets Pokémon Essentials, incluant cartes, Pokédex, événements et animations.
+- Limite connue : Windows 10/11 ; nécessite une base Pokémon Essentials. Ne répond pas au flux téléphone/navigateur.
+- Statut : référence de workflow desktop, non candidat principal.
+
+### 10. RPG Studio MK
+- Dépôt : https://github.com/Marijnher/RPG-Studio-MK
+- Hypothèse : éditeur cross-platform C# pour jeux 2D de style Pokémon, visant à remplacer RPG Maker XP.
+- Limites connues : projet desktop avec runtime Ruby ; le dépôt avertit que le moteur peut comporter des bugs et des fonctions manquantes. Export web/mobile non établi.
+- Statut : référence à surveiller, non candidat mobile.
+
+### 11. RPG Weaver
 - Site : https://rpgweaver.com/
 - Hypothèse : éditeur RPG en ligne avec cartes, événements et dialogues.
 - Limite connue : ne fournit pas à lui seul l'ensemble des systèmes Pokémon (données, combats, capture, progression).
@@ -64,12 +91,12 @@ Ce registre rassemble les projets évoqués et les candidats identifiés. Être 
 
 ## Priorité 3 — outils techniques spécifiques
 
-### 9. PokéWebKit
+### 12. PokéWebKit
 - Dépôt : à retrouver/valider depuis les résultats de recherche antérieurs ; toolkit ROM GBA dans le navigateur.
 - Limite connue : installation locale Angular et lancement de développement requis ; ce n'est pas un studio hébergé prêt à l'emploi.
 - Statut : audit à faible priorité ; ne pas demander de ROM à l'utilisateur.
 
-### 10. Pokémon DS Map Studio
+### 13. Pokémon DS Map Studio
 - Projet : https://github.com/AdAstra-LD/DS-Map-Studio (URL à revalider lors de l'audit)
 - Hypothèse : éditeur de cartes DS générations IV/V.
 - Limites : application Java desktop, ne crée pas à elle seule un fangame navigateur.
