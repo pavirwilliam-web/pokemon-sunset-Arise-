@@ -89,3 +89,15 @@ Nouvelle inspection des docs et du code :
 - Ligue/Elite Four/Champion et fin narrative : toujours non démontrés comme systèmes dédiés ; simulation par combats et étapes à prototyper.
 
 Rapport détaillé : `docs/DREAMMIST_AUDIT.md`. Aucune exécution, aucun test iPhone, aucun prototype et aucune mission Lia effectués.
+
+
+## Complément d'audit OpenMon — 19 décembre 2026
+
+Lecture directe du code :
+- Le gestionnaire de quêtes sait suivre objectifs et progression, mais `QUESTS: Quest[] = []` : aucun contenu de quête n'est fourni par défaut.
+- Cartes et scripts sont définis par structures TypeScript et classes de script (prologue : `onEnter`, `onStep`, `onInteract`), pas par éditeur no-code démontré.
+- Sauvegardes locales : IndexedDB principal + localStorage de secours ; emplacements multiples ; export/import JSON déjà implémentés. Correction par rapport à la roadmap qui cite encore le durcissement de la sauvegarde.
+- Limites restantes : états de scripts/PNJ non restaurés sur retour de carte, état « script joué » non persisté, autosauvegardes de certains événements de donjon TODO. Synchronisation cloud future selon la roadmap.
+- Phase 1 de la roadmap encore marquée actuelle ; Node.js 22+, npm et workflow de build/test nécessaires.
+
+Conclusion : OpenMon reste une référence technique, pas un moteur directement exploitable par l'utilisateur sans PC/code ni un socle complet de campagne Pokémon classique. Rapport : `docs/OPENMON_AUDIT.md`.
