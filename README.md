@@ -14,6 +14,9 @@ Le projet commence par un audit comparatif des moteurs, projets existants et out
 - Les deux IA suivent les décisions de l'IA n°1 ; l'IA n°2 ne commence aucune tâche sans ordre explicite autorisé.
 - Aucune modification de l'ancien projet Toryguite depuis ce dépôt.
 
+## Vision globale et état des ressources
+Lire également `docs/GLOBAL_INVENTORY_AND_ROADMAP.md` : inventaire de ce que le projet possède, de ce qui manque, des outils disponibles/candidats et des objectifs futurs APK Android et Windows `.exe`.
+
 ## Démarrage
 Lire dans cet ordre :
 1. `docs/CHARTER.md`
