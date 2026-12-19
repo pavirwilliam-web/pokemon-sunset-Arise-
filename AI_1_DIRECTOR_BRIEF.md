@@ -101,3 +101,7 @@ Lecture directe du code :
 - Phase 1 de la roadmap encore marquée actuelle ; Node.js 22+, npm et workflow de build/test nécessaires.
 
 Conclusion : OpenMon reste une référence technique, pas un moteur directement exploitable par l'utilisateur sans PC/code ni un socle complet de campagne Pokémon classique. Rapport : `docs/OPENMON_AUDIT.md`.
+
+
+## Vision globale et préparation avant création
+Consulter obligatoirement `docs/GLOBAL_INVENTORY_AND_ROADMAP.md`. Le porteur privilégie la fidélité à sa vision sur la rapidité, sans échéance imposée. Le scénario existe déjà et ne doit pas être réécrit ; il reste à intégrer et structurer. Avant toute création réelle, inventorier les ressources de contenu, identifier les manques, compléter les outils et valider le moteur et le workflow sur iPhone. DreamMist reste candidat prioritaire, non adopté. La version navigateur mobile est la première cible ; APK Android et éventuellement Windows `.exe` sont des objectifs ultérieurs. L'idée de modifier un APK PokéRogue n'est qu'une piste exploratoire : privilégier à terme un APK propre construit autour de notre propre jeu. Aucun prototype ni développement ne commence sans GO explicite, et aucune mission n'est envoyée à l'IA n°2 sans autorisation explicite.
