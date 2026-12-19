@@ -61,3 +61,17 @@ Un rapport d'audit général qui répond clairement :
 5. Ce qui doit être testé sur téléphone.
 6. Les coûts, limites et enjeux de licence/droits.
 7. Une recommandation motivée et les conditions de validation.
+
+## Nouveaux résultats d'audit consignés
+- Kanto Open World : `docs/KANTO_OPEN_WORLD_AUDIT.md`. Exploration Kanto seulement ; pas un jeu complet ni un créateur de région originale.
+- Pokémon Studio / PSDK : inclus dans `docs/DESKTOP_ENGINES_AUDIT.md`. Le PSDK actuel requiert encore RMXP pour les événements ; Studio 3.0 annonce un remplacement, mais il ne faut pas traiter une annonce comme une version livrée.
+- PokeBuilder : Godot 4.6 et systèmes de jeu prometteurs, mais renderer mobile ≠ éditeur mobile ; export navigateur non démontré.
+- Reliqui Studio : éditeur Essentials riche mais Windows 10/11.
+- RPG Studio MK : éditeur desktop, pertinence Pokémon et export web non démontrés.
+- OpMon Lazuli : README indique que le jeu n'est pas jouable et qu'aucun exécutable n'est distribué.
+- PokéAPI : données structurées, API GET ; mettre en cache et traiter les droits des assets séparément.
+- Pokémon Showdown : moteur de simulation générations 1 à 9 sous MIT, mais package Node non directement utilisable dans un navigateur selon sa documentation.
+- PixLab : export Tiled TMX/TMJ désormais confirmé ; import TMX non disponible, backup JSON PixLab requis ; stockage local navigateur à sauvegarder régulièrement.
+
+## Position de direction après cette phase
+DreamMist demeure le seul candidat actuellement documenté comme outil intégré de création et de jeu directement dans un navigateur. Il reste non validé tant que la limite de cartes, la campagne de Ligue, la sauvegarde et le confort iPhone ne sont pas testés. Les autres projets sont des références techniques ou desktop, pas des alternatives validées au même besoin.
