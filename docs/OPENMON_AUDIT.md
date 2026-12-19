@@ -122,3 +122,48 @@ Il pourrait fournir des exemples ou modules à étudier (combat, capture, gestio
 - tests mobiles et correction de l'interface.
 
 Cette liste est un périmètre d'incertitudes, pas une estimation de durée. Aucune modification de code ni prototype n'a été lancé.
+
+
+## 13. Vérification du code OpenMon — progression, sauvegardes et dette technique (19 décembre 2026)
+
+Cette passe complète l'audit initial par lecture directe de plusieurs fichiers du dépôt public OpenMon, notamment `src/js/scripting/quests.ts`, `src/js/context/managers/quest-manager.ts`, `src/js/context/savesHolder.ts`, `src/js/context/save-storage.ts`, `src/js/context/gameContext.ts`, `src/js/mapping/prologue-map.ts`, `ROADMAP.md` et `TODOS`.
+
+### Quêtes : infrastructure présente, contenu de campagne absent dans la configuration actuelle
+
+Le moteur définit les classes `Quest`, `Objective`, `QuestState` et un `QuestManager` qui sait suivre les objectifs, les compléter, envoyer des notifications et passer à la quête suivante. Cependant, le tableau global `QUESTS` dans `src/js/scripting/quests.ts` est explicitement vide : `export const QUESTS: Quest[] = []`. Il existe donc un système de gestion, mais pas de campagne de quêtes préremplie exploitable telle quelle dans cette configuration.
+
+Le modèle de sauvegarde conserve les états de quêtes et quelques flags, mais la structure des flags observée est une énumération limitée (Running Shoes et Combo Moves), pas un éditeur de variables d'histoire générales.
+
+### Cartes et événements : système programmé, contenu fortement lié au code
+
+Le type `OpenMap` stocke dimensions, collisions, zones d'eau et de combat, rencontres, connexions, PNJ, scripts et objets. Le prologue montre des scripts TypeScript créés dans le code, avec des déclencheurs `onEnter`, `onStep` et `onInteract`, dialogues et fonctions personnalisées. C'est une preuve d'un moteur de scripts flexible pour les développeurs, pas d'un éditeur visuel accessible à un utilisateur sans programmation.
+
+Le TODO du dépôt indique également que les états de scripts/PNJ ne sont pas restaurés lors d'un retour sur une carte et que la persistance de l'état « script joué » est encore à faire.
+
+### Sauvegarde : correction de l'audit initial
+
+Le code actuel est plus avancé que ne le laissait entendre la formulation de la roadmap :
+- IndexedDB est le stockage principal, avec localStorage en repli ;
+- plusieurs emplacements de sauvegarde sont gérés ;
+- les données du joueur, équipe/boîtes, carte courante, réglages, progression de quêtes et flags sont sérialisés ;
+- les méthodes d'export JSON et d'import JSON existent dans `SavesHolder`.
+
+En revanche, `ROADMAP.md` conserve une tâche de durcissement du système de sauvegarde et `TODOS` identifie des états de scripts non persistés. La sauvegarde automatique de certains états de donjon (après victoire d'un dresseur ou collecte d'objet) est également encore marquée TODO. Le cloud sync apparaît en phase future de la roadmap. Il n'y a donc pas de sauvegarde cloud native démontrée dans ce dépôt à ce stade.
+
+### État du projet et adéquation
+
+Le README décrit un jeu web client-side en Svelte 5, TypeScript, Vite, Three.js/Threlte, avec PWA et contrôles de jeu tactiles dans l'interface. Mais le dépôt reste une base de développement nécessitant Node.js 22+, npm, commandes de build et tests. La roadmap marque toujours la Phase 1 comme « Current » et liste de la dette technique concernant architecture, performances, IA de combat, capacités, objets et tests.
+
+### Verdict OpenMon confirmé
+
+OpenMon est un **bon réservoir de références techniques**, notamment pour rendu 2.5D, combat, données Pokémon, scripts et sauvegardes locales. Il n'est pas une base prête à produire Pokémon Sunset Arise sans développeur : les quêtes sont vides par défaut, les cartes et événements sont définis en TypeScript, l'éditeur no-code n'est pas démontré, la campagne classique n'est pas fournie, et la sauvegarde cloud est future.
+
+### Sources directes
+- https://github.com/MickaelVanhoutte/openmon/blob/master/src/js/scripting/quests.ts
+- https://github.com/MickaelVanhoutte/openmon/blob/master/src/js/context/managers/quest-manager.ts
+- https://github.com/MickaelVanhoutte/openmon/blob/master/src/js/context/savesHolder.ts
+- https://github.com/MickaelVanhoutte/openmon/blob/master/src/js/context/save-storage.ts
+- https://github.com/MickaelVanhoutte/openmon/blob/master/src/js/context/gameContext.ts
+- https://github.com/MickaelVanhoutte/openmon/blob/master/src/js/mapping/prologue-map.ts
+- https://github.com/MickaelVanhoutte/openmon/blob/master/ROADMAP.md
+- https://github.com/MickaelVanhoutte/openmon/blob/master/TODOS
