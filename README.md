@@ -22,8 +22,11 @@ Lire dans cet ordre :
 4. `docs/INITIAL_WORK_REPORT.md`
 5. `docs/DREAMMIST_AUDIT.md`
 6. `docs/OPENMON_AUDIT.md`
-7. `AI_1_DIRECTOR_BRIEF.md`
-8. `AI_2_DEVELOPER_INSTRUCTIONS.md`
+7. `docs/KANTO_OPEN_WORLD_AUDIT.md`
+8. `docs/DESKTOP_ENGINES_AUDIT.md`
+9. `docs/DATA_AND_MAP_TOOLS_AUDIT.md`
+10. `AI_1_DIRECTOR_BRIEF.md`
+11. `AI_2_DEVELOPER_INSTRUCTIONS.md`
 
 ## État
 **Phase actuelle : inventaire et audit préalable.** Aucun moteur n'a encore été adopté, aucun prototype n'a été validé et aucune mission de développement n'est autorisée.
