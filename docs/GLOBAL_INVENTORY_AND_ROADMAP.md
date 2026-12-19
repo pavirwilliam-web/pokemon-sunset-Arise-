@@ -28,10 +28,10 @@ La priorité est la fidélité à la vision, pas la vitesse. Six mois ou davanta
 
 ### Premières orientations graphiques provisoires
 Ces préférences sont des pistes de direction artistique à étudier ; elles ne constituent pas encore une décision définitive ni une spécification technique.
-- Style souhaité : hybride GBA/DS, en combinant des références des deux générations pour définir l'identité visuelle de Sunset Arise.
-- Perspective souhaitée : vue de dessus classique (« top-down »).
+- Style souhaité : hybride GBA/DS, avec **Pokémon HeartGold et SoulSilver comme référence visuelle principale**. L'objectif est de retrouver leur apparence générale, et non de mélanger arbitrairement des éléments GBA et DS.
+- Perspective souhaitée : vue de dessus classique (« top-down »), dans l'esprit de HeartGold/SoulSilver.
 - Précisions supplémentaires : aucune pour le moment.
-- À étudier ensuite : résolution, dimensions des tuiles, proportions et animations des personnages, style des décors, interface et rendu des combats.
+- À étudier ensuite : ce qui constitue précisément la référence HGSS (proportions et animations des personnages, rendu des décors, tuiles, palette, interface et combats), puis résolution et dimensions techniques adaptées au moteur.
 - Toute décision finale devra être vérifiée au regard des capacités et contraintes du moteur retenu.
 
 ### Projets et moteurs étudiés
@@ -146,7 +146,7 @@ Ne pas inventer de contenu de scénario, ne pas démarrer le prototype ou le jeu
 ## 7. État de préparation actuel
 
 - Vision et contraintes : connues.
-- Préférences graphiques initiales : hybride GBA/DS et perspective de dessus, orientations provisoires à étudier.
+- Préférences graphiques initiales : référence visuelle Pokémon HeartGold/SoulSilver, style hybride GBA/DS et perspective de dessus ; orientations provisoires à étudier.
 - Scénario : déjà préparé par le porteur, à intégrer/structurer.
 - Outils et projets : largement documentés.
 - Moteur : aucun choix définitif.
