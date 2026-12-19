@@ -131,3 +131,14 @@ DreamMist reste le candidat le plus concret et le plus accessible pour notre con
 Tallgrass semble techniquement plus ambitieux pour une expérience DS, mais n'est pas publiquement disponible pour construire un projet aujourd'hui et son éditeur desktop/import ROM ne correspond pas à notre flux.
 
 La suite logique est de terminer l'audit comparatif d'OpenMon sur les mêmes critères, puis de préparer le protocole de prototype DreamMist. Aucun prototype ni développement n'est lancé par ce rapport.
+
+
+## 13. Audit OpenMon — 19 décembre 2026
+
+L'inspection du dépôt OpenMon (MickaelVanhoutte) a confirmé une base web avec Svelte 5, TypeScript, Vite, Three.js/Threlte, combats, capture, équipe, stockage, quêtes, scripts, PWA et sauvegardes locales IndexedDB/localStorage.
+
+Les cartes disposent d'une structure avec jonctions, PNJ, scripts, zones de combat et transitions. Toutefois, le README ne démontre pas un éditeur visuel no-code ni un workflow de création de région classique. Le mode dominant est le donjon procédural.
+
+La gestion des quêtes est codée, mais le tableau de quêtes `QUESTS` est vide dans le fichier consulté. La sauvegarde comprend un commentaire TODO pour l'état des scripts ; la roadmap prévoit encore le durcissement des sauvegardes, l'export/import, des capacités inachevées et une synchronisation cloud future.
+
+**Conclusion :** OpenMon est une référence technique secondaire pour ses systèmes, pas une fondation directe validée pour Sunset Arise. Rapport complet : `docs/OPENMON_AUDIT.md`.
