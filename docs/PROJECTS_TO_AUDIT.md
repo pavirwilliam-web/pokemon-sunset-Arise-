@@ -30,6 +30,16 @@ Ce registre rassemble les projets évoqués et les candidats identifiés. Être 
 - Limites déterminantes : l'éditeur nécessite macOS, Windows ou Linux ; le flux d'import demande des ROMs Platinum, HeartGold/SoulSilver et Black 2/White 2 que l'utilisateur possède ; la version alpha n'est pas encore téléchargeable publiquement ; la sauvegarde web et les tests téléphoniques sont encore « in progress » ; iOS n'est pas encore une cible d'export directe.
 - Statut : À SURVEILLER / COMPARATEUR TECHNIQUE IMPORTANT, mais ne répond pas actuellement au flux de création uniquement sur téléphone. Ne pas demander de ROM à l'utilisateur.
 
+## Résultats provisoires des audits
+
+### DreamMist
+- Rapport détaillé : `docs/DREAMMIST_AUDIT.md`.
+- Résultat : candidat prioritaire pour prototype, non adopté. La limite de 40 cartes, l'absence de Ligue native démontrée et les tests iPhone/sauvegarde cloud restent déterminants.
+
+### OpenMon (MickaelVanhoutte)
+- Rapport détaillé : `docs/OPENMON_AUDIT.md`.
+- Résultat : référence technique secondaire. Le jeu possède des systèmes Pokémon mais est orienté donjons procéduraux ; éditeur no-code, région fixe et campagne classique ne sont pas démontrés. La roadmap comporte encore des tâches de stabilisation.
+
 ## Priorité 2 — moteurs, éditeurs et projets voisins
 
 ### 3. Kanto Open World — blixxurd/kanto
