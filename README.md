@@ -20,8 +20,10 @@ Lire dans cet ordre :
 2. `docs/PROJECTS_TO_AUDIT.md`
 3. `docs/TOOLS_TO_AUDIT.md`
 4. `docs/INITIAL_WORK_REPORT.md`
-5. `AI_1_DIRECTOR_BRIEF.md`
-6. `AI_2_DEVELOPER_INSTRUCTIONS.md`
+5. `docs/DREAMMIST_AUDIT.md`
+6. `docs/OPENMON_AUDIT.md`
+7. `AI_1_DIRECTOR_BRIEF.md`
+8. `AI_2_DEVELOPER_INSTRUCTIONS.md`
 
 ## État
 **Phase actuelle : inventaire et audit préalable.** Aucun moteur n'a encore été adopté, aucun prototype n'a été validé et aucune mission de développement n'est autorisée.
