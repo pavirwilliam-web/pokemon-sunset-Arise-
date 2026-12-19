@@ -84,3 +84,50 @@ Le dépôt demande de disposer d'une décompilation FireRed dans un répertoire 
 4. Construire une matrice de preuves, distinguer fonctions documentées et testées.
 5. Après autorisation du porteur, réaliser un prototype court : départ/labo, choix starter, route, rencontre sauvage, capture, dresseur, mini quête, transition et sauvegarde.
 6. Mesurer le travail d'adaptation réel avant toute estimation de calendrier.
+
+
+## 9. Audit approfondi de DreamMist — 19 décembre 2026
+
+Un examen statique du dépôt DreamMist et de ses documents a confirmé plusieurs points et corrigé certaines incertitudes :
+
+- Le site public `https://dreammist.games/` est accessible et présente bien un éditeur de jeu Pokémon dans le navigateur.
+- Le format IA `.city.json` est réel et documenté dans `public/agents.md`. Le guide fournit un processus de construction par script Node, import et vérification des problèmes.
+- La limite est bien de **40 cartes intérieures et extérieures additionnelles au total** (la carte extérieure principale est distincte).
+- L'éditeur et le jeu documentent les interactions tactiles : navigation par pincement/deux doigts dans l'éditeur, pavé directionnel, A et START en jeu sur téléphone/tablette. Aucun test physique iPhone n'a toutefois été réalisé.
+- Le code expose les actions d'événement : dialogues, mouvements, attente, combat, objets, Pokémon, starter, argent, soins, étapes d'histoire, warp, questions oui/non et conditions.
+- Le système story contient une histoire principale, des quêtes secondaires, des gates, des PNJ conditionnels et des récompenses.
+- Les combats suivent les règles de génération III ; 1 025 espèces sont annoncées, mais cela ne garantit pas les mécaniques modernes de toutes les espèces.
+- Les chefs d'arène peuvent donner un badge. Un système natif Elite Four/Ligue/Champion final n'a pas été démontré. Une simulation par étapes et combats scriptés est envisageable, mais doit être testée.
+- La sauvegarde du jeu et de la progression du dresseur utilise Supabase si configuré ; sinon elle reste dans le navigateur et peut être perdue si les données du navigateur sont effacées.
+- La licence AGPL couvre le code, pas les sprites, tilesets, musiques, sons et autres ressources Pokémon/Emerald.
+
+Un rapport dédié est disponible dans `docs/DREAMMIST_AUDIT.md`. Il distingue les faits documentés, les éléments présents dans le code, les hypothèses et les tests encore nécessaires.
+
+## 10. Nouveau candidat de veille : Tallgrass
+
+Le site `https://tallgrass.games/` décrit un moteur/éditeur de jeu Pokémon DS-like très ambitieux : overworld 3D de HeartGold/SoulSilver, combats Black 2/White 2, données de 1 025 espèces, arènes, tournois, mini-jeux et exports web/Android.
+
+Mais les limites sont décisives pour notre projet actuel :
+- alpha ; téléchargement et code source annoncés comme à venir ;
+- éditeur desktop uniquement (macOS, Windows, Linux) ;
+- import nécessitant les ROMs de jeux que le créateur possède ;
+- sauvegarde web et tests téléphoniques encore en cours ;
+- iOS pas encore proposé comme export direct.
+
+Tallgrass devient un comparateur technique intéressant, mais ne répond pas aujourd'hui à la contrainte de création uniquement sur téléphone. Aucun ROM ne sera demandé au porteur du projet.
+
+## 11. Nouveaux projets secondaires repérés
+
+- PokeBuilder : framework Godot 4.6 inspiré d'Essentials, https://github.com/Mu-L/PokeBuilder.
+- Reliqui Studio : éditeur Windows pour Essentials, https://github.com/andyu19/Reliqui-Studio.
+- RPG Studio MK : éditeur desktop C# de RPG 2D, https://github.com/Marijnher/RPG-Studio-MK.
+
+Ils sont consignés comme références secondaires, pas comme solutions mobile validées.
+
+## 12. Conclusion provisoire de cette session
+
+DreamMist reste le candidat le plus concret et le plus accessible pour notre contrainte de création dans le navigateur. Il couvre déjà une part importante des systèmes d'une aventure classique, mais sa limite de cartes et l'absence de preuve de Ligue complète empêchent encore de l'adopter.
+
+Tallgrass semble techniquement plus ambitieux pour une expérience DS, mais n'est pas publiquement disponible pour construire un projet aujourd'hui et son éditeur desktop/import ROM ne correspond pas à notre flux.
+
+La suite logique est de terminer l'audit comparatif d'OpenMon sur les mêmes critères, puis de préparer le protocole de prototype DreamMist. Aucun prototype ni développement n'est lancé par ce rapport.
