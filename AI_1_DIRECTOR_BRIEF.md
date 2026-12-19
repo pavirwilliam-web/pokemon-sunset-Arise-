@@ -75,3 +75,17 @@ Un rapport d'audit général qui répond clairement :
 
 ## Position de direction après cette phase
 DreamMist demeure le seul candidat actuellement documenté comme outil intégré de création et de jeu directement dans un navigateur. Il reste non validé tant que la limite de cartes, la campagne de Ligue, la sauvegarde et le confort iPhone ne sont pas testés. Les autres projets sont des références techniques ou desktop, pas des alternatives validées au même besoin.
+
+
+## Complément d'audit DreamMist — 19 décembre 2026
+
+Nouvelle inspection des docs et du code :
+- Correction de la limite : `content/docs/limits.mdx` indique « 40 interiors per city ». Les routes et villes extérieures sont décrites comme des cartes extérieures additionnelles et techniquement stockées dans `city.interiors` avec un indicateur `outdoor`. Le quota exact des cartes extérieures n'est pas explicitement établi par la page de limites ; ne plus affirmer sans réserve « 40 cartes totales ». Vérifier le validateur ou l'éditeur.
+- Cartes : dimensions 6 à 128 tuiles de côté ; jusqu'à 50 villes par compte.
+- Chefs d'arène configurables et badges personnalisés confirmés ; compteur de badges disponible dans les conditions de script.
+- Histoire : quêtes secondaires, démarrage conditionnel, journal et gates confirmés.
+- Événements : dialogues, choix oui/non, conditions bornées, déplacements, combat, objets, Pokémon, starter, argent, soins, étapes et warp. Aucun système générique de variables libres démontré.
+- Sauvegarde : sans compte, données dans le navigateur ; avec compte, progression et villes en ligne via Supabase, partage/publication/forks. Historique en ligne : 20 versions, au plus une toutes les 30 minutes. Jusqu'à 50 villes par compte.
+- Ligue/Elite Four/Champion et fin narrative : toujours non démontrés comme systèmes dédiés ; simulation par combats et étapes à prototyper.
+
+Rapport détaillé : `docs/DREAMMIST_AUDIT.md`. Aucune exécution, aucun test iPhone, aucun prototype et aucune mission Lia effectués.
