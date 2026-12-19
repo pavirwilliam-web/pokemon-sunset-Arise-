@@ -95,3 +95,37 @@ Les données textuelles structurées, les règles de combat, les sprites, les ti
 - dépendances techniques ;
 - intérêt concret pour Sunset Arise ;
 - décision : retenu, complément, écarté ou à retester.
+
+
+### PokéWebKit
+https://github.com/jugales/pokewebkit
+https://pokewebkit.com/
+
+**Catégorie :** toolkit de ROM-hacking GBA dans le navigateur, et non moteur de fangame autonome.
+
+**Fonctions documentées dans le projet et son fil de développement :**
+- Éditeur du monde : cartes, blocs/tiles, permissions de déplacement, connexions et données de carte.
+- Gestion des entités de carte : PNJ, panneaux, warps, scripts de tuiles et rencontres sauvages.
+- Éditeurs de Pokémon/monstres, dresseurs/équipes, objets et éléments de décor de combat.
+- Édition de scripts XSE annoncée dans le fil de développement.
+- Écriture des modifications en mémoire dans le navigateur, puis export d'une nouvelle ROM téléchargée ; le fichier source n'est pas écrasé.
+- Versions de ROM explicitement annoncées dans le fil : Pokémon FireRed USA 1.0 et Pokémon Emerald USA 1.0. Ne pas présumer la compatibilité avec d'autres révisions ou hacks étendus.
+- Le module NDS mentionné dans le fil est un explorateur de fichiers NDS très rudimentaire, pas un éditeur de cartes/jeu DS complet.
+
+**État et limites vérifiables :**
+- Le README du dépôt décrit toujours l'outil comme un éditeur de données ROM Pokémon GBA et demande d'installer Angular sur un PC, puis de lancer `ng serve`. Le `package.json` utilise Angular 13.3 et TypeScript 4.6 : il s'agit d'un projet source à construire/lancer, pas d'un studio cloud prêt à l'emploi.
+- Le dépôt consulté présente 23 commits et aucun onglet Releases visible. Le README est très bref et ne fournit pas de guide utilisateur complet, de matrice de compatibilité mobile ni de procédure de support.
+- Le fil communautaire présente le projet comme alpha/expérimental et mentionne des limites de sauvegarde, des fonctions inachevées et une interface mobile peu pratique à l'époque. Des messages communautaires ultérieurs signalent que le site public ne s'ouvre plus correctement ; l'accès actuel à pokewebkit.com n'a pas pu être confirmé pendant cet audit.
+- L'auteur indique que le traitement ROM se fait côté navigateur et non sur un serveur. C'est une description du fonctionnement annoncé, pas une vérification indépendante de sécurité.
+- Le README dit que la logique et les données du dépôt peuvent être réutilisées avec crédit, mais aucun fichier de licence standard n'a été confirmé dans l'arborescence consultée. Ne pas considérer les assets Pokémon ou les ROMs comme libres de droits.
+- Compatibilité iPhone/Safari actuelle, ergonomie tactile, import/export sur iOS et stabilité sur des ROMs réelles : non testés.
+- Ce flux exige une ROM compatible. Cela ne correspond pas à notre objectif de créer un nouveau jeu web autonome et ne doit pas devenir une dépendance du projet.
+
+**Décision pour Pokémon Sunset Arise : écarté comme base de développement.** À conserver uniquement comme référence historique/technique pour comprendre l'édition de cartes et de données GBA en navigateur. Aucun test sur ROM et aucun développement ne sont autorisés ou nécessaires à ce stade.
+
+**Sources consultées :**
+- Dépôt et README : https://github.com/jugales/pokewebkit
+- Configuration technique : https://github.com/jugales/pokewebkit/blob/master/package.json
+- Présentation et liste des outils/limites (fil communautaire, 2021) : https://www.pokecommunity.com/threads/alpha-pok%C3%A9webkit-a-browser-based-toolkit-for-editing-gba-nds-rom-data.456210/
+- Évolutions annoncées (scripts XSE et explorateur NDS) : https://www.pokecommunity.com/threads/alpha-pok%C3%A9webkit-a-browser-based-toolkit-for-editing-gba-nds-rom-data/page-2
+- Signalements communautaires ultérieurs sur l'accès au site : https://www.pokecommunity.com/threads/alpha-pok%C3%A9webkit-a-browser-based-toolkit-for-editing-gba-nds-rom-data/page-4
