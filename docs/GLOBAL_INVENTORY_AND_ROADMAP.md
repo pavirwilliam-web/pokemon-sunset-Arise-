@@ -20,7 +20,7 @@ La priorité est la fidélité à la vision, pas la vitesse. Six mois ou davanta
 - Dépôt GitHub dédié : https://github.com/pavirwilliam-web/pokemon-sunset-Arise-
 - Projet séparé de Toryguite ; l'ancien projet doit rester intact.
 - Scénario déjà préparé par le porteur, mais son contenu détaillé n'est pas encore répertorié dans ce dépôt.
-- Gameplay visé : aventure Pokémon traditionnelle, pas un roguelike.
+- Gameplay visé : aventure Pokémon traditionnelle, pas un roguelike. Référence de combat souhaitée : PokéRogue, sans adopter sa structure roguelike.
 - Contraintes : création depuis iPhone, aucune programmation manuelle demandée au porteur, jeu d'abord jouable sur navigateur mobile.
 - IA n°1 : direction technique, analyse, architecture, audit et validation.
 - IA n°2 : développement uniquement sur consigne précise et autorisation explicite du porteur.
@@ -33,6 +33,13 @@ Ces préférences sont des pistes de direction artistique à étudier ; elles ne
 - Précisions supplémentaires : aucune pour le moment.
 - À étudier ensuite : ce qui constitue précisément la référence HGSS (proportions et animations des personnages, rendu des décors, tuiles, palette, interface et combats), puis résolution et dimensions techniques adaptées au moteur.
 - Toute décision finale devra être vérifiée au regard des capacités et contraintes du moteur retenu.
+
+### Référence provisoire du système de combat
+- Référence de conception choisie par le porteur : **PokéRogue** pour le système de combat.
+- Cette référence concerne le combat lui-même : présentation de l'écran, déroulement des tours, choix des attaques, gestion des Pokémon, objets, effets, animations et feedback visuel. Les détails exacts à reproduire ou adapter restent à inventorier.
+- Cette inspiration ne change pas le genre du jeu : Sunset Arise reste une aventure Pokémon classique scénarisée, et ne doit pas devenir un roguelike. Les boucles de progression roguelike, vagues successives et autres systèmes propres à PokéRogue ne sont pas adoptés par défaut.
+- Il faudra analyser les systèmes de PokéRogue, leurs dépendances, leurs licences et la séparation entre code et assets. Une référence visuelle ou technique ne donne pas automatiquement le droit de réutiliser ses ressources.
+- La compatibilité ou l'intégration avec DreamMist n'est pas démontrée ; il faudra distinguer ce que DreamMist fournit déjà, ce qui peut être configuré et ce qui demanderait une adaptation ou un développement complémentaire.
 
 ### Projets et moteurs étudiés
 - DreamMist : candidat le plus proche d'un studio web intégré ; éditeur, cartes, entités, scripts, histoire, combats, capture, badges, sauvegardes et partage sont documentés. Non validé en pratique.
@@ -78,7 +85,7 @@ Le scénario préparé est bien une ressource existante déclarée par le porteu
 - Système d'événements, variables et états assez puissant pour tout le scénario.
 - Capacité de créer toutes les cartes nécessaires sans quota bloquant.
 - Compatibilité des cartes et ressources avec le moteur final.
-- Systèmes de combat correspondant à la génération et aux mécaniques voulues.
+- Système de combat inspiré de PokéRogue, à analyser et spécifier précisément ; intégration et compatibilité avec le moteur à valider.
 - Sauvegarde fiable d'une longue campagne et reprise après fermeture du navigateur.
 - Arènes, badges, Conseil 4, Champion et fin de campagne validés de bout en bout.
 - Import/export et versionnement robustes de tous les contenus.
@@ -105,7 +112,7 @@ Le scénario préparé est bien une ressource existante déclarée par le porteu
 | Cartes web | PixLab | Documenté, iPhone et import à tester |
 | Cartes desktop | Tiled | Documenté, inadapté au flux iPhone seul |
 | Données Pokémon | PokéAPI | Source documentée, extraction/intégration à faire |
-| Simulation de combat | Pokémon Showdown | Référence, intégration navigateur non prête |
+| Référence de système de combat | PokéRogue | Référence choisie ; analyse détaillée et faisabilité d'intégration à faire |\n| Simulation de combat complémentaire | Pokémon Showdown | Référence technique, intégration navigateur non prête |
 | Pokémon pour jeux existants | GenPKM | Hors pipeline principal |
 | Concepts et médias | Bylo.ai, VEED.IO | Compléments optionnels |
 | ROM GBA | PokéWebKit | Écarté comme base |
@@ -146,7 +153,7 @@ Ne pas inventer de contenu de scénario, ne pas démarrer le prototype ou le jeu
 ## 7. État de préparation actuel
 
 - Vision et contraintes : connues.
-- Préférences graphiques initiales : référence visuelle Pokémon HeartGold/SoulSilver, style hybride GBA/DS et perspective de dessus ; orientations provisoires à étudier.
+- Préférences graphiques initiales : référence visuelle Pokémon HeartGold/SoulSilver, style hybride GBA/DS et perspective de dessus ; orientations provisoires à étudier.\n- Référence de combat : PokéRogue ; aventure classique conservée, sans structure roguelike.
 - Scénario : déjà préparé par le porteur, à intégrer/structurer.
 - Outils et projets : largement documentés.
 - Moteur : aucun choix définitif.
