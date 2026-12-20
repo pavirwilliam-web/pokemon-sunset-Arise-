@@ -126,7 +126,16 @@ Les hooks `onTerrainChange`, `onResidual`, `onAnyPseudoWeatherChange`, `onStart`
 - `onSetAbility` et les hooks associés peuvent protéger une capacité.
 - `onTakeItem` intervient dans le retrait/vol/échange d’objet.
 - `onAnyAfterTerastallization` réagit à la Téracristallisation.
-- `onAnyAfterMega` existe dans le code source, mais la Méga-Évolution n’appartient pas à la référence de combat Gen9 choisie : ce chemin ne doit pas être activé comme mécanique Gen9.
+- `onAnyAfterMega` est activé dans Sunset Arise parce que la Méga-Évolution est explicitement retenue comme extension. Ce hook doit être déclenché après chaque Méga-Évolution réussie et exécuter les effets d'objet qui l'utilisent (par exemple Herbe Miroir, Herbe Blanche et Sac Fuite) selon leurs conditions propres. Il ne doit pas être confondu avec un hook de Téracristallisation, qui reste désactivée.
+
+### 4.5.1 Objets protégés par les transformations
+
+Les Méga-Gemmes et les Orbes de Primo-Résurgence sont des objets tenus spéciaux. Leur présence doit être interprétée avec l'espèce et la forme qui leur correspondent.
+
+- Une Méga-Gemme compatible ne peut pas être retirée, volée, échangée, transférée ou consommée par les effets ordinaires d'objets et d'attaques pendant le combat. Les effets tels que Sabotage, Larcin, Passe-Passe, Tour de Magie, Dégommage, Don Naturel ou Symbiose ne doivent pas contourner cette protection.
+- Les effets Maladresse, Embargo et Zone Magique ne doivent pas empêcher une Méga-Évolution valide d'utiliser sa Méga-Gemme.
+- L'Orbe Bleu porté par Kyogre et l'Orbe Rouge porté par Groudon ne peuvent pas être transférés vers ou depuis leur porteur correspondant par les manipulations ordinaires d'objet. Les effets de neutralisation d'objet comme Maladresse ou Embargo ne bloquent pas leur Primo-Résurgence.
+- Ces protections ne signifient pas que l'objet est universellement verrouillé sur toute espèce : la condition de correspondance espèce/objet doit être vérifiée. Rayquaza reste l'exception à la Méga-Gemme, et doit connaître Draco-Ascension.
 
 ### 4.6 Poké Balls et objets hors combat
 
@@ -223,7 +232,7 @@ Points de vigilance :
 - **Booster Energy** : activation conditionnelle liée à la capacité Paléosynthèse/Charge Quantique ; hooks de début, mise à jour et retrait. Il faut distinguer activation en présence des conditions de terrain/météo et consommation pour activer l’effet en l’absence de celles-ci.
 - **Ability Shield** : protège certaines capacités contre la suppression/remplacement ; une partie de la protection est aussi explicitement implémentée dans `sim/pokemon.ts` / `sim/battle.ts`, pas uniquement dans son hook.
 - **Clear Amulet** : protège les statistiques du porteur contre les baisses provoquées par l’adversaire ; le contrôle passe par `onTryBoost`.
-- **Mirror Herb** : copie certaines hausses de statistiques adverses. Le code source comporte aussi un hook post-Méga-Évolution hérité ; cette branche n’est pas une mécanique Gen9 et doit rester inactive dans notre référence.
+- **Herbe Miroir** : copie certaines hausses de statistiques adverses. Si une hausse admissible est en attente, le hook post-Méga-Évolution peut déclencher sa consommation après une Méga-Évolution réussie, comme le prévoit la définition de l'objet.
 - **Punching Glove** : interaction avec les attaques de poing et le contact ; séparer le bonus de puissance et la modification des propriétés de l’attaque.
 - **Covert Cloak** : protège le porteur de certains effets secondaires ; cela ne signifie pas immunité à tous les effets secondaires ou aux effets principaux.
 - **Loaded Dice** : modifie la distribution des coups multiples pour certaines attaques ; ne pas le traiter comme un bonus uniforme de dégâts.
