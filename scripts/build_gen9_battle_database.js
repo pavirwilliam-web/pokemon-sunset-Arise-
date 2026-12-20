@@ -87,10 +87,23 @@ const types = Object.entries(dex.data.TypeChart)
   .map(([id, value]) => ({ id, ...plain(value) }))
   .sort((a, b) => a.id.localeCompare(b.id));
 
+const GEN9_EXCLUDED_CONDITIONS = new Set(['dynamax', 'hail']);
+const GEN9_TERRAINS = [
+  { id: 'electricterrain', name: 'Electric Terrain', generation: 6, gen9Applicable: true, behaviorStatus: 'document-separately' },
+  { id: 'grassyterrain', name: 'Grassy Terrain', generation: 6, gen9Applicable: true, behaviorStatus: 'document-separately' },
+  { id: 'mistyterrain', name: 'Misty Terrain', generation: 6, gen9Applicable: true, behaviorStatus: 'document-separately' },
+  { id: 'psychicterrain', name: 'Psychic Terrain', generation: 7, gen9Applicable: true, behaviorStatus: 'document-separately' },
+];
+
 const conditions = Object.entries(dex.data.Conditions)
   .map(([id, value]) => {
     const hooks = functionPaths(value);
     const result = { id, ...plain(value) };
+    result.conditionCategory = value.effectType === 'Status' ? 'major-status'
+      : value.effectType === 'Weather' ? 'weather'
+      : ['arceus', 'silvally', 'zacian', 'zamazenta'].includes(id) ? 'form-or-ability-state'
+      : 'volatile-or-engine-internal';
+    result.gen9Applicability = GEN9_EXCLUDED_CONDITIONS.has(id) ? 'excluded-from-gen9-reference' : 'review-before-gameplay-use';
     if (hooks.length) result.behaviorHooks = hooks;
     return result;
   })
@@ -98,14 +111,29 @@ const conditions = Object.entries(dex.data.Conditions)
 
 const moveIds = new Set(moves.map(move => move.id));
 const learnsets = {};
-for (const species of pokemon) {
-  const raw = dex.species.getLearnsetData(species.id);
-  if (!raw || !raw.learnset) continue;
-  const gen9Moves = {};
+const learnsetInheritance = {};
+function gen9Learnset(speciesId) {
+  const raw = dex.species.getLearnsetData(speciesId);
+  if (!raw || !raw.learnset) return {};
+  const result = {};
   for (const [moveId, sources] of Object.entries(raw.learnset)) {
     if (!moveIds.has(moveId)) continue;
     const currentSources = sources.filter(source => /^9/.test(source));
-    if (currentSources.length) gen9Moves[moveId] = currentSources;
+    if (currentSources.length) result[moveId] = currentSources;
+  }
+  return result;
+}
+for (const species of pokemon) {
+  let gen9Moves = gen9Learnset(species.id);
+  if (!Object.keys(gen9Moves).length && species.baseSpecies && species.baseSpecies !== species.name) {
+    const baseSpecies = dex.species.get(species.baseSpecies);
+    if (baseSpecies.exists) {
+      const inherited = gen9Learnset(baseSpecies.id);
+      if (Object.keys(inherited).length) {
+        gen9Moves = inherited;
+        learnsetInheritance[species.id] = baseSpecies.id;
+      }
+    }
   }
   if (Object.keys(gen9Moves).length) learnsets[species.id] = gen9Moves;
 }
@@ -149,6 +177,7 @@ const database = {
       implementationStatus: 'Reference data only; battle behavior must be documented and implemented separately.',
     },
     statistics: ['hp', 'atk', 'def', 'spa', 'spd', 'spe'],
+    conditionClassification: 'Conditions are classified by broad role; gen9Applicability=review-before-gameplay-use means the entry must not be activated blindly.',
     typeEffectivenessEncoding: 'Showdown TypeChart damageTaken values: 0=neutral, 1=weakness, 2=resistance, 3=immunity; confirm/translate in the consumer layer.',
   },
   counts: {
@@ -158,8 +187,10 @@ const database = {
     items: items.length,
     types: types.length,
     conditions: conditions.length,
+    terrains: GEN9_TERRAINS.length,
     natures: natures.length,
     speciesWithGen9Learnsets: Object.keys(learnsets).length,
+    inheritedFormLearnsets: Object.keys(learnsetInheritance).length,
     gen9LearnsetEntries: Object.values(learnsets).reduce((sum, set) => sum + Object.keys(set).length, 0),
   },
   pokemon,
@@ -168,8 +199,10 @@ const database = {
   items,
   types,
   conditions,
+  terrains: GEN9_TERRAINS,
   natures,
   learnsets,
+  learnsetInheritance,
 };
 
 if (!pokemon.length || !moves.length || !abilities.length || !items.length || !types.length || !conditions.length) {
