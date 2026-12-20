@@ -12,7 +12,7 @@ Il s'agit d'un audit documentaire statique des fichiers du dépôt. Il ne consti
 
 ## 2. Corpus contrôlé
 
-Le dossier contient 24 documents au moment de l'audit. Ils couvrent notamment :
+Le dossier contient maintenant 25 documents Markdown, dont le présent audit de complétude et 24 documents de référence / spécification / inventaire. Le contrôle du dossier GitHub a confirmé les 25 fichiers présents sur la branche principale au 20 décembre 2026. Ils couvrent notamment :
 
 - données de combat et inventaire des ressources ;
 - espèces et initialisation d'une instance Pokémon ;
@@ -163,7 +163,13 @@ L'ordre de travail recommandé est de traiter ces règles d'aventure avant de co
 
 **Aucun moteur de combat Sunset Arise n'a été programmé dans le cadre de cet audit.**
 
-## 7. Sources internes contrôlées
+## 7. Vérification du corpus au 20 décembre 2026
+
+Le contrôle direct du dossier `docs/battle/` confirme 25 fichiers Markdown. Le corpus comprend désormais également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` (ce document) et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
+
+Le contrôle des documents d'initialisation, de mécanique générale, de résolution des attaques, d'événements/tours, des données, capacités, objets, conditions et effets secondaires confirme que ces lacunes ne sont pas déjà spécifiées de façon complète dans un autre fichier. Les mentions de ces sujets dans les documents existants sont des renvois, des recommandations ou des limites explicites, pas des règles de jeu validées.
+
+## 8. Sources internes contrôlées
 
 Documents principaux confrontés pendant cet audit :
 
