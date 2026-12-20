@@ -53,6 +53,19 @@ La capture en combat utilise le calcul Gen V de Noir 2 / Blanc 2, en supprimant 
 
 Les valeurs intermédiaires et arrondis suivent la précision Gen V (notamment la représentation à l'échelle 1/4096 du taux modifié). Le facteur « herbe sombre » de Noir 2 / Blanc 2 vaut 1 par défaut dans Sunset Arise ; il ne doit pas être appliqué simplement parce qu'une zone est constituée de hautes herbes. Les Pass Powers valent également 1 et sont absents tant qu'un système équivalent n'est pas explicitement retenu. Le multiplicateur de chaque Ball dépendra de la liste d'objets réellement retenue dans l'inventaire général.
 
+### 2.2.1 Cas numérique de référence — contrôle sans capture critique
+
+Un vecteur de contrôle reproductible est ajouté à la formule Gen V, en prenant les données de Zekrom dans Noir 2 / Blanc 2 (taux de capture 45) :
+
+- Cible : Zekrom avec 100 PV maximum et 1 PV actuel.
+- Ball : Ultra Ball, multiplicateur 2 ; aucun statut ; aucun Pass Power ; pas de modificateur d'herbe sombre.
+- Taux modifié : `a = floor((298 / 300) × 4096 × 45 × 2) = 366182`.
+- Seuil de secousse : `b = floor(65536 × (366182 / 1044480)^(1/4)) = 50428`.
+- En l'absence de capture critique, trois contrôles indépendants sont effectués ; chacun réussit si le tirage entier uniforme de 0 à 65 535 est inférieur à `50428`. La capture ne réussit que si les trois contrôles passent.
+- Probabilité théorique correspondante, à titre de contrôle : `(50428 / 65536)^3 ≈ 45,56 %`.
+
+**Résultat attendu du test :** `a = 366182`, `b = 50428`, trois contrôles requis. Ce vecteur vérifie le calcul sans statut et sans modificateur spécial ; il ne valide pas encore les arrondis des multiplicateurs de statut, les autres Balls, les cas de capture garantie ni l'intégration du générateur aléatoire.
+
 ### 2.3 Déroulement et résultat
 
 - Le joueur peut lancer une Poké Ball lorsqu'une action de capture est autorisée.
