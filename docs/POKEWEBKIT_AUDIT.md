@@ -43,7 +43,7 @@ L'auteur décrit un traitement des données ROM directement dans le navigateur, 
 
 **Écarté comme moteur et comme base de création.** Il ne satisfait pas le besoin central : concevoir une région et une aventure Pokémon originale, puis les publier comme jeu web mobile sans passer par un workflow de ROM-hacking.
 
-À conserver uniquement comme référence technique éventuelle pour les formats et structures de données GBA. Aucun besoin de le tester sur une ROM, de l'installer ou de demander une intervention à Lia.
+À conserver uniquement comme référence technique éventuelle pour les formats et structures de données GBA. Aucun besoin de le tester sur une ROM ni de l'installer ; ChatGPT poursuit l'audit documentaire et l'IA numéro 2 reste affectée à l'inventaire général hors combat.
 
 ## Sources
 
