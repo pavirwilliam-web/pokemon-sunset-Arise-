@@ -83,7 +83,7 @@ Elles modifient les statistiques, leurs rangs ou leur calcul final :
 - **Cran**, **Défaitiste**, **Coloforce**, **Force Pure**, **Début Calme**, **Farceur** (priorité plutôt que statistique), **Pied Véloce**, **Glissade**, **Chlorophylle**, **Baigne Sable**, **Tempo Perso** et **Simple**.
 - **Acharné** et **Téméraire** réagissent aux baisses de statistiques.
 - **Contestation** inverse les changements de statistiques.
-- **Impudence**, **Armumagma** (ne pas confondre avec l'immunité gel) et capacités de type Neigh déclenchent des changements après K.-O. ou impact.
+- **Impudence**, **Moxie**, **Envelocape** et les capacités de type Neigh déclenchent des changements après K.-O. ou impact, selon leurs règles propres.
 - **Co-Star** copie les rangs de statistiques d'un allié et certains états de critique spécifiquement listés.
 
 Il faut séparer les rangs (-6 à +6), les statistiques calculées, les multiplicateurs directs et les conditions de priorité. Une capacité ne doit pas modifier définitivement la statistique de base si son effet est un modificateur temporaire.
@@ -117,7 +117,7 @@ Elles influencent la possibilité de quitter le terrain, les changements forcés
 - **Piège Sable**, **Marque Ombre**, **Magnépiège**, **Ventouse** et **Fuite**.
 - **Corps Ardent** (réaction au contact) et **Armure Miroir**, **Corps Coloré**, **Corps Dodu** (selon leur comportement précis) ne doivent pas être confondus avec le piégeage.
 - **Paratonnerre** et **Lavabo** peuvent aussi rediriger une attaque en plus de leurs effets d'immunité/boost.
-- **Attention**, **Corps Coloré** et **Armure Spectrale** bloquent certaines attaques prioritaires selon leurs conditions.
+- **Attention**, **Corps Coloré** et **Armure Caudale** bloquent certaines attaques prioritaires selon leurs conditions.
 - **Aroma-Voile** protège les alliés contre un groupe précis d'états volatils.
 
 Le moteur doit distinguer piégeage confirmé, possibilité de piégeage encore inconnue, changement volontaire, changement forcé et redirection de cible.
@@ -127,9 +127,9 @@ Le moteur doit distinguer piégeage confirmé, possibilité de piégeage encore 
 Elles peuvent empêcher, consommer, récupérer, voler ou modifier les effets d'objets :
 - **Fouille** révèle certains objets.
 - **Insomnia** n'est pas une capacité d'objet ; ne pas mélanger les catégories.
-- **Glue**, **Pickpocket**, **Magicien**, **Délestage**, **Récolte**, **Gloutonnerie**, **Mûrissement**, **Ramassage**, **Cherche Miel**, **Phobique** et **Colérique** (selon leur déclencheur) impliquent des événements d'objet ou de ressources.
+- **Pickpocket**, **Magicien**, **Délestage**, **Récolte**, **Gloutonnerie**, **Mûrissement**, **Ramassage**, **Cherche Miel** et **Phobique** impliquent des événements d'objet ou de ressources.
 - **Inconscient** et **Corps Sain** ne sont pas des capacités d'objet.
-- **Cramoisi**/capacités spécifiques peuvent bloquer la consommation ou la prise d'objet ; se référer aux hooks `TryEatItem`, `FoeTryEatItem`, `TakeItem` et `AfterUseItem`.
+- Certaines capacités spécifiques peuvent bloquer la consommation ou la prise d'objet ; se référer aux hooks `TryEatItem`, `FoeTryEatItem`, `TakeItem` et `AfterUseItem`.
 
 Les opérations « porter », « activer », « consommer », « voler », « retirer », « récupérer » et « empêcher de consommer » doivent rester séparées.
 
