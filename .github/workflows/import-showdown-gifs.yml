@@ -1,0 +1,75 @@
+name: Import Pokémon Showdown GIFs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-showdown-gifs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          path: sunset-arise
+          ref: main
+
+      - name: Checkout PokeAPI sprites source
+        uses: actions/checkout@v4
+        with:
+          repository: PokeAPI/sprites
+          ref: master
+          path: source-sprites
+          sparse-checkout: |
+            sprites/pokemon/other/showdown
+          sparse-checkout-cone-mode: true
+          fetch-depth: 1
+
+      - name: Validate and copy GIF collection
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="source-sprites/sprites/pokemon/other/showdown"
+          DEST="sunset-arise/assets/pokemon/showdown"
+          test -d "$SRC"
+          COUNT=$(find "$SRC" -type f -iname '*.gif' | wc -l | tr -d ' ')
+          TOTAL=$(find "$SRC" -type f -iname '*.gif' -printf '%s\n' | awk '{s+=$1} END {printf "%.0f", s}')
+          LARGEST=$(find "$SRC" -type f -iname '*.gif' -printf '%s\n' | sort -nr | head -n1)
+          echo "GIF count: $COUNT"
+          echo "Total bytes: $TOTAL"
+          echo "Largest GIF bytes: ${LARGEST:-0}"
+          if [ "$COUNT" -lt 6000 ]; then
+            echo "::error::Unexpectedly low GIF count; stopping without copying."
+            exit 1
+          fi
+          if [ "${LARGEST:-0}" -ge 100000000 ]; then
+            echo "::error::At least one GIF exceeds GitHub's 100 MB file limit."
+            exit 1
+          fi
+          if [ "$TOTAL" -ge 950000000 ]; then
+            echo "::error::Collection exceeds the 950 MB safety threshold for a normal Git repository."
+            exit 1
+          fi
+          mkdir -p "$DEST"
+          cp -a "$SRC/." "$DEST/"
+          COPIED=$(find "$DEST" -type f -iname '*.gif' | wc -l | tr -d ' ')
+          test "$COPIED" -eq "$COUNT"
+          echo "Copied GIF count: $COPIED" >> "$GITHUB_STEP_SUMMARY"
+          echo "Total GIF bytes: $TOTAL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push assets
+        working-directory: sunset-arise
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pokemon/showdown
+          if git diff --cached --quiet; then
+            echo "No new asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Import authorized Pokémon Showdown GIF assets"
+          git push origin HEAD:main
