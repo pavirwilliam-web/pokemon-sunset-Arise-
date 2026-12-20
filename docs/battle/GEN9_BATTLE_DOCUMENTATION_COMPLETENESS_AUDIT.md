@@ -119,7 +119,7 @@ Le document `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` consigne désormais :
 - progression indépendante du protagoniste, niveaux de dresseur 1 à 5 ;
 - conséquences de la défaite et coût des soins conformément à B2.
 
-Restent à fixer : formule numérique définitive d'expérience et arrondis, présence et disponibilité de certains objets multiplicateurs, seuils d'expérience du protagoniste, montants et tables de récompenses par rencontre, ainsi que les rendements EV détaillés et paramètres d'entraînement retenus.
+Restent à fixer : tests numériques de conformité de la formule Gen 5 et de ses arrondis, présence et disponibilité de certains objets multiplicateurs, seuils d'expérience du protagoniste, montants et tables de récompenses par rencontre, ainsi que les rendements EV détaillés et paramètres d'entraînement retenus.
 
 ### B5 — Intelligence artificielle des adversaires
 
