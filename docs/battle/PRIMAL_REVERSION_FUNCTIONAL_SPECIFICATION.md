@@ -98,6 +98,10 @@ Les animations et effets doivent pouvoir être accélérés ou désactivés par 
 - Définir les animations, sprites, effets sonores et licences.
 - Vérifier les interactions de Mer Primaire et Terre Finale avec toutes les capacités, talents, météos et le Souffle Delta de Méga-Rayquaza.
 
+## 8.1 Compatibilité avec les autres transformations
+
+La coexistence avec la Méga-Évolution, le cas de Méga-Rayquaza et des trois météos spéciales, ainsi que les changements de forme ordinaires sont détaillés dans `FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md`. La Primo-Résurgence reste indépendante de la limite d'une Méga-Évolution par Dresseur.
+
 ## 9. Sources
 
 - Bulbapedia — Primo-Résurgence, objets requis, déclenchement, formes, statistiques et différences entre jeux : https://bulbapedia.bulbagarden.net/wiki/Primal_Reversion
