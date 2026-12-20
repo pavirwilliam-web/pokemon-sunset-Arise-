@@ -161,6 +161,27 @@ Pour chaque forme, la future décision de contenu devra vérifier :
 4. la méthode d'obtention de la Méga-Gemme (exploration, quête, récompense de dominant ou autre contenu explicitement conçu) ;
 5. les éventuelles exceptions de fonctionnement propres à l'espèce.
 
+## 5.2 Contrôle croisé des 48 formes Méga historiques (XY / ROSA)
+
+Un contrôle automatisé a comparé chaque ligne du groupe historique (origine XY ou ROSA) avec la table de données de combat de Pokémon Showdown, fichier `data/pokedex.ts`, au commit épinglé `bbd68c4f94134dda37434b8be0590e90b29db18a`.
+
+**Résultat : 48 formes comparées, 0 divergence détectée** sur les trois champs :
+- types ;
+- six statistiques de base (PV / Attaque / Défense / Attaque Spéciale / Défense Spéciale / Vitesse) ;
+- talent de la forme Méga.
+
+Le contrôle couvre toutes les formes historiques présentes dans le catalogue avec origine XY ou ROSA, y compris les deux formes de Dracaufeu, Mewtwo et les autres variantes distinctes.
+
+**Portée et limite du contrôle :**
+- Il s'agit d'une concordance entre le catalogue PokeAPI importé et les données de simulation Pokémon Showdown épinglées à ce commit.
+- Pokémon Showdown est une référence technique de simulation compétitive, pas une source officielle Nintendo ni une reproduction exacte du moteur des jeux.
+- Ce résultat confirme la cohérence croisée des données historiques, mais ne constitue pas une certification officielle indépendante.
+- Aucun champ n'a été modifié par cette vérification : aucune divergence n'a été trouvée.
+- Les formes introduites dans Legends: Z-A / Mega Dimension ne font pas partie de ces 48 lignes et restent soumises à une validation séparée. Leurs profils de statistiques ne doivent pas être mélangés avec les profils historiques compatibles avec les talents.
+
+Référence technique épinglée :
+https://github.com/smogon/pokemon-showdown/blob/bbd68c4f94134dda37434b8be0590e90b29db18a/data/pokedex.ts
+
 ## 5.1 Audit de cohérence des données et distinction entre jeux classiques et Z-A
 
 Le catalogue est un inventaire de formes et de données de référence, pas une table de combat directement prête à importer. Il faut distinguer les données des jeux principaux compatibles avec le système de talents de Sunset Arise et les paramètres propres à Pokémon Legends: Z-A.
