@@ -83,7 +83,7 @@ La grêle (`hail`) est explicitement exclue du référentiel Gen9 de Sunset Aris
 Trois météos spéciales sont présentes dans les sources :
 - Terre Finale (`desolateland`) ;
 - Mer Primaire (`primordialsea`) ;
-- Vent Arrière (`deltastream`).
+- Souffle Delta (`deltastream`).
 
 Elles ont une durée nulle dans le modèle du simulateur, ce qui signifie qu'elles ne suivent pas le compte à rebours ordinaire. Elles sont maintenues par leur capacité source et cessent lorsque les règles de cette capacité les retirent ou qu'une autre météo valide les remplace.
 
@@ -104,9 +104,21 @@ Tant qu'elle est effective :
 
 Le blocage concerne les attaques offensives Feu ; il ne doit pas être étendu arbitrairement à toutes les capacités ou actions de statut.
 
-### 8.3 Vent Arrière
+### 8.3 Souffle Delta
 
-Vent Arrière neutralise les faiblesses super efficaces infligées aux Pokémon de type Vol par les attaques offensives. Il ne supprime pas toutes les faiblesses de ces Pokémon et ne modifie pas globalement la matrice des types.
+Souffle Delta neutralise les faiblesses super efficaces infligées aux Pokémon de type Vol par les attaques offensives. Il ne supprime pas toutes les faiblesses de ces Pokémon et ne modifie pas globalement la matrice des types.
+
+### 8.4 Concurrence entre les trois météos spéciales
+
+Terre Finale, Mer Primaire et Souffle Delta sont les trois météos spéciales persistantes. Chacune peut remplacer les deux autres lorsqu'un Pokémon possédant la capacité correspondante l'active. Une météo spéciale active bloque les changements demandés par les météos ordinaires et les capacités ordinaires de météo ; elle n'est toutefois pas protégée contre les deux autres météos spéciales.
+
+Lorsqu'un même événement d'entrée fait intervenir plusieurs capacités de météo, leur activation suit l'ordre normal des capacités d'entrée : en règle générale, du Pokémon le plus rapide au plus lent ; sous Distorsion, du plus lent au plus rapide. La dernière capacité spéciale acceptée détermine donc la météo finale. L'ordre ne doit pas être remplacé par l'ordre arbitraire des Pokémon dans les données d'équipe.
+
+- Les attaques Eau offensives échouent sous Terre Finale.
+- Les attaques Feu offensives échouent sous Mer Primaire.
+- Sous Souffle Delta, les faiblesses super efficaces des Pokémon Vol aux attaques offensives sont neutralisées.
+- Air Lock et Ciel Gris neutralisent les effets de météo sans effacer nécessairement la météo enregistrée.
+- Le retrait, le K.-O., la suppression ou le remplacement de la capacité source doivent provoquer une réévaluation de la météo spéciale encore soutenue par les Pokémon actifs.
 
 ## 9. Remplacement et concurrence entre météos
 
