@@ -53,7 +53,7 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 | Téracristallisation | Analysée mais explicitement exclue de Sunset Arise |
 | Méga-Évolution | Mécanique retenue et spécification publiée ; catalogue de référence des 97 formes techniques PokeAPI (93 entrées / 87 espèces dans le Pokédex Z-A, dont 12 événementielles) publié ; croisement avec le Pokédex final Sunset Arise, association complète des Méga-Gemmes, contenu précis et assets à compléter |
 | Primo-Résurgence | Spécification publiée pour Primo-Kyogre et Primo-Groudon, Orbe Bleu / Orbe Rouge, activation automatique, statistiques, talents météorologiques et coexistence avec la Méga-Évolution ; disponibilité dans le Pokédex Sunset Arise, obtention des orbes, animations et tests croisés à compléter |
-| Objets de transformation | Inventaire publié des 92 objets PokeAPI de catégorie Méga-Gemmes, des Orbes Bleu/Rouge et des dispositifs de Dresseur ; disponibilité, obtention et attribution dans Sunset Arise à définir après validation du Pokédex et du contenu |
+| Objets de transformation | Inventaire des 92 Méga-Gemmes (92 objets / 86 espèces) et des Orbes Bleu/Rouge publié ; noms français, associations espèce/objet et exceptions de formes vérifiés sur Poképédia/Serebii ; disponibilité, obtention et attribution dans Sunset Arise à définir après validation du Pokédex et du contenu |
 | Événements et tours | Architecture et grands chemins d'exécution documentés |
 | Initialisation et fin d'un combat | États, demandes, équipe initiale et clôture documentés à haut niveau |
 | Formats et rencontres d'aventure | B1 approuvé ; formats simples/doubles, exceptions des Primas l'Arena et niveau adaptatif des dominants consignés |
