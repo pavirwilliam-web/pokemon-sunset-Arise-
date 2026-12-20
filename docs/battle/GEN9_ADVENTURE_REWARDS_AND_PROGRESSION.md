@@ -45,7 +45,23 @@ La formule de calcul suit la génération V, afin de rester cohérente avec le m
 - la répartition entre participants et détenteurs d'Exp. Share ;
 - les multiplicateurs applicables, par exemple un Pokémon échangé ou un Pokémon tenant un Œuf Chance, si ces systèmes et objets sont disponibles.
 
-La formule de référence Gen V est la formule mise à l'échelle suivante. Son ordre d'opérations est important : la répartition de l'expérience intervient avant le facteur lié à la différence de niveau, puis les multiplicateurs personnels sont appliqués après le terme de base.\n\n\`EXP = (((b × L / 5) × a / s × (N / D)) + 1) × t × e × p\`\n\nAvec :\n- \`b\` : rendement de base en expérience de l'espèce vaincue ;\n- \`L\` : niveau du Pokémon vaincu ;\n- \`Lp\` : niveau du Pokémon bénéficiaire au moment du calcul ;\n- \`N = floor(sqrt(2L + 10) × (2L + 10)^2)\` ;\n- \`D = floor(sqrt(L + Lp + 10) × (L + Lp + 10)^2)\` ; les racines carrées intermédiaires suivent la précision Gen V (multiple de 1/4096, arrondi standard) ;\n- \`a = 1,5\` si le Pokémon vaincu appartient à un Dresseur, sinon \`1\` ;\n- \`s\` : sans Exp. Share, nombre de participants non K.-O. ; avec au moins un Exp. Share, \`2 × nombre de participants non K.-O.\` pour une part de participant, ou \`2 × nombre de détenteurs non K.-O. de l'Exp. Share\` pour une part d'Exp. Share ; un Pokémon dans les deux catégories reçoit les deux calculs séparément ;\n- \`t\` : multiplicateur de provenance (1 pour le Dresseur d'origine, 1,5 pour un Pokémon échangé ; le bonus de langue distinct de Gen V ne s'applique que si le système de provenance multilingue est retenu) ;\n- \`e\` : 1,5 si le bénéficiaire tient un Œuf Chance, sinon 1 ;\n- \`p\` : multiplicateur de pouvoir d'expérience Gen V, égal à 1 en l'absence d'un tel pouvoir.\n\nLes divisions entières et arrondis intermédiaires suivent la référence Gen V ; les multiplicateurs sont arrondis selon cette génération après chaque étape. Dans Noir 2 / Blanc 2, un Pokémon ne peut pas recevoir plus de 100 000 points d'expérience d'un même K.-O. : le gain est plafonné à 100 000. Ce plafond est inclus dans la référence B2W2 retenue pour Sunset Arise. Les systèmes de provenance multilingue et de pouvoir d'expérience ne sont pas activés par cette seule référence : ils ne seront appliqués que si le contenu les prévoit.
+La formule de référence Gen V est la formule mise à l'échelle suivante. Son ordre d'opérations est important : la répartition de l'expérience intervient avant le facteur lié à la différence de niveau, puis les multiplicateurs personnels sont appliqués après le terme de base.
+
+`EXP = (((b × L / 5) × a / s × (N / D)) + 1) × t × e × p`
+
+Avec :
+- `b` : rendement de base en expérience de l'espèce vaincue ;
+- `L` : niveau du Pokémon vaincu ;
+- `Lp` : niveau du Pokémon bénéficiaire au moment du calcul ;
+- `N = floor(sqrt(2L + 10) × (2L + 10)^2)` ;
+- `D = floor(sqrt(L + Lp + 10) × (L + Lp + 10)^2)` ; les racines carrées intermédiaires suivent la précision Gen V (multiple de 1/4096, arrondi standard) ;
+- `a = 1,5` si le Pokémon vaincu appartient à un Dresseur, sinon `1` ;
+- `s` : sans Exp. Share, nombre de participants non K.-O. ; avec au moins un Exp. Share, `2 × nombre de participants non K.-O.` pour une part de participant, ou `2 × nombre de détenteurs non K.-O. de l'Exp. Share` pour une part d'Exp. Share ; un Pokémon dans les deux catégories reçoit les deux calculs séparément ;
+- `t` : multiplicateur de provenance (1 pour le Dresseur d'origine, 1,5 pour un Pokémon échangé ; le bonus de langue distinct de Gen V ne s'applique que si le système de provenance multilingue est retenu) ;
+- `e` : 1,5 si le bénéficiaire tient un Œuf Chance, sinon 1 ;
+- `p` : multiplicateur de pouvoir d'expérience Gen V, égal à 1 en l'absence d'un tel pouvoir.
+
+Les divisions entières et arrondis intermédiaires suivent la référence Gen V ; les multiplicateurs sont arrondis selon cette génération après chaque étape. Dans Noir 2 / Blanc 2, un Pokémon ne peut pas recevoir plus de 100 000 points d'expérience d'un même K.-O. : le gain est plafonné à 100 000. Ce plafond est inclus dans la référence B2W2 retenue pour Sunset Arise. Les systèmes de provenance multilingue et de pouvoir d'expérience ne sont pas activés par cette seule référence : ils ne seront appliqués que si le contenu les prévoit.
 
 ## 3. Points d'effort (EV)
 
