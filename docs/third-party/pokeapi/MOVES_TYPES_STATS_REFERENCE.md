@@ -6,7 +6,11 @@ Date : 20 décembre 2026
 
 Ce document décrit les données importées depuis PokéAPI qui peuvent servir de référence pour le système de combat de Pokémon Sunset Arise. Il distingue les données de catalogue, les données historiques par génération/version, et les règles qui devront être implémentées dans le jeu.
 
-**Important :** les CSV PokéAPI ne constituent pas à eux seuls un moteur de combat. Ils décrivent principalement les données connues des jeux Pokémon couverts par la base. Sunset Arise devra choisir et documenter son propre profil de règles avant toute implémentation.
+**Décision de conception : la neuvième génération (Pokémon Écarlate et Violet) est la référence fonctionnelle pour les règles de combat, les attaques, les types et les mécaniques modernes de Sunset Arise.** La cinquième génération (Pokémon Noir et Blanc) reste une référence de départ et de comparaison, mais ses anciennes règles ne doivent pas limiter le fonctionnement du jeu lorsque celles-ci ont évolué depuis. En cas de différence, le profil de règles de la génération 9 prévaut, sauf décision explicite ultérieure propre à Sunset Arise.
+
+Cela signifie notamment que Sunset Arise ne reprend pas le système de statistiques de la première génération : il utilise les six statistiques modernes (PV, Attaque, Défense, Attaque Spéciale, Défense Spéciale et Vitesse). Les anciennes valeurs et règles sont conservées comme données historiques, pas comme règles actives par défaut.
+
+**Important :** les CSV PokéAPI ne constituent pas à eux seuls un moteur de combat. Ils décrivent principalement les données connues des jeux Pokémon couverts par la base. Sunset Arise devra implémenter un profil de règles cohérent avec cette référence de neuvième génération et documenter ses éventuelles adaptations.
 
 Source : [PokeAPI/pokeapi](https://github.com/PokeAPI/pokeapi), snapshot épinglé `b5b860c21d16c158c53cf5a26bc576fac17ea1e9`. Données importées dans `data/pokemon/pokeapi/v2/csv/`. Licence des données/code du dépôt source : BSD-3-Clause (voir le dossier de provenance PokéAPI).
 
@@ -80,7 +84,7 @@ Cette table contient 665 810 associations Pokémon–attaque–méthode–groupe
 - `version_groups.csv` : 33 groupes de versions dans le snapshot, avec leur génération.
 - `version_group_pokemon_move_methods.csv` : méthodes autorisées/associées à chaque groupe de versions.
 
-**Règle de conception impérative :** ne jamais fusionner toutes les lignes de `pokemon_moves.csv` dans une liste unique. Une même espèce peut apprendre des attaques différentes selon la génération, le jeu et la méthode. Le jeu doit définir un profil de progression cohérent (par exemple un groupe de versions de référence, ou une table Sunset Arise personnalisée), puis filtrer les apprentissages en conséquence.
+**Règle de conception impérative :** ne jamais fusionner toutes les lignes de `pokemon_moves.csv` dans une liste unique. Une même espèce peut apprendre des attaques différentes selon la génération, le jeu et la méthode. Pour Sunset Arise, le profil de progression doit prendre les groupes de versions de la neuvième génération comme référence, puis être adapté explicitement si nécessaire. Les méthodes et attaques doivent être filtrées selon ce profil ; les données de Noir et Blanc servent à la comparaison historique et ne remplacent pas automatiquement les données Gen 9.
 
 Les données PokéAPI peuvent fournir une base très complète, mais elles ne décident pas du niveau de difficulté, du rythme d'apprentissage, des attaques de départ, des attaques apprises par évolution, ni des ajustements propres au scénario de Sunset Arise.
 
@@ -95,7 +99,9 @@ Les données PokéAPI peuvent fournir une base très complète, mais elles ne d�
 - `type_efficacy_past.csv` : exceptions historiques à prendre en compte pour les anciennes générations.
 - `pokemon_types_past.csv` : types historiques de certaines entrées Pokémon selon la génération.
 
-Le tableau d'efficacité ne doit pas être codé en dur à partir des seules valeurs actuelles si Sunset Arise adopte des règles d'une génération antérieure. Les types et immunités ont évolué au fil des générations. Les types spéciaux `unknown` et `shadow` présents dans le référentiel ne doivent pas être traités automatiquement comme des types ordinaires jouables. Le type Stellaire est présent dans les données récentes, mais son utilisation dans Sunset Arise n'est pas décidée.
+Le profil actif de Sunset Arise suit les relations de types de la neuvième génération. Les tables historiques servent à comparer les générations et à restituer les anciennes règles, mais ne doivent pas remplacer les relations Gen 9 dans les combats ordinaires. Cela inclut les changements historiques d'efficacité et les types introduits après Noir et Blanc.
+
+Le type Fée fait donc partie du profil de référence. Le type Stellaire, associé à la neuvième génération, doit être pris en compte dans l'étude des mécaniques Gen 9 ; sa disponibilité exacte et son rôle dans le jeu restent à confirmer dans la conception détaillée. Les types spéciaux `unknown` et `shadow` présents dans le référentiel ne doivent pas être traités automatiquement comme des types ordinaires jouables.
 
 Pour un Pokémon à deux types, le multiplicateur défensif se calcule en combinant les facteurs contre chacun de ses types, selon le profil de règles retenu. Il faut également prévoir les immunités et les éventuelles capacités/effets qui modifient le résultat.
 
@@ -109,13 +115,13 @@ Pour un Pokémon à deux types, le multiplicateur défensif se calcule en combin
 - `pokemon.csv` : identifiant de l'entrée Pokémon, espèce associée, taille, poids et expérience de base.
 - `pokemon_species.csv` : espèce, génération, croissance, capture, bonheur et autres propriétés d'espèce.
 
-Le référentiel moderne comprend six statistiques principales : PV, Attaque, Défense, Attaque Spéciale, Défense Spéciale et Vitesse. Les statistiques de précision et d'esquive existent également comme statistiques de combat, mais ne sont pas des statistiques de base permanentes de la même façon.
+Sunset Arise utilise les six statistiques principales modernes : PV, Attaque, Défense, Attaque Spéciale, Défense Spéciale et Vitesse. Il ne reprend pas l'ancienne statistique unique `special` de la première génération. Les statistiques de précision et d'esquive existent également comme statistiques de combat, mais ne sont pas des statistiques de base permanentes de la même façon.
 
-**Attention à l'historique :** la table `stats.csv` contient aussi l'ancienne statistique `special`. Dans la première génération, Attaque Spéciale et Défense Spéciale n'étaient pas séparées comme dans les générations modernes. `pokemon_stats_past.csv` conserve ces données historiques. Si Sunset Arise reprend certains principes de Rouge/Bleu, il faudra décider explicitement si le système utilise les règles de statistiques de la première génération ou le système moderne avec une présentation rétro.
+Les valeurs de statistiques de référence doivent correspondre aux données de la génération 9, y compris lorsqu'une valeur de base a changé entre générations. `pokemon_stats_past.csv` permet de consulter les anciennes valeurs, notamment celles de Gen 5, mais celles-ci ne doivent pas être utilisées par défaut pour les combats modernes.
 
 Les valeurs de `pokemon_stats.csv` concernent les entrées Pokémon (`pokemon_id`). Pour une fiche d'espèce, il faut relier `pokemon.csv.species_id` à `pokemon_species.csv`, puis choisir la forme/entrée voulue. Il ne faut pas supposer qu'une espèce et toutes ses formes partagent nécessairement les mêmes statistiques.
 
-Les EV sont stockés dans le champ `effort`. La base ne remplace pas les règles du jeu pour les IV, la nature, le niveau, les formules de calcul des statistiques finales ou les limites d'entraînement : ces règles doivent être définies séparément.
+Les EV sont stockés dans le champ `effort`. La base ne remplace pas les règles du jeu pour les IV, la nature, le niveau, les formules de calcul des statistiques finales ou les limites d'entraînement : ces règles doivent être définies séparément en cohérence avec le profil Gen 9.
 
 ## 5. Relations de données à préserver
 
@@ -142,27 +148,24 @@ Les identifiants numériques doivent rester les clés de liaison. Les libellés 
 La conception devrait séparer les données de référence et les règles du jeu :
 
 1. **Catalogue des attaques** : identité, nom français, type, puissance, PP, précision, priorité, classe, cible, description et drapeaux.
-2. **Profil de règles** : génération/règles retenues, formule de dégâts, calcul de précision, ordre des tours, STAB, critiques, immunités, altérations, changements de statistiques et cas spéciaux.
-3. **Apprentissage** : règles filtrées par profil, avec méthodes (niveau, évolution, œuf, tuteur, objet/machine, etc.) et exceptions Sunset Arise.
-4. **Fiches Pokémon** : statistiques de base et types de l'entrée/forme retenue, avec règles de calcul des statistiques finales.
-5. **Historique et provenance** : conserver le groupe de versions et la source de chaque valeur importée afin de pouvoir expliquer les écarts.
+2. **Profil de règles Gen 9** : paramètres et comportements de référence pour les dégâts, la précision, l'ordre des tours, le STAB, les critiques, les immunités, les altérations, les changements de statistiques et les cas spéciaux.
+3. **Apprentissage** : règles filtrées sur les groupes de versions Gen 9, avec méthodes (niveau, évolution, œuf, tuteur, objet/machine, etc.) et exceptions Sunset Arise.
+4. **Fiches Pokémon** : statistiques de base et types de l'entrée/forme retenue, avec règles de calcul des statistiques finales cohérentes avec Gen 9.
+5. **Historique et provenance** : conserver le groupe de versions et la source de chaque valeur importée afin de pouvoir expliquer les écarts avec Gen 5 ou d'autres générations.
 
 Il est recommandé de créer des tables propres au jeu plutôt que de modifier les CSV importés : par exemple un profil de règles, une table d'apprentissage Sunset Arise, et des surcharges d'attaques/statistiques/types. Cela permet de conserver l'import PokéAPI comme référence intacte et de documenter clairement chaque différence.
 
 ## 7. Décisions encore ouvertes
 
-Aucune des décisions suivantes n'est prise par ce document :
+La référence fonctionnelle de génération 9 est décidée. Restent à préciser avant le développement détaillé :
 
-- génération de règles de combat de référence ;
-- règles exactes de Rouge/Bleu ou règles modernes ;
-- liste des attaques disponibles dans Sunset Arise ;
-- apprentissage par niveau et attaques de départ ;
-- maintien ou suppression des attaques exclusives à certaines générations ;
-- présence des types Fée et Stellaire ;
-- formules finales de dégâts et de statistiques ;
-- prise en charge de toutes les catégories d'effets complexes.
+- la sélection exacte des groupes de versions Gen 9 et les adaptations de progression propres à Sunset Arise ;
+- la liste des attaques disponibles dans Sunset Arise et les éventuelles exclusions d'équilibrage ;
+- la prise en charge exacte des mécaniques particulières de Gen 9, notamment le type Stellaire et la Téracristallisation ;
+- les formules finales de dégâts et de statistiques, à implémenter conformément au profil Gen 9 retenu ;
+- la portée des effets complexes et les exceptions propres au jeu.
 
-Ces décisions devront être prises séparément avant le développement du moteur. Ce document est une analyse des données importées, pas une validation d'un moteur fonctionnel.
+Ces choix détaillés devront être documentés avant le développement du moteur. Ce document est une analyse des données importées et une décision de référence, pas une validation d'un moteur fonctionnel.
 
 ## 8. Limites de vérification
 
