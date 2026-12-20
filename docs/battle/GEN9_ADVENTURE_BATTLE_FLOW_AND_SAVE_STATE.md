@@ -83,7 +83,11 @@ Les valeurs numériques, coefficients et formules exactes restent à définir lo
 - Le joueur peut se rendre à cet emplacement et capturer les Pokémon présents, notamment par capture directe hors combat.
 - Chaque apparition massive est consacrée à une seule espèce de Pokémon : plusieurs individus de cette espèce peuvent être présents, mais plusieurs espèces ne sont pas mélangées au sein d’une même apparition.
 - Une liste de Pokémon éligibles aux apparitions massives devra être définie.
-- La fréquence, la durée, le renouvellement et la quantité de Pokémon d’une apparition massive restent à définir.
+- Chaque apparition massive dure sept minutes.
+- Elle maintient un maximum de douze individus de l’espèce concernée présents simultanément.
+- Lorsqu’un individu est capturé et que le groupe compte moins de douze Pokémon, un nouvel individu apparaît après quinze secondes afin de rétablir l’effectif maximal.
+- Le groupe ne dépasse jamais douze individus simultanément.
+- La fréquence de déclenchement et les modalités de renouvellement d’une apparition massive après sa fin restent à définir.
 
 ## 7. Victoire et récompenses
 
