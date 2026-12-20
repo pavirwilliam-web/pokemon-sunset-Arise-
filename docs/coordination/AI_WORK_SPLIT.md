@@ -61,7 +61,7 @@ Répartition vérifiée dans le CSV :
 - PurpleZaffre Gen 4 : **495/495 PNG mesurés** ;
 - PurpleZaffre Gen 5 : **335/335 PNG mesurés**.
 
-Le rapport `docs/third-party/ds-human-overworlds/TECHNICAL_AUDIT_IA2.md` précise les niveaux de contrôle : 104 PNG ont en plus fait l'objet d'un parcours structurel des chunks jusqu'à IEND et 1 012 PNG uniques ont été ouverts visuellement. La mesure des dimensions et l'inspection visuelle sont terminées pour les 1 064 PNG. La mesure des dimensions ne signifie pas que les 1 064 flux IDAT ont été décodés intégralement ; la transparence effective par pixel et la validation structurelle approfondie restent à faire.
+Le rapport `docs/third-party/ds-human-overworlds/TECHNICAL_AUDIT_IA2.md` précise les niveaux de contrôle : 104 PNG ont en plus fait l'objet d'un parcours structurel des chunks jusqu'à IEND et les 1 064 PNG uniques ont été ouverts visuellement. La mesure des dimensions et l'inspection visuelle sont terminées pour les 1 064 PNG. La mesure des dimensions ne signifie pas que les 1 064 flux IDAT ont été décodés intégralement ; la transparence effective par pixel et la validation structurelle approfondie restent à faire.
 
 **Statut :** la couverture de l'index et les mesures dimensionnelles sont terminées. Les contrôles approfondis restants doivent être distingués de ces mesures et consignés sans extrapolation. La couverture visuelle est maintenant de 1 064/1 064 PNG uniques ; aucun PNG du périmètre ne reste à ouvrir. Aucun asset source ne doit être modifié, converti, déplacé ou importé. IA2 attend la validation du livrable avant toute nouvelle mission.
 
