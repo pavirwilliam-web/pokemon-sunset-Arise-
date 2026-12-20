@@ -4,7 +4,7 @@ Dernière mise à jour : 20 décembre 2026
 
 ## Objectif
 
-Deux assistants IA peuvent contribuer au projet en parallèle : l'IA numéro 1 et Lia numéro 2. Leurs responsabilités sont séparées afin d'éviter les doublons, les conflits de fichiers et les modifications contradictoires.
+Deux assistants IA peuvent contribuer au projet en parallèle : l'IA numéro 1 et IA numéro 2. Leurs responsabilités sont séparées afin d'éviter les doublons, les conflits de fichiers et les modifications contradictoires.
 
 Le dépôt concerné est `pavirwilliam-web/pokemon-sunset-Arise-`.
 
@@ -50,13 +50,13 @@ Les analyses précédentes ont déjà retrouvé et documenté l'algorithme de d�
 - sprites, animations et ressources Pokémon de combat ;
 - documents dans `docs/battle/` et audits associés.
 
-### Restrictions de Lia numéro 2
+### Restrictions de IA numéro 2
 
 Ne pas modifier les fichiers de `docs/battle/`, les audits de combat, les sprites Pokémon de combat, les ressources Méga/Primo, ni les documents techniques d'animation de combat.
 
 ---
 
-## Lia numéro 2 — Responsable de l'audit des ressources générales hors combat
+## IA numéro 2 — Responsable de l'audit des ressources générales hors combat
 
 ### Première mission : audit uniquement, sans modification
 
@@ -97,7 +97,7 @@ Fournir un résumé priorisé des manques, mais ne pas décider à la place du p
 - Ne pas modifier les ressources Pokémon de combat, Méga ou Primo.
 - Ne pas présenter une ressource simplement envisagée comme déjà décidée ou existante.
 
-Après remise du rapport, Lia numéro 2 attend la coordination et la validation avant d'entreprendre une phase de modification ou d'importation.
+Après remise du rapport, IA numéro 2 attend la coordination et la validation avant d'entreprendre une phase de modification ou d'importation.
 
 ---
 
