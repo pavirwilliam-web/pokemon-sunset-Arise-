@@ -911,3 +911,38 @@ Aucun de ces packs n'a été acheté, téléchargé, extrait ou intégré pendan
 6. Garder le style HGSS pour le monde et la direction générale ; utiliser Galar comme inspiration de structure et de lisibilité pour le sac et les éléments d'interface.
 
 **Statut :** inventaire initial documenté ; aucun asset téléchargé ou intégré ; aucune interface créée ; aucun développement commencé.
+
+### 10.12. Sprites Pokémon overworld — GameDataPacks Gen 9
+
+**Statut : importation effectuée et inventaire du dépôt vérifié ; intégration dans un moteur non commencée.**
+
+- Source : [PokémonWorkshop/GameDataPacks](https://github.com/PokemonWorkshop/GameDataPacks), dossier `Gen 9/scarlet-violet/graphics/characters/`.
+- Commit source épinglé : `1fe96a463dad95e78eabad24601d4fdac7f8de08`.
+- Destination : `assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/`.
+- Workflow : [Import authorized Gen 9 overworld Pokémon sprites](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50623635697), terminé avec succès.
+- Commit d'import connu : `78d34a51cf6599bd1f9f932238f592ba77551e35`.
+- Total vérifié dans l'arbre Git du dépôt : **2 726 fichiers PNG**.
+
+Répartition par conventions de nommage vérifiées :
+| Catégorie | Fichiers |
+|---|---:|
+| Sprites de base (`NNNN.png`) | 1 025 |
+| Variantes shiny (`NNNNs.png`) | 1 025 |
+| Formes supplémentaires (`NNNN_XX.png`) | 315 |
+| Formes supplémentaires shiny (`NNNNs_XX.png`) | 323 |
+| Variantes femelles (`NNNNf.png`) | 15 |
+| Variantes femelles shiny (`NNNNsf.png`) | 15 |
+| Ombres | 2 |
+| Variantes femelles shiny numérotées (Pikachu, `0025sf_03.png` à `0025sf_08.png`) | 6 |
+| **Total** | **2 726** |
+
+Les six fichiers `0025sf_03.png` à `0025sf_08.png` sont des entrées supplémentaires de la famille Pikachu femelle shiny ; elles ne doivent pas être perdues lors de la normalisation des noms ou de la génération d'un index. Le total des catégories est maintenant réconcilié avec les 2 726 PNG.
+
+**Contrôle technique partiel :**
+- Les fichiers PNG représentatifs vérifiés par lecture de leur en-tête (sprites de base, shiny, femelle et une variante femelle shiny numérotée) mesurent **128 × 128 pixels**.
+- Le pack est décrit comme une grille 4 × 4, soit des cellules de 32 × 32 pixels si la grille est uniforme. Cette hypothèse doit être confirmée visuellement sur des espèces de tailles différentes avant de figer le découpage.
+- Les images sont des spritesheets statiques, pas des GIF animés. L'ordre exact des directions, des poses et des frames, les éventuelles frames immobiles, ainsi que les cas particuliers (vol, nage, formes et Pokémon de tailles atypiques) restent à documenter.
+- Le dépôt source et le README amont sont conservés dans `docs/third-party/gamedatapacks-gen9/`. Les crédits des artistes et contributeurs de compilation/traitement y sont maintenus. L'autorisation de redistribution, modification/conversion et usage navigateur/Android est celle déclarée par le propriétaire du projet ; elle ne constitue pas une approbation de Nintendo ou de The Pokémon Company.
+
+**Prochaine étape technique :** établir un index exploitable reliant chaque nom de fichier à son espèce/forme/variante, puis examiner visuellement les spritesheets et relever leur séquençage. Ne pas coder l'animation ou les followers avant cette vérification.
+
