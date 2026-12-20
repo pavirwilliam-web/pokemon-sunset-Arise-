@@ -161,6 +161,47 @@ Pour chaque forme, la future décision de contenu devra vérifier :
 4. la méthode d'obtention de la Méga-Gemme (exploration, quête, récompense de dominant ou autre contenu explicitement conçu) ;
 5. les éventuelles exceptions de fonctionnement propres à l'espèce.
 
+## 5.3 Contrôle croisé des formes de Légendes Pokémon : Z-A et Mega Dimension
+
+Les données du catalogue ont été confrontées aux tableaux de formes et de statistiques publiés par Serebii pour le jeu de base et le DLC, puis aux profils de formes et talents répertoriés par Bulbapedia.
+
+### Comptage et structure
+
+- Jeu de base : **26 nouvelles formes Méga**.
+- DLC Mega Dimension : **19 nouvelles formes pour 18 espèces**, soit **22 profils** lorsque les variantes sont comptées séparément.
+- Total de référence : **45 nouvelles espèces**, **48 profils de formes**.
+- Le catalogue technique contient **49 lignes Z-A** : les 48 profils attendus plus une ligne technique « meowstic-female-mega ». La forme femelle de Mistigrix ne constitue pas une Méga-Évolution officielle distincte : elle est à traiter comme une duplication technique à exclure du décompte des formes officielles.
+- Les formes alternatives à distinguer dans les données sont notamment Raichu X/Y, les trois formes de Tatsugiri et les deux couleurs de Magearna.
+
+### Contrôle des statistiques
+
+Le contrôle des 48 profils attendus a donné :
+- **47 profils** dont les six statistiques correspondent aux valeurs publiées par Serebii ;
+- **1 exception de représentation : Méga-Staross**.
+
+Pour Méga-Staross, deux profils doivent être conservés sans les fusionner :
+- Profil historique compatible avec un moteur doté de talents : Attaque de base **100**, avec le talent **Coloforce** (Huge Power).
+- Profil de Pokémon Legends: Z-A : Attaque de base **140**, sans système de talents dans ce jeu.
+
+Ces deux représentations ne sont pas interchangeables. Pour Sunset Arise, qui conserve les talents, le profil historique **100 + Coloforce** est la référence cohérente ; il ne faut surtout pas cumuler **140 + Coloforce**. Les cinq autres statistiques de Méga-Staross sont identiques dans les deux profils.
+
+### Types et talents : statut de validation
+
+- Les types sont renseignés dans le catalogue et recoupés avec les profils publiés. Ils doivent rester liés à chaque forme, et non être déduits de l'espèce de base.
+- Pokémon Legends: Z-A ne possède pas de système de talents. Les chaînes de talents présentes dans PokeAPI ou dans des bases communautaires ne décrivent donc pas un talent activé dans Z-A.
+- Certaines bases communautaires affichent des talents pour ces formes dans des contextes de jeux compatibles avec les talents, notamment Pokémon Champions ; d'autres indiquent explicitement « Unknown ». Ces informations ne doivent pas être interprétées comme des talents officiels de Z-A ni importées automatiquement dans Sunset Arise.
+- Les talents de formes Z-A nécessitent une validation individuelle pour le moteur de Sunset Arise. Les valeurs déjà présentes dans le catalogue sont des propositions de données à vérifier, pas une validation finale. Les champs manquants restent explicitement non résolus.
+
+### Conclusion de ce contrôle
+
+Le catalogue contient les profils statistiques publiés pour les nouvelles formes, sous réserve de l'exception Méga-Staross expliquée ci-dessus et de la ligne technique femelle Mistigrix à ne pas compter comme forme officielle indépendante. Sunset Arise réutilisera uniquement les données de forme compatibles avec son propre système classique à talents, après validation des talents et des espèces effectivement retenues dans son Pokédex.
+
+Références :
+- Serebii, nouvelles Méga-Évolutions de Z-A : https://www.serebii.net/legendsz-a/megaevolutions.shtml
+- Serebii, nouvelles Méga-Évolutions de Mega Dimension : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
+- Bulbapedia, tableau des Méga-Évolutions et variantes : https://bulbapedia.bulbagarden.net/wiki/Mega_evolutions
+- Pokémon Company, présentation officielle de Mega Dimension : https://press.pokemon.com/en-CA/Discover-Hyperspace-Lumiose-and-New-Mega-Evolutions-in-Pokemon-Legends
+
 ## 5.2 Contrôle croisé des 48 formes Méga historiques (XY / ROSA)
 
 Un contrôle automatisé a comparé chaque ligne du groupe historique (origine XY ou ROSA) avec la table de données de combat de Pokémon Showdown, fichier `data/pokedex.ts`, au commit épinglé `bbd68c4f94134dda37434b8be0590e90b29db18a`.
