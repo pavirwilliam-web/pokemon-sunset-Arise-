@@ -23,17 +23,15 @@ jobs:
         with:
           token: \${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22.18.0"
-          cache: npm
-          cache-dependency-path: .cache/pokemon-showdown/package-lock.json
-
       - name: Clone pinned Pokémon Showdown snapshot
         run: |
           git clone https://github.com/smogon/pokemon-showdown.git .cache/pokemon-showdown
           git -C .cache/pokemon-showdown checkout fffbaec21d70695badea6bdf6b6c2d2747c56954
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.18.0"
 
       - name: Build pinned Showdown Dex package
         working-directory: .cache/pokemon-showdown
