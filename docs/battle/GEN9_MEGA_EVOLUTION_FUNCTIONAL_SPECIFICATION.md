@@ -214,6 +214,15 @@ Une sauvegarde ou une restauration d'état ne doit ni autoriser une deuxième M�
 - Rayquaza peut conserver un autre objet tenu pendant sa Méga-Évolution ; il ne bénéficie donc pas de la protection d'objet propre aux Méga-Gemmes.
 - Si Rayquaza figure dans le Pokédex final de Sunset Arise, le bouton Méga-Évolution doit reconnaître cette exception et vérifier Draco-Ascension au lieu d'exiger une Méga-Gemme.
 
+**Conditions propres à certaines espèces et formes**
+- La règle classique générale concerne les Pokémon qui ne peuvent plus évoluer davantage. Elle doit être évaluée à partir de la forme et de l'espèce réellement présentes, et non par une règle simpliste « tous les Pokémon doivent être au dernier stade ».
+- **Floette** : seule la forme spéciale **Floette Éternelle** est concernée par la Méga-Évolution documentée. Cette Floette particulière ne peut pas évoluer en Florges ; une Floette ordinaire ne doit pas obtenir cette transformation simplement parce qu'elle tient une Floettite.
+- **Zygarde** : la forme Méga-Zygarde du catalogue Z-A est associée à **Zygarde Forme Parfaite**. Le contrôle d'éligibilité doit donc vérifier la forme active requise, pas uniquement l'espèce Zygarde. Son changement de capacité propre à la forme Méga (Lumière du Néant remplaçant Sanction Suprême dans la référence documentée) est une donnée de forme séparée, à valider avec le profil final.
+- **Rayquaza** : exception déjà documentée ; Draco-Ascension apprise normalement est requise, aucune Méga-Gemme n'est tenue.
+- **Formes alternatives X/Y** : Dracaufeu X/Y, Mewtwo X/Y et Raichu X/Y sont des formes Méga distinctes. Le choix résulte de la Méga-Gemme précise tenue ; le moteur ne doit pas choisir arbitrairement une variante.
+- **Formes Z de Mega Dimension** : Absol Z, Carchacrok Z et Lucario Z possèdent chacune une Méga-Gemme Z spécifique dans l'inventaire. Elles utilisent le même contrôle général d'éligibilité (dispositif du Dresseur, Pokémon actif compatible, gemme correspondante et activation non encore utilisée). Pokémon Champions confirme leur intégration dans un format où la Méga-Évolution reste limitée à une activation par combat ; ses règlements ne justifient donc pas d'importer la jauge ou les activations répétées propres à Z-A.
+- **Stade évolutif** : ne pas appliquer un filtre universel sur le numéro de stade sans tenir compte des exceptions explicitement répertoriées. Chaque entrée de forme doit porter ses conditions d'espèce, de forme, d'objet et, le cas échéant, d'attaque requise.
+
 **Variantes Z issues de Mega Dimension**
 - Les formes Méga Z du catalogue sont des formes candidates distinctes, mais leurs règles de combat Z-A ne sont pas importées automatiquement.
 - Le système de jauge de Méga-Force, la durée limitée, les activations répétées, la vitesse de déclenchement des attaques et la consommation accélérée de jauge ne font pas partie de la règle classique Gen VII retenue pour Sunset Arise.
@@ -230,7 +239,7 @@ Les règles de coexistence de la Méga-Évolution, de la Primo-Résurgence, des 
 - Moment exact de l'aventure où le protagoniste obtient le Méga-Anneau.
 - Dispositifs de Méga-Évolution utilisés par les personnages adverses.
 - Rencontres qui interdisent explicitement la Méga-Évolution, et éventuelles rencontres qui l'imposent.
-- Traitement des Méga-Évolutions spéciales et des exceptions propres aux espèces.
+- Vérification finale des conditions d'espèce et de forme pour chaque profil, notamment Floette Éternelle, Zygarde Forme Parfaite, Rayquaza et les variantes X/Y et Z.
 - Inventaire des animations et sprites réellement disponibles, leurs auteurs, licences, formats et dimensions.
 - Format technique final des animations pour le runtime navigateur et Android.
 - Tests de cohérence des statistiques, talents, types, vitesse, changements de Pokémon et fin de combat.
@@ -244,7 +253,8 @@ Ces paramètres ne doivent pas être inventés avant que les données de contenu
 - Bulbapedia — Pokédex Méga-Évolution mis à jour avec Mega Dimension (93 entrées, dont formes événementielles) : https://bulbapedia.bulbagarden.net/wiki/MEdex
 - Serebii — inventaire des nouvelles Méga-Évolutions de Mega Dimension : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
 - Bulbapedia — règles générales et différences de génération : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
-- Bulbapedia — activation, propriétés, changements de statistiques et différences entre générations : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
+- Bulbapedia — activation, propriétés, changements de statistiques, conditions d'espèce et différences entre générations : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
+- Pokémon Champions — règlements officiels M-C et M-D confirmant l'utilisation de Méga-Gemmes et une seule Méga-Évolution par combat, y compris l'ajout de formes Z : https://champions-news.pokemon-home.com/en/page/816.html et https://champions-news.pokemon-home.com/en/page/878.html
 - Pokémon.com — glossaire officiel : la Méga-Évolution peut modifier le type, les statistiques et le talent : https://www.pokemon.com/us/play-pokemon/about/video-game-glossary
 - Bulbapedia — activation et propriétés des Méga-Gemmes : https://bulbapedia.bulbagarden.net/wiki/Mega_Stone
 - Primo-Résurgence — règles et distinction avec la Méga-Évolution : voir `PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md`.
