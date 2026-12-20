@@ -1,0 +1,137 @@
+name: Import authorized Gen 9 overworld Pokémon sprites
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-gamedatapacks-gen9-overworld
+  cancel-in-progress: false
+
+jobs:
+  import-gen9-overworld:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          path: sunset-arise
+          ref: main
+
+      - name: Checkout GameDataPacks source (pinned, sparse)
+        uses: actions/checkout@v4
+        with:
+          repository: PokemonWorkshop/GameDataPacks
+          ref: 1fe96a463dad95e78eabad24601d4fdac7f8de08
+          path: gamedatapacks-source
+          fetch-depth: 1
+          sparse-checkout: |
+            README.md
+            Gen 9/scarlet-violet/graphics/characters
+          sparse-checkout-cone-mode: true
+
+      - name: Import and audit authorized Gen 9 overworld sprites
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ROOT="$GITHUB_WORKSPACE/sunset-arise"
+          SOURCE="$GITHUB_WORKSPACE/gamedatapacks-source/Gen 9/scarlet-violet/graphics/characters"
+          DEST="$ROOT/assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters"
+          DOCS="$ROOT/docs/third-party/gamedatapacks-gen9"
+
+          test -d "$SOURCE"
+          test -f "$GITHUB_WORKSPACE/gamedatapacks-source/README.md"
+
+          PNG_COUNT=$(find "$SOURCE" -maxdepth 1 -type f -iname '*.png' | wc -l | tr -d ' ')
+          BASE_COUNT=$(find "$SOURCE" -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}\.png' | wc -l | tr -d ' ')
+          SHINY_COUNT=$(find "$SOURCE" -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}s\.png' | wc -l | tr -d ' ')
+          FORM_COUNT=$(find "$SOURCE" -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}_[0-9]{2}\.png' | wc -l | tr -d ' ')
+          SHINY_FORM_COUNT=$(find "$SOURCE" -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}s_[0-9]{2}\.png' | wc -l | tr -d ' ')
+          FEMALE_COUNT=$(find "$SOURCE" -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}f\.png' | wc -l | tr -d ' ')
+          FEMALE_SHINY_COUNT=$(find "$SOURCE" -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}sf\.png' | wc -l | tr -d ' ')
+          TOTAL_BYTES=$(du -sb "$SOURCE" | awk '{print $1}')
+          LARGEST_FILE=$(find "$SOURCE" -maxdepth 1 -type f -printf '%s\n' | sort -nr | head -n1)
+
+          echo "PNG files: $PNG_COUNT"
+          echo "Base species sprites: $BASE_COUNT"
+          echo "Shiny species sprites: $SHINY_COUNT"
+          echo "Additional form sprites: $FORM_COUNT"
+          echo "Shiny additional form sprites: $SHINY_FORM_COUNT"
+          echo "Female variants: $FEMALE_COUNT"
+          echo "Female shiny variants: $FEMALE_SHINY_COUNT"
+          echo "Source bytes: $TOTAL_BYTES"
+
+          test "$PNG_COUNT" -eq 2726
+          test "$BASE_COUNT" -eq 1025
+          test "$SHINY_COUNT" -eq 1025
+          test "$FORM_COUNT" -eq 315
+          test "$SHINY_FORM_COUNT" -eq 323
+          test "$FEMALE_COUNT" -eq 15
+          test "$FEMALE_SHINY_COUNT" -eq 15
+          if [ "${LARGEST_FILE:-0}" -ge 100000000 ]; then
+            echo "::error::A source sprite exceeds GitHub's 100 MB file limit."
+            exit 1
+          fi
+
+          rm -rf "$DEST" "$DOCS"
+          mkdir -p "$DEST" "$DOCS"
+          cp -a "$SOURCE/." "$DEST/"
+          cp "$GITHUB_WORKSPACE/gamedatapacks-source/README.md" "$DOCS/UPSTREAM_README.md"
+
+          cat > "$DOCS/IMPORT_SOURCE.md" <<'EOF'
+          # Pokémon Studio GameDataPacks — Gen 9 overworld sprites
+
+          ## Source
+          - Repository: https://github.com/PokemonWorkshop/GameDataPacks
+          - Source folder: `Gen 9/scarlet-violet/graphics/characters/`
+          - Pinned upstream commit: `1fe96a463dad95e78eabad24601d4fdac7f8de08`
+          - Upstream README is preserved in this directory as `UPSTREAM_README.md`.
+
+          ## Artist credits — Gen 9 overworld sprites
+          Azria, DarkusShadow, EduarPokeN, Carmanekko, StarWolff, Caruban.
+
+          ## Compilation and processing credits
+          - Gen 9 pack compilation: Caruban.
+          - Gen 8/9 resized sprites: http404error.
+          - Resource renaming, sprite alignment and resizing for Pokémon Studio: Aelysya.
+
+          The upstream README also credits the broader resource pack contributors. Preserve those credits when reusing these files.
+
+          ## Permission and modifications
+          The Pokémon Sunset Arise project owner reports having obtained direct authorization for the stated public redistribution, modification/conversion, and use in the browser/Android game, with artist credits retained.
+          Imported files may be technically adapted for the game's asset pipeline. Any such changes must be documented by Pokémon Sunset Arise.
+
+          ## Important rights note
+          The upstream README links to the Pokémon Studio Public License, but that license only grants rights the licensor is entitled to grant. Third-party artwork remains subject to its respective creators' rights. The direct authorization reported above is the basis for this project's reuse; this notice does not claim that Pokémon or Nintendo endorsed the project.
+          EOF
+
+          {
+            echo "## Gen 9 overworld sprite import audit"
+            echo "- Upstream commit: 1fe96a463dad95e78eabad24601d4fdac7f8de08"
+            echo "- PNG files imported: $PNG_COUNT"
+            echo "- Base species sprites: $BASE_COUNT"
+            echo "- Shiny species sprites: $SHINY_COUNT"
+            echo "- Additional forms: $FORM_COUNT"
+            echo "- Shiny additional forms: $SHINY_FORM_COUNT"
+            echo "- Female variants: $FEMALE_COUNT"
+            echo "- Female shiny variants: $FEMALE_SHINY_COUNT"
+            echo "- Source bytes: $TOTAL_BYTES"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push imported sprites
+        working-directory: sunset-arise
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pokemon/overworld/gamedatapacks/gen9 docs/third-party/gamedatapacks-gen9
+          if git diff --cached --quiet; then
+            echo "No imported sprite changes to commit."
+            exit 0
+          fi
+          git commit -m "Import authorized Gen 9 overworld Pokémon sprites"
+          git push origin HEAD:main
