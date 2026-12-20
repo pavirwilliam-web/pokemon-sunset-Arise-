@@ -58,7 +58,7 @@ Les PP perdus pendant un combat restent persistants après le combat, conformém
 - Rappel : ranime un Pokémon K.-O. avec la moitié de ses PV maximum.
 - Rappel Max : ranime un Pokémon K.-O. avec tous ses PV.
 - Herbe Rappel : ranime un Pokémon K.-O. avec tous ses PV ; son effet secondaire traditionnel sur l'amitié est conservé si le système d'amitié est retenu dans le jeu.
-- Cendresacrée : ranime tous les Pokémon K.-O. de l'équipe et restaure tous leurs PV, si cet objet est disponible dans le contenu du jeu.
+- Cendre Sacrée : ranime tous les Pokémon K.-O. de l'équipe et restaure tous leurs PV. Elle est utilisable en combat dans la référence Gen V.
 - Un rappel ne peut pas être utilisé sur un Pokémon déjà en état de combattre.
 
 ## 6. Soins des statuts
@@ -149,7 +149,8 @@ Cette liste établit le catalogue de référence des objets du sac qui peuvent p
 | Racine Énergie | +200 PV ; baisse l'amitié |
 | Jus de Baie | +20 PV |
 | Doux Cœur | +20 PV |
-| Bonbon Rage | +20 PV en Gen V |
+| Bonbon Rage (Rage Candy Bar) | +20 PV en Gen V |
+| Guérison (Full Restore) | restaure tous les PV et soigne les problèmes de statut |
 | Guérison (Full Restore) | restaure tous les PV et soigne les problèmes de statut |
 
 La Poudre Énergie réduit l'amitié de 5 ou 10 points selon le niveau d'amitié ; la Racine Énergie de 10 ou 15 points. Ces pénalités sont des effets de référence de Gen V, à conserver si ces objets sont retenus dans Sunset Arise. Les PV restaurés ne dépassent jamais les PV max du Pokémon.
@@ -178,8 +179,9 @@ La Poudre Soin réduit également l'amitié selon les règles de la médecine am
 | Rappel | réanime un Pokémon K.-O. avec la moitié de ses PV max |
 | Rappel Max | réanime un Pokémon K.-O. avec tous ses PV |
 | Herbe Rappel | réanime avec tous les PV ; baisse l'amitié |
+| Cendre Sacrée | réanime tous les Pokémon K.-O. de l'équipe avec tous leurs PV |
 
-**Cendre Sacrée : exclue du sac en combat.** Malgré sa présence dans la poche Médicaments, elle ne peut être utilisée que hors combat dans les jeux de référence. Elle reste à classer dans les objets de soin hors combat.
+**Correction de classification : la Cendre Sacrée est utilisable en combat en Gen V.** Elle reste donc dans la famille des rappels et ranime tous les Pokémon K.-O. de l'équipe avec tous leurs PV. Les objets de soin hors combat restent exclus de ce catalogue.
 
 ### Restauration des PP
 
@@ -213,14 +215,13 @@ Les objets Miracle Shooter/Wonder Launcher et leurs variantes X 2/X 3/X 6 sont e
 
 ### Objets de fuite pour les combats sauvages
 
-- Poké Poupée (Poké Doll) ; Queue Skitty (Fluffy Tail) ; Poké Toy.
+- Poké Poupée (Poké Doll) ; Queue Skitty (Fluffy Tail) ; Poké Plumet (Poké Toy).
 
 Ils provoquent la fuite d'un combat contre un Pokémon sauvage dans la référence. Ils ne peuvent jamais contourner les interdictions de fuite propres à Sunset Arise ; ils sont sans effet dans les combats contre dresseurs, dominants, boss et gardiens de temple.
 
 ### Objets volontairement séparés de cet inventaire
 
 - Poké Balls : spécification B6.
-- Cendre Sacrée : objet de soin hors combat uniquement.
 - Baies tenues et déclenchements automatiques : système des objets tenus ; elles ne sont pas traitées comme des consommables activés depuis le sac dans cette liste.
 - Vitamines, objets d'évolution, objets de quête, objets clés, objets de soin hors combat, CT/CS et objets de progression : inventaire global du jeu, pas actions du sac de combat.
 - Objets tenus : spécification dédiée, y compris les interactions avec les capacités et les transformations.
