@@ -42,6 +42,16 @@ Les Méga-Gemmes sont des objets à découvrir et à collectionner dans l'aventu
 
 Ces sources de récompenses sont des catégories prévues, pas une liste exhaustive ni une attribution déjà fixée à chaque quête, emplacement ou dominant. Les emplacements, conditions de découverte, récompenses précises et liste complète des Méga-Gemmes seront définis avec les données de contenu. Le Méga-Anneau et les Méga-Gemmes doivent être enregistrés dans la progression et l'inventaire du joueur.
 
+## 2.2 Disponibilité en combat et interface
+
+Pour le protagoniste, la Méga-Évolution devient accessible uniquement après l'obtention du Méga-Anneau. Il faut également que le Pokémon actif soit compatible et tienne la Méga-Gemme correspondante (sauf exception canonique explicitement gérée, telle que Rayquaza), et que le protagoniste n'ait pas déjà utilisé sa Méga-Évolution pendant ce combat.
+
+Le bouton **Méga-Évolution** est présenté comme une action disponible lorsque ces conditions sont réunies. Si une condition manque — Méga-Anneau non obtenu, Pokémon non compatible, Méga-Gemme absente ou inadéquate, ou activation déjà utilisée pendant le combat — le bouton est masqué ou désactivé et ne peut pas être déclenché. Une rencontre dont les règles interdisent explicitement la Méga-Évolution la désactive pour toute sa durée.
+
+L'équipement ou le changement de Méga-Gemme se fait hors de la résolution du tour, dans les interfaces ordinaires de gestion de l'équipe et des objets tenus. La Méga-Gemme n'est pas consommée par l'utilisation et reste équipée après le combat, sauf si le joueur la change lui-même.
+
+Pour les adversaires, la possibilité de Méga-évoluer est déterminée par les données du dresseur ou de la rencontre : le personnage doit disposer de son dispositif de Méga-Évolution et aligner un Pokémon compatible avec la Méga-Gemme correspondante (ou une exception canonique applicable). La Méga-Évolution n'est donc pas accordée automatiquement à tous les adversaires. Lorsqu'elle est autorisée, l'IA décide de l'utiliser selon son évaluation tactique et la limite d'une utilisation par dresseur et par combat. Les profils et critères de décision relèvent également de la spécification B5 de l'IA adverse.
+
 ## 3. Limite d'utilisation et déroulement du tour
 
 Règle de référence retenue :
@@ -127,8 +137,7 @@ Une sauvegarde ou une restauration d'état ne doit ni autoriser une deuxième M�
 - Liste et emplacement précis des Méga-Gemmes dissimulées, ainsi que leur attribution aux quêtes et aux récompenses de dominants.
 - Moment exact de l'aventure où le protagoniste obtient le Méga-Anneau.
 - Dispositifs de Méga-Évolution utilisés par les personnages adverses.
-- Disponibilité de la Méga-Évolution selon la progression et les rencontres.
-- Éventuelles rencontres où la Méga-Évolution est interdite ou imposée.
+- Rencontres qui interdisent explicitement la Méga-Évolution, et éventuelles rencontres qui l'imposent.
 - Traitement des Méga-Évolutions spéciales et des exceptions propres aux espèces.
 - Inventaire des animations et sprites réellement disponibles, leurs auteurs, licences, formats et dimensions.
 - Format technique final des animations pour le runtime navigateur et Android.
