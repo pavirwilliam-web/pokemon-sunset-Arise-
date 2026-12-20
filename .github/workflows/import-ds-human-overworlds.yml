@@ -1,0 +1,50 @@
+name: Import authorized Nintendo DS human overworld packs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-ds-human-overworlds.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-ds-human-overworlds
+  cancel-in-progress: false
+
+jobs:
+  download-audit-import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          path: sunset-arise
+          ref: main
+
+      - name: Download, validate and safely extract the three authorized packs
+        run: python sunset-arise/scripts/import_ds_human_overworlds.py
+
+      - name: Summarize import
+        run: |
+          cat sunset-arise/docs/third-party/ds-human-overworlds/IMPORT_AUDIT.txt >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Original Gen 4 HGSS/DPPt and Gen 5 BW/B2W2 source packs remain in separate folders." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push imported source packs
+        working-directory: sunset-arise
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/overworld/ds/source-packs docs/third-party/ds-human-overworlds
+          if git diff --cached --quiet; then
+            echo "No imported files changed."
+            exit 0
+          fi
+          git commit -m "Import authorized Nintendo DS human overworld packs"
+          git push origin HEAD:main
