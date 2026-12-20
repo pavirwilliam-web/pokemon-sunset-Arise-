@@ -10,7 +10,7 @@ Livrables : `TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`.
 
 L'arbre Git complet a été lu (`truncated=false`). Il contient 1 077 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
 
-**Important : l'index et la mesure des dimensions sont terminés pour les 1 064 PNG.** Chaque PNG possède une mesure enregistrée dans le CSV à partir de sa signature et de son en-tête IHDR. Parmi eux, **1 012 PNG uniques ont été ouverts visuellement et inscrits comme échantillons**. La reprise a permis de récupérer et d'afficher les 1 011 premières entrées consécutives de l'index ; 146 nouveaux PNG uniques s'ajoutent aux 866 échantillons précédemment enregistrés, quatre fichiers de cette tranche ayant déjà été comptés. Cette couverture dimensionnelle complète ne constitue pas une certification technique complète : les flux IDAT ne sont pas tous décodés et la transparence effective par pixel n'est pas vérifiée.
+**Important : l'index et la mesure des dimensions sont terminés pour les 1 064 PNG.** Chaque PNG possède une mesure enregistrée dans le CSV à partir de sa signature et de son en-tête IHDR. Les **1 064 PNG ont maintenant tous été ouverts visuellement et inscrits dans l'index**. La dernière passe a récupéré les 52 entrées jusque-là non marquées ; les images observées dans cette passe sont des sprites Pokémon non humains du pack Gen 5. Cette couverture visuelle exhaustive ne constitue pas une certification technique complète : les flux IDAT ne sont pas tous décodés et la transparence effective par pixel n'est pas vérifiée.
 
 ## 2. Inventaire par pack
 
@@ -122,7 +122,7 @@ Les 1 064 PNG ont été récupérés individuellement depuis GitHub. Leur signat
 | 384 × 256 | 1 |
 | 512 × 384 | 1 |
 
-Huit cent soixante-six images uniques de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 1 064 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les dimensions sont relevées pour les 1 064 PNG.
+Les 1 064 images uniques de l'index ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 1 064 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les dimensions sont relevées pour les 1 064 PNG.
 
 Pour les 104 fichiers ayant fait l'objet du contrôle structurel approfondi, le parcours de chunks confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. Les 960 autres fichiers mesurés n'ont pas bénéficié de ce contrôle approfondi. **Aucun de ces contrôles n'est un décodage complet des flux IDAT ; ils ne constituent donc pas un test exhaustif de corruption PNG.**
 
@@ -165,9 +165,9 @@ Les autorisations sont rapportées par le propriétaire du projet comme des perm
 
 ## 8. Échantillons visuels consultés
 
-**1 012 fichiers uniques** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. Répartition par pack : PurpleZaffre Gen 4 : 495 ; VanillaSunshine Gen 4 : 234 ; PurpleZaffre Gen 5 : 283. Répartition par catégorie : 865 personnages/sprites humains probables, 59 Pokémon non humains, 30 objets, 47 effets/animations/décors et 11 autotiles/décors. Dans cette reprise, les entrées 862 à 1 011 (150 PNG) ont été récupérées en Base64 puis affichées avec succès ; 146 constituent de nouveaux échantillons visuels par rapport aux 866 précédemment recensés, quatre fichiers étant déjà comptés.
+**1 064 fichiers uniques sur 1 064** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. Répartition par pack : PurpleZaffre Gen 4 : 495 ; VanillaSunshine Gen 4 : 234 ; PurpleZaffre Gen 5 : 335. Répartition par catégorie : 865 personnages/sprites humains probables, 111 Pokémon non humains, 30 objets, 47 effets/animations/décors et 11 autotiles/décors. La dernière passe a récupéré et affiché les 52 fichiers restants, entrées 1 012 à 1 064 de l'index ; le CSV confirme maintenant 1 064 statuts visuels `oui`.
 
-L'index comporte **22 familles de dimensions**. Les 1 012 échantillons visuels couvrent désormais **les 22 familles**, y compris la famille **192 × 192** (présente notamment dans une planche de personnage de la série Gen 3). Cette couverture ne valide pas à elle seule la structure de chaque fichier ni la transparence effective par pixel. L'échantillon couvre les trois packs et plusieurs catégories, mais il ne permet pas de conclure à la validation visuelle de toutes les dimensions ou structures.
+L'index comporte **22 familles de dimensions**. Les 1 064 fichiers inspectés visuellement couvrent **les 22 familles**, y compris la famille **192 × 192** (présente notamment dans une planche de personnage de la série Gen 3). Cette couverture ne valide pas à elle seule la structure de chaque fichier ni la transparence effective par pixel. L'échantillon couvre les trois packs et plusieurs catégories, mais il ne permet pas de conclure à la validation visuelle de toutes les dimensions ou structures.
 
 Exemples représentatifs : `NPC_201_Dawn_bike.png`, `NPC_202_Dawn_run.png`, `boy_fish_offset.png`, `Beach1.png`, `SeaRock.png`, `Object_Plasma_Flag.png` et `Pokemon_Sudowoodo_Roadblock.png`.
 
