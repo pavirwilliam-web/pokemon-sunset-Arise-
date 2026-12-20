@@ -661,3 +661,55 @@ Le contrôle confirme également la distinction déjà imposée dans le cahier d
 Le connecteur GitHub permet en théorie de créer des blobs binaires encodés en base64, de construire un arbre Git, puis un commit et de déplacer la référence de branche. Toutefois, le connecteur ne télécharge pas directement les binaires depuis des hôtes externes tels que `assets.pokestats.gg`. La lecture GitHub standard ne prend pas en charge les réponses binaires brutes via son outil générique. Pour transférer un fichier provenant de PokeStats, il faut donc d'abord obtenir ses octets via une source accessible et un mécanisme de téléchargement effectif.
 
 Aucun sprite Mega supplémentaire n'a été copié dans le dépôt pendant cette passe. En outre, les pages consultées ne fournissent pas une autorisation générale de redistribution des créations communautaires Pokémon. Le transfert vers le dépôt du jeu reste bloqué tant que l'accès effectif au fichier et les droits/autorisations de réutilisation ne sont pas établis. Les pages demeurent des références de recherche, pas des fichiers intégrés.
+
+
+
+### 10.5. Audit des Méga-Dimension : lots pixel animés communautaires identifiés — 20 décembre 2026
+
+Nouvelle passe sur les pages PokeStats détaillées. Pour les formes ci-dessous, la page liste explicitement quatre GIF « Pixel, Black / White style (community), Animated (GIF) » : face, dos, face chromatique et dos chromatique. Ce sont des références de lots complets selon l'index de la page ; les octets des fichiers n'ont pas encore été récupérés ni inspectés localement.
+
+| Forme | ID PokeAPI | Face GIF | Dos GIF | Face shiny GIF | Dos shiny GIF | Page de référence |
+|---|---:|---:|---:|---:|---:|---|
+| Mega Chimecho | 10306 | 113×102 | 117×103 | 113×102 | 117×103 | https://pokestats.gg/sprites/chimecho-mega |
+| Mega Absol Z | 10307 | 70×77 | 90×89 | 70×77 | 90×89 | https://pokestats.gg/sprites/absol-mega-z |
+| Mega Garchomp Z | 10309 | 113×104 | 130×99 | 113×104 | 130×99 | https://pokestats.gg/sprites/garchomp-mega-z |
+| Mega Lucario Z | 10310 | 75×71 | 67×71 | 75×71 | 67×71 | https://pokestats.gg/sprites/lucario-mega-z |
+| Mega Heatran | 10311 | 153×111 | 134×110 | 153×111 | 134×110 | https://pokestats.gg/sprites/heatran-mega |
+| Mega Darkrai | 10312 | 143×102 | 132×107 | 143×102 | 132×107 | https://pokestats.gg/sprites/darkrai-mega |
+| Mega Golurk | 10313 | 118×104 | 129×103 | 118×104 | 129×103 | https://pokestats.gg/sprites/golurk-mega |
+| Mega Meowstic (male) | 10314 | 54×99 | 60×96 | 54×99 | 60×96 | https://pokestats.gg/sprites/meowstic-male-mega |
+| Mega Golisopod | 10316 | 98×97 | 102×97 | 98×97 | 102×97 | https://pokestats.gg/sprites/golisopod-mega |
+| Mega Zeraora | 10319 | 115×103 | 108×103 | 114×103 | 108×109 | https://pokestats.gg/sprites/zeraora-mega |
+| Mega Scovillain | 10320 | 80×85 | 89×79 | 80×85 | 89×79 | https://pokestats.gg/sprites/scovillain-mega |
+| Mega Baxcalibur | 10325 | 123×119 | 134×122 | 123×119 | 134×122 | https://pokestats.gg/sprites/baxcalibur-mega |
+| Mega Meowstic (female) | 10326 | 54×99 | 60×96 | 54×99 | 60×96 | https://pokestats.gg/sprites/meowstic-female-mega |
+
+Sources page-level detail:
+- Chimecho: https://pokestats.gg/sprites/chimecho-mega
+- Absol Z: https://pokestats.gg/sprites/absol-mega-z
+- Garchomp Z: https://pokestats.gg/sprites/garchomp-mega-z
+- Lucario Z: https://pokestats.gg/sprites/lucario-mega-z
+- Heatran: https://pokestats.gg/sprites/heatran-mega
+- Darkrai: https://pokestats.gg/sprites/darkrai-mega
+- Golurk: https://pokestats.gg/sprites/golurk-mega
+- Meowstic male: https://pokestats.gg/sprites/meowstic-male-mega
+- Meowstic female: https://pokestats.gg/sprites/meowstic-female-mega
+- Golisopod: https://pokestats.gg/sprites/golisopod-mega
+- Zeraora: https://pokestats.gg/sprites/zeraora-mega
+- Scovillain: https://pokestats.gg/sprites/scovillain-mega
+- Baxcalibur: https://pokestats.gg/sprites/baxcalibur-mega
+
+### 10.6. Autres formes DLC contrôlées lors de la même passe
+
+- Mega Staraptor : la page indique une animation Showdown WebP frontale seule ; dos/shiny/back shiny Showdown absents. Les quatre sprites communautaires Black/White sont des PNG fixes, pas quatre GIF animés. Page : https://pokestats.gg/sprites/staraptor-mega
+- Mega Crabominable : la page consultée expose quatre sprites principaux (face, dos, shiny, shiny dos), mais n'établit pas quatre animations pixel communautaires. Page : https://pokestats.gg/sprites/crabominable-mega
+- Mega Glimmora : page indexée avec quatre vues principales ; dans le Showdown consulté, les vues sont WebP et ne constituent pas quatre GIF pixel communautaires animés. Page : https://pokestats.gg/sprites/glimmora-mega
+- Mega Raichu X et Mega Raichu Y : pages d'archive montrant les quatre vues principales, mais seulement une entrée Showdown frontale chacune ; aucune preuve de quatre GIF pixel communautaires. Pages : https://pokestats.gg/sprites/raichu-mega-x et https://pokestats.gg/sprites/raichu-mega-y
+- Mega Magearna et Mega Magearna Original Color : l'index Magearna consulté renvoie des entrées de sprites, mais ne prouve pas la présence de quatre GIF pixel animés pour chaque forme. Page : https://pokestats.gg/sprites/magearna-mega
+- Mega Tatsugiri (Curly, Droopy, Stretchy) : pages et fichiers détaillés à retrouver/contrôler ; aucun lot 4 GIF ne doit être déclaré confirmé à ce stade.
+
+### 10.7. Bilan provisoire des formes DLC
+
+Sur les 23 formes DLC inventoriées, 13 ont désormais une page PokeStats qui annonce explicitement quatre animations pixel communautaires Black/White : Chimecho, Absol Z, Garchomp Z, Lucario Z, Heatran, Darkrai, Golurk, Meowstic mâle, Meowstic femelle, Golisopod, Zeraora, Scovillain et Baxcalibur.
+
+Ce bilan concerne l'existence annoncée des liens et dimensions sur les pages, pas le téléchargement effectif ni une validation des octets. Les 10 autres formes DLC restent à rechercher/contrôler. La page PokeStats et ses liens ne confèrent pas de licence générale de redistribution. Aucune copie binaire n'a été transférée au dépôt Sunset Arise pendant cet audit.
