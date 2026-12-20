@@ -93,16 +93,18 @@ Les paramètres suivants restent volontairement renvoyés aux spécifications sp
 
 ### B3 — Sac et objets utilisables pendant le combat
 
-**Statut : partiellement couvert, règles d'aventure manquantes.**
+**Statut : base des règles d'utilisation documentée ; inventaire final et certains paramètres restent à préciser.**
 
-Les objets tenus sont largement documentés et le catalogue contient des familles d'objets hors combat, mais cela ne définit pas l'interface ni les règles d'utilisation du sac par le joueur pendant une rencontre :
+Le document `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md` décrit désormais les règles générales du sac en combat à partir de Noir 2 / Blanc 2 et les exceptions Sunset Arise déjà approuvées :
 
-- objets de soin, de statut, de rappel et Poké Balls ;
-- objets autorisés ou interdits selon le type de combat ;
-- nombre d'objets utilisables par tour et éventuel coût d'action ;
-- ordre de résolution par rapport aux attaques et changements ;
-- restrictions de capture en combat de dresseur ;
-- consommation, échec d'utilisation et messages associés.
+- catégories du sac et distinction entre objets utilisables en combat et objets hors combat ;
+- action consommée par l'utilisation d'un objet, ordre de résolution avant les attaques et ciblage de tout Pokémon de l'équipe ;
+- soins de PV, restauration de PP, rappels et remèdes de statuts ;
+- objets de combat, boosts temporaires et protection contre les baisses de statistiques ;
+- objets de fuite, Poké Balls et restrictions de capture ;
+- consommation d'un objet, absence d'effet et restrictions propres aux dominants.
+
+Restent à préciser avec le contenu et les autres spécifications : la liste finale des objets réellement disponibles, leur disponibilité et leurs valeurs pour les objets non couverts par les exemples, les messages et animations, ainsi que les éventuelles restrictions particulières de certaines rencontres. Les objets utilisés par l'IA des dresseurs relèvent de B5.
 
 ### B4 — Récompenses et progression après combat
 
@@ -169,7 +171,7 @@ Ces travaux sont des validations et non des fonctionnalités d'aventure manquant
 
 ## 6. Conclusion
 
-**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. La couche aventure reste à compléter pour B3 à B7 : règles détaillées du sac, récompenses et progression, IA, système de capture et paramètres liés au scénario. B2 est désormais documenté au niveau des règles générales de déroulement, avec des paramètres spécialisés explicitement renvoyés aux sections concernées.
+**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. La couche aventure reste à compléter pour B4 à B7 : récompenses et progression, IA, système de capture et paramètres liés au scénario. B2 est documenté au niveau des règles générales de déroulement et B3 dispose désormais d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
 
 L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de toute cette base de référence.
 
@@ -191,7 +193,7 @@ Documents principaux confrontés pendant cet audit :
 - `GEN9_EVENT_DISPATCH_AND_TURN_FLOW.md`
 - `GEN9_BATTLE_DATABASE_AUDIT.md`
 - `GEN9_ABILITIES_FUNCTIONAL_SPECIFICATION.md`
-- `GEN9_HELD_ITEMS_FUNCTIONAL_SPECIFICATION.md`
+- `GEN9_HELD_ITEMS_FUNCTIONAL_SPECIFICATION.md`\n- `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md`
 - `GEN9_CONDITIONS_FUNCTIONAL_SPECIFICATION.md`
 - `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`
 - `GEN9_TERRAINS_FUNCTIONAL_SPECIFICATION.md`
