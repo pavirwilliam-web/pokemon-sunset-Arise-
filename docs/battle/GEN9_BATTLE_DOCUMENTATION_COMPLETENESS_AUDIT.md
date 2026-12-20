@@ -54,16 +54,11 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 
 ### B1 — Formats et règles de rencontre
 
-**Statut : à définir.**
+**Statut : approuvé et documenté.**
 
-Les documents distinguent correctement les règles du simulateur compétitif des règles d'aventure, mais les paramètres propres à Sunset Arise ne sont pas encore fixés :
+La politique de la première version est validée : combats simples par défaut, doubles uniquement sur déclaration explicite de la rencontre, équipes limitées à six Pokémon, niveaux réels sans normalisation, ordre d'équipe déterminant les Pokémon envoyés en premier, sans Team Preview compétitif. Les combats multi-dresseurs, chacun-pour-soi, triples et rotation sont exclus du périmètre initial.
 
-- combat simple, double ou autres formats réellement utilisés ;
-- nombre de Pokémon autorisés et règles de sélection ;
-- niveaux réels ou normalisés selon le type de rencontre ;
-- restrictions d'équipe propres aux rencontres ;
-- présence éventuelle d'alliés, de combats à plusieurs participants et règles de ciblage associées ;
-- paramètres spécifiques aux combats scénarisés.
+La décision complète et les paramètres de données sont consignés dans `GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md`.
 
 ### B2 — Déroulement complet des combats d'aventure
 
@@ -157,9 +152,9 @@ Ces travaux sont des validations et non des fonctionnalités d'aventure manquant
 
 ## 6. Conclusion
 
-**La documentation de combat n'est pas complète.** Le noyau mécanique Gen 9 est largement documenté, mais la couche qui transforme ce noyau en système de combat d'un jeu Pokémon d'aventure reste à définir, en particulier les formats, les rencontres, le sac, les récompenses, l'IA et la capture.
+**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. La couche aventure reste à définir pour B2 à B7, notamment le déroulement complet, le sac, les récompenses, l'IA, la capture et les paramètres liés au scénario.
 
-L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de cette base de référence.
+L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de toute cette base de référence.
 
 **Aucun moteur de combat Sunset Arise n'a été programmé dans le cadre de cet audit.**
 
