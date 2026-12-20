@@ -135,7 +135,20 @@ Ordre des statistiques : PV / Attaque / Défense / Attaque Spéciale / Défense 
 | baxcalibur-mega | baxcalibur | dragon / ice | 115 / 175 / 117 / 105 / 101 / 87 | thermal-exchange | Legends Z-A / Mega Dimension | Événement / récompense classée |
 | meowstic-female-mega | meowstic | psychic | 74 / 48 / 76 / 143 / 101 / 124 | trace | Legends Z-A / Mega Dimension | Catalogue de jeu |
 
-## 4. Croisement avec le contenu de Sunset Arise
+## 4. Système distinct : Primo-Résurgence
+
+La Primo-Résurgence n'est pas une Méga-Évolution et ses deux formes ne sont pas incluses dans le décompte des Méga-Évolutions. Elle doit néanmoins figurer dans l'inventaire des transformations spéciales du jeu :
+
+| Espèce | Forme | Objet tenu | Types | Stats de base PV/Att/Déf/Atq Spé/Déf Spé/Vit | Talent |
+|---|---|---|---|---|---|
+| Kyogre | Primo-Kyogre | Orbe Bleu | Eau | 100 / 150 / 90 / 180 / 160 / 90 | Mer Primaire |
+| Groudon | Primo-Groudon | Orbe Rouge | Sol / Feu | 100 / 180 / 160 / 150 / 90 / 90 | Terre Finale |
+
+Ces deux formes sont déjà présentes dans les données PokeAPI du dépôt sous les identifiants `kyogre-primal` et `groudon-primal`. Leur disponibilité dans Sunset Arise reste à décider avec le Pokédex final. Les Orbes Bleu et Rouge sont des objets tenus distincts des Méga-Gemmes. La Primo-Résurgence se déclenche automatiquement à l'entrée en combat et peut coexister avec une Méga-Évolution.
+
+La spécification complète est publiée dans `PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md`.
+
+## 5. Croisement avec le contenu de Sunset Arise
 
 L'inspection du dépôt a trouvé des données PokeAPI sous `data/pokemon/pokeapi/v2/csv/`, dont `pokemon.csv`, `pokemon_forms.csv`, `pokemon_species.csv`, `pokemon_types.csv`, `pokemon_stats.csv` et `pokemon_abilities.csv`. Le fichier `pokemon_forms.csv` comporte 97 formes marquées `is_mega=1`.
 
@@ -148,7 +161,7 @@ Pour chaque forme, la future décision de contenu devra vérifier :
 4. la méthode d'obtention de la Méga-Gemme (exploration, quête, récompense de dominant ou autre contenu explicitement conçu) ;
 5. les éventuelles exceptions de fonctionnement propres à l'espèce.
 
-## 5. Données restant à compléter
+## 6. Données restant à compléter
 
 - Vérification de chaque talent et des éventuelles valeurs manquantes dans les sources officielles.
 - Association exacte entre chaque forme et sa Méga-Gemme, y compris Rayquaza qui constitue une exception et n'utilise pas de Méga-Gemme.
@@ -157,13 +170,14 @@ Pour chaque forme, la future décision de contenu devra vérifier :
 - Disponibilité définitive dans le Pokédex Sunset Arise.
 - Sources, licences et disponibilité des sprites, modèles, effets visuels et animations.
 
-## 6. Sources et provenance
+## 7. Sources et provenance
 
 - Bulbapedia, liste du Pokédex Méga-Évolution de Legends: Z-A : https://bulbapedia.bulbagarden.net/wiki/MEdex
 - Bulbapedia, données de comptage et distinction entre 93 entrées, 87 espèces, 81 entrées directement accessibles et 12 formes événementielles : https://bulbapedia.bulbagarden.net/wiki/MEdex
 - Serebii, nouvelles Méga-Évolutions du DLC Mega Dimension : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
 - Données PokeAPI importées dans le dépôt : `data/pokemon/pokeapi/v2/csv/` (notamment `pokemon_forms.csv`, `pokemon.csv`, `pokemon_types.csv`, `pokemon_stats.csv`, `pokemon_abilities.csv`).
+- Primo-Résurgence (Kyogre et Groudon) : `PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md`.
 
-## 7. Conclusion
+## 8. Conclusion
 
 Le catalogue de référence complet est maintenant inventorié au niveau des formes techniques. Il reste à le croiser avec le Pokédex final de Sunset Arise avant de décider quelles Méga-Évolutions seront réellement jouables. Cette étape est documentaire : aucun moteur, aucune animation et aucun asset n'a été implémenté ou importé par ce document.
