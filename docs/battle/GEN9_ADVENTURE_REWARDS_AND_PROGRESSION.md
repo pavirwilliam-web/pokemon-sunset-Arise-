@@ -39,6 +39,28 @@ Le Multi Exp de Sunset Arise est un objet rare commun, et non un objet tenu :
 
 Le partage personnalisé de Sunset Arise remplace entièrement le partage de l'objet tenu de Noir 2 / Blanc 2. La formule Gen V reste la référence de calcul de l'expérience individuelle, sous réserve de l'adaptation nécessaire à cette distribution personnalisée.
 
+#### Vecteur d'équilibrage provisoire du Multi Exp Sunset Arise
+
+Pour tester une progression modérée, la base de travail proposée est de donner à chaque Pokémon de réserve 10 % de sa propre expérience de référence calculée individuellement, sans réduire la part du ou des participants. Ce taux n'est pas encore une décision définitive ; il doit être comparé en simulation sur des équipes de niveaux variés.
+
+Exemple avec un seul participant niveau 55 contre Zekrom niveau 62 :
+- Participant : 4 339 EXP.
+- Réserve niveau 55 : 10 % de 4 339, soit 434 EXP après arrondi Gen V.
+- Cinq réserves de même niveau : 434 EXP chacune, soit 2 170 EXP distribuées en réserve au total.
+- Total distribué à l'équipe : 6 509 EXP, contre 4 339 sans Multi Exp.
+
+La formule étant adaptative, la part de réserve doit être calculée selon le niveau de chaque bénéficiaire, et non copiée depuis le combattant. Dans ce même combat, la référence individuelle avant application du taux de 10 % donne environ 9 715 EXP au niveau 20 (part de réserve 972), 5 941 au niveau 40 (594), 4 339 au niveau 55 (434), 3 283 au niveau 70 (328) et 2 033 au niveau 100 (203). Un Pokémon au niveau 100 ne progresse toutefois plus en EXP ; sa part doit donc être ignorée.
+
+Les tests d'équilibrage doivent comparer :
+- une équipe avec un seul combattant et cinq réserves ;
+- deux ou trois participants et les réserves restantes ;
+- des réserves de niveaux très inférieurs, égaux et supérieurs au combattant ;
+- Multi Exp activé pendant plusieurs combats successifs, puis désactivé ;
+- les bonus Dresseur, Pokémon échangé et Œuf Chance, pour vérifier qu'ils n'amplifient pas excessivement le partage en réserve.
+
+Le taux de 10 % et le plafond global de 50 % supplémentaire sont des hypothèses de test uniquement. Ils ne doivent pas être considérés comme verrouillés avant simulation de progression sur plusieurs dizaines de combats.
+
+
 ### 2.3 Formule et facteurs
 
 La formule de calcul suit la génération V, afin de rester cohérente avec le modèle DS de l'Exp. Share retenu ci-dessus. Elle applique la mise à l'échelle selon le niveau du bénéficiaire et prend en compte :
@@ -67,7 +89,7 @@ Avec :
 
 Les divisions entières et arrondis intermédiaires suivent la référence Gen V ; les multiplicateurs sont arrondis selon cette génération après chaque étape. Dans Noir 2 / Blanc 2, un Pokémon ne peut pas recevoir plus de 100 000 points d'expérience d'un même K.-O. : le gain est plafonné à 100 000. Ce plafond est inclus dans la référence B2W2 retenue pour Sunset Arise. Les systèmes de provenance multilingue et de pouvoir d'expérience ne sont pas activés par cette seule référence : ils ne seront appliqués que si le contenu les prévoit.
 
-### 2.5 Batterie de tests numériques — formule Gen V
+### 2.4 Batterie de tests numériques — formule Gen V
 
 Les vecteurs ci-dessous contrôlent la formule officielle avant adaptation au Multi Exp personnalisé. Ils utilisent le même cas de référence : Zekrom niveau 62, base EXP 306, bénéficiaire niveau 55, donc `N = 207857`, `D = 181766` et `Z = 3794` avant bonus de Dresseur et partage.
 
@@ -90,7 +112,7 @@ Les vecteurs ci-dessous contrôlent la formule officielle avant adaptation au Mu
 
 Le plafond B2W2 de 100 000 EXP par K.-O. doit être testé après calcul du gain individuel final, bonus compris. Un Pokémon niveau 100 ne reçoit plus d'EXP et ne doit pas déclencher de progression de niveau ; les EV restent traités séparément selon leur propre règle.
 
-### 2.4 Cas numérique de référence — contrôle de la formule Gen V
+### 2.5 Cas numérique de référence — contrôle de la formule Gen V
 
 Le cas publié par Bulbapedia sert de vecteur de contrôle arithmétique pour le terme de base et le multiplicateur de provenance :
 
