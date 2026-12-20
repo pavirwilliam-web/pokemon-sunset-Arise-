@@ -120,12 +120,63 @@ Les objets spéciaux du Lanceur Miracle de combats multijoueurs ne sont pas repr
 ## 11. Points renvoyés aux autres spécifications
 
 Ce document ne fixe pas :
-- les valeurs numériques des objets qui ne figurent pas dans les exemples de référence ;
 - la liste finale des objets disponibles dans le jeu et leur disponibilité dans les boutiques/récompenses ;
+- les quantités, prix et méthodes d'obtention des objets ;
 - les messages, animations et détails d'interface ;
 - la formule de capture, ses facteurs détaillés et les animations de capture (B6) ;
 - les règles de progression et de récompenses après combat (B4) ;
 - les restrictions propres à chaque rencontre qui seront définies avec le contenu du jeu.
+
+
+## 11.1 Inventaire de référence des objets utilisables en combat — Noir 2 / Blanc 2
+
+Cette liste établit le catalogue de référence des objets du sac qui peuvent produire un effet pendant un combat d'aventure. Elle ne signifie pas que chaque objet sera distribué dans Sunset Arise : la disponibilité dans le contenu reste une décision séparée. Les Poké Balls restent détaillées dans B6 ; les objets tenus et les Baies consommées automatiquement relèvent de leur propre système.
+
+### Restauration des PV
+
+- Potion ; Super Potion ; Hyper Potion ; Potion Max.
+- Eau Fraîche ; Soda Cool ; Limonade ; Lait Meumeu.
+- Poudre Énergie ; Racine Énergie ; Jus de Baie ; Doux Cœur.
+- Bonbon Rage (effet de Potion dans la référence Gen V).
+
+Les valeurs sont celles de la référence Noir 2 / Blanc 2 et doivent être conservées dans la base de données des objets, plutôt que codées en dur dans l'interface.
+
+### Soins des statuts et altérations traitées par les remèdes
+
+- Antidote ; Anti-Brûle ; Antigel ; Réveil ; Anti-Para.
+- Total Soin ; Poudre Soin.
+- Vieux Gâteau et Glace Volute (Casteliacone), qui soignent les altérations prévues par leur effet de référence.
+
+### Rappels
+
+- Rappel ; Rappel Max ; Herbe Rappel ; Cendresacrée.
+
+### Restauration des PP
+
+- Huile ; Huile Max ; Élixir ; Max Élixir.
+
+### Objets de combat à activation manuelle
+
+- X Attaque ; X Défense ; X Vitesse ; X Précision ; X Spécial (Attaque Spéciale) ; X Sp. Défense.
+- Muscle (Dire Hit) ; Spécial + (Guard Spec.).
+- Flûte Bleue (sommeil) ; Flûte Jaune (confusion) ; Flûte Rouge (attraction).
+
+Les effets de ces objets suivent les paliers, durées et conditions de Noir 2 / Blanc 2, sauf exception déjà décidée pour Sunset Arise. Les objets Miracle Shooter/Wonder Launcher et leurs variantes X 2/X 3/X 6 sont exclus : ils appartiennent à un système spécial multijoueur qui n'est pas dans le périmètre des combats d'aventure.
+
+### Objets de fuite pour les combats sauvages
+
+- Poké Poupée (Poké Doll) ; Queue Skitty (Fluffy Tail) ; Poké Toy.
+
+Ils ne peuvent jamais contourner les interdictions de fuite propres à Sunset Arise.
+
+### Objets volontairement séparés de cet inventaire
+
+- Poké Balls : spécification B6.
+- Baies tenues et déclenchements automatiques : système des objets tenus ; elles ne sont pas traitées comme des consommables activés depuis le sac dans cette liste.
+- Vitamines, objets d'évolution, objets de quête, objets clés, objets de soin hors combat, CT/CS et objets de progression : inventaire global du jeu, pas actions du sac de combat.
+- Objets tenus : spécification dédiée, y compris les interactions avec les capacités et les transformations.
+
+**Statut :** catalogue de référence des familles utilisables en combat établi. La liste finale des objets retenus dans le contenu Sunset Arise, les quantités, prix, méthodes d'obtention et valeurs personnalisées éventuelles restent à définir dans l'inventaire global.
 
 ## 12. Sources de référence
 
