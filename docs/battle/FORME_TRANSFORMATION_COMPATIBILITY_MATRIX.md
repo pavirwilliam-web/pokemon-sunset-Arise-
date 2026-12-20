@@ -1,0 +1,124 @@
+# Compatibilité des transformations et changements de forme en combat
+
+Date : 20 décembre 2026  
+Projet : Pokémon Sunset Arise  
+Statut : règles générales de compatibilité documentées ; espèces disponibles et tests techniques à compléter  
+Références : mécaniques des jeux principaux, avec règles de Méga-Évolution Gen VII et Primo-Résurgence Gen VI comme références propres à ces extensions.
+
+## 1. Objectif et principe général
+
+Ce document définit comment les transformations retenues et les changements de forme Pokémon doivent coexister sans se neutraliser par erreur.
+
+Une transformation temporaire majeure (Méga-Évolution ou Primo-Résurgence) et un changement de forme ordinaire ne doivent pas être confondus. Chaque changement de forme conserve son déclencheur canonique : objet tenu, talent, attaque, seuil de PV, état du terrain ou condition propre à l'espèce.
+
+Le moteur doit représenter la forme active comme un état explicite de l'instance Pokémon. Il ne doit pas appliquer des bonus génériques ou cumuler arbitrairement les statistiques de plusieurs formes.
+
+## 2. Compatibilité entre Méga-Évolution et Primo-Résurgence
+
+Les deux systèmes sont distincts et compatibles dans un même combat :
+
+- Chaque Dresseur peut Méga-évoluer au maximum un Pokémon par combat.
+- Kyogre tenant l'Orbe Bleu et Groudon tenant l'Orbe Rouge subissent automatiquement leur Primo-Résurgence à leur entrée en combat.
+- La Primo-Résurgence ne consomme pas l'utilisation de Méga-Évolution du Dresseur.
+- Un combat peut donc contenir un Pokémon Méga-Évolué et un ou plusieurs Pokémon en forme Primo, y compris du même côté si le format et les équipes le permettent.
+- Kyogre et Groudon peuvent chacun subir leur Primo-Résurgence au cours du même combat.
+- Aucun bouton commun ou compteur partagé ne doit fusionner ces mécaniques.
+
+La règle s'applique à la référence de combat Gen VI pour la Primo-Résurgence et Gen VII pour la Méga-Évolution. La variante de comportement de Pokémon Legends: Z-A n'est pas substituée automatiquement à ces références.
+
+## 3. Cas particulier : Méga-Rayquaza et les météos primordiales
+
+Rayquaza peut Méga-évoluer en connaissant Draco-Ascension, sans Méga-Gemme. Sa forme Méga active le talent Souffle Delta.
+
+Les trois talents météorologiques concernés sont :
+
+- Mer Primaire — Primo-Kyogre ;
+- Terre Finale — Primo-Groudon ;
+- Souffle Delta — Méga-Rayquaza.
+
+Ces météos spéciales peuvent se remplacer entre elles, contrairement aux météos ordinaires qui ne peuvent pas les remplacer. Le moteur météo doit donc traiter explicitement les trois effets comme un groupe de conditions spéciales concurrentes, et appliquer l'ordre de résolution canonique des activations de talents. Il ne doit pas supposer que la première météo spéciale activée est définitivement prioritaire.
+
+Conséquences à conserver :
+- Souffle Delta peut remplacer Mer Primaire ou Terre Finale lorsqu'il s'active.
+- Mer Primaire ou Terre Finale peuvent à leur tour remplacer Souffle Delta lorsqu'ils s'activent ensuite.
+- La météo active dépend des Pokémon et talents encore actifs sur le terrain et de l'ordre des activations ; elle ne doit pas être fixée uniquement par l'ordre de sélection de l'équipe.
+- Les effets propres à chaque météo (annulation des attaques Feu ou Eau, protection des faiblesses des Pokémon Vol) doivent être recalculés lorsque la météo active change.
+
+Cette interaction doit faire partie des tests croisés météo / entrée en combat / changement de Pokémon / activation de talent.
+
+## 4. Changements de forme ordinaires
+
+Les changements de forme Pokémon déjà définis par une espèce, une capacité, un talent, un objet ou une condition restent des mécaniques ordinaires du combat. Ils ne consomment pas l'utilisation de Méga-Évolution du Dresseur, sauf si une règle officielle propre à une mécanique indique explicitement le contraire.
+
+Exemples représentatifs à prendre en charge si les espèces et les formes correspondantes figurent dans le Pokédex de Sunset Arise :
+
+- Déclic Tactique : Exagide passe entre Forme Parade et Forme Assaut selon l'action utilisée.
+- Mode Transe : Darumacho change de forme lorsque les conditions de son talent sont remplies.
+- Météo : Morphéo change de forme et de type selon la météo active.
+- Hydratation / forme de combat : certaines espèces comme Sancoki ou Motisma possèdent des formes dont les changements sont liés à leurs règles propres, souvent hors combat.
+- Banc : Froussardine change de forme lorsque les conditions de son talent sont réunies.
+- Rassemblement : Zygarde peut passer en Forme Parfaite selon les conditions de son talent.
+- Déclic Fringale : Morpeko alterne ses formes selon son talent.
+- Déclic Tactique, Danseuse, Changement de forme par capacité ou par objet : appliquer les déclencheurs exacts de l'espèce concernée.
+
+Cette liste est illustrative et non un catalogue exhaustif. Les règles détaillées de chaque talent, attaque ou objet restent définies dans leurs spécifications respectives.
+
+Un changement de forme ordinaire :
+- ne déclenche pas l'animation de Méga-Évolution ;
+- ne consomme pas la limite d'une Méga-Évolution par Dresseur ;
+- met à jour les caractéristiques, types, talents ou apparences que la forme concernée modifie réellement ;
+- conserve les attributs individuels qui ne sont pas modifiés par la règle canonique ;
+- doit pouvoir revenir à la forme précédente lorsque sa condition de retour est remplie.
+
+## 5. Priorité et cumul des états de forme
+
+Le moteur ne doit pas supposer qu'une instance Pokémon peut empiler toutes les formes possibles.
+
+Règles :
+1. Une forme temporaire est appliquée uniquement si ses conditions canoniques sont remplies.
+2. Les effets d'une forme active sont remplacés ou conservés uniquement selon la règle propre à l'espèce et à la transformation.
+3. Si deux transformations majeures semblent viser la même instance, le moteur vérifie une compatibilité explicite pour cette espèce ; en l'absence de règle officielle, la combinaison est refusée plutôt que cumulée arbitrairement.
+4. Une forme Méga ou Primo possède sa fiche de statistiques, ses types et son talent propres. Les changements de forme ordinaires ne doivent pas écraser cette fiche par accident.
+5. Une transformation qui modifie l'état d'une instance doit être résolue une seule fois par déclenchement ; la restauration d'un état ne doit pas rejouer les événements ni appliquer deux fois les changements.
+6. Les effets de changement de forme qui sont des capacités ou talents ordinaires restent soumis aux règles d'activation, de priorité et de suppression de talents correspondantes.
+
+La compatibilité détaillée entre chaque espèce et ses formes doit être encodée dans les données, et non déduite du seul nom de l'espèce.
+
+## 6. Systèmes non retenus automatiquement
+
+Les systèmes suivants ne sont pas ajoutés au jeu par cette spécification :
+
+- Téracristallisation : explicitement exclue de Sunset Arise.
+- Ultra-Burst : non retenu dans le périmètre actuel ; il dépend d'Ultranécrozélite Z et du système des capacités Z.
+- Capacités Z : non retenues dans le périmètre actuel.
+- Dynamax et Gigamax : non retenus dans le périmètre actuel.
+
+Leur mention sert uniquement à éviter de les confondre avec les changements de forme standards. Leur intégration exigerait une décision de conception distincte. Leur absence ne doit pas empêcher les changements de forme ordinaires des Pokémon compatibles.
+
+## 7. Tests croisés requis avant implémentation
+
+Les tests devront couvrir au minimum :
+
+- Méga-Évolution et Primo-Résurgence dans le même combat ;
+- Kyogre et Groudon en forme Primo dans un même combat double ;
+- Méga-Rayquaza face à Primo-Kyogre et Primo-Groudon, dans les deux ordres d'activation de talents ;
+- remplacement de Mer Primaire par Terre Finale, Souffle Delta, et inversement ;
+- retrait puis retour d'un Pokémon Primo ou Méga ;
+- K.-O., rappel et réanimation selon les règles distinctes de chaque transformation ;
+- changement de forme ordinaire avant et après une Méga-Évolution, uniquement pour les combinaisons officiellement possibles ;
+- capacité Morphing / Imposteur et interdiction de Méga-Évolution d'un Pokémon transformé ;
+- sauvegarde/restauration d'un état sans double application des effets.
+
+Les tests doivent comparer les résultats aux références de génération correspondantes. Les cas qui ne sont pas couverts par une règle officielle documentée doivent rester explicitement signalés comme à trancher, et non recevoir un comportement inventé.
+
+## 8. Sources
+
+- Bulbapedia — Primo-Résurgence et coexistence des systèmes : https://bulbapedia.bulbagarden.net/wiki/Primal_Reversion
+- Bulbapedia — Méga-Évolution, conditions et exceptions : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
+- Bulbapedia — changements de forme : https://bulbapedia.bulbagarden.net/wiki/Forme_change
+- Pokémon Showdown — documentation des formes en combat : https://github.com/smogon/pokemon-showdown/blob/master/data/FORMES.md
+- Serebii — capacités météo de Rubis Oméga / Saphir Alpha : https://www.serebii.net/omegarubyalphasapphire/abilities.shtml
+- Smogon — Souffle Delta : https://www.smogon.com/dex/ss/abilities/delta-stream/
+- Smogon — Mer Primaire : https://www.smogon.com/dex/ss/abilities/primordial-sea/
+
+Ce document est une spécification de compatibilité. Il ne constitue ni une implémentation du moteur ni une validation par tests exécutés.
