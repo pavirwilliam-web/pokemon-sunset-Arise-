@@ -108,18 +108,18 @@ Restent à préciser avec le contenu et les autres spécifications : la liste fi
 
 ### B4 — Récompenses et progression après combat
 
-**Statut : non spécifié de façon complète.**
+**Statut : règles générales documentées ; paramètres numériques et données de contenu à compléter.**
 
-Les documents de combat ne fixent pas le traitement de la progression d'aventure :
+Le document `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` consigne désormais :
+- attribution d'expérience aux Pokémon participants et fonctionnement de l'Exp. Share comme objet tenu dans la référence DS ;
+- gains d'EV, plafonds, recalcul des statistiques et montée de niveau ;
+- apprentissage des capacités avec quatre emplacements et choix de remplacement ;
+- évolution après combat et conditions générales ;
+- récompenses personnalisées de Sunset Arise : ressources après combat sauvage, Poképièces et ressources après combat de dresseur, et expérience du protagoniste attribuée par les quêtes sans expérience directe aux Pokémon ;
+- progression indépendante du protagoniste, niveaux de dresseur 1 à 5 ;
+- conséquences de la défaite et coût des soins conformément à B2.
 
-- attribution et partage de l'expérience ;
-- expérience gagnée selon les participants, le niveau et les règles retenues ;
-- montée de niveau et recalcul des statistiques ;
-- apprentissage d'attaques et choix en cas de dépassement de quatre attaques ;
-- évolution déclenchée par le niveau, si elle survient à ce moment ;
-- récompenses d'argent, objets et récompenses scénarisées ;
-- conséquences de la défaite sur l'argent, la position du joueur, les soins et la reprise ;
-- règles de progression propres aux combats importants.
+Restent à fixer : formule numérique définitive d'expérience et arrondis, présence et disponibilité de certains objets multiplicateurs, seuils d'expérience du protagoniste, montants et tables de récompenses par rencontre, ainsi que les rendements EV détaillés et paramètres d'entraînement retenus.
 
 ### B5 — Intelligence artificielle des adversaires
 
@@ -171,7 +171,7 @@ Ces travaux sont des validations et non des fonctionnalités d'aventure manquant
 
 ## 6. Conclusion
 
-**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. La couche aventure reste à compléter pour B4 à B7 : récompenses et progression, IA, système de capture et paramètres liés au scénario. B2 est documenté au niveau des règles générales de déroulement et B3 dispose désormais d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
+**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. La couche aventure reste à compléter pour B5 à B7 : IA, système de capture et paramètres liés au scénario. B4 dispose désormais d'une spécification générale des récompenses et de la progression ; ses paramètres numériques et données de contenu restent à compléter. B2 est documenté au niveau des règles générales de déroulement et B3 dispose désormais d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
 
 L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de toute cette base de référence.
 
