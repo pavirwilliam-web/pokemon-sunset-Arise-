@@ -133,6 +133,7 @@ Pour les 104 fichiers ayant fait l'objet du contrôle structurel approfondi, le 
 - **Aucun doublon binaire exact parmi les 1 064 PNG** selon les SHA Git.
 - Le workflow d'import historique a validé les archives ZIP avant extraction et contrôlé le nombre de fichiers extraits.
 - Cela ne remplace pas un décodage PNG complet des 1 064 fichiers. Cent quatre fichiers ont été téléchargés et examinés au niveau de leur structure de chunks PNG dans cette passe ; les 960 autres fichiers mesurés ont été contrôlés au niveau de la signature et de l'en-tête IHDR.
+- **Limite de traçabilité :** le CSV actuel ne comporte pas de champ identifiant individuellement les 104 PNG soumis au contrôle des chunks. Le rapport consigne le nombre global, mais ne permet pas de retrouver de façon fiable les 104 chemins à partir du seul index. Ne pas interpréter ce contrôle comme une validation fichier par fichier consultable.
 
 ## 5. Catégorisation et prudence d'interprétation
 
@@ -164,7 +165,9 @@ Les autorisations sont rapportées par le propriétaire du projet comme des perm
 
 ## 8. Échantillons visuels consultés
 
-**62 fichiers** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. L'échantillon couvre les trois packs et plusieurs familles : personnages/PNJ, variantes d'action, Pokémon non humains, objets, effets et autotiles/décors.
+**62 fichiers** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. Répartition par pack : PurpleZaffre Gen 4 : 35 ; VanillaSunshine Gen 4 : 16 ; PurpleZaffre Gen 5 : 11. Répartition par catégorie : 49 personnages/sprites humains probables, 4 Pokémon non humains, 5 objets, 3 effets/animations/décors et 1 autotile/décor.
+
+L'index comporte **22 familles de dimensions**. Les 62 échantillons visuels ne couvrent que **5 familles** (256×256, 128×32, 256×64, 128×128 et 384×320) ; **17 familles n'ont aucun échantillon visuel enregistré**. L'échantillon couvre les trois packs et plusieurs catégories, mais il ne permet pas de conclure à la validation visuelle de toutes les dimensions ou structures.
 
 Exemples représentatifs : `NPC_201_Dawn_bike.png`, `NPC_202_Dawn_run.png`, `boy_fish_offset.png`, `Beach1.png`, `SeaRock.png`, `Object_Plasma_Flag.png` et `Pokemon_Sudowoodo_Roadblock.png`.
 
