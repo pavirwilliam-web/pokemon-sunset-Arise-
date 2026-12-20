@@ -118,52 +118,71 @@ Pour chaque catégorie, indiquer :
 
 **Bilan de remise :** les deux livrables (`TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`) ont été remis et leur cohérence a fait l'objet d'un audit croisé. Les 1 064 dimensions sont renseignées ; les limites de contrôle restent explicites. La mission d'inventaire technique est donc livrée et l'inspection visuelle exhaustive est acquise ; la certification complète des PNG reste à faire. IA2 attend une nouvelle instruction avant tout autre travail.
 
-### Troisième mission : inventaire général détaillé du jeu hors combat — EN COURS
+### Troisième mission : audit ciblé des lacunes et documentation des ressources hors combat — EN COURS
 
-**Autorisation du propriétaire :** IA numéro 2 commence cette mission immédiatement, en parallèle de la clôture de la documentation des mécaniques par ChatGPT. Il n'est pas nécessaire d'attendre la fin de cette documentation pour inventorier les ressources et systèmes hors combat.
+**Autorisation du propriétaire :** mission réduite et recentrée, avec deux priorités supplémentaires expressément validées : vérifier la couverture et la compatibilité de l'interface Galar téléchargée, et exploiter la documentation officielle/amont des projets déjà réutilisés.
 
-**Statut opérationnel : EN COURS — autorisation confirmée par le propriétaire.** IA2 poursuit cette troisième mission pendant que ChatGPT termine la documentation des mécaniques. Elle n'a pas à attendre la clôture des documents de combat.
+**Principe directeur : éviter tout travail redondant.** Le rapport `docs/GENERAL_ASSETS_AUDIT.md`, l'audit et l'index DS, les notices de provenance/crédits et les documentations amont constituent le point de départ. Ne pas refaire les comptages, dimensions ou inventaires déjà fiables. Ne pas produire une documentation parallèle si la documentation du projet source répond déjà au besoin.
 
-**Ordre de travail immédiat :**
-1. Commencer par l'inventaire détaillé des **2 726 ressources Pokémon d'exploration Gen 9** sous `assets/pokemon/overworld/gamedatapacks/gen9/` : sous-dossiers, formats, dimensions, variantes, identifiants, métadonnées, doublons et niveau réel d'inspection. Distinguer sprites d'exploration, formes et variantes ; ne pas présumer que chaque fichier est une ressource distincte ou directement utilisable.
-2. Inventorier les cartes, zones, décors et données cartographiques réellement présents, puis comparer avec les besoins déjà consignés dans les documents du projet.
-3. Inventorier les ressources d'interface hors combat, les icônes, illustrations et polices, sans refaire les comptages déjà fiables.
-4. Inventorier les ressources audio et leurs métadonnées ; signaler explicitement toute absence de fichiers ou de moyens de lecture/inspection.
-5. Consolider les systèmes et outils hors combat, puis réunir les résultats dans l'index central et le rapport général.
+#### 1. Vérification prioritaire de l'interface Galar téléchargée
 
-Chaque étape doit être factuelle, sans importation ni modification d'assets, et ses résultats doivent être intégrés au livrable consolidé de la troisième mission.
+Ressources ciblées : `assets/ui/galar/montmoguri/graphics/` (122 fichiers selon l'audit existant), avec les notices et références amont déjà présentes, notamment `docs/third-party/montmoguri/IMPORT_SOURCE.md` et `CREDITS.md`.
 
-**Point de départ obligatoire :** réutiliser le rapport déjà accepté `docs/GENERAL_ASSETS_AUDIT.md`, les deux livrables de l'audit DS et les inventaires existants. Ne pas recommencer les comptages déjà établis sans raison ; vérifier leur actualité et compléter les lacunes.
+- Examiner les fichiers et la documentation amont pour établir quels écrans et composants sont effectivement couverts : menus, HUD, sac, équipe, stockage/boîtes, résumé Pokémon, Pokédex, carte, dialogues/fenêtres, popups et navigation mobile, selon ce qui existe réellement.
+- Comparer cette couverture aux systèmes déjà spécifiés dans le projet. Distinguer les éléments couverts, partiellement couverts, absents et non requis à ce stade.
+- Vérifier les formats, tailles, dépendances, conventions et contraintes décrites par le projet source, ainsi que les hypothèses d'intégration qu'on peut établir sans moteur.
+- Évaluer la compatibilité technique à deux niveaux : (a) ce qui est vérifiable maintenant à partir des fichiers et de la documentation ; (b) ce qui ne pourra être confirmé qu'après choix du moteur et essai sur navigateur/Android.
+- Ne jamais qualifier l'interface de « compatible » ou « prête à intégrer » sans preuve. Ne pas lancer de conversion, adaptation, intégration ou test moteur.
 
-**Objectif :** produire un inventaire factuel, aussi complet que possible, de tout ce qui existe déjà dans le dépôt et de tout ce qui sera nécessaire au jeu hors combat, sans commencer le développement.
+Livrable : une matrice courte « besoin du jeu / ressource présente / couverture / compatibilité vérifiable / réserve ou dépendance ». Recommander seulement les vérifications réellement bloquantes avant de pouvoir démarrer l'architecture ou le développement.
 
-**Périmètre à couvrir :**
-1. Région, île, villes, routes, cartes, zones, décors et données cartographiques.
-2. Protagoniste, personnages, PNJ, sprites humains et animations d'exploration.
-3. Sprites Pokémon d'exploration, formes, variantes, correspondances d'identifiants et métadonnées.
-4. Interfaces, menus, HUD, sac, équipe, Pokédex, carte, dialogues et navigation mobile.
-5. Musiques, ambiances, bruitages et effets sonores : formats, durées, fréquence, organisation et éventuelles licences.
-6. Objets, icônes, illustrations, polices et autres ressources visuelles.
-7. Données et systèmes hors combat : dialogues, événements, quêtes, rencontres, boutiques, soins, progression du protagoniste, sauvegardes, paramètres, localisation et distribution.
-8. Code, bibliothèques, outils et formats déjà présents qui pourraient soutenir ces systèmes, sans choisir encore le moteur final.
+#### 2. Exploitation des documentations des projets et ressources déjà réutilisés
 
-**Pour chaque ressource ou famille :** indiquer le chemin exact, le nombre de fichiers, le format et les dimensions/métadonnées pertinentes, le niveau de contrôle réellement effectué, l'état (utilisable en l'état, incomplet, provisoire, à convertir, à vérifier, absent/non trouvé), les dépendances, les crédits et les restrictions connues. Distinguer clairement constat, hypothèse et besoin futur. Ne pas présenter « non trouvé dans le dépôt » comme « inexistant » sans preuve.
+Identifier les projets externes déjà importés ou dont une part importante est réutilisée, puis consulter en priorité leurs documentations existantes : guides d'installation/intégration, formats et structures, métadonnées, dépendances, limites, licences, crédits et recommandations des auteurs.
 
-**Livrables :**
-- Mettre à jour le rapport général existant si cela évite les doublons.
-- Préparer un index structuré central (CSV ou JSON) des ressources et systèmes inventoriés, en privilégiant une source de données unique plutôt que plusieurs listes redondantes.
-- Fournir une synthèse des éléments disponibles, manquants, incertains et des décisions à prendre.
-- Signaler explicitement les catégories qui nécessitent encore une inspection visuelle, une lecture binaire, un test de lecture audio ou un contrôle dans un moteur.
+Point de départ non exhaustif :
+- GameDataPacks Gen9 et ses notices amont/provenance ;
+- Montmoguri / ressources UI Galar et projet source `pokeemerald-expansion` ;
+- PokéSprite et ses fichiers README/licence ;
+- packs de sprites humains DS et leurs crédits/notices ;
+- toute autre ressource déjà identifiée dans `docs/GENERAL_ASSETS_AUDIT.md` et les notices `docs/third-party/`.
 
-**Limites :**
-- Ne modifier, déplacer, supprimer, convertir ou importer aucun asset source.
-- Ne modifier aucun document de `docs/battle/` et ne pas intervenir sur les spécifications de combat.
-- Ne pas coder de moteur, de lecteur d'animation ou de système de jeu.
-- Ne pas inventer le scénario ni sélectionner les personnages ou Pokémon du contenu.
-- Ne pas choisir définitivement le moteur ni prendre de décisions créatives à la place du propriétaire.
+Pour chaque source, relever uniquement :
+1. le projet d'origine et les liens/documents de référence ;
+2. ce que le projet fournit réellement et à quelle partie de Sunset Arise cela peut servir ;
+3. les prérequis, formats, dépendances ou règles d'utilisation indispensables ;
+4. les limites de compatibilité ou d'adaptation connues ;
+5. les crédits/licences/restrictions à préserver ;
+6. les informations absentes qui empêcheraient réellement de réutiliser la ressource.
+
+Ne pas recopier les documentations amont. Fournir un résumé utile et des liens vers les documents sources. Ne pas supposer qu'un code ou système du projet d'origine a été importé lorsque seuls ses graphismes ou données le sont.
+
+#### 3. Audit limité des lacunes hors combat réellement utiles
+
+Réutiliser les audits et notices existants pour contrôler seulement les lacunes qui pourraient empêcher la préparation de l'architecture ou le démarrage ultérieur du jeu : ressources cartographiques et audio non encore localisées dans le dépôt, données/systèmes hors combat insuffisamment décrits, dépendances techniques importantes, provenance ou conditions d'utilisation manquantes.
+
+- Distinguer « non trouvé dans le dépôt » de « inexistant » ; demander confirmation uniquement si cette distinction change une décision nécessaire.
+- Ne pas refaire l'inventaire détaillé des 2 726 sprites Pokémon Gen9 ni celui des 1 064 PNG DS.
+- Ne pas refaire les comptages UI Galar, PokéSprite, icônes ou autres familles déjà recensées.
+- Ne pas entreprendre de mesures exhaustives, inspection pixel par pixel ou contrôles approfondis qui ne sont pas nécessaires à une décision immédiate.
+- Les éléments utiles plus tard mais non bloquants doivent être classés « à traiter après choix du moteur » ou « avant intégration », sans devenir des chantiers immédiats.
+
+#### Livrables et périmètre
+
+- Mettre à jour `docs/GENERAL_ASSETS_AUDIT.md` uniquement si une correction ou une information nouvelle utile évite une redondance ; ne pas créer un second inventaire général.
+- Si un index central existe déjà ou est en préparation, le compléter seulement avec les champs manquants réellement utiles ; ne pas dupliquer les listes existantes.
+- Remettre une synthèse priorisée : « nécessaire avant architecture », « nécessaire avant développement/intégration », « à traiter plus tard », « déjà couvert par la documentation amont ».
+- Citer les chemins et liens exacts des sources consultées et indiquer ce qui a réellement été lu ou vérifié.
+
+**Limites obligatoires :**
+- Ne modifier, déplacer, supprimer, convertir ou importer aucun asset.
+- Ne modifier aucun fichier de `docs/battle/` ni aucune spécification de combat.
+- Ne coder aucun moteur, lecteur d'animation ou système de jeu ; ne pas intégrer l'interface.
+- Ne choisir ni moteur ni solution créative à la place du propriétaire.
+- Ne pas inventer le scénario, les personnages ou le contenu.
 - Ne jamais toucher à l'ancien projet Toryguite.
 
-IA numéro 2 travaille sur cet inventaire jusqu'à remise d'un livrable consolidé, puis attend la revue et les instructions de coordination.
+IA2 poursuit cette mission ciblée jusqu'à remise d'une synthèse consolidée, puis attend la revue et les instructions de coordination.
 
 ### Livrable attendu
 
