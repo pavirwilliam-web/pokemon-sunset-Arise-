@@ -946,3 +946,16 @@ Les six fichiers `0025sf_03.png` à `0025sf_08.png` sont des entrées supplémen
 
 **Prochaine étape technique :** établir un index exploitable reliant chaque nom de fichier à son espèce/forme/variante, puis examiner visuellement les spritesheets et relever leur séquençage. Ne pas coder l'animation ou les followers avant cette vérification.
 
+#### 10.12.1. Examen visuel initial des spritesheets
+
+Quatre spritesheets représentatives ont été récupérées depuis le dépôt public et affichées pour contrôle : Bulbizarre (`0001.png`), Pikachu (`0025.png`), une variante femelle shiny de Pikachu (`0025sf_03.png`) et Dracaufeu (`0006.png`). Une autre espèce tardive, Terapagos (`1025.png`), a également été contrôlée visuellement.
+
+Constats confirmés sur cet échantillon :
+- Chaque fichier examiné est une image PNG de **128 × 128 pixels**.
+- Les images montrent une grille régulière de **4 colonnes × 4 rangées** ; à cette résolution, chaque cellule de la grille mesure 32 × 32 pixels.
+- Les rangées présentent des orientations/poses distinctes et les colonnes semblent regrouper les frames d'une séquence. Il s'agit d'une observation visuelle, pas encore d'une table de correspondance directionnelle validée.
+- Les variantes femelles/shiny suivent le même format de spritesheet sur les exemples examinés.
+- Certaines cellules peuvent contenir des poses très proches ou répétées ; il faudra mesurer les différences frame par frame avant de définir la cadence et les frames d'animation.
+
+**Ce qui n'est pas encore validé :** correspondance exacte rangée → direction (bas/haut/gauche/droite), ordre de lecture des frames, frame d'attente, nombre de frames réellement animées, gestion des transparences/ombres, comportement des espèces volantes ou aquatiques, et cohérence de toutes les 2 726 images. Ne pas coder un contrôleur d'animation sur la seule base de cet échantillon.
+
