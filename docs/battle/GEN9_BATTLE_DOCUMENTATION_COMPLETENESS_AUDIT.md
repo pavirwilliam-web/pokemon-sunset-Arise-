@@ -133,7 +133,7 @@ Le document `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` consigne désormais :
 - progression indépendante du protagoniste, niveaux de dresseur 1 à 5 ;
 - conséquences de la défaite et coût des soins conformément à B2.
 
-Restent à fixer : tests numériques de conformité de la formule Gen V et de ses arrondis, présence et disponibilité de certains objets multiplicateurs, seuils d'expérience du protagoniste, montants et tables de récompenses par rencontre, ainsi que les rendements EV détaillés et paramètres d'entraînement retenus.
+Un premier vecteur numérique de référence est désormais consigné dans la section 2.4 de `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` : Zekrom niveau 62 (rendement 306) contre un bénéficiaire niveau 55, donnant 4 339 XP sans bonus de provenance et 7 376 XP avec le bonus d'échange interlangue. Ce contrôle valide ce cas de base, mais ne remplace pas une batterie complète de tests. Restent à fixer : tests numériques de conformité de la formule Gen V et de ses arrondis, présence et disponibilité de certains objets multiplicateurs, seuils d'expérience du protagoniste, montants et tables de récompenses par rencontre, ainsi que les rendements EV détaillés et paramètres d'entraînement retenus.
 
 ### B5 — Intelligence artificielle des adversaires
 
