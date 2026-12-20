@@ -1,4 +1,9 @@
-# Spécification fonctionnelle — Téracristallisation Gen 9
+# Téracristallisation — mécanique exclue de Sunset Arise
+
+**Décision de conception :** la Téracristallisation n'est pas retenue dans Pokémon Sunset Arise. Elle ne doit pas être proposée dans les combats, les menus, les rencontres ou les données de Pokémon.
+
+Ce fichier est conservé uniquement comme trace de l'analyse technique antérieure de la mécanique Gen 9. Son contenu ci-dessous est une référence de recherche historique, et non une spécification applicable au jeu.
+
 
 ## 1. Portée et sources
 
@@ -184,3 +189,6 @@ Documents Sunset Arise connexes :
 - `docs/battle/GEN9_ABILITIES_FUNCTIONAL_SPECIFICATION.md`
 
 Analyse statique des sources uniquement. Aucun moteur n'a été programmé, aucun combat n'a été simulé exhaustivement et aucune équivalence exacte avec les jeux Nintendo n'est certifiée.
+
+
+**Statut final : EXCLUE.** Les informations techniques ci-dessus ne doivent pas être implémentées dans Sunset Arise, sauf décision future explicite de l'utilisateur. La Méga-Évolution, documentée séparément, est la mécanique de transformation retenue.
