@@ -273,14 +273,14 @@ Conséquences à préserver :
 
 ### Capacités
 
-- **Sheer Force / Sans Limite** : l’attaque peut recevoir le marqueur de bonus si elle possède un effet secondaire admissible ; lorsque le lanceur possède cette capacité et que l’attaque en bénéficie, les effets secondaires sont supprimés par `suppressingSecondaries()`. Le bonus de puissance et la suppression des effets secondaires forment une seule interaction cohérente.
+- **Sheer Force / Sans Limite** : si l’attaque possède des effets secondaires admissibles, la capacité retire de la fiche active `secondaries` et `self` (avec une exception dédiée pour `Clangorous Soulblaze`), marque l’attaque, puis augmente sa puissance. Les événements secondaires après l’attaque sont également supprimés via `suppressingSecondaries()`. Il faut reproduire ensemble le bonus de puissance et la suppression des effets concernés.
+- **Serene Grace / Sérénité** : double les chances de chaque entrée de `secondaries` et, séparément, la chance d’un effet `self` lorsqu’une chance est définie. Cette modification se fait sur la fiche active de l’attaque.
 - **Shield Dust / Écran Poudre** : `onModifySecondaries` filtre les effets pour ne conserver que ceux qui sont marqués `self` ; les effets dirigés contre la cible sont donc neutralisés.
 
 ### Objets
 
 - **Covert Cloak / Cape Obscure** : applique le même filtrage des effets secondaires que Shield Dust, en préservant les effets `self`.
-- **King’s Rock / Roche Royale** : peut ajouter un effet secondaire d’apeurement aux attaques admissibles via `onModifyMove` ; ce comportement est dynamique et n’est pas nécessairement écrit dans la fiche de base de chaque attaque.
-- **Razor Fang / Croc Rasoir** : doit être audité avec le même principe d’effet secondaire ajouté dynamiquement lorsqu’il est équipé ; il ne faut pas coder les seuls effets de la fiche statique.
+- **King’s Rock / Roche Royale** et **Razor Fang / Croc Rasoir** : chacun peut ajouter un effet secondaire d’apeurement à 10 % aux attaques non statut admissibles via `onModifyMove`, sauf si un effet d’apeurement existe déjà. Ce comportement est dynamique et n’est pas nécessairement écrit dans la fiche de base de chaque attaque.
 
 ### Événements après l’attaque
 
