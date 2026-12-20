@@ -713,3 +713,27 @@ Sources page-level detail:
 Sur les 23 formes DLC inventoriées, 13 ont désormais une page PokeStats qui annonce explicitement quatre animations pixel communautaires Black/White : Chimecho, Absol Z, Garchomp Z, Lucario Z, Heatran, Darkrai, Golurk, Meowstic mâle, Meowstic femelle, Golisopod, Zeraora, Scovillain et Baxcalibur.
 
 Ce bilan concerne l'existence annoncée des liens et dimensions sur les pages, pas le téléchargement effectif ni une validation des octets. Les 10 autres formes DLC restent à rechercher/contrôler. La page PokeStats et ses liens ne confèrent pas de licence générale de redistribution. Aucune copie binaire n'a été transférée au dépôt Sunset Arise pendant cet audit.
+
+
+### 10.8. Contrôle final des 10 formes DLC restantes — 20 décembre 2026
+
+Contrôle complémentaire des pages PokeStats et de leurs sections de sprites. Résultat strict : aucune des dix formes ci-dessous n'a été confirmée comme disposant d'un lot de quatre GIF pixel communautaires animés (face, dos, face shiny, dos shiny).
+
+| Forme DLC | ID PokeAPI | Résultat du contrôle | Référence |
+|---|---:|---|---|
+| Mega Raichu X | 10304 | Quatre sprites principaux référencés ; une seule entrée Showdown frontale. Aucun lot de quatre GIF pixel animé confirmé. | https://pokestats.gg/sprites/raichu-mega-x |
+| Mega Raichu Y | 10305 | Quatre sprites principaux référencés ; une seule entrée Showdown frontale. Aucun lot de quatre GIF pixel animé confirmé. | https://pokestats.gg/sprites/raichu-mega-y |
+| Mega Staraptor | 10308 | Une animation Showdown WebP frontale signalée ; quatre sprites communautaires Black/White fixes en PNG, pas quatre GIF animés. | https://pokestats.gg/sprites/staraptor-mega |
+| Mega Crabominable | 10315 | Quatre vues principales et quatre vues Showdown indiquées ; pas de preuve d'un lot de quatre GIF pixel communautaires animés. | https://pokestats.gg/sprites/crabominable-mega |
+| Mega Magearna | 10317 | La page de forme et l'index Magearna montrent des ressources, mais aucun lot de quatre GIF pixel communautaires propre à cette Méga n'est établi. | https://pokestats.gg/pokemon/magearna-mega |
+| Mega Magearna Original Color | 10318 | La page montre les quatre vues de modèle 3D et quatre WebP animés Legends: Z-A ; ce ne sont pas des GIF pixel art. Aucun lot pixel animé confirmé. | https://pokestats.gg/pokemon/magearna-original-mega |
+| Mega Glimmora | 10321 | Quatre vues principales/Showdown référencées, sans preuve de quatre GIF pixel communautaires animés. | https://pokestats.gg/sprites/glimmora-mega |
+| Mega Tatsugiri (Curly) | 10322 | La page de la forme Mega présente les ressources Legends: Z-A en modèle 3D/WebP animé ; aucun lot de quatre GIF pixel communautaires confirmé. | https://pokestats.gg/pokemon/tatsugiri-curly-mega |
+| Mega Tatsugiri (Droopy) | 10323 | La page de la forme Mega présente les ressources Legends: Z-A en modèle 3D/WebP animé ; aucun lot de quatre GIF pixel communautaires confirmé. | https://pokestats.gg/pokemon/tatsugiri-droopy-mega |
+| Mega Tatsugiri (Stretchy) | 10324 | Quatre vues fixes et quatre WebP animés Legends: Z-A (256×256) ; il s'agit de rendu 3D, pas de sprites pixel GIF. | https://pokestats.gg/pokemon/tatsugiri-stretchy-mega |
+
+Pages vérifiées en complément : https://pokestats.gg/sprites/raichu-mega-x ; https://pokestats.gg/sprites/raichu-mega-y ; https://pokestats.gg/sprites/staraptor-mega ; https://pokestats.gg/sprites/glimmora-mega ; https://pokestats.gg/sprites/crabominable-mega ; https://pokestats.gg/sprites/magearna ; https://pokestats.gg/pokemon/magearna-original-mega ; https://pokestats.gg/pokemon/tatsugiri-stretchy-mega ; pages Mega Tatsugiri Curly et Droopy accessibles depuis les liens de formes du Pokédex PokeStats.
+
+**Bilan DLC mis à jour :** les 23 formes DLC ont toutes fait l'objet d'une passe de recherche. Treize disposent d'une page qui annonce quatre GIF pixel communautaires animés ; les dix autres n'ont pas de lot de quatre GIF pixel animés confirmé dans les pages examinées. Cela ne prouve pas qu'aucune ressource communautaire alternative n'existe ailleurs.
+
+**Transfert inchangé :** aucun de ces fichiers n'a été téléchargé ni copié dans le dépôt Sunset Arise. Les pages de référence ne constituent pas une autorisation de redistribution. La prochaine étape technique reste l'obtention effective des octets depuis une source accessible, puis la vérification des droits avant toute publication.
