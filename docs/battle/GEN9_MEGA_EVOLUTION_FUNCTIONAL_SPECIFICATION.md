@@ -28,9 +28,19 @@ Selon les règles Pokémon de référence :
 - Une exception canonique existe pour Rayquaza : il doit connaître Draco-Ascension et n'a pas besoin d'une Méga-Gemme correspondante.
 - L'affection ou le bonheur ne constituent pas une condition mécanique obligatoire dans les jeux principaux.
 
-La liste des Méga-Évolutions disponibles, des Méga-Gemmes, des dispositifs des personnages adverses et des exceptions d'espèces sera établie dans les données de contenu. Aucun catalogue partiel n'est considéré comme définitif ici.
+### 2.1 Périmètre du catalogue officiel de référence
 
-## 2.1 Déblocage et obtention dans l'aventure Sunset Arise
+Décision validée : le catalogue de référence de Sunset Arise doit couvrir **toutes les Méga-Évolutions officielles**, sans se limiter aux formes historiques de Pokémon X/Y et Pokémon Rubis Oméga / Saphir Alpha. Cela inclut également les formes introduites dans Pokémon Legends: Z-A et son contenu additionnel Mega Dimension, ainsi que les formes distribuées officiellement par événement ou récompense en ligne.
+
+Ce choix définit l'étendue du catalogue de référence à étudier ; il **ne signifie pas** que toutes les espèces concernées seront automatiquement présentes, capturables ou utilisables dans Sunset Arise. Pour chaque forme, l'inventaire de contenu devra vérifier que l'espèce de base figure dans le Pokédex retenu pour le jeu, puis décider de sa disponibilité, de sa Méga-Gemme et de son obtention dans l'aventure. Aucune espèce ne doit être ajoutée au Pokédex du jeu uniquement parce qu'elle possède une Méga-Évolution officielle.
+
+Repère documentaire au 20 décembre 2026 : le Pokédex Méga-Évolution de Pokémon Legends: Z-A, après le DLC Mega Dimension, répertorie 93 entrées de Méga-Évolution, dont certaines formes alternatives d'une même espèce et des formes liées à des distributions événementielles. Ce nombre est un repère du catalogue Z-A, pas le nombre de Méga-Évolutions qui seront nécessairement jouables dans Sunset Arise.
+
+La liste exhaustive devra être conservée sous forme de données structurées avec, au minimum : espèce de base, identifiant de forme Méga, Méga-Gemme ou condition spéciale, types, statistiques de base, talent, source officielle et statut de disponibilité envisagé dans Sunset Arise. Les formes alternatives (par exemple X/Y ou autres variantes) doivent être des entrées distinctes lorsqu'elles ont des règles ou objets différents.
+
+La liste des Méga-Évolutions disponibles dans le jeu, des Méga-Gemmes, des dispositifs des personnages adverses et des exceptions d'espèces sera établie dans les données de contenu. Aucun catalogue partiel n'est considéré comme définitif ici.
+
+## 2.2 Déblocage et obtention dans l'aventure Sunset Arise
 
 Le protagoniste obtient le **Méga-Anneau** à un moment de sa progression. Cet objet-clé débloque la possibilité d'utiliser la Méga-Évolution ; il ne remplace pas la Méga-Gemme spécifique que chaque Pokémon compatible doit tenir.
 
@@ -42,7 +52,7 @@ Les Méga-Gemmes sont des objets à découvrir et à collectionner dans l'aventu
 
 Ces sources de récompenses sont des catégories prévues, pas une liste exhaustive ni une attribution déjà fixée à chaque quête, emplacement ou dominant. Les emplacements, conditions de découverte, récompenses précises et liste complète des Méga-Gemmes seront définis avec les données de contenu. Le Méga-Anneau et les Méga-Gemmes doivent être enregistrés dans la progression et l'inventaire du joueur.
 
-## 2.2 Disponibilité en combat et interface
+## 2.3 Disponibilité en combat et interface
 
 Pour le protagoniste, la Méga-Évolution devient accessible uniquement après l'obtention du Méga-Anneau. Il faut également que le Pokémon actif soit compatible et tienne la Méga-Gemme correspondante (sauf exception canonique explicitement gérée, telle que Rayquaza), et que le protagoniste n'ait pas déjà utilisé sa Méga-Évolution pendant ce combat.
 
@@ -165,7 +175,10 @@ Ces paramètres ne doivent pas être inventés avant que les données de contenu
 
 ## 9. Sources
 
-- Pokémon — présentation officielle de la Méga-Évolution et des objets requis : https://mega.pokemon.com/en-us/
+- Pokémon — présentation officielle de la Méga-Évolution et des objets requis : https://mega.pokemon.com/fr-fr/
+- Pokémon Legends: Z-A — présentation officielle du DLC Mega Dimension et des nouvelles Méga-Évolutions : https://legends.pokemon.com/en-us/dlc
+- Bulbapedia — Pokédex Méga-Évolution mis à jour avec Mega Dimension (93 entrées, dont formes événementielles) : https://bulbapedia.bulbagarden.net/wiki/MEdex
+- Serebii — inventaire des nouvelles Méga-Évolutions de Mega Dimension : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
 - Bulbapedia — règles générales et différences de génération : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
 - Bulbapedia — activation, propriétés, changements de statistiques et différences entre générations : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
 - Pokémon.com — glossaire officiel : la Méga-Évolution peut modifier le type, les statistiques et le talent : https://www.pokemon.com/us/play-pokemon/about/video-game-glossary
