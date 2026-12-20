@@ -958,6 +958,7 @@ Constats confirmés sur cet échantillon :
 - Certaines cellules peuvent contenir des poses très proches ou répétées ; il faudra mesurer les différences frame par frame avant de définir la cadence et les frames d'animation.
 
 **Ce qui n'est pas encore validé :** correspondance exacte rangée → direction (bas/haut/gauche/droite), ordre de lecture des frames, frame d'attente, nombre de frames réellement animées, gestion des transparences/ombres, comportement des espèces volantes ou aquatiques, et cohérence de toutes les 2 726 images. Ne pas coder un contrôleur d'animation sur la seule base de cet échantillon.
+
 #### 10.12.2. Comparaison élargie des spritesheets
 
 Un second échantillon de neuf espèces a été récupéré depuis le dépôt et affiché : Salamèche (0004), Carapuce (0007), Rattata (0019), Léviator (0130), Ptéra (0142), Ronflex (0143), Ho-Oh (0250), Larméléon (0816) et Terapagos (1025).
@@ -969,6 +970,6 @@ Constats supplémentaires sur ces neuf fichiers :
 - Les espèces volantes (Ptéra, Ho-Oh) et aquatiques (Léviator) conservent la même organisation générale apparente. Cela ne prouve pas que le pack fournisse des états de vol/nage séparés ni que ces états soient déclenchés par un contrôleur commun.
 - Les espèces de grande silhouette et les petites espèces restent contenues dans les cellules apparentes de 32 × 32 ; l'alignement du point d'ancrage et la position au sol doivent encore être mesurés.
 
-**Conclusion de cette passe :** la grille 4 × 4 est fortement corroborée par douze exemples visuels au total (les cinq du contrôle initial et les neuf de cette comparaison, avec Terapagos présent dans les deux échantillons, soit treize contrôles d'affichage mais douze espèces/fichiers distincts). L'organisation en quatre vues et quatre colonnes de frames est une hypothèse de travail plausible, pas une spécification d'animation validée. Aucune correspondance directionnelle ni cadence ne doit encore être codée.
+**Conclusion de cette passe :** la grille 4 × 4 est fortement corroborée par douze exemples visuels au total (les cinq du contrôle initial et les neuf de cette comparaison, avec Terapagos présent dans les deux échantillons, soit treize contrôles d'affichage, douze espèces et treize fichiers distincts). L'organisation en quatre vues et quatre colonnes de frames est une hypothèse de travail plausible, pas une spécification d'animation validée. Aucune correspondance directionnelle ni cadence ne doit encore être codée.
 
 **Étape suivante recommandée :** effectuer une comparaison déterministe des pixels des 16 cellules sur un échantillon plus large, relever les cellules strictement identiques et les différences, puis confronter les orientations à des repères visuels fiables. Ensuite seulement, produire une spécification de découpage et d'animation, avec une liste explicite des exceptions.
