@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const ts = require(path.join(process.argv[2], 'node_modules/typescript'));
+const ts = require(path.resolve(process.argv[2], 'node_modules/typescript'));
 const snapshot = path.resolve(process.argv[2]);
 const databasePath = path.resolve('data/battle/gen9_battle_database.json');
 const outputPath = path.resolve('data/battle/gen9_behavior_source_map.json');
