@@ -164,3 +164,56 @@ Ne pas inventer de contenu de scénario, ne pas démarrer le prototype ou le jeu
 - APK et .exe : objectifs futurs, pas immédiats.
 
 La règle de réussite n'est pas d'aller vite : c'est de ne passer à l'étape suivante que lorsque les éléments nécessaires à la direction créative et technique sont réunis et vérifiés.
+
+## 8. Registre des sprites Pokémon et des Méga-Évolutions de Pokémon Legends: Z-A
+
+Date de mise à jour : 20 décembre 2026.
+
+### Archive Pokémon Showdown reçue
+
+Archive : `PokeAPI-sprites-sprites-pokemon-other-showdown.zip` (renvoyée le 20 décembre 2026).
+
+Inventaire vérifié :
+- Taille : 100 720 624 octets (environ 100,7 Mo).
+- 1 000 fichiers GIF dans le dossier `showdown/`.
+- 998 GIF animés et 2 GIF à image unique.
+- Noms de fichiers majoritairement numériques, avec quelques suffixes de formes.
+- Les dimensions et durées d'animation varient.
+- Cette archive constitue une collection de sprites Showdown utile comme ressource de référence, mais elle ne constitue pas à elle seule un Pokédex animé complet.
+- L'archive ne permet pas, sur la seule base de son inventaire de noms, de confirmer la présence de chaque Méga-Évolution de Pokémon Legends: Z-A. Le rapprochement individuel des identifiants avec les formes officielles reste à faire.
+- Aucun sprite de dos n'est confirmé par cet inventaire ; ne pas considérer cette archive comme un pack front/back complet.
+- Provenance : dépôt communautaire Pokémon Showdown/PokéAPI. Les droits de réutilisation et conditions de redistribution des sprites doivent être vérifiés avant toute intégration dans une version distribuée de Sunset Arise.
+
+### Méga-Évolutions inédites du jeu principal Pokémon Legends: Z-A
+
+Liste de suivi des 26 nouvelles Méga-Évolutions introduites dans le jeu principal :
+1. Méga-Méganium
+2. Méga-Emboar
+3. Méga-Aligatueur
+4. Méga-Barbicha? 
+
+Correction : la liste de référence complète à suivre est :
+- Méga-Méganium
+- Méga-Emboar
+- Méga-Aligatueur
+- Méga-Barbicha? 
+
+À ne pas utiliser comme inventaire validé tant que chaque nom n'a pas été contrôlé sur une source officielle ou spécialisée fiable. Liste de référence publiée : https://www.gamesradar.com/games/pokemon/pokemon-legends-z-a-mega-evolution-mega-evolved-pokemon/ et https://www.serebii.net/legendsz-a/ .
+
+### Méga-Évolutions supplémentaires du DLC Méga-Dimension
+
+Formes recensées dans la liste spécialisée Serebii :
+- Méga-Raichu X
+- Méga-Raichu Y
+- Méga-Cheniselle? 
+
+Liste à reprendre et contrôler avant de considérer le registre comme exhaustif : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
+
+### Statut du travail sur les sprites Z-A
+
+- Registre des nouvelles formes Z-A : à intégrer dans l'inventaire général des formes Pokémon.
+- Vérification de présence dans l'archive Showdown : non terminée.
+- Front et dos animés pour chaque forme : non vérifiés.
+- Variantes chromatiques : non vérifiées.
+- Ressources officielles ou fan-made réutilisables légalement : provenance et licences à examiner.
+- Ne pas marquer une forme comme « sprite obtenu » sur la seule base de sa présence dans une liste de formes ou d'un identifiant non rapproché.
