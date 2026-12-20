@@ -737,3 +737,39 @@ Pages vérifiées en complément : https://pokestats.gg/sprites/raichu-mega-x ; 
 **Bilan DLC mis à jour :** les 23 formes DLC ont toutes fait l'objet d'une passe de recherche. Treize disposent d'une page qui annonce quatre GIF pixel communautaires animés ; les dix autres n'ont pas de lot de quatre GIF pixel animés confirmé dans les pages examinées. Cela ne prouve pas qu'aucune ressource communautaire alternative n'existe ailleurs.
 
 **Transfert inchangé :** aucun de ces fichiers n'a été téléchargé ni copié dans le dépôt Sunset Arise. Les pages de référence ne constituent pas une autorisation de redistribution. La prochaine étape technique reste l'obtention effective des octets depuis une source accessible, puis la vérification des droits avant toute publication.
+
+
+### 10.9. Recontrôle direct de l'arborescence complète Showdown PokeAPI — 20 décembre 2026
+
+Nouvel audit effectué directement via l'arbre Git récursif du dépôt public PokeAPI/Sprites, sur le SHA de dossier Showdown `fd7003b1d05b68e0f632807e18aa12788378abfe`. Réponse GitHub : 6 303 entrées d'arbre, `truncated=false`. Les comptes ci-dessous sont donc issus de l'arborescence complète reçue, et non d'une page de navigation limitée à 1 000 éléments.
+
+**Décompte des fichiers GIF :**
+
+| Dossier | GIF |
+|---|---:|
+| `showdown/` — face normale | 1 476 |
+| `showdown/back/` — dos normal | 1 468 |
+| `showdown/shiny/` — face chromatique | 1 476 |
+| `showdown/back/shiny/` — dos chromatique | 1 468 |
+| **Sous-total des quatre catégories de combat** | **5 888** |
+| `showdown/female/` | 102 |
+| `showdown/back/female/` | 102 |
+| `showdown/shiny/female/` | 102 |
+| `showdown/back/shiny/female/` | 102 |
+| **Total de tous les GIF de l'arborescence** | **6 296** |
+
+Les 408 GIF des sous-dossiers `female` sont des variantes féminines séparées. Les 5 888 GIF des quatre dossiers principaux représentent des sprites animés de combat (face/dos, normal/chromatique). Il s'agit de fichiers GIF contenant des sprites animés, et non de 5 888 espèces distinctes.
+
+**Espèces de base Gen I–IX :** comparaison avec les 1 025 espèces par défaut du fichier PokeAPI `pokemon.csv`. Les quatre catégories principales contiennent chacune 1 011 espèces sur 1 025. Les 14 absentes de chacune des quatre catégories sont : Iron Treads (990), Iron Bundle (991), Iron Hands (992), Iron Jugulis (993), Iron Moth (994), Iron Thorns (995), Iron Valiant (1006), Miraidon (1008), Iron Leaves (1010), Ogerpon (1017), Iron Boulder (1022), Iron Crown (1023), Terapagos (1024) et Pecharunt (1025).
+
+**Formes régionales :** 60 formes régionales identifiées dans PokeAPI ; 60/60 présentes dans chacun des quatre dossiers principaux.
+
+**Autres formes et Méga-Évolutions :**
+- Formes non-Méga avec IDs 10001–10277 : 263/277 présentes en face normale et face chromatique ; 255/277 présentes en dos normal et dos chromatique.
+- 14 formes non-Méga absentes des deux vues de face : Maushold famille de trois (10257), quatre formes de voyage de Koraidon (10264–10267), quatre modes de Miraidon (10268–10271), trois masques d'Ogerpon (10273–10275), Terapagos Teracristal et Stellaire (10276–10277).
+- Huit autres formes ont les vues de face mais pas les vues de dos (normale ou chromatique) : Pikachu Libre (10084), Florizarre Gigamax (10195), Tortank Gigamax (10197), Gorythmic Gigamax (10209), Pyrobut Gigamax (10210), Lézargus Gigamax (10211), Shifours Poing Final Gigamax (10226), Shifours Mille Poings Gigamax (10227).
+- Méga-Évolutions IDs 10278–10326 : 9/49 présentes dans chacun des quatre dossiers principaux (IDs 10278–10286). Les 40 autres ne sont pas présentes dans ces dossiers.
+
+**Comparaison avec l'archive ZIP précédemment fournie :** l'archive PokeAPI Showdown examinée dans la conversation contient 1 000 GIF de face seulement. Elle est un sous-ensemble/instantané antérieur de la collection et ne doit pas être additionnée aux 6 296 GIF recensés dans l'arbre actuel. Les 10 GIF Méga reçus séparément de PokeStats ne sont pas inclus dans ce décompte PokeAPI.
+
+**Limites et statut projet :** cet audit confirme la présence des fichiers et leur classement dans les dossiers, mais ne constitue pas une inspection visuelle individuelle des 6 296 animations ni une autorisation de réutilisation/redistribution. Aucun de ces GIF PokeAPI n'a été copié dans le dépôt Pokémon Sunset Arise pendant cet audit. Le dépôt Showdown reste une source externe.
