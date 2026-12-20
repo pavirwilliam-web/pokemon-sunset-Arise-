@@ -67,6 +67,29 @@ Avec :
 
 Les divisions entières et arrondis intermédiaires suivent la référence Gen V ; les multiplicateurs sont arrondis selon cette génération après chaque étape. Dans Noir 2 / Blanc 2, un Pokémon ne peut pas recevoir plus de 100 000 points d'expérience d'un même K.-O. : le gain est plafonné à 100 000. Ce plafond est inclus dans la référence B2W2 retenue pour Sunset Arise. Les systèmes de provenance multilingue et de pouvoir d'expérience ne sont pas activés par cette seule référence : ils ne seront appliqués que si le contenu les prévoit.
 
+### 2.5 Batterie de tests numériques — formule Gen V
+
+Les vecteurs ci-dessous contrôlent la formule officielle avant adaptation au Multi Exp personnalisé. Ils utilisent le même cas de référence : Zekrom niveau 62, base EXP 306, bénéficiaire niveau 55, donc `N = 207857`, `D = 181766` et `Z = 3794` avant bonus de Dresseur et partage.
+
+| Cas | Calcul intermédiaire | Résultat attendu |
+|---|---|---:|
+| Sauvage, 1 participant | `floor(3794 × N / D) + 1` | 4 339 |
+| Sauvage, 2 participants | `floor(floor(3794 / 2) × N / D) + 1` | 2 170 chacun |
+| Sauvage, 3 participants | Même calcul avec partage par 3 | 1 446 chacun |
+| Sauvage, 4 participants | Même calcul avec partage par 4 | 1 085 chacun |
+| Sauvage, 5 participants | Même calcul avec partage par 5 | 867 chacun |
+| Sauvage, 6 participants | Même calcul avec partage par 6 | 723 chacun |
+| Dresseur, 1 participant | `Z = floor(3794 × 1,5) = 5691`, puis mise à l'échelle | 6 508 |
+| Œuf Chance, sauvage, 1 participant | `round_gen5(4339 × 1,5)` ; les demi-unités exactes sont arrondies vers le bas | 6 508 |
+| Échange, même langue | `round_gen5(4339 × 1,5)` | 6 508 |
+| Échange interlangue | `round_gen5(4339 × 6963 / 4096)` | 7 376 |
+| Dresseur + Œuf Chance | `round_gen5(6508 × 1,5)` | 9 762 |
+| Dresseur + échange interlangue | `round_gen5(6508 × 6963 / 4096)` | 11 063 |
+
+`round_gen5` signifie arrondi à l'entier le plus proche, avec les valeurs exactement à .5 arrondies vers le bas, conformément à la Gen V. Les cas de partage de participants ci-dessus sont des vecteurs Gen V de référence, pas la règle du Multi Exp de Sunset Arise.
+
+Le plafond B2W2 de 100 000 EXP par K.-O. doit être testé après calcul du gain individuel final, bonus compris. Un Pokémon niveau 100 ne reçoit plus d'EXP et ne doit pas déclencher de progression de niveau ; les EV restent traités séparément selon leur propre règle.
+
 ### 2.4 Cas numérique de référence — contrôle de la formule Gen V
 
 Le cas publié par Bulbapedia sert de vecteur de contrôle arithmétique pour le terme de base et le multiplicateur de provenance :
@@ -93,6 +116,29 @@ Le cas publié par Bulbapedia sert de vecteur de contrôle arithmétique pour le
 - Les objets tenus qui modifient le gain d'EV et les autres multiplicateurs éventuels ne s'appliquent que s'ils sont présents dans le contenu et si leurs effets sont documentés.
 - Les EV sont plafonnés indépendamment par statistique et au total : un gain qui dépasserait l'un des plafonds est tronqué au maximum autorisé, sans transférer l'excédent vers une autre statistique.
 - La règle « réserve : aucun EV » reste à confirmer par les tests d'équilibrage et de fonctionnement avant implémentation ; elle est enregistrée ici comme proposition de conception, pas comme règle Pokémon officielle.
+
+### 3.1 Batterie de tests EV — vecteur Zekrom
+
+Zekrom donne 3 EV en Attaque. Ce rendement permet de vérifier les objets Pouvoir et les plafonds avec un vecteur simple.
+
+| Configuration du Pokémon bénéficiaire | EV attendus |
+|---|---:|
+| Participe, aucun objet spécial | +3 Attaque |
+| Participe, Poignée Pouvoir | +3 Attaque et +4 Attaque supplémentaires, soit +7 |
+| Participe, Pokérus seul (si retenu) | +6 Attaque |
+| Participe, Poignée Pouvoir + Pokérus (si retenu) | (3 + 4) × 2 = +14 Attaque |
+| Réserve avec Multi Exp, règle proposée Sunset Arise | +0 EV |
+| Réserve avec Multi Exp selon la référence Gen V | +3 EV de base ; l'objet Pouvoir d'un autre Pokémon ne lui transfère pas son bonus |
+
+Les objets Pouvoir Gen IV–VI ajoutent 4 EV à leur statistique et leur bonus est doublé par le Pokérus. Le Pokérus n'est pas présumé intégré à Sunset Arise : ces lignes servent de tests de référence uniquement si cette mécanique est retenue. Les objets Pouvoir réduisent aussi la Vitesse du porteur de moitié tant qu'il les tient, conformément à la référence officielle. La règle de Sunset Arise pour les Pokémon en réserve (EXP sans EV) est une proposition de conception destinée à protéger les répartitions compétitives ; elle reste à valider avant d'être définitive.
+
+Tests de plafonds :
+- À 250 EV dans une statistique, un gain potentiel de 7 ne doit attribuer que 2 EV.
+- À 252 EV dans une statistique, aucun EV supplémentaire n'est attribué à cette statistique.
+- À 508 EV au total, un gain potentiel de 7 ne doit attribuer que 2 EV au total.
+- À 510 EV au total, aucun EV supplémentaire n'est attribué.
+- Un Pokémon niveau 100 peut encore gagner les EV auxquels il est admissible.
+- Les EV gagnés doivent être enregistrés même si le Pokémon ne monte pas de niveau.
 
 Les rendements EV de chaque espèce proviennent des données Pokémon retenues et ne sont pas fixés ici individuellement.
 
@@ -157,9 +203,10 @@ Les règles déjà approuvées dans B2 sont reprises sans les remplacer :
 
 ## 10. Points restant à fixer avec les données du jeu ou la validation technique
 
-- Les tests numériques de conformité de la formule Gen V, de ses arrondis et de ses multiplicateurs avant implémentation.
-- Le calibrage numérique final du Multi Exp personnalisé (part des Pokémon en réserve, arrondis, bénéficiaires K.-O. et interactions avec les bonus) ; l'objet est rare, activable/désactivable depuis le sac.
-- La confirmation finale de la règle EV des Pokémon en réserve ; la proposition actuelle est qu'ils reçoivent de l'expérience mais aucun EV.
+- Les tests d'intégration du calcul d'expérience dans le moteur, y compris les vecteurs de la section 2.5 et les cas de montée de niveau multiple.
+- Le calibrage final du Multi Exp personnalisé (part des Pokémon en réserve, règle d'arrondi et interactions avec les bonus) ; les valeurs de travail ne sont pas encore verrouillées.
+- La validation finale du calibrage numérique du Multi Exp personnalisé (part des Pokémon en réserve, arrondis, bénéficiaires K.-O. et interactions avec les bonus) ; l'objet est rare, activable/désactivable depuis le sac.
+- La validation finale de la règle EV des Pokémon en réserve ; la proposition actuelle est qu'ils reçoivent de l'expérience mais aucun EV.
 - Les rendements EV des espèces et les cas de test complets des objets/mécaniques d'entraînement effectivement retenus.
 - Les seuils d'expérience des niveaux du protagoniste 1 à 5.
 - Les montants de Poképièces et les quantités/types de ressources accordés par chaque rencontre.
@@ -169,6 +216,8 @@ Les règles déjà approuvées dans B2 sont reprises sans les remplacer :
 
 - Pokémon Black 2 / White 2 — calcul et partage de l'expérience : https://bulbapedia.bulbagarden.net/wiki/Experience ; https://bulbapedia.bulbagarden.net/wiki/Exp._Share
 - Documentation de recherche sur la formule d'expérience Gen V : https://www.smogon.com/forums/threads/b-w-research-thread.79340/
+- Recherche technique de la formule Gen V (arrondis, partage et bonus) : https://www.smogon.com/forums/threads/b-w-research-thread.79340/
+- EV Gen V et objets Pouvoir : https://www.smogon.com/bw/articles/bw_ev
 - Pokémon Black 2 / White 2 — évolution et apprentissage des capacités : https://www.gamerguides.com/pokemon-black-white-2/guide/intro-and-gameplay/battle-system/
 - Évolution par montée de niveau et déclenchement après combat : https://bulbapedia.bulbagarden.net/wiki/Evolution_methods
 - EV et spécificités Noir 2 / Blanc 2 : https://bulbapedia.bulbagarden.net/wiki/Effort_values
