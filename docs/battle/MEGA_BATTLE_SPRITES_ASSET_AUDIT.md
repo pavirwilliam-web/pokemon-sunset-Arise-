@@ -432,3 +432,73 @@ De même, aucun `ANCHOR` ni `BACKANCHOR` explicite n'est défini pour ces 40 for
 - Le décodage des métadonnées ne révèle pas l'algorithme interne de découpage de `BitmapEBDX`, absent des scripts texte inspectés. Le nombre de frames, leur ordre exact et leur durée réelle restent donc à déterminer.
 
 **Conclusion :** les métadonnées par forme sont désormais récupérées. Pour ces 40 formes, EBDX n'a pas de réglage individuel de vitesse, de boucle, d'échelle ou d'ancrage ; il utilise des valeurs communes et des offsets de position propres à chaque forme. Aucun fichier graphique n'a été importé, converti ou modifié.
+
+
+## 12. Algorithme réel de BitmapEBDX retrouvé
+
+### 12.1 Source et correction de l'analyse précédente
+
+La classe `BitmapEBDX` a finalement été retrouvée dans `Plugins/Elite Battle DX/[000] Scripts/Battle Core/EBDX Wrapper.rb`. La section 10.5 ci-dessus est donc à considérer comme dépassée sur ce point : l'algorithme n'est plus inconnu. Le code source est présent dans le dépôt EBDX inspecté et a été lu intégralement.
+
+### 12.2 Découpage de la planche
+
+Au chargement d'un PNG :
+1. la hauteur totale du PNG devient la largeur et la hauteur d'une cellule source : chaque frame est carrée ;
+2. le moteur calcule le nombre de frames avec `ceil(largeur totale / hauteur)` ;
+3. chaque frame est découpée horizontalement à la position `x = index × hauteur` ;
+4. chaque carré est redimensionné à `hauteur × échelle` pixels, puis stocké comme bitmap indépendant.
+
+La dernière cellule peut donc être partielle si la largeur totale n'est pas un multiple exact de la hauteur. Le code utilise un arrondi supérieur et tente de copier un carré complet depuis cette dernière position ; les pixels hors de la planche sont gérés par le comportement de découpage du moteur graphique. Les PNG ne doivent pas être découpés naïvement en supposant une largeur divisible sans reste.
+
+### 12.3 Boucle personnalisée FRAMEANIMATION
+
+`compile_loop` reconstruit une nouvelle séquence à partir des indices de frames source :
+- chaque entrée possède une plage `range` inclusive et un nombre `repeat` ;
+- les frames de la plage sont ajoutées dans leur ordre ;
+- toute la plage est répétée le nombre de fois indiqué ;
+- les plages sont concaténées pour former la boucle finale.
+
+L'exemple de la documentation officielle EBDX utilise les plages 0–3, 4–9 et 9–14, répétées respectivement 2, 5 et 2 fois. Cette configuration modifie la séquence de lecture sans devoir dupliquer manuellement toutes les images dans le PNG.
+
+### 12.4 Cadence : distinction essentielle entre les deux paramètres
+
+Le code distingue deux variables :
+- `@frameSkip` reçoit le troisième argument du constructeur ; le chargeur des Pokémon lui transmet par défaut `2` (et la donnée facultative `SPRITESPEED` remplace cette valeur si elle existe) ;
+- `@speed` est un autre réglage interne, initialisé à `1`, avec trois états documentés : 1 normal, 2 moyen, 3 lent.
+
+À chaque mise à jour, le moteur choisit un multiplicateur selon `@speed` : 2 en normal, 4 en moyen et 5 en lent. Il avance d'une frame lorsque le compteur atteint `multiplicateur × @frameSkip × (Graphics.frame_rate / 40)`.
+
+Pour les 40 formes auditées :
+- aucune donnée `SPRITESPEED` spécifique n'est définie ;
+- le chargeur transmet donc `@frameSkip = 2` ;
+- `@speed` reste à sa valeur initiale 1 ;
+- à une cadence de rendu de 40 images/s, une frame du sprite avance toutes les 4 mises à jour, soit environ **10 images du sprite par seconde** ;
+- le facteur `Graphics.frame_rate / 40` adapte le délai à la cadence de rendu afin de préserver approximativement cette vitesse quand le framerate varie.
+
+**Correction de la section 11.3 :** la valeur 2 précédemment décrite comme « vitesse d'animation » est en réalité `@frameSkip`, et non `@speed = 2` (vitesse moyenne). La cadence de base effective des formes auditées est donc le mode normal avec un saut de 2, soit environ 10 frames/s à cadence stable.
+
+### 12.5 Paramètres de rendu
+
+Le code confirme que l'échelle est appliquée à chaque cellule carrée après découpage. Les constantes face et dos sont indépendantes ; elles valent 2 dans la configuration étudiée. Les offsets de position restent ceux extraits dans la section 11. Aucun ancrage individuel ni boucle personnalisée n'est défini pour les 40 formes.
+
+### 12.6 Traduction recommandée pour Sunset Arise
+
+Pour le futur moteur navigateur/Android, le comportement à reproduire doit être exprimé de manière indépendante :
+- `frameSize = imageHeight` pour les planches horizontales de cette famille, sous réserve de validation du dernier carré ;
+- `frameCount = ceil(imageWidth / frameSize)`, avec avertissement si le reste n'est pas nul ;
+- découpage d'une frame carrée par index ;
+- cadence exprimée directement en durée par frame ou en frames par seconde, plutôt que de reprendre les compteurs internes EBDX ;
+- possibilité de définir des plages inclusives et répétitions de plages dans les données d'animation ;
+- échelle et offsets face/dos indépendants.
+
+Le futur runtime ne doit pas reprendre les compteurs `Graphics.frame_rate`, la classe Ruby `BitmapEBDX`, ni la dépendance RPG Maker. Il doit piloter l'animation à partir d'un temps monotone et garantir une cadence stable sur iPhone Safari, Android et ordinateur.
+
+### 12.7 Statut corrigé
+
+- Classe `BitmapEBDX` : retrouvée et inspectée intégralement.
+- Découpage horizontal en cellules carrées : confirmé.
+- Nombre de frames : arrondi supérieur de largeur/hauteur.
+- Boucle personnalisée : plages inclusives et répétitions : confirmé.
+- Cadence effective pour les 40 formes : mode normal, frameSkip 2, environ 10 images/s.
+- Dernière cellule partielle possible : à vérifier PNG par PNG avant découpage.
+- Aucun asset copié, converti ou modifié.
