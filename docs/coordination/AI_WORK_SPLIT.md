@@ -65,6 +65,14 @@ Le rapport `docs/third-party/ds-human-overworlds/TECHNICAL_AUDIT_IA2.md` précis
 
 **Statut :** la couverture de l'index et les mesures dimensionnelles sont terminées. Les contrôles approfondis restants doivent être distingués de ces mesures et consignés sans extrapolation. Aucun asset source ne doit être modifié, converti, déplacé ou importé. IA2 attend la validation du livrable avant toute nouvelle mission.
 
+### Blocage technique signalé par IA2 — accès aux binaires PNG (20 décembre 2026)
+
+Lors de la reprise de l'audit dans cette session, la lecture directe des blobs PNG par l'outil GitHub de récupération de fichiers a échoué avec **HTTP 400 : « GitHub Fetch only accepts UTF-8 text »**. Cet outil restitue les fichiers texte, mais ne fournit pas le contenu binaire PNG exploitable pour un nouveau décodage pixel par pixel. Une tentative d'ouverture directe d'un PNG brut via l'outil web n'a pas non plus fourni de contenu accessible.
+
+**Conséquence précise :** ce blocage concerne la reprise des contrôles approfondis dans l'environnement actuel ; il ne remet pas en cause les 1 064 lignes d'index ni les dimensions IHDR déjà consignées dans le livrable. En revanche, IA2 ne doit pas prétendre avoir réalisé dans cette reprise le décodage complet des 1 064 flux IDAT, la mesure de la transparence effective par pixel ou une inspection visuelle exhaustive.
+
+**À résoudre avant de poursuivre ces contrôles :** établir et tester une méthode fiable de téléchargement/lecture des binaires PNG, puis consigner les contrôles réellement exécutés et leurs résultats. En attendant, le statut reste celui indiqué ci-dessus : index et dimensions terminés, contrôles approfondis partiellement ouverts. Aucun asset source ne doit être modifié, converti, déplacé ou importé.
+
 ### Première mission : audit statique général — TERMINÉE ET VALIDÉE
 
 Rapport remis : `docs/GENERAL_ASSETS_AUDIT.md`. L'audit statique du dépôt et une seconde passe de classification des noms/variantes sont acceptés comme livrable de première passe. Limites conservées : les images n'ont pas toutes été ouvertes, les animations n'ont pas été validées, aucun test moteur/appareil n'a été réalisé. Aucun asset n'a été modifié ou importé.
