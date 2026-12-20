@@ -22,6 +22,7 @@ Cette spécification documente les règles Pokémon de référence. Elle ne conf
 - Les orbes sont des objets tenus ; ils ne sont pas consommés par la transformation.
 - Le Pokémon doit tenir l'orbe correspondant. L'orbe ne peut pas déclencher la transformation de l'autre espèce.
 - Aucun Méga-Anneau, Méga-Gemme ou autre dispositif de Dresseur n'est requis pour la Primo-Résurgence.
+- Dans l'export PokeAPI déjà présent dans le dépôt, l'Orbe Rouge porte l'ID d'objet 467 et l'Orbe Bleu l'ID 468 ; ces identifiants sont des références de données, pas des IDs internes définitifs imposés au moteur.
 - Comme pour les Méga-Gemmes dans les règles de combat principales, l'orbe correspondant ne peut pas être retiré par les manipulations ordinaires d'objet pendant le combat.
 
 ## 3. Déclenchement et durée
