@@ -7,7 +7,7 @@ Ce fichier est conservé uniquement comme trace de l'analyse technique antérieu
 
 ## 1. Portée et sources
 
-Ce document formalise la Téracristallisation pour Pokémon Sunset Arise, selon la référence fonctionnelle Gen9 choisie. Il complète les documents sur l'initialisation des Pokémon, la résolution des attaques, le calcul des dégâts, les types et les interactions entre capacités et objets.
+Les sections suivantes conservent une analyse technique historique de la Téracristallisation selon les règles Gen 9. Elles ne complètent pas les spécifications applicables à Sunset Arise et ne doivent pas être utilisées pour ajouter cette mécanique au jeu.
 
 Snapshot technique inspecté : Pokémon Showdown `fffbaec21d70695badea6bdf6b6c2d2747c56954`, sous licence MIT. Fichiers principaux :
 - `sim/battle-actions.ts` : disponibilité et exécution de la Téracristallisation ;
