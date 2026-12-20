@@ -215,3 +215,17 @@ Documents principaux confrontés pendant cet audit :
 - `GEN9_MOVE_SECONDARY_EFFECTS_AUDIT.md`
 
 Référence technique Showdown utilisée dans les audits existants : snapshot `fffbaec21d70695badea6bdf6b6c2d2747c56954`.
+
+
+## 8. Animation de Méga-Évolution — séquence visuelle détaillée
+
+La spécification Méga-Évolution définit désormais une séquence cible en phases : activation du dispositif du Dresseur, réponse de la Méga-Gemme, liaison énergétique, enveloppement, transition de forme, révélation et retour au combat. Elle précise la synchronisation avec l'état mécanique (activation unique, pas de double application des effets, attaque conservée), les variantes protagoniste/adversaire, les cas de Dresseur non visible, combat double, formes X/Y et Rayquaza sans Méga-Gemme, ainsi que la distinction des formes Z sans importer la jauge ou la cadence de Z-A.
+
+Les exigences de confort et d'intégration comprennent le passage ou l'accélération de la séquence, une variante courte, la lisibilité tactile mobile, une intensité visuelle atténuée, le respect des réglages audio et un inventaire par forme des sprites, animations, effets, sons, licences et métriques. La cible initiale de 4 à 6 secondes est un repère de prototypage, non une durée définitive.
+
+Références étudiées :
+- Deluxe Battle Kit v21.1 : animation dédiée de Méga-Évolution, variantes selon le camp et option de désactivation / animation courte : https://lucidious89-tutorials.gitbook.io/deluxe-battle-kit-tutorial/deluxe-battle-kit-for-v21.1/deluxe-animations/animation-mega-evolution
+- Deluxe Battle Kit : présentation et mises à jour : https://eeveeexpo.com/resources/1470/
+- Open-Source EBDX Renovation Project : sprites animés comprenant des formes Méga de Z-A : https://eeveeexpo.com/resources/1831/
+
+Ces projets sont des références d'étude Pokémon Essentials / RPG Maker, pas des dépendances directement compatibles avec le runtime navigateur / Android de Sunset Arise. Aucune ressource graphique, sonore ou ligne de code de ces projets n'a été importée par cette étape. La licence et la provenance doivent être vérifiées pour chaque ressource avant toute réutilisation.
