@@ -10,7 +10,7 @@ Livrables : `TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`.
 
 L'arbre Git complet a été lu (`truncated=false`). Il contient 1 077 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
 
-**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Quatre-vingt-neuf PNG ont été téléchargés individuellement depuis GitHub et leurs dimensions réelles relevées. Parmi eux, 50 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 975 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
+**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Quatre-vingt-neuf PNG ont été téléchargés individuellement depuis GitHub et leurs dimensions réelles relevées. Parmi eux, 62 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 975 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
 
 ## 2. Inventaire par pack
 
@@ -106,7 +106,7 @@ Quatre-vingt-neuf PNG ont été téléchargés individuellement depuis GitHub. L
 | 256 × 64 | 1 |
 | 384 × 320 | 1 |
 
-Cinquante images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 89 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 975 autres PNG n'ont pas encore été téléchargés ni mesurés.
+Soixante-deux images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 89 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 975 autres PNG n'ont pas encore été téléchargés ni mesurés.
 
 Le parcours de chunks effectué sur cet échantillon confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. **Ce contrôle n'est pas un décodage complet des flux IDAT et ne constitue donc pas un test exhaustif de corruption PNG.**
 
@@ -148,7 +148,7 @@ Les autorisations sont rapportées par le propriétaire du projet comme des perm
 
 ## 8. Échantillons visuels consultés
 
-**50 fichiers** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. L'échantillon couvre les trois packs et plusieurs familles : personnages/PNJ, variantes d'action, Pokémon non humains, objets, effets et autotiles/décors.
+****62 fichiers** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. L'échantillon couvre les trois packs et plusieurs familles : personnages/PNJ, variantes d'action, Pokémon non humains, objets, effets et autotiles/décors.
 
 Exemples représentatifs : `NPC_201_Dawn_bike.png`, `NPC_202_Dawn_run.png`, `boy_fish_offset.png`, `Beach1.png`, `SeaRock.png`, `Object_Plasma_Flag.png` et `Pokemon_Sudowoodo_Roadblock.png`.
 
