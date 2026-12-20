@@ -20,8 +20,6 @@ jobs:
     steps:
       - name: Checkout Sunset Arise
         uses: actions/checkout@v4
-        with:
-          token: \${{ secrets.GITHUB_TOKEN }}
 
       - name: Clone pinned Pokémon Showdown snapshot
         run: |
