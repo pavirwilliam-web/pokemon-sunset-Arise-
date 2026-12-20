@@ -229,3 +229,16 @@ Références étudiées :
 - Open-Source EBDX Renovation Project : sprites animés comprenant des formes Méga de Z-A : https://eeveeexpo.com/resources/1831/
 
 Ces projets sont des références d'étude Pokémon Essentials / RPG Maker, pas des dépendances directement compatibles avec le runtime navigateur / Android de Sunset Arise. Aucune ressource graphique, sonore ou ligne de code de ces projets n'a été importée par cette étape. La licence et la provenance doivent être vérifiées pour chaque ressource avant toute réutilisation.
+
+
+## 9. Inventaire des sprites animés de combat Méga
+
+Un contrôle automatisé a comparé les 97 formes techniques du catalogue Méga avec les fichiers GIF présents dans `assets/pokemon/showdown/`, en utilisant les identifiants PokeAPI de `data/pokemon/pokeapi/v2/csv/pokemon.csv`.
+
+Résultat :
+- 57 formes disposent des quatre variantes de sprite de combat attendues : face, dos, face shiny et dos shiny.
+- 40 formes n'ont pas de fichiers Méga dédiés dans l'arborescence examinée.
+- Les GIF présents sont des sprites de combat animés ; ils ne constituent pas la séquence cinématique de Méga-Évolution montrant le Dresseur, les gemmes et la transformation.
+- Le contrôle établit la présence des fichiers, pas leur qualité visuelle, leur compatibilité mobile ou la licence individuelle de chaque ressource.
+
+Le détail forme par forme et la liste des absences sont dans `docs/battle/MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`. Aucun asset n'a été importé ou modifié par cet audit. La sélection finale des formes Méga jouables reste à établir avec le Pokédex de Sunset Arise.
