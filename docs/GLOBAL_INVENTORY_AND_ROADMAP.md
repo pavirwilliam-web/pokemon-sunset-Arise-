@@ -1018,7 +1018,7 @@ Constats supplémentaires sur ces neuf fichiers :
 4. Préparer l'import des packs Gen 4 et Gen 5 autorisés, après téléchargement et inspection des archives, vérification des fichiers et inventaire des contributeurs.
 5. Conserver les éléments disponibles relatifs aux autorisations orales et, si possible, obtenir une confirmation écrite récapitulative ; respecter strictement l'usage gratuit et non lucratif ainsi que les crédits obligatoires.
 
-**Statut :** périmètre DS confirmé ; autorisations orales rapportées comme obtenues pour les collections Gen 4 de PurpleZaffre et VanillaSunshine et Gen 5 de PurpleZaffre ; ressources humaines pas encore intégrées. Projet de fan gratuit et non lucratif uniquement ; aucun droit d'exploitation commerciale n'a été demandé ni accordé.
+**Statut :** périmètre DS confirmé ; les trois collections Gen 4/Gen 5 autorisées selon le compte rendu oral de l'utilisateur ont été importées dans le dépôt le 20 décembre 2026, soit 1 067 fichiers. L'audit technique préliminaire est consigné en section 10.13.5 et dans `docs/third-party/ds-human-overworlds/TECHNICAL_AUDIT.md`. Projet de fan gratuit et non lucratif uniquement ; aucun droit d'exploitation commerciale n'a été demandé ni accordé.
 
 
 #### 10.13.4. Autorisations rapportées par l'utilisateur
@@ -1041,4 +1041,4 @@ Selon le compte rendu de l'utilisateur, les deux auteurs autorisent :
 
 **Crédits :** préserver les crédits et la provenance de chaque pack et de chaque artiste/contributeur mentionné dans les fichiers ou pages d'origine. Ne pas réduire les crédits au seul nom du compilateur lorsque les artistes sources sont identifiés.
 
-**Statut au 20 décembre 2026 :** autorisations orales rapportées comme obtenues pour les trois collections ci-dessus ; aucun pack humain n'a encore été importé dans le dépôt au moment de la rédaction de cette section. Prochaine étape : télécharger et inspecter les archives, établir l'inventaire précis des fichiers et des crédits, puis préparer un import traçable conforme aux accords rapportés.
+**Statut au 20 décembre 2026 :** autorisations orales rapportées comme obtenues pour les trois collections ci-dessus ; les trois archives ont été importées dans le dépôt le 20 décembre 2026 (1 067 fichiers extraits au total). Les fichiers sources et crédits sont conservés séparément. Un audit visuel préliminaire a confirmé des spritesheets 4 × 4 sur plusieurs exemples, mais le mapping exact des directions/frames et l'intégration moteur restent à valider.
