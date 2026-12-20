@@ -46,7 +46,7 @@ Conséquences à conserver :
 
 Cette interaction doit faire partie des tests croisés météo / entrée en combat / changement de Pokémon / activation de talent.
 
-## 3.1 Ordre d'activation des talents météo et interactions après Méga-Évolution
+### 3.1 Ordre d'activation des talents météo et interactions après Méga-Évolution
 
 Lorsqu'une entrée simultanée déclenche plusieurs talents qui modifient la météo, les talents s'activent selon l'ordre normal de résolution des capacités d'entrée : en général du plus rapide au plus lent ; sous Distorsion, du plus lent au plus rapide. La météo spéciale activée en dernier remplace la précédente si la règle de cette météo l'autorise. L'ordre ne dépend pas de l'ordre arbitraire des lignes d'équipe.
 
