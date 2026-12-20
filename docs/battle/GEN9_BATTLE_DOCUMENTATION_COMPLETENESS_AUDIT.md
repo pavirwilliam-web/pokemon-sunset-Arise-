@@ -153,7 +153,7 @@ Le document `GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md` consigne désormais :
 - capture directe des Pokémon sauvages visibles sur la carte, sans combat ;
 - calcul hors combat fondé sur la difficulté de capture de l'espèce, le niveau du Pokémon, la Poké Ball et le bonus temporaire des Parfums, sans tenir compte des PV ni des statuts ;
 - durée des Parfums mesurée en pas ;
-- en cas d'échec hors combat, la Ball est consommée, le Pokémon reste sur la carte et aucune rencontre ne démarre automatiquement ; après cinq tentatives ratées, il s'enfuit.
+- en cas d'échec hors combat, la Ball est consommée, le Pokémon reste sur la carte et aucune rencontre ne démarre automatiquement ; après un échec, le Pokémon reste sur la carte et le joueur peut réessayer sans déclenchement automatique d'un combat.
 
 Restent à fixer : taux/difficultés par espèce, multiplicateurs des Balls disponibles, formule numérique et arrondis de capture directe, modificateur de niveau, bonus et durée des Parfums, messages et animations, ainsi que les tests numériques de conformité du calcul de capture en combat.
 
