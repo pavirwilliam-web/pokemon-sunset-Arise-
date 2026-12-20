@@ -370,3 +370,156 @@ Limites du contrôle :
 - Les 8 différences de noms sont des différences de couverture entre les deux dossiers, à examiner dans la liste globale des formes ; elles ne signifient pas automatiquement 8 espèces manquantes.
 - Le ZIP frontal précédemment fourni par l'utilisateur avait été inventorié à 1 000 GIF. Sa correspondance binaire exacte avec l'état actuel du dépôt n'a pas été comparée dans cette session.
 - Aucun fichier GIF n'a été copié dans le dépôt Sunset Arise pendant ce contrôle. Ce travail est un inventaire et un rapprochement des sources. Les licences et droits de réutilisation doivent être examinés avant toute redistribution/intégration.
+
+
+## 9. Audit approfondi du Pokédex animé Showdown — 20 décembre 2026
+
+Cette section complète et corrige les limites du premier comptage de l'API Contents (qui s'arrêtait à 1 000 éléments par dossier). L'audit approfondi a utilisé l'arbre Git récursif du dossier Showdown : **6 303 entrées au total, dont 6 296 fichiers et 7 dossiers ; réponse GitHub indiquée comme non tronquée**. Les chemins ont été comparés aux identifiants de `pokemon_species.csv` et `pokemon.csv` de PokeAPI.
+
+Sources :
+- Dépôt de sprites : https://github.com/PokeAPI/sprites
+- Arbre Showdown : https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/showdown
+- Données espèces : https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv
+- Données formes : https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv
+
+### Quatre catégories animées
+
+Le dossier Showdown comprend bien les quatre catégories distinctes :
+- Face : `sprites/pokemon/other/showdown/`
+- Dos : `sprites/pokemon/other/showdown/back/`
+- Face chromatique : `sprites/pokemon/other/showdown/shiny/`
+- Dos chromatique : `sprites/pokemon/other/showdown/back/shiny/`
+
+Comptage des GIF dans ces catégories : 1 283 face, 1 275 dos, 1 283 face chromatique et 1 275 dos chromatique. Ces nombres comprennent les formes et variantes ; ils ne représentent pas le nombre d'espèces de base.
+
+### Couverture des 1 025 espèces de base
+
+Pour chacun des quatre types de sprite, **1 011 espèces sur 1 025** ont un fichier portant leur identifiant national. Les 14 espèces absentes sont identiques dans les quatre catégories :
+
+| N° | Nom anglais PokeAPI | Face | Dos | Face chromatique | Dos chromatique |
+|---:|---|---|---|---|---|
+| 990 | Iron Treads | Absent | Absent | Absent | Absent |
+| 991 | Iron Bundle | Absent | Absent | Absent | Absent |
+| 992 | Iron Hands | Absent | Absent | Absent | Absent |
+| 993 | Iron Jugulis | Absent | Absent | Absent | Absent |
+| 994 | Iron Moth | Absent | Absent | Absent | Absent |
+| 995 | Iron Thorns | Absent | Absent | Absent | Absent |
+| 1006 | Iron Valiant | Absent | Absent | Absent | Absent |
+| 1008 | Miraidon | Absent | Absent | Absent | Absent |
+| 1010 | Iron Leaves | Absent | Absent | Absent | Absent |
+| 1017 | Ogerpon | Absent | Absent | Absent | Absent |
+| 1022 | Iron Boulder | Absent | Absent | Absent | Absent |
+| 1023 | Iron Crown | Absent | Absent | Absent | Absent |
+| 1024 | Terapagos | Absent | Absent | Absent | Absent |
+| 1025 | Pecharunt | Absent | Absent | Absent | Absent |
+
+**Conclusion : la collection Showdown auditée n'est pas un Pokédex complet des 1 025 espèces.** Elle ne doit pas être qualifiée de complète tant que ces 14 entrées et leurs quatre variantes n'ont pas été trouvées ou créées.
+
+### Formes régionales
+
+Le rapprochement des identifiants de formes PokeAPI a recensé **60 entrées régionales** dans les familles Alola, Galar, Hisui et Paldea. Résultat : **60/60 présentes** dans chacune des quatre catégories (face, dos, face chromatique, dos chromatique).
+
+Cette validation porte sur les 60 entrées régionales présentes dans le catalogue PokeAPI consulté, pas sur toutes les formes alternatives possibles dans l'univers Pokémon.
+
+### Pokémon Paradoxes
+
+Contrôle des 20 espèces Paradoxes répertoriées dans les données utilisées : **10/20 présentes dans les quatre catégories et 10/20 absentes**.
+
+Absentes dans les quatre catégories :
+- Iron Treads (990)
+- Iron Bundle (991)
+- Iron Hands (992)
+- Iron Jugulis (993)
+- Iron Moth (994)
+- Iron Thorns (995)
+- Iron Valiant (1006)
+- Iron Leaves (1010)
+- Iron Boulder (1022)
+- Iron Crown (1023)
+
+Présentes dans les quatre catégories : Great Tusk, Scream Tail, Brute Bonnet, Flutter Mane, Slither Wing, Sandy Shocks, Roaring Moon, Walking Wake, Gouging Fire et Raging Bolt.
+
+### Autres formes du catalogue PokeAPI
+
+En dehors des 49 formes Méga identifiées par les IDs 10278 à 10326, le catalogue comprend 277 autres entrées de formes (IDs 10001 à 10277).
+- Face : 263/277 présentes ; 14 absentes.
+- Face chromatique : 263/277 présentes ; 14 absentes.
+- Dos : 255/277 présentes ; 22 absentes.
+- Dos chromatique : 255/277 présentes ; 22 absentes.
+
+Les 14 formes non-Méga absentes en face et en face chromatique sont :
+- Maushold famille de trois (10257)
+- Les quatre formes de déplacement de Koraidon (10264–10267)
+- Les quatre modes de Miraidon (10268–10271)
+- Les trois masques d'Ogerpon (10273–10275)
+- Terapagos Terastal et Stellaire (10276–10277)
+
+Les 8 absences supplémentaires pour les sprites de dos et de dos chromatiques sont :
+- Pikachu Libre (10084)
+- Florizarre Gigamax (10195)
+- Tortank Gigamax (10197)
+- Gorythmic Gigamax (10209)
+- Pyrobut Gigamax (10210)
+- Lézargus Gigamax (10211)
+- Shifours Poing Final Gigamax (10226)
+- Shifours Mille Poings Gigamax (10227)
+
+### Réconciliation du registre des Méga-Évolutions
+
+Le rapprochement par identifiant confirme le bilan déjà établi, mais cette fois pour les quatre catégories :
+- Jeu principal Z-A : **9/26 présentes** dans chaque catégorie ; 17 absentes.
+- DLC Méga-Dimension : **0/23 présente** dans chaque catégorie ; 23 absentes.
+- Total : **9/49 présentes** et **40/49 absentes** pour face, dos, face chromatique et dos chromatique.
+
+Les 17 formes du jeu principal absentes (IDs 10287–10303) :
+- Méga-Minotaupe (Excadrill)
+- Méga-Brutapode (Scolipede)
+- Méga-Crocorible ? Non : Méga-Scrafty (Baggaïd)
+- Méga-Eelektross (Ohmassacre)
+- Méga-Lugulabre (Chandelure)
+- Méga-Blindépique (Chesnaught)
+- Méga-Goupelin (Delphox)
+- Méga-Amphinobi (Greninja)
+- Méga-Pyroar (Némélios)
+- Méga-Florges (Floette)
+- Méga-Malamandre ? Non : Méga-Malamar (Sepiatroce)
+- Méga-Golgopathe (Golgopathe)
+- Méga-Dragalge (Kravarech)
+- Méga-Brutalibré (Brutalibré)
+- Méga-Zygarde
+- Méga-Drampa (Draïeul)
+- Méga-Falinks (Hexadron)
+
+Les 23 formes du DLC absentes (IDs 10304–10326) :
+- Méga-Raichu X et Méga-Raichu Y
+- Méga-Cheniselle ? Non : Méga-Chimecho (Éoko)
+- Méga-Absol Z
+- Méga-Staraptor (Étouraptor)
+- Méga-Carchacrok Z
+- Méga-Lucario Z
+- Méga-Heatran
+- Méga-Darkrai
+- Méga-Golemastoc
+- Méga-Mistigrix mâle et femelle
+- Méga-Crabominable
+- Méga-Békaglaçon ? Non : Méga-Golisopod (Sarmuraï)
+- Méga-Magearna et Méga-Magearna Couleur Originelle
+- Méga-Zeraora
+- Méga-Scovillain (Scovilain)
+- Méga-Glimmora
+- Méga-Tatsugiri (Curly, Droopy et Stretchy)
+- Méga-Baxcalibur (Glaivodo)
+
+Les 9 présentes sont les formes identifiées précédemment : Méga-Mélodelfe, Méga-Empiflor, Méga-Staross, Méga-Dracolosse, Méga-Méganium, Méga-Aligatueur, Méga-Airmure, Méga-Froslass et Méga-Roitiflam. Elles ont un fichier dans chacune des quatre catégories.
+
+### Précaution sur les droits
+
+Le README PokeAPI indique que les GIF Showdown sont des sprites de combat conçus par la communauté Smogon. Les données de licence du dépôt PokeAPI/sprites indiquent « Other / NOASSERTION », et le README remercie les artistes et communautés contributeurs sans accorder à lui seul une licence générale de réutilisation commerciale ou de redistribution. Ces fichiers sont donc **inventoriés comme références et ressources candidates**, pas déclarés libres de droits. Toute intégration ou distribution dans Sunset Arise nécessite une vérification de provenance et d'autorisation.
+
+### Décision de travail
+
+1. Ne pas déclarer le Pokédex complet : 14 espèces de base et plusieurs formes alternatives restent à combler.
+2. Conserver les 60 formes régionales présentes comme résultat positif vérifié.
+3. Traiter les 10 Paradoxes absents comme lacunes prioritaires du Pokédex.
+4. Passer ensuite à la recherche des 40 formes Méga absentes, en exigeant pour chacune face, dos, chromatique face et chromatique dos.
+5. Ne pas confondre existence d'un fichier, qualité visuelle adaptée à HGSS et droit de réutilisation.
