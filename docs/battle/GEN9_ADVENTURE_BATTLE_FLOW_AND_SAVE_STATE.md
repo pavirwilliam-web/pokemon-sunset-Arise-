@@ -81,8 +81,8 @@ Les valeurs numériques, coefficients et formules exactes restent à définir lo
 - Des apparitions massives peuvent se produire à des emplacements précis de l’île.
 - Leur emplacement est indiqué sur la carte du protagoniste par une icône représentant le Pokémon concerné.
 - Le joueur peut se rendre à cet emplacement et capturer les Pokémon présents, notamment par capture directe hors combat.
+- Chaque apparition massive est consacrée à une seule espèce de Pokémon : plusieurs individus de cette espèce peuvent être présents, mais plusieurs espèces ne sont pas mélangées au sein d’une même apparition.
 - Une liste de Pokémon éligibles aux apparitions massives devra être définie.
-- L’utilisateur a évoqué des apparitions massives de Pokémon d’un seul type ; la règle exacte de composition du groupe (même espèce, même type ou autre critère) reste à confirmer.
 - La fréquence, la durée, le renouvellement et la quantité de Pokémon d’une apparition massive restent à définir.
 
 ## 7. Victoire et récompenses
