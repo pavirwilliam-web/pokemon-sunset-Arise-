@@ -27,16 +27,9 @@ Les deux IA peuvent consulter le dépôt entier pour comprendre le projet. Les r
 
 ### Mission actuelle
 
-Terminer l'audit technique et visuel des sprites animés des formes Méga provenant d'EBDX.
+Poursuivre la documentation et la validation du système de combat, notamment l'inventaire complet des objets de combat B3 et les paramètres encore ouverts dans B1 à B8.
 
-Travail en cours :
-- examiner les planches PNG des 40 formes techniques identifiées comme manquantes dans les assets Showdown déjà présents ;
-- vérifier le découpage horizontal en frames carrées ;
-- contrôler les dimensions et les dernières cellules éventuellement partielles ;
-- repérer les sprites coupés, décalés ou présentant des anomalies ;
-- documenter les résultats et les éventuelles corrections à prévoir.
-
-Les analyses précédentes ont déjà retrouvé et documenté l'algorithme de découpage/lecture des frames EBDX ainsi que les coordonnées et paramètres disponibles pour les 40 formes. L'audit visuel constitue la suite de ce travail.
+L'audit technique et visuel des sprites Méga EBDX est terminé au niveau documenté dans `docs/battle/MEGA_BATTLE_SPRITES_ASSET_AUDIT.md` ; aucun sprite n'a encore été importé.
 
 ### Domaine réservé à l'IA numéro 1
 
@@ -58,7 +51,29 @@ Ne pas modifier les fichiers de `docs/battle/`, les audits de combat, les sprite
 
 ## IA numéro 2 — Responsable de l'audit des ressources générales hors combat
 
-### Première mission : audit uniquement, sans modification
+### Première mission : audit statique général — TERMINÉE ET VALIDÉE
+
+Rapport remis : `docs/GENERAL_ASSETS_AUDIT.md`. L'audit statique du dépôt et une seconde passe de classification des noms/variantes sont acceptés comme livrable de première passe. Limites conservées : les images n'ont pas toutes été ouvertes, les animations n'ont pas été validées, aucun test moteur/appareil n'a été réalisé. Aucun asset n'a été modifié ou importé.
+
+### Deuxième mission : audit technique des sprites humains DS — à réaliser
+
+Périmètre strict : `assets/characters/overworld/ds/source-packs/` et les documents de provenance/audit associés hors de `docs/battle/`.
+
+Objectif : transformer l'inventaire statique des 1 064 PNG humains en un index technique exploitable pour préparer ultérieurement l'exploration, sans sélectionner définitivement les personnages du scénario.
+
+Travail demandé :
+1. Recenser chaque PNG par pack, chemin, nom et dimensions réelles.
+2. Détecter transparence, format, dimensions atypiques, fichiers corrompus et doublons binaires exacts.
+3. Regrouper les noms en catégories prudentes (protagoniste, classe/PNJ, action/état, objet/effet, incertain) sans déduire un rôle non prouvé.
+4. Identifier les planches qui semblent être des grilles de frames ; relever les dimensions de cellule possibles, directions et états indiqués par les noms, en distinguant hypothèse et validation visuelle.
+5. Inspecter visuellement un échantillon représentatif de chaque pack et de chaque famille de dimensions/noms ; consigner les cas non inspectés.
+6. Signaler les variantes de marche/course/vélo/surf et autres actions, sans inventer leur ordre ni leur cadence si elles ne sont pas vérifiables.
+7. Contrôler les notices de provenance et crédits déjà présentes, sans déclarer les droits juridiquement certifiés.
+8. Produire un index CSV ou Markdown et un rapport complémentaire séparé, après avoir annoncé les chemins proposés.
+
+Limites : ne pas modifier, convertir, déplacer ou importer les images ; ne pas coder de lecteur d'animation ; ne pas choisir les sprites des personnages du scénario ; ne pas toucher aux assets ou documents de combat.
+
+Livrable attendu : chemins exacts, résultats mesurés, méthode, limites, anomalies, index consultable et liste des contrôles encore nécessaires. L'IA numéro 2 s'arrête après ce livrable et attend validation.
 
 Examiner le dépôt et dresser un inventaire factuel des catégories suivantes :
 
@@ -88,7 +103,7 @@ Créer un rapport d'audit séparé, après avoir annoncé le chemin proposé et 
 
 Fournir un résumé priorisé des manques, mais ne pas décider à la place du propriétaire du projet quels éléments doivent être supprimés ou ajoutés.
 
-### Interdictions pendant cette première mission
+### Interdictions pendant ces missions d'audit
 
 - Ne modifier aucun fichier de `docs/battle/`.
 - Ne pas modifier, déplacer ou supprimer les assets existants.
@@ -97,7 +112,7 @@ Fournir un résumé priorisé des manques, mais ne pas décider à la place du p
 - Ne pas modifier les ressources Pokémon de combat, Méga ou Primo.
 - Ne pas présenter une ressource simplement envisagée comme déjà décidée ou existante.
 
-Après remise du rapport, IA numéro 2 attend la coordination et la validation avant d'entreprendre une phase de modification ou d'importation.
+Après remise de chaque livrable, IA numéro 2 attend la coordination et la validation avant d'entreprendre une autre phase. Aucune modification ou importation d'assets n'est autorisée dans cette deuxième mission.
 
 ---
 
