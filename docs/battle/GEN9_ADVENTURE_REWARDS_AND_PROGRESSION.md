@@ -24,16 +24,20 @@ Ce document couvre les récompenses de combat et la progression des Pokémon et 
 - Un combat contre un dresseur applique le bonus de récompense d'expérience prévu par les règles Pokémon de référence.
 - L'expérience est attribuée à chaque adversaire vaincu, et non uniquement à la fin du combat complet. En cas de plusieurs K.-O. provoqués par la même action, les gains sont traités successivement ; si un gain fait monter un Pokémon de niveau, le niveau nouvellement atteint sert au calcul du gain suivant.
 
-### 2.2 Exp. Share — référence DS
+### 2.2 Multi Exp personnalisé de Sunset Arise
 
-Dans Pokémon Noir 2 / Blanc 2, l'Exp. Share est un objet tenu :
-- lorsqu'au moins un Pokémon non K.-O. de l'équipe tient l'Exp. Share, la quantité totale d'expérience est répartie en deux parts ;
-- une moitié est répartie entre les Pokémon non K.-O. ayant participé au combat ;
-- l'autre moitié est répartie entre les Pokémon non K.-O. tenant l'Exp. Share ;
-- un Pokémon qui a participé et tient lui-même l'Exp. Share peut recevoir une part de chacun des deux groupes ;
-- les arrondis et la formule individuelle suivent le calcul de la génération de référence.
+Le Multi Exp de Sunset Arise est un objet rare commun, et non un objet tenu :
+- le joueur peut l'activer ou le désactiver depuis le sac ;
+- lorsqu'il est désactivé, seuls les Pokémon ayant participé au combat reçoivent l'expérience selon les règles d'attribution applicables ;
+- lorsqu'il est activé, les Pokémon de l'équipe qui n'ont pas participé reçoivent également une part d'expérience ;
+- les Pokémon ayant participé doivent recevoir une part nettement supérieure à celle des Pokémon restés en réserve ;
+- le partage doit rester modéré : il sert à limiter les écarts de niveau au sein de l'équipe et à éviter d'imposer l'envoi successif de chaque Pokémon au combat, sans permettre de faire progresser toute l'équipe au même rythme que le combattant ;
+- un Pokémon K.-O. ne reçoit pas sa part ;
+- la répartition tient compte du niveau de chaque bénéficiaire et ne doit pas produire une progression disproportionnée.
 
-Ce comportement DS est retenu comme base documentaire plutôt que le partage automatique à toute l'équipe apparu dans les générations suivantes. La disponibilité de l'Exp. Share dans le contenu de Sunset Arise sera raccordée à l'inventaire général des objets.
+**Paramètres non verrouillés :** le pourcentage exact attribué aux Pokémon en réserve, la règle d'arrondi et le traitement des cas limites doivent être calibrés par des tests. Une base de travail de 10 % de l'expérience de référence par Pokémon en réserve (avec un plafond global de 50 % supplémentaire) a été proposée, mais n'est pas considérée comme une valeur définitive tant que les tests d'équilibrage ne l'ont pas confirmée.
+
+Le partage personnalisé de Sunset Arise remplace entièrement le partage de l'objet tenu de Noir 2 / Blanc 2. La formule Gen V reste la référence de calcul de l'expérience individuelle, sous réserve de l'adaptation nécessaire à cette distribution personnalisée.
 
 ### 2.3 Formule et facteurs
 
@@ -80,12 +84,15 @@ Le cas publié par Bulbapedia sert de vecteur de contrôle arithmétique pour le
 
 ## 3. Points d'effort (EV)
 
-- Les Pokémon obtiennent les points d'effort associés à l'espèce adverse vaincue, selon les données de rendement de cette espèce.
-- Les Pokémon éligibles à l'expérience reçoivent également les EV correspondants, y compris les Pokémon qui bénéficient de l'Exp. Share.
-- La référence Noir 2 / Blanc 2 permet encore de gagner des EV au niveau 100.
-- Plafonds Noir 2 / Blanc 2 : 255 EV stockables au maximum par statistique et 510 EV au total par Pokémon. Comme les EV contribuent par groupes de quatre aux statistiques au niveau 100, 252 EV par statistique constituent le plafond effectivement utile.
-- Les objets tenus qui modifient le gain d'EV, le Pokérus et les objets de puissance ne s'appliquent que s'ils sont présents dans le contenu et si leurs effets sont documentés.
-- Dans Noir 2 / Blanc 2, les EV du Pokémon vaincu sont pris en compte avant l'ajout de l'expérience correspondante, de sorte que les statistiques affichées lors d'une montée de niveau tiennent compte des nouveaux EV.
+- Les Pokémon qui participent au combat reçoivent les EV associés à l'espèce adverse vaincue, selon les données de rendement de cette espèce.
+- Les Pokémon restés en réserve reçoivent une part d'expérience lorsque le Multi Exp est activé, mais ne reçoivent pas automatiquement les EV du combat dans la règle personnalisée proposée pour Sunset Arise. Cette séparation évite de dérégler les répartitions EV précises préparées pour les équipes compétitives.
+- Un Pokémon qui a participé au combat puis a été retiré conserve les EV gagnés.
+- La référence Noir 2 / Blanc 2 permet de gagner des EV au niveau 100 ; cette propriété est conservée pour Sunset Arise.
+- Plafonds personnalisés déjà retenus pour Sunset Arise : 252 EV par statistique et 510 EV au total par Pokémon.
+- Les six objets Pouvoir ajoutent les EV correspondant à leur statistique selon leurs effets documentés ; leur vente est prévue à la Mew Caf.
+- Les objets tenus qui modifient le gain d'EV et les autres multiplicateurs éventuels ne s'appliquent que s'ils sont présents dans le contenu et si leurs effets sont documentés.
+- Les EV sont plafonnés indépendamment par statistique et au total : un gain qui dépasserait l'un des plafonds est tronqué au maximum autorisé, sans transférer l'excédent vers une autre statistique.
+- La règle « réserve : aucun EV » reste à confirmer par les tests d'équilibrage et de fonctionnement avant implémentation ; elle est enregistrée ici comme proposition de conception, pas comme règle Pokémon officielle.
 
 Les rendements EV de chaque espèce proviennent des données Pokémon retenues et ne sont pas fixés ici individuellement.
 
@@ -151,8 +158,9 @@ Les règles déjà approuvées dans B2 sont reprises sans les remplacer :
 ## 10. Points restant à fixer avec les données du jeu ou la validation technique
 
 - Les tests numériques de conformité de la formule Gen V, de ses arrondis et de ses multiplicateurs avant implémentation.
-- La présence, l'obtention et les éventuelles limites d'usage de l'Exp. Share et de l'Œuf Chance.
-- Les rendements d'EV des espèces et les objets/mécaniques d'entraînement effectivement retenus.
+- Le calibrage numérique final du Multi Exp personnalisé (part des Pokémon en réserve, arrondis, bénéficiaires K.-O. et interactions avec les bonus) ; l'objet est rare, activable/désactivable depuis le sac.
+- La confirmation finale de la règle EV des Pokémon en réserve ; la proposition actuelle est qu'ils reçoivent de l'expérience mais aucun EV.
+- Les rendements EV des espèces et les cas de test complets des objets/mécaniques d'entraînement effectivement retenus.
 - Les seuils d'expérience des niveaux du protagoniste 1 à 5.
 - Les montants de Poképièces et les quantités/types de ressources accordés par chaque rencontre.
 - Les tables de récompenses des boss, dominants, champions et autres rencontres spéciales.
