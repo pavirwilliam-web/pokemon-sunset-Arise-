@@ -1,0 +1,182 @@
+# Audit de complétude — documentation du combat Gen 9
+
+Date : 20 décembre 2026  
+Référence fonctionnelle : Gen 9 / Pokémon Écarlate et Violet  
+Dépôt : Pokémon Sunset Arise
+
+## 1. Objet
+
+Cet audit confronte les documents présents dans `docs/battle/` aux systèmes nécessaires pour décrire un combat Pokémon d'aventure jouable, depuis la création de la rencontre jusqu'au retour à l'exploration et à la progression.
+
+Il s'agit d'un audit documentaire statique des fichiers du dépôt. Il ne constitue ni une simulation des combats, ni une certification de conformité aux jeux officiels, ni une implémentation du moteur.
+
+## 2. Corpus contrôlé
+
+Le dossier contient 24 documents au moment de l'audit. Ils couvrent notamment :
+
+- données de combat et inventaire des ressources ;
+- espèces et initialisation d'une instance Pokémon ;
+- types et efficacité ;
+- attaques, ciblage, résolution, effets secondaires et effets spéciaux ;
+- calcul des dégâts, statistiques et précision ;
+- capacités et objets tenus ;
+- statuts majeurs, conditions volatiles et conditions globales ;
+- météo et terrains ;
+- protections, effets de côté et pièges ;
+- changement de Pokémon, entrée et remplacement après K.-O. ;
+- Téracristallisation et type Stellaire ;
+- événements, ordre des actions et déroulement des tours ;
+- interactions croisées et cartographie des comportements.
+
+Les documents sont substantiels et couvrent une grande partie du noyau mécanique du combat. Leur présence ne signifie toutefois pas que chaque comportement a été vérifié par simulation.
+
+## 3. Éléments déjà documentés
+
+| Domaine | État documentaire |
+|---|---|
+| Référence Gen 9 et architecture générale | Documenté comme référence et architecture cible |
+| Données de combat | Base auditée ; les hooks restent du code externe non sérialisé |
+| Types et efficacité | Spécification présente |
+| Attaques | Catalogue, ciblage, flags, résolution, PP et familles d'effets documentés |
+| Effets secondaires | Audit statique des 685 attaques : 170 attaques avec effets secondaires sérialisés |
+| Dégâts et statistiques | Spécification fonctionnelle présente |
+| Capacités | Catalogue de 310 capacités et familles de comportements documentés |
+| Objets tenus | Catalogue de 249 objets et familles de comportements documentés |
+| Statuts et conditions | Catalogue et spécifications fonctionnelles présents |
+| Météo et terrains | Documents fonctionnels dédiés présents |
+| Effets de côté et protections | Documentés |
+| Entrée, changement et remplacement après K.-O. | Documentés |
+| Téracristallisation | Spécification dédiée présente |
+| Événements et tours | Architecture et grands chemins d'exécution documentés |
+| Initialisation et fin d'un combat | États, demandes, équipe initiale et clôture documentés à haut niveau |
+
+## 4. Lacunes bloquantes pour déclarer la documentation d'aventure complète
+
+### B1 — Formats et règles de rencontre
+
+**Statut : à définir.**
+
+Les documents distinguent correctement les règles du simulateur compétitif des règles d'aventure, mais les paramètres propres à Sunset Arise ne sont pas encore fixés :
+
+- combat simple, double ou autres formats réellement utilisés ;
+- nombre de Pokémon autorisés et règles de sélection ;
+- niveaux réels ou normalisés selon le type de rencontre ;
+- restrictions d'équipe propres aux rencontres ;
+- présence éventuelle d'alliés, de combats à plusieurs participants et règles de ciblage associées ;
+- paramètres spécifiques aux combats scénarisés.
+
+### B2 — Déroulement complet des combats d'aventure
+
+**Statut : à définir.**
+
+La création d'une rencontre et ses états techniques sont décrits, mais il manque un contrat complet reliant l'exploration au combat :
+
+- déclenchement d'un combat sauvage ;
+- déclenchement et règles d'un combat contre un dresseur ;
+- prise en compte des équipes et niveaux définis par les rencontres ;
+- fuite du joueur, fuite d'un Pokémon sauvage et impossibilité de fuir ;
+- capture d'un Pokémon sauvage, conditions d'autorisation et fin de rencontre ;
+- distinction entre victoire, défaite, fuite, capture, abandon et résultat scénarisé ;
+- retour à la carte et restauration de l'état de jeu après la rencontre.
+
+### B3 — Sac et objets utilisables pendant le combat
+
+**Statut : partiellement couvert, règles d'aventure manquantes.**
+
+Les objets tenus sont largement documentés et le catalogue contient des familles d'objets hors combat, mais cela ne définit pas l'interface ni les règles d'utilisation du sac par le joueur pendant une rencontre :
+
+- objets de soin, de statut, de rappel et Poké Balls ;
+- objets autorisés ou interdits selon le type de combat ;
+- nombre d'objets utilisables par tour et éventuel coût d'action ;
+- ordre de résolution par rapport aux attaques et changements ;
+- restrictions de capture en combat de dresseur ;
+- consommation, échec d'utilisation et messages associés.
+
+### B4 — Récompenses et progression après combat
+
+**Statut : non spécifié de façon complète.**
+
+Les documents de combat ne fixent pas le traitement de la progression d'aventure :
+
+- attribution et partage de l'expérience ;
+- expérience gagnée selon les participants, le niveau et les règles retenues ;
+- montée de niveau et recalcul des statistiques ;
+- apprentissage d'attaques et choix en cas de dépassement de quatre attaques ;
+- évolution déclenchée par le niveau, si elle survient à ce moment ;
+- récompenses d'argent, objets et récompenses scénarisées ;
+- conséquences de la défaite sur l'argent, la position du joueur, les soins et la reprise ;
+- règles de progression propres aux combats importants.
+
+### B5 — Intelligence artificielle des adversaires
+
+**Statut : non spécifié de façon complète.**
+
+Le moteur de référence décrit les choix et demandes d'action, mais pas une IA d'aventure Sunset Arise :
+
+- sélection d'attaque selon type, dégâts estimés, précision et effets ;
+- prise en compte des PP, immunités et états ;
+- décisions de changement de Pokémon ;
+- utilisation d'objets par les dresseurs ;
+- comportement des Pokémon sauvages, y compris fuite ou capture ;
+- niveaux de difficulté et profils d'IA ;
+- comportements scriptés pour rivaux, champions et combats scénarisés ;
+- gestion des égalités de décision et du hasard.
+
+### B6 — Règles de capture
+
+**Statut : données d'objets présentes, système de capture à spécifier.**
+
+Les Poké Balls apparaissent dans l'inventaire des objets, mais le processus de capture n'est pas défini comme système complet :
+
+- formule et facteurs de capture ;
+- influence des PV, statuts, espèces et types de Ball ;
+- échec, réussite, secousses et messages ;
+- équipe pleine et transfert vers le stockage ;
+- interdictions de capture par rencontre ;
+- attribution du Pokémon capturé, surnom et données de provenance.
+
+### B7 — Paramètres de combat à relier au scénario
+
+**Statut : dépend du contenu du jeu, non fixé dans ces spécifications.**
+
+Les règles de disponibilité de la Téracristallisation, les exceptions de rencontres et les issues scénarisées sont explicitement laissées à la conception du jeu. Il faudra les relier aux rencontres, personnages et événements lorsque ces éléments seront documentés.
+
+## 5. Lacunes de validation technique — distinctes des lacunes de conception
+
+Même lorsque le comportement est décrit, plusieurs validations restent à effectuer avant de pouvoir déclarer la référence techniquement exhaustive :
+
+1. Exécuter des tests de conformité ciblés contre la référence Showdown pour les systèmes et interactions documentés.
+2. Vérifier individuellement les callbacks et dépendances recensés dans la source map, et pas seulement leurs noms ou familles.
+3. Simuler les attaques du catalogue et couvrir les branches spéciales, les attaques appelées, les cibles multiples et les interactions.
+4. Vérifier les combinaisons capacités / objets / statuts / météo / terrains / Téracristallisation.
+5. Auditer les exceptions de formes et d'apprentissage au-delà du contrôle structurel des learnsets hérités.
+6. Vérifier la localisation française des noms, descriptions et messages destinés au joueur.
+7. Définir les tests de sauvegarde et de reprise autour d'un combat interrompu ou terminé.
+
+Ces travaux sont des validations et non des fonctionnalités d'aventure manquantes. Ils ne doivent pas être confondus avec l'écriture des règles B1 à B7.
+
+## 6. Conclusion
+
+**La documentation de combat n'est pas complète.** Le noyau mécanique Gen 9 est largement documenté, mais la couche qui transforme ce noyau en système de combat d'un jeu Pokémon d'aventure reste à définir, en particulier les formats, les rencontres, le sac, les récompenses, l'IA et la capture.
+
+L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de cette base de référence.
+
+**Aucun moteur de combat Sunset Arise n'a été programmé dans le cadre de cet audit.**
+
+## 7. Sources internes contrôlées
+
+Documents principaux confrontés pendant cet audit :
+
+- `GEN9_BATTLE_MECHANICS_REFERENCE.md`
+- `GEN9_BATTLE_INITIALIZATION_TEAM_PREVIEW_AND_END_STATES.md`
+- `GEN9_MOVE_RESOLUTION_FUNCTIONAL_SPECIFICATION.md`
+- `GEN9_EVENT_DISPATCH_AND_TURN_FLOW.md`
+- `GEN9_BATTLE_DATABASE_AUDIT.md`
+- `GEN9_ABILITIES_FUNCTIONAL_SPECIFICATION.md`
+- `GEN9_HELD_ITEMS_FUNCTIONAL_SPECIFICATION.md`
+- `GEN9_CONDITIONS_FUNCTIONAL_SPECIFICATION.md`
+- `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`
+- `GEN9_TERRAINS_FUNCTIONAL_SPECIFICATION.md`
+- `GEN9_MOVE_SECONDARY_EFFECTS_AUDIT.md`
+
+Référence technique Showdown utilisée dans les audits existants : snapshot `fffbaec21d70695badea6bdf6b6c2d2747c56954`.
