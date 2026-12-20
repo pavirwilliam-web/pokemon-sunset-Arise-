@@ -46,8 +46,21 @@ Un combat double signifie deux Pokémon actifs par côté. Il ne signifie pas au
 - Les niveaux réels des Pokémon sont utilisés.
 - Aucun ajustement automatique au niveau 50 ou 100 n'est appliqué.
 - Aucun nivellement automatique de l'équipe adverse selon le joueur n'est appliqué par défaut.
-- Les niveaux des Pokémon adverses sont fixés dans les données de rencontre.
+- Les niveaux des Pokémon adverses sont fixés dans les données de rencontre, sauf lorsqu'une règle d'adaptation explicite s'applique.
 - Une exception de scénario peut imposer un niveau ou un état particulier, à condition que cette exception soit explicite et traçable.
+
+### 5.1 Adaptation des niveaux des Primas l'Arena
+
+Les Primas l'Arena peuvent être affrontées dans l'ordre choisi par le joueur. Pour maintenir une difficulté exigeante sans imposer un ordre de progression, leurs équipes utilisent une adaptation de niveau fondée sur le Pokémon de plus haut niveau de l'équipe actuelle du joueur au moment où le combat commence.
+
+- Chaque champion de Prima l'Arena possède obligatoirement six Pokémon, quelle que soit sa place dans la progression.
+- Soit `N` le niveau le plus élevé parmi les Pokémon de l'équipe du joueur au début du combat.
+- Les cinq premiers Pokémon du champion sont chacun au niveau `N + 2`.
+- Le sixième et dernier Pokémon du champion (son Pokémon vedette) est au niveau `N + 3`.
+- Cette règle est réservée aux combats des Primas l'Arena ; elle ne modifie pas les niveaux fixes des rencontres ordinaires.
+- Le calcul est effectué au lancement de chaque combat, à partir de l'équipe du joueur à cet instant.
+
+**Limite à résoudre avant implémentation :** la référence Gen 9 plafonne les niveaux à 100. Si `N` est suffisamment élevé pour que `N + 2` ou `N + 3` dépasse 100, une règle de plafond ou une autre adaptation devra être décidée. Aucun comportement de dépassement n'est inventé dans cette spécification.
 
 ## 6. Sélection initiale et aperçu d'équipe
 
@@ -91,7 +104,8 @@ L'utilisateur a validé cette politique le 20 décembre 2026. Elle devient la r�
 - combats simples par défaut ;
 - combats doubles uniquement lorsque la rencontre les déclare explicitement ;
 - équipe du joueur et équipe de chaque dresseur limitées à six Pokémon ;
-- niveaux réels, sans normalisation ni mise à l'échelle automatique ;
+- niveaux réels pour les rencontres ordinaires, sans normalisation ni mise à l'échelle automatique ;
+- exception adaptative des Primas l'Arena : six Pokémon obligatoires, cinq au niveau `N + 2` et le dernier au niveau `N + 3`, où `N` est le niveau le plus élevé de l'équipe du joueur au début du combat ;
 - ordre de l'équipe utilisé pour déterminer les Pokémon envoyés en premier ;
 - absence de Team Preview compétitif et de sélection « choisir X parmi Y » par défaut ;
 - combats multi-dresseurs, chacun-pour-soi, triples et rotation exclus du périmètre initial.
@@ -107,6 +121,6 @@ Ces formats exclus pourront être réexaminés dans une évolution ultérieure, 
 
 ## 11. Limites
 
-Ce document est une proposition de règles d'aventure pour Sunset Arise. Il ne prétend pas que ces choix sont imposés par Pokémon Showdown ni qu'ils reproduisent tous les paramètres des jeux Nintendo. Il ne définit pas les règles de capture, de fuite, d'utilisation du sac, de progression, de récompense ou d'intelligence artificielle.
+Ce document consigne les règles d'aventure approuvées pour Sunset Arise. Il ne prétend pas que ces choix sont imposés par Pokémon Showdown ni qu'ils reproduisent tous les paramètres des jeux Nintendo. Il ne définit pas les règles de capture, de fuite, d'utilisation du sac, de progression, de récompense ou d'intelligence artificielle. La gestion des niveaux adaptatifs lorsque le joueur approche du niveau maximal reste à décider.
 
 Aucun moteur de combat n'est implémenté par ce document.
