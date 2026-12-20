@@ -195,3 +195,79 @@ Une autorisation pour les sprites ne couvre pas automatiquement les effets visue
 - Dépôt EBDX : https://github.com/ChromeValiant/Pokemon-Essentials-21-With-Unofficial-EBDX
 - Dépôt Smogon : https://github.com/smogon/sprites
 - Dépôt PokeAPI/sprites : https://github.com/PokeAPI/sprites
+
+
+## 8. Correspondance des 40 formes absentes avec les sprites EBDX
+
+### 8.1 Résultat du contrôle de couverture
+
+Le commit source EBDX `8580c34b75fa359e5345674ad2c49b243d879699` porte le message « Z-A base & DLC megas, courtesy of La Base de Sky community ». L'inspection de ce commit montre **196 fichiers PNG** répartis en quatre variantes par forme : face, dos, face shiny et dos shiny. Le commit source comporte 49 formes techniques ; parmi elles, les **40 lignes techniques absentes** de notre inventaire initial ont toutes une correspondance de quatre fichiers. Les neuf autres sont des formes pour lesquelles notre dépôt possède déjà une entrée de sprite, mais dont la version EBDX est également disponible.
+
+Les correspondances ci-dessous ont été établies à partir des fichiers effectivement modifiés dans le commit source, puis contrôlées dans l'arborescence actuelle du dépôt EBDX. Pour chaque nom de fichier indiqué, les quatre chemins existent :
+- `Graphics/Pokemon/Front/{FICHIER}.png`
+- `Graphics/Pokemon/Back/{FICHIER}.png`
+- `Graphics/Pokemon/Front shiny/{FICHIER}.png`
+- `Graphics/Pokemon/Back shiny/{FICHIER}.png`
+
+| Forme technique du catalogue Sunset Arise | Nom de fichier EBDX |
+|---|---|
+| excadrill-mega | `EXCADRILL_1` |
+| scolipede-mega | `SCOLIPEDE_1` |
+| scrafty-mega | `SCRAFTY_1` |
+| eelektross-mega | `EELEKTROSS_1` |
+| chandelure-mega | `CHANDELURE_1` |
+| chesnaught-mega | `CHESNAUGHT_1` |
+| delphox-mega | `DELPHOX_1` |
+| greninja-mega | `GRENINJA_3` |
+| pyroar-mega | `PYROAR_1` |
+| floette-mega | `FLOETTE_6` |
+| malamar-mega | `MALAMAR_1` |
+| barbaracle-mega | `BARBARACLE_1` |
+| dragalge-mega | `DRAGALGE_1` |
+| hawlucha-mega | `HAWLUCHA_1` |
+| zygarde-mega | `ZYGARDE_4` |
+| drampa-mega | `DRAMPA_1` |
+| falinks-mega | `FALINKS_1` |
+| raichu-mega-x | `RAICHU_2` |
+| raichu-mega-y | `RAICHU_3` |
+| chimecho-mega | `CHIMECHO_1` |
+| absol-mega-z | `ABSOL_2` |
+| staraptor-mega | `STARAPTOR_1` |
+| garchomp-mega-z | `GARCHOMP_2` |
+| lucario-mega-z | `LUCARIO_2` |
+| heatran-mega | `HEATRAN_1` |
+| darkrai-mega | `DARKRAI_1` |
+| golurk-mega | `GOLURK_1` |
+| meowstic-male-mega | `MEOWSTIC_2` |
+| crabominable-mega | `CRABOMINABLE_1` |
+| golisopod-mega | `GOLISOPOD_1` |
+| magearna-mega | `MAGEARNA_2` |
+| magearna-original-mega | `MAGEARNA_3` |
+| zeraora-mega | `ZERAORA_1` |
+| scovillain-mega | `SCOVILLAIN_1` |
+| glimmora-mega | `GLIMMORA_1` |
+| tatsugiri-curly-mega | `TATSUGIRI_3` |
+| tatsugiri-droopy-mega | `TATSUGIRI_4` |
+| tatsugiri-stretchy-mega | `TATSUGIRI_5` |
+| baxcalibur-mega | `BAXCALIBUR_1` |
+| meowstic-female-mega (ligne technique à ne pas compter comme forme officielle distincte) | `MEOWSTIC_3` |
+
+**Couverture vérifiée : 40/40 lignes techniques, quatre variantes chacune (160 fichiers).** Cela ne signifie pas 40 Méga-Évolutions officielles distinctes : la ligne Mistigrix femelle demeure le doublon technique déjà signalé dans le catalogue.
+
+### 8.2 Provenance et crédits à conserver
+
+- Le commit source attribue ces sprites Z-A et DLC à la communauté **La Base de Sky**.
+- Le README du dépôt EBDX crédite les sprites Méga (hors Manectric) à **Aronousqui20** et renvoie vers sa galerie DeviantArt : https://www.deviantart.com/aronousqui20/gallery.
+- Le commit ajoute également le classeur `Créditos_Sprites_Megas ZA_y_DLC_Actualizado.xlsx`, qui doit être conservé comme référence de crédits lors de l'import. Son détail n'a pas été extrait dans cet audit ; les attributions fichier par fichier ne sont donc pas certifiées ici.
+- L'utilisateur confirme avoir obtenu les autorisations des artistes concernés. Cette autorisation est enregistrée comme déclaration de l'utilisateur ; elle n'a pas été vérifiée indépendamment par l'assistant. Les crédits et conditions communiqués par les artistes devront être repris sans les élargir.
+
+### 8.3 Périmètre proposé pour l'import
+
+- Importer uniquement les 40 correspondances de ce tableau (160 PNG) dans un répertoire dédié, sans remplacer les 57 formes déjà présentes dans `assets/pokemon/showdown/`.
+- Ne pas importer les neuf autres formes de la livraison source dans cette première opération : elles ne sont pas nécessaires pour combler les absences recensées.
+- Conserver les noms d'origine et la provenance ; établir un manifeste reliant chaque nom EBDX au slug de forme Sunset Arise.
+- Ne pas renommer les suffixes EBDX en identifiants Showdown/PokeAPI avant d'avoir vérifié le mapping du moteur et les métriques.
+- Avant import, contrôler dimensions, transparence, nombre de frames, cadence implicite, poids, cohérence face/dos et shiny, ainsi que les éventuels fichiers atypiques.
+- Ces PNG sont des sprites animés de combat / planches d'animation EBDX ; ils ne constituent pas l'animation cinématique de Méga-Évolution déjà spécifiée séparément.
+
+**Statut après cette étape :** inventaire et correspondance terminés ; aucun asset n'a encore été copié ou modifié dans le dépôt Sunset Arise. L'import sera une étape distincte, après le contrôle technique des fichiers et de leurs crédits.
