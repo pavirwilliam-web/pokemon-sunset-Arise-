@@ -12,7 +12,7 @@ Il s'agit d'un audit documentaire statique des fichiers du dépôt. Il ne consti
 
 ## 2. Corpus contrôlé
 
-Le dossier contient 26 documents Markdown après l'ajout de la proposition B1. Ils couvrent notamment :
+Le dossier contient 30 documents Markdown au contrôle direct du 20 décembre 2026. Ils couvrent notamment :
 
 - données de combat et inventaire des ressources ;
 - espèces et initialisation d'une instance Pokémon ;
@@ -123,18 +123,20 @@ Restent à fixer : tests numériques de conformité de la formule Gen 5 et de se
 
 ### B5 — Intelligence artificielle des adversaires
 
-**Statut : non spécifié de façon complète.**
+**Statut : règles générales documentées ; profils précis et paramètres de contenu à compléter.**
 
-Le moteur de référence décrit les choix et demandes d'action, mais pas une IA d'aventure Sunset Arise :
+Le document `GEN9_ADVENTURE_OPPONENT_AI.md` décrit désormais les principes généraux de l'IA d'aventure :
 
-- sélection d'attaque selon type, dégâts estimés, précision et effets ;
-- prise en compte des PP, immunités et états ;
-- décisions de changement de Pokémon ;
-- utilisation d'objets par les dresseurs ;
-- comportement des Pokémon sauvages, y compris fuite ou capture ;
-- niveaux de difficulté et profils d'IA ;
-- comportements scriptés pour rivaux, champions et combats scénarisés ;
-- gestion des égalités de décision et du hasard.
+- choix des attaques disponibles et évaluation tactique selon dégâts, K.-O., précision, types, effets, PP et état du combat ;
+- comportement de base des Pokémon sauvages, avec méthode exacte de sélection à arrêter ;
+- changements de Pokémon selon les règles et opportunités tactiques ;
+- utilisation par les dresseurs des seuls objets déclarés et disponibles, selon les règles B3 ;
+- coordination des actions en combat double ;
+- profils composables et configurables par dresseur ou rencontre, sans imposer une difficulté globale ni bonus cachés ;
+- hasard de départage et équité des décisions ;
+- cohérence avec les règles particulières des dominants, boss et gardiens de temple.
+
+Restent à fixer : profils concrets et paramètres numériques, méthode exacte de sélection des attaques sauvages, seuils de soin et de changement, limites d'utilisation des objets et profils spécifiques des personnages lorsque leurs équipes seront définies. La documentation générale de B5 est donc amorcée, mais l'IA n'est pas encore prête à être implémentée.
 
 ### B6 — Règles de capture
 
@@ -171,7 +173,7 @@ Ces travaux sont des validations et non des fonctionnalités d'aventure manquant
 
 ## 6. Conclusion
 
-**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. La couche aventure reste à compléter pour B5 à B7 : IA, système de capture et paramètres liés au scénario. B4 dispose désormais d'une spécification générale des récompenses et de la progression ; ses paramètres numériques et données de contenu restent à compléter. B2 est documenté au niveau des règles générales de déroulement et B3 dispose désormais d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
+**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. B5 dispose désormais d'une spécification générale de l'IA d'aventure ; ses profils et paramètres précis restent à compléter. B6 (système de capture) et B7 (paramètres liés au scénario) restent à documenter. B4 dispose d'une spécification générale des récompenses et de la progression ; ses paramètres numériques et données de contenu restent à compléter. B2 est documenté au niveau des règles générales de déroulement et B3 dispose d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
 
 L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de toute cette base de référence.
 
@@ -179,7 +181,7 @@ L'ordre de travail recommandé est de traiter ces règles d'aventure avant de co
 
 ## 7. Vérification du corpus au 20 décembre 2026
 
-Le contrôle direct du dossier `docs/battle/` a précédemment confirmé 26 fichiers Markdown après l'ajout de B1. Le corpus comprend également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
+Le contrôle direct du dossier `docs/battle/` confirme désormais 30 fichiers Markdown. Le corpus comprend également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
 
 Le contrôle des documents d'initialisation, de mécanique générale, de résolution des attaques, d'événements/tours, des données, capacités, objets, conditions et effets secondaires confirme que ces lacunes ne sont pas déjà spécifiées de façon complète dans un autre fichier. Les mentions de ces sujets dans les documents existants sont des renvois, des recommandations ou des limites explicites, pas des règles de jeu validées.
 
@@ -194,6 +196,7 @@ Documents principaux confrontés pendant cet audit :
 - `GEN9_BATTLE_DATABASE_AUDIT.md`
 - `GEN9_ABILITIES_FUNCTIONAL_SPECIFICATION.md`
 - `GEN9_HELD_ITEMS_FUNCTIONAL_SPECIFICATION.md`\n- `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md`
+- `GEN9_ADVENTURE_OPPONENT_AI.md`
 - `GEN9_CONDITIONS_FUNCTIONAL_SPECIFICATION.md`
 - `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`
 - `GEN9_TERRAINS_FUNCTIONAL_SPECIFICATION.md`
