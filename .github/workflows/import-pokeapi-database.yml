@@ -1,0 +1,81 @@
+name: Import PokéAPI structured game database
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-pokeapi-database
+  cancel-in-progress: false
+
+jobs:
+  import-pokeapi-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          path: sunset-arise
+          ref: main
+
+      - name: Checkout PokéAPI source
+        uses: actions/checkout@v4
+        with:
+          repository: PokeAPI/pokeapi
+          ref: master
+          path: pokeapi-source
+          fetch-depth: 1
+          sparse-checkout: |
+            LICENSE.md
+            data/v2/csv
+          sparse-checkout-cone-mode: true
+
+      - name: Record source revision
+        id: source
+        shell: bash
+        run: |
+          echo "commit=$(git -C pokeapi-source rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Copy and validate structured database
+        shell: bash
+        env:
+          POKEAPI_COMMIT: ${{ steps.source.outputs.commit }}
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE/sunset-arise"
+          SOURCE="$GITHUB_WORKSPACE/pokeapi-source/data/v2/csv"
+          DEST="$ROOT/data/pokemon/pokeapi/v2/csv"
+          DOCS="$ROOT/docs/third-party/pokeapi"
+
+          test -d "$SOURCE"
+          test -f "$GITHUB_WORKSPACE/pokeapi-source/LICENSE.md"
+          rm -rf "$DEST"
+          mkdir -p "$DEST" "$DOCS"
+          cp "$SOURCE"/*.csv "$DEST/"
+          cp "$GITHUB_WORKSPACE/pokeapi-source/LICENSE.md" "$DOCS/LICENSE.md"
+          python "$ROOT/scripts/audit_pokeapi_database.py" "$DEST" "$DOCS"
+
+          {
+            echo "## PokéAPI database import"
+            echo "- Upstream commit: $POKEAPI_COMMIT"
+            echo "- CSV tables: $(find "$DEST" -maxdepth 1 -type f -name '*.csv' | wc -l | tr -d ' ')"
+            echo "- Total size: $(du -sh "$DEST" | cut -f1)"
+            echo "- Manifest: data/pokemon/pokeapi/v2/csv/MANIFEST.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push database snapshot
+        working-directory: sunset-arise
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pokemon/pokeapi/v2/csv docs/third-party/pokeapi
+          if git diff --cached --quiet; then
+            echo "No PokéAPI data changes to commit."
+            exit 0
+          fi
+          git commit -m "Import PokéAPI structured game database"
+          git push origin HEAD:main
