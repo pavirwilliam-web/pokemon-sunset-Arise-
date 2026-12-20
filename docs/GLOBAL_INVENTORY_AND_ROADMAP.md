@@ -258,16 +258,84 @@ La liste comprend les variantes de couleur et de forme séparément lorsqu'elles
 - Mega Latios
 - Mega Rayquaza
 
-### Statut du travail sur les sprites Z-A
+### Comparaison effective entre le ZIP et les formes Z-A
 
-- Registre des nouvelles formes du jeu principal et du DLC : consigné ci-dessus.
-- Vérification de présence dans l'archive Showdown : non terminée.
-- Front et dos animés pour chaque forme : non vérifiés.
-- Variantes chromatiques : non vérifiées.
-- Ressources officielles ou fan-made réutilisables légalement : provenance et licences à examiner.
-- Ne pas marquer une forme comme « sprite obtenu » sur la seule base de sa présence dans une liste de formes ou d'un identifiant non rapproché.
+Méthode : comparaison des noms de fichiers numériques présents dans `showdown/` avec les identifiants des formes du catalogue PokeAPI (`pokemon.csv`). Chaque fichier annoncé présent a aussi été ouvert comme GIF pour vérifier qu'il est lisible et animé. Cette comparaison prouve la présence d'un fichier sprite dans l'archive, pas une autorisation de réutilisation.
 
-Références de recherche :
-- Jeu principal et liste générale : https://www.gamesradar.com/games/pokemon/pokemon-legends-z-a-mega-evolution-mega-evolved-pokemon/
-- DLC Mega Dimension : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
-- Informations officielles sur le DLC : https://legends.pokemon.com/en-us/dlc
+**Jeu principal — 26 nouvelles formes**
+
+| ID PokeAPI | Forme | Fichier dans le ZIP | Résultat |
+|---:|---|---|---|
+| 10278 | Mega Clefable | `10278.gif` | Présent, animé |
+| 10279 | Mega Victreebel | `10279.gif` | Présent, animé |
+| 10280 | Mega Starmie | `10280.gif` | Présent, animé |
+| 10281 | Mega Dragonite | `10281.gif` | Présent, animé |
+| 10282 | Mega Meganium | `10282.gif` | Présent, animé |
+| 10283 | Mega Feraligatr | `10283.gif` | Présent, animé |
+| 10284 | Mega Skarmory | `10284.gif` | Présent, animé |
+| 10285 | Mega Froslass | `10285.gif` | Présent, animé |
+| 10286 | Mega Emboar | `10286.gif` | Présent, animé |
+| 10287 | Mega Excadrill | — | Absent |
+| 10288 | Mega Scolipede | — | Absent |
+| 10289 | Mega Scrafty | — | Absent |
+| 10290 | Mega Eelektross | — | Absent |
+| 10291 | Mega Chandelure | — | Absent |
+| 10292 | Mega Chesnaught | — | Absent |
+| 10293 | Mega Delphox | — | Absent |
+| 10294 | Mega Greninja | — | Absent |
+| 10295 | Mega Pyroar | — | Absent |
+| 10296 | Mega Floette | — | Absent |
+| 10297 | Mega Malamar | — | Absent |
+| 10298 | Mega Barbaracle | — | Absent |
+| 10299 | Mega Dragalge | — | Absent |
+| 10300 | Mega Hawlucha | — | Absent |
+| 10301 | Mega Zygarde | — | Absent |
+| 10302 | Mega Drampa | — | Absent |
+| 10303 | Mega Falinks | — | Absent |
+
+**Bilan du jeu principal : 9 formes sur 26 présentes (dont 9 GIF animés) ; 17 absentes.** Les trois Méga distribuées comme récompenses classées (Chesnaught, Delphox et Greninja) sont bien comptées dans les 26 formes et sont absentes du ZIP.
+
+**DLC Mega Dimension — 23 entrées de formes distinctes dans le catalogue**
+
+| ID PokeAPI | Forme | Résultat |
+|---:|---|---|
+| 10304 | Mega Raichu X | Absent |
+| 10305 | Mega Raichu Y | Absent |
+| 10306 | Mega Chimecho | Absent |
+| 10307 | Mega Absol Z | Absent |
+| 10308 | Mega Staraptor | Absent |
+| 10309 | Mega Garchomp Z | Absent |
+| 10310 | Mega Lucario Z | Absent |
+| 10311 | Mega Heatran | Absent |
+| 10312 | Mega Darkrai | Absent |
+| 10313 | Mega Golurk | Absent |
+| 10314 | Mega Meowstic (forme mâle) | Absent |
+| 10315 | Mega Crabominable | Absent |
+| 10316 | Mega Golisopod | Absent |
+| 10317 | Mega Magearna | Absent |
+| 10318 | Mega Magearna (Original Color) | Absent |
+| 10319 | Mega Zeraora | Absent |
+| 10320 | Mega Scovillain | Absent |
+| 10321 | Mega Glimmora | Absent |
+| 10322 | Mega Tatsugiri (Curly Form) | Absent |
+| 10323 | Mega Tatsugiri (Droopy Form) | Absent |
+| 10324 | Mega Tatsugiri (Stretchy Form) | Absent |
+| 10325 | Mega Baxcalibur | Absent |
+| 10326 | Mega Meowstic (forme femelle) | Absent |
+
+**Bilan du DLC : 0 forme sur 23 présente dans ce ZIP.** Les formes mâle et femelle de Méga-Mistigrix sont conservées séparément parce que le catalogue leur attribue des entrées distinctes.
+
+### Synthèse opérationnelle
+
+- Nouvelles Méga Z-A du jeu principal : **9/26 présentes**, **17 à trouver**.
+- Méga-Dimension : **0/23 présente**, **23 à trouver**.
+- Total de ce contrôle : **9/49 entrées de formes présentes** et **40/49 absentes**.
+- Les 9 fichiers présents sont tous des GIF animés lisibles ; leurs dimensions et nombres d'images diffèrent.
+- Le contrôle concerne uniquement les sprites frontaux trouvés dans ce dossier Showdown. Aucun sprite arrière, chromatique, ni pack complet front/back n'est confirmé par ce test.
+- Les formes anciennes de Méga-Évolutions (antérieures à Z-A) sont distinctes de ce bilan et ne sont pas comptabilisées dans les 49 nouvelles entrées.
+- Avant intégration ou redistribution dans Sunset Arise, les conditions de licence et la provenance des sprites doivent être vérifiées.
+
+Références utilisées pour le rapprochement des identifiants :
+- Catalogue des formes et identifiants : https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv
+- Liste du Méga-Dex Z-A : https://www.pokepedia.fr/M%C3%A9ga-Dex
+- Liste des nouvelles Méga du DLC : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
