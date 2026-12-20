@@ -291,3 +291,126 @@ La couverture constatée est orientée vers le sac, l'équipe, le résumé et le
 - L'interface Montmoguri est concentrée sur des écrans Pokémon spécifiques et ne doit pas être présentée comme un kit UI complet.
 - Cette passe ne constitue pas un contrôle visuel exhaustif : dimensions, transparence, qualité des frames, alignement et animation restent non vérifiés pour la plupart des images.
 - Aucun changement n'a été apporté aux ressources sources. Aucun import, conversion ou test dans un moteur n'a été réalisé.
+
+## 10. Troisième mission IA2 — audit ciblé des lacunes et des sources amont (20 décembre 2026)
+
+Cette passe complète le présent audit sans refaire les inventaires détaillés déjà établis. L'arbre GitHub main a été relu récursivement : **13 377 entrées**, dont **13 128 fichiers**, avec truncated=false. Les constats ci-dessous distinguent les fichiers présents, les métadonnées contrôlées, les fonctions non testées et les dépendances qui ne peuvent être validées avant le choix du moteur.
+
+### 10.1 Interface Galar / Montmoguri : couverture réelle et compatibilité
+
+Chemin contrôlé : **assets/ui/galar/montmoguri/graphics/**.
+
+Les **122 fichiers** du sous-arbre sont tous des ressources graphiques, réparties en :
+- **71 PNG** : 37 001 octets cumulés ; en-têtes IHDR lus pour les 71 fichiers. Les dimensions vont de 8 × 8 à 256 × 512 et couvrent 40 combinaisons largeur/hauteur.
+- **48 BIN** : 74 866 octets cumulés ; fichiers binaires bruts, non décodés dans cette passe.
+- **3 PAL** : 495 octets cumulés ; palettes, non interprétées dans cette passe.
+- Taille totale des 122 fichiers : **112 362 octets**.
+
+Répartition par famille de chemins :
+| Famille | Fichiers | Constat |
+|---|---:|---|
+| bag/swsh/ | 13 | éléments graphiques du sac |
+| party_menu/swsh/ | 13 | éléments du menu d'équipe |
+| pokemon_storage/swsh/ et wallpapers | 56 | stockage/boîtes et fonds |
+| summary_screen/swsh/ | 23 | résumé et pages d'informations Pokémon |
+| fonts/ | 5 | petits éléments graphiques de police/flèches, pas une police complète vérifiée |
+| interface/ et interface/swsh/ | 6 | curseur, icônes, cadres et éléments génériques |
+| map_popup/ | 1 | popup de lieu, pas une carte régionale |
+| text_window/ et text_window/swsh/ | 4 | fenêtres et cadres de message |
+| types/swsh/ | 1 | icônes de types d'attaques |
+
+**Matrice de couverture constatée :**
+
+| Besoin du jeu | Ressource locale | Couverture | Compatibilité vérifiable maintenant | Réserve |
+|---|---|---|---|---|
+| Sac / inventaire | graphics/bag/swsh/ | Partielle au niveau des images | Présence et formats vérifiés | logique, textes, catégories et interactions absents de ce pack graphique |
+| Équipe Pokémon | graphics/party_menu/swsh/ | Partielle | Présence et formats vérifiés | code du menu non importé |
+| Stockage / boîtes | graphics/pokemon_storage/swsh/ | Partielle | Présence, PNG/BIN/PAL et dimensions PNG vérifiés | dépendances au système de stockage et aux données non importées |
+| Résumé Pokémon | graphics/summary_screen/swsh/ | Partielle | Présence et formats vérifiés | pages et fonctions dépendent du code amont non importé |
+| Dialogues / fenêtres | graphics/text_window/ | Graphismes de fenêtres seulement | Présence vérifiée | aucun script de dialogue Sunset Arise ni moteur de texte importé |
+| Popup de carte | graphics/map_popup/swsh.png | Un popup | PNG présent | ne constitue ni une carte du monde ni une navigation |
+| Pokédex | aucun sous-dossier dédié identifié dans ce pack | Non couvert par le lot Galar importé | absence dans ce sous-arbre | à fournir ou concevoir si le besoin est retenu |
+| Menu principal / options / boutique | aucun écran dédié identifié dans ce pack | Non couvert par le lot Galar importé | absence dans ce sous-arbre | besoins à confirmer selon l'architecture et le parcours |
+| Navigation tactile mobile | aucun ensemble d'éléments tactiles ou layout mobile identifié | Non vérifiée / non couverte par les fichiers observés | non testable sans application | adaptation ergonomique et essais sur téléphone nécessaires |
+
+Les familles présentes couvrent donc des écrans Pokémon ciblés, pas une interface complète d'aventure. Les noms de dossiers et fichiers sont des indices de destination graphique, pas la preuve d'écrans fonctionnels.
+
+**Dépendance amont vérifiée :** la source indiquée dans docs/third-party/montmoguri/IMPORT_SOURCE.md est https://github.com/montmoguri/pokeemerald-expansion. Le README amont conservé dans docs/third-party/montmoguri/README.md présente pokeemerald-expansion comme une base de ROM hack GBA construite sur la décompilation de pret/pokeemerald, et précise que ce n'est pas un jeu jouable autonome. Les branches graphiques citées dans la notice (bag, party, storage, summary, map popups et message box) possèdent aussi des fichiers C et des en-têtes associés dans le projet source, notamment src/party_menu.c, src/pokemon_storage_system.c, src/pokemon_summary_screen.c, src/field_message_box.c et des variantes src/swsh_*.c. **Ces systèmes de code ne sont pas importés dans Sunset Arise** : seule une sélection de graphismes l'est.
+
+Conséquence technique : les PNG peuvent être inspectés comme images, mais les BIN et PAL relèvent du pipeline graphique GBA d'origine et ne sont pas démontrés comme directement utilisables dans un moteur web. La compatibilité visuelle, les palettes, l'assemblage des tuiles, les polices, les états interactifs, le rendu responsive et les performances mobiles restent **à tester après choix du moteur**. Aucun test d'intégration n'a été effectué.
+
+**Crédits et droits :** conserver docs/third-party/montmoguri/CREDITS.md et IMPORT_SOURCE.md. Le README amont demande de créditer RHH / pokeemerald-expansion et propose d'indiquer la version de référence. L'autorisation de redistribution mentionnée dans la notice locale reste une déclaration du propriétaire, non une vérification juridique indépendante. La notice locale ne fixe pas de SHA immuable pour chacun des six heads de branche importés ; la provenance exacte fichier-par-fichier et les révisions de départ sont donc à mieux tracer avant toute redistribution publique.
+
+### 10.2 Documentation des projets externes déjà réutilisés
+
+**GameDataPacks Gen 9**
+- Ressources locales : assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/, déjà inventoriées à **2 726 PNG** dans la passe précédente.
+- Documentation locale : docs/third-party/gamedatapacks-gen9/IMPORT_SOURCE.md et UPSTREAM_README.md.
+- L'UPSTREAM README décrit GameDataPacks comme un ensemble de données destiné à Pokémon Studio, organisé en audio, Data/Studio (JSON), textes CSV et graphiques. Il avertit que l'installation complète dans un projet Pokémon Studio modifié peut créer des conflits d'ID ; Sunset Arise n'a toutefois importé ici que le sous-ensemble graphique characters/, pas le datapack complet ni son audio.
+- **Incohérence de provenance à résoudre :** la notice locale épingle le commit 1fe96a463dad95e78eabad24601d4fdac7f8de08 et affirme que le chemin source est Gen 9/scarlet-violet/graphics/characters/. La lecture de l'arbre GitHub à ce commit ne retrouve pas ce chemin : l'arbre consulté contient les dossiers Gen 1 à Gen 5, sans dossier Gen 9 ni scarlet-violet. La branche gen-packs consultée présente la même structure générationnelle. La source exacte du lot local Gen 9 doit donc être confirmée (archive, autre dépôt, autre révision ou autre chemin). **Ne pas modifier ni supprimer les 2 726 fichiers sur cette seule base.**
+- Le README amont signale la licence Pokémon Studio ; la notice locale conserve les crédits et une autorisation directe rapportée par le propriétaire. Les droits des illustrations Pokémon restent distincts de la licence du dépôt.
+
+**PokéSprite**
+- Ressources locales : assets/items/pokesprite/items/, items-outline/ et data/ ; l'inventaire existant compte 1 074 images d'objets par variante (avec/sans contour) et 11 fichiers de données, soit 2 159 fichiers.
+- Le README amont conservé dans docs/third-party/pokesprite/readme.md décrit des icônes d'objets de 32 × 32 pixels, avec et sans contour, ainsi que des fichiers de métadonnées/correspondances. Les sprites Pokémon de boîte décrits par l'amont ne sont pas la partie importée par la notice locale, qui limite l'import à items/, items-outline/ et data/.
+- La licence MIT et le fichier contributeurs sont conservés dans docs/third-party/pokesprite/license.md et contributors.md. Le README indique que le crédit est apprécié mais non obligatoire. La licence du dépôt ne règle pas à elle seule les droits sur les illustrations Pokémon d'origine.
+
+**PokéAPI**
+- Ressources locales : data/pokemon/pokeapi/v2/csv/ : 187 CSV, plus deux JSON voisins dans data/ liés au domaine battle.
+- Les notices docs/third-party/pokeapi/README.md, LICENSE.md et FUNCTIONAL_AUDIT.md identifient un snapshot PokéAPI épinglé et sous BSD-3-Clause. Les tables couvrent notamment espèces, formes, noms multilingues, stats, types, attaques, capacités, objets, évolutions, lieux et rencontres.
+- Les tables locations.csv, location_names.csv, regions.csv et encounters.csv décrivent le référentiel Pokémon des jeux sources ; elles ne fournissent pas la géométrie, les cartes, les routes, les événements ou les rencontres personnalisées de Sunset Arise.
+- L'audit fonctionnel local signale que les 187 tables n'ont pas été toutes chargées dans une base relationnelle et que les clés étrangères ne sont pas validées exhaustivement. Les groupes de versions des apprentissages d'attaques doivent être filtrés explicitement. La licence BSD-3-Clause doit être conservée ; elle ne concède pas les droits sur les marques ou illustrations Pokémon.
+
+**Sprites humains DS**
+- Les notices docs/third-party/ds-human-overworlds/IMPORT_AND_CREDITS.md, TECHNICAL_AUDIT_IA2.md et l'index central documentent les trois packs, leurs auteurs et les limites techniques.
+- La passe visuelle IA2 est maintenant inscrite comme complète pour 1 064/1 064 PNG ; les mesures IHDR sont disponibles pour les 1 064. Le décodage exhaustif IDAT et la transparence effective pixel par pixel restent ouverts. Les autorisations rapportées sont non commerciales et non vérifiées juridiquement.
+
+**Pokémon Showdown**
+- Le dépôt contient third_party/pokemon-showdown/ et une notice docs/third-party/pokemon-showdown/LICENSE.md qui épingle la révision utilisée, identifie les fichiers de données extraits et le script scripts/build_gen9_battle_database.js.
+- Le code/données de simulation de combat sont hors du périmètre de cette mission IA2 ; la licence MIT et les limites relatives aux marques et illustrations doivent rester attachées à cette provenance. Ce dépôt tiers ne constitue pas un moteur d'exploration.
+
+### 10.3 Cartes, monde, audio et systèmes hors combat : recontrôle du dépôt
+
+- Arbre actuel : assets/ contient les familles racines characters/, items/, pokemon/ et ui/. Aucun sous-arbre de cartes, tilesets de terrain, cartes de villes ou cartes de routes Sunset Arise n'a été identifié.
+- Aucun fichier .tmx, .tmj, .tsx ou projet Tiled n'a été trouvé dans l'arbre suivi par Git.
+- Aucun fichier audio courant (.wav, .mp3, .ogg, .m4a, .flac, .mid, .midi, .opus, .aac) ni dossier audio/musique/SFX n'a été identifié. La documentation amont GameDataPacks décrit des cris audio, mais aucun dossier audio de ce pack n'est présent dans l'import local Gen 9 vérifié.
+- data/ contient 187 CSV PokéAPI et deux JSON du domaine battle ; les données de régions/lieux/rencontres sont des références structurées, pas des cartes Sunset Arise.
+- Le dépôt racine ne présente pas de projet applicatif d'aventure : pas de package.json, index.html, projet moteur ou scène jouable à la racine. Quatre scripts Python/JavaScript d'audit et de génération de données sont présents sous scripts/. Le sous-arbre third_party/pokemon-showdown/ contient du code tiers de simulation, à ne pas confondre avec un moteur de jeu d'exploration.
+- Le scénario, les dialogues, les quêtes, les événements, les connexions de cartes, les boutiques, les soins et les sauvegardes propres à Sunset Arise restent non trouvés dans le dépôt. Le scénario est toutefois déclaré comme déjà préparé par le propriétaire dans docs/CHARTER.md et docs/GLOBAL_INVENTORY_AND_ROADMAP.md : sa présence hors dépôt est à confirmer/intégrer, pas à réinventer.
+
+### 10.4 Synthèse priorisée des décisions et dépendances
+
+| Priorité | Sujet | État | Quand le traiter |
+|---|---|---|---|
+| P0 | Confirmer la source exacte des sprites Gen 9 GameDataPacks | Incohérence entre chemin/commit épinglé et arbre amont consulté | Avant toute nouvelle redistribution ou adaptation du pack |
+| P1 | Scénario et liste des lieux/cartes/connexions | Déclarés existants hors dépôt, non intégrés | Avant architecture des cartes et événements |
+| P1 | Choisir la structure de données des cartes et événements | Aucun format de carte ou graphe de région propre au jeu trouvé | Avant architecture du monde |
+| P1 | Confirmer les besoins UI indispensables (Pokédex, menu principal, carte, options, tactile) | Le pack Galar ne couvre qu'une sélection d'écrans | Avant architecture UI ; intégration plus tard |
+| P2 | Décoder/interpréter les BIN/PAL Galar et vérifier la conversion possible | Métadonnées de fichiers relevées, contenu brut non décodé | Après choix du moteur, avant intégration UI |
+| P2 | Tester les écrans sur navigateur mobile/iPhone et Android | Aucun test d'application ni rendu responsive effectué | Après choix du moteur et prototype autorisé |
+| P2 | Définir et sourcer musique, ambiances et SFX | Aucun fichier audio trouvé ; contenu hors dépôt à confirmer | Avant production audio, pas bloquant pour l'architecture initiale |
+| P3 | Finaliser les mappings d'animations, dimensions et transparence des bibliothèques d'images | Audits partiels déjà disponibles | Avant intégration des ressources concernées |
+| P3 | Compléter les contrôles relationnels PokéAPI et les règles de versions | Audit structurel préliminaire, non chargé en base | Avant intégration runtime des données Pokémon |
+| Documentation amont | Montmoguri, PokéSprite, PokéAPI, DS et GameDataPacks | Notices amont locales disponibles ; lacunes précisées ci-dessus | Conserver les notices et crédits pendant toute réutilisation |
+
+### 10.5 Sources consultées pour cette passe
+
+Sources internes :
+- docs/coordination/AI_WORK_SPLIT.md
+- docs/CHARTER.md
+- docs/GLOBAL_INVENTORY_AND_ROADMAP.md
+- docs/DATA_AND_MAP_TOOLS_AUDIT.md
+- docs/third-party/montmoguri/README.md, IMPORT_SOURCE.md, CREDITS.md
+- docs/third-party/gamedatapacks-gen9/UPSTREAM_README.md, IMPORT_SOURCE.md
+- docs/third-party/pokesprite/readme.md, license.md, contributors.md, IMPORT_SOURCE.md
+- docs/third-party/pokeapi/README.md, LICENSE.md, FUNCTIONAL_AUDIT.md
+- docs/third-party/ds-human-overworlds/IMPORT_AND_CREDITS.md, TECHNICAL_AUDIT_IA2.md
+- docs/third-party/pokemon-showdown/LICENSE.md
+
+Sources amont consultées en lecture seule :
+- Montmoguri / pokeemerald-expansion : https://github.com/montmoguri/pokeemerald-expansion (README, branches graphiques SWSH et arborescences des branches citées dans la notice locale).
+- GameDataPacks : https://github.com/PokemonWorkshop/GameDataPacks et l'arbre du commit 1fe96a463dad95e78eabad24601d4fdac7f8de08.
+- PokéSprite : https://github.com/msikma/pokesprite, en complément du README et de la licence conservés localement.
+- PokéAPI : https://github.com/PokeAPI/pokeapi, en complément du snapshot et de l'audit locaux.
+
+**Bilan de la troisième mission IA2 :** la couverture réelle de l'UI Galar est caractérisée au niveau des fichiers et des familles d'écrans ; les limites de compatibilité GBA/web sont explicites ; les documentations des ressources réutilisées ont été rapprochées des imports locaux ; une incohérence de provenance GameDataPacks est signalée ; les absences de cartes et d'audio ont été recontrôlées sur l'arbre Git courant. Aucun asset n'a été modifié, converti, déplacé ou importé. Aucun code de jeu ni fichier de combat n'a été modifié. Les tests d'intégration restent interdits tant que le moteur n'est pas choisi et autorisé.
