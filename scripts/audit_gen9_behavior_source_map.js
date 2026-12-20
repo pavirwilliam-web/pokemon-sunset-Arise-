@@ -137,3 +137,5 @@ Aucun code de moteur n'a été copié dans le runtime de Sunset Arise et aucun c
 `;
 fs.writeFileSync(reportPath,md);
 console.log(JSON.stringify(map.summary));
+
+// Trigger a fresh workflow run after the workflow definition is installed.
