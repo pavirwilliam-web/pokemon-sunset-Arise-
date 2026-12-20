@@ -123,20 +123,23 @@ Restent à fixer : tests numériques de conformité de la formule Gen 5 et de se
 
 ### B5 — Intelligence artificielle des adversaires
 
-**Statut : règles générales documentées ; profils précis et paramètres de contenu à compléter.**
+**Statut : spécification tactique enrichie à partir de Pokémon Run & Bun 1.07 ; paramètres numériques, profils et validation technique à compléter.**
 
-Le document `GEN9_ADVENTURE_OPPONENT_AI.md` décrit désormais les principes généraux de l'IA d'aventure :
+Le document `GEN9_ADVENTURE_OPPONENT_AI.md` décrit désormais les principes généraux et les capacités tactiques avancées visées :
 
-- choix des attaques disponibles et évaluation tactique selon dégâts, K.-O., précision, types, effets, PP et état du combat ;
-- comportement de base des Pokémon sauvages, avec méthode exacte de sélection à arrêter ;
-- changements de Pokémon selon les règles et opportunités tactiques ;
+- notation tactique des attaques et comparaison des actions légales selon dégâts, K.-O., vitesse, priorité, précision, effets et conséquences attendues ;
+- modèle de connaissance d'équipe des profils avancés, inspiré de Run & Bun, permettant d'exploiter les Pokémon, statistiques, attaques et talents connus de l'équipe du joueur ;
+- évaluation des statuts, renforcements, soins, protections, pièges, contrôle du terrain, météo, terrains et contreparties ;
+- comportement des Pokémon sauvages avec niveau d'évaluation configurable ;
+- choix du remplaçant après K.-O. et changements volontaires ;
 - utilisation par les dresseurs des seuls objets déclarés et disponibles, selon les règles B3 ;
-- coordination des actions en combat double ;
-- profils composables et configurables par dresseur ou rencontre, sans imposer une difficulté globale ni bonus cachés ;
-- hasard de départage et équité des décisions ;
+- coordination des actions et recherche de synergies en combat double, notamment les interactions partenaire/cible et les combinaisons d'actions ;
+- profils composables et configurables par dresseur ou rencontre, sans bonus cachés ;
+- hasard de départage, équité et reproductibilité ;
+- objectif de performance explicitement fixé : IA tactique au moins comparable à Run & Bun 1.07, à démontrer par des tests ;
 - cohérence avec les règles particulières des dominants, boss et gardiens de temple.
 
-Restent à fixer : profils concrets et paramètres numériques, méthode exacte de sélection des attaques sauvages, seuils de soin et de changement, limites d'utilisation des objets et profils spécifiques des personnages lorsque leurs équipes seront définies. La documentation générale de B5 est donc amorcée, mais l'IA n'est pas encore prête à être implémentée.
+Restent à fixer : profils concrets et paramètres numériques, calibration des barèmes de notation et de remplacement, méthode de sélection des attaques sauvages par profil, seuils de soin et de changement, limites d'utilisation des objets et profils spécifiques des personnages lorsque leurs équipes seront définies. La spécification tactique est enrichie, mais l'IA n'est pas encore implémentée ni certifiée au niveau de performance visé.
 
 ### B6 — Règles de capture
 
