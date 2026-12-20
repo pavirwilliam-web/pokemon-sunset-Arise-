@@ -1,0 +1,54 @@
+name: Audit Gen 9 behavior source mappings
+
+on:
+  push:
+    paths:
+      - "scripts/audit_gen9_behavior_source_map.js"
+      - ".github/workflows/audit-gen9-behavior-source-map.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audit-gen9-behavior-source-map
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Sunset Arise
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Showdown source
+        env:
+          SHOWDOWN_SHA: "fffbaec21d70695badea6bdf6b6c2d2747c56954"
+        run: |
+          git clone --filter=blob:none https://github.com/smogon/pokemon-showdown.git .cache/pokemon-showdown
+          git -C .cache/pokemon-showdown checkout "$SHOWDOWN_SHA"
+          test "$(git -C .cache/pokemon-showdown rev-parse HEAD)" = "$SHOWDOWN_SHA"
+
+      - name: Install pinned snapshot analysis dependencies
+        working-directory: .cache/pokemon-showdown
+        run: npm ci --ignore-scripts
+
+      - name: Generate behavior source map
+        run: node scripts/audit_gen9_behavior_source_map.js .cache/pokemon-showdown
+
+      - name: Validate generated source map
+        run: |
+          node -e "const m=require('./data/battle/gen9_behavior_source_map.json'); if(!m.summary || !m.collections.moves || !m.collections.abilities || !m.collections.items || !m.collections.conditions) process.exit(1); console.log(m.summary)"
+          test -s docs/battle/GEN9_BEHAVIOR_SOURCE_MAP_AUDIT.md
+
+      - name: Commit audit outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/audit_gen9_behavior_source_map.js data/battle/gen9_behavior_source_map.json docs/battle/GEN9_BEHAVIOR_SOURCE_MAP_AUDIT.md .github/workflows/audit-gen9-behavior-source-map.yml
+          if git diff --cached --quiet; then
+            echo "Behavior source map is already up to date."
+          else
+            git commit -m "docs: map Gen 9 behavior hooks to source"
+            git push
+          fi
