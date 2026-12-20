@@ -87,7 +87,7 @@ Les valeurs numériques, coefficients et formules exactes restent à définir lo
 - Elle maintient un maximum de douze individus de l’espèce concernée présents simultanément.
 - Lorsqu’un individu est capturé et que le groupe compte moins de douze Pokémon, un nouvel individu apparaît après quinze secondes afin de rétablir l’effectif maximal.
 - Le groupe ne dépasse jamais douze individus simultanément.
-- La fréquence de déclenchement et les modalités de renouvellement d’une apparition massive après sa fin restent à définir.
+- Les apparitions massives se déclenchent de manière aléatoire sur l’île, sans intervalle fixe prédéfini. La probabilité exacte de déclenchement et les modalités de renouvellement d’une apparition massive après sa fin restent à définir.
 
 ## 7. Victoire et récompenses
 
