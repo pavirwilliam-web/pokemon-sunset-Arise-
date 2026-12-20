@@ -161,7 +161,7 @@ Pour chaque forme, la future décision de contenu devra vérifier :
 4. la méthode d'obtention de la Méga-Gemme (exploration, quête, récompense de dominant ou autre contenu explicitement conçu) ;
 5. les éventuelles exceptions de fonctionnement propres à l'espèce.
 
-## 5.4 Validation des talents des formes Z-A avec Pokémon Champions
+## 5.1 Validation des talents des formes Z-A avec Pokémon Champions
 
 Pokémon Legends: Z-A ne possède pas de système de talents. Pour identifier les talents utilisables dans le moteur classique de Sunset Arise, la référence de comparaison retenue est la liste des talents attribués aux Méga-Évolutions dans **Pokémon Champions**, qui réintroduit ces formes dans un système de combat avec talents.
 
@@ -197,7 +197,7 @@ Références :
 - Pokémon Company, présentation officielle de Méga-Méganium, Méga-Emboar et Méga-Aligatueur dans Champions : https://asia-press.portal-pokemon.com/press-release/pokemon-champions_20260324/
 - Bulbapedia, tableau des Méga-Évolutions et distinction Z-A / Champions : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
 
-## 5.3 Contrôle croisé des formes de Légendes Pokémon : Z-A et Mega Dimension
+## 5.2 Contrôle croisé des formes de Légendes Pokémon : Z-A et Mega Dimension
 
 Les données du catalogue ont été confrontées aux tableaux de formes et de statistiques publiés par Serebii pour le jeu de base et le DLC, puis aux profils de formes et talents répertoriés par Bulbapedia.
 
@@ -238,7 +238,7 @@ Références :
 - Bulbapedia, tableau des Méga-Évolutions et variantes : https://bulbapedia.bulbagarden.net/wiki/Mega_evolutions
 - Pokémon Company, présentation officielle de Mega Dimension : https://press.pokemon.com/en-CA/Discover-Hyperspace-Lumiose-and-New-Mega-Evolutions-in-Pokemon-Legends
 
-## 5.2 Contrôle croisé des 48 formes Méga historiques (XY / ROSA)
+## 5.3 Contrôle croisé des 48 formes Méga historiques (XY / ROSA)
 
 Un contrôle automatisé a comparé chaque ligne du groupe historique (origine XY ou ROSA) avec la table de données de combat de Pokémon Showdown, fichier `data/pokedex.ts`, au commit épinglé `bbd68c4f94134dda37434b8be0590e90b29db18a`.
 
@@ -259,7 +259,7 @@ Le contrôle couvre toutes les formes historiques présentes dans le catalogue a
 Référence technique épinglée :
 https://github.com/smogon/pokemon-showdown/blob/bbd68c4f94134dda37434b8be0590e90b29db18a/data/pokedex.ts
 
-## 5.1 Audit de cohérence des données et distinction entre jeux classiques et Z-A
+## 5.4 Audit de cohérence des données et distinction entre jeux classiques et Z-A
 
 Le catalogue est un inventaire de formes et de données de référence, pas une table de combat directement prête à importer. Il faut distinguer les données des jeux principaux compatibles avec le système de talents de Sunset Arise et les paramètres propres à Pokémon Legends: Z-A.
 
