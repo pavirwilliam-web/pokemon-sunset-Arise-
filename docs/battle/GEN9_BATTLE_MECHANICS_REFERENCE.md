@@ -153,7 +153,7 @@ Les dégâts résiduels sont calculés à partir des PV maximum de référence d
 - Les Pokémon Poison et Acier ne peuvent normalement pas être empoisonnés.
 - Ces immunités peuvent avoir des exceptions explicites : Corrosion permet notamment d'empoisonner des cibles qui seraient normalement immunisées ; capacités et effets spécifiques peuvent aussi protéger d'un statut.
 
-Autres protections à prendre en compte : Cran, Pied Véloce, Vaccin (Immunité), Échauffement (Water Veil), Corps Ardent, Insomnia, Esprit Vital, Feuille Garde, Médic Nature, Mue, Garde Magik, Phobique? Ne pas coder une liste d'immunités en dur dans les types : les capacités, objets, terrains, attaques et effets doivent participer à une vérification commune d'application du statut. Les noms français affichés doivent être liés au catalogue localisé du jeu.
+Autres protections et interactions à prendre en compte : Immunité (Vaccin) protège du poison ; Ignifu-Voile (Water Veil) protège de la brûlure ; Armumagma (Magma Armor) protège du gel ; Insomnia et Esprit Vital (Vital Spirit) protègent du sommeil ; Feuille Garde protège de certains statuts sous le soleil ; Mue peut guérir un statut ; Garde Magik empêche les dégâts indirects sans rendre le Pokémon immunisé au statut lui-même. Cran et Pied Véloce modifient les conséquences de certains statuts plutôt que d'empêcher leur application. Corps Ardent peut au contraire infliger une brûlure au contact : ce n'est pas une immunité. Ne pas coder une liste d'immunités en dur dans les types : les capacités, objets, terrains, attaques et effets doivent participer à une vérification commune d'application du statut. Les noms français affichés doivent être liés au catalogue localisé du jeu.
 
 ### 6.2 États volatils courants
 
