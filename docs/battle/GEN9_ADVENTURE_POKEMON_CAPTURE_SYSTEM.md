@@ -39,7 +39,9 @@ Les statuts améliorent la capture selon les règles Pokémon de référence : s
 
 Les Balls possèdent leurs multiplicateurs et conditions d'utilisation habituels. La Master Ball garantit la capture d'une cible capturable.
 
-Les effets de génération ou de jeu qui ne sont pas présents dans Sunset Arise (par exemple les Pass Powers ou Meal Powers) ne sont pas ajoutés artificiellement.\n\n### Référence numérique Gen V — capture normale sans capture critique
+Les effets de génération ou de jeu qui ne sont pas présents dans Sunset Arise (par exemple les Pass Powers ou Meal Powers) ne sont pas ajoutés artificiellement.
+
+### Référence numérique Gen V — capture normale sans capture critique
 
 La capture en combat utilise le calcul Gen V de Noir 2 / Blanc 2, en supprimant entièrement le tirage de capture critique :
 
