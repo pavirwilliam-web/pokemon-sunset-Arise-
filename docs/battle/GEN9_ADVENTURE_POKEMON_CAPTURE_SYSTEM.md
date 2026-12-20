@@ -1,6 +1,6 @@
 # B6 — Système de capture des Pokémon
 
-Date : 20 décembre 2026  
+Date : 20 décembre 2026 — mise à jour de la formule de capture directe  
 Projet : Pokémon Sunset Arise  
 Périmètre : capture pendant un combat et capture directe hors combat
 
@@ -103,6 +103,81 @@ Les PV et les statuts du Pokémon ne participent pas à ce calcul. Ils ne doiven
 
 Les Parfums conservent leur utilité Pokémon habituelle et apportent en plus un bonus temporaire à la capture directe hors combat. Leur durée est mesurée en nombre de pas : chaque pas consommé réduit la durée restante et le bonus disparaît lorsque celle-ci atteint zéro.
 
+
+### 3.2.1 Formule numérique approuvée — capture directe hors combat
+
+La capture directe utilise une probabilité propre à Sunset Arise, distincte du calcul Gen V employé en combat. La formule de référence est :
+
+`P = min(95, C × B × L × F)`
+
+où :
+- `C` est la chance de base de l'espèce, exprimée en pourcentage ;
+- `B` est le multiplicateur de la Ball ;
+- `L` est le modificateur de niveau ;
+- `F` est le multiplicateur du Parfum actif ;
+- `P` est la probabilité finale, plafonnée à 95 % pour les Balls ordinaires.
+
+Aucun arrondi intermédiaire n'est appliqué. L'affichage peut arrondir la probabilité à une décimale, sans modifier la valeur utilisée pour le tirage aléatoire. La Master Ball garantit la capture et ne dépend pas de cette formule.
+
+**Valeurs de base par difficulté d'espèce :**
+
+| Classe indicative | Chance de base C |
+|---|---:|
+| Très commune | 70 % |
+| Commune | 55 % |
+| Peu commune | 40 % |
+| Rare | 25 % |
+| Très rare | 12 % |
+| Exceptionnelle | 5 % |
+
+Ces classes servent de valeurs de départ. Chaque espèce reçoit une valeur `C` explicite dans les données du jeu ; elle peut être ajustée individuellement sans changer la formule.
+
+**Multiplicateurs des Balls de référence :**
+
+| Ball | Multiplicateur B |
+|---|---:|
+| Poké Ball | ×1 |
+| Super Ball | ×1,5 |
+| Hyper Ball | ×2 |
+| Master Ball | Capture garantie |
+
+Les autres Balls éventuelles devront recevoir un multiplicateur lorsqu'elles seront confirmées dans le contenu final.
+
+**Modificateur de niveau :**
+
+`L = 1 / (1 + 0,01 × (N − 1))`
+
+`N` est le niveau du Pokémon ciblé, compris entre 1 et 100.
+
+| Niveau N | Modificateur L |
+|---:|---:|
+| 1 | ×1,000 |
+| 20 | ×0,840 |
+| 50 | ×0,671 |
+| 75 | ×0,575 |
+| 100 | ×0,503 |
+
+**Bonus du Parfum :**
+- Un Parfum actif applique le multiplicateur `F = 1,25` (bonus relatif de 25 %).
+- La durée initiale proposée et approuvée est de 100 pas.
+- Chaque pas parcouru retire un pas à la durée restante.
+- Lorsque la durée atteint zéro, le bonus cesse immédiatement.
+- Un seul bonus de Parfum peut être actif à la fois ; les bonus ne se cumulent pas. L'activation d'un autre Parfum remplace le bonus actif et réinitialise sa durée à 100 pas.
+- Ces paramètres constituent la règle commune initiale des Parfums retenus ; leur disponibilité et leur éventuelle différenciation restent liées à l'inventaire final des objets.
+
+**Exemples de contrôle :**
+
+| Situation | Probabilité finale |
+|---|---:|
+| Espèce commune (55 %), niveau 5, Poké Ball | 52,9 % |
+| Espèce commune (55 %), niveau 20, Super Ball | 69,3 % |
+| Espèce rare (25 %), niveau 50, Poké Ball | 16,8 % |
+| Espèce rare (25 %), niveau 50, Hyper Ball | 33,6 % |
+| Espèce rare (25 %), niveau 50, Hyper Ball + Parfum | 42,0 % |
+| Espèce exceptionnelle (5 %), niveau 70, Hyper Ball + Parfum | 7,4 % |
+
+Les PV et statuts ne sont jamais lus par ce calcul. Un échec consomme la Ball, laisse le Pokémon sur la carte et autorise une nouvelle tentative sans déclencher automatiquement un combat.
+
 ### 3.3 Échec d'une tentative
 
 Lorsqu'un Pokémon sort de la Poké Ball lors d'une tentative de capture directe :
@@ -126,9 +201,8 @@ Une apparition massive ne contient qu'une seule espèce, avec plusieurs individu
 Les règles de conception principales sont consignées, mais les données et paramètres suivants restent à établir avant l'implémentation :
 - la liste complète des espèces et leurs taux/difficultés de capture ;
 - les valeurs exactes des multiplicateurs de chaque Poké Ball disponible ;
-- la formule numérique finale et les règles d'arrondi du calcul de capture directe hors combat ;
-- les valeurs du modificateur de niveau pour la capture directe ;
-- la valeur du bonus de capture apporté par chaque Parfum et sa durée en pas ;
+- les valeurs individuelles de difficulté `C` pour chaque espèce ;
+- les multiplicateurs des autres Balls éventuelles, au-delà de la Poké Ball, Super Ball, Hyper Ball et Master Ball déjà définies ;
 - les messages, animations, effets visuels et retours d'interface des tentatives et captures ;
 - les tests numériques de conformité du calcul de capture en combat à la référence historique retenue.
 
