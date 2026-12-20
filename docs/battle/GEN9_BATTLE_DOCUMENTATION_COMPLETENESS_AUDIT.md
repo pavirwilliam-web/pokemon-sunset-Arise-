@@ -12,7 +12,7 @@ Il s'agit d'un audit documentaire statique des fichiers du dépôt. Il ne consti
 
 ## 2. Corpus contrôlé
 
-Le dossier contient 30 documents Markdown au contrôle direct du 20 décembre 2026. Ils couvrent notamment :
+Le dossier contient 37 documents Markdown au contrôle direct du 20 décembre 2026. Ils couvrent notamment :
 
 - données de combat et inventaire des ressources ;
 - espèces et initialisation d'une instance Pokémon ;
@@ -93,9 +93,10 @@ Le document `GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md` consigne désormais l
 - apparitions massives : une seule espèce, emplacement indiqué sur la carte, durée de sept minutes, maximum de douze individus, renouvellement quinze secondes après une capture si le groupe est incomplet et déclenchement aléatoire sans intervalle fixe ;
 - victoire, récompenses générales, progression du protagoniste, défaite, égalité et K.-O. simultané ;
 - restrictions des boss et gardiens de temple ;
+- niveau des Pokémon de boss et gardiens calculé à partir du niveau maximal de l'équipe du joueur +20, plafonné à 100 (min(100, niveau maximal + 20)) ;
 - retour à l'exploration, persistance des états et sauvegardes manuelle et automatique, avec un emplacement principal par partie.
 
-Les paramètres suivants restent volontairement renvoyés aux spécifications spécialisées ou à la conception du contenu : formules et probabilités exactes de capture (B6), objets utilisables et restrictions détaillées du sac (B3), calculs détaillés des récompenses et de l'expérience (B4), liste des espèces éligibles et paramètres précis de probabilité des apparitions massives, emplacement des PNJ de soin, ainsi que choix techniques de stockage et de reprise. Ces points ne remettent pas en cause les règles générales déjà consignées dans B2.
+Les paramètres suivants restent volontairement renvoyés aux spécifications spécialisées ou à la conception du contenu : paramètres de capture directe et données d'espèces/Balls (B6), objets utilisables et restrictions détaillées du sac (B3), calculs détaillés des récompenses et de l'expérience (B4), liste des espèces éligibles et paramètres précis de probabilité des apparitions massives, emplacement des PNJ de soin, ainsi que choix techniques de stockage et de reprise. Ces points ne remettent pas en cause les règles générales déjà consignées dans B2.
 
 ### B3 — Sac et objets utilisables pendant le combat
 
@@ -123,7 +124,8 @@ Restent à préciser avec l'inventaire global : la sélection finale des objets 
 **Statut : règles générales documentées ; paramètres numériques et données de contenu à compléter.**
 
 Le document `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` consigne désormais :
-- attribution d'expérience aux Pokémon participants et fonctionnement de l'Exp. Share comme objet tenu dans la référence DS ;
+- attribution d'expérience successive après chaque K.-O., y compris plusieurs K.-O. par une même action, et fonctionnement de l'Exp. Share comme objet tenu dans la référence DS ;
+- formule de gain d'expérience Gen V explicitée avec ordre de répartition, multiplicateurs, arrondis et plafond B2W2 de 100 000 XP par K.-O. ;
 - gains d'EV, plafonds, recalcul des statistiques et montée de niveau ;
 - apprentissage des capacités avec quatre emplacements et choix de remplacement ;
 - évolution après combat et conditions générales ;
@@ -131,7 +133,7 @@ Le document `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` consigne désormais :
 - progression indépendante du protagoniste, niveaux de dresseur 1 à 5 ;
 - conséquences de la défaite et coût des soins conformément à B2.
 
-Restent à fixer : tests numériques de conformité de la formule Gen 5 et de ses arrondis, présence et disponibilité de certains objets multiplicateurs, seuils d'expérience du protagoniste, montants et tables de récompenses par rencontre, ainsi que les rendements EV détaillés et paramètres d'entraînement retenus.
+Restent à fixer : tests numériques de conformité de la formule Gen V et de ses arrondis, présence et disponibilité de certains objets multiplicateurs, seuils d'expérience du protagoniste, montants et tables de récompenses par rencontre, ainsi que les rendements EV détaillés et paramètres d'entraînement retenus.
 
 ### B5 — Intelligence artificielle des adversaires
 
@@ -158,7 +160,7 @@ Restent à fixer : profils concrets et paramètres numériques, calibration des 
 **Statut : règles de capture en combat et capture directe hors combat documentées ; paramètres numériques et données de contenu à compléter.**
 
 Le document `GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md` consigne désormais :
-- capture en combat selon les mécanismes Pokémon traditionnels, avec taux propre à l'espèce, PV, statut et multiplicateur de Poké Ball ;
+- capture en combat selon la formule numérique Gen V de Noir 2 / Blanc 2 : taux modifié, bonus de statut et de Ball, trois contrôles de secousse, sans capture critique ;
 - Master Ball garantie, consommation d'une Ball en cas d'échec et absence de capture critique ;
 - interdiction de capturer les Pokémon de dresseurs, dominants, boss et gardiens de temple ;
 - fin du combat en cas de capture réussie et transfert vers l'équipe ou le PC, avec remplacement possible si l'équipe est pleine ;
@@ -167,13 +169,28 @@ Le document `GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md` consigne désormais :
 - durée des Parfums mesurée en pas ;
 - en cas d'échec hors combat, la Ball est consommée, le Pokémon reste sur la carte et aucune rencontre ne démarre automatiquement ; après un échec, le Pokémon reste sur la carte et le joueur peut réessayer sans déclenchement automatique d'un combat.
 
-Restent à fixer : taux/difficultés par espèce, multiplicateurs des Balls disponibles, formule numérique et arrondis de capture directe, modificateur de niveau, bonus et durée des Parfums, messages et animations, ainsi que les tests numériques de conformité du calcul de capture en combat.
+Restent à fixer : taux/difficultés par espèce, multiplicateurs des Balls disponibles, formule numérique et arrondis de capture directe, modificateur de niveau, bonus et durée des Parfums, messages et animations, ainsi que les tests numériques de conformité du calcul de capture en combat à la référence Gen V.
 
 ### B7 — Paramètres de combat à relier au scénario
 
 **Statut : dépend du contenu du jeu, non fixé dans ces spécifications.**
 
 La Téracristallisation est exclue de Sunset Arise. La Méga-Évolution est retenue et décrite dans `GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md`. La Primo-Résurgence est également intégrée au périmètre documentaire comme système distinct : Kyogre tient l'Orbe Bleu, Groudon l'Orbe Rouge ; la transformation est automatique à l'entrée en combat, ne consomme pas l'activation de Méga-Évolution et peut coexister avec celle-ci. Les règles sont décrites dans `PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md`. Le protagoniste obtiendra un Méga-Anneau au cours de l'aventure ; les Méga-Gemmes seront notamment découvertes dissimulées dans le monde, attribuées comme récompenses de quêtes et obtenues après certains combats contre des dominants. Le Pokémon compatible devra tenir sa Méga-Gemme, et un bouton dédié permettra au joueur d'activer la Méga-Évolution pendant le combat, sans perdre son attaque du tour. Le bouton n'est disponible que si le protagoniste possède le Méga-Anneau, si le Pokémon actif est compatible et équipé de la Méga-Gemme requise, si l'activation n'a pas déjà été utilisée pendant ce combat et si la rencontre ne l'interdit pas. Les adversaires ne peuvent Méga-évoluer que si les données de leur dresseur ou rencontre leur attribuent le dispositif et un Pokémon compatible ; l'IA décide alors de l'activation selon son évaluation tactique B5. La spécification détaille aussi le remplacement des statistiques de base par les valeurs exactes de la forme Méga (sans bonus uniforme supposé), la conservation des PV et attributs individuels, l'application immédiate du type et du talent, l'utilisation de la Vitesse Méga pour l'ordre du tour selon Gen VII, la conservation des crans de statistiques et la protection de la Méga-Gemme contre les effets ordinaires de manipulation d'objets. Le moment exact d'obtention du Méga-Anneau, les gemmes précises, leurs emplacements et leurs récompenses associées, ainsi que les espèces, personnages et exceptions de rencontre restent à relier aux données de contenu. Les autres exceptions de rencontres et issues scénarisées seront complétées lorsque le scénario sera disponible.
+
+### B8 — Transformations et compatibilité des changements de forme
+
+**Statut : règles générales documentées ; disponibilité dans le Pokédex, données de contenu, validation des ressources et tests croisés restent à compléter.**
+
+Les documents GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md, PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md et FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md décrivent désormais le comportement des transformations retenues :
+
+- **Méga-Évolution :** une activation par Dresseur et par combat ; Méga-Anneau / Gemme Sésame du Dresseur, Méga-Gemme tenue par le Pokémon (sauf Rayquaza et Draco-Ascension), bouton dédié, attaque conservée pendant le même tour, statistiques/types/talent exacts de la forme, vitesse Méga utilisée pour l'ordre d'action selon Gen VII, persistance après rappel et retour à la forme normale en fin de combat ou après K.-O. puis réanimation.
+- **Primo-Résurgence :** Kyogre avec Orbe Bleu et Groudon avec Orbe Rouge ; activation automatique à l'entrée en combat après les pièges d'entrée et avant les talents météorologiques ; pas de Méga-Anneau, pas de bouton et pas de consommation de l'activation Méga ; coexistence possible avec la Méga-Évolution et persistance de la forme Primo après rappel et après K.-O. / réanimation pendant le combat.
+- **Compatibilité croisée :** Méga-Rayquaza et Souffle Delta face à Mer Primaire et Terre Finale ; remplacement des talents, météo spéciale, événements post-Méga, objets tenus, statuts, états volatils, protections de côté, terrains, pièges d'entrée, attaques en deux tours, Morphing / Imposteur, Relais et changements de forme ordinaires.
+- **Systèmes explicitement exclus :** Téracristallisation, capacités Z, Ultra-Burst, Dynamax et Gigamax ne sont pas ajoutés par ces spécifications. La Téracristallisation reste conservée dans un fichier de recherche historique explicitement non applicable au jeu.
+- **Catalogue :** 97 formes Méga techniques PokeAPI ; 92 Méga-Gemmes pour 86 espèces dans l'inventaire ; 48 profils Z-A / Mega Dimension officiels attendus (47 profils statistiques directement concordants et l'exception Méga-Staross : 100 Attaque + Coloforce dans le profil classique, contre 140 sans talent dans Z-A) ; 43 talents de formes Z-A confirmés par la liste Pokémon Champions et cinq encore non confirmés (Méga-Zygarde, Méga-Darkrai, les deux formes de Méga-Magearna et Méga-Zeraora) ; Mistigrix femelle reste une ligne technique doublon.
+- **Sprites :** 57 formes sur 97 possèdent déjà quatre variantes de sprite de combat dans l'arborescence Showdown contrôlée ; les 40 formes restantes ont une correspondance candidate dans EBDX, soit 160 PNG contrôlés techniquement. Aucun fichier EBDX n'a été importé ou converti. Les différences de séquence Pyroar / Golurk et la validation artistique restent à traiter. L'utilisateur rapporte avoir obtenu les autorisations des artistes EBDX ; leur portée exacte pour adaptation/conversion, navigateur/Android, publication GitHub et distribution, ainsi que les crédits par ressource, doit être vérifiée avant tout import.
+
+Restent à compléter avec le contenu ou les validations : croisement avec le Pokédex final de Sunset Arise, disponibilité réelle des formes, attribution et obtention des Méga-Gemmes et des Orbes, moment d'obtention du Méga-Anneau, dispositifs et équipes des adversaires, confirmation des cinq talents encore non documentés, validation des noms français, droits et crédits ressource par ressource, adaptation des animations au runtime navigateur / Android et tests croisés de conformité. La présence d'une forme dans le catalogue de référence n'implique pas son inclusion automatique dans le jeu.
 
 ## 5. Lacunes de validation technique — distinctes des lacunes de conception
 
@@ -187,11 +204,11 @@ Même lorsque le comportement est décrit, plusieurs validations restent à effe
 6. Vérifier la localisation française des noms, descriptions et messages destinés au joueur.
 7. Définir les tests de sauvegarde et de reprise autour d'un combat interrompu ou terminé.
 
-Ces travaux sont des validations et non des fonctionnalités d'aventure manquantes. Ils ne doivent pas être confondus avec l'écriture des règles B1 à B7.
+Ces travaux sont des validations et non des fonctionnalités d'aventure manquantes. Ils ne doivent pas être confondus avec l'écriture des règles B1 à B8.
 
 ## 6. Conclusion
 
-**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est approuvé. B5 dispose d'une spécification générale de l'IA d'aventure ; ses profils et paramètres précis restent à compléter. B6 (système de capture) est maintenant documenté au niveau des règles, mais ses paramètres numériques et données de contenu restent à compléter. B7 (paramètres liés au scénario) reste à compléter lorsque le scénario sera disponible ; la décision d'exclure la Téracristallisation et de retenir la Méga-Évolution est désormais consignée. B4 dispose d'une spécification générale des récompenses et de la progression ; ses paramètres numériques et données de contenu restent à compléter. B2 est documenté au niveau des règles générales de déroulement et B3 dispose d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
+**La documentation de combat est complète au niveau des règles générales documentables sans le scénario ni le Pokédex final, mais elle n'est pas encore complète au niveau des données de contenu et des validations techniques.** B1 est approuvé. B2 à B6 disposent de spécifications générales ; B2 a notamment son plafond de niveau des boss/gardiens clarifié, B4 sa formule Gen V explicitée et B6 sa formule de capture en combat Gen V détaillée sans capture critique. B3 ne nécessite pas d'ajout de règle générale. B5 conserve des profils et seuils à configurer, ainsi que des tests à exécuter. B7 reste dépendant du scénario, qui n'est pas encore disponible. B8 possède ses règles de Méga-Évolution, Primo-Résurgence et compatibilité des formes documentées ; sa disponibilité dans le jeu, les objets, les talents manquants, les assets et les tests restent à compléter.
 
 L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de toute cette base de référence.
 
@@ -199,11 +216,11 @@ L'ordre de travail recommandé est de traiter ces règles d'aventure avant de co
 
 ## 7. Vérification du corpus au 20 décembre 2026
 
-Le contrôle direct du dossier `docs/battle/` confirme désormais 31 fichiers Markdown. Le corpus comprend également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
+Le contrôle direct du dossier `docs/battle/` confirme désormais 37 fichiers Markdown. Le corpus comprend également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
 
 Le contrôle des documents d'initialisation, de mécanique générale, de résolution des attaques, d'événements/tours, des données, capacités, objets, conditions et effets secondaires confirme que ces lacunes ne sont pas déjà spécifiées de façon complète dans un autre fichier. Les mentions de ces sujets dans les documents existants sont des renvois, des recommandations ou des limites explicites, pas des règles de jeu validées.
 
-## 8. Sources internes contrôlées
+## Sources internes contrôlées
 
 Documents principaux confrontés pendant cet audit :
 
