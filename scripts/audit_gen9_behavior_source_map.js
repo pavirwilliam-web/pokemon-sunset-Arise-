@@ -86,7 +86,12 @@ for (const [collection] of collections) {
     if (!hooks.length) continue;
     total++;
     hookCount += hooks.length;
-    const candidates = sourceIndex.get(entity.id) || [];
+    const sourceCategory = collection === 'pokemon' ? 'conditions' : collection;
+    const allowedFiles = new Set([`data/${sourceCategory}.ts`, `data/mods/gen9/${sourceCategory}.ts`]);
+    const lookupId = collection === 'pokemon' && entity.baseSpecies
+      ? entity.baseSpecies.toLowerCase().replace(/[^a-z0-9]/g, '')
+      : entity.id;
+    const candidates = (sourceIndex.get(lookupId) || []).filter(candidate => allowedFiles.has(candidate.file));
     const resolved = hooks.map(hook => {
       const matches=[];
       for (const candidate of candidates) {
