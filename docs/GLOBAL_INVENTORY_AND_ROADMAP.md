@@ -795,3 +795,119 @@ Références vérifiées le 20 décembre 2026 :
 - FAQ Smogon — droits des artistes : https://www.smogon.com/smeargle/infoandfaq/approved
 
 **État du transfert :** aucun GIF n'a été transféré ; aucun workflow de transfert n'a été ajouté ou lancé. La préparation technique reste possible après clarification des droits.
+
+
+### 10.11. Premier audit des objets, badges de types et interface du sac — 20 décembre 2026
+
+Cette passe ouvre l'inventaire des objets et l'étude de l'interface. Elle constitue un relevé de ressources et une proposition de périmètre ; elle ne lance ni programmation, ni intégration d'images, ni prototype.
+
+#### A. Catalogue d'objets — base PokéSprite
+
+Le dépôt public PokéSprite (msikma/pokesprite) annonce des sprites d'objets d'inventaire de générations III à VIII, en 32×32 pixels, avec une variante avec contour blanc inspirée de Sword/Shield et une variante sans contour. Les fichiers sont classés par catégories et accompagnés de données de correspondance entre fichiers et identifiants d'objets. Les données annexes distinguent les sprites non reliés à un identifiant (souvent doublons/anciens fichiers) et les sprites legacy. Source : https://github.com/msikma/pokesprite (README).
+
+Un relevé antérieur du fichier item-map.json a compté 904 identifiants d'objets reliés à des sprites. Répartition constatée dans ce relevé :
+
+| Catégorie | Nombre |
+|---|---:|
+| Objets clés | 178 |
+| Objets tenus | 103 |
+| Baies | 73 |
+| Soins / médecine | 53 |
+| Méga-Gemmes | 47 |
+| Objets d'évolution | 39 |
+| Poké Balls | 38 |
+| Cristaux Z | 35 |
+| Autres objets | 29 |
+| Ingrédients de curry | 25 |
+| Objets de valeur | 23 |
+| Mints / aromates de nature | 21 |
+| Gemmes | 18 |
+| Bonbons AV | 18 |
+| TR | 18 |
+| Plaques | 17 |
+| Mémoires | 17 |
+| Fossiles | 15 |
+| CT | 15 |
+| Lettres | 12 |
+| Cadeaux partenaire | 12 |
+| Objets Roto | 10 |
+| Bonbons Pokémon | 10 |
+| Objets de combat | 9 |
+| Encens | 9 |
+| Paillis | 8 |
+| Stockage | 8 |
+| Objets EV | 7 |
+| Noigrumes | 7 |
+| Pétales | 7 |
+| Flûtes | 5 |
+| Foulards | 5 |
+| Bonbons Exp. | 5 |
+| Tessons | 4 |
+| CS | 4 |
+
+Important : ces 904 entrées sont une base de fichiers/IDs, pas le nombre d'objets qui seront nécessairement retenus dans Sunset Arise. La collection déclarée couvre Gen III–VIII, pas une couverture exhaustive Gen I–IX. Les doublons, objets supprimés, objets propres à des épisodes et variantes de présentation devront être dédupliqués et décidés. Les objets Gen I–II, les objets Gen IX et les éventuels objets propres aux jeux récents restent à vérifier/compléter.
+
+**Alerte droits :** le README PokéSprite précise que les images sont © Nintendo/Creatures Inc./GAME FREAK Inc. ; la licence MIT ne couvre que le code et les autres éléments non-image. Le fait que les images soient téléchargeables ou le code MIT ne donne donc pas une licence de redistribution des sprites Pokémon. Source : https://github.com/msikma/pokesprite (README, section License).
+
+#### B. Périmètre fonctionnel proposé pour le sac Sunset Arise
+
+Le catalogue maître devra conserver au minimum, pour chaque objet : identifiant interne, nom français, nom anglais de référence, catégorie, génération d'introduction, description, empilable ou non, quantité maximale, prix d'achat/vente si applicable, mode d'obtention, utilisable hors combat/en combat, objet tenu ou non, conditions/effets, formes ou variantes, fichier visuel, dimensions, format, provenance et statut des droits.
+
+Catégories fonctionnelles à inventorier :
+- Poké Balls et variantes de capture ;
+- soins, potions, antidotes, remèdes de statut et rappels ;
+- baies, nourriture et ingrédients ;
+- objets d'évolution, pierres, objets tenus et Méga-Gemmes ;
+- objets de combat et objets de soin utilisables en combat ;
+- CT/CS et autres supports d'apprentissage ;
+- objets clés, objets de quête et objets de scénario ;
+- fossiles, trésors, objets de vente et monnaies ;
+- objets de collection, lettres, accessoires et objets contextuels ;
+- objets de génération récente à décider (Cristaux Z, Dynamax, Téracristal, etc.).
+
+Cette liste est un périmètre de recherche, pas une décision de rendre tous ces systèmes disponibles dans le jeu. Les mécaniques correspondantes devront être validées séparément.
+
+#### C. Badges de types — référence HD Sword/Shield
+
+Le dépôt PokeAPI/Sprites répertorie des badges de types avec nom et des symboles séparés. Les images Sword/Shield sont en PNG 200×44 pour les badges avec nom et 60×60 pour les symboles. Scarlet/Violet utilise 200×40 et 60×60. À titre de comparaison, les badges HGSS sont 48×16. Source : https://github.com/PokeAPI/sprites/blob/master/README.md ; navigateur : https://pokeapi.co/sprites.
+
+**Orientation recommandée :** prendre les proportions, la lisibilité et la qualité d'affichage des badges Sword/Shield comme référence visuelle HD, puis créer une version originale adaptée à la palette pixel art de Sunset Arise. Prévoir pour les 18 types :
+- badge horizontal avec nom français ;
+- symbole seul pour les petites surfaces ;
+- versions normales et compactes ;
+- états lisibles sur fond clair et fond sombre ;
+- source haute résolution et export pixel art à l'échelle réelle, sans flou de redimensionnement.
+
+Les PNG PokeAPI sont des références d'étude et non des fichiers dont les droits de réutilisation ont été établis pour ce projet. Ne pas les copier dans le dépôt public sans autorisation appropriée.
+
+#### D. Interface du sac — direction visuelle
+
+La direction proposée combine :
+- structure et lisibilité modernes inspirées du sac de Sword/Shield (Galar) : onglets/pochettes, liste d'objets, icône, nom, quantité, description et panneau d'aide ;
+- rendu entièrement pixel art, avec contours nets, palettes limitées, ombres en aplats et mise à l'échelle sans interpolation ;
+- cohérence avec l'univers général HGSS : perspective et langage visuel DS, sans transformer tout le jeu en interface 3D ;
+- adaptation prioritaire aux écrans mobiles, puis aux formats navigateur plus larges.
+
+Éléments d'interface à inventorier/redessiner : cadre principal, onglets de pochettes, liste et surbrillance de sélection, icône d'objet, compteur de quantité, panneau de description, curseur, flèches de défilement, boutons d'action, fenêtre de confirmation, menu d'utilisation/déplacement/tri, états désactivés et transitions.
+
+Pochettes candidates à confirmer : Objets, Médicaments, Poké Balls, Baies/Nourriture, CT/CS, Trésors, Objets de combat et Objets clés. Leur nombre et leurs intitulés définitifs dépendront des mécaniques retenues.
+
+#### E. Kits d'interface pixel art examinés
+
+- Tavare Studio — Pokémon Style UI Kit : pack pixel art 32×32/64×64 avec panneaux, boutons, contrôles, dialogues et éléments d'inventaire. La page annonce une licence permettant l'utilisation et l'adaptation, y compris commerciale, mais interdit la revente ou redistribution du pack brut. Il s'agit d'une inspiration et d'un candidat à évaluer, pas d'une interface Galar prête à intégrer. https://tavare-studio.itch.io/pokemon-style-ui-kit
+- Gabriel Game Assets — Pixel UI / Game Interface Pack : 38 éléments 64×64 en PNG, notamment slots d'inventaire, panneaux, boutons, curseurs et icônes. La page décrit le contenu mais ne fournit pas, dans le relevé actuel, de licence suffisamment claire pour autoriser l'intégration commerciale. Ne pas intégrer avant clarification. https://gabriel-game-assets.itch.io/pixel-ui-game-interface-pack
+- Ishihara Asset Forge — Pixel RPG UI Kit : 360 éléments d'interface en six thèmes, 39 icônes d'objets 16×16, atlas et données JSON ; la page autorise l'usage commercial/non commercial dans des jeux et interdit la redistribution des fichiers comme pack d'assets. Candidat générique à évaluer, non spécifique à Pokémon/Galar. https://ishiharaworks.itch.io/pixel-rpg-ui-kit
+- Vincent Nguyen — 2D RPG UI & Inventory Starter Pack : éléments originaux, icônes et interface d'inventaire en 32×32, 64×64 et 128×128 ; la page autorise l'utilisation dans des projets personnels et commerciaux, avec interdiction de redistribuer les fichiers d'assets isolément. Candidat générique à comparer. https://vincentnguyen1212.itch.io/2d-rpg-ui-inventory-starter-pack
+
+Aucun de ces packs n'a été acheté, téléchargé, extrait ou intégré pendant cette passe. Les licences doivent être relues sur la page et dans les fichiers livrés avant toute utilisation effective. Un pack acheté peut éventuellement être utilisé dans le jeu selon ses conditions, mais ses fichiers bruts ne doivent pas être ajoutés au dépôt public si la licence interdit leur redistribution.
+
+#### F. Décisions provisoires et prochaines vérifications
+
+1. Garder PokéSprite comme index de référence pour les objets Gen III–VIII, sans considérer ses images comme libres de droits.
+2. Compléter la couverture Gen I–II et Gen IX, dédupliquer les objets et établir la liste réellement retenue dans Sunset Arise.
+3. Comparer les icônes 32×32 à des rendus plus grands ; déterminer si une création originale HD/pixel art est nécessaire pour la lisibilité sur mobile.
+4. Étudier les 18 badges Sword/Shield comme référence de taille et de structure, mais produire des badges originaux.
+5. Faire une planche de comparaison de kits UI après obtention/licence des ressources, puis définir le sac final sans programmer.
+6. Garder le style HGSS pour le monde et la direction générale ; utiliser Galar comme inspiration de structure et de lisibilité pour le sac et les éléments d'interface.
+
+**Statut :** inventaire initial documenté ; aucun asset téléchargé ou intégré ; aucune interface créée ; aucun développement commencé.
