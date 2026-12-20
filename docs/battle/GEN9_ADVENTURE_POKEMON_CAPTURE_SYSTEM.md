@@ -43,28 +43,56 @@ Les effets de génération ou de jeu qui ne sont pas présents dans Sunset Arise
 
 ### Référence numérique Gen V — capture normale sans capture critique
 
-La capture en combat utilise le calcul Gen V de Noir 2 / Blanc 2, en supprimant entièrement le tirage de capture critique :
+La capture en combat reprend le calcul de la génération V de Noir 2 / Blanc 2, en supprimant entièrement le tirage de capture critique. Les opérations intermédiaires utilisent une précision fixe de 1/4096 ; elles ne doivent pas être remplacées par un simple calcul flottant suivi d'un arrondi final.
 
-1. Calculer le taux modifié : `a = floor(((3 × PVmax − 2 × PVactuels) / (3 × PVmax)) × 4096 × tauxEspèce × multiplicateurBall) × multiplicateurStatut`.
-2. Le multiplicateur de statut vaut 2,5 pour sommeil ou gel, 1,5 pour paralysie, brûlure ou empoisonnement, et 1 sans statut.
-3. Si `a ≥ 1 044 480`, la capture est garantie. La Master Ball reste garantie indépendamment de ce calcul.
-4. Sinon, calculer la probabilité d'une secousse : `b = floor(65 536 × racineQuatrième(a / 1 044 480))`.
-5. Effectuer trois contrôles de secousse successifs, conformément à la capture normale Gen V. La capture réussit uniquement si les trois contrôles passent. Aucun contrôle ni tirage de capture critique n'est effectué.
+Pour rendre les arrondis reproductibles, on définit :
+- `R(x) = round(x × 4096) / 4096` (arrondi au plus proche, demi-unité vers le haut) ;
+- `D(x) = floor(x × 4096) / 4096` (arrondi inférieur à la précision 1/4096).
 
-Les valeurs intermédiaires et arrondis suivent la précision Gen V (notamment la représentation à l'échelle 1/4096 du taux modifié). Le facteur « herbe sombre » de Noir 2 / Blanc 2 vaut 1 par défaut dans Sunset Arise ; il ne doit pas être appliqué simplement parce qu'une zone est constituée de hautes herbes. Les Pass Powers valent également 1 et sont absents tant qu'un système équivalent n'est pas explicitement retenu. Le multiplicateur de chaque Ball dépendra de la liste d'objets réellement retenue dans l'inventaire général.
+Avec `M` = PV maximum, `H` = PV actuels, `C` = taux de capture de l'espèce, `B` = multiplicateur de la Ball, `S` = multiplicateur de statut, `G` = modificateur d'herbe sombre et `E` = multiplicateur Entralink exprimé en pourcentage, le calcul exact est effectué dans cet ordre :
 
-### 2.2.1 Cas numérique de référence — contrôle sans capture critique
+1. `q1 = R((3 × M − 2 × H) × G)`
+2. `q2 = R(q1 × C × B)`
+3. `q3 = D(q2 / (3 × M))`
+4. `q4 = R(q3 × S)`
+5. `X = D(q4 × E / 100)`
 
-Un vecteur de contrôle reproductible est ajouté à la formule Gen V, en prenant les données de Zekrom dans Noir 2 / Blanc 2 (taux de capture 45) :
+Dans Sunset Arise, `G = 1` et `E = 100` : aucun malus d'herbe sombre ni Entralink/Capture Power n'est appliqué. Le multiplicateur de statut `S` vaut 2,5 pour sommeil ou gel, 1,5 pour paralysie, brûlure ou empoisonnement, et 1 sans statut.
 
-- Cible : Zekrom avec 100 PV maximum et 1 PV actuel.
-- Ball : Ultra Ball, multiplicateur 2 ; aucun statut ; aucun Pass Power ; pas de modificateur d'herbe sombre.
-- Taux modifié : `a = floor((298 / 300) × 4096 × 45 × 2) = 366182`.
-- Seuil de secousse : `b = floor(65536 × (366182 / 1044480)^(1/4)) = 50428`.
-- En l'absence de capture critique, trois contrôles indépendants sont effectués ; chacun réussit si le tirage entier uniforme de 0 à 65 535 est inférieur à `50428`. La capture ne réussit que si les trois contrôles passent.
-- Probabilité théorique correspondante, à titre de contrôle : `(50428 / 65536)^3 ≈ 45,56 %`.
+Si `X ≥ 255`, la capture est garantie. Sinon, calculer le seuil de secousse dans cet ordre, avec arrondi `R` après chaque opération indiquée :
 
-**Résultat attendu du test :** `a = 366182`, `b = 50428`, trois contrôles requis. Ce vecteur vérifie le calcul sans statut et sans modificateur spécial ; il ne valide pas encore les arrondis des multiplicateurs de statut, les autres Balls, les cas de capture garantie ni l'intégration du générateur aléatoire.
+1. `r1 = R(255 / X)`
+2. `r2 = R(sqrt(r1))`
+3. `r3 = R(sqrt(r2))`
+4. `Y = floor(R(65536 / r3))`
+
+Effectuer trois contrôles indépendants avec un entier aléatoire uniforme compris entre 0 et 65 535. Chaque contrôle réussit si le tirage est strictement inférieur à `Y`. La capture réussit uniquement si les trois contrôles passent. Aucun tirage ni contrôle de capture critique n'est effectué.
+
+Le facteur « herbe sombre » de Noir 2 / Blanc 2 vaut 1 par défaut dans Sunset Arise ; il ne doit pas être appliqué simplement parce qu'une zone est constituée de hautes herbes. Les Pass Powers/Capture Powers valent également 1 et sont absents tant qu'un système équivalent n'est pas explicitement retenu. Le multiplicateur de chaque Ball dépend de la liste d'objets réellement retenue dans l'inventaire général.
+
+### 2.2.1 Cas numériques de référence — contrôle sans capture critique
+
+Les vecteurs ci-dessous utilisent une cible fictive à 100 PV maximum et 1 PV actuel, avec un taux d'espèce de 45. Ils isolent les multiplicateurs de Ball et de statut afin de contrôler l'ordre des arrondis Gen V. Les valeurs sont obtenues avec `G = 1` et `E = 100`.
+
+| Cas | Ball | Statut | X (précision 1/4096) | Seuil Y | Probabilité théorique approximative |
+|---|---|---|---:|---:|---:|
+| A | Poké Ball ×1 | Aucun | 44,699951 | 42 406 | 27,09 % |
+| B | Super Ball ×1,5 | Aucun | 67,049805 | 46 929 | 36,72 % |
+| C | Hyper Ball / Ultra Ball ×2 | Aucun | 89,399902 | 50 429 | 45,56 % |
+| D | Hyper Ball / Ultra Ball ×2 | Paralysie, brûlure ou poison ×1,5 | 134,099854 | 55 807 | 61,75 % |
+| E | Hyper Ball / Ultra Ball ×2 | Sommeil ou gel ×2,5 | 223,499756 | 63 414 | 90,60 % |
+
+Pour le cas C :
+- `X = 89,39990234375`, soit `366182 / 4096` ;
+- `Y = 50429` après les arrondis intermédiaires successifs ;
+- trois contrôles indépendants sont effectués ; chacun réussit si le tirage entier uniforme de 0 à 65 535 est inférieur à `50429` ;
+- probabilité théorique : `(50429 / 65536)^3 ≈ 45,56 %`.
+
+Le seuil antérieurement indiqué à 50 428 provenait d'une formule simplifiée à précision insuffisante ; il est remplacé par la valeur exacte de 50 429.
+
+**Vecteur de capture garantie :** avec les mêmes PV, un taux d'espèce de 255 et une Ultra Ball ×2, `X = 506,599853515625`, donc `X ≥ 255` et la capture est garantie sans contrôle de secousse. La Master Ball reste garantie indépendamment du calcul.
+
+Ces vecteurs contrôlent les arrondis de base, les multiplicateurs de statut, les Balls ×1 / ×1,5 / ×2 et le seuil de capture garantie. Ils ne certifient pas encore tous les multiplicateurs conditionnels des Balls, l'intégration du générateur aléatoire ou l'ensemble des espèces.
 
 ### 2.3 Déroulement et résultat
 
@@ -200,9 +228,9 @@ Une apparition massive ne contient qu'une seule espèce, avec plusieurs individu
 
 Les règles de conception principales sont consignées, mais les données et paramètres suivants restent à établir avant l'implémentation :
 - la liste complète des espèces et leurs taux/difficultés de capture ;
-- les valeurs exactes des multiplicateurs de chaque Poké Ball disponible ;
-- les valeurs individuelles de difficulté `C` pour chaque espèce ;
-- les multiplicateurs des autres Balls éventuelles, au-delà de la Poké Ball, Super Ball, Hyper Ball et Master Ball déjà définies ;
+- les valeurs exactes des multiplicateurs conditionnels de chaque Poké Ball disponible ;
+- les valeurs individuelles de difficulté `C` pour chaque espèce en capture directe ;
+- les multiplicateurs de capture directe des autres Balls éventuelles, au-delà de la Poké Ball, Super Ball, Hyper Ball et Master Ball déjà définies ;
 - les messages, animations, effets visuels et retours d'interface des tentatives et captures ;
 - les tests numériques de conformité du calcul de capture en combat à la référence historique retenue.
 
