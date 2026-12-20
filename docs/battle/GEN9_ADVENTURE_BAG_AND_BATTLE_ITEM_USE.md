@@ -151,7 +151,6 @@ Cette liste établit le catalogue de référence des objets du sac qui peuvent p
 | Doux Cœur | +20 PV |
 | Bonbon Rage (Rage Candy Bar) | +20 PV en Gen V |
 | Guérison (Full Restore) | restaure tous les PV et soigne les problèmes de statut |
-| Guérison (Full Restore) | restaure tous les PV et soigne les problèmes de statut |
 
 La Poudre Énergie réduit l'amitié de 5 ou 10 points selon le niveau d'amitié ; la Racine Énergie de 10 ou 15 points. Ces pénalités sont des effets de référence de Gen V, à conserver si ces objets sont retenus dans Sunset Arise. Les PV restaurés ne dépassent jamais les PV max du Pokémon.
 
@@ -164,11 +163,11 @@ La Poudre Énergie réduit l'amitié de 5 ou 10 points selon le niveau d'amitié
 | Antigel | soigne le gel |
 | Réveil | soigne le sommeil |
 | Anti-Para | soigne la paralysie |
-| Total Soin | soigne les problèmes de statut |
-| Poudre Soin | soigne les problèmes de statut ; baisse l'amitié |
-| Lava Cookie | soigne les problèmes de statut |
-| Vieux Gâteau | soigne les problèmes de statut |
-| Glace Volute (Casteliacone) | soigne les problèmes de statut |
+| Total Soin | soigne les problèmes de statut, y compris la confusion |
+| Poudre Soin | soigne les problèmes de statut, y compris la confusion ; baisse l'amitié |
+| Lava Cookie | soigne les problèmes de statut, y compris la confusion |
+| Vieux Gâteau | soigne les problèmes de statut, y compris la confusion |
+| Glace Volute (Casteliacone) | soigne les problèmes de statut, y compris la confusion |
 
 La Poudre Soin réduit également l'amitié selon les règles de la médecine amère de Gen V. Les noms et descriptions exacts en français seront harmonisés dans la base de données finale.
 
@@ -217,7 +216,7 @@ Les objets Miracle Shooter/Wonder Launcher et leurs variantes X 2/X 3/X 6 sont e
 
 - Poké Poupée (Poké Doll) ; Queue Skitty (Fluffy Tail) ; Poké Plumet (Poké Toy).
 
-Ils provoquent la fuite d'un combat contre un Pokémon sauvage dans la référence. Ils ne peuvent jamais contourner les interdictions de fuite propres à Sunset Arise ; ils sont sans effet dans les combats contre dresseurs, dominants, boss et gardiens de temple.
+Ils garantissent la fuite d'un combat contre un Pokémon sauvage dans la référence Gen V, indépendamment des facteurs ordinaires de fuite. Ils ne peuvent jamais contourner les interdictions de fuite propres à Sunset Arise ; ils sont sans effet dans les combats contre dresseurs, dominants, boss et gardiens de temple.
 
 ### Objets volontairement séparés de cet inventaire
 
