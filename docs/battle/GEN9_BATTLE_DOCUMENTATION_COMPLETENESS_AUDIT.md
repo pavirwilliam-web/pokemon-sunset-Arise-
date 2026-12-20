@@ -270,3 +270,8 @@ Anomalies à résoudre avant import : Pyroar face shiny (géométrie/nombre appa
 L'inspection de `Battler Bitmaps.rb`, `EBDX Sprites.rb`, `EBDX Module.rb`, `POKEMON.rb` et `METRICS.rb` confirme que les planches PNG sont chargées par forme et côté, avec paramètres distincts : `SPRITESPEED`, `FRAMEANIMATION`, `SCALE`, `BACKSCALE`, `ANCHOR`, `BACKANCHOR` et `ALTITUDE`. `FRAMEANIMATION` peut compiler une boucle personnalisée ; l'ordre des frames ne peut donc pas être déduit uniquement de la dimension des planches.
 
 Le runtime Sunset Arise devra reprendre ces principes dans un manifeste de données indépendant, sans dépendre du code Ruby/RPG Maker ou des données binaires EBDX. Limite : les valeurs individuelles des formes dans `Data/pokemon.ebdx` et `Data/metrics.ebdx` n'ont pas encore été extraites, et la classe `BitmapEBDX` n'a pas été localisée dans les scripts texte inspectés. Les vitesses, boucles et ancres exactes restent à établir. Aucun asset n'a été importé ou modifié. Détails : section 10 de `MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`.
+
+
+## 14. Métadonnées EBDX des 40 formes Méga extraites
+
+Décodage de `Data/pokemon.ebdx` (Ruby Marshal) : 40/40 clés de formes retrouvées. Les fiches contiennent les offsets de position Enemy X/Y (face), Player X/Y (dos) et altitude ; l'altitude est 0 pour les 40. Aucun réglage individuel `SCALE`, `BACKSCALE`, `SPRITESPEED`, `FRAMEANIMATION`, `ANCHOR` ou `BACKANCHOR` n'est défini pour ces formes. Le code applique les valeurs communes : échelle face/dos 2, vitesse transmise 2, boucles et ancrages par défaut. Les offsets exacts sont dans la section 11 de `MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`. Le nombre/ordre/durée des frames reste inconnu car l'implémentation de `BitmapEBDX` n'a pas été retrouvée. Aucun asset importé.
