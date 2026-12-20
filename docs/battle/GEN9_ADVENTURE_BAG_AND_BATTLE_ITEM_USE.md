@@ -163,13 +163,13 @@ La Poudre Énergie réduit l'amitié de 5 ou 10 points selon le niveau d'amitié
 | Antigel | soigne le gel |
 | Réveil | soigne le sommeil |
 | Anti-Para | soigne la paralysie |
-| Total Soin | soigne les problèmes de statut, y compris la confusion |
-| Poudre Soin | soigne les problèmes de statut, y compris la confusion ; baisse l'amitié |
-| Lava Cookie | soigne les problèmes de statut, y compris la confusion |
-| Vieux Gâteau | soigne les problèmes de statut, y compris la confusion |
-| Glace Volute (Casteliacone) | soigne les problèmes de statut, y compris la confusion |
+| Total Soin | soigne les problèmes de statut |
+| Poudre Soin | soigne les problèmes de statut ; baisse l'amitié |
+| Lava Cookie | soigne les problèmes de statut |
+| Vieux Gâteau | soigne les problèmes de statut |
+| Glace Volute (Casteliacone) | soigne les problèmes de statut |
 
-La Poudre Soin réduit également l'amitié selon les règles de la médecine amère de Gen V. Les noms et descriptions exacts en français seront harmonisés dans la base de données finale.
+La Poudre Soin réduit également l'amitié selon les règles de la médecine amère de Gen V. Les noms français ci-dessus suivent la nomenclature de Noir 2 / Blanc 2. Les objets amers abaissent l'amitié ; cette pénalité est un effet secondaire à reproduire seulement si le système d'amitié est retenu.
 
 ### Rappels
 
@@ -177,10 +177,9 @@ La Poudre Soin réduit également l'amitié selon les règles de la médecine am
 |---|---|
 | Rappel | réanime un Pokémon K.-O. avec la moitié de ses PV max |
 | Rappel Max | réanime un Pokémon K.-O. avec tous ses PV |
-| Herbe Rappel | réanime avec tous les PV ; baisse l'amitié |
-| Cendre Sacrée | réanime tous les Pokémon K.-O. de l'équipe avec tous leurs PV |
+| Herbe Rappel | réanime un Pokémon K.-O. avec tous ses PV ; baisse l'amitié |
 
-**Correction de classification : la Cendre Sacrée est utilisable en combat en Gen V.** Elle reste donc dans la famille des rappels et ranime tous les Pokémon K.-O. de l'équipe avec tous leurs PV. Les objets de soin hors combat restent exclus de ce catalogue.
+**Cendre Sacrée : exclue du sac en combat.** Dans Noir 2 / Blanc 2, elle ranime toute l'équipe uniquement hors combat. Elle ne doit donc pas être proposée comme action pendant un combat.
 
 ### Restauration des PP
 
@@ -195,16 +194,16 @@ La restauration est plafonnée au PP maximal courant de chaque capacité. L'obje
 
 ### Objets de combat à activation manuelle
 
-Dans la référence Gen V, les objets X standards augmentent la statistique ciblée d'un cran (+1) :
+Dans la référence Gen V, les objets de combat à activation manuelle portent les noms français suivants. Les six objets X augmentent la statistique ciblée d'un cran (+1) :
 
-- X Attaque : Attaque +1 cran.
-- X Défense : Défense +1 cran.
-- X Vitesse : Vitesse +1 cran.
-- X Précision : Précision +1 cran.
-- X Spécial : Attaque Spéciale +1 cran.
-- X Sp. Défense : Défense Spéciale +1 cran.
-- Muscle (Dire Hit) : augmente le taux de coups critiques d'un cran.
-- Spécial + (Guard Spec.) : protège l'équipe du joueur contre les baisses de statistiques provoquées par l'adversaire pendant cinq tours.
+- Attaque + : Attaque +1 cran.
+- Défense + : Défense +1 cran.
+- Vitesse + : Vitesse +1 cran.
+- Précision + : Précision +1 cran.
+- Spécial + : Attaque Spéciale +1 cran.
+- Déf. Spé. + : Défense Spéciale +1 cran.
+- Muscle + : augmente le taux de coups critiques d'un cran.
+- Défense Spéciale (Guard Spec.) : protège toute l'équipe contre les baisses de statistiques pendant cinq tours.
 
 Les changements de statistiques restent soumis aux limites habituelles des paliers de combat. Les effets qui disparaissent au retrait du Pokémon suivent le comportement de référence ; la protection de Spécial + est une protection d'équipe temporaire.
 
@@ -214,7 +213,7 @@ Les objets Miracle Shooter/Wonder Launcher et leurs variantes X 2/X 3/X 6 sont e
 
 ### Objets de fuite pour les combats sauvages
 
-- Poké Poupée (Poké Doll) ; Queue Skitty (Fluffy Tail) ; Poké Plumet (Poké Toy).
+- Poké Poupée (Poké Doll) ; Queue Skitty (Fluffy Tail) ; Poképlumet (Poké Toy).
 
 Ils garantissent la fuite d'un combat contre un Pokémon sauvage dans la référence Gen V, indépendamment des facteurs ordinaires de fuite. Ils ne peuvent jamais contourner les interdictions de fuite propres à Sunset Arise ; ils sont sans effet dans les combats contre dresseurs, dominants, boss et gardiens de temple.
 
