@@ -211,3 +211,83 @@ Aucune de ces ressources ne doit être considérée comme définitivement adopt�
 ---
 
 **État du livrable :** audit statique terminé pour la première passe. Les contrôles visuels exhaustifs, l'analyse technique de chaque image et les tests dans le moteur restent à faire après coordination et validation.
+
+
+## 9. Complément d'analyse statique des noms et variantes — 20 décembre 2026
+
+Cette passe approfondit les conventions de nommage et les sous-catégories des bibliothèques d'exploration. Elle reste une inspection de l'arbre Git : aucune image n'a été modifiée, et les fichiers binaires n'ont pas pu être ouverts individuellement dans cet environnement. Les décomptes reposent sur les chemins et noms de fichiers.
+
+### 9.1 Personnages humains DS : répartition vérifiée
+
+Le décompte exact des PNG par pack est :
+
+| Pack | PNG |
+|---|---:|
+| Gen 4 PurpleZaffre | 495 |
+| Gen 5 PurpleZaffre | 335 |
+| Gen 4 VanillaSunshine | 234 |
+| **Total** | **1 064** |
+
+La recherche par noms confirme une variété de catégories au-delà des PNJ génériques :
+- classes de dresseurs et PNJ nommés ;
+- protagonistes de jeux existants et variantes de leurs états ;
+- personnages de scénario de jeux tiers (professeurs, champions, chefs d'arène, membres de groupes antagonistes) ;
+- objets de décor et Pokémon d'exploration ;
+- variantes de déplacement ou d'action.
+
+Des noms tels que `NPC_198_Lucas_bike.png`, `NPC_198_Lucas_run.png`, `NPC_198_Lucas_surf.png`, `NPC_201_Dawn_fishing.png`, `NPC_201_Dawn_heal.png` et `NPC_201_Dawn_save.png` montrent que plusieurs états du joueur sont fournis séparément. Cela ne prouve pas que les animations sont automatiquement compatibles entre elles : l'ordre des frames, les directions, les offsets et les transitions restent à contrôler visuellement et dans le moteur.
+
+**Point de vigilance :** la collection est hétérogène. Elle contient des ressources de générations différentes et des personnages reconnaissables de jeux Pokémon existants. Elle ne constitue pas une sélection prête à l'emploi pour les personnages propres à Sunset Arise.
+
+### 9.2 Sprites Pokémon Gen 9 : composition du dossier
+
+Le dossier `assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/` contient 2 726 PNG. La classification des noms de fichiers donne :
+
+| Convention observée | Fichiers |
+|---|---:|
+| Identifiant numérique de base ou shiny (4 chiffres, suffixe éventuel `s`) | 2 050 |
+| Formes/variantes numérotées (suffixe `_NN`, avec ou sans `s`) | 638 |
+| Variantes féminines et shiny féminines explicites (`f` / `sf`) | 30 |
+| Ombres utilitaires nommées | 2 |
+| Autres exceptions | 6 |
+| **Total** | **2 726** |
+
+Les fichiers de base et shiny utilisent des identifiants numériques ; les variantes utilisent des suffixes de forme numérotés. Il ne faut donc pas supposer qu'un nom de fichier correspond directement à un nom d'espèce ou à une forme métier sans table de correspondance.
+
+**Dépendances avant utilisation :**
+- établir la correspondance entre identifiant, espèce, forme et variante ;
+- vérifier les conventions de nommage et les doublons de formes ;
+- inspecter visuellement les dimensions, l'alpha, l'alignement et les éventuelles ombres ;
+- déterminer si les sprites sont des images statiques ou des planches d'animation et, le cas échéant, documenter les frames et directions ;
+- tester le poids mémoire et le rendu sur navigateur mobile.
+
+Le comptage par nom ne permet pas de confirmer que chaque espèce ou forme attendue par le jeu est couverte.
+
+### 9.3 Interface Montmoguri : catégories réellement présentes
+
+Les 71 PNG présents dans `assets/ui/galar/montmoguri/graphics/` se répartissent comme suit :
+
+| Sous-dossier | PNG |
+|---|---:|
+| `pokemon_storage` | 31 |
+| `summary_screen` | 11 |
+| `bag` | 8 |
+| `party_menu` | 6 |
+| `fonts` | 5 |
+| `interface` | 5 |
+| `text_window` | 3 |
+| `map_popup` | 1 |
+| `types` | 1 |
+| **Total** | **71** |
+
+Le total de 122 fichiers annoncé dans la section précédente correspond au sous-arbre plus large `assets/ui/galar/montmoguri/`, qui inclut les fichiers hors du seul répertoire `graphics/`. Cette distinction évite de confondre nombre total de fichiers et nombre de PNG graphiques.
+
+La couverture constatée est orientée vers le sac, l'équipe, le résumé et le stockage Pokémon. Elle ne démontre pas la présence d'une interface complète pour le menu principal, les options, les dialogues scénarisés, la carte régionale ou la navigation tactile mobile.
+
+### 9.4 Résultat de cette passe et limites
+
+- Les noms et chemins confirment une bibliothèque de personnages DS riche mais composite, comprenant des personnages de jeux tiers et des variantes de mouvements.
+- Le dossier Gen 9 contient un grand nombre de formes numérotées ; une table de correspondance est indispensable avant toute sélection fiable.
+- L'interface Montmoguri est concentrée sur des écrans Pokémon spécifiques et ne doit pas être présentée comme un kit UI complet.
+- Cette passe ne constitue pas un contrôle visuel exhaustif : dimensions, transparence, qualité des frames, alignement et animation restent non vérifiés pour la plupart des images.
+- Aucun changement n'a été apporté aux ressources sources. Aucun import, conversion ou test dans un moteur n'a été réalisé.
