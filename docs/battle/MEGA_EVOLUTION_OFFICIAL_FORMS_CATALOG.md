@@ -161,6 +161,42 @@ Pour chaque forme, la future décision de contenu devra vérifier :
 4. la méthode d'obtention de la Méga-Gemme (exploration, quête, récompense de dominant ou autre contenu explicitement conçu) ;
 5. les éventuelles exceptions de fonctionnement propres à l'espèce.
 
+## 5.4 Validation des talents des formes Z-A avec Pokémon Champions
+
+Pokémon Legends: Z-A ne possède pas de système de talents. Pour identifier les talents utilisables dans le moteur classique de Sunset Arise, la référence de comparaison retenue est la liste des talents attribués aux Méga-Évolutions dans **Pokémon Champions**, qui réintroduit ces formes dans un système de combat avec talents.
+
+La liste Serebii « Pokémon Champions – Mega Evolution Abilities » a été comparée individuellement aux 48 profils Z-A / Mega Dimension attendus dans ce catalogue.
+
+### Résultat du contrôle
+
+- **43 profils officiels** disposent d'un talent répertorié dans la liste actuelle de Pokémon Champions.
+- Les 43 talents répertoriés correspondent aux valeurs déjà présentes dans le catalogue pour ces profils.
+- **5 profils restent sans talent confirmé dans cette source** : Méga-Zygarde, Méga-Darkrai, Méga-Magearna, Méga-Magearna (couleur originelle) et Méga-Zeraora.
+- La ligne technique Méga-Mistigrix femelle reste exclue du décompte officiel ; la liste Champions ne distingue qu'une seule Méga-Mistigrix.
+- Les trois lignes Tatsugiri partagent le talent Special Order et restent trois variantes techniques d'une même espèce.
+
+### Statut des cinq talents non confirmés
+
+| Forme | Talent confirmé par la liste Champions | Traitement |
+|---|---|---|
+| Méga-Zygarde | Non répertorié | À compléter après publication fiable |
+| Méga-Darkrai | Non répertorié | À compléter après publication fiable |
+| Méga-Magearna | Non répertorié | À compléter après publication fiable |
+| Méga-Magearna (couleur originelle) | Non répertorié | À compléter après publication fiable |
+| Méga-Zeraora | Non répertorié | À compléter après publication fiable |
+
+Aucun talent ne sera inventé ou déduit uniquement du concept visuel, du type ou du rôle stratégique de ces Pokémon. Les cinq champs restent volontairement non renseignés jusqu'à une source fiable ou une décision de conception explicite.
+
+### Portée de la référence Champions
+
+Les talents confirmés par Champions constituent la meilleure référence publique actuelle pour les formes Z-A dans un système traditionnel à talents. Cela ne signifie pas que tous les détails de Pokémon Champions doivent être importés dans Sunset Arise : seuls les talents des formes sont repris comme données de référence. Les effets exacts, interactions, équilibrage et éventuelles différences propres à Sunset Arise restent soumis à la spécification générale du moteur et aux règles de compatibilité.
+
+Références :
+- Serebii, Pokémon Champions – liste des talents des Méga-Évolutions : https://www.serebii.net/pokemonchampions/megaabilities.shtml
+- Serebii, Pokémon Champions – nouveaux talents et effets : https://www.serebii.net/pokemonchampions/newabilities.shtml
+- Pokémon Company, présentation officielle de Méga-Méganium, Méga-Emboar et Méga-Aligatueur dans Champions : https://asia-press.portal-pokemon.com/press-release/pokemon-champions_20260324/
+- Bulbapedia, tableau des Méga-Évolutions et distinction Z-A / Champions : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
+
 ## 5.3 Contrôle croisé des formes de Légendes Pokémon : Z-A et Mega Dimension
 
 Les données du catalogue ont été confrontées aux tableaux de formes et de statistiques publiés par Serebii pour le jeu de base et le DLC, puis aux profils de formes et talents répertoriés par Bulbapedia.
