@@ -135,7 +135,7 @@ Les règles déjà approuvées dans B2 sont reprises sans les remplacer :
 
 ## 10. Points restant à fixer avec les données du jeu ou la validation technique
 
-- La formule numérique définitive d'expérience et ses arrondis, en choisissant explicitement une seule génération de calcul.
+- Les tests numériques de conformité de la formule Gen V, de ses arrondis et de ses multiplicateurs avant implémentation.
 - La présence, l'obtention et les éventuelles limites d'usage de l'Exp. Share et de l'Œuf Chance.
 - Les rendements d'EV des espèces et les objets/mécaniques d'entraînement effectivement retenus.
 - Les seuils d'expérience des niveaux du protagoniste 1 à 5.
