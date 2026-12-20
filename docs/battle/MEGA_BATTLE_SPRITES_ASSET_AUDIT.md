@@ -149,3 +149,49 @@ L'animation dédiée décrite dans `GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION
 - Assets contrôlés : `assets/pokemon/showdown/`.
 - Source Showdown et provenance : `third_party/pokemon-showdown/SOURCE_MANIFEST.md` et `docs/third-party/pokemon-showdown/LICENSE.md`.
 - Spécification de l'animation dédiée : `docs/battle/GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md`.
+
+
+## 7. Évaluation d'une source externe pour les 40 formes absentes
+
+### 7.1 Open-Source EBDX Renovation Project
+
+Source candidate : https://github.com/ChromeValiant/Pokemon-Essentials-21-With-Unofficial-EBDX et fiche https://eeveeexpo.com/resources/1831/.
+
+La fiche annonce des sprites animés des générations 1 à 9, y compris les Méga-Évolutions de Légendes Pokémon : Z-A. La mise à jour 3.0 du 30 septembre 2026 précise que la refonte couvre toutes les Méga-Évolutions sauf Mewtwo, Rayquaza et Manectric. Elle crédite notamment Aronousqui20 (communauté La Base de Sky) et Ghasty_001. Le projet annonce également des métriques de positionnement pour les sprites animés.
+
+**Intérêt :** piste publique prometteuse pour les formes Méga absentes, en particulier les nouvelles formes Z-A. Les sprites sont conçus pour Pokémon Essentials v21.1 / EBDX ; leur format et leurs métriques devront être adaptés. La présence exacte de chaque forme et de chaque variante (face, dos, shiny) doit encore être contrôlée.
+
+### 7.2 Vérification des droits — non concluante
+
+- Le projet se décrit comme « open-source », mais aucun fichier LICENSE identifiable n'a été trouvé dans l'arborescence du dépôt contrôlée.
+- Les crédits attribuent les sprites Méga (à l'exception de Manectric) à Aronousqui et identifient d'autres contributions communautaires. Les crédits ne constituent pas une autorisation de réutilisation, modification, republication et distribution dans un autre jeu.
+- Le code, les scripts EBDX et les images sont des catégories de droits distinctes. Le caractère open-source du projet ne prouve pas que chaque sprite est librement réutilisable.
+- Le dépôt Smogon précise que sa licence MIT concerne le code, tandis que les sprites restent la propriété de leurs ayants droit ; les créations communautaires ont une situation distincte et leurs auteurs doivent être contactés avant usage.
+
+**Décision :** aucun fichier EBDX n'est copié, importé, converti ou publié dans Sunset Arise. Ne pas utiliser ces sprites ni les redistribuer avant d'avoir obtenu les autorisations écrites des artistes concernés et vérifié les ressources tierces éventuelles.
+
+### 7.3 Autorisations nécessaires avant tout import
+
+Obtenir une autorisation explicite couvrant :
+1. téléchargement et extraction des fichiers identifiés ;
+2. utilisation dans Pokémon Sunset Arise, navigateur et Android ;
+3. modification, conversion, redimensionnement, recadrage et adaptation des métriques ;
+4. republication dans le dépôt GitHub public et distribution avec le jeu ;
+5. utilisation gratuite et conditions de crédit ;
+6. liste précise des fichiers / formes concernés et provenance des éventuelles contributions tierces.
+
+Une autorisation pour les sprites ne couvre pas automatiquement les effets visuels, sons, scripts ou animations de transformation EBDX.
+
+### 7.4 Autres pistes
+
+- **Smogon / Pokémon Showdown :** les sprites déjà présents dans notre dépôt reposent sur l'autorisation rapportée par l'utilisateur. Cette autorisation ne s'étend pas automatiquement à d'autres artistes ou ressources.
+- **PokeAPI/sprites :** agrégateur utile pour retrouver des visuels, mais ne constitue pas une source indépendante de droits.
+- **Créations originales :** solution de repli si les permissions ne peuvent être obtenues, avec des sprites créés spécifiquement pour le projet.
+
+### 7.5 Références
+
+- Fiche EBDX : https://eeveeexpo.com/resources/1831/
+- Historique des mises à jour (version 3.0, 30 septembre 2026) : https://eeveeexpo.com/resources/1831/updates
+- Dépôt EBDX : https://github.com/ChromeValiant/Pokemon-Essentials-21-With-Unofficial-EBDX
+- Dépôt Smogon : https://github.com/smogon/sprites
+- Dépôt PokeAPI/sprites : https://github.com/PokeAPI/sprites
