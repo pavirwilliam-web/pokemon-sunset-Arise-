@@ -89,6 +89,40 @@ Ces réactions dépendent des conditions propres à chaque capacité ou objet. E
 
 Les détails de disponibilité des objets, des hooks et des protections sont référencés dans `GEN9_HELD_ITEMS_FUNCTIONAL_SPECIFICATION.md` et `GEN9_ABILITIES_FUNCTIONAL_SPECIFICATION.md`. La présente matrice fixe leur interaction avec les transformations ; elle ne remplace pas les spécifications individuelles.
 
+### 3.3 Conservation des statuts, états volatils et effets déjà actifs
+
+Une Méga-Évolution ou une Primo-Résurgence n'est pas un rappel suivi d'une nouvelle entrée sur le terrain. Elle ne doit donc pas déclencher le nettoyage des états normalement associé à un changement de Pokémon.
+
+**Statut principal**
+- Brûlure, paralysie, sommeil, gel, poison et poison grave restent attachés au Pokémon pendant sa transformation.
+- La transformation ne guérit pas automatiquement un statut et ne réinitialise pas son compteur.
+- Le poison grave conserve son palier pendant une Méga-Évolution. Le compteur ne suit que les règles normales de changement de terrain et de résolution résiduelle.
+- Le nouveau type et le nouveau talent sont immédiatement utilisés pour les nouvelles vérifications d'immunité et de protection. Ils ne guérissent pas rétroactivement un statut déjà présent.
+- Une éventuelle exception de guérison ou de changement de statut doit être explicitement définie par l'espèce, le talent, l'objet ou l'effet concerné ; elle ne découle pas de la transformation elle-même.
+
+**États volatils du Pokémon**
+- Les états volatils déjà présents restent actifs lors d'une Méga-Évolution ou d'une Primo-Résurgence, car le Pokémon ne quitte pas son emplacement.
+- Leur durée et leurs déclencheurs continuent normalement : la transformation ne remet pas à zéro les compteurs d'apeurement, de confusion, de Provoc, d'entrave, de verrouillage ou autres conditions individuelles.
+- Les règles propres à un état ou à une espèce restent prioritaires si elles prévoient une exception.
+
+**Conditions de côté et d'emplacement**
+- Protection, Mur Lumière, Voile Aurore, Vent Arrière, Rune Protect, Brume, pièges d'entrée et autres conditions de côté persistent pendant la transformation.
+- Les conditions attachées à un emplacement, telles que Vœu ou les effets de soin différé, restent attachées à cet emplacement et se résolvent selon leur calendrier normal.
+- Une transformation ne retire pas les pièges posés sur un côté et ne les déclenche pas une seconde fois.
+
+**Météo et terrains**
+- Les quatre terrains (Champ Électrifié, Champ Herbu, Champ Brumeux et Champ Psychique) ne sont ni supprimés ni renouvelés par une transformation en tant que telle. Ils conservent leur durée et leurs effets.
+- Une capacité acquise par transformation peut toutefois installer, remplacer ou supprimer un terrain ou une météo si son effet canonique le prévoit. Dans ce cas, le système global concerné applique ses règles normales de changement et notifie les capacités et objets qui y réagissent.
+- La Méga-Évolution de Rayquaza peut installer Souffle Delta ; les talents Mer Primaire, Terre Finale et Souffle Delta conservent leurs règles spécifiques de remplacement mutuel. Une transformation ne doit pas réinitialiser artificiellement les durées des autres effets.
+- Les météos ordinaires, les terrains et les conditions globales non concernés par le talent nouvellement actif restent inchangés.
+
+**Pièges d'entrée et timing de Primo-Résurgence**
+- Les pièges d'entrée sont résolus lors d'une véritable entrée sur le terrain, pas lors d'une Méga-Évolution d'un Pokémon déjà actif.
+- Pour Kyogre et Groudon, la référence Gen VI documentée reste prioritaire : les pièges d'entrée sont résolus avant la Primo-Résurgence automatique, puis les talents météorologiques sont activés selon l'ordre de résolution prévu.
+- Un rappel puis un retour sur le terrain déclenche les pièges et événements d'entrée selon les règles normales ; la forme Primo, elle, est conservée jusqu'à la fin du combat.
+
+Ces règles s'appuient sur les spécifications des statuts, conditions de côté, terrains, météos et changements d'équipe. Elles distinguent les états attachés au Pokémon, à un emplacement, à un côté et au champ global ; aucune transformation ne doit les réinitialiser en bloc.
+
 ## 4. Changements de forme ordinaires
 
 Les changements de forme Pokémon déjà définis par une espèce, une capacité, un talent, un objet ou une condition restent des mécaniques ordinaires du combat. Ils ne consomment pas l'utilisation de Méga-Évolution du Dresseur, sauf si une règle officielle propre à une mécanique indique explicitement le contraire.
