@@ -2,7 +2,7 @@
 
 **Projet :** Pokémon Sunset Arise  
 **Statut :** spécification de référence — règles Pokémon de progression reprises, avec les récompenses personnalisées du projet. Les paramètres de contenu encore inconnus sont signalés.  
-**Références :** mécaniques historiques Pokémon ; Pokémon Noir 2 / Blanc 2 pour le fonctionnement DS de l'expérience partagée et des EV ; formules d'expérience à aligner sur la référence fonctionnelle retenue pour le moteur avant implémentation.
+**Référence fonctionnelle retenue pour cette spécification :** Pokémon Noir 2 / Blanc 2 (Gen 5, DS), y compris le partage d'expérience et la formule d'expérience de cette génération. Les règles personnalisées de Sunset Arise prévalent.
 
 Ce document couvre les récompenses de combat et la progression des Pokémon et du protagoniste. Il ne constitue pas une implémentation.
 
@@ -37,7 +37,7 @@ Ce comportement DS est retenu comme base documentaire plutôt que le partage aut
 
 ### 2.3 Formule et facteurs
 
-La formule exacte de calcul de l'expérience doit être implémentée à partir d'une référence de génération unique, avec ses règles d'arrondi. Elle prend en compte :
+La formule de calcul suit la génération V, afin de rester cohérente avec le modèle DS de l'Exp. Share retenu ci-dessus. Elle applique la mise à l'échelle selon le niveau du bénéficiaire et prend en compte :
 - la récompense de base de l'espèce vaincue ;
 - le niveau du Pokémon vaincu ;
 - le niveau du Pokémon qui reçoit l'expérience ;
@@ -45,14 +45,14 @@ La formule exacte de calcul de l'expérience doit être implémentée à partir 
 - la répartition entre participants et détenteurs d'Exp. Share ;
 - les multiplicateurs applicables, par exemple un Pokémon échangé ou un Pokémon tenant un Œuf Chance, si ces systèmes et objets sont disponibles.
 
-La formule numérique et son jeu de tests de conformité seront consignés dans la spécification technique de progression avant l'implémentation. Il ne faut pas mélanger des formules de générations différentes.
+La formule Gen V est de la forme suivante, avec les arrondis entiers prévus par cette génération :\n\n\\[ EXP = \\left\\lfloor \\frac{\\left\\lfloor\\sqrt{A}\\,A^2\\right\\rfloor \\times B}{\\left\\lfloor\\sqrt{C}\\,C^2\\right\\rfloor} \\right\\rfloor + 1 \\]\n\n- \\(A = 2L + 10\\), où \\(L\\) est le niveau du Pokémon vaincu ;\n- \\(C = L + L_p + 10\\), où \\(L_p\\) est le niveau du Pokémon bénéficiaire ;\n- \\(B\\) part de \\(\\lfloor rendementBase \\times L / 5 \\rfloor\\), puis applique le bonus de combat de dresseur et la répartition liée à l'Exp. Share.\n\nLes multiplicateurs supplémentaires (Pokémon échangé, Œuf Chance et autres bonus effectivement retenus) sont appliqués selon leurs règles de génération et leurs arrondis. Les tests numériques de conformité seront consignés dans la spécification technique avant implémentation ; il ne faut pas mélanger des formules de générations différentes.
 
 ## 3. Points d'effort (EV)
 
 - Les Pokémon obtiennent les points d'effort associés à l'espèce adverse vaincue, selon les données de rendement de cette espèce.
 - Les Pokémon éligibles à l'expérience reçoivent également les EV correspondants, y compris les Pokémon qui bénéficient de l'Exp. Share.
 - La référence Noir 2 / Blanc 2 permet encore de gagner des EV au niveau 100.
-- Plafonds de référence : 252 EV utiles au maximum par statistique dans les règles de distribution modernes retenues ; 510 EV au total par Pokémon.
+- Plafonds Noir 2 / Blanc 2 : 255 EV stockables au maximum par statistique et 510 EV au total par Pokémon. Comme les EV contribuent par groupes de quatre aux statistiques au niveau 100, 252 EV par statistique constituent le plafond effectivement utile.
 - Les objets tenus qui modifient le gain d'EV, le Pokérus et les objets de puissance ne s'appliquent que s'ils sont présents dans le contenu et si leurs effets sont documentés.
 - Dans Noir 2 / Blanc 2, les EV du Pokémon vaincu sont pris en compte avant l'ajout de l'expérience correspondante, de sorte que les statistiques affichées lors d'une montée de niveau tiennent compte des nouveaux EV.
 
