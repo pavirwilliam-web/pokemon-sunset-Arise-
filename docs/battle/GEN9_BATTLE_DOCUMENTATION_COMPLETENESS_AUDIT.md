@@ -124,7 +124,7 @@ Restent à préciser avec l'inventaire global : la sélection finale des objets 
 **Statut : règles générales documentées ; paramètres numériques et données de contenu à compléter.**
 
 Le document `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` consigne désormais :
-- attribution d'expérience successive après chaque K.-O., y compris plusieurs K.-O. par une même action, et fonctionnement de l'Exp. Share comme objet tenu dans la référence DS ;
+- attribution d'expérience successive après chaque K.-O., y compris plusieurs K.-O. par une même action ; le Multi Exp de Sunset Arise est un objet rare commun activable/désactivable depuis le sac, selon la spécification B4, et non un objet tenu ;
 - formule de gain d'expérience Gen V explicitée avec ordre de répartition, multiplicateurs, arrondis et plafond B2W2 de 100 000 XP par K.-O. ;
 - gains d'EV, plafonds, recalcul des statistiques et montée de niveau ;
 - apprentissage des capacités avec quatre emplacements et choix de remplacement ;
