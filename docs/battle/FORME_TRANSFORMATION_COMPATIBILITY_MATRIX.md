@@ -237,6 +237,20 @@ Les systèmes suivants ne sont pas ajoutés au jeu par cette spécification :
 
 Leur mention sert uniquement à éviter de les confondre avec les changements de forme standards. Leur intégration exigerait une décision de conception distincte. Leur absence ne doit pas empêcher les changements de forme ordinaires des Pokémon compatibles.
 
+## 6.1 Conditions d'éligibilité par espèce et forme Méga
+
+Les contrôles d'activation doivent s'appuyer sur la fiche de forme précise, pas uniquement sur l'identifiant d'espèce.
+
+- Règle générale classique : seuls les Pokémon qui ne peuvent plus évoluer davantage peuvent Méga-évoluer ; une exception explicitement répertoriée peut remplacer ce contrôle général.
+- Floette : seule Floette Éternelle, forme spéciale qui ne peut pas évoluer en Florges, est éligible à Méga-Floette. Une Floette ordinaire ne l'est pas.
+- Zygarde : Méga-Zygarde est associé à la Forme Parfaite. Le contrôle vérifie la forme active requise.
+- Rayquaza : exception à la Méga-Gemme ; Draco-Ascension doit être apprise normalement. Mimique ne suffit pas.
+- Dracaufeu, Mewtwo et Raichu : les variantes X et Y sont des transformations distinctes. La gemme tenue sélectionne explicitement la forme correspondante.
+- Absol Z, Carchacrok Z et Lucario Z : chacune requiert sa gemme Z dédiée. Les formes Z restent des variantes Méga distinctes, mais elles utilisent dans Sunset Arise la règle classique d'une seule activation par Dresseur et par combat, sans jauge, durée limitée ni cadence d'attaque Z-A.
+- Les formes alternatives de Tatsugiri et les deux couleurs de Magearna ne créent pas de nouvelles espèces ou de gemmes supplémentaires lorsque leur association d'objet est partagée ; leur forme de départ doit néanmoins être conservée dans les données.
+
+Le catalogue des Méga-Gemmes fournit la table de correspondance objet → forme. Les conditions spéciales d'espèce ou de forme doivent être conservées dans les données de contenu et vérifiées avant d'afficher le bouton d'activation.
+
 ## 7. Tests croisés requis avant implémentation
 
 Les tests devront couvrir au minimum :
