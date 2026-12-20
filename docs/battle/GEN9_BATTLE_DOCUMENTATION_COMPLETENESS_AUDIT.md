@@ -56,7 +56,7 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 
 **Statut : approuvé et documenté.**
 
-La politique de la première version est validée : combats simples par défaut, doubles uniquement sur déclaration explicite de la rencontre, équipes limitées à six Pokémon, niveaux réels sans normalisation, ordre d'équipe déterminant les Pokémon envoyés en premier, sans Team Preview compétitif. Les combats multi-dresseurs, chacun-pour-soi, triples et rotation sont exclus du périmètre initial.
+La politique de la première version est validée : combats simples par défaut, doubles uniquement sur déclaration explicite de la rencontre, équipes limitées à six Pokémon, niveaux réels sans normalisation pour les rencontres ordinaires, ordre d'équipe déterminant les Pokémon envoyés en premier, sans Team Preview compétitif. Les combats multi-dresseurs, chacun-pour-soi, triples et rotation sont exclus du périmètre initial. Exception approuvée pour les Primas l'Arena : chaque champion possède six Pokémon ; les cinq premiers sont au niveau du Pokémon le plus élevé de l'équipe du joueur +2, et le dernier +3. La limite de niveau 100 nécessite encore une règle de gestion des cas où cette formule la dépasserait.
 
 La décision complète et les paramètres de données sont consignés dans `GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md`.
 
