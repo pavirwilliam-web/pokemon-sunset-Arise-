@@ -60,6 +60,35 @@ Après une Méga-Évolution réussie, l'événement global post-Méga doit égal
 
 Ces effets ne sont pas des bonus automatiques de la Méga-Évolution : ils ne se déclenchent que si leurs propres conditions sont remplies. La Téracristallisation étant exclue, son événement dédié ne doit pas être activé.
 
+### 3.2 Interaction avec les capacités et objets tenus
+
+La transformation doit être traitée comme un changement réel de forme et de capacité active, pas comme une simple animation ou un bonus de statistiques.
+
+**Capacités**
+- Lors d'une Méga-Évolution réussie, le talent de la forme Méga remplace immédiatement le talent précédent. Les effets de l'ancien talent cessent ; le nouveau talent ne déclenche que les événements correspondant à son acquisition ou à son activation réelle.
+- Certains talents peuvent donc se déclencher au moment de la transformation. Intimidation en est un exemple documenté ; Souffle Delta installe sa météo spéciale lorsque Méga-Rayquaza l'acquiert.
+- Le moteur ne doit pas rejouer tous les événements d'entrée sur le terrain comme si le Pokémon venait d'être envoyé au combat.
+- Après la transformation, l'événement global `onAnyAfterMega` est distribué une seule fois. Il est distinct de l'activation du nouveau talent et ne doit être déclenché ni par Primo-Résurgence ni par un changement de forme ordinaire.
+- La Primo-Résurgence remplace également le talent normal par le talent de la forme Primo. Son talent météorologique est traité selon son propre timing d'entrée en combat ; aucun événement post-Méga ne doit être émis.
+
+**Objets tenus et protection des objets de transformation**
+- La Méga-Gemme compatible reste tenue et ne peut pas être retirée, volée, échangée, transférée ou consommée par les effets ordinaires de manipulation d'objets.
+- Les effets Maladresse, Embargo et Zone Magique ne doivent pas bloquer une Méga-Évolution valide ni une Primo-Résurgence valide avec l'Orbe correspondant.
+- Les Orbes Bleu et Rouge ne peuvent pas être retirés ou transférés du Kyogre ou Groudon auquel ils correspondent par les manipulations ordinaires.
+- Ces protections sont conditionnelles à la correspondance espèce/objet : elles ne rendent pas les objets universellement inamovibles lorsqu'ils sont détenus par une espèce non compatible.
+- Ces objets ne sont pas consommés par la transformation.
+
+**Réactions d'objets à l'événement post-Méga**
+L'événement `onAnyAfterMega` peut notamment permettre :
+- à Opportuniste de récupérer les augmentations de statistiques adverses admissibles qui sont encore en attente ;
+- à Herbe Miroir de copier les augmentations admissibles et de se consommer si ses conditions sont réunies ;
+- à Herbe Blanche d'annuler les baisses de statistiques admissibles et de se consommer ;
+- à Sac Fuite de provoquer le changement de son porteur si une baisse admissible est en attente et si le changement est autorisé.
+
+Ces réactions dépendent des conditions propres à chaque capacité ou objet. Elles ne sont ni automatiques ni des bonus intrinsèques de la Méga-Évolution. Le déclencheur post-Méga ne doit pas être réutilisé pour la Primo-Résurgence.
+
+Les détails de disponibilité des objets, des hooks et des protections sont référencés dans `GEN9_HELD_ITEMS_FUNCTIONAL_SPECIFICATION.md` et `GEN9_ABILITIES_FUNCTIONAL_SPECIFICATION.md`. La présente matrice fixe leur interaction avec les transformations ; elle ne remplace pas les spécifications individuelles.
+
 ## 4. Changements de forme ordinaires
 
 Les changements de forme Pokémon déjà définis par une espèce, une capacité, un talent, un objet ou une condition restent des mécaniques ordinaires du combat. Ils ne consomment pas l'utilisation de Méga-Évolution du Dresseur, sauf si une règle officielle propre à une mécanique indique explicitement le contraire.
