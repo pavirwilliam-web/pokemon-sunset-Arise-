@@ -52,7 +52,7 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 | Entrée, changement et remplacement après K.-O. | Documentés |
 | Téracristallisation | Analysée mais explicitement exclue de Sunset Arise |
 | Méga-Évolution | Mécanique retenue et spécification publiée ; catalogue de 97 formes techniques PokeAPI, 92 Méga-Gemmes / 86 espèces, Gemme Sésame et variantes de dispositifs des Dresseurs documentés ; croisement avec le Pokédex final Sunset Arise, attribution aux personnages, contenu précis et assets à compléter |
-| Primo-Résurgence et compatibilité des formes | Spécifications publiées pour Primo-Kyogre et Primo-Groudon ; matrice croisée Méga / Primo / formes ordinaires / météos spéciales publiée ; cas Méga-Rayquaza et remplacement des trois météos spéciales documentés ; disponibilité dans le Pokédex Sunset Arise, obtention des orbes, animations et tests croisés à exécuter avant implémentation |
+| Primo-Résurgence et compatibilité des formes | Spécifications publiées pour Primo-Kyogre et Primo-Groudon ; matrice croisée Méga / Primo / formes ordinaires / météos spéciales publiée ; interactions des talents remplacés, événements post-Méga, Opportuniste, Herbe Miroir, Herbe Blanche, Sac Fuite et protections des Méga-Gemmes / Orbes contre les manipulations et neutralisations ordinaires d'objets documentées ; disponibilité dans le Pokédex Sunset Arise, obtention des orbes, animations et tests croisés à exécuter avant implémentation |
 | Objets de transformation | Inventaire des 92 Méga-Gemmes (92 objets / 86 espèces) et des Orbes Bleu/Rouge publié ; noms français, associations espèce/objet et exceptions de formes vérifiés sur Poképédia/Serebii ; disponibilité, obtention et attribution dans Sunset Arise à définir après validation du Pokédex et du contenu |
 | Événements et tours | Architecture et grands chemins d'exécution documentés |
 | Initialisation et fin d'un combat | États, demandes, équipe initiale et clôture documentés à haut niveau |
@@ -176,7 +176,7 @@ Même lorsque le comportement est décrit, plusieurs validations restent à effe
 1. Exécuter des tests de conformité ciblés contre la référence Showdown pour les systèmes et interactions documentés.
 2. Vérifier individuellement les callbacks et dépendances recensés dans la source map, et pas seulement leurs noms ou familles.
 3. Simuler les attaques du catalogue et couvrir les branches spéciales, les attaques appelées, les cibles multiples et les interactions.
-4. Poursuivre la vérification des combinaisons capacités / objets / statuts / météo / terrains / Méga-Évolution / Primo-Résurgence ; les premières interactions post-Méga et météos spéciales sont maintenant documentées, mais la matrice exhaustive reste à compléter.
+4. Poursuivre la vérification exhaustive des combinaisons capacités / objets / statuts / météo / terrains / Méga-Évolution / Primo-Résurgence ; les interactions post-Méga, les réactions d'objets, le remplacement des talents et les protections des objets de transformation sont maintenant documentés, mais les combinaisons rares et les tests de conformité restent à compléter.
 5. Auditer les exceptions de formes et d'apprentissage au-delà du contrôle structurel des learnsets hérités.
 6. Vérifier la localisation française des noms, descriptions et messages destinés au joueur.
 7. Définir les tests de sauvegarde et de reprise autour d'un combat interrompu ou terminé.
