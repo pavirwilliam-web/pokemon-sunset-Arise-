@@ -52,13 +52,18 @@ Ne pas modifier les fichiers de `docs/battle/`, les audits de combat, les sprite
 ## IA numéro 2 — Responsable de l'audit des ressources générales hors combat
 
 
-### Priorité de mesure — rééquilibrage des trois packs (20 décembre 2026)
+### Bilan des mesures dimensionnelles — trois packs (20 décembre 2026)
 
-Le contrôle indépendant du CSV IA2 a relevé une couverture de mesure inégale : PurpleZaffre Gen 4 est mesuré à 495/495 PNG, tandis que VanillaSunshine Gen 4 est à 23/234 et PurpleZaffre Gen 5 à 14/335 (état vérifié au moment de cette mise à jour).
+La dernière version de l'index `docs/third-party/ds-human-overworlds/TECHNICAL_INDEX_IA2.csv` a été contrôlée : les **1 064/1 064 PNG** disposent désormais d'une mesure réelle enregistrée à partir de leur signature et de leur en-tête IHDR.
 
-**Priorité de la prochaine passe :** mesurer d'abord les 211 PNG encore non mesurés de VanillaSunshine Gen 4, puis les 321 PNG encore non mesurés de PurpleZaffre Gen 5, avant d'élargir les contrôles approfondis déjà commencés sur PurpleZaffre Gen 4. Mettre à jour le CSV et le rapport avec les résultats réellement obtenus ; ne pas extrapoler les dimensions et ne pas présenter une mesure d'en-tête comme un décodage PNG complet.
+Répartition vérifiée dans le CSV :
+- VanillaSunshine Gen 4 : **234/234 PNG mesurés** ;
+- PurpleZaffre Gen 4 : **495/495 PNG mesurés** ;
+- PurpleZaffre Gen 5 : **335/335 PNG mesurés**.
 
-Cette priorité ne modifie pas le périmètre ni les restrictions de la mission : aucun asset source ne doit être modifié, converti, déplacé ou importé. IA2 doit signaler les progrès et limites, puis attendre validation à la remise du livrable complet.
+Le rapport `docs/third-party/ds-human-overworlds/TECHNICAL_AUDIT_IA2.md` précise les niveaux de contrôle : 104 PNG ont en plus fait l'objet d'un parcours structurel des chunks jusqu'à IEND et 62 ont été ouverts visuellement. La mesure des dimensions ne signifie pas que les 1 064 flux IDAT ont été décodés intégralement ; la transparence effective par pixel et la validation visuelle exhaustive restent à faire.
+
+**Statut :** la couverture de l'index et les mesures dimensionnelles sont terminées. Les contrôles approfondis restants doivent être distingués de ces mesures et consignés sans extrapolation. Aucun asset source ne doit être modifié, converti, déplacé ou importé. IA2 attend la validation du livrable avant toute nouvelle mission.
 
 ### Première mission : audit statique général — TERMINÉE ET VALIDÉE
 
