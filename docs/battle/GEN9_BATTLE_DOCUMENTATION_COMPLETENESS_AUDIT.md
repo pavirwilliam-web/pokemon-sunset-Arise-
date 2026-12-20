@@ -24,7 +24,8 @@ Le dossier contient 30 documents Markdown au contrôle direct du 20 décembre 20
 - météo et terrains ;
 - protections, effets de côté et pièges ;
 - changement de Pokémon, entrée et remplacement après K.-O. ;
-- Téracristallisation et type Stellaire ;
+- Analyse technique de la Téracristallisation (mécanique exclue du jeu) ;
+- Méga-Évolution retenue, avec spécification fonctionnelle et exigence d'animation dédiée ;
 - événements, ordre des actions et déroulement des tours ;
 - interactions croisées et cartographie des comportements ;
 - formats et règles des rencontres d'aventure.
@@ -47,7 +48,8 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 | Météo et terrains | Documents fonctionnels dédiés présents |
 | Effets de côté et protections | Documentés |
 | Entrée, changement et remplacement après K.-O. | Documentés |
-| Téracristallisation | Spécification dédiée présente |
+| Téracristallisation | Analysée mais explicitement exclue de Sunset Arise |
+| Méga-Évolution | Mécanique retenue ; spécification fonctionnelle de base et exigence d'animation dédiées ; contenu et assets à compléter |
 | Événements et tours | Architecture et grands chemins d'exécution documentés |
 | Initialisation et fin d'un combat | États, demandes, équipe initiale et clôture documentés à haut niveau |
 | Formats et rencontres d'aventure | B1 approuvé ; formats simples/doubles, exceptions des Primas l'Arena et niveau adaptatif des dominants consignés |
@@ -161,7 +163,7 @@ Restent à fixer : taux/difficultés par espèce, multiplicateurs des Balls disp
 
 **Statut : dépend du contenu du jeu, non fixé dans ces spécifications.**
 
-Les règles de disponibilité de la Téracristallisation, les exceptions de rencontres et les issues scénarisées sont explicitement laissées à la conception du jeu. Il faudra les relier aux rencontres, personnages et événements lorsque ces éléments seront documentés.
+La Téracristallisation est exclue de Sunset Arise. La Méga-Évolution est retenue et décrite dans `GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md` ; sa disponibilité selon la progression, les personnages, les espèces, les objets et les exceptions de rencontre devra être reliée aux données de contenu lorsque celles-ci seront définies. Les autres exceptions de rencontres et issues scénarisées seront complétées lorsque le scénario sera disponible.
 
 ## 5. Lacunes de validation technique — distinctes des lacunes de conception
 
@@ -170,7 +172,7 @@ Même lorsque le comportement est décrit, plusieurs validations restent à effe
 1. Exécuter des tests de conformité ciblés contre la référence Showdown pour les systèmes et interactions documentés.
 2. Vérifier individuellement les callbacks et dépendances recensés dans la source map, et pas seulement leurs noms ou familles.
 3. Simuler les attaques du catalogue et couvrir les branches spéciales, les attaques appelées, les cibles multiples et les interactions.
-4. Vérifier les combinaisons capacités / objets / statuts / météo / terrains / Téracristallisation.
+4. Vérifier les combinaisons capacités / objets / statuts / météo / terrains / Méga-Évolution.
 5. Auditer les exceptions de formes et d'apprentissage au-delà du contrôle structurel des learnsets hérités.
 6. Vérifier la localisation française des noms, descriptions et messages destinés au joueur.
 7. Définir les tests de sauvegarde et de reprise autour d'un combat interrompu ou terminé.
@@ -179,7 +181,7 @@ Ces travaux sont des validations et non des fonctionnalités d'aventure manquant
 
 ## 6. Conclusion
 
-**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est approuvé. B5 dispose d'une spécification générale de l'IA d'aventure ; ses profils et paramètres précis restent à compléter. B6 (système de capture) est maintenant documenté au niveau des règles, mais ses paramètres numériques et données de contenu restent à compléter. B7 (paramètres liés au scénario) reste à documenter. B4 dispose d'une spécification générale des récompenses et de la progression ; ses paramètres numériques et données de contenu restent à compléter. B2 est documenté au niveau des règles générales de déroulement et B3 dispose d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
+**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est approuvé. B5 dispose d'une spécification générale de l'IA d'aventure ; ses profils et paramètres précis restent à compléter. B6 (système de capture) est maintenant documenté au niveau des règles, mais ses paramètres numériques et données de contenu restent à compléter. B7 (paramètres liés au scénario) reste à compléter lorsque le scénario sera disponible ; la décision d'exclure la Téracristallisation et de retenir la Méga-Évolution est désormais consignée. B4 dispose d'une spécification générale des récompenses et de la progression ; ses paramètres numériques et données de contenu restent à compléter. B2 est documenté au niveau des règles générales de déroulement et B3 dispose d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
 
 L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de toute cette base de référence.
 
