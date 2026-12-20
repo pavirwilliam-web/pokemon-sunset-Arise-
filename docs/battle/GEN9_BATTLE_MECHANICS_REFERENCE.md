@@ -270,7 +270,9 @@ Les opérations de copie, échange et suppression doivent vérifier les capacit�
 | Intimidation | À l'entrée, baisse normalement l'Attaque des adversaires concernés d'un rang ; les protections et capacités de blocage des baisses s'appliquent. |
 | Lévitation | Rend normalement immunisé aux attaques Sol, sauf exceptions d'ancrage, suppression ou contournement. |
 | Absorb Volt / Absorb Eau / Absorb Feu | Réagissent à des attaques de leur type et appliquent leur effet propre (soin, boost ou autre) ; ne pas confondre immunité et simple réduction de dégâts. |
-| Paratonnerre / Motorisé | Détournent ou absorbent certaines attaques Électrik et peuvent modifier une statistique ; la règle de ciblage doit être prise en compte. |
+| Paratonnerre | Attire certaines attaques Électrik en combat multiple, y est immunisé et augmente l'Attaque Spéciale selon ses règles. |
+| Absorb Volt | Rend normalement immunisé aux attaques Électrik admissibles et soigne le porteur. |
+| Motorisé (Electromorphosis) | Après avoir été touché par une attaque, charge la prochaine attaque Électrik ; ce n'est pas une capacité d'absorption ni de redirection. |
 | Brise Moule | Permet à certaines attaques de contourner les capacités défensives ciblées ; ne supprime pas définitivement la capacité. |
 | Fermeté | Peut laisser le Pokémon à 1 PV lorsqu'il subit un coup qui l'aurait mis K.-O. depuis ses PV complets, selon les conditions Gen 9. |
 | Corps Ardent / Peau Dure | Réagissent respectivement à certains contacts ou attaques ; appliquer les probabilités, conditions de contact et immunités adéquates. |
@@ -278,7 +280,7 @@ Les opérations de copie, échange et suppression doivent vérifier les capacit�
 | Protosynthèse / Charge Quantique | Activent un bonus lié au soleil ou au Champ Électrifié, ou à l'Énergie Booster ; choisissent la statistique concernée selon les règles de la capacité. |
 | Imposteur | Transforme le Pokémon selon les règles de Copie, avec restrictions sur la cible et les éléments copiables. |
 | Déguisement | Absorbe/annule le premier coup admissible et change d'état ; les dégâts de rupture et interactions de forme doivent être gérés. |
-| Protéen / Libéro | Changent le type selon l'attaque, avec limites d'activation propres à la Gen 9 ; ne pas réutiliser sans filtre les règles des générations antérieures. |
+| Protéen / Libéro | Changent le type selon l'attaque, avec une activation limitée à une fois par entrée sur le terrain en Gen 9 ; ne pas réutiliser sans filtre les règles des générations antérieures. |
 
 Cette liste est un échantillon de conformité, pas un catalogue complet des capacités. Chaque capacité retenue dans le jeu doit disposer de ses propres conditions et tests. Les noms d'exemples doivent être reliés aux identifiants de données et à la localisation française validée.
 
