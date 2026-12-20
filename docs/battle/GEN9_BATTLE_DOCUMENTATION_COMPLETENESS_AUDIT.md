@@ -216,7 +216,7 @@ L'ordre de travail recommandé est de traiter ces règles d'aventure avant de co
 
 ## 7. Vérification du corpus au 20 décembre 2026
 
-Le contrôle direct du dossier `docs/battle/` confirme désormais 37 fichiers Markdown. Le corpus comprend également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
+Le contrôle direct du dossier `docs/battle/` confirme désormais 37 fichiers Markdown. Le corpus comprend également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; les lacunes restantes concernent les données de contenu, les dépendances au scénario et les validations techniques ; les règles générales B1 à B8 sont maintenant documentées.
 
 Le contrôle des documents d'initialisation, de mécanique générale, de résolution des attaques, d'événements/tours, des données, capacités, objets, conditions et effets secondaires confirme que ces lacunes ne sont pas déjà spécifiées de façon complète dans un autre fichier. Les mentions de ces sujets dans les documents existants sont des renvois, des recommandations ou des limites explicites, pas des règles de jeu validées.
 
@@ -230,7 +230,8 @@ Documents principaux confrontés pendant cet audit :
 - `GEN9_EVENT_DISPATCH_AND_TURN_FLOW.md`
 - `GEN9_BATTLE_DATABASE_AUDIT.md`
 - `GEN9_ABILITIES_FUNCTIONAL_SPECIFICATION.md`
-- `GEN9_HELD_ITEMS_FUNCTIONAL_SPECIFICATION.md`\n- `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md`
+- `GEN9_HELD_ITEMS_FUNCTIONAL_SPECIFICATION.md`
+- `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md`
 - `GEN9_ADVENTURE_OPPONENT_AI.md`
 - `GEN9_CONDITIONS_FUNCTIONAL_SPECIFICATION.md`
 - `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`
