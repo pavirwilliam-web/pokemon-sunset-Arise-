@@ -64,6 +64,44 @@ L'équipement ou le changement de Méga-Gemme se fait hors de la résolution du 
 
 Pour les adversaires, la possibilité de Méga-évoluer est déterminée par les données du dresseur ou de la rencontre : le personnage doit disposer de son dispositif de Méga-Évolution et aligner un Pokémon compatible avec la Méga-Gemme correspondante (ou une exception canonique applicable). La Méga-Évolution n'est donc pas accordée automatiquement à tous les adversaires. Lorsqu'elle est autorisée, l'IA décide de l'utiliser selon son évaluation tactique et la limite d'une utilisation par dresseur et par combat. Les profils et critères de décision relèvent également de la spécification B5 de l'IA adverse.
 
+## 2.4 Gemme Sésame et dispositifs des Dresseurs
+
+La **Gemme Sésame** (Key Stone) est le composant fonctionnel porté par le Dresseur. La bague, le bracelet, le pendentif ou tout autre accessoire n'est que son support physique. La Méga-Évolution résulte de la résonance entre cette Gemme Sésame et la Méga-Gemme tenue par le Pokémon. Le dispositif du Dresseur n'est donc pas interchangeable avec la Méga-Gemme du Pokémon.
+
+### Dispositif du protagoniste
+
+Le protagoniste utilisera un **Méga-Anneau contenant sa Gemme Sésame**, obtenu pendant l'aventure. Ce choix est spécifique à Sunset Arise et reste le dispositif de référence de son interface et de sa séquence d'animation.
+
+### Dispositifs possibles pour les adversaires
+
+Les jeux principaux montrent que la Gemme Sésame peut être montée sur des accessoires différents. Les formes documentées comprennent notamment :
+
+- Méga-Anneau ;
+- Méga-Bracelet ;
+- Méga-Ancre ;
+- Méga-Lunettes ;
+- Méga-Gant ;
+- Méga-Grève ;
+- Méga-Charme / pendentif ;
+- Méga-Manchette ;
+- Méga-Pin's ;
+- Méga-Tiare ;
+- bracelet ou bague Z contenant une Gemme Sésame ;
+- Gemme Sésame intégrée directement à un vêtement, une armure, un gant, un casque, une épingle à cheveux ou un insigne.
+
+Ces exemples constituent un catalogue de références visuelles et canoniques, pas une liste d'objets que Sunset Arise doit tous créer. Chaque Dresseur adverse qui utilise une Méga-Évolution doit posséder une Gemme Sésame fonctionnelle dans ses données. Son apparence peut être représentée par un accessoire visible adapté au personnage ; si aucun asset n'est disponible, la condition mécanique reste enregistrée sans exiger un nouvel objet graphique.
+
+### Règle fonctionnelle commune
+
+- Un Dresseur doit posséder une Gemme Sésame active pour déclencher une Méga-Évolution, sauf exception canonique explicitement documentée.
+- Le Pokémon concerné doit posséder la Méga-Gemme correspondante, sauf exception de Rayquaza.
+- Le type d'accessoire n'accorde aucun bonus de statistiques, de puissance, de durée ou de nombre d'activations : seule la présence et l'activation de la Gemme Sésame comptent.
+- Les données de rencontre indiquent si le Dresseur possède ce dispositif et si une Méga-Évolution est autorisée dans ce combat.
+- L'IA adverse ne peut activer la Méga-Évolution que si ces conditions sont réunies et si sa limite d'une activation par combat n'a pas déjà été utilisée.
+- Le dispositif doit être montré dans l'animation de Méga-Évolution lorsque le personnage et les ressources graphiques le permettent. Les différents accessoires peuvent avoir des animations ou cadrages adaptés, sans modifier la mécanique commune.
+
+Le choix précis des accessoires de chaque rival, champion, Primas l'Arena, dominant ou autre Dresseur sera fixé avec les personnages et les équipes. Aucun personnage n'est automatiquement équipé d'un dispositif uniquement parce qu'il possède un Pokémon compatible.
+
 ## 3. Limite d'utilisation et déroulement du tour
 
 Règle de référence retenue :
