@@ -339,3 +339,34 @@ Références utilisées pour le rapprochement des identifiants :
 - Catalogue des formes et identifiants : https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv
 - Liste du Méga-Dex Z-A : https://www.pokepedia.fr/M%C3%A9ga-Dex
 - Liste des nouvelles Méga du DLC : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
+
+
+## 8. Inventaire direct GitHub — sprites animés Showdown (20 décembre 2026)
+
+Contrôle effectué directement sur le dépôt public PokeAPI/sprites, sans demander de nouveau ZIP à l'utilisateur.
+
+Sources exactes :
+- Sprites animés de face : https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/showdown
+- Sprites animés de dos : https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/showdown/back
+
+Résultat de l'énumération des deux dossiers via l'API GitHub :
+- Dossier de face : 1 000 fichiers GIF, environ 104 761 578 octets au total.
+- Dossier de dos : 1 000 fichiers GIF, environ 92 227 390 octets au total.
+- 992 noms de fichiers sont communs aux deux dossiers.
+- 8 noms existent uniquement dans le dossier de face : 10084.gif, 10195.gif, 10197.gif, 10209.gif, 10210.gif, 10211.gif, 10226.gif, 10227.gif.
+- 8 noms existent uniquement dans le dossier de dos : 666.gif, 667.gif, 668.gif, 669-blue.gif, 669-orange.gif, 669-white.gif, 669-yellow.gif, 669.gif.
+- Les fichiers de face et de dos sont des ressources distinctes (les SHA GitHub diffèrent pour les mêmes noms).
+
+Lien direct vers les dossiers :
+- Face : https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/showdown
+- Dos : https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/showdown/back
+
+Lien pour télécharger un dossier complet :
+- ZIP de face : https://github.com/PokeAPI/sprites/archive/refs/heads/master.zip (archive complète du dépôt, non recommandée : trop volumineuse).
+- ZIP de dos : même dépôt ; le dossier peut être téléchargé séparément avec un outil de téléchargement de dossiers GitHub.
+
+Limites du contrôle :
+- Le comptage des dossiers est une énumération de leurs entrées GitHub (1 000 éléments par dossier dans la réponse consultée). Il ne constitue pas une validation visuelle individuelle de chaque GIF, ni une preuve que chaque espèce/formulaire des 1 025 espèces possède un sprite.
+- Les 8 différences de noms sont des différences de couverture entre les deux dossiers, à examiner dans la liste globale des formes ; elles ne signifient pas automatiquement 8 espèces manquantes.
+- Le ZIP frontal précédemment fourni par l'utilisateur avait été inventorié à 1 000 GIF. Sa correspondance binaire exacte avec l'état actuel du dépôt n'a pas été comparée dans cette session.
+- Aucun fichier GIF n'a été copié dans le dépôt Sunset Arise pendant ce contrôle. Ce travail est un inventaire et un rapprochement des sources. Les licences et droits de réutilisation doivent être examinés avant toute redistribution/intégration.
