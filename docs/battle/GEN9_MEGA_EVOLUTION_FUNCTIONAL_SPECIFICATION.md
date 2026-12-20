@@ -199,6 +199,26 @@ L'état de combat doit pouvoir enregistrer et restaurer :
 
 Une sauvegarde ou une restauration d'état ne doit ni autoriser une deuxième Méga-Évolution au même Dresseur pendant le même combat, ni rejouer les effets mécaniques de la transformation.
 
+### 7.1 Exceptions canoniques d'activation et de persistance
+
+- Les statuts principaux et les états volatils ne bloquent pas, à eux seuls, la Méga-Évolution. Un Pokémon endormi ou paralysé peut se transformer même s'il ne parvient pas ensuite à exécuter son attaque.
+- Cette règle ne supprime pas les conditions propres à la sélection d'une action. La Méga-Évolution ne doit pas être proposée comme action autonome si le Pokémon n'a aucune attaque/action à exécuter.
+- Un Pokémon dans la phase aérienne de Chute Libre ne peut pas Méga-évoluer.
+- Une Méga-Évolution persiste après un rappel, mais prend fin si le Pokémon est mis K.-O. puis réanimé : il revient sous sa forme normale.
+- Ces conditions sont différentes de la Primo-Résurgence, qui persiste même après K.-O. et réanimation pendant le même combat. Voir la matrice de compatibilité.
+
+**Exception Rayquaza**
+- Rayquaza n'utilise aucune Méga-Gemme dédiée.
+- Dans la référence Gen VI / VII, il doit connaître Draco-Ascension pour Méga-évoluer.
+- Draco-Ascension copiée temporairement par Mimique ne suffit pas.
+- Rayquaza peut conserver un autre objet tenu pendant sa Méga-Évolution ; il ne bénéficie donc pas de la protection d'objet propre aux Méga-Gemmes.
+- Si Rayquaza figure dans le Pokédex final de Sunset Arise, le bouton Méga-Évolution doit reconnaître cette exception et vérifier Draco-Ascension au lieu d'exiger une Méga-Gemme.
+
+**Variantes Z issues de Mega Dimension**
+- Les formes Méga Z du catalogue sont des formes candidates distinctes, mais leurs règles de combat Z-A ne sont pas importées automatiquement.
+- Le système de jauge de Méga-Force, la durée limitée, les activations répétées, la vitesse de déclenchement des attaques et la consommation accélérée de jauge ne font pas partie de la règle classique Gen VII retenue pour Sunset Arise.
+- L'intégration éventuelle de chaque forme Z et de ses propriétés particulières reste à confirmer lors de la validation du Pokédex et du roster. La présence d'une forme dans le catalogue de référence n'implique pas son inclusion automatique dans le jeu.
+
 ## 8. Compatibilité avec les autres changements de forme
 
 Les règles de coexistence de la Méga-Évolution, de la Primo-Résurgence, des formes de combat ordinaires et des météos spéciales sont centralisées dans `FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md`. Cette matrice complète la présente spécification ; elle ne remplace pas les règles propres à chaque forme.
