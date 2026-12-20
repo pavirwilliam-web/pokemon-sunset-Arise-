@@ -20,6 +20,12 @@ jobs:
     steps:
       - name: Checkout Sunset Arise
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows
+            data/battle
+            docs/battle
+            scripts
 
       - name: Checkout pinned Showdown source
         env:
