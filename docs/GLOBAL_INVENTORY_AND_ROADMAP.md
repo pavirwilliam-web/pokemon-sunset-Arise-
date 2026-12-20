@@ -1042,3 +1042,14 @@ Selon le compte rendu de l'utilisateur, les deux auteurs autorisent :
 **Crédits :** préserver les crédits et la provenance de chaque pack et de chaque artiste/contributeur mentionné dans les fichiers ou pages d'origine. Ne pas réduire les crédits au seul nom du compilateur lorsque les artistes sources sont identifiés.
 
 **Statut au 20 décembre 2026 :** autorisations orales rapportées comme obtenues pour les trois collections ci-dessus ; les trois archives ont été importées dans le dépôt le 20 décembre 2026 (1 067 fichiers extraits au total). Les fichiers sources et crédits sont conservés séparément. Un audit visuel préliminaire a confirmé des spritesheets 4 × 4 sur plusieurs exemples, mais le mapping exact des directions/frames et l'intégration moteur restent à valider.
+
+
+## 11. Spécification d'exploration et audit de complétude des systèmes généraux
+
+Mise à jour documentaire : 21 décembre 2026.
+
+- Spécification fonctionnelle des mécaniques d'exploration et hors combat publiée : [EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md](EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md). Elle formalise la référence Noir 2 / Blanc 2, le cycle jour/nuit fondé sur le temps de jeu, les six météos du monde, les comportements des Pokémon visibles, les interactions hors combat, l'économie, les quêtes et les déplacements régionaux.
+- Audit consolidé des lacunes générales publié : [GENERAL_SYSTEMS_DOCUMENTATION_COMPLETENESS_AUDIT.md](GENERAL_SYSTEMS_DOCUMENTATION_COMPLETENESS_AUDIT.md). Il distingue les règles déjà documentées, les contenus dépendant du scénario/Pokédex régional, les réserves de provenance des ressources et les validations dépendant du futur moteur.
+- Les décisions générales hors combat documentables sans scénario sont désormais formalisées. Les lieux, cartes, personnages, dialogues, quêtes concrètes, rencontres, événements, prix et autres données spécifiques restent à extraire du scénario et du Pokédex régional du propriétaire ; aucun contenu n'a été inventé.
+- L'audit B1–B8 a été corrigé pour ne plus présenter le Multi Exp de Sunset Arise comme un objet tenu. La règle courante est celle de B4 : objet rare commun activable/désactivable depuis le sac.
+- Aucun moteur n'est adopté, aucun prototype n'est commencé et aucune mécanique n'est déclarée implémentée ou testée. La phase actuelle reste documentaire et préparatoire.
