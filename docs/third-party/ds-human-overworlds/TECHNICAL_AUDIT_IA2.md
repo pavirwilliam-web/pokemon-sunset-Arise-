@@ -116,7 +116,7 @@ Le parcours de chunks effectué sur cet échantillon confirme la présence de IE
 - Un seul groupe de contenu identique a été trouvé : les deux fichiers texte de crédit PurpleZaffre Gen 4 et Gen 5.
 - **Aucun doublon binaire exact parmi les 1 064 PNG** selon les SHA Git.
 - Le workflow d'import historique a validé les archives ZIP avant extraction et contrôlé le nombre de fichiers extraits.
-- Cela ne remplace pas un décodage PNG complet des 1 064 fichiers. Quatre-vingt-neuf fichiers ont été téléchargés et examinés au niveau de leur en-tête PNG dans cette passe.
+- Cela ne remplace pas un décodage PNG complet des 1 064 fichiers. Cent quatre fichiers ont été téléchargés et examinés au niveau de leur structure de chunks PNG dans cette passe.
 
 ## 5. Catégorisation et prudence d'interprétation
 
@@ -148,7 +148,7 @@ Les autorisations sont rapportées par le propriétaire du projet comme des perm
 
 ## 8. Échantillons visuels consultés
 
-****62 fichiers** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. L'échantillon couvre les trois packs et plusieurs familles : personnages/PNJ, variantes d'action, Pokémon non humains, objets, effets et autotiles/décors.
+**62 fichiers** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. L'échantillon couvre les trois packs et plusieurs familles : personnages/PNJ, variantes d'action, Pokémon non humains, objets, effets et autotiles/décors.
 
 Exemples représentatifs : `NPC_201_Dawn_bike.png`, `NPC_202_Dawn_run.png`, `boy_fish_offset.png`, `Beach1.png`, `SeaRock.png`, `Object_Plasma_Flag.png` et `Pokemon_Sudowoodo_Roadblock.png`.
 
@@ -165,4 +165,4 @@ Aucun PNG, TXT source, asset de combat, document de combat ou script de jeu n'a 
 5. Établir, à partir des sources d'origine, le mapping fiable des directions et des frames, sans extrapoler les conventions.
 6. Confirmer le périmètre des droits avec les auteurs si une distribution différente ou commerciale est envisagée.
 
-**Statut de la mission : livrables d'inventaire publiés en version partielle instrumentée ; la mesure exhaustive des dimensions et la validation complète des images restent ouvertes.**
+**Statut de la mission : livrables d'inventaire publiés en version partielle instrumentée ; 104/1 064 PNG ont une mesure binaire et 62 ont été consultés visuellement ; la mesure exhaustive des dimensions et la validation complète des images restent ouvertes.**
