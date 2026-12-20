@@ -78,11 +78,29 @@ Au moment de l'activation, les données de la forme Méga remplacent les donnée
 - apparence, nom de forme et données de combat spécifiques ;
 - éventuelles règles particulières propres à l'espèce.
 
-Les PV actuels, les PV maximums calculés, les attaques, les PP, le niveau, les IV, les EV, la nature, le sexe et les autres attributs individuels ne doivent pas être réinitialisés par une recréation artificielle du Pokémon. Les statistiques dérivées doivent être recalculées à partir des données de la forme Méga et des attributs conservés.
+Les PV actuels, les PV maximums calculés, les attaques, les PP, le niveau, les IV, les EV, la nature, le sexe et les autres attributs individuels ne doivent pas être réinitialisés par une recréation artificielle du Pokémon. Les statistiques dérivées doivent être recalculées à partir des données de la forme Méga et des attributs conservés. La valeur de base des PV ne change pas lors d'une Méga-Évolution classique ; les PV actuels et les PV maximums ne sont donc pas artificiellement augmentés ou réinitialisés par la transformation.
+
+### 4.1 Application exacte des changements de forme
+
+Les données de chaque forme Méga doivent fournir sa propre fiche de statistiques de base. Le moteur ne doit pas appliquer un bonus générique uniforme : la hausse totale est généralement de 100 points de statistiques de base dans les formes classiques, mais il existe des exceptions documentées. Certaines statistiques peuvent diminuer pendant que d'autres augmentent. Les valeurs exactes de la forme, et non une formule approximative, font foi.
+
+À l'activation :
+- conserver niveau, IV, EV, nature et autres données individuelles du Pokémon ;
+- conserver les PV actuels, les PV maximums et les PP ;
+- remplacer les statistiques de base concernées par celles de la forme Méga, puis recalculer les statistiques dérivées selon la formule normale ;
+- conserver les modifications de statistiques déjà appliquées en combat (crans positifs ou négatifs), en les réinterprétant selon les règles ordinaires sur les nouvelles statistiques ;
+- appliquer immédiatement le type de la forme Méga, y compris pour les calculs de dégâts, faiblesses, résistances et STAB des actions qui suivent ;
+- remplacer immédiatement le talent actif par celui de la forme Méga, puis appliquer ses effets selon les règles normales de déclenchement et de priorité ;
+- utiliser immédiatement la Vitesse de la forme Méga pour déterminer l'ordre des actions du tour où la transformation a lieu, conformément à la référence Gen VII retenue ;
+- utiliser les statistiques, le type et le talent de la forme Méga pour les calculs de dégâts et les effets d'attaques dès que la transformation est résolue.
+
+Le changement de talent ne doit pas rejouer arbitrairement des effets d'entrée en combat : seuls les effets que le talent concerné déclenche réellement lors de son activation ou de son entrée en fonction doivent être exécutés, une seule fois et au moment prévu par la mécanique de référence.
+
+### 4.2 Protection de la Méga-Gemme
+
+La Méga-Gemme compatible ne doit pas être retirée, transférée, échangée ou consommée par les effets ordinaires qui tenteraient de déplacer ou détruire un objet tenu lorsque le Pokémon peut l'utiliser pour Méga-évoluer. Les interactions concernées doivent suivre les exceptions canoniques de la mécanique, notamment pour les attaques et capacités qui manipulent les objets tenus. La Méga-Gemme reste équipée après le combat jusqu'à ce que le joueur la change hors combat.
 
 Les interactions d'attaques, de talents, d'objets, de types, de changements de statistiques et de vitesse doivent utiliser les données actives de la forme Méga dès que la transformation est résolue.
-
-Les Méga-Gemmes ne peuvent pas être retirées ou transférées par les interactions ordinaires d'objets en combat lorsque cela empêcherait ou détournerait la Méga-Évolution, conformément aux exceptions de la mécanique de référence.
 
 ## 5. Animation de Méga-Évolution — exigence visuelle
 
@@ -149,6 +167,8 @@ Ces paramètres ne doivent pas être inventés avant que les données de contenu
 
 - Pokémon — présentation officielle de la Méga-Évolution et des objets requis : https://mega.pokemon.com/en-us/
 - Bulbapedia — règles générales et différences de génération : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
+- Bulbapedia — activation, propriétés, changements de statistiques et différences entre générations : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
+- Pokémon.com — glossaire officiel : la Méga-Évolution peut modifier le type, les statistiques et le talent : https://www.pokemon.com/us/play-pokemon/about/video-game-glossary
 - Bulbapedia — activation et propriétés des Méga-Gemmes : https://bulbapedia.bulbagarden.net/wiki/Mega_Stone
 - Deluxe Battle Kit — documentation de l'animation : https://lucidious89-tutorials.gitbook.io/deluxe-battle-kit-tutorial/deluxe-battle-kit-for-v21.1/deluxe-animations/animation-mega-evolution
 - Open-Source EBDX Renovation Project : https://eeveeexpo.com/resources/1831/
