@@ -60,23 +60,34 @@ Les Primas l'Arena peuvent être affrontées dans l'ordre choisi par le joueur. 
 - Cette règle est réservée aux combats des Primas l'Arena ; elle ne modifie pas les niveaux fixes des rencontres ordinaires.
 - Le calcul est effectué au lancement de chaque combat, à partir de l'équipe du joueur à cet instant.
 
-**Limite à résoudre avant implémentation :** la référence Gen 9 plafonne les niveaux à 100. Si `N` est suffisamment élevé pour que `N + 2` ou `N + 3` dépasse 100, une règle de plafond ou une autre adaptation devra être décidée. Aucun comportement de dépassement n'est inventé dans cette spécification.
+**Plafond de niveau :** les niveaux adaptatifs sont plafonnés à 100, conformément au niveau maximal des jeux Pokémon de référence. Les cinq premiers Pokémon du champion sont donc au niveau `min(100, N + 2)` et le sixième au niveau `min(100, N + 3)`. Aucun Pokémon ne peut dépasser le niveau 100. Le calcul est effectué séparément pour chaque membre de l'équipe.
 
 ### 5.2 Niveau adaptatif des Pokémon dominants
 
 Le niveau d'un Pokémon dominant est calculé à partir du Pokémon ayant le niveau le plus élevé dans l'équipe du joueur au moment où la rencontre commence.
 
-**Formule :**
+**Formule avant plafond :**
 
-`Niveau du dominant = niveau le plus élevé de l'équipe du joueur + 10 + rang du dominant`
+`Niveau calculé = niveau le plus élevé de l'équipe du joueur + 10 + rang du dominant`
+
+**Niveau appliqué :**
+
+`Niveau du dominant = min(100, niveau calculé)`
+
+Le plafond de 100 s'applique même si la formule produit un résultat supérieur. Le rang continue d'être calculé normalement ; seul le niveau final appliqué est plafonné.
 
 Le rang correspond à la position du dominant dans l'ordre de progression prévu pour les Pokémon dominants. Le nombre total de dominants n'est pas fixé dans cette règle et sera défini séparément. La formule ne contient donc aucune liste prédéfinie de dominants ni aucun nombre total à maintenir à jour.
 
 Cette règle concerne les Pokémon dominants et ne remplace pas la règle de niveau des champions des Primas l'Arena.
 
-### 5.3 Limite de niveau
+### 5.3 Plafond commun des niveaux adaptatifs
 
-La référence Gen 9 plafonne les niveaux à 100. Le comportement à appliquer si le calcul d'un Pokémon dominant dépasse le niveau 100 reste à décider avant implémentation.
+Le niveau maximal applicable à un Pokémon est 100. Ce plafond s'applique à toutes les règles adaptatives de ce document :
+
+- Primas l'Arena : `min(100, N + 2)` pour chacun des cinq premiers Pokémon et `min(100, N + 3)` pour le sixième.
+- Pokémon dominants : `min(100, niveau le plus élevé de l'équipe du joueur + 10 + rang du dominant)`.
+
+Le plafond ne modifie pas les niveaux réels des rencontres ordinaires, qui restent ceux déclarés dans leurs données. Il n'existe aucun niveau 101 ou supérieur dans la première version.
 
 ### 5.4 Pokémon sauvage allié d'un dominant
 
@@ -158,7 +169,8 @@ L'utilisateur a validé cette politique le 20 décembre 2026. Elle devient la r�
 - équipe du joueur et équipe de chaque dresseur limitées à six Pokémon ;
 - niveaux réels pour les rencontres ordinaires, sans normalisation ni mise à l'échelle automatique ;
 - exception adaptative des Primas l'Arena : six Pokémon obligatoires, cinq au niveau `N + 2` et le dernier au niveau `N + 3`, où `N` est le niveau le plus élevé de l'équipe du joueur au début du combat ;
-- niveau des Pokémon dominants calculé avec le niveau le plus élevé de l'équipe du joueur, plus 10, plus le rang du dominant ;
+- niveau des Pokémon dominants calculé avec le niveau le plus élevé de l'équipe du joueur, plus 10, plus le rang du dominant, puis plafonné à 100 ;
+- plafond commun de niveau 100 appliqué aux deux formules adaptatives : `min(100, N + 2)` / `min(100, N + 3)` pour les Primas l'Arena et `min(100, niveau maximal joueur + 10 + rang)` pour les dominants ;
 - les dominants peuvent être accompagnés d'un Pokémon sauvage allié ; son arrivée en cours de combat est privilégiée si elle est techniquement simple et fiable, sinon les deux Pokémon commencent ensemble ;
 - les combats contre les dominants bloquent les Poké Balls et les objets de soin ; le dominant est immunisé contre tous les statuts principaux, y compris l'empoisonnement et le poison grave, contrairement à son allié ;
 - lorsque ses PV atteignent 50 % ou moins pour la première fois, le dominant reçoit un renforcement d'un cran sur une ou plusieurs statistiques définies individuellement lorsque le scénario sera opérationnel ; ce renforcement ne se déclenche qu'une seule fois par combat ;
