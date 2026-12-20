@@ -199,6 +199,10 @@ L'état de combat doit pouvoir enregistrer et restaurer :
 
 Une sauvegarde ou une restauration d'état ne doit ni autoriser une deuxième Méga-Évolution au même Dresseur pendant le même combat, ni rejouer les effets mécaniques de la transformation.
 
+## 8. Compatibilité avec les autres changements de forme
+
+Les règles de coexistence de la Méga-Évolution, de la Primo-Résurgence, des formes de combat ordinaires et des météos spéciales sont centralisées dans `FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md`. Cette matrice complète la présente spécification ; elle ne remplace pas les règles propres à chaque forme.
+
 ## 8. Points restant à définir avec le contenu et l'analyse technique
 
 - Liste exacte des espèces et formes Méga présentes dans Sunset Arise.
