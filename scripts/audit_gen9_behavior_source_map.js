@@ -56,6 +56,26 @@ const collections = [
   ['pokemon','pokedex'],['moves','moves'],['abilities','abilities'],['items','items'],['conditions','conditions']
 ];
 const map = {schemaVersion:1,sourceCommit:'fffbaec21d70695badea6bdf6b6c2d2747c56954',generatedFrom:'data/battle/gen9_battle_database.json',collections:{}};
+const sourceIndex = new Map();
+for (const sfrec of sourceFiles) {
+  function visit(node) {
+    if (ts.isPropertyAssignment(node) && ts.isObjectLiteralExpression(node.initializer)) {
+      const id = propName(node.name);
+      if (id) {
+        const found=[];
+        collectFunctions(node.initializer,'',sfrec.sf,found);
+        if (found.length) {
+          const pos=sfrec.sf.getLineAndCharacterOfPosition(node.name.getStart(sfrec.sf));
+          const candidate={file:path.relative(snapshot,sfrec.file).replace(/\\\\/g,'/'),entryLine:pos.line+1,callbacks:found};
+          if (!sourceIndex.has(id)) sourceIndex.set(id,[]);
+          sourceIndex.get(id).push(candidate);
+        }
+      }
+    }
+    ts.forEachChild(node,visit);
+  }
+  visit(sfrec.sf);
+}
 let total=0, mapped=0, unmapped=0, hookCount=0;
 for (const [collection] of collections) {
   const entries = db[collection] || [];
@@ -65,28 +85,12 @@ for (const [collection] of collections) {
     if (!hooks.length) continue;
     total++;
     hookCount += hooks.length;
-    const candidates = [];
-    for (const sfrec of sourceFiles) {
-      const matches = [];
-      function visit(node) {
-        if (ts.isPropertyAssignment(node) && propName(node.name) === entity.id && ts.isObjectLiteralExpression(node.initializer)) {
-          const found=[];
-          collectFunctions(node.initializer,'',sfrec.sf,found);
-          if (found.length) {
-            const pos=sfrec.sf.getLineAndCharacterOfPosition(node.name.getStart(sfrec.sf));
-            matches.push({file:path.relative(snapshot,sfrec.file).replace(/\\/g,'/'),entryLine:pos.line+1,callbacks:found});
-          }
-        }
-        ts.forEachChild(node,visit);
-      }
-      visit(sfrec.sf);
-      candidates.push(...matches);
-    }
+    const candidates = sourceIndex.get(entity.id) || [];
     const resolved = hooks.map(hook => {
       const matches=[];
-      for (const c of candidates) {
-        for (const cb of c.callbacks) {
-          if (cb.hook === hook) matches.push({file:c.file,entryLine:c.entryLine,callbackLine:cb.line});
+      for (const candidate of candidates) {
+        for (const cb of candidate.callbacks) {
+          if (cb.hook === hook) matches.push({file:candidate.file,entryLine:candidate.entryLine,callbackLine:cb.line});
         }
       }
       return {hook,sourceMatches:matches};
