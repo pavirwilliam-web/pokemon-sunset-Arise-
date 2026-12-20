@@ -10,7 +10,7 @@ Livrables : `TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`.
 
 L'arbre Git complet a été lu (`truncated=false`). Il contient 1 077 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
 
-**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Cent soixante-deux PNG ont été téléchargés individuellement depuis GitHub et leurs dimensions réelles relevées. Parmi eux, 62 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 902 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
+**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Cent soixante-deux PNG ont été téléchargés individuellement depuis GitHub et leurs dimensions réelles relevées. Parmi eux, 62 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 886 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
 
 ## 2. Inventaire par pack
 
