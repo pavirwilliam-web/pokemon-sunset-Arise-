@@ -39,7 +39,17 @@ Les statuts améliorent la capture selon les règles Pokémon de référence : s
 
 Les Balls possèdent leurs multiplicateurs et conditions d'utilisation habituels. La Master Ball garantit la capture d'une cible capturable.
 
-Les effets de génération ou de jeu qui ne sont pas présents dans Sunset Arise (par exemple les Pass Powers ou Meal Powers) ne sont pas ajoutés artificiellement.\n\n### Référence numérique Gen V — capture normale sans capture critique\n\nLa capture en combat utilise le calcul Gen V de Noir 2 / Blanc 2, en supprimant entièrement le tirage de capture critique :\n\n1. Calculer le taux modifié : \`a = floor(((3 × PVmax − 2 × PVactuels) / (3 × PVmax)) × 4096 × tauxEspèce × multiplicateurBall) × multiplicateurStatut\`.\n2. Le multiplicateur de statut vaut 2,5 pour sommeil ou gel, 1,5 pour paralysie, brûlure ou empoisonnement, et 1 sans statut.\n3. Si \`a ≥ 1 044 480\`, la capture est garantie. La Master Ball reste garantie indépendamment de ce calcul.\n4. Sinon, calculer la probabilité d'une secousse : \`b = floor(65 536 × racineQuatrième(a / 1 044 480))\`.\n5. Effectuer trois contrôles de secousse successifs, conformément à la capture normale Gen V. La capture réussit uniquement si les trois contrôles passent. Aucun contrôle ni tirage de capture critique n'est effectué.\n\nLes valeurs intermédiaires et arrondis suivent la précision Gen V (notamment la représentation à l'échelle 1/4096 du taux modifié). Le facteur « herbe sombre » de Noir 2 / Blanc 2 vaut 1 par défaut dans Sunset Arise ; il ne doit pas être appliqué simplement parce qu'une zone est constituée de hautes herbes. Les Pass Powers valent également 1 et sont absents tant qu'un système équivalent n'est pas explicitement retenu. Le multiplicateur de chaque Ball dépendra de la liste d'objets réellement retenue dans l'inventaire général.
+Les effets de génération ou de jeu qui ne sont pas présents dans Sunset Arise (par exemple les Pass Powers ou Meal Powers) ne sont pas ajoutés artificiellement.\n\n### Référence numérique Gen V — capture normale sans capture critique
+
+La capture en combat utilise le calcul Gen V de Noir 2 / Blanc 2, en supprimant entièrement le tirage de capture critique :
+
+1. Calculer le taux modifié : `a = floor(((3 × PVmax − 2 × PVactuels) / (3 × PVmax)) × 4096 × tauxEspèce × multiplicateurBall) × multiplicateurStatut`.
+2. Le multiplicateur de statut vaut 2,5 pour sommeil ou gel, 1,5 pour paralysie, brûlure ou empoisonnement, et 1 sans statut.
+3. Si `a ≥ 1 044 480`, la capture est garantie. La Master Ball reste garantie indépendamment de ce calcul.
+4. Sinon, calculer la probabilité d'une secousse : `b = floor(65 536 × racineQuatrième(a / 1 044 480))`.
+5. Effectuer trois contrôles de secousse successifs, conformément à la capture normale Gen V. La capture réussit uniquement si les trois contrôles passent. Aucun contrôle ni tirage de capture critique n'est effectué.
+
+Les valeurs intermédiaires et arrondis suivent la précision Gen V (notamment la représentation à l'échelle 1/4096 du taux modifié). Le facteur « herbe sombre » de Noir 2 / Blanc 2 vaut 1 par défaut dans Sunset Arise ; il ne doit pas être appliqué simplement parce qu'une zone est constituée de hautes herbes. Les Pass Powers valent également 1 et sont absents tant qu'un système équivalent n'est pas explicitement retenu. Le multiplicateur de chaque Ball dépendra de la liste d'objets réellement retenue dans l'inventaire général.
 
 ### 2.3 Déroulement et résultat
 
