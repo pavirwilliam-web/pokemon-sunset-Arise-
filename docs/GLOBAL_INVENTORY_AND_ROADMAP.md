@@ -973,3 +973,47 @@ Constats supplémentaires sur ces neuf fichiers :
 **Conclusion de cette passe :** la grille 4 × 4 est fortement corroborée par douze exemples visuels au total (les cinq du contrôle initial et les neuf de cette comparaison, avec Terapagos présent dans les deux échantillons, soit treize contrôles d'affichage, douze espèces et treize fichiers distincts). L'organisation en quatre vues et quatre colonnes de frames est une hypothèse de travail plausible, pas une spécification d'animation validée. Aucune correspondance directionnelle ni cadence ne doit encore être codée.
 
 **Étape suivante recommandée :** effectuer une comparaison déterministe des pixels des 16 cellules sur un échantillon plus large, relever les cellules strictement identiques et les différences, puis confronter les orientations à des repères visuels fiables. Ensuite seulement, produire une spécification de découpage et d'animation, avec une liste explicite des exceptions.
+
+
+### 10.13. Personnages humains overworld — jeux Pokémon Nintendo DS
+
+**Périmètre confirmé :** sprites humains au format Nintendo DS, et non Game Boy/Game Boy Color. Les références prioritaires sont HeartGold/SoulSilver (HGSS) et Noir/Blanc (BW), puis Noir 2/Blanc 2 (B2W2), Diamant/Perle/Platine (DPPt) et les autres jeux Pokémon DS pertinents. Conserver les styles natifs distincts : ne pas convertir automatiquement les personnages BW au style Gen 4, ni mélanger les proportions HGSS et BW.
+
+**Catégories à couvrir :**
+- protagonistes masculins et féminins, tenues/variantes et animations de déplacement ;
+- rivaux, amis, famille et personnages de scénario ;
+- PNJ ordinaires et personnages de services ;
+- classes de dresseurs et leurs variantes ;
+- champions d'arène, Conseil 4, maîtres et personnages de Ligue ;
+- professeurs, antagonistes, équipes criminelles et personnages spéciaux ;
+- animations particulières : marche/course, vélo, surf, pêche, interactions, poses de scénario et animations propres à certains personnages.
+
+#### 10.13.1. Sources et collections repérées
+
+| Ressource | Couverture/format annoncé | Droits et décision |
+|---|---|---|
+| [ALL Official Gen 4 Overworld Sprites — VanillaSunshine](https://www.eeveeexpo.com/resources/404/) | Collection quasi complète des personnages overworld HGSS et DPPt : héros HGSS avec course/vélo/pêche/surf, dresseurs, PNJ, champions et Conseil 4 ; sprites alignés pour RMXP. | La page interdit explicitement toute redistribution. Référence de couverture uniquement ; ne pas republier ni intégrer les fichiers dans le dépôt public sans autorisation écrite distincte. Crédits cités : Neo-Spriteman, VanillaSunshine, PurpleZaffre & Maicerochico, AtomicReactor. |
+| [ULTIMATE Gen 4 Overworlds Pack — PurpleZaffre](https://www.eeveeexpo.com/resources/609/) | Annonce plus de 200 overworlds humains DPPt/HGSS, animations des protagonistes et autres ressources. | La page interdit explicitement la redistribution. Référence seulement, autorisation requise. |
+| [Gen 5 Characters in Gen 4 OW Style — DiegoWT](https://www.eeveeexpo.com/resources/370/) | Annonce tous les personnages overworld BW/BW2 redessinés au style Gen 4, quatre directions et animations spéciales ; deux organisations de fichiers. | Utile pour inventorier la couverture BW/B2W2, mais ce n'est pas le style natif BW demandé. Ne pas considérer la redistribution autorisée sans vérification des conditions et des droits de chaque contribution. |
+| [Project Octagram — Mahian23](https://www.pokecommunity.com/threads/project-octagram-a-gen-4-overworld-style-open-source-public-spriting-project-aiming-to-be-the-biggest-spriting-project-for-gen-4.529889/) | Projet collaboratif de sprites de dresseurs au style DPPt ; l'auteur annonce 12 spritesheets personnelles, dont plongée, surf, vélo et animations spéciales. | L'auteur indique que ses sprites peuvent être utilisés et modifiés librement, crédit apprécié. Pour éviter d'étendre cette permission aux contributions d'autres artistes, limiter toute éventuelle réutilisation aux 12 spritesheets explicitement déclarées comme créées par Mahian23, après inspection de l'archive et vérification de leur provenance. |
+| [Taiga's Trainer Collection (Other)](https://www.eeveeexpo.com/resources/1057/) | Collection de classes de dresseurs issues de plusieurs générations, dont un Burglar HGSS, plus classes personnalisées. | Compilation avec contributions de Taiga, DiegoWT, Neo-Spriteman, Vanilla Sunshine, AtomicReactor, PizzaSun et Tebited. Pas de licence générale de redistribution identifiée dans la page consultée ; droits à clarifier auteur par auteur. Complément éventuel, pas une base DS complète. |
+| [DS Pokémon Hacking — Sprite Locations (BW)](https://ds-pokemon-hacking.github.io/docs/generation-v/resources/sprite_locations/bw-sprite_locations/) et [B2W2](https://ds-pokemon-hacking.github.io/docs/generation-v/resources/sprite_locations/b2w2-sprite_locations/) | Documentation technique des emplacements des sprites dans les jeux DS. Pour BW, protagonistes masculins/féminins et animations (marche/course, vélo, surf, objet trouvé, sauvegarde, Pokémon Center, Poké Ball, équilibre, pêche) ; entrées correspondantes documentées pour B2W2. | Référence technique d'extraction et de couverture, pas une licence d'utilisation des graphismes Nintendo. Les sprites extraits des jeux ne doivent pas être republiés dans le dépôt sans droits appropriés. |
+
+#### 10.13.2. Constat et stratégie
+
+- **HGSS/DPPt :** une base de couverture très large existe déjà sous forme de collections communautaires, mais les deux packs les plus complets consultés interdisent explicitement la redistribution. Ils restent des références d'inventaire et de comparaison, pas des sources importables.
+- **BW/B2W2 :** DiegoWT propose une couverture annoncée complète, mais redessinée en style Gen 4. Elle peut aider à établir la liste des personnages manquants, mais ne remplace pas les sprites natifs de la cinquième génération.
+- **Style natif BW :** aucune archive communautaire complète avec permission de republication claire n'a été confirmée pendant cette passe. Continuer la recherche ciblée ; ne pas assimiler les sprites de combat, portraits ou sprites Pokémon à des overworlds humains.
+- **Project Octagram :** meilleure piste actuelle pour une petite sélection d'assets Gen 4 explicitement annoncés comme utilisables et modifiables par leur créateur. La couverture est limitée à 12 spritesheets personnelles annoncées ; inspection des fichiers et attribution précise à Mahian23 nécessaires avant intégration.
+- **Extraction des jeux DS :** la documentation de DS Pokémon Hacking décrit les emplacements et animations. Elle peut servir à établir un inventaire technique et à vérifier les besoins, mais n'accorde aucun droit sur les graphismes officiels.
+- **Aucune archive humaine n'a été téléchargée, importée ou publiée dans le dépôt au cours de cette passe.** Aucune autorisation nouvelle n'a été demandée ou obtenue auprès des auteurs cités.
+
+#### 10.13.3. Prochaines étapes
+
+1. Examiner le ZIP de Project Octagram et identifier précisément les 12 spritesheets attribuées à Mahian23, leur dimensions, directions, frames et animations.
+2. Établir deux inventaires séparés : HGSS/DPPt et BW/B2W2, en utilisant les listes de personnages des jeux et les collections communautaires comme références croisées.
+3. Chercher une source native BW/B2W2 dont l'auteur autorise explicitement l'utilisation, la modification et la republication dans un dépôt public.
+4. Contacter les auteurs des collections complètes HGSS et Gen 5 pour demander une autorisation adaptée au dépôt public, au jeu navigateur et à Android ; conserver les réponses et conditions de crédit.
+5. Ne lancer aucun import automatisé tant que les fichiers concernés, leur provenance et leurs droits ne sont pas vérifiés individuellement.
+
+**Statut :** périmètre DS confirmé et première cartographie des ressources documentée ; aucune ressource humaine intégrée ; autorisations encore nécessaires pour les principales collections communautaires.
