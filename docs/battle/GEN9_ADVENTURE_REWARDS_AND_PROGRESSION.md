@@ -122,7 +122,6 @@ Le cas publié par Bulbapedia sert de vecteur de contrôle arithmétique pour le
 - Les six objets Pouvoir ajoutent les EV correspondant à leur statistique selon leurs effets documentés ; leur vente est prévue à la Mew Caf.
 - Les objets tenus qui modifient le gain d'EV et les autres multiplicateurs éventuels ne s'appliquent que s'ils sont présents dans le contenu et si leurs effets sont documentés.
 - Les EV sont plafonnés indépendamment par statistique et au total : un gain qui dépasserait l'un des plafonds est tronqué au maximum autorisé, sans transférer l'excédent vers une autre statistique.
-- La règle EV est validée : seuls les Pokémon ayant été envoyés sur le terrain au moins une fois pendant le combat reçoivent les EV ; les réserves n'ayant jamais participé n'en reçoivent pas.
 
 ### 3.1 Batterie de tests EV — vecteur Zekrom
 
@@ -211,9 +210,7 @@ Les règles déjà approuvées dans B2 sont reprises sans les remplacer :
 ## 10. Points restant à fixer avec les données du jeu ou la validation technique
 
 - Les tests d'intégration du calcul d'expérience dans le moteur, y compris les vecteurs de la section 2.5 et les cas de montée de niveau multiple.
-- Le calibrage final du Multi Exp personnalisé (part des Pokémon en réserve, règle d'arrondi et interactions avec les bonus) ; les valeurs de travail ne sont pas encore verrouillées.
-- La validation finale du calibrage numérique du Multi Exp personnalisé (part des Pokémon en réserve, arrondis, bénéficiaires K.-O. et interactions avec les bonus) ; l'objet est rare, activable/désactivable depuis le sac.
-- La validation finale de la règle EV des Pokémon en réserve ; la proposition actuelle est qu'ils reçoivent de l'expérience mais aucun EV.
+- Les tests techniques du Multi Exp personnalisé : arrondis et reliquats de l'enveloppe de 60 %, traitement des bénéficiaires K.-O. et interactions avec les bonus. La règle de distribution est validée : 100 % de l'EXP individuelle pour chaque participant ; une enveloppe supplémentaire unique de 60 % de l'EXP du participant ayant porté le K.-O., partagée équitablement entre les Pokémon n'ayant jamais participé.
 - Les rendements EV des espèces et les cas de test complets des objets/mécaniques d'entraînement effectivement retenus.
 - Les seuils d'expérience des niveaux du protagoniste 1 à 5.
 - Les montants de Poképièces et les quantités/types de ressources accordés par chaque rencontre.
