@@ -63,7 +63,7 @@ Répartition vérifiée dans le CSV :
 
 Le rapport `docs/third-party/ds-human-overworlds/TECHNICAL_AUDIT_IA2.md` précise les niveaux de contrôle : 104 PNG ont en plus fait l'objet d'un parcours structurel des chunks jusqu'à IEND et les 1 064 PNG uniques ont été ouverts visuellement. La mesure des dimensions et l'inspection visuelle sont terminées pour les 1 064 PNG. La mesure des dimensions ne signifie pas que les 1 064 flux IDAT ont été décodés intégralement ; la transparence effective par pixel et la validation structurelle approfondie restent à faire.
 
-**Statut :** la couverture de l'index et les mesures dimensionnelles sont terminées. Les contrôles approfondis restants doivent être distingués de ces mesures et consignés sans extrapolation. La couverture visuelle est maintenant de 1 064/1 064 PNG uniques ; aucun PNG du périmètre ne reste à ouvrir. Aucun asset source ne doit être modifié, converti, déplacé ou importé. IA2 attend la validation du livrable avant toute nouvelle mission.
+**Statut :** la couverture de l'index, les mesures dimensionnelles et l'inspection visuelle des 1 064 PNG sont terminées. Les contrôles approfondis restants doivent être distingués de ces mesures et consignés sans extrapolation. Le livrable de cette deuxième mission a été remis et contrôlé ; les réserves techniques restent documentées. Après validation de coordination par le propriétaire, IA2 peut poursuivre sa troisième mission distincte d'inventaire général hors combat.
 
 ### Résolution du blocage technique et progression IA2 — 20 décembre 2026
 
@@ -121,6 +121,17 @@ Pour chaque catégorie, indiquer :
 ### Troisième mission : inventaire général détaillé du jeu hors combat — EN COURS
 
 **Autorisation du propriétaire :** IA numéro 2 commence cette mission immédiatement, en parallèle de la clôture de la documentation des mécaniques par ChatGPT. Il n'est pas nécessaire d'attendre la fin de cette documentation pour inventorier les ressources et systèmes hors combat.
+
+**Statut opérationnel : EN COURS — autorisation confirmée par le propriétaire.** IA2 poursuit cette troisième mission pendant que ChatGPT termine la documentation des mécaniques. Elle n'a pas à attendre la clôture des documents de combat.
+
+**Ordre de travail immédiat :**
+1. Commencer par l'inventaire détaillé des **2 726 ressources Pokémon d'exploration Gen 9** sous `assets/pokemon/overworld/gamedatapacks/gen9/` : sous-dossiers, formats, dimensions, variantes, identifiants, métadonnées, doublons et niveau réel d'inspection. Distinguer sprites d'exploration, formes et variantes ; ne pas présumer que chaque fichier est une ressource distincte ou directement utilisable.
+2. Inventorier les cartes, zones, décors et données cartographiques réellement présents, puis comparer avec les besoins déjà consignés dans les documents du projet.
+3. Inventorier les ressources d'interface hors combat, les icônes, illustrations et polices, sans refaire les comptages déjà fiables.
+4. Inventorier les ressources audio et leurs métadonnées ; signaler explicitement toute absence de fichiers ou de moyens de lecture/inspection.
+5. Consolider les systèmes et outils hors combat, puis réunir les résultats dans l'index central et le rapport général.
+
+Chaque étape doit être factuelle, sans importation ni modification d'assets, et ses résultats doivent être intégrés au livrable consolidé de la troisième mission.
 
 **Point de départ obligatoire :** réutiliser le rapport déjà accepté `docs/GENERAL_ASSETS_AUDIT.md`, les deux livrables de l'audit DS et les inventaires existants. Ne pas recommencer les comptages déjà établis sans raison ; vérifier leur actualité et compléter les lacunes.
 
