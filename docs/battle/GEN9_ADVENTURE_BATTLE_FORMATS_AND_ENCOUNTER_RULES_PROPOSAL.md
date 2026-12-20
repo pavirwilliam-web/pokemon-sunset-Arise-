@@ -1,0 +1,104 @@
+# Proposition B1 — formats et règles des rencontres
+
+**Projet :** Pokémon Sunset Arise  
+**Référence mécanique :** Gen 9 / Pokémon Écarlate et Violet  
+**Statut :** proposition de conception à valider — ne constitue pas encore une règle approuvée  
+**Périmètre :** formats de combat et paramètres de composition des rencontres. Les règles de fuite, capture, objets du sac, récompenses et IA sont traitées dans les dossiers B2 à B6.
+
+## 1. Décision directrice proposée
+
+L'aventure utilise le combat simple comme format normal. Le combat double est disponible lorsqu'une rencontre le déclare explicitement. Les formats compétitifs et les formats multi-participants ne sont pas activés par défaut.
+
+Cette politique garde une structure d'aventure classique tout en permettant des exceptions scénarisées.
+
+## 2. Formats pris en charge
+
+| Format | Participants actifs par côté | Règle proposée |
+|---|---:|---|
+| Simple | 1 Pokémon | Format par défaut pour les rencontres sauvages et les combats de dresseurs |
+| Double | 2 Pokémon | Autorisé uniquement si la rencontre le demande explicitement |
+| Multi-dresseurs / chacun-pour-soi | Variable | Hors périmètre initial |
+| Triple / rotation | 3 ou rotation | Non pris en charge dans le périmètre initial |
+
+Un combat double signifie deux Pokémon actifs par côté. Il ne signifie pas automatiquement plusieurs dresseurs alliés ou adverses. Les combats multi-dresseurs nécessiteraient des règles supplémentaires de participants, d'équipes, de ciblage, de victoire et de récompenses.
+
+## 3. Équipe du joueur
+
+- L'équipe active d'aventure contient au maximum six Pokémon.
+- En combat simple, un seul Pokémon du joueur est actif à la fois.
+- En combat double, deux Pokémon sont actifs à la fois.
+- En l'absence de règle spéciale, l'ordre de l'équipe détermine les Pokémon envoyés en premier : le premier Pokémon disponible en simple, les deux premiers Pokémon disponibles en double.
+- Aucun écran de sélection compétitif « choisir X Pokémon parmi Y » n'est imposé avant les combats ordinaires.
+- Le joueur peut réorganiser son équipe hors combat.
+- Les remplacements après K.-O. suivent la procédure déjà documentée dans `GEN9_SWITCHING_ENTRY_HAZARDS_AND_FAINT_REPLACEMENT.md`.
+
+## 4. Équipes des dresseurs
+
+- Une équipe de dresseur contient au maximum six Pokémon.
+- L'ordre déclaré dans les données de rencontre détermine l'ordre d'envoi.
+- En simple, le dresseur envoie un Pokémon à la fois.
+- En double, il envoie jusqu'à deux Pokémon disponibles au début et remplace les emplacements libérés selon les règles de remplacement.
+- Une rencontre peut déclarer une équipe plus courte, un ordre imposé ou un Pokémon imposé pour des raisons scénaristiques.
+- Les équipes, espèces, formes, niveaux, attaques, capacités et objets doivent être définis dans les données de rencontre, et non déduits du niveau du joueur.
+
+## 5. Niveaux et normalisation
+
+- Les niveaux réels des Pokémon sont utilisés.
+- Aucun ajustement automatique au niveau 50 ou 100 n'est appliqué.
+- Aucun nivellement automatique de l'équipe adverse selon le joueur n'est appliqué par défaut.
+- Les niveaux des Pokémon adverses sont fixés dans les données de rencontre.
+- Une exception de scénario peut imposer un niveau ou un état particulier, à condition que cette exception soit explicite et traçable.
+
+## 6. Sélection initiale et aperçu d'équipe
+
+- Pas de Team Preview compétitif par défaut.
+- Pas de sélection réduisant une équipe de six à trois ou quatre Pokémon.
+- L'ordre de l'équipe détermine les Pokémon de départ, sous réserve des emplacements disponibles.
+- Une rencontre scénarisée peut imposer le premier Pokémon, les deux Pokémon de départ en double ou une composition précise.
+- Toute composition imposée doit être validée avant le démarrage : Pokémon existants, non K.-O. si la règle l'exige, aucun doublon d'emplacement et nombre d'actifs conforme au format.
+
+## 7. Règles compétitives explicitement exclues
+
+Sauf décision ultérieure propre à une fonctionnalité du jeu, ne pas importer :
+- clauses de tournoi ou clauses de sommeil/espèce/évasion ;
+- bans, tiers et restrictions Smogon ;
+- limites de temps de décision ou horloges de tournoi ;
+- niveaux normalisés compétitifs ;
+- règles de sélection d'équipe propres aux formats « bring X, pick Y » ;
+- départages compétitifs par pourcentage de PV ou nombre de Pokémon restants.
+
+Les règles de victoire/défaite d'aventure, de fuite, de capture et de conséquences de défaite restent à définir dans B2 et les dossiers associés.
+
+## 8. Données minimales d'une rencontre
+
+Chaque rencontre devra déclarer au minimum :
+- identifiant stable de la rencontre ;
+- catégorie : sauvage, dresseur ou scénarisée ;
+- format : simple ou double ;
+- participants et côté de chaque participant ;
+- équipes et ordre des Pokémon ;
+- niveau et données de combat de chaque Pokémon ;
+- nombre d'emplacements actifs ;
+- éventuelles contraintes de composition ou de Pokémon de départ ;
+- éventuelles règles particulières autorisées par le scénario.
+
+Les paramètres absents doivent recevoir les valeurs par défaut documentées, et non des valeurs compétitives implicites.
+
+## 9. Questions à valider avant de figer B1
+
+La proposition recommande les simples par défaut, les doubles sur déclaration explicite, une équipe de six maximum, les niveaux réels et l'absence de Team Preview compétitif.
+
+Le choix restant le plus important est le périmètre initial : confirmer que les combats multi-dresseurs, triples et rotation restent exclus de la première version, quitte à les réexaminer plus tard.
+
+## 10. Références internes
+
+- `GEN9_BATTLE_INITIALIZATION_TEAM_PREVIEW_AND_END_STATES.md`
+- `GEN9_BATTLE_MECHANICS_REFERENCE.md`
+- `GEN9_SWITCHING_ENTRY_HAZARDS_AND_FAINT_REPLACEMENT.md`
+- `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md`
+
+## 11. Limites
+
+Ce document est une proposition de règles d'aventure pour Sunset Arise. Il ne prétend pas que ces choix sont imposés par Pokémon Showdown ni qu'ils reproduisent tous les paramètres des jeux Nintendo. Il ne définit pas les règles de capture, de fuite, d'utilisation du sac, de progression, de récompense ou d'intelligence artificielle.
+
+Aucun moteur de combat n'est implémenté par ce document.
