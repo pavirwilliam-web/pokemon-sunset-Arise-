@@ -70,10 +70,11 @@ Les remèdes ciblés conservent leur fonction habituelle :
 - Antigel : gel ;
 - Réveil : sommeil ;
 - Total Soin : problèmes de statut et confusion.
+- La Guérison, Poudre Soin, Lava Cookie, Vieux Gâteau et Glace Volute soignent également la confusion en Gen V.
 
 La Guérison restaure également tous les PV en plus de soigner les problèmes de statut. Les remèdes ne retirent que les conditions qu'ils sont conçus pour traiter ; un objet sans effet applicable suit la règle de non-consommation de la section 2.
 
-La confusion est traitée par certains objets de soin comme le Total Soin, mais elle ne doit pas être assimilée à un statut principal. Les autres effets volatils ne sont pas automatiquement guéris par les remèdes de statut.
+La confusion est une condition volatile distincte des statuts principaux, mais plusieurs objets la soignent explicitement en Gen V : Guérison, Total Soin, Poudre Soin, Lava Cookie, Vieux Gâteau et Glace Volute. Les autres effets volatils ne sont pas automatiquement guéris par les remèdes de statut.
 
 ## 7. Objets de combat
 
@@ -163,11 +164,11 @@ Poudrénergie et Racinénergie restaurent respectivement 50 et 200 PV et abaisse
 | Antigel | soigne le gel |
 | Réveil | soigne le sommeil |
 | Anti-Para | soigne la paralysie |
-| Total Soin | soigne les problèmes de statut |
-| Poudre Soin | soigne les problèmes de statut ; baisse l'amitié |
-| Lava Cookie | soigne les problèmes de statut |
-| Vieux Gâteau | soigne les problèmes de statut |
-| Glace Volute (Casteliacone) | soigne les problèmes de statut |
+| Total Soin | soigne les problèmes de statut, y compris la confusion |
+| Poudre Soin | soigne les problèmes de statut, y compris la confusion ; baisse l'amitié |
+| Lava Cookie | soigne les problèmes de statut, y compris la confusion |
+| Vieux Gâteau | soigne les problèmes de statut, y compris la confusion |
+| Glace Volute (Casteliacone) | soigne les problèmes de statut, y compris la confusion |
 
 Les effets amers sont ceux de la médecine de Gen V : ils abaissent l'amitié. Cette pénalité ne sera reproduite dans Sunset Arise que si le système d'amitié est retenu.
 
@@ -203,9 +204,9 @@ Dans la référence Gen V, les objets de combat à activation manuelle portent l
 - Spécial + : Attaque Spéciale +1 cran.
 - Déf. Spé. + : Défense Spéciale +1 cran.
 - Muscle + : augmente le taux de coups critiques d'un cran.
-- Défense Spéciale (Guard Spec.) : protège toute l'équipe contre les baisses de statistiques pendant cinq tours.
+- Défense Spéc. (Guard Spec.) : protège toute l'équipe contre les baisses de statistiques pendant cinq tours.
 
-Les changements de statistiques restent soumis aux limites habituelles des paliers de combat. Les effets qui disparaissent au retrait du Pokémon suivent le comportement de référence ; la protection de Défense Spéciale est une protection d'équipe temporaire.
+Les changements de statistiques restent soumis aux limites habituelles des paliers de combat. Les effets qui disparaissent au retrait du Pokémon suivent le comportement de référence ; la protection de Défense Spéc. est une protection d'équipe temporaire.
 
 **Attention aux flûtes de Noir 2 / Blanc 2 :** les flûtes colorées sont des objets de collection/revente dans cette génération et ne soignent pas les statuts en combat. Elles ne font donc pas partie des objets utilisables au combat de cette référence.
 
