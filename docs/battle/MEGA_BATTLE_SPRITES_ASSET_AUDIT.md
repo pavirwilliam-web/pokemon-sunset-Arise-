@@ -502,3 +502,103 @@ Le futur runtime ne doit pas reprendre les compteurs `Graphics.frame_rate`, la c
 - Cadence effective pour les 40 formes : mode normal, frameSkip 2, environ 10 images/s.
 - Dernière cellule partielle possible : à vérifier PNG par PNG avant découpage.
 - Aucun asset copié, converti ou modifié.
+
+
+## 13. Contrôle visuel des planches et validation des cellules — 160 fichiers
+
+### 13.1 Méthode de contrôle
+
+Les 40 planches de face normales ont été ouvertes et examinées visuellement, une par une. Les 160 PNG ont tous été relus depuis le dépôt source en encodage binaire Base64 ; leurs dimensions IHDR ont été extraites et les quatre vues ont été comparées par forme :
+- face normale ;
+- dos normal ;
+- face shiny ;
+- dos shiny.
+
+Le contrôle dimensionnel a calculé, pour chaque PNG, le reste de la division `largeur / hauteur`. C'est le test pertinent pour l'algorithme `BitmapEBDX`, qui découpe chaque cellule en carré de côté égal à la hauteur du fichier.
+
+### 13.2 Résultat sur les dernières cellules
+
+**160/160 fichiers ont une largeur exactement divisible par leur hauteur.** Le reste est nul pour les 160 planches. Aucune dernière cellule partielle n'a été détectée.
+
+Conséquences :
+- le calcul `ceil(largeur / hauteur)` du code EBDX donne ici exactement le même résultat qu'une division entière ;
+- aucune frame terminale n'est tronquée par une largeur résiduelle ;
+- le découpage horizontal en cellules carrées peut être appliqué aux 160 fichiers sans cas de bord lié à une dernière cellule incomplète.
+
+### 13.3 Nombre de frames par vue
+
+| Forme technique | Face | Dos | Face shiny | Dos shiny | Observation |
+|---|---:|---:|---:|---:|---|
+| excadrill-mega | 37 | 37 | 37 | 37 | — |
+| scolipede-mega | 41 | 41 | 41 | 41 | — |
+| scrafty-mega | 54 | 54 | 54 | 54 | — |
+| eelektross-mega | 30 | 30 | 30 | 30 | — |
+| chandelure-mega | 62 | 62 | 62 | 62 | — |
+| chesnaught-mega | 52 | 52 | 52 | 52 | — |
+| delphox-mega | 42 | 42 | 42 | 42 | — |
+| greninja-mega | 48 | 48 | 48 | 48 | — |
+| pyroar-mega | 61 | 61 | 69 | 61 | Face shiny : 8 frames de plus que les trois autres vues. |
+| floette-mega | 64 | 64 | 64 | 64 | — |
+| malamar-mega | 73 | 73 | 73 | 73 | — |
+| barbaracle-mega | 43 | 43 | 43 | 43 | Les fichiers shiny sont identiques aux normaux selon le contrôle de hash antérieur. |
+| dragalge-mega | 68 | 68 | 68 | 68 | — |
+| hawlucha-mega | 54 | 54 | 54 | 54 | — |
+| zygarde-mega | 54 | 54 | 54 | 54 | — |
+| drampa-mega | 44 | 44 | 44 | 44 | — |
+| falinks-mega | 48 | 48 | 48 | 48 | — |
+| raichu-mega-x | 24 | 24 | 24 | 24 | — |
+| raichu-mega-y | 48 | 48 | 48 | 48 | — |
+| chimecho-mega | 36 | 36 | 36 | 36 | — |
+| absol-mega-z | 62 | 62 | 62 | 62 | Face shiny identique à la face normale selon le contrôle de hash antérieur. |
+| staraptor-mega | 12 | 12 | 12 | 12 | — |
+| garchomp-mega-z | 60 | 60 | 60 | 60 | — |
+| lucario-mega-z | 60 | 60 | 60 | 60 | — |
+| heatran-mega | 33 | 33 | 33 | 33 | — |
+| darkrai-mega | 58 | 58 | 58 | 58 | Face shiny identique à la face normale selon le contrôle de hash antérieur. |
+| golurk-mega | 22 | 60 | 22 | 60 | Face et dos ont des séquences de longueurs différentes ; les deux vues shiny reproduisent ces comptes. |
+| meowstic-male-mega | 72 | 72 | 72 | 72 | Même contenu graphique que la ligne technique femelle. |
+| crabominable-mega | 54 | 54 | 54 | 54 | — |
+| golisopod-mega | 24 | 24 | 24 | 24 | — |
+| magearna-mega | 49 | 49 | 49 | 49 | — |
+| magearna-original-mega | 49 | 49 | 49 | 49 | — |
+| zeraora-mega | 64 | 64 | 64 | 64 | — |
+| scovillain-mega | 60 | 60 | 60 | 60 | — |
+| glimmora-mega | 33 | 33 | 33 | 33 | — |
+| tatsugiri-curly-mega | 60 | 60 | 60 | 60 | — |
+| tatsugiri-droopy-mega | 60 | 60 | 60 | 60 | — |
+| tatsugiri-stretchy-mega | 60 | 60 | 60 | 60 | — |
+| baxcalibur-mega | 61 | 61 | 61 | 61 | — |
+| meowstic-female-mega (ligne technique doublon) | 50 | 50 | 50 | 50 | Ne constitue pas une forme Méga officielle supplémentaire. |
+
+### 13.4 Deux différences de séquence à traiter explicitement
+
+**Pyroar Méga — face shiny**
+- Face normale : 61 frames.
+- Face shiny : 69 frames.
+- Dos normal et shiny : 61 frames chacun.
+- La planche shiny a été ouverte visuellement : les poses sont bien présentes et la planche se termine sur une cellule complète. La différence de longueur n'est donc pas une cellule partielle.
+- Aucun `FRAMEANIMATION` propre à cette forme n'ayant été trouvé dans les données compilées EBDX, le moteur lit les 69 frames en boucle standard. Il faut conserver cette différence comme anomalie de synchronisation à valider auprès de l'auteur des sprites, plutôt que supprimer arbitrairement huit frames.
+
+**Golurk Méga — face et dos**
+- Face normale et shiny : 22 frames chacune.
+- Dos normal et shiny : 60 frames chacun.
+- Les deux planches ont été ouvertes visuellement et leur contenu graphique est lisible ; la différence de nombre de frames est réelle, pas un problème de cellule partielle.
+- EBDX anime chaque vue indépendamment, donc les comptes différents sont techniquement acceptés par le chargeur. Cela ne prouve toutefois pas que le rythme et le mouvement face/dos sont artistiquement cohérents. À faire confirmer avant intégration définitive.
+
+### 13.5 Autres particularités confirmées
+
+- **Barbaracle :** les deux planches shiny sont identiques à leurs homologues normales selon le contrôle de hash. Il ne faut pas présenter ces fichiers comme une palette shiny distincte.
+- **Absol Z et Darkrai :** les planches de face shiny sont identiques aux faces normales selon le contrôle de hash antérieur.
+- **Mistigrix :** les deux lignes techniques mâle/femelle partagent les mêmes assets ; ne pas créer deux jeux de ressources dupliqués.
+- **Raichu X/Y :** les planches restent distinctes et doivent garder leur mapping de forme respectif.
+- Le nombre de frames varie selon l'espèce ; il ne faut pas imposer une durée totale commune en copiant le nombre de frames d'une autre forme.
+
+### 13.6 Conclusion d'intégration
+
+- 40/40 planches de face normales : contrôle visuel effectué.
+- 160/160 fichiers : dimensions PNG et intégrité de la grille carrée contrôlées.
+- 160/160 : aucune cellule finale partielle.
+- 38 formes techniques sur 40 ont des comptes de frames cohérents entre les quatre vues ; Pyroar face shiny et Golurk face/dos restent les deux différences à valider.
+- Les particularités shiny et doublons mentionnés ci-dessus doivent être conservés dans le manifeste d'import.
+- Les PNG n'ont été ni copiés, ni convertis, ni modifiés dans Sunset Arise.
+- Le contrôle visuel des 40 faces ne constitue pas une certification artistique image par image des 160 vues ; les trois vues restantes par forme ont fait l'objet du contrôle dimensionnel et des vérifications ciblées indiquées ci-dessus.
