@@ -88,6 +88,18 @@ Un Pokémon dominant peut être accompagné d'un Pokémon sauvage allié qui com
 - Le Pokémon allié est un adversaire du joueur et un allié du dominant ; il ne fait pas partie de l'équipe du joueur.
 - L'espèce, le niveau et les paramètres de combat du renfort seront définis dans les données de la rencontre dominante.
 
+### 5.5 Règles particulières des combats contre les dominants
+
+Les combats contre les Pokémon dominants appliquent les restrictions suivantes :
+
+- Le dominant ne peut pas être capturé ; l'utilisation des Poké Balls est bloquée pendant cette rencontre.
+- Le joueur ne peut pas utiliser d'objets de soin pendant le combat.
+- Le dominant est immunisé contre les statuts principaux suivants : paralysie, brûlure, gel et sommeil. Ces statuts peuvent en revanche être infligés à son Pokémon sauvage allié.
+- Les capacités du dominant et de son allié doivent être choisies minutieusement afin de créer une difficulté élevée et, lorsque c'est pertinent, des synergies entre les deux adversaires.
+- Lorsque les PV du dominant atteignent 50 % ou moins pour la première fois, il reçoit un renforcement de statistiques : une ou plusieurs statistiques définies pour ce dominant augmentent d'un cran selon l'échelle habituelle des modifications de stats en combat.
+- Les statistiques renforcées seront définies individuellement pour chaque dominant lorsque le scénario et les équipes correspondantes seront opérationnels. Elles ne sont donc pas fixées dans ce document.
+- Ce renforcement est une règle de phase propre aux rencontres dominantes. Aucun talent spécial de boss n'est requis par la décision de conception. La représentation technique (déclencheur de rencontre, effet dédié ou réutilisation d'un mécanisme existant) sera choisie lors de l'analyse technique précédant l'implémentation.
+
 ## 6. Sélection initiale et aperçu d'équipe
 
 - Pas de Team Preview compétitif par défaut.
@@ -148,6 +160,8 @@ L'utilisateur a validé cette politique le 20 décembre 2026. Elle devient la r�
 - exception adaptative des Primas l'Arena : six Pokémon obligatoires, cinq au niveau `N + 2` et le dernier au niveau `N + 3`, où `N` est le niveau le plus élevé de l'équipe du joueur au début du combat ;
 - niveau des Pokémon dominants calculé avec le niveau le plus élevé de l'équipe du joueur, plus 10, plus le rang du dominant ;
 - les dominants peuvent être accompagnés d'un Pokémon sauvage allié ; son arrivée en cours de combat est privilégiée si elle est techniquement simple et fiable, sinon les deux Pokémon commencent ensemble ;
+- les combats contre les dominants bloquent les Poké Balls et les objets de soin ; le dominant est immunisé contre la paralysie, la brûlure, le gel et le sommeil, contrairement à son allié ;
+- à 50 % de PV ou moins, le dominant reçoit une seule fois un renforcement d'un cran sur une ou plusieurs statistiques définies individuellement lorsque le scénario sera opérationnel ;
 - certains champions des Primas l'Arena peuvent déclarer un combat double ; une rencontre champion spécifique utilise le format 3 contre 3 avec sélection de trois Pokémon de chaque côté selon les règles de la section 6.1 ;
 - ordre de l'équipe utilisé pour déterminer les Pokémon envoyés en premier dans les formats ordinaires ;
 - absence de Team Preview compétitif et de sélection « choisir X parmi Y » par défaut ;
