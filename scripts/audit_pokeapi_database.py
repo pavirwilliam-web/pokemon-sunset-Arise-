@@ -16,7 +16,7 @@ REQUIRED = {
     "pokemon.csv", "pokemon_species.csv", "pokemon_forms.csv",
     "pokemon_stats.csv", "pokemon_types.csv", "pokemon_abilities.csv",
     "pokemon_moves.csv", "moves.csv", "abilities.csv", "items.csv",
-    "evolution_chains.csv", "pokemon_species_names.csv", "move_names.csv",
+    "evolution_chains.csv", "pokemon_evolution.csv", "pokemon_species_names.csv", "move_names.csv",
     "ability_names.csv", "item_names.csv", "types.csv", "stats.csv",
 }
 
