@@ -602,3 +602,52 @@ Conséquences :
 - Les particularités shiny et doublons mentionnés ci-dessus doivent être conservés dans le manifeste d'import.
 - Les PNG n'ont été ni copiés, ni convertis, ni modifiés dans Sunset Arise.
 - Le contrôle visuel des 40 faces ne constitue pas une certification artistique image par image des 160 vues ; les trois vues restantes par forme ont fait l'objet du contrôle dimensionnel et des vérifications ciblées indiquées ci-dessus.
+
+## 14. Analyse ciblée des différences de longueur — Pyroar et Golurk
+
+### 14.1 Principe technique à appliquer
+
+Le chargeur EBDX crée et anime chaque planche de sprite indépendamment. Les vues face, dos, shiny face et shiny dos sont des ressources alternatives selon le côté du combat et la variante du Pokémon ; elles ne sont pas quatre pistes qui doivent nécessairement avancer en synchronisation.
+
+En conséquence, une différence du nombre de frames entre ces planches n'est pas, à elle seule, une erreur technique. Il ne faut ni tronquer, ni dupliquer, ni compléter artificiellement des frames pour forcer des comptes identiques.
+
+### 14.2 Méga-Pyroar
+
+Comptes relevés dans la section 13 :
+- face normale : 61 frames ;
+- face shiny : 69 frames ;
+- dos normal : 61 frames ;
+- dos shiny : 61 frames.
+
+Analyse :
+- la planche face shiny possède huit frames de plus ;
+- chaque variante est chargée comme sa propre séquence et boucle indépendamment ;
+- le décalage de longueur n'impose donc pas de synchronisation avec les autres vues ;
+- aucune frame ne doit être supprimée ou copiée uniquement pour égaliser les comptes.
+
+**Décision d'audit :** conserver les quatre planches originales sans correction automatique. La différence de longueur est techniquement acceptable dans le modèle de lecture EBDX. La cohérence artistique du mouvement shiny reste à confirmer par l'artiste ou par une lecture comparative complète de la séquence.
+
+### 14.3 Méga-Golurk
+
+Comptes relevés dans la section 13 :
+- face normale et shiny : 22 frames chacune ;
+- dos normal et shiny : 60 frames chacune.
+
+Analyse :
+- les vues face et dos sont des séquences alternatives, affichées selon le côté du combat ;
+- elles sont chargées et animées indépendamment ;
+- elles n'ont pas à présenter le même nombre de frames ni à rester synchronisées ;
+- les comptes identiques entre normal et shiny pour chaque côté sont cohérents avec les mesures déjà effectuées.
+
+**Décision d'audit :** conserver les planches originales face et dos, sans ajout ni suppression de frames. La différence 22/60 n'est pas une anomalie technique démontrée. La qualité et la cohérence artistique des deux mouvements restent à confirmer par une lecture comparative complète.
+
+### 14.4 Conclusion et statut
+
+| Forme | Différence | Conclusion technique | Action |
+|---|---|---|---|
+| Méga-Pyroar | 61 frames face normale contre 69 face shiny | Acceptable : séquences alternatives indépendantes | Conserver, ne pas tronquer |
+| Méga-Golurk | 22 frames face contre 60 dos | Acceptable : séquences alternatives indépendantes | Conserver, ne pas synchroniser artificiellement |
+
+Ces conclusions lèvent l'obligation d'une correction dimensionnelle ou d'uniformisation des comptes. Elles ne constituent pas une certification artistique image par image des deux animations. Une validation visuelle comparative reste souhaitable avant l'intégration définitive.
+
+Aucun PNG n'a été modifié, converti ou importé dans Sunset Arise.
