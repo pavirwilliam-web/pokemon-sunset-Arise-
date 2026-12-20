@@ -80,14 +80,14 @@ La confusion est traitée par certains objets de soin comme le Total Soin, mais 
 Les objets de combat sont des consommables utilisés sur un Pokémon de l'équipe afin de modifier temporairement le déroulement du combat.
 
 La base Noir 2 / Blanc 2 comprend notamment :
-- X Attaque : augmente l'Attaque ;
-- X Défense : augmente la Défense ;
-- X Spécial : augmente l'Attaque Spéciale ;
-- X Déf. Spé. : augmente la Défense Spéciale ;
-- X Vitesse : augmente la Vitesse ;
-- X Précision : augmente la précision ;
-- Muscle : augmente le taux de coups critiques ;
-- Spécial + : protège l'équipe contre les baisses de statistiques pendant cinq tours.
+- Attaque + : augmente l'Attaque d'un cran ;
+- Défense + : augmente la Défense d'un cran ;
+- Spécial + : augmente l'Attaque Spéciale d'un cran ;
+- Déf. Spé. + : augmente la Défense Spéciale d'un cran ;
+- Vitesse + : augmente la Vitesse d'un cran ;
+- Précision + : augmente la Précision d'un cran ;
+- Muscle + : augmente le taux de coups critiques d'un cran ;
+- Défense Spéciale : protège l'équipe contre les baisses de statistiques pendant cinq tours.
 
 Les augmentations de statistiques et de taux de coups critiques suivent les paliers et plafonds habituels du combat Pokémon. Les effets temporaires qui sont attachés au Pokémon actif disparaissent lorsqu'il est retiré du terrain, conformément au comportement de référence. Les effets d'équipe, comme la protection contre les baisses de statistiques, suivent leur propre durée.
 
@@ -148,7 +148,7 @@ Cette liste établit le catalogue de référence des objets du sac qui peuvent p
 | Poudrénergie | +50 PV ; baisse l'amitié |
 | Racinénergie | +200 PV ; baisse l'amitié |
 | Jus de Baie | +20 PV |
-| Chococœur | +20 PV |
+| Chococoeur | +20 PV |
 | Bonbon Rage (Rage Candy Bar) | +20 PV en Gen V |
 | Guérison (Full Restore) | restaure tous les PV et soigne les problèmes de statut |
 
