@@ -114,15 +114,15 @@ Le cas publié par Bulbapedia sert de vecteur de contrôle arithmétique pour le
 
 ## 3. Points d'effort (EV)
 
-- Les Pokémon qui participent au combat reçoivent les EV associés à l'espèce adverse vaincue, selon les données de rendement de cette espèce.
-- Les Pokémon restés en réserve reçoivent une part d'expérience lorsque le Multi Exp est activé, mais ne reçoivent pas automatiquement les EV du combat dans la règle personnalisée proposée pour Sunset Arise. Cette séparation évite de dérégler les répartitions EV précises préparées pour les équipes compétitives.
-- Un Pokémon qui a participé au combat puis a été retiré conserve les EV gagnés.
+- Tout Pokémon envoyé sur le terrain au moins une fois pendant le combat reçoit les EV associés aux espèces adverses vaincues, selon les données de rendement correspondantes, même s'il a ensuite été remplacé avant le K.-O.
+- Un Pokémon qui n'a jamais été envoyé au combat ne reçoit pas les EV du combat, même si le Multi Exp lui attribue une part d'expérience.
+- Les EV d'un Pokémon ayant participé restent acquis après son retrait du terrain.
 - La référence Noir 2 / Blanc 2 permet de gagner des EV au niveau 100 ; cette propriété est conservée pour Sunset Arise.
 - Plafonds personnalisés déjà retenus pour Sunset Arise : 252 EV par statistique et 510 EV au total par Pokémon.
 - Les six objets Pouvoir ajoutent les EV correspondant à leur statistique selon leurs effets documentés ; leur vente est prévue à la Mew Caf.
 - Les objets tenus qui modifient le gain d'EV et les autres multiplicateurs éventuels ne s'appliquent que s'ils sont présents dans le contenu et si leurs effets sont documentés.
 - Les EV sont plafonnés indépendamment par statistique et au total : un gain qui dépasserait l'un des plafonds est tronqué au maximum autorisé, sans transférer l'excédent vers une autre statistique.
-- La règle « réserve : aucun EV » reste à confirmer par les tests d'équilibrage et de fonctionnement avant implémentation ; elle est enregistrée ici comme proposition de conception, pas comme règle Pokémon officielle.
+- La règle EV est validée : seuls les Pokémon ayant été envoyés sur le terrain au moins une fois pendant le combat reçoivent les EV ; les réserves n'ayant jamais participé n'en reçoivent pas.
 
 ### 3.1 Batterie de tests EV — vecteur Zekrom
 
@@ -134,8 +134,8 @@ Zekrom donne 3 EV en Attaque. Ce rendement permet de vérifier les objets Pouvoi
 | Participe, Poignée Pouvoir | +3 Attaque et +4 Attaque supplémentaires, soit +7 |
 | Participe, Pokérus seul (si retenu) | +6 Attaque |
 | Participe, Poignée Pouvoir + Pokérus (si retenu) | (3 + 4) × 2 = +14 Attaque |
-| Réserve avec Multi Exp, règle proposée Sunset Arise | +0 EV |
-| Réserve avec Multi Exp selon la référence Gen V | +3 EV de base ; l'objet Pouvoir d'un autre Pokémon ne lui transfère pas son bonus |
+| A participé puis a été remplacé, sans objet spécial | +3 Attaque |
+| N'est jamais entré au combat, même avec Multi Exp activé | +0 EV |
 
 Les objets Pouvoir Gen IV–VI ajoutent 4 EV à leur statistique et leur bonus est doublé par le Pokérus. Le Pokérus n'est pas présumé intégré à Sunset Arise : ces lignes servent de tests de référence uniquement si cette mécanique est retenue. Les objets Pouvoir réduisent aussi la Vitesse du porteur de moitié tant qu'il les tient, conformément à la référence officielle. Dans Sunset Arise, seuls les Pokémon ayant participé au combat gagnent les EV de ce combat ; les réserves qui n'ont jamais été envoyées sur le terrain n'en gagnent pas.
 
