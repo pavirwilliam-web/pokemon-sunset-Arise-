@@ -2,7 +2,7 @@
 
 **Projet :** Pokémon Sunset Arise  
 **Référence mécanique :** Gen 9 / Pokémon Écarlate et Violet  
-**Statut :** proposition de conception à valider — ne constitue pas encore une règle approuvée  
+**Statut :** approuvé par l'utilisateur le 20 décembre 2026 — règles de référence validées pour la première version  
 **Périmètre :** formats de combat et paramètres de composition des rencontres. Les règles de fuite, capture, objets du sac, récompenses et IA sont traitées dans les dossiers B2 à B6.
 
 ## 1. Décision directrice proposée
@@ -84,11 +84,19 @@ Chaque rencontre devra déclarer au minimum :
 
 Les paramètres absents doivent recevoir les valeurs par défaut documentées, et non des valeurs compétitives implicites.
 
-## 9. Questions à valider avant de figer B1
+## 9. Décision validée
 
-La proposition recommande les simples par défaut, les doubles sur déclaration explicite, une équipe de six maximum, les niveaux réels et l'absence de Team Preview compétitif.
+L'utilisateur a validé cette politique le 20 décembre 2026. Elle devient la règle de référence de la première version de Pokémon Sunset Arise :
 
-Le choix restant le plus important est le périmètre initial : confirmer que les combats multi-dresseurs, triples et rotation restent exclus de la première version, quitte à les réexaminer plus tard.
+- combats simples par défaut ;
+- combats doubles uniquement lorsque la rencontre les déclare explicitement ;
+- équipe du joueur et équipe de chaque dresseur limitées à six Pokémon ;
+- niveaux réels, sans normalisation ni mise à l'échelle automatique ;
+- ordre de l'équipe utilisé pour déterminer les Pokémon envoyés en premier ;
+- absence de Team Preview compétitif et de sélection « choisir X parmi Y » par défaut ;
+- combats multi-dresseurs, chacun-pour-soi, triples et rotation exclus du périmètre initial.
+
+Ces formats exclus pourront être réexaminés dans une évolution ultérieure, mais ne font pas partie des exigences de la première version.
 
 ## 10. Références internes
 
