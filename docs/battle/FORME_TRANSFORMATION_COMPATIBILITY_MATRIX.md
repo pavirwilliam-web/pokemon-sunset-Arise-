@@ -55,13 +55,12 @@ Exemples représentatifs à prendre en charge si les espèces et les formes corr
 - Déclic Tactique : Exagide passe entre Forme Parade et Forme Assaut selon l'action utilisée.
 - Mode Transe : Darumacho change de forme lorsque les conditions de son talent sont remplies.
 - Météo : Morphéo change de forme et de type selon la météo active.
-- Hydratation / forme de combat : certaines espèces comme Sancoki ou Motisma possèdent des formes dont les changements sont liés à leurs règles propres, souvent hors combat.
 - Banc : Froussardine change de forme lorsque les conditions de son talent sont réunies.
 - Rassemblement : Zygarde peut passer en Forme Parfaite selon les conditions de son talent.
 - Déclic Fringale : Morpeko alterne ses formes selon son talent.
-- Déclic Tactique, Danseuse, Changement de forme par capacité ou par objet : appliquer les déclencheurs exacts de l'espèce concernée.
+- Changement de forme par capacité ou par objet : appliquer les déclencheurs exacts de l'espèce concernée.
 
-Cette liste est illustrative et non un catalogue exhaustif. Les règles détaillées de chaque talent, attaque ou objet restent définies dans leurs spécifications respectives.
+Les formes alternatives hors combat (par exemple les formes de Motisma liées à ses appareils ou les formes de Sancoki et Tritosor) relèvent de la gestion des formes et des données d'équipe ; elles ne sont pas des transformations de combat déclenchées par un tour. Cette liste est illustrative et non un catalogue exhaustif. Les règles détaillées de chaque talent, attaque ou objet restent définies dans leurs spécifications respectives.
 
 Un changement de forme ordinaire :
 - ne déclenche pas l'animation de Méga-Évolution ;
@@ -115,7 +114,7 @@ Les tests doivent comparer les résultats aux références de génération corre
 
 - Bulbapedia — Primo-Résurgence et coexistence des systèmes : https://bulbapedia.bulbagarden.net/wiki/Primal_Reversion
 - Bulbapedia — Méga-Évolution, conditions et exceptions : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
-- Bulbapedia — changements de forme : https://bulbapedia.bulbagarden.net/wiki/Forme_change
+- Bulbapedia — changements de forme : https://bulbapedia.bulbagarden.net/wiki/Forme_changing
 - Pokémon Showdown — documentation des formes en combat : https://github.com/smogon/pokemon-showdown/blob/master/data/FORMES.md
 - Serebii — capacités météo de Rubis Oméga / Saphir Alpha : https://www.serebii.net/omegarubyalphasapphire/abilities.shtml
 - Smogon — Souffle Delta : https://www.smogon.com/dex/ss/abilities/delta-stream/
