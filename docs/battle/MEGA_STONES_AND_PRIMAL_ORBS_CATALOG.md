@@ -109,7 +109,38 @@ Ce décompte concerne les objets de la catégorie PokeAPI et ne doit pas être i
 
 Les traductions françaises affichées sont celles de l'export PokeAPI du dépôt. Les appellations et associations des nouvelles formes de Legends: Z-A / Mega Dimension devront faire l'objet d'une dernière vérification sur les sources officielles françaises avant intégration au jeu.
 
-## 3. Objets de Primo-Résurgence
+## 3. Vérification des associations et exceptions de formes
+
+La correspondance des 92 identifiants d'objets avec les espèces a été contrôlée à partir de la liste française des Méga-Gemmes de Poképédia et recoupée avec les bases Serebii consacrées aux Méga-Évolutions et aux objets de Pokémon Legends: Z-A. Les noms français du tableau sont conformes à la nomenclature française de référence consultée ; les identifiants PokeAPI sont conservés comme clés techniques de rapprochement.
+
+Le catalogue compte **92 Méga-Gemmes pour 86 espèces**. Ce nombre d'objets ne doit pas être confondu avec celui des formes techniques PokeAPI : certaines espèces disposent de plusieurs gemmes et formes alternatives, tandis que Rayquaza n'utilise aucune Méga-Gemme.
+
+### Cas où l'objet détermine une forme précise
+
+| Espèce | Objet | Forme / condition |
+|---|---|---|
+| Dracaufeu | Dracaufite X | Méga-Dracaufeu X |
+| Dracaufeu | Dracaufite Y | Méga-Dracaufeu Y |
+| Mewtwo | Mewtwoïte X | Méga-Mewtwo X |
+| Mewtwo | Mewtwoïte Y | Méga-Mewtwo Y |
+| Raichu | Raichuïte X | Méga-Raichu X ; pas Raichu d'Alola |
+| Raichu | Raichuïte Y | Méga-Raichu Y ; pas Raichu d'Alola |
+| Absol | Absolite Z | Méga-Absol Z |
+| Carchacrok | Carchacrokite Z | Méga-Carchacrok Z |
+| Lucario | Lucarite Z | Méga-Lucario Z |
+| Floette | Floettite | Floette Éternelle uniquement |
+| Zygarde | Zygardite | Méga-Évolution conditionnée par la Forme Parfaite dans Legends: Z-A |
+| Mistigrix | Mistigrixite | Le catalogue de formes techniques distingue des entrées mâle/femelle ; vérifier le comportement exact de la forme avant de l'autoriser dans Sunset Arise |
+
+### Exceptions sans Méga-Gemme standard
+
+- **Rayquaza** : aucune Méga-Gemme. Il doit connaître **Draco-Ascension** pour Méga-Évoluer. La météorite est liée à son histoire, mais ne constitue pas une Méga-Gemme tenue dans la règle de combat standard.
+- **Kyogre et Groudon** : ils ne Méga-Évoluent pas ; ils utilisent respectivement l'Orbe Bleu et l'Orbe Rouge pour la Primo-Résurgence. Ces orbes sont listés séparément plus bas.
+- Les Méga-Gemmes X/Y/Z ne sont pas interchangeables : le moteur de données devra relier chaque identifiant d'objet à la forme précise correspondante, pas seulement à l'espèce.
+
+Cette vérification confirme l'association de référence des objets, mais ne décide pas encore si les espèces, les formes et les objets seront tous présents dans Sunset Arise.
+
+## 4. Objets de Primo-Résurgence
 
 Les données PokeAPI du dépôt comprennent aussi les deux orbes :
 | ID PokeAPI | Identifiant | Nom français à utiliser | Pokémon associé | Fonction |
@@ -119,7 +150,7 @@ Les données PokeAPI du dépôt comprennent aussi les deux orbes :
 
 Les orbes sont des objets tenus, non consommés lors de la transformation. Ils ne sont pas des Méga-Gemmes. Les formes et règles sont documentées dans `PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md`.
 
-## 4. Dispositifs du Dresseur et exception Rayquaza
+## 5. Dispositifs du Dresseur et exception Rayquaza
 
 L'export PokeAPI comprend également :
 - `mega-ring` (ID 739) ;
@@ -130,7 +161,7 @@ Dans Sunset Arise, le dispositif du protagoniste reste le **Méga-Anneau**, conf
 
 Rayquaza constitue une exception : il n'utilise pas de Méga-Gemme. Sa Méga-Évolution dépend de la connaissance de Draco-Ascension. Cette exception est déjà spécifiée dans `GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md`.
 
-## 5. Données restant à définir
+## 6. Données restant à définir
 
 - Quelles Méga-Gemmes seront réellement disponibles dans Sunset Arise après croisement avec le Pokédex final.
 - Répartition des gemmes dissimulées dans le monde, en récompenses de quêtes et après certains combats contre des dominants, conformément aux décisions déjà validées.
@@ -139,9 +170,12 @@ Rayquaza constitue une exception : il n'utilise pas de Méga-Gemme. Sa Méga-Év
 - Noms français officiels des gemmes nouvellement introduites et vérification des éventuelles traductions PokeAPI manquantes.
 - Licences et disponibilité des icônes/sprites des objets.
 
-## 6. Sources et provenance
+## 7. Sources et provenance
 
 - Données PokeAPI importées dans le dépôt : `data/pokemon/pokeapi/v2/csv/items.csv`, `item_names.csv`, `item_categories.csv`.
+- Poképédia — liste française des 92 Méga-Gemmes, associations et exceptions de formes : https://www.pokepedia.fr/M%C3%A9ga-Gemme
+- Bulbapedia — Méga-Gemmes (92 objets pour 86 espèces) : https://bulbapedia.bulbagarden.net/wiki/Mega_Stone
+- Serebii — liste des Méga-Gemmes de Legends: Z-A : https://www.serebii.net/legendsz-a/megastones.shtml
 - Bulbapedia — Méga-Gemmes : https://bulbapedia.bulbagarden.net/wiki/Mega_Stone
 - Bulbapedia — Orbe Rouge et Orbe Bleu : https://bulbapedia.bulbagarden.net/wiki/Red_and_Blue_Orb
 - Bulbapedia — Méga-Évolution et exception Rayquaza : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
