@@ -11,7 +11,7 @@ Le Pokédex Méga-Évolution de Pokémon Legends: Z-A après Mega Dimension rece
 
 La base PokeAPI déjà présente dans le dépôt contient **97 formes de données marquées `is_mega`**. Ce nombre technique est supérieur aux 93 entrées du Pokédex Z-A car les formes de données séparent certaines variantes visuelles/formelles (notamment les formes de Tatsugiri et Magearna, ainsi que Meowstic femelle). Ces deux nombres ne sont donc pas contradictoires : ils ne comptent pas la même unité.
 
-Ce catalogue conserve les **97 formes techniques** pour éviter de perdre des données de formes distinctes. Le tableau reprend les identifiants, types, statistiques de base et talents disponibles dans la base PokeAPI importée dans le dépôt. Les données manquantes doivent être complétées et vérifiées avec les sources officielles avant implémentation.
+Ce catalogue conserve les **97 formes techniques** pour éviter de perdre des données de formes distinctes. Le tableau reprend les identifiants, types, statistiques de base et talents disponibles dans la base PokeAPI importée dans le dépôt. Les 97 lignes ne doivent toutefois pas être interprétées automatiquement comme 97 entrées officielles distinctes du Pokédex Z-A : les variantes de Tatsugiri et Magearna sont séparées dans les données techniques, et la présence d'une ligne Mega Meowstic femelle doit être vérifiée par rapport aux sources officielles avant de la considérer comme une forme jouable distincte. Les données manquantes doivent être complétées et vérifiées avec les sources officielles avant implémentation.
 
 ## 2. Statut de disponibilité dans Legends: Z-A
 
