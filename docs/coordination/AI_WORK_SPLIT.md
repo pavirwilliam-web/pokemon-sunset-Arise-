@@ -4,7 +4,7 @@ Dernière mise à jour : 20 décembre 2026
 
 ## Objectif
 
-Deux assistants IA peuvent contribuer au projet en parallèle : l'IA numéro 1 et IA numéro 2. Leurs responsabilités sont séparées afin d'éviter les doublons, les conflits de fichiers et les modifications contradictoires.
+Deux intervenants IA contribuent au projet en parallèle : ChatGPT et l'IA numéro 2. Leurs responsabilités sont séparées afin d'éviter les doublons, les conflits de fichiers et les modifications contradictoires.
 
 Le dépôt concerné est `pavirwilliam-web/pokemon-sunset-Arise-`.
 
@@ -23,15 +23,15 @@ Les deux IA peuvent consulter le dépôt entier pour comprendre le projet. Les r
 
 ---
 
-## IA numéro 1 — Responsable du système de combat
+## ChatGPT — Responsable principal de la documentation et de la coordination
 
 ### Mission actuelle
 
-Poursuivre la documentation et la validation du système de combat, notamment l'inventaire complet des objets de combat B3 et les paramètres encore ouverts dans B1 à B8.
+Poursuivre la documentation et la validation des mécaniques et données du jeu, notamment les systèmes de combat B1 à B8 et les mécaniques fondamentales restantes. Réunir et contrôler les livrables avant la conception de l'architecture.
 
 L'audit technique et visuel des sprites Méga EBDX est terminé au niveau documenté dans `docs/battle/MEGA_BATTLE_SPRITES_ASSET_AUDIT.md` ; aucun sprite n'a encore été importé.
 
-### Domaine réservé à l'IA numéro 1
+### Domaine principal de ChatGPT
 
 - mécaniques et règles de combat ;
 - déroulement des combats, sauvegarde d'état liée aux combats, sac et objets en combat ;
@@ -43,7 +43,7 @@ L'audit technique et visuel des sprites Méga EBDX est terminé au niveau docume
 - sprites, animations et ressources Pokémon de combat ;
 - documents dans `docs/battle/` et audits associés.
 
-### Restrictions de IA numéro 2
+### Restrictions de l'IA numéro 2
 
 Ne pas modifier les fichiers de `docs/battle/`, les audits de combat, les sprites Pokémon de combat, les ressources Méga/Primo, ni les documents techniques d'animation de combat.
 
@@ -120,7 +120,7 @@ Pour chaque catégorie, indiquer :
 
 ### Troisième mission : inventaire général détaillé du jeu hors combat — EN COURS
 
-**Autorisation du propriétaire :** IA numéro 2 commence cette mission immédiatement, en parallèle de la clôture de la documentation des mécaniques par IA numéro 1. Il n'est pas nécessaire d'attendre la fin de cette documentation pour inventorier les ressources et systèmes hors combat.
+**Autorisation du propriétaire :** IA numéro 2 commence cette mission immédiatement, en parallèle de la clôture de la documentation des mécaniques par ChatGPT. Il n'est pas nécessaire d'attendre la fin de cette documentation pour inventorier les ressources et systèmes hors combat.
 
 **Point de départ obligatoire :** réutiliser le rapport déjà accepté `docs/GENERAL_ASSETS_AUDIT.md`, les deux livrables de l'audit DS et les inventaires existants. Ne pas recommencer les comptages déjà établis sans raison ; vérifier leur actualité et compléter les lacunes.
 
@@ -191,7 +191,7 @@ Le projet est toujours en phase de documentation, d'inventaire, de recherche de 
 Les documents de combat B1 à B8 ont été développés à des degrés divers, mais cela ne signifie pas que tous les contenus du jeu sont documentés ni que le moteur est implémenté. Le scénario reste en conception et plusieurs éléments du contenu global restent à inventorier ou définir.
 
 Ordre de travail confirmé par le propriétaire du projet :
-1. IA numéro 1 termine et valide méthodiquement la documentation des mécaniques et données du jeu ;
+1. ChatGPT termine et valide méthodiquement la documentation des mécaniques et données du jeu ;
 2. en parallèle, IA numéro 2 poursuit et consolide l'inventaire général des ressources et systèmes hors combat ;
 3. réunir, contrôler et valider la documentation et l'inventaire avant de passer à la conception de l'architecture ;
 4. commencer le développement du moteur de jeu et du moteur de combat seulement après validation de l'architecture et autorisation explicite du propriétaire.
