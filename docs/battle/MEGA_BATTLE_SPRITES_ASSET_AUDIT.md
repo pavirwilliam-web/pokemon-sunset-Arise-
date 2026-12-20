@@ -271,3 +271,37 @@ Les correspondances ci-dessous ont été établies à partir des fichiers effect
 - Ces PNG sont des sprites animés de combat / planches d'animation EBDX ; ils ne constituent pas l'animation cinématique de Méga-Évolution déjà spécifiée séparément.
 
 **Statut après cette étape :** inventaire et correspondance terminés ; aucun asset n'a encore été copié ou modifié dans le dépôt Sunset Arise. L'import sera une étape distincte, après le contrôle technique des fichiers et de leurs crédits.
+
+
+## 9. Contrôle technique des 160 PNG EBDX avant import
+
+### 9.1 Intégrité et propriétés globales
+
+Les 160 chemins (40 formes techniques × 4 vues) ont été relus individuellement depuis le dépôt source au commit `8580c34b75fa359e5345674ad2c49b243d879699`, au format Base64, puis leurs en-têtes PNG ont été analysés. L'arborescence GitHub confirme les 160 objets et leurs tailles.
+
+- **160/160 fichiers lisibles comme PNG** : signature PNG et en-tête IHDR présents.
+- **Transparence présente sur les 160** : canal alpha RGBA ou transparence indexée PNG (`tRNS`).
+- **0 APNG** : aucune animation PNG intégrée. Les fichiers sont des bandes de sprites (sprite strips) à lire par le système d'animation du moteur.
+- Dimensions observées : largeur de **1 608 à 11 607 px**, hauteur de **82 à 167 px**.
+- Poids total des 160 fichiers : **5 686 205 octets** (environ 5,42 Mio), soit environ 35,5 Ko par fichier en moyenne.
+- Poids individuel observé : de **3 422 à 164 073 octets**.
+
+Le code EBDX source charge ces ressources avec `BitmapEBDX` via `pbLoadPokemonBitmapSpecies`. Il prévoit également des paramètres par espèce/forme tels que `SPRITESPEED` et `FRAMEANIMATION`. Les strips ne doivent donc pas être découpés, redimensionnés ou convertis sans reprendre les métadonnées et règles de lecture correspondantes.
+
+### 9.2 Anomalies et contrôles supplémentaires nécessaires
+
+| Fichier / forme | Observation | Conséquence |
+|---|---|---|
+| `PYROAR_1`, face shiny | 6 624 × 96 px, contre 6 100 × 100 px pour la face normale ; les bandes ne donnent pas le même nombre apparent de cellules carrées (69 contre 61). | Vérifier le nombre de frames, l'alignement et la boucle d'animation avant import. |
+| `GOLURK_1`, face/dos | Face 2 596 × 118 px (22 cellules carrées apparentes) ; dos 7 740 × 129 px (60 cellules apparentes). | Écart important à confronter à la définition d'animation EBDX et à la fiche de métriques. |
+| `MEOWSTIC_2` et `MEOWSTIC_3` | Les quatre fichiers ont exactement les mêmes SHA-1 dans le dépôt source : les deux entrées utilisent les mêmes images. | Confirme qu'il s'agit d'un doublon technique côté assets, pas de deux jeux de sprites indépendants. Ne pas importer deux copies. |
+| `BARBARACLE_1` | Les deux images shiny sont identiques aux fichiers normaux correspondants selon le SHA-1. | Shiny potentiellement non différencié ; à confirmer visuellement avec le crédit/artiste avant d'utiliser le shiny. |
+| Certaines autres formes (notamment Absol) | Au moins une vue shiny a des dimensions et un format identiques ou très proches de la vue normale ; les seuls en-têtes ne permettent pas de prouver une différence de pixels. | Vérifier visuellement les variantes shiny avant validation finale. |
+
+Pour la plupart des autres strips, largeur/hauteur donne un nombre entier cohérent de cellules carrées et les nombres apparents de frames face/dos concordent. Cette observation n'est pas encore une validation complète du timing ni de la séquence : les boucles `FRAMEANIMATION`, les vitesses `SPRITESPEED`, les métriques d'ancrage et l'ordre des images doivent encore être rapprochés des données EBDX par forme.
+
+### 9.3 Conclusion de compatibilité
+
+Les fichiers sont des PNG transparents et lisibles, mais **ils ne sont pas prêts à être intégrés directement dans le runtime Sunset Arise**. Leurs dimensions horizontales très variables, leurs animations pilotées par les conventions EBDX et les anomalies Pyroar/Golurk imposent une étape de normalisation/mapping documentée.
+
+Aucune conversion, découpe, compression, copie ou modification d'asset n'a été effectuée. Les fichiers du dépôt source restent intacts. Le contrôle de cette étape porte sur l'intégrité et les en-têtes des 160 PNG ; il ne remplace pas une inspection visuelle de chaque frame ni un test dans le moteur final.
