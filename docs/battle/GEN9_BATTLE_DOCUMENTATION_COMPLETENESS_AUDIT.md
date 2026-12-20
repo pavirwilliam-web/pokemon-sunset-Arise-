@@ -49,7 +49,7 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 | Effets de côté et protections | Documentés |
 | Entrée, changement et remplacement après K.-O. | Documentés |
 | Téracristallisation | Analysée mais explicitement exclue de Sunset Arise |
-| Méga-Évolution | Mécanique retenue ; spécification fonctionnelle de base et exigence d'animation dédiées ; contenu et assets à compléter |
+| Méga-Évolution | Mécanique retenue ; Méga-Anneau, obtention des Méga-Gemmes et bouton d'activation en combat documentés ; contenu détaillé et assets à compléter |
 | Événements et tours | Architecture et grands chemins d'exécution documentés |
 | Initialisation et fin d'un combat | États, demandes, équipe initiale et clôture documentés à haut niveau |
 | Formats et rencontres d'aventure | B1 approuvé ; formats simples/doubles, exceptions des Primas l'Arena et niveau adaptatif des dominants consignés |
@@ -163,7 +163,7 @@ Restent à fixer : taux/difficultés par espèce, multiplicateurs des Balls disp
 
 **Statut : dépend du contenu du jeu, non fixé dans ces spécifications.**
 
-La Téracristallisation est exclue de Sunset Arise. La Méga-Évolution est retenue et décrite dans `GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md` ; sa disponibilité selon la progression, les personnages, les espèces, les objets et les exceptions de rencontre devra être reliée aux données de contenu lorsque celles-ci seront définies. Les autres exceptions de rencontres et issues scénarisées seront complétées lorsque le scénario sera disponible.
+La Téracristallisation est exclue de Sunset Arise. La Méga-Évolution est retenue et décrite dans `GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md`. Le protagoniste obtiendra un Méga-Anneau au cours de l'aventure ; les Méga-Gemmes seront notamment découvertes dissimulées dans le monde, attribuées comme récompenses de quêtes et obtenues après certains combats contre des dominants. Le Pokémon compatible devra tenir sa Méga-Gemme, et un bouton dédié permettra au joueur d'activer la Méga-Évolution pendant le combat, sans perdre son attaque du tour. Le moment exact d'obtention du Méga-Anneau, les gemmes précises, leurs emplacements et leurs récompenses associées, ainsi que les espèces, personnages et exceptions de rencontre restent à relier aux données de contenu. Les autres exceptions de rencontres et issues scénarisées seront complétées lorsque le scénario sera disponible.
 
 ## 5. Lacunes de validation technique — distinctes des lacunes de conception
 
