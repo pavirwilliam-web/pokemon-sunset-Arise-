@@ -122,6 +122,7 @@ Les objets spéciaux du Lanceur Miracle de combats multijoueurs ne sont pas repr
 Ce document ne fixe pas :
 - la liste finale des objets disponibles dans le jeu et leur disponibilité dans les boutiques/récompenses ;
 - les quantités, prix et méthodes d'obtention des objets ;
+- la validation des pénalités d'amitié et des durées d'effets temporaires dans les tests numériques ;
 - les messages, animations et détails d'interface ;
 - la formule de capture, ses facteurs détaillés et les animations de capture (B6) ;
 - les règles de progression et de récompenses après combat (B4) ;
@@ -132,52 +133,99 @@ Ce document ne fixe pas :
 
 Cette liste établit le catalogue de référence des objets du sac qui peuvent produire un effet pendant un combat d'aventure. Elle ne signifie pas que chaque objet sera distribué dans Sunset Arise : la disponibilité dans le contenu reste une décision séparée. Les Poké Balls restent détaillées dans B6 ; les objets tenus et les Baies consommées automatiquement relèvent de leur propre système.
 
-### Restauration des PV
+### Restauration des PV — valeurs Noir 2 / Blanc 2
 
-- Potion ; Super Potion ; Hyper Potion ; Potion Max.
-- Eau Fraîche ; Soda Cool ; Limonade ; Lait Meumeu.
-- Poudre Énergie ; Racine Énergie ; Jus de Baie ; Doux Cœur.
-- Bonbon Rage (effet de Potion dans la référence Gen V).
+| Objet | Effet de référence |
+|---|---:|
+| Potion | +20 PV |
+| Super Potion | +50 PV |
+| Hyper Potion | +200 PV |
+| Potion Max | restaure tous les PV |
+| Eau Fraîche | +50 PV |
+| Soda Cool | +60 PV |
+| Limonade | +80 PV |
+| Lait Meumeu | +100 PV |
+| Poudre Énergie | +50 PV ; baisse l'amitié |
+| Racine Énergie | +200 PV ; baisse l'amitié |
+| Jus de Baie | +20 PV |
+| Doux Cœur | +20 PV |
+| Bonbon Rage | +20 PV en Gen V |
+| Guérison (Full Restore) | restaure tous les PV et soigne les problèmes de statut |
 
-Les valeurs sont celles de la référence Noir 2 / Blanc 2 et doivent être conservées dans la base de données des objets, plutôt que codées en dur dans l'interface.
+La Poudre Énergie réduit l'amitié de 5 ou 10 points selon le niveau d'amitié ; la Racine Énergie de 10 ou 15 points. Ces pénalités sont des effets de référence de Gen V, à conserver si ces objets sont retenus dans Sunset Arise. Les PV restaurés ne dépassent jamais les PV max du Pokémon.
 
-### Soins des statuts et altérations traitées par les remèdes
+### Soins des statuts
 
-- Antidote ; Anti-Brûle ; Antigel ; Réveil ; Anti-Para.
-- Total Soin ; Poudre Soin.
-- Vieux Gâteau et Glace Volute (Casteliacone), qui soignent les altérations prévues par leur effet de référence.
+| Objet | Effet |
+|---|---|
+| Antidote | soigne le poison |
+| Anti-Brûle | soigne la brûlure |
+| Antigel | soigne le gel |
+| Réveil | soigne le sommeil |
+| Anti-Para | soigne la paralysie |
+| Total Soin | soigne les problèmes de statut |
+| Poudre Soin | soigne les problèmes de statut ; baisse l'amitié |
+| Lava Cookie | soigne les problèmes de statut |
+| Vieux Gâteau | soigne les problèmes de statut |
+| Glace Volute (Casteliacone) | soigne les problèmes de statut |
+
+La Poudre Soin réduit également l'amitié selon les règles de la médecine amère de Gen V. Les noms et descriptions exacts en français seront harmonisés dans la base de données finale.
 
 ### Rappels
 
-- Rappel ; Rappel Max ; Herbe Rappel ; Cendresacrée.
+| Objet | Effet |
+|---|---|
+| Rappel | réanime un Pokémon K.-O. avec la moitié de ses PV max |
+| Rappel Max | réanime un Pokémon K.-O. avec tous ses PV |
+| Herbe Rappel | réanime avec tous les PV ; baisse l'amitié |
+
+**Cendre Sacrée : exclue du sac en combat.** Malgré sa présence dans la poche Médicaments, elle ne peut être utilisée que hors combat dans les jeux de référence. Elle reste à classer dans les objets de soin hors combat.
 
 ### Restauration des PP
 
-- Huile ; Huile Max ; Élixir ; Max Élixir.
+| Objet | Effet |
+|---|---|
+| Huile (Ether) | restaure jusqu'à 10 PP à une capacité choisie |
+| Huile Max (Max Ether) | restaure tous les PP d'une capacité choisie |
+| Élixir | restaure 10 PP à chacune des capacités du Pokémon |
+| Élixir Max | restaure tous les PP de toutes les capacités du Pokémon |
+
+La restauration est plafonnée au PP maximal courant de chaque capacité. L'objet ne restaure pas les PP au-delà de cette limite.
 
 ### Objets de combat à activation manuelle
 
-- X Attaque ; X Défense ; X Vitesse ; X Précision ; X Spécial (Attaque Spéciale) ; X Sp. Défense.
-- Muscle (Dire Hit) ; Spécial + (Guard Spec.).
+Dans la référence Gen V, les objets X standards augmentent la statistique ciblée d'un cran (+1) :
+
+- X Attaque : Attaque +1 cran.
+- X Défense : Défense +1 cran.
+- X Vitesse : Vitesse +1 cran.
+- X Précision : Précision +1 cran.
+- X Spécial : Attaque Spéciale +1 cran.
+- X Sp. Défense : Défense Spéciale +1 cran.
+- Muscle (Dire Hit) : augmente le taux de coups critiques d'un cran.
+- Spécial + (Guard Spec.) : protège l'équipe du joueur contre les baisses de statistiques provoquées par l'adversaire pendant cinq tours.
+
+Les changements de statistiques restent soumis aux limites habituelles des paliers de combat. Les effets qui disparaissent au retrait du Pokémon suivent le comportement de référence ; la protection de Spécial + est une protection d'équipe temporaire.
 
 **Attention aux flûtes de Noir 2 / Blanc 2 :** les flûtes colorées sont des objets de collection/revente dans cette génération et ne soignent pas les statuts en combat. Elles ne font donc pas partie des objets utilisables au combat de cette référence.
 
-Les effets de ces objets suivent les paliers, durées et conditions de Noir 2 / Blanc 2, sauf exception déjà décidée pour Sunset Arise. Les objets Miracle Shooter/Wonder Launcher et leurs variantes X 2/X 3/X 6 sont exclus : ils appartiennent à un système spécial multijoueur qui n'est pas dans le périmètre des combats d'aventure.
+Les objets Miracle Shooter/Wonder Launcher et leurs variantes X 2/X 3/X 6 sont exclus : ils appartiennent à un système spécial multijoueur qui n'est pas dans le périmètre des combats d'aventure.
 
 ### Objets de fuite pour les combats sauvages
 
 - Poké Poupée (Poké Doll) ; Queue Skitty (Fluffy Tail) ; Poké Toy.
 
-Ils ne peuvent jamais contourner les interdictions de fuite propres à Sunset Arise.
+Ils provoquent la fuite d'un combat contre un Pokémon sauvage dans la référence. Ils ne peuvent jamais contourner les interdictions de fuite propres à Sunset Arise ; ils sont sans effet dans les combats contre dresseurs, dominants, boss et gardiens de temple.
 
 ### Objets volontairement séparés de cet inventaire
 
 - Poké Balls : spécification B6.
+- Cendre Sacrée : objet de soin hors combat uniquement.
 - Baies tenues et déclenchements automatiques : système des objets tenus ; elles ne sont pas traitées comme des consommables activés depuis le sac dans cette liste.
 - Vitamines, objets d'évolution, objets de quête, objets clés, objets de soin hors combat, CT/CS et objets de progression : inventaire global du jeu, pas actions du sac de combat.
 - Objets tenus : spécification dédiée, y compris les interactions avec les capacités et les transformations.
 
-**Statut :** catalogue de référence des familles utilisables en combat établi. La liste finale des objets retenus dans le contenu Sunset Arise, les quantités, prix, méthodes d'obtention et valeurs personnalisées éventuelles restent à définir dans l'inventaire global.
+**Statut :** effets numériques et principaux effets de référence consignés pour les familles d'objets ci-dessus. La liste finale des objets retenus dans le contenu Sunset Arise, les quantités, prix, méthodes d'obtention et éventuelles valeurs personnalisées restent à définir dans l'inventaire global.
 
 ## 12. Sources de référence
 
