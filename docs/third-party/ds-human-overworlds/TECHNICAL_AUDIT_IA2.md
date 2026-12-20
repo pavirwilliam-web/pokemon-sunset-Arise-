@@ -122,9 +122,9 @@ Huit cent quatre-vingt-treize PNG ont été téléchargés individuellement depu
 | 384 × 256 | 1 |
 | 512 × 384 | 1 |
 
-Soixante-deux images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 743 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 321 autres PNG n'ont pas encore été téléchargés ni mesurés.
+Soixante-deux images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 893 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 171 autres PNG n'ont pas encore été téléchargés ni mesurés.
 
-Pour les 265 fichiers ayant fait l'objet du contrôle structurel approfondi, le parcours de chunks confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. Les 478 autres fichiers mesurés n'ont pas bénéficié de ce contrôle approfondi. **Aucun de ces contrôles n'est un décodage complet des flux IDAT ; ils ne constituent donc pas un test exhaustif de corruption PNG.**
+Pour les 265 fichiers ayant fait l'objet du contrôle structurel approfondi, le parcours de chunks confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. Les 628 autres fichiers mesurés n'ont pas bénéficié de ce contrôle approfondi. **Aucun de ces contrôles n'est un décodage complet des flux IDAT ; ils ne constituent donc pas un test exhaustif de corruption PNG.**
 
 ## 4. Contrôle des doublons et de l'intégrité
 
