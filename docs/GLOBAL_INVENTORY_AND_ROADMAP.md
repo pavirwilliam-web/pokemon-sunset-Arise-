@@ -1019,3 +1019,21 @@ Constats supplémentaires sur ces neuf fichiers :
 5. Ne lancer aucun import automatisé tant que les fichiers concernés, leur provenance et leurs droits ne sont pas vérifiés individuellement.
 
 **Statut :** périmètre DS confirmé et première cartographie des ressources documentée ; aucune ressource humaine intégrée ; autorisations encore nécessaires pour les principales collections communautaires.
+
+
+#### 10.13.4. Démarche de demande d'autorisation
+
+Les pages de ressources ne fournissent pas de licence autorisant la republication. Les profils publics identifiés sont :
+- PurpleZaffre : https://eeveeexpo.com/members/57/ (auteur des packs ULTIMATE Gen 4, ULTIMATE Gen 5 et Gen 4-5 Beta).
+- VanillaSunshine : https://eeveeexpo.com/resources/authors/601/ (auteur du pack ALL Official Gen 4 Overworld Sprites ; la page de ressource permet de le contacter via Eevee Expo et mentionne également un ancien contact Discord).
+
+Demande à adresser séparément à chaque auteur, en citant précisément les ressources concernées et en demandant une réponse explicite couvrant :
+1. téléchargement et extraction des fichiers du pack ;
+2. modification, conversion, redimensionnement, renommage et réorganisation technique ;
+3. intégration des fichiers dans Pokémon Sunset Arise ;
+4. republication des fichiers modifiés ou non dans le dépôt GitHub public du projet ;
+5. distribution du jeu sur navigateur et Android, y compris si le jeu devient commercial ou reçoit des dons ;
+6. conservation des crédits et de la provenance de chaque artiste/contributeur ;
+7. éventuelles limites (fichiers exclus, formats, attribution, usage commercial, durée, révocation).
+
+**État au 20 décembre 2026 :** les coordonnées publiques/profils sont identifiés ; aucune demande n'a été envoyée et aucune nouvelle permission n'a été obtenue. Les messages de demande doivent être envoyés par le propriétaire du projet depuis son compte Eevee Expo. Ne pas importer les packs avant réception et archivage d'une réponse affirmative couvrant explicitement la republication publique et les usages prévus.
