@@ -99,6 +99,19 @@ Certaines capacités créent ou modifient un effet global :
 
 L'état météo déclaré et la météo effective ne sont pas toujours identiques : une capacité peut en masquer les effets. Les capacités de météo forte ont des règles de priorité propres ; ne pas appliquer un simple « dernière météo gagne ».
 
+### 3.5.1 Activation d'un talent après un changement de forme
+
+Lorsqu'une Méga-Évolution réussit, le talent de la forme Méga remplace immédiatement le talent précédent. Le moteur termine proprement les effets qui dépendaient de l'ancien talent, installe le nouveau talent, puis déclenche les événements correspondant réellement à l'acquisition ou à l'activation de ce nouveau talent.
+
+Il ne faut ni rejouer indistinctement tous les effets d'entrée sur le terrain, ni laisser l'ancien talent actif après la transformation. Les talents dont l'effet se déclenche lorsqu'ils sont obtenus ou activés doivent fonctionner selon leur règle canonique. Exemples importants :
+- Intimidation peut se déclencher lorsqu'un Pokémon acquiert ce talent par un changement de capacité ou une Méga-Évolution.
+- Un talent de météo porté par la forme Méga, notamment Souffle Delta pour Méga-Rayquaza, installe ou tente d'installer sa météo au moment prévu.
+- Les talents continus ou modificateurs de calcul (par exemple Griffes Dures) s'appliquent aux actions résolues après la transformation, sans message artificiel d'entrée.
+
+La Primo-Résurgence remplace également le talent de la forme normale par le talent de la forme Primo au déclenchement automatique. Son timing spécifique est défini dans la spécification Primo-Résurgence et la matrice de compatibilité.
+
+Le hook `onAnyAfterMega` est un événement global distinct de l'activation du talent propre à la forme Méga. Il doit être distribué une fois après une Méga-Évolution réussie pour les capacités qui le déclarent, notamment Opportuniste. Il ne doit pas être déclenché lors d'une Primo-Résurgence ni lors d'un changement de forme ordinaire.
+
 ### 3.6 Capacités de contact et réactions
 
 Elles se déclenchent lors d'un contact, d'un coup reçu, d'un K.-O. ou d'un changement :
