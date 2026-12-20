@@ -140,6 +140,73 @@ Le catalogue compte **92 Méga-Gemmes pour 86 espèces**. Ce nombre d'objets ne 
 
 Cette vérification confirme l'association de référence des objets, mais ne décide pas encore si les espèces, les formes et les objets seront tous présents dans Sunset Arise.
 
+### Correspondance forme Z-A → Méga-Gemme
+
+Le tableau ci-dessous relie chaque profil officiel Z-A / Mega Dimension au nom d'objet technique PokeAPI présent dans l'inventaire. Les formes alternatives qui partagent une même gemme sont répétées explicitement afin que la relation forme-objet soit non ambiguë.
+
+| Forme technique | Espèce / variante | Identifiant de Méga-Gemme | Nom français de l'inventaire |
+|---|---|---|---|
+| `clefable-mega` | Mélofée? | `clefablite` | Mélodelfite |
+| `victreebel-mega` | Empiflor | `victreebelite` | Empiflorite |
+| `starmie-mega` | Staross | `starminite` | Starossite |
+| `dragonite-mega` | Dracolosse | `dragoninite` | Dracolossite |
+| `meganium-mega` | Méganium | `meganiumite` | Méganiumite |
+| `feraligatr-mega` | Aligatueur | `feraligite` | Aligatueurite |
+| `skarmory-mega` | Airmure | `skarmorite` | Airmurite |
+| `froslass-mega` | Momartik | `froslassite` | Momartikite |
+| `emboar-mega` | Roitiflam | `emboarite` | Roitiflamite |
+| `excadrill-mega` | Minotaupe | `excadrite` | Minotaupite |
+| `scolipede-mega` | Brutapode | `scolipite` | Brutapodite |
+| `scrafty-mega` | Baggaïd | `scraftinite` | Baggaïdite |
+| `eelektross-mega` | Ohmassacre | `eelektrossite` | Ohmassacrite |
+| `chandelure-mega` | Lugulabre | `chandelurite` | Lugulabrite |
+| `chesnaught-mega` | Blindépique | `chesnaughtite` | Blindépiquite |
+| `delphox-mega` | Goupelin | `delphoxite` | Goupelinite |
+| `greninja-mega` | Amphinobi | `greninjite` | Amphinolite |
+| `pyroar-mega` | Némélios | `pyroarite` | Néméliosite |
+| `floette-mega` | Floette Éternelle | `floettite` | Floettite |
+| `malamar-mega` | Sepiatroce | `malamarite` | Sepiatrocite |
+| `barbaracle-mega` | Golgopathe | `barbaracite` | Golgopathite |
+| `dragalge-mega` | Kravarech | `dragalgite` | Kravarekite |
+| `hawlucha-mega` | Brutalibré | `hawluchanite` | Brutalibrite |
+| `zygarde-mega` | Zygarde (Forme Parfaite requise dans Z-A) | `zygardite` | Zygardite |
+| `drampa-mega` | Draïeul | `drampanite` | Draïeulite |
+| `falinks-mega` | Hexadron | `falinksite` | Hexadronite |
+| `raichu-mega-x` | Raichu X | `raichunite-x` | Raichuïte X |
+| `raichu-mega-y` | Raichu Y | `raichunite-y` | Raichuïte Y |
+| `chimecho-mega` | Éoko | `chimechite` | Éokite |
+| `absol-mega-z` | Absol Z | `absolite-z` | Absolite Z |
+| `staraptor-mega` | Étouraptor | `staraptite` | Étouraptorite |
+| `garchomp-mega-z` | Carchacrok Z | `garchompite-z` | Carchacrokite Z |
+| `lucario-mega-z` | Lucario Z | `lucarionite-z` | Lucarite Z |
+| `heatran-mega` | Heatran | `heatranite` | Heatranite |
+| `darkrai-mega` | Darkrai | `darkranite` | Darkraïte |
+| `golurk-mega` | Golemastoc | `golurkite` | Golemastokite |
+| `meowstic-male-mega` | Mistigrix | `meowsticite` | Mistigrixite |
+| `crabominable-mega` | Crabominable | `crabominite` | Crabominablite |
+| `golisopod-mega` | Sarmuraï | `golisopite` | Sarmuraïte |
+| `magearna-mega` | Magearna | `magearnite` | Magearnite |
+| `magearna-original-mega` | Magearna (couleur originelle) | `magearnite` | Magearnite (gemme partagée) |
+| `zeraora-mega` | Zeraora | `zeraorite` | Zeraorite |
+| `scovillain-mega` | Scovilain | `scovillainite` | Scovilainite |
+| `glimmora-mega` | Floréclat | `glimmoranite` | Floréclatite |
+| `tatsugiri-curly-mega` | Nigirigon (forme Courbée) | `tatsugirinite` | Nigirigonite |
+| `tatsugiri-droopy-mega` | Nigirigon (forme Affaissée) | `tatsugirinite` | Nigirigonite (gemme partagée) |
+| `tatsugiri-stretchy-mega` | Nigirigon (forme Étendue) | `tatsugirinite` | Nigirigonite (gemme partagée) |
+| `baxcalibur-mega` | Glaivodo | `baxcalibrite` | Glaivodite |
+| `meowstic-female-mega` | Mistigrix femelle (ligne technique non officielle distincte) | `meowsticite` | Mistigrixite (même gemme ; ne crée pas de forme officielle supplémentaire) |
+
+**Contrôle de couverture :**
+- 48 profils officiels Z-A / Mega Dimension sont reliés à **45 Méga-Gemmes distinctes**.
+- Les trois formes de Tatsugiri partagent une seule Nigirigonite.
+- Les deux couleurs de Magearna partagent une seule Magearnite.
+- Les formes X/Y de Raichu utilisent deux gemmes distinctes ; les formes Z d'Absol, Carchacrok et Lucario utilisent leurs gemmes Z dédiées.
+- La ligne technique femelle de Mistigrix est conservée à titre de compatibilité des données, mais n'est pas comptée comme une forme officielle distincte.
+- Les 45 gemmes Z-A, ajoutées aux 47 gemmes des formes historiques (Rayquaza exclu), donnent les **92 Méga-Gemmes** de l'inventaire.
+- **Rayquaza** reste l'exception : Draco-Ascension, sans Méga-Gemme.
+
+Les associations et noms d'objets sont recoupés avec le tableau de Mega Dimension de Bulbapedia et l'inventaire des Méga-Gemmes. Les traductions françaises du tableau restent celles de l'inventaire PokeAPI ; leur validation officielle française est un contrôle séparé.
+ 
 ## 4. Objets de Primo-Résurgence
 
 Les données PokeAPI du dépôt comprennent aussi les deux orbes :
