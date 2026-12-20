@@ -118,6 +118,42 @@ Pour chaque catégorie, indiquer :
 
 **Bilan de remise :** les deux livrables (`TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`) ont été remis et leur cohérence a fait l'objet d'un audit croisé. Les 1 064 dimensions sont renseignées ; les limites de contrôle restent explicites. La mission d'inventaire technique est donc livrée, mais la certification complète des PNG et l'inspection visuelle exhaustive ne sont pas acquises. IA2 attend une nouvelle instruction avant tout autre travail.
 
+### Troisième mission : inventaire général détaillé du jeu hors combat — EN COURS
+
+**Autorisation du propriétaire :** IA numéro 2 commence cette mission immédiatement, en parallèle de la clôture de la documentation des mécaniques par IA numéro 1. Il n'est pas nécessaire d'attendre la fin de cette documentation pour inventorier les ressources et systèmes hors combat.
+
+**Point de départ obligatoire :** réutiliser le rapport déjà accepté `docs/GENERAL_ASSETS_AUDIT.md`, les deux livrables de l'audit DS et les inventaires existants. Ne pas recommencer les comptages déjà établis sans raison ; vérifier leur actualité et compléter les lacunes.
+
+**Objectif :** produire un inventaire factuel, aussi complet que possible, de tout ce qui existe déjà dans le dépôt et de tout ce qui sera nécessaire au jeu hors combat, sans commencer le développement.
+
+**Périmètre à couvrir :**
+1. Région, île, villes, routes, cartes, zones, décors et données cartographiques.
+2. Protagoniste, personnages, PNJ, sprites humains et animations d'exploration.
+3. Sprites Pokémon d'exploration, formes, variantes, correspondances d'identifiants et métadonnées.
+4. Interfaces, menus, HUD, sac, équipe, Pokédex, carte, dialogues et navigation mobile.
+5. Musiques, ambiances, bruitages et effets sonores : formats, durées, fréquence, organisation et éventuelles licences.
+6. Objets, icônes, illustrations, polices et autres ressources visuelles.
+7. Données et systèmes hors combat : dialogues, événements, quêtes, rencontres, boutiques, soins, progression du protagoniste, sauvegardes, paramètres, localisation et distribution.
+8. Code, bibliothèques, outils et formats déjà présents qui pourraient soutenir ces systèmes, sans choisir encore le moteur final.
+
+**Pour chaque ressource ou famille :** indiquer le chemin exact, le nombre de fichiers, le format et les dimensions/métadonnées pertinentes, le niveau de contrôle réellement effectué, l'état (utilisable en l'état, incomplet, provisoire, à convertir, à vérifier, absent/non trouvé), les dépendances, les crédits et les restrictions connues. Distinguer clairement constat, hypothèse et besoin futur. Ne pas présenter « non trouvé dans le dépôt » comme « inexistant » sans preuve.
+
+**Livrables :**
+- Mettre à jour le rapport général existant si cela évite les doublons.
+- Préparer un index structuré central (CSV ou JSON) des ressources et systèmes inventoriés, en privilégiant une source de données unique plutôt que plusieurs listes redondantes.
+- Fournir une synthèse des éléments disponibles, manquants, incertains et des décisions à prendre.
+- Signaler explicitement les catégories qui nécessitent encore une inspection visuelle, une lecture binaire, un test de lecture audio ou un contrôle dans un moteur.
+
+**Limites :**
+- Ne modifier, déplacer, supprimer, convertir ou importer aucun asset source.
+- Ne modifier aucun document de `docs/battle/` et ne pas intervenir sur les spécifications de combat.
+- Ne pas coder de moteur, de lecteur d'animation ou de système de jeu.
+- Ne pas inventer le scénario ni sélectionner les personnages ou Pokémon du contenu.
+- Ne pas choisir définitivement le moteur ni prendre de décisions créatives à la place du propriétaire.
+- Ne jamais toucher à l'ancien projet Toryguite.
+
+IA numéro 2 travaille sur cet inventaire jusqu'à remise d'un livrable consolidé, puis attend la revue et les instructions de coordination.
+
 ### Livrable attendu
 
 Créer un rapport d'audit séparé, après avoir annoncé le chemin proposé et vérifié qu'il ne chevauche aucun fichier déjà utilisé. Le rapport doit distinguer clairement :
@@ -155,9 +191,10 @@ Le projet est toujours en phase de documentation, d'inventaire, de recherche de 
 Les documents de combat B1 à B8 ont été développés à des degrés divers, mais cela ne signifie pas que tous les contenus du jeu sont documentés ni que le moteur est implémenté. Le scénario reste en conception et plusieurs éléments du contenu global restent à inventorier ou définir.
 
 Ordre de travail confirmé par le propriétaire du projet :
-1. compléter la documentation des mécaniques et données du jeu, en commençant notamment par le système de combat ;
-2. compléter l'inventaire et la documentation de l'ensemble des autres éléments du jeu : scénario, personnages, région, cartes, quêtes, assets, sons, sauvegardes, distribution et autres systèmes ;
-3. commencer le développement du moteur de jeu et du moteur de combat seulement lorsque la documentation et les éléments auront été complétés et validés.
+1. IA numéro 1 termine et valide méthodiquement la documentation des mécaniques et données du jeu ;
+2. en parallèle, IA numéro 2 poursuit et consolide l'inventaire général des ressources et systèmes hors combat ;
+3. réunir, contrôler et valider la documentation et l'inventaire avant de passer à la conception de l'architecture ;
+4. commencer le développement du moteur de jeu et du moteur de combat seulement après validation de l'architecture et autorisation explicite du propriétaire.
 
 Aucune IA ne doit commencer le développement du moteur avant une autorisation explicite du propriétaire du projet.
 
