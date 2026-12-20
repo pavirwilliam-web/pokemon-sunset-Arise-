@@ -275,3 +275,10 @@ Le runtime Sunset Arise devra reprendre ces principes dans un manifeste de donn�
 ## 14. Métadonnées EBDX des 40 formes Méga extraites
 
 Décodage de `Data/pokemon.ebdx` (Ruby Marshal) : 40/40 clés de formes retrouvées. Les fiches contiennent les offsets de position Enemy X/Y (face), Player X/Y (dos) et altitude ; l'altitude est 0 pour les 40. Aucun réglage individuel `SCALE`, `BACKSCALE`, `SPRITESPEED`, `FRAMEANIMATION`, `ANCHOR` ou `BACKANCHOR` n'est défini pour ces formes. Le code applique les valeurs communes : échelle face/dos 2, vitesse transmise 2, boucles et ancrages par défaut. Les offsets exacts sont dans la section 11 de `MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`. Le nombre/ordre/durée des frames reste inconnu car l'implémentation de `BitmapEBDX` n'a pas été retrouvée. Aucun asset importé.
+
+
+## 15. Algorithme BitmapEBDX retrouvé — correction de l'analyse précédente
+
+La classe `BitmapEBDX` a été retrouvée dans `EBDX Wrapper.rb`. Elle découpe la planche horizontalement en cellules carrées dont le côté est la hauteur du PNG ; le nombre de cellules est `ceil(largeur/hauteur)`. Une boucle personnalisée concatène des plages de frames inclusives répétées selon leur paramètre `repeat`.
+
+Correction importante : le `2` transmis par le chargeur est `@frameSkip`, pas le réglage `@speed = 2`. Pour les 40 formes, `@frameSkip=2` et `@speed=1` (normal) ; le délai est calculé avec le multiplicateur 2 et le facteur `Graphics.frame_rate/40`, soit environ 10 frames de sprite par seconde à cadence stable. La section 12 du document détaillé décrit l'algorithme, la correction de l'interprétation précédente et les règles de transposition au futur runtime. Aucun asset n'a été importé.
