@@ -10,7 +10,7 @@ Livrables : `TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`.
 
 L'arbre Git complet a été lu (`truncated=false`). Il contient 1 067 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
 
-**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Cinquante-huit PNG ont été téléchargés en base64 depuis GitHub, leur en-tête PNG a été décodé et leurs dimensions réelles relevées. Ces 58 fichiers ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 1 006 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
+**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Soixante-sept PNG ont été téléchargés en base64 depuis GitHub, leur en-tête PNG a été décodé et leurs dimensions réelles relevées. Ces 67 fichiers ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 997 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
 
 ## 2. Inventaire par pack
 
@@ -95,18 +95,18 @@ Cette classification est une aide au tri, pas une validation sémantique de chaq
 
 ## 3. Dimensions et format réellement contrôlés
 
-Cinquante-huit PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 58 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
+Soixante-sept PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 67 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
 
-| Dimensions | Nombre d'échantillons mesurés |
+| Dimensions | Nombre de fichiers mesurés |
 |---|---:|
-| 256 × 256 | 49 |
+| 256 × 256 | 58 |
 | 128 × 32 | 3 |
 | 128 × 128 | 3 |
 | 512 × 64 | 1 |
 | 256 × 64 | 1 |
 | 384 × 320 | 1 |
 
-Les 58 images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans tous les fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 1 006 autres PNG n'ont pas encore été téléchargés ni mesurés.
+Cinquante images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 67 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 997 autres PNG n'ont pas encore été téléchargés ni mesurés.
 
 Le parcours de chunks effectué sur cet échantillon confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. **Ce contrôle n'est pas un décodage complet des flux IDAT et ne constitue donc pas un test exhaustif de corruption PNG.**
 
@@ -148,7 +148,7 @@ Les autorisations sont rapportées par le propriétaire du projet comme des perm
 
 ## 8. Échantillons visuels consultés
 
-**58 fichiers** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. L'échantillon couvre les trois packs et plusieurs familles : personnages/PNJ, variantes d'action, Pokémon non humains, objets, effets et autotiles/décors.
+**67 fichiers** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. L'échantillon couvre les trois packs et plusieurs familles : personnages/PNJ, variantes d'action, Pokémon non humains, objets, effets et autotiles/décors.
 
 Exemples représentatifs : `NPC_201_Dawn_bike.png`, `NPC_202_Dawn_run.png`, `boy_fish_offset.png`, `Beach1.png`, `SeaRock.png`, `Object_Plasma_Flag.png` et `Pokemon_Sudowoodo_Roadblock.png`.
 
@@ -158,7 +158,7 @@ Aucun PNG, TXT source, asset de combat, document de combat ou script de jeu n'a 
 
 ## 10. Contrôles restant nécessaires avant clôture complète
 
-1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 1 006 fichiers restants.
+1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 997 fichiers restants.
 2. Décoder complètement chaque PNG pour repérer les fichiers corrompus ou anormalement encodés.
 3. Vérifier la transparence effective et les bordures/cadrages pour chaque famille.
 4. Inspecter des échantillons supplémentaires si les dimensions ou conventions observées révèlent de nouvelles familles.
