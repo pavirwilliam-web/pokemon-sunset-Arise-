@@ -159,7 +159,8 @@ Les valeurs sont celles de la référence Noir 2 / Blanc 2 et doivent être cons
 
 - X Attaque ; X Défense ; X Vitesse ; X Précision ; X Spécial (Attaque Spéciale) ; X Sp. Défense.
 - Muscle (Dire Hit) ; Spécial + (Guard Spec.).
-- Flûte Bleue (sommeil) ; Flûte Jaune (confusion) ; Flûte Rouge (attraction).
+
+**Attention aux flûtes de Noir 2 / Blanc 2 :** les flûtes colorées sont des objets de collection/revente dans cette génération et ne soignent pas les statuts en combat. Elles ne font donc pas partie des objets utilisables au combat de cette référence.
 
 Les effets de ces objets suivent les paliers, durées et conditions de Noir 2 / Blanc 2, sauf exception déjà décidée pour Sunset Arise. Les objets Miracle Shooter/Wonder Launcher et leurs variantes X 2/X 3/X 6 sont exclus : ils appartiennent à un système spécial multijoueur qui n'est pas dans le périmètre des combats d'aventure.
 
