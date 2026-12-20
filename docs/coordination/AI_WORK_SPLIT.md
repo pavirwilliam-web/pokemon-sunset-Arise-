@@ -65,13 +65,15 @@ Le rapport `docs/third-party/ds-human-overworlds/TECHNICAL_AUDIT_IA2.md` précis
 
 **Statut :** la couverture de l'index et les mesures dimensionnelles sont terminées. Les contrôles approfondis restants doivent être distingués de ces mesures et consignés sans extrapolation. Aucun asset source ne doit être modifié, converti, déplacé ou importé. IA2 attend la validation du livrable avant toute nouvelle mission.
 
-### Blocage technique signalé par IA2 — accès aux binaires PNG (20 décembre 2026)
+### Résolution du blocage technique et progression IA2 — 20 décembre 2026
 
-Lors de la reprise de l'audit dans cette session, la lecture directe des blobs PNG par l'outil GitHub de récupération de fichiers a échoué avec **HTTP 400 : « GitHub Fetch only accepts UTF-8 text »**. Cet outil restitue les fichiers texte, mais ne fournit pas le contenu binaire PNG exploitable pour un nouveau décodage pixel par pixel. Une tentative d'ouverture directe d'un PNG brut via l'outil web n'a pas non plus fourni de contenu accessible.
+Le premier accès aux blobs PNG par la récupération GitHub en texte avait échoué avec **HTTP 400 : « GitHub Fetch only accepts UTF-8 text »**. Une méthode alternative a été trouvée : récupérer chaque fichier avec l'encodage **Base64**, puis afficher l'image pour inspection.
 
-**Conséquence précise :** ce blocage concerne la reprise des contrôles approfondis dans l'environnement actuel ; il ne remet pas en cause les 1 064 lignes d'index ni les dimensions IHDR déjà consignées dans le livrable. En revanche, IA2 ne doit pas prétendre avoir réalisé dans cette reprise le décodage complet des 1 064 flux IDAT, la mesure de la transparence effective par pixel ou une inspection visuelle exhaustive.
+**Résultat vérifié :** 150 PNG consécutifs du début de l'index (pack PurpleZaffre Gen 4, dossier `All Official Overworlds`, entrées NPC_001 à NPC_149) ont été récupérés et affichés avec succès dans la reprise. Après déduction des 14 recoupements avec les 62 échantillons déjà inscrits, l'index et le rapport recensent désormais **198 PNG uniques inspectés visuellement**. Les 150 fichiers de cette tranche montrent une organisation apparente en 4 colonnes × 4 rangées ; pour les planches de 256 × 256, les cellules candidates sont de 64 × 64. Il s'agit d'une observation visuelle, pas d'une validation du mapping des directions, de l'ordre des frames ou de leur cadence.
 
-**À résoudre avant de poursuivre ces contrôles :** établir et tester une méthode fiable de téléchargement/lecture des binaires PNG, puis consigner les contrôles réellement exécutés et leurs résultats. En attendant, le statut reste celui indiqué ci-dessus : index et dimensions terminés, contrôles approfondis partiellement ouverts. Aucun asset source ne doit être modifié, converti, déplacé ou importé.
+**Le blocage d'accès binaire est levé, mais l'audit n'est pas achevé :** le décodage exhaustif des flux IDAT des 1 064 PNG, la mesure programmatique de la transparence effective pixel par pixel et l'inspection visuelle des 866 autres fichiers restent à effectuer. Le canal alpha signalé dans l'en-tête PNG ne prouve pas que les pixels de fond soient transparents.
+
+Aucun asset source ne doit être modifié, converti, déplacé ou importé. Les contrôles et limites doivent continuer à être consignés sans extrapolation.
 
 ### Première mission : audit statique général — TERMINÉE ET VALIDÉE
 
