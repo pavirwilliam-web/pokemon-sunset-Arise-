@@ -67,14 +67,14 @@ Les divisions entières et arrondis intermédiaires suivent la référence Gen V
 
 Le cas publié par Bulbapedia sert de vecteur de contrôle arithmétique pour le terme de base et le multiplicateur de provenance :
 
-- Pokémon vaincu : Zekrom, niveau 62, rendement de base (b=306).
+- Pokémon vaincu : Zekrom, niveau 62, rendement de base `b = 306`.
 - Pokémon bénéficiaire : niveau 55 ; combat sauvage ; un seul participant ; aucun Exp. Share, Œuf Chance ou pouvoir d'expérience.
-- (L=62), (L_p=55), (X=2L+10=134), (Y=L+L_p+10=127).
-- Après l'arrondi des racines carrées à la précision Gen V (multiple de (1/4096)) et le calcul des termes entiers : (N=207857), (D=181766).
-- Terme de base : (lfloor 306 × 62 / 5 floor = 3794).
-- Terme mis à l'échelle : (lfloor 3794 × 207857 / 181766 floor = 4338).
-- Ajout de la constante : (4338+1=4339) XP.
-- Si le Pokémon bénéficiaire est un Pokémon échangé provenant d'une version de langue différente : arrondi Gen V de (4339 × 6963/4096), soit **7 376 XP**.
+- Niveaux : `L = 62`, `Lp = 55`, `X = 2L + 10 = 134`, `Y = L + Lp + 10 = 127`.
+- Après l'arrondi des racines carrées à la précision Gen V (multiple de `1/4096`) et le calcul des termes entiers : `N = 207857`, `D = 181766`.
+- Terme de base : `floor(306 × 62 / 5) = 3794`.
+- Terme mis à l'échelle : `floor(3794 × 207857 / 181766) = 4338`.
+- Ajout de la constante : `4338 + 1 = 4339` XP.
+- Si le Pokémon bénéficiaire est un Pokémon échangé provenant d'une version de langue différente : arrondi Gen V de `4339 × 6963/4096`, soit **7 376 XP**.
 
 **Résultat attendu du test :** 4 339 XP sans bonus de provenance ; 7 376 XP avec le bonus d'échange interlangue. Ce vecteur contrôle le calcul de base et le multiplicateur interlangue. Il ne certifie pas à lui seul les cas avec bonus de Dresseur, Exp. Share, Œuf Chance, pouvoir d'expérience, plusieurs participants ou plafond B2W2 ; ces cas nécessitent des vecteurs distincts avant implémentation.
 
