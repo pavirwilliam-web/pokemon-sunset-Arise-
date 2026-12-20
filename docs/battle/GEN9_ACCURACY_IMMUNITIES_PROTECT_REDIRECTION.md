@@ -168,8 +168,8 @@ Ces effets protègent le côté entier, pas seulement le Pokémon qui les a acti
 |---|---|
 | Garde Large | Attaques de zone qui visent plusieurs Pokémon. |
 | Prévention | Attaques de priorité positive, y compris priorité obtenue par certaines capacités. |
-| Bouclier Royal / Crafty Shield | Attaques de statut ciblées, avec exceptions codées. |
-| Blocage / Mat Block | Attaques dirigées contre le côté, selon les conditions spécifiques de Mat Block. |
+| Bouclier Malin (Crafty Shield) | Attaques de statut ciblées, avec exceptions codées. |
+| Tatami Shield (Mat Block) | Attaques dirigées contre le côté, selon les conditions spécifiques de Tatami Shield. |
 
 Le code Gen9 inspecté définit les callbacks `onTryHit` de ces conditions avec leur priorité. Elles renvoient un résultat qui arrête l'attaque et peuvent vérifier `checkMoveBypassesProtect`.
 
@@ -177,7 +177,7 @@ Précisions :
 - Garde Large filtre selon le type de cible de l'attaque (`allAdjacent` ou `allAdjacentFoes`) ;
 - Prévention filtre les attaques dont la priorité effective est supérieure à 0,1 ;
 - Mat Block possède une condition d'activation liée au premier tour actif de l'utilisateur ;
-- Crafty Shield est signalé non standard dans ce snapshot Gen9 et ne doit pas être inclus automatiquement dans le contenu d'aventure.
+- Bouclier Malin (Crafty Shield) et Tatami Shield sont signalés non standards dans ce snapshot Gen9 et ne doivent pas être inclus automatiquement dans le contenu d'aventure.
 
 ## 8. Redirections
 
@@ -189,13 +189,13 @@ Le répartiteur trie les gestionnaires de redirection par priorité, vitesse et 
 
 ### Follow Me et Rage Powder
 
-**Rugissement / Follow Me** (Follow Me dans les données) :
+**Par Ici (Follow Me)** :
 - pose un effet de côté Pokémon pour le tour ;
 - utilise `onFoeRedirectTarget` ;
 - redirige les attaques ennemies valides vers son utilisateur ;
 - ne redirige pas si l'utilisateur est en Chute Libre ou si la cible n'est pas valide.
 
-**Poudre Fureur / Rage Powder** :
+**Poudre Fureur (Rage Powder)** :
 - même principe de redirection pour le tour ;
 - exige que l'attaquant ait une immunité poudre valide ;
 - ne redirige pas si son utilisateur est en Chute Libre ;
