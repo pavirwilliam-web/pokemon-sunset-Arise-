@@ -528,3 +528,80 @@ Le README PokeAPI indique que les GIF Showdown sont des sprites de combat conçu
 3. Traiter les 10 Paradoxes absents comme lacunes prioritaires du Pokédex.
 4. Passer ensuite à la recherche des 40 formes Méga absentes, en exigeant pour chacune face, dos, chromatique face et chromatique dos.
 5. Ne pas confondre existence d'un fichier, qualité visuelle adaptée à HGSS et droit de réutilisation.
+
+
+## 10. Recherche des 17 Méga manquantes du jeu principal Z-A — première passe (20 décembre 2026)
+
+Objectif demandé : trouver, pour chacune des 17 formes absentes de l'archive PokeAPI Showdown, un ensemble aussi proche que possible du cahier des charges : pixel art, animation, face, dos, chromatique face et chromatique dos.
+
+### Source de recherche principale : PokeStats
+
+PokeStats propose des pages d'archives de sprites individuelles pour les Méga Z-A. Selon la page, les ressources sont séparées en plusieurs familles qui ne doivent pas être confondues :
+- rendus officiels de Pokémon Champions / Legends: Z-A, y compris des WebP animés de face, dos, chromatique et dos chromatique ;
+- sprites communautaires pixelisés de style Pokémon Noir/Blanc, parfois avec les quatre GIF animés ;
+- sprites Showdown, parfois incomplets (ex. animation frontale seulement) ;
+- images fixes officielles et icônes.
+
+**Important : un WebP animé de rendu 3D n'est pas un sprite pixel art HGSS/NDS.** Il peut servir de référence visuelle ou de solution de remplacement, mais il ne satisfait pas le besoin artistique pixelisé. Une page qui affiche quatre images fixes ne prouve pas l'existence de quatre animations.
+
+Pages de référence repérées pour les 17 formes :
+- Mega Excadrill : https://pokestats.gg/sprites/excadrill-mega
+- Mega Scolipede : https://pokestats.gg/sprites/scolipede-mega
+- Mega Scrafty : https://pokestats.gg/sprites/scrafty-mega
+- Mega Eelektross : https://pokestats.gg/sprites/eelektross-mega
+- Mega Chandelure : https://pokestats.gg/pokemon/chandelure-mega
+- Mega Chesnaught : https://pokestats.gg/pokemon/chesnaught-mega
+- Mega Delphox : https://pokestats.gg/pokemon/delphox-mega
+- Mega Greninja : https://pokestats.gg/pokemon/greninja-mega
+- Mega Pyroar : https://pokestats.gg/sprites/pyroar-mega
+- Mega Floette : https://pokestats.gg/sprites/floette-mega
+- Mega Malamar : https://pokestats.gg/sprites/malamar-mega
+- Mega Barbaracle : https://pokestats.gg/sprites/barbaracle-mega
+- Mega Dragalge : https://pokestats.gg/sprites/dragalge-mega
+- Mega Hawlucha : https://pokestats.gg/sprites/hawlucha-mega
+- Mega Zygarde : https://pokestats.gg/pokemon/zygarde-mega
+- Mega Drampa : https://pokestats.gg/sprites/drampa-mega
+- Mega Falinks : https://pokestats.gg/sprites/falinks-mega
+
+### Vérifications détaillées déjà obtenues
+
+| Forme | Ce que la page consultée confirme | État vis-à-vis du besoin pixel animé complet |
+|---|---|---|
+| Mega Excadrill | Page archive : quatre vues principales (face, dos, chromatique face, chromatique dos) et section Showdown ; le détail des animations pixel doit encore être vérifié. | À vérifier |
+| Mega Scolipede | Quatre vues principales ; la section Showdown n'affiche qu'une image frontale dans l'index consulté. | Incomplet / à compléter |
+| Mega Scrafty | Un Showdown frontal animé est listé ; dos, chromatique et dos chromatique Showdown indiqués absents. Des images pixel communautaires fixes sont listées. | Incomplet |
+| Mega Eelektross | Quatre WebP animés Legends: Z-A et quatre WebP animés Pokémon Champions ; en plus, quatre GIF animés communautaires pixel noir/blanc (face, dos, chromatique face, chromatique dos). | Candidat pixel complet trouvé ; fichiers et provenance à contrôler |
+| Mega Chandelure | Quatre WebP animés de rendu Legends: Z-A annoncés. | Animation trouvée, mais rendu 3D, pas pixel |
+| Mega Chesnaught | Quatre images principales et quatre vues Showdown listées dans l'index. Le statut animé/pixel de chaque vue doit être contrôlé sur les fichiers. | À vérifier |
+| Mega Delphox | Quatre WebP animés Legends: Z-A annoncés. | Animation trouvée, mais rendu 3D, pas pixel |
+| Mega Greninja | Quatre WebP animés Legends: Z-A annoncés. | Animation trouvée, mais rendu 3D, pas pixel |
+| Mega Pyroar | Quatre vues principales, dont face/dos et deux chromatiques, listées. | À vérifier animation et style |
+| Mega Floette | Quatre vues principales et quatre GIF communautaires pixel noir/blanc (face, dos, chromatique face, chromatique dos) listés dans l'index détaillé. | Candidat pixel complet trouvé ; fichiers et provenance à contrôler |
+| Mega Malamar | Quatre vues principales (face, dos, chromatique face, chromatique dos) listées. | À vérifier animation et style |
+| Mega Barbaracle | Quatre vues principales listées. | À vérifier animation et style |
+| Mega Dragalge | Quatre vues principales listées. | À vérifier animation et style |
+| Mega Hawlucha | Quatre WebP animés Legends: Z-A ; quatre GIF animés communautaires pixel noir/blanc (face, dos, chromatique face, chromatique dos). | Candidat pixel complet trouvé ; fichiers et provenance à contrôler |
+| Mega Zygarde | Quatre WebP animés Legends: Z-A annoncés. | Animation trouvée, mais rendu 3D, pas pixel |
+| Mega Drampa | Quatre WebP animés Legends: Z-A ; quatre GIF animés communautaires pixel noir/blanc. | Candidat pixel complet trouvé ; fichiers et provenance à contrôler |
+| Mega Falinks | Quatre vues principales listées ; la page d'archive ne prouve pas quatre animations pixel. | À vérifier |
+
+### Autre piste communautaire
+
+Le fil de ressources « 9 Gen sprites » de Whack a Hack contient des contributions et crédits de plusieurs artistes pour des sprites de Méga Z-A, y compris des faces et dos. Il documente par exemple Mega Absol Z et Mega Excadrill, et répertorie des sprites de Mega Raichu X, Mega Chimecho, Mega Staraptor, Mega Lucario Z, Mega Heatran, Mega Darkrai, Mega Froslass, Mega Emboar, Mega Malamar et Mega Scovillain. Il s'agit d'un fil de forum avec contributions individuelles, pas d'un pack uniforme et complet ; chaque fichier doit être vérifié et l'autorisation des artistes obtenue.
+- Fil : https://www.whackahack.com/foro/threads/9-gen-sprites.67492/page-58
+
+### Résultat de cette première passe
+
+- PokeStats est une piste solide pour trouver des rendus animés récents et des sprites communautaires.
+- Au moins quatre formes (Eelektross, Floette, Hawlucha et Drampa) ont une piste explicitement décrite comme proposant quatre animations pixel communautaires, normales et chromatiques, face et dos.
+- Plusieurs autres formes ont des animations 3D WebP de Legends: Z-A ou Champions, mais elles ne correspondent pas à la direction pixel art recherchée.
+- Certaines formes n'ont pour l'instant que des vues fixes ou un sprite Showdown frontal.
+- Aucun des 17 lots n'est encore considéré comme téléchargé, archivé, validé image par image ou autorisé pour redistribution. Les pages sont des pistes de localisation ; aucune copie d'asset n'a été faite.
+- PokeStats affiche un avertissement de non-affiliation et ne fournit pas, sur les pages consultées, de licence globale transférant les droits des créations Pokémon ou des sprites communautaires. Les crédits et autorisations des artistes doivent être recherchés séparément.
+
+### Étape suivante de l'audit
+
+1. Contrôler les liens de fichiers individuels des quatre candidats pixel complets (Eelektross, Floette, Hawlucha, Drampa).
+2. Examiner les formes qui n'ont que des images fixes ou un Showdown frontal, puis chercher les compléments auprès des artistes identifiés.
+3. Rechercher les versions chromatiques et les dos manquants ; ne jamais fabriquer une version chromatique par simple recoloration automatique sans validation artistique.
+4. Faire un tableau de validation fichier par fichier avant de marquer une Méga comme complète.
