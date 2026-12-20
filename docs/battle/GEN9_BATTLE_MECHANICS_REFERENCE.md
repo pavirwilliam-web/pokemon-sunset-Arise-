@@ -50,6 +50,55 @@ Repères Gen 9 :
 
 Les attaques à dégâts fixes, à dégâts calculés par niveau, à puissance variable, à coups multiples ou avec des règles spéciales doivent avoir des traitements dédiés.
 
+## 3 bis. Formule et ordre des calculs — précision Gen 9
+
+Le calculateur Smogon consulté implémente une chaîne de calcul Gen 7/8/9 commune, avec les adaptations propres à chaque génération. Pour Sunset Arise, la cible est la branche Gen 9. La formule de base standard peut être représentée ainsi (hors attaques à dégâts spéciaux) :
+
+\[
+D_{base}=\left\lfloor\frac{\left\lfloor\left(\left\lfloor\frac{2L}{5}\right\rfloor+2\right)\times P\times A}{D}\right\rfloor}{50}\right\rfloor+2
+\]
+
+où \(L\) est le niveau, \(P\) la puissance effective, \(A\) la statistique offensive retenue et \(D\) la statistique défensive retenue. Cette écriture est une présentation mathématique ; l'implémentation doit respecter les troncatures et arrondis intermédiaires du moteur de référence, et non calculer toute l'expression en virgule flottante puis arrondir une seule fois.
+
+### Sélection des statistiques
+
+- Attaque physique ordinaire : Attaque de l'attaquant contre Défense de la cible.
+- Attaque spéciale ordinaire : Attaque Spéciale contre Défense Spéciale.
+- Certaines attaques imposent une statistique particulière ou utilisent les statistiques de l'adversaire (ex. Body Press, Foul Play).
+- Les rangs négatifs/positifs sont appliqués selon les règles critiques et les capacités qui ignorent les rangs.
+- Des capacités, objets, météo et effets de terrain peuvent modifier la statistique effective avant le calcul.
+
+### Ordre de calcul de référence
+
+Pour une attaque ordinaire, le pipeline doit respecter les grandes phases suivantes :
+
+1. déterminer le type, la cible, la puissance effective et la classe réelle de l'attaque (certaines attaques changent de type, de puissance ou de catégorie selon le contexte) ;
+2. calculer les statistiques offensives et défensives effectives, en tenant compte des rangs, capacités, objets et effets de champ ;
+3. calculer les dégâts de base ;
+4. appliquer les modificateurs qui interviennent dans cette phase, notamment certaines conditions météorologiques et le multiplicateur de coup critique (1,5 en Gen 9) ;
+5. appliquer le facteur aléatoire : 16 résultats possibles, correspondant à 85 %, 86 %, …, 100 % ;
+6. appliquer le STAB, y compris les adaptations de capacité et de Téracristallisation ;
+7. appliquer l'efficacité des types et les arrondis correspondants ;
+8. appliquer les modificateurs restants (brûlure lorsque ses conditions sont réunies, écrans, capacités, objets, protections et autres effets) avec leurs règles d'arrondi propres ;
+9. garantir le minimum de dégâts applicable aux attaques qui infligent des dégâts, puis limiter les dégâts aux PV restants de la cible.
+
+Cet ordre est important : déplacer le facteur aléatoire, le STAB, l'efficacité des types ou les modificateurs finaux peut changer le résultat d'un point de dégât, voire davantage lorsque plusieurs effets se combinent. Les modificateurs ne doivent donc pas être regroupés dans un unique multiplicateur flottant.
+
+### Repères numériques vérifiés dans le code de référence
+
+- Coup critique standard : multiplicateur ×1,5 en Gen 9 ; certains effets peuvent modifier ce multiplicateur ou empêcher un critique.
+- Facteur aléatoire standard : 85 à 100 %, avec 16 résultats entiers possibles.
+- STAB standard : ×1,5 lorsqu'une attaque partage un type avec le Pokémon ; les capacités comme Adaptability et les règles Téracristal modifient ce calcul.
+- Météo : le soleil renforce les attaques Feu et affaiblit les attaques Eau ; la pluie renforce Eau et affaiblit Feu. Les attaques et capacités spéciales peuvent prévoir des exceptions.
+- Neige : renforce la Défense des Pokémon de type Glace contre les attaques physiques ; la tempête de sable renforce la Défense Spéciale des Pokémon Roche contre les attaques spéciales.
+- Écrans : Protection, Mur Lumière et Voile Aurore modifient les dégâts selon le type d'attaque et le format du combat ; le calcul n'est pas identique en solo et en duo.
+- Brûlure : réduit normalement de moitié les dégâts physiques de la cible brûlée, sous réserve des exceptions d'attaque/capacité.
+- Efficacité : le multiplicateur résulte des interactions avec chacun des types de la cible ; les immunités, capacités et effets spéciaux peuvent le modifier.
+
+### Cas qui exigent une branche de calcul dédiée
+
+Les attaques à dégâts fixes, dégâts dépendant du niveau ou des PV, puissance variable, coups multiples, attaques en plusieurs tours, attaques qui choisissent une statistique ou une catégorie, et attaques dont le type change en fonction d'un objet, d'une capacité, de la météo ou du terrain ne doivent pas passer aveuglément par la formule ordinaire. Elles doivent être identifiées et traitées par des règles dédiées.
+
 ## 4. Statistiques et changements de rang
 
 Les six statistiques principales sont PV, Attaque, Défense, Attaque Spéciale, Défense Spéciale et Vitesse. Précision et esquive peuvent aussi être modifiées en combat.
