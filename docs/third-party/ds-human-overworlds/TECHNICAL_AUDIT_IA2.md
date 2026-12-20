@@ -8,7 +8,7 @@ Livrables : `TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`.
 
 ## 1. Résultat et niveau d'achèvement
 
-L'arbre Git complet a été lu (`truncated=false`). Il contient 1 077 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
+L'arbre Git complet a été lu (`truncated=false`). Il contient 1 067 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
 
 **Important : l'index et la mesure des dimensions sont terminés pour les 1 064 PNG.** Chaque PNG possède une mesure enregistrée dans le CSV à partir de sa signature et de son en-tête IHDR. Les **1 064 PNG ont maintenant tous été ouverts visuellement et inscrits dans l'index**. La dernière passe a récupéré les 52 entrées jusque-là non marquées ; les images observées dans cette passe sont des sprites Pokémon non humains du pack Gen 5. Cette couverture visuelle exhaustive ne constitue pas une certification technique complète : les flux IDAT ne sont pas tous décodés et la transparence effective par pixel n'est pas vérifiée.
 
