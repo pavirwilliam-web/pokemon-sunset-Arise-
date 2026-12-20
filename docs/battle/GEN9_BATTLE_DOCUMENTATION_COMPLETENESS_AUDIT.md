@@ -263,3 +263,10 @@ Les crédits du dépôt EBDX attribuent les sprites Méga (hors Manectric) à Ar
 Les 160 PNG correspondant aux 40 lignes techniques manquantes ont été lus individuellement et leurs en-têtes vérifiés : 160 signatures PNG valides, transparence présente sur les 160 (alpha ou tRNS), aucun APNG. Taille cumulée 5 686 205 octets (~5,42 Mio), dimensions observées 1 608–11 607 px de large et 82–167 px de haut. Il s'agit de bandes de sprites horizontales, pas d'APNG. Le code EBDX utilise `BitmapEBDX` et des paramètres par espèce/forme (`SPRITESPEED`, `FRAMEANIMATION`).
 
 Anomalies à résoudre avant import : Pyroar face shiny (géométrie/nombre apparent de frames différent), Golurk face/dos (22 contre 60 cellules apparentes), doublon SHA exact entre Mistigrix mâle/femelle technique, et fichiers shiny de Barbaracle identiques aux fichiers normaux. Aucune copie ou conversion n'a été effectuée. La validation visuelle frame par frame, le mapping des métriques et un test dans le runtime Sunset Arise restent à faire. Détails : `docs/battle/MEGA_BATTLE_SPRITES_ASSET_AUDIT.md` section 9.
+
+
+## 13. Architecture des animations EBDX — chargement et métadonnées analysés
+
+L'inspection de `Battler Bitmaps.rb`, `EBDX Sprites.rb`, `EBDX Module.rb`, `POKEMON.rb` et `METRICS.rb` confirme que les planches PNG sont chargées par forme et côté, avec paramètres distincts : `SPRITESPEED`, `FRAMEANIMATION`, `SCALE`, `BACKSCALE`, `ANCHOR`, `BACKANCHOR` et `ALTITUDE`. `FRAMEANIMATION` peut compiler une boucle personnalisée ; l'ordre des frames ne peut donc pas être déduit uniquement de la dimension des planches.
+
+Le runtime Sunset Arise devra reprendre ces principes dans un manifeste de données indépendant, sans dépendre du code Ruby/RPG Maker ou des données binaires EBDX. Limite : les valeurs individuelles des formes dans `Data/pokemon.ebdx` et `Data/metrics.ebdx` n'ont pas encore été extraites, et la classe `BitmapEBDX` n'a pas été localisée dans les scripts texte inspectés. Les vitesses, boucles et ancres exactes restent à établir. Aucun asset n'a été importé ou modifié. Détails : section 10 de `MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`.
