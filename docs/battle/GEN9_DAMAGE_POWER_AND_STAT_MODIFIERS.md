@@ -115,10 +115,10 @@ D_{base}=\operatorname{trunc}\left(
 \]
 
 où :
-- (L) = niveau de l'attaquant ;
-- (P) = puissance effective ;
-- (A) = statistique offensive retenue ;
-- (D) = statistique défensive retenue.
+- `L` = niveau de l'attaquant ;
+- `P` = puissance effective ;
+- `A` = statistique offensive retenue ;
+- `D` = statistique défensive retenue.
 
 La fonction de troncature et les opérations entières du moteur sont importantes. Une implémentation qui conserve toute l'expression en virgule flottante et n'arrondit qu'à la fin ne garantit pas le même résultat.
 
