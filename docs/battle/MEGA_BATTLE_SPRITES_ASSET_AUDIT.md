@@ -305,3 +305,50 @@ Pour la plupart des autres strips, largeur/hauteur donne un nombre entier cohér
 Les fichiers sont des PNG transparents et lisibles, mais **ils ne sont pas prêts à être intégrés directement dans le runtime Sunset Arise**. Leurs dimensions horizontales très variables, leurs animations pilotées par les conventions EBDX et les anomalies Pyroar/Golurk imposent une étape de normalisation/mapping documentée.
 
 Aucune conversion, découpe, compression, copie ou modification d'asset n'a été effectuée. Les fichiers du dépôt source restent intacts. Le contrôle de cette étape porte sur l'intégrité et les en-têtes des 160 PNG ; il ne remplace pas une inspection visuelle de chaque frame ni un test dans le moteur final.
+
+
+## 10. Fonctionnement des animations de sprites dans EBDX
+
+### 10.1 Chargement et sélection des fichiers
+
+Le code EBDX inspecté dans `Plugins/Elite Battle DX/[000] Scripts/Battle Core/Battler Bitmaps.rb` montre que le sprite est sélectionné à partir de plusieurs paramètres : espèce, côté face/dos, sexe, shiny, numéro de forme et états additionnels. Le chargeur recherche le fichier dans l'un des répertoires `Front`, `Back`, `Front shiny` ou `Back shiny`, avec un suffixe de forme. La résolution de fichier est donc pilotée par l'identité de l'espèce et son numéro de forme, pas par le nom de fichier isolé.
+
+Pour Sunset Arise, le manifeste devra associer explicitement chaque identifiant de forme interne à chacun des quatre fichiers EBDX. Les suffixes numériques EBDX ne doivent pas être considérés comme les identifiants PokeAPI/Showdown : ils sont propres au registre de formes du projet source.
+
+### 10.2 Animation et vitesse
+
+Le chargeur construit un objet `BitmapEBDX` à partir de la planche PNG. Il récupère une vitesse propre à l'espèce/forme via la donnée `SPRITESPEED` ; une valeur par défaut est utilisée si aucune valeur spécifique n'est présente. Le sprite est actualisé à chaque cycle de mise à jour du moteur et reçoit l'image courante du bitmap animé.
+
+Une donnée distincte `FRAMEANIMATION` peut être fournie pour compiler une boucle personnalisée. Le code appelle alors `compile_loop(data)`. Cela établit que l'ordre et/ou la sélection des images de la boucle ne doivent pas être déduits uniquement du nombre de cellules dans la planche. Le format exact de la valeur `FRAMEANIMATION` et l'algorithme interne de `BitmapEBDX` n'ont pas pu être inspectés ici : la classe `BitmapEBDX` n'est pas définie dans les scripts texte ciblés de cette copie du dépôt, et les fichiers `Data/*.ebdx` sont des données compilées binaires.
+
+### 10.3 Échelle, ancrage et positionnement
+
+Les métadonnées EBDX distinguent :
+- `SCALE` : échelle de la vue avant ;
+- `BACKSCALE` : échelle de la vue arrière ;
+- `ANCHOR` : point d'ancrage de la vue avant ;
+- `BACKANCHOR` : point d'ancrage de la vue arrière ;
+- `ALTITUDE` : ajustement vertical ;
+- `SPRITESPEED` : vitesse d'animation ;
+- `FRAMEANIMATION` : boucle personnalisée.
+
+Le chargeur applique aussi des offsets globaux propres au côté joueur/adversaire. Le système de combat utilise l'ancrage pour positionner correctement le Pokémon et ses effets. Il ne suffit donc pas de mettre toutes les planches à la même taille : chaque forme peut nécessiter ses propres échelles, ancrages et ajustements.
+
+### 10.4 Ce que nous pouvons reprendre pour Sunset Arise
+
+Principes techniques à conserver lors de l'adaptation, sans reprendre le code Ruby/RPG Maker tel quel :
+1. un manifeste de formes reliant l'espèce et la forme aux fichiers face/dos et shiny ;
+2. des paramètres séparés face/dos pour l'échelle et le point d'ancrage ;
+3. une vitesse d'animation réglable par forme ;
+4. une liste explicite de frames ou une boucle d'animation par forme lorsque l'ordre n'est pas linéaire ;
+5. une animation pilotée par un temps indépendant du framerate de rendu, afin de garder une cadence cohérente sur iPhone, Android et navigateur ;
+6. un mode statique de secours et une gestion des sprites dont la variante shiny est absente ou identique ;
+7. une validation de la géométrie et des métriques avant toute conversion ou import.
+
+Le runtime Sunset Arise ne doit pas dépendre de `BitmapEBDX`, de Ruby, de RPG Maker ou des données compilées `.ebdx`. Seuls les principes et les paramètres nécessaires seront transcrits dans un format de données ouvert et documenté, après validation des droits et du mapping des assets.
+
+### 10.5 Limites de cette inspection
+
+Les scripts texte confirment le rôle des paramètres ci-dessus, mais les valeurs exactes des 40 formes (vitesses, boucles, échelles et ancres) ne sont pas encore extraites. Les données sources `Data/pokemon.ebdx` et `Data/metrics.ebdx` sont compilées ; leur contenu n'a pas été décodé dans cette étape. La classe `BitmapEBDX` et son algorithme de découpage/temporisation n'ont pas été localisés dans les scripts texte examinés. Il serait donc incorrect de prétendre que la cadence exacte ou le mapping frame par frame est déjà connu.
+
+**Statut :** architecture d'animation EBDX comprise au niveau du chargement et des métadonnées ; paramètres par forme et algorithme exact de lecture encore à extraire. Aucun fichier asset n'a été copié, converti ou modifié.
