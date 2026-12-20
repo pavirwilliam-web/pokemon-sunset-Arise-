@@ -95,7 +95,7 @@ Cette classification est une aide au tri, pas une validation sémantique de chaq
 
 ## 3. Dimensions et format réellement contrôlés
 
-Cent trente PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 162 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
+Cent soixante-deux PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 162 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
 
 | Dimensions | Nombre de fichiers mesurés |
 |---|---:|
