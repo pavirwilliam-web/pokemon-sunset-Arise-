@@ -78,6 +78,21 @@ Le pack n'est donc pas constitué uniquement de personnages humains : il inclut 
 
 Les 70 sprites `Pokemon_` ne sont pas des sprites humains. Les 6 fichiers `Object_` sont des ressources d'objet, pas des personnages.
 
+### 2.4 Catégories prudentes sur l'ensemble des 1 064 PNG
+
+La classification automatisée à partir des noms et sous-dossiers donne :
+
+| Catégorie d'index | Nombre |
+|---|---:|
+| Personnage ou sprite humain probable | 865 |
+| Sprite Pokémon non humain | 111 |
+| Objet | 30 |
+| Effet / animation / décor | 47 |
+| Autotile / décor | 11 |
+| **Total** | **1 064** |
+
+Cette classification est une aide au tri, pas une validation sémantique de chaque image. Les 865 fichiers humains probables ne sont pas une sélection de personnages du scénario Sunset Arise. Les 199 autres fichiers doivent rester distincts des sprites humains dans tout futur inventaire d'exploration.
+
 ## 3. Dimensions et format réellement contrôlés
 
 Quarante-huit PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 48 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
