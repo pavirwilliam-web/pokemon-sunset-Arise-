@@ -28,38 +28,23 @@ Ce document couvre les récompenses de combat et la progression des Pokémon et 
 
 Le Multi Exp de Sunset Arise est un objet rare commun, et non un objet tenu :
 - le joueur peut l'activer ou le désactiver depuis le sac ;
-- lorsqu'il est désactivé, seuls les Pokémon ayant participé au combat reçoivent l'expérience selon les règles d'attribution applicables ;
-- lorsqu'il est activé, les Pokémon de l'équipe qui n'ont pas participé reçoivent également une part d'expérience ;
-- les Pokémon ayant participé doivent recevoir une part nettement supérieure à celle des Pokémon restés en réserve ;
-- le partage doit rester modéré : il sert à limiter les écarts de niveau au sein de l'équipe et à éviter d'imposer l'envoi successif de chaque Pokémon au combat, sans permettre de faire progresser toute l'équipe au même rythme que le combattant ;
-- un Pokémon K.-O. ne reçoit pas sa part ;
-- la répartition tient compte du niveau de chaque bénéficiaire et ne doit pas produire une progression disproportionnée.
+- lorsqu'il est désactivé, seuls les Pokémon ayant participé au combat reçoivent l'expérience ;
+- lorsqu'il est activé, chaque Pokémon ayant participé au combat reçoit 100 % de son expérience individuelle normale, même s'il a été remplacé avant le K.-O. adverse ;
+- la participation signifie que le Pokémon a été envoyé sur le terrain au moins une fois pendant le combat. Il n'a pas besoin d'avoir attaqué, infligé des dégâts ou porté le coup final ;
+- un Pokémon K.-O. ne reçoit pas d'expérience pour le K.-O. concerné ;
+- les Pokémon qui n'ont jamais été envoyés au combat reçoivent ensemble une enveloppe supplémentaire égale à 60 % de l'expérience attribuée au Pokémon participant qui a mis l'adversaire K.-O. Cette enveloppe est répartie équitablement entre les Pokémon de l'équipe qui n'ont jamais participé ;
+- la part de réserve est donc un partage d'une enveloppe fixe : elle n'est pas de 60 % par Pokémon. Si cinq Pokémon sont restés en réserve, ils se partagent les 60 % en cinq parts égales ; s'il n'en reste que deux, ils se partagent cette même enveloppe en deux parts ;
+- si les six Pokémon ont tous participé, il n'existe aucun bénéficiaire de réserve et aucune enveloppe de réserve n'est distribuée ;
+- un Pokémon qui n'a jamais participé ne reçoit pas d'EV. Tout Pokémon ayant participé au combat reçoit les EV associés aux K.-O. adverses concernés, même s'il a ensuite été remplacé ;
+- la règle de réserve est propre à Sunset Arise et remplace le partage officiel des jeux récents. La formule Gen V reste la référence de calcul de l'expérience individuelle, sous réserve de l'adaptation nécessaire à cette distribution personnalisée.
 
-**Paramètres non verrouillés :** le pourcentage exact attribué aux Pokémon en réserve, la règle d'arrondi et le traitement des cas limites doivent être calibrés par des tests. Une base de travail de 10 % de l'expérience de référence par Pokémon en réserve (avec un plafond global de 50 % supplémentaire) a été proposée, mais n'est pas considérée comme une valeur définitive tant que les tests d'équilibrage ne l'ont pas confirmée.
+**Exemples de distribution :**
+- Si le Pokémon qui met K.-O. l'adversaire reçoit 1 000 EXP et que cinq Pokémon n'ont jamais participé, l'enveloppe de réserve est de 600 EXP : chacun des cinq reçoit 120 EXP.
+- Si deux Pokémon n'ont jamais participé, ils se partagent les mêmes 600 EXP : chacun reçoit 300 EXP.
+- Si un Pokémon participe, est remplacé, puis qu'un autre Pokémon termine le combat, les deux participants reçoivent chacun 100 % de leur EXP individuelle. Les Pokémon restés en réserve se partagent l'enveloppe de 60 % calculée à partir de l'EXP du Pokémon qui a porté le K.-O.
+- Si les six Pokémon entrent successivement sur le terrain, ils sont tous considérés comme participants : chacun reçoit 100 % de son EXP individuelle et aucune part de réserve n'est créée.
 
-Le partage personnalisé de Sunset Arise remplace entièrement le partage de l'objet tenu de Noir 2 / Blanc 2. La formule Gen V reste la référence de calcul de l'expérience individuelle, sous réserve de l'adaptation nécessaire à cette distribution personnalisée.
-
-#### Vecteur d'équilibrage provisoire du Multi Exp Sunset Arise
-
-Pour tester une progression modérée, la base de travail proposée est de donner à chaque Pokémon de réserve 10 % de sa propre expérience de référence calculée individuellement, sans réduire la part du ou des participants. Ce taux n'est pas encore une décision définitive ; il doit être comparé en simulation sur des équipes de niveaux variés.
-
-Exemple avec un seul participant niveau 55 contre Zekrom niveau 62 :
-- Participant : 4 339 EXP.
-- Réserve niveau 55 : 10 % de 4 339, soit 434 EXP après arrondi Gen V.
-- Cinq réserves de même niveau : 434 EXP chacune, soit 2 170 EXP distribuées en réserve au total.
-- Total distribué à l'équipe : 6 509 EXP, contre 4 339 sans Multi Exp.
-
-La formule étant adaptative, la part de réserve doit être calculée selon le niveau de chaque bénéficiaire, et non copiée depuis le combattant. Dans ce même combat, la référence individuelle avant application du taux de 10 % donne environ 9 715 EXP au niveau 20 (part de réserve 972), 5 941 au niveau 40 (594), 4 339 au niveau 55 (434), 3 283 au niveau 70 (328) et 2 033 au niveau 100 (203). Un Pokémon au niveau 100 ne progresse toutefois plus en EXP ; sa part doit donc être ignorée.
-
-Les tests d'équilibrage doivent comparer :
-- une équipe avec un seul combattant et cinq réserves ;
-- deux ou trois participants et les réserves restantes ;
-- des réserves de niveaux très inférieurs, égaux et supérieurs au combattant ;
-- Multi Exp activé pendant plusieurs combats successifs, puis désactivé ;
-- les bonus Dresseur, Pokémon échangé et Œuf Chance, pour vérifier qu'ils n'amplifient pas excessivement le partage en réserve.
-
-Le taux de 10 % et le plafond global de 50 % supplémentaire sont des hypothèses de test uniquement. Ils ne doivent pas être considérés comme verrouillés avant simulation de progression sur plusieurs dizaines de combats.
-
+La répartition de réserve doit être calculée après détermination de l'EXP individuelle du Pokémon ayant porté le K.-O., en tenant compte des multiplicateurs applicables à ce Pokémon. Les arrondis et le traitement des éventuels reliquats doivent être définis lors des tests techniques. Le total distribué aux réserves ne doit pas dépasser l'enveloppe de 60 %.
 
 ### 2.3 Formule et facteurs
 
@@ -152,7 +137,7 @@ Zekrom donne 3 EV en Attaque. Ce rendement permet de vérifier les objets Pouvoi
 | Réserve avec Multi Exp, règle proposée Sunset Arise | +0 EV |
 | Réserve avec Multi Exp selon la référence Gen V | +3 EV de base ; l'objet Pouvoir d'un autre Pokémon ne lui transfère pas son bonus |
 
-Les objets Pouvoir Gen IV–VI ajoutent 4 EV à leur statistique et leur bonus est doublé par le Pokérus. Le Pokérus n'est pas présumé intégré à Sunset Arise : ces lignes servent de tests de référence uniquement si cette mécanique est retenue. Les objets Pouvoir réduisent aussi la Vitesse du porteur de moitié tant qu'il les tient, conformément à la référence officielle. La règle de Sunset Arise pour les Pokémon en réserve (EXP sans EV) est une proposition de conception destinée à protéger les répartitions compétitives ; elle reste à valider avant d'être définitive.
+Les objets Pouvoir Gen IV–VI ajoutent 4 EV à leur statistique et leur bonus est doublé par le Pokérus. Le Pokérus n'est pas présumé intégré à Sunset Arise : ces lignes servent de tests de référence uniquement si cette mécanique est retenue. Les objets Pouvoir réduisent aussi la Vitesse du porteur de moitié tant qu'il les tient, conformément à la référence officielle. Dans Sunset Arise, seuls les Pokémon ayant participé au combat gagnent les EV de ce combat ; les réserves qui n'ont jamais été envoyées sur le terrain n'en gagnent pas.
 
 Tests de plafonds :
 - À 250 EV dans une statistique, un gain potentiel de 7 ne doit attribuer que 2 EV.
