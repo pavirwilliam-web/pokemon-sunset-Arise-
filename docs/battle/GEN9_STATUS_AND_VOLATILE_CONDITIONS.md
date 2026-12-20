@@ -93,11 +93,11 @@ Les effets ci-dessous sont des états ou des contraintes distincts. Ils ne doive
 - **Encore** : contraint le Pokémon à répéter l'attaque précédemment utilisée, sous réserve de sa disponibilité et des exceptions prévues.
 - **Entrave** : rend indisponible une attaque précise pendant une durée.
 - **Tourmente** : empêche de répéter immédiatement la même attaque selon ses règles.
-- **Bâillon** : empêche l'utilisation des attaques sonores selon ses conditions.
+- **Centrifugifle** : empêche l'utilisation des attaques sonores selon ses conditions.
 - **Attraction** : peut empêcher l'action sur un tirage ; les conditions de compatibilité et les immunités doivent être évaluées par l'effet lui-même.
 - **Bâillement** : programme l'application du sommeil à un événement ultérieur ; ce n'est pas un sommeil immédiat.
 - **Vampigraine** : applique un effet de drain récurrent lié à la cible et à sa position/type ; il possède son propre traitement de changement de Pokémon et d'immunité.
-- **Cauchemar, Malédiction, Aqua-Anneau, Racines, Clonage, Octoprise et Sel Purificateur** : effets individualisés avec leurs propres déclencheurs, dégâts, soins, restrictions ou conditions de retrait.
+- **Cauchemar, Malédiction, Anneau Hydro, Racines, Clonage, Octoprise et Salaison** : effets individualisés avec leurs propres déclencheurs, dégâts, soins, restrictions ou conditions de retrait.
 
 Pour ces effets, la table ci-dessus décrit la famille fonctionnelle, pas une durée universelle. Les durées exactes et les exceptions sont définies par l'attaque ou la capacité qui applique la condition. Les données d'attaques et les callbacks de `data/moves.ts`, `data/abilities.ts` et `data/conditions.ts` doivent être consultés ensemble.
 
