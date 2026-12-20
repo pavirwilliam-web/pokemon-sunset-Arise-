@@ -14,6 +14,8 @@ La Téracristallisation est exclue. Elle ne doit pas être proposée dans l'inte
 
 La Méga-Évolution est une transformation temporaire en combat, distincte d'une évolution permanente. Elle ne remplace pas les règles ordinaires d'évolution.
 
+La **Primo-Résurgence** est également retenue comme système distinct et complémentaire. Elle concerne Kyogre et Groudon avec l'Orbe Bleu et l'Orbe Rouge respectivement. Contrairement à la Méga-Évolution, elle se déclenche automatiquement à l'entrée en combat et ne nécessite ni Méga-Anneau ni bouton dédié. Elle ne consomme pas l'utilisation de Méga-Évolution du Dresseur et peut coexister avec une Méga-Évolution dans le même combat. Ses règles détaillées sont documentées séparément dans `PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md`.
+
 La référence historique de base du jeu reste Pokémon Noir 2 / Blanc 2 pour les mécaniques communes compatibles avec une aventure de style DS. La Méga-Évolution, apparue après cette génération, est une extension explicitement retenue et doit être traitée comme une mécanique séparée, sans importer automatiquement les autres systèmes de combat propres aux générations 3D.
 
 ## 2. Conditions de Méga-Évolution
@@ -183,6 +185,7 @@ Ces paramètres ne doivent pas être inventés avant que les données de contenu
 - Bulbapedia — activation, propriétés, changements de statistiques et différences entre générations : https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution
 - Pokémon.com — glossaire officiel : la Méga-Évolution peut modifier le type, les statistiques et le talent : https://www.pokemon.com/us/play-pokemon/about/video-game-glossary
 - Bulbapedia — activation et propriétés des Méga-Gemmes : https://bulbapedia.bulbagarden.net/wiki/Mega_Stone
+- Primo-Résurgence — règles et distinction avec la Méga-Évolution : voir `PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md`.
 - Deluxe Battle Kit — documentation de l'animation : https://lucidious89-tutorials.gitbook.io/deluxe-battle-kit-tutorial/deluxe-battle-kit-for-v21.1/deluxe-animations/animation-mega-evolution
 - Open-Source EBDX Renovation Project : https://eeveeexpo.com/resources/1831/
 - Mega Evolution Scene : https://eeveeexpo.com/resources/1488/
