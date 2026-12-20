@@ -271,7 +271,7 @@ Une sauvegarde ou une restauration d'état ne doit ni autoriser une deuxième M�
 
 Les règles de coexistence de la Méga-Évolution, de la Primo-Résurgence, des formes de combat ordinaires et des météos spéciales sont centralisées dans `FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md`. Cette matrice complète la présente spécification ; elle ne remplace pas les règles propres à chaque forme.
 
-## 8. Points restant à définir avec le contenu et l'analyse technique
+## 9. Points restant à définir avec le contenu et l'analyse technique
 
 - Liste exacte des espèces et formes Méga présentes dans Sunset Arise.
 - Liste et emplacement précis des Méga-Gemmes dissimulées, ainsi que leur attribution aux quêtes et aux récompenses de dominants.
@@ -285,7 +285,7 @@ Les règles de coexistence de la Méga-Évolution, de la Primo-Résurgence, des 
 
 Ces paramètres ne doivent pas être inventés avant que les données de contenu et les choix techniques correspondants soient disponibles.
 
-## 9. Sources
+## 10. Sources
 
 - Pokémon — présentation officielle de la Méga-Évolution et des objets requis : https://mega.pokemon.com/fr-fr/
 - Pokémon Legends: Z-A — présentation officielle du DLC Mega Dimension et des nouvelles Méga-Évolutions : https://legends.pokemon.com/en-us/dlc
