@@ -1,0 +1,138 @@
+# B4 — Récompenses et progression après combat
+
+**Projet :** Pokémon Sunset Arise  
+**Statut :** spécification de référence — règles Pokémon de progression reprises, avec les récompenses personnalisées du projet. Les paramètres de contenu encore inconnus sont signalés.  
+**Références :** mécaniques historiques Pokémon ; Pokémon Noir 2 / Blanc 2 pour le fonctionnement DS de l'expérience partagée et des EV ; formules d'expérience à aligner sur la référence fonctionnelle retenue pour le moteur avant implémentation.
+
+Ce document couvre les récompenses de combat et la progression des Pokémon et du protagoniste. Il ne constitue pas une implémentation.
+
+## 1. Principes généraux
+
+- Les combats sauvages et les combats contre des dresseurs peuvent faire progresser les Pokémon de l'équipe.
+- L'expérience des Pokémon provient des combats et des autres moyens Pokémon explicitement prévus par le jeu ; les quêtes ne donnent pas directement d'expérience aux Pokémon dans Sunset Arise.
+- Le protagoniste possède une progression indépendante : son expérience et son niveau de dresseur ne sont pas ceux des Pokémon.
+- Les récompenses de combat propres à Sunset Arise, déjà définies dans B2, prévalent sur les récompenses monétaires standard des jeux Pokémon.
+
+## 2. Expérience gagnée par les Pokémon
+
+### 2.1 Attribution après K.-O. adverse
+
+- Lorsqu'un Pokémon adverse est mis K.-O., les Pokémon du joueur ayant participé au combat et encore capables de recevoir de l'expérience obtiennent leur part.
+- Un Pokémon ayant participé n'a pas besoin d'avoir porté le coup final.
+- Un Pokémon K.-O. ne reçoit pas d'expérience pour ce K.-O.
+- La quantité dépend notamment de l'espèce et du niveau du Pokémon vaincu, du niveau du Pokémon bénéficiaire et du contexte du combat.
+- Un combat contre un dresseur applique le bonus de récompense d'expérience prévu par les règles Pokémon de référence.
+- L'expérience est attribuée à chaque adversaire vaincu, et non uniquement à la fin du combat complet.
+
+### 2.2 Exp. Share — référence DS
+
+Dans Pokémon Noir 2 / Blanc 2, l'Exp. Share est un objet tenu :
+- lorsqu'au moins un Pokémon non K.-O. de l'équipe tient l'Exp. Share, la quantité totale d'expérience est répartie en deux parts ;
+- une moitié est répartie entre les Pokémon non K.-O. ayant participé au combat ;
+- l'autre moitié est répartie entre les Pokémon non K.-O. tenant l'Exp. Share ;
+- un Pokémon qui a participé et tient lui-même l'Exp. Share peut recevoir une part de chacun des deux groupes ;
+- les arrondis et la formule individuelle suivent le calcul de la génération de référence.
+
+Ce comportement DS est retenu comme base documentaire plutôt que le partage automatique à toute l'équipe apparu dans les générations suivantes. La disponibilité de l'Exp. Share dans le contenu de Sunset Arise sera raccordée à l'inventaire général des objets.
+
+### 2.3 Formule et facteurs
+
+La formule exacte de calcul de l'expérience doit être implémentée à partir d'une référence de génération unique, avec ses règles d'arrondi. Elle prend en compte :
+- la récompense de base de l'espèce vaincue ;
+- le niveau du Pokémon vaincu ;
+- le niveau du Pokémon qui reçoit l'expérience ;
+- le bonus éventuel d'un combat contre un dresseur ;
+- la répartition entre participants et détenteurs d'Exp. Share ;
+- les multiplicateurs applicables, par exemple un Pokémon échangé ou un Pokémon tenant un Œuf Chance, si ces systèmes et objets sont disponibles.
+
+La formule numérique et son jeu de tests de conformité seront consignés dans la spécification technique de progression avant l'implémentation. Il ne faut pas mélanger des formules de générations différentes.
+
+## 3. Points d'effort (EV)
+
+- Les Pokémon obtiennent les points d'effort associés à l'espèce adverse vaincue, selon les données de rendement de cette espèce.
+- Les Pokémon éligibles à l'expérience reçoivent également les EV correspondants, y compris les Pokémon qui bénéficient de l'Exp. Share.
+- La référence Noir 2 / Blanc 2 permet encore de gagner des EV au niveau 100.
+- Plafonds de référence : 252 EV utiles au maximum par statistique dans les règles de distribution modernes retenues ; 510 EV au total par Pokémon.
+- Les objets tenus qui modifient le gain d'EV, le Pokérus et les objets de puissance ne s'appliquent que s'ils sont présents dans le contenu et si leurs effets sont documentés.
+- Dans Noir 2 / Blanc 2, les EV du Pokémon vaincu sont pris en compte avant l'ajout de l'expérience correspondante, de sorte que les statistiques affichées lors d'une montée de niveau tiennent compte des nouveaux EV.
+
+Les rendements EV de chaque espèce proviennent des données Pokémon retenues et ne sont pas fixés ici individuellement.
+
+## 4. Montée de niveau et statistiques
+
+- Lorsqu'un Pokémon accumule suffisamment d'expérience pour atteindre le seuil suivant, son niveau augmente.
+- Les statistiques sont recalculées selon les statistiques de base de l'espèce, le niveau, les IV, les EV et la nature.
+- Plusieurs niveaux peuvent être gagnés à la suite si l'expérience reçue dépasse plusieurs seuils.
+- Le niveau maximal ordinaire est 100.
+- Les PV actuels sont ajustés selon les règles normales de montée de niveau ; une montée de niveau ne doit pas être assimilée à un soin complet.
+- Les gains d'EV et les autres modificateurs persistants sont pris en compte conformément à la génération de référence.
+
+## 5. Apprentissage des capacités
+
+- Lorsqu'un Pokémon atteint un niveau auquel son espèce apprend une capacité, le jeu lui propose cette capacité.
+- Un Pokémon ne peut connaître que quatre capacités à la fois.
+- S'il connaît déjà quatre capacités, le joueur choisit laquelle remplacer ; il peut également refuser d'apprendre la nouvelle capacité.
+- Les capacités proposées et les niveaux d'apprentissage proviennent des données de progression validées pour Sunset Arise.
+- Les capacités apprises par évolution, par CT/CS ou par un autre système sont traitées par leur système respectif et ne doivent pas être confondues avec l'apprentissage automatique par niveau.
+- Si plusieurs niveaux sont gagnés après un combat, les propositions d'apprentissage sont traitées dans l'ordre des niveaux atteints.
+
+## 6. Évolution après combat
+
+- Une évolution déclenchée par une montée de niveau est proposée après la fin du combat, pas au milieu de celui-ci.
+- Les autres conditions d'évolution restent nécessaires : niveau requis, amitié, capacité connue, objet tenu ou utilisé, moment, lieu ou toute autre condition propre à l'espèce.
+- Le joueur peut refuser ou interrompre une évolution.
+- Un Pokémon ne peut effectuer qu'une seule évolution déclenchée par niveau après un même combat, même s'il gagne plusieurs niveaux.
+- Une évolution ne se déclenche pas à la suite d'un combat perdu par le joueur, selon la référence Gen 5.
+- Un Pokémon qui a atteint les conditions d'évolution pendant le combat peut encore évoluer à la fin de celui-ci même s'il est K.-O. ; l'évolution ne le ranime pas.
+
+Les évolutions par échange, objet, amitié ou conditions spéciales seront documentées avec le système général d'évolution et les données des espèces.
+
+## 7. Récompenses de combat propres à Sunset Arise
+
+Les règles déjà approuvées dans B2 sont reprises sans les remplacer :
+
+| Source | Récompenses |
+|---|---|
+| Combat contre un Pokémon sauvage | Ressources |
+| Combat contre un dresseur | Poképièces et ressources |
+| Quête | Ressources, Poképièces et expérience du protagoniste ; aucune expérience directe pour les Pokémon |
+
+- Les combats sauvages ne donnent pas de Poképièces selon la règle actuelle.
+- Les combats contre les dresseurs donnent des Poképièces et des ressources.
+- Les quantités et tables de récompenses seront définies avec les données des rencontres, des ressources et de l'économie du jeu.
+
+## 8. Progression du protagoniste
+
+- Le protagoniste possède une barre d'expérience indépendante de celle des Pokémon.
+- Son niveau de dresseur va de 1 à 5 au maximum.
+- Les quêtes donnent de l'expérience au protagoniste.
+- Les quêtes ne donnent pas directement d'expérience aux Pokémon.
+- Les seuils d'expérience, les récompenses de chaque niveau et les éventuels déblocages associés aux niveaux 1 à 5 restent à définir avec la progression générale du jeu.
+
+## 9. Argent, défaite et conséquences
+
+- Les Poképièces reçues après un combat contre un dresseur sont une récompense de Sunset Arise ; les montants seront définis par les données de rencontre.
+- La règle de défaite de B2 s'applique : si toute l'équipe est K.-O., le protagoniste revient dans une ville auprès d'une personne qui soigne l'équipe.
+- Les soins coûtent des Poképièces lorsque le joueur en possède ; si le joueur n'a pas assez de Poképièces, les soins sont gratuits.
+- Cette règle personnalisée prévaut sur la perte d'argent et le retour au Centre Pokémon des jeux de référence.
+- Aucun montant de pénalité supplémentaire en cas de défaite n'est ajouté par cette spécification.
+
+## 10. Points restant à fixer avec les données du jeu ou la validation technique
+
+- La formule numérique définitive d'expérience et ses arrondis, en choisissant explicitement une seule génération de calcul.
+- La présence, l'obtention et les éventuelles limites d'usage de l'Exp. Share et de l'Œuf Chance.
+- Les rendements d'EV des espèces et les objets/mécaniques d'entraînement effectivement retenus.
+- Les seuils d'expérience des niveaux du protagoniste 1 à 5.
+- Les montants de Poképièces et les quantités/types de ressources accordés par chaque rencontre.
+- Les tables de récompenses des boss, dominants, champions et autres rencontres spéciales.
+
+## 11. Sources de référence
+
+- Pokémon Black 2 / White 2 — calcul et partage de l'expérience : https://bulbapedia.bulbagarden.net/wiki/Experience ; https://bulbapedia.bulbagarden.net/wiki/Exp._Share
+- Documentation de recherche sur la formule d'expérience Gen V : https://www.smogon.com/forums/threads/b-w-research-thread.79340/
+- Pokémon Black 2 / White 2 — évolution et apprentissage des capacités : https://www.gamerguides.com/pokemon-black-white-2/guide/intro-and-gameplay/battle-system/
+- Évolution par montée de niveau et déclenchement après combat : https://bulbapedia.bulbagarden.net/wiki/Evolution_methods
+- EV et spécificités Noir 2 / Blanc 2 : https://bulbapedia.bulbagarden.net/wiki/Effort_values
+- Récompenses monétaires des dresseurs dans Noir 2 / Blanc 2 : https://pente.koro-pokemon.com/bw2/koneta-shoukin.shtml
+
+Les références servent à documenter les comportements Pokémon standards. Les règles explicites de Sunset Arise, notamment les récompenses personnalisées et le soin après défaite, prévalent.
