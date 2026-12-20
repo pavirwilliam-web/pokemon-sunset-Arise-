@@ -640,3 +640,24 @@ Remplacer {ID} par 10290, 10296, 10300 ou 10302 selon la forme. Pour Mega Eelekt
 - À considérer comme « candidats complets à récupérer », et non comme ressources intégrées/validées.
 - Les fichiers sont des créations communautaires Black / White style. Ce style est plus proche d'un pixel-art DS que les rendus 3D récents, mais il n'est pas automatiquement identique à HeartGold/SoulSilver.
 - Aucun transfert vers le dépôt du jeu n'a été effectué.
+
+
+
+### 10.3. Recontrôle des répertoires et rectification des liens — 20 décembre 2026
+
+Le contrôle des pages détaillées PokeStats montre que les URL Showdown simplifiées envoyées précédemment sous la forme `https://play.pokemonshowdown.com/sprites/ani/{nom}-mega.gif` n'ont pas été vérifiées une par une. Elles ne doivent donc pas être considérées comme des liens de téléchargement confirmés. Ne pas les compter comme ressources reçues ou disponibles.
+
+Constats issus des pages détaillées consultées lors de cette passe :
+- Mega Excadrill : la page PokeStats expose quatre entrées dans la section Showdown (face, dos, face shiny, dos shiny). Le résultat indexé ne précise pas explicitement le format/animation de chacune ; conserver « quatre vues Showdown repérées, format à contrôler », pas « quatre GIF validés ». Source : https://pokestats.gg/sprites/excadrill-mega
+- Mega Scolipede : la page expose quatre vues principales et une seule entrée Showdown frontale. Les quatre vues principales ne prouvent pas à elles seules une animation. Source : https://pokestats.gg/sprites/scolipede-mega
+- Mega Scrafty : PokeStats précise une animation Showdown frontale en WebP 86×90 ; dos, shiny et dos shiny Showdown absents. Les quatre sprites communautaires Black/White sont des PNG fixes 96×96, pas des GIF animés. Source : https://pokestats.gg/sprites/scrafty-mega
+- Mega Dragalge : la page expose une seule entrée Showdown frontale ; les quatre vues de la section génération V sont présentes, mais leur animation n'est pas établie par le résultat consulté. Source : https://pokestats.gg/sprites/dragalge-mega
+- Mega Falinks : page de forme consultée ; ne pas déclarer quatre animations pixel sur la seule base de quatre images principales. Source : https://pokestats.gg/pokemon/falinks-mega
+
+Le contrôle confirme également la distinction déjà imposée dans le cahier des charges : quatre images affichées, quatre vues Showdown, quatre WebP 3D animés et quatre GIF pixel animés sont quatre situations différentes. Seule la dernière satisfait le critère strict de sprite pixel animé dans les quatre variantes.
+
+### 10.4. Transfert technique vers le dépôt Sunset Arise
+
+Le connecteur GitHub permet en théorie de créer des blobs binaires encodés en base64, de construire un arbre Git, puis un commit et de déplacer la référence de branche. Toutefois, le connecteur ne télécharge pas directement les binaires depuis des hôtes externes tels que `assets.pokestats.gg`. La lecture GitHub standard ne prend pas en charge les réponses binaires brutes via son outil générique. Pour transférer un fichier provenant de PokeStats, il faut donc d'abord obtenir ses octets via une source accessible et un mécanisme de téléchargement effectif.
+
+Aucun sprite Mega supplémentaire n'a été copié dans le dépôt pendant cette passe. En outre, les pages consultées ne fournissent pas une autorisation générale de redistribution des créations communautaires Pokémon. Le transfert vers le dépôt du jeu reste bloqué tant que l'accès effectif au fichier et les droits/autorisations de réutilisation ne sont pas établis. Les pages demeurent des références de recherche, pas des fichiers intégrés.
