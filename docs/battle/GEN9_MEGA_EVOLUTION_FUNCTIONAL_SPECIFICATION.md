@@ -21,13 +21,26 @@ La référence historique de base du jeu reste Pokémon Noir 2 / Blanc 2 pour le
 Selon les règles Pokémon de référence :
 
 - Seules les espèces et formes explicitement compatibles peuvent Méga-évoluer.
-- Le Dresseur doit posséder une Méga-Gemme clé / un objet-clé équivalent (Key Stone).
+- Le Dresseur doit posséder le dispositif requis pour établir le lien de Méga-Évolution. Pour le protagoniste de Sunset Arise, ce dispositif est le **Méga-Anneau**, obtenu au cours de l'aventure.
 - Le Pokémon doit tenir la Méga-Gemme correspondant à sa Méga-Évolution.
+- Dans Sunset Arise, le Méga-Anneau du protagoniste remplit le rôle de la Méga-Gemme clé (Key Stone). Les personnages adverses devront posséder le dispositif équivalent prévu par leurs données.
 - La Méga-Gemme est un objet tenu permanent et n'est pas consommée lors de l'activation.
 - Une exception canonique existe pour Rayquaza : il doit connaître Draco-Ascension et n'a pas besoin d'une Méga-Gemme correspondante.
 - L'affection ou le bonheur ne constituent pas une condition mécanique obligatoire dans les jeux principaux.
 
-La liste des Méga-Évolutions disponibles, des Méga-Gemmes, des objets-clés et des exceptions d'espèces sera établie dans les données de contenu. Aucun catalogue partiel n'est considéré comme définitif ici.
+La liste des Méga-Évolutions disponibles, des Méga-Gemmes, des dispositifs des personnages adverses et des exceptions d'espèces sera établie dans les données de contenu. Aucun catalogue partiel n'est considéré comme définitif ici.
+
+## 2.1 Déblocage et obtention dans l'aventure Sunset Arise
+
+Le protagoniste obtient le **Méga-Anneau** à un moment de sa progression. Cet objet-clé débloque la possibilité d'utiliser la Méga-Évolution ; il ne remplace pas la Méga-Gemme spécifique que chaque Pokémon compatible doit tenir.
+
+Les Méga-Gemmes sont des objets à découvrir et à collectionner dans l'aventure. Leur distribution doit notamment comprendre :
+
+- des Méga-Gemmes dissimulées dans différents endroits du monde, à découvrir pendant l'exploration ;
+- des Méga-Gemmes accordées comme récompenses de certaines quêtes ;
+- des Méga-Gemmes obtenues comme récompenses après la victoire contre certains Pokémon dominants.
+
+Ces sources de récompenses sont des catégories prévues, pas une liste exhaustive ni une attribution déjà fixée à chaque quête, emplacement ou dominant. Les emplacements, conditions de découverte, récompenses précises et liste complète des Méga-Gemmes seront définis avec les données de contenu. Le Méga-Anneau et les Méga-Gemmes doivent être enregistrés dans la progression et l'inventaire du joueur.
 
 ## 3. Limite d'utilisation et déroulement du tour
 
@@ -37,7 +50,7 @@ Règle de référence retenue :
 - L'activation est choisie pendant le tour et ne remplace pas l'attaque : le Pokémon peut Méga-évoluer puis exécuter l'attaque choisie au même tour.
 - La transformation est traitée avant la plupart des actions du tour, à l'exception des changements de Pokémon qui ont leur propre ordre de résolution.
 - Pour la référence de génération VII retenue pour cette mécanique, les statistiques de Vitesse après Méga-Évolution servent à déterminer l'ordre des actions du tour.
-- Une fois Méga-évolué, le Pokémon conserve sa forme Méga même s'il est rappelé puis renvoyé au combat.
+- Une fois Méga-évolué, le Pokémon conserve sa forme Méga même s'il est rappelé puis renvoyé au combat. L'activation est une commande de combat dédiée : le joueur choisit le bouton **Méga-Évolution** pour le Pokémon actif compatible, puis choisit son attaque normalement dans le même tour.
 - Il retrouve sa forme normale à la fin du combat ou lorsqu'il est mis K.-O.
 - Un Pokémon déjà transformé par Morphing / Imposteur ne peut pas activer sa propre Méga-Évolution.
 
@@ -111,8 +124,9 @@ Une sauvegarde ou une restauration d'état ne doit ni autoriser une deuxième M�
 ## 8. Points restant à définir avec le contenu et l'analyse technique
 
 - Liste exacte des espèces et formes Méga présentes dans Sunset Arise.
-- Liste et emplacement de distribution des Méga-Gemmes.
-- Objet-clé / dispositif du protagoniste et des personnages adverses.
+- Liste et emplacement précis des Méga-Gemmes dissimulées, ainsi que leur attribution aux quêtes et aux récompenses de dominants.
+- Moment exact de l'aventure où le protagoniste obtient le Méga-Anneau.
+- Dispositifs de Méga-Évolution utilisés par les personnages adverses.
 - Disponibilité de la Méga-Évolution selon la progression et les rencontres.
 - Éventuelles rencontres où la Méga-Évolution est interdite ou imposée.
 - Traitement des Méga-Évolutions spéciales et des exceptions propres aux espèces.
