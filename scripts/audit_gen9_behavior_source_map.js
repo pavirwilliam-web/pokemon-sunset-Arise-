@@ -105,36 +105,37 @@ const rows=Object.entries(map.collections).map(([name,entries])=>{
  const unresolved=entries.reduce((n,e)=>n+e.resolved.filter(h=>!h.sourceMatches.length).length,0);
  return '| '+name+' | '+entries.length+' | '+entries.filter(e=>e.fullyMapped).length+' | '+unresolved+' | '+refs+' |';
 }).join('\\n');
-const md=`# Audit — correspondance des hooks Gen9 avec les sources
-
-Date de génération : 2026-12-20
-
-## Objet
-
-Relier les propriétés `behaviorHooks` de la base statique Gen9 aux définitions TypeScript conservées dans le snapshot Showdown épinglé. Le fichier JSON de correspondance contient, pour chaque entrée avec hooks, les fichiers candidats, la ligne de définition et les lignes des callbacks trouvés.
-
-Source Showdown : `fffbaec21d70695badea6bdf6b6c2d2747c56954`.
-
-## Résumé
-
-- Fichiers TypeScript parcourus sous `snapshot/data/` : ${sourceFiles.length}
-- Entrées de la base possédant au moins un hook : ${total}
-- Entrées dont tous les hooks ont une correspondance source textuelle : ${mapped}
-- Entrées ayant au moins un hook non résolu automatiquement : ${unmapped}
-- Références de hooks inspectées : ${hookCount}
-
-| Collection | Entrées avec hooks | Entrées entièrement résolues | Hooks non résolus | Références de hooks |
-|---|---:|---:|---:|---:|
-${rows}
-
-## Limites importantes
-
-Cette analyse établit une correspondance statique entre les noms de hooks du Dex et les fonctions présentes dans les objets de données TypeScript. Elle ne prouve pas à elle seule le comportement complet en jeu : certaines fonctions peuvent être référencées par nom, héritées, fusionnées par les mods ou déléguées à `sim/`. Une absence de correspondance textuelle n'est donc pas la preuve d'une absence de comportement.
-
-Les lignes source permettent de retrouver rapidement les définitions. Les méthodes appelées par ces callbacks et leur ordre d'exécution dans `sim/` devront être examinés dans une analyse fonctionnelle distincte.
-
-Aucun code de moteur n'a été copié dans le runtime de Sunset Arise et aucun combat n'a été exécuté par cette étape.
-`;
+const md = [
+"# Audit — correspondance des hooks Gen9 avec les sources",
+"",
+"Date de génération : 2026-12-20",
+"",
+"## Objet",
+"",
+"Relier les propriétés " + String.fromCharCode(96) + "behaviorHooks" + String.fromCharCode(96) + " de la base statique Gen9 aux définitions TypeScript conservées dans le snapshot Showdown épinglé. Le fichier JSON de correspondance contient, pour chaque entrée avec hooks, les fichiers candidats, la ligne de définition et les lignes des callbacks trouvés.",
+"",
+"Source Showdown : " + String.fromCharCode(96) + "fffbaec21d70695badea6bdf6b6c2d2747c56954" + String.fromCharCode(96) + ".",
+"",
+"## Résumé",
+"",
+"- Fichiers TypeScript parcourus sous " + String.fromCharCode(96) + "snapshot/data/" + String.fromCharCode(96) + " : " + sourceFiles.length,
+"- Entrées de la base possédant au moins un hook : " + total,
+"- Entrées dont tous les hooks ont une correspondance source textuelle : " + mapped,
+"- Entrées ayant au moins un hook non résolu automatiquement : " + unmapped,
+"- Références de hooks inspectées : " + hookCount,
+"",
+"| Collection | Entrées avec hooks | Entrées entièrement résolues | Hooks non résolus | Références de hooks |",
+"|---|---:|---:|---:|---:|",
+rows,
+"",
+"## Limites importantes",
+"",
+"Cette analyse établit une correspondance statique entre les noms de hooks du Dex et les fonctions présentes dans les objets de données TypeScript. Elle ne prouve pas à elle seule le comportement complet en jeu : certaines fonctions peuvent être référencées par nom, héritées, fusionnées par les mods ou déléguées à " + String.fromCharCode(96) + "sim/" + String.fromCharCode(96) + ". Une absence de correspondance textuelle n'est donc pas la preuve d'une absence de comportement.",
+"",
+"Les lignes source permettent de retrouver rapidement les définitions. Les méthodes appelées par ces callbacks et leur ordre d'exécution dans " + String.fromCharCode(96) + "sim/" + String.fromCharCode(96) + " devront être examinés dans une analyse fonctionnelle distincte.",
+"",
+"Aucun code de moteur n'a été copié dans le runtime de Sunset Arise et aucun combat n'a été exécuté par cette étape."
+].join('\\n')
 fs.writeFileSync(reportPath,md);
 console.log(JSON.stringify(map.summary));
 
