@@ -166,7 +166,8 @@ La sauvegarde doit préserver au minimum :
 - les autres états persistants nécessaires pour restaurer fidèlement la partie.
 
 ### 12.4 Points techniques non arrêtés
-- Le nombre d’emplacements de sauvegarde n’est pas encore décidé.
+- Chaque partie dispose d’un seul emplacement de sauvegarde principal ; cette règle n’interdit pas de proposer plusieurs profils de joueur distincts, chacun avec sa propre partie et son emplacement.
+- Le nombre de profils distincts éventuellement proposés par le jeu reste à définir.
 - Le format de stockage et les mécanismes de récupération après une écriture interrompue seront définis avec la plateforme cible.
 - La sauvegarde automatique ne doit pas être confondue avec une sauvegarde pendant un combat ou un événement : ces états restent exclus de la sauvegarde manuelle et des points automatiques stables.
 
