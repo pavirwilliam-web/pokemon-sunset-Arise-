@@ -75,17 +75,21 @@ La décision complète et les paramètres de données sont consignés dans `GEN9
 
 ### B2 — Déroulement complet des combats d'aventure
 
-**Statut : à définir.**
+**Statut : documenté au niveau des règles générales de déroulement ; quelques paramètres de contenu et détails techniques restent à préciser.**
 
-La création d'une rencontre et ses états techniques sont décrits, mais il manque un contrat complet reliant l'exploration au combat :
+Le document `GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md` consigne désormais les décisions de gameplay couvrant le cycle de rencontre :
 
-- déclenchement d'un combat sauvage ;
-- déclenchement et règles d'un combat contre un dresseur ;
-- prise en compte des équipes et niveaux définis par les rencontres ;
-- fuite du joueur, fuite d'un Pokémon sauvage et impossibilité de fuir ;
-- capture d'un Pokémon sauvage, conditions d'autorisation et fin de rencontre ;
-- distinction entre victoire, défaite, fuite, capture, abandon et résultat scénarisé ;
-- retour à la carte et restauration de l'état de jeu après la rencontre.
+- déclenchement des rencontres sauvages dans les hautes herbes et par contact avec les Pokémon visibles sur la carte, avec séparation des listes d'espèces ;
+- détection et approche des dresseurs ; interaction directe obligatoire avec un dominant ;
+- priorité d'un événement prioritaire sur un combat en préparation ;
+- règles générales de fuite et rencontres où elle est interdite ;
+- capture en combat, capture directe hors combat et stockage lorsque l'équipe est pleine ;
+- apparitions massives : une seule espèce, emplacement indiqué sur la carte, durée de sept minutes, maximum de douze individus, renouvellement quinze secondes après une capture si le groupe est incomplet et déclenchement aléatoire sans intervalle fixe ;
+- victoire, récompenses générales, progression du protagoniste, défaite, égalité et K.-O. simultané ;
+- restrictions des boss et gardiens de temple ;
+- retour à l'exploration, persistance des états et sauvegardes manuelle et automatique, avec un emplacement principal par partie.
+
+Les paramètres suivants restent volontairement renvoyés aux spécifications spécialisées ou à la conception du contenu : formules et probabilités exactes de capture (B6), objets utilisables et restrictions détaillées du sac (B3), calculs détaillés des récompenses et de l'expérience (B4), liste des espèces éligibles et paramètres précis de probabilité des apparitions massives, emplacement des PNJ de soin, ainsi que choix techniques de stockage et de reprise. Ces points ne remettent pas en cause les règles générales déjà consignées dans B2.
 
 ### B3 — Sac et objets utilisables pendant le combat
 
@@ -165,7 +169,7 @@ Ces travaux sont des validations et non des fonctionnalités d'aventure manquant
 
 ## 6. Conclusion
 
-**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. La couche aventure reste à définir pour B2 à B7, notamment le déroulement complet, le sac, les récompenses, l'IA, la capture et les paramètres liés au scénario.
+**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. La couche aventure reste à compléter pour B3 à B7 : règles détaillées du sac, récompenses et progression, IA, système de capture et paramètres liés au scénario. B2 est désormais documenté au niveau des règles générales de déroulement, avec des paramètres spécialisés explicitement renvoyés aux sections concernées.
 
 L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de toute cette base de référence.
 
