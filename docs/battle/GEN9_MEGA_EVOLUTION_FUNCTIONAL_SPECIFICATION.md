@@ -152,26 +152,65 @@ La Méga-Gemme compatible ne doit pas être retirée, transférée, échangée o
 
 Les interactions d'attaques, de talents, d'objets, de types, de changements de statistiques et de vitesse doivent utiliser les données actives de la forme Méga dès que la transformation est résolue.
 
-## 5. Animation de Méga-Évolution — exigence visuelle
+## 5. Animation de Méga-Évolution — séquence cible
 
 La Méga-Évolution doit bénéficier d'une véritable séquence animée dédiée. Un simple changement instantané de sprite ou un message textuel ne satisfait pas l'objectif visuel retenu.
 
-La séquence cible doit, lorsque le contexte le permet, montrer :
+### 5.1 Déroulement visuel de référence
 
-1. la réaction / activation du dispositif du Dresseur (Méga-Anneau ou objet-clé propre au personnage) ;
-2. la mise en évidence de la Méga-Gemme portée par le Pokémon ;
-3. la connexion visuelle entre le Dresseur, la Méga-Gemme clé et le Pokémon ;
-4. l'enveloppement du Pokémon par l'énergie de Méga-Évolution ;
-5. la transition animée de sa forme normale vers sa forme Méga ;
-6. la présentation claire de la nouvelle forme et de son entrée en combat.
+La séquence standard est organisée en phases lisibles, dans cet ordre :
 
-Les animations du joueur et de l'adversaire doivent être adaptées au côté du terrain, à l'orientation des sprites et à la position du Dresseur. Les personnages possédant un dispositif distinct peuvent afficher leur propre accessoire, si les ressources nécessaires existent.
+1. **Déclenchement du Dresseur** : bref cadrage ou accent visuel sur le Dresseur ; son Méga-Anneau ou son accessoire contenant la Gemme Sésame réagit et s'illumine.
+2. **Réponse de la Méga-Gemme** : la gemme tenue par le Pokémon est mise en évidence par une lueur ou un signal lumineux distinct.
+3. **Connexion** : un flux d'énergie relie visuellement la Gemme Sésame au Pokémon. Le lien doit être perceptible, sans nécessiter une représentation littérale identique à celle d'un jeu particulier.
+4. **Enveloppement énergétique** : l'énergie entoure le Pokémon ; sa silhouette peut être momentanément masquée ou stylisée afin de préparer la transition.
+5. **Transformation** : transition animée entre le sprite normal et le sprite Méga correspondant. Le changement doit être continu et clairement identifiable, et non un remplacement brutal non animé.
+6. **Révélation** : apparition de la forme Méga dans une pose lisible, accompagnée d'un effet visuel final et, si approprié, d'un court accent sonore.
+7. **Retour au combat** : retour à la caméra et à l'interface de combat ; le nom ou l'indicateur de forme Méga est actualisé, puis le tour reprend avec l'attaque choisie.
 
-La séquence doit être synchronisée avec le changement des données de combat : le Pokémon ne doit pas afficher la forme Méga avant que l'état correspondant soit activé, et les effets mécaniques ne doivent pas être appliqués deux fois.
+Cette séquence est le modèle visuel commun. Le cadrage, le geste du Dresseur, l'accessoire, les couleurs et les effets peuvent varier selon le personnage, la forme et les ressources disponibles, sans modifier les règles mécaniques.
 
-Une option permettant d'accélérer ou de passer l'animation devra être prévue. Le réglage général des animations de combat devra pouvoir désactiver la séquence longue sans désactiver la mécanique elle-même ; un changement visuel court doit alors signaler la transformation.
+### 5.2 Synchronisation avec l'état de combat
 
-L'animation devra être conçue pour rester lisible sur écran tactile mobile et ne pas dépendre d'une résolution desktop particulière.
+- La validation de toutes les conditions d'activation intervient avant le lancement de la séquence.
+- Une activation refusée ne doit déclencher ni animation de transformation ni consommation de l'utilisation Méga du Dresseur.
+- Une fois l'activation acceptée, la transformation mécanique est enregistrée une seule fois. Les changements de statistiques, de type, de talent, de forme et les événements associés ne doivent jamais être rejoués par les images ou les étapes de l'animation.
+- La séquence visuelle doit afficher la forme normale pendant la préparation, puis révéler la forme Méga au moment de la phase de transformation/révélation. L'état de combat reste la source de vérité ; l'animation ne décide jamais elle-même de la forme ou des effets.
+- L'attaque choisie pour le tour est conservée et exécutée après la transformation, conformément à la règle selon laquelle Méga-évoluer ne consomme pas l'action d'attaque.
+- En cas de passage ou d'accélération de l'animation, l'état mécanique doit aboutir exactement au même résultat et au même ordre d'action que pendant la séquence complète.
+
+### 5.3 Variantes selon le camp et le contexte
+
+- **Protagoniste** : montrer son Méga-Anneau contenant la Gemme Sésame, puis la réponse de la Méga-Gemme du Pokémon.
+- **Adversaire** : utiliser l'accessoire réellement attribué au personnage dans ses données (bracelet, bague, pendentif, etc.). Ne pas afficher un Méga-Anneau générique si le personnage possède un autre dispositif.
+- **Pokémon sans Dresseur visible ou animation de Dresseur indisponible** : utiliser une variante raccourcie centrée sur la Méga-Gemme et le Pokémon ; l'absence de sprite de Dresseur ne doit pas empêcher une transformation valide.
+- **Combat double** : conserver les deux Pokémon et les informations de combat lisibles. La séquence ne doit pas masquer durablement le partenaire, la cible ou les informations nécessaires ; l'animation ne doit pas modifier le ciblage ni l'ordre des actions.
+- **Formes alternatives** : la séquence doit sélectionner l'animation et le sprite de la forme exacte (par exemple X ou Y), sans déduire la forme à partir du seul nom de l'espèce.
+- **Rayquaza** : montrer la réaction du Dresseur et la transformation déclenchée par Draco-Ascension, sans inventer ni afficher une Méga-Gemme tenue.
+- **Méga-Évolutions Z** : elles utilisent leur forme Méga dédiée, mais aucune jauge, durée, consommation d'énergie ou cadence spécifique à Z-A n'est ajoutée à cette séquence classique de Sunset Arise.
+
+### 5.4 Durée, contrôle et accessibilité
+
+- La séquence complète doit rester spectaculaire mais suffisamment courte pour ne pas ralentir excessivement les combats répétés. Une cible initiale d'environ **4 à 6 secondes** peut servir de repère de prototypage ; cette durée n'est pas une contrainte définitive et devra être mesurée sur appareil mobile.
+- Le joueur doit pouvoir accélérer ou passer la séquence. Le réglage général des animations de combat peut désactiver la séquence longue ; une transition courte doit alors confirmer visuellement la transformation.
+- Les animations du joueur et de l'adversaire doivent être adaptées au côté du terrain, à l'orientation des sprites et à la position du Dresseur.
+- Les effets doivent rester lisibles sur petit écran tactile, sans dépendre d'une résolution desktop, d'une souris ou d'un survol.
+- Prévoir une intensité visuelle réglable ou une variante atténuée si les effets lumineux rapides ou clignotants posent un problème de confort.
+- Les sons associés doivent pouvoir respecter les réglages audio généraux ; la transformation ne doit pas imposer un son si le volume des effets est coupé.
+
+### 5.5 États visuels et ressources à préparer
+
+Le système d'animation doit pouvoir représenter au minimum les états suivants : préparation du Dresseur, activation du dispositif, réponse de la Méga-Gemme, liaison énergétique, enveloppement, transition de forme, révélation, puis retour à l'interface de combat.
+
+Pour chaque forme Méga retenue dans le Pokédex final, les données de contenu devront référencer :
+- le sprite normal et le sprite Méga correspondants, dans la variante chromatique appropriée ;
+- les éventuels sprites animés ou séquences spécifiques disponibles ;
+- les effets visuels réutilisables (énergie, lueur, particules, flash de révélation) ;
+- les éventuels sons, avec leur provenance et leur licence ;
+- les points d'ancrage et métriques nécessaires pour aligner correctement le Pokémon, le Dresseur, la gemme et les effets.
+
+En l'absence d'une animation unique pour une espèce, le système doit pouvoir composer la séquence commune avec les ressources génériques et le sprite Méga. Il ne faut pas laisser une forme compatible sans animation fonctionnelle.
+
 
 ## 6. Références de projets et méthode d'adaptation
 
