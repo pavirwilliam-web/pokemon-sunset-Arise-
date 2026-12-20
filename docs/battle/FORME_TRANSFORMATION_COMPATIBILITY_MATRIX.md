@@ -123,6 +123,36 @@ Une Méga-Évolution ou une Primo-Résurgence n'est pas un rappel suivi d'une no
 
 Ces règles s'appuient sur les spécifications des statuts, conditions de côté, terrains, météos et changements d'équipe. Elles distinguent les états attachés au Pokémon, à un emplacement, à un côté et au champ global ; aucune transformation ne doit les réinitialiser en bloc.
 
+### 3.4 Interaction avec la sélection et la résolution des attaques
+
+**Ordre Méga-Évolution → attaque**
+- La Méga-Évolution est résolue après les changements de Pokémon et avant les attaques du tour, conformément au modèle Gen VII retenu pour cette extension.
+- Le Pokémon peut ensuite exécuter l'attaque qu'il a sélectionnée pour ce même tour : l'activation ne consomme pas cette action.
+- Les statistiques, le type et le talent de la forme Méga sont immédiatement pris en compte pour la résolution de cette attaque et des interactions qui suivent.
+- La Vitesse de la forme Méga participe à l'ordre d'action du tour selon la référence Gen VII déjà retenue ; les priorités et autres règles d'ordre restent appliquées normalement.
+- Les effets d'une capacité acquise par Méga-Évolution s'appliquent seulement aux étapes de résolution qui surviennent après son activation. Ils ne réécrivent pas rétroactivement une action déjà résolue.
+- Une Primo-Résurgence intervient à l'entrée en combat, selon son ordre propre ; elle n'est pas une action de sélection et ne remplace pas l'attaque du Pokémon.
+
+**Attaques en deux tours et états de préparation**
+- La phase de charge et la phase d'attaque d'une capacité en deux tours restent deux phases distinctes du mouvement.
+- Une Méga-Évolution ne doit ni effacer ni relancer un état de charge déjà engagé. Si le Pokémon peut légalement effectuer sa transformation et que la phase d'attaque est sélectionnée, la forme active et ses caractéristiques sont utilisées au moment de la résolution de cette phase.
+- Les états semi-invulnérables associés à certaines attaques continuent d'être gérés par leurs propres règles de ciblage et d'impact. La transformation ne rend pas automatiquement une cible atteignable et ne supprime pas l'état semi-invulnérable.
+- Les exceptions canoniques à la Méga-Évolution pendant un état particulier, notamment le transport aérien de Chute Libre, restent applicables.
+- Les attaques de recharge, de verrouillage, de répétition ou les attaques qui empêchent une nouvelle sélection conservent leurs règles normales ; la transformation n'accorde pas une action supplémentaire.
+
+**Attaques qui changent la forme ou l'état du lanceur**
+- Une attaque dont l'effet modifie la forme (par exemple Chant Antique pour Meloetta) applique ce changement à son étape normale de résolution. Elle ne déclenche pas l'événement post-Méga et ne consomme pas le compteur de Méga-Évolution.
+- Draco-Ascension est la condition d'accès de Rayquaza à la Méga-Évolution dans les règles canoniques ; connaître cette attaque ne provoque pas à lui seul la transformation. Le joueur doit activer la Méga-Évolution via le dispositif prévu, puis l'attaque sélectionnée suit son exécution normale.
+- Les attaques qui modifient les types, retirent temporairement un type, changent une capacité ou modifient des statistiques n'annulent pas automatiquement une forme Méga ou Primo. Leurs effets s'appliquent selon leur portée et leur durée propres.
+- Si une attaque ou un effet provoque un changement de Pokémon, les règles de sortie et d'entrée s'appliquent. Les formes Méga et Primo persistent selon leurs règles respectives ; les transformations temporaires telles que Morphing prennent fin selon leurs propres règles.
+
+**Morphing, Imposteur et Relais**
+- Un Pokémon actuellement transformé par Morphing ou Imposteur ne peut pas Méga-évoluer, même si sa copie possède l'espèce et la Méga-Gemme correspondantes.
+- Morphing peut copier un Pokémon déjà Méga-Évolué ; la copie reste toutefois une transformation par Morphing, pas une Méga-Évolution propre du Pokémon copieur.
+- Relais transmet les crans de statistiques et les états volatils explicitement transmissibles par cette attaque, mais ne transmet pas une forme Méga, une forme Primo, une transformation Morphing, ni les changements de type ou de capacité qui ne font pas partie des éléments transmissibles.
+- Une Méga-Évolution ou Primo-Résurgence déjà acquise par le Pokémon qui utilise Relais n'est pas transférée au remplaçant. Le Pokémon transformé conserve sa propre forme persistante s'il revient plus tard, selon les règles de la transformation concernée.
+- Les effets de copie, d'appel ou d'exécution indirecte d'une attaque gardent leur contexte propre : une attaque appelée n'est pas une nouvelle action libre et ne doit pas pouvoir déclencher une seconde Méga-Évolution.
+
 ## 4. Changements de forme ordinaires
 
 Les changements de forme Pokémon déjà définis par une espèce, une capacité, un talent, un objet ou une condition restent des mécaniques ordinaires du combat. Ils ne consomment pas l'utilisation de Méga-Évolution du Dresseur, sauf si une règle officielle propre à une mécanique indique explicitement le contraire.
