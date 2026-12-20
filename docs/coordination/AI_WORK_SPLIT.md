@@ -77,7 +77,7 @@ Lors de la reprise de l'audit dans cette session, la lecture directe des blobs P
 
 Rapport remis : `docs/GENERAL_ASSETS_AUDIT.md`. L'audit statique du dépôt et une seconde passe de classification des noms/variantes sont acceptés comme livrable de première passe. Limites conservées : les images n'ont pas toutes été ouvertes, les animations n'ont pas été validées, aucun test moteur/appareil n'a été réalisé. Aucun asset n'a été modifié ou importé.
 
-### Deuxième mission : audit technique des sprites humains DS — LIVRÉE, AUDIT CROISÉ EFFECTUÉE
+### Deuxième mission : audit technique des sprites humains DS — LIVRÉE, AUDIT CROISÉ EFFECTUÉ
 
 Périmètre strict : `assets/characters/overworld/ds/source-packs/` et les documents de provenance/audit associés hors de `docs/battle/`.
 
