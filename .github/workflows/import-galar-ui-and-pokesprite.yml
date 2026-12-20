@@ -72,6 +72,7 @@ jobs:
           mkdir -p "$GALAR" "$ITEMS" "$DOCS/montmoguri" "$DOCS/pokesprite"
 
           # Bag branch: Galar bag artwork, shared SWSH UI icons and move-type icons.
+          mkdir -p "$GALAR/graphics/bag" "$GALAR/graphics/interface" "$GALAR/graphics/types"
           cp -a "$MONT/graphics/bag/swsh" "$GALAR/graphics/bag/"
           cp -a "$MONT/graphics/interface/swsh" "$GALAR/graphics/interface/"
           cp -a "$MONT/graphics/types/swsh" "$GALAR/graphics/types/"
