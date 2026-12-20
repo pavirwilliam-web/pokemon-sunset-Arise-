@@ -17,8 +17,8 @@ Cette politique garde une structure d'aventure classique tout en permettant des 
 |---|---:|---|
 | Simple | 1 Pokémon | Format par défaut pour les rencontres sauvages et les combats de dresseurs |
 | Double | 2 Pokémon | Autorisé uniquement si la rencontre le demande explicitement |
+| Triple / rotation | 3 ou rotation | Non pris en charge comme format général ; exception 3 contre 3 des Primas l'Arena décrite ci-dessous |
 | Multi-dresseurs / chacun-pour-soi | Variable | Hors périmètre initial |
-| Triple / rotation | 3 ou rotation | Non pris en charge dans le périmètre initial |
 
 Un combat double signifie deux Pokémon actifs par côté. Il ne signifie pas automatiquement plusieurs dresseurs alliés ou adverses. Les combats multi-dresseurs nécessiteraient des règles supplémentaires de participants, d'équipes, de ciblage, de victoire et de récompenses.
 
@@ -62,13 +62,42 @@ Les Primas l'Arena peuvent être affrontées dans l'ordre choisi par le joueur. 
 
 **Limite à résoudre avant implémentation :** la référence Gen 9 plafonne les niveaux à 100. Si `N` est suffisamment élevé pour que `N + 2` ou `N + 3` dépasse 100, une règle de plafond ou une autre adaptation devra être décidée. Aucun comportement de dépassement n'est inventé dans cette spécification.
 
+### 5.2 Niveau adaptatif des Pokémon dominants
+
+Le niveau d'un Pokémon dominant est calculé à partir du Pokémon ayant le niveau le plus élevé dans l'équipe du joueur au moment où la rencontre commence.
+
+**Formule :**
+
+`Niveau du dominant = niveau le plus élevé de l'équipe du joueur + 10 + rang du dominant`
+
+Le rang correspond à la position du dominant dans l'ordre de progression prévu pour les Pokémon dominants. Le nombre total de dominants n'est pas fixé dans cette règle et sera défini séparément. La formule ne contient donc aucune liste prédéfinie de dominants ni aucun nombre total à maintenir à jour.
+
+Cette règle concerne les Pokémon dominants et ne remplace pas la règle de niveau des champions des Primas l'Arena.
+
+### 5.3 Limite de niveau
+
+La référence Gen 9 plafonne les niveaux à 100. Le comportement à appliquer si le calcul d'un Pokémon dominant dépasse le niveau 100 reste à décider avant implémentation.
+
 ## 6. Sélection initiale et aperçu d'équipe
 
 - Pas de Team Preview compétitif par défaut.
-- Pas de sélection réduisant une équipe de six à trois ou quatre Pokémon.
+- Pas de sélection réduisant une équipe de six à trois ou quatre Pokémon dans les combats ordinaires.
 - L'ordre de l'équipe détermine les Pokémon de départ, sous réserve des emplacements disponibles.
 - Une rencontre scénarisée peut imposer le premier Pokémon, les deux Pokémon de départ en double ou une composition précise.
 - Toute composition imposée doit être validée avant le démarrage : Pokémon existants, non K.-O. si la règle l'exige, aucun doublon d'emplacement et nombre d'actifs conforme au format.
+
+### 6.1 Exceptions de format des Primas l'Arena
+
+Les combats des champions des Primas l'Arena peuvent déclarer explicitement un format particulier :
+
+- Certains champions proposent un combat double ; le format est indiqué dans les données de leur rencontre.
+- Un champion propose un combat spécial 3 contre 3 : le joueur sélectionne exactement trois Pokémon parmi les six de son équipe avant le combat.
+- Pour ce combat 3 contre 3, le champion sélectionne aléatoirement trois Pokémon parmi les six de son équipe.
+- Seuls les trois Pokémon sélectionnés de chaque côté participent à ce combat ; les trois autres Pokémon du joueur ne peuvent pas être appelés en remplacement.
+- Les autres champions utilisent le combat simple.
+- Le nombre total de champions proposant chaque format n'est pas encodé ici et pourra être défini dans les données de contenu.
+
+Ces exceptions sont propres aux rencontres concernées et ne rendent pas le format triple disponible comme format général de l'aventure.
 
 ## 7. Règles compétitives explicitement exclues
 
@@ -87,10 +116,10 @@ Les règles de victoire/défaite d'aventure, de fuite, de capture et de conséqu
 Chaque rencontre devra déclarer au minimum :
 - identifiant stable de la rencontre ;
 - catégorie : sauvage, dresseur ou scénarisée ;
-- format : simple ou double ;
+- format : simple, double ou exception explicitement prise en charge ;
 - participants et côté de chaque participant ;
 - équipes et ordre des Pokémon ;
-- niveau et données de combat de chaque Pokémon ;
+- niveau et données de combat de chaque Pokémon, ou règle adaptative explicitement référencée ;
 - nombre d'emplacements actifs ;
 - éventuelles contraintes de composition ou de Pokémon de départ ;
 - éventuelles règles particulières autorisées par le scénario.
@@ -106,9 +135,11 @@ L'utilisateur a validé cette politique le 20 décembre 2026. Elle devient la r�
 - équipe du joueur et équipe de chaque dresseur limitées à six Pokémon ;
 - niveaux réels pour les rencontres ordinaires, sans normalisation ni mise à l'échelle automatique ;
 - exception adaptative des Primas l'Arena : six Pokémon obligatoires, cinq au niveau `N + 2` et le dernier au niveau `N + 3`, où `N` est le niveau le plus élevé de l'équipe du joueur au début du combat ;
-- ordre de l'équipe utilisé pour déterminer les Pokémon envoyés en premier ;
+- niveau des Pokémon dominants calculé avec le niveau le plus élevé de l'équipe du joueur, plus 10, plus le rang du dominant ;
+- certains champions des Primas l'Arena peuvent déclarer un combat double ; une rencontre champion spécifique utilise le format 3 contre 3 avec sélection de trois Pokémon de chaque côté selon les règles de la section 6.1 ;
+- ordre de l'équipe utilisé pour déterminer les Pokémon envoyés en premier dans les formats ordinaires ;
 - absence de Team Preview compétitif et de sélection « choisir X parmi Y » par défaut ;
-- combats multi-dresseurs, chacun-pour-soi, triples et rotation exclus du périmètre initial.
+- combats multi-dresseurs et chacun-pour-soi exclus du périmètre initial.
 
 Ces formats exclus pourront être réexaminés dans une évolution ultérieure, mais ne font pas partie des exigences de la première version.
 
