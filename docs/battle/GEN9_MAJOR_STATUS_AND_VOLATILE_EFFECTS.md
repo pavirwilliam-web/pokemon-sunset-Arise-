@@ -212,8 +212,8 @@ La valeur observée dans le code est exactement 33 %, pas une fraction mathémat
 ### Ligotage
 
 - La durée standard est de 5 tours ; le callback tire une durée aléatoire dans une plage pouvant produire jusqu'à 6 tours.
-- Griffe Rasoir peut étendre la durée à 8 tours.
-- Bandeau Étreinte change le diviseur des dégâts résiduels de 1/8 à 1/6.
+- Grip Claw peut étendre la durée à 8 tours.
+- Binding Band change le diviseur des dégâts résiduels de 1/8 à 1/6.
 - Les dégâts résiduels sont appliqués à chaque phase résiduelle.
 - L'effet peut prendre fin si la source n'est plus active ou a été mise K.O., sous réserve des exceptions codées pour certaines attaques Dynamax historiques.
 
@@ -234,7 +234,7 @@ La valeur observée dans le code est exactement 33 %, pas une fraction mathémat
 | Verrouillage par objet Choix | Tant que les conditions de l'objet sont réunies | Empêche de choisir une autre attaque que celle enregistrée |
 | Interdiction de soin | 5 tours dans le snapshot, mais marquée non standard | Désactive les mouvements de soin |
 | Interdiction d'objet | 5 tours dans le snapshot, mais marquée non standard | Empêche l'utilisation des objets tenus |
-| Coup Bas de gorge (Throat Chop) | 2 tours | Empêche l'utilisation des attaques sonores |
+| Throat Chop (attaque anti-son) | 2 tours | Empêche l'utilisation des attaques sonores |
 | Laser Focus | 2 tours, renouvelable | Garantit un coup critique lors de la prochaine attaque admissible selon le callback |
 | Énergie Focalisée | Tant que l'effet reste actif | Augmente le rang de coup critique |
 
