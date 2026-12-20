@@ -992,10 +992,10 @@ Constats supplémentaires sur ces neuf fichiers :
 
 | Ressource | Couverture/format annoncé | Droits et décision |
 |---|---|---|
-| [ALL Official Gen 4 Overworld Sprites — VanillaSunshine](https://www.eeveeexpo.com/resources/404/) | Collection quasi complète des personnages overworld HGSS et DPPt : héros HGSS avec course/vélo/pêche/surf, dresseurs, PNJ, champions et Conseil 4 ; sprites alignés pour RMXP. | La page interdit explicitement toute redistribution. Référence de couverture uniquement ; ne pas republier ni intégrer les fichiers dans le dépôt public sans autorisation écrite distincte. Crédits cités : Neo-Spriteman, VanillaSunshine, PurpleZaffre & Maicerochico, AtomicReactor. |
-| [ULTIMATE Gen 4 Overworlds Pack — PurpleZaffre](https://www.eeveeexpo.com/resources/609/) | Annonce plus de 200 overworlds humains DPPt/HGSS, animations des protagonistes et autres ressources. | La page interdit explicitement la redistribution. Référence seulement, autorisation requise. |
+| [ALL Official Gen 4 Overworld Sprites — VanillaSunshine](https://www.eeveeexpo.com/resources/404/) | Collection quasi complète des personnages overworld HGSS et DPPt : héros HGSS avec course/vélo/pêche/surf, dresseurs, PNJ, champions et Conseil 4 ; sprites alignés pour RMXP. | **Autorisation orale rapportée par l'utilisateur le 20 décembre 2026 via appel Discord** : téléchargement, extraction, modification, conversion, redimensionnement, renommage, réorganisation, intégration au jeu et republication dans le dépôt GitHub public ; utilisation dans un jeu de fan non lucratif et gratuit, navigateur/Android. Crédit obligatoire aux artistes/contributeurs. La page d'origine interdit la redistribution ; conserver la trace de l'autorisation individuelle et respecter ses limites. Crédits cités : Neo-Spriteman, VanillaSunshine, PurpleZaffre & Maicerochico, AtomicReactor. **Aucune autorisation commerciale n'a été demandée ni accordée.** |
+| [ULTIMATE Gen 4 Overworlds Pack — PurpleZaffre](https://www.eeveeexpo.com/resources/609/) | Annonce plus de 200 overworlds humains DPPt/HGSS, animations des protagonistes et autres ressources. | **Autorisation orale rapportée par l'utilisateur le 20 décembre 2026 via appel Discord** pour téléchargement, extraction, modification, conversion, redimensionnement, renommage, réorganisation, intégration et republication publique dans le cadre du jeu de fan gratuit et non lucratif, avec crédit obligatoire. La page d'origine interdit la redistribution ; conserver la trace de l'autorisation individuelle et respecter ses limites. **Aucune autorisation commerciale n'a été demandée ni accordée.** |
 | [Gen 5 Characters in Gen 4 OW Style — DiegoWT](https://www.eeveeexpo.com/resources/370/) | Annonce tous les personnages overworld BW/BW2 redessinés au style Gen 4, quatre directions et animations spéciales ; deux organisations de fichiers. | Utile pour inventorier la couverture BW/B2W2, mais ce n'est pas le style natif BW demandé. Ne pas considérer la redistribution autorisée sans vérification des conditions et des droits de chaque contribution. |
-| [ULTIMATE Gen 5 Overworlds Pack — PurpleZaffre](https://www.eeveeexpo.com/resources/619/) | Collection native BW et B2W2 annoncée comme couvrant presque 200 personnages humains overworld ; sprites extraits, compilés et alignés pour RMXP. | C'est la meilleure correspondance de couverture et de style natif Gen 5 trouvée. La page interdit explicitement toute redistribution ailleurs : référence et inventaire uniquement, ne pas importer dans le dépôt public sans autorisation écrite distincte. Crédit demandé : PurpleZaffre. |
+| [ULTIMATE Gen 5 Overworlds Pack — PurpleZaffre](https://www.eeveeexpo.com/resources/619/) | Collection native BW et B2W2 annoncée comme couvrant presque 200 personnages humains overworld ; sprites extraits, compilés et alignés pour RMXP. | C'est la meilleure correspondance de couverture et de style natif Gen 5 trouvée. **Autorisation orale rapportée par l'utilisateur le 20 décembre 2026 via appel Discord** pour téléchargement, extraction, modification, conversion, redimensionnement, renommage, réorganisation, intégration et republication publique dans le cadre du jeu de fan gratuit et non lucratif. Crédit obligatoire à PurpleZaffre. La page d'origine interdit la redistribution ; conserver la trace de l'autorisation individuelle et respecter ses limites. **Aucune autorisation commerciale n'a été demandée ni accordée.** |
 | [Gen 4-5 Beta Overworlds & Assets — PurpleZaffre](https://www.eeveeexpo.com/resources/1586/) | Ajoute des overworlds inédits provenant des versions bêta de Platinum, HGSS, BW et B2W2 ; les mises à jour annoncent notamment 66 overworlds bêta BW supplémentaires. | La page interdit explicitement la redistribution. Référence de recherche uniquement ; les assets bêta ne doivent pas être importés ni republiés sans autorisation adaptée. Crédit : PurpleZaffre. |
 | [Project Octagram — Mahian23](https://www.pokecommunity.com/threads/project-octagram-a-gen-4-overworld-style-open-source-public-spriting-project-aiming-to-be-the-biggest-spriting-project-for-gen-4.529889/) | Projet collaboratif de sprites de dresseurs au style DPPt ; l'auteur annonce 12 spritesheets personnelles, dont plongée, surf, vélo et animations spéciales. | L'auteur indique que ses sprites peuvent être utilisés et modifiés librement, crédit apprécié. Pour éviter d'étendre cette permission aux contributions d'autres artistes, limiter toute éventuelle réutilisation aux 12 spritesheets explicitement déclarées comme créées par Mahian23, après inspection de l'archive et vérification de leur provenance. |
 | [Taiga's Trainer Collection (Other)](https://www.eeveeexpo.com/resources/1057/) | Collection de classes de dresseurs issues de plusieurs générations, dont un Burglar HGSS, plus classes personnalisées. | Compilation avec contributions de Taiga, DiegoWT, Neo-Spriteman, Vanilla Sunshine, AtomicReactor, PizzaSun et Tebited. Pas de licence générale de redistribution identifiée dans la page consultée ; droits à clarifier auteur par auteur. Complément éventuel, pas une base DS complète. |
@@ -1003,37 +1003,42 @@ Constats supplémentaires sur ces neuf fichiers :
 
 #### 10.13.2. Constat et stratégie
 
-- **HGSS/DPPt :** une base de couverture très large existe déjà sous forme de collections communautaires, mais les deux packs les plus complets consultés interdisent explicitement la redistribution. Ils restent des références d'inventaire et de comparaison, pas des sources importables.
+- **HGSS/DPPt :** une base de couverture très large existe déjà sous forme de collections communautaires. L'utilisateur rapporte avoir obtenu oralement de PurpleZaffre et VanillaSunshine les autorisations nécessaires pour télécharger, extraire, modifier, intégrer au jeu et republier leurs collections Gen 4 dans le dépôt public, avec crédits obligatoires. Les restrictions affichées sur les pages d'origine doivent être lues avec les permissions individuelles rapportées ; conserver les traces des appels et toute confirmation écrite disponible.
 - **BW/B2W2 :** DiegoWT propose une couverture annoncée complète, mais redessinée en style Gen 4. Elle peut aider à établir la liste des personnages manquants, mais ne remplace pas les sprites natifs de la cinquième génération.
-- **Style natif BW :** aucune archive communautaire complète avec permission de republication claire n'a été confirmée pendant cette passe. Continuer la recherche ciblée ; ne pas assimiler les sprites de combat, portraits ou sprites Pokémon à des overworlds humains.
+- **Style natif BW :** le pack ULTIMATE Gen 5 de PurpleZaffre couvre BW/B2W2 dans le style natif. L'utilisateur rapporte avoir obtenu oralement de PurpleZaffre l'autorisation de téléchargement, extraction, modification, intégration au jeu et republication publique, avec crédit obligatoire.
 - **Project Octagram :** meilleure piste actuelle pour une petite sélection d'assets Gen 4 explicitement annoncés comme utilisables et modifiables par leur créateur. La couverture est limitée à 12 spritesheets personnelles annoncées ; inspection des fichiers et attribution précise à Mahian23 nécessaires avant intégration.
 - **Extraction des jeux DS :** la documentation de DS Pokémon Hacking décrit les emplacements et animations. Elle peut servir à établir un inventaire technique et à vérifier les besoins, mais n'accorde aucun droit sur les graphismes officiels.
-- **Aucune archive humaine n'a été téléchargée, importée ou publiée dans le dépôt au cours de cette passe.** Aucune autorisation nouvelle n'a été demandée ou obtenue auprès des auteurs cités.
+- **À la date de cette mise à jour, aucune archive humaine n'a encore été téléchargée, importée ou publiée dans le dépôt.** L'utilisateur rapporte avoir obtenu oralement les autorisations de PurpleZaffre (packs Gen 4 et Gen 5) et VanillaSunshine (collection Gen 4).
 
 #### 10.13.3. Prochaines étapes
 
 1. Examiner le ZIP de Project Octagram et identifier précisément les 12 spritesheets attribuées à Mahian23, leur dimensions, directions, frames et animations.
 2. Établir deux inventaires séparés : HGSS/DPPt et BW/B2W2, en utilisant les listes de personnages des jeux et les collections communautaires comme références croisées.
 3. Chercher une source native BW/B2W2 dont l'auteur autorise explicitement l'utilisation, la modification et la republication dans un dépôt public.
-4. Contacter les auteurs des collections complètes HGSS et Gen 5 pour demander une autorisation adaptée au dépôt public, au jeu navigateur et à Android ; conserver les réponses et conditions de crédit.
-5. Ne lancer aucun import automatisé tant que les fichiers concernés, leur provenance et leurs droits ne sont pas vérifiés individuellement.
+4. Préparer l'import des packs Gen 4 et Gen 5 autorisés, après téléchargement et inspection des archives, vérification des fichiers et inventaire des contributeurs.
+5. Conserver les éléments disponibles relatifs aux autorisations orales et, si possible, obtenir une confirmation écrite récapitulative ; respecter strictement l'usage gratuit et non lucratif ainsi que les crédits obligatoires.
 
-**Statut :** périmètre DS confirmé et première cartographie des ressources documentée ; aucune ressource humaine intégrée ; autorisations encore nécessaires pour les principales collections communautaires.
+**Statut :** périmètre DS confirmé ; autorisations orales rapportées comme obtenues pour les collections Gen 4 de PurpleZaffre et VanillaSunshine et Gen 5 de PurpleZaffre ; ressources humaines pas encore intégrées. Projet de fan gratuit et non lucratif uniquement ; aucun droit d'exploitation commerciale n'a été demandé ni accordé.
 
 
-#### 10.13.4. Démarche de demande d'autorisation
+#### 10.13.4. Autorisations rapportées par l'utilisateur
 
-Les pages de ressources ne fournissent pas de licence autorisant la republication. Les profils publics identifiés sont :
-- PurpleZaffre : https://eeveeexpo.com/members/57/ (auteur des packs ULTIMATE Gen 4, ULTIMATE Gen 5 et Gen 4-5 Beta).
-- VanillaSunshine : https://eeveeexpo.com/resources/authors/601/ (auteur du pack ALL Official Gen 4 Overworld Sprites ; la page de ressource permet de le contacter via Eevee Expo et mentionne également un ancien contact Discord).
+Le 20 décembre 2026, l'utilisateur a indiqué avoir parlé directement sur Discord avec **PurpleZaffre** et **VanillaSunshine** et avoir obtenu leur accord oral pour les ressources suivantes :
+- **PurpleZaffre** : [ULTIMATE Gen 4 Overworlds Pack](https://www.eeveeexpo.com/resources/609/) et [ULTIMATE Gen 5 Overworlds Pack](https://www.eeveeexpo.com/resources/619/).
+- **VanillaSunshine** : [ALL Official Gen 4 Overworld Sprites](https://www.eeveeexpo.com/resources/404/).
 
-Demande à adresser séparément à chaque auteur, en citant précisément les ressources concernées et en demandant une réponse explicite couvrant :
-1. téléchargement et extraction des fichiers du pack ;
-2. modification, conversion, redimensionnement, renommage et réorganisation technique ;
-3. intégration des fichiers dans Pokémon Sunset Arise ;
-4. republication des fichiers modifiés ou non dans le dépôt GitHub public du projet ;
-5. distribution du jeu sur navigateur et Android, y compris si le jeu devient commercial ou reçoit des dons ;
-6. conservation des crédits et de la provenance de chaque artiste/contributeur ;
-7. éventuelles limites (fichiers exclus, formats, attribution, usage commercial, durée, révocation).
+Selon le compte rendu de l'utilisateur, les deux auteurs autorisent :
+1. le téléchargement et l'extraction des packs ;
+2. la modification, conversion, redimensionnement, renommage et réorganisation des fichiers ;
+3. l'intégration des sprites dans Pokémon Sunset Arise ;
+4. la publication des fichiers, modifiés ou non, dans le dépôt GitHub public du projet ;
+5. l'utilisation dans le jeu distribué sur navigateur et Android ;
+6. l'attribution et le crédit des auteurs/contributeurs, qui sont obligatoires.
 
-**État au 20 décembre 2026 :** les coordonnées publiques/profils sont identifiés ; aucune demande n'a été envoyée et aucune nouvelle permission n'a été obtenue. Les messages de demande doivent être envoyés par le propriétaire du projet depuis son compte Eevee Expo. Ne pas importer les packs avant réception et archivage d'une réponse affirmative couvrant explicitement la republication publique et les usages prévus.
+**Limite d'utilisation :** le projet est un jeu de fan gratuit et non lucratif. L'utilisateur précise ne pas avoir demandé d'autorisation commerciale, car il ne prévoit pas de faire payer le jeu. **Aucune utilisation commerciale n'est donc couverte par les autorisations rapportées.** Ne pas monétiser les packs ni le jeu sur la base de ces accords.
+
+**Nature de l'information :** il s'agit d'autorisations orales rapportées par l'utilisateur après ses appels Discord, et non d'une vérification indépendante par ChatGPT. Les pages des ressources comportent toujours des mentions générales interdisant la redistribution ; les accords individuels rapportés doivent être conservés avec leurs éventuelles limites. Garder les enregistrements/transcriptions et métadonnées des échanges uniquement dans le respect des règles applicables et du consentement des interlocuteurs. Si possible, obtenir une courte confirmation écrite récapitulant le périmètre convenu.
+
+**Crédits :** préserver les crédits et la provenance de chaque pack et de chaque artiste/contributeur mentionné dans les fichiers ou pages d'origine. Ne pas réduire les crédits au seul nom du compilateur lorsque les artistes sources sont identifiés.
+
+**Statut au 20 décembre 2026 :** autorisations orales rapportées comme obtenues pour les trois collections ci-dessus ; aucun pack humain n'a encore été importé dans le dépôt au moment de la rédaction de cette section. Prochaine étape : télécharger et inspecter les archives, établir l'inventaire précis des fichiers et des crédits, puis préparer un import traçable conforme aux accords rapportés.
