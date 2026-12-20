@@ -44,10 +44,10 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 | Attaques | Catalogue, ciblage, flags, résolution, PP et familles d'effets documentés |
 | Effets secondaires | Audit statique des 685 attaques : 170 attaques avec effets secondaires sérialisés |
 | Dégâts et statistiques | Spécification fonctionnelle présente |
-| Capacités | Catalogue de 310 capacités et familles de comportements documentés |
-| Objets tenus | Catalogue de 249 objets et familles de comportements documentés |
+| Capacités | Catalogue de 310 capacités documenté ; remplacement de talent à la Méga-Évolution et événement post-Méga pour Opportuniste explicités ; interactions restantes à vérifier par combinaison |
+| Objets tenus | Catalogue de 249 objets documenté ; protections des Méga-Gemmes et Orbes primordiaux précisées ; hooks post-Méga actifs pour Herbe Miroir, Herbe Blanche et Sac Fuite |
 | Statuts et conditions | Catalogue et spécifications fonctionnelles présents |
-| Météo et terrains | Documents fonctionnels dédiés présents |
+| Météo et terrains | Documents dédiés présents ; Terre Finale, Mer Primaire et Souffle Delta correctement nommés, remplacement mutuel, ordre d'activation, suppression et effets spéciaux précisés |
 | Effets de côté et protections | Documentés |
 | Entrée, changement et remplacement après K.-O. | Documentés |
 | Téracristallisation | Analysée mais explicitement exclue de Sunset Arise |
@@ -176,7 +176,7 @@ Même lorsque le comportement est décrit, plusieurs validations restent à effe
 1. Exécuter des tests de conformité ciblés contre la référence Showdown pour les systèmes et interactions documentés.
 2. Vérifier individuellement les callbacks et dépendances recensés dans la source map, et pas seulement leurs noms ou familles.
 3. Simuler les attaques du catalogue et couvrir les branches spéciales, les attaques appelées, les cibles multiples et les interactions.
-4. Vérifier les combinaisons capacités / objets / statuts / météo / terrains / Méga-Évolution.
+4. Poursuivre la vérification des combinaisons capacités / objets / statuts / météo / terrains / Méga-Évolution / Primo-Résurgence ; les premières interactions post-Méga et météos spéciales sont maintenant documentées, mais la matrice exhaustive reste à compléter.
 5. Auditer les exceptions de formes et d'apprentissage au-delà du contrôle structurel des learnsets hérités.
 6. Vérifier la localisation française des noms, descriptions et messages destinés au joueur.
 7. Définir les tests de sauvegarde et de reprise autour d'un combat interrompu ou terminé.
