@@ -77,11 +77,11 @@ Lors de la reprise de l'audit dans cette session, la lecture directe des blobs P
 
 Rapport remis : `docs/GENERAL_ASSETS_AUDIT.md`. L'audit statique du dépôt et une seconde passe de classification des noms/variantes sont acceptés comme livrable de première passe. Limites conservées : les images n'ont pas toutes été ouvertes, les animations n'ont pas été validées, aucun test moteur/appareil n'a été réalisé. Aucun asset n'a été modifié ou importé.
 
-### Deuxième mission : audit technique des sprites humains DS — à réaliser
+### Deuxième mission : audit technique des sprites humains DS — LIVRÉE, AUDIT CROISÉ EFFECTUÉE
 
 Périmètre strict : `assets/characters/overworld/ds/source-packs/` et les documents de provenance/audit associés hors de `docs/battle/`.
 
-Objectif : transformer l'inventaire statique des 1 064 PNG humains en un index technique exploitable pour préparer ultérieurement l'exploration, sans sélectionner définitivement les personnages du scénario.
+Objectif réalisé : transformer l'inventaire des 1 064 PNG présents dans les trois packs en un index technique exploitable pour préparer ultérieurement l'exploration, sans sélectionner définitivement les personnages du scénario. La classification prudente identifie 865 fichiers comme personnages ou sprites humains probables ; les 199 autres sont classés en Pokémon non humains, objets, effets/animations/décors ou autotiles.
 
 Travail demandé :
 1. Recenser chaque PNG par pack, chemin, nom et dimensions réelles.
@@ -113,6 +113,8 @@ Pour chaque catégorie, indiquer :
 3. les éléments prévus dans la conception mais absents du dépôt, uniquement si une source du projet permet de l'établir ;
 4. les ressources réutilisables possibles ;
 5. les lacunes, incertitudes et dépendances à clarifier.
+
+**Bilan de remise :** les deux livrables (`TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`) ont été remis et leur cohérence a fait l'objet d'un audit croisé. Les 1 064 dimensions sont renseignées ; les limites de contrôle restent explicites. La mission d'inventaire technique est donc livrée, mais la certification complète des PNG et l'inspection visuelle exhaustive ne sont pas acquises. IA2 attend une nouvelle instruction avant tout autre travail.
 
 ### Livrable attendu
 
