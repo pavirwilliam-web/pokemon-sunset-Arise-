@@ -56,12 +56,13 @@ const collections = [
   ['pokemon','pokedex'],['moves','moves'],['abilities','abilities'],['items','items'],['conditions','conditions']
 ];
 const map = {schemaVersion:1,sourceCommit:'fffbaec21d70695badea6bdf6b6c2d2747c56954',generatedFrom:'data/battle/gen9_battle_database.json',collections:{}};
+const targetIds = new Set(collections.flatMap(([name]) => (db[name] || []).filter(x => x.behaviorHooks && x.behaviorHooks.length).map(x => x.id)));
 const sourceIndex = new Map();
 for (const sfrec of sourceFiles) {
   function visit(node) {
     if (ts.isPropertyAssignment(node) && ts.isObjectLiteralExpression(node.initializer)) {
       const id = propName(node.name);
-      if (id) {
+      if (id && targetIds.has(id)) {
         const found=[];
         collectFunctions(node.initializer,'',sfrec.sf,found);
         if (found.length) {
