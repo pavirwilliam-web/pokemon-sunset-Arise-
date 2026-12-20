@@ -95,17 +95,17 @@ Cette classification est une aide au tri, pas une validation sémantique de chaq
 
 ## 3. Dimensions et format réellement contrôlés
 
-Huit cent quatre-vingt-treize PNG ont été téléchargés individuellement depuis GitHub. Leur signature et leur en-tête IHDR ont été lus pour relever la largeur, la hauteur, la profondeur et le type de couleur. Les 893 fichiers mesurés sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha. Pour 265 fichiers, un contrôle structurel supplémentaire des chunks jusqu'à IEND a été effectué ; les 628 autres ont fait l'objet du contrôle de signature et de l'en-tête IHDR uniquement.
+Mille quarante-trois PNG ont été récupérés individuellement depuis GitHub. Leur signature et leur en-tête IHDR ont été lus pour relever la largeur, la hauteur, la profondeur et le type de couleur. Les 1 043 fichiers mesurés sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha. Pour 104 fichiers, un contrôle structurel supplémentaire des chunks jusqu'à IEND a été effectué ; les 939 autres ont fait l'objet du contrôle de signature et de l'en-tête IHDR uniquement.
 
 | Dimensions | Nombre de fichiers mesurés |
 |---|---:|
-| 256 × 256 | 812 |
+| 256 × 256 | 955 |
 | 128 × 128 | 14 |
+| 512 × 512 | 13 |
 | 128 × 32 | 12 |
 | 128 × 192 | 7 |
 | 256 × 64 | 6 |
 | 32 × 32 | 6 |
-| 512 × 512 | 6 |
 | 64 × 32 | 4 |
 | 96 × 32 | 4 |
 | 256 × 32 | 3 |
@@ -122,9 +122,9 @@ Huit cent quatre-vingt-treize PNG ont été téléchargés individuellement depu
 | 384 × 256 | 1 |
 | 512 × 384 | 1 |
 
-Soixante-deux images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 893 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 171 autres PNG n'ont pas encore été téléchargés ni mesurés.
+Soixante-deux images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 1 043 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 21 autres PNG n'ont pas encore été téléchargés ni mesurés.
 
-Pour les 265 fichiers ayant fait l'objet du contrôle structurel approfondi, le parcours de chunks confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. Les 628 autres fichiers mesurés n'ont pas bénéficié de ce contrôle approfondi. **Aucun de ces contrôles n'est un décodage complet des flux IDAT ; ils ne constituent donc pas un test exhaustif de corruption PNG.**
+Pour les 104 fichiers ayant fait l'objet du contrôle structurel approfondi, le parcours de chunks confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. Les 939 autres fichiers mesurés n'ont pas bénéficié de ce contrôle approfondi. **Aucun de ces contrôles n'est un décodage complet des flux IDAT ; ils ne constituent donc pas un test exhaustif de corruption PNG.**
 
 ## 4. Contrôle des doublons et de l'intégrité
 
