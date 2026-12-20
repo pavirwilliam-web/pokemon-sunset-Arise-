@@ -773,3 +773,25 @@ Les 408 GIF des sous-dossiers `female` sont des variantes féminines séparées.
 **Comparaison avec l'archive ZIP précédemment fournie :** l'archive PokeAPI Showdown examinée dans la conversation contient 1 000 GIF de face seulement. Elle est un sous-ensemble/instantané antérieur de la collection et ne doit pas être additionnée aux 6 296 GIF recensés dans l'arbre actuel. Les 10 GIF Méga reçus séparément de PokeStats ne sont pas inclus dans ce décompte PokeAPI.
 
 **Limites et statut projet :** cet audit confirme la présence des fichiers et leur classement dans les dossiers, mais ne constitue pas une inspection visuelle individuelle des 6 296 animations ni une autorisation de réutilisation/redistribution. Aucun de ces GIF PokeAPI n'a été copié dans le dépôt Pokémon Sunset Arise pendant cet audit. Le dépôt Showdown reste une source externe.
+
+
+### 10.10. Vérification des droits de réutilisation des sprites Showdown — 20 décembre 2026
+
+Vérification complémentaire des mentions de licence et de provenance avant tout transfert binaire vers le dépôt Sunset Arise.
+
+- Le dépôt PokeAPI/Sprites contient un fichier `LICENCE.txt` indiquant que les contenus d'image sont « Copyright The Pokémon Company » et que le dépôt est distribué sous CC0 1.0 Universal. Cette déclaration générale ne suffit pas à établir que PokeAPI détient les droits nécessaires pour placer sous CC0 les sprites Pokémon appartenant à The Pokémon Company, ni les œuvres communautaires intégrées.
+- Le README PokeAPI décrit les GIF du dossier `other/showdown` comme des animations de combat conçues par la communauté Smogon. Il remercie également la communauté Smogon pour l'autorisation d'héberger et de servir certains sprites personnalisés de style Noir/Blanc. Cette mention de remerciement n'est pas une licence explicite et générale de redistribution pour chaque GIF du dossier Showdown.
+- Le dépôt officiel `smogon/sprites` distingue explicitement le code (MIT) des images. Son README indique que les sprites sont la propriété de Nintendo / Game Freak / The Pokémon Company et que la licence des sprites communautaires reste à déterminer ; il demande de contacter Smogon avant de les utiliser.
+- La FAQ Smogon indique que les artistes conservent leurs droits sur leurs œuvres et peuvent généralement réutiliser leurs contributions ailleurs. Cela ne remplace toutefois pas l'autorisation des titulaires des droits Pokémon sous-jacents et ne permet pas d'identifier les droits individuels attachés à chacun des GIF Showdown.
+
+**Conclusion opérationnelle : transfert suspendu.** Les mentions de licence consultées sont insuffisantes et potentiellement contradictoires pour autoriser une copie publique des 6 296 GIF dans Sunset Arise. Ne pas déclencher de workflow de copie et ne pas intégrer ces fichiers au dépôt tant qu'une autorisation claire couvrant les sprites concernés et leur redistribution n'a pas été obtenue auprès des ayants droit pertinents. La disponibilité publique des fichiers et la possibilité technique de les télécharger ne valent pas autorisation juridique.
+
+**Prochaine action recommandée :** demander une clarification écrite à Smogon sur la portée exacte de son autorisation accordée à PokeAPI, les catégories de GIF Showdown concernées, les conditions d'utilisation dans un fangame et la possibilité de redistribution dans un dépôt GitHub public. Pour les éléments qui restent des sprites officiels Pokémon, une autorisation de leurs ayants droit peut également être nécessaire. En parallèle, privilégier des sprites originaux commandés ou créés pour Sunset Arise, avec cession/licence écrite explicite.
+
+Références vérifiées le 20 décembre 2026 :
+- PokeAPI Sprites — licence : https://github.com/PokeAPI/sprites/blob/master/LICENCE.txt
+- PokeAPI Sprites — README et provenance Showdown : https://github.com/PokeAPI/sprites/blob/master/README.md
+- Smogon Sprites — déclaration de licence des images : https://github.com/smogon/sprites
+- FAQ Smogon — droits des artistes : https://www.smogon.com/smeargle/infoandfaq/approved
+
+**État du transfert :** aucun GIF n'a été transféré ; aucun workflow de transfert n'a été ajouté ou lancé. La préparation technique reste possible après clarification des droits.
