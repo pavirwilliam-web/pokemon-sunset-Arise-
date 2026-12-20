@@ -22,7 +22,7 @@ Ce document couvre les récompenses de combat et la progression des Pokémon et 
 - Un Pokémon K.-O. ne reçoit pas d'expérience pour ce K.-O.
 - La quantité dépend notamment de l'espèce et du niveau du Pokémon vaincu, du niveau du Pokémon bénéficiaire et du contexte du combat.
 - Un combat contre un dresseur applique le bonus de récompense d'expérience prévu par les règles Pokémon de référence.
-- L'expérience est attribuée à chaque adversaire vaincu, et non uniquement à la fin du combat complet.
+- L'expérience est attribuée à chaque adversaire vaincu, et non uniquement à la fin du combat complet. En cas de plusieurs K.-O. provoqués par la même action, les gains sont traités successivement ; si un gain fait monter un Pokémon de niveau, le niveau nouvellement atteint sert au calcul du gain suivant.
 
 ### 2.2 Exp. Share — référence DS
 
@@ -57,7 +57,7 @@ Avec :
 - `D = floor(sqrt(L + Lp + 10) × (L + Lp + 10)^2)` ; les racines carrées intermédiaires suivent la précision Gen V (multiple de 1/4096, arrondi standard) ;
 - `a = 1,5` si le Pokémon vaincu appartient à un Dresseur, sinon `1` ;
 - `s` : sans Exp. Share, nombre de participants non K.-O. ; avec au moins un Exp. Share, `2 × nombre de participants non K.-O.` pour une part de participant, ou `2 × nombre de détenteurs non K.-O. de l'Exp. Share` pour une part d'Exp. Share ; un Pokémon dans les deux catégories reçoit les deux calculs séparément ;
-- `t` : multiplicateur de provenance (1 pour le Dresseur d'origine, 1,5 pour un Pokémon échangé ; le bonus de langue distinct de Gen V ne s'applique que si le système de provenance multilingue est retenu) ;
+- `t` : multiplicateur de provenance (1 pour le Dresseur d'origine ; 1,5 pour un Pokémon échangé ; environ 1,7, représenté en Gen V par `6963/4096`, pour un Pokémon échangé provenant d'une version de langue différente). Le bonus de langue remplace ici le multiplicateur 1,5 ; il ne s'y ajoute pas.
 - `e` : 1,5 si le bénéficiaire tient un Œuf Chance, sinon 1 ;
 - `p` : multiplicateur de pouvoir d'expérience Gen V, égal à 1 en l'absence d'un tel pouvoir.
 
