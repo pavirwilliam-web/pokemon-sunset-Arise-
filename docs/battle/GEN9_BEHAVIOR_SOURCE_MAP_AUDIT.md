@@ -12,13 +12,13 @@ Source Showdown : `fffbaec21d70695badea6bdf6b6c2d2747c56954`.
 
 - Fichiers TypeScript parcourus sous `snapshot/data/` : 361
 - Entrées de la base possédant au moins un hook : 799
-- Entrées dont tous les hooks ont une correspondance source textuelle : 780
-- Entrées ayant au moins un hook non résolu automatiquement : 19
+- Entrées dont tous les hooks ont une correspondance source textuelle : 799
+- Entrées ayant au moins un hook non résolu automatiquement : 0
 - Références de hooks inspectées : 1517
 
 | Collection | Entrées avec hooks | Entrées entièrement résolues | Hooks non résolus | Références de hooks |
 |---|---:|---:|---:|---:|
-| pokemon | 22 | 3 | 19 | 22 |
+| pokemon | 22 | 22 | 0 | 22 |
 | moves | 284 | 284 | 0 | 591 |
 | abilities | 297 | 297 | 0 | 499 |
 | items | 162 | 162 | 0 | 292 |
