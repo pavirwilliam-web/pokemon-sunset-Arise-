@@ -12,7 +12,7 @@ Il s'agit d'un audit documentaire statique des fichiers du dépôt. Il ne consti
 
 ## 2. Corpus contrôlé
 
-Le dossier contient maintenant 25 documents Markdown, dont le présent audit de complétude et 24 documents de référence / spécification / inventaire. Le contrôle du dossier GitHub a confirmé les 25 fichiers présents sur la branche principale au 20 décembre 2026. Ils couvrent notamment :
+Le dossier contient 26 documents Markdown après l'ajout de la proposition B1. Ils couvrent notamment :
 
 - données de combat et inventaire des ressources ;
 - espèces et initialisation d'une instance Pokémon ;
@@ -26,7 +26,8 @@ Le dossier contient maintenant 25 documents Markdown, dont le présent audit de 
 - changement de Pokémon, entrée et remplacement après K.-O. ;
 - Téracristallisation et type Stellaire ;
 - événements, ordre des actions et déroulement des tours ;
-- interactions croisées et cartographie des comportements.
+- interactions croisées et cartographie des comportements ;
+- formats et règles des rencontres d'aventure.
 
 Les documents sont substantiels et couvrent une grande partie du noyau mécanique du combat. Leur présence ne signifie toutefois pas que chaque comportement a été vérifié par simulation.
 
@@ -49,6 +50,7 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 | Téracristallisation | Spécification dédiée présente |
 | Événements et tours | Architecture et grands chemins d'exécution documentés |
 | Initialisation et fin d'un combat | États, demandes, équipe initiale et clôture documentés à haut niveau |
+| Formats et rencontres d'aventure | B1 approuvé ; formats simples/doubles, exceptions des Primas l'Arena et niveau adaptatif des dominants consignés |
 
 ## 4. Lacunes bloquantes pour déclarer la documentation d'aventure complète
 
@@ -56,7 +58,18 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 
 **Statut : approuvé et documenté.**
 
-La politique de la première version est validée : combats simples par défaut, doubles uniquement sur déclaration explicite de la rencontre, équipes limitées à six Pokémon, niveaux réels sans normalisation pour les rencontres ordinaires, ordre d'équipe déterminant les Pokémon envoyés en premier, sans Team Preview compétitif. Les combats multi-dresseurs, chacun-pour-soi, triples et rotation sont exclus du périmètre initial. Exception approuvée pour les Primas l'Arena : chaque champion possède six Pokémon ; les cinq premiers sont au niveau du Pokémon le plus élevé de l'équipe du joueur +2, et le dernier +3. La limite de niveau 100 nécessite encore une règle de gestion des cas où cette formule la dépasserait.
+La politique de base est validée : combats simples par défaut, combats doubles uniquement si la rencontre le déclare explicitement, équipes limitées à six Pokémon, niveaux réels sans normalisation pour les rencontres ordinaires et absence de Team Preview compétitif par défaut.
+
+Les règles particulières des Primas l'Arena sont également consignées :
+- chaque champion possède six Pokémon ;
+- les cinq premiers sont au niveau du Pokémon le plus élevé de l'équipe du joueur +2, et le dernier +3 ;
+- certains champions peuvent proposer un combat double ;
+- une rencontre champion spécifique utilise un combat 3 contre 3 : le joueur choisit trois Pokémon parmi ses six, et le champion sélectionne aléatoirement trois Pokémon parmi les siens ;
+- les autres champions utilisent le combat simple.
+
+Le niveau des Pokémon dominants est calculé à partir du niveau le plus élevé de l'équipe du joueur, auquel on ajoute 10 puis le rang du dominant dans l'ordre de progression. Le nombre total de dominants reste à définir séparément et n'est pas fixé par la formule.
+
+La limite de niveau 100 reste à résoudre pour les règles adaptatives si leur calcul dépasse ce plafond.
 
 La décision complète et les paramètres de données sont consignés dans `GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md`.
 
@@ -160,7 +173,7 @@ L'ordre de travail recommandé est de traiter ces règles d'aventure avant de co
 
 ## 7. Vérification du corpus au 20 décembre 2026
 
-Le contrôle direct du dossier `docs/battle/` confirme 25 fichiers Markdown. Le corpus comprend désormais également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` (ce document) et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
+Le contrôle direct du dossier `docs/battle/` a précédemment confirmé 26 fichiers Markdown après l'ajout de B1. Le corpus comprend également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
 
 Le contrôle des documents d'initialisation, de mécanique générale, de résolution des attaques, d'événements/tours, des données, capacités, objets, conditions et effets secondaires confirme que ces lacunes ne sont pas déjà spécifiées de façon complète dans un autre fichier. Les mentions de ces sujets dans les documents existants sont des renvois, des recommandations ou des limites explicites, pas des règles de jeu validées.
 
