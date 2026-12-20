@@ -95,20 +95,20 @@ Cette classification est une aide au tri, pas une validation sémantique de chaq
 
 ## 3. Dimensions et format réellement contrôlés
 
-Cent soixante-deux PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 162 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
+Cent soixante-dix-huit PNG ont été téléchargés individuellement depuis GitHub. Leur signature et leur en-tête IHDR ont été lus pour relever la largeur, la hauteur, la profondeur et le type de couleur. Les 178 fichiers mesurés sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha. Pour 104 fichiers, un contrôle structurel supplémentaire des chunks jusqu'à IEND a été effectué ; les 74 autres ont fait l'objet du contrôle de signature et de l'en-tête IHDR uniquement.
 
 | Dimensions | Nombre de fichiers mesurés |
 |---|---:|
-| 256 × 256 | 153 |
+| 256 × 256 | 169 |
 | 128 × 32 | 3 |
 | 128 × 128 | 3 |
 | 512 × 64 | 1 |
 | 256 × 64 | 1 |
 | 384 × 320 | 1 |
 
-Soixante-deux images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 89 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 975 autres PNG n'ont pas encore été téléchargés ni mesurés.
+Soixante-deux images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 178 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 886 autres PNG n'ont pas encore été téléchargés ni mesurés.
 
-Le parcours de chunks effectué sur cet échantillon confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. **Ce contrôle n'est pas un décodage complet des flux IDAT et ne constitue donc pas un test exhaustif de corruption PNG.**
+Pour les 104 fichiers ayant fait l'objet du contrôle structurel approfondi, le parcours de chunks confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. Les 74 autres fichiers mesurés n'ont pas bénéficié de ce contrôle approfondi. **Aucun de ces contrôles n'est un décodage complet des flux IDAT ; ils ne constituent donc pas un test exhaustif de corruption PNG.**
 
 ## 4. Contrôle des doublons et de l'intégrité
 
@@ -116,7 +116,7 @@ Le parcours de chunks effectué sur cet échantillon confirme la présence de IE
 - Un seul groupe de contenu identique a été trouvé : les deux fichiers texte de crédit PurpleZaffre Gen 4 et Gen 5.
 - **Aucun doublon binaire exact parmi les 1 064 PNG** selon les SHA Git.
 - Le workflow d'import historique a validé les archives ZIP avant extraction et contrôlé le nombre de fichiers extraits.
-- Cela ne remplace pas un décodage PNG complet des 1 064 fichiers. Cent quatre fichiers ont été téléchargés et examinés au niveau de leur structure de chunks PNG dans cette passe.
+- Cela ne remplace pas un décodage PNG complet des 1 064 fichiers. Cent quatre fichiers ont été téléchargés et examinés au niveau de leur structure de chunks PNG dans cette passe ; les autres fichiers mesurés ont été contrôlés au niveau de la signature et de l'en-tête IHDR.
 
 ## 5. Catégorisation et prudence d'interprétation
 
@@ -158,11 +158,11 @@ Aucun PNG, TXT source, asset de combat, document de combat ou script de jeu n'a 
 
 ## 10. Contrôles restant nécessaires avant clôture complète
 
-1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 902 fichiers restants.
+1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 886 fichiers restants.
 2. Décoder complètement chaque PNG pour repérer les fichiers corrompus ou anormalement encodés.
 3. Vérifier la transparence effective et les bordures/cadrages pour chaque famille.
 4. Inspecter des échantillons supplémentaires si les dimensions ou conventions observées révèlent de nouvelles familles.
 5. Établir, à partir des sources d'origine, le mapping fiable des directions et des frames, sans extrapoler les conventions.
 6. Confirmer le périmètre des droits avec les auteurs si une distribution différente ou commerciale est envisagée.
 
-**Statut de la mission : livrables d'inventaire publiés en version partielle instrumentée ; 162/1 064 PNG ont une mesure binaire et 62 ont été consultés visuellement ; la mesure exhaustive des dimensions et la validation complète des images restent ouvertes.**
+**Statut de la mission : livrables d'inventaire publiés en version partielle instrumentée ; 178/1 064 PNG ont une mesure binaire (signature/IHDR), 104 ont en plus fait l'objet d'un contrôle structurel des chunks et 62 ont été consultés visuellement ; la mesure exhaustive des dimensions et la validation complète des images restent ouvertes.**
