@@ -215,20 +215,111 @@ Le moteur doit autoriser plusieurs états volatils simultanés, tout en empêcha
 
 Les valeurs ci-dessus décrivent les combats principaux Gen 9. Les effets particuliers d'attaques, capacités et objets doivent être vérifiés individuellement avant programmation. Les règles d'un autre titre ou d'un format particulier ne doivent pas être mélangées à ce profil.
 
-## 7. Capacités et objets tenus
+## 7. Capacités spéciales et objets tenus
 
-Les capacités et objets sont des systèmes actifs du moteur, pas seulement des descriptions. Ils peuvent intervenir à plusieurs moments :
-- entrée sur le terrain ;
-- choix ou modification d'une attaque ;
-- calcul des statistiques et dégâts ;
-- réception d'une attaque ;
-- application d'un statut ou d'un changement de rang ;
-- fin de tour ;
-- sortie du terrain ou K.-O.
+Les capacités sont des comportements actifs du moteur, pas de simples descriptions. Elles doivent être résolues par des événements typés, avec conditions, priorités, effets secondaires et règles de suppression. Une capacité peut intervenir à plusieurs moments d'un combat, et certaines sont actives en permanence sans message d'activation.
 
-Le moteur doit gérer les déclencheurs, priorités, conditions, consommations, blocages, suppressions et interactions entre effets. Les capacités et objets doivent être décrits par des données structurées ou des comportements dédiés ; un texte descriptif ne suffit pas à les exécuter.
+### 7.1 Données et sélection Gen 9
 
-Les catalogues PokéAPI servent de source de données et de noms, mais les comportements doivent être implémentés et testés séparément.
+- Utiliser les identifiants stables des capacités et leurs noms localisés depuis les données importées de PokéAPI.
+- Filtrer les capacités et leurs associations aux Pokémon selon les données de Pokémon Écarlate/Violet (groupe de versions Gen 9) ; ne pas considérer qu'une capacité existant dans le catalogue global est automatiquement disponible dans le jeu.
+- Distinguer capacité normale, deuxième capacité éventuelle et capacité cachée. Le choix d'une capacité doit être valide pour l'espèce, la forme et le profil de jeu.
+- Conserver séparément : identifiant, nom, description, disponibilité Gen 9, Pokémon compatibles, catégorie fonctionnelle, événements écoutés et paramètres d'exécution.
+- Les descriptions localisées ne constituent jamais le code de la capacité. Le moteur doit posséder un comportement déterministe et testable pour chaque capacité activée dans Sunset Arise.
+
+Le fichier PokéAPI `abilities.csv` et les associations `pokemon_abilities.csv` constituent une base de données, pas une preuve que toutes les capacités ont déjà un comportement implémenté. Les capacités non retenues ou non encore développées doivent être signalées comme indisponibles, et non simuler un effet à partir de leur texte.
+
+### 7.2 Familles d'événements
+
+Le système doit proposer au minimum les familles de déclenchement suivantes :
+
+| Moment / événement | Exemples de comportements |
+|---|---|
+| Entrée sur le terrain | Intimidation baisse l'Attaque adverse ; les capacités météo ou terrain installent/changent un effet ; certaines capacités copient ou révèlent une capacité. |
+| Action avant l'attaque | Modifie priorité, choix, type, puissance, précision ou cible ; bloque une attaque ou protège l'utilisateur. |
+| Calcul des statistiques | Modifie Vitesse, Attaque, Défense, poids ou statistiques effectives ; ignore ou inverse certains rangs. |
+| Préparation et calcul des dégâts | Modifie STAB, type, puissance, catégorie, dégâts, critique ou efficacité. |
+| Tentative de toucher / immunité | Lévitation protège des attaques Sol selon les règles d'ancrage ; Absorb Volt et Paratonnerre réagissent aux attaques Électrik. |
+| Réception d'une attaque | Peau Dure inflige des dégâts au contact ; Corps Ardent peut brûler ; Fermeté peut empêcher un K.-O. direct dans ses conditions. |
+| Application d'un statut / changement de rang | Immunise, bloque, détourne, reflète, soigne ou modifie un statut ou une baisse de statistique. |
+| Après l'action / après dégâts | déclenche recul, soin, vol d'objet, activation d'une baie ou un effet de riposte. |
+| Fin du tour / changement de météo ou terrain | Soin, dégâts résiduels, modification de statistiques ou activation conditionnée par le champ. |
+| K.-O. / sortie du terrain | Déclenche un effet de dernier souffle, réinitialise un état temporaire ou met fin à un effet attaché au Pokémon. |
+
+Chaque événement doit avoir un ordre stable et explicite. Plusieurs capacités peuvent répondre au même événement : il faut respecter les priorités, l'ordre des Pokémon concernés, les conditions de validité et les effets qui peuvent interrompre ou annuler la résolution.
+
+### 7.3 Interactions et suppression des capacités
+
+Le moteur doit prévoir des opérations distinctes, qui ne sont pas interchangeables :
+
+- **Suppression temporaire** : une capacité reste celle du Pokémon mais ne produit momentanément plus ses effets.
+- **Remplacement / échange / copie** : changer la capacité active ou copier celle d'un autre Pokémon, selon les restrictions propres à l'effet.
+- **Neutralisation par une attaque** : par exemple, une attaque peut empêcher l'activation de certaines capacités.
+- **Contournement ciblé** : Brise Moule, Téra-Voltage et TurboBrasier permettent à certaines attaques d'ignorer des capacités défensives de la cible, sans désactiver universellement toutes les capacités.
+- **Gaz Inhibiteur** : neutralise la plupart des capacités actives sur le terrain selon ses exceptions ; son entrée et sa sortie doivent déclencher les mises à jour nécessaires.
+- **Garde-Capacité** : protège la capacité du porteur contre plusieurs formes de suppression/contournement, avec exceptions spécifiques.
+- **Capacités persistantes ou liées au terrain** : une capacité qui installe une météo ou un terrain ne doit pas être confondue avec l'effet météo/terrain lui-même.
+
+Les opérations de copie, échange et suppression doivent vérifier les capacités non modifiables, les formes, les espèces, les capacités qui ne peuvent pas être copiées et les effets déjà actifs. Il ne faut pas simplement écrire « désactiver capacité » comme une opération unique.
+
+### 7.4 Exemples Gen 9 servant de tests de référence
+
+| Capacité | Comportement à couvrir |
+|---|---|
+| Adaptabilité | Renforce le STAB ; le calcul doit être combiné correctement avec le STAB Téracristal. |
+| Intimidation | À l'entrée, baisse normalement l'Attaque des adversaires concernés d'un rang ; les protections et capacités de blocage des baisses s'appliquent. |
+| Lévitation | Rend normalement immunisé aux attaques Sol, sauf exceptions d'ancrage, suppression ou contournement. |
+| Absorb Volt / Absorb Eau / Absorb Feu | Réagissent à des attaques de leur type et appliquent leur effet propre (soin, boost ou autre) ; ne pas confondre immunité et simple réduction de dégâts. |
+| Paratonnerre / Motorisé | Détournent ou absorbent certaines attaques Électrik et peuvent modifier une statistique ; la règle de ciblage doit être prise en compte. |
+| Brise Moule | Permet à certaines attaques de contourner les capacités défensives ciblées ; ne supprime pas définitivement la capacité. |
+| Fermeté | Peut laisser le Pokémon à 1 PV lorsqu'il subit un coup qui l'aurait mis K.-O. depuis ses PV complets, selon les conditions Gen 9. |
+| Corps Ardent / Peau Dure | Réagissent respectivement à certains contacts ou attaques ; appliquer les probabilités, conditions de contact et immunités adéquates. |
+| Multécaille | Réduit les dégâts reçus lorsque le Pokémon est à ses PV complets, selon les conditions de l'attaque. |
+| Protosynthèse / Charge Quantique | Activent un bonus lié au soleil ou au Champ Électrifié, ou à l'Énergie Booster ; choisissent la statistique concernée selon les règles de la capacité. |
+| Imposteur | Transforme le Pokémon selon les règles de Copie, avec restrictions sur la cible et les éléments copiables. |
+| Déguisement | Absorbe/annule le premier coup admissible et change d'état ; les dégâts de rupture et interactions de forme doivent être gérés. |
+| Protéen / Libéro | Changent le type selon l'attaque, avec limites d'activation propres à la Gen 9 ; ne pas réutiliser sans filtre les règles des générations antérieures. |
+
+Cette liste est un échantillon de conformité, pas un catalogue complet des capacités. Chaque capacité retenue dans le jeu doit disposer de ses propres conditions et tests. Les noms d'exemples doivent être reliés aux identifiants de données et à la localisation française validée.
+
+### 7.5 Modèle d'implémentation recommandé
+
+Chaque capacité implémentée doit déclarer :
+- son identifiant, sa génération de disponibilité et ses espèces/formes compatibles ;
+- les événements auxquels elle répond ;
+- la priorité et l'ordre de résolution ;
+- les conditions d'activation et les cibles concernées ;
+- les modifications d'état, statistiques, types, dégâts ou effets de champ ;
+- les règles d'immunité, suppression, contournement, copie et remplacement ;
+- les interactions avec objets, attaques, statuts, météo, terrains, Téracristallisation et autres capacités ;
+- les messages de combat et tests unitaires associés.
+
+Prévoir un registre d'événements centralisé (par exemple `onStart`, `onBeforeMove`, `onModifyAtk`, `onTryHit`, `onDamagingHit`, `onResidual`, `onEnd`) et un contexte de combat contrôlé. Les noms d'événements sont des concepts d'architecture, pas une obligation de recopier l'API d'un simulateur tiers.
+
+### 7.6 Tests de conformité à prévoir
+
+- Entrée sur le terrain : Intimidation, météo, terrains et capacités qui se déclenchent simultanément.
+- Calcul des dégâts : Adaptabilité, Multécaille, capacités de réduction, immunités et Brise Moule.
+- Contact : Corps Ardent et Peau Dure ; vérifier attaques de contact/non-contact et protections.
+- Immunités : Lévitation, absorptions de type et effets de ciblage/détournement.
+- Statuts et rangs : capacités qui empêchent, reflètent, inversent ou guérissent les effets.
+- Suppression : Gaz Inhibiteur, attaque de suppression, Garde-Capacité et sortie du terrain.
+- Gen 9 : Protosynthèse, Charge Quantique, Protéen et Libéro avec leurs restrictions modernes.
+- Copie/échange : Imposteur, Trace, Échange, Passe-Passe des capacités lorsque permis ; vérifier les exceptions.
+- K.-O. et fin du tour : capacités à activation unique, effets de dernier souffle et effets résiduels.
+
+### 7.7 Objets tenus : frontière fonctionnelle
+
+Les objets doivent utiliser le même système d'événements, mais rester un système de données et de règles séparé des capacités. Ils peuvent être consommés, retirés, échangés, bloqués ou rendus inopérants. Il faut notamment distinguer :
+- effet permanent tant que l'objet est tenu ;
+- déclenchement conditionnel (PV bas, attaque reçue, statut, fin de tour) ;
+- consommation unique (baie, Énergie Booster, etc.) ;
+- objet activé à l'entrée ou lors d'un changement ;
+- objet qui modifie les dégâts, statistiques, priorité, précision ou effets de statut ;
+- objet dont l'effet est empêché par Klutz, Embargo, Magicien, Dégommage ou d'autres interactions.
+
+Exemples Gen 9 de tests conjoints capacités/objets : Énergie Booster avec Protosynthèse/Charge Quantique ; Garde-Capacité face à Gaz Inhibiteur et Brise Moule ; Ceinture Force avec dégâts de K.-O. direct ; Baies avec statut ou seuil de PV ; objets Choix avec verrouillage d'attaque. Ces interactions doivent être testées dans leur contexte, pas par une simple règle « l'objet augmente une statistique ».
+
 
 ## 8. Terrain, météo et effets de côté
 
