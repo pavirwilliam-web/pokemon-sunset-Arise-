@@ -78,15 +78,13 @@ Les PV et les statuts du Pokémon ne participent pas à ce calcul. Ils ne doiven
 
 Les Parfums conservent leur utilité Pokémon habituelle et apportent en plus un bonus temporaire à la capture directe hors combat. Leur durée est mesurée en nombre de pas : chaque pas consommé réduit la durée restante et le bonus disparaît lorsque celle-ci atteint zéro.
 
-### 3.3 Échec et limite de tentatives
+### 3.3 Échec d'une tentative
 
 Lorsqu'un Pokémon sort de la Poké Ball lors d'une tentative de capture directe :
 - la Poké Ball utilisée est consommée ;
 - le Pokémon reste sur la carte ;
 - le joueur peut tenter à nouveau sa capture ;
 - aucun combat ne se déclenche automatiquement.
-
-Après cinq tentatives de capture directe ratées contre ce Pokémon, celui-ci s'enfuit et disparaît de la carte. La cinquième tentative compte parmi ces cinq échecs ; si elle réussit, le Pokémon est capturé et ne s'enfuit pas.
 
 ### 3.4 Réussite
 
