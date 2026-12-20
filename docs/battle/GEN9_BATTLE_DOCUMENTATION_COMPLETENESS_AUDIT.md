@@ -108,7 +108,7 @@ Le document `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md` décrit désormais les r
 - soins de PV, restauration de PP, rappels et remèdes de statuts ;
 - objets de combat, boosts temporaires et protection contre les baisses de statistiques ;
 - catalogue de référence des objets de soin PV, remèdes, rappels, restauration PP, boosts et fuite de Noir 2 / Blanc 2 ;
-- exclusion des objets Wonder Launcher, séparation des Baies tenues et renvoi des Poké Balls à B6 ;
+- exclusion des objets Wonder Launcher et des flûtes colorées (objets de revente en Gen V, sans effet de soin en combat), séparation des Baies tenues et renvoi des Poké Balls à B6 ;
 - objets de fuite, Poké Balls et restrictions de capture ;
 - consommation d'un objet, absence d'effet et restrictions propres aux dominants.
 
