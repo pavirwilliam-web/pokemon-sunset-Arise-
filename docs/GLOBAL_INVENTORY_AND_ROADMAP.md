@@ -186,51 +186,88 @@ Inventaire vérifié :
 
 ### Nouvelles Méga-Évolutions du jeu principal Pokémon Legends: Z-A
 
-Registre des 26 nouvelles Méga-Évolutions attribuées au jeu principal, en distinguant les 23 formes du contenu principal et les 3 formes distribuées comme récompenses de combats classés :
+Registre de 26 formes nouvelles, réparties entre 23 formes du jeu principal et 3 récompenses de combats classés.
 
-**Contenu principal**
-1. Méga-Méganium
-2. Méga-Emboar
-3. Méga-Aligatueur
-4. Méga-Barbacle
-5. Méga-Staross
-6. Méga-Pyroar
-7. Méga-Mélodelfe
-8. Méga-Mysdibule? 
+**23 formes du jeu principal**
+1. Mega Meganium
+2. Mega Emboar
+3. Mega Feraligatr
+4. Mega Barbaracle
+5. Mega Starmie
+6. Mega Pyroar
+7. Mega Clefable
+8. Mega Scolipede
+9. Mega Victreebel
+10. Mega Excadrill
+11. Mega Eelektross
+12. Mega Dragonite
+13. Mega Malamar
+14. Mega Dragalge
+15. Mega Froslass
+16. Mega Hawlucha
+17. Mega Scrafty
+18. Mega Chandelure
+19. Mega Falinks
+20. Mega Skarmory
+21. Mega Drampa
+22. Mega Floette
+23. Mega Zygarde
 
-Correction de nomenclature à appliquer : utiliser les noms français officiels dans la base de données finale. Les noms anglais de référence sont Clefable, Victreebel, Excadrill, Eelektross, Dragonite, Malamar, Dragalge, Froslass, Hawlucha, Scrafty, Chandelure, Falinks, Skarmory, Drampa, Floette et Zygarde ; leur forme Méga est à suivre également.
+**3 récompenses de combats classés**
+- Mega Greninja
+- Mega Delphox
+- Mega Chesnaught
 
-**Récompenses de combats classés**
-- Méga-Greninja
-- Méga-Delphox
-- Méga-Chesnaught
+Les noms anglais sont conservés ici comme identifiants de référence non ambigus ; les libellés français officiels pourront être ajoutés au catalogue de localisation.
 
-La liste complète des nouvelles formes du jeu principal doit être contrôlée avant validation finale. Références de travail : https://www.gamesradar.com/games/pokemon/pokemon-legends-z-a-mega-evolution-mega-evolved-pokemon/ et https://www.serebii.net/legendsz-a/ .
-
-### Nouvelles Méga-Évolutions du DLC Méga-Dimension
+### Nouvelles Méga-Évolutions du DLC Mega Dimension
 
 Formes recensées dans la liste spécialisée Serebii :
-- Méga-Raichu X
-- Méga-Raichu Y
-- Méga-Cheniselle? 
+- Mega Raichu X
+- Mega Raichu Y
+- Mega Chimecho
+- Mega Absol Z
+- Mega Staraptor
+- Mega Garchomp Z
+- Mega Lucario Z
+- Mega Heatran
+- Mega Darkrai
+- Mega Golurk
+- Mega Meowstic
+- Mega Crabominable
+- Mega Golisopod
+- Mega Magearna
+- Mega Magearna (Original Color)
+- Mega Zeraora
+- Mega Scovillain
+- Mega Glimmora
+- Mega Tatsugiri (Curly Form)
+- Mega Tatsugiri (Droopy Form)
+- Mega Tatsugiri (Stretchy Form)
+- Mega Baxcalibur
 
-**Liste de référence à contrôler avant validation finale :** https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
+La liste comprend les variantes de couleur et de forme séparément lorsqu'elles ont des sprites distincts à inventorier.
 
-### Autres Méga-Évolutions distribuées ou présentes dans Z-A
+### Autres Méga-Évolutions présentes ou distribuées dans Z-A
 
-À suivre séparément des nouvelles formes conçues pour Z-A :
-- Méga-Diancie
-- Méga-Mewtwo X
-- Méga-Mewtwo Y
-- Méga-Latias
-- Méga-Latios
-- Méga-Rayquaza
+À suivre séparément des nouvelles formes créées pour Z-A :
+- Mega Diancie
+- Mega Mewtwo X
+- Mega Mewtwo Y
+- Mega Latias
+- Mega Latios
+- Mega Rayquaza
 
 ### Statut du travail sur les sprites Z-A
 
-- Registre des nouvelles formes Z-A : ajouté comme chantier d'inventaire.
+- Registre des nouvelles formes du jeu principal et du DLC : consigné ci-dessus.
 - Vérification de présence dans l'archive Showdown : non terminée.
 - Front et dos animés pour chaque forme : non vérifiés.
 - Variantes chromatiques : non vérifiées.
 - Ressources officielles ou fan-made réutilisables légalement : provenance et licences à examiner.
 - Ne pas marquer une forme comme « sprite obtenu » sur la seule base de sa présence dans une liste de formes ou d'un identifiant non rapproché.
+
+Références de recherche :
+- Jeu principal et liste générale : https://www.gamesradar.com/games/pokemon/pokemon-legends-z-a-mega-evolution-mega-evolved-pokemon/
+- DLC Mega Dimension : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
+- Informations officielles sur le DLC : https://legends.pokemon.com/en-us/dlc
