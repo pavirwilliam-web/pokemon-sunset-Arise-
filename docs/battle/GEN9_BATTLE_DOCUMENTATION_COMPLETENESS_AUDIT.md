@@ -282,3 +282,16 @@ Décodage de `Data/pokemon.ebdx` (Ruby Marshal) : 40/40 clés de formes retrouv�
 La classe `BitmapEBDX` a été retrouvée dans `EBDX Wrapper.rb`. Elle découpe la planche horizontalement en cellules carrées dont le côté est la hauteur du PNG ; le nombre de cellules est `ceil(largeur/hauteur)`. Une boucle personnalisée concatène des plages de frames inclusives répétées selon leur paramètre `repeat`.
 
 Correction importante : le `2` transmis par le chargeur est `@frameSkip`, pas le réglage `@speed = 2`. Pour les 40 formes, `@frameSkip=2` et `@speed=1` (normal) ; le délai est calculé avec le multiplicateur 2 et le facteur `Graphics.frame_rate/40`, soit environ 10 frames de sprite par seconde à cadence stable. La section 12 du document détaillé décrit l'algorithme, la correction de l'interprétation précédente et les règles de transposition au futur runtime. Aucun asset n'a été importé.
+
+
+## 16. Contrôle visuel et dimensionnel des 160 planches EBDX
+
+Les 40 planches de face normales ont été ouvertes et examinées visuellement. Les 160 fichiers (40 formes techniques × face/dos × normal/shiny) ont été relus en Base64 et leurs dimensions PNG contrôlées. **Les 160 largeurs sont exactement divisibles par leur hauteur : aucune dernière cellule partielle.** Le découpage horizontal en cellules carrées est donc sûr du point de vue des limites de planche.
+
+Deux différences de nombre de frames sont à valider :
+- Pyroar Méga : 61 frames sur les vues face/dos normales et dos shiny, mais 69 sur la face shiny.
+- Golurk Méga : 22 frames sur les deux faces, mais 60 sur les deux dos.
+
+Ces différences ne proviennent pas de cellules tronquées. EBDX lit chaque vue indépendamment ; leur cohérence artistique doit néanmoins être confirmée. Particularités shiny déjà contrôlées : Barbaracle shiny identique au normal pour face et dos ; Absol Z et Darkrai ont une face shiny identique à leur face normale. Les deux lignes techniques Mistigrix partagent leurs assets et ne représentent pas deux Méga distinctes.
+
+Le détail des 40 comptes de frames par vue, les observations visuelles et les réserves figurent dans la section 13 de `MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`. Aucun fichier n'a été importé, converti ou modifié.
