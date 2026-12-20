@@ -352,3 +352,83 @@ Le runtime Sunset Arise ne doit pas dépendre de `BitmapEBDX`, de Ruby, de RPG M
 Les scripts texte confirment le rôle des paramètres ci-dessus, mais les valeurs exactes des 40 formes (vitesses, boucles, échelles et ancres) ne sont pas encore extraites. Les données sources `Data/pokemon.ebdx` et `Data/metrics.ebdx` sont compilées ; leur contenu n'a pas été décodé dans cette étape. La classe `BitmapEBDX` et son algorithme de découpage/temporisation n'ont pas été localisés dans les scripts texte examinés. Il serait donc incorrect de prétendre que la cadence exacte ou le mapping frame par frame est déjà connu.
 
 **Statut :** architecture d'animation EBDX comprise au niveau du chargement et des métadonnées ; paramètres par forme et algorithme exact de lecture encore à extraire. Aucun fichier asset n'a été copié, converti ou modifié.
+
+
+## 11. Extraction des métadonnées compilées pour les 40 formes EBDX
+
+### 11.1 Résultat de décodage
+
+Les fichiers `Data/pokemon.ebdx` et `Data/metrics.ebdx` ont été lus et décodés. Il s'agit de données sérialisées Ruby Marshal (et non de texte PBS lisible). Le décodage a permis de retrouver les 40 clés de formes correspondantes dans `Data/pokemon.ebdx`, y compris la ligne technique supplémentaire `MEOWSTIC,3`. Les clés utilisent le format interne EBDX `ESPECE,indice_de_forme` ; elles ne doivent pas être confondues avec les identifiants de forme PokeAPI.
+
+Pour les 40 entrées contrôlées, la fiche contient les paramètres de positionnement suivants : `BattlerEnemyX`, `BattlerEnemyY`, `BattlerPlayerX`, `BattlerPlayerY` et `BattlerAltitude`. L'altitude vaut 0 pour chacune des 40 formes. Les quatre coordonnées X/Y varient selon la forme.
+
+### 11.2 Valeurs extraites
+
+Les coordonnées ci-dessous sont les valeurs exactes stockées dans les données EBDX : Enemy X/Y pour le sprite de face et Player X/Y pour le sprite de dos. Les offsets globaux du joueur et de l'adversaire sont ajoutés ensuite par le moteur source.
+
+| Clé interne EBDX | Face X | Face Y | Dos X | Dos Y | Altitude |
+|---|---:|---:|---:|---:|---:|
+| `EXCADRILL,1` | -29 | 74 | 95 | 53 | 0 |
+| `SCOLIPEDE,1` | -2 | 17 | 30 | 22 | 0 |
+| `SCRAFTY,1` | 2 | 29 | -3 | 32 | 0 |
+| `EELEKTROSS,1` | 1 | 33 | -76 | 38 | 0 |
+| `CHANDELURE,1` | -2 | 33 | -3 | 34 | 0 |
+| `CHESNAUGHT,1` | -44 | 38 | -14 | 66 | 0 |
+| `DELPHOX,1` | 2 | 41 | -74 | 83 | 0 |
+| `GRENINJA,3` | -2 | 37 | 6 | 62 | 0 |
+| `PYROAR,1` | 14 | 20 | -17 | 15 | 0 |
+| `FLOETTE,6` | -25 | -16 | 28 | 5 | 0 |
+| `MALAMAR,1` | 1 | 79 | 3 | 112 | 0 |
+| `BARBARACLE,1` | -5 | 14 | -6 | 21 | 0 |
+| `DRAGALGE,1` | -14 | 59 | -18 | 81 | 0 |
+| `HAWLUCHA,1` | -7 | 45 | -2 | 32 | 0 |
+| `ZYGARDE,4` | -14 | -3 | -10 | 23 | 0 |
+| `DRAMPA,1` | -11 | 28 | 3 | 63 | 0 |
+| `FALINKS,1` | -9 | 51 | 52 | 48 | 0 |
+| `RAICHU,2` | 6 | 46 | -109 | 68 | 0 |
+| `RAICHU,3` | 32 | 39 | -106 | 19 | 0 |
+| `CHIMECHO,1` | 8 | 20 | 7 | 41 | 0 |
+| `ABSOL,2` | -15 | 36 | 29 | 42 | 0 |
+| `STARAPTOR,1` | 5 | 63 | 50 | 63 | 0 |
+| `GARCHOMP,2` | 17 | 43 | 34 | 100 | 0 |
+| `LUCARIO,2` | 16 | 28 | -21 | 33 | 0 |
+| `HEATRAN,1` | -17 | 66 | -7 | 37 | 0 |
+| `DARKRAI,1` | -6 | 49 | 28 | 72 | 0 |
+| `GOLURK,1` | 2 | 28 | 1 | 32 | 0 |
+| `MEOWSTIC,2` | 2 | 15 | 17 | 32 | 0 |
+| `CRABOMINABLE,1` | -9 | 48 | 7 | 41 | 0 |
+| `GOLISOPOD,1` | 8 | 24 | -19 | 43 | 0 |
+| `MAGEARNA,2` | -9 | 36 | 20 | 32 | 0 |
+| `MAGEARNA,3` | -8 | 34 | 29 | 31 | 0 |
+| `ZERAORA,1` | -8 | 32 | 21 | 21 | 0 |
+| `SCOVILLAIN,1` | -17 | 22 | 45 | 33 | 0 |
+| `GLIMMORA,1` | -2 | 55 | 27 | 63 | 0 |
+| `TATSUGIRI,3` | 5 | 62 | 32 | 57 | 0 |
+| `TATSUGIRI,4` | -2 | 41 | 28 | 59 | 0 |
+| `TATSUGIRI,5` | -1 | 52 | 28 | 59 | 0 |
+| `BAXCALIBUR,1` | -1 | 35 | -16 | 36 | 0 |
+| `MEOWSTIC,3` | 4 | 15 | 20 | 33 | 0 |
+
+### 11.3 Échelle et vitesse : valeurs par défaut confirmées
+
+Le code `Battler Bitmaps.rb` récupère éventuellement `SCALE`, `BACKSCALE`, `SPRITESPEED` et `FRAMEANIMATION` pour chaque espèce/forme. Or, pour les 40 entrées examinées, aucun de ces champs n'est défini dans les données compilées. Les valeurs par défaut du code/configuration s'appliquent donc :
+- échelle face : `FRONT_SPRITE_SCALE = 2` ;
+- échelle dos : `BACK_SPRITE_SCALE = 2` ;
+- vitesse d'animation transmise au bitmap : `2` ;
+- aucune boucle personnalisée `FRAMEANIMATION` définie pour ces formes.
+
+De même, aucun `ANCHOR` ni `BACKANCHOR` explicite n'est défini pour ces 40 formes. Le système utilise alors son positionnement par défaut, corrigé par les offsets Enemy/Player listés ci-dessus. L'altitude individuelle est explicitement égale à 0.
+
+### 11.4 Portée et limites
+
+- Métadonnées de positionnement : **40/40 formes décodées**.
+- Échelle spécifique par forme : aucune ; valeur globale par défaut 2.
+- Vitesse spécifique par forme : aucune ; valeur par défaut 2.
+- Boucle de frames spécifique : aucune.
+- Ancrages explicites : aucun ; positionnement par défaut et offsets.
+- Altitude : 0 pour les 40 formes.
+- `Data/metrics.ebdx` contient les vecteurs et positions globales de combat, pas les métriques individuelles de ces espèces.
+- Les valeurs 2 sont les paramètres internes du moteur EBDX ; elles ne représentent pas une durée en millisecondes et ne doivent pas être copiées telles quelles dans le futur moteur Sunset Arise sans conversion/calibrage.
+- Le décodage des métadonnées ne révèle pas l'algorithme interne de découpage de `BitmapEBDX`, absent des scripts texte inspectés. Le nombre de frames, leur ordre exact et leur durée réelle restent donc à déterminer.
+
+**Conclusion :** les métadonnées par forme sont désormais récupérées. Pour ces 40 formes, EBDX n'a pas de réglage individuel de vitesse, de boucle, d'échelle ou d'ancrage ; il utilise des valeurs communes et des offsets de position propres à chaque forme. Aucun fichier graphique n'a été importé, converti ou modifié.
