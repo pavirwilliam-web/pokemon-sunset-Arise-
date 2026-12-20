@@ -10,7 +10,7 @@ Livrables : `TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`.
 
 L'arbre Git complet a été lu (`truncated=false`). Il contient 1 077 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
 
-**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Quatre-vingt-neuf PNG ont été téléchargés individuellement depuis GitHub et leurs dimensions réelles relevées. Parmi eux, 62 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 975 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
+**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Cent trente PNG ont été téléchargés individuellement depuis GitHub et leurs dimensions réelles relevées. Parmi eux, 62 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 934 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
 
 ## 2. Inventaire par pack
 
@@ -95,11 +95,11 @@ Cette classification est une aide au tri, pas une validation sémantique de chaq
 
 ## 3. Dimensions et format réellement contrôlés
 
-Quatre-vingt-neuf PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 89 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
+Cent trente PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 130 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
 
 | Dimensions | Nombre de fichiers mesurés |
 |---|---:|
-| 256 × 256 | 80 |
+| 256 × 256 | 121 |
 | 128 × 32 | 3 |
 | 128 × 128 | 3 |
 | 512 × 64 | 1 |
