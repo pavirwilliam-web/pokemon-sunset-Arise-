@@ -10,7 +10,7 @@ Livrables : `TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`.
 
 L'arbre Git complet a été lu (`truncated=false`). Il contient 1 067 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
 
-**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Dix-sept PNG ont été téléchargés en base64 depuis GitHub, leur en-tête PNG a été décodé et leurs dimensions réelles relevées. Les autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit est donc une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
+**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Quarante-huit PNG ont été téléchargés en base64 depuis GitHub, leur en-tête PNG a été décodé et leurs dimensions réelles relevées. Ces 48 fichiers ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 1 016 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
 
 ## 2. Inventaire par pack
 
@@ -80,18 +80,20 @@ Les 70 sprites `Pokemon_` ne sont pas des sprites humains. Les 6 fichiers `Objec
 
 ## 3. Dimensions et format réellement contrôlés
 
-Dix-sept fichiers ont été téléchargés individuellement depuis le dépôt et leur en-tête PNG contrôlé. Résumé des dimensions observées dans cet échantillon :
+Quarante-huit PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 48 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
 
-| Dimensions | Nombre d'échantillons |
+| Dimensions | Nombre d'échantillons mesurés |
 |---|---:|
-| 256 × 256 | 12 |
+| 256 × 256 | 39 |
+| 128 × 32 | 3 |
+| 128 × 128 | 3 |
+| 512 × 64 | 1 |
+| 256 × 64 | 1 |
 | 384 × 320 | 1 |
-| 128 × 128 | 2 |
-| 128 × 32 | 2 |
 
-Les 17 échantillons sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha. L'affichage des échantillons confirme visuellement des fonds transparents. Ce résultat ne prouve pas que les 1 064 PNG ont tous la même profondeur, le même color type ou une transparence effectivement utilisée.
+Les 48 images de l'échantillon ont été ouvertes visuellement. Elles montrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans tous les fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 1 016 autres PNG n'ont pas encore été téléchargés ni mesurés.
 
-Le CSV donne la dimension et le type PNG uniquement pour les 17 échantillons ouverts. Les autres dimensions, profils colorimétriques, présence de canal alpha, corruption de données IDAT et transparence effective restent à mesurer.
+Le parcours de chunks effectué sur cet échantillon confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. **Ce contrôle n'est pas un décodage complet des flux IDAT et ne constitue donc pas un test exhaustif de corruption PNG.**
 
 ## 4. Contrôle des doublons et de l'intégrité
 
@@ -99,7 +101,7 @@ Le CSV donne la dimension et le type PNG uniquement pour les 17 échantillons ou
 - Un seul groupe de contenu identique a été trouvé : les deux fichiers texte de crédit PurpleZaffre Gen 4 et Gen 5.
 - **Aucun doublon binaire exact parmi les 1 064 PNG** selon les SHA Git.
 - Le workflow d'import historique a validé les archives ZIP avant extraction et contrôlé le nombre de fichiers extraits.
-- Cela ne remplace pas un décodage PNG complet des 1 064 fichiers. Seuls les 17 échantillons ont été téléchargés et examinés au niveau de leur en-tête PNG dans cette passe.
+- Cela ne remplace pas un décodage PNG complet des 1 064 fichiers. Quarante-huit échantillons ont été téléchargés et examinés au niveau de leur en-tête PNG dans cette passe.
 
 ## 5. Catégorisation et prudence d'interprétation
 
@@ -131,9 +133,9 @@ Les autorisations sont rapportées par le propriétaire du projet comme des perm
 
 ## 8. Échantillons visuels consultés
 
-- VanillaSunshine : `NPC 01.png`, `trchar000.png`, `boy_run.png`, `girl_bike.png`, `boy_surf.png`, `boy_fish_offset.png`, `Object ball.png`.
-- PurpleZaffre Gen 4 : `NPC_001_Ace_Trainer_M.png`, `DP_Beta000.png`, `NPC_Z01_Bird_Keeper_M.png`, `AfterJumpDust.png`, `Flowers1.png`, `Object_Bag.png`.
-- PurpleZaffre Gen 5 : `BW_001.png`, `BW_004_Youngster.png`, `Pokemon_Zorua.png`, `Object_Boulder_Unused.png`.
+**48 fichiers** ont été ouverts et examinés visuellement ; les noms et chemins exacts sont enregistrés dans `TECHNICAL_INDEX_IA2.csv`. L'échantillon couvre les trois packs et plusieurs familles : personnages/PNJ, variantes d'action, Pokémon non humains, objets, effets et autotiles/décors.
+
+Exemples représentatifs : `NPC_201_Dawn_bike.png`, `NPC_202_Dawn_run.png`, `boy_fish_offset.png`, `Beach1.png`, `SeaRock.png`, `Object_Plasma_Flag.png` et `Pokemon_Sudowoodo_Roadblock.png`.
 
 ## 9. Fichiers non modifiés et périmètre
 
@@ -141,7 +143,7 @@ Aucun PNG, TXT source, asset de combat, document de combat ou script de jeu n'a 
 
 ## 10. Contrôles restant nécessaires avant clôture complète
 
-1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 1 047 fichiers restants.
+1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 1 016 fichiers restants.
 2. Décoder complètement chaque PNG pour repérer les fichiers corrompus ou anormalement encodés.
 3. Vérifier la transparence effective et les bordures/cadrages pour chaque famille.
 4. Inspecter des échantillons supplémentaires si les dimensions ou conventions observées révèlent de nouvelles familles.
