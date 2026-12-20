@@ -605,3 +605,38 @@ Le fil de ressources « 9 Gen sprites » de Whack a Hack contient des contributi
 2. Examiner les formes qui n'ont que des images fixes ou un Showdown frontal, puis chercher les compléments auprès des artistes identifiés.
 3. Rechercher les versions chromatiques et les dos manquants ; ne jamais fabriquer une version chromatique par simple recoloration automatique sans validation artistique.
 4. Faire un tableau de validation fichier par fichier avant de marquer une Méga comme complète.
+
+
+### 10.1. Contrôle approfondi des quatre lots candidats — 20 décembre 2026
+
+Les pages PokeStats détaillées ont été ouvertes et leurs quatre lignes de fichiers d'animation pixel communautaire ont été examinées. Les identifiants de formes PokeAPI permettent de retrouver les fichiers GIF dans l'arborescence Generation V / Black-White / animated.
+
+| Méga | ID PokeAPI | Face animée | Dos animé | Face chromatique animée | Dos chromatique animé | Résultat |
+|---|---:|---|---|---|---|---|
+| Mega Eelektross | 10290 | GIF 90×63 | GIF 135×115 | GIF 90×63 | GIF 135×115 | 4/4 annoncés |
+| Mega Floette | 10296 | GIF 88×80 | GIF 90×73 | GIF 88×80 | GIF 90×73 | 4/4 annoncés dans l'index PokeStats |
+| Mega Hawlucha | 10300 | GIF 87×73 | GIF 87×71 | GIF 87×73 | GIF 87×71 | 4/4 annoncés |
+| Mega Drampa | 10302 | GIF 72×87 | GIF 92×94 | GIF 72×87 | GIF 92×94 | 4/4 annoncés |
+
+Pages de vérification :
+- Mega Eelektross : https://pokestats.gg/sprites/eelektross-mega
+- Mega Floette : https://pokestats.gg/sprites/floette-mega
+- Mega Hawlucha : https://pokestats.gg/sprites/hawlucha-mega
+- Mega Drampa : https://pokestats.gg/sprites/drampa-mega
+
+Modèle d'URL des quatre GIF par ID, selon la structure de fichiers affichée par les liens de la page Mega Eelektross :
+- Face : https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-v/black-white/animated/{ID}.gif
+- Dos : https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-v/black-white/animated/back/{ID}.gif
+- Face chromatique : https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-v/black-white/animated/shiny/{ID}.gif
+- Dos chromatique : https://assets.pokestats.gg/pokeapi/v1/pokemon/versions/generation-v/black-white/animated/back/shiny/{ID}.gif
+
+Remplacer {ID} par 10290, 10296, 10300 ou 10302 selon la forme. Pour Mega Eelektross, les liens de page révèlent explicitement les quatre fichiers et leurs dimensions. Pour Mega Drampa et Mega Hawlucha, les pages exposent également quatre GIF animés communautaires. La page indexée Mega Floette expose les quatre GIF animés communautaires et leurs dimensions ; une ancienne version du rendu HTML ouvert ne présentait plus ces liens, donc conserver un statut « annoncés par l'index, accès direct à revalider ».
+
+**Limite du contrôle :** l'outil de navigation a refusé d'ouvrir les URL binaires GIF et le téléchargement direct de test n'a pas abouti. Les fichiers n'ont donc pas encore été copiés dans le dépôt Sunset Arise, inspectés image par image, ni comparés visuellement à la direction HGSS. Ce contrôle valide les quatre références de fichiers annoncées par les pages, pas la lecture effective des octets dans notre espace de travail.
+
+### 10.2. Classement après contrôle
+
+- Candidats avec quatre animations pixel annoncées : Mega Eelektross, Mega Floette, Mega Hawlucha, Mega Drampa.
+- À considérer comme « candidats complets à récupérer », et non comme ressources intégrées/validées.
+- Les fichiers sont des créations communautaires Black / White style. Ce style est plus proche d'un pixel-art DS que les rendus 3D récents, mais il n'est pas automatiquement identique à HeartGold/SoulSilver.
+- Aucun transfert vers le dépôt du jeu n'a été effectué.
