@@ -471,46 +471,51 @@ Le rapprochement par identifiant confirme le bilan déjà établi, mais cette fo
 - DLC Méga-Dimension : **0/23 présente** dans chaque catégorie ; 23 absentes.
 - Total : **9/49 présentes** et **40/49 absentes** pour face, dos, face chromatique et dos chromatique.
 
-Les 17 formes du jeu principal absentes (IDs 10287–10303) :
-- Méga-Minotaupe (Excadrill)
-- Méga-Brutapode (Scolipede)
-- Méga-Crocorible ? Non : Méga-Scrafty (Baggaïd)
-- Méga-Eelektross (Ohmassacre)
-- Méga-Lugulabre (Chandelure)
-- Méga-Blindépique (Chesnaught)
-- Méga-Goupelin (Delphox)
-- Méga-Amphinobi (Greninja)
-- Méga-Pyroar (Némélios)
-- Méga-Florges (Floette)
-- Méga-Malamandre ? Non : Méga-Malamar (Sepiatroce)
-- Méga-Golgopathe (Golgopathe)
-- Méga-Dragalge (Kravarech)
-- Méga-Brutalibré (Brutalibré)
-- Méga-Zygarde
-- Méga-Drampa (Draïeul)
-- Méga-Falinks (Hexadron)
+Les 17 formes du jeu principal absentes (IDs 10287–10303), selon les identifiants PokeAPI :
+- 10287 Mega Excadrill
+- 10288 Mega Scolipede
+- 10289 Mega Scrafty
+- 10290 Mega Eelektross
+- 10291 Mega Chandelure
+- 10292 Mega Chesnaught
+- 10293 Mega Delphox
+- 10294 Mega Greninja
+- 10295 Mega Pyroar
+- 10296 Mega Floette
+- 10297 Mega Malamar
+- 10298 Mega Barbaracle
+- 10299 Mega Dragalge
+- 10300 Mega Hawlucha
+- 10301 Mega Zygarde
+- 10302 Mega Drampa
+- 10303 Mega Falinks
 
 Les 23 formes du DLC absentes (IDs 10304–10326) :
-- Méga-Raichu X et Méga-Raichu Y
-- Méga-Cheniselle ? Non : Méga-Chimecho (Éoko)
-- Méga-Absol Z
-- Méga-Staraptor (Étouraptor)
-- Méga-Carchacrok Z
-- Méga-Lucario Z
-- Méga-Heatran
-- Méga-Darkrai
-- Méga-Golemastoc
-- Méga-Mistigrix mâle et femelle
-- Méga-Crabominable
-- Méga-Békaglaçon ? Non : Méga-Golisopod (Sarmuraï)
-- Méga-Magearna et Méga-Magearna Couleur Originelle
-- Méga-Zeraora
-- Méga-Scovillain (Scovilain)
-- Méga-Glimmora
-- Méga-Tatsugiri (Curly, Droopy et Stretchy)
-- Méga-Baxcalibur (Glaivodo)
+- 10304 Mega Raichu X
+- 10305 Mega Raichu Y
+- 10306 Mega Chimecho
+- 10307 Mega Absol Z
+- 10308 Mega Staraptor
+- 10309 Mega Garchomp Z
+- 10310 Mega Lucario Z
+- 10311 Mega Heatran
+- 10312 Mega Darkrai
+- 10313 Mega Golurk
+- 10314 Mega Meowstic (male)
+- 10315 Mega Crabominable
+- 10316 Mega Golisopod
+- 10317 Mega Magearna
+- 10318 Mega Magearna (Original Color)
+- 10319 Mega Zeraora
+- 10320 Mega Scovillain
+- 10321 Mega Glimmora
+- 10322 Mega Tatsugiri (Curly)
+- 10323 Mega Tatsugiri (Droopy)
+- 10324 Mega Tatsugiri (Stretchy)
+- 10325 Mega Baxcalibur
+- 10326 Mega Meowstic (female)
 
-Les 9 présentes sont les formes identifiées précédemment : Méga-Mélodelfe, Méga-Empiflor, Méga-Staross, Méga-Dracolosse, Méga-Méganium, Méga-Aligatueur, Méga-Airmure, Méga-Froslass et Méga-Roitiflam. Elles ont un fichier dans chacune des quatre catégories.
+Les identifiants et noms anglais sont conservés pour éviter toute ambiguïté de traduction/localisation.
 
 ### Précaution sur les droits
 
