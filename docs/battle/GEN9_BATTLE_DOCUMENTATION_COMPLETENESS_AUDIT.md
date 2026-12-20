@@ -242,3 +242,10 @@ Résultat :
 - Le contrôle établit la présence des fichiers, pas leur qualité visuelle, leur compatibilité mobile ou la licence individuelle de chaque ressource.
 
 Le détail forme par forme et la liste des absences sont dans `docs/battle/MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`. Aucun asset n'a été importé ou modifié par cet audit. La sélection finale des formes Méga jouables reste à établir avec le Pokédex de Sunset Arise.
+
+
+## 10. Source candidate pour les sprites Méga manquants — droits non validés
+
+L'Open-Source EBDX Renovation Project (Pokémon Essentials v21.1) annonce des sprites animés pour les Méga-Évolutions de Z-A. Sa mise à jour 3.0 du 30 septembre 2026 indique que la refonte couvre toutes les Méga-Évolutions sauf Mewtwo, Rayquaza et Manectric, et crédite notamment Aronousqui20 et Ghasty_001. C'est une piste pertinente pour les 40 formes absentes de notre dépôt, mais aucune correspondance exacte fichier par fichier n'a encore été établie.
+
+Le dépôt consulté ne présente pas de fichier LICENSE identifiable. Les crédits et le qualificatif « open-source » ne démontrent pas une autorisation de réutiliser, modifier, republier et distribuer les sprites de chaque artiste. La licence MIT du code Smogon ne couvre pas ses sprites, selon la note explicite du dépôt. Aucun asset EBDX n'a été importé. Toute réutilisation attend les autorisations écrites des artistes concernés et des éventuels contributeurs tiers. Voir `docs/battle/MEGA_BATTLE_SPRITES_ASSET_AUDIT.md` section 7 pour les conditions détaillées et les sources.
