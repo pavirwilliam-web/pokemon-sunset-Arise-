@@ -153,6 +153,42 @@ Ces règles s'appuient sur les spécifications des statuts, conditions de côté
 - Une Méga-Évolution ou Primo-Résurgence déjà acquise par le Pokémon qui utilise Relais n'est pas transférée au remplaçant. Le Pokémon transformé conserve sa propre forme persistante s'il revient plus tard, selon les règles de la transformation concernée.
 - Les effets de copie, d'appel ou d'exécution indirecte d'une attaque gardent leur contexte propre : une attaque appelée n'est pas une nouvelle action libre et ne doit pas pouvoir déclencher une seconde Méga-Évolution.
 
+### 3.5 Exceptions de disponibilité et cas propres aux espèces
+
+**Conditions qui n'empêchent pas à elles seules une Méga-Évolution**
+- Un statut principal (sommeil, paralysie, brûlure, gel, poison ou poison grave) ne bloque pas l'activation.
+- Les états volatils tels que confusion, apeurement ou attraction ne bloquent pas à eux seuls l'activation.
+- Le Pokémon peut donc Méga-évoluer même si le statut ou l'état l'empêche ensuite d'exécuter l'attaque choisie.
+- La sélection d'une action reste néanmoins requise selon la règle classique : une transformation ne doit pas devenir une action autonome permettant de contourner une situation où le Pokémon ne dispose d'aucune attaque/action à exécuter.
+- Exception de ciblage : un Pokémon maintenu dans la phase aérienne de Chute Libre ne peut pas Méga-évoluer.
+- Ces conditions sont des règles de disponibilité distinctes de la capacité à exécuter l'attaque ; ne pas les confondre dans un seul contrôle « peut agir ».
+
+**Rayquaza**
+- Rayquaza est l'exception à l'objet Méga-Gemme : il ne possède pas de Méga-Gemme dédiée.
+- Dans la référence Gen VI / VII, il doit connaître Draco-Ascension pour accéder à sa Méga-Évolution.
+- Draco-Ascension appris normalement est requis ; une copie temporaire de l'attaque par Mimique ne suffit pas.
+- Rayquaza peut conserver un autre objet tenu pendant sa Méga-Évolution. Les protections de Méga-Gemme ne s'appliquent donc pas à son objet tenu ordinaire.
+- Si Rayquaza est inclus dans le Pokédex final, ces règles remplacent pour lui la condition générique « tenir la Méga-Gemme correspondante ».
+
+**Fin de combat, K.-O. et réanimation**
+- Une forme Méga prend fin lorsque le Pokémon Méga-Évolué est mis K.-O. ; le Pokémon réanimé revient sous sa forme normale.
+- Une forme Primo ne prend pas fin au K.-O. : Kyogre ou Groudon réanimé pendant le même combat conserve sa forme Primo et son talent associé.
+- Les deux systèmes persistent lors d'un simple rappel puis retour sur le terrain, mais leur comportement après K.-O. est différent.
+- À la fin du combat, les deux formes temporaires prennent fin et l'état de l'équipe est restauré selon les règles de chaque espèce.
+
+**Capacités acquises par Méga-Évolution**
+- Les changements de talent s'appliquent immédiatement au moment de la transformation ; le nouveau talent est utilisé pour les événements ultérieurs du même tour.
+- Un effet de début de tour du talent précédent ne doit pas être exécuté rétroactivement après sa disparition. Exemple : Sharpedo ne reçoit pas le gain de Vitesse de Turbo à la fin du tour où il Méga-évolue ; les attaques de morsure exécutées après sa transformation utilisent toutefois Prognathe.
+- Si la nouvelle capacité est une capacité d'entrée ou de météo, elle est activée selon son événement propre sans rejouer l'intégralité de l'entrée sur le terrain.
+- Les formes Méga ayant des capacités comme Intimidation, Calque, Marque Ombre, Peau Féérique ou autres effets à déclencheur conservent le comportement normal de ce talent à son acquisition et pendant les événements suivants. Les interactions exactes sont celles du système de capacités, et non des exceptions génériques de transformation.
+
+**Formes Méga issues de Pokémon Legends: Z-A et Mega Dimension**
+- Le catalogue officiel de formes inclut les formes introduites dans Z-A et Mega Dimension comme candidates de données, mais cela ne signifie pas que le système de combat de Z-A est adopté.
+- Les Méga-Évolutions Z sont des variantes de formes officielles distinctes. Leur mécanique Z-A (jauge de Méga-Force, durée limitée, réactivations multiples, vitesse de déclenchement des attaques et consommation accélérée de jauge pour les formes Z) n'est pas intégrée par défaut à Sunset Arise.
+- La règle de base retenue pour Sunset Arise reste celle documentée dans la spécification Méga, fondée sur le modèle classique Gen VII : une Méga-Évolution par Dresseur et par combat, forme maintenue jusqu'à la fin du combat ou au K.-O.
+- Le choix des formes Z à intégrer au Pokédex final, ainsi que toute adaptation de leurs propriétés spécifiques, doit être décidé dans le cadre de la sélection du roster et non déduit du simple catalogue.
+- Les Méga-Évolutions rebelles de Z-A sont un format de rencontre distinct ; elles ne deviennent pas automatiquement un type de rencontre de Sunset Arise.
+
 ## 4. Changements de forme ordinaires
 
 Les changements de forme Pokémon déjà définis par une espèce, une capacité, un talent, un objet ou une condition restent des mécaniques ordinaires du combat. Ils ne consomment pas l'utilisation de Méga-Évolution du Dresseur, sauf si une règle officielle propre à une mécanique indique explicitement le contraire.
