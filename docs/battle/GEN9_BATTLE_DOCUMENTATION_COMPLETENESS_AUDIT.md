@@ -99,7 +99,7 @@ Les paramètres suivants restent volontairement renvoyés aux spécifications sp
 
 ### B3 — Sac et objets utilisables pendant le combat
 
-**Statut : base des règles d'utilisation documentée ; inventaire final et certains paramètres restent à préciser.**
+**Statut : règles d'utilisation et catalogue de référence des objets utilisables en combat documentés ; sélection finale du contenu et paramètres économiques restent à préciser.**
 
 Le document `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md` décrit désormais les règles générales du sac en combat à partir de Noir 2 / Blanc 2 et les exceptions Sunset Arise déjà approuvées :
 
@@ -107,10 +107,12 @@ Le document `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md` décrit désormais les r
 - action consommée par l'utilisation d'un objet, ordre de résolution avant les attaques et ciblage de tout Pokémon de l'équipe ;
 - soins de PV, restauration de PP, rappels et remèdes de statuts ;
 - objets de combat, boosts temporaires et protection contre les baisses de statistiques ;
+- catalogue de référence des objets de soin PV, remèdes, rappels, restauration PP, boosts et fuite de Noir 2 / Blanc 2 ;
+- exclusion des objets Wonder Launcher, séparation des Baies tenues et renvoi des Poké Balls à B6 ;
 - objets de fuite, Poké Balls et restrictions de capture ;
 - consommation d'un objet, absence d'effet et restrictions propres aux dominants.
 
-Restent à préciser avec le contenu et les autres spécifications : la liste finale des objets réellement disponibles, leur disponibilité et leurs valeurs pour les objets non couverts par les exemples, les messages et animations, ainsi que les éventuelles restrictions particulières de certaines rencontres. Les objets utilisés par l'IA des dresseurs relèvent de B5.
+Restent à préciser avec l'inventaire global : la sélection finale des objets réellement disponibles dans Sunset Arise, leurs quantités, prix et méthodes d'obtention, les messages et animations, ainsi que les éventuelles restrictions particulières de certaines rencontres. Le catalogue de référence n'est pas une décision d'inclure chaque objet. Les objets utilisés par l'IA des dresseurs relèvent de B5.
 
 ### B4 — Récompenses et progression après combat
 
