@@ -107,10 +107,13 @@ Le document `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md` décrit désormais les r
 - action consommée par l'utilisation d'un objet, ordre de résolution avant les attaques et ciblage de tout Pokémon de l'équipe ;
 - soins de PV, restauration de PP, rappels et remèdes de statuts ;
 - objets de combat, boosts temporaires et protection contre les baisses de statistiques ;
-- catalogue de référence avec valeurs numériques Gen V : soins PV fixes, rappels (moitié/tous les PV), PP (+10 ou restauration complète), objets X (+1 cran), Dire Hit et Spécial + (5 tours) ;
-- pénalités d'amitié des remèdes amers consignées ; Cendre Sacrée explicitement classée hors combat uniquement ;
-- exclusion des objets Wonder Launcher et des flûtes colorées (objets de revente en Gen V, sans effet de soin en combat), séparation des Baies tenues et renvoi des Poké Balls à B6 ;
-- objets de fuite, Poké Balls et restrictions de capture ;
+- catalogue de référence Noir 2 / Blanc 2 détaillé par familles : Potion (+20 PV), Super Potion (+50), Hyper Potion (+200), Potion Max (PV complets), Eau Fraîche (+50), Soda Cool (+60), Limonade (+80), Lait Meumeu (+100), Poudrénergie (+50), Racinénergie (+200), Jus de Baie (+20), Chococoeur (+20), Bonbon Rage (+20) et Guérison (PV complets + soins de statut) ;
+- remèdes ciblés (Antidote, Anti-Brûle, Antigel, Réveil, Anti-Para), Total Soin, Poudre Soin, Lava Cookie, Vieux Gâteau et Glace Volute ; rappels : Rappel (moitié des PV), Rappel Max et Herbe Rappel (PV complets) ; Cendre Sacrée explicitement exclue du sac en combat et réservée à l'utilisation hors combat ;
+- restauration des PP : Huile / Huile Max pour une capacité et Élixir / Élixir Max pour toutes les capacités, avec plafonnement aux PP maximum ;
+- objets de combat nommés en français : Attaque +, Défense +, Vitesse +, Précision +, Spécial +, Déf. Spé. + et Muscle + (augmentation d'un cran) ; Défense Spéciale protège l'équipe contre les baisses de statistiques pendant cinq tours ;
+- pénalités d'amitié des médicaments amers et de l'Herbe Rappel consignées comme effets de référence, à appliquer dans Sunset Arise seulement si le système d'amitié est retenu ;
+- objets de fuite de référence : Poké Poupée, Queue Skitty et Poképlumet ; ils ne contournent aucune interdiction de fuite de Sunset Arise ;
+- exclusion des objets du Lanceur Miracle et des flûtes colorées (sans effet de soin en combat dans cette génération), séparation des Baies tenues et renvoi des Poké Balls à B6 ;
 - consommation d'un objet, absence d'effet et restrictions propres aux dominants.
 
 Restent à préciser avec l'inventaire global : la sélection finale des objets réellement disponibles dans Sunset Arise, leurs quantités, prix et méthodes d'obtention, les messages et animations, ainsi que les éventuelles restrictions particulières de certaines rencontres. Le catalogue de référence n'est pas une décision d'inclure chaque objet. Les objets utilisés par l'IA des dresseurs relèvent de B5.
