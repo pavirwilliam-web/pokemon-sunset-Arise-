@@ -1,0 +1,216 @@
+name: Import Galar UI and PokéSprite assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-galar-ui-and-pokesprite
+  cancel-in-progress: false
+
+jobs:
+  import-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          path: sunset-arise
+          ref: main
+
+      - name: Checkout Montblanc UI source (sparse)
+        uses: actions/checkout@v4
+        with:
+          repository: montmoguri/pokeemerald-expansion
+          ref: swsh_bag_menu
+          path: montblanc-source
+          fetch-depth: 1
+          sparse-checkout: |
+            graphics/bag/swsh
+            graphics/interface
+            graphics/types/swsh
+            graphics/party_menu/swsh
+            graphics/pokemon_storage/swsh
+            graphics/summary_screen/swsh
+            graphics/map_popup
+            graphics/text_window
+            graphics/fonts
+          sparse-checkout-cone-mode: true
+
+      - name: Checkout PokéSprite item assets (sparse)
+        uses: actions/checkout@v4
+        with:
+          repository: msikma/pokesprite
+          ref: master
+          path: pokesprite-source
+          fetch-depth: 1
+          sparse-checkout: |
+            items
+            items-outline
+            data
+          sparse-checkout-cone-mode: true
+
+      - name: Import authorized Galar UI resources and PokéSprite items
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          MONT="$GITHUB_WORKSPACE/montblanc-source"
+          POKE="$GITHUB_WORKSPACE/pokesprite-source"
+          ROOT="$GITHUB_WORKSPACE/sunset-arise"
+          GALAR="$ROOT/assets/ui/galar/montmoguri"
+          ITEMS="$ROOT/assets/items/pokesprite"
+          DOCS="$ROOT/docs/third-party"
+
+          test -d "$MONT/.git"
+          test -d "$POKE/items"
+          test -d "$POKE/items-outline"
+
+          rm -rf "$GALAR" "$ITEMS" "$DOCS/montmoguri" "$DOCS/pokesprite"
+          mkdir -p "$GALAR" "$ITEMS" "$DOCS/montmoguri" "$DOCS/pokesprite"
+
+          # Bag branch: Galar bag artwork, shared SWSH UI icons and move-type icons.
+          cp -a "$MONT/graphics/bag/swsh" "$GALAR/graphics/bag/"
+          cp -a "$MONT/graphics/interface/swsh" "$GALAR/graphics/interface/"
+          cp -a "$MONT/graphics/types/swsh" "$GALAR/graphics/types/"
+
+          import_branch() {
+            local branch="$1"
+            git -C "$MONT" fetch --depth=1 origin "refs/heads/$branch:refs/remotes/origin/$branch"
+            git -C "$MONT" checkout --detach "refs/remotes/origin/$branch"
+          }
+
+          # Party menu branch.
+          import_branch "swsh_party_menu"
+          mkdir -p "$GALAR/graphics/party_menu"
+          cp -a "$MONT/graphics/party_menu/swsh" "$GALAR/graphics/party_menu/"
+
+          # Storage / PC branch.
+          import_branch "swsh_storage_system"
+          mkdir -p "$GALAR/graphics/pokemon_storage"
+          cp -a "$MONT/graphics/pokemon_storage/swsh" "$GALAR/graphics/pokemon_storage/"
+
+          # Pokémon summary branch and its supporting number fonts.
+          import_branch "swsh_summary_screen"
+          mkdir -p "$GALAR/graphics/summary_screen" "$GALAR/graphics/fonts"
+          cp -a "$MONT/graphics/summary_screen/swsh" "$GALAR/graphics/summary_screen/"
+          for file in latin_frlg_nums.png latin_frlg_nums_narrow.png latin_frlg_nums_narrower.png; do
+            if [ -f "$MONT/graphics/fonts/$file" ]; then
+              cp "$MONT/graphics/fonts/$file" "$GALAR/graphics/fonts/"
+            fi
+          done
+
+          # Map popup branch.
+          import_branch "swsh_map_popups"
+          mkdir -p "$GALAR/graphics/map_popup"
+          cp "$MONT/graphics/map_popup/swsh.png" "$GALAR/graphics/map_popup/"
+
+          # Message-box branch.
+          import_branch "swsh_message_box"
+          mkdir -p "$GALAR/graphics/text_window" "$GALAR/graphics/fonts" "$GALAR/graphics/interface"
+          cp "$MONT/graphics/text_window/message_box.bin" "$GALAR/graphics/text_window/"
+          cp "$MONT/graphics/text_window/message_box.png" "$GALAR/graphics/text_window/"
+          cp "$MONT/graphics/text_window/name_box.png" "$GALAR/graphics/text_window/"
+          mkdir -p "$GALAR/graphics/text_window/swsh"
+          cp "$MONT/graphics/text_window/swsh/1.png" "$GALAR/graphics/text_window/swsh/"
+          cp "$MONT/graphics/fonts/down_arrow.png" "$GALAR/graphics/fonts/"
+          cp "$MONT/graphics/fonts/down_arrow_alt.png" "$GALAR/graphics/fonts/"
+          cp "$MONT/graphics/interface/std_menu.pal" "$GALAR/graphics/interface/"
+
+          # Keep source attribution and upstream notices alongside the imported resources.
+          cp "$MONT/README.md" "$DOCS/montmoguri/README.md"
+          cp "$MONT/CREDITS.md" "$DOCS/montmoguri/CREDITS.md"
+          cat > "$DOCS/montmoguri/IMPORT_SOURCE.md" <<'EOF'
+          # Montblanc / montmoguri Galar-inspired UI resources
+
+          Source repository: https://github.com/montmoguri/pokeemerald-expansion
+
+          Imported graphics are taken from these upstream branches:
+          - swsh_bag_menu
+          - swsh_party_menu
+          - swsh_storage_system
+          - swsh_summary_screen
+          - swsh_map_popups
+          - swsh_message_box
+
+          Only the selected graphics resources are imported; the GBA game source code is not imported.
+          The project owner has directly authorized the public redistribution described for Pokémon Sunset Arise.
+          Preserve this notice and consult the upstream README and CREDITS when reusing these files.
+          EOF
+
+          # PokéSprite: item sprites, outlined variants and their data mappings.
+          cp -a "$POKE/items" "$ITEMS/"
+          cp -a "$POKE/items-outline" "$ITEMS/"
+          cp -a "$POKE/data" "$ITEMS/"
+          cp "$POKE/license.md" "$DOCS/pokesprite/"
+          cp "$POKE/readme.md" "$DOCS/pokesprite/"
+          cp "$POKE/contributors.md" "$DOCS/pokesprite/"
+          cat > "$DOCS/pokesprite/IMPORT_SOURCE.md" <<'EOF'
+          # PokéSprite item resources
+
+          Source repository: https://github.com/msikma/pokesprite
+
+          Imported directories: items/, items-outline/ and data/.
+          The repository's license file and contributor information are preserved here.
+          Pokémon artwork rights and the repository code license are separate matters; the project owner has directly authorized the public redistribution described for Pokémon Sunset Arise.
+          EOF
+
+          BAG_COUNT=$(find "$GALAR/graphics/bag/swsh" -type f | wc -l | tr -d ' ')
+          PARTY_COUNT=$(find "$GALAR/graphics/party_menu/swsh" -type f | wc -l | tr -d ' ')
+          STORAGE_COUNT=$(find "$GALAR/graphics/pokemon_storage/swsh" -type f | wc -l | tr -d ' ')
+          SUMMARY_COUNT=$(find "$GALAR/graphics/summary_screen/swsh" -type f | wc -l | tr -d ' ')
+          ITEM_COUNT=$(find "$ITEMS/items" -type f | wc -l | tr -d ' ')
+          OUTLINE_COUNT=$(find "$ITEMS/items-outline" -type f | wc -l | tr -d ' ')
+          TOTAL_BYTES=$(du -sb "$GALAR" "$ITEMS" | awk '{sum += $1} END {printf "%.0f", sum}')
+          LARGEST_FILE=$(find "$GALAR" "$ITEMS" -type f -printf '%s\n' | sort -nr | head -n1)
+
+          echo "Galar bag files: $BAG_COUNT"
+          echo "Galar party-menu files: $PARTY_COUNT"
+          echo "Galar storage files: $STORAGE_COUNT"
+          echo "Galar summary-screen files: $SUMMARY_COUNT"
+          echo "PokéSprite item files: $ITEM_COUNT"
+          echo "PokéSprite outlined item files: $OUTLINE_COUNT"
+          echo "Total imported bytes: $TOTAL_BYTES"
+
+          test "$BAG_COUNT" -gt 0
+          test "$PARTY_COUNT" -gt 0
+          test "$STORAGE_COUNT" -gt 0
+          test "$SUMMARY_COUNT" -gt 0
+          test "$ITEM_COUNT" -gt 500
+          test "$OUTLINE_COUNT" -gt 500
+          if [ "${LARGEST_FILE:-0}" -ge 100000000 ]; then
+            echo "::error::An imported file exceeds GitHub's 100 MB file limit."
+            exit 1
+          fi
+          if [ "$TOTAL_BYTES" -ge 950000000 ]; then
+            echo "::error::The imported resources exceed the 950 MB safety threshold."
+            exit 1
+          fi
+
+          {
+            echo "## Imported resource audit"
+            echo "- Galar bag files: $BAG_COUNT"
+            echo "- Galar party-menu files: $PARTY_COUNT"
+            echo "- Galar storage files: $STORAGE_COUNT"
+            echo "- Galar summary-screen files: $SUMMARY_COUNT"
+            echo "- PokéSprite item files: $ITEM_COUNT"
+            echo "- PokéSprite outlined item files: $OUTLINE_COUNT"
+            echo "- Total imported bytes: $TOTAL_BYTES"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push imported resources
+        working-directory: sunset-arise
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ui/galar/montmoguri assets/items/pokesprite docs/third-party/montmoguri docs/third-party/pokesprite
+          if git diff --cached --quiet; then
+            echo "No imported asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Import authorized Galar UI and PokéSprite item assets"
+          git push origin HEAD:main
