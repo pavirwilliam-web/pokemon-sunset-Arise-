@@ -141,18 +141,21 @@ Le document `GEN9_ADVENTURE_OPPONENT_AI.md` décrit désormais les principes gé
 
 Restent à fixer : profils concrets et paramètres numériques, calibration des barèmes de notation et de remplacement, méthode de sélection des attaques sauvages par profil, seuils de soin et de changement, limites d'utilisation des objets et profils spécifiques des personnages lorsque leurs équipes seront définies. La spécification tactique est enrichie, mais l'IA n'est pas encore implémentée ni certifiée au niveau de performance visé.
 
-### B6 — Règles de capture
+### B6 — Système de capture des Pokémon
 
-**Statut : données d'objets présentes, système de capture à spécifier.**
+**Statut : règles de capture en combat et capture directe hors combat documentées ; paramètres numériques et données de contenu à compléter.**
 
-Les Poké Balls apparaissent dans l'inventaire des objets, mais le processus de capture n'est pas défini comme système complet :
+Le document `GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md` consigne désormais :
+- capture en combat selon les mécanismes Pokémon traditionnels, avec taux propre à l'espèce, PV, statut et multiplicateur de Poké Ball ;
+- Master Ball garantie, consommation d'une Ball en cas d'échec et absence de capture critique ;
+- interdiction de capturer les Pokémon de dresseurs, dominants, boss et gardiens de temple ;
+- fin du combat en cas de capture réussie et transfert vers l'équipe ou le PC, avec remplacement possible si l'équipe est pleine ;
+- capture directe des Pokémon sauvages visibles sur la carte, sans combat ;
+- calcul hors combat fondé sur la difficulté de capture de l'espèce, le niveau du Pokémon, la Poké Ball et le bonus temporaire des Parfums, sans tenir compte des PV ni des statuts ;
+- durée des Parfums mesurée en pas ;
+- en cas d'échec hors combat, la Ball est consommée, le Pokémon reste sur la carte et aucune rencontre ne démarre automatiquement ; après cinq tentatives ratées, il s'enfuit.
 
-- formule et facteurs de capture ;
-- influence des PV, statuts, espèces et types de Ball ;
-- échec, réussite, secousses et messages ;
-- équipe pleine et transfert vers le stockage ;
-- interdictions de capture par rencontre ;
-- attribution du Pokémon capturé, surnom et données de provenance.
+Restent à fixer : taux/difficultés par espèce, multiplicateurs des Balls disponibles, formule numérique et arrondis de capture directe, modificateur de niveau, bonus et durée des Parfums, messages et animations, ainsi que les tests numériques de conformité du calcul de capture en combat.
 
 ### B7 — Paramètres de combat à relier au scénario
 
@@ -176,7 +179,7 @@ Ces travaux sont des validations et non des fonctionnalités d'aventure manquant
 
 ## 6. Conclusion
 
-**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est maintenant approuvé. B5 dispose désormais d'une spécification générale de l'IA d'aventure ; ses profils et paramètres précis restent à compléter. B6 (système de capture) et B7 (paramètres liés au scénario) restent à documenter. B4 dispose d'une spécification générale des récompenses et de la progression ; ses paramètres numériques et données de contenu restent à compléter. B2 est documenté au niveau des règles générales de déroulement et B3 dispose d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
+**La documentation de combat n'est pas encore complète.** Le noyau mécanique Gen 9 est largement documenté et B1 (formats et règles de rencontre) est approuvé. B5 dispose d'une spécification générale de l'IA d'aventure ; ses profils et paramètres précis restent à compléter. B6 (système de capture) est maintenant documenté au niveau des règles, mais ses paramètres numériques et données de contenu restent à compléter. B7 (paramètres liés au scénario) reste à documenter. B4 dispose d'une spécification générale des récompenses et de la progression ; ses paramètres numériques et données de contenu restent à compléter. B2 est documenté au niveau des règles générales de déroulement et B3 dispose d'une spécification de base pour l'utilisation du sac ; leurs paramètres spécialisés restent explicitement renvoyés aux sections concernées.
 
 L'ordre de travail recommandé est de traiter ces règles d'aventure avant de considérer la documentation de référence comme terminée. Les mécaniques originales propres à Sunset Arise viendront seulement après validation de toute cette base de référence.
 
@@ -184,7 +187,7 @@ L'ordre de travail recommandé est de traiter ces règles d'aventure avant de co
 
 ## 7. Vérification du corpus au 20 décembre 2026
 
-Le contrôle direct du dossier `docs/battle/` confirme désormais 30 fichiers Markdown. Le corpus comprend également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
+Le contrôle direct du dossier `docs/battle/` confirme désormais 31 fichiers Markdown. Le corpus comprend également `GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md` et `GEN9_WEATHER_SYSTEM_FUNCTIONAL_SPECIFICATION.md`. La spécification météo complète le traitement dédié de la météo déjà abordé dans les conditions globales ; elle ne résout pas les lacunes d'aventure B1 à B7.
 
 Le contrôle des documents d'initialisation, de mécanique générale, de résolution des attaques, d'événements/tours, des données, capacités, objets, conditions et effets secondaires confirme que ces lacunes ne sont pas déjà spécifiées de façon complète dans un autre fichier. Les mentions de ces sujets dans les documents existants sont des renvois, des recommandations ou des limites explicites, pas des règles de jeu validées.
 
