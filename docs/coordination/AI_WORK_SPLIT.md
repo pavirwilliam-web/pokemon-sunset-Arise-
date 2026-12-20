@@ -246,3 +246,62 @@ Aucune IA ne doit commencer le développement du moteur avant une autorisation e
 - Ne pas confondre audit, proposition, spécification, importation, implémentation et test.
 - Préserver les crédits et conditions d'utilisation des ressources externes ; une autorisation rapportée par le propriétaire ne doit pas être présentée comme vérifiée indépendamment par l'IA.
 - Ne jamais toucher à l'ancien projet Toryguite.
+
+
+---
+
+## Nouvelle phase — Architecture technique (21 décembre 2026)
+
+Le propriétaire a validé le passage à la préparation de l'architecture technique. Le scénario et le Pokédex régional sont mis en attente jusqu'à réception des fichiers préparés par le propriétaire ; cette attente ne bloque pas l'étude d'architecture générique. Aucun contenu narratif ou régional ne doit être inventé pour combler cette attente.
+
+### ChatGPT — Mission active : architecture globale et exigences techniques
+
+ChatGPT est responsable de la conception transversale. Il travaille en parallèle de l'audit de faisabilité confié à IA numéro 2 et ne se limite pas à attendre son rapport.
+
+Travaux à mener :
+1. Transformer les spécifications B1 à B8 et la spécification d'exploration/hors combat en exigences techniques vérifiables, en séparant les invariants du jeu des choix dépendant du moteur.
+2. Définir une architecture logique indépendante du moteur : exploration, cartes, événements, entités/PNJ, système Pokémon et données, combats, IA, capture, quêtes/progression, inventaire/économie, interface, audio, sauvegardes et distribution.
+3. Décrire les responsabilités de chaque module, leurs interfaces, les flux d'événements et les dépendances, sans écrire de code.
+4. Définir les modèles de données et formats à prévoir pour Pokémon, équipes, rencontres, objets, cartes, événements, dialogues, quêtes, progression et sauvegardes ; marquer les champs qui attendent le scénario/Pokédex.
+5. Définir les exigences non fonctionnelles : performance mobile, tactile, reprise après fermeture, intégrité et migration des sauvegardes, fonctionnement navigateur, accessibilité de base, sécurité et résilience.
+6. Établir une matrice de compatibilité des ressources existantes et des besoins techniques, sans modifier ni importer d'assets.
+7. Préparer les critères d'évaluation et les tests de preuve de concept qui seront nécessaires pour valider le moteur et le workflow, sans lancer de prototype ni de développement.
+8. Confronter ensuite cette architecture logique au rapport IA2 et aux capacités vérifiées des candidats, puis préparer une architecture cible à soumettre au propriétaire.
+
+Livrable de travail ChatGPT : `docs/architecture/ARCHITECTURE_PHASE_WORKPLAN.md`, puis des spécifications d'architecture complémentaires uniquement lorsque leur périmètre est suffisamment établi.
+
+### IA numéro 2 — Nouvelle mission proposée : audit indépendant de faisabilité moteurs/outils
+
+Statut : mission préparée pour transmission à IA2 ; elle n'est pas réputée commencée tant qu'IA2 ne l'a pas reçue et acceptée explicitement.
+
+Objectif : comparer les moteurs, studios et outils pertinents pour construire Pokémon Sunset Arise, en vérifiant leurs capacités à partir de documentation officielle et/ou d'essais documentés existants. Ne pas choisir le moteur à la place du propriétaire.
+
+Axes d'étude :
+1. DreamMist : état réel du projet, fonctionnalités documentées, maturité, éditeur, formats, limites, dépendances, licence, export et maintenance.
+2. OpenMon et autres candidats Web 2D pertinents : état du code, technologies, fonctionnalités réutilisables comme références, charge de développement et limites.
+3. Alternatives de moteurs/éditeurs : pertinence pour une aventure 2D riche, cartes multiples, événements, scripts, combats complexes, données Pokémon et interface personnalisée.
+4. Workflow de création et maintenance depuis iPhone : ce qui est réellement possible dans le navigateur mobile, ce qui exige un ordinateur, ce qui peut être délégué à un environnement cloud et les limites d'ergonomie.
+5. Distribution : navigateur mobile/desktop, packaging Android/APK, mises à jour, signature, stockage local, sauvegardes et éventuelles synchronisations.
+6. Coûts, licences, dépendances, risques de pérennité, quotas et éventuelles restrictions de distribution.
+7. Matrice comparative sourcée : capacité, preuve/source, statut (confirmé, partiel, non vérifié, absent), risque, coût/effort et questions ouvertes.
+8. Recommandation conditionnelle : candidats à tester en priorité et critères éliminatoires, sans décision finale.
+
+Livrable attendu : `docs/architecture/IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md`.
+
+Limites obligatoires pour IA2 :
+- aucun code, prototype ou développement ;
+- aucun choix final de moteur ;
+- aucune modification des assets ou des fichiers de combat ;
+- aucun scénario ou contenu régional inventé ;
+- aucune modification de la documentation d'architecture rédigée par ChatGPT sans coordination préalable ;
+- ne pas toucher à l'ancien projet Toryguite.
+
+### Coordination et ordre de validation
+
+1. ChatGPT avance sur l'architecture logique et les exigences techniques.
+2. IA2 mène en parallèle l'audit indépendant de faisabilité, après réception de la mission.
+3. Les deux livrables sont confrontés ; les divergences et hypothèses sont identifiées.
+4. ChatGPT prépare l'architecture cible et les critères de validation.
+5. Le propriétaire examine et valide l'architecture.
+6. Aucun développement, prototype moteur ou intégration n'est autorisé avant validation de l'architecture et GO explicite du propriétaire.
+7. Le scénario/Pokédex régional seront intégrés dès réception et viendront compléter les données dépendantes du contenu, sans invalider les principes d'architecture déjà validés.
