@@ -178,40 +178,57 @@ Inventaire vérifié :
 - 1 000 fichiers GIF dans le dossier `showdown/`.
 - 998 GIF animés et 2 GIF à image unique.
 - Noms de fichiers majoritairement numériques, avec quelques suffixes de formes.
-- Les dimensions et durées d'animation varient.
-- Cette archive constitue une collection de sprites Showdown utile comme ressource de référence, mais elle ne constitue pas à elle seule un Pokédex animé complet.
-- L'archive ne permet pas, sur la seule base de son inventaire de noms, de confirmer la présence de chaque Méga-Évolution de Pokémon Legends: Z-A. Le rapprochement individuel des identifiants avec les formes officielles reste à faire.
+- Dimensions et durées d'animation variables.
+- Cette archive est une collection de sprites Showdown utile comme ressource de référence, mais ne constitue pas à elle seule un Pokédex animé complet.
+- La présence de chaque Méga-Évolution de Pokémon Legends: Z-A n'est pas confirmée individuellement. Les identifiants numériques du ZIP doivent être rapprochés des formes officielles avant de déclarer un sprite disponible.
 - Aucun sprite de dos n'est confirmé par cet inventaire ; ne pas considérer cette archive comme un pack front/back complet.
-- Provenance : dépôt communautaire Pokémon Showdown/PokéAPI. Les droits de réutilisation et conditions de redistribution des sprites doivent être vérifiés avant toute intégration dans une version distribuée de Sunset Arise.
+- Provenance : collection communautaire Pokémon Showdown/PokéAPI. Les droits de réutilisation et conditions de redistribution des sprites doivent être vérifiés avant toute intégration dans une version distribuée de Sunset Arise.
 
-### Méga-Évolutions inédites du jeu principal Pokémon Legends: Z-A
+### Nouvelles Méga-Évolutions du jeu principal Pokémon Legends: Z-A
 
-Liste de suivi des 26 nouvelles Méga-Évolutions introduites dans le jeu principal :
+Registre des 26 nouvelles Méga-Évolutions attribuées au jeu principal, en distinguant les 23 formes du contenu principal et les 3 formes distribuées comme récompenses de combats classés :
+
+**Contenu principal**
 1. Méga-Méganium
 2. Méga-Emboar
 3. Méga-Aligatueur
-4. Méga-Barbicha? 
+4. Méga-Barbacle
+5. Méga-Staross
+6. Méga-Pyroar
+7. Méga-Mélodelfe
+8. Méga-Mysdibule? 
 
-Correction : la liste de référence complète à suivre est :
-- Méga-Méganium
-- Méga-Emboar
-- Méga-Aligatueur
-- Méga-Barbicha? 
+Correction de nomenclature à appliquer : utiliser les noms français officiels dans la base de données finale. Les noms anglais de référence sont Clefable, Victreebel, Excadrill, Eelektross, Dragonite, Malamar, Dragalge, Froslass, Hawlucha, Scrafty, Chandelure, Falinks, Skarmory, Drampa, Floette et Zygarde ; leur forme Méga est à suivre également.
 
-À ne pas utiliser comme inventaire validé tant que chaque nom n'a pas été contrôlé sur une source officielle ou spécialisée fiable. Liste de référence publiée : https://www.gamesradar.com/games/pokemon/pokemon-legends-z-a-mega-evolution-mega-evolved-pokemon/ et https://www.serebii.net/legendsz-a/ .
+**Récompenses de combats classés**
+- Méga-Greninja
+- Méga-Delphox
+- Méga-Chesnaught
 
-### Méga-Évolutions supplémentaires du DLC Méga-Dimension
+La liste complète des nouvelles formes du jeu principal doit être contrôlée avant validation finale. Références de travail : https://www.gamesradar.com/games/pokemon/pokemon-legends-z-a-mega-evolution-mega-evolved-pokemon/ et https://www.serebii.net/legendsz-a/ .
+
+### Nouvelles Méga-Évolutions du DLC Méga-Dimension
 
 Formes recensées dans la liste spécialisée Serebii :
 - Méga-Raichu X
 - Méga-Raichu Y
 - Méga-Cheniselle? 
 
-Liste à reprendre et contrôler avant de considérer le registre comme exhaustif : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
+**Liste de référence à contrôler avant validation finale :** https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
+
+### Autres Méga-Évolutions distribuées ou présentes dans Z-A
+
+À suivre séparément des nouvelles formes conçues pour Z-A :
+- Méga-Diancie
+- Méga-Mewtwo X
+- Méga-Mewtwo Y
+- Méga-Latias
+- Méga-Latios
+- Méga-Rayquaza
 
 ### Statut du travail sur les sprites Z-A
 
-- Registre des nouvelles formes Z-A : à intégrer dans l'inventaire général des formes Pokémon.
+- Registre des nouvelles formes Z-A : ajouté comme chantier d'inventaire.
 - Vérification de présence dans l'archive Showdown : non terminée.
 - Front et dos animés pour chaque forme : non vérifiés.
 - Variantes chromatiques : non vérifiées.
