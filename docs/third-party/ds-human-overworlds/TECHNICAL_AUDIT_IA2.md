@@ -158,11 +158,11 @@ Aucun PNG, TXT source, asset de combat, document de combat ou script de jeu n'a 
 
 ## 10. Contrôles restant nécessaires avant clôture complète
 
-1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 934 fichiers restants.
+1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 918 fichiers restants.
 2. Décoder complètement chaque PNG pour repérer les fichiers corrompus ou anormalement encodés.
 3. Vérifier la transparence effective et les bordures/cadrages pour chaque famille.
 4. Inspecter des échantillons supplémentaires si les dimensions ou conventions observées révèlent de nouvelles familles.
 5. Établir, à partir des sources d'origine, le mapping fiable des directions et des frames, sans extrapoler les conventions.
 6. Confirmer le périmètre des droits avec les auteurs si une distribution différente ou commerciale est envisagée.
 
-**Statut de la mission : livrables d'inventaire publiés en version partielle instrumentée ; 130/1 064 PNG ont une mesure binaire et 62 ont été consultés visuellement ; la mesure exhaustive des dimensions et la validation complète des images restent ouvertes.**
+**Statut de la mission : livrables d'inventaire publiés en version partielle instrumentée ; 146/1 064 PNG ont une mesure binaire et 62 ont été consultés visuellement ; la mesure exhaustive des dimensions et la validation complète des images restent ouvertes.**
