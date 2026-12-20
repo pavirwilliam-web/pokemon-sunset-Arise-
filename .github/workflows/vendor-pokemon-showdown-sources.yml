@@ -41,13 +41,13 @@ jobs:
             cp -a "$SOURCE/$path" "$DEST/$path"
           done
           FILE_COUNT="$(find "$DEST" -type f | wc -l | tr -d ' ')"
-          cat > third_party/pokemon-showdown/SOURCE_MANIFEST.md <<EOF
+          cat > third_party/pokemon-showdown/SOURCE_MANIFEST.md <<'EOF'
           # Pokémon Showdown — source snapshot
 
           - Upstream repository: https://github.com/smogon/pokemon-showdown
           - Pinned commit: `fffbaec21d70695badea6bdf6b6c2d2747c56954`
           - Commit URL: https://github.com/smogon/pokemon-showdown/commit/fffbaec21d70695badea6bdf6b6c2d2747c56954
-          - Imported files: $FILE_COUNT
+          - Imported files: __FILE_COUNT__
           - Scope: complete upstream `sim/`, `data/`, `lib/`, `tools/`, `config/` trees plus package/build metadata, simulator documentation and upstream MIT license.
           - Purpose: preserved source reference for analysis and future adaptation; not yet integrated into the Sunset Arise game runtime.
 
@@ -55,6 +55,7 @@ jobs:
 
           The upstream MIT license is preserved at `snapshot/LICENSE`. Retain it and the copyright notice with any redistributed substantial portions. The MIT license does not grant rights to Pokémon trademarks or official game artwork.
           EOF
+          sed -i "s/__FILE_COUNT__/$FILE_COUNT/" third_party/pokemon-showdown/SOURCE_MANIFEST.md
           echo "Imported $FILE_COUNT source files."
 
       - name: Validate pinned source snapshot
