@@ -146,7 +146,7 @@ Le tableau ci-dessous relie chaque profil officiel Z-A / Mega Dimension au nom d
 
 | Forme technique | Espèce / variante | Identifiant de Méga-Gemme | Nom français de l'inventaire |
 |---|---|---|---|
-| `clefable-mega` | Mélofée? | `clefablite` | Mélodelfite |
+| `clefable-mega` | Mélodelfe | `clefablite` | Mélodelfite |
 | `victreebel-mega` | Empiflor | `victreebelite` | Empiflorite |
 | `starmie-mega` | Staross | `starminite` | Starossite |
 | `dragonite-mega` | Dracolosse | `dragoninite` | Dracolossite |
