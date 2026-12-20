@@ -99,12 +99,12 @@ for (const [collection] of collections) {
 }
 map.summary={entitiesWithHooks:total,fullyMappedEntities:mapped,entitiesWithUnmappedHooks:unmapped,totalHookReferences:hookCount,sourceFilesScanned:sourceFiles.length};
 fs.mkdirSync(path.dirname(outputPath),{recursive:true});
-fs.writeFileSync(outputPath,JSON.stringify(map,null,2)+'\\n');
+fs.writeFileSync(outputPath,JSON.stringify(map,null,2)+'\n');
 const rows=Object.entries(map.collections).map(([name,entries])=>{
  const refs=entries.reduce((n,e)=>n+e.expectedHooks.length,0);
  const unresolved=entries.reduce((n,e)=>n+e.resolved.filter(h=>!h.sourceMatches.length).length,0);
  return '| '+name+' | '+entries.length+' | '+entries.filter(e=>e.fullyMapped).length+' | '+unresolved+' | '+refs+' |';
-}).join('\\n');
+}).join('\n');
 const md = [
 "# Audit — correspondance des hooks Gen9 avec les sources",
 "",
@@ -135,7 +135,7 @@ rows,
 "Les lignes source permettent de retrouver rapidement les définitions. Les méthodes appelées par ces callbacks et leur ordre d'exécution dans " + String.fromCharCode(96) + "sim/" + String.fromCharCode(96) + " devront être examinés dans une analyse fonctionnelle distincte.",
 "",
 "Aucun code de moteur n'a été copié dans le runtime de Sunset Arise et aucun combat n'a été exécuté par cette étape."
-].join('\\n')
+].join('\n')
 fs.writeFileSync(reportPath,md);
 console.log(JSON.stringify(map.summary));
 
