@@ -51,6 +51,15 @@ Ne pas modifier les fichiers de `docs/battle/`, les audits de combat, les sprite
 
 ## IA numéro 2 — Responsable de l'audit des ressources générales hors combat
 
+
+### Priorité de mesure — rééquilibrage des trois packs (20 décembre 2026)
+
+Le contrôle indépendant du CSV IA2 a relevé une couverture de mesure inégale : PurpleZaffre Gen 4 est mesuré à 495/495 PNG, tandis que VanillaSunshine Gen 4 est à 23/234 et PurpleZaffre Gen 5 à 14/335 (état vérifié au moment de cette mise à jour).
+
+**Priorité de la prochaine passe :** mesurer d'abord les 211 PNG encore non mesurés de VanillaSunshine Gen 4, puis les 321 PNG encore non mesurés de PurpleZaffre Gen 5, avant d'élargir les contrôles approfondis déjà commencés sur PurpleZaffre Gen 4. Mettre à jour le CSV et le rapport avec les résultats réellement obtenus ; ne pas extrapoler les dimensions et ne pas présenter une mesure d'en-tête comme un décodage PNG complet.
+
+Cette priorité ne modifie pas le périmètre ni les restrictions de la mission : aucun asset source ne doit être modifié, converti, déplacé ou importé. IA2 doit signaler les progrès et limites, puis attendre validation à la remise du livrable complet.
+
 ### Première mission : audit statique général — TERMINÉE ET VALIDÉE
 
 Rapport remis : `docs/GENERAL_ASSETS_AUDIT.md`. L'audit statique du dépôt et une seconde passe de classification des noms/variantes sont acceptés comme livrable de première passe. Limites conservées : les images n'ont pas toutes été ouvertes, les animations n'ont pas été validées, aucun test moteur/appareil n'a été réalisé. Aucun asset n'a été modifié ou importé.
