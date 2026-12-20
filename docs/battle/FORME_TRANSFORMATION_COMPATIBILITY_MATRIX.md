@@ -46,6 +46,20 @@ Conséquences à conserver :
 
 Cette interaction doit faire partie des tests croisés météo / entrée en combat / changement de Pokémon / activation de talent.
 
+## 3.1 Ordre d'activation des talents météo et interactions après Méga-Évolution
+
+Lorsqu'une entrée simultanée déclenche plusieurs talents qui modifient la météo, les talents s'activent selon l'ordre normal de résolution des capacités d'entrée : en général du plus rapide au plus lent ; sous Distorsion, du plus lent au plus rapide. La météo spéciale activée en dernier remplace la précédente si la règle de cette météo l'autorise. L'ordre ne dépend pas de l'ordre arbitraire des lignes d'équipe.
+
+Une Méga-Évolution peut remplacer le talent actif et déclencher un nouvel effet de talent. Méga-Rayquaza installe ainsi Souffle Delta au moment où il Méga-évolue. Terre Finale, Mer Primaire et Souffle Delta peuvent se remplacer mutuellement ; une météo ordinaire ne peut pas remplacer une météo spéciale active.
+
+Après une Méga-Évolution réussie, l'événement global post-Méga doit également être distribué une fois. Il est utilisé par certains comportements existants, notamment :
+- Opportuniste : récupère les augmentations de statistiques adverses admissibles déjà enregistrées et en attente ;
+- Herbe Miroir : peut consommer l'objet pour copier les augmentations admissibles en attente ;
+- Herbe Blanche : peut annuler les baisses de statistiques admissibles en attente ;
+- Sac Fuite : peut provoquer le changement du porteur si une baisse admissible est en attente et si le changement est autorisé.
+
+Ces effets ne sont pas des bonus automatiques de la Méga-Évolution : ils ne se déclenchent que si leurs propres conditions sont remplies. La Téracristallisation étant exclue, son événement dédié ne doit pas être activé.
+
 ## 4. Changements de forme ordinaires
 
 Les changements de forme Pokémon déjà définis par une espèce, une capacité, un talent, un objet ou une condition restent des mécaniques ordinaires du combat. Ils ne consomment pas l'utilisation de Méga-Évolution du Dresseur, sauf si une règle officielle propre à une mécanique indique explicitement le contraire.
