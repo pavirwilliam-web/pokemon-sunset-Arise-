@@ -49,7 +49,7 @@ Les documents sont substantiels et couvrent une grande partie du noyau mécaniqu
 | Effets de côté et protections | Documentés |
 | Entrée, changement et remplacement après K.-O. | Documentés |
 | Téracristallisation | Analysée mais explicitement exclue de Sunset Arise |
-| Méga-Évolution | Mécanique retenue ; déblocage, obtention et équipement des Méga-Gemmes, activation joueur/adversaire, changements de statistiques/types/talents, ordre du tour et protection de la Méga-Gemme documentés ; périmètre validé : toutes les formes officielles, y compris Legends: Z-A et Mega Dimension ; catalogue à croiser avec le Pokédex Sunset Arise, contenu précis et assets à compléter |
+| Méga-Évolution | Mécanique retenue et spécification publiée ; catalogue de référence des 97 formes techniques PokeAPI (93 entrées / 87 espèces dans le Pokédex Z-A, dont 12 événementielles) publié ; croisement avec le Pokédex final Sunset Arise, association complète des Méga-Gemmes, contenu précis et assets à compléter |
 | Événements et tours | Architecture et grands chemins d'exécution documentés |
 | Initialisation et fin d'un combat | États, demandes, équipe initiale et clôture documentés à haut niveau |
 | Formats et rencontres d'aventure | B1 approuvé ; formats simples/doubles, exceptions des Primas l'Arena et niveau adaptatif des dominants consignés |
