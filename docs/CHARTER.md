@@ -17,10 +17,10 @@ Le scénario principal est déjà préparé par le porteur du projet. Il ne faut
 
 ## Rôles et autorité
 - Porteur du projet : propriétaire des choix créatifs et décideur final ; donne les « GO ».
-- IA n°1 : directrice technique. Elle conduit l'audit, définit l'architecture, tranche les options, rédige les instructions et contrôle les livrables.
-- IA n°2 : développeuse. Elle exécute uniquement les tâches explicitement confiées par l'IA n°1 dans le cadre autorisé, produit code, intégration, tests et documentation, puis rend compte à l'IA n°1.
-- ChatGPT dans le présent espace : rôle d'assistance subordonné aux décisions et instructions de l'IA n°1. Ne pas lancer de mission à l'IA n°2 sans GO du porteur du projet et instruction de l'IA n°1.
-- En cas de désaccord, l'IA n°1 expose les options et risques ; le porteur du projet arbitre les choix créatifs et les engagements majeurs.
+- ChatGPT : responsable principal de la recherche, de la documentation, des audits, de la coordination et de la préparation de l'architecture. ChatGPT ne remplace pas le propriétaire pour les choix créatifs et les engagements majeurs.
+- IA numéro 2 : responsable de l'inventaire général des ressources et systèmes hors combat, selon la mission autorisée par le propriétaire. Elle ne modifie pas les documents de combat et ne commence aucun développement sans nouvelle autorisation explicite.
+- Il n'existe actuellement aucune IA numéro 1 dans le projet ; aucune mission ni responsabilité ne doit lui être attribuée.
+- En cas de désaccord ou de choix créatif/technique majeur, ChatGPT expose les options et risques ; le porteur du projet arbitre.
 
 ## Méthode de décision
 Pour chaque candidat, distinguer :
