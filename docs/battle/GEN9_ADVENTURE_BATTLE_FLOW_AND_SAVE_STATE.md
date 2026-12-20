@@ -126,7 +126,7 @@ L’emplacement exact de la personne de soin dans chaque ville sera défini avec
 
 ## 10. Boss et gardiens de temple
 
-- Le niveau de leurs Pokémon est calculé à partir du niveau du Pokémon le plus élevé de l’équipe du protagoniste, auquel on ajoute 20.
+- Le niveau de leurs Pokémon est calculé à partir du niveau du Pokémon le plus élevé de l’équipe du protagoniste, auquel on ajoute 20, avec un plafond de niveau 100 : `min(100, niveau maximal de l’équipe du protagoniste + 20)`. Si le résultat dépasse 100, le niveau retenu est donc 100, conformément au niveau maximal ordinaire des Pokémon et au plafonnement déjà retenu pour les Pokémon dominants.
 - Ils sont immunisés à tous les statuts principaux : paralysie, brûlure, gel, sommeil, empoisonnement et poison grave.
 - La capture est interdite.
 - La fuite est interdite.
