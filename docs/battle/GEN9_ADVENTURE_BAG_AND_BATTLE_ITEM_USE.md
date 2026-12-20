@@ -58,7 +58,7 @@ Les PP perdus pendant un combat restent persistants après le combat, conformém
 - Rappel : ranime un Pokémon K.-O. avec la moitié de ses PV maximum.
 - Rappel Max : ranime un Pokémon K.-O. avec tous ses PV.
 - Herbe Rappel : ranime un Pokémon K.-O. avec tous ses PV ; son effet secondaire traditionnel sur l'amitié est conservé si le système d'amitié est retenu dans le jeu.
-- Cendre Sacrée : ranime tous les Pokémon K.-O. de l'équipe et restaure tous leurs PV. Elle est utilisable en combat dans la référence Gen V.
+- Cendre Sacrée : ranime tous les Pokémon K.-O. de l'équipe avec tous leurs PV, mais uniquement hors combat en Gen V ; elle est exclue des actions du sac pendant un combat.
 - Un rappel ne peut pas être utilisé sur un Pokémon déjà en état de combattre.
 
 ## 6. Soins des statuts
@@ -145,14 +145,14 @@ Cette liste établit le catalogue de référence des objets du sac qui peuvent p
 | Soda Cool | +60 PV |
 | Limonade | +80 PV |
 | Lait Meumeu | +100 PV |
-| Poudre Énergie | +50 PV ; baisse l'amitié |
-| Racine Énergie | +200 PV ; baisse l'amitié |
+| Poudrénergie | +50 PV ; baisse l'amitié |
+| Racinénergie | +200 PV ; baisse l'amitié |
 | Jus de Baie | +20 PV |
-| Doux Cœur | +20 PV |
+| Chococœur | +20 PV |
 | Bonbon Rage (Rage Candy Bar) | +20 PV en Gen V |
 | Guérison (Full Restore) | restaure tous les PV et soigne les problèmes de statut |
 
-La Poudre Énergie réduit l'amitié de 5 ou 10 points selon le niveau d'amitié ; la Racine Énergie de 10 ou 15 points. Ces pénalités sont des effets de référence de Gen V, à conserver si ces objets sont retenus dans Sunset Arise. Les PV restaurés ne dépassent jamais les PV max du Pokémon.
+Poudrénergie et Racinénergie restaurent respectivement 50 et 200 PV et abaissent l'amitié. Poudre Soin soigne les problèmes de statut et abaisse également l'amitié. Herbe Rappel ranime avec tous les PV et abaisse l'amitié. Ces pénalités sont des effets de référence de Gen V, à conserver si ces objets sont retenus dans Sunset Arise. Les PV restaurés ne dépassent jamais les PV max du Pokémon.
 
 ### Soins des statuts
 
@@ -169,7 +169,7 @@ La Poudre Énergie réduit l'amitié de 5 ou 10 points selon le niveau d'amitié
 | Vieux Gâteau | soigne les problèmes de statut |
 | Glace Volute (Casteliacone) | soigne les problèmes de statut |
 
-La Poudre Soin réduit également l'amitié selon les règles de la médecine amère de Gen V. Les noms français ci-dessus suivent la nomenclature de Noir 2 / Blanc 2. Les objets amers abaissent l'amitié ; cette pénalité est un effet secondaire à reproduire seulement si le système d'amitié est retenu.
+Les effets amers sont ceux de la médecine de Gen V : ils abaissent l'amitié. Cette pénalité ne sera reproduite dans Sunset Arise que si le système d'amitié est retenu.
 
 ### Rappels
 
@@ -205,7 +205,7 @@ Dans la référence Gen V, les objets de combat à activation manuelle portent l
 - Muscle + : augmente le taux de coups critiques d'un cran.
 - Défense Spéciale (Guard Spec.) : protège toute l'équipe contre les baisses de statistiques pendant cinq tours.
 
-Les changements de statistiques restent soumis aux limites habituelles des paliers de combat. Les effets qui disparaissent au retrait du Pokémon suivent le comportement de référence ; la protection de Spécial + est une protection d'équipe temporaire.
+Les changements de statistiques restent soumis aux limites habituelles des paliers de combat. Les effets qui disparaissent au retrait du Pokémon suivent le comportement de référence ; la protection de Défense Spéciale est une protection d'équipe temporaire.
 
 **Attention aux flûtes de Noir 2 / Blanc 2 :** les flûtes colorées sont des objets de collection/revente dans cette génération et ne soignent pas les statuts en combat. Elles ne font donc pas partie des objets utilisables au combat de cette référence.
 
