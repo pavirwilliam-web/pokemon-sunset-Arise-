@@ -107,7 +107,8 @@ Le document `GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md` décrit désormais les r
 - action consommée par l'utilisation d'un objet, ordre de résolution avant les attaques et ciblage de tout Pokémon de l'équipe ;
 - soins de PV, restauration de PP, rappels et remèdes de statuts ;
 - objets de combat, boosts temporaires et protection contre les baisses de statistiques ;
-- catalogue de référence des objets de soin PV, remèdes, rappels, restauration PP, boosts et fuite de Noir 2 / Blanc 2 ;
+- catalogue de référence avec valeurs numériques Gen V : soins PV fixes, rappels (moitié/tous les PV), PP (+10 ou restauration complète), objets X (+1 cran), Dire Hit et Spécial + (5 tours) ;
+- pénalités d'amitié des remèdes amers consignées ; Cendre Sacrée explicitement classée hors combat uniquement ;
 - exclusion des objets Wonder Launcher et des flûtes colorées (objets de revente en Gen V, sans effet de soin en combat), séparation des Baies tenues et renvoi des Poké Balls à B6 ;
 - objets de fuite, Poké Balls et restrictions de capture ;
 - consommation d'un objet, absence d'effet et restrictions propres aux dominants.
