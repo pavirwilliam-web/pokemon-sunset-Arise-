@@ -10,7 +10,7 @@ Livrables : `TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`.
 
 L'arbre Git complet a été lu (`truncated=false`). Il contient 1 077 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
 
-**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Cent soixante-deux PNG ont été téléchargés individuellement depuis GitHub et leurs dimensions réelles relevées. Parmi eux, 62 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 878 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
+**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Cent soixante-deux PNG ont été téléchargés individuellement depuis GitHub et leurs dimensions réelles relevées. Parmi eux, 62 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 862 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
 
 ## 2. Inventaire par pack
 
@@ -95,18 +95,18 @@ Cette classification est une aide au tri, pas une validation sémantique de chaq
 
 ## 3. Dimensions et format réellement contrôlés
 
-Cent soixante-dix-huit PNG ont été téléchargés individuellement depuis GitHub. Leur signature et leur en-tête IHDR ont été lus pour relever la largeur, la hauteur, la profondeur et le type de couleur. Les 186 fichiers mesurés sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha. Pour 104 fichiers, un contrôle structurel supplémentaire des chunks jusqu'à IEND a été effectué ; les 82 autres ont fait l'objet du contrôle de signature et de l'en-tête IHDR uniquement.
+Cent soixante-dix-huit PNG ont été téléchargés individuellement depuis GitHub. Leur signature et leur en-tête IHDR ont été lus pour relever la largeur, la hauteur, la profondeur et le type de couleur. Les 202 fichiers mesurés sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha. Pour 104 fichiers, un contrôle structurel supplémentaire des chunks jusqu'à IEND a été effectué ; les 98 autres ont fait l'objet du contrôle de signature et de l'en-tête IHDR uniquement.
 
 | Dimensions | Nombre de fichiers mesurés |
 |---|---:|
-| 256 × 256 | 177 |
+| 256 × 256 | 193 |
 | 128 × 32 | 3 |
 | 128 × 128 | 3 |
 | 512 × 64 | 1 |
 | 256 × 64 | 1 |
 | 384 × 320 | 1 |
 
-Soixante-deux images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 186 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 878 autres PNG n'ont pas encore été téléchargés ni mesurés.
+Soixante-deux images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 202 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 862 autres PNG n'ont pas encore été téléchargés ni mesurés.
 
 Pour les 104 fichiers ayant fait l'objet du contrôle structurel approfondi, le parcours de chunks confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. Les 74 autres fichiers mesurés n'ont pas bénéficié de ce contrôle approfondi. **Aucun de ces contrôles n'est un décodage complet des flux IDAT ; ils ne constituent donc pas un test exhaustif de corruption PNG.**
 
@@ -158,11 +158,11 @@ Aucun PNG, TXT source, asset de combat, document de combat ou script de jeu n'a 
 
 ## 10. Contrôles restant nécessaires avant clôture complète
 
-1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 878 fichiers restants.
+1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 862 fichiers restants.
 2. Décoder complètement chaque PNG pour repérer les fichiers corrompus ou anormalement encodés.
 3. Vérifier la transparence effective et les bordures/cadrages pour chaque famille.
 4. Inspecter des échantillons supplémentaires si les dimensions ou conventions observées révèlent de nouvelles familles.
 5. Établir, à partir des sources d'origine, le mapping fiable des directions et des frames, sans extrapoler les conventions.
 6. Confirmer le périmètre des droits avec les auteurs si une distribution différente ou commerciale est envisagée.
 
-**Statut de la mission : livrables d'inventaire publiés en version partielle instrumentée ; 186/1 064 PNG ont une mesure binaire (signature/IHDR), 104 ont en plus fait l'objet d'un contrôle structurel des chunks et 62 ont été consultés visuellement ; la mesure exhaustive des dimensions et la validation complète des images restent ouvertes.**
+**Statut de la mission : livrables d'inventaire publiés en version partielle instrumentée ; 202/1 064 PNG ont une mesure binaire (signature/IHDR), 104 ont en plus fait l'objet d'un contrôle structurel des chunks et 62 ont été consultés visuellement ; la mesure exhaustive des dimensions et la validation complète des images restent ouvertes.**
