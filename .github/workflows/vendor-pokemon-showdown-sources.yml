@@ -1,0 +1,82 @@
+name: Vendor pinned Pokémon Showdown battle sources
+
+on:
+  push:
+    paths:
+      - ".github/workflows/vendor-pokemon-showdown-sources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vendor-pokemon-showdown-sources
+  cancel-in-progress: false
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Sunset Arise
+        uses: actions/checkout@v4
+
+      - name: Clone pinned Pokémon Showdown source
+        env:
+          SHOWDOWN_SHA: "fffbaec21d70695badea6bdf6b6c2d2747c56954"
+        run: |
+          git clone --filter=blob:none https://github.com/smogon/pokemon-showdown.git .cache/pokemon-showdown
+          git -C .cache/pokemon-showdown checkout "$SHOWDOWN_SHA"
+          test "$(git -C .cache/pokemon-showdown rev-parse HEAD)" = "$SHOWDOWN_SHA"
+
+      - name: Copy simulator, data and build dependencies
+        run: |
+          SOURCE=".cache/pokemon-showdown"
+          DEST="third_party/pokemon-showdown/snapshot"
+          mkdir -p "$DEST"
+          for path in sim data lib tools config; do
+            rm -rf "$DEST/$path"
+            cp -a "$SOURCE/$path" "$DEST/$path"
+          done
+          for path in build package.json package-lock.json tsconfig.json simulator-doc.txt ARCHITECTURE.md PROTOCOL.md README.md LICENSE; do
+            cp -a "$SOURCE/$path" "$DEST/$path"
+          done
+          FILE_COUNT="$(find "$DEST" -type f | wc -l | tr -d ' ')"
+          cat > third_party/pokemon-showdown/SOURCE_MANIFEST.md <<EOF
+          # Pokémon Showdown — source snapshot
+
+          - Upstream repository: https://github.com/smogon/pokemon-showdown
+          - Pinned commit: `fffbaec21d70695badea6bdf6b6c2d2747c56954`
+          - Commit URL: https://github.com/smogon/pokemon-showdown/commit/fffbaec21d70695badea6bdf6b6c2d2747c56954
+          - Imported files: $FILE_COUNT
+          - Scope: complete upstream `sim/`, `data/`, `lib/`, `tools/`, `config/` trees plus package/build metadata, simulator documentation and upstream MIT license.
+          - Purpose: preserved source reference for analysis and future adaptation; not yet integrated into the Sunset Arise game runtime.
+
+          The upstream `data/` tree includes multiple generations and competitive-format metadata. Use the Gen 9 filtering rules documented by Sunset Arise; do not treat competitive bans, tiers or clauses as adventure-game rules.
+
+          The upstream MIT license is preserved at `snapshot/LICENSE`. Retain it and the copyright notice with any redistributed substantial portions. The MIT license does not grant rights to Pokémon trademarks or official game artwork.
+          EOF
+          echo "Imported $FILE_COUNT source files."
+
+      - name: Validate pinned source snapshot
+        run: |
+          test -s third_party/pokemon-showdown/snapshot/LICENSE
+          test -s third_party/pokemon-showdown/snapshot/sim/battle.ts
+          test -s third_party/pokemon-showdown/snapshot/sim/battle-actions.ts
+          test -s third_party/pokemon-showdown/snapshot/data/moves.ts
+          test -s third_party/pokemon-showdown/snapshot/data/abilities.ts
+          test -s third_party/pokemon-showdown/snapshot/data/items.ts
+          test -s third_party/pokemon-showdown/snapshot/data/conditions.ts
+          test -s third_party/pokemon-showdown/snapshot/package-lock.json
+          test -s third_party/pokemon-showdown/SOURCE_MANIFEST.md
+
+      - name: Commit source snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A third_party/pokemon-showdown
+          if git diff --cached --quiet; then
+            echo "Pinned source snapshot is already up to date."
+          else
+            git commit -m "vendor: preserve pinned Pokémon Showdown battle sources"
+            git push
+          fi
