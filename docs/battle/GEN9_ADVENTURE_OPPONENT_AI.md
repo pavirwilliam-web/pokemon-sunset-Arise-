@@ -3,7 +3,7 @@
 **Projet :** Pokémon Sunset Arise  
 **Référence fonctionnelle :** Gen 9 / Pokémon Écarlate et Violet  
 **Référence historique et technique :** Pokémon Noir 2 / Blanc 2  
-**Statut :** règles générales documentées ; profils précis et paramètres de contenu à compléter  
+**Statut :** spécification tactique enrichie ; paramètres numériques, profils et validation technique à compléter  
 **Périmètre :** décisions prises par les Pokémon adverses et les dresseurs pendant les combats d'aventure.
 
 ---
@@ -13,8 +13,8 @@
 1. En l'absence d'une règle personnalisée, l'IA suit le comportement d'aventure des jeux Pokémon de référence.
 2. L'IA doit choisir uniquement des actions réellement disponibles : attaque avec PP, changement légal, objet autorisé et disponible, ou autre action permise par la rencontre.
 3. L'IA ne reçoit aucun avantage artificiel : pas de PP supplémentaires, d'objets illimités, de statistiques modifiées sans règle de rencontre, ni d'informations auxquelles l'adversaire ne devrait pas avoir accès.
-4. Les décisions sont prises à partir de l'état réel du combat et des informations connues par l'adversaire. Les calculs tactiques ne doivent jamais contourner les règles normales de précision, de dégâts, d'immunité ou de résolution.
-5. Le niveau tactique varie selon le dresseur et la rencontre. Tous les adversaires ne doivent pas utiliser systématiquement la meilleure décision possible.
+4. Les décisions sont prises à partir de l'état réel du combat et des informations accessibles au profil d'IA. Pour les profils tactiques avancés, Sunset Arise adopte aussi le modèle de connaissance d'équipe documenté dans Run & Bun : l'IA peut exploiter les données de l'équipe du joueur (Pokémon, statistiques, attaques et talents) afin d'anticiper les menaces et les possibilités de remplacement. Cette connaissance améliore le choix stratégique mais ne modifie jamais les règles de combat.
+5. Le niveau tactique varie selon le dresseur et la rencontre. Les profils les plus avancés doivent pouvoir exploiter l'ensemble des mécanismes tactiques documentés dans Run & Bun, sans être limités artificiellement aux décisions élémentaires.
 6. Les profils d'IA sont des paramètres de données de rencontre, séparés des données intrinsèques des Pokémon et de leurs attaques.
 7. Les combats simples restent le format normal. Les décisions propres aux combats doubles ne s'activent que pour les rencontres déclarées doubles dans B1.
 
@@ -69,11 +69,35 @@ Selon le profil d'IA attribué au dresseur ou à la rencontre, l'évaluation peu
 
 Une attaque super efficace n'est donc pas automatiquement choisie dans toutes les circonstances : l'IA doit aussi tenir compte de sa puissance réelle, de sa précision, de ses effets et de la situation du combat.
 
-### 3.3 Variété et égalité de scores
+### 3.3 Modèle de notation tactique
+
+L'évaluation doit être fondée sur un système de scores comparables attribués aux actions légales. Les scores peuvent intégrer plusieurs critères pondérés plutôt que reposer sur une règle unique. Le système doit notamment pouvoir valoriser : dégâts attendus, K.-O. probable, ordre d'action, risque de subir un K.-O., précision, priorité, effets secondaires, statuts, contrôle du terrain, protection, récupération, renforcement, synergies et conséquences des tours suivants.
+
+Le système de Run & Bun 1.07 documente des valeurs de score distinctes pour les dégâts et les K.-O., avec un avantage supplémentaire lorsque le K.-O. peut être réalisé avant que la cible agisse. Ces valeurs constituent des exemples de référence à étudier et reproduire fonctionnellement ; elles ne sont pas transposées comme constantes définitives avant calibration avec le moteur Gen 9 de Sunset Arise.
+
+L'IA doit évaluer l'impact attendu d'une attaque dans la situation réelle, pas seulement son type ou sa puissance nominale. Elle doit comparer les actions à l'échelle du tour et, lorsque le profil le permet, anticiper les conséquences immédiates du tour suivant.
+
+### 3.4 Variété et égalité de scores
 
 L'IA ne doit pas être obligée de choisir toujours la même attaque lorsque plusieurs options sont équivalentes. Une part de hasard peut départager des décisions de valeur comparable, selon le profil attribué.
 
 Les poids numériques, seuils et probabilités de départage ne sont pas fixés dans cette spécification. Ils devront être définis et testés lors de la conception technique, sans modifier les règles normales des attaques.
+
+### 3.5 Catalogue des décisions tactiques à évaluer
+
+Le catalogue de référence Run & Bun doit être couvert par le système d'évaluation, sous réserve de la légalité et de l'existence des mécaniques dans la base de combat de Sunset Arise :
+
+- **K.-O. et dégâts :** comparer les dégâts possibles sur chaque cible, le K.-O. garanti ou probable, la vitesse relative, les attaques prioritaires et le risque que l'adversaire agisse avant le K.-O.
+- **Statuts et altérations :** évaluer paralysie, brûlure, poison, sommeil, gel, confusion et autres effets pertinents selon les immunités, les protections, les statuts déjà présents et le rôle des Pokémon.
+- **Renforcement :** évaluer Danse Lames, Plénitude, Gonflette, Hâte et autres changements de statistiques, en tenant compte du risque d'être mis K.-O. avant d'en profiter, des plafonds de rangs et des réponses adverses.
+- **Récupération :** estimer les PV restaurés, le risque de K.-O. avant la récupération, les dégâts résiduels, les statuts et la valeur de préserver le Pokémon.
+- **Protection et temporisation :** considérer Abri et effets comparables, les dégâts résiduels, les effets de terrain, les tours de météo, les statuts et les usages consécutifs qui réduisent les chances de réussite.
+- **Pièges et contrôle du terrain :** évaluer Pièges de Roc, Picots, Pics Toxik, Toile Gluante et leur utilité selon les Pokémon susceptibles d'entrer, les immunités, les résistances et la durée probable du combat.
+- **Contrôle et perturbation :** évaluer Provoc, Encore, entrave, phazing, réduction de statistiques, clonage, Vampigraine et autres outils selon leur cible et leur effet concret.
+- **Météo, terrains et vitesse :** estimer la valeur de poser ou prolonger une météo, un terrain, Vent Arrière ou Distorsion selon les équipes présentes et les tours restants.
+- **Contreparties et risques :** intégrer recul, dégâts de contact, baisse de statistiques, recharge, verrouillage, perte de PV, précision faible et autres effets défavorables.
+
+Les exemples nommés sont des familles de capacités à prendre en charge, pas une obligation d'ajouter des attaques qui n'existent pas dans la base de données retenue.
 
 ## 4. Comportement des Pokémon sauvages
 
@@ -84,7 +108,7 @@ Les poids numériques, seuils et probabilités de départage ne sont pas fixés 
 - Les décisions de fuite éventuelle d'un Pokémon sauvage doivent respecter les règles de rencontre et les conditions du combat. Elles ne remplacent pas les règles de fuite du joueur déjà documentées dans B2.
 - La capture et les réactions à une tentative de capture relèvent des règles B6, pas de l'IA de choix des attaques.
 
-La méthode exacte de sélection des attaques sauvages (choix aléatoire parmi les attaques utilisables ou évaluation plus poussée selon la rencontre) reste un paramètre technique à arrêter à partir du comportement de référence retenu. Aucune probabilité artificielle n'est fixée ici.
+Les Pokémon sauvages utilisent eux aussi une sélection parmi leurs attaques réellement disponibles. Le niveau d'évaluation peut être simple ou tactique selon la rencontre ; les profils avancés peuvent appliquer la notation des attaques, sans leur attribuer une connaissance ou des ressources non prévues par les données de rencontre. Le choix entre sélection aléatoire simple et évaluation complète est donc un paramètre de profil, et non une limitation générale du moteur.
 
 ## 5. Changement de Pokémon par un dresseur
 
@@ -107,6 +131,18 @@ Contraintes :
 - les règles de remplacement après K.-O. restent celles du moteur de combat et du document dédié.
 
 En combat double, l'évaluation doit tenir compte des deux emplacements actifs, des partenaires et des attaques qui ciblent plusieurs positions. Les changements ne doivent pas contourner les règles de remplacement du format.
+
+### 5.1 Choix du remplaçant après un K.-O.
+
+Le système doit évaluer chaque Pokémon de réserve légal et choisir le remplaçant le plus avantageux, en tenant compte de sa vitesse relative, de sa capacité à mettre K.-O. la cible, de sa capacité à survivre à une attaque, des dégâts qu'il peut infliger et recevoir, des types, talents, attaques, statuts et dangers d'entrée.
+
+Run & Bun documente un système de scores de remplacement qui valorise notamment un remplaçant plus rapide capable de mettre K.-O., ou un remplaçant plus lent capable de mettre K.-O. sans être lui-même mis K.-O. Les valeurs exactes de ce barème sont une référence de conception à calibrer, pas des constantes imposées à tous les profils. En cas d'égalité parfaite, un ordre de sélection stable, tel que l'ordre de l'équipe, peut servir de départage déterministe.
+
+### 5.2 Changement volontaire en cours de combat
+
+L'IA avancée doit pouvoir envisager un changement volontaire lorsqu'elle ne dispose plus d'attaque utile, lorsqu'un autre Pokémon offre une entrée nettement plus favorable, ou lorsque le maintien du Pokémon actif expose l'équipe à un risque excessif. L'évaluation doit comparer le coût de céder un tour, les dégâts d'entrée, les pièges, les capacités de l'adversaire et l'avantage attendu du remplaçant.
+
+Run & Bun 1.07 décrit une politique volontaire relativement restrictive, reposant notamment sur l'absence d'attaques utiles, une entrée suffisamment sûre, un seuil de PV du Pokémon actif et une probabilité de changement. Cette politique est conservée comme comportement de référence possible ; ses seuils et probabilités seront ajustés et testés dans Sunset Arise. L'IA ne doit pas changer de manière répétitive sans gain tactique.
 
 Les seuils exacts de changement et la fréquence à laquelle un profil donné envisage cette action ne sont pas fixés ici.
 
@@ -134,6 +170,21 @@ Lorsqu'une rencontre déclare explicitement un combat double :
 - l'IA évite les actions qui toucheraient inutilement son partenaire, sauf si une mécanique ou une stratégie de rencontre le prévoit ;
 - elle peut favoriser les synergies normales entre attaques, capacités, objets et effets de terrain ;
 - les protections, redirections et priorités suivent les règles Gen 9 déjà spécifiées.
+
+### 7.1 Coordination des actions et synergies
+
+L'IA double doit rechercher la meilleure combinaison d'actions de ses deux Pokémon, et pas seulement choisir séparément la meilleure attaque de chacun. Elle doit évaluer les couples action-cible possibles et leurs effets combinés, dans le respect de l'ordre réel de résolution.
+
+Elle doit notamment :
+- tenir compte des dégâts de zone et éviter de toucher inutilement son partenaire ;
+- reconnaître les attaques qui touchent aussi les alliés et les synergies qui les rendent avantageuses ;
+- coordonner les attaques avec Aide et les capacités dépendant de l'action du partenaire ;
+- évaluer Coaching et les autres renforcements du partenaire selon ses statistiques et son rôle ;
+- décider de poser Vent Arrière ou Distorsion selon les vitesses des deux équipes ;
+- exploiter les protections, redirections, immunités, talents et interactions entre partenaires ;
+- évaluer les effets qui touchent un côté entier ou plusieurs cibles et leur valeur nette pour les deux équipes.
+
+Les exemples de Run & Bun (Séisme et partenaire, Aide, Coaching, Vent Arrière, Distorsion, Vampigraine et soutien) constituent des cas de test représentatifs. Le système doit pouvoir rechercher des synergies équivalentes avec les capacités disponibles dans Sunset Arise.
 
 Aucune règle de combat double ne s'applique aux rencontres simples.
 
@@ -168,12 +219,13 @@ Les profils exacts de chaque personnage seront associés à leurs équipes lorsq
 
 La graine aléatoire, la méthode de départage et les éventuelles exigences de reproductibilité sont des détails d'implémentation à fixer avant les tests.
 
-## 10. Éléments exclus ou non décidés
+## 10. Équité, limites et éléments exclus
 
 Cette spécification n'introduit pas :
 - un menu global de difficulté facile / normal / difficile ;
 - des bonus cachés de statistiques, de précision, de PP ou de dégâts pour l'IA ;
-- une connaissance omnisciente de l'équipe du joueur ;
+- des informations cachées sur les événements futurs, les tirages aléatoires ou les commandes non encore révélées du joueur ;
+- des bonus cachés de statistiques, de précision, de PP ou de dégâts ;
 - des objets illimités ;
 - des stratégies compétitives imposées à tous les dresseurs ;
 - des capacités ou talents de boss artificiels pour les dominants ;
@@ -195,7 +247,15 @@ Une rencontre ou un dresseur pourra déclarer :
 
 Les paramètres non déclarés suivent les règles générales de référence et les valeurs par défaut du système, sans créer de bonus cachés.
 
-## 12. Points restant à compléter avant implémentation
+## 12. Objectif de performance et validation
+
+L'objectif de conception est une IA tactique redoutable, au moins comparable à celle de Pokémon Run & Bun 1.07 dans la qualité de ses décisions. Il s'agit d'une cible de performance à démontrer par des tests, et non d'une qualité déjà certifiée.
+
+La validation devra inclure des scénarios de référence : choix entre attaque puissante et K.-O. prioritaire, gestion de la vitesse, attaque de statut utile ou inutile, renforcement sous menace, récupération au bon moment, pose de pièges, protection et temporisation, sélection de remplaçant, changement volontaire, gestion des dangers d'entrée, coordination des deux partenaires, choix des cibles en combat double et interactions entre météo, terrains, talents et effets.
+
+Les tests devront comparer la décision choisie à des alternatives légales, vérifier que l'IA ne se bloque pas dans des cycles stériles et mesurer sa performance sur plusieurs compositions d'équipe. Les éventuelles limites ou erreurs de Run & Bun ne sont pas à reproduire : Sunset Arise doit reprendre les capacités tactiques, pas les bugs observés.
+
+## 13. Points restant à compléter avant implémentation
 
 - fixer les profils concrets et leurs paramètres numériques ;
 - choisir et vérifier la méthode exacte de sélection des attaques des Pokémon sauvages ;
@@ -207,11 +267,14 @@ Les paramètres non déclarés suivent les règles générales de référence et
 
 Ces points relèvent de la configuration de contenu et de la validation technique. Ils ne bloquent pas la documentation des principes généraux de B5.
 
-## 13. Sources de référence
+## 14. Sources de référence
 
 - Décompilation documentée de Pokémon Noir 2 / Blanc 2, organisation des données des dresseurs et scripts d'IA : https://github.com/fuddlesworth/pokebw2/blob/main/docs/data.md
 - Documentation des scripts de Noir 2 / Blanc 2 : https://github.com/fuddlesworth/pokebw2/blob/main/docs/scripts.md
 - Exemple de scripts d'évaluation d'IA de Pokémon Platine, utilisé uniquement comme comparaison historique de l'architecture à scripts : https://github.com/pret/pokeplatinum/blob/main/src/battle/trainer_ai/script.s
 - Présentation des différences entre Easy Mode et Challenge Mode de Noir 2 / Blanc 2 : https://www.serebii.net/black2white2/assistchallengemode.shtml
+- Pokémon Run and Bun 1.07 — AI Document (Croven et contributeurs, avec Dekzeh) : https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07
+- Barème de sélection des remplaçants après K.-O. de Run & Bun : https://docs.google.com/spreadsheets/d/12lf3HKbiAaMdpIK6caS2n3mA0CE4RJtOfMtpy7zpHgc/edit
+- Présentation et version du fangame Pokémon Run & Bun : https://nuzlockeatlas.com/run-and-bun/
 
 Les sources de décompilation décrivent l'organisation et le comportement du code étudié ; elles ne constituent pas une autorisation de recopier leur code dans Sunset Arise ni une certification de conformité à toutes les versions commerciales.
