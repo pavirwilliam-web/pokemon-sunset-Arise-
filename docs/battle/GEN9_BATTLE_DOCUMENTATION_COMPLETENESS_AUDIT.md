@@ -67,7 +67,7 @@ Les règles particulières des Primas l'Arena sont également consignées :
 - une rencontre champion spécifique utilise un combat 3 contre 3 : le joueur choisit trois Pokémon parmi ses six, et le champion sélectionne aléatoirement trois Pokémon parmi les siens ;
 - les autres champions utilisent le combat simple.
 
-Le niveau des Pokémon dominants est calculé à partir du niveau le plus élevé de l'équipe du joueur, auquel on ajoute 10 puis le rang du dominant dans l'ordre de progression. Le nombre total de dominants reste à définir séparément et n'est pas fixé par la formule.
+Le niveau des Pokémon dominants est calculé à partir du niveau le plus élevé de l'équipe du joueur, auquel on ajoute 10 puis le rang du dominant dans l'ordre de progression. Le nombre total de dominants reste à définir séparément et n'est pas fixé par la formule. Un dominant peut être accompagné d'un Pokémon sauvage allié : son arrivée en cours de combat est privilégiée si cette solution est techniquement simple, stable et fiable ; si elle ajoute une complexité disproportionnée, le dominant et son allié commencent directement la rencontre ensemble. Le choix d'implémentation doit être confirmé lors de l'analyse technique.
 
 La limite de niveau 100 reste à résoudre pour les règles adaptatives si leur calcul dépasse ce plafond.
 
