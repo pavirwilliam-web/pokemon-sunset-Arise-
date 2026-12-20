@@ -118,7 +118,7 @@ Pour chaque catégorie, indiquer :
 
 **Bilan de remise :** les deux livrables (`TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`) ont été remis et leur cohérence a fait l'objet d'un audit croisé. Les 1 064 dimensions sont renseignées ; les limites de contrôle restent explicites. La mission d'inventaire technique est donc livrée et l'inspection visuelle exhaustive est acquise ; la certification complète des PNG reste à faire. IA2 attend une nouvelle instruction avant tout autre travail.
 
-### Troisième mission : audit ciblé des lacunes et documentation des ressources hors combat — EN COURS
+### Troisième mission : audit ciblé des lacunes et documentation des ressources hors combat — LIVRÉE, REVUE EN ATTENTE
 
 **Autorisation du propriétaire :** mission réduite et recentrée, avec deux priorités supplémentaires expressément validées : vérifier la couverture et la compatibilité de l'interface Galar téléchargée, et exploiter la documentation officielle/amont des projets déjà réutilisés.
 
@@ -192,7 +192,7 @@ Réutiliser les audits et notices existants pour contrôler seulement les lacune
 - Ne pas inventer le scénario, les personnages ou le contenu.
 - Ne jamais toucher à l'ancien projet Toryguite.
 
-IA2 poursuit cette mission ciblée jusqu'à remise d'une synthèse consolidée, puis attend la revue et les instructions de coordination.
+**Remise IA2 — 20 décembre 2026 :** synthèse consolidée ajoutée à `docs/GENERAL_ASSETS_AUDIT.md`, section 10. Aucun nouvel index parallèle n'a été créé. Le contrôle des 122 fichiers UI Galar distingue 71 PNG (en-têtes IHDR lus), 48 BIN et 3 PAL ; les écrans couverts et les dépendances GBA non importées sont documentés. Les documentations amont Montmoguri, GameDataPacks, PokéSprite, PokéAPI, DS et Pokémon Showdown ont été rapprochées des imports locaux. Une incohérence est signalée : le commit GameDataPacks épinglé dans la notice ne contient pas le chemin Gen 9 annoncé. L'arbre `main` ne contient aucun fichier Tiled courant ni fichier audio courant ; les données de lieux PokéAPI ne sont pas des cartes Sunset Arise. Aucun asset, script source, fichier de combat ou moteur n'a été modifié. Les vérifications d'intégration UI et mobile restent conditionnées au choix et à l'autorisation du moteur. **IA2 s'arrête ici et attend la revue/validation du propriétaire avant toute autre mission.**
 
 ### Livrable attendu
 
