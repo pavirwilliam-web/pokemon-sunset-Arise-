@@ -8,9 +8,9 @@ Livrables : `TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`.
 
 ## 1. Résultat et niveau d'achèvement
 
-L'arbre Git complet a été lu (`truncated=false`). Il contient 1 067 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
+L'arbre Git complet a été lu (`truncated=false`). Il contient 1 077 fichiers dans le périmètre : **1 064 PNG et 3 TXT**. Les 1 064 PNG ont chacun une ligne dans l'index, avec chemin, pack, sous-dossier, taille Git, SHA de blob et classification prudente.
 
-**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Soixante-sept PNG ont été téléchargés en base64 depuis GitHub, leur en-tête PNG a été décodé et leurs dimensions réelles relevées. Parmi eux, 50 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 997 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
+**Important : l'index est complet pour l'identification des fichiers, mais la mesure binaire de toutes les dimensions n'est pas terminée.** Soixante-dix-sept PNG ont été téléchargés en base64 depuis GitHub, leur en-tête PNG a été décodé et leurs dimensions réelles relevées. Parmi eux, 50 ont aussi été ouverts visuellement et inscrits comme échantillons dans le CSV. Les 987 autres lignes portent explicitement `non_mesure`; aucune dimension n'est extrapolée. L'audit reste une passe instrumentée partielle, et non une certification technique complète des 1 064 images.
 
 ## 2. Inventaire par pack
 
@@ -95,28 +95,28 @@ Cette classification est une aide au tri, pas une validation sémantique de chaq
 
 ## 3. Dimensions et format réellement contrôlés
 
-Soixante-sept PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 67 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
+Soixante-dix-sept PNG ont été téléchargés individuellement depuis GitHub. Leur signature, leur en-tête IHDR, la largeur, la hauteur, la profondeur et le type de couleur ont été lus. Les chunks ont été parcourus jusqu'à IEND pour confirmer une structure PNG terminée et des limites de chunks cohérentes. Les 77 fichiers sont des PNG 8 bits, color type 6 (RGBA), donc avec canal alpha.
 
 | Dimensions | Nombre de fichiers mesurés |
 |---|---:|
-| 256 × 256 | 58 |
+| 256 × 256 | 68 |
 | 128 × 32 | 3 |
 | 128 × 128 | 3 |
 | 512 × 64 | 1 |
 | 256 × 64 | 1 |
 | 384 × 320 | 1 |
 
-Cinquante images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 67 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 997 autres PNG n'ont pas encore été téléchargés ni mesurés.
+Cinquante images de l'échantillon ont été ouvertes visuellement. Elles couvrent des planches de personnages, des sprites Pokémon, des objets, des effets et des éléments de décor. Le canal alpha est présent dans les 77 fichiers mesurés ; cela ne prouve pas que chaque pixel de fond soit effectivement transparent. Les 987 autres PNG n'ont pas encore été téléchargés ni mesurés.
 
 Le parcours de chunks effectué sur cet échantillon confirme la présence de IEND et l'absence de dépassement de longueur déclaré par les chunks. **Ce contrôle n'est pas un décodage complet des flux IDAT et ne constitue donc pas un test exhaustif de corruption PNG.**
 
 ## 4. Contrôle des doublons et de l'intégrité
 
-- Les SHA de blobs Git ont été comparés pour les 1 067 fichiers du périmètre.
+- Les SHA de blobs Git ont été comparés pour les 1 077 fichiers du périmètre.
 - Un seul groupe de contenu identique a été trouvé : les deux fichiers texte de crédit PurpleZaffre Gen 4 et Gen 5.
 - **Aucun doublon binaire exact parmi les 1 064 PNG** selon les SHA Git.
 - Le workflow d'import historique a validé les archives ZIP avant extraction et contrôlé le nombre de fichiers extraits.
-- Cela ne remplace pas un décodage PNG complet des 1 064 fichiers. Quarante-huit échantillons ont été téléchargés et examinés au niveau de leur en-tête PNG dans cette passe.
+- Cela ne remplace pas un décodage PNG complet des 1 064 fichiers. Soixante-dix-sept fichiers ont été téléchargés et examinés au niveau de leur en-tête PNG dans cette passe.
 
 ## 5. Catégorisation et prudence d'interprétation
 
@@ -158,7 +158,7 @@ Aucun PNG, TXT source, asset de combat, document de combat ou script de jeu n'a 
 
 ## 10. Contrôles restant nécessaires avant clôture complète
 
-1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 997 fichiers restants.
+1. Mesurer les dimensions, la profondeur, le color type et les chunks PNG des 987 fichiers restants.
 2. Décoder complètement chaque PNG pour repérer les fichiers corrompus ou anormalement encodés.
 3. Vérifier la transparence effective et les bordures/cadrages pour chaque famille.
 4. Inspecter des échantillons supplémentaires si les dimensions ou conventions observées révèlent de nouvelles familles.
