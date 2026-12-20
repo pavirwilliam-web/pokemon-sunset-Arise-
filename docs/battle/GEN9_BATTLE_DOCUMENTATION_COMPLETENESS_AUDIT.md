@@ -169,7 +169,7 @@ Le document `GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md` consigne désormais :
 - durée des Parfums mesurée en pas ;
 - en cas d'échec hors combat, la Ball est consommée, le Pokémon reste sur la carte et aucune rencontre ne démarre automatiquement ; après un échec, le Pokémon reste sur la carte et le joueur peut réessayer sans déclenchement automatique d'un combat.
 
-Restent à fixer : taux/difficultés par espèce, multiplicateurs des Balls disponibles, formule numérique et arrondis de capture directe, modificateur de niveau, bonus et durée des Parfums, messages et animations, ainsi que les tests numériques de conformité du calcul de capture en combat à la référence Gen V.
+Un premier vecteur numérique de capture en combat est désormais consigné dans la section 2.2.1 de `GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md` : Zekrom (taux 45), 100 PV max / 1 PV actuel, Ultra Ball ×2, sans statut, donnant `a = 366182` et `b = 50428`, puis trois contrôles requis sans capture critique. Ce contrôle vérifie un cas simple, mais ne certifie pas tous les arrondis et multiplicateurs. Restent à fixer : taux/difficultés par espèce, multiplicateurs des Balls disponibles, formule numérique et arrondis de capture directe, modificateur de niveau, bonus et durée des Parfums, messages et animations, ainsi que les tests numériques de conformité du calcul de capture en combat à la référence Gen V.
 
 ### B7 — Paramètres de combat à relier au scénario
 
