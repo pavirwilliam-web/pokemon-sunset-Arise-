@@ -161,6 +161,65 @@ Pour chaque forme, la future décision de contenu devra vérifier :
 4. la méthode d'obtention de la Méga-Gemme (exploration, quête, récompense de dominant ou autre contenu explicitement conçu) ;
 5. les éventuelles exceptions de fonctionnement propres à l'espèce.
 
+## 5.1 Audit de cohérence des données et distinction entre jeux classiques et Z-A
+
+Le catalogue est un inventaire de formes et de données de référence, pas une table de combat directement prête à importer. Il faut distinguer les données des jeux principaux compatibles avec le système de talents de Sunset Arise et les paramètres propres à Pokémon Legends: Z-A.
+
+### A. Formes Méga des jeux principaux (XY / ROSA et suites compatibles)
+
+- Pour les Méga-Évolutions déjà présentes dans les jeux principaux, les statistiques de base et le talent propre à la forme Méga doivent suivre les données canoniques des jeux principaux.
+- Le talent de la forme Méga remplace le talent normal à la transformation, selon les règles de la spécification Méga.
+- Les valeurs de ce catalogue issues de PokeAPI sont des données de départ à valider ; elles ne remplacent pas les contrôles de cohérence par forme.
+- Les changements de type doivent être contrôlés séparément des statistiques et des talents : certaines formes gardent leurs deux types, certaines en changent un et d'autres restent monotype.
+
+### B. Formes introduites dans Pokémon Legends: Z-A / Mega Dimension
+
+**Attention : Légendes Pokémon : Z-A ne possède pas le système de talents des jeux principaux.** Les noms présents dans la colonne « Talent de la forme » pour les formes Z-A ne doivent donc pas être interprétés comme des talents officiels actifs dans Z-A, ni être importés automatiquement dans Sunset Arise. Ils proviennent de l'extraction structurée PokeAPI ou d'une correspondance de données et doivent être vérifiés individuellement avant toute utilisation.
+
+Pour ces formes, Sunset Arise doit conserver deux colonnes conceptuellement distinctes :
+1. statistiques / types / données de forme observés dans Z-A ;
+2. talent de combat à utiliser dans Sunset Arise, qui doit être confirmé comme talent canonique des jeux principaux ou explicitement conçu si aucun talent officiel ne s'applique.
+
+**Cas témoin : Méga-Staross (Mega Starmie).**
+- Dans les données de combat classiques avec talents, la forme possède 100 en Attaque et le talent Coloforce (Huge Power).
+- Dans Z-A, où les talents n'existent pas, son Attaque de base est portée à 140 ; ce changement compense l'absence de Coloforce.
+- Pour Sunset Arise, qui utilise le système classique de talents, il ne faut pas cumuler 140 d'Attaque et Coloforce. La référence cohérente est le profil classique 100 + Coloforce, sauf décision explicite contraire.
+
+Ce cas démontre pourquoi un unique profil de statistiques ne peut pas être repris sans identifier le jeu source et le système de talents associé.
+
+### C. Champs incomplets et entrées à contrôler
+
+La version actuelle du tableau contient cinq champs de talent signalés « à compléter » :
+- Méga-Zygarde ;
+- Méga-Darkrai ;
+- Méga-Magearna ;
+- Méga-Magearna (couleur originelle) ;
+- Méga-Zeraora.
+
+Pour ces formes introduites dans Z-A, l'absence de talent dans l'extraction ne doit pas être comblée par supposition. Aucun talent ne sera attribué dans Sunset Arise avant vérification d'une règle officielle compatible avec le système de talents des jeux principaux ou une décision de conception explicite.
+
+Le tableau contient aussi deux lignes techniques pour Mistigrix (mâle et femelle). Le Pokédex Méga de Z-A présente une seule entrée Méga-Mistigrix ; la ligne femelle de PokeAPI ne doit donc pas être comptée comme une forme officielle distincte ni comme une Méga-Gemme supplémentaire sans preuve officielle. Elle reste conservée uniquement comme variante de données à examiner.
+
+Les variantes de Tatsugiri et Magearna sont également séparées par la base technique alors que le Pokédex Méga de Z-A les regroupe dans une entrée avec changement de forme. Elles doivent rester des variantes d'une même entrée de contenu, et non gonfler le nombre d'espèces ou de Méga-Gemmes.
+
+### D. État de validation par groupe
+
+| Groupe | Statistiques | Types | Talent | Conclusion pour Sunset Arise |
+|---|---|---|---|---|
+| Méga-Évolutions historiques des jeux principaux | Référence PokeAPI à vérifier forme par forme | Référence PokeAPI à vérifier forme par forme | Talent canonique de la forme à conserver | Base compatible après contrôle |
+| Nouvelles formes de Z-A / Mega Dimension | Données propres à Z-A à distinguer des profils classiques | Données Z-A à confirmer par forme | Z-A n'utilise pas de talents ; ne pas importer la colonne comme vérité canonique | Adaptation individuelle nécessaire |
+| Cinq champs de talent manquants | Présents dans l'extraction | Présents dans l'extraction | Non renseigné | Bloqué pour validation du talent |
+| Mistigrix femelle | Ligne technique dupliquée | Identique à Mistigrix mâle dans l'extraction | Identique dans l'extraction | Ne pas compter comme forme officielle distincte sans preuve |
+
+### E. Références de contrôle
+
+- Pokémon officiel — fonctionnement général de la Méga-Évolution et résonance entre Gemme Sésame et Méga-Gemme : https://legends.pokemon.com/en-us/mega-pokemon
+- Bulbapedia — Pokédex Méga de Z-A, nombre d'entrées et regroupement des formes : https://bulbapedia.bulbagarden.net/wiki/MEdex
+- Serebii — statistiques de base des nouvelles formes de Mega Dimension : https://www.serebii.net/legendsz-a/dlc-megaevolutions.shtml
+- Bulbapedia — Méga-Staross : différence entre le profil classique (Attaque 100 + Coloforce) et Z-A (Attaque 140 sans talents) : https://bulbapedia.bulbagarden.net/wiki/Mega_Starmie
+- Bulbapedia — Coloforce et adaptation de Méga-Staross dans Z-A : https://bulbapedia.bulbagarden.net/wiki/Huge_Power_(Ability)
+- Données PokeAPI importées dans le dépôt : `data/pokemon/pokeapi/v2/csv/`.
+
 ## 6. Données restant à compléter
 
 - Vérification de chaque talent et des éventuelles valeurs manquantes dans les sources officielles.
