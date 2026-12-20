@@ -22,8 +22,8 @@ La priorité est la fidélité à la vision, pas la vitesse. Six mois ou davanta
 - Scénario déjà préparé par le porteur, mais son contenu détaillé n'est pas encore répertorié dans ce dépôt.
 - Gameplay visé : aventure Pokémon traditionnelle, pas un roguelike. Référence de combat souhaitée : PokéRogue, sans adopter sa structure roguelike.
 - Contraintes : création depuis iPhone, aucune programmation manuelle demandée au porteur, jeu d'abord jouable sur navigateur mobile.
-- IA n°1 : direction technique, analyse, architecture, audit et validation.
-- IA n°2 : développement uniquement sur consigne précise et autorisation explicite du porteur.
+- ChatGPT : documentation, recherches, audits, coordination et préparation de l'architecture.
+- IA numéro 2 : inventaire général des ressources et systèmes hors combat, sur la mission autorisée par le porteur ; aucun développement n'est actuellement autorisé.
 - Dépôt, documents de cadrage, rapports d'audit, brief de direction et registre des outils déjà créés.
 
 ### Premières orientations graphiques provisoires
@@ -148,7 +148,7 @@ Ces étapes préparent le chemin ; elles ne constituent pas une autorisation aut
 7. GO explicite de démarrage : seulement alors, commencer la création réelle et, si nécessaire, donner à l'IA n°2 une mission précise avec autorisation explicite.
 8. Distribution ultérieure : stabiliser le jeu web, puis étudier l'APK Android et éventuellement le .exe.
 
-Ne pas inventer de contenu de scénario, ne pas démarrer le prototype ou le jeu sans autorisation, ne pas demander au porteur de programmer et ne pas envoyer de mission à Lia sans autorisation.
+Ne pas inventer de contenu de scénario, ne pas démarrer le prototype ou le jeu sans autorisation, ne pas demander au porteur de programmer et ne pas attribuer de mission à une IA sans autorisation explicite du porteur.
 
 ## 7. État de préparation actuel
 
