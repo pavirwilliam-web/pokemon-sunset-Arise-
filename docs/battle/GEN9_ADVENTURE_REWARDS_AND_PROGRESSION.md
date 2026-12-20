@@ -63,6 +63,21 @@ Avec :
 
 Les divisions entières et arrondis intermédiaires suivent la référence Gen V ; les multiplicateurs sont arrondis selon cette génération après chaque étape. Dans Noir 2 / Blanc 2, un Pokémon ne peut pas recevoir plus de 100 000 points d'expérience d'un même K.-O. : le gain est plafonné à 100 000. Ce plafond est inclus dans la référence B2W2 retenue pour Sunset Arise. Les systèmes de provenance multilingue et de pouvoir d'expérience ne sont pas activés par cette seule référence : ils ne seront appliqués que si le contenu les prévoit.
 
+### 2.4 Cas numérique de référence — contrôle de la formule Gen V
+
+Le cas publié par Bulbapedia sert de vecteur de contrôle arithmétique pour le terme de base et le multiplicateur de provenance :
+
+- Pokémon vaincu : Zekrom, niveau 62, rendement de base (b=306).
+- Pokémon bénéficiaire : niveau 55 ; combat sauvage ; un seul participant ; aucun Exp. Share, Œuf Chance ou pouvoir d'expérience.
+- (L=62), (L_p=55), (X=2L+10=134), (Y=L+L_p+10=127).
+- Après l'arrondi des racines carrées à la précision Gen V (multiple de (1/4096)) et le calcul des termes entiers : (N=207857), (D=181766).
+- Terme de base : (lfloor 306 × 62 / 5 floor = 3794).
+- Terme mis à l'échelle : (lfloor 3794 × 207857 / 181766 floor = 4338).
+- Ajout de la constante : (4338+1=4339) XP.
+- Si le Pokémon bénéficiaire est un Pokémon échangé provenant d'une version de langue différente : arrondi Gen V de (4339 × 6963/4096), soit **7 376 XP**.
+
+**Résultat attendu du test :** 4 339 XP sans bonus de provenance ; 7 376 XP avec le bonus d'échange interlangue. Ce vecteur contrôle le calcul de base et le multiplicateur interlangue. Il ne certifie pas à lui seul les cas avec bonus de Dresseur, Exp. Share, Œuf Chance, pouvoir d'expérience, plusieurs participants ou plafond B2W2 ; ces cas nécessitent des vecteurs distincts avant implémentation.
+
 ## 3. Points d'effort (EV)
 
 - Les Pokémon obtiennent les points d'effort associés à l'espèce adverse vaincue, selon les données de rendement de cette espèce.
