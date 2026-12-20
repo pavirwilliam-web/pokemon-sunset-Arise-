@@ -124,6 +124,16 @@ Pour chaque catégorie, indiquer :
 
 **Principe directeur : éviter tout travail redondant.** Le rapport `docs/GENERAL_ASSETS_AUDIT.md`, l'audit et l'index DS, les notices de provenance/crédits et les documentations amont constituent le point de départ. Ne pas refaire les comptages, dimensions ou inventaires déjà fiables. Ne pas produire une documentation parallèle si la documentation du projet source répond déjà au besoin.
 
+#### 0. Socle de la mission réduite — à conserver intégralement
+
+Les tâches suivantes constituent le cœur de la mission initialement validée. Les vérifications de l'interface Galar et des documentations amont décrites ci-dessous s'y ajoutent ; elles ne les remplacent pas.
+
+1. **Contrôler les lacunes documentaires réelles** : vérifier les informations essentielles déjà présentes dans les rapports et notices, notamment provenance, crédits, conditions d'utilisation, restrictions et dépendances. Corriger ou compléter uniquement les manques factuels utiles ; ne pas recopier les informations déjà fiables.
+2. **Compléter les catégories réellement non couvertes** : examiner seulement les éléments hors combat qui restent insuffisamment documentés et pourraient être nécessaires pour préparer le jeu, en particulier les données cartographiques/cartes/zones/décors, l'audio (musiques, ambiances, effets) et les systèmes/outils hors combat. Les absences constatées dans le dépôt doivent rester qualifiées « non trouvées dans le dépôt » et, si nécessaire, « à confirmer hors dépôt ».
+3. **Consolider l'existant** : réutiliser et compléter `docs/GENERAL_ASSETS_AUDIT.md` ainsi que l'index central existant ou en préparation. Ne créer ni inventaire parallèle ni nouvelle liste exhaustive. Ajouter uniquement les informations nouvelles et utiles, avec les références vers les documents sources.
+
+Pour chaque lacune, préciser si elle est nécessaire **avant l'architecture**, **avant le développement/l'intégration**, ou seulement **plus tard**. Ne pas lancer un chantier pour une information qui n'est pas nécessaire à la prochaine étape du projet.
+
 #### 1. Vérification prioritaire de l'interface Galar téléchargée
 
 Ressources ciblées : `assets/ui/galar/montmoguri/graphics/` (122 fichiers selon l'audit existant), avec les notices et références amont déjà présentes, notamment `docs/third-party/montmoguri/IMPORT_SOURCE.md` et `CREDITS.md`.
