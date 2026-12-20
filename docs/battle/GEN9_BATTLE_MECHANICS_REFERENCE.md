@@ -126,17 +126,94 @@ Le système doit donc prendre en charge :
 
 ## 6. Statuts et états temporaires
 
-Le moteur doit distinguer les statuts majeurs des états volatils. Les statuts majeurs comprennent notamment brûlure, paralysie, sommeil, gel et poison (simple ou grave). Les états volatils comprennent notamment confusion, apeurement, attraction, piège, recharge, verrouillage sur une attaque et divers effets temporaires.
+Le moteur doit distinguer deux familles :
 
-Repères de comportement standard Gen 9 à reproduire avec leurs exceptions :
-- brûlure : dégâts résiduels et réduction des dégâts des attaques physiques ;
-- paralysie : réduction de Vitesse et risque de ne pas pouvoir agir ;
-- sommeil : empêche normalement d'agir pendant une durée variable, avec des attaques et capacités pouvant contourner cette règle ;
-- gel : empêche normalement d'agir, avec une possibilité de dégel et des attaques pouvant dégeler ;
-- poison : dégâts résiduels ; le poison grave augmente progressivement ;
-- confusion et apeurement : états volatils avec durée et conditions de résolution propres.
+- **Statuts non volatils** : brûlure, paralysie, sommeil, gel, poison et empoisonnement grave. Un Pokémon ne peut normalement en avoir qu'un seul à la fois. Ils persistent lorsqu'il quitte le terrain et reviennent avec lui, jusqu'à guérison.
+- **États volatils** : confusion, apeurement, attraction, piège, recharge, entrave, verrouillage sur une attaque et autres effets temporaires. Plusieurs peuvent coexister. La plupart sont supprimés lorsque le Pokémon quitte le terrain ; chaque effet doit toutefois définir ses règles propres.
 
-Les immunités dépendent des types, capacités, objets, états et attaques. Les statuts ne doivent pas être codés comme de simples icônes : ils influencent le tour, les dégâts, les changements de Pokémon et les effets de fin de tour.
+Les règles ci-dessous sont celles des combats principaux de la génération 9, et non celles de Pokémon Champions ou de Légendes Pokémon : Z-A. Le code Gen 9 de Pokémon Showdown consulté confirme notamment les valeurs de dégâts résiduels, le ralentissement de paralysie, les durées de sommeil/confusion et les tests de dégel.
+
+### 6.1 Statuts non volatils
+
+| Statut | Effet principal Gen 9 | Résolution |
+|---|---|---|
+| Brûlure | Retire normalement 1/16 des PV max à la fin du tour et réduit de moitié les dégâts des attaques physiques du Pokémon brûlé. | Dégâts résiduels à la fin du tour ; exceptions comme Cran (Guts), Façade (Facade), Ignifugé (Heatproof) et Garde Magik (Magic Guard). |
+| Paralysie | Réduit normalement la Vitesse à 50 % et donne 25 % de risque de ne pas pouvoir agir. | Test avant l'action ; Pied Véloce (Quick Feet) modifie le traitement de la Vitesse. |
+| Sommeil | Empêche normalement d'utiliser une attaque pendant 1 à 3 tours d'action. | Le compteur avance au moment où le Pokémon tente d'agir ; il peut se réveiller et agir au même tour. Blabla Dodo (Sleep Talk) et Ronflement (Snore) sont des exceptions. Repos a une durée définie séparément. |
+| Gel | Empêche normalement d'agir. Le Pokémon a 20 % de chances de dégeler lorsqu'il tente une action. | Certaines attaques peuvent dégeler leur utilisateur ; une attaque Feu qui touche peut dégeler sa cible. |
+| Poison | Retire normalement 1/8 des PV max à la fin du tour. | Dégâts résiduels ; Soin Poison (Poison Heal), Garde Magik et autres effets peuvent modifier/annuler les dégâts. |
+| Empoisonnement grave | Commence à 1/16 des PV max, puis augmente d'un incrément de 1/16 à chaque résolution de dégâts, jusqu'au plafond de progression prévu par le moteur. | Le compteur de gravité repart au premier palier lorsque le Pokémon revient sur le terrain. |
+
+Les dégâts résiduels sont calculés à partir des PV maximum de référence du Pokémon et doivent respecter le minimum de dégâts du moteur lorsque la règle l'impose. Il faut gérer les K.-O. et les effets de guérison dans le bon ordre, et ne pas appliquer deux fois le même résidu.
+
+**Immunités de type de base :**
+- Les Pokémon Feu ne peuvent normalement pas être brûlés.
+- Les Pokémon Électrik ne peuvent normalement pas être paralysés (règle introduite en Gen 6). Les Pokémon Sol ne sont pas immunisés à la paralysie en général ; ils sont notamment immunisés à certaines attaques Électrik, ce qui est une règle différente.
+- Les Pokémon Glace ne peuvent normalement pas être gelés.
+- Les Pokémon Poison et Acier ne peuvent normalement pas être empoisonnés.
+- Ces immunités peuvent avoir des exceptions explicites : Corrosion permet notamment d'empoisonner des cibles qui seraient normalement immunisées ; capacités et effets spécifiques peuvent aussi protéger d'un statut.
+
+Autres protections à prendre en compte : Cran, Pied Véloce, Vaccin (Immunité), Échauffement (Water Veil), Corps Ardent, Insomnia, Esprit Vital, Feuille Garde, Médic Nature, Mue, Garde Magik, Phobique? Ne pas coder une liste d'immunités en dur dans les types : les capacités, objets, terrains, attaques et effets doivent participer à une vérification commune d'application du statut. Les noms français affichés doivent être liés au catalogue localisé du jeu.
+
+### 6.2 États volatils courants
+
+| État | Comportement de référence |
+|---|---|
+| Confusion | Dure normalement 1 à 4 tentatives d'action ; à chaque tentative pendant la confusion, 1/3 de chance de se blesser soi-même au lieu d'exécuter l'attaque. Les dégâts de confusion utilisent une attaque physique interne de puissance 40, avec des règles spécifiques. |
+| Apeurement | Empêche d'agir si l'effet se déclenche avant l'action du tour. C'est un effet bref, généralement limité au tour où il est infligé. |
+| Attraction | Peut empêcher d'agir selon le tirage et la relation de genre/compatibilité des règles de l'attaque ; certaines capacités y sont immunisées. |
+| Piégeage / entrave partielle | Peut empêcher le changement de Pokémon et infliger des dégâts résiduels pendant une durée définie par l'attaque, l'objet ou la capacité à l'origine de l'effet. |
+| Recharge | Le Pokémon doit perdre son action de recharge selon les règles de l'attaque utilisée. |
+| Verrouillage | Certaines attaques imposent de répéter la même attaque pendant une durée ; la fin de l'effet peut déclencher confusion selon l'attaque. |
+| Provoc, Encore, Entrave, Bâillon, Vampigraine, Malédiction et effets apparentés | Chacun a son propre déclencheur, sa durée, ses cibles et ses conditions de retrait ; ne pas les réduire à un compteur générique unique. |
+
+### 6.3 Moments de résolution
+
+Le moteur doit distinguer clairement :
+1. **Avant l'action** : sommeil, paralysie complète, gel, confusion, apeurement, recharge, Provoc et verrouillages.
+2. **Pendant l'attaque** : immunités, précision, dégâts, effets secondaires, dégel provoqué par une attaque Feu, activation de capacités/objets.
+3. **Après l'attaque** : effets déclenchés par un coup reçu, guérisons, recul, drain, baies et capacités.
+4. **Fin du tour** : poison, brûlure, empoisonnement grave, piégeage, météo, terrains et effets temporaires, dans leur ordre de priorité.
+5. **Changement de Pokémon** : suppression des états volatils ordinaires, conservation des statuts non volatils, réinitialisation du palier de l'empoisonnement grave au retour sur le terrain.
+
+L'ordre exact doit être piloté par les priorités d'événements et les règles spécifiques de chaque effet. Une seule boucle « infliger tous les dégâts de statut » ne serait pas suffisante.
+
+### 6.4 Modèle de données recommandé
+
+Chaque effet de statut devrait déclarer au minimum :
+- identifiant stable et nom localisé ;
+- famille (non volatil / volatil) ;
+- conditions d'application et immunités ;
+- durée ou compteur, y compris la règle de décrément ;
+- moment et priorité des déclencheurs ;
+- formule de dégâts ou conséquence sur l'action ;
+- comportement au changement de Pokémon, au K.-O. et à la fin du combat ;
+- interactions avec capacités, objets, attaques, types, météo et terrains ;
+- tests de référence et cas limites.
+
+Le moteur doit autoriser plusieurs états volatils simultanés, tout en empêchant normalement l'application de deux statuts non volatils à la fois. Il doit aussi traiter les tentatives d'application échouées sans déclencher par erreur les effets associés à un statut réellement appliqué.
+
+### 6.5 Tests de conformité à prévoir
+
+- Brûlure : perte de 1/16 des PV max ; réduction physique ; exceptions Cran, Façade, Ignifugé et Garde Magik.
+- Paralysie : Vitesse divisée par deux et 25 % de paralysie complète ; Pied Véloce ; immunité Électrik.
+- Sommeil : durée aléatoire 1–3 tours d'action ; réveil avant l'action ; Repos ; Blabla Dodo et Ronflement ; compteur conservé après changement.
+- Gel : 20 % de dégel avant l'action ; attaques qui dégèlent ; attaque Feu reçue ; immunité Glace.
+- Poison : 1/8 des PV max ; empoisonnement grave progressif ; compteur remis au premier palier au retour ; immunités Poison/Acier et Corrosion.
+- Confusion : durée 1–4 tentatives, chance d'auto-blessure de 1/3, dégâts internes et retrait au changement.
+- Apeurement : ne bloque que si l'effet est résolu avant l'action de la cible.
+- Plusieurs états volatils simultanés ; changement de Pokémon ; K.-O. pendant les résidus ; effets de guérison et capacités déclenchées en chaîne.
+
+### Sources techniques
+
+- Pokémon Showdown, conditions de combat : https://github.com/smogon/pokemon-showdown/blob/master/data/conditions.ts — implémentation consultée des statuts brûlure, paralysie, sommeil, gel, poison, empoisonnement grave, confusion, apeurement et piégeage.
+- Bulbapedia, statut : https://bulbapedia.bulbagarden.net/wiki/Status_condition
+- Bulbapedia, brûlure : https://bulbapedia.bulbagarden.net/wiki/Burn
+- Bulbapedia, paralysie : https://bulbapedia.bulbagarden.net/wiki/Paralysis
+- Bulbapedia, sommeil : https://bulbapedia.bulbagarden.net/wiki/Sleep_(status_condition)
+- Bulbapedia, confusion : https://bulbapedia.bulbagarden.net/wiki/Confuse
+
+Les valeurs ci-dessus décrivent les combats principaux Gen 9. Les effets particuliers d'attaques, capacités et objets doivent être vérifiés individuellement avant programmation. Les règles d'un autre titre ou d'un format particulier ne doivent pas être mélangées à ce profil.
 
 ## 7. Capacités et objets tenus
 
