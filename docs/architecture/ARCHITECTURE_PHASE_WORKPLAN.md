@@ -438,3 +438,18 @@ Documents raccordés :
 - La recommandation serveur autoritaire reste soumise à l'approbation du propriétaire ; aucune topologie, technologie ou politique de match n'est figée.
 
 **Statut :** consolidation documentaire publiée. Aucun schéma API définitif, code, POC, test pratique, benchmark, intégration ou déploiement n'a été réalisé. La revue indépendante IA2 du contrat détaillé est autorisée séparément et son rapport reste attendu.
+
+
+## 19. Modèle de menaces Battle Authority — 21 décembre 2026
+
+Le document `BATTLE_AUTHORITY_SECURITY_THREAT_MODEL.md` complète le contrat détaillé par une analyse documentaire des actifs, acteurs, frontières de confiance et scénarios d'abus.
+
+### Couverture ajoutée
+- 22 menaces identifiées, notamment falsification client, usurpation compte/profil, rejeu, fuite d'informations cachées, split-brain, falsification interservices, exposition de secrets, altération de journaux/snapshots, manipulation RNG, divergence de versions, déni de service, double commit et chaîne de build compromise.
+- Contrôles transversaux proposés pour authentification et autorisation interservices, secrets, fencing, anti-rejeu, projections confidentielles et audit.
+- 12 vérifications de sécurité futures avec critères de réussite.
+
+### Limites et statut
+Cette analyse est indépendante du fournisseur et ne choisit ni mécanisme d'authentification, ni hébergement, ni stockage, ni transport. Les mécanismes concrets restent à sélectionner après arbitrage et vérification des capacités.
+
+**Statut :** modèle de menaces publié, proposé et non approuvé définitivement ; aucune implémentation, analyse dynamique, fuzzing, test d'intrusion, POC ou déploiement n'a été effectué. Toute vérification pratique exige un GO distinct du propriétaire. La revue indépendante IA2 du contrat détaillé reste une tâche séparée et n'est pas remplacée par ce document.
