@@ -1,0 +1,80 @@
+name: Import CC0 Modern Houses candidate tileset
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-modern-houses-candidate.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-modern-houses-candidate
+  cancel-in-progress: false
+
+jobs:
+  import-candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          path: sunset-arise
+          ref: main
+
+      - name: Download and record candidate source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE/sunset-arise"
+          OUT="$ROOT/assets/tilesets/candidates/cc0/ritpop-modern-houses"
+          DOCS="$ROOT/docs/third-party/ritpop-modern-houses"
+          mkdir -p "$OUT" "$DOCS"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://opengameart.org/sites/default/files/tiletest.png" \
+            --output "$OUT/tiletest.png"
+          test -s "$OUT/tiletest.png"
+          file "$OUT/tiletest.png" | grep -qi 'PNG image'
+          SHA=$(sha256sum "$OUT/tiletest.png" | cut -d ' ' -f 1)
+          SIZE=$(wc -c < "$OUT/tiletest.png" | tr -d ' ')
+          DIMENSIONS=$(file "$OUT/tiletest.png")
+          cat > "$DOCS/ASSET_SOURCES.md" <<EOF
+          # Modern Houses — candidate source sheet
+
+          - Creator: Ritpop
+          - Original listing: https://opengameart.org/content/modern-houses-tileset-topdown
+          - License: CC0 (as stated on the original OpenGameArt listing).
+          - Download source: https://opengameart.org/sites/default/files/tiletest.png
+          - Description: top-down/16-bit house and interior tiles; the creator says the sheet may or may not fit another one of their tilesets.
+          - Local status: candidate only; not approved for active map composition.
+          - File details: $DIMENSIONS
+          - SHA-256: $SHA
+          - Download size: $SIZE bytes
+
+          Tile-grid dimensions, palette compatibility, transparency, collision use and fit with the project's Puny World sheet have not yet been validated. Keep the source unmodified in this candidates directory until a visual review decides whether to promote or reject it.
+          EOF
+          {
+            echo "## Modern Houses candidate import"
+            echo "- File: $DIMENSIONS"
+            echo "- SHA-256: $SHA"
+            echo "- Size: $SIZE bytes"
+            echo "- License: CC0 as stated by source"
+            echo "- Status: candidate only; no integration"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push
+        working-directory: sunset-arise
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/tilesets/candidates/cc0/ritpop-modern-houses docs/third-party/ritpop-modern-houses
+          if git diff --cached --quiet; then
+            echo "No candidate changes to commit."
+            exit 0
+          fi
+          git commit -m "Import CC0 modern houses candidate sheet"
+          git push origin HEAD:main
