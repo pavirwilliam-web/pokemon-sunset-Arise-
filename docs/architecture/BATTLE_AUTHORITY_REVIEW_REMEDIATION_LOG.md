@@ -100,3 +100,8 @@ Le pack ajoute des cas représentatifs de Méga-Évolution, de Primo-Résurgence
 ### Fixtures protocolaires génériques — mise à jour V1.4
 
 Les cas génériques CR-01/02/04/06/07/08/09/10 ont maintenant des fixtures synthétiques stables dans le pack V1.4 et sont reliés au catalogue CR-10. Les digests symboliques sont des étiquettes de scénario, pas des valeurs cryptographiques. Les cas restent documentaires ; aucun crash, test concurrent, test RNG, test de sécurité ou commit réel n'a été exécuté.
+
+
+### Fixtures CR-03/CR-05 — mise à jour V1.5
+
+Le pack V1.5 ajoute des fixtures synthétiques pour la restauration RNG (CR-03) et la validation/rejet d'action côté serveur (CR-05). Le catalogue CR-10 les référence. Les capacités de sérialisation/restauration RNG du simulateur restent à prouver en P5 ; les fixtures concrètes d'actions doivent être extraites des sources approuvées B1–B8. Aucun test n'a été exécuté.
