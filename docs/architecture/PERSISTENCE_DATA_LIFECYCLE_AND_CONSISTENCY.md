@@ -485,3 +485,10 @@ L'export est limité aux données du profil sélectionné qui sont nécessaires 
 | SAVE-IMPORT-12 | Import d'un fichier qui déclare une identité, un droit compétitif ou une autorisation serveur | Ces déclarations ne restaurent aucun droit ; les autorisations sont recalculées depuis la session et les autorités métier. |
 
 Ces cas sont documentaires et non exécutés. La liste exacte des champs exportables, les contrôles de confidentialité du format et leur vérification automatisée restent à définir avant implémentation.
+
+
+### 7.2 Curseur et état local comme point de reprise
+
+Le curseur de synchronisation n'est pas une simple mesure de réception : il atteste que le client dispose d'un état local récupérable correspondant à la séquence contiguë indiquée, dans le flux et l'époque concernés. Un événement reçu mais non appliqué ou non persisté ne fait pas avancer le curseur. L'état local doit être rendu récupérable avant l'avancement durable du curseur ; après crash, le rejeu doit être idempotent.
+
+Un instantané de resynchronisation est lié à une frontière explicite de séquence du même flux. L'installation de l'instantané et du checkpoint forme un point de reprise logique ; les événements postérieurs sont ensuite rejoués. Si le curseur est invalide, d'une autre époque ou si l'historique manque, le client exige un nouvel instantané cohérent au lieu de sauter les séquences absentes. Le curseur ne remplace jamais le contrôle d'autorisation ni l'état autoritaire du domaine métier.
