@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.11 (documentary)
+# Battle Authority Fixture Pack — V1.12 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.11. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.12. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -441,3 +441,21 @@ The three source blobs match the SHAs already recorded in §9. No new species or
 These fixtures extend the interaction matrix but do not constitute the complete species/form catalogue. B7 §2.1 defines the official reference scope (including Z-A/Mega Dimension and event forms) while explicitly separating reference-catalogue presence from Sunset Arise availability. The current specifications do not provide a complete, normalized row for every official Mega form, stone, exact stats, type and ability; that dataset remains a content/data deliverable and must not be fabricated here.
 
 **V1.11 status:** representative B7/B8 interaction coverage now includes activation prerequisites, same-turn action order, state preservation, object protection, weather priority, post-Mega event isolation, Primal independence, ordinary form changes, transformation stacking, Baton Pass, two-turn moves and Mega Z exclusions. Full per-form catalogue reconciliation, roster availability, asset rights and runtime simulator compatibility remain open. No tests were executed.
+
+
+
+## 18. Addendum V1.12 — B4 EXP chronology and Multi Exp reference vectors
+
+**Source:** B4 `docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md`, blob SHA `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c` (rechecked; unchanged).
+
+| Fixture ID | Preconditions | Action / sequence | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B4-LATE-ENTRY-NO-RETROACTIVE-01` | Pokémon C has never entered the field before knockout K1; it enters only after K1 has been resolved. | Award K1 EXP, then send C into battle before K2. | C receives no retroactive EXP for K1; C is a participant for later knockouts where it remains eligible. | B4 §2.2.1 proposal and §2.2.2; retain as conditional until owner confirms the chronology interpretation. |
+| `BA-FX-B4-SWITCHED-KO-AUTHOR-01` | Pokémon A participated, was switched out, and remains non-fainted when it is credited as the Pokémon that caused the opponent's knockout; other party members remain reserves. | Resolve the EXP award for that knockout. | A remains an eligible participant; its final individual EXP is the reference X for the single 60% reserve envelope. The reserve envelope is not based on the currently active Pokémon merely because it is on the field. | B4 §2.2 example and §2.2.1; principle source-derived, arithmetic allocation remains conditional. |
+| `BA-FX-B4-MULTIEXP-OFF-GENV-01` | Zekrom level 62 is defeated; three admissible participants are level 55; Multi Exp is disabled; no personal multipliers apply. | Calculate the Gen V reference distribution. | Each of the three participants receives 1,446 EXP; no reserve envelope is created. | B4 §§2.2.1, 2.2.2 and 2.4; source numeric vector. |
+| `BA-FX-B4-MULTIEXP-ON-S1-01` | Same Zekrom level-62 / level-55 vector; Multi Exp enabled; three admissible participants and three eligible reserves. | Calculate each participant individually with proposed `s=1`, then calculate the reserve envelope. | Conditional proposal: each participant receives 4,339 EXP; the reserve envelope is 2,603 EXP and each of three reserves receives 867 EXP, with 2 EXP left undistributed. | B4 §2.2.1; explicitly conditional on owner approval of `s=1`, floor allocation and remainder handling. |
+| `BA-FX-B4-SEQUENTIAL-KO-LEVEL-UP-01` | One action causes multiple opposing knockouts; the EXP from the first resolved knockout is sufficient to raise a participant's level. | Resolve the knockouts sequentially and calculate the next award after the level-up. | The participant's newly reached level is used for the next knockout's EXP calculation; awards are not calculated from one frozen pre-sequence level. | B4 §2.1; exact numeric output depends on the selected species/level/experience thresholds and is intentionally not fabricated. |
+
+**Conditionality guard:** the Multi Exp-off Gen V vector and the sequential-KO chronology follow explicit B4 text. The late-entry case is identified as a proposal in B4 §2.2.1. The switched-out knockout author is explicitly described as the reserve-envelope reference, but the proposed rounding/remainder policy remains owner-dependent. The Multi Exp-on `s=1` vector is not normative until the owner approves it.
+
+**V1.12 status:** all five B4 fixture IDs referenced by BA-GAME-05/07 are now present in the pack. This corrects a catalogue-to-pack traceability gap; it does not close B4 arbitration or BA-06. No tests were executed.
