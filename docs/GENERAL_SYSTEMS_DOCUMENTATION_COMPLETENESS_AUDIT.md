@@ -149,3 +149,52 @@ DreamMist reste un candidat à tester, pas un moteur adopté. Aucun prototype ou
 Les règles générales hors combat qui pouvaient être définies sans scénario ont maintenant leur spécification dédiée. Les principes généraux du combat sont déjà couverts par B1–B8, sous réserve de mettre à jour l'audit B1–B8 sur le Multi Exp obsolète.
 
 Les principales lacunes restantes se répartissent en trois groupes : (1) contenu à extraire du scénario/Pokédex régional, (2) provenance et préparation de certaines ressources, (3) choix d'architecture et validation technique ultérieurs. La prochaine progression documentaire utile est la consolidation des index centraux et la correction des contradictions documentaires, sans démarrer le développement.
+
+
+## 11. Revue de cohérence P1.03 à P1.05 — 21 décembre 2026
+
+Cette passe confronte la spécification hors combat, les règles de déclenchement de rencontre B2 et le système de capture B6. Elle porte sur la complétude documentaire fonctionnelle, pas sur une validation du moteur.
+
+### 11.1 P1.03 — Monde vivant et Pokémon visibles
+
+**Couverture confirmée :**
+- temps du monde fondé sur le temps écoulé en jeu, sans dépendance à l’heure réelle du téléphone ;
+- cycle jour/nuit ;
+- six conditions météorologiques de base, distribuées par zone, avec changements régionaux possibles ;
+- cinq familles de comportements des Pokémon visibles : déplacement libre, repos/sommeil, fuite ou approche, réaction aux actions du joueur, déplacements/interactions en groupe ;
+- séparation entre espèces affectées aux rencontres en hautes herbes et espèces visibles sur la carte dans une même zone ;
+- règles des apparitions massives dans B2 §6 : une seule espèce par groupe, durée de sept minutes, plafond de douze individus simultanés, remplacement d'un individu capturé après quinze secondes si le groupe est sous le plafond.
+
+**Réserves maintenues sans blocage de la règle générale :** durée/granularité du cycle jour/nuit, fréquence et durée des météos, correspondance zone-météo, attribution des comportements par espèce, lieux et espèces d'apparitions massives, probabilité et renouvellement des apparitions. Ces éléments sont des paramètres de contenu ou d'équilibrage à établir avec les données régionales/scénario ; aucune valeur ne doit être inventée.
+
+**Conclusion P1.03 :** règles générales suffisamment décrites pour clôture documentaire. Les paramètres ci-dessus restent ouverts pour P3/contenu et la conception technique, sans rouvrir les invariants validés.
+
+### 11.2 P1.04 — Interactions, PNJ et services du monde
+
+**Couverture confirmée :** interaction de principe avec PNJ, objets et éléments du décor ; présence possible d'objets cachés ; prise en charge conceptuelle d'objets utilisables hors combat, d'obstacles et de capacités de terrain ; dialogues, services et conséquences issus du scénario.
+
+**Lacunes non résolues :** aucun contrat fonctionnel commun ne définit encore la priorité d'interaction, les conditions d'activation, l'annulation, la répétition, les états préalables/postérieurs, ni la distinction entre dialogue, service et interaction d'objet. Les identités, dialogues, déclencheurs, listes d'objets, capacités de terrain et obstacles concrets dépendent du scénario et du contenu. Il ne faut pas déduire ces règles des seules références Noir 2 / Blanc 2.
+
+**Conclusion P1.04 :** reste ouvert au niveau documentaire. La prochaine passe devra s'appuyer sur des décisions du propriétaire ou sur les fichiers de scénario ; aucune règle nouvelle n'est proposée comme approuvée dans cet audit.
+
+### 11.3 P1.05 — Rencontres et capture
+
+**Couverture confirmée :**
+- rencontres en hautes herbes, contact avec Pokémon visibles, détection/poursuite par dresseur et interaction directe avec un dominant (B2 §§1.1–1.4) ;
+- règles de fuite, interdictions de capture, retour à l'exploration et persistance de l'état (B2 §§3–4, 11) ;
+- capture en combat sans capture critique, facteurs Gen V, ordre des arrondis, seuils de secousse et vecteurs numériques de référence (B6 §§2.1–2.3) ;
+- capture directe hors combat avec formule personnalisée, classes de difficulté de départ, multiplicateurs des Balls de référence, modificateur de niveau, bonus/durée du Parfum, échec/réessai et stockage (B6 §§3–3.4) ;
+- apparitions massives et leur cycle de renouvellement (B2 §6, B6 §4).
+
+**Correction de cohérence appliquée à B2 :** B2 ne dit plus que les coefficients et formules de capture directe restent à définir ; il renvoie à B6, qui les fixe déjà. B2 renvoie également à B6 pour la formule détaillée de capture en combat. La mention laissant ouvert un éventuel dépassement du niveau 100 a été clarifiée, puisque la formule de boss applique déjà explicitement le plafond `min(100, N + 20)`.
+
+**Réserves maintenues :** taux/difficulté `C` par espèce, catalogue final des Balls et multiplicateurs conditionnels non confirmés, espèces et lieux régionaux, données individuelles des rencontres, ainsi que validation technique de l'arithmétique et du générateur aléatoire. Ces éléments relèvent du contenu P3 ou des validations P5/P9 ; aucun test pratique n'a été réalisé.
+
+**Conclusion P1.05 :** règles générales de rencontre et de capture suffisamment décrites pour clôture documentaire ; les données par espèce/lieu et les preuves d'exécution restent ouvertes.
+
+### 11.4 Portée et limites
+
+- Aucun scénario, lieu, PNJ, dialogue, espèce régionale ou équipe de dresseur n'a été inventé.
+- Aucun moteur, protocole, format de données ou mécanisme technique n'a été choisi.
+- Aucun code, POC, test pratique, intégration ou validation d'assets n'a été effectué.
+- Les règles de P1.03 et P1.05 sont clôturées uniquement au niveau documentaire général ; P1.04 reste ouvert.
