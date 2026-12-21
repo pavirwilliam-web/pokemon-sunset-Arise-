@@ -154,3 +154,10 @@ Avant tout POC ou test autorisé, il faudra au minimum :
 **Non effectué :** choix final approuvé, code, service, schéma API, intégration Showdown/Nakama, mesure de latence, test anti-triche, POC, benchmark ou déploiement.
 
 **Limite :** cette recommandation n'est pas une décision du propriétaire et n'autorise aucune activité pratique. La mission IA2 B reste en attente d'un GO distinct.
+
+
+## 12. Références documentaires complémentaires P2.10
+
+Le contrat opérationnel détaillé est maintenu dans `BATTLE_AUTHORITY_DETAILED_CONTRACT.md`. La cohérence entre ce contrat, les frontières interservices, la persistance et B1/B4 est examinée dans `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md`. Les fixtures source-dérivées B1/B4 figurent dans `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` et le catalogue CR-10.
+
+La formule des niveaux Primas est déjà approuvée dans B1 §§5.1, 5.3 et 9 ; les cas N=97–100 sont documentés. Les propositions B4 sur les arrondis Multi Exp restent soumises au propriétaire. Ces précisions documentaires ne changent pas le statut de recommandation du modèle d'autorité serveur ni n'autorisent une validation pratique.
