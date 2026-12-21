@@ -39,12 +39,11 @@ La règle source est B4 §2.2. Le contrat ne doit pas la simplifier en « Pokém
 
 ## 4. Travaux encore requis pour P2.10
 
-1. Créer le catalogue CR-10 détaillé avec cas versionnés, préconditions, données de test provenant des règles sources, commandes/événements et résultats attendus.
-2. Relier chaque cas aux clauses B1–B8 et aux exigences CR correspondantes.
-3. Marquer explicitement les cas impossibles à instancier avant réception du scénario/Pokédex régional.
-4. Demander au propriétaire l'arbitrage B1 relatif aux niveaux adaptatifs proches du plafond 100, sans le déduire d'une formule partielle.
-5. Effectuer une revue croisée du contrat corrigé avec B4, le contrat interservices, le modèle d'autorité, la persistance et la matrice des responsabilités.
-6. Préparer les critères de preuve P5, sans les exécuter avant un GO pratique distinct.
+1. Finaliser le catalogue CR-10 déjà publié avec fixtures versionnées/empreintes, liens précis vers les clauses B1–B8 et résultats attendus relus.
+2. Marquer explicitement les cas impossibles à instancier avant réception du scénario/Pokédex régional.
+3. Demander au propriétaire l'arbitrage B1 relatif aux niveaux adaptatifs proches du plafond 100, sans le déduire d'une formule partielle.
+4. Effectuer une revue croisée du contrat corrigé avec B4, le contrat interservices, le modèle d'autorité, la persistance et la matrice des responsabilités.
+5. Préparer les critères de preuve P5, sans les exécuter avant un GO pratique distinct.
 
 ## 5. Portes de validation non franchies
 
@@ -55,3 +54,8 @@ Aucun test pratique n'a été effectué. Le présent journal n'autorise aucun d�
 ## 6. Historique
 
 - **2026-12-21 :** première réconciliation documentaire après réception du rapport IA2 ; corrections BA-01 à BA-05 et BA-08 intégrées au contrat détaillé ; BA-06 reste ouvert et BA-07 reste réservé au propriétaire.
+
+
+### Avancement complémentaire BA-06
+
+- **2026-12-21 :** catalogue initial CR-10 publié. Le catalogue structure les cas et leurs attentes, mais ne clôt pas BA-06 : les fixtures versionnées et les données dépendant du propriétaire restent à finaliser.
