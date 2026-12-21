@@ -582,3 +582,15 @@ Publication de l'extension CC0 **Puny Trees** de MarmadileManteater, qui ajoute 
 - Provenance, dimensions du fichier et SHA-256 : `docs/third-party/ritpop-modern-houses/ASSET_SOURCES.md`.
 
 **Statut :** la feuille est conservée comme candidate, pas encore validée pour composer les cartes. La source indique un usage top-down et des maisons/intérieurs, mais la grille de tuiles exacte, la palette et la compatibilité avec Puny World doivent encore être vérifiées visuellement avant de la promouvoir dans les tilesets actifs.
+
+
+## 23. Propriété et persistance des captures et récompenses — 21 décembre 2026
+
+La revue croisée de B2, B4, B6, du catalogue métier, du contrat Battle Authority, du contrat d'échange, du modèle de sauvegarde et des frontières de domaines confirme les propriétaires : Collection Pokémon possède les OwnedPokemon capturés ; Inventaire / Économie possède les quantités de Poké Balls, les ressources et les Poképièces ; Battle Authority possède le résultat du combat ; Campaign / Profile valide et applique les conséquences de campagne. La lignée de sauvegarde du profil conserve ces données sans fusionner leurs propriétaires métier.
+
+Les contrats existants couvrent déjà l'identité result_id, le commit au plus une fois des conséquences d'un résultat de combat, l'identité durable des EconomyOperation et l'invariant général d'idempotence des récompenses, consommations et opérations de monnaie. B4/B2 définissent les catégories de récompenses, mais les quantités et tables concrètes restent des données de contenu ouvertes. Aucune règle de montant ou de récompense n'est ajoutée.
+
+Une lacune distincte subsiste pour l'acquisition par capture : B2/B6 couvrent les tentatives en combat et la capture directe hors combat, cette dernière ne créant aucun battle_id. Le catalogue ne définit pas l'identité durable d'une tentative, le lien entre individu ciblé, tentative, consommation de Ball et pokemon_instance_id créé, ni la reprise idempotente après une réponse perdue. La frontière de récupération entre la consommation détenue par Inventaire / Économie et la création détenue par Collection Pokémon n'est pas explicitée. Pour la capture en combat, le résultat de capture doit également rester distinguable des récompenses ordinaires de victoire. Ces lacunes sont ajoutées au catalogue §6.6 et au descriptif P2.04 ; aucune transaction physique ni nouvelle règle de capture n'est présumée.
+
+**Statut :** P2.04 reste ouverte ; P2 demeure à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
+
