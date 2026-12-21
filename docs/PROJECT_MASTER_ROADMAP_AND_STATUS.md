@@ -199,3 +199,15 @@ La revue documentaire croisée est maintenant publiée dans `architecture/P2_08_
 **Résultat :** aucun conflit bloquant détecté entre les invariants de parenté, candidate, promotion conditionnelle, idempotence, branches hors ligne et restauration. P2.08 reste ouverte : durée de conservation des statuts idempotents, nettoyage des candidates orphelines, atomicité physique de la promotion, intégrité des transferts segmentés, migration, UX de conflit et arbitrages de stockage/rétention restent à documenter ou décider.
 
 Le statut détaillé P2.08 a été actualisé dans `PROJECT_P1_P2_SUBPHASES.md`. Le total officiel P2 reste **4/19 terminées** : cette revue améliore la preuve documentaire d'une sous-étape ouverte, sans la clôturer. Aucun test ou POC n'a été exécuté.
+
+
+## 12. Complément de revue P2.08 — 21 décembre 2026
+
+La revue croisée de synchronisation a été enrichie après détection d'une précision insuffisante entre le protocole cloud et le modèle général de persistance. Le modèle exige maintenant explicitement une comparaison atomique de la révision parente au point de promotion, même si un précontrôle a déjà été réalisé avant le transfert. En cas de tête cloud modifiée, la candidate reste récupérable et la tête courante n'est pas déplacée.
+
+Références :
+- [Cycle de vie et persistance §4.2](architecture/PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md)
+- [Matrice de traçabilité §12.3](architecture/REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md)
+- [Revue croisée P2.08 §9](architecture/P2_08_CLOUD_SYNC_CROSS_REVIEW.md)
+
+**Effet sur l'état officiel :** P2.08 reste ouverte ; le nombre de sous-étapes clôturées ne change pas (P2 reste 4/19). Cette correction est documentaire uniquement. Les mécanismes de stockage/transaction, la rétention, les migrations et l'UX restent à instruire ; aucun test ni POC n'a été effectué.
