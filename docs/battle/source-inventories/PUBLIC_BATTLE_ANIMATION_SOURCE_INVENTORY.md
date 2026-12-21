@@ -1,10 +1,10 @@
 # Battle animation source inventory
 
-Generated: 2026-12-21T19:04:10Z
+Generated: 2026-12-21T19:44:18Z
 
 ## Essentials V22 Gen 9 animation pack
 - Repository: https://github.com/HazyCrazy/Essen-V22-Gen9-Animation-Pack
-- Pinned inventory commit: 
+- Pinned inventory commit: `fa8b85a103dd712af8818029c645f1c506715dd1`
 - Files observed: 674
 - License file: ABSENT
 - Handling: inventory only. No third-party animation, sound, graphic or PBS files are copied into the game repository.
@@ -513,7 +513,7 @@ PBS/Animations/Common/Terastallize.txt
 
 ## PokeModelExporter
 - Repository: https://github.com/GoldenCarrotMLP/PokeModelExporter
-- Pinned inventory commit: 
+- Pinned inventory commit: `ca38ea50a01d329344ba3ff56890d16ff3f96520`
 - Files observed: 278
 - License file: MIT
 - Purpose: reads user-supplied, already-extracted game files; it does not include game assets and its MIT license does not cover extracted Nintendo audio or graphics.
@@ -523,3 +523,470 @@ PBS/Animations/Common/Terastallize.txt
 - Gen 5 stat changes: use Black/White or B2W2 visual reference; actual extraction requires the owner's locally extracted Gen 5 game files and a suitable effect extractor.
 - This workflow cannot access a user's phone, local ROM/ROMFS, console keys, or private files.
 - No extracted Nintendo game content is uploaded, committed, or redistributed by this workflow.
+
+## Additional community repositories (inventory only)
+### pokemon-assets
+- Commit: 2386d4308f6995d9539a5c15c1256c22025385e4
+- Files observed: 5216
+- License/notice files: LICENSE 
+- Handling: inventory only; no third-party media copied.
+
+.editorconfig
+.gitignore
+.npmignore
+Dockerfile
+LICENSE
+Makefile
+README.md
+docker-compose.yaml
+package.json
+yarn.lock
+
+### animaengine
+- Commit: 34c559873af3a604bc431377a897e22d8c28d535
+- Files observed: 84
+- License/notice files: LICENSE 
+- Handling: inventory only; no third-party media copied.
+
+.gitignore
+CHANGELOG.md
+LICENSE
+Makefile
+README.md
+THIRD_PARTY_NOTICES.md
+docs/Doxyfile
+images/MultipleOptionsPreview.png
+images/PikachuPreview.png
+images/SpriteSheetPreview.png
+include/anima_backend.h
+include/common.h
+include/coords.h
+include/file_util.h
+include/gif_pipeline.h
+include/gif_writer.h
+include/gui_app.h
+include/gui_platform.h
+include/gui_state.h
+include/gui_view_browser.h
+include/gui_view_rom.h
+include/gui_widgets.h
+include/json_export.h
+include/lz.h
+include/nanr.h
+include/narc.h
+include/ncer.h
+include/ncgr.h
+include/nclr.h
+include/nds_fat.h
+include/nds_fnt.h
+include/nds_header.h
+include/nitro_guess.h
+include/nitro_util.h
+include/nmar.h
+include/nmcr.h
+include/png_pipeline.h
+include/png_writer.h
+include/pokemon_catalog.h
+include/ppm.h
+include/sprite_composer.h
+scripts/package_release.sh
+source/anima_backend.c
+source/coords.c
+source/file_util.c
+source/gif_pipeline.c
+source/gif_writer.c
+source/gui_app.c
+source/gui_main.c
+source/gui_raylib.c
+source/gui_state.c
+source/gui_view_browser.c
+source/gui_view_rom.c
+source/gui_widgets.c
+source/json_export.c
+source/lz.c
+source/main.c
+source/nanr.c
+source/narc.c
+source/ncer.c
+source/ncgr.c
+source/nclr.c
+source/nds_fat.c
+source/nds_fnt.c
+source/nds_header.c
+source/nitro_guess.c
+source/nitro_util.c
+source/nmar.c
+source/nmcr.c
+source/png_pipeline.c
+source/png_writer.c
+source/pokemon_catalog.c
+source/ppm.c
+source/sprite_composer.c
+tests/test_harness.h
+tests/test_lz.c
+tests/test_main.c
+tests/test_main.h
+tests/test_pokemon_catalog.c
+
+### pku-spu
+- Commit: 741f7dc5c5938cdd3dc7ff52fa3a6a6486e5b2ae
+- Files observed: 5485
+- License/notice files: NONE FOUND
+- Handling: inventory only; no third-party media copied.
+
+.gitignore
+README.md
+batches/index.json
+docs/animations.md
+docs/material-hints.json
+docs/material-hints.md
+docs/materials.md
+docs/pmd-collab-notes.txt
+gen1/0001-bulbasaur.spu
+gen1/0002-ivysaur.spu
+gen1/0003-venusaur.spu
+gen1/0004-charmander.spu
+gen1/0005-charmeleon.spu
+gen1/0006-charizard.spu
+gen1/0007-squirtle.spu
+gen1/0008-wartortle.spu
+gen1/0009-blastoise.spu
+gen1/0010-caterpie.spu
+gen1/0011-metapod.spu
+gen1/0012-butterfree.spu
+gen1/0013-weedle.spu
+gen1/0014-kakuna.spu
+gen1/0015-beedrill.spu
+gen1/0016-pidgey.spu
+gen1/0017-pidgeotto.spu
+gen1/0018-pidgeot.spu
+gen1/0019-rattata.spu
+gen1/0020-raticate.spu
+gen1/0021-spearow.spu
+gen1/0022-fearow.spu
+gen1/0023-ekans.spu
+gen1/0024-arbok.spu
+gen1/0025-pikachu.spu
+gen1/0026-raichu.spu
+gen1/0027-sandshrew.spu
+gen1/0028-sandslash.spu
+gen1/0029-nidoran.spu
+gen1/0030-nidorina.spu
+gen1/0031-nidoqueen.spu
+gen1/0032-nidoran.spu
+gen1/0033-nidorino.spu
+gen1/0034-nidoking.spu
+gen1/0035-clefairy.spu
+gen1/0036-clefable.spu
+gen1/0037-vulpix.spu
+gen1/0038-ninetales.spu
+gen1/0039-jigglypuff.spu
+gen1/0040-wigglytuff.spu
+gen1/0041-zubat.spu
+gen1/0042-golbat.spu
+gen1/0043-oddish.spu
+gen1/0044-gloom.spu
+gen1/0045-vileplume.spu
+gen1/0046-paras.spu
+gen1/0047-parasect.spu
+gen1/0048-venonat.spu
+gen1/0049-venomoth.spu
+gen1/0050-diglett.spu
+gen1/0051-dugtrio.spu
+gen1/0052-meowth.spu
+gen1/0053-persian.spu
+gen1/0054-psyduck.spu
+gen1/0055-golduck.spu
+gen1/0056-mankey.spu
+gen1/0057-primeape.spu
+gen1/0058-growlithe.spu
+gen1/0059-arcanine.spu
+gen1/0060-poliwag.spu
+gen1/0061-poliwhirl.spu
+gen1/0062-poliwrath.spu
+gen1/0063-abra.spu
+gen1/0064-kadabra.spu
+gen1/0065-alakazam.spu
+gen1/0066-machop.spu
+gen1/0067-machoke.spu
+gen1/0068-machamp.spu
+gen1/0069-bellsprout.spu
+gen1/0070-weepinbell.spu
+gen1/0071-victreebel.spu
+gen1/0072-tentacool.spu
+gen1/0073-tentacruel.spu
+gen1/0074-geodude.spu
+gen1/0075-graveler.spu
+gen1/0076-golem.spu
+gen1/0077-ponyta.spu
+gen1/0078-rapidash.spu
+gen1/0079-slowpoke.spu
+gen1/0080-slowbro.spu
+gen1/0081-magnemite.spu
+gen1/0082-magneton.spu
+gen1/0083-farfetch-d.spu
+gen1/0084-doduo.spu
+gen1/0085-dodrio.spu
+gen1/0086-seel.spu
+gen1/0087-dewgong.spu
+gen1/0088-grimer.spu
+gen1/0089-muk.spu
+gen1/0090-shellder.spu
+gen1/0091-cloyster.spu
+gen1/0092-gastly.spu
+
+### battlecreator
+- Commit: 57c3371e9cf75ac3b72fc679a10d03f6d3d6d610
+- Files observed: 73300
+- License/notice files: NONE FOUND
+- Handling: inventory only; no third-party media copied.
+
+.gitignore
+GUI/btn.png
+GUI/btn_back.png
+GUI/btn_background.png
+GUI/btn_background_active.png
+GUI/btn_base.png
+GUI/btn_base_active.png
+GUI/btn_blue_pokemon1.png
+GUI/btn_blue_pokemon1_active.png
+GUI/btn_blue_pokemon2.png
+GUI/btn_blue_pokemon2_active.png
+GUI/btn_blue_pokemon3.png
+GUI/btn_blue_pokemon3_active.png
+GUI/btn_blue_trainer.png
+GUI/btn_blue_trainer_active.png
+GUI/btn_center.png
+GUI/btn_close.png
+GUI/btn_close.pxm
+GUI/btn_contribute.png
+GUI/btn_credits.png
+GUI/btn_dev.png
+GUI/btn_down.png
+GUI/btn_female.png
+GUI/btn_female_active.png
+GUI/btn_flying.png
+GUI/btn_flying_active.png
+GUI/btn_help.png
+GUI/btn_left.png
+GUI/btn_mail.png
+GUI/btn_male.png
+GUI/btn_male_active.png
+GUI/btn_no.png
+GUI/btn_red_pokemon1.png
+GUI/btn_red_pokemon2.png
+GUI/btn_red_pokemon3.png
+GUI/btn_red_pokemon3_active.png
+GUI/btn_red_trainer.png
+GUI/btn_red_trainer_active.png
+GUI/btn_reset.png
+GUI/btn_reset.pxm
+GUI/btn_right.png
+GUI/btn_save.png
+GUI/btn_shiny.png
+GUI/btn_shiny_active.png
+GUI/btn_textbox.png
+GUI/btn_textbox_active.png
+GUI/btn_trainerfront.png
+GUI/btn_trainerfront_active.png
+GUI/btn_up.png
+GUI/btn_yes.png
+GUI/btn_zoom_1_5x.png
+GUI/btn_zoom_1_5x_active.png
+GUI/btn_zoom_1x.png
+GUI/btn_zoom_1x_active.png
+GUI/btn_zoom_2x.png
+GUI/btn_zoom_2x_active.png
+GUI/colress.png
+GUI/cursor.png
+GUI/del.png
+GUI/del_.png
+GUI/diag_lines.png
+GUI/diag_lines_.png
+GUI/diag_lines_green.png
+GUI/diag_lines_light.png
+GUI/diag_lines_red.png
+GUI/diag_lines_thick.png
+GUI/dptext.png
+GUI/dptext_lined.pxm
+GUI/genbox_1.pxm
+GUI/genbox_BW.png
+GUI/genbox_C.png
+GUI/genbox_DP.png
+GUI/genbox_DP.pxm
+GUI/genbox_FRLG.png
+GUI/genbox_G.png
+GUI/genbox_HGSS.png
+GUI/genbox_P.png
+GUI/genbox_RB.png
+GUI/genbox_RG.png
+GUI/genbox_RSE.png
+GUI/genbox_S.png
+GUI/genbox_Y.png
+GUI/next.png
+GUI/painting_alpha.png
+GUI/painting_hue.png
+GUI/painting_sat.png
+GUI/painting_val.png
+GUI/plus.png
+GUI/pokeball.png
+GUI/pokeball_blue.png
+GUI/prev.png
+GUI/sliderbar.png
+GUI/slidercursor.png
+GUI/sundial_dawn.png
+GUI/sundial_day.png
+GUI/sundial_night.png
+GUI/tab_UI.png
+GUI/tab_UI_active.png
+GUI/tab_opponent.png
+GUI/tab_opponent_active.png
+
+### crystal
+- Commit: db6856f5f657a5a32adce5feb6e035ca4ecce230
+- Files observed: 73
+- License/notice files: NONE FOUND
+- Handling: inventory only; no third-party media copied.
+
+.gitignore
+CONTRIBUTING.md
+MOVES.md
+README.md
+crystal_example.gif
+demo/Resources.ts
+package-lock.json
+package.json
+src/BattleObjects.ts
+src/BattleScript.ts
+src/Context.ts
+src/Ease.ts
+src/Effect.ts
+src/Event.ts
+src/GameV2.ts
+src/Graphics.ts
+src/IGame.ts
+src/IResources.ts
+src/IView.ts
+src/Input.ts
+src/Interpreter.ts
+src/MathUtil.ts
+src/Menu.ts
+src/MoveInfo.ts
+src/Particle.ts
+src/Script.ts
+src/StatsView.ts
+src/Status.ts
+src/TeamStatus.ts
+src/Text.ts
+src/Textbox.ts
+src/View.ts
+src/index.ts
+tsconfig.json
+
+### animated-sprites-ghasty
+- Commit: 25ab1b072dd2fdf96f5c85d503403317f33a857f
+- Files observed: 204
+- License/notice files: NONE FOUND
+- Handling: inventory only; no third-party media copied.
+
+.gitignore
+BACK/ABSOL_Mega.gif
+BACK/ALTARIA_Mega.gif
+BACK/AMPHAROS_Mega.gif
+BACK/ANNIHILAPE.gif
+BACK/APPLETUN.gif
+BACK/ARBOLIVA.gif
+BACK/ARMAROUGE.gif
+BACK/AVALUGG_1.gif
+BACK/BEEDRILL_Mega.gif
+BACK/BRAMBLEGHAST back.gif
+BACK/BRAMBLIN back.gif
+BACK/BRAVIARY.gif
+BACK/CERULEDGE.gif
+BACK/CHANDELURE_Mega.gif
+BACK/CLAUNCHER.gif
+BACK/CLAWITZER.gif
+BACK/CLODSIRE.gif
+BACK/CROCALOR.gif
+BACK/DACHSBUN.gif
+BACK/DOLLIV.gif
+BACK/DOTTLER.gif
+BACK/DRAGALGE.gif
+BACK/DRAGAPULT.gif
+BACK/DRAKLOAK.gif
+BACK/DREEPY.gif
+BACK/FIDOUGH.gif
+BACK/FLAPPLE.gif
+BACK/FUECOCO.gif
+BACK/GARGANACL.gif
+BACK/GHOLDENGO.gif
+BACK/GOLISOPOD.gif
+BACK/Gossifleur.gif
+BACK/HELIOLISK.gif
+BACK/KINGAMBIT.gif
+BACK/MEGANIUM_Mega.gif
+BACK/NACLI.gif
+BACK/NACLSTACK.gif
+BACK/ORBEETLE.gif
+BACK/ORICORIO.gif
+BACK/QWILFISH_1.gif
+BACK/ROTOM_dj.gif
+BACK/SKELEDIRGE.gif
+BACK/SKRELP.gif
+BACK/SLIGGOO_1.gif
+BACK/SMOLIV.gif
+BACK/SNEASEL-f.gif
+BACK/SNEASEL-m.gif
+BACK/SNEASLER.gif
+BACK/SPIDOPS.gif
+BACK/TAROUNTULA.gif
+BACK/TREVENANT.gif
+BACK/WYRDEER.gif
+BACK_SHINY/ABSOL_Mega.gif
+BACK_SHINY/ALTARIA_mega.gif
+BACK_SHINY/AMPHAROS_Mega.gif
+BACK_SHINY/ANNIHILAPE.gif
+BACK_SHINY/APPLETUN.gif
+BACK_SHINY/ARBOLIVA.gif
+BACK_SHINY/ARMAROUGE.gif
+BACK_SHINY/AVALUGG_1.gif
+BACK_SHINY/BEEDRILL_Mega.gif
+BACK_SHINY/BRAMBLEGHAST back shiny.gif
+BACK_SHINY/BRAMBLIN back shiny.gif
+BACK_SHINY/BRAVIARY.gif
+BACK_SHINY/CERULEDGE.gif
+BACK_SHINY/CHANDELURE_Mega.gif
+BACK_SHINY/CLAUNCHER.gif
+BACK_SHINY/CLAWITZER.gif
+BACK_SHINY/CLODSIRE.gif
+BACK_SHINY/CROCALOR.gif
+BACK_SHINY/DACHSBUN.gif
+BACK_SHINY/DOLLIV.gif
+BACK_SHINY/DOTTLER.gif
+BACK_SHINY/DRAGALGE.gif
+BACK_SHINY/DRAGAPULT.gif
+BACK_SHINY/DRAKLOAK.gif
+BACK_SHINY/DREEPY.gif
+BACK_SHINY/FIDOUGH.gif
+BACK_SHINY/FLAPPLE.gif
+BACK_SHINY/FUECOCO.gif
+BACK_SHINY/GARGANACL.gif
+BACK_SHINY/GHOLDENGO.gif
+BACK_SHINY/GOLISOPOD.gif
+BACK_SHINY/Gossifleur.gif
+BACK_SHINY/HELIOLISK.gif
+BACK_SHINY/KINGAMBIT.gif
+BACK_SHINY/MEGANIUM_Mega.gif
+BACK_SHINY/NACLI.gif
+BACK_SHINY/NACLSTACK.gif
+BACK_SHINY/ORBEETLE.gif
+BACK_SHINY/ORICORIO.gif
+BACK_SHINY/QWILFISH_1.gif
+BACK_SHINY/ROTOM_dj.gif
+BACK_SHINY/SKELEDIRGE.gif
+BACK_SHINY/SKRELP.gif
+BACK_SHINY/SLIGGOO_1.gif
+BACK_SHINY/SMOLIV.gif
+BACK_SHINY/SNEASEL-f.gif
+BACK_SHINY/SNEASEL-m.gif
+
