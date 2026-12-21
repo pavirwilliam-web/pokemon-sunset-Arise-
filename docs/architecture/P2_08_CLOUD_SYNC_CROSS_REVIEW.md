@@ -312,3 +312,44 @@ Ces règles ne remplacent pas TRADE-01 à 14 ni les clauses BA ; elles les racco
 La lacune documentaire transversale est couverte au niveau des garanties attendues. Restent ouverts : transaction physique commune ou coordination durable, stockage des statuts/étapes, mécanisme outbox/inbox, preuve de commit, reprise après restauration d'infrastructure, politique de compensation par effet, rétention des identifiants et preuves, et topologie des domaines.
 
 P2.08 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été réalisé. Le complément ne clôt pas P2.03/P2.09/P2.10 et ne sélectionne aucune technologie.
+
+
+## 18. Revue complémentaire — restauration d'infrastructure et reprise cohérente
+
+### 18.1 Périmètre réexaminé
+
+Revue du protocole cloud sync, du cycle de vie de persistance, du contrat client/services, du brief DEC-47, du contrat de suppression, du contrat Trade et du contrat Battle Authority. La revue porte sur le risque de divergence lorsqu'un snapshot d'infrastructure est restauré à un point antérieur aux effets métier, événements ou consommations intervenus depuis.
+
+### 18.2 Gap documentaire constaté
+
+Les versions précédentes couvraient déjà :
+- l'idempotence des opérations et la reprise après réponse perdue ;
+- la distinction entre étapes préparées et effets commis ;
+- la publication d'événements après durabilité et la déduplication des consommateurs ;
+- le fencing suppression/révocation ;
+- la restauration d'une branche de campagne sans recul de tête ;
+- les contrats spécialisés d'échange et de combat.
+
+Elles ne décrivaient toutefois pas suffisamment la restauration temporelle d'un ou plusieurs stockages alors que des effets externes au snapshot avaient déjà été appliqués. En particulier, un statut d'opération, une inbox/outbox ou un curseur restauré en arrière ne prouve ni l'absence ni l'annulation de l'effet métier. Les snapshots inter-domaines peuvent également être incohérents lorsqu'ils proviennent de points temporels ou shards distincts.
+
+### 18.3 Complément publié dans les contrats
+
+Le protocole §21, la persistance §22 et le contrat client/services §35 définissent maintenant :
+- l'isolement avant réouverture des écritures ;
+- la réconciliation des identités/empreintes et preuves par domaine propriétaire ;
+- la reconstruction du statut global sans double application ;
+- la distinction entre absence prouvée, effet commis, état partiel et état indéterminé ;
+- le contrôle des outbox/inbox, événements redélivrés, séquences, checkpoints et curseurs ;
+- la prudence en restauration partielle et snapshots incohérents ;
+- la persistance des fences après snapshot et la non-résurrection ;
+- le respect des frontières Trade, Battle Authority et restauration de branche.
+
+SYNC-46 à SYNC-56 étendent les cas documentaires. Ils sont reliés à SAVE-18 et à la traçabilité §14.13.
+
+### 18.4 Limites et verdict
+
+Le gap de contrat logique est couvert au niveau documentaire sous réserve de preuves indépendantes fournies par les domaines propriétaires. Cela ne démontre pas que l'architecture future disposera de telles preuves ni qu'une restauration physique pourra les reconstituer.
+
+DEC-47 reste ouverte : registre séparé, journal durable ou isolement manuel ne sont pas départagés. Aucun choix de backup/PITR, RPO/RTO, réplication, snapshot coordonné, génération globale, format, ordre de reprise, technologie ou rétention n'est fait. Les contrats Trade et Battle Authority ne sont pas remplacés ni modifiés par le contrat transversal.
+
+P2.08 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été réalisé.
