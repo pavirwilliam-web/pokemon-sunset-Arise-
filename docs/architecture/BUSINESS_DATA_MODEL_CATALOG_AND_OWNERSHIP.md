@@ -524,6 +524,7 @@ The following are intentionally not guessed:
 - Whether battle event payloads are stored inline, in a journal, or through another recoverable mechanism.
 - Exact trade eligibility restrictions and any additional profile/collection lock states.
 - Held-item custody and quantity semantics across `OwnedPokemon` held-item slots, `InventoryEntry`, item use/removal and Pokémon transfer; the current sources do not yet establish one unambiguous canonical representation or transfer rule.
+- Quest objective-progress identity and cardinality: the current catalogue names `QuestInstance`, `ObjectiveProgress`, `QuestDefinition` and `ObjectiveDefinition`, but does not explicitly define how each progress record is scoped to a quest instance and a versioned objective definition, nor the uniqueness key/cardinality. The source material reviewed does not authorize choosing those constraints; they remain a model decision.
 - Presence privacy fields, retention and local session capacity.
 - Physical service boundaries, storage technology, indexes, constraints, API envelopes and deployment topology.
 
