@@ -43,7 +43,9 @@ Le déroulé détaillé prime pour tout élément qui modifie l'histoire. À Ho�
 
 ## Clarification canonique — DEC-SC-13 : Pokémon remis et déposés chez Cynthia (21 décembre 2026)
 
-Pour la mission du Pokédex régional, Cynthia remet des listes de huit Pokémon à capturer. Lorsque le héros les rapporte, **Cynthia les garde et ils ne reviennent pas au héros**, comme l'indique explicitement le déroulé détaillé (pages 10–12). Le texte distingue cette remise de quête du dépôt libre : le héros peut également déposer chez Cynthia des Pokémon qu'il capture. En revanche, le déroulé ne précise pas si ces Pokémon déposés librement peuvent être récupérés. Aucune règle de récupération ou de transfert définitif ne doit être inventée pour ce second cas sans décision du propriétaire.
+Tous les Pokémon remis à Cynthia lui sont **définitivement transférés**, qu'il s'agisse des huit Pokémon rapportés pour les listes de sa mission de création du Pokédex régional ou des Pokémon que le héros choisit de déposer librement chez elle. Aucun de ces Pokémon ne revient au héros et aucun ne peut être récupéré ultérieurement.
+
+Ces Pokémon deviennent des **Pokémon d'étude** : Cynthia les prend pour les étudier, puis peut éventuellement les confier à de nouveaux dresseurs ou les relâcher. Le joueur possède sa propre boîte/son propre PC, qui reste distinct de la collection de Cynthia. Les Pokémon remis à Cynthia ne sont donc pas stockés dans le PC du joueur et ne peuvent être récupérés par aucune procédure. Toute remise ou tout dépôt chez Cynthia constitue un transfert définitif.
 
 ## Note canonique — DEC-SC-12 : convaincre Mewtwo Obscur (21 décembre 2026)
 
