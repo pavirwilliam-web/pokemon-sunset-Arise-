@@ -111,3 +111,16 @@ Le document [GLOBAL_INVENTORY_AND_ROADMAP.md](GLOBAL_INVENTORY_AND_ROADMAP.md) r
 ## 7. Historique des changements de la feuille de route
 
 - **2026-12-21 — Version 1.0 :** création de la feuille de route maîtresse P0–P12, fixation des critères de sortie, état initial des phases et règle de mise à jour stable. Aucun moteur n'est choisi et aucun travail pratique n'est autorisé par cette création.
+
+
+## 8. Décomposition officielle des phases actives P1 et P2
+
+Les phases P1 et P2 disposent maintenant d'une décomposition détaillée et stable :
+- **P1 — Documentation fonctionnelle : 17 sous-étapes**, identifiées P1.01 à P1.17.
+- **P2 — Architecture, contrats et sécurité : 19 sous-étapes**, identifiées P2.01 à P2.19.
+
+Le détail des objectifs, livrables, statuts au 21 décembre 2026, références documentaires et critères de clôture est maintenu dans [PROJECT_P1_P2_SUBPHASES.md](PROJECT_P1_P2_SUBPHASES.md).
+
+**Règle obligatoire pour les prochains bilans :** conserver les phases P0–P12 et, pour P1/P2, les identifiants P1.01–P1.17 et P2.01–P2.19. Ne modifier que les statuts et les preuves. Toute sous-étape nouvelle, fusionnée ou supprimée doit être justifiée et historisée dans les deux documents. Le document détaillé ne crée pas une feuille de route concurrente : il développe les deux phases actives de la feuille de route maîtresse.
+
+- **2026-12-21 — Version 1.1 :** ajout du lien vers la décomposition détaillée P1/P2 et fixation des nombres et identifiants officiels de sous-étapes.
