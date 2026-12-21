@@ -85,3 +85,8 @@ BA-06 reste ouvert : les cas B1 de formats et restrictions, la couverture élarg
 ### Rafraîchissement du manifeste source CR-10 — 21 décembre 2026
 
 La vérification du manifeste initial a détecté des SHA obsolètes pour B2, B4, B5 et B7. Le tableau du catalogue CR-10 §6 a été actualisé avec les SHA des fichiers actuels du dépôt. Les fixtures V1.1 conservent leur propre manifeste exact dans le pack. Toute nouvelle modification d'une source B1–B8 impose une revue de ses cas dépendants.
+
+
+### Fixtures B5 — mise à jour V1.2
+
+Le pack V1.2 ajoute `BA-FX-B5-OBSERVATION-DEFAULT-01` pour la frontière d'information de l'IA par défaut, ainsi qu'un cas explicitement bloqué pour le scouting avancé non approuvé. Le catalogue CR-10 est raccordé. La force tactique et les benchmarks restent hors de cette fixture ; l'arbitrage B5 §8.2 reste au propriétaire.
