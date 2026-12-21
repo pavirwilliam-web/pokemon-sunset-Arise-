@@ -69,11 +69,15 @@
 - **Restauration :** après que Mewtwo est convaincu, Arceus arrive et retrouve **l'intégralité de ses souvenirs et de ses pouvoirs**.
 - **Portée et limites :** la décision confirme le rôle des Zarbi dans l'effacement, mais ne détaille pas le procédé exact ni les modalités de restauration. Ne pas extrapoler ces mécanismes.
 
-## 2. Points incomplets ou décisions explicitement laissées ouvertes
+### DEC-SC-10 — Niveau initial, duel contre Cynthia et progression de la route des Hommes — DÉCIDÉ
+<badge>Décision du propriétaire enregistrée — 21 décembre 2026</badge>
+- **Niveau initial :** le héros commence au **niveau 1**.
+- **Duel contre Cynthia :** atteindre le niveau 5 ne déclenche pas automatiquement le combat. À partir du niveau 5, le duel devient disponible si le héros retourne voir Cynthia ; le joueur peut alors choisir de la combattre. Le niveau 5 est donc une condition de disponibilité du duel, pas un déclencheur automatique.
+- **Plaque Sol :** Cynthia remet la plaque Sol à l'issue de ce duel, quel que soit le résultat du combat.
+- **Progression de la route des Hommes :** le niveau 5 et le duel contre Cynthia ne sont **pas obligatoires** pour atteindre 100 %. La route peut être complétée grâce aux autres quêtes prévues pour cette progression ; le niveau du héros n'est pas un prérequis de complétion à 100 %.
+- **Portée :** cette décision ne fixe pas de nouvelle liste de quêtes ni de nouveaux seuils d'expérience. Elle retire seulement le caractère obligatoire du niveau 5 et du duel pour les 100 % de la route des Hommes.
 
-### DEC-SC-10 — Niveau initial du héros et progression personnelle
-- **Source :** pages 8–9 : le niveau de départ est « à fixer » ; le niveau 5 déclenche le duel contre Cynthia et l'obtention de la plaque Sol, quel que soit le résultat du combat.
-- **Question :** quel niveau personnel initial est retenu, et le niveau 5 est-il un palier narratif obligatoire ou seulement atteignable librement ?
+## 2. Points incomplets ou décisions explicitement laissées ouvertes
 
 ### DEC-SC-11 — Trois premiers choix et conséquences
 - **Source :** pages 9 et 60 : quatre choix majeurs sont listés ; le document dit explicitement que les conséquences entre le début et la fin des choix 1 à 3 restent à décider. Le choix 1 (rester/partir) a déjà des effets locaux sur les dialogues et quêtes de Hoéna, mais les conséquences globales restent à préciser.
