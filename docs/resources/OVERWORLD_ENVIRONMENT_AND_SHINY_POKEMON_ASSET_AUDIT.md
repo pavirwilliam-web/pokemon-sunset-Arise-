@@ -1,0 +1,120 @@
+# Overworld environment assets and shiny Pokémon — repository audit
+
+**Project:** Pokémon Sunset Arise  
+**Owner:** P2 / ChatGPT  
+**Review date:** 21 December 2026  
+**Scope:** repository inventory and functional requirements only. No engine integration, runtime test, visual benchmark or gameplay prototype was performed.
+
+## 1. Executive result
+
+The repository does **not** yet contain a complete, coherent world-environment tileset library for building all routes, towns, interiors, caves and other maps. It does contain a limited collection of Gen 4 DS overworld auxiliary assets (autotiles, animated grass/water/flowers, a few objects and effects), but these are not a complete map-building kit.
+
+The repository **does already contain a substantial Gen 9 Pokémon overworld character set with normal and shiny variants**:
+- 1,025 canonical normal species sprite files.
+- 1,025 matching canonical shiny sprite files.
+- 323 additional shiny-form files using suffixed filenames.
+- 2,726 PNG files total in the Scarlet/Violet `characters` directory, including alternate forms, female variants, shadows and other extra variants.
+
+The counts above are filename/tree inventory counts, not a claim that every regional/form variant required by Sunset Arise has been visually validated or mapped to the final regional Pokédex.
+
+## 2. What is already present in the repository
+
+### 2.1 Pokémon overworld sprites — Gen 9 GameDataPacks
+
+Directory:
+`assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/`
+
+The directory contains 2,726 PNG files. The audit counted:
+- `0001.png` through the canonical National Dex range: 1,025 normal files.
+- `0001s.png` through the canonical National Dex range: 1,025 shiny files.
+- 323 additional shiny files for extra form/variant filenames.
+- Remaining files include additional forms, female variants, shadows and other support variants.
+
+**Conclusion:** yes, the already-imported Gen 9 overworld source includes shiny sprite files. We do not need to find a second source merely to obtain the basic shiny versions for this set. The remaining work is to map each species/form correctly, confirm the desired sprite frame/animation layout, and connect the selected variant to each spawned overworld Pokémon.
+
+Source pack and import workflow:
+- Repository directory: `assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/`
+- Workflow: `.github/workflows/import-gamedatapacks-gen9-overworld.yml`
+
+The user has already confirmed the permissions needed for the GameDataPacks overworld resources. Preserve the agreed credits and conditions.
+
+### 2.2 Earlier DS Pokémon overworld packs
+
+The repository also contains:
+- Gen 4 PurpleZaffre source pack, including a limited set of non-follower Pokémon sprites.
+- Gen 5 PurpleZaffre source pack, including a limited set of Pokémon overworld sprites.
+- Gen 4 VanillaSunshine pack, containing 235 files in its source directory, primarily human/NPC material.
+
+These DS packs are useful stylistic references and contain some Pokémon/object assets, but they do **not** provide a complete Gen 1–9 Pokémon overworld roster with matching shiny variants. The current filename audit found only a few explicitly named shiny Pokémon files in the Gen 4/5 source packs. Do not treat those as comprehensive shiny coverage.
+
+### 2.3 Environment tiles, objects and effects
+
+The current Gen 4 PurpleZaffre pack includes:
+- 11 files under `Autotiles/`, including flower and sea autotiles.
+- 47 files under `Animations & Others/`, including grass, beach, lake, snow, sparkle, waterfall, smoke and other effects.
+- A small number of object sprites in the official overworld folder, including rocks and selected special objects.
+- The Gen 4 VanillaSunshine folder includes some object art such as a tree and a rock.
+
+These files are useful components, but they do not amount to a complete, consistently indexed tileset library for all required biomes and map categories.
+
+### 2.4 Missing asset families in the current repository tree
+
+The repository tree has no dedicated top-level environment/tilemap collection such as `assets/tilesets/`, `assets/environment/` or `assets/maps/tiles/`. The audit also found no `assets/audio/` or `assets/sounds/` directory.
+
+The following families therefore remain incomplete or absent as organized asset collections:
+- Base ground: grass, dirt, paths, sand, stone, snow, mud and floor variants.
+- Terrain transitions: inner/outer corners, cliff edges, shoreline and path-to-ground transitions.
+- Nature: multiple tree families, bushes, flowers, tall grass, reeds, mushrooms and seasonal variants.
+- Obstacles and props: rocks, boulders, logs, fences, signs, bridges, lamps, benches and interactable objects.
+- Buildings and interiors: houses, shops, Pokémon facilities, caves, interiors, furniture and doors.
+- Animated environment: water, waterfalls, flowers, tall grass, weather/environment details.
+- Dedicated shiny reveal VFX and shiny reveal SFX.
+- General map tileset metadata: tile dimensions, layers, collision/interaction metadata, animation frames and source attribution.
+
+This is a repository-tree finding, not a claim that no such files exist on the owner's phone or in untracked downloads.
+
+## 3. World tileset acquisition direction
+
+The desired world look should remain coherent with the project's top-down pixel-art direction. The main logo/art reference is Pokémon Red/Blue, while the desired map readability and human overworld sprite references include DS-era Pokémon. A candidate tileset must be checked visually against those goals before bulk acquisition.
+
+Existing useful lead:
+- The already-imported Gen 4 DS pack's autotiles and effects should be catalogued and reused where they fit, rather than downloaded again.
+
+External candidate for visual review, not yet approved or imported:
+- The Pixel Nook, Retro RPG Overworld and Indoors: https://the-pixel-nook.itch.io/retro-rpg-overworld-and-indoors
+  - Its published description lists 16×16 nature tiles, tall/short grass, grass paths, sand, water, cliffs, trees, rocks, cactus, city props, industrial props and indoor furniture.
+  - Its visual compatibility with Sunset Arise, complete pack contents, permission scope and redistribution terms still need to be checked directly before acquisition.
+
+Other packs found during research are not automatically selected. In particular, avoid mixing incompatible tile scales, palettes, outlines, perspective or autotile conventions just because a pack contains many objects.
+
+**Acquisition rule:** do not import a candidate pack until its full preview, tile dimensions, animation format, source attribution and permission scope have been checked against the project. The owner's already-confirmed permissions for the existing GameDataPacks and DS sprite resources remain acknowledged; they are not extended by assumption to unrelated third-party tilesets.
+
+## 4. Shiny overworld presentation — owner requirement
+
+The owner wants a wild Pokémon to appear in its shiny palette **from its first visible overworld frame**, including when it emerges from tall grass. It must never appear normal first and recolor only after entering battle.
+
+Required behavior to carry into the encounter/rendering specifications:
+
+1. Resolve the Pokémon's shiny status as part of encounter-instance creation, before choosing its visible sprite.
+2. Select the matching shiny overworld asset before the spawn/emergence animation begins.
+3. Render the shiny sprite throughout the entire overworld presence and the transition into battle; the battle participant must retain the same shiny identity.
+4. Play a short shiny sparkle/chime sound once when the shiny Pokémon first becomes visible. Do not replay it every frame, on camera redraw, or merely because the player re-enters the same view.
+5. Display a brief, readable sparkle/star burst around the Pokémon at reveal. The effect must not obscure the Pokémon or make it difficult to identify.
+6. Keep the visual and sound effects separate from the Pokémon's normal idle/movement animation, so they can be triggered by the spawn/reveal event.
+7. Respect the player's sound settings and avoid overlapping repeated chimes when several shiny Pokémon appear at nearly the same instant.
+8. Keep the shiny flag stable through direct capture, battle admission, capture result and persistent Pokémon ownership. Do not reroll shiny status during a scene transition.
+
+**Implementation detail still open:** the exact sound file, sparkle animation, duration, mix/volume, concurrency limit and final shiny probability remain unselected. No existing shiny SFX file was found in the repository tree. The final sound/effect should be an asset with a documented source and permission scope, or an original effect created for the project.
+
+## 5. Follow-up resource work
+
+1. Catalogue the current Gen 4 autotiles/effects and object files, separating environment assets from NPC/character assets.
+2. Inspect the existing Gen 9 GameDataPacks shiny and normal sprite naming/mapping data, then produce a species/form-to-file manifest. This is a data audit, not a runtime test.
+3. Review candidate environment packs visually and compare their dimensions/palette/tileset conventions with the chosen map style.
+4. Acquire a complete environment collection only after the candidate is selected and its conditions are confirmed.
+5. Find or create a short shiny sparkle SFX and a small sparkle VFX; record attribution/permissions in the resource manifest.
+6. Keep all imports organized by asset family and preserve source packs separately from any converted/optimized runtime copies.
+
+## 6. Scope boundary
+
+This document does not approve an engine, map format, tile size, collision model, final encounter probability, sound design parameters or third-party pack. It records the repository inventory and the owner's explicit shiny presentation requirement. No code, test, prototype, benchmark, visual QA or runtime integration was performed.
