@@ -73,3 +73,10 @@ La relecture du document B1 a confirmé que son en-tête porte le statut « appr
 ### Fixtures B4 — approfondissement BA-06
 
 Le pack `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` formalise les exemples numériques B4 et les cas de participation, de réservistes et d'EV. Il distingue strictement les invariants B4 des propositions de floor/reliquat, de `s = 1`, d'admissibilité niveau 100 et des K.-O. sans auteur identifiable, qui restent à valider par le propriétaire. BA-06 reste ouvert pour les autres domaines B1–B8 et les fixtures génériques.
+
+
+### Extension du pack de fixtures V1.1 — 21 décembre 2026
+
+Le pack `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` comprend désormais des cas source-dérivés B2 (issue K.-O. simultané, équipe complète K.-O., dresseur déjà battu, sauvegarde sur état stable), B3 (Potion/action, absence d'effet, double et restriction Dominant) et B6 (vecteurs numériques de capture en combat sans capture critique et exemples de capture directe). Le catalogue CR-10 référence les nouveaux IDs.
+
+BA-06 reste ouvert : les cas B1 de formats et restrictions, la couverture élargie B2/B3, B5, B7/B8 et les cas génériques d'autorité/résultat doivent encore être complétés. Les données scénaristiques restent dépendantes du propriétaire. Aucun test n'a été exécuté.
