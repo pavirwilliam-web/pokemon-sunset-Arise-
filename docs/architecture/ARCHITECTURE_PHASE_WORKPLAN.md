@@ -183,3 +183,26 @@ Après sélection d'une architecture candidate et autorisation spécifique, pré
 - quitter/rejoindre une session et vérifier l'absence de corruption ou de fusion de campagnes.
 
 Ces essais sont des critères futurs uniquement. Aucun prototype, service, code réseau ou test n'est autorisé à ce stade.
+
+
+## 8. Déclinaison de l'architecture de référence provisoire
+
+La combinaison approuvée est désormais la base documentaire :
+- GDevelop : client et présentation, Web d'abord puis Android ;
+- Nakama : backend candidat pour identité, profils, sauvegardes, services sociaux et orchestration multijoueur ;
+- Pokémon Showdown : candidat à adaptation derrière un Battle Engine Adapter, sans intégration présumée.
+
+Le détail des frontières, flux, données, sécurité, versions et dépendances figure dans `PROVISIONAL_TECHNICAL_ARCHITECTURE.md`.
+
+### Travaux documentaires suivants
+1. Préparer une matrice de validation GDevelop couvrant workflow iPhone, scènes/cartes, collisions, événements, ressources, sauvegarde et export Web/Android.
+2. Préparer une matrice de conformité Showdown contre B1–B8, en identifiant explicitement les extensions et règles non couvertes.
+3. Préparer une matrice de validation Nakama pour identité, trois profils, synchronisation versionnée, conflits, idempotence et échanges atomiques.
+4. Préciser le modèle d'autorité des combats en ligne et la frontière d'exécution du simulateur.
+5. Formaliser les tests futurs de Présence parallèle et de réseau local Wi-Fi, sans les exécuter.
+
+### Limites impératives
+- Les matrices et critères restent documentaires.
+- Aucun POC, prototype, test pratique, clonage, import de code, achat, abonnement ou déploiement n'est autorisé par le présent plan.
+- Scénario et Pokédex régional restent en attente des fichiers du propriétaire.
+- Toute porte de preuve pratique exige un GO distinct et explicite.
