@@ -249,3 +249,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **Complément Version 1.28 — cohérence des événements et curseurs :** protocole cloud sync §17, contrat client/services §31 et persistance §7.2 définissent l'identité/portée du curseur, l'application contiguë, l'état local récupérable avant avancement, la frontière checkpoint/instantané et le repli autoritaire en cas de trou ou de curseur invalide. SAVE-14 et SYNC-18 à SYNC-24 ajoutent les critères documentaires. P2.08 reste ouverte ; rétention, transport, stockage/checkpoint physique et tests restent ouverts ; aucun POC.
+
+
+- **Complément Version 1.29 — restauration de branche sans recul de tête :** protocole cloud sync §18, persistance §4.5 et contrat client/services §32 imposent une nouvelle révision enfant de la tête cloud courante, la conservation immuable de la source, une revalidation conditionnelle au commit et une nouvelle décision explicite si la tête a changé. SAVE-15 et SYNC-25 à SYNC-29 ajoutent les critères documentaires. P2.08 reste ouverte ; atomicité physique, rétention des branches, UX et validation pratique restent à arbitrer ; aucun test/POC.
