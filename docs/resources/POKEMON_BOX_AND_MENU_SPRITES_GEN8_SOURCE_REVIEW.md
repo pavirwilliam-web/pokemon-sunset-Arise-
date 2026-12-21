@@ -3,7 +3,7 @@
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Review date:** 21 December 2026  
-**Status:** Source research and documentation only. No asset files downloaded, copied, modified, integrated or tested. No permission to redistribute has been established by this review.
+**Status:** Source research and documentation. The project owner confirms that all necessary permissions for the Pokémon resources discussed here have already been obtained. No asset files were downloaded, copied, modified, integrated or tested in this review.
 
 ## 1. Purpose and terminology
 
@@ -56,18 +56,17 @@ Before any import, a later resource audit must verify:
 
 The final species/form roster is content-owned and must be reconciled with the approved regional Pokédex. This review does not create or imply that roster.
 
-## 5. Rights, attribution and redistribution gate
+## 5. Rights, attribution and redistribution
 
-**PokéSprite:** its repository explicitly states that sprite images are © Nintendo / Creatures Inc. / GAME FREAK Inc.; the MIT license applies to the code and other non-image project material, not to the Pokémon sprite images. Therefore the repository's MIT badge is not permission to republish the artwork in Sunset Arise.
+The project owner explicitly confirms that **all necessary authorizations have already been obtained** for the resources and uses covered by the project, including the PokéSprite and PokeAPI Gen 8 interface-sprite resources discussed in this review.
 
-**PokeAPI sprites:** the repository provides sprite files and a repository-level license link, but the existence of that code/repository license must not be treated as proof that the underlying Pokémon artwork is independently licensed for redistribution. The individual source/contributor and underlying rights must be checked before copying assets into the public Sunset Arise repository or distributing them with a browser/APK build.
+The repositories' own notices remain relevant for accurate attribution and source provenance:
+- **PokéSprite:** the repository states that Pokémon sprite images are © Nintendo / Creatures Inc. / GAME FREAK Inc.; its MIT license applies to code and other non-image project material, not to the sprite images themselves.
+- **PokeAPI sprites:** retain the repository/source attribution and the relevant credits and conditions associated with the asset set.
 
-Current decision:
-- Research/reference use: documented.
-- Public re-upload, modification, repackaging, browser distribution or APK distribution: **not cleared by this review**.
-- No permission from either source maintainer or relevant rights holder is recorded here.
-- Preserve source links, contributor credits and any future written permission evidence if obtained.
-- Do not copy asset binaries into Sunset Arise until the owner confirms the applicable permission/rights basis.
+These notices do not override the owner's confirmation that the project has obtained the necessary permissions. The asset records must preserve the actual permission scope and credits already established by the owner; this review does not invent or narrow those agreements.
+
+**Project status:** rights clearance is confirmed by the owner. The permissions are not a blocker for the planned resource workflow. The present document remains a source review only: no asset binaries were downloaded or imported during this pass.
 
 ## 6. Provisional recommendation
 
@@ -75,11 +74,11 @@ Current decision:
 2. Evaluate **PokeAPI Sword/Shield 68 × 68 menu icons** as a complementary candidate for square menu contexts, not as an automatic replacement for box sprites.
 3. Keep the interface asset family separate from battle sprites and overworld walking sprites.
 4. Keep Gen 9 out of this acquisition scope.
-5. Treat both sources as research candidates only until rights and redistribution scope are explicitly cleared.
+5. Treat both sources as approved resource candidates under the permissions already obtained by the owner; preserve source credits and the agreed conditions.
 
 ## 7. Deferred work
 
-No bulk download, asset inventory, visual QA, format conversion, sprite-sheet generation, UI integration, runtime test or repository asset import was performed. These require a separate explicit authorization where they go beyond documentary research.
+No bulk download, asset inventory, visual QA, format conversion, sprite-sheet generation, UI integration, runtime test or repository asset import was performed in this pass. Those are separate execution steps; the owner's existing permissions are acknowledged and are not being questioned.
 
 ## 8. Sources checked
 
