@@ -238,3 +238,15 @@ Cette étape complète le modèle de comptes/profils/sauvegardes et les contrats
 **Dépendances toujours ouvertes :** audit multijoueur IA2, décision technique finale, scénario et Pokédex régional pour les structures exactes de contenu.
 
 **Suite documentaire :** consolider la matrice de traçabilité entre exigences de sauvegarde/réseau et ces contrats, puis réviser les arbitrages ouverts à la lumière du rapport multijoueur IA2 lorsqu'il sera livré.
+
+## 13. Précisions de traçabilité des exigences SAVE et NET
+
+La matrice détaillée de correspondance est disponible dans `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md`.
+
+Deux précisions sont importantes pour la suite :
+- **SAVE-02 — moments sûrs de sauvegarde :** le modèle de révision et de promotion est défini conceptuellement, mais la liste des états où une sauvegarde manuelle ou automatique est permise doit être reliée aux états réels du jeu (transition, dialogue, combat, échange, événement, etc.). Elle ne peut pas être inventée avant la consolidation des règles et du scénario.
+- **SAVE-04 — stockage navigateur et export/import :** avant mise en production, il faudra définir un parcours de secours complet : déclenchement explicite, sélection du profil cible, format/version, contrôle d'intégrité, protection du fichier, vérification de compatibilité, confirmation avant remplacement et conservation d'une révision valide en cas d'échec. Aucun format ou mécanisme technique n'est choisi ici.
+
+Les autres écarts structurants restent : autorité du match et preuve du résultat (NET-06), politique détaillée de présence (NET-09/12), modèle de menace et cycle de vie des données sensibles (NET-13/15).
+
+**Statut :** précisions documentaires uniquement ; aucun mécanisme de sauvegarde, export/import, test ou migration n'est implémenté.
