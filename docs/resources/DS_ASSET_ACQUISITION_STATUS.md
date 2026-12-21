@@ -64,7 +64,7 @@ The community battle SFX workflow completed successfully (run 50873036473): six 
 
 No Nintendo music files are in this repository. Music remains deferred for the owner to supply separately. No ROM, music dump or SDAT archive is to be uploaded as part of this acquisition pass.
 
-Pokémon cries are researched separately in [POKEMON_CRY_ACQUISITION_RESEARCH.md](POKEMON_CRY_ACQUISITION_RESEARCH.md). The preferred coverage candidate is PokeAPI/cries (Gen 1–9, OGG; 1,351 latest and 673 legacy files), but its CC0 file itself identifies the audio as copyrighted by The Pokémon Company and disclaims third-party rights clearance. No cries have been imported. ROM Kit can extract cries from supported Gen 3–5 games, but does not provide complete Gen 1–9 cry coverage.
+Pokémon cries are being imported from PokeAPI/cries through the new workflow `.github/workflows/import-pokemon-cries.yml` (run 50873947070; currently queued at last check). The project owner confirms that authorization has been received. The workflow is pinned to upstream commit `b3a9044bb839b5e3152aaa536c7b463a0fcf0140`, imports latest and legacy OGG folders, retains upstream README/LICENSE and records provenance/checksums. Do not mark the import complete until the run succeeds and the tree is verified. See [POKEMON_CRY_ACQUISITION_RESEARCH.md](POKEMON_CRY_ACQUISITION_RESEARCH.md). ROM Kit can extract cries from supported Gen 3–5 games as a local supplement.
 
 ## Next concrete work
 
