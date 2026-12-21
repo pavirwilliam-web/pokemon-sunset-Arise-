@@ -219,3 +219,21 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 
 ---
 **Rappel impératif :** DEC-24 est une architecture de référence provisoire approuvée, pas une validation technique finale ni une autorisation de développement. Aucun code, prototype, test pratique, déploiement, achat ou import d'assets n'est autorisé par sa publication.
+
+
+## 10. Déclinaison technique de DEC-24 — 21 décembre 2026
+
+**DEC-25 — Architecture technique de référence provisoire détaillée**
+
+- **Décision :** décliner GDevelop comme client de jeu, Nakama comme backend candidat, et Pokémon Showdown comme candidat à adaptation derrière un Battle Engine Adapter.
+- **Statut :** architecture documentaire détaillée ; non validée par prototype ou test.
+- **Frontière essentielle :** Nakama orchestre identité, profils, persistance et services multijoueurs ; le simulateur résout les combats via un adaptateur isolé. Ne pas supposer que le runtime Nakama exécute directement les dépendances Node.js de Showdown.
+- **Règle de données :** le simulateur renvoie un résultat structuré ; les services propriétaires valident et appliquent les conséquences persistantes.
+- **Règle de portabilité :** contrats métier, données et règles restent séparés des API GDevelop/Nakama/Showdown.
+- **Présence parallèle :** seule une liste blanche de données sociales est répliquée ; les campagnes, quêtes, PNJ, rencontres, équipes et inventaires restent individuels.
+- **Toujours ouvert :** organisation interne GDevelop, runtime/hébergement de l'adaptateur Showdown, autorité exacte du combat, schéma de stockage, transports, hébergeur, coûts et capacités réelles.
+- **Preuves futures :** portes A à E décrites dans `PROVISIONAL_TECHNICAL_ARCHITECTURE.md`.
+- **Interdiction maintenue :** aucun clonage, import, code, POC, test pratique, achat ou déploiement sans autorisation distincte.
+- **Dépendances en attente :** scénario/Pokédex régional restent à fournir par le propriétaire.
+
+**Prochaine étape documentaire de ChatGPT :** préparer les matrices de validation traçables GDevelop, Nakama et Showdown/B1–B8. Ne lancer aucune preuve pratique sans GO distinct.
