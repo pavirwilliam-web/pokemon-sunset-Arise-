@@ -88,3 +88,17 @@ Les points suivants nécessitent l'arbitrage fonctionnel P1 :
 
 Cette revue n'approuve aucune valeur et ne ferme aucun point du brief.
 
+
+
+## 10. Complément P2 — actions non offensives
+
+La trace [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](architecture/B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §9, détaille les hazards, Protect/King's Shield, Tailwind/Trick Room, statuts, Taunt, boosts, soutien et récupération. Cette extension prépare les fixtures et ne ferme aucun arbitrage.
+
+P1 doit notamment décider :
+- si le profil inspiré reprend seulement quelques familles non offensives ou un sous-ensemble de branches conditionnelles ;
+- si le profil fidèle documentaire reprend les valeurs et probabilités publiées lorsqu'elles sont applicables au roster et aux règles Gen 9 ;
+- quelles interactions de terrain, partenaires, objets, talents et immunités sont présentes dans Sunset Arise ;
+- comment traiter les seuils exacts non spécifiés et les tirages probabilistes dont l'ordre/indépendance ne sont pas documentés ;
+- si la récupération, les hazards et le contrôle de vitesse font partie du périmètre des deux profils.
+
+Aucun score, seuil ou comportement n'est approuvé par ce complément P2. La frontière d'information P1-11-A/B reste inchangée ; aucun accès à des informations cachées n'est autorisé par cette analyse.
