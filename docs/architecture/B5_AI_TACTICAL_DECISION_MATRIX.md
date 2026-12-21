@@ -171,3 +171,94 @@ Le dossier actuel ne fixe pas, dans les documents B5 consultés, une table numé
 - les résultats sont reproductibles et aucune pondération ne modifie les règles normales du jeu.
 
 **Conclusion d'audit :** B5 décrit correctement les dimensions tactiques, les contraintes d'information et les familles de décisions, mais ne fournit pas de calibration numérique prête à implémenter. Le manque n'est pas un unique « poids global » : il couvre au moins les douze familles du registre §9.1, ainsi que les profils de rencontre et les seuils de changement/soin. Aucun coefficient ne doit être inventé par P2. La calibration et l'arbitrage fonctionnel restent ouverts côté P1 ; le benchmark et les preuves d'exécution restent à réaliser. Aucun test, POC ou benchmark n'a été exécuté par cet audit.
+
+
+## 10. Référence externe Run & Bun 1.07 — extraction numérique vérifiable
+
+**Sources consultées le 21 décembre 2026 :**
+- Croven, *Pokémon Run and Bun (1.07) AI document*, copie consultable sur Scribd : https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07
+- Nuzlocke Atlas, page Run & Bun, version 1.07 et liens vers la documentation : https://nuzlockeatlas.com/run-and-bun/
+- Tableur *Post-KO Switch-in AI* : https://docs.google.com/spreadsheets/d/12lf3HKbiAaMdpIK6caS2n3mA0CE4RJtOfMtpy7zpHgc/edit (titre et existence du document confirmés, contenu des cellules non extractible dans la consultation présente).
+
+**Qualification de la preuve :** le guide AI est un document communautaire attribué à Croven, qui remercie plusieurs contributeurs dont Dekzeh. Son auteur précise lui-même qu'il n'est pas exhaustif et que des erreurs ou omissions sont possibles. Il documente des scores et comportements observés/rapportés, mais ce n'est ni le code source vérifié de l'IA ni une preuve d'exécution indépendante. La page Nuzlocke Atlas confirme le rattachement de la documentation à Run & Bun 1.07 et décrit la logique générale. Les chiffres ci-dessous sont donc des **valeurs de référence documentaire**, pas des constantes certifiées par reverse-engineering du code.
+
+### 10.1 Architecture de décision documentée
+
+| Élément | Comportement décrit | Portée / réserve |
+|---|---|---|
+| Connaissance initiale | L'IA connaît au début du combat les statistiques, attaques et talents de toute l'équipe du joueur. | Cette propriété est spécifique à la référence Run & Bun ; elle ne doit pas être importée dans Sunset Arise si la matrice d'accès B5 ne l'autorise pas. |
+| Évaluation des actions | Un score est calculé pour chaque attaque/action pertinente ; le score maximal est choisi. | Le guide ne prétend pas lister chaque coup ni chaque cas. |
+| Égalités | Choix aléatoire parmi les actions de score égal. | La source ne décrit pas ici le contrat RNG interne complet. |
+| Doubles | Score calculé pour chaque couple action-cible possible. | Il s'agit d'une évaluation action + cible, pas seulement d'un score d'attaque isolé. |
+| Score non offensif de base | La plupart des actions non offensives commencent à +6. | Des exceptions et règles spécifiques par capacité sont documentées. |
+| Scores probabilistes | Certaines valeurs sont tirées selon des probabilités (par exemple 80/20 ou 50/50). | Le score n'est donc pas toujours une constante déterministe pour une situation donnée. |
+
+### 10.2 Barème offensif général publié
+
+| Situation | Score documenté | Décomposition |
+|---|---:|---|
+| Attaque ayant le plus haut dégât calculé | +6 ou +8 | Environ 80 % / 20 % |
+| K.-O. alors que l'IA agit après la cible (« slow kill ») | +9 ou +11 | Environ 80 % / 20 % |
+| K.-O. avant la cible (« fast kill ») | +12 ou +14 | Environ 80 % / 20 % |
+| Bonus de K.-O. lié à l'ordre | +6 si l'IA est plus rapide ou utilise une priorité qui agit avant ; +3 si elle est plus lente | S'ajoute au score de base correspondant ; le guide traite les égalités de vitesse comme « plus rapide » pour cette vérification |
+| Talent d'accumulation après K.-O. (Moxie, Beast Boost, Chilling Neigh, Grim Neigh) | +1 | Bonus additionnel |
+| Attaque à forte chance de critique et super efficace | +1 | Appliqué dans 50 % des cas décrits |
+| Attaque prioritaire si l'IA est plus lente et serait mise K.-O. | +11 | Bonus additionnel indiqué par le guide |
+
+**Lecture importante :** les valeurs +9/+11 et +12/+14 ne sont pas des « scores absolus universels » ; elles résultent du barème de l'attaque la mieux notée et du bonus conditionnel de K.-O. Le guide décrit des ajouts qui se cumulent. Il faut préserver cette distinction dans toute comparaison.
+
+### 10.3 Exemples de scores spécifiques publiés
+
+| Famille / action | Valeur documentée | Condition essentielle |
+|---|---:|---|
+| Stealth Rock / Spikes / Toxic Spikes | Premier tour : +8 (25 %) ou +9 (75 %) ; tours suivants : +6 (25 %) ou +7 (75 %) | Si des couches correspondantes existent déjà, réduction de 1 selon le guide. |
+| Sticky Web | Premier tour : +9 (25 %) ou +12 (75 %) ; ensuite : +6 (25 %) ou +9 (75 %) | Score dépendant du moment de pose. |
+| Protect / King's Shield | Base +6 | Ajustements liés aux statuts, au premier tour actif, au statut de l'adversaire et à l'utilisation précédente ; répétition peut imposer -20. |
+| Tailwind | +9 si l'IA ou son partenaire est plus lent qu'un Pokémon joueur présent ; sinon +5 | Dépend du rapport de vitesse sur le terrain. |
+| Trick Room | +10 si l'IA ou son partenaire est plus lent qu'un Pokémon joueur ; sinon +5 | -20 si Trick Room est déjà actif. |
+| Fake Out | +9 | Premier tour de présence, sous réserve des talents ciblés mentionnés. |
+| Helping Hand / Follow Me | +6 | Certaines combinaisons avec l'action du partenaire sont interdites. |
+| Thunder Wave et paralysie équivalente | +8 si la paralysie change le rapport de vitesse ou active une synergie décrite ; sinon +7 | Puis pénalité aléatoire de -1 dans 50 % des cas. |
+| Will-O-Wisp | Base +6 | Environ 37 % des évaluations ajoutent des bonus conditionnels (+1 selon attaque physique adverse et/ou Hex) ; le reste conserve +6. |
+| Sommeil non offensif | Base +6 | 25 % des évaluations vérifient des synergies et peuvent ajouter jusqu'à +3 ; 75 % restent à +6. |
+| Renforcement offensif | Base +6 | +3 si la cible est neutralisée ; -5 dans une condition de menace de 2HKO lorsque l'IA est plus lente. |
+| Renforcement défensif | Base +6 | -5 si l'IA est plus lente et mise en 2HKO ; environ 95 % des évaluations appliquent certains bonus conditionnels. |
+| Agility / Rock Polish / Autotomize | +7 si l'IA est plus lente ; -20 sinon | Règle explicitement conditionnelle à la vitesse. |
+| Belly Drum | +9 si la cible est neutralisée ; +8 si l'IA survit au K.-O. après le boost ; sinon +4 | Le guide indique que la baie Sitrus est prise en compte. |
+| Récupération standard | +7 si la fonction « Should AI Recover » retourne vrai ; +5 sinon | -20 à PV max ; -6 à partir de 85 % PV. |
+| Rest | +8 si récupération jugée utile et condition de soutien au sommeil satisfaite ; +7 si utile sans cette condition ; +5 sinon | Logique conditionnelle détaillée dans le guide. |
+| Taunt | +9 dans certains cas (notamment Trick Room à empêcher ou Aurora Veil/Defog) ; sinon +5 | Dépend de la cible et de la vitesse. |
+| Counter / Mirror Coat | Base +6 | -20 si la cible peut mettre K.-O. l'IA sans Sturdy/Sash ; autres ajustements conditionnels de +2 ou -1. |
+
+Cette table est un échantillon de règles effectivement visibles dans le guide, pas une transcription exhaustive de ses 19 pages. Les cas non listés ne doivent pas être extrapolés.
+
+### 10.4 Changement volontaire : règles explicites retrouvées
+
+Le guide décrit une politique volontairement restrictive en combat simple :
+1. L'IA doit n'avoir que des actions inefficaces, avec un score inférieur ou égal à -5 ; le document cite notamment Encore, l'épuisement de PP et un objet Choix comme causes possibles.
+2. Une réserve doit satisfaire un critère de survie et de vitesse face au Pokémon joueur : soit plus rapide sans être mise K.-O., soit plus lente sans être mise en 2HKO.
+3. Le Pokémon actif de l'IA ne doit pas déjà être sous 50 % de PV.
+4. Si ces conditions sont réunies, l'IA a 50 % de chance de changer.
+5. Le choix de la réserve suit la logique de remplacement après K.-O., avec une restriction additionnelle liée au deuxième critère.
+
+Le guide signale lui-même un bug dans l'implémentation de la deuxième condition : après avoir trouvé une réserve plus rapide, le contrôle peut considérer à tort les suivantes comme plus rapides. Il indique aussi que l'IA ne change normalement jamais en double, sauf cas particuliers tels que Perish Song.
+
+**Conséquence pour Sunset Arise :** la politique de switch Run & Bun peut servir de référence comportementale (switch rare, conditionné à l'absence d'action utile et à la viabilité d'une entrée), mais le bug signalé ne doit évidemment pas être reproduit. La probabilité de 50 % et les seuils de PV/2HKO sont des paramètres externes à soumettre à P1, pas des choix P2.
+
+### 10.5 Remplacement après K.-O. : limite de l'extraction
+
+La documentation Nuzlocke Atlas référence séparément un tableur *Post-KO Switch-in AI*, ce qui confirme que la sélection du remplaçant est une logique documentée distincte. Le contenu des cellules du tableur n'a pas été rendu accessible par l'outil de consultation utilisé ; aucun barème de remplacement (valeurs, coefficients ou seuils) n'est donc reproduit ici.
+
+**À ne pas confondre :** la règle de changement volontaire ci-dessus indique que Run & Bun réutilise la logique de remplacement après K.-O. pour choisir une entrée. Elle ne révèle pas, à elle seule, le détail de cette logique.
+
+### 10.6 Limites et décisions réservées à P1
+
+- Les valeurs et probabilités de ce chapitre sont uniquement des références Run & Bun 1.07 rapportées par le guide communautaire.
+- Les scores de base, bonus et pénalités doivent être conservés comme opérations distinctes dans une éventuelle comparaison ; ne pas réduire prématurément les règles à un seul tableau de « poids ».
+- Le guide est déclaré non exhaustif et signale des bugs ; les cas omis ou incertains ne sont pas des règles confirmées.
+- La connaissance complète de l'équipe du joueur dans Run & Bun est incompatible avec les restrictions d'information B5 si elle révèle des données non autorisées dans Sunset Arise.
+- Aucun chiffre Run & Bun n'est adopté comme coefficient Sunset Arise dans cette section.
+- La fidélité fonctionnelle et le choix de deux profils de difficulté relèvent de P1 ; P2 fournit ici une extraction, une traçabilité et les contraintes d'architecture.
+- Le tableur de remplacement doit être consulté directement ou exporté par une source accessible avant de prétendre avoir reproduit son algorithme.
+
+**Conclusion de la section 10 :** l'extraction confirme un système additif, conditionnel et partiellement probabiliste, avec un barème général explicite pour dégâts et K.-O., des règles distinctes pour plusieurs actions non offensives, et une politique de switch volontaire restrictive. Elle ne permet pas encore de reconstituer intégralement l'IA Run & Bun : le guide est incomplet par déclaration de son auteur et le tableur de remplacement n'a pas pu être lu. Aucun test, benchmark, POC ou code Run & Bun n'a été exécuté.
