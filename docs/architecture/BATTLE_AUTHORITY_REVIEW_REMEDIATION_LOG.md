@@ -130,3 +130,10 @@ Le pack V1.7 élargit les cas B2 (priorité d'événement, fuite interdite, capt
 ### Fixtures B4/B5 — actualisation source V1.9
 
 Les SHA B4/B5 du manifeste ont été actualisés aux blobs courants. B5 §8.2 clarifie que le scouting avancé est le seul moyen éventuel d'accéder à l'équipe complète, uniquement s'il est approuvé et déclaré dans la rencontre ; la fixture IA par défaut reste alignée. B4 clarifie la chronologie par K.-O. ; le pack ajoute les cas de participation tardive, de participant remplacé qui porte le K.-O., de distribution Multi Exp activée/désactivée et de montée de niveau entre K.-O. Les éléments identifiés comme propositions restent soumis au propriétaire. Aucun test exécuté.
+
+
+## 8. Addendum P2.10 — extension documentaire B2/B3 (pack V1.10)
+
+BA-06 a été renforcé par des fixtures B2 couvrant les quatre modes de déclenchement documentés, l'échec et l'interdiction de capture, le cas sans Ball, l'égalité, les restrictions boss/gardiens et la persistance au retour. B3 couvre désormais davantage d'effets nommés et de limites : restauration maximale, PP, rappels, confusion, taux critique, précision, plafonds sans effet, cibles de réserve, ordre de résolution et exclusions. Les sources B2/B3 ont été relues et leurs SHA n'ont pas changé.
+
+**Statut BA-06 :** toujours partiel. Le séquencement tactique complet ne peut pas être spécifié à partir de B2 seul ; il faut une définition fonctionnelle/technique sans inventer l'ordre. La liste finale d'objets de Sunset Arise, le système d'amitié et les matrices exhaustives B7/B8 restent ouverts. Aucun code, test, POC ou validation pratique n'a été réalisé.
