@@ -73,3 +73,18 @@ Ces documents ne ferment aucun arbitrage du présent brief. Le propriétaire doi
 ## 8. Trace détaillée des calculs Run & Bun
 
 P2 a ajouté [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](architecture/B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), qui décompose les couches offensives, les exceptions de moves, les tirages probabilistes et le sous-algorithme « Should AI Recover ». Cette trace sert de référence technique préparatoire pour les fixtures après arbitrage. Elle ne modifie pas les décisions attendues de P1 et ne constitue pas une preuve d'exécution de l'IA originale.
+
+
+## 9. Branches de moves spéciaux — revue P1 requise
+
+P2 a détaillé dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](architecture/B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md) §8 les branches de Pursuit, Sucker Punch, Fell Stinger, Future Sight, Relic Song, Rollout, Counter/Mirror Coat, Shell Smash, Belly Drum et Coaching. Les distinctions « bonus additif », « score total spécial », « score fixe » et « pénalité probabiliste » sont explicitées pour prévenir les doubles additions.
+
+Les points suivants nécessitent l'arbitrage fonctionnel P1 :
+- quelles branches existent réellement dans le roster et les rencontres Sunset Arise ;
+- quelles branches sont retenues dans le profil inspiré ;
+- quelles branches sont requises pour le profil fidèle documenté ;
+- comment adapter les règles dépendantes d'une forme, d'un talent, d'un objet ou d'un partenaire ;
+- comment traiter les cumuls/ordres de tirage qui ne sont pas entièrement établis par la documentation.
+
+Cette revue n'approuve aucune valeur et ne ferme aucun point du brief.
+
