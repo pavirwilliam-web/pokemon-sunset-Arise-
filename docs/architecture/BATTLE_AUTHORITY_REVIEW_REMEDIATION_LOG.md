@@ -80,3 +80,8 @@ Le pack `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` formalise les exemples numériques
 Le pack `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` comprend désormais des cas source-dérivés B2 (issue K.-O. simultané, équipe complète K.-O., dresseur déjà battu, sauvegarde sur état stable), B3 (Potion/action, absence d'effet, double et restriction Dominant) et B6 (vecteurs numériques de capture en combat sans capture critique et exemples de capture directe). Le catalogue CR-10 référence les nouveaux IDs.
 
 BA-06 reste ouvert : les cas B1 de formats et restrictions, la couverture élargie B2/B3, B5, B7/B8 et les cas génériques d'autorité/résultat doivent encore être complétés. Les données scénaristiques restent dépendantes du propriétaire. Aucun test n'a été exécuté.
+
+
+### Rafraîchissement du manifeste source CR-10 — 21 décembre 2026
+
+La vérification du manifeste initial a détecté des SHA obsolètes pour B2, B4, B5 et B7. Le tableau du catalogue CR-10 §6 a été actualisé avec les SHA des fichiers actuels du dépôt. Les fixtures V1.1 conservent leur propre manifeste exact dans le pack. Toute nouvelle modification d'une source B1–B8 impose une revue de ses cas dépendants.
