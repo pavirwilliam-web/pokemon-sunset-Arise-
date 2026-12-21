@@ -1,0 +1,113 @@
+# Feuille de route maîtresse et état officiel — Pokémon Sunset Arise
+
+**Version :** 1.0  
+**Date de référence :** 21 décembre 2026  
+**Dépôt :** https://github.com/pavirwilliam-web/pokemon-sunset-Arise-  
+**Statut global :** préparation documentaire et architecture ; aucun prototype du jeu ni développement de production commencé.
+
+> **Règle de référence :** ce document est la source unique pour répondre à « où en est le projet ? ». Les autres documents restent les sources détaillées de leur domaine, mais ne créent pas une nouvelle feuille de route. Lorsqu'une évolution est nécessaire, on met à jour cette feuille de route en conservant les mêmes phases et identifiants.
+
+## 1. Comment lire et maintenir cette feuille de route
+
+- Les phases et leurs identifiants sont stables. On ne les renumérote pas à chaque nouvelle découverte.
+- Une tâche nouvelle est rattachée à une phase existante. Une phase n'est ajoutée que si elle représente une vraie étape du cycle de vie qui n'est couverte par aucune phase.
+- Une tâche peut être ajoutée, divisée, fusionnée ou retirée, mais le motif et l'impact sur le plan doivent être consignés ici.
+- Les statuts sont : **Terminé**, **En cours**, **À faire**, **En attente du propriétaire**, **Bloqué**, **Non commencé**.
+- « Documenté » ne veut pas dire « décidé », « implémenté », « testé » ou « validé en pratique ».
+- Une phase n'est terminée que lorsque ses critères de sortie sont vérifiés. Une simple liste de documents créés ne suffit pas.
+- Les GO du propriétaire restent nécessaires pour les prototypes, tests pratiques, intégrations, développement, déploiement et toute mission IA2 qui dépasse une autorisation déjà donnée.
+
+## 2. Les phases globales officielles
+
+| ID | Phase | Contenu et résultat attendu | Critère de sortie |
+|---|---|---|---|
+| P0 | Vision, périmètre et décisions produit | Vision du jeu, plateformes cibles, expérience souhaitée, règles majeures, priorités et contraintes du propriétaire. | Les décisions structurantes sont consignées ; les éléments qui relèvent encore du scénario ou d'un choix du propriétaire sont explicitement identifiés. |
+| P1 | Documentation fonctionnelle du jeu | Spécifications des systèmes : exploration, Pokémon visibles, capture, combats, progression, objets, économie, arènes, événements, sauvegardes, social et règles particulières. | Les systèmes nécessaires au premier périmètre jouable sont décrits sans contradictions majeures ; les règles non tranchées sont enregistrées. |
+| P2 | Architecture logique, contrats et sécurité | Domaines, responsabilités, flux, contrats client/services, identité, profils, sauvegardes, synchronisation, autorité des combats, multijoueur, sécurité et exigences non fonctionnelles. | Les contrats essentiels sont cohérents, les revues sont traitées, les frontières et décisions ouvertes sont explicites, et les risques bloquants sont connus. |
+| P3 | Contenus, données et ressources | Intégration du scénario fourni par le propriétaire, Pokédex régional, cartes, personnages, dialogues, événements, données Pokémon, sprites, sons, UI et preuves de provenance/licence. | Les contenus du premier périmètre sont présents, structurés, attribués à leurs sources et exploitables dans le pipeline retenu. |
+| P4 | Choix définitif du moteur et de la pile technique | Comparaison finale des moteurs et services, compatibilité iPhone/Web, workflow, backend, combat, stockage, coûts, licences et distribution. | Le propriétaire approuve une pile cohérente avec les besoins et les contraintes ; les responsabilités de chaque composant sont définies. |
+| P5 | Validation pratique et prototype technique | POC autorisés : édition depuis iPhone, scène top-down, collisions, événements, combat, sauvegarde, connexion, synchronisation, performance, export Web et essai Android si pertinent. | Les scénarios de validation prioritaires réussissent sur les appareils/environnements ciblés ; les limites et coûts sont mesurés ; décision documentée de poursuivre ou de changer de solution. |
+| P6 | Prototype jouable / tranche verticale | Une petite portion représentative du jeu, de l'écran titre à une zone jouable, avec déplacement, interaction, Pokémon, combat, capture, progression et sauvegarde. | La tranche est jouable de bout en bout, sur navigateur mobile, et démontre que le pipeline de création et de mise à jour fonctionne. |
+| P7 | Production du contenu et des systèmes complets | Construction des régions/cartes, scénario, quêtes, PNJ, équipes, rencontres, combats, économie, progression, UI, audio et contenu final. | Le contenu prévu pour la version cible est intégré ; les systèmes fonctionnent ensemble ; les éléments manquants sont explicitement arbitrés. |
+| P8 | Intégration en ligne et fonctionnalités multi-appareils | Comptes, profils, progression Web/Android, sauvegardes cloud, échanges, combats en ligne, présence sociale, invitations et mode local Android prévu. | Les parcours multi-appareils et réseau passent les tests fonctionnels, de sécurité, de reprise et de cohérence. |
+| P9 | Assurance qualité, équilibrage et préparation de sortie | Tests fonctionnels, régressions, sécurité, performance, compatibilité navigateurs/appareils, équilibrage, accessibilité, sauvegarde/restauration et corrections. | Aucun défaut bloquant connu ; critères de sortie, capacité, restauration et expérience sont acceptés par le propriétaire. |
+| P10 | Publication Web | Hébergement, domaine éventuel, builds, sauvegardes, observabilité, support, politique de mise à jour et mise en ligne navigateur. | Version Web publiée, accessible et surveillée ; procédure de mise à jour et de retour arrière vérifiée. |
+| P11 | Application Android (APK) | Emballage ou client Android propre, compte partagé, progression synchronisée, tests appareils, distribution et mises à jour. | APK signé et testé ; parcours compte/sauvegarde et fonctionnalités Android annoncées sont validés. |
+| P12 | Version Windows (optionnelle) | Étude puis production d'un exécutable Windows si le propriétaire maintient cette priorité. | Version Windows distribuable et testée, sans compromettre les versions Web et Android. |
+
+**Dépendances importantes :**
+- P3 et P4 avancent en partie en parallèle : le scénario détaillé et le Pokédex régional sont nécessaires à la production du contenu, mais ne doivent pas empêcher l'étude ni le choix raisonné du moteur.
+- P5 exige un moteur/candidat suffisamment défini et un GO pratique distinct. POC ne signifie pas démarrage de la production complète.
+- P6 est le passage entre faisabilité technique et production à grande échelle.
+- P8 est préparée dans P2, mais son intégration réelle arrive après qu'un client jouable existe.
+- P11 dépend de la stabilisation de la version Web ; P12 reste optionnelle et ultérieure.
+
+## 3. État officiel au 21 décembre 2026
+
+| Phase | Statut | État précis et preuves |
+|---|---|---|
+| P0 — Vision et périmètre | **Terminé, avec mises à jour continues** | Vision, priorité navigateur mobile, workflow depuis iPhone, compte/progression partagés, multijoueur souhaité et grandes orientations de gameplay sont documentés. Les décisions nouvelles du propriétaire sont intégrées au fil de l'eau. |
+| P1 — Documentation fonctionnelle | **En cours** | Plusieurs spécifications et contrats de systèmes existent. La consolidation, les cohérences inter-systèmes et les règles encore ouvertes restent à traiter. Le scénario détaillé et le Pokédex régional ne sont pas encore intégrés. |
+| P2 — Architecture et sécurité | **En cours** | Architecture logique, contrats, persistance, responsabilités, traçabilité, exigences et modèles de menaces sont documentés. Les revues ont révélé des réserves et arbitrages à traiter ; la conception n'est donc pas déclarée close. |
+| P3 — Contenus et ressources | **Partiellement documenté / intégration en attente** | Des audits et inventaires de ressources existent. Le scénario et le Pokédex régional attendent les fichiers du propriétaire. La validation des droits et la couverture finale des ressources restent à consolider. |
+| P4 — Choix moteur/pile | **À faire** | Des candidats et audits existent ; aucune pile définitive n'est approuvée. GDevelop/Nakama/Showdown constituent une piste architecturale provisoire, pas un choix validé. |
+| P5 — Validation pratique / POC | **Non commencé** | L'audit de validation pratique indique explicitement qu'aucun test iPhone, serveur, simulateur ou intégration Sunset Arise n'a été exécuté. |
+| P6 — Prototype jouable | **Non commencé** | Aucun prototype jouable Sunset Arise n'existe. |
+| P7 — Production complète | **Non commencée** | Aucun développement de production du jeu n'a commencé. |
+| P8 — Intégration en ligne | **Non commencée** | Les contrats et besoins sont documentés en partie ; aucun backend Sunset Arise ni flux réel Web/Android n'est déployé. |
+| P9 — QA et préparation sortie | **Non commencé** | Aucun cycle QA du jeu n'a été effectué. |
+| P10 — Publication Web | **Non commencée** | Aucun build ni déploiement jouable de Sunset Arise. |
+| P11 — APK Android | **Non commencé** | Aucun APK Sunset Arise produit. |
+| P12 — Windows | **Non commencé / optionnel** | Aucun exécutable produit ; priorité après Web et Android. |
+
+### Position exacte du projet
+
+**Nous sommes dans P1 + P2, avec P3 préparée partiellement.** Le travail actuel est encore documentaire : finir les spécifications et les contrats, intégrer les résultats des revues, clarifier les décisions ouvertes, puis préparer le choix final de la pile technique (P4).
+
+Le projet n'est donc ni au stade prototype, ni au stade développement du jeu. Il ne faut pas annoncer de pourcentage global : les phases n'ont pas le même poids et aucun calcul pondéré approuvé n'existe.
+
+## 4. Travaux récents et état des revues
+
+### Architecture Identité / Profils
+- Contrat : [IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md](architecture/IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md).
+- Modèle de menaces : [IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md](architecture/IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md).
+- Traçabilité : [REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md](architecture/REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md).
+- Frontières entre domaines : [DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md](architecture/DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md).
+- Revue indépendante IA2 : [IA2_IDENTITY_PROFILE_AUTHORIZATION_REVIEW.md](architecture/IA2_IDENTITY_PROFILE_AUTHORIZATION_REVIEW.md).
+
+**IA numéro 2 :** le propriétaire indique que la mission de revue Identité/Profils est terminée et que Lia numéro deux attend les prochaines instructions. Le rapport est bien présent dans le dépôt. Son verdict est « cohérent avec réserves importantes » ; il relève notamment la liaison d'identité, l'anti-énumération, les opérations en cours lors d'une révocation, les accès support, les versions clientes, le cycle de vie des profils et les journaux d'audit. La revue est documentaire uniquement : aucun test ni validation technique. La prochaine action de coordination est d'examiner et traiter ce rapport avant de définir une nouvelle mission. Aucune nouvelle mission n'est créée par cette feuille de route.
+
+### Validation pratique
+- [PRACTICAL_VALIDATION_STATUS_AUDIT.md](architecture/PRACTICAL_VALIDATION_STATUS_AUDIT.md) : GDevelop, Nakama, Showdown et leur combinaison restent non validés en pratique.
+- Les GO nécessaires à POC/tests ne sont pas inclus dans le présent statut.
+
+### Registre des décisions et arbitrages
+- [TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md](architecture/TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md) : seuils techniques et choix réservés au propriétaire.
+- Les décisions ouvertes sont conservées dans les registres spécialisés ; cette feuille de route indique leur phase, sans les recopier ni les trancher.
+
+## 5. Prochaines actions dans l'ordre — sans changer les phases
+
+1. Examiner le rapport IA2 Identité/Profils et enregistrer les corrections/arbitrages nécessaires dans les documents propriétaires.
+2. Continuer la fermeture documentaire de P1 : vérifier les systèmes et règles encore incomplets, sans inventer le scénario ni le Pokédex régional.
+3. Continuer P2 : traiter les écarts entre contrats, responsabilités, persistance, sécurité et autorité des combats ; garder les choix technologiques ouverts tant que les critères ne sont pas satisfaits.
+4. Mettre à jour les inventaires P3 uniquement à partir des ressources réellement disponibles et des preuves de provenance/licence ; attendre les fichiers du propriétaire pour le scénario et le Pokédex régional.
+5. Préparer la décision P4 : comparer les candidats selon les critères du projet, les coûts, le workflow iPhone, les possibilités Web/Android et les besoins réseau.
+6. Présenter au propriétaire un bilan de préparation et demander ses arbitrages/GO avant P5.
+
+Ces actions sont l'ordre de travail actuel, pas une nouvelle liste de phases. Elles seront remplacées par les prochaines actions de la même phase une fois terminées.
+
+## 6. Règle de compte rendu pour les prochaines demandes « où en est-on ? »
+
+À chaque demande de statut :
+1. repartir de ce document ;
+2. afficher les mêmes phases P0 à P12 dans le même ordre ;
+3. ne modifier que les statuts et preuves réellement nouveaux ;
+4. signaler séparément les changements de périmètre, les tâches ajoutées/retirées et leur justification ;
+5. donner la phase active et la prochaine action concrète ;
+6. ne jamais transformer une recherche documentaire en test pratique, ni une spécification en fonctionnalité implémentée.
+
+Le document [GLOBAL_INVENTORY_AND_ROADMAP.md](GLOBAL_INVENTORY_AND_ROADMAP.md) reste l'inventaire détaillé historique des moyens et ressources. En cas de différence de statut quotidien, **la présente feuille de route maîtresse fait foi** ; les documents spécialisés restent la preuve détaillée de chaque sujet.
+
+## 7. Historique des changements de la feuille de route
+
+- **2026-12-21 — Version 1.0 :** création de la feuille de route maîtresse P0–P12, fixation des critères de sortie, état initial des phases et règle de mise à jour stable. Aucun moteur n'est choisi et aucun travail pratique n'est autorisé par cette création.
