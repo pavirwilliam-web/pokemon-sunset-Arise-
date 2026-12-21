@@ -107,6 +107,48 @@ La liste des objets concernés, les capacités de terrain effectivement retenues
 
 Les règles d'utilisation des objets en combat restent définies dans les documents de combat concernés ; ce document porte sur leur usage et les interactions hors combat.
 
+### 5.1 Familles d'interaction et règles déjà établies
+
+Pour éviter de confondre des comportements distincts, les interactions hors combat sont classées fonctionnellement comme suit. Cette classification organise les règles et les données de contenu ; elle ne crée pas de nouveaux personnages, objets, obstacles ou services.
+
+| Famille | Portée fonctionnelle | État de la règle |
+|---|---|---|
+| Dialogue / interrogation d'un PNJ | Le joueur approche un PNJ et peut interagir avec lui ; le dialogue et ses conséquences viennent du scénario. | Interaction de principe validée ; déclencheur précis et dialogue dépendants du contenu. |
+| Service d'un PNJ | Fonction de jeu proposée par un PNJ (ex. soin, commerce ou autre service déjà défini). | Les services sont mentionnés ; catalogue, accès, conditions et séquence d'utilisation doivent être sourcés dans leur spécification ou le scénario. |
+| Objet / élément de décor | Examiner ou utiliser un élément interactif, y compris un objet caché. | Existence possible validée ; emplacement, découverte, conditions et récompense dépendants du contenu. |
+| Passage / transition | Entrée, porte, bâtiment ou connexion entre zones. | Le passage doit conduire au point d'arrivée défini par les données de carte/scénario ; activation détaillée et coordonnées restent liées au contenu et au moteur. |
+| Obstacle / capacité de terrain | Interaction avec un obstacle ou usage éventuel d'une capacité de terrain. | Prise en charge conceptuelle seulement ; capacités et obstacles réellement retenus non arrêtés. |
+| Rencontre spéciale par interaction directe | Interaction directe avec un Pokémon dominant pour commencer le combat. | Règle déjà explicite dans B2 ; ne pas la remplacer par un déclenchement générique de rencontre. |
+
+### 5.2 Fiche minimale de spécification d'une interaction
+
+Chaque interaction concrète ajoutée depuis le scénario ou une décision du propriétaire devra pouvoir être décrite sans ambiguïté par les champs fonctionnels suivants. Les champs sont un modèle documentaire, pas un choix de format technique :
+
+- **Identifiant et source :** ID stable, fichier/page/section/ligne ou identifiant source d'origine.
+- **Cible et famille :** PNJ, service, objet, élément de décor, passage, obstacle ou rencontre spéciale.
+- **Disponibilité :** lieu/zone, état préalable et conditions d'accès explicitement documentés.
+- **Déclencheur :** approche, action explicite, contact, condition de scénario ou procédure propre à la cible ; ne pas en choisir un sans source.
+- **Résultat :** dialogue, ouverture de service, obtention/utilisation d'objet, transition, démarrage d'événement ou autre conséquence explicitement définie.
+- **Consommation et effets :** objets, monnaie, ressources, drapeaux de campagne ou progression modifiés, uniquement si la source les précise.
+- **État après interaction :** répétable, consommé, terminé, verrouillé ou réinitialisé ; statut obligatoire à relever, mais valeur à extraire ou faire arbitrer.
+- **Annulation et interruption :** comportement défini par le scénario ou une règle générale approuvée ; ne pas supposer de retour arrière ou de répétition.
+- **Références croisées :** quête, dialogue, événement, service, objet, rencontre ou règle B1–B8 concernée.
+
+### 5.3 Décisions générales encore requises
+
+Aucune règle générale approuvée dans les sources contrôlées ne fixe actuellement :
+1. la méthode de sélection d'une cible lorsque plusieurs cibles sont proches ;
+2. la priorité entre PNJ, objet, porte, élément de décor et obstacle ;
+3. les conditions génériques de distance, orientation et accessibilité ;
+4. la différence entre activation automatique au contact et activation explicite par le joueur ;
+5. le comportement d'une interaction déjà terminée ou répétée ;
+6. les effets d'une annulation, d'une interruption ou d'une fermeture d'interface ;
+7. la reprise d'une interaction après changement de zone, défaite ou chargement de campagne.
+
+Ces points ne sont pas des décisions implicites de la référence Noir 2 / Blanc 2. Ils doivent être confirmés par le propriétaire ou extraits d'une règle Sunset Arise déjà approuvée. Pour chaque point, le propriétaire peut retenir une règle globale, définir des exceptions par famille, ou renvoyer entièrement au scénario lorsque le comportement est propre au contenu.
+
+**Critère de cohérence :** une interaction concrète ne doit pas être déclarée prête tant que son déclencheur, ses conditions, son résultat et son état après interaction ne sont pas traçables. Les détails techniques de détection, collisions, contrôles, hitboxes et interfaces restent réservés à P2/P4/P5.
+
 ## 6. Économie et commerces
 
 ### 6.1 Monnaie
