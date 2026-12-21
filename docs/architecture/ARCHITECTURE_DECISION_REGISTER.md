@@ -128,6 +128,7 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 | DEC-20 | Cartes, contenu et données régionales | Bloqué par fichiers du propriétaire | Réception du scénario/Pokédex ; ne pas inventer les données |
 | DEC-21 | Compatibilité et droits des ressources | À instruire | Provenance, licences, autorisations, formats et usages de distribution |
 | DEC-22 | Réutilisation de projets open source | Audit documentaire complémentaire publié ; aucun composant sélectionné ou intégré | Vérifier les versions, licences et dépendances ; comparer GDevelop, Nakama, Colyseus et les références Pokémon avec les contraintes éliminatoires ; aucune réutilisation sans autorisation |
+| DEC-23 | Combinaison moteur + backend + temps réel | Comparaison consolidée publiée ; GDevelop/DreamMist et Nakama/Supabase/Colyseus restent des pistes non sélectionnées | Vérifier d’abord le moteur/workflow iPhone et les systèmes Pokémon ; comparer ensuite les backends sur transactions, sauvegardes, sécurité, coûts et présence ; aucun POC sans autorisation |
 
 ## 5. Dépendances et ordre de résolution
 
@@ -201,15 +202,16 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - Modèle compte/profil/sauvegarde : documenté conceptuellement.
 - Contrats client/service : documentés conceptuellement.
 - Exigences non fonctionnelles et risques : documentés initialement.
-- Comparaison des candidats : publiée, orientation provisoire seulement.
-- Audit complémentaire des projets open source : publié ; GDevelop, Nakama, Colyseus, Pokémon Showdown, Pokémon Studio/PSDK et Project Pokeworld étudiés documentalement ; aucune dépendance retenue.\n- Réconciliation de l'audit IA2 multijoueur : publiée ; aucun fournisseur ni protocole sélectionné.
+- Comparaison initiale des candidats : publiée ; synthèse consolidée `ARCHITECTURE_FINAL_CANDIDATE_REVIEW.md` publiée ; aucune combinaison sélectionnée.
+- Audit complémentaire des projets open source : publié ; GDevelop, Nakama, Colyseus, Pokémon Showdown, Pokémon Studio/PSDK et Project Pokeworld étudiés documentalement ; aucune dépendance retenue.
+- Réconciliation de l'audit IA2 multijoueur : publiée ; aucun fournisseur ni protocole sélectionné.
 - Audit IA2 moteur/workflow : publié antérieurement.
 - Audit IA2 multijoueur : rapport publié et consulté ; vérification croisée IA2 également publiée et consultée.
 - Scénario/Pokédex régional : en attente des fichiers du propriétaire.
 - Architecture cible : non sélectionnée et non validée.
 - Développement, prototypes, tests et déploiement : non autorisés.
 
-**Prochaine étape de ChatGPT :** intégrer les compléments de l'audit IA2 aux contrats client/service, préciser les flux offline, de présence, de sauvegarde et d'opérations transactionnelles, puis préparer une architecture cible indépendante des fournisseurs. Le scénario/Pokédex régional reste en attente. Aucun POC ni développement avant validation du propriétaire et GO explicite.
+**Prochaine étape de ChatGPT :** établir une architecture de référence indépendante des fournisseurs à partir de la comparaison consolidée, puis présenter les arbitrages qui restent au propriétaire. Le scénario/Pokédex régional reste en attente. Aucun POC ni développement avant validation du propriétaire et GO explicite.
 
 ---
 **Rappel impératif :** ce registre ne constitue ni une architecture finale approuvée ni une autorisation de développement. Aucun code, prototype, test pratique, déploiement, achat ou import d'assets n'est autorisé par sa publication.
