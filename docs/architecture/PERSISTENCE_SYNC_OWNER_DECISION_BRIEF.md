@@ -91,6 +91,18 @@ Les options ci-dessous sont des possibilités à instruire, pas des recommandati
 **Décision attendue :** versions supportées, durée de support, traitement des versions inconnues/récentes et politique de dépréciation.  
 **Invariant non négociable :** toute migration est non destructive ; source et dernière révision cible valide restent intactes jusqu'à promotion confirmée.
 
+### Portée à couvrir par l'arbitrage DEC-48
+
+L'arbitrage doit distinguer explicitement :
+- schéma/format de sauvegarde ;
+- versions et dépendances des paquets de contenu (espèces/formes, attaques, capacités, objets, cartes, quêtes et ressources) ;
+- version des règles de jeu/progression ;
+- build, plateforme et capacités de lecture/écriture du client ;
+- compatibilité ascendante/descendante, anciens appareils reconnectés après migration et conditions d'une éventuelle lecture seule sûre ;
+- champs/références inconnus, capacité de préservation opaque, migration directe ou par étapes, échec partiel, migrations concurrentes, correction/downgrade et rétention de la source.
+
+Les contrats associés sont décrits dans CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md §19, PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md §20 et CLIENT_SERVICE_CONTRACTS.md §33. Ces règles cadrent la décision sans choisir l'option A, B ou C.
+
 ## 3. Ordre de décision proposé
 
 1. DEC-44 (hors ligne) et DEC-43 (conflits) : définissent le comportement visible et les opérations concurrentes.
