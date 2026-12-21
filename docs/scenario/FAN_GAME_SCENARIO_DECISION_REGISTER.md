@@ -43,9 +43,11 @@
 - **Déclenchement concret :** une fois les trois barres à 70 % ou plus, le héros retourne parler à Watson ; cette interaction lance la quête du Coliseum et le début de l'histoire du tournoi.
 - **Portée :** les conditions d'excellence au-delà de 70 % restent distinctes et ne sont pas des prérequis au déclenchement du tournoi.
 
-### DEC-SC-06 — Règle de soin et retour après défaite
-- **Source :** pages 1–2 : Cynthia est la seule source de soins au début et toute défaite ramène au dispensaire de son laboratoire. Page 11 : après une défaite contre Luc à la sortie d'Unovar, le héros revient au centre-ville et un soigneur du marché soigne contre des Poké $.
-- **Question :** le soigneur du marché est-il débloqué après une étape précise ? Si oui, laquelle ? Sinon, quelle règle remplace l'affirmation « toute défaite ramène au laboratoire » ?
+### DEC-SC-06 — Soins au marché central — DÉCIDÉ
+<badge>Décision du propriétaire enregistrée — 21 décembre 2026</badge>
+- **Décision du propriétaire :** supprimer le passage qui présente Cynthia comme source de soins au début et qui renvoie le héros au dispensaire de son laboratoire. Au début de l'aventure, le héros arrive au **marché central d'Unovar** et se fait soigner auprès d'un **soigneur du marché**.
+- **Règle à retenir :** Cynthia n'est pas la soigneuse du héros. Le point de soin retenu est le soigneur du marché central. La mention de la page 11 sur le soin après une défaite contre Luc reste cohérente avec cette décision.
+- **Limite de l'arbitrage :** cette décision ne précise pas si toutes les défaites ultérieures renvoient systématiquement au marché, ni si le soin est toujours payant en dehors du cas décrit page 11. Ne pas généraliser ces règles sans nouvel arbitrage.
 
 ### DEC-SC-07 — Mémoire du héros au réveil
 - **Source :** page 1 : les habitants se réveillent sans savoir pourquoi, avec seulement quelques souvenirs. Page 9 : le héros se rappelle son nom, une vie passée et un grand flash.
