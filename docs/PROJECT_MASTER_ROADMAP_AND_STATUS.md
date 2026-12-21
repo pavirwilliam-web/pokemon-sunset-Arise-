@@ -220,3 +220,13 @@ Un contrat détaillé des transactions d'échange Pokémon a été publié : [PO
 Le contrat client/service renvoie maintenant vers ce document ; DEC-08 et la matrice de traçabilité NET-05 ont été actualisés. Les règles d'éligibilité des Pokémon et les effets éventuels d'un échange restent dépendants des spécifications P1 : aucune règle non fournie n'a été inventée.
 
 **Effet sur l'état officiel :** P2.09 reste ouverte pour revue croisée et arbitrages (durées, auto-échange, rétention, stockage/coordination physique). Le total de sous-étapes clôturées ne change pas : P2 reste 4/19. Aucun code, test, POC ou intégration n'a été effectué.
+
+
+## 14. Complément de sécurité et de frontières P2.09 — 21 décembre 2026
+
+Le contrat d'échange a été raccordé au modèle de menaces et à la matrice des responsabilités :
+- `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` §9 : TH-TRA-01 à TH-TRA-10 et SEC-TRA-01 à SEC-TRA-10 ;
+- `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §9 : séparation Identité/Compte, Profils, Campagne/Profil, Transaction d'échange et Présence ;
+- `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §13.3 : correspondance NET-05, menaces, domaines et vérifications futures.
+
+**Effet sur l'état officiel :** P2.09 reste ouverte pour revue finale et arbitrages. Le décompte officiel ne change pas : P2 reste 4/19. Les cas SEC-TRA sont des vérifications futures ; aucun test, code ou POC n'a été effectué.
