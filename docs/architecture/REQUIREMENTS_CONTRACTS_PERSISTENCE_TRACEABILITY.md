@@ -378,3 +378,11 @@ Le contrat client/services §28 définit l'ordre de reprise réseau et les prés
 Les dix cas SAVE-IMPORT-01 à 10 et les sept cas SAVE-CLIENT-IMPORT-01 à 07 sont documentaires et complètent SYNC-01 à 12, DEL-SYNC-01 à 10 et DEL-CLIENT-01 à 05. Ils ne sont pas exécutés. Les vérifications SEC-ID-18/19 nécessitent un environnement, une pile candidate, des contrats approuvés et un GO pratique distinct.
 
 **Statut :** traçabilité import/export enrichie ; aucune règle d'expiration de fichier, aucun chiffrement, aucune révocation externe et aucune politique de duplication n'est décidée.
+
+
+### 14.5 Traçabilité — confidentialité et périmètre des exports
+
+| Garantie | Contrat / section | Exigences / menaces | Cas documentaires | Propriétaire logique | Réserve |
+|---|---|---|---|---|---|
+| Export limité aux données nécessaires du profil ciblé ; exclusion des secrets, profils frères et journaux internes non nécessaires | Persistance §14.12 ; client/services §29.6 ; matrice des domaines §§8–10 | SAVE-04 ; SAVE-10 ; TH-SAV-13 | SAVE-IMPORT-11 ; SAVE-CLIENT-IMPORT-08 | Chaque domaine pour ses données ; Client pour l'aperçu ; Profils pour la portée | Liste blanche de champs et contrôle automatisé à définir |
+| Aucun droit, identité ou autorisation n'est restauré depuis un fichier | Persistance §14.12 ; client/services §§29.2 et 29.6 ; identité/autorisation §§3–4 et 12 | SAVE-12 ; TH-SAV-14 ; SEC-ID-20 | SAVE-IMPORT-12 ; SAVE-CLIENT-IMPORT-08 | Identité/Compte pour la session ; Profils pour la cible ; domaines pour les droits métier | Aucune preuve d'autorisation contenue dans le fichier n'est acceptée |
