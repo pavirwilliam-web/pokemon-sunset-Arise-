@@ -594,3 +594,14 @@ Une lacune distincte subsiste pour l'acquisition par capture : B2/B6 couvrent le
 
 **Statut :** P2.04 reste ouverte ; P2 demeure à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
 
+
+
+## 41. Identité et reprise des récompenses de quêtes — 21 décembre 2026
+
+La revue croisée du catalogue métier, de l'architecture de progression, du contrat de persistance, de B4, du brief économie P1.14 et du contrat Battle Authority confirme la séparation des autorités : Campaign / Profile possède les instances de quête, les faits de progression, l'éligibilité/réclamation et l'expérience du protagoniste ; Inventory / Economy possède les quantités d'objets, les Poképièces et les EconomyOperation ; Content Catalogue possède les définitions de récompenses versionnées. B4 établit que les quêtes peuvent accorder ressources, Poképièces et expérience du protagoniste, sans expérience directe aux Pokémon. Les quantités et tables restent à définir par le contenu.
+
+La lacune ne porte pas sur une nouvelle règle de récompense, mais sur son modèle durable : identité et unicité du claim/grant, distinction entre objectif achevé, quête achevée, récompense éligible, réclamation acceptée et effets appliqués, lien traçable vers chaque EconomyOperation et vers l'effet d'expérience protagoniste, ainsi que reprise idempotente d'une attribution partielle après panne ou réponse perdue. Le contrat générique de persistance exige déjà des opérations composées récupérables ; le result_id de Battle Authority ne couvre que les commits de résultats de combat et ne définit pas l'identité d'une réclamation de quête. Les propriétaires métier restent distincts, même dans la même lignée de sauvegarde.
+
+Le catalogue §5.5 et §12 et le registre P2 sont enrichis. Aucune politique de claim, cardinalité, clé physique, transaction, outbox/inbox ou compensation n'est présumée ; aucune règle de montant n'est ajoutée.
+
+**Statut :** P2.04 reste ouverte ; P2 demeure à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
