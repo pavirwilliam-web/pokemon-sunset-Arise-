@@ -338,6 +338,10 @@ et se termine par un combat contre un Pokémon sauvage gardien de la plaque.
                    à marée basse
 
 
+**Note canonique — DEC-SC-08 (21 décembre 2026) :** les trois stèles originelles
+(Dialga, Palkia et Giratina) deviennent accessibles lorsque le héros atteint l'Île Centrale ;
+elles ne sont pas accessibles dès le prologue, avant l'accès à cette zone.
+
 Trois stèles originelles, dans les temples de Dialga, de Palkia et de Giratina, sont
 accessibles dès le début de l’aventure. Celle de Giratina mentionne Percupio, l’ancêtre de
 Cynthia.
