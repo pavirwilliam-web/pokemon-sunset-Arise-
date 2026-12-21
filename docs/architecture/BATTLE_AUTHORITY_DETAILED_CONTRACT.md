@@ -415,3 +415,57 @@ The cross-domain ownership and hand-off rules are defined in `BATTLE_AUTHORITY_B
 The Authority owns admission validation, snapshot freezing, command legality/revalidation, authoritative state and RNG progression, terminal outcome, and idempotent reward/result commit. B1–B8 remain the functional owners for their respective encounter, battle-flow, item, reward, AI, capture and transformation rules. Client UI, AI evaluation and animation are request/presentation layers only and cannot authoritatively mutate the battle.
 
 This integration contract deliberately does not invent the full B2 tactical scheduler, B4 conditional arithmetic, B5 tactical weights/scouting, B7/B8 final roster or P1.16 scenario content. Exact ordering remains source-defined where explicit and unresolved where not. No code, test, POC, benchmark or practical validation is claimed.
+
+
+## 26. Addendum proposé — frontières atomiques du protocole (en attente d'approbation)
+
+**Statut de cette section : proposition de précision, non approuvée par le propriétaire, non implémentée et non testée.** Elle complète les §§5, 6, 11 et 12 sans sélectionner de base de données, de broker, de fournisseur ou de durée de rétention. Tant que les décisions ci-dessous ne sont pas approuvées, elles ne doivent pas être présentées comme des garanties opérationnelles déjà acquises.
+
+### 26.1 Réservation atomique de première utilisation d'une commande
+
+**Proposition :**
+1. Le registre possède une contrainte d'unicité sur la clé de commande retenue. Candidat à confirmer : `battle_id + command_id`.
+2. La première soumission effectue une réservation atomique qui lie au minimum la clé, le `participant_id`, le `client_command_seq`, le hash canonique du payload et un état initial durable.
+3. Deux premières soumissions simultanées avec la même clé et le même hash convergent vers un seul enregistrement/opération. La perdante relit ou attend le statut de l'opération gagnante ; elle ne lance jamais une deuxième résolution.
+4. Deux soumissions simultanées avec la même clé mais des hashes différents produisent un conflit d'idempotence. Aucune des deux ne peut remplacer silencieusement le hash déjà réservé.
+5. La progression de séquence participant, l'acceptation de la commande et son ordre de résolution doivent partager une frontière de commit logique récupérable. Un crash avant le commit laisse la commande non acceptée ; un crash après le commit permet de retrouver exactement la même opération.
+6. La consommation RNG et les effets de jeu ne commencent qu'après confirmation de la réservation et de l'acceptation durables.
+
+**Décision propriétaire requise :** confirmer la portée d'unicité `battle_id + command_id`, ou choisir explicitement une portée plus large. Le générateur d'identifiants client/service et les règles de collision doivent rester documentés.
+
+### 26.2 Atomicité de l'effet consommateur et du registre inbox
+
+**Proposition :**
+1. Pour un consommateur dont l'effet métier et l'inbox résident dans le même domaine transactionnel, l'application de l'effet, l'enregistrement de l'identifiant d'événement consommé et l'avancement du curseur contigu sont validés dans une seule transaction.
+2. Si l'effet cible un système externe ou ne peut pas partager la transaction, le consommateur utilise une clé d'idempotence stable dérivée de l'événement et une capacité de consultation/reprise côté destinataire, ou une outbox durable suivie d'une réconciliation. L'inbox ne doit pas marquer l'événement comme appliqué tant que l'effet n'est pas récupérable sans doublon.
+3. L'accusé de réception n'est émis qu'après que l'effet et la preuve durable de sa consommation sont récupérables.
+4. Les états intermédiaires (reçu, en traitement, appliqué, en échec réessayable, en quarantaine) sont distincts ; un timeout ne transforme pas un état inconnu en échec définitif.
+
+**Critère d'acceptation documentaire :** pour chaque crash entre réception, effet, inbox/cursor et accusé, la reprise produit exactement un effet métier observable, jamais zéro et jamais deux.
+
+### 26.3 Trous de séquence, désordre et événement poison
+
+**Proposition :**
+1. Chaque flux consommé définit explicitement sa clé de séquencement (candidat : `battle_id + consumer_stream`) et son numéro d'événement autoritaire. Le curseur représente le dernier numéro **contigu** appliqué, et non le plus grand numéro simplement reçu.
+2. Si N+2 arrive alors que N+1 manque, N+2 est conservé en attente et n'est pas appliqué lorsque l'ordre est requis par le contrat du flux. Le consommateur signale le trou et demande le rejeu ciblé à l'autorité productrice.
+3. Si le rejeu n'est plus disponible, le consommateur demande un snapshot autoritaire versionné. Il installe ce snapshot avec son numéro de séquence de base de façon atomique, puis reprend uniquement les événements strictement postérieurs à cette base.
+4. Un événement invalide ou poison est isolé avec son identifiant, son flux, sa séquence et un motif expurgé. Il déclenche une alerte/quarantaine et ne fait pas avancer le curseur contigu. Toute décision de sauter ou de corriger un événement exige une procédure autorisée et auditée ; aucun saut silencieux n'est permis.
+5. Les événements purement informatifs/coalescibles peuvent avoir une politique distincte uniquement si leur contrat indique explicitement qu'ils ne portent aucun effet métier ordonné. Ils ne doivent pas être confondus avec les événements de domaine autoritaires.
+
+**Décision technique ultérieure :** définir les capacités de rétention/rejeu du producteur et le format de snapshot, après choix du stockage et du transport. Le contrat présent ne présume pas d'une livraison réseau strictement ordonnée.
+
+### 26.4 Rétention de la déduplication après combat
+
+**Décision non prise.** La rétention des commandes et des statuts consultables doit couvrir la fenêtre maximale de retry/récupération, les besoins d'audit/support et une éventuelle procédure de correction. La durée ou règle d'archivage doit être arbitrée à partir des exigences opérationnelles, de confidentialité et de coût. L'unicité du `result_id` doit être conservée aussi longtemps qu'une répétition pourrait réappliquer une récompense. Aucune durée chiffrée n'est proposée ici.
+
+### 26.5 Vérifications documentaires à ajouter après approbation
+
+Après approbation des règles 26.1–26.3, ajouter uniquement les cas non couverts :
+- deux premières réservations concurrentes avec même clé/hash, puis même clé/hash différent ;
+- crash avant/après effet consommateur et commit inbox/cursor ;
+- réception N puis N+2 avant N+1, suivi du rejeu ou du snapshot de réparation ;
+- événement poison bloquant le curseur jusqu'à une décision auditée, si ce comportement est retenu.
+
+Ces cas restent des fixtures documentaires à définir. Ils ne constituent pas des tests exécutables et ne prouvent aucune propriété physique.
+
+**Statut :** addendum de conception proposé uniquement. Les §§26.1–26.3 attendent l'approbation du propriétaire ; §26.4 reste un arbitrage opérationnel ouvert. P2.10 reste ouverte, BA-06 reste partiel.
