@@ -145,3 +145,31 @@ Ce complément ajoute les menaces propres à une transaction d'échange à deux 
 | SEC-TRA-10 | Anti-abus | Les limites et protections définies empêchent le spam au seuil accepté. | Seuils, budget et politique support arbitrés. |
 
 **Statut :** menaces et vérifications proposées au niveau documentaire uniquement. Aucune SEC-TRA n'a été exécutée ; tout POC ou test pratique exige un GO distinct. Les règles d'éligibilité Pokémon restent dépendantes de P1.
+
+
+## 10. Complément de menaces — suppression, rétention et anti-résurrection
+
+Ce complément étend les scénarios TH-PRO/TH-SAV/TH-OPS existants. Il s'appuie sur `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md` et les exigences SAVE-06 à SAVE-12. Les IDs ci-dessous sont des ajouts documentaires proposés ; aucune menace n'est déclarée testée ni aucun contrôle implémenté.
+
+| ID | Scénario | Conséquence redoutée | Contrôle requis / preuve future |
+|---|---|---|---|
+| TH-PRO-05 | Course entre demande de suppression, restauration et nouvelle mutation de campagne | Un profil supposé supprimé redevient actif ou reçoit une progression après le fencing. | Point de fencing durable et revalidation au point d'effet ; refuser les mutations d'une génération/état obsolète ; vérifier les courses après GO. |
+| TH-SAV-08 | Promotion tardive d'une candidate ou rejeu d'une ancienne opération après suppression | Résurrection de la tête cloud ou d'une branche supprimée. | Vérifier l'état du profil et la précondition de révision au point de promotion ; statut idempotent consultable ; vérifier upload, retry, outbox et reconnexion. |
+| TH-SAV-09 | Inventaire incomplet des branches, snapshots, transferts partiels ou données dérivées | Données supprimées encore récupérables, fuite ou résurrection par une référence oubliée. | Inventaire fondé sur propriété et dépendances ; collecte seulement après vérification de toutes les références ; vérifier les graphes de dépendance et les objets orphelins. |
+| TH-OPS-04 | Restauration d'une sauvegarde d'infrastructure antérieure à une suppression | Le plan de reprise réintroduit des comptes/profils que la suppression avait clôturés. | Propager les demandes de suppression dans le processus de restauration ou réconcilier un registre minimal de suppression avant réouverture des accès ; vérifier un scénario de reprise après incident. |
+| TH-OPS-05 | Exception de rétention trop large ou non expirée | Conservation excessive ou accès opérateur indu à des données supprimées. | Exception liée à une finalité, une catégorie, un rôle et une durée approuvés ; journaliser l'accès minimal ; vérifier la revue d'accès et la purge à expiration. |
+| TH-OPS-06 | Nettoyage d'orphelins concurrent avec restauration ou récupération autorisée | Suppression physique d'une branche encore nécessaire à une récupération valide. | Vérification de référence, statut et préconditions au point de collecte ; opération de nettoyage répétable et récupérable ; vérifier course collecte/restauration. |
+
+### 10.1 Vérifications futures proposées
+
+| ID | Vérification | Critère de réussite | Prérequis |
+|---|---|---|---|
+| SEC-ID-11 | Suppression ciblée et séparation des portées | Seul le compte/profil/installation explicitement ciblé change d'état ; aucun voisin n'est affecté. | Contrats compte/profil, politique de portée et fixtures approuvés. |
+| SEC-ID-12 | Fencing et mutations en vol | Après fencing, aucune mutation nouvelle ou retardée ne devient durable ; les opérations commises avant fencing restent cohérentes et sont traitées par leur domaine. | Protocole de suppression, mécanisme physique candidat et contrats interservices approuvés. |
+| SEC-ID-13 | Anti-résurrection de synchronisation | Upload, retry, candidate, migration, outbox ou restauration obsolète ne peut pas recréer une tête/profil supprimé. | Pipeline de synchronisation et mécanisme de fencing candidats. |
+| SEC-ID-14 | Exhaustivité des dépendances et nettoyage orphelin | Toutes les branches/candidates/dérivés sont inventoriés ; aucun objet encore référencé ou appartenant à autrui n'est collecté. | Modèle d'objets, registre de références et politique de collecte définis. |
+| SEC-ID-15 | Restauration d'infrastructure après suppression | Une restauration ne réactive pas de données dont la suppression a été validée ; les exceptions approuvées restent isolées. | Procédure de sauvegarde/restauration et registre de suppression conçus. |
+| SEC-ID-16 | Rétention et accès aux exceptions | Chaque exception a une finalité, un périmètre, un accès et une durée approuvés ; aucune donnée de campagne n'est exposée via les traces. | Politique de rétention, classification et rôles d'exploitation approuvés. |
+| SEC-ID-17 | Idempotence et reprise d'une demande de suppression | Répéter ou reprendre une demande ne provoque pas de double effet ; le statut distingue suppression logique et purge différée. | Contrat d'opération durable et stockage candidat sélectionnés. |
+
+**Statut :** TH-PRO-05, TH-SAV-08/09 et TH-OPS-04/05/06, ainsi que SEC-ID-11 à SEC-ID-17, sont des compléments documentaires proposés. Ils n'élargissent pas l'autorisation de test : toutes les vérifications restent conditionnées à un GO distinct. Les politiques légales, durées, mécanismes de fencing, stockage et purge restent ouverts.
