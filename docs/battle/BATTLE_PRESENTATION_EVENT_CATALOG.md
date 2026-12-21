@@ -194,3 +194,8 @@ La structure exacte de l'enveloppe et les payloads autorisés par type sont déf
 ## Correspondance des événements et des ressources
 
 La matrice de correspondance entre événements, familles d'animations, bruitages et fallbacks est définie dans [`BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md`](BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md). Elle est documentaire : elle ne déclare aucun média acquis ou validé.
+
+
+## Familles d'effets réutilisables
+
+Les familles visuelles et sonores, leurs variantes et les règles de composition sont définies dans [`BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md`](BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md). Ce catalogue complète la matrice sans ajouter de nouveaux événements au schéma v1.
