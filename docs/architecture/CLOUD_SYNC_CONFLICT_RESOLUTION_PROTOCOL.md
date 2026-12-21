@@ -531,3 +531,31 @@ La rétention de la source après promotion, la profondeur de la chaîne, les ve
 Ces scénarios complètent SYNC-01 à SYNC-29 et les cas SAVE-IMPORT existants. Ils sont documentaires, non exécutés et soumis à un GO pratique distinct.
 
 **Décisions ouvertes :** matrice exacte des versions supportées, politique de compatibilité ascendante/descendante, capacité de conservation opaque, chaîne et outillage de migration, durée de support des anciens clients, rétention des sources et UX de mise à niveau. DEC-48 reste non arbitrée. Aucun mécanisme physique, format, calendrier, test ou POC n'est choisi ou réalisé.
+
+## 20. Coordination durable des opérations inter-domaines
+
+Cette section raccorde les contrats spécialisés d'échange et de combat au protocole général de synchronisation. Elle ne choisit pas un coordinateur physique, une transaction distribuée, une saga ou un broker.
+
+### 20.1 Contrat commun
+
+Une opération inter-domaines doit porter un identifiant stable, une empreinte canonique, un initiateur/coordinateur, les domaines propriétaires de chaque effet, les préconditions et versions de base, ainsi qu'un statut consultable. Les domaines participants valident leurs propres autorisations et invariants ; le coordinateur ne modifie pas leurs données directement.
+
+Une étape préparée, réservée ou publiée en outbox n'est pas un résultat terminal. COMMITTED n'est exposé qu'après preuve durable de tous les effets requis. Une panne après une étape durable mais avant le statut global impose une reprise à partir du même identifiant/empreinte et la consultation de l'effet déjà commis ; aucune étape ne doit être appliquée deux fois.
+
+Les événements sont publiés après durabilité de l'effet qu'ils décrivent. Une livraison répétée utilise un identifiant stable et le consommateur déduplique durablement avant tout effet. Les notifications et projections ne sont jamais l'autorité métier.
+
+Si une transaction commune n'est pas disponible, la coordination doit définir des étapes récupérables et des états non terminaux. Une compensation n'est permise que si le propriétaire de l'effet a défini un inverse sûr, autorisé, idempotent et traçable. Sans compensation sûre, l'opération reste isolée en récupération ; elle n'est pas présentée comme réussie ou annulée.
+
+### 20.2 Scénarios de conformité
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SYNC-39 | Étape durable, puis panne avant statut global | Reprise par même identité ; aucun double effet et aucun succès prématuré. |
+| SYNC-40 | Domaines participants renvoient des résultats divergents ou indisponibles | Opération non confirmée ; consultation/récupération contrôlée. |
+| SYNC-41 | Notification avant preuve durable de l'effet | Notification non autoritaire ; aucune confirmation métier. |
+| SYNC-42 | Outbox répétée ou consommateur redémarré | Déduplication durable, aucun second effet. |
+| SYNC-43 | Effet irréversible sans compensation définie | Récupération contrôlée ; pas de rollback fictif ni succès annoncé. |
+| SYNC-44 | Mutation locale valide mais promotion cloud non confirmée | Copie locale signalée non synchronisée ; tête cloud inchangée. |
+| SYNC-45 | Fencing/révocation entre deux étapes | Étapes suivantes bloquées si non autorisées ; effets déjà commis réconciliés par leur propriétaire. |
+
+Ces scénarios complètent SYNC-01 à SYNC-38 et les cas TRADE/BA spécialisés. Ils sont documentaires, non exécutés ; mécanismes physiques et rétention restent ouverts.
