@@ -175,3 +175,18 @@ Un dossier consolidé destiné à une IA indépendante est publié dans [EXTERNA
 **Directive propriétaire sur DreamMist :** son utilisation/réutilisation est très fortement recommandée pour les tâches orientées réalisation, afin de faciliter le développement, à condition de vérifier d'abord la faisabilité et les limites d'intégration. Pour les tâches d'analyse seule, DreamMist n'est pas requis et ne remplace pas l'analyse indépendante. DreamMist ne remplace pas automatiquement la référence provisoire GDevelop + Nakama + candidat Showdown. La compatibilité, le rôle exact et le périmètre réutilisable doivent être établis avant toute adoption.
 
 **Statut :** cette directive est une orientation de réutilisation et une priorité d'étude, pas une intégration approuvée ni une autorisation de POC, import, développement ou déploiement. P1 reste 9/17 et P2 reste 4/19 ; aucun test pratique n'est ajouté.
+
+
+## 12. Audit externe du 21 décembre 2026
+
+Le rapport PDF de l'auditeur externe a été intégré dans [EXTERNAL_AUDIT_2026-12-21_REVIEW_AND_ACTION_REGISTER.md](audits/EXTERNAL_AUDIT_2026-12-21_REVIEW_AND_ACTION_REGISTER.md). Ce registre distingue les constats confirmés, les contradictions non résolues, les propositions et les vérifications futures.
+
+Points de pilotage à conserver :
+- Le README et les deux anciens briefs racine décrivaient une gouvernance obsolète ; le README a été réaligné et les briefs IA historiques marqués comme remplacés. La gouvernance active est ChatGPT=P2 et Lia numéro deux=P1.
+- Le statut du scénario reste à vérifier par inventaire des sources : un ancien brief affirme qu'il existe, tandis que les documents P1 récents attendent les fichiers de référence. Aucun scénario ne doit être réécrit ni inventé.
+- Aucune pile finale n'est adoptée. GDevelop/Nakama/Showdown restent une référence provisoire ; DreamMist est un candidat de réutilisation à évaluer, pas une adoption.
+- Les propositions DreamMist (usage hébergé, fork avec simulateur/service adaptés, ou pile GDevelop/Nakama/Showdown) sont consignées pour comparaison P4/P5.
+- Le POC DreamMist sur téléphone proposé par l'auditeur n'est pas autorisé par le présent audit. Un GO pratique séparé reste obligatoire.
+- L'audit externe n'a pas examiné les contrats P1/P2 ; il ne remplace donc pas les revues internes ni la vérification des preuves de clôture.
+
+Aucun statut P1/P2 ni aucune phase P0–P12 n'est automatiquement clôturé ou rouvert par la réception de cet audit.
