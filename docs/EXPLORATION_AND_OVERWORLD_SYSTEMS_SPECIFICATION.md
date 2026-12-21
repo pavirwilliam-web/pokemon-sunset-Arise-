@@ -113,6 +113,14 @@ Les règles d'utilisation des objets en combat restent définies dans les docume
 
 Les Poképièces constituent l'unique monnaie du jeu. Aucune seconde devise n'est prévue dans le système économique de base.
 
+Les sources de revenus et les conséquences financières déjà approuvées sont définies dans B2/B4 :
+- les combats sauvages ne donnent pas de Poképièces ;
+- les combats contre les dresseurs peuvent donner des Poképièces et des ressources ;
+- les quêtes peuvent donner des Poképièces, des ressources et de l'expérience au protagoniste, mais pas d'expérience directe aux Pokémon ;
+- après une défaite totale, les soins coûtent des Poképièces si le joueur en possède ; ils sont gratuits si son solde est insuffisant.
+
+Les montants et tables de récompenses restent des données de rencontre/contenu. Voir `battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` (B4) et `battle/GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md` (B2).
+
 ### 6.2 Marché central
 
 Chaque ville possède un marché central.
@@ -129,17 +137,21 @@ Le marché central propose notamment :
 
 Cette liste décrit les catégories retenues, pas un catalogue exhaustif. Les articles précis, leur disponibilité, leurs prix, les stocks éventuels et les conditions d'achat seront définis ultérieurement à partir du contenu et de l'équilibrage du jeu.
 
+La vente d'objets par le joueur, les remboursements, les limites d'achat, les stocks partagés/individuels et les éventuelles restrictions par progression ne sont pas définis par les règles actuellement consignées ; aucune de ces fonctions ne doit être supposée.
+
 ### 6.3 Marchand bazar
 
 Un marchand bazar, distinct du marché central, propose des objets aléatoires tirés d'une liste dédiée.
 
-La liste des objets, les règles de tirage, la fréquence de renouvellement, les prix et les conditions d'accès restent à définir. Aucune sélection d'objets n'est inventée ici.
+La liste des objets, les règles de tirage, la fréquence de renouvellement, les prix et les conditions d'accès restent à définir. Aucune sélection d'objets n'est inventée ici. Le marchand bazar ne doit pas être confondu avec le marché central ni avec le Mew Caf.
 
 ### 6.4 Mew Caf et objets compétitifs
 
 Le Mew Caf conserve les fonctions et règles déjà établies dans sa documentation existante.
 
-Les objets compétitifs restent dans le circuit commercial du Mew Caf ; ils ne sont pas transférés au marché central par cette spécification. Les décisions déjà validées concernant le Mew Caf ne sont pas modifiées.
+Les objets compétitifs restent dans le circuit commercial du Mew Caf ; ils ne sont pas transférés au marché central par cette spécification. B4 indique notamment que les six objets Pouvoir sont vendus au Mew Caf.
+
+**Réserve de source :** aucun document dédié au Mew Caf n'a été retrouvé dans l'arborescence documentaire `docs/` contrôlée pour cette revue. La présente référence ne suffit donc pas à reconstituer ses fonctions, son catalogue, ses prix, ses conditions d'accès ou ses règles de service. Le document source ou les décisions détaillées du propriétaire restent nécessaires ; aucune règle du Mew Caf n'est inventée ou modifiée ici.
 
 ## 7. Quêtes et progression narrative
 
@@ -159,6 +171,18 @@ Une fois les objectifs remplis, la quête suit une méthode de validation adapt�
 La validation déclenche l'attribution de la récompense prévue.
 
 Il n'existe donc pas une règle unique imposant le retour auprès d'un PNJ pour toutes les quêtes, ni une règle unique imposant la validation automatique.
+
+### 7.4 Récompenses, progression et conservation de l'état
+
+Les récompenses de quête sont alignées sur B2/B4 :
+- une quête peut attribuer des ressources, des Poképièces et de l'expérience au protagoniste ;
+- une quête ne donne pas directement d'expérience aux Pokémon ;
+- la récompense de Pokémon et les EV restent soumis aux règles de combat B4, et ne sont pas ajoutés automatiquement à une quête ;
+- les quantités, seuils d'expérience du protagoniste et déblocages associés restent à définir avec les données de progression.
+
+L'état des quêtes doit être conservé dans la progression de campagne. B2 identifie les quêtes débloquées, en cours et terminées parmi les données de sauvegarde. Le modèle d'architecture P2 conserve également les quêtes et les drapeaux de scénario dans le périmètre de la campagne propre au profil. Ces références décrivent la persistance attendue, pas un choix de stockage ou une implémentation.
+
+Les règles actuellement approuvées n'établissent pas encore de comportement générique pour l'échec, l'abandon, la répétition, l'expiration, la mise en pause, les prérequis en chaîne, les quêtes simultanées ou les objectifs cachés. Ces cas doivent être spécifiés seulement si le scénario ou une décision du propriétaire les exige.
 
 ### 7.3 Source du contenu
 
