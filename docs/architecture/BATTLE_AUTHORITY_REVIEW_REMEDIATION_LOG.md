@@ -190,3 +190,14 @@ La revue du contrat détaillé et du corpus CR-10 a montré que les clauses BA-0
 Le pack V1.17 ajoute ces cas au §23. Le catalogue CR-10 ajoute BA-CR02-02/03, BA-CR01-03, BA-CR08-02/03, BA-CR04-03 et BA-CR06-02. Les attentes restent alignées sur les clauses existantes du contrat (§§3, 5, 6.3, 11 et 12.1) ; aucune règle métier nouvelle, technologie ou politique de délai n'est introduite.
 
 **Statut :** couverture documentaire des races et reprises renforcée ; BA-06 demeure partiel, P2.10 reste ouverte. Les preuves physiques de concurrence, fencing, stockage, outbox/inbox et transaction sont P5-only. Aucun test, POC, implémentation ou validation pratique n'a été effectué.
+
+
+## 14. B1–B8 cross-domain integration — V1.18 — 21 December 2026
+
+**Finding addressed:** the existing fixtures covered many individual domains and protocol cases, but their end-to-end hand-offs were not collected in one ownership matrix.
+
+**Documentary remediation:** published `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md`; added eight cross-domain fixtures to pack V1.18 §24; linked them through catalogue BA-GAME-14; and added the Authority ownership boundary to the detailed contract §25.
+
+**Remaining limitations:** B2 full turn scheduler/event ordering, B4 owner-dependent Multi Exp cases, B5 scouting and tactical calibration, B7/B8 final roster/assets/runtime, and scenario/Pokédex content remain open. The matrix does not resolve these issues or create missing content.
+
+**Status:** traceability improvement only. BA-06 remains partial; P2.10 remains open. No tests, POC, benchmark, integration or practical validation executed.
