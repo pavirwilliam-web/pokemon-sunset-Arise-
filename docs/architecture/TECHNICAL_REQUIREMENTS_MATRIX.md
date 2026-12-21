@@ -197,7 +197,7 @@ Le document `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` relie individue
 
 Les écarts documentaires encore ouverts sont explicités :
 - SAVE-02 : les moments sûrs de sauvegarde dépendent des états de jeu et du scénario ;
-- SAVE-04 : la procédure export/import et le comportement après nettoyage du stockage navigateur restent à spécifier ;
+- SAVE-04 : le parcours conceptuel export/import et récupération est désormais spécifié dans PERSISTENCE §14 ; les API, quotas, format, chiffrement et tests sur navigateur restent ouverts ;
 - NET-06 : l'autorité de l'état vivant du combat et l'attestation durable du résultat restent à décider ;
 - NET-09/NET-12 : les règles détaillées de présence, visibilité, blocage, invitations et expiration restent à arbitrer ;
 - NET-13/NET-15 : modèle de menace, gestion des secrets, journaux et durées de conservation restent à préciser.
