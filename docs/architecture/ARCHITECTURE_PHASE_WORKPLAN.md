@@ -2,7 +2,7 @@
 
 Date : 21 décembre 2026  
 Projet : Pokémon Sunset Arise  
-Statut : phase de préparation d'architecture autorisée ; aucun développement autorisé.
+Statut : phase de préparation d'architecture autorisée ; référence provisoire GDevelop + Nakama + candidat Showdown approuvée ; aucun développement ni POC autorisé.
 
 ## 1. Objectif
 
@@ -81,7 +81,7 @@ Relier les ressources recensées aux besoins d'architecture : sprites d'explorat
 
 ### F. Validation du moteur et du workflow
 
-Préparer une batterie de preuves de concept à exécuter uniquement après présélection des candidats et autorisation spécifique :
+Référence provisoire approuvée : GDevelop comme moteur/client principal. DreamMist reste une solution de repli si GDevelop échoue aux critères éliminatoires. Préparer une batterie de preuves de concept à exécuter uniquement après autorisation spécifique :
 - ouvrir et éditer un projet depuis le workflow iPhone/cloud prévu ;
 - créer une carte et gérer collisions/transitions ;
 - gérer un PNJ, dialogue, variables, événements et quête ;
@@ -112,10 +112,17 @@ ChatGPT ne délègue pas à IA2 la conception de l'architecture logique. Les deu
 
 Les documents détaillés seront créés progressivement, après vérification des fichiers existants pour éviter les doublons.
 
+### G. Validation de la référence provisoire backend et combat
+
+- **Nakama** est le backend de référence provisoire ; vérifier identité, profils, stockage versionné, transactions d'échange, présence isolée, temps réel, sécurité, coûts et exploitation.
+- **Pokémon Showdown** est uniquement un candidat à adaptation du simulateur de combat ; comparer ses règles, formats de données, moteur de résolution et dépendances aux spécifications B1–B8, y compris les Dominants et Méga-Évolutions.
+- **Supabase** reste le backend de repli à comparer si Nakama ne satisfait pas les exigences ; ne pas ajouter Colyseus sans besoin temps réel non couvert.
+- La sélection provisoire n'autorise ni clonage, ni import, ni intégration, ni POC.
+
 ## 5. Hors périmètre
 
 - aucun code ou prototype ;
-- aucun moteur définitivement choisi ;
+- aucun moteur techniquement validé définitivement ; la référence provisoire GDevelop est approuvée mais reste à prouver ;
 - aucune modification ou importation d'assets ;
 - aucun contenu de scénario/Pokédex inventé ;
 - aucune modification de Toryguite ;
@@ -123,7 +130,7 @@ Les documents détaillés seront créés progressivement, après vérification d
 
 ## 6. Porte de validation
 
-La phase architecture est terminée seulement lorsque les exigences, les modules, les données, les sauvegardes, le workflow de création, la distribution, les risques et le moteur cible sont suffisamment définis et présentés au propriétaire. Le développement commence uniquement après sa validation explicite.
+La phase architecture est terminée seulement lorsque les exigences, les modules, les données, les sauvegardes, le workflow de création, la distribution, les risques et la référence technique ont été suffisamment définis et que les preuves requises ont été examinées. Le propriétaire a approuvé une référence provisoire GDevelop + Nakama + candidat Showdown ; cela ne remplace pas la validation technique finale. Le développement commence uniquement après validation finale et GO explicite.
 ---
 
 ## 7. Extension du périmètre — comptes, synchronisation et multijoueur
