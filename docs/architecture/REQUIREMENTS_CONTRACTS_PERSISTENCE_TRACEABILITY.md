@@ -362,3 +362,19 @@ Les exigences SAVE-06 à SAVE-12 sont maintenant déclinées dans les contrats s
 Le contrat client/services §28 définit l'ordre de reprise réseau et les présentations client DEL-CLIENT-01 à 05. Le modèle de persistance général §19 reprend les mêmes invariants. Les statuts sync, suppression et nettoyage restent trois dimensions séparées.
 
 **Statut :** traçabilité documentaire ajoutée ; DEL-SYNC et DEL-CLIENT sont des scénarios candidats, non exécutés. Aucun mécanisme physique ni délai de rétention n'est décidé.
+
+
+### 14.4 Traçabilité — export externe, import, provenance et anti-rejeu
+
+| Garantie | Contrat / section | Exigences / menaces | Cas documentaires | Propriétaire logique | Réserve |
+|---|---|---|---|---|---|
+| Export identifiable et état synchronisé/non synchronisé explicite | `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§14.3–14.4, 14.9 | SAVE-04 ; SAVE-10 ; TH-SAV-10 | SAVE-IMPORT-01, 09 | Profil pour la source ; Synchronisation/Sauvegarde pour la révision ; Client pour l'avertissement | Format, algorithme, chiffrement et politique de rétention non choisis |
+| Limites de révocation d'un export téléchargé | Persistance §14.9 ; suppression §§4.2, 7–8 | SAVE-10 ; TH-SAV-10 ; SEC-ID-18 | SAVE-IMPORT-02, 09 | Client pour l'information ; Profils/Identité pour les droits distants | Une copie externe ne peut être effacée/infirmée à distance de manière garantie |
+| Autorisation de la cible et interdiction de réactiver une source supprimée | Persistance §§14.5, 14.9–14.10, 19 ; client/services §28 | SAVE-12 ; TH-SAV-11 ; TH-SAV-08 ; SEC-ID-13/18 | SAVE-IMPORT-02, 03, 06, 10 | Profils pour appartenance/état ; Synchronisation/Sauvegarde pour promotion | Récupération post-suppression distincte et non approuvée |
+| Anti-rejeu et empreinte de la charge importée | Persistance §14.10 | TH-SAV-12 ; SEC-ID-19 | SAVE-IMPORT-04 | Synchronisation/Sauvegarde | Durée de conservation des statuts idempotents à arbitrer en P4 |
+| Validation sémantique des données importées | Persistance §14.10 ; matrice domaines §10 | TH-SAV-05/12 ; SEC-ID-09/19 | SAVE-IMPORT-05 | Chaque domaine propriétaire de ses données | Règles de validation et versions épinglées à finaliser |
+| Préservation de la source, migration et conflit de tête | Persistance §§4.3–4.4, 14.5, 14.10, 19 | SAVE-04 ; SAVE-12 ; TH-SAV-04/06/11 | SAVE-IMPORT-07, 08 | Synchronisation/Sauvegarde ; Campagne/Profil pour validation métier | Coordination transactionnelle et versions P4 |
+
+Les dix cas SAVE-IMPORT-01 à 10 sont documentaires et complètent SYNC-01 à 12, DEL-SYNC-01 à 10 et DEL-CLIENT-01 à 05. Ils ne sont pas exécutés. Les vérifications SEC-ID-18/19 nécessitent un environnement, une pile candidate, des contrats approuvés et un GO pratique distinct.
+
+**Statut :** traçabilité import/export enrichie ; aucune règle d'expiration de fichier, aucun chiffrement, aucune révocation externe et aucune politique de duplication n'est décidée.
