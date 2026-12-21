@@ -184,7 +184,7 @@ La revue des sections 14.3–14.11 du modèle de persistance confirme que le par
 
 ### 11.2 Scénarios et traçabilité
 
-Le modèle de persistance §14.11 ajoute SAVE-IMPORT-01 à 10. Le modèle de menaces ajoute TH-SAV-10 à 12 et SEC-ID-18/19 ; la matrice de traçabilité §14.4 relie ces cas à SAVE-04, SAVE-10, SAVE-12 et aux propriétaires de domaines.
+Le modèle de persistance §14.11 ajoute SAVE-IMPORT-01 à 10. Le contrat client/services §29 définit les opérations d'export local/cloud, d'aperçu, de soumission, de confirmation et de consultation du statut ; il ajoute SAVE-CLIENT-IMPORT-01 à 07. Le modèle de menaces ajoute TH-SAV-10 à 12 et SEC-ID-18/19 ; la matrice de traçabilité §14.4 relie ces cas à SAVE-04, SAVE-10, SAVE-12 et aux propriétaires de domaines.
 
 ### 11.3 Verdict
 
