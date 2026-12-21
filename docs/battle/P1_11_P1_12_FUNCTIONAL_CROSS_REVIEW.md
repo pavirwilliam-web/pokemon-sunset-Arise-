@@ -90,8 +90,19 @@ La lecture croisée du catalogue Méga et de MEGA_BATTLE_SPRITES_ASSET_AUDIT.md 
 - Les 40 autres lignes techniques ont une correspondance EBDX externe de quatre PNG chacune (160 PNG) au commit source audité. Les 160 fichiers ont été contrôlés au niveau de l'intégrité PNG, de la transparence, de la grille et des métadonnées EBDX ; les particularités Pyroar, Golurk, Barbaracle, Absol, Darkrai et Meowstic doivent rester tracées.
 - Le runtime EBDX et ses métadonnées ne sont pas directement compatibles avec Sunset Arise. Aucun PNG n'a été importé ; aucune conversion ni validation dans le moteur final n'a eu lieu.
 - La présence de fichiers et la déclaration du propriétaire quant aux autorisations ne remplacent pas les preuves écrites et les crédits par artiste/fichier. Les droits des sprites, des effets/sons et de la cinématique sont des périmètres séparés.
-- Aucun audit équivalent de sprites Primo ni preuve de disponibilité des assets de cinématique n'a été retrouvé dans le corpus contrôlé.
+- Un contrôle statique complémentaire retrouve 4 GIF par forme Primo (Kyogre ID 10077, Groudon ID 10078) et les icônes normale/contour des deux Orbes. Les dimensions, frames, droits individualisés et compatibilité runtime restent à auditer ; aucune cinématique dédiée n'a été retrouvée.
+- Le catalogue des objets compte 92 Méga-Gemmes : les 47 icônes historiques sont présentes en versions normale et contour, mais les 45 icônes Z-A / Mega Dimension sont absentes des deux répertoires PokeSprite contrôlés.
 
 **Décisions/entrées toujours requises :** roster réel depuis le Pokédex propriétaire ; validation des données officielles manquantes du catalogue ; confirmation traçable des autorisations/attributions pour chaque lot ; stratégie de création/acquisition des animations Primo et de la cinématique Méga.
 
 **Statut P1.12 :** la préparation documentaire et l'inventaire des sprites Méga sont plus avancés que ne le laissait entendre le résumé initial, mais les droits, le roster, les ressources Primo/cinématiques et l'intégration restent non résolus. P1.12 reste ouvert.
+
+## 9. Inventaire complémentaire des assets Primo et des icônes d'objets
+
+Le contrôle récursif de l'arbre Git confirme huit chemins GIF de combat Primo (4 par forme, Kyogre ID 10077 et Groudon ID 10078), ainsi que les quatre PNG des Orbes Bleu/Rouge (normal et contour). Ces chemins n'avaient pas été relevés dans la revue précédente. Leur présence ne vaut pas validation technique ni juridique.
+
+Pour les objets, 47/47 icônes historiques de Méga-Gemmes existent dans les variantes normale et contour ; 0/45 icônes Z-A / Mega Dimension ne sont présentes dans ces deux répertoires. Les deux orbes ont leurs icônes normale et contour. Le détail des 45 identifiants manquants figure dans §6.1 du catalogue MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md.
+
+Aucun asset de cinématique Méga/Primo n'a été identifié par le contrôle des chemins. Les GIF de combat Primo ne remplacent pas les animations dédiées de transformation.
+
+**Conséquence :** l'inventaire est plus complet, mais P1.12 reste ouvert : le roster Sunset Arise, les preuves de droits/crédits, l'audit visuel/technique des sprites Primo, les 45 icônes manquantes, les cinématiques et l'intégration restent à résoudre.
