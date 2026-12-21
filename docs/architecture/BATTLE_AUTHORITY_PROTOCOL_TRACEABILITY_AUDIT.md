@@ -105,3 +105,10 @@ Contract §26 now records candidate wording for the three gaps: atomic first res
 ## 9. Status
 
 **P2.10 remains open. BA-06 remains partial.** This audit improves protocol traceability and identifies exact specification gaps. It does not close any requirement, choose a storage/broker technology, define retention duration, implement code, or authorize practical validation. No tests, POC, benchmark, simulator integration or concurrency proof have been executed.
+
+
+## 10. Recovery decision table — 21 December 2026
+
+The companion [BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md](BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md) translates GAP-01–GAP-03 into candidate command and consumer state models, crash/retry matrices, contiguous event-cursor recovery and an owner-decision register. It makes explicit the difference between same-store atomic effects and external effects requiring stable downstream idempotency/reconciliation. It also identifies the minimum non-duplicative fixtures to add only after approval.
+
+**Governance:** all state names and recovery rules remain proposals. No storage/broker technology, key scope, TTL, snapshot format or poison-event skip policy has been selected. The document does not approve §26 or close any gap. Existing fixtures are not duplicated. P2.10 remains open; BA-06 remains partial; no code, tests, POC, benchmark or practical validation was performed.
