@@ -190,3 +190,16 @@ Le document `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md` devient la référence
 - Les identifiants OWNER-TGT ne sont pas des décisions prises : ils sont des questions structurées encore ouvertes.
 
 **Statut :** consolidation documentaire uniquement ; aucun seuil, appareil, navigateur, budget ou nombre de joueurs n'est approuvé par cette table. Aucun test ni POC n'a été exécuté.
+
+## 11. Traçabilité croisée contrats et persistance
+
+Le document `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` relie individuellement NET-01 à NET-16 et SAVE-01 à SAVE-05 aux sections des contrats client/service et du cycle de vie des données.
+
+Les écarts documentaires encore ouverts sont explicités :
+- SAVE-02 : les moments sûrs de sauvegarde dépendent des états de jeu et du scénario ;
+- SAVE-04 : la procédure export/import et le comportement après nettoyage du stockage navigateur restent à spécifier ;
+- NET-06 : l'autorité de l'état vivant du combat et l'attestation durable du résultat restent à décider ;
+- NET-09/NET-12 : les règles détaillées de présence, visibilité, blocage, invitations et expiration restent à arbitrer ;
+- NET-13/NET-15 : modèle de menace, gestion des secrets, journaux et durées de conservation restent à préciser.
+
+**Statut :** correspondances documentaires établies ; aucune exigence n'est déclarée implémentée ou testée. Les mesures et validations restent soumises à GO spécifique.
