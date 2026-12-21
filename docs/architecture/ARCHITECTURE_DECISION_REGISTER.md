@@ -127,7 +127,7 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 | DEC-16 | Seuils de performance et mémoire | Ouvert | Appareils de référence et budgets mesurables |
 | DEC-17 | Budget récurrent et plafond de coût | Arbitrage propriétaire | Budget outils, backend, stockage, trafic et maintenance |
 | DEC-18 | Politique de confidentialité et visibilité sociale | À concevoir ; audit croisé précise export, suppression, rétention et révocation des installations | Visibilité, invitations, blocage, données de présence, journaux et conservation |
-| DEC-19 | Stratégie de migration des sauvegardes | Principe requis, format ouvert | Schémas, compatibilité descendante, sauvegardes de sécurité et rollback |
+| DEC-19 | Stratégie de migration des sauvegardes | Principe requis, format ouvert ; détails de politique décomposés dans DEC-48 | Schémas, compatibilité descendante, sauvegardes de sécurité et rollback ; voir DEC-48 pour les versions supportées, les données inconnues et les appareils anciens |
 | DEC-20 | Cartes, contenu et données régionales | Bloqué par fichiers du propriétaire | Réception du scénario/Pokédex ; ne pas inventer les données |
 | DEC-21 | Compatibilité et droits des ressources | À instruire | Provenance, licences, autorisations, formats et usages de distribution |
 | DEC-22 | Réutilisation de projets open source | Audit documentaire complémentaire publié ; aucun composant sélectionné ou intégré | Vérifier les versions, licences et dépendances ; comparer GDevelop, Nakama, Colyseus et les références Pokémon avec les contraintes éliminatoires ; aucune réutilisation sans autorisation |
