@@ -276,3 +276,39 @@ SYNC-30 à SYNC-38 couvrent les versions hétérogènes, contenus absents, champ
 La lacune documentaire ciblée est maintenant couverte au niveau logique. Restent ouvertes : matrice exacte des versions supportées, politique de compatibilité ascendante/descendante, durée de support des clients, conservation opaque effective, outillage/chaînes de migration, rétention des sources, atomicité et stratégie d'exploitation. Ces choix relèvent de DEC-48 et de P4 ; aucun n'est approuvé par cette revue.
 
 **Conclusion :** aucune contradiction bloquante détectée dans le périmètre documentaire révisé. P2.08 reste ouverte : cette clarification ne clôt pas les décisions de stockage/transaction/rétention, les dépendances restantes ni les preuves pratiques. Aucun test, POC, benchmark ou migration réelle n'a été effectué.
+
+## 17. Revue complémentaire — cohérence des effets durables inter-domaines
+
+### 17.1 Documents et périmètre examinés
+
+Relecture croisée de la persistance §§4–7, 15–21, des contrats client/services §§3–4, 15, 27–34, de la matrice de frontières §§8–10, du contrat d'échange §§4–14 et du contrat Battle Authority §§6, 12–13.
+
+### 17.2 Constat précis
+
+Les contrats spécialisés étaient déjà plus avancés que le modèle général :
+- l'échange définit réservation, double confirmation, tout-ou-rien des deux transferts, identifiant stable, reprise et cas d'échec partiel ;
+- Battle Authority définit résultat scellé, fencing, outbox/rejeu, attestation et commit idempotent des récompenses ;
+- la matrice de frontières nomme l'initiateur, les propriétaires des effets et la coordination attendue.
+
+Le manque résiduel concernait le contrat commun observable pour une opération multi-domaines : les étapes préparées versus les effets engagés, la preuve nécessaire avant un statut global COMMITTED, le traitement d'une panne après un effet durable mais avant le statut global, la publication d'événements après commit et les limites d'une compensation. Les contrats de haut niveau mentionnaient transaction/saga/outbox sans un cycle générique suffisamment explicite pour ces cas.
+
+### 17.3 Complément et alignement
+
+La persistance §21 et le contrat client/services §34 définissent maintenant une enveloppe commune d'opération, les responsabilités par effet, les statuts observables, la reprise avec la même identité/empreinte, la preuve de durabilité avant notification, la déduplication durable des consommateurs et l'interdiction de présenter une compensation non définie comme rollback.
+
+Le protocole cloud sync §20 ajoute SYNC-39 à SYNC-45 :
+- panne après une étape durable avant statut global ;
+- résultats divergents ou service indisponible ;
+- notification prématurée ;
+- doublon outbox/consommateur redémarré ;
+- effet irréversible sans compensation sûre ;
+- mutation locale valide non encore synchronisée ;
+- fencing entre étapes.
+
+Ces règles ne remplacent pas TRADE-01 à 14 ni les clauses BA ; elles les raccordent au contrat transversal. Aucun mécanisme de stockage, coordinateur physique, saga, broker, délai ou compensation produit n'est choisi.
+
+### 17.4 Limites et verdict
+
+La lacune documentaire transversale est couverte au niveau des garanties attendues. Restent ouverts : transaction physique commune ou coordination durable, stockage des statuts/étapes, mécanisme outbox/inbox, preuve de commit, reprise après restauration d'infrastructure, politique de compensation par effet, rétention des identifiants et preuves, et topologie des domaines.
+
+P2.08 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été réalisé. Le complément ne clôt pas P2.03/P2.09/P2.10 et ne sélectionne aucune technologie.
