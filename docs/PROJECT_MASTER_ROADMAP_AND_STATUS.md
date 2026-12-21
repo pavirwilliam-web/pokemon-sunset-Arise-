@@ -389,3 +389,10 @@ La revue du dépôt a retrouvé deux catalogues déjà présents et les a relié
 Le pack V1.13 ajoute les fixtures de comptage, mapping, exceptions, séparation catalogue/roster et état des icônes. Les catalogues existent : le travail restant concerne leur validation et les dépendances contenu/asset/runtime, pas leur création.
 
 **Statut :** BA-06 partiel ; P2.10 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
+
+
+## 28. Réconciliation de provenance P2.10 — pack Battle Authority V1.14 — 21 décembre 2026
+
+La vérification de cohérence a confirmé que BA-01 est déjà réconcilié dans le contrat détaillé §8 et dans le journal : les participants admissibles reçoivent leur EXP individuelle, les réservistes se partagent une seule enveloppe de 60 % et les cas d'arrondi/admissibilité non approuvés restent conditionnels. Le manifeste du pack V1.13 contenait toutefois l'ancien SHA du contrat Battle Authority. Le pack passe en V1.14 et épingle le SHA courant `53554272f03110c7a9bc5fb9406f7a4f52dee8eb`. Les SHA des sources fonctionnelles B1–B8 ont été recontrôlés et sont inchangés. Le registre P2.10 et le journal de réconciliation pointent désormais vers V1.14.
+
+**Effet sur l'état officiel :** BA-01 confirmé réconcilié documentairement ; BA-06 reste partiel et P2.10 reste ouverte. Le total P2 reste **4/19 sous-étapes terminées**. Aucun test, POC, implémentation, benchmark ou validation pratique n'a été effectué.
