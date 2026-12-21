@@ -55,3 +55,20 @@ Avant de clore P2.07 :
 ## 5. Limites
 
 Les ajouts sont conceptuels. Aucun fournisseur d'identité, facteur, jeton, durée, seuil, base, API ou protocole n'est choisi. Aucun test d'intrusion, test de concurrence, audit dynamique, POC, configuration, code ou déploiement n'a été réalisé. Les contrôles pratiques SEC-ID-01 à SEC-ID-10 nécessitent un GO distinct.
+
+
+## 6. Revue croisée des contrats dépendants — 21 décembre 2026
+
+La revue [P2_07_IDENTITY_PROFILE_CROSS_REVIEW.md](P2_07_IDENTITY_PROFILE_CROSS_REVIEW.md) a comparé le contrat identité/profils au flux de récupération/liaison, aux contrats client/services §§15.1–15.2 et 26.1–26.6, au modèle compte/profil, à la persistance, à la traçabilité NET/SAVE et au modèle de menaces.
+
+**Résultat :** aucun conflit normatif matériel n'a été détecté sur la séparation compte/profil/installation/session, la propriété des profils, le quota atomique, la liaison en attente, la récupération, la linéarisation de révocation, l'anti-énumération, le support, la compatibilité client et la minimisation des journaux.
+
+**Réserves maintenues :**
+- DEC-32 à DEC-39 restent des arbitrages du propriétaire ; aucun facteur, canal, seuil, délai, politique support, version minimale ou durée de rétention n'est choisi.
+- La matrice d'idempotence doit encore être consolidée en un contrat commun couvrant pour chaque opération la clé, l'identité canonique de charge, la précondition/version, le statut durable consultable, le comportement de conflit et la rétention.
+- La propagation physique/fencing de révocation reste à concevoir après les choix d'architecture pertinents.
+- SEC-ID-01 à SEC-ID-10 restent des validations futures, non exécutées et soumises à un GO pratique distinct.
+
+**État P2.07 :** revue croisée documentaire terminée ; sous-étape toujours ouverte. La clôture n'est pas proposée tant que les décisions propriétaire et la consolidation idempotence/statut/rétention ne sont pas traitées.
+
+Aucun code, configuration, test, POC ou validation pratique n'a été effectué.
