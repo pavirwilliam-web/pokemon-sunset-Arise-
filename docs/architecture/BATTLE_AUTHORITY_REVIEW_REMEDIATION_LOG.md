@@ -151,3 +151,10 @@ Les fixtures B7/Primo/B8 ont été étendues aux préconditions et refus d'activ
 Le contrôle des IDs CR-10 a révélé cinq fixtures B4 référencées par BA-GAME-05/07 mais absentes du pack : `BA-FX-B4-LATE-ENTRY-NO-RETROACTIVE-01`, `BA-FX-B4-SWITCHED-KO-AUTHOR-01`, `BA-FX-B4-MULTIEXP-OFF-GENV-01`, `BA-FX-B4-MULTIEXP-ON-S1-01` et `BA-FX-B4-SEQUENTIAL-KO-LEVEL-UP-01`. Elles sont désormais définies au §18 du pack V1.12, avec distinction entre règles explicites et propositions conditionnelles. Le SHA B4 est inchangé.
 
 **Statut BA-06 :** la traçabilité de ces cinq IDs est corrigée ; les arbitrages B4 ne sont pas clos et le catalogue global reste partiel. Aucun test n'a été exécuté.
+
+
+## 11. Addendum P2.10 — raccordement des catalogues Méga existants (pack V1.13)
+
+La vérification du dépôt a retrouvé `MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md` et `MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md`. Le pack §19 épingle les SHAs et relie leurs données à BA-GAME-11 : 93 entrées officielles/87 espèces, 97 lignes techniques, 92 gemmes, correspondances X/Y/Z et gemmes partagées, exceptions Rayquaza/Primo, 5 talents Z-A non confirmés, ligne Mistigrix femelle non distincte, profil Méga-Staross classique vs Z-A, et 45 icônes Z-A absentes.
+
+**Correction du diagnostic :** les catalogues ne sont pas absents ; ils existent et contiennent déjà des mappings et statistiques. La validation individuelle des données Z-A, les talents manquants, le roster P3, les droits/assets et la compatibilité runtime restent ouverts. Aucun test n'a été exécuté.
