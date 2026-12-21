@@ -265,3 +265,64 @@ No direct contradiction was identified in these six joins from the reviewed sour
 - **Execution status:** no executable tests, POC, benchmark, simulator run, concurrency proof or practical validation were performed by this audit.
 
 **Conclusion:** the source-to-case documentary mapping is improved and the six reviewed cross-domain joins show no direct contradiction. BA-06 remains partial and P2.10 remains open; this section does not satisfy the full documentary exit condition in §5.
+
+
+## 10. B3 item-by-item reference inventory crosswalk — documentary audit
+
+**Sources compared:** B3 §11.1 (blob `c48e1d7e97348afeae7d41b91fe0f948b6f6d727`) against the B3 fixture definitions in pack §§13.2 and 16.2, and the BA-GAME-04 references above. The inventory contains **42 named battle-bag items** across six groups (14 HP, 10 status, 3 revive, 4 PP, 8 manual battle items, 3 escape items). Poké Balls are deliberately outside this count and remain B6-owned; held berries/automatic activations are outside the B3 bag-action inventory.
+
+| B3 inventory item | Existing documentary fixture / rule family | Coverage judgement |
+|---|---|---|
+| Potion | `BA-FX-B3-POTION-ACTION-01` | Exact +20 PV example and action consumption. |
+| Super Potion | `BA-FX-B3-HP-RESTORE-50-01` | Same HP-restoration family; +50 value is exercised by Eau Fraîche, not this item name. |
+| Hyper Potion | `BA-FX-B3-MAX-RESTORE-01` | HP restoration family only; +200 PV item-specific numeric vector is not separately exercised. |
+| Potion Max | `BA-FX-B3-MAX-RESTORE-01` | Exact full-HP effect. |
+| Eau Fraîche | `BA-FX-B3-HP-RESTORE-50-01` | Exact +50 PV effect. |
+| Soda Cool | HP restoration family; `BA-FX-B3-HP-RESTORE-CAP-01` | +60 PV value has no dedicated numeric vector; cap behavior is covered. |
+| Limonade | `BA-FX-B3-HP-RESTORE-CAP-01` | Exact +80 PV input with maximum-HP cap. |
+| Lait Meumeu | HP restoration family | +100 PV item-specific numeric vector not separately exercised. |
+| Poudrénergie | HP restoration family; conditional friendship rule below | +50 PV is not separately named in a fixture; friendship penalty is conditional on the project retaining friendship. |
+| Racinénergie | HP restoration family; conditional friendship rule below | +200 PV is not separately named in a fixture; friendship penalty is conditional on the project retaining friendship. |
+| Jus de Baie | HP restoration family | +20 PV effect-equivalent to Potion; item-specific identity not separately exercised. |
+| Chococoeur | HP restoration family | +20 PV effect-equivalent to Potion; item-specific identity not separately exercised. |
+| Bonbon Rage | HP restoration family | +20 PV Gen V effect-equivalent to Potion; item-specific identity not separately exercised. |
+| Guérison | `BA-FX-B3-FULL-RESTORE-01` | Exact full HP plus major-status cure. |
+| Antidote | `BA-FX-B3-STATUS-REMEDY-01` | Exact poison-removal representative. |
+| Anti-Brûle | Status-remedy family | Burn-specific target condition is not separately exercised. |
+| Antigel | Status-remedy family | Freeze-specific target condition is not separately exercised. |
+| Réveil | Status-remedy family | Sleep-specific target condition is not separately exercised. |
+| Anti-Para | Status-remedy family | Paralysis-specific target condition is not separately exercised. |
+| Total Soin | `BA-FX-B3-CONFUSION-REMEDY-01` | Confusion plus covered status-remedy behavior represented. |
+| Poudre Soin | `BA-FX-B3-CONFUSION-REMEDY-01` | Confusion/status effect represented; friendship penalty conditional and not separately asserted. |
+| Lava Cookie | `BA-FX-B3-CONFUSION-REMEDY-01` | Confusion/status effect represented; named-item vector not separate. |
+| Vieux Gâteau | `BA-FX-B3-CONFUSION-REMEDY-01` | Confusion/status effect represented; named-item vector not separate. |
+| Glace Volute | `BA-FX-B3-CONFUSION-REMEDY-01` | Confusion/status effect represented; named-item vector not separate. |
+| Rappel | `BA-FX-B3-REVIVE-01` | Exact half-maximum-HP revive. |
+| Rappel Max | `BA-FX-B3-MAX-REVIVE-01` | Exact full-HP revive. |
+| Herbe Rappel | `BA-FX-B3-HERB-REVIVE-01` | Exact full-HP revive; friendship penalty conditional. |
+| Huile | `BA-FX-B3-PP-RESTORE-01` | Exact up-to-10 PP representative. |
+| Huile Max | `BA-FX-B3-MAX-PP-ONE-MOVE-01` | Exact selected-move PP maximum. |
+| Élixir | `BA-FX-B3-ELIXIR-ALL-MOVES-01` | Exact up-to-10 PP per move, independently capped. |
+| Élixir Max | `BA-FX-B3-MAX-ELIXIR-01` | Exact all-moves PP maximum. |
+| Attaque + | `BA-FX-B3-STAT-BOOST-01` | Exact +1 stage representative. |
+| Défense + | `BA-FX-B3-STAT-BOOST-01` | Same +1 stage rule family; stat-specific vector not separate. |
+| Vitesse + | `BA-FX-B3-STAT-BOOST-01` | Same +1 stage rule family; stat-specific vector not separate. |
+| Précision + | `BA-FX-B3-ACCURACY-BOOST-01` | Exact accuracy-stage family. |
+| Spécial + | `BA-FX-B3-STAT-BOOST-01` | Same +1 stage rule family; special-attack vector not separate. |
+| Déf. Spé. + | `BA-FX-B3-STAT-BOOST-01` | Same +1 stage rule family; special-defense vector not separate. |
+| Muscle + | `BA-FX-B3-CRITICAL-BOOST-01` | Exact critical-hit stage family. |
+| Défense Spéc. | `BA-FX-B3-TEAM-GUARD-01` | Exact five-turn team protection. |
+| Poké Poupée | `BA-FX-B3-WILD-ESCAPE-ITEM-01` | Exact guaranteed wild-escape representative. |
+| Queue Skitty | `BA-FX-B3-WILD-ESCAPE-ITEM-01` | Same guaranteed wild-escape rule; item-specific vector not separate. |
+| Poképlumet | `BA-FX-B3-WILD-ESCAPE-ITEM-01` | Same guaranteed wild-escape rule; item-specific vector not separate. |
+
+### 10.1 Coverage gaps and non-duplication decision
+
+1. **No new case is needed for every synonymous item.** Items sharing the same documented effect and validation path can use one representative fixture, provided the implementation's item data table is independently checked for the correct item-to-effect mapping.
+2. **Numeric HP values not individually exercised:** Hyper Potion (+200), Soda Cool (+60), Lait Meumeu (+100), Poudrénergie (+50), and Racinénergie (+200). Their shared HP-restoration mechanics are covered, but the exact per-item values are not all asserted by a named fixture. The +20 family members share Potion's numeric effect.
+3. **Status-target coverage is representative, not exhaustive:** Antidote is explicit; burn, freeze, sleep and paralysis do not each have a dedicated target fixture. Confusion-specific fixtures cover the six B3-listed confusion remedies as an effect family, not every possible unrelated volatile condition.
+4. **Conditional friendship side effects:** Poudrénergie, Racinénergie, Poudre Soin and Herbe Rappel have Gen V friendship penalties. B3 makes their retention conditional on whether Sunset Arise keeps an friendship system. No fixture may assert a mandatory friendship decrement before that project decision is resolved.
+5. **Data integrity remains a separate requirement:** a future approved item catalogue must map each retained item ID to its effect, magnitude, target predicate, consumption rule and availability. This crosswalk does not approve the 42 reference items for distribution in Sunset Arise.
+6. **Excluded/other systems:** Cendre Sacrée is explicitly blocked by `BA-FX-B3-SACRED-ASH-BLOCK-01`; Poké Balls remain B6-owned; held berries and automatic held-item effects remain outside B3's manual bag action set.
+
+**Audit conclusion:** all 42 named B3 reference items are now individually traceable to an existing representative fixture or an explicit shared rule family. This is not equivalent to 42 item-specific executable assertions: five HP magnitudes and four status-target variants remain without dedicated numeric/target fixtures, and item-to-effect data integrity is not proven. No fixture was executed. BA-GAME-04 is improved at the documentary inventory-traceability level but remains partial; P2.10 remains open.
