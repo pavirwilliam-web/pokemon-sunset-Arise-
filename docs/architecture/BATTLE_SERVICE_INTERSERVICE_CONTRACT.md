@@ -195,3 +195,18 @@ Avant de proposer un essai :
 **À décider :** architecture de match, propriétaire de l'état vivant, transport, fournisseur, hébergement, versions, délais, politiques de reprise et coûts.
 
 Aucun test pratique ni développement n'est autorisé par ce document.
+
+## 12. Modèle d'autorité recommandé et frontière de résultat
+
+La comparaison des modèles et la recommandation détaillée sont consignées dans `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md`.
+
+La recommandation de conception est un **Battle Authority serveur unique** pour les combats en ligne officiels, compétitifs ou récompensés :
+- Nakama candidat conserve les fonctions d'identité, d'admission, de coordination et de relais ;
+- si Showdown est retenu, un service Node.js séparé porte l'état vivant et la résolution du match ;
+- Nakama ne doit pas ordonner indépendamment les mêmes commandes ni maintenir un deuxième état de simulation faisant autorité ;
+- le domaine de profil valide l'éligibilité et applique le résultat au plus une fois ;
+- les clients n'envoient que des intentions et n'ont aucune autorité sur les PV, statistiques, RNG, vainqueur ou récompenses.
+
+La responsabilité logique Battle Authority doit être unique par battle_id, quel que soit le découpage physique final. Les combats locaux Android hébergés par un joueur sont un sujet séparé ; un résultat local non vérifiable ne doit pas être assimilé à un résultat compétitif officiel.
+
+**Statut :** recommandation documentaire soumise à l'arbitrage du propriétaire. Aucun modèle n'est déclaré approuvé définitivement ; aucune API, topologie, persistance, implémentation ou validation pratique n'est créée.
