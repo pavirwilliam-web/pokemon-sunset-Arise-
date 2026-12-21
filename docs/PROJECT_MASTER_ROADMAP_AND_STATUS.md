@@ -432,3 +432,10 @@ Le propriétaire a transmis le PDF **« Fan game Pokémon – bible du scénario
 La transcription conserve les formulations, propositions et points « reste à décider » du PDF sans arbitrage silencieux. La revue initiale a consigné 18 sujets à confirmer ou compléter (dont divergences entre listes de champions, chronologie de Luc, attribution de l'arène de Johtomne, déclenchement du Coliseum, règles de soin et décisions de fin). La répartition des 17 plaques a été contrôlée arithmétiquement et totalise bien 7 + 6 + 4.
 
 **Limites et statut :** l'image de carte de la page 4 est décrite dans le document textuel, mais le PDF binaire original n'a pas été ajouté au dépôt par cette intégration. Les données de Pokédex, équipes, inventaire, recettes, ressources et récompenses reportées aux pages 54–60 restent à fournir. Aucun arbitrage créatif n'est réputé approuvé par le présent archivage. Le registre P1/P2 a été actualisé uniquement pour refléter la réception de la source : P1.16 passe de « En attente du propriétaire » à « En cours — source scénario reçue, extraction P1 à réaliser ». Aucun autre statut P1/P2 n'est modifié ; P2 reste à 4/19.
+
+
+## 32. Intégration documentaire Battle Authority B1–B8 — V1.18 — 21 décembre 2026
+
+Publication de [BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md](architecture/BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md), qui relie les responsabilités fonctionnelles B1–B8 aux frontières d'autorité : admission/snapshot, commandes, objets, IA, capture, changements, Méga/Primo/formes, K.-O./récompenses et résultat final/persistance. Le pack de fixtures passe en V1.18 avec huit fixtures d'intégration ; le catalogue CR-10 les relie à BA-GAME-14 ; le contrat détaillé §25 et le journal de remédiation §14 sont actualisés.
+
+Les points non résolus restent explicitement ouverts : ordonnanceur B2, cas conditionnels Multi Exp B4, scouting/calibration B5, roster/assets/runtime B7/B8 et entrées scénario/Pokédex. Aucun contenu de scénario n'a été inventé. P2.10 reste ouverte, BA-06 partiel et P2 reste à 4/19. Aucun test, POC, benchmark, intégration ou validation pratique n'a été exécuté.
