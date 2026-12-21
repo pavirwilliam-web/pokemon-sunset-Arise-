@@ -124,3 +124,8 @@ Cette priorité est un ordre de travail documentaire et d'acquisition, pas une p
 - Les durées et timings exacts des séquences ; ils seront déterminés par tests visuels/audio et accessibilité, pas inventés dans cette matrice.
 
 Aucun média tiers ou officiel n'est copié, converti ou publié par ce document. Aucun code de lecteur d'animation n'est implémenté.
+
+
+## Familles d'effets réutilisables
+
+Les familles visuelles et sonores, leurs variantes et les règles de composition sont définies dans [`BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md`](BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md). Ce catalogue complète la matrice sans ajouter de nouveaux événements au schéma v1.
