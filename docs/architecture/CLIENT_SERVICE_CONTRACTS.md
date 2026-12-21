@@ -901,3 +901,26 @@ La clé d'opération reste liée à une empreinte incluant au minimum la cible, 
 ### 30.4 Vérifications futures
 
 Les scénarios SYNC-13 à SYNC-17 du protocole cloud sync sont les critères de conformité associés. Ils sont documentaires, non exécutés ; la durée de déduplication, la disponibilité de consultation après incident et la procédure de récupération restent à arbitrer (DEC-46/47).
+
+
+## 31. Contrat client/services — flux d'événements et reprise par curseur
+
+Cette section complète §§6, 8 et 15. Elle définit la sémantique attendue sans choisir de transport ni de format physique.
+
+### 31.1 Identité et portée du curseur
+
+Un curseur est lié au flux auquel il s'applique, au profil/session concerné, à son époque ou génération, et à la dernière séquence contiguë appliquée. Un numéro de séquence isolé n'est pas réutilisable entre flux, profils, lignées ou installations. Un curseur d'installation révoquée ou remplacée ne confère aucun droit et doit être revalidé après authentification.
+
+### 31.2 Livraison et application
+
+Les événements peuvent être dupliqués, retardés ou désordonnés. Le client déduplique par identifiant d'événement et n'avance le curseur que sur la séquence contiguë dont les effets ont été validés et rendus récupérables localement. Un événement en avance reste en attente jusqu'à résolution du trou. Le client ne traite jamais un événement comme preuve suffisante d'une mutation durable : il consulte le statut ou l'état du domaine propriétaire.
+
+L'état local et le curseur correspondant forment un point de reprise logique. Si leur persistance ne peut être atomique, l'état doit devenir récupérable avant que le curseur ne soit avancé ; le rejeu après crash doit être idempotent. Un curseur ne peut jamais dépasser l'état local effectivement récupérable.
+
+### 31.3 Instantané et checkpoint
+
+Tout instantané utilisé pour réparer un trou ou reprendre après une longue absence doit être associé à une frontière explicite de séquence cohérente pour le même flux. Après installation de l'instantané et de son checkpoint, le client reprend avec les seuls événements postérieurs à cette frontière. Si le curseur est invalide, si l'époque a changé ou si l'historique manque, le service/client bascule vers un nouvel instantané cohérent plutôt que de sauter des séquences.
+
+### 31.4 Critères de conformité
+
+SYNC-18 à SYNC-24 du protocole cloud sync définissent les cas documentaires associés. La rétention des événements, l'identité physique des flux, le transport, le stockage local et les checkpoints restent des décisions P4 ; aucun comportement technique n'est réputé implémenté ou testé.
