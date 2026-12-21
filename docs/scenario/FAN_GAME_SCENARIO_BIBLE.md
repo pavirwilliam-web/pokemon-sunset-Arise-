@@ -1,7 +1,7 @@
 # Fan game Pokémon — Bible du scénario et décisions
 
 > **Source propriétaire :** « Fan game Pokémon – bible du scénario » (PDF transmis dans la conversation), daté du 16 décembre 2026.  
-> **Portée de cette copie :** transcription textuelle complète des 60 pages, complétée d'une description des informations visibles sur la carte illustrée de la page 4.  
+> **Portée de cette copie :** transcription textuelle des 60 pages, complétée d'une description des informations visibles sur la carte illustrée de la page 4.  
 > **Règle de conservation :** le texte source est conservé sans réécriture narrative ni arbitrage silencieux. Les répétitions, formulations provisoires et contradictions apparentes restent visibles afin que le propriétaire puisse trancher. Les points à clarifier sont centralisés dans [FAN_GAME_SCENARIO_DECISION_REGISTER.md](FAN_GAME_SCENARIO_DECISION_REGISTER.md).
 
 ## Décision canonique validée par le propriétaire — 21 décembre 2026
@@ -28,6 +28,10 @@ Le propriétaire confirme que **la liste des huit Primal Arenas des pages 54–5
 ## Décision canonique validée par le propriétaire — 21 décembre 2026 — Déclenchement du Coliseum
 
 Le tournoi et son arc narratif commencent uniquement lorsque les trois barres de progression atteignent chacune **70 % ou plus**. Les jalons de 70 % sont : **Route des Hommes : les huit badges des Primal Arenas** ; **Route des Mythes : les 17 plaques posées sur le socle d’Arceus** ; **Route du Monde sauvage : tous les Dominants affrontés et apaisés une première fois** (formulation de la page 8). Les badges, les plaques et les Dominants sont donc les moyens d'atteindre les seuils de leurs routes, et non des déclencheurs autonomes du tournoi. Une fois les trois barres à 70 % ou plus, le héros doit retourner parler à Watson ; cette interaction lance la quête du Coliseum et l'histoire du tournoi. Les conditions d'excellence au-delà de 70 % ne sont pas requises pour ce déclenchement.
+
+## Décision canonique validée par le propriétaire — 21 décembre 2026 — Soins au début de l'aventure
+
+Le passage présentant Cynthia comme la seule source de soins au début et indiquant que toute défaite ramène au dispensaire de son laboratoire est supprimé conformément à la demande du propriétaire. **Au début de l'aventure, le héros arrive au marché central d'Unovar et se fait soigner auprès d'un soigneur du marché.** Cynthia conserve ses autres rôles (professeure/archéologue, remise du premier Pokémon et quêtes) mais n'est pas la soigneuse du héros. La règle de soin après une défaite contre Luc à la sortie d'Unovar (retour au centre-ville, auprès du soigneur du marché, contre des Poké $) reste cohérente. Cette décision ne généralise pas le retour au marché à toutes les défaites ultérieures et ne fixe pas de tarif supplémentaire.
 
 ## Repère sur la carte illustrée (PDF, page 4)
 
@@ -72,9 +76,7 @@ rappelle son nom, une vie passée et un grand flash.
 
  Personnage      Rôle                                                    Où
 
- Cynthia         Archéologue en chef et seule source de soins au         Unovar
-                 début (toute défaite ramène au dispensaire de son
-                 laboratoire). Donne le premier Pokémon et
+ Cynthia         Archéologue en chef. Donne le premier Pokémon et         Unovar
                  mandate le héros comme explorateur officiel.
 
  Jane            Première alliée, assure la liaison avec Unovar et       Unovar
