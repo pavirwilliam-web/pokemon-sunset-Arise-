@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path("work/reunion-dx/download")
+ROOTS = [("mega_download", Path("work/reunion-dx/download")), ("zip_extracted", Path("work/reunion-dx/extracted"))]
 OUT = Path("work/reunion-dx/reports")
 CATEGORIES = {
     "01_POKEMON": "Pokémon: species sprites, forms, icons and Pokémon data",
@@ -69,29 +69,33 @@ def classify(rel):
     return "11_AUTRES_A_VERIFIER", "no-rule-match"
 
 def main():
-    if not ROOT.is_dir():
-        raise SystemExit(f"Missing download directory: {ROOT}")
+    available_roots = [(area, root) for area, root in ROOTS if root.is_dir()]
+    if not available_roots:
+        raise SystemExit("Missing both MEGA download and extracted resource directories.")
     OUT.mkdir(parents=True, exist_ok=True)
     records, totals, reasons = [], Counter(), Counter()
-    for path in sorted(p for p in ROOT.rglob("*") if p.is_file()):
-        rel = path.relative_to(ROOT).as_posix()
-        category, reason = classify(rel)
-        size = path.stat().st_size
-        records.append({
-            "source_path": rel, "category": category,
-            "classification_basis": reason, "size_bytes": size,
-            "review_required": category == "11_AUTRES_A_VERIFIER",
-            "proposed_library_destination": (
-                f"bibliotheque/{DESTINATIONS[category]}/"
-                if category in DESTINATIONS
-                else "bibliotheque/11_DOCUMENTATION/a_verifier/"
-            ),
-        })
-        totals[category] += 1
-        reasons[reason] += 1
+    for area, root in available_roots:
+        for path in sorted(p for p in root.rglob("*") if p.is_file()):
+            if area == "mega_download" and path.suffix.lower() == ".zip":
+                continue
+            rel = path.relative_to(root).as_posix()
+            category, reason = classify(rel)
+            size = path.stat().st_size
+            records.append({
+                "source_path": f"{area}/{rel}", "source_area": area, "category": category,
+                "classification_basis": reason, "size_bytes": size,
+                "review_required": category == "11_AUTRES_A_VERIFIER",
+                "proposed_library_destination": (
+                    f"bibliotheque/{DESTINATIONS[category]}/"
+                    if category in DESTINATIONS
+                    else "bibliotheque/11_DOCUMENTATION/a_verifier/"
+                ),
+            })
+            totals[category] += 1
+            reasons[reason] += 1
     result = {
         "source": "Re:Union DX MEGA download",
-        "method": "filename/path/extension heuristics; no file execution or content mutation",
+        "method": "filename/path/extension heuristics over loose downloads and safely extracted ZIP contents; no file execution or content mutation",
         "categories": CATEGORIES,
         "counts": dict(sorted(totals.items())),
         "classification_reasons": dict(sorted(reasons.items())),
@@ -108,7 +112,7 @@ def main():
     lines += [
         "", "## Safety and review rules",
         "- Original files remain unchanged in work/reunion-dx/download/.",
-        "- No archive extraction, script execution, plugin loading, or executable launch.",
+        "- ZIP contents are extracted by the separate path-safe inspection step; no script execution, plugin loading, or executable launch.",
         "- Audio extensions take precedence over name matching, so cries and music remain audio.",
         "- Unmatched images require visual inspection.",
         "- Classification does not prove RPG Maker XP compatibility, ownership, or permission to publish.",
