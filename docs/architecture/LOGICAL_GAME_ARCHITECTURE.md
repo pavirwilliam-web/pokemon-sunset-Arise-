@@ -455,3 +455,7 @@ La correspondance entre événements, animations, audio et fallbacks est défini
 ## Bibliothèque des effets partagés
 
 Les familles visuelles et sonores réutilisables, leurs règles de composition, de superposition et d'accessibilité sont définies dans [`BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md`](../battle/BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md).
+
+## Classification des attaques Gen9
+
+La classification initiale des 685 IDs d'attaques du snapshot Gen9, avec familles visuelles/sonores et candidates dédiées, est documentée dans [`GEN9_MOVE_PRESENTATION_CLASSIFICATION.md`](../battle/GEN9_MOVE_PRESENTATION_CLASSIFICATION.md) et ses données détaillées dans `data/battle/gen9_move_presentation_classification.json`. Cette classification reste à revoir et ne constitue pas une intégration de médias.
