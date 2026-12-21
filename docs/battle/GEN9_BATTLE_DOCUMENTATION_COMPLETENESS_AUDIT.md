@@ -328,3 +328,63 @@ Conclusion : **couverture partielle, adaptation métier importante obligatoire**
 
 B7 reste dépendant du scénario et B8 du contenu/formes et des validations dédiées. La base JSON conserve des noms de hooks, pas les fonctions exécutables. Aucun test de conformité ou POC n'a été exécuté ; cette correspondance ne vaut donc pas validation pratique.
 
+
+
+## 17. Revue fonctionnelle P1.11 — IA des adversaires
+
+**Document contrôlé :** `battle/GEN9_ADVENTURE_OPPONENT_AI.md` (B5), confronté à B1–B4, B7 et aux règles de combat Gen 9.
+
+### Couverture documentaire confirmée
+- sélection d'actions légales et contrôle final par les règles normales du combat ;
+- évaluation tactique des attaques, K.-O., vitesse, précision, statuts, renforcement, récupération, protections, pièges, météo, terrains et contreparties ;
+- choix de remplaçant après K.-O. et changements volontaires ;
+- utilisation d'objets déclarés en quantités finies et restrictions propres aux rencontres ;
+- coordination des actions et synergies en combat double ;
+- profils configurables par rencontre, hasard limité aux départages et égalité de règles avec le joueur ;
+- distinction explicite entre cible de qualité (comparaison à Run & Bun) et performance effectivement démontrée.
+
+### Correction documentaire de liaison B5/B7
+B5 renvoie désormais explicitement à B7 pour la légalité et les conditions de Méga-Évolution adverse, et précise que l'activation est une décision distincte de l'attaque du tour. Les critères tactiques peuvent évaluer le changement de forme, de talent, de type et de Vitesse sans contourner la limite d'une activation par Dresseur et par combat.
+
+### Réserve majeure P1.11
+B5 §1.4 autorise, pour les profils avancés, l'exploitation des données complètes de l'équipe du joueur (espèces, statistiques, attaques et talents), tandis que §10 interdit les informations cachées/non révélées. La portée de cette connaissance doit être arbitrée : informations révélées en combat uniquement, ou renseignement préalable explicite dans certaines rencontres. La règle a été encadrée comme option non activée par défaut ; elle n'est pas présentée comme une connaissance omnisciente approuvée.
+
+### Éléments non bloquants pour la règle générale, mais ouverts
+Profils concrets par dresseur, poids/seuils numériques, seuils d'utilisation d'objets et de changement, méthode exacte de sélection des attaques sauvages, calibration et benchmarks. Les profils par personnage dépendent des équipes et du scénario P3. Les benchmarks sont réservés à P5/P9 et ne sont pas réalisés.
+
+**Conclusion P1.11 :** principes généraux suffisamment spécifiés ; clôture non proposée tant que la politique d'information de l'IA et les profils concrets n'ont pas été arbitrés/configurés. La cible Run & Bun reste non validée en pratique.
+
+## 18. Revue fonctionnelle P1.12 — Méga-Évolution et Primo-Résurgence
+
+**Documents contrôlés :**
+- `battle/GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md` (B7) ;
+- `battle/PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md` ;
+- `battle/FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md` (B8) ;
+- `battle/MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md` ;
+- `battle/MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md` ;
+- `battle/MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`.
+
+### Couverture documentaire confirmée
+- conditions d'éligibilité, Méga-Anneau/Gemme Sésame, Méga-Gemme, exception Rayquaza et limite d'une activation par Dresseur et par combat ;
+- activation pendant le tour sans remplacer l'attaque, ordre de résolution et utilisation immédiate des statistiques, du type et du talent de la forme ;
+- persistance au rappel, retour à la forme normale à la fin du combat ou au K.-O. pour la Méga-Évolution ;
+- Primo-Résurgence automatique à l'entrée en combat avec Orbe Bleu/Rouge, indépendante de la limite de Méga-Évolution et persistante après K.-O. dans le même combat ;
+- coexistence Méga/Primo et règles de remplacement mutuel de Mer Primaire, Terre Finale et Souffle Delta ;
+- conservation des statuts, états volatils, effets de terrain/côté et distinction avec les changements de forme ordinaires ;
+- exclusion explicite de la Téracristallisation, du Dynamax/Gigamax et des mécaniques Z-A (jauge/durée/réactivation) ;
+- catalogue de référence séparé du roster réellement retenu dans Sunset Arise.
+
+### Réserves de contenu et de validation
+La sélection finale des espèces/formes et Méga-Gemmes dépend du Pokédex du propriétaire (P3). Les personnages adverses, dispositifs, conditions de rencontre, emplacements et récompenses restent à définir avec le scénario. La disponibilité des sprites/animations, la provenance/licence et la validation artistique ne sont pas acquises par l'existence des audits de fichiers. Les cas croisés de combat cités dans B8 restent à tester en P5/P9 ; aucun test d'exécution n'est revendiqué.
+
+### Cohérence observée
+Aucune contradiction documentaire bloquante n'a été identifiée entre B7, la spécification Primo et B8 dans le périmètre relu. Les règles distinctes de persistance après K.-O. et de compteur d'activation sont cohérentes. Le catalogue Z-A est traité comme inventaire de formes candidates, pas comme adoption des règles Z-A.
+
+**Conclusion P1.12 :** règles générales suffisamment documentées ; clôture non proposée tant que le roster, les dispositifs adverses, le contenu d'obtention et les assets/licences restent dépendants de P3. Les validations pratiques demeurent hors périmètre.
+
+## 19. Portée de la revue P1.11–P1.12
+
+- Aucun profil de personnage, équipe, seuil numérique ou scénario n'a été inventé.
+- Aucun asset n'a été importé, converti ou modifié.
+- Aucun benchmark, test de combat, test d'animation ou validation de licence n'a été effectué.
+- Les règles générales sont documentées ; les réserves ci-dessus sont maintenues comme décisions/contenus ouverts.
