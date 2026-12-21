@@ -68,11 +68,12 @@ Une comparaison automatique des chemins du dépôt `main`, avec le dictionnaire 
 2. GIF de combat face arrière ;
 3. GIF de combat shiny face avant ;
 4. GIF de combat shiny face arrière ;
-5. sprite overworld normal et son équivalent shiny ;
-6. sprite d'équipe/PC normal et son équivalent shiny ;
-7. cri Pokémon OGG.
+5. sprite overworld normal avec planche multi-directions ;
+6. sprite overworld shiny avec planche multi-directions ;
+7. sprite d'équipe/PC normal ;
+8. cri Pokémon OGG.
 
-Les groupes 1 à 4 correspondent aux quatre vues/familles demandées ; le groupe 5 aux deux apparences overworld ; le groupe 6 aux deux apparences PC. Les sept lignes ci-dessus représentent donc les **six familles fonctionnelles** : combat animé, overworld, PC/équipe, et leurs variantes requises.
+Cela correspond à quatre familles fonctionnelles : combat animé (quatre GIF), overworld (normal + shiny), équipe/PC (normal) et cri. Le sprite PC shiny n'est pas une condition de ton critère ; il est également présent pour les 905 espèces de base croisées.
 
 **Périmètre exact :** les 905 espèces de base du référentiel Gen 8, du numéro National Dex 001 au 905. Cela ne valide pas automatiquement toutes les formes régionales, formes alternatives, Méga-Évolutions, formes Gigamax, différences de sexe, formes de motifs ou formes spéciales. Ces formes doivent être croisées séparément, forme par forme.
 
