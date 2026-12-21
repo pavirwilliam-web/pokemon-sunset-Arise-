@@ -403,3 +403,10 @@ La vérification de cohérence a confirmé que BA-01 est déjà réconcilié dan
 Publication de `docs/architecture/B5_AI_INFORMATION_ACCESS_MATRIX.md` et de 12 fixtures supplémentaires au §21 du pack. La matrice sépare données de rencontre de l'IA, état visible/révélé, informations cachées du joueur, commandes non résolues, RNG et scouting. La règle par défaut reste limitée aux informations courantes, révélées ou explicitement autorisées ; aucun scouting implicite.
 
 Les arbitrages P1-11-A (connaissance préalable de l'équipe complète) et P1-11-B (étendue du scouting) restent au propriétaire. La durée de rétention des révélations, les paramètres tactiques et la calibration restent ouverts. Aucun test, benchmark ou POC n'a été exécuté.
+
+
+## 29. Matrice de décision tactique de l'IA adverse B5 — Battle Authority V1.16 — 21 décembre 2026
+
+Publication de `docs/architecture/B5_AI_TACTICAL_DECISION_MATRIX.md` et ajout de 14 fixtures au §22 du pack, reliées à BA-GAME-13. Le pipeline impose l'observation autorisée, la génération de candidats, le filtre de légalité avant scoring, l'évaluation, les contraintes de rencontre, le départage RNG autoritatif, puis la revalidation par le moteur. Les familles tactiques couvertes comprennent attaques, statuts, boosts, récupération, changements, objets, doubles, Méga, profils sauvages, égalités et équité.
+
+Les coefficients, seuils, profils, profondeur d'anticipation, scouting, mémoire des révélations et cible Run & Bun restent non validés. Aucun test, benchmark, POC ou intégration n'a été exécuté.
