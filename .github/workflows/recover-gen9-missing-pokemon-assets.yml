@@ -93,6 +93,13 @@ jobs:
           echo "PC/party sprites 906-1025: still missing; no 3D substitutions used." >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/gif-results.tsv" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Run repository-wide Gen 9 gap audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/pokemon/audit_gen9_missing_assets.py
+          git add bibliotheque/01_POKEMON/RECUPERATION_GEN9_906_1025_AUDIT.json
+
       - name: Commit recovered GIFs and audit report
         shell: bash
         run: |
