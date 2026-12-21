@@ -279,3 +279,10 @@ Les messages interservices transportent des données minimales. Les projections 
 - limites de taille, débit, files et quotas par opération.
 
 **Statut :** exigences de sécurité interservices détaillées au niveau contractuel. Les mécanismes et formats ne sont pas choisis ; aucune clé, infrastructure, API, implémentation, intégration ou vérification pratique n'a été créée. Les tests SEC-01 à SEC-12 restent non autorisés et non exécutés.
+
+
+## 15. Références P2.10 — revue croisée et fixtures
+
+La revue croisée documentaire P2.10 est consignée dans `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md`. Les fixtures source-dérivées B1/B4 sont centralisées dans `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` et reliées au catalogue `BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md`.
+
+Le contrat détaillé et ses fixtures précisent les invariants interservices sans sélectionner la topologie physique, le transport, le stockage, le simulateur ou le fournisseur de clés. Le modèle serveur autoritaire reste une recommandation soumise à l'arbitrage du propriétaire ; une seule autorité logique par `battle_id` demeure l'invariant de conception.
