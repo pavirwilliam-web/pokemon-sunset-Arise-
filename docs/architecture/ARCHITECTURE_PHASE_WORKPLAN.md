@@ -124,3 +124,55 @@ Les documents détaillés seront créés progressivement, après vérification d
 ## 6. Porte de validation
 
 La phase architecture est terminée seulement lorsque les exigences, les modules, les données, les sauvegardes, le workflow de création, la distribution, les risques et le moteur cible sont suffisamment définis et présentés au propriétaire. Le développement commence uniquement après sa validation explicite.
+---
+
+## 7. Extension du périmètre — comptes, synchronisation et multijoueur
+
+Ajoutée le 21 décembre 2026 à la suite des besoins exprimés par le propriétaire. Cette extension fait partie de la préparation d'architecture ; elle n'autorise aucun développement ni test.
+
+### 7.1 Exigences à intégrer
+
+- Comptes communs navigateur/Android, utilisables indépendamment de la plateforme de création.
+- Séparation explicite compte utilisateur, profils de partie (maximum trois) et appareils/sessions.
+- Synchronisation cloud des profils entre appareils, avec intégrité, versionnement, reprise et résolution des conflits.
+- Échanges Pokémon et combats en ligne utilisables depuis le navigateur et les clients Android.
+- Sessions locales Android hébergées par un joueur, avec Wi-Fi local prioritaire à étudier et Bluetooth optionnel.
+- Présence de plusieurs avatars dans un même espace de monde.
+- Isolation stricte des campagnes individuelles malgré la présence partagée : aucune propagation implicite des quêtes, dialogues, PNJ, événements, rencontres, inventaires, équipes, Pokémon ou sauvegardes.
+
+### 7.2 Travail d'architecture ChatGPT
+
+1. Définir les frontières entre compte, profil, appareil, session en ligne et session locale.
+2. Décrire les responsabilités des services d'authentification, synchronisation cloud, transactions d'échange, combats en ligne et présence.
+3. Définir les contrats conceptuels entre clients Web/Android et services réseau, sans choisir prématurément de fournisseur.
+4. Définir le modèle d'autorité pour les opérations sensibles, l'idempotence, les transactions atomiques, la validation et la protection contre rejeu.
+5. Décrire la gestion des conflits de sauvegarde et les scénarios de déconnexion/reconnexion.
+6. Formaliser l'invariant de **Présence parallèle** et les contextes individuels de résolution des interactions.
+7. Préparer les critères de faisabilité et de validation future pour Wi-Fi local et Bluetooth.
+8. Comparer ces besoins aux résultats de l'audit IA2 avant de proposer une architecture cible.
+
+### 7.3 Évaluation technique indépendante requise
+
+L'audit IA2 doit comparer les candidats et les solutions backend possibles sur :
+- identité/authentification multiplateforme ;
+- stockage cloud et synchronisation ;
+- échanges et combats en ligne ;
+- présence et sessions ;
+- réseau local Android Wi-Fi/Bluetooth ;
+- sécurité, confidentialité, coûts, quotas et maintenance ;
+- limites spécifiques aux navigateurs mobiles et à Android.
+
+Les capacités natives, les services externes et le développement spécifique doivent être distingués et sourcés. Aucune solution ne doit être considérée comme validée sans preuve.
+
+### 7.4 Scénarios de validation ultérieure — non exécutés
+
+Après sélection d'une architecture candidate et autorisation spécifique, préparer des essais contrôlés :
+- créer un compte sur Android puis s'authentifier dans un navigateur, et effectuer le parcours inverse ;
+- synchroniser un profil entre deux appareils, interrompre une synchronisation et vérifier la récupération ;
+- effectuer un échange et simuler une déconnexion à chaque étape critique ;
+- lancer un combat en ligne depuis des clients de plateformes différentes ;
+- rejoindre une session Android par Wi-Fi local ; évaluer séparément Bluetooth ;
+- vérifier que deux avatars sont visibles tandis que les quêtes, dialogues, PNJ, événements, rencontres, inventaires et sauvegardes restent indépendants ;
+- quitter/rejoindre une session et vérifier l'absence de corruption ou de fusion de campagnes.
+
+Ces essais sont des critères futurs uniquement. Aucun prototype, service, code réseau ou test n'est autorisé à ce stade.
