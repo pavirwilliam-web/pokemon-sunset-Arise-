@@ -42,7 +42,7 @@ Les données et scripts de simulation de Pokémon Showdown peuvent aider à vér
 
 Le dossier de recherche et de provenance est maintenu dans [`RUN_AND_BUN_1_07_AI_REFERENCE_AND_RECONSTRUCTION.md`](RUN_AND_BUN_1_07_AI_REFERENCE_AND_RECONSTRUCTION.md). Il conserve les liens canoniques vers le document AI de Croven (Google Docs), le tableau distinct de sélection post-K.-O. (Google Sheets), le miroir PDF communautaire et le code communautaire `SynchEleven/rnb-calc-ultimate` (`calc/src/ai.ts`, blob SHA relevé dans le dossier).
 
-La hiérarchie de preuve est obligatoire : le guide de Croven est la référence écrite du comportement Run & Bun 1.07 ; le dépôt du calculateur est une réimplémentation communautaire utile mais non officielle, qui documente lui-même des bugs, TODO et lacunes ; B5 et les décisions du propriétaire restent la source d'autorité pour Sunset Arise. Les valeurs et comportements Run & Bun ne sont pas copiés sans adaptation aux règles Gen 9 de Sunset Arise.
+La hiérarchie de preuve est obligatoire : le guide de Croven est la référence écrite du comportement Run & Bun 1.07 ; le dépôt du calculateur est une réimplémentation communautaire utile mais non officielle, qui documente lui-même des bugs, TODO et lacunes ; B5 et les décisions du propriétaire restent la source d'autorité pour Sunset Arise. Les valeurs et comportements Run & Bun ne sont pas copiés sans adaptation aux règles Gen 9 de Sunset Arise. La matrice chiffrée vérifiée, qui sépare règles du guide, branches de code et réserves, est maintenue dans [`RUN_AND_BUN_1_07_SCORING_MATRIX.md`](RUN_AND_BUN_1_07_SCORING_MATRIX.md).
 
 ## 3. Choix des attaques par un Pokémon contrôlé par l'IA
 
