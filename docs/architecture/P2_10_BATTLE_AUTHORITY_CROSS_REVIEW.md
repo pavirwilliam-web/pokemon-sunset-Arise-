@@ -143,3 +143,8 @@ La relecture a également comparé le manifeste initial CR-10 aux blobs actuels 
 ### Mise à jour V1.2 — frontière d'observation B5
 
 Une fixture source-dérivée `BA-FX-B5-OBSERVATION-DEFAULT-01` est maintenant publiée : le profil IA par défaut ne reçoit que l'état courant et les informations visibles/révélées ou explicitement autorisées par la rencontre. L'option de connaissance préalable de l'équipe complète reste bloquée par l'arbitrage propriétaire B5 §8.2. Le catalogue CR-10 référence ce cas. La qualité tactique, les pondérations et les benchmarks ne sont pas couverts.
+
+
+### Mise à jour V1.3 — transformations B7/B8
+
+Le pack CR-10 inclut maintenant des fixtures représentatives pour l'exception Méga de Rayquaza, la limite d'une Méga-Évolution par Dresseur, les déclenchements automatiques Primo-Kyogre/Primo-Groudon, leur coexistence avec une Méga-Évolution et des contrôles de compatibilité Floette Éternelle/Floette ordinaire, Zygarde Forme Parfaite et variantes X/Y. Le catalogue BA-GAME-11/12 référence ces fixtures. Elles ne valident ni le roster complet, ni les assets/animations, ni la disponibilité régionale des espèces.
