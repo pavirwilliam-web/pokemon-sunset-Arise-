@@ -7,20 +7,20 @@
 ## 1. Incohérences ou divergences à arbitrer
 
 ### DEC-SC-01 — Ordre et attribution des huit Primal Arenas
-<badge>Décision validée — 21 décembre 2026</badge>
-- **Décision du propriétaire :** la liste des pages 54–55 est canonique et remplace les attributions des pages 5–6.
-- **Table retenue :** 1 Terry (Unovar) ; 2 Blue (Cantoroc) ; 3 Edmund Hale (Hoéna) ; 4 Nival ou Marion (Sinneige) ; 5 Rafe Dunmore (Johtomne) ; 6 Elias Corvane (Johtomne) ; 7 Ingrid Vael (Hoéna) ; 8 Luc (Unovar).
+<badge>Décision validée et précisée — 21 décembre 2026</badge>
+- **Décision du propriétaire :** la liste des pages 54–55 est la base canonique, avec la correction explicite des deux arènes de Johtomne apportée par le propriétaire.
+- **Table retenue :** 1 Terry (Unovar) ; 2 Blue (Cantoroc) ; 3 Edmund Hale (Hoéna) ; 4 Nival ou Marion (Sinneige) ; 5 Elias Corvane (Johtomne) ; 6 Guajava (Johtomne) ; 7 Ingrid Vael (Hoéna) ; 8 Luc (Unovar).
+- **Ordre propre à Johtomne :** Elias Corvane est le champion de la première arène de Johtomne rencontrée/ouverte par le héros. Guajava est le champion de la seconde ; cette seconde arène est formée lors du deuxième passage du héros dans la ville. Les deux arènes ne sont donc pas deux ouvertures successives pendant une même visite.
+- **Historique de correction :** la table des pages 54–55 transcrite dans le PDF indiquait initialement Rafe Dunmore en position 5 et Elias Corvane en position 6. L'arbitrage explicite du propriétaire remplace Rafe par Elias en position 5 et Elias par Guajava en position 6. L'ancienne attribution reste visible dans la transcription source ci-dessous et n'est pas effacée.
 - **Réserve :** l'alternative « Nival ou Marion » à l'arène 4 n'est pas tranchée par cette validation.
-- **Conséquence :** pour toute documentation ultérieure, utiliser la table des pages 54–55 ; conserver les pages 5–6 uniquement comme historique de la source.
 
-
-### DEC-SC-02 — Rôle de Guajava dans l'ouverture de la seconde arène de Johtomne
-<badge>Décision validée — 21 décembre 2026</badge>
+### DEC-SC-02 — Attribution et moment de formation de la seconde arène de Johtomne
+<badge>Décision validée et corrigée — 21 décembre 2026</badge>
 - **Passage source :** page 29 : « Guajava rappelle le héros. Pour donner un contrepoids aux habitants, il veut ouvrir une arène qui ne dépende pas de Peter. Le héros l’aide à réunir les soutiens, et l’arène de Guajava ouvre. »
-- **Décision du propriétaire :** Guajava est bien le **maître de cette arène**. Il en est donc la figure responsable/dirigeante ; il ne remplace pas le champion indiqué dans la table canonique.
-- **Articulation avec DEC-SC-01 :** Elias Corvane reste le **champion** de la sixième arène du tableau canonique, située à Johtomne. Guajava en est le maître. Les deux fonctions sont distinctes.
-- **Conséquence :** conserver Guajava comme maître de la seconde arène de Johtomne et Elias Corvane comme son champion. Ne pas modifier la table canonique des huit champions.
-
+- **Décision du propriétaire :** Guajava est le **champion de la seconde arène de Johtomne**, et non simplement son maître. Elias Corvane est le champion de la première arène de Johtomne.
+- **Chronologie confirmée :** la seconde arène n'est pas formée immédiatement à la suite de la première pendant une même visite. Elle est formée **lors du deuxième passage du héros dans Johtomne**, comme le précise le déroulement détaillé.
+- **Correction de l'interprétation précédente :** la formulation enregistrée auparavant (« Guajava maître de l'arène, Elias champion de cette arène ») était erronée et est remplacée par la clarification présente du propriétaire.
+- **Conséquence :** conserver Elias Corvane en position 5 et Guajava en position 6 dans la table canonique. Vérifier les quêtes, les dialogues, les déclencheurs de visite et les combats liés à Johtomne avant d'en déduire des séquences techniques.
 
 ### DEC-SC-03 — Chronologie des combats de Luc
 - **Source :** page 2 indique un défi aux frontières d'Unovar, puis un autre à la sortie de la deuxième ville. Pages 9–11 décrivent le duel à la sortie d'Unovar ; pages 13–14 placent Luc à Johtomne puis le font repartir ; pages 25–26 prévoient deux entraînements de Luc à Sinneige ; pages 29–31 le font revenir pour le second tour et obtenir l'arène d'Unovar.
