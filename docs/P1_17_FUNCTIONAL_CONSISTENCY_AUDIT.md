@@ -8,7 +8,7 @@
 
 ## 1. Verdict
 
-<badge>EN COURS — NON CLÔTURÉ</badge>
+**STATUT : EN COURS — NON CLÔTURÉ**
 
 La documentation fonctionnelle P1 couvre les principales règles générales d'exploration, de combat, de capture, de progression et de transformation. Les revues et corrections récentes ont amélioré les liens entre systèmes, mais plusieurs sous-étapes restent incomplètes ou dépendent d'arbitrages et de sources du propriétaire.
 
