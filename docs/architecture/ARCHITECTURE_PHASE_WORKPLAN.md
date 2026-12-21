@@ -237,4 +237,6 @@ L'audit multijoueur IA2 et sa vérification croisée ont été reçus et examin�
 
 **Statut des missions IA2 :** la mission multijoueur et la revue indépendante A sont terminées et leurs rapports ont été consultés. La mission B (traçabilité indépendante) reste en attente d'un GO distinct ; elle n'est pas lancée.
 
+**Travail ChatGPT après la revue A :** contrat conceptuel interservices du combat publié dans `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` ; architecture provisoire et contrats client/service mis à jour ; exigences non fonctionnelles enrichies avec NFR-ARCH-01 à NFR-ARCH-09 et risques RISK-17 à RISK-23. Les choix de topologie, transport, propriétaire de l'état vivant, latence, charge et budget restent ouverts.
+
 **Aucune validation pratique n'a été exécutée.** Aucun fournisseur ou protocole final n'est sélectionné ; aucun compte, service, prototype, code, POC ou déploiement n'a été créé. Les phases de validation restent bloquées jusqu'à GO spécifique du propriétaire.
