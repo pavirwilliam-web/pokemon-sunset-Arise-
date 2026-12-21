@@ -224,3 +224,18 @@ SYNC-13 à SYNC-17 couvrent le timeout avec statut inconnu, l'indisponibilité d
 ### 13.3 Limites et verdict
 
 Cette clarification renforce la sûreté logique de la reprise sans résoudre la durée de conservation, la disponibilité de consultation après restauration d'infrastructure ni le support physique des preuves idempotentes. Ces points restent ouverts via DEC-46/47 et SYNC-OPEN-01/03. Aucun délai, fournisseur, transport ou mécanisme transactionnel n'est choisi. Aucun test, POC ou validation pratique n'a été réalisé. **P2.08 reste ouverte.**
+
+
+## 14. Revue complémentaire — cohérence des flux d'événements et des curseurs
+
+La revue a confirmé que le protocole et le contrat général toléraient déjà les doublons, le désordre et les trous de séquence, et exigeaient un état autoritaire. Deux garanties de reprise restaient toutefois implicites : la frontière exacte entre un instantané et le flux qui continue d'émettre, et la relation durable entre l'état local appliqué et le curseur avancé.
+
+Le protocole §17, le contrat client/services §31 et le modèle de persistance §7.2 précisent maintenant :
+- le curseur est lié à un flux, un contexte profil/session, une époque et une séquence contiguë ; un numéro isolé n'est pas portable ;
+- un événement en avance ne fait pas sauter le trou ; les doublons ne produisent pas de double effet ;
+- l'état local doit être récupérable avant l'avancement du curseur ; le rejeu après crash reste idempotent ;
+- l'instantané est associé à un checkpoint explicite de son flux, puis seuls les événements postérieurs sont rejoués ;
+- si le curseur/l'historique est invalide ou incomplet, le client reprend par un nouvel instantané cohérent ;
+- une notification ne confirme jamais à elle seule une sauvegarde, un échange, un résultat de combat ou une suppression.
+
+SYNC-18 à SYNC-24 ajoutent les cas de conformité documentaires correspondants. Aucun transport, format, stockage, délai de rétention ou mécanisme de checkpoint physique n'est choisi. **P2.08 reste ouverte ; aucun test/POC n'a été exécuté.**
