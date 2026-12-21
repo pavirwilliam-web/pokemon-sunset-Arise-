@@ -5,7 +5,7 @@ on:
     inputs:
       mega_folder_url:
         description: "MEGA shared folder URL (same source as the general Re:Union DX scan)"
-        required: true
+        required: false
         default: "https://mega.nz/folder/GFphEZhC#M3beSqdU3In_IPgZjegsAg"
         type: string
       max_download_gb:
@@ -44,7 +44,7 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow==11.1.0
       - name: Download shared MEGA folder
         env:
-          MEGA_FOLDER_URL: ${{ inputs.mega_folder_url }}
+          MEGA_FOLDER_URL: ${{ inputs.mega_folder_url || 'https://mega.nz/folder/GFphEZhC#M3beSqdU3In_IPgZjegsAg' }}
           MAX_DOWNLOAD_GB: ${{ inputs.max_download_gb }}
         run: node scripts/reunion_dx/download_mega_folder.mjs
       - name: Safely extract ZIP archives and create base inventory
@@ -59,6 +59,10 @@ jobs:
             work/reunion-dx/reports/REUNION_DX_MEGA_EVOLUTION_REPORT.md
             work/reunion-dx/reports/REUNION_DX_MEGA_EVOLUTION_ASSETS.csv
             work/reunion-dx/reports/REUNION_DX_MEGA_EVOLUTION_EVIDENCE.json
+            work/reunion-dx/reports/MEGA_DOWNLOAD_MANIFEST.json
+            work/reunion-dx/reports/REUNION_DX_RESOURCE_REPORT.md
+            work/reunion-dx/reports/REUNION_DX_FULL_INVENTORY.csv
+            work/reunion-dx/reports/REUNION_DX_COMPATIBILITY.json
           if-no-files-found: error
           retention-days: 7
       - name: Summarize audit
@@ -67,7 +71,8 @@ jobs:
           {
             echo "## Re:Union DX — Mega Evolution audit"
             echo ""
-            echo "- Only audit reports are uploaded; raw game files and extracted assets are not published as artifacts."
+            echo "- The artifact includes the Mega Evolution audit, download manifest, and general resource inventory reports."
+            echo "- Raw game files and extracted assets are not published as artifacts."
             echo "- No game code or executable is run."
             echo "- Asset reuse and compatibility require separate review."
           } >> "$GITHUB_STEP_SUMMARY"
