@@ -455,3 +455,79 @@ Cette règle s'applique également à la restauration d'une ancienne révision n
 | SYNC-29 | Fencing de suppression avant le commit de résolution | Aucune promotion de la candidate de restauration ; statut consultable et source traitée selon la politique de suppression. |
 
 Ces critères complètent SYNC-01 à SYNC-24. La durée de conservation des sources/branches, l'UX de choix, les mécanismes physiques d'atomicité et le stockage des preuves restent ouverts. Cas documentaires non exécutés.
+
+## 19. Compatibilité interversions et migration contrôlée des sauvegardes
+
+Cette section précise les contrôles de versions déjà exigés aux §§3, 4, 5 et 9. Elle complète la migration de persistance (§4.4), l'import (§15.4) et la restauration (§18), sans choisir de format, d'outil de migration ni de politique produit finale.
+
+### 19.1 Dimensions de version distinctes
+
+Une révision et toute candidate qui en dérive doivent déclarer séparément, selon les données réellement présentes :
+- la version du schéma de sauvegarde et du format d'enveloppe ;
+- les versions ou identifiants immuables des paquets de contenu requis (espèces/formes, attaques, capacités, objets, cartes, quêtes, ressources et dépendances concernées) ;
+- la version des règles de jeu/progression dont dépend l'interprétation des données ;
+- le build/version du client producteur, sa plateforme et les capacités de lecture/écriture qu'il annonce.
+
+Ces dimensions ne sont pas interchangeables. Une version de client plus récente ne prouve pas qu'elle sait interpréter une ancienne définition de contenu ; un schéma lisible ne prouve pas que les règles ou références de contenu sont disponibles. Les numéros de version ne sont pas comparés comme une simple relation « plus grand = compatible ». La compatibilité est déterminée par une relation explicite entre versions source, cible et capacités requises.
+
+### 19.2 Décision de compatibilité avant lecture mutante ou promotion
+
+Avant d'appliquer une révision, une branche, un export ou une candidate migrée, le client et le service propriétaire déterminent si les versions nécessaires sont prises en charge par le lecteur, le validateur métier et la cible envisagée.
+
+Résultats conceptuels :
+- **Compatible sans migration :** lecture et opérations autorisées dans les limites déclarées.
+- **Migration prise en charge :** une chaîne de transformations explicitement disponible mène de la source à une cible prise en charge ; elle est exécutée sur une candidate distincte.
+- **Mise à niveau du client/contenu requise :** l'appareil ne possède pas les définitions ou capacités nécessaires ; aucune écriture incompatible n'est acceptée.
+- **Lecture seule sûre, si elle est réellement prise en charge :** consultation limitée sans mutation de campagne, sans migration implicite et sans promotion. Si le client ne peut pas garantir cette séparation, il bloque l'ouverture mutante et demande une mise à niveau ou une récupération assistée.
+- **Incompatible/non récupérable automatiquement :** préserver la source et la tête valide ; exposer un motif compréhensible et proposer uniquement un parcours de mise à niveau ou de récupération autorisé.
+
+Le refus de mutation par un ancien navigateur ou APK n'autorise jamais à supprimer, normaliser ou réinitialiser les champs qu'il ne comprend pas.
+
+### 19.3 Données et définitions inconnues
+
+- Un champ, identifiant de ressource, espèce/forme, attaque, capacité, objet, quête ou autre référence inconnue ne doit pas être remplacé silencieusement par une valeur par défaut, supprimé, renommé ou interprété comme absent.
+- Si le format et le lecteur peuvent préserver fidèlement une donnée inconnue sans l'interpréter, sa conservation opaque peut être envisagée ; cette capacité doit être démontrée pour la pile choisie.
+- Si une donnée inconnue peut affecter l'intégrité, la propriété, l'économie, la progression ou les règles, la candidate est bloquée ou isolée jusqu'à validation par le domaine propriétaire.
+- Une migration ne peut pas déclarer une référence invalide simplement parce que le client local ne possède pas le paquet correspondant. Elle doit distinguer « contenu absent localement », « contenu retiré avec remplacement approuvé » et « référence réellement invalide ».
+- Aucun domaine ne peut supprimer ou réécrire les données d'un autre domaine sans contrat de transformation approuvé par son propriétaire.
+
+### 19.4 Chaîne de migration et préservation
+
+Toute migration durable doit identifier sa source exacte, ses versions source/cible, les transformations ordonnées et leur version, la cible de compatibilité, l'opération stable et la candidate produite.
+
+1. Vérifier qu'une chaîne complète et autorisée existe avant de commencer une transformation durable.
+2. Préserver immuablement la révision source et la dernière tête valide.
+3. Exécuter chaque transformation sur un état candidat isolé ; ne jamais modifier la source en place.
+4. Valider structure, intégrité, références et invariants métier après chaque frontière pertinente et sur le résultat final.
+5. Ne promouvoir qu'après validation complète, autorisation toujours valide, absence de fencing et comparaison atomique de la tête parente attendue.
+6. Une interruption reprend la même intention avec la même empreinte et le même résultat de transformation ; une transformation différente exige une nouvelle opération autorisée.
+7. Une étape partielle ou un échec conserve la source et ne devient jamais une tête valide.
+8. Une migration inverse ou un retour vers une ancienne version n'est pas présumé sûr. Une correction après migration doit créer une nouvelle révision traçable depuis l'état courant, sans déplacer la tête vers une ancienne révision.
+
+La rétention de la source après promotion, la profondeur de la chaîne, les versions supportées, les délais et la stratégie de migration restent soumis à DEC-48 et aux décisions produit/techniques ; aucun chiffre ni format n'est fixé ici.
+
+### 19.5 Appareils de versions différentes et reconnexion
+
+- Un appareil ancien qui revient après qu'un autre appareil a migré et promu une nouvelle révision doit d'abord consulter l'état autoritaire et les versions de la tête cloud.
+- Il ne peut pas téléverser une sauvegarde selon son ancienne interprétation si le service ne garantit plus la compatibilité de cette écriture.
+- Si une mise à niveau est requise, l'appareil ancien conserve sa copie locale intacte et non promue ; le joueur est informé que ses changements hors ligne ne sont pas encore synchronisés.
+- Une migration préparée par deux appareils depuis la même révision source ne peut pas être promue deux fois comme si les transformations étaient équivalentes. La seconde candidate revalide la tête et devient conflit/récupération explicite si la première a déjà avancé la lignée.
+- Une différence de build seule n'entraîne pas automatiquement un refus si la matrice de compatibilité déclare l'opération sûre ; inversement, une égalité de build ne remplace pas la validation des versions de schéma, contenu et règles.
+
+### 19.6 Cas de conformité documentaires futurs
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SYNC-30 | Ancien APK se reconnecte après migration/promote depuis navigateur | Lecture/écriture évaluée selon la compatibilité déclarée ; aucune promotion avec une interprétation obsolète. |
+| SYNC-31 | Schéma plus récent contenant un champ inconnu pour l'ancien client | Champ préservé sans interprétation si capacité démontrée ; sinon écriture bloquée et mise à niveau requise, sans suppression/default. |
+| SYNC-32 | Contenu requis absent localement (espèce, objet, quête ou carte) | Distinguer paquet absent de référence invalide ; aucune substitution silencieuse. |
+| SYNC-33 | Chaîne de migration source→cible incomplète ou non prise en charge | Migration refusée ; source et tête valide restent récupérables. |
+| SYNC-34 | Migration interrompue après une étape intermédiaire | Candidate partielle non promue ; reprise idempotente ou abandon contrôlé sans altérer la source. |
+| SYNC-35 | Deux appareils migrent simultanément depuis la même tête | Promotion conditionnelle ; une seule nouvelle tête, l'autre candidate reste conflictuelle/récupérable. |
+| SYNC-36 | Migration réussie puis retour d'un appareil trop ancien | Appareil ancien mis à niveau ou limité à une lecture seule réellement sûre ; aucune écriture destructive. |
+| SYNC-37 | Migration qui rencontre des données inconnues ou une référence retirée | Données préservées ou migration bloquée ; aucune suppression, valeur par défaut ou réinterprétation non approuvée. |
+| SYNC-38 | Correction nécessaire après une migration promue | Nouvelle révision traçable depuis la tête courante ; aucun recul du pointeur vers la source historique. |
+
+Ces scénarios complètent SYNC-01 à SYNC-29 et les cas SAVE-IMPORT existants. Ils sont documentaires, non exécutés et soumis à un GO pratique distinct.
+
+**Décisions ouvertes :** matrice exacte des versions supportées, politique de compatibilité ascendante/descendante, capacité de conservation opaque, chaîne et outillage de migration, durée de support des anciens clients, rétention des sources et UX de mise à niveau. DEC-48 reste non arbitrée. Aucun mécanisme physique, format, calendrier, test ou POC n'est choisi ou réalisé.
