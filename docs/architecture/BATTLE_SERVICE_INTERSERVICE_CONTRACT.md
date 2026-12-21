@@ -210,3 +210,18 @@ La recommandation de conception est un **Battle Authority serveur unique** pour 
 La responsabilité logique Battle Authority doit être unique par battle_id, quel que soit le découpage physique final. Les combats locaux Android hébergés par un joueur sont un sujet séparé ; un résultat local non vérifiable ne doit pas être assimilé à un résultat compétitif officiel.
 
 **Statut :** recommandation documentaire soumise à l'arbitrage du propriétaire. Aucun modèle n'est déclaré approuvé définitivement ; aucune API, topologie, persistance, implémentation ou validation pratique n'est créée.
+
+
+## 13. Complément contractuel détaillé — 21 décembre 2026
+
+Le document `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` développe les garanties opérationnelles que le présent contrat interservices ne faisait qu'énoncer : autorité logique unique et fencing, cycle de vie du match, snapshot d'admission, séquences et déduplication, journal/snapshot/reprise, RNG restaurable, vues filtrées, versions épinglées, transport asynchrone, attestation et commit idempotent.
+
+Répartition de lecture :
+- le présent document reste la référence de frontière entre Nakama candidat, orchestration, service de simulation/adaptateur et domaine de profil ;
+- `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` est la spécification détaillée de l'autorité de match et de ses garanties ;
+- `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §15 fixe les invariants de persistance du résultat ;
+- `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` fixe les propriétaires logiques par domaine.
+
+Les documents se complètent : le contrat détaillé ne choisit pas l'emplacement physique du Battle Authority, le transport, le stockage, le simulateur final ni les politiques de délai/récompense. Il n'annule pas les arbitrages réservés au propriétaire.
+
+**Statut :** référence croisée documentaire ajoutée ; aucune implémentation ni preuve technique.
