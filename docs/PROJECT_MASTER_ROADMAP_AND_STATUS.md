@@ -316,3 +316,12 @@ Le pack [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](architecture/BATTLE_AUTHORITY_FIXT
 Ces cas sont des attentes documentaires dérivées de B2/B3. Ils ne spécifient pas un ordonnanceur tactique complet ni une sérialisation réelle. Les tests de reprise, d'interruption d'écriture et de résolution simultanée restent à faire en P5 après autorisation distincte.
 
 **État officiel inchangé :** P2.10 ouverte ; P2 reste 4/19. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
+
+
+## 20. Extension des fixtures Battle Authority B2/B3/B8 — V1.8 — 21 décembre 2026
+
+Le pack V1.8 ajoute à BA-GAME-12 des cas B8 couvrant l'événement post-Méga unique, la séparation Méga/Primo, la conservation des statuts, les pièges d'entrée, le comportement distinct après K.-O., le blocage de Méga sous Morphing/Imposteur, les changements de forme ordinaires et la non-importation des règles de jauge de Pokémon Legends: Z-A. Le catalogue CR-10 référence les nouveaux IDs.
+
+La couverture B2/B3 avait également été élargie en V1.7. Ces cas sont des fixtures documentaires source-dérivées ; la compatibilité complète du catalogue de formes, la prise en charge du simulateur, le stockage et les séquences de tour ne sont pas démontrés.
+
+**État officiel inchangé :** P2.10 ouverte ; P2 reste 4/19. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
