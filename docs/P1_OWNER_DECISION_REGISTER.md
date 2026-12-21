@@ -45,6 +45,7 @@ La spécification distingue dialogue/PNJ, service, objet/décor, passage, obstac
 | P1-10-B | Diviseur individuel s avec Multi Exp actif | s = 1 pour chaque participant admissible ; aucun partage Exp. Share Gen V parallèle. | Interprétation proposée, non approuvée. |
 | P1-10-C | K.-O. sans auteur identifiable ou simultané | Aucune enveloppe si aucun participant de référence admissible ne peut être identifié ; autre règle possible à préciser. | Aucun bénéficiaire ou auteur fictif. |
 | P1-10-D | Réserviste niveau 100 | Exclure le Pokémon niveau 100 du dénominateur n des réservistes admissibles. | Exclusion proposée, non approuvée. |
+| P1-10-E | Portée temporelle de la participation et de la réserve pour chaque K.-O. | Confirmer qu'une entrée après K.-O. ne crée pas rétroactivement un statut de participant ; distinguer ce cas d'une part de réserve déjà due à un Pokémon qui était membre de l'équipe et admissible au moment du K.-O. ; confirmer qu'un Pokémon ajouté après le K.-O. n'entre pas dans son calcul de réserve. | Proposition B4 §2.2.1, clarification propriétaire requise ; aucune rétroactivité présumée. |
 
 **Coordination :** toute décision acceptée doit être répercutée dans B4 puis examinée par le responsable P2 dans le contrat P2.10. IA2 ne modifie pas le contrat P2.
 
@@ -128,3 +129,8 @@ Les fichiers seront extraits avec les références de page/section/ligne/feuille
 ### Clarification de source — P1.16
 
 Le scénario principal est confirmé comme déjà préparé par le propriétaire par CHARTER.md et GLOBAL_INVENTORY_AND_ROADMAP.md. Le besoin porte sur sa copie de référence dans le dépôt et ses annexes, pas sur la création d'un scénario. Le Pokédex régional demeure une entrée distincte à fournir ou désigner.
+
+
+### Clarification P1.10-E — chronologie de participation
+
+La proposition B4 §2.2.1 sur l'absence de participation rétroactive doit distinguer le statut de participant et le statut de réserviste au moment du K.-O. Un Pokémon admissible déjà présent dans l'équipe au moment du K.-O. peut recevoir la part de réserve prévue, même s'il entre sur le terrain plus tard ; son entrée ultérieure ne le transforme pas en participant pour ce K.-O. Un Pokémon ajouté à l'équipe après le K.-O. ne doit pas être ajouté rétroactivement au calcul de réserve dans la proposition actuelle. Cette distinction attend confirmation du propriétaire.
