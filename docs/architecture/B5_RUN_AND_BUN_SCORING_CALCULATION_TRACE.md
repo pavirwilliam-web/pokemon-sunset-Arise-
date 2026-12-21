@@ -133,3 +133,7 @@ Pour établir une fidélité supérieure au niveau documentaire, il faudrait au 
 5. exécuter les fixtures contre l'implémentation et conserver les traces de calcul.
 
 **Statut :** décomposition documentaire ajoutée ; aucun coefficient Sunset Arise n'est approuvé ; aucun test, benchmark, POC ou test runtime n'a été effectué.
+
+### 3.1 Traitement propre aux attaques de piégeage
+
+Les attaques de piégeage infligeant des dégâts sont exclues du jet standard « meilleure attaque », mais le guide leur attribue néanmoins un score propre : +6 environ 80 % / +8 environ 20 %. Il ne faut donc pas les traiter comme des actions sans score offensif, ni leur attribuer deux fois le bonus +6/+8. Leurs éventuels bonus de K.-O. doivent être tracés séparément conformément à la règle générale des exceptions décrite ci-dessus.
