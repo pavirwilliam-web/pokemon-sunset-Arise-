@@ -129,3 +129,19 @@ Un résultat de profil ne peut être déclaré fidèle que si chaque branche com
 Chaque futur cas chiffré devra conserver : identifiant de fixture, règle source, identifiant de profil, version des paramètres, état de combat initial, observation réellement autorisée, candidats légaux, calculs intermédiaires, score final, éventuel tirage RNG avec seed de test contrôlée hors observation IA, résultat attendu, raison du résultat et statut de validation.
 
 Les scores, probabilités, seuils et valeurs attendus sont volontairement absents de ce crosswalk tant que P1 n'a pas arbitré les profils. Les données d'équipe/scénario ne doivent pas être fabriquées.
+
+## Étape 7 — Champs de trace de calcul
+
+La source détaillée des couches est [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md). Les douze familles de cas candidats du §6 doivent, lorsqu'elles seront instanciées après arbitrage, conserver les champs de trace suivants :
+- filtre d'utilité et ensemble des actions/cibles légales ;
+- dégâts projetés par candidat et jet de dégâts utilisé ;
+- indicateur meilleure attaque ;
+- test K.-O. et ordre vitesse/priorité ;
+- bonus génériques et modificateurs spécifiques, dans des champs séparés ;
+- branches probabilistes, résultat de chaque tirage et identifiant de trace RNG de test ;
+- score final, rang, égalité éventuelle et choix retenu ;
+- version du profil et provenance de chaque règle.
+
+Pour les fixtures de récupération, enregistrer aussi le rendement de soin utilisé, les dégâts entrants projetés, les conditions bloquantes, le chemin de décision du prédicat « Should AI Recover » et le score final de Recover/Rest. Les seuils aux bornes non spécifiées dans la source ne doivent pas être transformés en attentes numériques.
+
+Ce schéma rend les calculs auditables sans présumer des valeurs des deux profils. Il n'autorise pas l'utilisation d'informations cachées du joueur.
