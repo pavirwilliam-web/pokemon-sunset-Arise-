@@ -377,3 +377,15 @@ Le pack de fixtures passe à V1.11 et le catalogue CR-10 référence de nouveaux
 Un contrôle catalogue → pack a détecté cinq identifiants B4 référencés par BA-GAME-05/07 mais absents du corps du pack. Le §18 V1.12 les définit maintenant : entrée tardive, participant remplacé auteur du K.-O., calcul Gen V Multi Exp désactivé, calcul Multi Exp activé `s=1` conditionnel, et K.-O. séquentiels avec montée de niveau. Les attentes `s=1`, entrée tardive et arrondis restent conditionnelles aux arbitrages du propriétaire. Le SHA de B4 n'a pas changé.
 
 **Statut :** traçabilité des cinq IDs corrigée ; BA-06 reste partiel et P2.10 ouverte. Aucun test ou POC n'a été exécuté.
+
+
+## 27. Raccordement des catalogues Méga existants — Battle Authority V1.13 — 21 décembre 2026
+
+La revue du dépôt a retrouvé deux catalogues déjà présents et les a reliés à BA-GAME-11/CR-10 :
+- `MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md` : 93 entrées officielles de référence, 87 espèces uniques, 97 lignes techniques PokeAPI ; distinction des 48 profils Z-A officiels et de la ligne technique Mistigrix femelle non distincte.
+- `MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md` : 92 Méga-Gemmes, 86 espèces, mappings explicites X/Y/Z et gemmes partagées, Orbes Bleu/Rouge.
+- Réserves connues : cinq talents Z-A non confirmés, divergence Méga-Staross (profil classique 100 + Coloforce vs profil Z-A 140 sans talent), noms français à vérifier, roster Sunset Arise non décidé, 45 icônes Z-A absentes dans les répertoires audités.
+
+Le pack V1.13 ajoute les fixtures de comptage, mapping, exceptions, séparation catalogue/roster et état des icônes. Les catalogues existent : le travail restant concerne leur validation et les dépendances contenu/asset/runtime, pas leur création.
+
+**Statut :** BA-06 partiel ; P2.10 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
