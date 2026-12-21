@@ -406,3 +406,12 @@ Cette règle ne tranche pas les décisions propriétaires P1-11-A/B. Aucun scout
 La matrice `B5_AI_TACTICAL_DECISION_MATRIX.md` et les fixtures V1.16 §22 définissent le pipeline documentaire de décision adverse : projection d'observation autorisée, génération de candidats, filtre de légalité, comparaison tactique, contraintes déclarées, départage via RNG autoritatif, soumission puis revalidation par le moteur. L'évaluateur ne peut ni rendre légale une action interdite ni modifier les règles de dégâts, précision, PP, statistiques ou ordre de résolution.
 
 Les actions d'attaque, statut, renforcement, récupération, protection, terrain, changement, objets, double, Méga et Pokémon sauvages sont couvertes au niveau des critères. Les poids, seuils, probabilités, profondeur d'anticipation, sélection sauvage et profils de personnages restent non fixés. Aucun benchmark Run & Bun, test, POC ou calibration n'est revendiqué.
+
+
+## 25. B1–B8 cross-domain integration ownership
+
+The cross-domain ownership and hand-off rules are defined in `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` and its eight documentary fixtures in pack V1.18 §24 / catalogue BA-GAME-14.
+
+The Authority owns admission validation, snapshot freezing, command legality/revalidation, authoritative state and RNG progression, terminal outcome, and idempotent reward/result commit. B1–B8 remain the functional owners for their respective encounter, battle-flow, item, reward, AI, capture and transformation rules. Client UI, AI evaluation and animation are request/presentation layers only and cannot authoritatively mutate the battle.
+
+This integration contract deliberately does not invent the full B2 tactical scheduler, B4 conditional arithmetic, B5 tactical weights/scouting, B7/B8 final roster or P1.16 scenario content. Exact ordering remains source-defined where explicit and unresolved where not. No code, test, POC, benchmark or practical validation is claimed.
