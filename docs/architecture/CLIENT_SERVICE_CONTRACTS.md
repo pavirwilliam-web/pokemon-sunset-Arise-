@@ -132,7 +132,7 @@ Règles obligatoires :
 - Une transaction déjà engagée ne peut pas être annulée comme si elle n'avait jamais existé.
 - Le client actualise les collections depuis l'état confirmé par le service.
 
-Les règles détaillées d'éligibilité et d'échange devront être alignées sur les spécifications du jeu avant implémentation.
+Les règles détaillées d'éligibilité et d'échange devront être alignées sur les spécifications du jeu avant implémentation. Le cycle de vie transactionnel, les réservations, les confirmations versionnées, le commit atomique et la reprise sont approfondis dans [`POKEMON_TRADE_TRANSACTION_CONTRACT.md`](POKEMON_TRADE_TRANSACTION_CONTRACT.md). Ce contrat n'invente aucune règle d'éligibilité métier absente de P1.
 
 ### 5.5 Combats en ligne
 
