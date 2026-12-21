@@ -49,9 +49,12 @@
 - **Règle à retenir :** Cynthia n'est pas la soigneuse du héros. Le point de soin retenu est le soigneur du marché central. La mention de la page 11 sur le soin après une défaite contre Luc reste cohérente avec cette décision.
 - **Limite de l'arbitrage :** cette décision ne précise pas si toutes les défaites ultérieures renvoient systématiquement au marché, ni si le soin est toujours payant en dehors du cas décrit page 11. Ne pas généraliser ces règles sans nouvel arbitrage.
 
-### DEC-SC-07 — Mémoire du héros au réveil
+### DEC-SC-07 — Mémoire des habitants au réveil — DÉCIDÉ
+<badge>Décision du propriétaire enregistrée — 21 décembre 2026</badge>
 - **Source :** page 1 : les habitants se réveillent sans savoir pourquoi, avec seulement quelques souvenirs. Page 9 : le héros se rappelle son nom, une vie passée et un grand flash.
-- **Question :** le héros fait-il exception aux autres réfugiés, ou les autres habitants ont-ils eux aussi des fragments de mémoire comparables ? Que recouvre exactement « une vie passée » ?
+- **Décision du propriétaire :** le héros **n'est pas une exception**. Tous les habitants sont dans la même situation : chacun s'est réveillé sans comprendre pourquoi et dispose seulement de quelques souvenirs de sa vie passée.
+- **Lecture canonique :** les souvenirs du nom, de la vie passée et du grand flash mentionnés pour le héros ne constituent pas un privilège ou une différence qui l'isole des autres habitants. Le héros partage la condition générale des habitants.
+- **Limite de l'arbitrage :** la décision établit que tous sont dans cette situation, mais ne précise pas que chaque personne se souvient exactement des mêmes éléments, avec la même précision ou du même événement. Ne pas inventer un contenu de mémoire uniforme pour tous.
 
 ### DEC-SC-08 — Accès précoce aux trois stèles originelles
 - **Source :** page 6 : les stèles de Dialga, Palkia et Giratina sont accessibles dès le début. Pages 37–38 : le chemin vers le centre et le début de la route des Mythes sont décrits à partir de Johtomne.
