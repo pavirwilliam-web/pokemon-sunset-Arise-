@@ -242,3 +242,40 @@ Cette matrice rapproche l'audit moteur/workflow IA2 des exigences et de l'archit
 **Aucun moteur, backend, fournisseur ou protocole n'est sélectionné. Aucun code, prototype, test, déploiement ou import d'assets n'est autorisé.**
 
 Étape suivante recommandée : recevoir l'audit IA2 multijoueur après autorisation explicite, puis conduire une revue croisée des deux audits et de cette matrice afin de préparer une proposition d'architecture cible et une liste courte de preuves de concept à soumettre au propriétaire.
+
+
+## 14. Comparaison backend approfondie après les audits IA2
+
+Les rapports IA2 multijoueur et revue indépendante sont désormais disponibles. Cette section complète la comparaison des familles de backend sans modifier la référence provisoire approuvée en DEC-24.
+
+### 14.1 Comparaison par capacité
+
+| Candidat | Identité Web/Android | Données et transactions | Synchronisation hors ligne | Temps réel / présence | Limite déterminante pour Sunset Arise | Statut |
+|---|---|---|---|---|---|---|
+| Nakama | Authentification et sessions de jeu documentées ; parcours exact à vérifier | Storage, contrôles de version et écritures transactionnelles par lot documentés | Le protocole de sauvegarde et la gestion des conflits restent à construire | Matchs autoritaires, matchmaking et présence documentés | Le runtime TypeScript Goja/ES5 n'est pas Node.js ; Showdown ne peut pas y être exécuté directement ; règles métier Sunset Arise à construire | Référence provisoire DEC-24, non validée |
+| Supabase | Supabase Auth et SDK Web/Android documentés | PostgreSQL, RLS et transactions offrent une base relationnelle adaptée aux opérations métier sous réserve de conception | Pas de synchronisation offline multi-appareil complète fournie automatiquement | Realtime/Presence/Broadcast documentés | Le client doit concevoir cache, journal, versions, conflits, reprise et autorité ; coûts/quotas à modéliser | Candidat de comparaison, non sélectionné |
+| Firebase | Firebase Authentication Web/Android documenté | Firestore et Realtime Database documentent stockage et transactions selon leurs modèles | Firestore propose cache et persistance offline ; la résolution concurrente d'un même document suit « dernière écriture gagnante » ; transactions RTDB en attente non conservées après redémarrage | Realtime Database fournit présence et mécanismes de déconnexion ; Firestore propose écoute temps réel | Last-write-wins ne suffit pas pour la progression de campagne ; les transactions offline ne remplacent pas un journal transactionnel métier | Candidat de comparaison, non sélectionné |
+| Service métier dédié | Dépend du service d'identité choisi | Contrôle fin possible sur les machines d'état et transactions | À construire entièrement ou à combiner avec un stockage géré | Transport et présence à fournir ou intégrer | Charge de développement, sécurité, disponibilité, supervision et maintenance plus élevée | Option d'architecture, pas un fournisseur |
+
+### 14.2 Ce que les audits permettent de conclure
+
+1. Aucun candidat ne fournit automatiquement l'ensemble des règles Sunset Arise : trois profils maximum, sauvegardes avec conflits, échanges tout-ou-rien, autorité des combats et Présence parallèle.
+2. Les capacités d'authentification multiplateforme sont documentées chez Supabase et Firebase ; le parcours réel de création APK puis connexion Web n'a pas été testé.
+3. Nakama dispose de primitives de stockage versionné et de transactions par lot ; cela ne prouve pas à lui seul la transaction métier complète d'un échange entre deux profils.
+4. Firestore offline ne doit pas être assimilé à une résolution sûre des conflits de campagne.
+5. Le temps réel (Presence, WebRTC, WebSocket, Match) doit être comparé séparément de l'autorité des combats.
+6. Le service Node.js éventuellement requis pour Showdown doit être compté dans les coûts, l'exploitation, la supervision et la sécurité de la solution.
+
+### 14.3 Comparaison obligatoire avant tout changement de référence
+
+Avant de modifier DEC-24, une comparaison traçable devra préciser pour chaque candidat :
+- fonctions natives et fonctions nécessitant du code métier ;
+- SDK et versions exactes pour Web et Android ;
+- transactions multi-ressources et contrôle concurrent ;
+- gestion de révisions, conflits, reprise et stockage local ;
+- limites de taille, quotas, débit, connexions et coûts ;
+- sécurité, autorisation, export, suppression et portabilité ;
+- région d'hébergement, latence pour les pays cibles et maintenance ;
+- intégration possible avec un service de combat Node.js séparé.
+
+**Aucun gagnant n'est désigné ici.** Nakama reste la référence provisoire approuvée par le propriétaire ; Supabase et Firebase restent des candidats de comparaison. Aucun compte, service, test, prototype ou POC n'a été créé ou exécuté.
