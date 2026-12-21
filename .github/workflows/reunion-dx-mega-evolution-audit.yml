@@ -6,6 +6,7 @@ on:
       mega_folder_url:
         description: "MEGA shared folder URL (same source as the general Re:Union DX scan)"
         required: true
+        default: "https://mega.nz/folder/GFphEZhC#M3beSqdU3In_IPgZjegsAg"
         type: string
       max_download_gb:
         description: "Maximum total download size in GB (safety limit)"
