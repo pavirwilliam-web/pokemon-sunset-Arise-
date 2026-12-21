@@ -114,7 +114,7 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 | DEC-03 | Backend en ligne | **Nakama : référence provisoire approuvée via DEC-24 ; non validée métier.** L'audit IA2 recommande de comparer aussi Supabase/Firebase par fonction ; il ne sélectionne aucun fournisseur. | Comparaison fonctionnelle identité/stockage/synchronisation/transactions/présence/temps réel/exploitation/coûts ; vérifier Nakama et options de repli sans présumer qu'un SDK fournit les règles métier |
 | DEC-04 | Fournisseur d'identité/authentification | Supabase Auth et Firebase Authentication documentés comme candidats, non sélectionnés | Parcours Web/APK, récupération, sécurité, coût et dépendance |
 | DEC-05 | Stockage et base de données cloud | Comparaison IA2 disponible ; aucune base sélectionnée | Modèle de données, transactions, sauvegardes, quotas et restauration |
-| DEC-06 | Synchronisation multi-appareil | Révision parent/tête cloud et conflits explicites à conserver ; bail d'écriture candidat seulement | Protocole, fonctionnement hors ligne, expiration/récupération du bail et reprise |
+| DEC-06 | Synchronisation multi-appareil | Protocole logique publié dans `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` : machine d'état, promotion conditionnelle, conflits récupérables, reprise idempotente et cas de conformité ; aucun mécanisme physique choisi | Stockage local/cloud, comparaison optimiste ou bail/fencing, format, rétention, UX de conflit et fonctionnement hors ligne à arbitrer/valider |
 | DEC-07 | Autorité des combats en ligne | Deux modèles documentés, non arbitrés : serveur autoritaire ou simulation déterministe vérifiable | Menaces, anti-triche, latence, B1–B8, validation des actions et reconnexion |
 | DEC-08 | Transactions d'échange | Atomicité, autorité et idempotence confirmées comme exigences ; non implémentées | Machine d'état, réservation, double confirmation, expiration et reprise |
 | DEC-09 | Transport temps réel Web/Android | WebRTC et WebSocket documentés comme pistes ; aucun transport choisi | Signalisation, relais éventuels, compatibilité, latence, confidentialité et reconnexion |
@@ -323,3 +323,8 @@ Les éléments ci-dessous sont des questions à soumettre au propriétaire. Les 
 **Sources :** IDENTITY_PROFILE_REVIEW_REMEDIATION_LOG.md, ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md, BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md et BATTLE_AUTHORITY_DETAILED_CONTRACT.md.
 
 Aucune décision de ce tableau n'est réputée prise par sa publication. Les arbitrages seront présentés au propriétaire de manière groupée lorsque les documents P2 seront suffisamment consolidés.
+
+
+## 17. Mise à jour documentaire DEC-06 — protocole de synchronisation
+
+Le protocole `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` formalise les garanties logiques de synchronisation. Il ne sélectionne pas la stratégie physique de coordination des écritures : comparaison optimiste seule, bail ou mécanisme équivalent restent à comparer. Le contrôle de parenté et la promotion conditionnelle restent obligatoires quel que soit le choix. Aucun seuil, fournisseur, stockage ou délai n'est décidé par cette mise à jour.
