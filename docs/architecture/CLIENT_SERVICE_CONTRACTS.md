@@ -545,3 +545,19 @@ Le client transmet uniquement des intentions. Une seule responsabilité Battle A
 Le domaine de profil reste l'unique propriétaire des conséquences durables et applique un résultat éligible une seule fois par result_id. Un résultat déclaré par un client est toujours non fiable. Les sessions locales Android hébergées par un joueur sont séparées et ne confèrent aucun droit sur les classements ou récompenses compétitives.
 
 **Statut :** recommandation à arbitrer, pas décision finale du propriétaire ; aucune validation technique ou pratique.
+
+
+## 25. Référence au contrat détaillé Battle Authority
+
+Le contrat `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` précise les exigences annoncées aux §§15.6 et 20 : cycle de vie du match, autorité logique unique, admission gelée, séquences, idempotence, journal/reprise, RNG, filtrage des observations, versions, transport asynchrone et commit du résultat.
+
+Lecture cohérente des décisions :
+- le modèle serveur autoritaire est la recommandation documentaire actuelle pour les combats en ligne officiels, compétitifs ou récompensés ;
+- cette recommandation n'est pas encore l'arbitrage final du propriétaire : les modèles alternatifs restent donc « non définitivement tranchés » dans le registre ;
+- si Showdown est retenu, son runtime Node.js reste séparé du runtime TypeScript Nakama ; le contrat ne prétend pas que sa sérialisation/RNG sont compatibles tant que cela n'est pas démontré ;
+- le domaine de profil demeure propriétaire des conséquences persistantes ; le Battle Authority ne modifie pas directement la campagne ;
+- les sessions locales Android sont séparées et ne peuvent pas produire par défaut un résultat compétitif officiel.
+
+Les politiques de délai, égalité, abandon, reconnexion, récompenses et rétention restent à arbitrer. Aucun appel réseau, protocole ou stockage n'est sélectionné par cette référence.
+
+**Statut :** lien documentaire et clarification de statut uniquement ; aucun contrat API définitif ni test.
