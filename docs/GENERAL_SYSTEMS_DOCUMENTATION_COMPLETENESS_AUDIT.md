@@ -227,6 +227,8 @@ Cette passe confronte la spécification hors combat, les règles de déclencheme
 - aucun document dédié au Mew Caf n'a été retrouvé dans l'arborescence `docs/` contrôlée ; B4 indique uniquement que les six objets Pouvoir y sont vendus. Les autres services et règles restent une dépendance source/propriétaire ;
 - inventaire général hors combat et règles détaillées de circulation des objets ne sont pas consolidés dans un document fonctionnel dédié.
 
+**Complément de revue :** `P1_14_ECONOMY_AND_COMMERCE_DECISION_BRIEF.md` détaille six arbitrages A–F (source/services Mew Caf, fabrication, marché central, bazar et inventaire hors combat), une matrice de traçabilité, neuf cas fonctionnels et les critères de clôture. Les prix, catalogues et fonctions non sourcés restent ouverts ; aucune proposition n'est adoptée.
+
 **Conclusion P1.14 :** les principes sont documentés, mais la sous-étape reste ouverte. Les catalogues, les règles commerciales, la fabrication éventuelle et la source Mew Caf doivent être complétés avant clôture. Aucun prix, article, service ou recette n'a été inventé.
 
 ## 21. Revue fonctionnelle P1.15 — Quêtes et progression de campagne

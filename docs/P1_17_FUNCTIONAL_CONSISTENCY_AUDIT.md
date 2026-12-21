@@ -79,7 +79,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1-INT-02 | Multi Exp P1.10 / P2.10 | Risque de divergence entre règle de récompense et contrat d'autorité de combat | Propriétaire pour les arbitrages B4 ; ChatGPT/P2 pour réconciliation contractuelle | Approuver ou remplacer la proposition B4 et reporter le résultat en P2.10 |
 | P1-INT-03 | Connaissance de l'équipe du joueur par l'IA P1.11 | Risque d'avantage informationnel caché | Propriétaire | Définir si l'IA voit uniquement les données révélées ou bénéficie d'un scouting déclaré |
 | P1-INT-04 | Roster Méga/Primo P1.12 | Impossible de déterminer les formes jouables sans Pokédex final | Propriétaire | Fournir le Pokédex régional et décider les formes retenues ; P1.13 (compatibilité générale des transformations/formes) est clôturée au niveau documentaire et ne doit pas être rouverte pour ce seul manque de données de roster. |
-| P1-INT-05 | Mew Caf P1.14 | Les services/catalogues spécialisés ne sont pas vérifiables | Propriétaire | Fournir ou désigner le document source ; préciser si la fabrication est une fonction jouable |
+| P1-INT-05 | Économie, commerces et inventaire P1.14 | Catalogue/prix/stocks, ventes, règles du bazar, fabrication, détails Mew Caf et inventaire hors combat incomplets | Propriétaire | Répondre aux arbitrages A–F du brief P1.14 ou fournir les sources ; conserver les invariants monnaie unique et soins après défaite B2 |
 | P1-INT-06 | Cycle de vie et sémantique des quêtes P1.15 | Agrégation des objectifs, états d'échec/abandon, répétition/expiration, prérequis, simultanéité et progression du protagoniste incomplets | Propriétaire/scénario | Répondre aux arbitrages A–G du brief P1.15 ou fournir les sources ; extraire les quêtes réelles sans réécrire le scénario |
 | P1-INT-07 | Scénario/Pokédex régional P1.16 | L'extraction du contenu concret est bloquée | Propriétaire | Transmettre les sources ; suivre `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md` |
 | P1-INT-08 | Provenance/licences des assets Méga et contenu P3 | L'existence d'un asset ne prouve pas le droit de redistribution | Propriétaire / responsables de provenance P3 | Joindre preuves d'autorisation/licence et crédits à chaque lot ; distinguer les lots Showdown, EBDX, effets/sons et cinématique |
@@ -160,3 +160,8 @@ La revue croisée a isolé un arbitrage supplémentaire P1-04-H : la documentati
 ### Mise à jour P1.15 — brief du cycle de vie des quêtes
 
 Le brief `P1_15_QUEST_LIFECYCLE_DECISION_BRIEF.md` a été publié. Il sépare les règles confirmées (journal, choix du moment, suivi des objectifs, modes de validation, récompense après validation, EXP protagoniste, niveaux 1–5, persistance des états débloqué/en cours/terminé) des inconnues et demandes au propriétaire. Sept arbitrages A–G et neuf cas fonctionnels futurs sont documentés. P1.15 reste ouverte ; aucune quête ou règle de cycle de vie n'a été inventée.
+
+
+### Mise à jour P1.14 — brief économie et commerces
+
+Le brief `P1_14_ECONOMY_AND_COMMERCE_DECISION_BRIEF.md` a été publié. Il sépare les invariants déjà établis (Poképièces uniques, revenus, soins après défaite, marché central par ville, bazar aléatoire distinct, Mew Caf et six objets Pouvoir) des lacunes sur catalogues, prix, stocks, crafting et inventaire hors combat. Six arbitrages A–F et neuf cas fonctionnels futurs sont documentés. P1.14 reste ouverte.
