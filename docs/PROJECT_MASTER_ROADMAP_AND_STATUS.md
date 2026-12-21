@@ -370,3 +370,10 @@ Le pack de fixtures passe à V1.11 et le catalogue CR-10 référence de nouveaux
 **Limite importante :** les fixtures sont des cas d'interaction, pas la table exhaustive de toutes les formes officielles. Les 93 entrées de référence mentionnées dans B7 doivent être normalisées (forme, gemme, types, statistiques, talent, source) puis comparées au Pokédex réellement retenu pour Sunset Arise. Aucune disponibilité régionale, licence ou compatibilité runtime n'est déduite du catalogue de référence.
 
 **Statut :** BA-06 reste partiel ; P2.10 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
+
+
+## 26. Correction de traçabilité B4 — pack Battle Authority V1.12 — 21 décembre 2026
+
+Un contrôle catalogue → pack a détecté cinq identifiants B4 référencés par BA-GAME-05/07 mais absents du corps du pack. Le §18 V1.12 les définit maintenant : entrée tardive, participant remplacé auteur du K.-O., calcul Gen V Multi Exp désactivé, calcul Multi Exp activé `s=1` conditionnel, et K.-O. séquentiels avec montée de niveau. Les attentes `s=1`, entrée tardive et arrondis restent conditionnelles aux arbitrages du propriétaire. Le SHA de B4 n'a pas changé.
+
+**Statut :** traçabilité des cinq IDs corrigée ; BA-06 reste partiel et P2.10 ouverte. Aucun test ou POC n'a été exécuté.
