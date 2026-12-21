@@ -20,6 +20,8 @@ Contraintes de base :
 ## 2. Travaux de ChatGPT
 
 ### A. Transformer les spécifications en exigences techniques
+**Complément persistance publié :** `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` formalise la classification des données, les cycles de vie compte/profil/sauvegarde, la promotion atomique des révisions, la cohérence multi-appareils, les limites hors ligne, les reprises idempotentes et les questions de rétention/export. Il complète `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` et `CLIENT_SERVICE_CONTRACTS.md` sans sélectionner de technologie ni autoriser de test.
+
 
 **État au 21 décembre 2026 :** matrice initiale publiée puis consolidée avec des exigences explicites BATTLE-08 à BATTLE-13 (formats spéciaux des Primas l'Arena, règles des Dominants, capture directe, Multi Exp personnalisé, exclusion de la Téracristallisation et coexistence Méga/Primo). Voir `TECHNICAL_REQUIREMENTS_MATRIX.md`. Cette consolidation reste documentaire ; la traçabilité indépendante IA2 demeure un contrôle distinct, planifié après sa mission multijoueur.
 
