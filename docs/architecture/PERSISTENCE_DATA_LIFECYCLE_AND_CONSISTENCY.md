@@ -478,3 +478,10 @@ L'export est limité aux données du profil sélectionné qui sont nécessaires 
 | SAVE-IMPORT-12 | Import d'un fichier qui déclare une identité, un droit compétitif ou une autorisation serveur | Ces déclarations ne restaurent aucun droit ; les autorisations sont recalculées depuis la session et les autorités métier. |
 
 Ces cas sont documentaires et non exécutés. La liste exacte des champs exportables, les contrôles de confidentialité du format et leur vérification automatisée restent à définir avant implémentation.
+
+
+### 7.1 Résultat inconnu et protection contre le double effet
+
+Une absence de statut consultable ne prouve pas qu'une opération durable n'a jamais été acceptée. Le modèle distingue NOT_ACCEPTED (preuve autoritaire d'absence d'acceptation et d'effet), UNKNOWN_OPERATION (issue non déterminée) et STATUS_UNAVAILABLE (source de statut indisponible). Le client conserve l'intention et sa clé/empreinte d'origine ; il ne crée pas de mutation de substitution. Le rejeu automatique de la même intention n'est sûr que pendant une fenêtre de déduplication dont la garantie est explicitement assurée. Si cette fenêtre est expirée ou inconnue, récupération contrôlée, sans nouvelle mutation aveugle.
+
+La durée de cette fenêtre et le minimum de preuves conservées restent soumis à DEC-46 ; le comportement de réconciliation après restauration d'infrastructure relève également de DEC-47. Aucun délai ni mécanisme de stockage n'est fixé.
