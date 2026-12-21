@@ -413,3 +413,16 @@ Le contrat client/services §29 couvre le modèle de persistance §§14.1–14.1
 | Principe de liste blanche, exclusion des secrets et données hors profil | Persistance §14.12 ; client/services §29.6 | Règle documentaire établie |
 | Définition exhaustive des champs exportables par domaine | Propriétaires des données ; à raccorder au manifeste et au format | Ouverte, non approuvée |
 | Référence complète entre contrat client et modèle de persistance | Client/services §29 → persistance §§14.1–14.12 | Référence corrigée |
+
+
+### 14.8 Traçabilité — reprise d'une opération au résultat inconnu
+
+| Garantie | Référence | Critère documentaire | État |
+|---|---|---|---|
+| Absence de statut ≠ preuve d'absence d'effet | Protocole cloud sync §12 ; client/services §30 | SYNC-13 | Règle définie, non testée |
+| Indisponibilité de consultation distincte d'une opération inconnue | Protocole §12 ; client/services §30 | SYNC-14 | Règle définie, non testée |
+| Expiration/inconnue de la fenêtre idempotente : pas de rejeu aveugle | Protocole §12 ; persistance §7.1 | SYNC-15 | Règle définie ; durée ouverte (DEC-46) |
+| Preuve positive de non-acceptation | Protocole §12 ; client/services §30 | SYNC-16 | Sémantique définie ; capacité technique à démontrer |
+| Clé immuable liée à cible, parent et empreinte | Protocole §§3, 5, 12 ; client/services §30 | SYNC-17 | Règle définie, non testée |
+
+Ces garanties complètent SAVE-07/11/12 et SYNC-01 à SYNC-12. Le statut des preuves idempotentes après incident reste dépendant de DEC-46/47 ; aucun mécanisme de persistance ou délai n'est choisi.
