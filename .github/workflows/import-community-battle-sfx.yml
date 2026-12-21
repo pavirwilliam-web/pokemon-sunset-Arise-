@@ -1,4 +1,4 @@
-name: Import community CC0 battle sound effects
+name: Import community CC0 battle SFX and original feedback cues
 
 on:
   push:
@@ -48,5 +48,5 @@ jobs:
             echo "No sound-effect changes to commit."
             exit 0
           fi
-          git commit -m "assets(audio): import CC0 battle SFX and original shiny cue"
+          git commit -m "assets(audio): import CC0 battle SFX and original feedback cues"
           git push origin HEAD:main
