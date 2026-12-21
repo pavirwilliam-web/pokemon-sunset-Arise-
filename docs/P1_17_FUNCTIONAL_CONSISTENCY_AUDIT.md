@@ -88,6 +88,10 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 
 Les décisions en attente sont détaillées dans P1_OWNER_DECISION_REGISTER.md : P1.04 interactions, P1.10 Multi Exp, P1.11 informations accessibles à l'IA, P1.12 roster et droits des assets, P1.14 économie/Mew Caf, P1.15 cycle des quêtes/progression et les sources attendues pour P1.16. Ce registre sépare les règles établies des propositions non approuvées ; l'absence de réponse ne vaut pas accord.
 
+## 4.2 Revue croisée P1.10 / P2.10 — Multi Exp
+
+La revue P1_10_MULTI_EXP_P2_10_CROSS_REVIEW.md confirme l'alignement documentaire des invariants B4 avec le contrat P2.10, sans modification P2. Elle isole une clarification temporelle supplémentaire P1-10-E : l'absence de participation rétroactive après un K.-O. doit être distinguée d'une part de réserve déjà due au membre d'équipe admissible à cet instant. Cette proposition attend l'approbation du propriétaire. P1.10 reste ouverte.
+
 ## 5. Dépendances et règles de non-régression
 
 - Toute modification de B4 Multi Exp doit être coordonnée avec le contrat P2.10 ; aucune règle de gameplay ne doit être modifiée silencieusement par P2.
