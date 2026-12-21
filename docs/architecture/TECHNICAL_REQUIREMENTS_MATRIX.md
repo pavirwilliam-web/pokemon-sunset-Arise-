@@ -248,3 +248,16 @@ Les états publics de suivi ne doivent pas être confondus avec les états inter
 - Traçabilité des cas : `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §14.3.
 
 La garantie est un ordre logique entre fencing et promotion, non une technologie choisie. Les cas DEL-SYNC-01 à 10 et DEL-CLIENT-01 à 05 restent futurs, non exécutés, et exigent un GO pratique distinct après arbitrage P4.
+
+
+## Complément — arbitrages propriétaire persistance/synchronisation (21 décembre 2026)
+
+Le brief `PERSISTENCE_SYNC_OWNER_DECISION_BRIEF.md` regroupe DEC-43 à DEC-48 :
+- politique de résolution des conflits et expérience joueur ;
+- périmètre hors ligne et reprise multi-appareils ;
+- conservation des révisions ;
+- durée/profondeur de conservation des clés d'idempotence et statuts ;
+- autorité de réconciliation après restauration d'infrastructure ;
+- compatibilité et stratégie de migration des sauvegardes.
+
+**Statut :** questions ouvertes, aucune option approuvée. Ce complément n'ajoute aucune valeur chiffrée et n'autorise aucun test pratique. Les invariants SAVE et DEL existants restent applicables.
