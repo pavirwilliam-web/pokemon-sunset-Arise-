@@ -3,7 +3,7 @@
 **Responsable :** P2 / IA2  
 **Date :** 21 décembre 2026  
 **Statut :** décomposition documentaire des calculs publiés ; non arbitrée par P1 ; non implémentée et non exécutée.  
-**Source primaire de règles :** Croven, *Pokémon Run and Bun (1.07) AI document*, https://www.scribd.com/document/704097426/AI-Document-for-RnB-1-07 (le guide précise lui-même qu'il n'est pas exhaustif et peut comporter des erreurs/omissions).  
+**Source primaire de règles :** Croven, *Pokémon Run and Bun (1.07) AI document*, https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07 (le guide précise lui-même qu'il n'est pas exhaustif et peut comporter des erreurs/omissions).  
 **Source de recoupement consultée :** https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07.  
 **Documents Sunset Arise liés :** `B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md`, `B5_AI_TACTICAL_DECISION_MATRIX.md`, `B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md`, `B5_AI_INFORMATION_ACCESS_MATRIX.md`.
 
