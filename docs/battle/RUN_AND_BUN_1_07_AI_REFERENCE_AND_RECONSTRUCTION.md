@@ -524,3 +524,83 @@ Before declaring the reproduction complete, create explicit fixtures for:
 14. Truant, recharge, thaw and sleep move eligibility.
 
 No fixture has been executed in this documentary pass. The list is a proposed validation plan, not test results.
+
+
+## 17. Exhaustive special-case branch index from `generateMoveDist`
+
+The following index was extracted from the inspected 2,621-line `ai.ts` file by enumerating conditional branches that inspect `moveName`, call `isNamed`, or call move-family helpers. It is a navigation index, not proof that each branch matches the guide or that every move in the game is covered.
+
+| ai.ts line(s) | Special-case branch / move family |
+|---:|---|
+| 986 | Damaging trapping moves |
+| 1023 | Skitter Smack, Trop Kick, Snarl, Mystical Fire, Breaking Swipe |
+| 1045 | Acid Spray |
+| 1055 | Future Sight |
+| 1075 | Relic Song |
+| 1093 | Sucker Punch used last turn |
+| 1106 | Pursuit |
+| 1143 | Fell Stinger |
+| 1166 | Rollout |
+| 1175 | Stealth Rock |
+| 1206–1237 | Spikes / Toxic Spikes |
+| 1249 | Sticky Web |
+| 1272 | Protect / King's Shield / related shields |
+| 1332 | Imprison |
+| 1352 | Baton Pass |
+| 1375 | Tailwind |
+| 1401 | Trick Room |
+| 1427 | Fake Out |
+| 1445 | Helping Hand / Follow Me |
+| 1454 | Final Gambit |
+| 1478 | Terrain-setting moves |
+| 1506 | Light Screen / Reflect |
+| 1541 | Substitute |
+| 1571 | Explosion / Self-Destruct / Misty Explosion |
+| 1617 | Memento |
+| 1668 | Thunder Wave / Stun Spore / Nuzzle / Glare |
+| 1707 | Will-O-Wisp |
+| 1739 | Trick / Switcheroo |
+| 1769 | Yawn / Dark Void / Grass Whistle / Sing / Hypnosis |
+| 1809 | Toxic / Poison Gas / Poison Powder |
+| 1850 | Power-Up Punch / Swords Dance / Howl and setup exceptions |
+| 1869–1979 | Offensive and defensive setup families, including Overheat/Leaf Storm and bulk-up style branches |
+| 1980 | Agility / Rock Polish / Autotomize |
+| 1997 | Tail Glow / Nasty Plot / Work Up |
+| 2025 | Shell Smash |
+| 2053 | Belly Drum |
+| 2087 | Focus Energy / Laser Focus |
+| 2117 | Coaching |
+| 2127 | Meteor Beam |
+| 2146 | Destiny Bond |
+| 2179 | Morning Sun / Synthesis / Moonlight |
+| 2211 | Recover / Slack Off / Heal Order / Soft-Boiled / Roost / Strength Sap and recovery overflow |
+| 2248 | Rest |
+| 2275 | Taunt |
+| 2306 | Encore |
+| 2338 | Counter / Mirror Coat |
+| 2401 | Magnet Rise |
+| 2442 | Empty move slot / no move |
+| 2451 | Sleep Talk |
+| 2461 | Flame Charge |
+| 2472 | Powder moves |
+| 2484 | Status move when target already has a status condition |
+| 2493 | Leech Seed against Grass type |
+| 2502 | First Impression outside first turn out |
+| 2512 | Smack Down / Thousand Arrows and grounding |
+| 2521 | Reusing an already-active weather condition |
+
+### 17.1 Branches requiring special caution
+
+- The index contains explicit TODOs and assumptions; presence of a branch does not mean its rule is complete.
+- Some branch conditions are compound and span multiple lines; ranges above identify the principal entry line rather than the full complete condition.
+- Generic scoring, damage distribution and final probability conversion are not listed as move-specific branches.
+- The `statusApplyingMoves` fallback list is explicitly incomplete in the README; a branch that checks this list must not be mistaken for comprehensive status-move coverage.
+- The code includes special cases not necessarily enumerated in the written guide. These must be tagged “community-code-only / needs primary evidence” until corroborated.
+- The README and code may evolve. This index is pinned to blob SHA `f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28`; re-run the index when the source blob changes.
+
+## 18. Next pass: evidence ledger, not more paraphrase
+
+The next useful deliverable is a row-per-branch evidence ledger with columns:
+`branch`, `guide citation/page`, `code lines`, `condition`, `score delta`, `probability`, `Gen 9 compatibility`, `known defect`, `confidence`, `fixture ID`.
+
+Do not mark the Run & Bun reproduction “complete” based only on the move-family inventory. Completion requires resolving each branch against the primary guide or recorded in-game observation, documenting unknowns, and running deterministic fixtures against Sunset Arise's Gen 9 battle engine.
