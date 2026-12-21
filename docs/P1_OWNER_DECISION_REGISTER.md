@@ -32,6 +32,7 @@ La spécification distingue dialogue/PNJ, service, objet/décor, passage, obstac
 | P1-04-E | Annulation / interruption | Annulation libre avant effet ; interruption avec reprise ; interaction atomique non annulable ; règles par famille. | Aucun retour arrière ou effet partiel présumé. |
 | P1-04-F | Persistance | État local à la zone ; état de campagne sauvegardé ; durée/condition propre à l'interaction. | Seuls les états déjà spécifiés dans les systèmes concernés sont conservés. |
 | P1-04-G | Conflit entre interaction et transition | Interaction prioritaire ; transition prioritaire ; choix explicite du joueur ; priorité par famille. | Aucun ordre générique inventé. |
+| P1-04-H | Hiérarchie entre niveaux de règles | Confirmer ou remplacer la hiérarchie candidate : invariant approuvé non dérogeable (dont B2 §1.4) ; exception explicite d'interaction/scénario ; règle de famille ; règle globale par défaut. | Proposition non approuvée ; aucune dérogation implicite ni priorité par ordre de déclaration. |
 
 **Impact :** ces réponses déterminent le contrat général des interactions. Elles ne remplacent pas les dialogues, personnages, objets ou conditions qui devront être extraits du scénario.
 
@@ -134,3 +135,5 @@ Le scénario principal est confirmé comme déjà préparé par le propriétaire
 ### Clarification P1.10-E — chronologie de participation
 
 La proposition B4 §2.2.1 sur l'absence de participation rétroactive doit distinguer le statut de participant et le statut de réserviste au moment du K.-O. Un Pokémon admissible déjà présent dans l'équipe au moment du K.-O. peut recevoir la part de réserve prévue, même s'il entre sur le terrain plus tard ; son entrée ultérieure ne le transforme pas en participant pour ce K.-O. Un Pokémon ajouté à l'équipe après le K.-O. ne doit pas être ajouté rétroactivement au calcul de réserve dans la proposition actuelle. Cette distinction attend confirmation du propriétaire.
+
+- **2026-12-21 — Version 1.15 :** ajout de P1-04-H, arbitrage sur la hiérarchie entre invariants, exceptions scénaristiques, règles par famille et règles globales ; la hiérarchie candidate est explicitement non approuvée.
