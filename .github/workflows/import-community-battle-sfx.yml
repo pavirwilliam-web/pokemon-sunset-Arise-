@@ -1,0 +1,52 @@
+name: Import community CC0 battle sound effects
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-community-battle-sfx.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: community-battle-sfx
+  cancel-in-progress: false
+
+jobs:
+  import-sfx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download only documented third-party CC0 sound effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/audio/sfx
+          base="https://raw.githubusercontent.com/tegnike/aozora-islands/6dc06266c3263e93d8b8efd3d7e9a31b7db141f8/src/assets/audio"
+          for file in sfx-attack.ogg sfx-block.ogg sfx-damage.ogg sfx-command.ogg sfx-turn-end.ogg sfx-charge.ogg; do
+            curl --fail --location --retry 3 "$base/$file" -o "assets/audio/sfx/$file"
+            test -s "assets/audio/sfx/$file"
+          done
+          python scripts/generate_shiny_sfx.py
+          sha256sum assets/audio/sfx/* > assets/audio/sfx/SHA256SUMS.txt
+
+      - name: Commit imported effects and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add assets/audio/sfx
+          if git diff --cached --quiet; then
+            echo "No sound-effect changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(audio): import CC0 battle SFX and original shiny cue"
+          git push origin HEAD:main
