@@ -389,3 +389,30 @@ GDevelop reste le moteur/client de référence provisoire approuvé, sans valida
 La revue SHOWDOWN_CONTRACT_CROSS_REVIEW.md confronte la matrice B1–B8 à BATTLE_SERVICE_INTERSERVICE_CONTRACT.md. Elle confirme la cohérence de la séparation Nakama/Node.js/Showdown et consigne les contrats encore manquants : propriété unique de l'état vivant, sérialisation et reprise de l'état, RNG, validation des commandes/résultats, idempotence de bout en bout, versions épinglées et frontière de commit des conséquences de campagne.
 
 Cette revue reste documentaire. Elle ne choisit pas le propriétaire final de l'état de combat, le transport, l'orchestrateur, la stratégie de persistance ni le fournisseur. Elle ne lance aucun POC et n'autorise aucun développement. Les arbitrages du propriétaire et le contenu scénario/Pokédex restent des prérequis distincts.
+
+
+## 17. Contrat technique détaillé du Battle Authority — 21 décembre 2026
+
+Le document `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` formalise les dix lacunes CR-01 à CR-10 relevées dans la revue croisée Showdown ↔ contrat interservices.
+
+### Couverture documentaire ajoutée
+1. Autorité logique unique par `battle_id`, responsabilités et fencing contre un ancien propriétaire.
+2. Cycle de vie du combat et transitions terminales.
+3. Snapshot d'admission immuable et commandes validées/idempotentes.
+4. Journal, snapshots, séquences et reprise après panne sans reconstruction depuis le client.
+5. RNG serveur versionné, restaurable et non révélé ; contrôle de sérialisation du simulateur comme condition bloquante.
+6. Validation serveur des actions et règles Sunset Arise, avec ambiguïtés B1–B8 explicitement non résolues par supposition.
+7. Versions épinglées du contrat, simulateur, adaptateur, ruleset, données et schémas.
+8. Transport asynchrone, ordre autoritaire, accusés distincts, backpressure et erreurs.
+9. Séparation de l'état complet, des observations joueurs et des observations IA.
+10. Attestation du résultat, commit profil idempotent et corpus de conformité futur.
+
+### Points laissés ouverts
+- Le serveur autoritaire reste une recommandation documentaire soumise à approbation finale du propriétaire.
+- Nakama reste candidat pour le plan de contrôle ; le Battle Authority est une responsabilité logique, son hébergement physique et son transport restent à choisir.
+- Showdown demeure candidat ; son RNG, sa sérialisation et sa conformité B1–B8 ne sont pas testés.
+- La formule des niveaux des champions des Primas l'Arena doit être réconciliée avec la décision finale du propriétaire.
+- B7 reste bloqué par le scénario et le Pokédex régional.
+- Délais, abandon, égalité, récompenses, conservation des traces, capacité et budget restent à arbitrer/mesurer.
+
+**Statut :** les dix lacunes sont traitées au niveau contractuel documentaire ; le document doit encore être relu et approuvé. Aucune API définitive, aucun code, service, test, POC, intégration, benchmark ou déploiement n'a été réalisé. Cette étape n'autorise aucune activité pratique.
