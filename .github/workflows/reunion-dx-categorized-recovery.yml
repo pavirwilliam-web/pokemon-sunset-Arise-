@@ -30,6 +30,14 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Set up Python and image comparison dependency
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image comparison dependency
+        run: python -m pip install --disable-pip-version-check Pillow==11.1.0
+
       - name: Download original MEGA files without extraction or execution
         shell: bash
         env:
@@ -46,6 +54,12 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/reunion_dx/classify_resources.py
+
+      - name: Compare recovered resources with the current project library
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/reunion_dx/compare_with_project_library.py
 
       - name: Create categorized recovery summary
         shell: bash
@@ -88,6 +102,9 @@ jobs:
             work/reunion-dx/reports/MEGA_DOWNLOAD_MANIFEST.json
             work/reunion-dx/reports/RESOURCE_CLASSIFICATION.json
             work/reunion-dx/reports/RESOURCE_CLASSIFICATION.md
+            work/reunion-dx/reports/RESOURCE_COMPARISON.json
+            work/reunion-dx/reports/RESOURCE_COMPARISON.csv
+            work/reunion-dx/reports/RESOURCE_COMPARISON.md
             work/reunion-dx/RECOVERY_SUMMARY.md
           if-no-files-found: error
           compression-level: 0
