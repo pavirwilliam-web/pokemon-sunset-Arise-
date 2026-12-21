@@ -298,3 +298,28 @@ Entrées hors catégories « Attack Move » et « Status Move » dans la liste t
 4. Pour les mouvements manquants, chercher une référence Gen5 ou une animation originale cohérente, plutôt que d'importer aveuglément des animations 3D ou un style visuel incompatible.
 
 Aucun média n'a été copié dans le dépôt du jeu pendant cette analyse.
+
+
+## 6. Matrice automatisée par mouvement (correspondances de noms)
+
+Un fichier CSV a été généré à partir des 952 jetons de la liste alphabétique et de l'arbre Git complet du commit source :
+
+[V22_GEN9_MOVE_ASSET_MATRIX.csv](V22_GEN9_MOVE_ASSET_MATRIX.csv)
+
+Résultats du rapprochement exact des noms :
+
+| Contrôle | Résultat |
+|---|---:|
+| Mouvements/jetons dans la liste A-Z | 952 |
+| Présents dans la liste « Finished » | 176 |
+| Sans déclaration « Finished » | 776 |
+| Fichier audio dont le nom correspond exactement | 144 |
+| Image de séquence dans `Screens/` dont le nom correspond | 43 |
+
+**Limites de lecture :**
+- « Présent dans Finished » reprend le statut déclaré par les contributeurs, pas un test d'exécution.
+- « Audio exact » est une correspondance du nom de fichier dans `Audio/SE/Anim/`; elle ne garantit ni que le son est dédié à une attaque, ni qu'il correspond au rendu attendu.
+- « Image nommée » repère les images dans `Graphics/Battle animations/Screens/`; les animations peuvent aussi être composées de particules/masques génériques et de séquences décrites dans les données du pack. L'absence de correspondance de nom ne prouve donc pas l'absence d'animation.
+- Les 952 entrées ne constituent pas le moveset de Sunset Arise. Le Pokédex régional et la sélection finale des attaques restent à établir ; cette matrice est uniquement un inventaire de référence du pack.
+
+La prochaine étape de validation devra donc croiser ce CSV avec le moveset réellement retenu, puis examiner les données d'animation pour les attaques prioritaires. Aucun média n'a été copié.
