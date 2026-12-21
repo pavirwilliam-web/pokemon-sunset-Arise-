@@ -152,3 +152,22 @@ Le modèle `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` complète l'analyse 
 | SEC-ID-09 à SEC-ID-10 | Compatibilité, validation métier, privilèges et chaîne de livraison | Versions et processus opérationnels définis |
 
 **Statut NET-01 à NET-04, NET-10, NET-13 à NET-16 :** les risques d'identité, d'isolation et de sauvegarde disposent désormais d'un modèle de menaces dédié et de correspondances documentaires. Les mécanismes concrets et preuves restent ouverts. Ce complément ne déclare aucun contrôle implémenté ou testé. La sécurité du réseau local Android reste exclue.
+
+
+## 10. Raccordement contractuel — identité, profils et sauvegardes
+
+Le modèle `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` est maintenant décliné dans trois contrats complémentaires :
+
+- `CLIENT_SERVICE_CONTRACTS.md` §26 : contexte d'autorisation vérifié, contrôles par famille d'opérations, révocation, réponses confidentielles et observabilité minimale ;
+- `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` §15 : invariants de sécurité compte/session, isolation et quota des profils, sauvegardes et présence ;
+- `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §8 : attribution des décisions d'autorisation aux domaines propriétaires.
+
+### Lecture des garanties
+- L'identité authentifiée provient du contexte de session vérifié, pas d'un compte choisi par le client.
+- Chaque accès à un profil vérifie son appartenance au compte ; le quota de trois profils est atomique.
+- La révocation d'une installation coupe ses droits futurs sans supprimer les profils.
+- Une sauvegarde candidate ne devient pas la tête cloud avant validation complète.
+- Les flux sociaux et diagnostics ne deviennent pas des canaux de fuite de campagne.
+
+### Limites
+Cette couverture est contractuelle et logique. Les mécanismes d'identité, durées de session, propagation de révocation, transactions, cryptographie, stockage, journaux et seuils de limitation restent ouverts. SEC-ID-01 à SEC-ID-10 ne sont ni exécutés ni approuvés comme tests ; tout essai pratique requiert un GO distinct.
