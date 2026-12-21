@@ -171,3 +171,8 @@ Les fixtures B1 couvrent maintenant les formats simple/double/Prima 3v3, les niv
 ### Mise à jour V1.6 — 21 décembre 2026
 
 La couverture documentaire a été élargie aux formats simples/doubles/Prima 3v3 et aux restrictions Dominant (pack §12), en plus des cas représentatifs B7/B8 (pack §9). Le catalogue CR-10 référence BA-GAME-01/02 et BA-GAME-11/12. Ces fixtures ne signifient pas que le tableau complet des formes ou les données de contenu sont validés. Les tâches documentaires prioritaires restantes sont désormais les flux complets B2, la couverture B3 élargie, l'extension exhaustive B7/B8 et les cas génériques qui exigent encore des précisions de contrat.
+
+
+### Mise à jour V1.7 — compléments B2/B3
+
+Le pack V1.7 étend B2 avec les frontières de priorité d'événement, fuite interdite, capture terminale, retour après victoire/défaite, sauvegarde manuelle bloquée, autosauvegarde stable et conservation des champs de campagne. B3 couvre maintenant des familles représentatives supplémentaires : restauration PV avec plafonnement, rappel valide/invalide, PP, remède de statut, hausse de statistique, protection d'équipe, objets de fuite et Cendre Sacrée exclue. Le catalogue CR-10 BA-GAME-03/04 référence ces IDs. Les séquences tactiques complètes et le stockage réel ne sont toujours pas spécifiés/testés ; aucune exécution n'a eu lieu.
