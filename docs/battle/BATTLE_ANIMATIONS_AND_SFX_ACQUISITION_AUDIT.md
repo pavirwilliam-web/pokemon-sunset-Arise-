@@ -80,6 +80,7 @@ Cela ne constitue pas une bibliothèque d'animations visuelles par attaque ni de
 - Identifier séparément les bruitages correspondant aux hausses et baisses ; la référence visuelle Gen5 ne fixe pas à elle seule la génération du son.
 - Statuts majeurs, protections, immunités, précision/esquive et effets volatils sont inventoriés séparément.
 - EBDX Stat Change Overlay reste une piste technique à comparer, mais ne remplace pas la référence visuelle Gen5 demandée.
+- Première recherche : aucun pack autonome complet et clairement réutilisable de l'animation de changement de stats Gen5 n'a été confirmé. Il faut extraire/étudier la séquence depuis une copie Gen5 du propriétaire ou reconstruire fidèlement la séquence à partir de références visuelles vérifiées ; ne pas prendre un overlay Essentials récent comme substitut.
 
 ### E. Objets en combat
 - Animation du dresseur/de l'objet, application sur le Pokémon et son correspondant.
@@ -135,3 +136,11 @@ La provenance des six effets génériques et des trois cues originaux est dans `
 - Piste technique crédible pour l'interface Gen8 : événements Wwise Sword/Shield via PokeModelExporter et KM-Editor.
 - Aucune collection complète de sons d'interface Gen8 prête à télécharger n'a été confirmée.
 - Aucun des nouveaux packs de cette recherche n'est encore importé dans Sunset Arise ; aucun branchement au moteur audio/animation n'est revendiqué.
+
+
+## 9. Précisions de recherche — animation des talents Gen8 et stats Gen5
+
+- **Talent Gen8 :** la référence recherchée est l'annonce visuelle de Sword/Shield (bandeau latéral coulissant). Un guide public de Sword/Shield décrit explicitement l'overlay qui arrive depuis la gauche lors du déclenchement d'un talent. Il faut encore extraire/identifier les images, timings et sons exacts depuis les fichiers du jeu du propriétaire ; PokeModelExporter lit les banques Wwise Sword/Shield fournies localement.
+- **Stats Gen5 :** la référence est la séquence de Noir/Blanc ou Noir 2/Blanc 2. Les recherches ont trouvé des références communautaires aux particules de hausse/baisse, mais pas un pack complet prêt à intégrer. L'extraction du jeu nécessite les fichiers Gen5 du propriétaire ; AnimaEngine est un outil d'extraction de sprites de combat Pokémon Gen5 et ne doit pas être confondu avec un extracteur d'effets UI/statistiques.
+- **PokeModelExporter :** dépôt MIT, code outil uniquement ; il lit des fichiers de jeu déjà extraits. Sa documentation précise que les assets Pokémon restent la propriété de Nintendo/Game Freak/The Pokémon Company et que les sorties extraites ne doivent pas être partagées selon les conditions de l'outil. Son code MIT ne couvre donc pas les sons ou graphismes extraits.
+- **Workflow ajouté :** `.github/workflows/audit-public-battle-animation-sources.yml`. Il inventorie le dépôt public V22 Gen9 et l'outil PokeModelExporter sans importer leurs animations/sons/graphismes dans le jeu. Son exécution GitHub Actions n'a pas encore été confirmée par l'API de suivi consultée ; ne pas déclarer le workflow réussi tant qu'un run réel n'est pas visible.
