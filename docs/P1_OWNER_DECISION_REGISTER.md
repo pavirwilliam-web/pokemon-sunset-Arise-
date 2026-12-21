@@ -80,7 +80,7 @@ B5 §1.4 est harmonisé avec §§8.2 et 10 : la connaissance complète préalabl
 |---|---|---|---|
 | P1-14-A | Source faisant autorité pour le Mew Caf | Fournir/désigner le document approuvé ou confirmer que la vente des six objets Pouvoir est sa seule fonction retenue. | Seule la vente des six objets Pouvoir est précisément attestée par B4. |
 | P1-14-B | Catalogue et services du Mew Caf | Pour chaque article/service : catalogue, prix, conditions d'accès, stocks/limites et effets. | Aucun service supplémentaire ni prix n'est supposé. |
-| P1-14-C | Fabrication/crafting | Confirmer si la fabrication est jouable ; si oui, fournir stations, recettes, coûts, ressources, déblocages et règles d'échec. | Mention de ressources/fabrication ne prouve pas à elle seule un système jouable. |
+| P1-14-C | Fabrication, récolte et ressources | Direction approuvée le 21/12/2026 : nombreuses ressources récoltables/obtenables, avec une utilité pour presque toutes ; référence Z utilisée pour la variété des matériaux, pas pour prétendre connaître ses recettes non documentées ; exclusion des effets dépendant d'une mise en scène 3D (ex. fumigènes). | Direction générale enregistrée dans `CRAFTING_AND_HARVESTABLE_RESOURCES_SPECIFICATION.md` ; catalogue final, recettes/quantités, stations et emplacements restent à compléter. |
 | P1-14-D | Marché central et commerce joueur | Fournir catalogues, prix, disponibilité, stocks, achats, ventes, remboursements, limites et restrictions de progression. | Aucune vente, limite, remise ou règle de remboursement inventée. |
 | P1-14-E | Marchand bazar | Fournir liste éligible, taille des tirages, fréquence/déclencheur de renouvellement, prix et conditions d'accès. | Le tirage aléatoire depuis une liste dédiée est établi ; ses paramètres restent inconnus. |
 | P1-14-F | Inventaire général hors combat | Désigner la spécification globale ou confirmer le périmètre, catégories, limites, empilement, stockage et usage hors combat. | B3 couvre le sac de combat, pas l'inventaire complet hors combat. |
@@ -146,3 +146,6 @@ La proposition B4 §2.2.1 sur l'absence de participation rétroactive doit disti
 - **2026-12-21 — Version 1.17 :** création de `P1_15_QUEST_LIFECYCLE_DECISION_BRIEF.md` et décomposition des arbitrages P1.15 en sept décisions A–G : cycle de vie, objectifs, prérequis/branches, simultanéité, répétition/expiration, progression du protagoniste et services équipe/PC. Aucune option n'est approuvée.
 
 - **2026-12-21 — Version 1.19 :** création de `P1_14_ECONOMY_AND_COMMERCE_DECISION_BRIEF.md` et décomposition de P1.14 en six décisions A–F : source/services Mew Caf, fabrication, marché central, bazar et inventaire hors combat. Aucune règle commerciale ou recette n'est approuvée par ce registre.
+
+
+- **2026-12-21 — Décision P1.14-C :** le propriétaire approuve la direction d'un système de récolte/fabrication riche en ressources obtenables et utiles. La spécification `CRAFTING_AND_HARVESTABLE_RESOURCES_SPECIFICATION.md` est créée. Les recettes Z non vérifiées ne sont pas affirmées ; les fumigènes dépendant d'une mise en scène 3D sont exclus du catalogue de base 2D. Les détails de contenu restent à compléter.
