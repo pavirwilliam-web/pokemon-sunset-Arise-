@@ -100,3 +100,20 @@ Aucun de ces scénarios n'a été exécuté dans le cadre de cette revue.
 - `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` §§5–6, 14–16
 - `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§4–9, 14–16
 - `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §§9–12
+
+
+## 8. Vérification complémentaire des propriétaires de données
+
+Après la première revue, la matrice `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §§8–9 a été relue pour vérifier l'attribution des responsabilités signalée comme prochaine action.
+
+La séparation est explicite et cohérente :
+- **Identité/Compte** fournit le contexte authentifié et gère sessions, installations et révocation ; il ne décide pas seul de l'appartenance métier à un profil.
+- **Profils** vérifie la relation compte-profil, le statut, le quota et les droits de cycle de vie.
+- **Campagne/Profil** est propriétaire du sens métier et de la cohérence des mutations de campagne.
+- **Synchronisation/Sauvegarde** vérifie la lignée, le parent, les versions, l'intégrité et l'idempotence, puis orchestre la promotion de la révision ; il ne devient pas propriétaire du contenu narratif ou des ressources métier.
+
+Le flux « envoyer une sauvegarde candidate » et le flux « restaurer/importer » distinguent bien la vérification de propriété par Profils, la validation métier par Campagne/Profil et la promotion de révision par Synchronisation.
+
+**Point restant :** si la validation métier et la promotion technique sont hébergées dans des domaines/services distincts, il faudra définir leur coordination durable. Il ne faut pas annoncer une promotion réussie si la validation métier n'a pas été acceptée, ni créer un état où la campagne est validée mais la tête de sauvegarde n'est pas cohérente. La transaction commune, saga idempotente ou autre protocole dépendra du choix de stockage et de topologie ; aucune solution physique n'est sélectionnée.
+
+Cette vérification confirme l'attribution logique des responsabilités, mais ne clôt ni P2.03 ni P2.08.
