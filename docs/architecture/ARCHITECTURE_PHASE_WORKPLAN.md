@@ -303,3 +303,18 @@ Cette étape vise à éviter :
 4. maintenir les décisions de fournisseur, transport, capacité et budget ouvertes tant que les preuves et arbitrages requis manquent.
 
 Aucun test ou développement n'est lancé. La mission IA2 B reste en attente de GO distinct.
+
+## 14. Audit croisé exigences, contrats et persistance
+
+Le document `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` relie chaque exigence NET-01 à NET-16 et SAVE-01 à SAVE-05 aux contrats client/service et au cycle de vie de persistance.
+
+### Résultat
+- traçabilité individuelle des 21 exigences ;
+- distinction entre garantie métier et capacité native d'un fournisseur ;
+- identification de cinq groupes d'écarts encore ouverts : SAVE-02, SAVE-04, NET-06, NET-09/12 et NET-13/15 ;
+- précisions documentaires ajoutées pour le calendrier de sauvegarde et le parcours export/import.
+
+### Suite documentaire
+Spécifier les états de sauvegarde autorisés dès que les règles de jeu et le scénario le permettent ; définir les arbitrages de politique sociale et de cycle de vie des données ; maintenir l'autorité du combat ouverte jusqu'à comparaison des modèles candidats.
+
+Aucun test, POC, développement, choix de fournisseur ou déploiement n'est lancé. Mission IA2 B et fichiers scénario/Pokédex restent en attente.
