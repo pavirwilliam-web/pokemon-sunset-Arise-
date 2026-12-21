@@ -10,7 +10,7 @@ The current contract is directionally coherent and already specifies the main pr
 
 The V1.17 fixtures already cover the two expiration/finalization race winners, stale-owner sink rejection, publisher crash before send, consumer acknowledgement loss after durable application, reconnect sequence recovery, and commit retry after lease expiry. V1.18 adds cross-domain B1–B8 hand-offs. These cases must not be duplicated.
 
-This audit identifies **three specification gaps** and one **retention decision**. They concern the exact atomic boundaries around mechanisms that are already described; they do not invalidate the existing contract.
+This audit identifies **three specification gaps** and one **retention decision**. A proposed, explicitly unapproved addendum is now recorded in contract §26; it offers closure wording without changing the approved baseline. The gaps concern exact atomic boundaries around mechanisms already described; they do not invalidate the existing contract.
 
 ## 2. Source baseline
 
@@ -18,12 +18,14 @@ The audit re-fetched the following default-branch files before review:
 
 | Source | Blob SHA | Relevant sections |
 |---|---|---|
-| `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `7e74cec1c495bc61af4d14af47c5acd352552bfd` | §§3, 5, 6.1–6.3, 10–13 |
+| `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `bd2d5c3a88d24c003818a8d5b6904c7e0e3152a4` | §§3, 5, 6.1–6.3, 10–13, 26 (proposition) |
 | `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` | `c9a15a421dbbdafb39802f3d37c8cb4a3d02d16d` | §§23–24 |
 | `BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `f8bb7680ee9746a878225aed622a9089949b5b76` | protocol cases BA-CR04-01/02/03, BA-CR08-01/02/03, BA-CR06-01/02 |
 | `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` | `e13fbe9f45e49aba21d4db1a5ad0a5b6a5eba749` | §§3–5 |
 | `BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md` | `cbf687b180adc0714ea5499eba8728f3b9ec4bea` | §§2, 14 |
-| `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md` | `23e7ed33eb6fda6345b6ae1b213222e98d40a231` | §§3–5 |\n| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | `7a04a2af8c2f471678787c8a4365a73dcd01c2d9` | §§4–6, 14.3–14.5 |\n| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` | `b5da20b45a00d2c82396a11eff6582d11ffb775f` | §§6–8, 16–17 |
+| `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md` | `23e7ed33eb6fda6345b6ae1b213222e98d40a231` | §§3–5 |
+| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | `7a04a2af8c2f471678787c8a4365a73dcd01c2d9` | §§4–6, 14.3–14.5 |
+| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` | `b5da20b45a00d2c82396a11eff6582d11ffb775f` | §§6–8, 16–17 |
 
 Line references below refer to the fetched contract revision above.
 
@@ -96,6 +98,6 @@ These remain documentary fixtures; none proves a real database transaction, brok
 
 Resolve GAP-01 through GAP-03 as protocol wording before adding fixtures. Then add only the minimum fixtures that prove the approved boundaries, update the CR-10 catalogue and cross-review, and retain the current no-test/no-POC boundary unless the owner separately authorizes P5 work.
 
-## 8. Status
+## 8. Proposed contract addendum (not approved)\n\nContract §26 now records candidate wording for the three gaps: atomic first reservation of a command ID, atomic consumer effect/inbox progression (or an external idempotency/reconciliation equivalent), and contiguous event-sequence recovery with snapshot repair and poison-event quarantine. Each rule is marked as a proposal pending owner approval. The post-match retention duration remains undecided. No fixture was added because the proposed boundaries have not been approved.\n\n## 9. Status
 
 **P2.10 remains open. BA-06 remains partial.** This audit improves protocol traceability and identifies exact specification gaps. It does not close any requirement, choose a storage/broker technology, define retention duration, implement code, or authorize practical validation. No tests, POC, benchmark, simulator integration or concurrency proof have been executed.
