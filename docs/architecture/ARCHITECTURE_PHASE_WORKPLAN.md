@@ -366,3 +366,12 @@ Le rapport IA2 `IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md` a été reçu et c
 - Les données de scénario et le Pokédex régional restent attendus ; aucun volume de cartes ou contenu régional ne doit être supposé.
 
 Aucun moteur n'est définitivement validé. Les POC-01 à POC-14 restent interdits jusqu'à un GO pratique explicite du propriétaire.
+
+
+## 13. Matrice de validation du backend Nakama — 21 décembre 2026
+
+La matrice documentaire NAKAMA_VALIDATION_MATRIX.md relie les exigences NET-01 à NET-16 aux capacités Nakama à prouver, aux garanties applicatives à construire et aux critères des futurs essais. Toutes les capacités spécifiques à Nakama restent « à vérifier » tant qu'une documentation officielle versionnée ou une preuve reproductible n'a pas été examinée.
+
+La matrice ne présume pas que le stockage Nakama fournit des transactions métier multi-profils, une synchronisation hors ligne sans conflit ou les garanties d'un échange atomique. Elle distingue les fonctions natives, le code serveur spécifique, un éventuel service externe et les fonctions hors du périmètre Nakama (notamment le réseau local Android).
+
+La référence Nakama reste provisoire. Supabase et Firebase demeurent des comparateurs ; aucune décision de fournisseur n'est prise. Les essais de concurrence, transaction, reconnexion, présence et sécurité ne peuvent être lancés qu'après GO pratique explicite du propriétaire.
