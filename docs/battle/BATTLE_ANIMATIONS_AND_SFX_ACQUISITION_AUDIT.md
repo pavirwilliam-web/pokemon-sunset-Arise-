@@ -173,3 +173,28 @@ Les projets ci-dessous élargissent les pistes d'acquisition. Ils ne sont pas en
 - Le bandeau / animation d'activation des talents demandé par le propriétaire est **Gen8 Sword/Shield**, et non Gen9.
 - Les effets de hausse/baisse des statistiques restent **Gen5 Black/White et Black2/White2**.
 - Les bruitages de mouvements restent **Gen9 Scarlet/Violet** ; les sons du sac et de navigation restent **Gen8 Sword/Shield**.
+
+
+## 11. Triage technique après publication de l'inventaire
+
+Le nouvel inventaire confirme des pistes distinctes, mais les nombres de fichiers ne représentent pas une couverture de mouvements. Ils incluent aussi documentation, code, interfaces, sprites, sons génériques et fichiers de données.
+
+| Source | Volume recensé | Constat vérifié | Décision actuelle |
+|---|---:|---|---|
+| Essentials V22 Gen9 animation pack | 674 fichiers | Aucun fichier de licence trouvé dans le dépôt inventorié. Présence de sons par mouvement, masques communs et images de séquences d'attaque ; l'inventaire affiche au plus 500 chemins. | Priorité d'analyse fonctionnelle, mais aucune copie/import avant clarification des droits et des crédits. |
+| PokeModelExporter | 278 fichiers | Licence MIT pour le code de l'outil. | Outil technique réutilisable sous conditions MIT ; les données extraites de jeux Pokémon ne sont pas couvertes par cette licence. |
+| pokemon-assets | 5 216 fichiers | Fichier LICENSE MIT présent. | Le code et les éléments réellement détenus par l'auteur peuvent relever de MIT ; les médias Pokémon et contenus tiers doivent être vérifiés séparément avant réutilisation. |
+| AnimaEngine | 84 fichiers | Licence MIT présente. | Outil technique candidat pour lire/visualiser les sprites de combat Gen5 fournis localement ; la licence du code ne couvre pas les sprites extraits. |
+| pku-spu | 5 485 fichiers | Aucun fichier de licence trouvé dans le dépôt. | Ne pas importer les sprites ; conserver uniquement comme référence de format et d'architecture tant qu'une autorisation distincte n'est pas établie. |
+| PokemonBattleCreator | 73 300 fichiers | Aucun fichier de licence détecté par l'inventaire. Le dépôt distingue ses éléments propres des sprites officiels/tiers. | Étude de l'outil et de son pipeline uniquement ; ne pas reprendre les sprites officiels ni les médias tiers. |
+| Crystal Battle Simulator | 73 fichiers | Aucun fichier de licence détecté par l'inventaire. | Référence d'architecture web/PIXI, pas une banque d'assets à importer. |
+| Animated Sprites by Ghasty001 | 204 fichiers | Aucun fichier de licence détecté par l'inventaire ; les crédits des sprites de base doivent être respectés. | Candidat visuel à examiner, mais pas d'import sans confirmation des droits sur chaque couche de contribution. |
+
+### Résultat opérationnel
+
+1. **À étudier d'abord :** V22 Gen9 pour établir une matrice mouvement par mouvement (présent / absent / partiel), puis AnimaEngine et PokeModelExporter comme outils de lecture et de conversion.
+2. **À isoler :** les outils sous MIT des médias Pokémon qu'ils peuvent manipuler. Une licence MIT sur le programme ne donne aucun droit sur les fichiers Nintendo extraits.
+3. **À ne pas intégrer actuellement :** pku-spu, les médias officiels inclus dans les outils communautaires, et tout pack dont la licence ou l'autorisation des créateurs n'est pas confirmée.
+4. **Prochaine mesure utile :** produire un tableau de couverture des mouvements depuis les listes de mouvements terminés/incomplets du pack V22, puis comparer les entrées aux attaques réellement utilisées dans Sunset Arise. Le nombre global de fichiers ne suffit pas.
+
+Aucun fichier média n'a été copié dans le jeu pendant ce triage.
