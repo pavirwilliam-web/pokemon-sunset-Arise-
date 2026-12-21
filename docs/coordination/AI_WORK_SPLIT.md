@@ -341,3 +341,57 @@ Ajouter une matrice dédiée avec, pour chaque capacité : preuve officielle ou 
 - Aucune modification des documents d'architecture de ChatGPT sans coordination.
 - Aucun travail sur Toryguite.
 - Les essais pratiques restent soumis à validation de l'architecture et autorisation explicite.
+
+
+---
+
+## IA2 — Mission suivante préparée : audit dédié de faisabilité multijoueur et multiplateforme
+
+**État de la mission actuelle :** l'audit documentaire des moteurs et du workflow a été remis dans `docs/architecture/IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md`. Le livrable est présent sur le dépôt. Il couvre les candidats moteurs et le workflow, mais ne contient pas d'audit dédié des capacités multijoueur et multiplateforme détaillées ci-dessous.
+
+**Statut de la mission suivante : EN ATTENTE DU GO EXPLICITE DU PROPRIÉTAIRE.**
+
+### Consigne impérative d'enchaînement
+
+Après avoir terminé et remis son audit actuel, IA2 doit **s'arrêter et attendre le GO explicite du propriétaire**. Elle ne doit pas commencer cette mission, effectuer des recherches dédiées, créer le rapport ou modifier le dépôt avant ce GO.
+
+Le propriétaire donnera lui-même le GO lorsqu'il aura pris connaissance de la fin de la mission actuelle. Aucune autorisation implicite ou ancienne ne vaut validation de cette nouvelle mission.
+
+### Mission à lancer uniquement après le GO : faisabilité multijoueur et multiplateforme
+
+**Livrable prévu :** `docs/architecture/IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md`.
+
+Réaliser un audit indépendant, documentaire et sourcé des possibilités techniques nécessaires à Pokémon Sunset Arise :
+
+1. **Identité et comptes multiplateformes** : compte unique utilisable sur navigateur et APK Android, authentification, récupération de compte, sessions, profils de partie indépendants (jusqu'à trois) et association de plusieurs appareils.
+2. **Sauvegarde cloud et synchronisation** : progression accessible sur plusieurs appareils, versionnement, conflits, reprise après interruption, mode hors ligne/dégradé, intégrité et prévention des pertes ou duplications.
+3. **Échanges Pokémon en ligne** : transactions atomiques, autorité serveur, confirmations, déconnexions, prévention des duplications/pertes et traçabilité.
+4. **Combats en ligne** : compatibilité navigateur/Android, synchronisation des actions, latence, autorité et validation des résultats, abandon et reconnexion.
+5. **Présence parallèle dans le monde** : avatars visibles et positions synchronisées dans un espace partagé, tout en conservant une simulation et une campagne propres à chaque joueur.
+6. **Sessions locales Android** : hébergement par un joueur, découverte et connexion en Wi-Fi local en priorité ; Bluetooth étudié séparément avec ses API, permissions, limites et compatibilités réelles.
+7. **Backend et exploitation** : options de services pour identité, stockage, synchronisation, échanges, combats, matchmaking et présence ; sécurité, confidentialité, coûts, quotas, régions, maintenance, dépendance fournisseur et portabilité.
+8. **Compatibilité navigateur et Android** : distinguer les capacités réellement documentées des fonctions nécessitant un service externe, du code spécifique ou des essais ultérieurs.
+
+### Invariant non négociable : Présence parallèle
+
+Plusieurs joueurs peuvent se voir et partager un espace social, mais chacun conserve strictement sa propre aventure. La présence ou les actions d'un visiteur ne doivent pas déclencher ni modifier les quêtes, dialogues, PNJ, événements, rencontres, inventaire, équipe, Pokémon ou sauvegarde de l'hôte, et inversement. Seules les interactions sociales explicitement autorisées sont communes. Ne pas transformer cette exigence en coopération narrative ou en progression partagée.
+
+### Méthode et forme du rapport
+
+- Utiliser en priorité des sources officielles et les documentations techniques des plateformes et fournisseurs.
+- Pour chaque capacité, indiquer la preuve, le statut (confirmé, partiel, non vérifié ou absent), la compatibilité navigateur, la compatibilité Android, les dépendances externes, les coûts/efforts, les limites et les risques.
+- Séparer clairement les fonctions natives des moteurs, les services backend nécessaires et le développement spécifique.
+- Ne pas confondre une API théoriquement disponible avec une fonctionnalité effectivement utilisable sur les navigateurs mobiles et versions Android ciblés.
+- Comparer les options sans choisir définitivement un fournisseur ni une architecture à la place du propriétaire.
+- Confronter les conclusions aux exigences NET-01 à NET-16 et aux modules MOD-14 à MOD-17 déjà documentés.
+
+### Limites obligatoires
+
+- Aucun code, prototype, service, compte ou infrastructure à créer.
+- Aucun test pratique, déploiement, achat ou abonnement.
+- Aucun asset à modifier ou importer.
+- Aucune modification des documents d'architecture rédigés par ChatGPT sans coordination préalable.
+- Aucun scénario ou contenu régional à inventer.
+- Ne jamais toucher à l'ancien projet Toryguite.
+
+**Fin de mission :** remettre le rapport et les sources, signaler les incertitudes et décisions nécessaires, puis s'arrêter. Toute étape suivante nécessitera une nouvelle validation explicite du propriétaire.
