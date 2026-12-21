@@ -437,6 +437,11 @@ La synthèse des propriétaires logiques et frontières entre client, domaine de
 Cette référence ne change pas la séparation des campagnes et ne sélectionne aucun fournisseur ou protocole.
 
 
-## Présentation des combats — contrat de données
+## Présentation des combats — contrat de données et catalogue d'événements
 
-Le rendu des animations et effets audio relève de la couche de présentation, séparée des règles du domaine combat. Les événements métier déjà résolus sont consommés par un lecteur de séquences de données versionnées ; ce lecteur ne modifie jamais les résultats de combat et doit disposer de solutions de repli si une ressource manque. Le contrat proposé est décrit dans [`BATTLE_PRESENTATION_ANIMATION_DATA_CONTRACT.md`](../battle/BATTLE_PRESENTATION_ANIMATION_DATA_CONTRACT.md). Il reste à valider avec les contrats de combat et l'architecture technique avant toute implémentation.
+Le rendu des animations et effets audio relève de la couche de présentation, séparée des règles du domaine combat. Les événements métier déjà résolus sont consommés par un lecteur de séquences de données versionnées ; ce lecteur ne modifie jamais les résultats de combat et doit disposer de solutions de repli si une ressource manque.
+
+- Le format des séquences et du catalogue de ressources est défini dans [`BATTLE_PRESENTATION_ANIMATION_DATA_CONTRACT.md`](../battle/BATTLE_PRESENTATION_ANIMATION_DATA_CONTRACT.md).
+- Les identifiants d'événements, déclencheurs, enveloppes, payloads, ordre causal et fallbacks sont définis dans [`BATTLE_PRESENTATION_EVENT_CATALOG.md`](../battle/BATTLE_PRESENTATION_EVENT_CATALOG.md).
+
+Ces documents restent des contrats documentaires à valider avec les spécifications de combat et l'architecture technique avant toute implémentation.
