@@ -242,3 +242,11 @@ Avant toute réouverture des écritures ou accès protégés, le service doit v�
 Cette règle s'applique aussi aux restaurations partielles et aux reprises de messages/outbox/inbox. La collecte d'orphelins ne doit pas être lancée sur un inventaire restauré incomplet avant réconciliation des références et des effets métier.
 
 **Limite :** aucune autorité physique, aucun registre/journal, génération, délai, procédure de reprise ou rétention n'est choisi. DEC-47 reste ouverte ; règle documentaire non implémentée et non testée.
+
+## 14. Recevabilité de la preuve de suppression après restauration
+
+La preuve qu'un compte, profil ou installation est fenced doit être fournie par l'autorité propriétaire de son état de suppression/autorisation, avec l'identité de la cible, la portée de la demande, la référence de l'opération et la transition de fencing applicable. Une notification, un snapshot ancien ou un accusé de livraison ne suffit pas.
+
+La reprise d'un périmètre protégé exige une preuve valide au point de décision que le fencing courant est connu et respecté. Si l'autorité est inaccessible, si la preuve ne couvre pas la bonne cible ou si une révocation/suppression plus récente est possible, le périmètre reste non mutatif. Un profil ou une installation ne peut pas être réactivé sur la base d'une preuve historique de statut actif.
+
+Cette section précise la qualité attendue de la preuve ; elle ne désigne pas de service physique ni de registre. Elle s'applique avec le contrat transversal du protocole cloud sync §22 et reste soumise à DEC-47.
