@@ -455,3 +455,10 @@ Les garanties déjà documentées (identité/hash de commande, séquences partic
 Le contrat détaillé [Battle Authority §26](architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md) propose des règles pour la réservation atomique des commandes, l'effet consommateur couplé à l'inbox/cursor et la récupération des séquences d'événements manquantes. Ces règles restent explicitement **en attente d'approbation du propriétaire** ; elles ne changent pas le baseline fonctionnel approuvé.
 
 L'audit de traçabilité et la revue croisée ont été alignés sur cette proposition. Aucun nouveau fixture n'a été ajouté avant arbitrage. La rétention post-combat reste à décider. **P2.10 reste ouverte, BA-06 reste partiel ; aucun test, POC, benchmark ou validation pratique n'a été exécuté.**
+
+
+## 35. Matrices de reprise protocolaire Battle Authority — 21 décembre 2026
+
+Publication de [BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md](architecture/BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md), document compagnon de l'audit §33 et de la proposition d'addendum §34. Il transforme les trois lacunes GAP-01 à GAP-03 en tables de cycle de vie, points de crash/reprise, règles candidates de curseur contigu et décisions propriétaire encore ouvertes.
+
+Le document distingue les effets consommateur transactionnels locaux des effets externes nécessitant idempotence aval ou réconciliation. Il ne choisit aucune technologie, durée de rétention, portée de clé, politique de poison-event ou format de snapshot. Toutes les règles restent des propositions non approuvées ; aucun nouveau fixture n'est ajouté avant arbitrage. **P2.10 reste ouverte, BA-06 partiel, P2 reste à 4/19 ; aucun code, test, POC, benchmark ou validation pratique.** Aucun fichier du scénario n'a été consulté.
