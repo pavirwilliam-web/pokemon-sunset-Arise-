@@ -518,3 +518,58 @@ Les anciens appareils qui reviennent après une mise à jour doivent consulter l
 **Cas documentaires :** SYNC-30 à SYNC-38 dans CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md §19. Ils complètent SAVE-04, SAVE-12 et SAVE-15/16. DEC-48 reste ouverte ; aucune matrice de versions, politique de support, durée, technologie ou migration réelle n'est approuvée.
 
 **Statut :** contrat de compatibilité et de préservation documentaire ; non implémenté et non testé.
+
+## 21. Coordination des effets durables entre domaines
+
+Cette section précise les critères d'atomicité logique des §§6, 15–16 et 19. Elle ne remplace pas les contrats spécialisés d'échange et de combat, et ne présume pas qu'une transaction physique unique soit disponible.
+
+### 21.1 Enveloppe commune d'une opération inter-domaines
+
+Toute opération durable qui exige plusieurs propriétaires de données doit déclarer avant son engagement :
+- un identifiant d'opération stable et une empreinte canonique de l'intention/du périmètre ;
+- un domaine initiateur et un coordinateur responsable du cycle de vie de l'opération ;
+- chaque effet durable attendu, son domaine propriétaire et ses préconditions/version de base ;
+- les validations et autorisations requises, avec les points où elles doivent être recontrôlées ;
+- l'ordre logique des étapes, la frontière d'engagement métier et le résultat observable ;
+- les preuves d'étape, statuts consultables, règles de répétition et chemin de reprise ;
+- les éventuelles compensations autorisées, leurs limites et la preuve qu'elles ne peuvent pas annuler un effet déjà confirmé.
+
+Un domaine ne modifie jamais directement les données possédées par un autre. Le coordinateur demande les effets aux propriétaires et corrèle leurs résultats ; il ne devient pas propriétaire de leur sens métier.
+
+### 21.2 Préparation, engagement et visibilité
+
+- Une étape préparée/réservée n'est pas un effet métier confirmé et ne doit pas être présentée comme tel.
+- Les consommateurs ne voient un résultat terminal réussi qu'après preuve que tous les effets requis par l'opération sont durables et cohérents.
+- Si une transaction physique commune existe et est retenue, elle doit inclure les données métier nécessaires, le résultat idempotent et les événements/outbox associés dans la même unité de commit.
+- Si les domaines ne partagent pas cette transaction, un protocole durable de coordination doit rendre chaque étape récupérable et idempotente. L'opération reste en cours/non confirmée tant que l'ensemble des effets requis n'est pas prouvé.
+- Une étape durable suivie d'une panne avant l'enregistrement du statut global doit être retrouvée par son identifiant/empreinte ; la reprise consulte l'effet déjà commis et ne le répète pas.
+- Une notification, un accusé réseau, un événement en mémoire ou une projection/cache ne constitue pas la preuve de commit. Les vues dérivées se reconstruisent depuis les faits durables et ne deviennent jamais une autorité concurrente.
+- Les événements de domaine sont publiés après l'enregistrement durable de l'effet qu'ils décrivent ; leur publication peut être répétée avec un identifiant stable et les consommateurs doivent dédupliquer durablement.
+
+### 21.3 Échec, compensation et résultats inconnus
+
+Les états observables distinguent au minimum : non accepté avec preuve d'absence d'effet, accepté/en cours, engagé/commis, refusé sans effet, résultat inconnu nécessitant consultation, et récupération bloquée. UNKNOWN ou l'indisponibilité d'un service ne prouve jamais l'absence d'effet.
+
+Une compensation n'est pas un rollback magique. Elle n'est admise que si le domaine propriétaire définit un effet inverse sûr, idempotent, autorisé et traçable ; elle ne doit ni supprimer une propriété déjà transférée/confirmée, ni annuler une récompense officielle déjà consommée, ni réécrire l'historique. Si aucun inverse sûr n'existe, l'opération reste en récupération contrôlée et les effets partiels ne sont pas présentés comme succès.
+
+### 21.4 Cas d'application et frontières
+
+- Campagne + synchronisation : une mutation de campagne validée et sa représentation dans la révision synchronisée doivent être réconciliables par un identifiant stable ; un statut « synchronisé » ne peut pas précéder la promotion cloud confirmée. Une tête cloud non promue n'annule pas automatiquement une mutation locale valide : elle reste explicitement locale/non synchronisée et récupérable.
+- Échange : POKEMON_TRADE_TRANSACTION_CONTRACT.md reste propriétaire du tout-ou-rien des deux transferts et de son résultat.
+- Combat + récompenses : BATTLE_AUTHORITY_DETAILED_CONTRACT.md reste propriétaire du résultat scellé et de la remise idempotente au domaine Profil.
+- Suppression/révocation : le fencing et l'autorisation sont revalidés au point de chaque effet durable ; aucune étape retardée ne peut franchir la barrière.
+- Présence et notifications : elles restent des projections éphémères et ne déclenchent pas seules une mutation persistante.
+
+### 21.5 Cas documentaires de conformité
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SYNC-39 | Domaine A a durablement préparé/commis son étape, puis le coordinateur tombe avant statut global | Reprise par la même identité ; étape retrouvée sans double effet ; aucun succès global prématuré. |
+| SYNC-40 | Deux domaines retournent des résultats différents ou l'un est indisponible | Opération non confirmée ; consultation/reprise contrôlée ; aucune conclusion par timeout. |
+| SYNC-41 | Notification publiée avant preuve durable de l'effet | Violation ; le consommateur ne doit jamais traiter la notification comme commit. |
+| SYNC-42 | Outbox livrée plusieurs fois ou consommateur redémarré | Déduplication durable ; aucun second effet métier. |
+| SYNC-43 | Échec après un effet irréversible, compensation non définie | Pas de rollback fictif ; opération isolée en récupération contrôlée, sans succès annoncé. |
+| SYNC-44 | Mutation locale valide mais promotion cloud non confirmée | Copie locale signalée non synchronisée ; tête cloud inchangée et aucune perte de la copie locale. |
+| SYNC-45 | Fencing/révocation intervient entre deux étapes d'une opération | Toute étape ultérieure non autorisée est bloquée ; les effets déjà commis sont réconciliés selon leur propriétaire. |
+
+Ces scénarios sont documentaires, non exécutés. Ils complètent SYNC-01 à SYNC-38 et les scénarios spécialisés TRADE/BA. Les mécanismes de transaction, journal, outbox/inbox, coordinateur, compensation, rétention et récupération physique restent à concevoir après arbitrages P4 et GO pratique distinct.
