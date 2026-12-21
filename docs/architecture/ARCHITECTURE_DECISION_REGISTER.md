@@ -251,5 +251,5 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - **Effet :** les exigences compte/profil/appareil/session, synchronisation versionnée, transaction d'échange, autorité de combat, présence isolée et session locale Android sont consolidées dans les documents d'architecture.
 - **Précision backend :** Nakama demeure la référence provisoire DEC-24. Supabase et Firebase restent des candidats de comparaison, non des remplacements approuvés.
 - **Limites :** aucun fournisseur, protocole, base, transport ou modèle d'autorité n'est sélectionné par IA2 ; aucun service n'a été connecté et aucun test réel n'a été effectué.
-- **Missions IA2 suivantes :** revue indépendante A et matrice de traçabilité B restent soumises chacune à un GO distinct. La mission multijoueur est close.
+- **Missions IA2 :** audit multijoueur et revue indépendante A terminés et consultés. La matrice de traçabilité B reste soumise à un GO distinct et n'est pas lancée.
 - **Interdiction maintenue :** aucun POC, développement, intégration ou déploiement n'est autorisé par cet audit.
