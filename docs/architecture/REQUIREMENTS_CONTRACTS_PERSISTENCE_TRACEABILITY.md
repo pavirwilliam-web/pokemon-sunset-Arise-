@@ -441,3 +441,15 @@ Ces critères complètent SYNC-01 à SYNC-17 ; le transport, la rétention et la
 
 
 SAVE-14 formalise ces garanties au niveau des exigences de persistance et complète SAVE-03, SAVE-04 et SAVE-13. Les vérifications SYNC-18 à SYNC-24 restent futures et non exécutées.
+
+
+### 14.10 Traçabilité — résolution de branche et restauration sans recul
+
+| Garantie | Référence | Critères | État |
+|---|---|---|---|
+| Source conflictuelle immuable ; restauration comme nouvelle révision enfant de la tête courante | Protocole §18 ; persistance §4.5 ; client/services §32 | SYNC-25 | Règle documentaire définie, non testée |
+| Revalidation atomique de la tête au commit ; aucune résolution silencieuse si elle a changé | Protocole §18.1 ; persistance §4.5 | SYNC-26 | Règle documentaire définie, non testée |
+| Résolution idempotente après réponse perdue et empreinte immuable | Protocole §18.1 ; client/services §32 | SYNC-27/28 | Règle documentaire définie, non testée |
+| Fencing de suppression prioritaire sur la résolution | Protocole §18.1 et §15 ; persistance §4.5 | SYNC-29 | Règle documentaire définie, non testée |
+
+Ces critères complètent SAVE-03/04/12/13/14 et SYNC-01 à SYNC-24. La politique de rétention des branches et l'atomicité physique restent à arbitrer.
