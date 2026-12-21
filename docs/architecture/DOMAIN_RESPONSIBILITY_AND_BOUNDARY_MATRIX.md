@@ -139,15 +139,17 @@ Le contexte d'identité transmis entre services est une preuve d'acteur, pas une
 - **Révocation pendant une opération :** le contrat interservices doit définir le point de recontrôle et le sort des opérations déjà acceptées. La matrice ne suppose pas qu'un effet puisse être annulé après commit.
 - **Création distribuée :** le quota est réservé et confirmé par Profils. L'initialisation de campagne ne crée pas un second profil et ne devient pas une seconde autorité sur le quota. La reprise après échec d'initialisation reste à spécifier.
 
-#### Écarts à arbitrer avant conception technique
+#### Points de coordination restant à concevoir ou arbitrer
 
-1. Définir si création du profil et initialisation de campagne relèvent d'une transaction coordonnée, d'une saga idempotente ou d'un autre protocole ; préciser le traitement d'une création partielle.
-2. Définir suppression logique, période de récupération et effacement des révisions locales/cloud.
-3. Définir le contrat de validation métier entre Campagne/Profil et Synchronisation pour les imports/restaurations, notamment les ressources compétitives.
-4. Définir la garantie de révocation pour les opérations en cours : contrôle au début, au point d'effet, ou les deux selon la sensibilité.
-5. Définir la preuve interservices et la corrélation/idempotence de bout en bout après sélection du backend.
+Les contrats spécialisés ont précisé plusieurs invariants depuis la première version de cette matrice. Il faut distinguer les règles logiques déjà documentées des mécanismes physiques encore ouverts :
 
-**Statut :** clarification documentaire uniquement. Aucun protocole de transaction distribuée, saga, fournisseur, schéma API, code, test ou POC n'est choisi ou réalisé.
+1. **Création du profil et initialisation de campagne — ouvert :** choisir le protocole de coordination (transaction coordonnée, saga idempotente ou équivalent), le statut durable de l'initialisation et la reprise après création partielle. Profils reste seul propriétaire de l'existence/propriété/quota ; Campagne/Profil reste propriétaire de l'état initial de campagne.
+2. **Suppression — logique précisée, politique ouverte :** Profils initie et clôture le cycle de vie avec fencing logique ; chaque domaine bloque ses propres mutations et expose son statut de traitement. Les états, contrôles au point d'effet et responsabilités sont détaillés dans `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §12, `CLIENT_SERVICE_CONTRACTS.md` §27 et `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md`. La récupération, les durées de rétention, le quota pendant suppression et l'effacement physique restent soumis aux arbitrages propriétaire.
+3. **Import/restauration — frontière logique précisée, règles métier dépendantes des sources :** Synchronisation/Sauvegarde valide provenance déclarée, intégrité, compatibilité, lignée et parent ; Campagne/Profil valide le sens métier et les invariants de progression/collection ; Profils vérifie la cible et son état. Voir `CLIENT_SERVICE_CONTRACTS.md` §§28–29 et `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§14.9–14.12/19. Les champs métier exhaustifs et les données régionales manquantes ne doivent pas être inventés.
+4. **Révocation en cours d'opération — règle logique précisée, propagation physique ouverte :** le point de linéarisation est le commit durable de révocation ; toute opération protégée non encore commise revalide l'époque/l'autorisation avant son effet irréversible. Les commits antérieurs restent acquis. Voir `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §§4.6/12 et `CLIENT_SERVICE_CONTRACTS.md` §26. La propagation/fencing entre services, ses garanties et sa reprise restent à concevoir.
+5. **Preuve interservices et idempotence de bout en bout — principes précisés, enveloppe commune ouverte :** l'identité transmise prouve l'acteur, pas l'autorisation universelle ; chaque domaine vérifie sa cible et sa mutation. Les opérations sensibles lient identifiant stable, type, ressource et empreinte canonique ; les opérations multi-domaines gardent un statut par étape. Voir `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §5.2 et `CLIENT_SERVICE_CONTRACTS.md` §§26–27. La représentation physique des preuves, les garanties de transaction/outbox-inbox et les durées de rétention restent à décider.
+
+**Statut :** les responsabilités et règles de contrôle sont documentées au niveau logique ; les cinq sujets ci-dessus sont explicitement séparés entre règles déjà précisées et choix encore ouverts. Aucun protocole physique de transaction distribuée, fournisseur, schéma API, code, test ou POC n'est choisi ou réalisé.
 
 
 ## 9. Frontière détaillée — transaction d'échange Pokémon
