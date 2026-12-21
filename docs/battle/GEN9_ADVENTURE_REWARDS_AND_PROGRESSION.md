@@ -103,6 +103,48 @@ Pour le vecteur Gen V de §2.5 (Zekrom niveau 62, bénéficiaire niveau 55, 4 33
 3. Arbitrer les K.-O. sans participant identifiable comme auteur (dégâts résiduels, environnement, auto-K.-O.) et les K.-O. simultanés du Pokémon qui a porté le K.-O.
 4. Confirmer que les Pokémon de niveau 100 sont exclus du dénominateur des réservistes, plutôt que comptés puis privés de leur part.
 
+### 2.2.2 Matrice de cas limites et vecteurs de décision
+
+Cette matrice sépare les invariants déjà écrits dans B4 des interprétations encore proposées et des situations qui exigent un arbitrage. Elle sert de base de revue documentaire et de futurs cas de conformité ; elle ne constitue pas un résultat de test moteur.
+
+| Situation par K.-O. | Règle / résultat attendu | Statut |
+|---|---|---|
+| Multi Exp désactivé | Seuls les participants admissibles reçoivent l'EXP ; le partage individuel suit le diviseur Gen V défini en §2.3. Aucun gain de réserve. | Règle B4 |
+| Multi Exp activé, participant toujours sur le terrain | Le participant admissible reçoit 100 % de son EXP individuelle normale ; il peut aussi être la base de calcul de l'enveloppe de réserve s'il porte le K.-O. | Principe B4 |
+| Multi Exp activé, participant remplacé avant le K.-O. | Il reste participant et reçoit 100 % de son EXP individuelle normale s'il est admissible au moment du K.-O. | Règle B4 |
+| Participant K.-O. au moment de l'attribution | Il ne reçoit pas l'EXP du K.-O. concerné. S'il avait déjà été envoyé au combat, il ne devient pas un réserviste. | Règle B4 |
+| Pokémon jamais envoyé au combat, présent dans l'équipe | Il peut être réserviste si admissible ; il partage l'enveloppe unique de 60 % et ne reçoit aucun EV du combat. | Principe B4 |
+| Pokémon du PC | Il n'appartient pas à l'équipe bénéficiaire et ne participe pas au partage de réserve. | Interprétation explicitée en §2.2.1 |
+| Pokémon envoyé après le K.-O. | Aucun gain rétroactif pour ce K.-O. | Proposition §2.2.1 |
+| Six Pokémon tous envoyés au combat | Aucun réserviste ; aucune enveloppe n'est distribuée. | Règle B4 |
+| Réserviste niveau 100 | Exclusion du nombre de réservistes admissibles n. | Proposition §2.2.1, arbitrage propriétaire requis |
+| Enveloppe non divisible par n | Avec la proposition actuelle, chaque part vaut floor(E/n) et le reliquat E mod n reste non distribué. | Proposition §2.2.1, arbitrage propriétaire requis |
+| K.-O. par dégâts résiduels, environnement ou auto-K.-O. | L'identité du participant de référence et la création éventuelle d'une enveloppe ne sont pas fixées. | Arbitrage propriétaire requis |
+| K.-O. simultané du participant qui aurait servi de base | L'EXP de ce participant peut être nulle en raison de son K.-O. ; la source de calcul de l'enveloppe n'est pas définie. | Arbitrage propriétaire requis |
+
+**Vecteurs arithmétiques supplémentaires pour la proposition actuelle :**
+
+| X EXP attribuée au participant de référence | E = floor(0,60 × X) | n réservistes admissibles | Part proposée floor(E/n) | Reliquat |
+|---:|---:|---:|---:|---:|
+| 1 | 0 | 5 | 0 | 0 |
+| 0 | 0 | 5 | 0 | 0 |
+| 1 003 | 601 | 4 | 150 | 1 |
+| 4 339 | 2 603 | 2 | 1 301 | 1 |
+| 4 339 | 2 603 | 3 | 867 | 2 |
+| 4 339 | 2 603 | 5 | 520 | 3 |
+| 4 339 | 2 603 | 0 | aucune distribution | 2 603 |
+
+Les lignes X = 1, X = 0 et n = 0 vérifient les frontières arithmétiques de la proposition. Elles ne déterminent pas l'admissibilité fonctionnelle d'un cas réel.
+
+**Contrôles d'acceptation documentaire :**
+1. Une part de réserve ne peut jamais être calculée comme 60 % par réserviste.
+2. La somme attribuée aux réservistes ne peut jamais dépasser E, donc jamais dépasser 60 % de X.
+3. Un participant remplacé reste participant ; un Pokémon K.-O. n'obtient pas l'EXP du K.-O. concerné.
+4. Les réservistes ne reçoivent pas d'EV.
+5. Le Multi Exp désactivé ne crée aucune enveloppe de réserve.
+6. Un K.-O. ne doit pas produire un gain rétroactif pour un Pokémon entré après sa résolution.
+7. La politique exacte de s = 1 en Multi Exp actif et celle du reliquat restent des propositions tant que le propriétaire ne les a pas approuvées.
+
 ### 2.3 Formule et facteurs
 
 La formule de calcul suit la génération V, afin de rester cohérente avec le modèle DS de l'Exp. Share retenu ci-dessus. Elle applique la mise à l'échelle selon le niveau du bénéficiaire et prend en compte :
@@ -267,7 +309,7 @@ Les règles déjà approuvées dans B2 sont reprises sans les remplacer :
 ## 10. Points restant à fixer avec les données du jeu ou la validation technique
 
 - Les tests d'intégration du calcul d'expérience dans le moteur, y compris les vecteurs de la section 2.5 et les cas de montée de niveau multiple.
-- Les tests techniques du Multi Exp personnalisé : arrondis et reliquats de l'enveloppe de 60 %, traitement des bénéficiaires K.-O. et interactions avec les bonus. La règle de distribution est validée : 100 % de l'EXP individuelle pour chaque participant ; une enveloppe supplémentaire unique de 60 % de l'EXP du participant ayant porté le K.-O., partagée équitablement entre les Pokémon n'ayant jamais participé.
+- Les tests techniques du Multi Exp personnalisé : arrondis et reliquats de l'enveloppe de 60 %, traitement des bénéficiaires K.-O. et interactions avec les bonus. **Le principe de distribution est établi** : 100 % de l'EXP individuelle pour chaque participant admissible ; une enveloppe supplémentaire unique de 60 % de l'EXP du participant ayant porté le K.-O., partagée entre les Pokémon n'ayant jamais participé. **Les détails arithmétiques et cas limites de §2.2.1–§2.2.2 restent proposés et soumis aux arbitrages du propriétaire** ; ils ne doivent pas être lus comme approuvés.
 - Les rendements EV des espèces et les cas de test complets des objets/mécaniques d'entraînement effectivement retenus.
 - Les seuils d'expérience des niveaux du protagoniste 1 à 5.
 - Les montants de Poképièces et les quantités/types de ressources accordés par chaque rencontre.
