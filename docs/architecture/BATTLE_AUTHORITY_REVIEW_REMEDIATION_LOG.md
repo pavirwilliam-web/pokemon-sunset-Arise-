@@ -174,3 +174,10 @@ Le contrôle des SHA a détecté un seul manifeste obsolète dans le pack : l'em
 Le pack V1.15 et `B5_AI_INFORMATION_ACCESS_MATRIX.md` détaillent la frontière d'observation : données propres à l'IA, état public/révélé, attaques/talents/objets révélés, stats cachées, réserves non vues, inventaire privé, commandes non résolues, RNG et scouting non autorisé. Douze fixtures sont reliées à BA-GAME-08.
 
 **Résultat documentaire :** le cas conservateur est explicite — informations courantes, révélées ou explicitement autorisées seulement ; pas de connaissance complète préalable ni de scouting implicite. **Réserves non closes :** arbitrages P1-11-A/B, durée de rétention des révélations, poids tactiques et calibration. L'allowlist et l'isolation de commande non résolue sont des garanties d'architecture proposées, non des décisions propriétaires. Aucun test ou benchmark n'a été exécuté.
+
+
+## 13. Addendum P2.10 — décision tactique B5 (pack V1.16)
+
+La matrice `B5_AI_TACTICAL_DECISION_MATRIX.md` documente le pipeline de sélection et 14 fixtures supplémentaires raccordées à BA-GAME-13. Le filtre de légalité précède le scoring ; le moteur revalide toujours la commande. Les familles couvertes incluent attaques, statuts, boosts, soins, changements, objets, doubles, Méga, profils sauvages, départage RNG et équité.
+
+**Réserves non closes :** pondérations et seuils, probabilités de changement, politique d'objets, sélection tactique des Pokémon sauvages, horizon d'anticipation, profils concrets, scouting et rétention des révélations. La cible Run & Bun est un objectif de validation future, pas une performance démontrée. Aucun test/benchmark/POC n'a été exécuté.
