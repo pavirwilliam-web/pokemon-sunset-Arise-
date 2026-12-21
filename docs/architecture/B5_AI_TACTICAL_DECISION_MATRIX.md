@@ -347,3 +347,14 @@ Pour toute future fixture, la trace attendue devra distinguer :
 Pour les soins, la trace doit conserver séparément le rendement projeté, les conditions bloquantes (poison toxique/dégâts au moins égaux au soin), la branche de vitesse, la branche de PV, le résultat du prédicat, puis le score du move. Les bornes exactes et l'ordre RNG non établis dans le guide doivent rester non vérifiés.
 
 Cette liste est une exigence de traçabilité P2, non une décision de score. Les paramètres et le niveau de fidélité des deux profils restent soumis à P1.
+
+## 16. Traitement des branches spéciales
+
+Les règles documentées par move sont regroupées dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §8. Le contrat de calcul doit différencier :
+- **bonus additif documenté** : Pursuit, Future Sight, Relic Song et autres branches explicitement cumulables ;
+- **score total spécial** : Fell Stinger lorsque ses conditions de K.-O. et de stage d'Attaque sont réunies ;
+- **score fixe / exclusion de calcul générique** : Rollout ;
+- **pénalité conditionnelle probabiliste** : Sucker Punch après utilisation au tour précédent ;
+- **action à évaluation d'état/partenaire** : Counter/Mirror Coat, Shell Smash, Belly Drum et Coaching.
+
+Avant toute fixture numérique, il faut vérifier les préconditions exactes, les interactions d'état, la disponibilité Gen 9 et la provenance. Les branches dont le cumul ou l'ordre RNG ne sont pas spécifiés doivent rester marquées inconnues. Cette matrice ne choisit aucun comportement de profil.
