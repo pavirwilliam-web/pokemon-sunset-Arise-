@@ -230,3 +230,12 @@ Le contrat d'échange a été raccordé au modèle de menaces et à la matrice d
 - `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §13.3 : correspondance NET-05, menaces, domaines et vérifications futures.
 
 **Effet sur l'état officiel :** P2.09 reste ouverte pour revue finale et arbitrages. Le décompte officiel ne change pas : P2 reste 4/19. Les cas SEC-TRA sont des vérifications futures ; aucun test, code ou POC n'a été effectué.
+
+
+## 15. P2.10 — fixtures Battle Authority et réconciliation BA-07 — 21 décembre 2026
+
+Le pack [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) a été publié et relié au [catalogue CR-10](architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md). Il fournit des fixtures source-dérivées pour les frontières de niveau des Primas (N=97 à 100) et les exemples numériques/participation Multi Exp de B4. Les arrondis/reliquats, l'interprétation `s=1`, l'éligibilité niveau 100 et les K.-O. sans auteur identifiable restent explicitement conditionnels à l'approbation du propriétaire.
+
+La relecture de B1 a confirmé que la formule Primas était déjà approuvée par le propriétaire le 20 décembre 2026 (§§5.1, 5.3 et 9). DEC-40 et le contrat Battle Authority ont été corrigés pour retirer une réserve obsolète ; BA-07 est résolu documentairement. BA-06 est partiellement avancé mais reste ouvert pour les autres cas B1–B8 et les fixtures génériques.
+
+**Effet sur l'état officiel :** P2.10 reste ouverte ; P2 reste à 4/19 sous-étapes clôturées. Aucun code, test, POC, benchmark ou validation pratique n'a été effectué.
