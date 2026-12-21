@@ -56,8 +56,8 @@ B5 §1.4 est harmonisé avec §§8.2 et 10 : la connaissance complète préalabl
 
 | ID | Décision attendue | Choix à confirmer | État en attendant |
 |---|---|---|---|
-| P1-11-A | Connaissance préalable de l'équipe complète | Interdite ; autorisée à certains profils ; autorisée seulement après scouting/événement explicite ; autre politique. | L'IA utilise uniquement les informations courantes, révélées ou explicitement accessibles. |
-| P1-11-B | Étendue du scouting | Aucune donnée supplémentaire ; espèces seulement ; équipe complète ; champs précis définis par scénario. | Aucun scouting n'est supposé. |
+| P1-11-A | Connaissance préalable de l'équipe complète | **Décision propriétaire : interdite pour les informations non révélées.** L'IA ne reçoit pas à l'avance les espèces, statistiques, attaques ou talents cachés de l'équipe du joueur. | **Approuvé le 21-12-2026.** L'IA utilise uniquement l'état courant et les informations visibles/révélées ou explicitement obtenues selon les règles. |
+| P1-11-B | Étendue du scouting | **Décision propriétaire : aucun scouting implicite.** Une information supplémentaire n'est accessible que si un événement/scénario l'accorde explicitement et en définit les champs. | **Approuvé le 21-12-2026.** Aucun scouting par défaut ; commandes futures, tirages cachés et données privées restent inaccessibles. |
 
 **Impact :** équité et difficulté tactique. Cela ne modifie pas les règles de combat ni ne permet d'accéder aux commandes futures ou aux tirages cachés.
 
