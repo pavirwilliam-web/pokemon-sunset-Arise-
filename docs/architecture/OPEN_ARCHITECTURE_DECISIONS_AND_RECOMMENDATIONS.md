@@ -198,3 +198,15 @@ La vérification IA2 confirme l'alignement de l'invariant. Les données sociales
 ### 12.5 État des arbitrages
 
 Aucun des sujets réservés au propriétaire n'est fermé par les audits. Les choix de backend, de stockage, d'autorité de combat, de transport, de réseau local, de nombre de joueurs, de budget, de versions minimales et de rétention restent ouverts. Les audits ne constituent pas une validation pratique.
+
+## 13. Cibles techniques : décisions du propriétaire et mesures futures
+
+Le détail est consigné dans `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md`.
+
+Les décisions réservées au propriétaire sont les choix de public et d'expérience : appareils/navigateurs prioritaires, fluidité attendue, poids de téléchargement acceptable, nombre de participants par session, budget récurrent, périmètre hors ligne/local, conservation des sauvegardes et préférences de confidentialité.
+
+Les valeurs techniques ne doivent pas être inventées pour remplir ces cases. Elles seront mesurées sur des candidats et appareils identifiés : FPS et temps d'image, mémoire, chargements, taille des builds, durées de sauvegarde/synchronisation/restauration, latence, reconnexion, capacité, coûts observés et disponibilité.
+
+**Règle de décision :** une mesure fournit une preuve ; elle ne décide pas à elle seule de l'objectif produit. Les résultats seront présentés avec leurs conditions et compromis, puis les cibles proposées devront être approuvées par le propriétaire.
+
+**État :** aucun seuil chiffré n'est approuvé et aucune mesure pratique n'a été exécutée. Les choix de backend, d'autorité de combat, de transport, de réseau local et de fournisseurs restent ouverts selon les arbitrages déjà consignés. Cette section n'autorise aucun POC, test, développement ou déploiement.
