@@ -44,7 +44,7 @@ It deliberately does **not** choose SQL/NoSQL, tables, document collections, obj
 | Save / Synchronization | Save revisions, lineage, validation, promotion, conflict and recovery metadata | Business meaning of campaign state or ownership of its contents |
 | Presence / Session | Temporary membership, permitted social representation, connection and session lifecycle | Private campaign, inventory, Pokémon ownership or quest state |
 
-A domain may read another domain's data through an authorized contract. Reading does not make the reader the owner.
+A domain may read another domain's data through an authorized contract. Reading does not make the reader the owner. Likewise, inclusion of multiple profile-scoped domains in one campaign save lineage is an aggregate/persistence boundary, not evidence that Campaign / Profile owns or may directly mutate each domain's facts.
 
 ## 3. Identity and profile entities
 
@@ -486,7 +486,7 @@ The following relationships are logical and do not prescribe physical joins:
 - Account 1 → many DeviceInstallations and authentication sessions over time.
 - GameProfile 1 → 1 Campaign lineage.
 - Campaign 1 → many WorldState revisions, QuestInstances, NPC/Event states and ProgressionMilestones.
-- Campaign 1 → 1 profile-owned Pokémon collection, Inventory and Currency state.
+- Campaign 1 → 1 profile-scoped Pokémon collection, Inventory and Currency state in the campaign/save lineage. This is a scope and persistence relationship, not a transfer of domain ownership: Pokémon collection remains authoritative for Pokémon/party/PC ownership and Inventory / Economy remains authoritative for item quantities and currency.
 - Pokémon collection 1 → many OwnedPokemon; each OwnedPokemon belongs to one profile at a time.
 - Party and PCStorage organize references to OwnedPokemon; they do not duplicate ownership.
 - Content definitions are referenced by campaigns and owned instances at declared versions.
