@@ -222,6 +222,21 @@ Invariants:
 - A failed or interrupted session must not silently reset a durable quest.
 - Exact state vocabulary and failure semantics remain subject to P1 functional rules.
 
+
+
+### 5.5 Quest completion, reward claim and reward application
+
+**Logical ownership:** Campaign / Profile owns the quest instance, objective completion facts and the campaign-side eligibility/claim state. Inventory / Economy owns currency and item quantities and the durable economy operations that change them. The protagonist's experience/progression is a campaign-owned fact. Content Catalogue owns the versioned reward definitions and their approved values.
+
+B4 confirms that quests may grant resources, Poképièces and protagonist experience, and explicitly excludes direct Pokémon experience from quest rewards. The actual quantities and reward tables remain content inputs. The current logical model does not yet define:
+- the durable identity and uniqueness scope of a reward claim/grant, including whether the claim is per quest instance, objective, reward definition or another approved unit;
+- the distinct durable states/evidence for objective completed, quest completed, reward eligible, claim accepted and each reward effect applied; these must not be collapsed into one ambiguous completion flag;
+- the canonical link from a campaign-side claim to the corresponding EconomyOperation and its item/currency effects, and to any protagonist-experience effect;
+- how a partially applied multi-domain reward is represented and resumed if campaign progress/claim state commits but one or more Economy effects do not, or if an acknowledgement is lost;
+- how retries and duplicate completion/claim events return the existing outcome without issuing a second item, currency or protagonist-experience grant.
+
+The general persistence contract already requires stable operation identity/footprint, durable per-domain effects, recoverable coordination and no blind replay. Battle Authority's result_id idempotency applies to battle-result commits; it does not by itself define a quest-reward claim identity. Do not create a second battle reward path or assume a quest reward is a battle result. A physical transaction, outbox/inbox or coordinator is not selected here, and no claim policy, reward cardinality, amount or key is inferred.
+
 ### 5.3 ProgressionMilestone and RouteProgress
 
 **Owner:** Campaign / Profile.
@@ -556,6 +571,7 @@ The following are intentionally not guessed:
 - Exact trade eligibility restrictions and any additional profile/collection lock states.
 - Held-item custody and quantity semantics across `OwnedPokemon` held-item slots, `InventoryEntry`, item use/removal and Pokémon transfer; the current sources do not yet establish one unambiguous canonical representation or transfer rule.
 - Quest objective-progress identity and cardinality: the current catalogue names `QuestInstance`, `ObjectiveProgress`, `QuestDefinition` and `ObjectiveDefinition`, but does not explicitly define how each progress record is scoped to a quest instance and a versioned objective definition, nor the uniqueness key/cardinality. The source material reviewed does not authorize choosing those constraints; they remain a model decision.
+- Quest reward claim/application identity and recovery: the catalogue distinguishes quest/objective progress conceptually but does not define the stable claim/grant identity, the separate durable stages (completion, eligibility, claim and effect application), the link to EconomyOperation/protagonist experience, or recovery of partially applied cross-domain rewards. B4 defines reward categories but not amounts/tables; no claim policy or physical protocol is inferred.
 - Presence privacy fields, retention and local session capacity.
 - Physical service boundaries, storage technology, indexes, constraints, API envelopes and deployment topology.
 
