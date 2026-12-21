@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pavirwilliam-web.github.io/pokemon-sunset-Arise/schemas/battle-presentation-event.schema.json",
+  "$id": "urn:pokemon-sunset-arise:schema:battle-presentation-event:1",
   "title": "Pokémon Sunset Arise — Battle Presentation Event",
   "description": "Schéma version 1 des événements immuables destinés à la présentation des combats. Les résultats métier sont déjà résolus par le domaine combat.",
   "oneOf": [
@@ -184,8 +184,7 @@
                 },
                 "hitCount": {
                   "type": "integer",
-                  "minimum": 1,
-                  "maximum": 20
+                  "minimum": 1
                 }
               },
               "required": [
@@ -300,8 +299,7 @@
                 },
                 "hitIndex": {
                   "type": "integer",
-                  "minimum": 1,
-                  "maximum": 20
+                  "minimum": 1
                 },
                 "hpBefore": {
                   "type": "integer",
@@ -1116,8 +1114,7 @@
             "maxLength": 128,
             "description": "Identifiant d'instance de Pokémon."
           },
-          "uniqueItems": true,
-          "maxItems": 8
+          "uniqueItems": true
         },
         "payload": {
           "type": "object"
