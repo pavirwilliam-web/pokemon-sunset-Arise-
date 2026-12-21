@@ -21,7 +21,9 @@ The current repository tree was inspected after the latest resource workflows:
 - **Four tileset PNGs** are already committed: Shade's Puny World and Puny Dungeon, MarmadileManteater's Puny Trees extension, and Ritpop's Modern Houses candidate. Their source records are under `docs/third-party/`.
 - Successful Actions runs: [Puny World/Dungeon](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50868355217), [Puny Trees](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50868819156), and [Modern Houses candidate](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50869031054).
 - A later repeat attempt of the DS human-overworld importer failed because the Eevee Expo Gen 5 download URL returned HTML instead of a ZIP. This did not remove the previously imported files; all 336 Gen 5 files remain in the repository.
-- The current asset tree has no files under `assets/audio/` or `assets/music/`. Music remains deferred for the owner to supply later.
+- The battle SFX workflow completed successfully (run 50873036473), importing six documented third-party CC0 effects and the shiny discovery WAV. The generator now defines additional original super-effective and critical-hit WAV cues; a follow-up run is being triggered because those two files were not present in the first run's committed tree.
+- No Nintendo music files have been imported. Music remains deferred for the owner to supply later.
+- Pokémon cry source research is documented in [POKEMON_CRY_ACQUISITION_RESEARCH.md](POKEMON_CRY_ACQUISITION_RESEARCH.md). PokeAPI/cries is the best Gen 1–9 coverage candidate (OGG, latest and legacy sets), but its own license identifies the audio as copyrighted by The Pokémon Company and does not clear third-party rights. No cry files have been imported.
 - The current `assets/tilesets/` tree contains no complete Platinum/HGSS/BW/B2W2 map/environment extraction. Generic CC0 sheets are starter assets only, not substitutes for complete DS environment resources.
 
 See [DS_ASSET_ACQUISITION_STATUS.md](DS_ASSET_ACQUISITION_STATUS.md) for the verified inventory, source links, workflow runs, and next actions.
@@ -30,7 +32,8 @@ See [DS_ASSET_ACQUISITION_STATUS.md](DS_ASSET_ACQUISITION_STATUS.md) for the ver
 
 | Project | Intended role | What it provides | Acquisition status |
 |---|---|---|---|
-| https://github.com/platinvm/romkit | DS data inspection/extraction | Source code and browser/WASM toolchain; supports Gen 4/5 Pokémon formats and DS SDAT/Nitro formats | Source identified. Code is dual-licensed MIT/Apache-2.0; extracted game data remains separately rights-controlled. ROM files are user-supplied and must not be committed. |
+| https://github.com/platinvm/romkit | Local ROM inspection/extraction | Vendored source and successful browser/WASM build; extracts Gen 3 cries and Gen 4/5 DS SDAT cries, but not a complete Gen 1–9 set | Source pinned and vendored; code is dual-licensed MIT/Apache-2.0. Extracted game data remains separately rights-controlled. ROM files are user-supplied and must not be committed. |
+| https://github.com/PokeAPI/cries | Pokémon cries | 2,024 OGG files across latest (1,351) and legacy (673) sets; README states Gen 1–9 coverage and files are keyed by PokéAPI IDs | Best coverage candidate; not imported. Its LICENSE says audio is copyrighted by The Pokémon Company, so its CC0 declaration does not establish authority to waive third-party rights. See [cry acquisition research](POKEMON_CRY_ACQUISITION_RESEARCH.md). |
 | https://github.com/Gota7/NitroTools | DS audio/data tooling | Nintendo DS format utilities | Source identified; inspect current license and exact files before reuse. |
 | https://github.com/Kermalis/VGMusicStudio | Audio inspection | Video-game audio format playback/conversion tooling | Source identified; inspect current license and exact files before reuse. |
 | https://github.com/Trifindo/Pokemon-DS-Map-Studio | DS map editing | Map authoring/inspection workflow | Source identified; inspect current license and exact files before reuse. |
