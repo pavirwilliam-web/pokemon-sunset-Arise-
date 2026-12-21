@@ -213,6 +213,8 @@ Le contrat rend explicites les règles d'autorisation et les cas de validation a
 
 ## 11. Complément documentaire après revue IA2 — 21 décembre 2026
 
+La récupération de compte, la liaison/déliaison d'identité et l'ajout d'une installation sont détaillés dans [ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md](ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md).
+
 Les réserves IDP-REV-01 à IDP-REV-07 et IDP-REV-09 ont été traduites en exigences conceptuelles plus explicites dans les sections 4.1, 4.5, 4.6, 5.1, 6, 7 et 9 : preuve récente pour liaison sensible, anti-énumération et limitation de débit, linéarisation révocation/opérations en vol, support temporaire et audité, compatibilité client par opération, politique explicite de quota/cycle de vie, journalisation minimisée et matrice d'idempotence à compléter. IDP-REV-08 reste à traiter dans une spécification dédiée de récupération ; IDP-REV-10 demeure un risque transversal de chaîne de livraison ; IDP-REV-11 relève de la sécurité locale Android, hors de ce contrat.
 
 Ces ajouts n'arbitrent pas les choix réservés au propriétaire : fournisseur d'identité, facteurs exacts, seuils, politique de support, versions minimales, cycle de vie/quota et rétention restent ouverts. Aucun test, audit dynamique ou implémentation n'a été réalisé.
