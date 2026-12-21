@@ -345,17 +345,24 @@ Ajouter une matrice dédiée avec, pour chaque capacité : preuve officielle ou 
 
 ---
 
+
+> **Mise à jour de coordination — 21 décembre 2026 :** GO explicite du propriétaire reçu. Le propriétaire ne peut pas transmettre le message à IA2 ; la transmission effective reste en attente. IA2 n'a donc pas encore reçu ni commencé cette mission. Aucun nouveau GO du propriétaire ne sera requis après transmission.
+
 ## IA2 — Mission suivante préparée : audit dédié de faisabilité multijoueur et multiplateforme
 
 **État de la mission actuelle :** l'audit documentaire des moteurs et du workflow a été remis dans `docs/architecture/IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md`. Le livrable est présent sur le dépôt. Il couvre les candidats moteurs et le workflow, mais ne contient pas d'audit dédié des capacités multijoueur et multiplateforme détaillées ci-dessous.
 
-**Statut de la mission suivante : EN ATTENTE DU GO EXPLICITE DU PROPRIÉTAIRE.**
+**Statut de l'autorisation : GO EXPLICITE ACCORDÉ PAR LE PROPRIÉTAIRE le 21 décembre 2026.**  
+**Statut de transmission : EN ATTENTE — le propriétaire ne peut pas transmettre directement le message à IA2 pour le moment.**  
+**Statut d'exécution : IA2 N'A PAS ENCORE REÇU/ACCEPTÉ LA MISSION ET NE L'A PAS COMMENCÉE.**
 
 ### Consigne impérative d'enchaînement
 
-Après avoir terminé et remis son audit actuel, IA2 doit **s'arrêter et attendre le GO explicite du propriétaire**. Elle ne doit pas commencer cette mission, effectuer des recherches dédiées, créer le rapport ou modifier le dépôt avant ce GO.
+L'audit moteur/workflow actuel est terminé et remis. Le propriétaire a donné explicitement son GO pour cette mission multijoueur le **21 décembre 2026**. Cette autorisation est acquise et ne doit pas être redemandée.
 
-Le propriétaire donnera lui-même le GO lorsqu'il aura pris connaissance de la fin de la mission actuelle. Aucune autorisation implicite ou ancienne ne vaut validation de cette nouvelle mission.
+**Blocage actuel :** le propriétaire indique qu'il ne peut pas transmettre lui-même le message de mission à IA2. Le GO est donc consigné dans ce fichier, mais IA2 n'est pas réputée en avoir été informée, l'avoir reçue ou acceptée. La transmission effective à IA2 reste à réaliser par un canal disponible.
+
+Tant qu'IA2 n'a pas effectivement reçu la mission, ne pas prétendre qu'elle a commencé ses recherches, créé le rapport ou modifié le dépôt. Dès réception, IA2 peut commencer l'audit sans demander un second GO au propriétaire. À la fin, elle remet le rapport puis s'arrête en attente d'une nouvelle instruction.
 
 ### Mission à lancer uniquement après le GO : faisabilité multijoueur et multiplateforme
 
