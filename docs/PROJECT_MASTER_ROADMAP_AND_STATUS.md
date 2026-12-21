@@ -125,3 +125,16 @@ Le détail des objectifs, livrables, statuts au 21 décembre 2026, références 
 
 - **2026-12-21 — Version 1.1 :** ajout du lien vers la décomposition détaillée P1/P2 et fixation des nombres et identifiants officiels de sous-étapes.
 - **2026-12-21 — Version 1.2 :** réconciliation des statuts après relecture des livrables : 7/17 sous-étapes P1 et 4/19 sous-étapes P2 clôturées au niveau documentaire. Les phases P1 et P2 restent en cours ; aucun test pratique, prototype ou développement n'est ajouté à ce bilan.
+
+## 9. Organisation de travail ChatGPT / Lia numéro deux
+
+La répartition de responsabilité est fixée et détaillée dans [DUAL_AI_WORKING_AGREEMENT.md](coordination/DUAL_AI_WORKING_AGREEMENT.md).
+
+- **ChatGPT est responsable de P2** (architecture, contrats, données, persistance, sécurité et audit final).
+- **Lia numéro deux est responsable de P1** (documentation fonctionnelle et audit final).
+- Les deux responsables avancent de manière autonome dans leurs sous-étapes ouvertes, sans recréer les livrables déjà clôturés.
+- Les échanges et rapports internes entre les deux IA sont en anglais ; les comptes rendus au propriétaire sont en français.
+- Une revue croisée P1 ↔ P2 est obligatoire avant clôture des deux phases.
+- Cette répartition ne modifie pas le statut de départ : **P1 = 7/17** et **P2 = 4/19** sous-étapes clôturées au 21 décembre 2026.
+- Aucun POC, test pratique, développement, intégration ou déploiement n'est autorisé par cette organisation ; ces étapes conservent leur GO distinct du propriétaire.
+
