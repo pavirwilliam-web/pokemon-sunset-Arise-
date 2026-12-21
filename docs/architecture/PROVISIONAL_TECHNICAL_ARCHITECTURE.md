@@ -399,3 +399,40 @@ L'isolation doit être appliquée par les services et autorisations de données,
 **Toujours ouvert :** fournisseur/backend, base, mécanisme de synchronisation, bail d'écriture, autorité des combats, transport Web, protocole Wi-Fi, Bluetooth, coûts, quotas, région d'hébergement et politique de rétention.
 
 **Non réalisé :** connexion de services, code, POC, test pratique, déploiement ou mesure de performance. La mission IA2 est terminée ; les missions complémentaires IA2 A et B restent soumises à leur GO distinct.
+
+
+## 15. Réconciliation de la revue indépendante IA2 — frontière du service de combat
+
+La revue `IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md` a été reçue et examinée. Elle confirme la cohérence conceptuelle générale, mais identifie comme bloquante avant validation la frontière d'exécution Nakama ↔ Showdown.
+
+### 15.1 Runtime incompatible en intégration directe
+
+Le runtime TypeScript de Nakama (Goja/ES5) n'est pas un runtime Node.js et ne peut pas héberger directement les dépendances Node.js de Pokémon Showdown. Si Showdown est retenu, son exécution doit être séparée dans un environnement Node.js compatible, ou remplacée par un simulateur démontré conforme à B1–B8.
+
+### 15.2 Contrat interservices requis
+
+Le contrat détaillé est maintenant préparé dans `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md`. Il précise conceptuellement :
+- identité authentifiée, profil autorisé, session, participant et opération ;
+- version du contrat, des règles, du simulateur et séquence de commande ;
+- validation stricte des messages et authentification service-à-service ;
+- états reçue, validée, en file, résolue, rejetée, reprise et commit ;
+- idempotence, reprise après réponse perdue, déconnexion et redémarrage ;
+- séparation entre état temporaire du combat et données persistantes du profil ;
+- commit unique des conséquences du résultat par le domaine de profil.
+
+### 15.3 Boucle temps réel et propriété de l'état
+
+Un appel réseau synchrone au simulateur sur chaque tick d'un match Nakama n'est pas présumé acceptable. La conception devra éviter de bloquer une boucle temps réel et comparer un traitement asynchrone/ordonnancé ou une autre répartition.
+
+Une seule autorité doit posséder l'état vivant et l'ordre des commandes d'une session. Le choix entre match Nakama, service de combat Node.js ou orchestration hybride reste ouvert. Le service de combat ne devient pas l'autorité de compte ou de sauvegarde.
+
+### 15.4 Conséquences sur GDevelop et Nakama
+
+- GDevelop doit envoyer des commandes métier et afficher des événements ; aucun objet/scène runtime ne doit être transmis comme modèle métier.
+- Nakama vérifie l'identité et la propriété du profil ; un identifiant fourni par le client ne suffit pas.
+- La frontière Nakama ↔ service de combat doit être authentifiée, limitée et journalisée sans secrets.
+- Le domaine de profil vérifie et applique le résultat une seule fois ; le simulateur ne modifie jamais directement Pokémon, inventaire ou progression.
+
+### 15.5 Statut
+
+La lacune documentaire du contrat interservices est couverte au niveau conceptuel. Le schéma final, le transport, la topologie, le propriétaire de l'état vivant, les versions et la reprise après crash restent à décider. La revue IA2 n'a exécuté aucun test et n'autorise aucune intégration.
