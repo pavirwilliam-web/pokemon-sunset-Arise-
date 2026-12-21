@@ -6,7 +6,7 @@ Statut : phase de préparation d'architecture autorisée ; référence provisoir
 
 ## 1. Objectif
 
-Concevoir une architecture technique cohérente avec les mécaniques et contraintes déjà documentées, avant de choisir définitivement un moteur ou de commencer le développement.
+Décliner et valider progressivement l'architecture de référence provisoire GDevelop + Nakama + candidat Showdown, avant toute autorisation de preuve pratique ou de développement.
 
 Contraintes de base :
 - navigateur mobile et desktop comme première cible ;
