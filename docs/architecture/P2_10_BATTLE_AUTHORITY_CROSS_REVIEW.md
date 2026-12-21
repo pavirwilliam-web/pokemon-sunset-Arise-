@@ -88,7 +88,7 @@ Le contrat Battle Authority ne doit pas verrouiller ces quatre points. Les fixtu
 Le pack de fixtures a progressé jusqu'à V1.5. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
 
 **Couverture déjà documentée :**
-- B1 : niveaux Primas N=97, 98, 99, 100 et gel du snapshot d'admission.
+- B1 : niveaux Primas N=97–100, combat simple/double, sélection Prima 3v3 et restrictions/trigger Dominant ; le boost statique et l'entrée de l'allié restent dépendants du contenu ou d'un choix technique.
 - B2 : K.-O. simultané, défaite équipe complète, dresseur déjà battu et sauvegarde sur état stable.
 - B3 : Potion/action, objet sans effet, action distincte en double et blocage soin contre Dominant.
 - B4 : exemples explicites de réserve 1 000 EXP, vecteurs 4 339 EXP, participation après remplacement, Pokémon K.-O., six participants, réservistes sans EV et Multi Exp désactivé ; propositions d'arrondi clairement conditionnelles.
@@ -124,7 +124,7 @@ La cohérence documentaire n'approuve pas automatiquement le modèle d'autorité
 La revue croisée documentaire a supprimé une réserve périmée BA-07 et a amélioré BA-06 avec un premier ensemble de fixtures reproductibles. Elle ne clôt pas P2.10.
 
 Ordre de travail documentaire restant :
-1. compléter les formats et restrictions B1, les flux complets B2 et la couverture d'objets B3 ;
+1. compléter les rosters B1 dépendants du contenu, les flux complets B2 et la couverture d'objets B3 ;
 2. terminer les cas B5/B7/B8 qui peuvent être définis sans contenu régional, et conserver les décisions propriétaire ouvertes ;
 3. vérifier chaque fixture contre les versions B1–B8 et maintenir le manifeste SHA ;
 4. conserver les arbitrages B4 et les dépendances scénario/Pokédex comme blocages explicites ;
@@ -161,3 +161,8 @@ Le pack et le catalogue relient maintenant des fixtures synthétiques aux famill
 ### Mise à jour V1.5 — CR-03 et CR-05
 
 Le pack et le catalogue comportent désormais des fixtures synthétiques pour la restauration RNG (CR-03) et le rejet d'une action hors fenêtre/illégale (CR-05). Les capacités RNG réelles du simulateur et les fixtures concrètes d'actions restent à démontrer/extraire ; aucun test n'a été exécuté.
+
+
+### Mise à jour V1.6 — formats et Dominants B1
+
+Les fixtures B1 couvrent maintenant les formats simple/double/Prima 3v3, les niveaux Primas près du plafond, les restrictions des Dominants et le déclenchement unique du boost à 50 % HP. Les équipes réelles, la liste de statistiques renforcées et le mode d'entrée de l'allié restent des dépendances de contenu ou d'arbitrage technique. Aucun test n'a été exécuté.
