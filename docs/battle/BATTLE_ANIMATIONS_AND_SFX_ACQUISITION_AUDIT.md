@@ -198,3 +198,14 @@ Le nouvel inventaire confirme des pistes distinctes, mais les nombres de fichier
 4. **Prochaine mesure utile :** produire un tableau de couverture des mouvements depuis les listes de mouvements terminés/incomplets du pack V22, puis comparer les entrées aux attaques réellement utilisées dans Sunset Arise. Le nombre global de fichiers ne suffit pas.
 
 Aucun fichier média n'a été copié dans le jeu pendant ce triage.
+
+
+## 12. Mesure de couverture V22 Gen9
+
+Le commit source `fa8b85a103dd712af8818029c645f1c506715dd1` a été vérifié via son arbre Git complet (674 fichiers, arbre non tronqué) : 239 fichiers graphiques de combat et 207 fichiers audio d'animation. Les listes de suivi déclarent 121 lignes d'attaques (112 noms distincts) et 66 lignes de mouvements de statut (64 noms distincts) terminées. Ces nombres sont des déclarations du projet source, pas une validation en jeu ni une couverture complète des attaques Gen9.
+
+La liste canonique contient 953 entrées numérotées et la liste alphabétique 952 entrées. Les chiffres ne sont pas directement comparables aux mouvements jouables du jeu, car ces listes peuvent contenir des entrées historiques, spéciales et mécaniques.
+
+Analyse détaillée et listes extraites : [V22 Gen9 Move Coverage](source-inventories/V22_GEN9_MOVE_COVERAGE.md).
+
+**Décision :** utiliser ce document comme base de matrice de couverture, puis comparer avec les attaques réellement retenues pour Sunset Arise. Ne pas intégrer le pack tel quel : cohérence du style DS/pixel-art, dépendances, test des séquences, sons et droits restent à contrôler. La Téracristallisation est exclue du périmètre Sunset Arise ; la Méga-Évolution reste pertinente.
