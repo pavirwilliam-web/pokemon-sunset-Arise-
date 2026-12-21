@@ -56,10 +56,13 @@ Transitions autorisées (résumé) :
 - `ACTIVE → RESOLVING → ACTIVE` pour chaque fenêtre non terminale.
 - `RESOLVING → RESULT_PENDING → COMMITTED` pour une fin normale ou arbitrée.
 - `CREATED/ADMITTING/READY/INITIALIZING/ACTIVE/RESOLVING → ABORTED` uniquement via une cause et une politique explicites.
-- Tout état non terminal peut devenir `EXPIRED` seulement si la politique de durée/abandon l'autorise.
+- `CREATED/ADMITTING/READY/INITIALIZING/ACTIVE/RESOLVING → EXPIRED` uniquement si aucune issue terminale n'a déjà été scellée et si la politique de durée/abandon l'autorise.
+- `RESULT_PENDING` est un résultat terminal scellé dont le commit peut être repris ; il ne peut pas être remplacé par `EXPIRED` ni annulé par une simple expiration de session.
 - `COMMITTED`, `ABORTED` et `EXPIRED` sont terminaux. Aucun retour à `ACTIVE`.
 
 Chaque transition est persistée avec `battle_id`, ancien/nouvel état, séquence, cause, horodatage serveur et identifiant d'opération. Un résultat tardif ne peut pas rouvrir un combat terminal.
+
+**Arbitrage atomique expiration/finalisation (BA-02) :** la décision entre expiration et scellement du résultat doit être une transition conditionnelle sérialisée sur l'état courant et sa version. Si l'expiration gagne avant le scellement, le résultat ne peut plus être accepté et aucun commit de récompense n'est permis. Si le scellement vers `RESULT_PENDING` gagne, l'expiration ne peut plus invalider le résultat ; le commit reste récupérable et idempotent même après expiration du bail d'exécution ou déconnexion des clients. Un seul des deux chemins peut gagner. La reprise d'un commit déjà commencé est autorisée uniquement à partir du résultat scellé et validé, avec les mêmes identifiants et empreintes.
 
 **À arbitrer :** durée des états, délais par format, gestion des égalités, abandon, déconnexion, reconnexion et sort des sessions irrécupérables.
 
@@ -105,6 +108,8 @@ Règles de traitement :
 
 Une répétition avec un nouvel identifiant mais une ancienne séquence ne devient pas une nouvelle action. La déduplication doit être conservée au moins pendant toute la durée de vie du combat et de ses reprises ; la durée de rétention post-combat est à définir avec la politique d'audit.
 
+**Sémantique normative de `client_command_seq` (BA-05) :** sa portée est le couple `battle_id + participant_id` ; il est strictement croissant et ne peut être réinitialisé lors d'une reconnexion. Le serveur conserve le dernier numéro accepté par participant. Après vérification prioritaire de `command_id`, une répétition avec le même numéro, le même identifiant et le même hash retourne le résultat déjà enregistré ; le même numéro avec un autre identifiant ou un autre hash est un conflit et est rejeté ; un numéro inférieur au dernier accepté est rejeté comme périmé. Les trous de numérotation sont permis et ne bloquent pas le participant : la séquence autoritaire du combat, et non le compteur client, détermine l'ordre réel de résolution. Les requêtes concurrentes d'un même participant sont sérialisées par le serveur ; une seule progression du compteur peut être acceptée. Après reconnexion, le client récupère le dernier compteur accepté et l'état de la même opération avant de soumettre une nouvelle intention. `expected_battle_seq` reste un contrôle de fraîcheur : s'il est périmé, le serveur peut rejeter avec l'état courant, mais ne réordonne jamais rétroactivement les commandes.
+
 ## 6. Résolution, journal et reprise (CR-01 / CR-02)
 
 ### 6.1 Unité atomique logique
@@ -136,6 +141,8 @@ Au redémarrage :
 4. rejouer uniquement les opérations dont le journal prouve qu'elles n'ont pas déjà été appliquées ;
 5. vérifier séquence, empreintes, versions et état RNG ;
 6. reprendre ou basculer vers `ABORTED` selon une politique approuvée.
+
+**Application vérifiable du fencing (BA-03) :** chaque mutation durable de l'état de combat, chaque avancement de séquence, chaque entrée de journal/outbox et chaque demande de commit porte l'époque de fencing détenue par le processus. Le point de persistance ou le service destinataire compare atomiquement cette époque à l'époque actuellement enregistrée pour le `battle_id` et rejette toute écriture ou tout effet émis par une époque plus ancienne. L'acquisition d'une nouvelle époque invalide immédiatement les anciens propriétaires, même s'ils restent actifs en mémoire. Les effets externes ne sont pas déclenchés directement avant persistance : ils sont inscrits dans l'outbox avec l'identifiant d'événement et la séquence autoritaire. Après reprise, les événements non publiés sont rediffusés depuis le journal/outbox vérifié sous l'époque courante, en conservant leur identifiant stable ; les consommateurs dédupliquent cet identifiant et vérifient l'époque courante avant tout effet.
 
 Si la restauration ne peut être prouvée, ne pas recalculer à partir du client, ne pas tirer un nouvel aléatoire et ne pas octroyer de récompense. Le traitement d'un combat interrompu doit être défini par format avant lancement.
 
@@ -172,7 +179,7 @@ Les règles personnalisées ne doivent pas être déléguées implicitement à u
 - Méga-Évolution et Primo-Résurgence selon B8 ;
 - Téracristallisation interdite.
 
-**Règles à ne pas inventer :** la matrice Showdown actuellement consultée mentionne pour les champions des Primas l'Arena cinq premiers Pokémon à `min(100, N + 2)` et le sixième à `min(100, N + 3)`. Cette formule doit être réconciliée avec la décision finale du propriétaire avant d'être épinglée dans un ruleset. La règle Multi Exp doit garder l'interprétation documentée : le Pokémon actif reçoit 100 % de l'EXP prévue et une enveloppe de 60 % de ce montant est répartie entre les cinq réservistes lorsque l'objet est actif ; ne pas transformer 60 % en bonus par Pokémon. B7 reste bloqué par le scénario et le Pokédex régional.
+**Règles à ne pas inventer :** la matrice Showdown actuellement consultée mentionne pour les champions des Primas l'Arena cinq premiers Pokémon à `min(100, N + 2)` et le sixième à `min(100, N + 3)`. Cette formule doit être réconciliée avec la décision finale du propriétaire avant d'être épinglée dans un ruleset. **Multi Exp (règle B4 faisant autorité) :** lorsque l'objet est actif, chaque Pokémon ayant participé au combat et encore admissible pour le K.-O. concerné reçoit 100 % de son EXP individuelle normale, même s'il a été remplacé avant le K.-O. Les Pokémon n'ayant jamais été envoyés sur le terrain se partagent une enveloppe unique égale à 60 % de l'EXP attribuée au Pokémon participant qui a porté le K.-O. Cette enveloppe est répartie entre les réservistes admissibles ; ce n'est pas un bonus de 60 % par Pokémon. Un Pokémon K.-O. ne reçoit pas l'EXP de ce K.-O. Les EV suivent séparément les règles de participation B4. La formule, les multiplicateurs et les arrondis de l'EXP individuelle restent ceux de B4 ; les arrondis/reliquats de l'enveloppe de réserve restent à préciser selon B4, sans modifier le total plafond de 60 %. B7 reste bloqué par le scénario et le Pokédex régional.
 
 ## 9. État complet, observations publiques et IA (CR-09)
 
@@ -211,6 +218,8 @@ Le transport reste ouvert (HTTP(S), WebSocket, file/message broker ou autre). Qu
 - une surcharge produit un statut explicite et une politique de reprise, jamais une résolution silencieusement abandonnée ;
 - les appels synchrones bloquants sur chaque tick d'une boucle temps réel sont exclus par défaut.
 
+**Publication/rejeu des événements (BA-04) :** tout événement autoritaire destiné à un consommateur est enregistré durablement avec la progression qu'il décrit, avant d'être annoncé comme disponible. Lorsque le stockage le permet, l'état résolu, la séquence, l'état RNG, les événements et les entrées d'outbox sont validés dans la même transaction logique ; sinon, le journal append-only doit fournir un enregistrement de commit récupérable qui lie ces éléments. Chaque événement possède un identifiant stable dérivé de `battle_id`, `battle_seq` et de son ordinal dans la séquence. La livraison peut être « au moins une fois » : le producteur conserve un curseur/état d'accusé par consommateur et réessaie les événements non acquittés ; le consommateur applique une déduplication durable par identifiant d'événement et refuse une séquence déjà appliquée. Après un crash, le producteur reprend depuis le dernier accusé durable. Les événements de notification non autoritaires doivent être explicitement distingués des événements de domaine ; une notification perdue se récupère par lecture d'un snapshot/état versionné, qui reste la source de vérité. Le choix du broker et de la technologie outbox reste ouvert.
+
 Aucun protocole, nombre de connexions, seuil de latence ou capacité n'est choisi ici : ces paramètres dépendent des appareils, du nombre de participants, du budget et des mesures futures autorisées.
 
 ## 12. Résultat, attestation et commit (CR-06)
@@ -241,9 +250,15 @@ Clé d'idempotence durable : `result_id` lié à `battle_id` et à l'empreinte d
 - même `result_id`, empreinte différente : rejeter et signaler une incohérence ;
 - nouveau `result_id` pour un `battle_id` déjà finalisé : rejeter, sauf procédure de correction/audit explicitement autorisée ;
 - commit effectué mais réponse perdue : consultation/rejeu retourne le commit existant ;
-- résultat non validé ou session expirée : aucun effet de profil.
+- résultat non validé : aucun effet de profil ;
+- session expirée avant le scellement du résultat : aucun effet de profil ;
+- résultat scellé en `RESULT_PENDING` avant l'expiration : le commit peut être repris et finalisé à partir du même résultat validé ; une expiration ultérieure du bail d'exécution ne peut pas le supprimer.
 
 La mise à jour des récompenses, inventaires, statistiques et classement doit être transactionnelle ou récupérable par une outbox/inbox idempotente. Si plusieurs domaines ne peuvent pas partager une transaction, chaque étape doit avoir un identifiant stable, un état durable et une compensation définie ; ne pas prétendre à une transaction atomique qui n'existe pas.
+
+### 12.2 Attestation de service et cycle de vie des clés (BA-08)
+
+L'attestation doit identifier le service émetteur, le `battle_id`, le `result_id`, l'empreinte du résultat, la séquence terminale, l'époque de fencing et les versions épinglées. Le service de résultat vérifie l'identité du service émetteur et son autorisation pour le combat concerné ; une empreinte seule ne prouve pas l'origine. Si une signature est retenue, les clés privées restent hors des clients et des journaux, sont stockées dans un mécanisme de gestion de secrets adapté, et suivent un cycle de création, activation, rotation, chevauchement contrôlé, révocation et expiration. Les vérificateurs acceptent les clés publiques historiques nécessaires à la vérification des résultats déjà émis, sauf révocation de sécurité documentée. Une révocation empêche les nouvelles attestations avec la clé concernée ; le traitement des résultats antérieurs est tracé et soumis à une politique d'incident. Le mécanisme cryptographique et le fournisseur de clés restent à choisir en P4/P5 ; aucune clé réelle ni aucun secret n'est défini dans ce contrat.
 
 ## 13. Erreurs et récupération opérationnelle
 
@@ -292,7 +307,10 @@ Le contrat est prêt à être soumis à revue d'implémentation uniquement lorsq
 - les responsabilités et états terminaux ne se contredisent pas ;
 - les règles ambiguës sont marquées comme bloquantes ;
 - les versions et erreurs sont traçables ;
-- les arbitrages propriétaires sont listés séparément.
+- les arbitrages propriétaires sont listés séparément ;
+- les cas du catalogue CR-10 disposent de fixtures versionnées et de résultats attendus reliés aux règles sources, ou sont explicitement marqués comme dépendants de données du propriétaire.
+
+**État à cette version :** les corrections contractuelles BA-01 à BA-05 et BA-08 sont rédigées ; BA-06 reste partiel tant que le catalogue de cas détaillés/fixtures n'est pas publié ; BA-07 reste un arbitrage propriétaire.
 
 La conformité réelle, la sérialisation du simulateur, les garanties de stockage, la latence et la sécurité restent à démontrer par tests autorisés. Ce document seul ne satisfait pas ces preuves.
 
@@ -316,11 +334,11 @@ La conformité réelle, la sérialisation du simulateur, les garanties de stocka
 
 ## 16. Statut et limites
 
-**Documenté dans cette version :** invariants, responsabilités, cycle de vie, admission gelée, commandes idempotentes, séquences, journal/snapshot, fencing, RNG, validation métier, vues privées, versionnement, transport asynchrone, attestation/résultat, commit idempotent, erreurs et corpus de conformité.
+**Documenté dans cette version :** invariants, responsabilités, cycle de vie, admission gelée, commandes idempotentes, sémantique des séquences, journal/outbox et reprise, fencing vérifiable au point d'effet, RNG, validation métier, vues privées, versionnement, transport asynchrone, attestation/résultat, commit idempotent et erreurs.
 
-**Non réalisé :** schéma API définitif, code, service Node.js, intégration Nakama/Showdown, choix de stockage/transport, test RNG, test de sérialisation, test de charge, POC, benchmark, déploiement ou validation de sécurité.
+**Non réalisé :** catalogue CR-10 détaillé avec fixtures complètes, arbitrage B1 sur les niveaux près du plafond, schéma API définitif, code, service Node.js, intégration Nakama/Showdown, choix de stockage/transport, test RNG, test de sérialisation, test de charge, POC, benchmark, déploiement ou validation de sécurité.
 
-**Conclusion :** les dix lacunes CR-01 à CR-10 sont maintenant traitées au niveau des exigences contractuelles. Cela fait passer le dossier de « contrat conceptuel incomplet » à « spécification documentaire détaillée à revoir ». Cela ne signifie ni contrat techniquement validé, ni simulateur sélectionné, ni architecture approuvée définitivement.
+**Conclusion :** la spécification documentaire a été corrigée après la revue IA2. BA-01 à BA-05 et BA-08 disposent maintenant de clauses contractuelles plus précises ; BA-06 reste partiel et BA-07 demeure réservé au propriétaire. Le contrat n'est pas techniquement validé, le simulateur n'est pas sélectionné définitivement et l'architecture n'est pas approuvée définitivement.
 
 Aucun développement, POC ou test pratique n'est autorisé par cette publication.
 
@@ -329,15 +347,15 @@ Aucun développement, POC ou test pratique n'est autorisé par cette publication
 
 | Lacune de la revue croisée | Sections de ce contrat | Traitement documentaire | Preuve encore nécessaire |
 |---|---|---|---|
-| CR-01 — propriétaire unique de l'état vivant | §1, §2, §3, §6.3 | Invariant d'autorité unique, responsabilités, fencing et reprise | Choix du composant physique et test de concurrence/fencing |
-| CR-02 — sérialisation, snapshot et reprise | §6 | Snapshot versionné, journal, règle de reprise ou arrêt sûr | Prouver sérialisation/restauration de la version du simulateur et durabilité du stockage |
+| CR-01 — propriétaire unique de l'état vivant | §1, §2, §3, §6.3 | Autorité unique, transition d'état sérialisée et fencing au point d'effet | Choix du composant physique et test de concurrence/fencing |
+| CR-02 — sérialisation, snapshot et reprise | §6 | Snapshot versionné, journal et reprise ou arrêt sûr | Prouver sérialisation/restauration du simulateur et durabilité |
 | CR-03 — RNG et reproductibilité | §7 | Seed serveur, état RNG versionné, consommation ordonnée et non-rejeu | Prouver contrôle et restauration du RNG du simulateur |
-| CR-04 — idempotence de bout en bout | §5, §6, §12.1, §13 | Déduplication commande, conflit même ID/payload différent, résultat et commit rejouables | Tests de répétition/perte de réponse et concurrence des consommateurs |
-| CR-05 — validation serveur des actions/règles | §5, §8 | Validation d'identité, séquence, fenêtre, payload, action et règles de rencontre | Corpus B1–B8 et validation des règles encore ambiguës |
-| CR-06 — validation et commit durable du résultat | §12, §12.1 | Résultat versionné/attesté, contrôles d'éligibilité et effet métier au plus une fois | Prouver transactions ou protocole outbox/inbox et contrôle d'origine |
-| CR-07 — versions exactes | §4, §10 | Versions et empreintes épinglées à l'admission | Définir politique de support, migration et conservation des anciennes versions |
-| CR-08 — transport, ordre et backpressure | §5, §11, §13 | Ordre serveur, accusés distincts, files bornées, délais et reprise | Choisir transport et mesurer latence/capacité après GO |
+| CR-04 — idempotence de bout en bout | §5, §6, §12.1, §13 | Déduplication commande, conflit ID/hash, résultat et commit rejouables | Tests de répétition/perte de réponse et concurrence |
+| CR-05 — validation serveur des actions/règles | §5, §8 | Validation participant, séquence, fenêtre, payload, action et règles ; Multi Exp aligné sur B4 | Fixtures B1–B8 et arbitrages de règles encore ouverts |
+| CR-06 — validation et commit durable du résultat | §12, §12.1, §12.2 | Résultat versionné/attesté, contrôles d'éligibilité, commit idempotent et reprise après scellement | Prouver transactions/outbox-inbox et contrôle d'origine |
+| CR-07 — versions exactes | §4, §10 | Versions et empreintes épinglées à l'admission | Politique de support, migration et conservation des versions |
+| CR-08 — transport, ordre et backpressure | §5, §11, §13 | Ordre serveur, accusés distincts, outbox/cursor, livraison au moins une fois et déduplication | Choisir transport et mesurer latence/capacité après GO |
 | CR-09 — état complet / observations / IA | §9 | Vues séparées par liste d'autorisation et séquence | Tests de non-divulgation et audit des projections |
-| CR-10 — corpus de conformité B1–B8 | §8, §14 | Familles de cas, fixtures versionnées et critères de preuve | Écrire les cas détaillés depuis les règles approuvées et les exécuter après autorisation |
+| CR-10 — corpus de conformité B1–B8 | §8, §14 | Familles de cas et critères de preuve | Catalogue détaillé avec fixtures/résultats attendus puis exécution après autorisation |
 
 Cette table signifie que chaque lacune a désormais une réponse contractuelle explicite ; elle ne signifie pas que les preuves de fonctionnement correspondantes existent.
