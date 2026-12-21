@@ -417,3 +417,46 @@ Les axes de statut restent séparés : statut de transfert/promotion, statut de 
 **Décisions ouvertes :** ordre physique fencing/commit, support durable des preuves anti-résurrection, rétention des clés/statuts, récupération après suppression, comportement des copies locales, coordination de migration et restauration d'infrastructure. Ces sujets dépendent de P4 et des arbitrages DEL/DEC propriétaires.
 
 **Statut :** raccordement logique documenté ; aucune technologie, transaction, TTL, migration exécutable, restauration réelle, test ou POC choisi ou réalisé.
+
+
+### 14.9 Provenance, révocation et limites d'un export déjà téléchargé
+
+Un export manuel est une copie autonome contrôlée par le joueur, et non un droit d'accès persistant au compte ou au profil.
+
+- Le manifeste doit identifier de manière unique l'export, le profil/lignée source, la révision source, la version du format et le contexte de synchronisation au moment de la création. Il doit distinguer une révision cloud confirmée d'une copie locale comportant des changements non synchronisés.
+- L'identifiant d'export, les identifiants de compte/profil, la date, la révision et les empreintes servent à la provenance et à l'intégrité ; aucun de ces éléments ne constitue à lui seul une preuve d'identité, de propriété ou d'authenticité.
+- Un export téléchargé peut être copié, modifié ou conservé hors du contrôle du jeu. Une suppression ou révocation ultérieure côté serveur ne peut pas garantir l'effacement ni l'invalidation de toutes les copies déjà téléchargées. L'interface doit l'expliquer avant l'export et ne jamais promettre une révocation distante.
+- Aucune expiration automatique du fichier n'est présumée : une date de création n'est pas une date d'expiration. Une éventuelle politique d'expiration, de chiffrement obligatoire ou de révocation vérifiable exige un arbitrage propriétaire et un mécanisme explicitement conçu ; aucun n'est choisi ici.
+- L'import d'un export ancien ou issu d'un profil supprimé/fencé ne réactive jamais la source. Lorsque la cible cloud est accessible, son état et son autorisation sont vérifiés avant toute promotion. Si la cible est supprimée/fencée, la promotion est refusée même si le fichier est structurellement valide.
+- Hors connexion, un import peut au plus rester une candidate locale non confirmée selon les capacités du client ; il ne doit pas être présenté comme une restauration cloud autorisée ni être promu à distance avant réauthentification, vérification du statut du profil et comparaison de la tête cloud.
+
+### 14.10 Contrôles renforcés du parcours d'import
+
+Les règles suivantes précisent §14.5 sans créer de format ni de protocole technique définitif :
+
+1. **Aperçu de provenance :** afficher l'identifiant d'export, le profil/lignée source, la révision, la date, les versions et l'état synchronisé/non synchronisé. Les champs de provenance restent des déclarations de fichier, jamais des preuves d'autorisation.
+2. **Cible explicite :** l'acteur authentifié est dérivé de la session ; le service vérifie que le profil cible appartient au compte et reste actif. Le joueur confirme le profil exact et l'effet de remplacement/restauration. L'import inter-profil reste refusé par défaut ; une duplication éventuelle est un flux séparé, explicitement approuvé, créant une nouvelle lignée.
+3. **Absence de fusion implicite :** un fichier provenant d'une autre lignée ne se fusionne pas avec la campagne cible. Si la provenance ou la parenté ne permet pas une restauration sûre, le système refuse ou maintient une branche isolée jusqu'à décision explicite ; il ne combine pas automatiquement Pokémon, objets, monnaie, équipe, PC, quêtes, drapeaux narratifs ou récompenses.
+4. **Anti-rejeu :** chaque tentative durable d'import/restauration possède un identifiant d'opération stable et une empreinte canonique du contenu et de la cible. Même identifiant + même empreinte = statut/résultat existant ; même identifiant + charge différente = refus. Une nouvelle tentative volontaire est une nouvelle opération et exige une confirmation explicite.
+5. **Validation sémantique :** au-delà du conteneur et des empreintes, chaque domaine valide les champs dont il est propriétaire avant promotion : espèces/formes, capacités/attaques, objets, quantités, monnaie, équipe/PC, progression, récompenses, quêtes et événements selon les règles et versions applicables. Un hash ne rend pas légitime un contenu modifié.
+6. **Migration isolée :** la version source, la version cible et la transformation appliquée sont traçables. La migration produit une candidate distincte ; la source et la dernière révision cible valide restent intactes jusqu'à validation métier et promotion autorisée. Une migration échouée ou non prise en charge n'entraîne aucune rétrogradation.
+7. **Concurrence :** si la tête cloud cible a changé depuis la révision parent/source connue, préserver la candidate et la tête courante, puis déclarer un conflit. Une restauration validée crée une nouvelle révision dans la lignée cible ; elle ne déplace pas la tête vers le passé.
+8. **Suppression et récupération :** la restauration normale concerne uniquement un profil actif et autorisé. Une éventuelle récupération après suppression est un processus distinct, avec décision propriétaire explicite ; aucun fichier exporté, cache ou snapshot historique ne peut l'autoriser à lui seul.
+9. **Échec sûr :** tant que toutes les validations et la promotion ne sont pas confirmées, conserver la dernière révision cible valide. Le client distingue fichier sélectionné, candidate reçue, candidate validée, conflit, promotion confirmée et opération au résultat inconnu.
+
+### 14.11 Cas documentaires supplémentaires — export/import
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SAVE-IMPORT-01 | Export local contenant des changements non synchronisés | Le manifeste et l'aperçu signalent explicitement l'état non synchronisé ; aucune autorité cloud n'est revendiquée. |
+| SAVE-IMPORT-02 | Export téléchargé puis profil source supprimé/fencé | Le fichier ne réactive pas la source ; aucune promotion vers la source supprimée n'est possible. |
+| SAVE-IMPORT-03 | Import hors ligne puis retour réseau | La candidate locale reste non confirmée ; réauthentification, statut du profil et tête cloud sont vérifiés avant toute promotion. |
+| SAVE-IMPORT-04 | Identifiant d'opération rejoué avec même empreinte puis empreinte différente | Le premier rejouage retourne le résultat connu ; une charge différente sous la même clé est refusée. |
+| SAVE-IMPORT-05 | Export valide structurellement mais ressources métier falsifiées | Les domaines concernés rejettent les valeurs illégitimes ; l'intégrité du fichier n'est pas assimilée à une légitimité métier. |
+| SAVE-IMPORT-06 | Import vers un profil frère ou un autre compte | Refus par défaut ; aucun transfert de propriété ni mélange de lignées. |
+| SAVE-IMPORT-07 | Import ancien alors que la tête cible a avancé | Conflit explicite ; tête valide et candidate restent séparées. |
+| SAVE-IMPORT-08 | Migration interrompue ou non prise en charge | Source et dernière révision valide conservées ; aucune candidate partielle n'est promue. |
+| SAVE-IMPORT-09 | Export déjà téléchargé après demande d'effacement | L'interface ne prétend pas pouvoir effacer ou révoquer à distance la copie externe. |
+| SAVE-IMPORT-10 | Restauration demandée après fencing | Refus de promotion ; seule une procédure distincte de récupération post-suppression, si approuvée, pourrait être examinée. |
+
+Ces cas sont des critères de conformité documentaires à rattacher aux futures campagnes P5/P9 après choix de la pile et GO distinct. Ils ne sont ni exécutés ni une autorisation de test.
