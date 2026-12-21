@@ -419,3 +419,16 @@ Le pack Battle Authority V1.17 (§23) et le catalogue CR-10 ont été étendus a
 Les nouveaux IDs sont BA-CR02-02/03, BA-CR01-03, BA-CR08-02/03, BA-CR04-03 et BA-CR06-02. Les clauses du contrat détaillé étaient déjà présentes ; cette livraison améliore la reproductibilité des scénarios et la traçabilité catalogue → fixture, sans introduire de technologie ni arbitrage propriétaire.
 
 **Statut :** BA-06 reste partiel ; P2.10 reste ouverte ; P2 demeure à **4/19 sous-étapes terminées**. Aucun test de concurrence, crash, stockage, broker, fencing ou simulateur n'a été exécuté.
+
+
+## 31. Réception et archivage de la bible du scénario — 21 décembre 2026
+
+Le propriétaire a transmis le PDF **« Fan game Pokémon – bible du scénario »** (60 pages, daté du 16 décembre 2026). Une section dédiée a été créée :
+
+- [Index scénario et décisions](scenario/README.md)
+- [Bible complète — transcription des 60 pages](scenario/FAN_GAME_SCENARIO_BIBLE.md)
+- [Registre des divergences et décisions à demander](scenario/FAN_GAME_SCENARIO_DECISION_REGISTER.md)
+
+La transcription conserve les formulations, propositions et points « reste à décider » du PDF sans arbitrage silencieux. La revue initiale a consigné 18 sujets à confirmer ou compléter (dont divergences entre listes de champions, chronologie de Luc, attribution de l'arène de Johtomne, déclenchement du Coliseum, règles de soin et décisions de fin). La répartition des 17 plaques a été contrôlée arithmétiquement et totalise bien 7 + 6 + 4.
+
+**Limites et statut :** l'image de carte de la page 4 est décrite dans le document textuel, mais le PDF binaire original n'a pas été ajouté au dépôt par cette intégration. Les données de Pokédex, équipes, inventaire, recettes, ressources et récompenses reportées aux pages 54–60 restent à fournir. Aucun arbitrage créatif n'est réputé approuvé par le présent archivage. Les statuts officiels P1/P2 ne sont pas modifiés par cette opération.
