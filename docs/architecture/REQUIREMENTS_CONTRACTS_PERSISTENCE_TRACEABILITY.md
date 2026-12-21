@@ -482,3 +482,4 @@ Cette traçabilité complète SAVE-04, SAVE-12 et SAVE-15. DEC-48 reste ouverte 
 | Fencing/revocation contrôlés entre les étapes | Persistance §21.4 ; client/services §34.4 ; protocole cloud §15 | SYNC-45 ; DEL-SYNC-01 à 09 | Règle définie, mécanisme physique ouvert |
 
 Cette traçabilité complète SAVE-03/04/07/11/12, NET-05/06/14 et les contrats spécialisés. Aucun mécanisme physique, format, délai, broker ou politique de compensation n'est choisi.
+SAVE-17 formalise la cohérence des opérations durables inter-domaines et complète SAVE-03/04/07/11/12 ainsi que NET-05/06/14. Les vérifications SYNC-39 à SYNC-45 restent documentaires et non exécutées.
