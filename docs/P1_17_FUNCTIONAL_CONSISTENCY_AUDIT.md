@@ -28,7 +28,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1.08 | Terminé pour le flux fonctionnel général | B2 décrit les cycles et issues de combat ; données et tests restent P3/P5/P9. |
 | P1.09 | Terminé pour les règles d'utilisation | B3 décrit les actions d'objet, restrictions et consommations ; sélection finale du catalogue/prix en P3/P1.14. |
 | P1.10 | En cours | B4 §§2.2.1–2.2.2 : principe de distribution établi ; matrice de cas limites et vecteurs arithmétiques ajoutés. `floor`/reliquat, `s = 1`, niveau 100 et K.-O. sans auteur identifiable restent soumis à quatre arbitrages propriétaire ; P2.10 reste cohérent sur le principe et garde les arrondis ouverts. |
-| P1.11 | Documenté, non clôturé | B5 renforcé ; connaissance complète de l'équipe du joueur à arbitrer ; profils/poids/seuils et benchmarks restent ouverts. Voir audit de complétude §§17–19. |
+| P1.11 | Documenté, non clôturé | B5 §1.4 harmonisé avec §§8.2/10 : connaissance complète préalable = option proposée, désactivée par défaut ; seules les informations révélées sont utilisées en attendant l'arbitrage. Politique d'information, profils/poids/seuils et benchmarks restent ouverts. Voir revue croisée P1.11–P1.12 et audit de complétude §§17–19/§24. |
 | P1.12 | Documenté, non clôturé | B7/Primo/B8 cohérents au niveau documentaire ; roster, dispositifs adverses, obtention, droits/assets et tests restent ouverts. |
 | P1.13 | Terminé au niveau des règles générales | B8 et matrice de compatibilité ; contenu final du Pokédex, assets et tests restent P3/P5/P9. |
 | P1.14 | Documenté en principes, non clôturé | Marché, bazar et économie réconciliés B2/B3/B4 ; catalogue/prix/stock, vente, fabrication et source détaillée Mew Caf manquent. |
@@ -57,6 +57,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 - Réserve critique : la règle Multi Exp personnalisée est partiellement spécifiée ; les arrondis, reliquats et cas limites sont une proposition en attente d'approbation. P2.10 renvoie à B4 : toute décision propriétaire doit être répercutée de manière coordonnée.
 
 ### 3.3 IA adverse et transformations — P1.11 à P1.13
+- P1.11 : B5 §1.4 ne présente plus la connaissance complète préalable de l'équipe du joueur comme une règle déjà adoptée ; elle reste une option de profil avancé inactive par défaut, cohérente avec §§8.2/10. L'arbitrage du propriétaire reste nécessaire.
 - B5 exige des actions légales et une IA qui ne reçoit pas de bonus cachés.
 - B5 renvoie désormais à B7 pour la décision Méga adverse, sans consommer l'attaque du tour.
 - B7, la Primo-Résurgence et B8 distinguent les limites d'activation et la persistance après K.-O. ; aucune contradiction bloquante n'a été identifiée dans le périmètre relu.
