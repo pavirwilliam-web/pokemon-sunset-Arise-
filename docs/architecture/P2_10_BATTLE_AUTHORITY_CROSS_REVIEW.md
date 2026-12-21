@@ -221,3 +221,10 @@ Le document `B5_AI_INFORMATION_ACCESS_MATRIX.md` formalise une allowlist documen
 ### Mise à jour V1.16 — décision tactique B5
 
 La matrice `B5_AI_TACTICAL_DECISION_MATRIX.md` formalise le pipeline observation → candidats → filtre de légalité → évaluation → contraintes de profil/rencontre → départage RNG → commande → revalidation moteur. Quatorze fixtures sont raccordées à BA-GAME-13 et au pack §22. Elles couvrent attaques, statut, renforcement, soin, changement, objets, doubles, Méga, profils sauvages, égalités et absence de bonus cachés. Aucun poids, seuil ou profil numérique n'est inventé. La cible Run & Bun reste non validée ; aucun test ni benchmark n'a été exécuté.
+
+
+## V1.18 — B1–B8 cross-domain integration review — 21 December 2026
+
+The new `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` maps functional ownership and Authority enforcement across admission, commands, items, AI, capture, switches, Mega/Primal/forms, KO rewards and terminal persistence. Eight cross-domain fixtures are linked as BA-GAME-14 and fixture pack §24.
+
+**Review result:** no new gameplay rule or owner arbitration was introduced. The matrix makes hand-offs explicit and preserves unresolved areas rather than guessing: B2 scheduler/event ordering, B4 conditional Multi Exp arithmetic, B5 scouting/calibration, B7/B8 roster/assets/runtime, and scenario/Pokédex inputs. P2.10 remains open and BA-06 partial. No executable tests, POC, benchmark, simulator integration or practical validation were performed.
