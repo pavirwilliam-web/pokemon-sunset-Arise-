@@ -72,3 +72,14 @@ La revue [P2_07_IDENTITY_PROFILE_CROSS_REVIEW.md](P2_07_IDENTITY_PROFILE_CROSS_R
 **État P2.07 :** revue croisée documentaire terminée ; sous-étape toujours ouverte. La clôture n'est pas proposée tant que les décisions propriétaire et la consolidation idempotence/statut/rétention ne sont pas traitées.
 
 Aucun code, configuration, test, POC ou validation pratique n'a été effectué.
+
+## 7. Consolidation idempotence/statut/rétention et brief propriétaire — 21 décembre 2026
+
+Le contrat `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §5.2 a été étendu pour réunir, par famille d'opérations, la clé d'idempotence, l'identité canonique de la charge, la précondition/contrôle de version, le statut durable consultable, le comportement de répétition, le traitement des conflits et la catégorie de rétention. Les familles couvertes sont : création/renommage/suppression de profil, liaison/déliaison d'identité, installation, session, promotion/restauration de sauvegarde et récupération de compte.
+
+Les statuts sont référencés aux contrats de domaine existants lorsqu'ils sont déjà documentés ; les représentations exactes encore absentes sont signalées comme à harmoniser, sans créer de schéma d'API. Les durées restent ouvertes sous DEC-39 (et DEC-46 pour la fenêtre de déduplication/reprise des sauvegardes). Aucune durée ni fenêtre n'a été inventée.
+
+Le brief groupé `IDENTITY_PROFILE_OWNER_DECISION_BRIEF.md` présente DEC-32 à DEC-39 avec leur état documentaire et la décision exacte attendue du propriétaire. Il ne constitue pas une approbation et n'altère pas le registre des décisions.
+
+**État actualisé :** la tâche documentaire de consolidation de la matrice est réalisée. P2.07 reste ouverte en attente des arbitrages DEC-32 à DEC-39, de la conception physique de propagation/fencing de révocation et d'une nouvelle revue croisée après décisions. SEC-ID-01 à SEC-ID-10 et ID-DEL-01 à ID-DEL-09 restent des vérifications futures non exécutées. Aucun code, configuration, POC ou test pratique n'a été effectué.
+
