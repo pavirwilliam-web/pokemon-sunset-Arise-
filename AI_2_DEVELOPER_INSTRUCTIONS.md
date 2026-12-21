@@ -1,3 +1,9 @@
+> **DOCUMENT HISTORIQUE — REMPLACÉ, NE PAS UTILISER COMME INSTRUCTION ACTIVE.**
+> Ce fichier décrit une ancienne organisation du projet. Depuis le 21 décembre 2026, l'organisation interne active comporte exactement deux contributeurs : ChatGPT (P2) et Lia numéro deux (P1). Il n'existe pas d'IA numéro un dans l'organisation actuelle.
+> Pour les responsabilités et autorisations actuelles, consulter `docs/coordination/DUAL_AI_WORKING_AGREEMENT.md`, `docs/PROJECT_MASTER_ROADMAP_AND_STATUS.md` et `docs/PROJECT_P1_P2_SUBPHASES.md`.
+> Le contenu historique ci-dessous est conservé pour traçabilité et ne constitue pas une consigne active.
+
+---
 # Instructions de l'IA n°2 — Développement de Pokémon Sunset Arise
 
 ## Mission
