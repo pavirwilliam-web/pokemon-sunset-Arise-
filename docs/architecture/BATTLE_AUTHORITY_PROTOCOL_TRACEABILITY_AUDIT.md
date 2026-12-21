@@ -112,3 +112,25 @@ Contract §26 now records candidate wording for the three gaps: atomic first res
 The companion [BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md](BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md) translates GAP-01–GAP-03 into candidate command and consumer state models, crash/retry matrices, contiguous event-cursor recovery and an owner-decision register. It makes explicit the difference between same-store atomic effects and external effects requiring stable downstream idempotency/reconciliation. It also identifies the minimum non-duplicative fixtures to add only after approval.
 
 **Governance:** all state names and recovery rules remain proposals. No storage/broker technology, key scope, TTL, snapshot format or poison-event skip policy has been selected. The document does not approve §26 or close any gap. Existing fixtures are not duplicated. P2.10 remains open; BA-06 remains partial; no code, tests, POC, benchmark or practical validation was performed.
+
+
+## 11. Non-duplication audit against the current CR-10 catalogue — 21 December 2026
+
+The current catalogue and fixture pack were rechecked before any new fixture was proposed. The following distinctions are required to avoid claiming that an adjacent test already proves a missing crash/concurrency boundary.
+
+| Gap | Existing catalogue/fixture | What it proves | What it does not prove | Minimum distinct candidate after approval |
+|---|---|---|---|---|
+| GAP-01 — first command-ID reservation | BA-CR04-01/02; BA-FX-CR04-IDEMPOTENT-COMMAND-01; BA-CR04-03 and BA-FX-CR04-RECONNECT-SEQUENCE-02 | Retry after a command identity is already recorded; conflicting payload rejection; participant sequence and reconnect behavior. | Two simultaneous first submissions when no registry row exists; one atomic winner; loser convergence before either can resolve or consume RNG. | One concurrent first-claim case: same key/hash converges; same key/different hash conflicts; no second resolution/RNG draw. |
+| GAP-02 — consumer effect/inbox atomicity | BA-CR08-03 and BA-FX-CR08-CONSUMER-ACK-LOST-01 | Redelivery after the consumer has already durably applied the effect and advanced inbox/cursor. | Crash after the business effect but before inbox/cursor persistence, or uncertain outcome at an external downstream service. | One crash-window case covering before effect, unknown external outcome, after effect/before inbox, and after commit/before ACK; prove one observable effect. |
+| GAP-03 — sequence gap recovery | BA-CR08-01 and BA-FX-CR08-OUTBOX-REPLAY-01; BA-CR08-02 and BA-FX-CR08-PUBLISH-CRASH-01 | Ordered replay/redelivery of known durable events and publisher recovery after crash-before-send. | Consumer receives N+2 while N+1 is absent; holding later event; targeted repair/snapshot base installation; poison-event cursor behavior. | One gap-repair case N then N+2 then N+1, ordered drain; snapshot fallback only if replay is unavailable and owner accepts the rule. Poison-event case remains conditional on owner approval. |
+
+### 11.1 Cross-contract consistency checks
+
+- **Command reservation:** the proposed unique-claim boundary must be reconciled with the already normative participant sequence semantics in Battle Authority §5. The command key, participant identity, canonical payload hash, sequence advancement and authoritative ordering need one recoverable commit boundary; a separate reservation must not accidentally consume a participant sequence or RNG before acceptance.
+- **Consumer effects:** the candidate same-store transaction must include the domain effect, event deduplication record and contiguous cursor update. If the effect is external, the downstream idempotency/reconciliation contract must be explicit; transport retries alone do not establish exactly-once effects.
+- **Event ordering:** contiguous cursor semantics apply only to streams whose domain contract requires ordered application. Coalescible/notification streams need an explicitly declared separate policy and must not be silently mixed with authoritative domain events.
+- **Retention:** the command/status retention decision is distinct from event replay retention and from terminal result uniqueness. One generic TTL must not be inferred for all three.
+
+### 11.2 Status and governance
+
+This audit is a traceability clarification, not an approval of contract §26.1–§26.3. The candidate fixtures remain unadded pending owner approval. No technology, key scope, stream key, snapshot format, TTL or poison-event disposition is selected here. No code, test, POC, benchmark or practical validation was performed.
