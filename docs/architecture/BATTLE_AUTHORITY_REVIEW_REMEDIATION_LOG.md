@@ -95,3 +95,8 @@ Le pack V1.2 ajoute `BA-FX-B5-OBSERVATION-DEFAULT-01` pour la frontière d'infor
 ### Fixtures B7/B8 — mise à jour V1.3
 
 Le pack ajoute des cas représentatifs de Méga-Évolution, de Primo-Résurgence, de leur coexistence et de compatibilité par forme (Rayquaza, Kyogre, Groudon, Floette Éternelle, Floette ordinaire, Zygarde Forme Parfaite et variantes X/Y). BA-GAME-11/12 du catalogue CR-10 y renvoient. La couverture complète des formes, la disponibilité dans le Pokédex régional et les assets restent des sujets distincts ; aucune validation pratique n'a été faite.
+
+
+### Fixtures protocolaires génériques — mise à jour V1.4
+
+Les cas génériques CR-01/02/04/06/07/08/09/10 ont maintenant des fixtures synthétiques stables dans le pack V1.4 et sont reliés au catalogue CR-10. Les digests symboliques sont des étiquettes de scénario, pas des valeurs cryptographiques. Les cas restent documentaires ; aucun crash, test concurrent, test RNG, test de sécurité ou commit réel n'a été exécuté.
