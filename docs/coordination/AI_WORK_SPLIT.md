@@ -341,64 +341,30 @@ Ajouter une matrice dédiée avec, pour chaque capacité : preuve officielle ou 
 - Les essais pratiques restent soumis à validation de l'architecture et autorisation explicite.
 
 ---
-> **Mise à jour de coordination — 21 décembre 2026 :** GO explicite du propriétaire reçu. Le propriétaire ne peut pas transmettre le message à IA2 ; la transmission effective reste en attente. IA2 n'a donc pas encore reçu ni commencé cette mission. Aucun nouveau GO du propriétaire ne sera requis après transmission.
+> **Mise à jour de coordination — 21 décembre 2026 :** le GO explicite du propriétaire a été reçu et la mission multijoueur a été exécutée par IA2. Le rapport `docs/architecture/IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md` a été publié (commit `75c74e2c4c6643875c4f6a067c892e78bcc578dc`). Une vérification croisée du modèle comptes/profils/sauvegardes a également été publiée dans `docs/architecture/IA2_MULTIPLAYER_MODEL_CROSSCHECK.md` (commit `5a565151f18d6f0d80d86788b6b62f832e0dabe4`). La transmission n'est plus en attente ; la mission est terminée et IA2 s'est arrêtée dans l'attente d'une nouvelle instruction.
 
-## IA2 — Mission suivante préparée : audit dédié de faisabilité multijoueur et multiplateforme
+## IA2 — Mission exécutée : audit dédié de faisabilité multijoueur et multiplateforme
 
-**État de la mission actuelle :** l'audit documentaire des moteurs et du workflow a été remis dans `docs/architecture/IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md`. Le livrable est présent sur le dépôt. Il couvre les candidats moteurs et le workflow, mais ne contient pas d'audit dédié des capacités multijoueur et multiplateforme détaillées ci-dessous.
+**Statut : TERMINÉE — RAPPORT PUBLIÉ — VÉRIFICATION CROISÉE PUBLIÉE.**
 
-**Statut de l'autorisation : GO EXPLICITE ACCORDÉ PAR LE PROPRIÉTAIRE le 21 décembre 2026.**  
-**Statut de transmission : EN ATTENTE — le propriétaire ne peut pas transmettre directement le message à IA2 pour le moment.**  
-**Statut d'exécution : IA2 N'A PAS ENCORE REÇU/ACCEPTÉ LA MISSION ET NE L'A PAS COMMENCÉE.**
+- Audit principal : [`IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md`](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/blob/main/docs/architecture/IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md).
+- Vérification croisée : [`IA2_MULTIPLAYER_MODEL_CROSSCHECK.md`](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/blob/main/docs/architecture/IA2_MULTIPLAYER_MODEL_CROSSCHECK.md).
+- Conclusion de la revue croisée : aucune contradiction fondamentale avec le modèle comptes/profils/sauvegardes ; les compléments et points de réconciliation sont consignés dans le rapport.
+- Aucun code, prototype, service, compte, infrastructure, asset ou intégration n'a été créé/modifié dans le cadre de cette mission. Aucun choix définitif de moteur ou de fournisseur n'a été effectué.
+- La mission est close. Toute mission complémentaire proposée ci-dessous reste soumise à son propre GO explicite.
 
-### Consigne impérative d'enchaînement
+### Périmètre réalisé
 
-L'audit moteur/workflow actuel est terminé et remis. Le propriétaire a donné explicitement son GO pour cette mission multijoueur le **21 décembre 2026**. Cette autorisation est acquise et ne doit pas être redemandée.
-
-**Blocage actuel :** le propriétaire indique qu'il ne peut pas transmettre lui-même le message de mission à IA2. Le GO est donc consigné dans ce fichier, mais IA2 n'est pas réputée en avoir été informée, l'avoir reçue ou acceptée. La transmission effective à IA2 reste à réaliser par un canal disponible.
-
-Tant qu'IA2 n'a pas effectivement reçu la mission, ne pas prétendre qu'elle a commencé ses recherches, créé le rapport ou modifié le dépôt. Dès réception, IA2 peut commencer l'audit sans demander un second GO au propriétaire. À la fin, elle remet le rapport puis s'arrête en attente d'une nouvelle instruction.
-
-### Mission à lancer uniquement après le GO : faisabilité multijoueur et multiplateforme
-
-**Livrable prévu :** `docs/architecture/IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md`.
-
-Réaliser un audit indépendant, documentaire et sourcé des possibilités techniques nécessaires à Pokémon Sunset Arise :
-
-1. **Identité et comptes multiplateformes** : compte unique utilisable sur navigateur et APK Android, authentification, récupération de compte, sessions, profils de partie indépendants (jusqu'à trois) et association de plusieurs appareils.
-2. **Sauvegarde cloud et synchronisation** : progression accessible sur plusieurs appareils, versionnement, conflits, reprise après interruption, mode hors ligne/dégradé, intégrité et prévention des pertes ou duplications.
-3. **Échanges Pokémon en ligne** : transactions atomiques, autorité serveur, confirmations, déconnexions, prévention des duplications/pertes et traçabilité.
-4. **Combats en ligne** : compatibilité navigateur/Android, synchronisation des actions, latence, autorité et validation des résultats, abandon et reconnexion.
-5. **Présence parallèle dans le monde** : avatars visibles et positions synchronisées dans un espace partagé, tout en conservant une simulation et une campagne propres à chaque joueur.
-6. **Sessions locales Android** : hébergement par un joueur, découverte et connexion en Wi-Fi local en priorité ; Bluetooth étudié séparément avec ses API, permissions, limites et compatibilités réelles.
-7. **Backend et exploitation** : options de services pour identité, stockage, synchronisation, échanges, combats, matchmaking et présence ; sécurité, confidentialité, coûts, quotas, régions, maintenance, dépendance fournisseur et portabilité.
-8. **Compatibilité navigateur et Android** : distinguer les capacités réellement documentées des fonctions nécessitant un service externe, du code spécifique ou des essais ultérieurs.
+L'audit indépendant a couvert l'identité et les comptes multiplateformes, la sauvegarde cloud, les échanges Pokémon, les combats en ligne, la Présence parallèle, les sessions locales Android (Wi-Fi et Bluetooth), les options backend et les contraintes navigateur/Android. Il confronte les capacités documentées aux exigences NET-01 à NET-16 et aux modules MOD-14 à MOD-17.
 
 ### Invariant non négociable : Présence parallèle
 
-Plusieurs joueurs peuvent se voir et partager un espace social, mais chacun conserve strictement sa propre aventure. La présence ou les actions d'un visiteur ne doivent pas déclencher ni modifier les quêtes, dialogues, PNJ, événements, rencontres, inventaire, équipe, Pokémon ou sauvegarde de l'hôte, et inversement. Seules les interactions sociales explicitement autorisées sont communes. Ne pas transformer cette exigence en coopération narrative ou en progression partagée.
+Plusieurs joueurs peuvent se voir et partager un espace social, mais chacun conserve strictement sa propre aventure. La présence ou les actions d'un visiteur ne doivent pas déclencher ni modifier les quêtes, dialogues, PNJ, événements, rencontres, inventaire, équipe, Pokémon ou sauvegarde de l'hôte, et inversement. Seules les interactions sociales explicitement autorisées sont communes. Le rapport conserve cet invariant sans le transformer en coopération narrative ou en progression partagée.
 
-### Méthode et forme du rapport
+### Limites de la mission
 
-- Utiliser en priorité des sources officielles et les documentations techniques des plateformes et fournisseurs.
-- Pour chaque capacité, indiquer la preuve, le statut (confirmé, partiel, non vérifié ou absent), la compatibilité navigateur, la compatibilité Android, les dépendances externes, les coûts/efforts, les limites et les risques.
-- Séparer clairement les fonctions natives des moteurs, les services backend nécessaires et le développement spécifique.
-- Ne pas confondre une API théoriquement disponible avec une fonctionnalité effectivement utilisable sur les navigateurs mobiles et versions Android ciblés.
-- Comparer les options sans choisir définitivement un fournisseur ni une architecture à la place du propriétaire.
-- Confronter les conclusions aux exigences NET-01 à NET-16 et aux modules MOD-14 à MOD-17 déjà documentés.
+Aucun code, prototype, test pratique, déploiement, achat, abonnement, asset ou infrastructure n'a été créé ou modifié. Les choix techniques restent à arbitrer par le propriétaire ; les essais pratiques nécessitent une validation et une autorisation distinctes.
 
-### Limites obligatoires
-
-- Aucun code, prototype, service, compte ou infrastructure à créer.
-- Aucun test pratique, déploiement, achat ou abonnement.
-- Aucun asset à modifier ou importer.
-- Aucune modification des documents d'architecture rédigés par ChatGPT sans coordination préalable.
-- Aucun scénario ou contenu régional à inventer.
-- Ne jamais toucher à l'ancien projet Toryguite.
-
-**Fin de mission :** remettre le rapport et les sources, signaler les incertitudes et décisions nécessaires, puis s'arrêter. Toute étape suivante nécessitera une nouvelle validation explicite du propriétaire.
-
----
 
 ## IA2 — Missions complémentaires proposées pour la suite (21 décembre 2026)
 
