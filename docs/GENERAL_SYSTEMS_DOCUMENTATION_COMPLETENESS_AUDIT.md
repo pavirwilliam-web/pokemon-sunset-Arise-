@@ -252,3 +252,14 @@ Cette passe confronte la spécification hors combat, les règles de déclencheme
 - Aucun catalogue de boutique, prix, stock, recette de fabrication, service Mew Caf ou contenu de quête n'a été inventé.
 - Le scénario et le Pokédex régional restent une entrée obligatoire du propriétaire pour P1.16.
 - Aucun code, test pratique, intégration ou validation d'interface n'a été réalisé.
+
+
+## 23. P1.16 — Préparation de l'extraction scénario/Pokédex
+
+Une checklist et une matrice de destination ont été publiées dans `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md`.
+
+Le contrôle de l'arborescence n'a pas retrouvé de fichier source identifiable comme scénario Sunset Arise ni de Pokédex régional propriétaire. Le snapshot PokéAPI (187 CSV, commit amont épinglé) constitue un référentiel générique ; ses espèces, formes, lieux et rencontres ne peuvent pas être interprétés comme le roster ou les rencontres personnalisés du projet.
+
+La checklist couvre la conservation des sources, la traçabilité par page/section/ligne/cellule, l'extraction des lieux, cartes, PNJ, dialogues, quêtes, événements, rencontres, équipes, espèces/formes, objets, services, récompenses et assets, ainsi que les contrôles de cohérence P1.02–P1.15.
+
+**Conclusion P1.16 :** préparation documentaire terminée ; extraction bloquée en attente des fichiers du propriétaire. Aucun contenu régional, narratif ou de rencontre n'a été créé.
