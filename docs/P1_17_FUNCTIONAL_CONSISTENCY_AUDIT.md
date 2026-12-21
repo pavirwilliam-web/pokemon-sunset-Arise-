@@ -1,0 +1,105 @@
+# P1.17 — Audit consolidé de cohérence fonctionnelle
+
+**Projet :** Pokémon Sunset Arise  
+**Responsable :** IA2 — P1  
+**Date du snapshot :** 21 décembre 2026  
+**Version :** 0.1 — audit initial, non clôturé  
+**Référence du statut :** `docs/PROJECT_P1_P2_SUBPHASES.md`
+
+## 1. Verdict
+
+<badge>EN COURS — NON CLÔTURÉ</badge>
+
+La documentation fonctionnelle P1 couvre les principales règles générales d'exploration, de combat, de capture, de progression et de transformation. Les revues et corrections récentes ont amélioré les liens entre systèmes, mais plusieurs sous-étapes restent incomplètes ou dépendent d'arbitrages et de sources du propriétaire.
+
+Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentaire**. Ce nombre ne représente ni un pourcentage de développement, ni une validation pratique.
+
+## 2. État consolidé P1.01–P1.17
+
+| ID | État courant | Preuve principale / réserve |
+|---|---|---|
+| P1.01 | Terminé | Inventaire initial et index fonctionnel existants ; mises à jour ultérieures sans remise à zéro. |
+| P1.02 | Terminé | `EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md` ; détails dépendants du moteur reportés à P2/P4/P5. |
+| P1.03 | Terminé au niveau des règles générales | Audit de complétude §11.1 ; fréquences, zones et affectations par espèce restent des données P3. |
+| P1.04 | Documenté en principes | Audit §11.2 ; manque un contrat générique d'interaction (priorité, activation, annulation, répétition et états). Le scénario est nécessaire pour les interactions concrètes. |
+| P1.05 | Terminé au niveau des règles générales | B2/B6 réconciliés ; audit §11.3. Données régionales et tests restent P3/P5/P9. |
+| P1.06 | Terminé pour les règles générales | B1 couvre les formats et règles de rencontre ; équipes et configurations concrètes restent P3. |
+| P1.07 | Terminé au niveau documentaire général | Corpus Gen 9 et audit de complétude B1–B8 ; conformité d'exécution réservée aux validations ultérieures. |
+| P1.08 | Terminé pour le flux fonctionnel général | B2 décrit les cycles et issues de combat ; données et tests restent P3/P5/P9. |
+| P1.09 | Terminé pour les règles d'utilisation | B3 décrit les actions d'objet, restrictions et consommations ; sélection finale du catalogue/prix en P3/P1.14. |
+| P1.10 | En cours | B4 : proposition Multi Exp §2.2.1 en attente de quatre arbitrages propriétaire ; cohérence P2.10 à préserver. |
+| P1.11 | Documenté, non clôturé | B5 renforcé ; connaissance complète de l'équipe du joueur à arbitrer ; profils/poids/seuils et benchmarks restent ouverts. Voir audit de complétude §§17–19. |
+| P1.12 | Documenté, non clôturé | B7/Primo/B8 cohérents au niveau documentaire ; roster, dispositifs adverses, obtention, droits/assets et tests restent ouverts. |
+| P1.13 | Terminé au niveau des règles générales | B8 et matrice de compatibilité ; contenu final du Pokédex, assets et tests restent P3/P5/P9. |
+| P1.14 | Documenté en principes, non clôturé | Marché, bazar et économie réconciliés B2/B3/B4 ; catalogue/prix/stock, vente, fabrication et source détaillée Mew Caf manquent. |
+| P1.15 | Partiellement documenté | Journal, objectifs, validation, récompenses et persistance réconciliés ; cycle de vie complet des quêtes, progression protagoniste et données scénario restent ouverts. |
+| P1.16 | En attente du propriétaire — préparation terminée | Checklist d'extraction publiée ; scénario et Pokédex régional absents du corpus contrôlé. |
+| P1.17 | En cours | Le présent audit constitue le premier snapshot consolidé ; les écarts doivent être résolus ou attribués avant clôture. |
+
+## 3. Contrôles de cohérence inter-systèmes
+
+### 3.1 Exploration, rencontres et capture — P1.02 à P1.05
+- Les interactions concrètes avec les Pokémon visibles sont distinguées des rencontres en hautes herbes.
+- B2 décrit les déclencheurs et restrictions ; B6 porte les formules de capture.
+- La contradiction B2/B6 sur les formules de capture a été corrigée : B2 renvoie désormais à B6.
+- Le stockage d'une capture rejoint l'équipe si une place existe, sinon le PC ; le remplacement choisi par le joueur envoie l'ancien membre au PC.
+- Réserve : règles génériques d'interaction PNJ/objets et contenus régionaux encore manquants.
+
+### 3.2 Combat, objets et progression — P1.06 à P1.10
+- B1 fixe les formats et restrictions de rencontre.
+- B2 fixe le flux, les issues, les récompenses personnalisées et la persistance.
+- B3 fixe les objets utilisables pendant le combat et renvoie les objets de progression/hors combat vers l'inventaire général.
+- B4 fixe EXP, EV, récompenses et progression du protagoniste ; les quêtes n'accordent pas directement d'EXP aux Pokémon.
+- Réserve critique : la règle Multi Exp personnalisée est partiellement spécifiée ; les arrondis, reliquats et cas limites sont une proposition en attente d'approbation. P2.10 renvoie à B4 : toute décision propriétaire doit être répercutée de manière coordonnée.
+
+### 3.3 IA adverse et transformations — P1.11 à P1.13
+- B5 exige des actions légales et une IA qui ne reçoit pas de bonus cachés.
+- B5 renvoie désormais à B7 pour la décision Méga adverse, sans consommer l'attaque du tour.
+- B7, la Primo-Résurgence et B8 distinguent les limites d'activation et la persistance après K.-O. ; aucune contradiction bloquante n'a été identifiée dans le périmètre relu.
+- Réserves : niveau d'information de l'IA avancée à arbitrer ; profils concrets et roster final à fournir ; ressources et droits non validés.
+
+### 3.4 Économie, quêtes et campagne — P1.14 à P1.16
+- Les Poképièces constituent l'unique monnaie ; B2/B4 distinguent les sources de revenus et les coûts de soin après défaite.
+- Le marché central, le bazar et le Mew Caf sont des circuits distincts. Le document Mew Caf détaillé n'a pas été retrouvé dans `docs/`.
+- Les quêtes sont journalisées, suivies et validées selon leur type ; les récompenses de quête incluent l'expérience du protagoniste et pas l'EXP directe des Pokémon.
+- B2 et le modèle P2 identifient la conservation des quêtes dans l'état de campagne/profil.
+- Réserves : catalogues commerciaux, règles de cycle de vie des quêtes et scénario/Pokédex manquants.
+
+## 4. Registre des écarts et décisions ouvertes
+
+| ID | Sujet | Impact | Responsable / entrée nécessaire | Condition de résolution |
+|---|---|---|---|---|
+| P1-INT-01 | Interactions génériques P1.04 | Les interactions PNJ/objets ne sont pas assez déterministes | IA2 + propriétaire pour les règles non présentes dans le scénario | Définir le contrat d'interaction général à partir des règles approuvées ; ne pas inventer dialogues/PNJ |
+| P1-INT-02 | Multi Exp P1.10 / P2.10 | Risque de divergence entre règle de récompense et contrat d'autorité de combat | Propriétaire pour les arbitrages B4 ; ChatGPT/P2 pour réconciliation contractuelle | Approuver ou remplacer la proposition B4 et reporter le résultat en P2.10 |
+| P1-INT-03 | Connaissance de l'équipe du joueur par l'IA P1.11 | Risque d'avantage informationnel caché | Propriétaire | Définir si l'IA voit uniquement les données révélées ou bénéficie d'un scouting déclaré |
+| P1-INT-04 | Roster Méga/Primo P1.12–P1.13 | Impossible de déterminer les formes jouables sans Pokédex final | Propriétaire | Fournir le Pokédex régional et décider les formes retenues |
+| P1-INT-05 | Mew Caf P1.14 | Les services/catalogues spécialisés ne sont pas vérifiables | Propriétaire | Fournir ou désigner le document source ; préciser si la fabrication est une fonction jouable |
+| P1-INT-06 | Cycle de vie des quêtes P1.15 | Échec, abandon, répétition et chaînes non définis | Propriétaire/scénario | Extraire les règles existantes ; arbitrer uniquement les cas réellement requis |
+| P1-INT-07 | Scénario/Pokédex régional P1.16 | L'extraction du contenu concret est bloquée | Propriétaire | Transmettre les sources ; suivre `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md` |
+| P1-INT-08 | Provenance/licences des assets Méga et contenu P3 | L'existence d'un asset ne prouve pas le droit de redistribution | Propriétaire / responsables de provenance P3 | Joindre preuves d'autorisation/licence et crédits à chaque lot |
+
+## 5. Dépendances et règles de non-régression
+
+- Toute modification de B4 Multi Exp doit être coordonnée avec le contrat P2.10 ; aucune règle de gameplay ne doit être modifiée silencieusement par P2.
+- Les données du Pokédex régional et du scénario restent la source de vérité pour les espèces, personnages, lieux, équipes, quêtes, rencontres et événements.
+- Le snapshot PokéAPI est générique et ne remplace pas le Pokédex du propriétaire.
+- Les catalogues officiels Méga ne signifient pas que toutes les formes sont jouables.
+- Les audits d'assets n'établissent pas à eux seuls la licence, la qualité artistique finale ou la compatibilité runtime.
+- Ne pas rouvrir P1.01, P1.02, P1.06–P1.09 ou P1.13 sans preuve d'un défaut substantiel.
+
+## 6. Critères de sortie P1.17
+
+L'audit final ne pourra être clôturé que lorsque :
+1. chaque sous-étape P1.01–P1.17 possède un statut et une preuve vérifiables ;
+2. les contradictions fonctionnelles connues sont corrigées ou explicitement arbitrées ;
+3. les règles approuvées sont distinguées des propositions et paramètres ouverts ;
+4. les liens entre exploration, rencontres, combats, capture, objets, progression, économie, quêtes et transformations sont cohérents ;
+5. les entrées propriétaire nécessaires sont reçues ou leurs dépendances sont formellement acceptées pour une phase ultérieure ;
+6. les références centrales et l'index sont à jour ;
+7. aucune validation documentaire n'est présentée comme test pratique, implémentation ou validation d'assets.
+
+**État actuel :** plusieurs critères ne sont pas encore satisfaits. P1.17 reste donc ouvert.
+
+## 7. Limites de la présente revue
+
+Cette consolidation est documentaire. Aucun code, POC, benchmark, test pratique, intégration, déploiement ou validation sur appareil n'a été effectué. Les sources absentes n'ont pas été reconstituées par recherche externe ou supposition. Le présent audit est un état de travail, pas une approbation finale du propriétaire.
