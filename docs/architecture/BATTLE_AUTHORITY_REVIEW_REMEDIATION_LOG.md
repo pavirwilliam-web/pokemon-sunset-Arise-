@@ -201,3 +201,21 @@ Le pack V1.17 ajoute ces cas au §23. Le catalogue CR-10 ajoute BA-CR02-02/03, B
 **Remaining limitations:** B2 full turn scheduler/event ordering, B4 owner-dependent Multi Exp cases, B5 scouting and tactical calibration, B7/B8 final roster/assets/runtime, and scenario/Pokédex content remain open. The matrix does not resolve these issues or create missing content.
 
 **Status:** traceability improvement only. BA-06 remains partial; P2.10 remains open. No tests, POC, benchmark, integration or practical validation executed.
+
+
+## 15. Audit de traçabilité protocolaire — 21 décembre 2026
+
+Le document [BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md](BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md) a comparé les clauses du contrat détaillé §§5–6, 11–13 aux fixtures V1.17/V1.18 et au catalogue CR-10.
+
+**Déjà spécifié et couvert sans duplication :** identifiant/hash de commande, séquence participant et reconnexion, fencing aux frontières d'effet, crash publisher avant envoi, rejeu après accusé perdu, course expiration/finalisation et commit terminal après expiration du bail.
+
+**Lacunes documentaires précises :**
+1. atomicité de la réservation initiale d'un même `command_id sous soumissions simultanées ;
+2. atomicité ou garantie idempotente entre effet métier consommateur et avancement inbox ;
+3. réaction à un trou de séquence ou à un événement hors ordre (attente, replay/snapshot, réparation et événement poison).
+
+**Décision encore ouverte :** rétention post-combat du registre de déduplication des commandes. La durée ne doit pas être inventée avant arbitrage opérationnel.
+
+Les trois lacunes ont des critères de fermeture et des fixtures candidates décrits dans l'audit ; elles ne sont pas déclarées corrigées ni ajoutées au pack tant que le protocole n'est pas approuvé. Les garanties physiques restent P5-only.
+
+**Statut :** amélioration de traçabilité uniquement ; BA-06 reste partiel, P2.10 reste ouverte. Aucun code, test, POC, benchmark ou validation pratique n'a été effectué.
