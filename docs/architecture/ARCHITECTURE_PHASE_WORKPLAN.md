@@ -375,3 +375,10 @@ La matrice documentaire NAKAMA_VALIDATION_MATRIX.md relie les exigences NET-01 �
 La matrice ne présume pas que le stockage Nakama fournit des transactions métier multi-profils, une synchronisation hors ligne sans conflit ou les garanties d'un échange atomique. Elle distingue les fonctions natives, le code serveur spécifique, un éventuel service externe et les fonctions hors du périmètre Nakama (notamment le réseau local Android).
 
 La référence Nakama reste provisoire. Supabase et Firebase demeurent des comparateurs ; aucune décision de fournisseur n'est prise. Les essais de concurrence, transaction, reconnexion, présence et sécurité ne peuvent être lancés qu'après GO pratique explicite du propriétaire.
+
+
+## 14. Matrice de validation du moteur GDevelop — 21 décembre 2026
+
+La matrice GDEVELOP_VALIDATION_MATRIX.md relie les exigences de jeu et de production aux capacités du client GDevelop : édition iPhone, scènes/cartes, événements, données, ressources, sauvegardes, intégration réseau, export Web et packaging Android. Elle distingue les capacités documentées dans l'audit IA2 des fonctions Sunset Arise qui restent à construire et des preuves qui nécessitent un POC.
+
+GDevelop reste le moteur/client de référence provisoire approuvé, sans validation pratique. Les essais POC-01 à POC-05, POC-06 à POC-10 et POC-13/14 restent bloqués jusqu'à autorisation spécifique du propriétaire.
