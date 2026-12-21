@@ -273,3 +273,21 @@ Les cas TRADE-01 à TRADE-14 du contrat détaillé doivent être repris dans une
 Les règles d'éligibilité métier et les effets éventuels d'un échange restent dépendants de P1 ; les cas correspondants ne doivent pas inventer une règle Pokémon non validée.
 
 **Statut P2.09 :** contrat transactionnel détaillé et traçabilité documentaire publiés ; revue croisée finale avec les contrats et le modèle de menaces à poursuivre. Aucun code, test, POC ou mécanisme transactionnel réel n'a été réalisé.
+
+
+### 13.3 Raccordement au modèle de menaces
+
+Le complément P2.09 du modèle `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` §9 introduit TH-TRA-01 à TH-TRA-10 et les vérifications SEC-TRA-01 à SEC-TRA-10. Les menaces sont reliées aux garanties du contrat d'échange comme suit :
+
+| Menaces | Garantie / contrat | Domaine principalement responsable | Vérifications futures |
+|---|---|---|---|
+| TH-TRA-01 | Propriété et autorisation des profils/Pokémon ; contrat échange §§2, 7 | Identité/Compte, Profils, Campagne/Profil | SEC-TRA-01 |
+| TH-TRA-02, TH-TRA-05 | Réservation exclusive et sérialisation expiration/commit ; §§4–5, 10 | Transaction d'échange + Campagne/Profil | SEC-TRA-02, SEC-TRA-05 |
+| TH-TRA-03, TH-TRA-04 | Consentement lié à la version des termes ; §§3, 6 | Transaction d'échange | SEC-TRA-03, SEC-TRA-04 |
+| TH-TRA-06 | Commit tout-ou-rien et reprise ; §§8–9 | Transaction d'échange + Campagne/Profil | SEC-TRA-06 |
+| TH-TRA-07 | Idempotence et statut consultable ; §9 | Transaction d'échange | SEC-TRA-07 |
+| TH-TRA-08 | Révocation au point d'effet durable ; §7 | Identité/Compte + domaine propriétaire de la mutation | SEC-TRA-08 |
+| TH-TRA-09 | Confidentialité des transactions et notifications minimales ; §11 | Transaction d'échange + Sécurité/Présence | SEC-TRA-09 |
+| TH-TRA-10 | Anti-abus, invitations et contention ; §11 | Transaction d'échange + Sécurité/Exploitation | SEC-TRA-10 |
+
+**Statut :** NET-05 dispose désormais d'un contrat transactionnel, d'une frontière de domaine et d'un raccordement aux menaces. Les contrôles et vérifications sont des propositions documentaires ; aucune preuve pratique n'existe. Les règles P1 d'éligibilité et les choix techniques restent ouverts.
