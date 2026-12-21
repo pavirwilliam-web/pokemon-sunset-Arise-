@@ -98,4 +98,4 @@ Resolve GAP-01 through GAP-03 as protocol wording before adding fixtures. Then a
 
 ## 8. Status
 
-**P2.10 remains open. BA-06 remains partial.** This audit improves protocol traceability and identifies exact specification gaps. It does not close any requirement, choose a storage/broker technology, define retention duration, implement code, execute tests, or authorize practical validation.
+**P2.10 remains open. BA-06 remains partial.** This audit improves protocol traceability and identifies exact specification gaps. It does not close any requirement, choose a storage/broker technology, define retention duration, implement code, or authorize practical validation. No tests, POC, benchmark, simulator integration or concurrency proof have been executed.
