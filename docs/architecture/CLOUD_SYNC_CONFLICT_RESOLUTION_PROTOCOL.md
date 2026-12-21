@@ -426,3 +426,32 @@ Si le flux a changé d'époque, si le curseur est invalide/inconnu, si l'histori
 | SYNC-24 | Événement de notification prétend confirmer une mutation métier | Le client consulte le statut durable ou l'état propriétaire ; l'événement seul ne confirme pas le commit. |
 
 Ces critères complètent SYNC-01 à SYNC-17. Ils sont documentaires, non exécutés. L'identité physique des flux, la durée de rétention des événements, le transport, le stockage local et les mécanismes de checkpoint restent à définir en P4.
+
+
+## 18. Restauration d'une branche conflictuelle sans recul de la tête
+
+Une branche conflictuelle préservée est une **source de récupération immuable**, pas une tête alternative promouvable telle quelle. Choisir « reprendre cette branche » ne déplace jamais le pointeur cloud vers sa révision historique et ne réécrit pas la lignée.
+
+### 18.1 Contrat de résolution
+
+1. Le client identifie explicitement le profil, la lignée, la branche source et la tête cloud observée ; il vérifie que la source reste lisible, autorisée et compatible.
+2. La résolution est une nouvelle opération métier avec un `resolution_operation_id` stable et une empreinte liée à la source, à la tête de base attendue, à la cible et au choix de résolution. Les répétitions avec la même identité/empreinte retournent le résultat existant ; une empreinte différente est rejetée.
+3. La source conflictuelle est conservée sans modification. Une candidate de restauration distincte est construite à partir de son état sélectionné, avec une référence de provenance vers la branche source.
+4. La candidate déclare comme parent la tête cloud courante observée lors de la préparation. Au commit, le service revalide autorisation/fencing, compatibilité et intégrité, puis compare atomiquement cette tête de base à la tête courante.
+5. Si la tête correspond, la candidate devient une nouvelle révision enfant de cette tête ; la source conflictuelle et l'historique précédent restent inchangés selon la politique de rétention.
+6. Si la tête a changé entre préparation et commit, la résolution devient un conflit de résolution. La candidate et sa provenance restent récupérables ; aucune tête n'est déplacée. Le client doit recharger l'état et obtenir un nouveau choix explicite, sans rebaser silencieusement la décision du joueur.
+7. Le client n'annonce la résolution terminée et ne met à jour sa tête/cursor local qu'après confirmation durable de la même opération.
+
+Cette règle s'applique également à la restauration d'une ancienne révision non conflictuelle : l'opération crée une nouvelle révision enfant de la tête courante, jamais un retour arrière du pointeur. Une fusion spécialisée éventuelle doit elle aussi produire une candidate distincte, déclarer ses sources et passer par le même contrôle conditionnel. La résolution ne contourne jamais le fencing de suppression ni les contrôles d'autorisation.
+
+### 18.2 Cas documentaires complémentaires
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SYNC-25 | Le joueur choisit une branche conflictuelle ancienne | Nouvelle révision enfant de la tête courante ; source immuable et conservée. |
+| SYNC-26 | La tête cloud avance pendant la préparation de la restauration | Commit refusé comme conflit de résolution ; aucune tête déplacée ; choix explicite à refaire. |
+| SYNC-27 | Réponse de résolution perdue après commit | Consultation du même `resolution_operation_id` retourne le commit initial, sans deuxième révision. |
+| SYNC-28 | Même identifiant de résolution réutilisé avec une autre source, tête ou empreinte | Rejet du conflit d'idempotence ; aucune mutation. |
+| SYNC-29 | Fencing de suppression avant le commit de résolution | Aucune promotion de la candidate de restauration ; statut consultable et source traitée selon la politique de suppression. |
+
+Ces critères complètent SYNC-01 à SYNC-24. La durée de conservation des sources/branches, l'UX de choix, les mécanismes physiques d'atomicité et le stockage des preuves restent ouverts. Cas documentaires non exécutés.
