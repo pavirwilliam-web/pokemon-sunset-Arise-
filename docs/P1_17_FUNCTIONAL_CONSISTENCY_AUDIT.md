@@ -80,7 +80,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1-INT-03 | Connaissance de l'équipe du joueur par l'IA P1.11 | Risque d'avantage informationnel caché | Propriétaire | Définir si l'IA voit uniquement les données révélées ou bénéficie d'un scouting déclaré |
 | P1-INT-04 | Roster Méga/Primo P1.12 | Impossible de déterminer les formes jouables sans Pokédex final | Propriétaire | Fournir le Pokédex régional et décider les formes retenues ; P1.13 (compatibilité générale des transformations/formes) est clôturée au niveau documentaire et ne doit pas être rouverte pour ce seul manque de données de roster. |
 | P1-INT-05 | Mew Caf P1.14 | Les services/catalogues spécialisés ne sont pas vérifiables | Propriétaire | Fournir ou désigner le document source ; préciser si la fabrication est une fonction jouable |
-| P1-INT-06 | Cycle de vie des quêtes P1.15 | Échec, abandon, répétition et chaînes non définis | Propriétaire/scénario | Extraire les règles existantes ; arbitrer uniquement les cas réellement requis |
+| P1-INT-06 | Cycle de vie et sémantique des quêtes P1.15 | Agrégation des objectifs, états d'échec/abandon, répétition/expiration, prérequis, simultanéité et progression du protagoniste incomplets | Propriétaire/scénario | Répondre aux arbitrages A–G du brief P1.15 ou fournir les sources ; extraire les quêtes réelles sans réécrire le scénario |
 | P1-INT-07 | Scénario/Pokédex régional P1.16 | L'extraction du contenu concret est bloquée | Propriétaire | Transmettre les sources ; suivre `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md` |
 | P1-INT-08 | Provenance/licences des assets Méga et contenu P3 | L'existence d'un asset ne prouve pas le droit de redistribution | Propriétaire / responsables de provenance P3 | Joindre preuves d'autorisation/licence et crédits à chaque lot ; distinguer les lots Showdown, EBDX, effets/sons et cinématique |
 
@@ -155,3 +155,8 @@ Les fixtures P2 V1.3 B7/B8 ont été comparées aux spécifications fonctionnell
 ### Mise à jour P1.04 — hiérarchie des règles d'interaction
 
 La revue croisée a isolé un arbitrage supplémentaire P1-04-H : la documentation permet des exceptions par famille et par scénario, sans fixer leur priorité relative face à la règle globale. Le brief et le registre propriétaire demandent maintenant une hiérarchie explicite. La hiérarchie candidate (invariant approuvé, exception explicite d'interaction, règle de famille, règle globale) reste une proposition non approuvée. B2 §1.4 demeure l'invariant de référence pour l'interaction directe avec un Dominant. P1.04 reste ouvert.
+
+
+### Mise à jour P1.15 — brief du cycle de vie des quêtes
+
+Le brief `P1_15_QUEST_LIFECYCLE_DECISION_BRIEF.md` a été publié. Il sépare les règles confirmées (journal, choix du moment, suivi des objectifs, modes de validation, récompense après validation, EXP protagoniste, niveaux 1–5, persistance des états débloqué/en cours/terminé) des inconnues et demandes au propriétaire. Sept arbitrages A–G et neuf cas fonctionnels futurs sont documentés. P1.15 reste ouverte ; aucune quête ou règle de cycle de vie n'a été inventée.
