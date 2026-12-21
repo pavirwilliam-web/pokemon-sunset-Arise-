@@ -1,0 +1,127 @@
+# Revue croisée documentaire P2.10 — Battle Authority
+
+**Projet :** Pokémon Sunset Arise  
+**Date :** 21 décembre 2026  
+**Responsable :** P2 / ChatGPT  
+**Statut :** revue documentaire partielle publiée ; non validée pratiquement ; P2.10 reste ouverte.  
+**Périmètre :** cohérence du contrat Battle Authority avec B1/B4, le contrat interservices, le modèle d'autorité/résultat, la persistance, les frontières de domaines, la revue Showdown et le catalogue CR-10.
+
+## 1. Sources relues
+
+| Document | Rôle |
+|---|---|
+| `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | Contrat détaillé de l'autorité logique, des commandes, de la reprise, du RNG et du commit. |
+| `BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md` | Suivi des réserves BA-01 à BA-08. |
+| `BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | Cas CR-10 et règles de sortie BA-06. |
+| `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` | Fixtures numériques B1/B4 source-dérivées. |
+| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | Frontières d'orchestration, du simulateur et du domaine Profil. |
+| `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md` | Recommandation de modèle d'autorité et commit du résultat. |
+| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §15–16 | Persistance temporaire du match et des résultats. |
+| `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §7 | Autorité du combat et propriété des mutations. |
+| `SHOWDOWN_CONTRACT_CROSS_REVIEW.md` | Revue initiale Showdown/interservices, antérieure au contrat détaillé. |
+| B1 `GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` | Règles approuvées des formats et niveaux adaptatifs. |
+| B4 `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` | EXP, Multi Exp, EV et propositions d'arrondi. |
+
+## 2. Résultat exécutif
+
+Aucune contradiction fondamentale n'a été trouvée entre le contrat détaillé Battle Authority, le contrat interservices, le modèle de persistance du résultat et la matrice de responsabilités sur leurs invariants principaux :
+
+- une autorité logique unique par `battle_id` ;
+- client limité aux intentions ;
+- simulateur séparé de la mutation du profil ;
+- résultat validé et commité au plus une fois ;
+- snapshots/journaux de combat distincts de la sauvegarde de campagne ;
+- outbox/événements rejouables sans double effet ;
+- fencing contrôlé au point d'effet ;
+- versions et observations privées explicitement séparées.
+
+La revue a néanmoins identifié une contradiction documentaire précise sur BA-07 : DEC-40 et le contrat Battle Authority indiquaient encore qu'un arbitrage propriétaire était requis alors que B1 portait déjà le statut « approuvé par l'utilisateur le 20 décembre 2026 » et réaffirmait la formule en §9. Cette mention obsolète a été corrigée dans DEC-40, le contrat et le journal de réconciliation. BA-07 est désormais résolu au niveau documentaire.
+
+Le pack de fixtures V1 documente les frontières de niveau B1 N=97–100 et les exemples numériques/participation B4. BA-06 est donc partiellement avancé, mais pas clos.
+
+## 3. Matrice de cohérence
+
+| Sujet | Invariant de référence | Documents alignés | Réserve restante |
+|---|---|---|---|
+| Autorité de session | Un seul propriétaire logique de l'état par `battle_id` ; aucun double ordonnancement | Contrat détaillé §§1–3 ; interservices §§12–14 ; modèle §3 ; frontières §7 | Modèle serveur autoritaire reste une recommandation à faire approuver ; emplacement physique et mécanisme de leadership ouverts. |
+| Admission | Profils, équipes, règles et versions gelés avant combat | Contrat détaillé §4 ; interservices §§3, 6 ; modèle §4 | Schéma API et identité physique non choisis. |
+| Commandes et séquences | Idempotence, hash canonique, séquence monotone et fenêtre valide | Contrat détaillé §5 ; interservices §14 | Registre durable et comportement réel à démontrer en P5. |
+| Reprise / journal | Snapshot, journal, état RNG, fencing et récupération prouvée | Contrat détaillé §6 ; persistance §§15–16 | Sérialisation du simulateur, transaction et reprise non prouvées. |
+| RNG | Seed serveur, état versionné et restauration exacte | Contrat détaillé §7 ; modèle §4.2 | Capacité du simulateur candidat non vérifiée. |
+| Règles de jeu | B1–B8 et décisions approuvées ; aucun comportement standard importé implicitement | Contrat détaillé §8 ; matrice Showdown ; B1/B4 | Fixtures complètes B1–B8 manquantes ; B7 contenu dépendant du propriétaire. |
+| EXP / Multi Exp | Participants, réservistes, EV et enveloppe unique 60 % selon B4 | Contrat détaillé §8 ; B4 §2.2 ; catalogue BA-GAME-05/06/07 | Arrondis/reliquat, s=1, admissibilité niveau 100 et K.-O. sans auteur restent propositions/arbitrages P1.10. |
+| Observations / IA | Vues distinctes par participant et IA ; liste d'autorisation | Contrat détaillé §9 ; menace BAT ; interservices §14 | Allow-list de champs précise à extraire de B5 et tests de non-divulgation futurs. |
+| Versions | Versions du simulateur, adaptateur, ruleset et données épinglées | Contrat détaillé §10 ; interservices §14 | Politique de compatibilité et versions conservées non sélectionnées. |
+| Résultat / attestation | Résultat versionné, origine autorisée, fencing et commit idempotent | Contrat détaillé §12 ; modèle §§4–5 ; persistance §15 | Mécanisme de signature/credentials et transaction physique ouverts. |
+| Événements | Journal/outbox durable, IDs stables, livraison rejouable et consommateurs dédupliqués | Contrat détaillé §§6, 11 ; interservices §14 | Broker, curseurs, transaction outbox/inbox et rétention à sélectionner. |
+
+## 4. Réconciliation BA-07 — niveaux des Primas
+
+B1 porte explicitement le statut « approuvé par l'utilisateur le 20 décembre 2026 ». Ses §§5.1, 5.3 et 9 fixent :
+- cinq premiers Pokémon du champion : `min(100, N + 2)` ;
+- sixième Pokémon : `min(100, N + 3)` ;
+- `N` est le niveau le plus élevé de l'équipe du joueur au début du combat ;
+- le calcul est effectué à l'admission et n'est pas une normalisation générale des rencontres.
+
+La mention d'arbitrage ouverte était donc périmée. DEC-40, le contrat Battle Authority, le journal de réconciliation et le catalogue CR-10 sont alignés sur B1. Les fixtures `BA-FX-B1-PRIMA-097` à `BA-FX-B1-PRIMA-100` rendent les limites du plafond reproductibles sur papier.
+
+**Verdict BA-07 :** résolu documentairement ; conformité pratique future non démontrée.
+
+## 5. Réserve B4 — distinction entre règle et proposition
+
+Les principes suivants sont présents dans B4 §2.2 :
+- un participant admissible reçoit 100 % de son EXP individuelle normale avec Multi Exp actif, même s'il a été remplacé ;
+- les Pokémon jamais envoyés sur le terrain se partagent une enveloppe unique de 60 % de l'EXP du participant ayant porté le K.-O. ;
+- un réserviste ne reçoit pas d'EV ;
+- les six participants ne créent aucune enveloppe de réserve.
+
+En revanche, B4 §§2.2.1–2.2.2 qualifie explicitement de propositions à valider :
+- `floor(0.60 × X)`, division entière et perte du reliquat ;
+- `s = 1` pour chaque participant quand Multi Exp est actif ;
+- exclusion des Pokémon niveau 100 du dénominateur des réservistes ;
+- traitement des K.-O. résiduels, environnementaux, auto-K.-O. et simultanés.
+
+Le contrat Battle Authority ne doit pas verrouiller ces quatre points. Les fixtures conditionnelles du pack V1 sont uniquement des vecteurs de discussion/conformité si le propriétaire approuve la proposition.
+
+## 6. État réel de CR-10 / BA-06
+
+**Fixtures maintenant documentées :**
+- B1 : niveaux Primas N=97, 98, 99, 100 et gel du snapshot d'admission ;
+- B4 : exemples explicites 1 000 EXP avec cinq ou deux réservistes ; exemple 4 339 EXP avec trois réservistes ; participation après remplacement, Pokémon K.-O., six participants, réservistes sans EV et Multi Exp désactivé ;
+- B4 : vecteurs conditionnels de floor/reliquat clairement séparés des règles approuvées.
+
+**Fixtures encore à produire :**
+- B1 : formats simple/double/3v3 et restrictions Dominant sans inventer d'équipes de scénario ;
+- B2 : séquence de tour, changement, K.-O., fin et retour campagne ;
+- B3 : item de combat choisi dans le catalogue approuvé et consommation de l'action ;
+- B5 : allow-list d'observation et fixture décisionnelle ;
+- B6 : vecteurs numériques des deux chemins de capture à partir de la formule source ;
+- B7/B8 : cas compatibles/incompatibles à partir des matrices approuvées, sans contenu régional absent ;
+- CR-01 à CR-10 : fixtures génériques de schémas, versions, séquences, identifiants, journal/outbox, commit et autorisations.
+
+Les données de scénario, espèces régionales, équipes de dresseurs et Dominants spécifiques restent bloquées par les fichiers du propriétaire. Les essais de concurrence, crash, RNG, sécurité, latence et charge sont P5/P9 et ne sont pas exécutés.
+
+## 7. Statut des décisions techniques
+
+La cohérence documentaire n'approuve pas automatiquement le modèle d'autorité ni son déploiement. Les éléments suivants restent des recommandations ou choix ouverts :
+- approbation propriétaire du modèle serveur autoritaire pour chaque catégorie de combat ;
+- emplacement physique du Battle Authority et rôle exact du backend de coordination ;
+- simulateur final et capacités de sérialisation/RNG ;
+- stockage, journal, snapshots, fencing, outbox/inbox et broker ;
+- politique de déconnexion, abandon, égalité, délais et reconnexion ;
+- récompenses et classement selon le type de match ;
+- attestation, identité de service, clés, rotation et révocation ;
+- seuils de latence, capacité, disponibilité, rétention et budget.
+
+## 8. Conclusion et suite
+
+La revue croisée documentaire a supprimé une réserve périmée BA-07 et a amélioré BA-06 avec un premier ensemble de fixtures reproductibles. Elle ne clôt pas P2.10.
+
+Ordre de travail documentaire restant :
+1. produire les fixtures B2/B3 et les cas génériques de commandes/résultat à partir des contrats déjà présents ;
+2. produire les fixtures B5/B6/B7/B8 sans inventer les données manquantes ;
+3. relier chaque fixture à un cas CR-10, à une exigence et à un SHA source ;
+4. conserver les arbitrages B4 et les dépendances scénario/Pokédex comme blocages explicites ;
+5. faire relire le tout par Lia numéro deux avant toute proposition de clôture P2.10.
+
+**Non effectué :** code, API, service, intégration, POC, test, benchmark, fuzzing, déploiement ou validation pratique. Toute activité pratique requiert un GO spécifique distinct.
