@@ -146,11 +146,20 @@ Run & Bun documente un système de scores de remplacement qui valorise notamment
 
 ### 5.2 Changement volontaire en cours de combat
 
-L'IA avancée doit pouvoir envisager un changement volontaire lorsqu'elle ne dispose plus d'attaque utile, lorsqu'un autre Pokémon offre une entrée nettement plus favorable, ou lorsque le maintien du Pokémon actif expose l'équipe à un risque excessif. L'évaluation doit comparer le coût de céder un tour, les dégâts d'entrée, les pièges, les capacités de l'adversaire et l'avantage attendu du remplaçant.
+Les deux profils appliquent les mêmes règles de légalité, d'information et de connaissance de l'état de combat. Le profil tactique allégé peut utiliser une heuristique simplifiée de changement ; le profil fidèle doit implémenter la politique de référence ci-dessous, adaptée au moteur Gen 9.
 
-Run & Bun 1.07 décrit une politique volontaire relativement restrictive, reposant notamment sur l'absence d'attaques utiles, une entrée suffisamment sûre, un seuil de PV du Pokémon actif et une probabilité de changement. Cette politique est conservée comme comportement de référence possible ; ses seuils et probabilités seront ajustés et testés dans Sunset Arise. L'IA ne doit pas changer de manière répétitive sans gain tactique.
+**Référence Run & Bun 1.07 — combats simples uniquement :**
+1. Le Pokémon actif de l'IA ne possède que des attaques notées ≤ −5.
+2. Au moins un remplaçant de réserve passe le filtre d'admissibilité : plus rapide que le Pokémon adverse et ne subissant pas de OHKO, OU plus lent et ne subissant pas de 2HKO.
+3. Le Pokémon actif de l'IA n'est pas sous 50 % de ses PV (50 % exactement passe le seuil décrit).
+4. Si les trois conditions sont satisfaites, la décision de switch est prise avec une probabilité de 50 %.
+5. Le remplaçant est choisi par le scoring post-K.-O. décrit en §5.1, après exclusion des candidats qui échouent au filtre d'admissibilité.
 
-Les seuils exacts de changement et la fréquence à laquelle un profil donné envisage cette action ne sont pas fixés ici.
+**Correction obligatoire :** le guide signale un bug de référence dans le parcours des remplaçants : après avoir trouvé un candidat plus rapide, le code peut traiter à tort les candidats suivants comme plus rapides. Sunset Arise doit recalculer vitesse et survie indépendamment pour chaque candidat ; ne pas reproduire ce défaut.
+
+Le guide ne précise pas ici le cas d'égalité de vitesse pour le filtre volontaire : cette égalité doit être traitée selon la règle de combat Gen 9 et explicitement couverte par un test, sans lui attribuer une règle Run & Bun non prouvée. La politique ordinaire ne s'applique pas aux combats doubles ; les situations particulières (par exemple Requiem) nécessitent une règle dédiée si elles existent dans le jeu.
+
+Pour le profil tactique allégé, une politique moins exigeante peut être utilisée, mais elle doit rester explicable, légale et sans information cachée. Les seuils de cette heuristique doivent être calibrés séparément ; ils ne doivent pas être présentés comme des règles Run & Bun.
 
 ## 6. Objets utilisés par les dresseurs
 
