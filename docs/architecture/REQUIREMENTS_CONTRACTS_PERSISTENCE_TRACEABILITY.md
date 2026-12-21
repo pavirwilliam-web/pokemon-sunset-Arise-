@@ -402,3 +402,14 @@ Les dix cas SAVE-IMPORT-01 à 10 et les sept cas SAVE-CLIENT-IMPORT-01 à 07 son
 Le brief `PERSISTENCE_SYNC_OWNER_DECISION_BRIEF.md` expose les options et leurs compromis. DEC-43 à DEC-48 restent des arbitrages propriétaires non approuvés ; les scénarios cités sont des preuves futures documentaires/pratiques à programmer après choix technique et GO distinct.
 
 **Statut :** traçabilité ajoutée, aucune politique produit, durée, technologie ou preuve pratique décidée.
+
+
+### 14.7 Cohérence du périmètre d'export et des références contractuelles
+
+Le contrat client/services §29 couvre le modèle de persistance §§14.1–14.12, dont le principe de liste blanche et les exclusions de confidentialité en §14.12. Cette règle contractuelle ne signifie pas que l'inventaire exhaustif des champs est déjà figé : chaque domaine doit encore définir et valider les champs nécessaires à sa portion de données de campagne.
+
+| Garantie | Référence | État |
+|---|---|---|
+| Principe de liste blanche, exclusion des secrets et données hors profil | Persistance §14.12 ; client/services §29.6 | Règle documentaire établie |
+| Définition exhaustive des champs exportables par domaine | Propriétaires des données ; à raccorder au manifeste et au format | Ouverte, non approuvée |
+| Référence complète entre contrat client et modèle de persistance | Client/services §29 → persistance §§14.1–14.12 | Référence corrigée |
