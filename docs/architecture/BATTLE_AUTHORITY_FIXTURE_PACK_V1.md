@@ -633,3 +633,8 @@ These cases test cross-domain traceability on paper only. They do not settle B2'
 The Battle Authority contract source hash in §2 was refreshed after the documentary references to the current V1.18 corpus were corrected. The pinned contract blob is now `b33540b8b77ba1728c71ededf94793f689c0f8a8`. The B4 source blob remains `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c`; the Multi Exp contract wording was rechecked against B4 §2.2. BA-01 remains reconciled at the documentary level. This refresh updates provenance only; it does not change gameplay rules or turn conditional B4 proposals into approved rules.
 
 No tests, POC, implementation, or runtime validation were performed.
+
+
+### V1.20 — Crosswalk Run & Bun 1.07
+
+Le document [B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md](B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md) relie les fixtures tactiques B5 V1.16 aux mécanismes publiés de Run & Bun 1.07 et identifie les assertions non couvertes. Il ne crée pas de score Sunset Arise normatif et ne modifie pas les attentes des fixtures existantes. Des fixtures chiffrées ne seront ajoutées qu'après arbitrage P1. Aucune fixture n'a été exécutée.
