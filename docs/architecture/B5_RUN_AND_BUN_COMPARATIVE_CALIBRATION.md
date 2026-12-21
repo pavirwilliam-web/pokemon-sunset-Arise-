@@ -4,7 +4,7 @@
 **Date :** 21 décembre 2026  
 **Statut :** analyse comparative documentaire, non arbitrée fonctionnellement.  
 **Sources principales :**
-- Croven, *Pokémon Run and Bun (1.07) AI document* : https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07
+- Croven, *Pokémon Run and Bun (1.07) AI document* : https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07
 - Nuzlocke Atlas, *Pokémon Run & Bun 1.07: rules and docs* (version indiquée 1.07, dernière vérification affichée le 4 décembre 2026) : https://nuzlockeatlas.com/run-and-bun/
 - Copie textuelle du barème Post-KO : https://github.com/pranavmenonx/PokemonRunAndBunHelper/blob/main/Post-KO%20Switch-in%20AI.txt
 - Spécification fonctionnelle Sunset Arise : [GEN9_ADVENTURE_OPPONENT_AI.md](../battle/GEN9_ADVENTURE_OPPONENT_AI.md)
