@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
 
+ # Trigger comment: this workflow is configured for push-based asset imports.
 concurrency:
   group: import-puny-tree-extension
   cancel-in-progress: false
