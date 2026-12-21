@@ -298,3 +298,8 @@ La spécification B7 §9.1 réconcilie désormais les résultats du catalogue et
 La spécification exploration ne renvoie plus à une documentation Mew Caf supposée disponible : le corpus contrôlé n'établit précisément que la vente des six objets Pouvoir dans B4. Tout autre service, prix ou catalogue attend une source propriétaire.
 
 Pour P1.15, le plafond de progression du protagoniste (niveaux de Dresseur 1 à 5) est déjà fixé par B4 ; seuls les seuils d'expérience, récompenses et déblocages par niveau sont encore ouverts. Cette précision évite de classer le plafond lui-même comme une donnée manquante.
+
+
+## 27. P1.11 — correction finale de cohérence interne B5 §8.2
+
+La première phrase de B5 §8.2 présentait encore à tort la connaissance complète de l'équipe du joueur comme une capacité déjà permise par §1.4. Elle est harmonisée : cette connaissance reste une option avancée inactive par défaut, soumise à autorisation de scouting explicite du propriétaire. Le fixture d'observation IA P2 V1.2 confirme la frontière par défaut (informations visibles/révélées/explicitement accessibles seulement). Le SHA de B5 change avec cette correction ; le manifeste du fixture pack P2 doit être rafraîchi par son responsable. Aucun fichier P2 n'a été modifié par IA2.
