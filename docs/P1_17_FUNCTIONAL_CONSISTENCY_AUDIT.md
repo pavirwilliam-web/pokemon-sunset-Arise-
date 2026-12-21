@@ -83,6 +83,10 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1-INT-07 | Scénario/Pokédex régional P1.16 | L'extraction du contenu concret est bloquée | Propriétaire | Transmettre les sources ; suivre `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md` |
 | P1-INT-08 | Provenance/licences des assets Méga et contenu P3 | L'existence d'un asset ne prouve pas le droit de redistribution | Propriétaire / responsables de provenance P3 | Joindre preuves d'autorisation/licence et crédits à chaque lot ; distinguer les lots Showdown, EBDX, effets/sons et cinématique |
 
+## 4.1 Registre consolidé des arbitrages propriétaire
+
+Les décisions en attente sont détaillées dans P1_OWNER_DECISION_REGISTER.md : P1.04 interactions, P1.10 Multi Exp, P1.11 informations accessibles à l'IA, P1.12 roster et droits des assets, P1.14 économie/Mew Caf, P1.15 cycle des quêtes/progression et les sources attendues pour P1.16. Ce registre sépare les règles établies des propositions non approuvées ; l'absence de réponse ne vaut pas accord.
+
 ## 5. Dépendances et règles de non-régression
 
 - Toute modification de B4 Multi Exp doit être coordonnée avec le contrat P2.10 ; aucune règle de gameplay ne doit être modifiée silencieusement par P2.
