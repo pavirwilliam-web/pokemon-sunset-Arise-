@@ -125,3 +125,30 @@ Le modèle de menaces `BATTLE_AUTHORITY_SECURITY_THREAT_MODEL.md` identifie TH-B
 6. La sécurité des sessions locales Android Wi-Fi/Bluetooth n'est pas couverte par ce modèle de menaces en ligne et nécessite un dossier séparé avant leur validation.
 
 **Statut NET-13 mis à jour :** modèle de menaces et traçabilité des contrôles Battle Authority documentés ; conception opérationnelle détaillée, arbitrages de données et preuves techniques restent ouverts. Aucun contrôle n'est déclaré implémenté ou testé.
+
+
+## 9. Traçabilité sécurité — identité, profils et sauvegardes
+
+Le modèle `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` complète l'analyse Battle Authority sur les actifs hors combat : identité de compte, sessions, installations, profils, campagnes et révisions de sauvegarde.
+
+| Menaces | Contrats / invariants principaux | Domaine propriétaire | Preuve future |
+|---|---|---|---|
+| TH-IDP-01 à 02 | `CLIENT_SERVICE_CONTRACTS.md` §§5.1, 9 ; `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§3.1, 3.3, 6 | Compte/Identité | Révocation effective, renouvellement et refus des preuves révoquées |
+| TH-IDP-03 à 06 | Contrat client/service §§3–5, 9–10 ; matrice de domaines §2 | Compte/Identité et Profils selon l'opération | Tests d'autorisation, liaison d'identité, récupération et compatibilité |
+| TH-PRO-01, 03 | Contrat client/service §§5.2, 9 ; persistance §§2–3, 6 | Profils | Tests croisés de comptes, profils et suppression ciblée |
+| TH-PRO-02 | Persistance §§3.2, 6 ; contrat client/service §5.2 | Profils | Test de concurrence prouvant le plafond atomique de trois profils |
+| TH-PRO-04 | Contrat client/service §§5.3, 6, 9 ; persistance §§2, 8 | Présence / Session, avec données fournies par les domaines propriétaires | Inspection des réponses, événements, notifications et diagnostics |
+| TH-SAV-01 à 07 | Contrat client/service §§5.2, 7–10 ; persistance §§4–7, 9, 14 | Profil et Synchronisation/Sauvegarde | Tests de mauvaise cible, rejeu, rollback, corruption, concurrence et import |
+| TH-OPS-01 à 03 | Contrat client/service §11 ; persistance §§8–9 ; modèle de menaces §5 | Sécurité/Exploitation et chaque domaine émetteur | Revue des privilèges, journaux, artefacts et provenance de livraison |
+
+### 9.1 Vérifications futures proposées
+
+| Vérifications | Menaces principalement couvertes | Porte préalable |
+|---|---|---|
+| SEC-ID-01 à SEC-ID-02 | Autorisation objet, sessions, révocation et renouvellement | Politique d'identité et contrats approuvés |
+| SEC-ID-03 à SEC-ID-04 | Quota atomique et isolation des profils | Stockage candidat, règles d'accès et fixtures approuvés |
+| SEC-ID-05 à SEC-ID-07 | Rejeu, rollback, corruption, import/export et mauvaise cible | Format et pipeline de sauvegarde candidats |
+| SEC-ID-08 | Fuites par présence, erreurs et journaux | Classification des données et politique de journalisation définies |
+| SEC-ID-09 à SEC-ID-10 | Compatibilité, validation métier, privilèges et chaîne de livraison | Versions et processus opérationnels définis |
+
+**Statut NET-01 à NET-04, NET-10, NET-13 à NET-16 :** les risques d'identité, d'isolation et de sauvegarde disposent désormais d'un modèle de menaces dédié et de correspondances documentaires. Les mécanismes concrets et preuves restent ouverts. Ce complément ne déclare aucun contrôle implémenté ou testé. La sécurité du réseau local Android reste exclue.
