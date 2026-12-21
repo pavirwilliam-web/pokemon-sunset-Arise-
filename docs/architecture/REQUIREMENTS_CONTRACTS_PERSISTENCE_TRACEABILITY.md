@@ -345,3 +345,20 @@ Les exigences SAVE-06 à SAVE-12 sont maintenant déclinées dans les contrats s
 **Règle de cohérence :** les statuts publics DEL-API et les états internes du profil ne sont pas interchangeables. Un état client tel que `LOGICALLY_DELETED` n'autorise pas à conclure que toutes les copies physiques sont purgées ; un état `ACCESS_BLOCKED` interdit les mutations ordinaires même si le nettoyage est différé. Les états finaux et leurs transitions restent candidats jusqu'à arbitrage.
 
 **Statut :** contrats documentaires raccordés ; aucun endpoint, schéma réseau, statut définitif, test ou mécanisme physique n'est choisi.
+
+
+### 14.3 Traçabilité — courses suppression/synchronisation/restauration/migration
+
+| Garantie | Contrat / section | Cas futurs | Propriétaire logique | Décision encore ouverte |
+|---|---|---|---|---|
+| Promotion avant/après fencing ordonnée | `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` §15.1–15.2 | DEL-SYNC-01 à 04 | Profils pour fencing ; Synchronisation/Sauvegarde pour promotion | Point de linéarisation et atomicité physique P4 |
+| Restauration historique sans réactivation | Protocole sync §15.3 ; autorisation profil §12 | DEL-SYNC-05 | Profils + Synchronisation/Sauvegarde | Politique de récupération DEL-03 |
+| Migration préservant source et refusée après fencing | Protocole sync §15.4 ; modèle persistance §§4.4, 19 | DEL-SYNC-06 | Synchronisation/Sauvegarde ; Campagne/Profil pour validation métier | Coordination de migration et versions |
+| Reconnexion hors ligne après suppression | Protocole sync §15.5 ; client/services §28 | DEL-SYNC-07 ; DEL-CLIENT-01/04 | Client pour copie locale ; Identité/Profils pour autorisation | Politique locale et réauthentification |
+| Restauration d'infrastructure anti-résurrection | Protocole sync §15.6 ; suppression §§5–8 ; matrice domaines §10 | DEL-SYNC-08 | Sécurité/Exploitation + propriétaires de données | Registre de suppression, preuve et rétention DEC-39 |
+| Événements/outbox retardés | Protocole sync §15.6 ; matrice domaines §10.2 | DEL-SYNC-09 | Domaine émetteur et domaine consommateur | Livraison, déduplication et preuve durable P4 |
+| Suppression d'un profil frère sans effet croisé | Protocole sync §15.2 ; autorisation profil §12 | DEL-SYNC-10 ; DEL-CLIENT-04 | Profils | Portée compte/profil DEL-01/02 |
+
+Le contrat client/services §28 définit l'ordre de reprise réseau et les présentations client DEL-CLIENT-01 à 05. Le modèle de persistance général §19 reprend les mêmes invariants. Les statuts sync, suppression et nettoyage restent trois dimensions séparées.
+
+**Statut :** traçabilité documentaire ajoutée ; DEL-SYNC et DEL-CLIENT sont des scénarios candidats, non exécutés. Aucun mécanisme physique ni délai de rétention n'est décidé.
