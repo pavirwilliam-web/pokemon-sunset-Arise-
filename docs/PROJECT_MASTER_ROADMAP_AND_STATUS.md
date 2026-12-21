@@ -276,3 +276,12 @@ Le pack V1.3 et le catalogue CR-10 incluent des fixtures représentatives des tr
 Ces cas contrôlent des règles mécaniques documentées ; ils ne prouvent pas la disponibilité des espèces dans le Pokédex régional, l'exhaustivité du catalogue de formes, les droits/assets, les animations ou le runtime. La couverture B7/B8 reste partielle.
 
 **État officiel :** BA-06 reste ouvert ; P2.10 non clôturée ; P2 reste 4/19. Aucun test pratique n'a été exécuté.
+
+
+## 20. Fixtures protocolaires génériques Battle Authority — 21 décembre 2026
+
+Le pack V1.4 formalise des fixtures synthétiques pour les familles CR-01/02/04/06/07/08/09/10 : admission inter-profils, fencing, reprise après perte d'accusé, idempotence de commande, séquences, commit du résultat, versions épinglées, rejeu outbox, projections privées et course expiration/finalisation. Le catalogue CR-10 référence ces identifiants.
+
+Les identifiants et empreintes symboliques ne sont pas des secrets ni de vraies empreintes cryptographiques. Ces fixtures ne sont pas exécutables et ne prouvent pas le comportement d'un stockage ou d'un simulateur. Les tests de concurrence, panne, RNG, sécurité et commit réel restent en P5 après GO distinct.
+
+**État officiel inchangé :** BA-06 reste ouvert ; P2.10 non clôturée ; P2 reste 4/19. Aucun test pratique n'a été effectué.
