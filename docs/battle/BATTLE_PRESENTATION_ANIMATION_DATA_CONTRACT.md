@@ -168,3 +168,8 @@ Les identifiants canoniques, leurs conditions de publication et les données aut
 ## 10. Schéma formel des événements
 
 Le schéma JSON version 1 des événements et ses règles de validation sont publiés dans [`schemas/battle-presentation-event.schema.json`](schemas/battle-presentation-event.schema.json) et [`BATTLE_PRESENTATION_EVENT_SCHEMA_VALIDATION.md`](BATTLE_PRESENTATION_EVENT_SCHEMA_VALIDATION.md). Le catalogue fonctionnel des types reste la référence pour leur signification et leur déclenchement.
+
+
+## Correspondance des événements et des ressources
+
+La matrice de correspondance entre événements, familles d'animations, bruitages et fallbacks est définie dans [`BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md`](BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md). Elle est documentaire : elle ne déclare aucun média acquis ou validé.
