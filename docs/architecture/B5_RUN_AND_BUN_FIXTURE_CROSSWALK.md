@@ -145,3 +145,22 @@ La source détaillée des couches est [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.
 Pour les fixtures de récupération, enregistrer aussi le rendement de soin utilisé, les dégâts entrants projetés, les conditions bloquantes, le chemin de décision du prédicat « Should AI Recover » et le score final de Recover/Rest. Les seuils aux bornes non spécifiées dans la source ne doivent pas être transformés en attentes numériques.
 
 Ce schéma rend les calculs auditables sans présumer des valeurs des deux profils. Il n'autorise pas l'utilisation d'informations cachées du joueur.
+
+## Étape 8 — Couverture des moves spéciaux
+
+Le catalogue détaillé est dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §8. Il permet de préciser les cas candidats suivants, à instancier seulement si le contenu Sunset Arise les rend applicables :
+
+| Famille | Règle source à vérifier | Risque de mauvaise interprétation |
+|---|---|---|
+| Pursuit | seuils PV, K.-O., vitesse et cumul | omettre le +3 vitesse ou doubler le bonus K.-O. |
+| Sucker Punch | utilisation au tour précédent et pénalité 50 % | dépendre à tort de la réussite/échec précédente |
+| Fell Stinger | stage Attaque, K.-O., vitesse, score total | ajouter deux fois le score générique |
+| Future Sight | état de vitesse/survie et bonus spécial | confondre K.-O. différé et K.-O. immédiat |
+| Relic Song | forme Meloetta et bonus K.-O. | ignorer la forme ou le cumul |
+| Rollout | score fixe +7 | lui appliquer le calcul standard de dégâts/K.-O. |
+| Counter/Mirror Coat | split pur, survie, Sturdy/Sash, statuts | traiter une cible mixte comme mono-split |
+| Shell Smash | survie après baisse, White Herb, stages | calculer uniquement sur l'état initial |
+| Belly Drum | incapacité cible, survie, Sitrus Berry | ignorer le soin d'objet |
+| Coaching | partenaire, stages, Contrary, double | évaluer le move sans son partenaire |
+
+Les tests devront enregistrer score spécial et score générique dans des champs séparés et marquer chaque règle comme additive, total spécial, fixe ou pénalité. Les scores attendus restent soumis à P1.
