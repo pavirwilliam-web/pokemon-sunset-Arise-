@@ -149,3 +149,8 @@ La proposition B4 §2.2.1 sur l'absence de participation rétroactive doit disti
 
 
 - **2026-12-21 — Décision P1.14-C :** le propriétaire approuve la direction d'un système de récolte/fabrication riche en ressources obtenables et utiles. La spécification `CRAFTING_AND_HARVESTABLE_RESOURCES_SPECIFICATION.md` est créée. Les recettes Z non vérifiées ne sont pas affirmées ; les fumigènes dépendant d'une mise en scène 3D sont exclus du catalogue de base 2D. Les détails de contenu restent à compléter.
+
+
+### Complément P1.11 — profils IA Run & Bun (21 décembre 2026)
+
+Le brief d'arbitrage propriétaire `P1_11_B5_RUN_AND_BUN_AI_PROFILE_DECISION_BRIEF.md` rassemble neuf décisions fonctionnelles sur les deux profils demandés : définition du profil inspiré, périmètre de fidélité, scoring offensif, actions non offensives, remplacement Post-KO, bonus d'espèces, switch volontaire, doubles et départage. Ces questions ne remplacent pas P1-11-A/B, qui restent consacrées à la connaissance préalable de l'équipe et à l'étendue du scouting. Aucune option n'est approuvée par la création du brief ; le comportement conservatoire de la matrice d'accès reste applicable jusqu'à arbitrage explicite.
