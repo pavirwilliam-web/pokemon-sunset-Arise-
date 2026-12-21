@@ -87,10 +87,13 @@ B5 §1.4 est harmonisé avec §§8.2 et 10 : la connaissance complète préalabl
 
 | ID | Décision / entrée | Choix ou pièce attendue | État en attendant |
 |---|---|---|---|
-| P1-15-A | Cycle de vie des quêtes | Pour chaque type : échec, abandon, reprise, répétition, expiration et simultanéité. | Seules les règles déjà présentes dans B2/B4 restent actives. |
-| P1-15-B | Prérequis et chaînes | Fournir les règles de déblocage, prérequis, branches et dépendances. | Aucune chaîne de quête inventée. |
-| P1-15-C | Niveaux du protagoniste | Seuils d'EXP, récompenses et déblocages pour les niveaux 1 à 5. | Le plafond de niveau 5 est établi ; seuils et récompenses restent inconnus. |
-| P1-15-D | Gestion d'équipe/PC | Source décrivant les services, conditions d'accès et effets sur la campagne/les quêtes. | Aucun service supplémentaire présumé. |
+| P1-15-A | Échec, abandon, suspension et reprise | Définir les états/transitions applicables, les conditions d'échec/abandon et la conservation de progression. | Aucun état ou reset non documenté n'est appliqué. |
+| P1-15-B | Sémantique des objectifs | Définir séquence/parallélisme, règles tous/alternatifs, objectifs facultatifs/cachés et conditions d'échec, ou les laisser propres à chaque quête sourcée. | Seuls le suivi des objectifs et des conditions sont établis ; agrégation inconnue. |
+| P1-15-C | Prérequis, branches et chaînes | Fournir les conditions de déblocage, dépendances et règles de branches. | Aucune chaîne de quête inventée. |
+| P1-15-D | Quêtes simultanées et journal | Confirmer une limite de quêtes en cours, la coexistence des objectifs et les règles de priorité/affichage si elles existent. | Le joueur choisit quand réaliser les quêtes attribuées ; aucune limite n'est présumée. |
+| P1-15-E | Répétition, expiration et réinitialisation | Définir les quêtes uniques/répétables, fenêtres temporelles éventuelles et conditions de reset. | Aucun délai, calendrier ou renouvellement inventé. |
+| P1-15-F | Niveaux du protagoniste | Seuils d'EXP, récompenses et déblocages pour les niveaux 1 à 5. | Le plafond de niveau 5 est établi ; seuils et récompenses restent inconnus. |
+| P1-15-G | Gestion d'équipe/PC | Source décrivant les services, conditions d'accès et effets sur la campagne/les quêtes. | Aucun service supplémentaire présumé. |
 
 ## 8. Entrées requises pour P1.16
 
@@ -137,3 +140,5 @@ Le scénario principal est confirmé comme déjà préparé par le propriétaire
 La proposition B4 §2.2.1 sur l'absence de participation rétroactive doit distinguer le statut de participant et le statut de réserviste au moment du K.-O. Un Pokémon admissible déjà présent dans l'équipe au moment du K.-O. peut recevoir la part de réserve prévue, même s'il entre sur le terrain plus tard ; son entrée ultérieure ne le transforme pas en participant pour ce K.-O. Un Pokémon ajouté à l'équipe après le K.-O. ne doit pas être ajouté rétroactivement au calcul de réserve dans la proposition actuelle. Cette distinction attend confirmation du propriétaire.
 
 - **2026-12-21 — Version 1.15 :** ajout de P1-04-H, arbitrage sur la hiérarchie entre invariants, exceptions scénaristiques, règles par famille et règles globales ; la hiérarchie candidate est explicitement non approuvée.
+
+- **2026-12-21 — Version 1.17 :** création de `P1_15_QUEST_LIFECYCLE_DECISION_BRIEF.md` et décomposition des arbitrages P1.15 en sept décisions A–G : cycle de vie, objectifs, prérequis/branches, simultanéité, répétition/expiration, progression du protagoniste et services équipe/PC. Aucune option n'est approuvée.
