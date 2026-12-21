@@ -1,0 +1,72 @@
+name: REUNION_DX_MEGA_EVOLUTION_AUDIT
+
+on:
+  workflow_dispatch:
+    inputs:
+      mega_folder_url:
+        description: "MEGA shared folder URL (same source as the general Re:Union DX scan)"
+        required: true
+        type: string
+      max_download_gb:
+        description: "Maximum total download size in GB (safety limit)"
+        required: true
+        type: choice
+        options: ["2", "4", "8", "10"]
+        default: "8"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reunion-dx-mega-evolution-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Audit Mega Evolution resources and mechanics
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MEGA folder reader and image metadata support
+        run: |
+          npm install --no-save --no-package-lock megajs@1.3.10
+          python -m pip install --disable-pip-version-check Pillow==11.1.0
+      - name: Download shared MEGA folder
+        env:
+          MEGA_FOLDER_URL: ${{ inputs.mega_folder_url }}
+          MAX_DOWNLOAD_GB: ${{ inputs.max_download_gb }}
+        run: node scripts/reunion_dx/download_mega_folder.mjs
+      - name: Safely extract ZIP archives and create base inventory
+        run: python scripts/reunion_dx/analyze_resources.py
+      - name: Inspect Mega Evolution assets and mechanics
+        run: python scripts/reunion_dx/analyze_mega_evolution.py
+      - name: Upload Mega Evolution audit reports only
+        uses: actions/upload-artifact@v4
+        with:
+          name: reunion-dx-mega-evolution-audit
+          path: |
+            work/reunion-dx/reports/REUNION_DX_MEGA_EVOLUTION_REPORT.md
+            work/reunion-dx/reports/REUNION_DX_MEGA_EVOLUTION_ASSETS.csv
+            work/reunion-dx/reports/REUNION_DX_MEGA_EVOLUTION_EVIDENCE.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Summarize audit
+        if: always()
+        run: |
+          {
+            echo "## Re:Union DX — Mega Evolution audit"
+            echo ""
+            echo "- Only audit reports are uploaded; raw game files and extracted assets are not published as artifacts."
+            echo "- No game code or executable is run."
+            echo "- Asset reuse and compatibility require separate review."
+          } >> "$GITHUB_STEP_SUMMARY"
