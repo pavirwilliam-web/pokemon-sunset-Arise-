@@ -234,7 +234,7 @@ Les seuils de décision et les pondérations restent des paramètres de profil �
 
 ### 8.2 Informations connues par l'IA — réserve à arbitrer
 
-Le §1.4 permet aux profils avancés d'exploiter les données de l'équipe du joueur (Pokémon, statistiques, attaques et talents), tandis que le §10 interdit l'accès aux informations cachées ou non révélées. Ces deux règles doivent être conciliées dans les données de rencontre avant de fixer les profils concrets.
+Le §1.4 présente la connaissance préalable de l'équipe complète du joueur (Pokémon, statistiques, attaques et talents) comme une option avancée proposée, inactive par défaut et soumise à décision du propriétaire. Le §10 interdit l'accès aux informations cachées ou non révélées. Il n'existe donc pas de droit d'accès général à l'équipe complète : seule une autorisation de scouting explicitement approuvée et déclarée dans les données de rencontre pourrait étendre les informations accessibles au profil concerné.
 
 En attendant un arbitrage du propriétaire :
 - l'IA peut utiliser l'état courant du combat et les informations effectivement révélées ou visibles selon les règles de combat ;
