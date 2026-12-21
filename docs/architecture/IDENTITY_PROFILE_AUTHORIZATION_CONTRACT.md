@@ -124,6 +124,27 @@ Le service doit vérifier les droits et les préconditions au point d'effet. Une
 - Pour une opération multi-domaines/saga, chaque étape durable vérifie l'époque d'autorisation ; après révocation, aucune nouvelle étape protégée ne peut être lancée. Une procédure de reprise/compensation documentée traite l'opération partielle sans recréer le droit révoqué.
 - Le propriétaire logique de la ressource décide du commit final ; la propagation technique de l'époque et les garanties transactionnelles sont définies en P2/P4, sans seuil de délai inventé.
 
+
+### 5.2 Matrice d'idempotence et de préconditions par opération
+
+| Opération | Clé d'idempotence | Précondition/contrôle de version | Répétition identique | Conflit ou état différent |
+|---|---|---|---|---|
+| Création de profil | Identifiant d'opération stable fourni pour la demande | Compte authentifié ; quota atomique ; état de compte autorisé | Retourner le profil/résultat déjà créé sans créer de doublon | Rejeter si la même clé porte une charge différente ou si le quota n'est plus disponible |
+| Renommage de profil | Identifiant d'opération stable | Propriété du profil et version courante attendue | Retourner le résultat déjà enregistré | Rejeter comme conflit si la version a changé ; ne pas écraser un renommage concurrent |
+| Suppression de profil | Identifiant d'opération stable | Propriété, cible immuable, confirmation et état de profil attendu | Retourner l'état de suppression déjà enregistré | Rejeter une demande contradictoire ; ne pas supprimer un autre profil |
+| Liaison/déliaison d'identité | Identifiant d'opération stable lié à l'identité cible | Preuve récente, confirmation requise et état de liaison attendu | Retourner le statut PENDING/ACTIVE/REVOKED déjà enregistré | Rejeter si l'identité cible ou le payload diffère ; ne pas activer une liaison non confirmée |
+| Ajout/révocation d'installation | Identifiant d'opération stable lié à l'installation | Session valide, preuve/confirmation requise, époque d'autorisation courante | Retourner le statut déjà enregistré | Rejeter une transition incompatible ou un état d'autorisation périmé |
+| Renouvellement/révocation de session | Identifiant d'opération stable lié à la session et à la preuve | Session/credential courant non révoqué ; version/époque attendue | Retourner le statut de renouvellement/révocation existant | Rejeter la réutilisation d'une preuve consommée ou d'une époque périmée |
+| Promotion/restauration de sauvegarde | Identifiant d'opération stable | Compte/profil/lignée autorisés ; révision parente égale à la tête courante ; version attendue | Retourner la promotion déjà commise | Rejeter un parent obsolète ou un conflit de lignée ; ne jamais déplacer silencieusement la tête vers le passé |
+| Récupération de compte | Identifiant d'opération stable de récupération | Challenge valide, non expiré/non consommé, lié au compte et à l'opération | Retourner le même état de récupération | Rejeter challenge rejoué, expiré ou lié à une autre opération |
+
+Règles transversales :
+- L'identifiant d'opération est associé au type d'opération, au compte/ressource ciblés et à une empreinte canonique du payload ; même identifiant + même empreinte retourne le résultat existant, même identifiant + empreinte différente est un conflit.
+- La clé doit rester consultable pendant toute la fenêtre où une répétition/reprise est autorisée. La durée exacte de rétention, distincte selon le risque et le coût de chaque opération, est un arbitrage propriétaire.
+- Une réponse perdue ne justifie pas de créer une nouvelle opération : le client consulte le statut de la clé initiale.
+- Les opérations multi-domaines conservent un statut durable par étape et une règle de reprise/compensation ; l'idempotence d'une étape ne doit pas être confondue avec l'atomicité de l'ensemble.
+- Les préconditions et l'autorisation sont revérifiées au point d'effet durable ; une précondition satisfaite lors de l'ouverture de l'écran ne vaut pas autorisation au moment du commit.
+
 ## 6. Erreurs et réponses minimales
 
 Les réponses doivent distinguer, sans fuite d'information :
