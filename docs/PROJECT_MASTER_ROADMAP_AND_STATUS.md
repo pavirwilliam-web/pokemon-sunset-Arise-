@@ -325,3 +325,13 @@ Le pack V1.8 ajoute à BA-GAME-12 des cas B8 couvrant l'événement post-Méga u
 La couverture B2/B3 avait également été élargie en V1.7. Ces cas sont des fixtures documentaires source-dérivées ; la compatibilité complète du catalogue de formes, la prise en charge du simulateur, le stockage et les séquences de tour ne sont pas démontrés.
 
 **État officiel inchangé :** P2.10 ouverte ; P2 reste 4/19. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
+
+
+## 23. Fixtures B4/B5 — actualisation des sources et chronologie EXP — 21 décembre 2026
+
+Après les modifications de B4 et B5 par Lia numéro deux, les SHA de ces deux sources ont été rafraîchis dans le pack de fixtures V1.9 et le manifeste du catalogue CR-10.
+
+- **B4 :** la participation est évaluée pour chaque K.-O. ; un Pokémon entré après un K.-O. ne reçoit pas de gain rétroactif ; un participant remplacé qui porte le K.-O. reste la référence de l'enveloppe de réserve s'il n'est pas K.-O. ; les vecteurs Multi Exp activé/désactivé sont distingués. Les propositions `floor`, reliquat, `s=1`, admissibilité niveau 100 et certains K.-O. restent soumises à approbation propriétaire.
+- **B5 :** §8.2 précise que l'accès anticipé à l'équipe complète du joueur n'est possible que par un scouting explicitement approuvé et déclaré dans les données de rencontre. La fixture IA par défaut reste alignée sur l'absence de connaissance cachée.
+
+**État officiel :** BA-06 partiel ; P2.10 reste ouverte ; P2 reste 4/19. Aucun test pratique n'a été effectué.
