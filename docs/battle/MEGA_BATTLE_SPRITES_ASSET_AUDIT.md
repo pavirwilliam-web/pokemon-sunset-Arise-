@@ -307,6 +307,21 @@ Les fichiers sont des PNG transparents et lisibles, mais **ils ne sont pas prêt
 Aucune conversion, découpe, compression, copie ou modification d'asset n'a été effectuée. Les fichiers du dépôt source restent intacts. Le contrôle de cette étape porte sur l'intégrité et les en-têtes des 160 PNG ; il ne remplace pas une inspection visuelle de chaque frame ni un test dans le moteur final.
 
 
+## 11. Contrôle statique des sprites de Primo-Résurgence
+
+Le contrôle récursif de l'arborescence assets/pokemon/showdown/ sur main retrouve les quatre variantes attendues pour les deux formes :
+
+| Forme | ID PokeAPI | Face | Dos | Face shiny | Dos shiny | Résultat de présence |
+|---|---:|---|---|---|---|---|
+| Kyogre-Primo (kyogre-primal) | 10077 | 10077.gif | back/10077.gif | shiny/10077.gif | back/shiny/10077.gif | 4/4 chemins présents |
+| Groudon-Primo (groudon-primal) | 10078 | 10078.gif | back/10078.gif | shiny/10078.gif | back/shiny/10078.gif | 4/4 chemins présents |
+
+**Résultat : 8 chemins GIF présents.** Il s'agit d'un inventaire statique des chemins du dépôt, pas d'une validation visuelle ou runtime. Les dimensions, la transparence, le nombre de frames, la cadence, la qualité des variantes shiny et la compatibilité avec le futur moteur n'ont pas été contrôlés dans cette passe.
+
+Les droits des GIF Primo doivent être rattachés à la provenance et à l'autorisation du lot Showdown correspondant ; la déclaration rapportée pour les sprites Showdown ne remplace pas une preuve de droits individualisée. Aucun asset n'a été copié, modifié ou importé.
+
+**Animation dédiée :** la recherche des chemins de l'arborescence dont le nom associe Méga/Primo à animation/scène/cinématique n'a retourné aucun asset dédié. Les GIF de combat ne remplacent pas les séquences de transformation définies dans B7 et dans la spécification Primo.
+
 ## 10. Fonctionnement des animations de sprites dans EBDX
 
 ### 10.1 Chargement et sélection des fichiers
