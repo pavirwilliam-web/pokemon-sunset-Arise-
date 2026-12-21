@@ -1,0 +1,108 @@
+name: Recover missing Gen 9 Pokémon assets (906-1025)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pokemon-gen9-missing-assets
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download missing Gen 5 battle GIFs for the 14 identified species
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE"
+          DEST="$ROOT/assets/pokemon/showdown"
+          REPORT="$ROOT/bibliotheque/01_POKEMON/RECUPERATION_GEN9_906_1025.md"
+          mkdir -p "$DEST/back" "$DEST/shiny" "$DEST/back/shiny"
+          IDS=(990 991 992 993 994 995 1006 1008 1010 1017 1022 1023 1024 1025)
+          BASE="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated"
+          : > "$RUNNER_TEMP/gif-results.tsv"
+          for id in "${IDS[@]}"; do
+            for variant in front back shiny back_shiny; do
+              case "$variant" in
+                front) rel="$id.gif"; dest="$DEST/$id.gif" ;;
+                back) rel="back/$id.gif"; dest="$DEST/back/$id.gif" ;;
+                shiny) rel="shiny/$id.gif"; dest="$DEST/shiny/$id.gif" ;;
+                back_shiny) rel="back/shiny/$id.gif"; dest="$DEST/back/shiny/$id.gif" ;;
+              esac
+              if [ -s "$dest" ]; then
+                printf '%s\t%s\t%s\n' "$id" "$variant" "already-present" >> "$RUNNER_TEMP/gif-results.tsv"
+                continue
+              fi
+              tmp="$RUNNER_TEMP/$id-$variant.gif"
+              if curl --fail --location --silent --show-error --retry 3 "$BASE/$rel" -o "$tmp"; then
+                if file "$tmp" | grep -qi 'GIF image data'; then
+                  install -D "$tmp" "$dest"
+                  printf '%s\t%s\t%s\n' "$id" "$variant" "downloaded" >> "$RUNNER_TEMP/gif-results.tsv"
+                else
+                  rm -f "$tmp"
+                  printf '%s\t%s\t%s\n' "$id" "$variant" "invalid-format" >> "$RUNNER_TEMP/gif-results.tsv"
+                fi
+              else
+                printf '%s\t%s\t%s\n' "$id" "$variant" "source-missing" >> "$RUNNER_TEMP/gif-results.tsv"
+              fi
+            done
+          done
+          mkdir -p "$(dirname "$REPORT")"
+          {
+            echo "# Récupération des ressources Pokémon 906–1025"
+            echo
+            echo "Exécution : $GITHUB_RUN_ID"
+            echo
+            echo "## GIF de combat pixel art 5G"
+            echo
+            echo "Source candidate : PokeAPI/sprites, dossier officiel Black & White animé. La présence et le format GIF sont contrôlés automatiquement ; la conformité visuelle 5G reste à valider."
+            echo
+            echo "| Dex | Variante | Résultat |"
+            echo "|---:|---|---|"
+            while IFS=$'\t' read -r id variant result; do
+              echo "| $id | $variant | $result |"
+            done < "$RUNNER_TEMP/gif-results.tsv"
+            echo
+            echo "## Sprites PC/équipe normaux (120 espèces)"
+            echo
+            echo "Aucun remplacement 3D HOME / artwork n'est accepté. Le dépôt contient actuellement le pack PokéSprite Gen 8, qui s'arrête avant les espèces 906–1025. Le dépôt amont PokéSprite consulté ne publie pas de dossier Gen 9 : ces 120 sprites ne sont donc pas téléchargés depuis une source vérifiée par ce workflow. Ils restent explicitement manquants, sans faux substitut."
+            echo
+            echo "## Overworlds et cris"
+            echo
+            echo "L'ancien audit de chemins les signalait présents pour 906–1025. Ce workflow ne les déclare pas conformes : directions, association espèce/fichier et intégrité audio doivent être revérifiées séparément."
+          } > "$REPORT"
+
+      - name: Validate downloaded GIF inventory and calculate checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          find assets/pokemon/showdown -type f -name '*.gif' -print0 | sort -z | xargs -0 -r sha256sum > "$RUNNER_TEMP/showdown-sha256.txt"
+          cp "$RUNNER_TEMP/showdown-sha256.txt" bibliotheque/01_POKEMON/RECUPERATION_GEN9_906_1025_SHA256.txt
+          DOWNLOADED=$(grep -c $'\tdownloaded$' "$RUNNER_TEMP/gif-results.tsv" || true)
+          echo "New GIFs downloaded: $DOWNLOADED" >> "$GITHUB_STEP_SUMMARY"
+          echo "PC/party sprites 906-1025: still missing; no 3D substitutions used." >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/gif-results.tsv" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit recovered GIFs and audit report
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pokemon/showdown bibliotheque/01_POKEMON/RECUPERATION_GEN9_906_1025.md bibliotheque/01_POKEMON/RECUPERATION_GEN9_906_1025_SHA256.txt
+          if git diff --cached --quiet; then
+            echo "No new GIF assets or report changes to commit."
+            exit 0
+          fi
+          git commit -m "Recover missing Gen 9 fifth-generation battle GIFs"
+          git push origin HEAD:main
