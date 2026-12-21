@@ -176,3 +176,8 @@ La couverture documentaire a été élargie aux formats simples/doubles/Prima 3v
 ### Mise à jour V1.7 — compléments B2/B3
 
 Le pack V1.7 étend B2 avec les frontières de priorité d'événement, fuite interdite, capture terminale, retour après victoire/défaite, sauvegarde manuelle bloquée, autosauvegarde stable et conservation des champs de campagne. B3 couvre maintenant des familles représentatives supplémentaires : restauration PV avec plafonnement, rappel valide/invalide, PP, remède de statut, hausse de statistique, protection d'équipe, objets de fuite et Cendre Sacrée exclue. Le catalogue CR-10 BA-GAME-03/04 référence ces IDs. Les séquences tactiques complètes et le stockage réel ne sont toujours pas spécifiés/testés ; aucune exécution n'a eu lieu.
+
+
+### Mise à jour V1.8 — B8 états et timing des transformations
+
+Le pack V1.8 ajoute des cas B8 pour l'événement post-Méga exactement une fois, l'absence de cet événement sur Primo-Résurgence, la conservation des statuts/états volatils, le non-rejeu des pièges d'entrée sur Méga-Évolution, l'ordre des pièges avant Primo, la différence de persistance après K.-O. (Méga réinitialisée, Primo conservée), le blocage de Méga sous Morphing/Imposteur, les changements de forme ordinaires sans consommation de Méga et la non-importation des règles de jauge Z-A. BA-GAME-12 référence ces cas. La matrice complète espèce/forme et la compatibilité du simulateur restent à vérifier ; aucune exécution n'a eu lieu.
