@@ -43,9 +43,9 @@ Aucune autre condition particulière de déclenchement n’est actuellement déf
 ## 4. Capture pendant un combat
 
 ### 4.1 Règles générales
-- La capture en combat reprend les règles traditionnelles Pokémon compatibles avec le référentiel retenu.
-- La capture critique est exclue.
-- Les facteurs classiques de capture (notamment les PV, le taux de capture de l’espèce, le type de Ball, les statuts et les bonus applicables) peuvent suivre les règles de référence compatibles.
+- La capture en combat suit les règles numériques et les facteurs définis dans `GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md` (B6, §§2.1–2.3).
+- La capture critique est exclue ; aucun tirage de capture critique ne doit être effectué.
+- Les cibles interdites et les restrictions propres aux rencontres sont définies au §4.4 et dans B6 §2.1. En cas de différence de niveau de détail, B6 est la référence détaillée de capture.
 
 ### 4.2 Échec et réussite
 - Une Poké Ball est consommée même si la tentative échoue.
@@ -63,18 +63,15 @@ La capture est interdite contre les Pokémon appartenant à un dresseur, les dom
 
 ## 5. Capture directe hors combat — mécanique originale
 
-- Le joueur peut lancer une Poké Ball sur un Pokémon sauvage visible sur la carte sans entrer dans le système de combat.
-- Le calcul de cette capture directe n’utilise ni les PV ni les statuts du Pokémon.
-- Les facteurs retenus sont :
-  1. la difficulté / le taux de capture de l’espèce ;
-  2. le niveau du Pokémon (un niveau plus élevé rend la capture plus difficile) ;
-  3. la qualité de la Poké Ball ;
-  4. le bonus temporaire éventuel d’un Parfum actif.
-- Les Parfums conservent leur utilité habituelle et reçoivent en plus cette fonction de bonus temporaire aux chances de capture directe hors combat.
-- La durée de ce bonus est mesurée en nombre de pas. Chaque pas réduit la durée restante ; le bonus cesse lorsque le compteur atteint zéro.
-- Les Parfums ne sont pas un nouvel objet : il s’agit d’une extension de l’objet existant.
+La capture directe est spécifiée dans `GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md` (B6, §§3–3.4). La présente section en rappelle uniquement le périmètre afin d’éviter une seconde définition des coefficients :
 
-Les valeurs numériques, coefficients et formules exactes restent à définir lors de la spécification du système de capture.
+- Le joueur peut lancer une Poké Ball sur un Pokémon sauvage visible sur la carte sans entrer dans le système de combat.
+- Le calcul n’utilise ni les PV ni les statuts du Pokémon ; il dépend de la difficulté de capture de l’espèce, du niveau ciblé, du multiplicateur de la Ball et du bonus temporaire d’un Parfum actif.
+- Les valeurs approuvées sont celles de B6 §3.2.1 : `P = min(95, C × B × L × F)` pour les Balls ordinaires, avec capture garantie par Master Ball ; le modificateur de niveau, le bonus de Parfum (`F = 1,25`) et sa durée de 100 pas y sont détaillés.
+- Un échec consomme la Ball, laisse le Pokémon sur la carte et permet une nouvelle tentative sans déclencher automatiquement un combat.
+- Une réussite capture le Pokémon sans combat et applique les mêmes règles de destination équipe/PC que la capture en combat.
+
+Les valeurs de difficulté par espèce et les éventuels multiplicateurs des autres Balls restent des données de contenu à établir ; ils ne remettent pas en cause la formule fonctionnelle déjà définie dans B6.
 
 ## 6. Apparitions massives
 
@@ -132,7 +129,7 @@ L’emplacement exact de la personne de soin dans chaque ville sera défini avec
 - La fuite est interdite.
 - Les autres paramètres de ces rencontres restent à définir.
 
-La gestion d’un éventuel dépassement du niveau maximal de référence (100) reste à décider avant implémentation.
+Le plafond de niveau 100 est déjà explicite dans la formule ci-dessus ; aucun dépassement au-delà du niveau 100 n’est prévu par cette règle.
 
 ## 11. Retour à l’exploration et persistance
 
