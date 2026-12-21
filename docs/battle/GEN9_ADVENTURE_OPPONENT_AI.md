@@ -209,6 +209,41 @@ Principes de contenu :
 
 Les profils exacts de chaque personnage seront associés à leurs équipes lorsque les données de contenu seront définies. Aucun personnage ne reçoit ici une équipe, un niveau ou une stratégie inventés.
 
+### 8.1 Méga-Évolution dans les décisions de l'IA
+
+La Méga-Évolution adverse est une décision tactique distincte du choix de l'attaque. Les conditions d'éligibilité, le dispositif du Dresseur, la Méga-Gemme ou l'exception Rayquaza, la limite d'une activation par Dresseur et par combat, ainsi que l'ordre Méga-Évolution puis attaque sont exclusivement définis dans `GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md` (B7).
+
+Pour chaque décision, l'IA ne peut considérer cette option que si toutes les conditions B7 sont réunies et si les données de la rencontre autorisent la transformation. Si elle est retenue, le Pokémon sélectionne néanmoins son attaque normalement pour le même tour ; l'activation ne remplace pas l'attaque et ne donne pas une action supplémentaire.
+
+L'évaluation tactique peut tenir compte :
+- du changement immédiat de statistiques, de type et de talent ;
+- de l'ordre d'action qui peut être modifié par la nouvelle Vitesse ;
+- des effets de talent déclenchés par l'acquisition de la forme, notamment les météos spéciales ;
+- de la cible et de l'attaque sélectionnées pour ce tour ;
+- de la valeur de conserver l'unique activation du Dresseur pour un tour ultérieur ;
+- des risques immédiats, des états du Pokémon et des restrictions de la rencontre.
+
+L'IA ne doit jamais :
+- Méga-évoluer un Pokémon non éligible ou sans le dispositif/objet requis ;
+- dépasser la limite B7 ou réactiver la transformation après son utilisation ;
+- traiter la Méga-Évolution comme un remplacement de l'attaque ;
+- supposer que tous les dresseurs ou Pokémon sauvages disposent de cette option ;
+- importer la jauge, la durée ou les réactivations de Pokémon Legends: Z-A : la règle Sunset Arise reste celle de B7.
+
+Les seuils de décision et les pondérations restent des paramètres de profil à calibrer. Cette section relie le comportement fonctionnel de B5 à la règle déjà approuvée de B7 ; elle ne crée pas une nouvelle mécanique de transformation.
+
+### 8.2 Informations connues par l'IA — réserve à arbitrer
+
+Le §1.4 permet aux profils avancés d'exploiter les données de l'équipe du joueur (Pokémon, statistiques, attaques et talents), tandis que le §10 interdit l'accès aux informations cachées ou non révélées. Ces deux règles doivent être conciliées dans les données de rencontre avant de fixer les profils concrets.
+
+En attendant un arbitrage du propriétaire :
+- l'IA peut utiliser l'état courant du combat et les informations effectivement révélées ou visibles selon les règles de combat ;
+- aucune information future, commande non révélée, tirage aléatoire, contenu de sac non déclaré ou donnée cachée ne peut être déduite ;
+- l'utilisation d'un relevé complet de l'équipe du joueur (espèces, statistiques, attaques et talents, y compris non révélés) reste une option de profil avancé non activée par défaut ;
+- chaque rencontre devra préciser si un renseignement préalable/scouting donne accès à des informations supplémentaires, et lesquelles.
+
+**Décision propriétaire requise :** confirmer si les profils tactiques avancés peuvent connaître l'équipe complète du joueur avant qu'elle soit révélée en combat, ou s'ils doivent rester limités aux informations déjà observées et aux données explicitement obtenues par scénario. Ce choix affecte l'équité et le niveau tactique, pas les règles de calcul du combat.
+
 ## 9. Hasard, reproductibilité et équité
 
 - Le hasard peut intervenir pour départager plusieurs actions de valeur comparable et dans les comportements explicitement aléatoires.
