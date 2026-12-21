@@ -110,3 +110,38 @@ Ce document identifie les abus susceptibles de compromettre l'identité d'un com
 **À arbitrer :** mécanismes concrets, politiques de session, stockage, rétention, accès opérateur et exigences dépendant des appareils cibles.  
 **Non réalisé :** aucun audit dynamique, test d'intrusion, fuzzing, test de concurrence, POC, code, intégration ou déploiement.  
 **Autorisation :** ce document n'autorise aucune vérification pratique. Les SEC-ID-01 à SEC-ID-10 nécessitent un GO distinct du propriétaire. La sécurité Wi-Fi/Bluetooth local reste à analyser séparément.
+
+
+## 9. Complément P2.09 — menaces spécifiques aux échanges Pokémon
+
+Ce complément ajoute les menaces propres à une transaction d'échange à deux participants. Il s'appuie sur `POKEMON_TRADE_TRANSACTION_CONTRACT.md`. Il ne remplace pas les menaces générales d'identité, de profil, de session et de sauvegarde.
+
+| ID | Menace | Effet redouté | Contrôle conceptuel requis |
+|---|---|---|---|
+| TH-TRA-01 | Falsification du profil ou du propriétaire d'un Pokémon | Vol ou transfert d'un Pokémon appartenant à un autre compte | Dériver l'acteur de la session vérifiée ; vérifier les deux relations profil-compte et la propriété métier côté service. |
+| TH-TRA-02 | Double dépense / réservation concurrente | Un même Pokémon est engagé dans plusieurs échanges ou opérations incompatibles | Réservation exclusive liée à la transaction et revalidation au commit. |
+| TH-TRA-03 | Modification des termes après consentement | Un joueur reçoit un Pokémon différent de celui qu'il a confirmé | Confirmation liée à `terms_version` ; toute modification invalide les confirmations précédentes. |
+| TH-TRA-04 | Confirmation rejouée ou forgée | Commit sans consentement actuel des deux participants | Vérifier la session, l'acteur, la transaction et la version exacte des termes pour chaque confirmation. |
+| TH-TRA-05 | Course expiration / annulation / commit | Réservation libérée puis transférée, ou échange partiel | Sérialiser les transitions terminales et le commit au même point d'autorité durable. |
+| TH-TRA-06 | Coupure ou crash entre les deux transferts | Duplication, perte ou propriété asymétrique | Commit tout-ou-rien et récupération durable ; aucun état intermédiaire exposé comme réussi. |
+| TH-TRA-07 | Rejeu de commande ou réponse perdue | Double transfert ou transaction fantôme | `operation_id` stable, empreinte canonique, statut durable consultable et résultat idempotent. |
+| TH-TRA-08 | Révocation de session en cours d'échange | Un participant révoqué finalise une mutation protégée | Recontrôle de l'autorisation au point d'effet durable selon le contrat identité. |
+| TH-TRA-09 | Fuite d'informations de transaction | Révélation des Pokémon, profils ou activités privés à un tiers | Contrôle d'accès à chaque lecture ; réponses minimales et notifications en liste blanche. |
+| TH-TRA-10 | Abus d'invitations et de transactions | Spam, harcèlement, épuisement de capacité ou contention de réservations | Limitation de débit, contrôle des invitations, blocage/consentement et politique de réservation à mesurer. |
+
+### 9.1 Vérifications futures proposées
+
+| ID | Vérification | Critère de réussite | Prérequis |
+|---|---|---|---|
+| SEC-TRA-01 | Propriété inter-comptes | Un compte ne peut offrir ni transférer un Pokémon qui n'appartient pas au profil autorisé. | Backend et fixtures de profils sélectionnés. |
+| SEC-TRA-02 | Réservation concurrente | Un Pokémon ne peut être réservé dans deux transactions incompatibles. | Mécanisme de réservation candidat. |
+| SEC-TRA-03 | Version des termes | Une confirmation ancienne ou attachée à une autre version ne permet aucun commit. | Contrat et interface de confirmation stabilisés. |
+| SEC-TRA-04 | Double consentement | Aucun transfert si une seule partie a confirmé ou si une confirmation est révoquée/invalide. | Session et commandes d'échange disponibles. |
+| SEC-TRA-05 | Course expiration/commit | Un seul état terminal gagne ; réservations et propriété restent cohérentes. | Stockage transactionnel candidat. |
+| SEC-TRA-06 | Crash pendant commit | Les deux transferts sont visibles ensemble ou aucun ne l'est. | Protocole de commit/reprise implémenté dans un POC autorisé. |
+| SEC-TRA-07 | Idempotence | Répétition identique sans double effet ; même clé avec charge différente refusée. | Registre d'opérations durable. |
+| SEC-TRA-08 | Révocation | Une révocation effective avant le point d'effet bloque le commit. | Politique d'autorisation et de révocation décidée. |
+| SEC-TRA-09 | Confidentialité | Aucun tiers non autorisé ne peut lire les termes ou détails privés d'un échange. | Matrice d'accès et canaux inspectables. |
+| SEC-TRA-10 | Anti-abus | Les limites et protections définies empêchent le spam au seuil accepté. | Seuils, budget et politique support arbitrés. |
+
+**Statut :** menaces et vérifications proposées au niveau documentaire uniquement. Aucune SEC-TRA n'a été exécutée ; tout POC ou test pratique exige un GO distinct. Les règles d'éligibilité Pokémon restent dépendantes de P1.
