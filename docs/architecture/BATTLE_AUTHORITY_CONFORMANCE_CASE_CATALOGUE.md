@@ -225,3 +225,43 @@ A set comparison of the complete catalogue and fixture pack found 209 distinct f
 | BA-GAME-12 (B8) | `BA-FX-B8-FLOETTE-ETERNAL-01`, `BA-FX-B8-FLOETTE-ORDINARY-REJECT-01`, `BA-FX-B8-ZYGARDE-COMPLETE-01`, `BA-FX-B8-CHARIZARD-X-Y-DATA-01`, `BA-FX-B8-MEGA-POST-EVENT-ONCE-01`, `BA-FX-B8-PRIMAL-NO-POST-MEGA-01`, `BA-FX-B8-MEGA-KEEP-STATUS-01`, `BA-FX-B8-MEGA-ENTRY-HAZARD-01`, `BA-FX-B8-PRIMAL-ENTRY-HAZARD-ORDER-01`, `BA-FX-B8-MEGA-KO-RESET-01`, `BA-FX-B8-PRIMAL-KO-PERSIST-01`, `BA-FX-B8-TRANSFORMED-MEGA-BLOCK-01`, `BA-FX-B8-ORDINARY-FORM-NO-MEGA-COUNTER-01`, `BA-FX-B8-ZA-MEGA-RULE-EXCLUDED-01` | Form compatibility and transformation-state variants; complete source/form catalogue and runtime compatibility remain open. |
 
 **Inventory result:** all 209 distinct fixture IDs defined in V1.18 are now discoverable through an explicit catalogue reference: 129 original references plus 80 supplemental references. The 80 supplemental IDs map to existing BA-GAME-01/03/04/07/10/11/12 cases; no new independent test case is implied. The five owner-dependent B4 fixtures remain blocked/conditional as stated in pack §4.4. This is a documentary cross-reference only; no fixture was executed and BA-06/P2.10 remain open.
+
+
+## 9. Source-section conformance audit — B1–B8
+
+**Audit basis:** the nine functional source documents pinned in §6 were fetched from `main` and their current blob SHAs were compared with the manifest. All nine match the pinned values. The mapping below checks whether the catalogue points to the relevant source rule families and whether its current documentary fixtures can legitimately claim full coverage. It does not certify implementation or exhaustively validate every arithmetic vector.
+
+| Domain / case | Source sections checked | Catalogue/fixture correspondence | Audit result and remaining boundary |
+|---|---|---|---|
+| B1 — BA-GAME-01 | B1 §§2–6.1, 8–9 | Single/double defaults, Prima 3v3 selection and Prima adaptive level boundary fixtures. | **Source-aligned for stated cases.** N=97–100 boundary coverage exists. Concrete encounter rosters remain content data; no unsupported format is inferred. |
+| B1 — BA-GAME-02 | B1 §§5.2–5.5, 8–9 | Dominant level, restrictions, one-time 50% threshold and ally-entry fixtures. | **Partial by design.** The exact stat stages for each Dominant and delayed-ally implementation mode are not source-complete; catalogue correctly leaves them owner/technical dependent. |
+| B2 — BA-GAME-03 | B2 §§1–4, 7–12 | Trigger, capture, escape, terminal outcome, defeat, return and save-boundary fixtures. | **Documentary coverage of listed lifecycle rules.** B2 §12.4 and exact tactical turn/event scheduler remain unresolved; fixtures do not prove persistence serialization or crash recovery. |
+| B3 — BA-GAME-04 | B3 §§1–10 and §11 inventory | HP/PP restoration, revive, status, stat-stage, escape, capture restriction and action-consumption fixture families. | **Representative family coverage, not a complete item catalogue.** Individual item availability in Sunset Arise and any unlisted item-specific effects remain separate content/functional checks. |
+| B4 — BA-GAME-05/06/07 | B4 §§2.1–2.5, 3–6, 10 | Participant eligibility, reserve envelope, EV separation, Gen V formula vectors, level-up chronology and conditional rounding cases. | **Mixed status.** Participant/EV principles and explicit examples are documented. B4 §2.2.1–§2.2.2 decisions (rounding/remainder, level-100 reserve, residual/simultaneous KO and s=1 interpretation) remain conditional; do not mark those fixtures as approved expected behavior. |
+| B5 — BA-GAME-08/13 | B5 §§1–3.5, 4–10, 11–13 | Information projection, legal-action filtering, tactical candidate families, doubles, switching, items, Mega comparison and RNG tie-break. | **Boundary and pipeline documented; calibration incomplete.** B5 §§3.3, 8, 12–13 leave weights, thresholds, profiles, reveal/scouting decisions and benchmark quality unresolved. No claim of tactical strength or Run & Bun parity is made. |
+| B6 — BA-GAME-09/10 | B6 §§2.1–2.4, 3.1–3.4, 5–7 | Battle capture and direct overworld capture are represented as separate formula paths, with numeric vectors and exclusions. | **Formula-level documentary coverage.** Species/zone-specific content and runtime RNG/shake-resolution behavior remain separate; direct capture must not read HP/status. |
+| B7 — BA-GAME-11 | Mega §§1–9.3; Primal §§1–8.1 | Mega activation, once-per-battle limit, stone/device gates, Primal identity, catalogue counts and known data gaps. | **Representative reference coverage.** Official reference counts and technical form rows are not equivalent to Sunset Arise availability. Final roster, unresolved data, rights/assets and simulator compatibility remain open. |
+| B8 — BA-GAME-12 | Form compatibility §§1–7; Mega §8; Primal §§4–8.1 | State layers, weather priority, form persistence, stacking rejection, non-transfer and transformation event timing. | **Representative interaction coverage.** Complete per-species/form data and runtime simulator compatibility remain open. |
+
+### 9.1 Cross-source consistency checks
+
+The following joins were checked against the current source wording:
+
+1. **B1 → B2 → Authority admission:** encounter format and adaptive levels are fixed from the encounter-start snapshot; the Authority must not recalculate them from later player-team changes. This is represented by the admission snapshot cross-domain fixture.
+2. **B2 → B3 → Authority action resolution:** B3 item use consumes the acting Pokémon's action only when the use is valid under the item rules; the double-battle cross-domain fixture preserves the partner's independent action. Exact global turn ordering remains unresolved and is not inferred.
+3. **B2 → B4 → persistence:** each KO is a reward/progression event; participation is evaluated for that KO and stable return/save boundaries remain B2-owned. The conditional Multi Exp arithmetic is not promoted to a normative result.
+4. **B5 → Authority:** AI output is a proposed command, not authority; observation permissions and legal-action filtering precede scoring, and the Authority revalidates against current state. The tactical score is not treated as a command authorization.
+5. **B6 → B2:** battle capture and direct overworld capture are distinct paths; B2 encounter restrictions take precedence over a generic capture calculation.
+6. **B7 → B8 → Authority:** Mega and Primal remain distinct transformations; entity-bound form/state and one-time side effects are preserved without inventing unsupported stacking or transfer.
+
+No direct contradiction was identified in these six joins from the reviewed source sections. This is a bounded documentary review, not a claim that every clause or all source documents outside the listed sections have been exhaustively proved consistent.
+
+### 9.2 Documentary exit assessment
+
+- **Mapped:** all nine functional source documents are pinned to the current source SHAs listed in §6.
+- **Mapped:** BA-GAME-01 through BA-GAME-13 have source-domain associations and fixture references.
+- **Conditionally mapped:** owner-dependent B1/B4/B5/content inputs remain explicit and blocked where required.
+- **Not closed:** full B3 item-by-item catalogue completeness, B5 numerical calibration/benchmark, B7/B8 final roster and form-data completeness, B2 scheduler and persistence implementation, and the protocol approval/physical proof gaps GAP-01–03.
+- **Execution status:** no executable tests, POC, benchmark, simulator run, concurrency proof or practical validation were performed by this audit.
+
+**Conclusion:** the source-to-case documentary mapping is improved and the six reviewed cross-domain joins show no direct contradiction. BA-06 remains partial and P2.10 remains open; this section does not satisfy the full documentary exit condition in §5.
