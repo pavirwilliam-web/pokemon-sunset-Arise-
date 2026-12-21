@@ -468,9 +468,9 @@ Ces points sont des critères futurs. Aucun test pratique n'est effectué ou aut
 - Réconciliation documentaire : publiée et intégrée dans les contrats ci-dessus.
 - Modèle compte/profil/sauvegarde : conservé ; ses éléments déjà couverts ne sont pas réécrits inutilement.
 - Identité, profils, synchronisation, échanges, combats, présence et sessions locales : contrats conceptuels précisés, non implémentés.
-- Backend, fournisseur d'identité, base de données, protocole, modèle d'autorité des combats et transport local : toujours non sélectionnés.
+- Nakama est le backend de référence provisoire ; le schéma de stockage détaillé, les protocoles, le modèle d'autorité des combats et le transport local restent à préciser et à valider.
 - Scénario/Pokédex régional : toujours en attente des fichiers du propriétaire.
-- Architecture cible : non sélectionnée et non validée.
+- Architecture de référence provisoire GDevelop + Nakama + Battle Engine Adapter / candidat Showdown : documentée ; validation technique finale en attente.
 - Développement, POC, tests pratiques, déploiement et import d'assets : non autorisés.
 
 **Cette mise à jour est documentaire uniquement. Elle ne constitue ni une architecture technique finale ni une autorisation de développement.**
