@@ -70,6 +70,12 @@ différentes et s’y sont réveillés sans savoir pourquoi, avec seulement quel
 
 
 2. Le héros et les personnages
+**Note canonique — DEC-SC-07 (21 décembre 2026) :** le héros n'est pas une exception.
+Tous les habitants se sont réveillés sans comprendre pourquoi et disposent seulement
+de quelques souvenirs de leur vie passée. Les souvenirs attribués au héros dans la
+transcription ci-dessous ne le distinguent donc pas des autres habitants ; cela ne signifie
+pas que tous se rappellent exactement les mêmes éléments ou avec la même précision.
+
 Le héros est un explorateur, reflet du joueur. Il réagit aux événements. Au réveil, il se
 rappelle son nom, une vie passée et un grand flash.
 
