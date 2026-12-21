@@ -35,7 +35,7 @@
 ### DEC-SC-04 — Ordre de visite des villes — DÉCIDÉ
 - **Source :** page 4 dit que seul Unovar puis Johtomne sont fixés et que la troisième ville ainsi que l'ordre des deux dernières restent indécis. Pages 16 et 19 développent Hoéna puis Cantoroc ; page 29 décrit la chaîne de lettres Peter → Watson → Pierre Rochard → Giovanni → Sorbier → Watson.
 - **Décision du propriétaire (21 décembre 2026) :** confirmation de l'ordre proposé : **Unovar → Johtomne → Hoéna → Cantoroc → Sinneige**. Cet ordre est désormais la chronologie officielle de visite des cinq villes.
-- **Portée :** cette décision fixe l'ordre des villes ; elle ne modifie pas à elle seule l'ordre des alliances/lettres ni les conditions d'accès aux zones et quêtes qui ne sont pas précisées dans cet arbitrage. La formulation provisoire de la page 4 est conservée dans la transcription source pour provenance.
+- **Mise à jour documentaire :** la formulation provisoire de la page 4 (« ordre en cours de définition ») a été remplacée par l'ordre officiel Unovar → Johtomne → Hoéna → Cantoroc → Sinneige. Les noms Port-Brume et Val-Cendre restent provisoires, mais sont désormais rattachés à Hoéna dans cette note.
 
 ### DEC-SC-05 — Déclenchement du Coliseum et seuil de la route des Hommes
 - **Source :** page 8 définit les jalons de 70 % : route des Hommes = les 8 Primal Arenas et leurs badges ; route du Monde sauvage = tous les Dominants apaisés une première fois ; route des Mythes = les 17 plaques posées sur le socle d’Arceus. Pages 50–51 indiquent que la jonction et la convocation au Coliseum arrivent lorsque les trois barres atteignent au moins 70 %.
