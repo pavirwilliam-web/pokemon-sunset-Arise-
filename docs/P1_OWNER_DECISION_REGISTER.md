@@ -88,9 +88,9 @@ B5 §1.4 est harmonisé avec §§8.2 et 10 : la connaissance complète préalabl
 
 ## 8. Entrées requises pour P1.16
 
-Ces éléments sont des sources à transmettre, non des choix de conception :
+Ces éléments sont des sources à intégrer/identifier, non des choix de conception. Le scénario existe déjà côté propriétaire et ne doit pas être réécrit :
 
-1. scénario de référence complet, avec version/date ;
+1. copie de référence du scénario déjà préparé par le propriétaire, avec version/date et annexes ;
 2. Pokédex régional autorisé, espèces et formes comprises ;
 3. cartes, lieux et connexions ;
 4. PNJ, dialogues, branches et conditions ;
@@ -119,3 +119,8 @@ Les fichiers seront extraits avec les références de page/section/ligne/feuille
 - EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md §§6–7
 - P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md
 - P1_17_FUNCTIONAL_CONSISTENCY_AUDIT.md §4
+
+
+### Clarification de source — P1.16
+
+Le scénario principal est confirmé comme déjà préparé par le propriétaire par CHARTER.md et GLOBAL_INVENTORY_AND_ROADMAP.md. Le besoin porte sur sa copie de référence dans le dépôt et ses annexes, pas sur la création d'un scénario. Le Pokédex régional demeure une entrée distincte à fournir ou désigner.
