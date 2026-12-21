@@ -265,6 +265,212 @@ Les événements d'échange, de combat et de sauvegarde peuvent nécessiter des 
 
 ## 14. Conditions de validation et statut
 
-Avant d'être validés, ces contrats devront être confrontés à l'audit indépendant de faisabilité moteur/workflow et à l'audit multijoueur IA2, lorsque le propriétaire aura explicitement autorisé ce dernier. Les scénarios concrets devront ensuite être revus avec les spécifications du jeu et les fichiers scénario/Pokédex fournis par le propriétaire.
+Les contrats ont été confrontés à l'audit indépendant de faisabilité moteur/workflow, à l'audit multijoueur IA2 et à sa vérification croisée. Les compléments documentaires de cette confrontation sont ajoutés en section 15. Les scénarios concrets devront encore être revus avec les spécifications du jeu et les fichiers scénario/Pokédex fournis par le propriétaire.
 
 **Ce document ne sélectionne aucune technologie et n'autorise aucun développement, prototype, test, déploiement ou import d'assets.** Il formalise les frontières logiques et les comportements attendus afin de permettre une comparaison technique ultérieure.
+
+
+## 15. Précisions issues de l'audit multijoueur IA2
+
+Cette section complète les contrats précédents. Elle formalise des contrôles et cycles de vie qui devront être traduits en spécifications techniques après arbitrage. Elle ne choisit aucun fournisseur, protocole, moteur ou stockage.
+
+### 15.1 Contexte d'identité, d'installation et de session
+
+Pour chaque opération, le contexte logique doit distinguer les éléments suivants, lorsqu'ils sont pertinents :
+
+| Élément | Signification | Contrôle requis |
+|---|---|---|
+| Compte | Identité persistante commune aux clients Web et Android | Session authentifiée et compte actif |
+| Profil | Partie individuelle parmi les trois profils maximum du compte | Propriété vérifiée côté service pour chaque lecture/écriture |
+| Installation | Instance cliente enregistrée, révocable indépendamment du compte | Installation autorisée et non révoquée |
+| Session d'authentification | Accès temporaire du client aux services | Expiration, renouvellement et révocation vérifiés |
+| Session métier | Contexte temporaire de présence, invitation, échange, combat ou partie locale | Type, participants, rôle, état et permissions vérifiés |
+
+Un identifiant opaque de profil, d'installation ou de session n'est jamais une preuve d'autorisation. Une session sociale ne confère pas de droit d'accès à la sauvegarde d'un participant. Les services contrôlent le contexte complet au moment de chaque opération sensible.
+
+La révocation d'une installation retire ses accès futurs sans supprimer implicitement le compte ni les profils. Les règles de révocation des sessions actives et de reconnexion doivent être cohérentes entre Web et Android.
+
+### 15.2 Création et suppression concurrentes de profils
+
+La limite de trois profils est une règle métier du compte, pas une simple limite d'interface.
+
+- Le service vérifie et applique la limite dans une opération atomique.
+- Deux créations simultanées ne doivent jamais produire un quatrième profil.
+- Le nom affiché est une donnée de présentation, pas une clé d'identité ni un mécanisme de contrôle d'unicité.
+- Une réponse de création indique explicitement le succès, la limite atteinte ou un conflit à réessayer.
+- Une répétition de la même commande de création avec le même identifiant d'opération ne crée pas un profil supplémentaire.
+- La suppression doit suivre une procédure de confirmation, de récupération et de rétention qui reste à définir ; elle ne doit pas être confondue avec la révocation d'un appareil.
+
+### 15.3 Synchronisation, révisions et bail d'écriture éventuel
+
+Le modèle de synchronisation conserve une lignée de révisions : chaque proposition indique la révision parente connue, le format de sauvegarde, la version de contenu et une preuve d'intégrité. Le service compare cette base à la tête cloud courante.
+
+| Situation | Comportement contractuel attendu |
+|---|---|
+| La révision parente correspond à la tête cloud | La proposition peut être validée après contrôles d'intégrité, de compatibilité et d'autorisation |
+| La tête cloud a changé | Le service déclare un conflit et préserve les deux états utiles ; aucun écrasement silencieux |
+| Le transfert est incomplet ou corrompu | La révision n'est pas promue comme nouvelle tête valide |
+| Le format ou contenu n'est pas pris en charge | Refus explicite ou mise en quarantaine contrôlée ; préserver la dernière révision valide |
+| La réponse est perdue après validation | Le client interroge le statut avec le même identifiant d'opération ; il ne soumet pas une nouvelle sauvegarde indépendante |
+| Le client revient après une longue période hors ligne | Comparaison des lignées, puis stratégie de fusion ou choix explicite ; pas de « dernière écriture gagne » aveugle |
+
+Un **bail d'écriture** peut être étudié pour limiter les écritures concurrentes sur un même profil, mais il reste une option non sélectionnée. Si cette option est retenue ultérieurement, son contrat devra définir :
+- un propriétaire et un profil clairement ciblés ;
+- une durée limitée, une expiration et un renouvellement ;
+- le comportement en cas de perte réseau, de suspension ou de crash du client ;
+- la récupération après expiration et la prise de contrôle concurrente ;
+- le traitement de l'horloge et des appareils dont l'heure locale est incorrecte ;
+- les règles de progression hors ligne pendant qu'un bail est détenu ailleurs.
+
+Le bail ne remplace jamais les contrôles de parenté, de version, d'intégrité et de récupération. Il ne doit pas rendre irrécupérable une révision valide.
+
+### 15.4 Machines d'état, répétition et reprise par famille d'opérations
+
+Chaque opération durable doit avoir un cycle de vie explicite. Les noms ci-dessous sont des états conceptuels, à adapter au modèle technique futur.
+
+| Famille | Cycle de vie conceptuel | Règle de reprise |
+|---|---|---|
+| Sauvegarde/synchronisation | préparée → transférée → vérifiée → acceptée comme révision → confirmée au client ; ou conflit/refus | Reprendre avec le même identifiant d'opération et vérifier le statut ; ne jamais promouvoir un transfert incomplet |
+| Échange | proposition → réponse → termes figés → confirmations des deux parties → validation atomique → terminé ; ou refus/expiration/annulation avant engagement | Relire le statut transactionnel ; un échange engagé n'est pas annulé par une simple déconnexion |
+| Combat | défi → participants admis → équipes/règles validées → prêt → en cours → résolu → résultat confirmé ; ou abandon/expiration | Rejoindre l'état autoritaire et la séquence connue ; ne pas recalculer localement un résultat final non confirmé |
+| Invitation/présence | créée → envoyée → acceptée/refusée/expirée → participant présent → parti/session terminée | Les invitations expirées ne sont pas réactivées par une reconnexion ; reconstruire la présence depuis un instantané frais |
+| Session locale | découverte → demande d'admission → admis → connecté → déconnecté/reconnexion possible → terminé | Revalider les participants et l'état de session ; ne pas faire confiance à un état local périmé |
+
+Pour toute commande ayant un effet métier :
+- l'identifiant d'opération reste stable pendant les tentatives de reprise ;
+- le service conserve un résultat consultable suffisamment longtemps selon une durée à définir ;
+- une répétition retourne l'état ou le résultat déjà enregistré ;
+- un délai d'attente réseau ne prouve ni le succès ni l'échec ;
+- le client ne présente pas une opération comme terminée avant confirmation faisant autorité.
+
+Les événements temps réel peuvent être dupliqués ou arriver dans le désordre. Ils servent à informer ; ils ne remplacent pas la lecture d'un statut durable pour une sauvegarde, un échange ou un résultat de combat.
+
+### 15.5 Contrat renforcé des échanges
+
+Au moment de la validation finale, le service d'échange revérifie les deux comptes, les deux profils, les Pokémon concernés, leur propriété, leur disponibilité et les conditions de l'échange.
+
+Le contrat devra distinguer :
+1. la proposition modifiable ;
+2. la version exacte des termes présentée à chaque partie ;
+3. la confirmation explicite de chaque partie sur cette même version ;
+4. l'éventuelle réservation temporaire des Pokémon concernés ;
+5. l'expiration ou l'annulation avant engagement ;
+6. le commit atomique des deux transferts ;
+7. le statut durable et la récupération après déconnexion.
+
+Une modification des termes après confirmation invalide les confirmations précédentes et exige une nouvelle validation des deux parties. Le résultat doit être « tout ou rien » : aucun joueur ne peut perdre son Pokémon sans que l'autre transfert correspondant soit validé. Les règles de réservation, les délais et les conditions d'éligibilité restent à préciser à partir des règles du jeu.
+
+### 15.6 Contrat renforcé des combats en ligne
+
+Deux modèles d'autorité restent ouverts et doivent être comparés :
+- **résolution serveur** : le service exécute ou arbitre les actions et produit l'état faisant autorité ;
+- **simulation déterministe vérifiable** : les clients exécutent une simulation versionnée, tandis qu'un service vérifie les entrées, la cohérence et le résultat selon des garanties à démontrer.
+
+Dans les deux cas, un transport pair-à-pair ou une synchronisation de messages ne constitue pas en soi une autorité de résultat.
+
+Le contrat détaillé devra définir :
+- la version exacte des règles, données, équipes et contenus admis dans le match ;
+- la validation des équipes et des actions côté autorité ;
+- l'ordre des actions, délais, égalités et aléatoire ;
+- la détection des messages répétés, périmés ou hors séquence ;
+- les délais de reconnexion, abandons, déconnexions simultanées et reprise ;
+- le résultat officiel et les seules conséquences autorisées sur chaque profil ;
+- les journaux minimaux nécessaires à la résolution des litiges et leur rétention.
+
+Les règles B1–B8, les mécaniques documentées et les éventuelles règles compétitives devront être traduites sans substitution silencieuse. Le choix du modèle d'autorité reste un arbitrage ouvert.
+
+### 15.7 Présence parallèle : liste blanche et frontière de campagne
+
+La présence doit être construite à partir d'une liste blanche explicite. Les champs candidats à autoriser sont :
+- identifiant public temporaire du participant dans la session ;
+- avatar ou représentation publique sélectionnée ;
+- position dans l'espace social partagé ;
+- orientation ou animation minimale si nécessaire au rendu ;
+- emote issue d'une liste autorisée ;
+- état de connexion et informations minimales de session.
+
+Cette liste n'est pas encore un schéma final. Pour chaque champ, il faudra décider visibilité, fréquence, précision, validation, durée de vie et éventuelle persistance.
+
+Sont exclus des messages et lectures de présence :
+- quêtes, objectifs et progression narrative ;
+- dialogues, drapeaux et choix d'histoire ;
+- état, comportement et interactions des PNJ ;
+- événements et déclencheurs de campagne ;
+- rencontres et Pokémon visibles propres à une campagne ;
+- équipe, PC, Pokémon détenus et inventaire ;
+- monnaie, récompenses et progression ;
+- données de sauvegarde et paramètres privés.
+
+Une interaction de campagne déclenchée par un joueur est résolue dans le profil de ce joueur seulement. La présence d'un avatar ne déclenche pas l'événement de campagne correspondant chez l'autre participant. Les interactions sociales explicitement partagées restent limitées aux actions autorisées par la session.
+
+Les données de position et d'animation sont éphémères : elles ne constituent ni une sauvegarde, ni un journal de progression. La fréquence de publication doit être limitée et les mises à jour périmées rejetées ou ignorées.
+
+### 15.8 Hôte Android local et mode sans Internet
+
+L'hôte d'une session locale peut coordonner la découverte, l'admission et le transport des participants, mais son appareil est considéré comme un client non fiable du point de vue des données persistantes.
+
+Sans validation et mécanisme de confiance supplémentaire, l'hôte ne peut pas :
+- authentifier un autre compte à sa place ;
+- modifier la sauvegarde cloud d'un autre joueur ;
+- valider un échange persistant ;
+- imposer un résultat compétitif ;
+- écrire dans la campagne d'un autre profil.
+
+Les opérations disponibles sans Internet doivent être séparées des opérations nécessitant une autorité distante. La matrice suivante est une base de conception, pas une décision finale :
+
+| Fonction | En session locale sans Internet | Condition |
+|---|---|---|
+| Découverte et présence des participants | Potentiellement disponible | Session locale authentifiée ou mécanisme local d'admission à définir ; données sociales seulement |
+| Affichage des avatars et emotes | Potentiellement disponible | Liste blanche et état temporaire |
+| Progression individuelle de campagne | Locale à chaque appareil | Chaque client conserve et écrit uniquement son propre profil |
+| Échange persistant entre profils | Non autorisé par défaut | Attendre une autorité transactionnelle fiable et une synchronisation confirmée |
+| Résultat compétitif officiel | Non autorisé par défaut | Autorité et validation du résultat requises |
+| Sauvegarde cloud et synchronisation | Indisponible sans connexion au service | Mise en attente locale contrôlée, puis conflit traité à la reconnexion |
+
+Le Wi-Fi local reste prioritaire à étudier. Bluetooth reste une option distincte et non garantie, notamment pour l'interopérabilité navigateur ↔ APK. Aucun transport local n'est choisi.
+
+### 15.9 Confidentialité et cycle de vie des données
+
+Les contrats opérationnels doivent couvrir explicitement :
+- révocation d'une installation et fermeture de ses sessions ;
+- visibilité du profil social, invitations et consentement ;
+- blocage d'un utilisateur et effet sur invitations, présence et messages ;
+- retrait d'une session et expiration des données de présence ;
+- export d'un profil ou des données du compte ;
+- suppression d'un profil et période éventuelle de récupération ;
+- fermeture du compte et traitement des installations associées ;
+- conservation des révisions de sauvegarde et des versions récupérables ;
+- conservation minimale des journaux d'échange et de combat pour support, sécurité et contestation.
+
+Aucune durée de conservation, règle juridique, région d'hébergement ou procédure de suppression définitive n'est fixée ici. Elles devront être définies selon les besoins du jeu, les obligations applicables et les capacités du fournisseur retenu.
+
+Le blocage social doit empêcher les interactions futures selon une règle cohérente sur les sessions et invitations, sans donner accès aux données privées de la personne bloquée. L'export et la suppression doivent être authentifiés, confirmés et traçables, sans supprimer par erreur les données d'un autre profil.
+
+### 15.10 Points de validation ultérieure
+
+Avant toute implémentation, les spécifications détaillées devront permettre de vérifier au minimum :
+- impossibilité de créer un quatrième profil avec deux requêtes concurrentes ;
+- impossibilité d'écraser une révision cloud par une sauvegarde partielle ou divergente ;
+- reprise après perte de réponse sans duplication d'opération ;
+- échange atomique malgré déconnexion à chaque étape ;
+- cohérence du résultat de combat après reconnexion ;
+- absence de données de campagne dans les flux de présence ;
+- impossibilité pour l'hôte local d'écrire dans la campagne d'un invité ;
+- révocation d'une installation sans suppression involontaire du compte ;
+- respect des règles de visibilité, blocage, export, suppression et rétention.
+
+Ces points sont des critères futurs. Aucun test pratique n'est effectué ou autorisé par cette révision.
+
+## 16. Statut après intégration de l'audit IA2
+
+- Audit IA2 multijoueur : reçu et consulté.
+- Vérification croisée IA2 : reçue et consultée.
+- Réconciliation documentaire : publiée et intégrée dans les contrats ci-dessus.
+- Modèle compte/profil/sauvegarde : conservé ; ses éléments déjà couverts ne sont pas réécrits inutilement.
+- Identité, profils, synchronisation, échanges, combats, présence et sessions locales : contrats conceptuels précisés, non implémentés.
+- Backend, fournisseur d'identité, base de données, protocole, modèle d'autorité des combats et transport local : toujours non sélectionnés.
+- Scénario/Pokédex régional : toujours en attente des fichiers du propriétaire.
+- Architecture cible : non sélectionnée et non validée.
+- Développement, POC, tests pratiques, déploiement et import d'assets : non autorisés.
+
+**Cette mise à jour est documentaire uniquement. Elle ne constitue ni une architecture technique finale ni une autorisation de développement.**
