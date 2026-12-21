@@ -4,6 +4,23 @@
 > **Portée de cette copie :** transcription textuelle complète des 60 pages, complétée d'une description des informations visibles sur la carte illustrée de la page 4.  
 > **Règle de conservation :** le texte source est conservé sans réécriture narrative ni arbitrage silencieux. Les répétitions, formulations provisoires et contradictions apparentes restent visibles afin que le propriétaire puisse trancher. Les points à clarifier sont centralisés dans [FAN_GAME_SCENARIO_DECISION_REGISTER.md](FAN_GAME_SCENARIO_DECISION_REGISTER.md).
 
+## Décision canonique validée par le propriétaire — 21 décembre 2026
+
+Le propriétaire confirme que **la liste des huit Primal Arenas des pages 54–55 fait foi et remplace les attributions plus anciennes des pages 5–6**. En cas de divergence entre ces deux passages, la table des pages 54–55 est la référence canonique :
+
+| Ordre | Champion indiqué | Ville |
+|---:|---|---|
+| 1 | Terry | Unovar |
+| 2 | Blue | Cantoroc |
+| 3 | Edmund Hale | Hoéna |
+| 4 | Nival ou Marion — choix non tranché dans la source | Sinneige |
+| 5 | Rafe Dunmore | Johtomne |
+| 6 | Elias Corvane | Johtomne |
+| 7 | Ingrid Vael | Hoéna |
+| 8 | Luc | Unovar |
+
+**Réserve conservée :** la quatrième arène reste attribuée à « Nival ou Marion » dans le PDF ; l'approbation de la table ne permet pas de choisir entre ces deux noms. La mention de Guajava à la page 29 est suivie séparément dans le registre des décisions. La transcription des pages originales ci-dessous est conservée telle quelle pour préserver la provenance.
+
 ## Repère sur la carte illustrée (PDF, page 4)
 
 La carte représente une île entourée par une route en anneau, avec les cinq villes périphériques : **Unovar**, **Johtomne**, **Hoéna**, **Cantoroc** et **Sinneige**. Le **Grand Coliseum** est indiqué au sud-est du littoral comme étant en travaux. Les repères intérieurs lisibles sur l'illustration comprennent notamment le **Sanctuaire**, le **Désert**, le **Lac**, **Serpente-Eau**, **Zarude**, **Ogerpon**, **Volcanion**, **Bamboiselle**, **Ékaïser**, **Zeraora**, ainsi que les plaques/temples **Psy**, **Roche**, **Spectre**, **Insecte**, **Acier**, **Glace** et **Dragon englouti**. Cette description n'ajoute pas de géométrie ni d'ordre de progression qui ne soit pas explicitement donné dans le document.
