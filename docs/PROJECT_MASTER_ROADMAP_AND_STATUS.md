@@ -161,3 +161,17 @@ Un protocole logique dédié de synchronisation cloud et de résolution des conf
 **Statut inchangé :** P2 reste en cours ; P2.08 n'est pas clôturée car la revue croisée des contrats et les choix techniques (stockage, bail/fencing physique, format, rétention et UX) restent ouverts. Aucun code, POC, test pratique, intégration ou déploiement n'a été effectué.
 
 - **2026-12-21 — Version 1.3 :** clôture documentaire générale de P1.03 (monde vivant) et P1.05 (rencontres/capture) après revue de cohérence B2/B6 et des règles hors combat. P1 passe à 9/17 ; P1.04 reste ouvert pour préciser les règles génériques d'interaction. Aucun contenu scénario/Pokédex ni test pratique n'est ajouté.
+
+
+## 11. Dossier d'audit indépendant et recommandation DreamMist — 21 décembre 2026
+
+Un dossier consolidé destiné à une IA indépendante est publié dans [EXTERNAL_AI_TECHNICAL_AUDIT_BRIEF.md](coordination/EXTERNAL_AI_TECHNICAL_AUDIT_BRIEF.md). Il synthétise la vision, les règles fonctionnelles, l'architecture P2, l'état P0–P12, les revues IA2, les décisions ouvertes et les preuves manquantes. Il demande une analyse critique sans écriture dans le dépôt ni travail pratique.
+
+**Organisation officielle des IA :**
+- ChatGPT : responsable P2.
+- Lia numéro deux : responsable P1.
+- Aucune IA numéro un n'est définie dans l'organisation. Une IA externe peut être sollicitée ponctuellement pour un audit indépendant ; elle ne devient pas un troisième responsable permanent et ne change pas la répartition P1/P2.
+
+**Directive propriétaire sur DreamMist :** son utilisation/réutilisation est très fortement recommandée pour les tâches orientées réalisation, afin de faciliter le développement, à condition de vérifier d'abord la faisabilité et les limites d'intégration. Pour les tâches d'analyse seule, DreamMist n'est pas requis et ne remplace pas l'analyse indépendante. DreamMist ne remplace pas automatiquement la référence provisoire GDevelop + Nakama + candidat Showdown. La compatibilité, le rôle exact et le périmètre réutilisable doivent être établis avant toute adoption.
+
+**Statut :** cette directive est une orientation de réutilisation et une priorité d'étude, pas une intégration approuvée ni une autorisation de POC, import, développement ou déploiement. P1 reste 9/17 et P2 reste 4/19 ; aucun test pratique n'est ajouté.
