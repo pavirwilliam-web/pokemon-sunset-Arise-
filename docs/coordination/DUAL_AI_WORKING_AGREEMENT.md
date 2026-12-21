@@ -63,7 +63,7 @@ Start with the open P2 work and the known review findings:
 
 ### Lia numéro deux — P1 queue
 
-Continue autonomously through the open P1 work:
+The standalone mandate is [LIA2_P1_AUTONOMOUS_MANDATE.md](LIA2_P1_AUTONOMOUS_MANDATE.md). Continue autonomously through the open P1 work:
 
 1. **P1.03–P1.05:** verify completeness of living-world, interaction, encounter, and capture rules; close only gaps that can be resolved from existing owner decisions.
 2. **P1.10:** complete EXP/reward numerical examples, rounding rules, participant/reserve edge cases, and consistency with the Multi Exp rule. Coordinate the exact approved rule with ChatGPT's P2.10 work.
