@@ -444,3 +444,22 @@ Le rapport IA2 `docs/architecture/IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md` 
 **Statut :** mission documentaire livrée. La revue de ChatGPT est consignée dans `docs/architecture/IA2_ENGINE_AND_WORKFLOW_AUDIT_REVIEW.md`. L'audit ne constitue ni un essai sur iPhone, ni un POC, ni une validation technique finale, ni un choix de moteur. La référence provisoire GDevelop + Nakama + candidat Showdown demeure inchangée jusqu'à décision du propriétaire.
 
 IA2 n'a pas de mission active supplémentaire identifiée dans le cadre de cet audit ; toute nouvelle mission distincte doit être autorisée par le propriétaire. Aucun développement, prototype, intégration ou test pratique n'est autorisé par cette mise à jour.
+
+
+## Mission ponctuelle IA2 — revue indépendante du contrat détaillé Battle Authority (21 décembre 2026)
+
+**Statut : AUTORISÉE PAR LE PROPRIÉTAIRE — instruction consignée ; rapport non encore remis.**
+
+Instruction complète : `docs/coordination/IA2_BATTLE_AUTHORITY_CONTRACT_REVIEW_MISSION.md`.
+
+Objectif : effectuer une revue documentaire critique de `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md`, contrôler sa cohérence interne, sa cohérence avec les contrats interservices et la persistance, sa fidélité aux règles B1–B8 et la couverture CR-01 à CR-10.
+
+**Livrable unique :** `docs/architecture/IA2_BATTLE_AUTHORITY_CONTRACT_REVIEW.md`.
+
+**Périmètre de modification IA2 :** uniquement le rapport de revue ci-dessus. Les documents sources sont en lecture seule. Aucun code, POC, test pratique, service, intégration, asset ou déploiement.
+
+**Séparation des travaux :** IA2 réalise la revue indépendante ; ChatGPT poursuit en parallèle la consolidation documentaire de l'architecture. Les deux travaux ne doivent pas modifier les mêmes fichiers.
+
+**Séquence des missions :** cette revue est une mission ponctuelle hors numérotation 17–28. Elle ne remplace pas la mission 16, ne la valide pas et ne lève pas son blocage. Les missions 17 à 28 restent inactives jusqu'à correction et validation indépendante de la mission 16, puis GO global distinct du propriétaire.
+
+**Arrêt obligatoire :** après remise du rapport et transmission du commit, IA2 s'arrête et attend une nouvelle instruction.
