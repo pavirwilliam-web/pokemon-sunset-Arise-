@@ -79,3 +79,8 @@ Aucun prix, catalogue, recette, service Mew Caf, PNJ, dialogue, quête, récompe
 La formulation de la spécification exploration a été resserrée : elle ne renvoie plus à une documentation Mew Caf supposée disponible. Le corpus contrôlé ne confirme que la vente des six objets Pouvoir par B4 ; le reste du fonctionnement attend une source propriétaire.
 
 Pour P1.15, B4 fixe déjà le plafond du protagoniste à cinq niveaux et distingue son EXP de celle des Pokémon. Les éléments encore manquants sont les seuils, récompenses et déblocages de ces cinq niveaux, pas le plafond lui-même.
+
+
+## 8. Complément P1.15 — formalisation des arbitrages
+
+Le brief `P1_15_QUEST_LIFECYCLE_DECISION_BRIEF.md` détaille désormais sept décisions A–G, la matrice des règles déjà établies, neuf cas fonctionnels à vérifier après arbitrage et les critères de clôture documentaire. Il distingue notamment le suivi des objectifs (établi) de leur agrégation (non définie), et le plafond de niveau 5 (établi) des seuils/récompenses/déblocages (inconnus). Aucun cycle de vie, seuil ou contenu de quête supplémentaire n'est adopté.
