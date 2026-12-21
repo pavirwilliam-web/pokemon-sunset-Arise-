@@ -305,3 +305,14 @@ Le pack V1.6 et le catalogue CR-10 ajoutent des fixtures pour le combat simple p
 Les équipes concrètes, les statistiques renforcées de chaque Dominant et le choix technique d'entrée de son allié restent à définir à partir du contenu et des preuves de faisabilité. Aucun Pokémon, équipe ou donnée de scénario n'a été inventé.
 
 **État officiel :** BA-06 reste ouvert ; P2.10 non clôturée ; P2 reste 4/19. Aucun test pratique n'a été effectué.
+
+
+## 19. Extension des fixtures Battle Authority B2/B3 — V1.7 — 21 décembre 2026
+
+Le pack [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) §13 et le catalogue CR-10 BA-GAME-03/04 ont été étendus :
+- **B2 :** priorité d'événement annulant une rencontre en préparation, restrictions de fuite, capture réussie comme issue terminale, retour après victoire/défaite, sauvegarde manuelle bloquée en combat/événement, autosauvegarde uniquement à un état stable et conservation des champs persistants de campagne.
+- **B3 :** restauration PV avec plafonnement, rappel valide/invalide, restauration PP, remède de statut, hausse de statistique, protection d'équipe, objets de fuite et exclusion de Cendre Sacrée en combat.
+
+Ces cas sont des attentes documentaires dérivées de B2/B3. Ils ne spécifient pas un ordonnanceur tactique complet ni une sérialisation réelle. Les tests de reprise, d'interruption d'écriture et de résolution simultanée restent à faire en P5 après autorisation distincte.
+
+**État officiel inchangé :** P2.10 ouverte ; P2 reste 4/19. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
