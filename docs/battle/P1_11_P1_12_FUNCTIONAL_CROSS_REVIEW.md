@@ -113,3 +113,19 @@ Aucun asset de cinématique Méga/Primo n'a été identifié par le contrôle de
 La revue du fixture d'observation IA V1.2 a révélé qu'une phrase d'ouverture de B5 §8.2 affirmait encore que §1.4 permettait aux profils avancés d'exploiter l'équipe complète du joueur. Cette phrase contredisait la correction déjà appliquée à §1.4 et le reste de §8.2. Elle est remplacée : la connaissance complète préalable reste une option proposée, inactive par défaut, et exige une autorisation de scouting explicitement approuvée et déclarée dans la rencontre. B5 §10 continue d'interdire les informations cachées/non révélées hors autorisation explicite.
 
 **Dépendance P2 :** le fixture V1.2 et le catalogue CR-10 référencent le blob SHA précédent de B5. Après cette correction, le responsable P2 devra rafraîchir le manifeste de source/fixture pack vers le nouveau blob SHA. IA2 ne modifie pas les fichiers P2.
+
+
+## 11. Revue fonctionnelle des fixtures P2 V1.3 — B7/B8
+
+IA2 a contrôlé l'addendum V1.3 de docs/architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md contre B7 Méga-Évolution, la spécification Primo et B8. Les trois blob SHA du manifeste correspondent aux sources courantes au moment de la revue.
+
+**Correspondances confirmées :**
+- Rayquaza : Draco-Ascension doit être connue normalement ; aucune Méga-Gemme tenue n'est requise ; une copie temporaire par Mimic ne suffit pas.
+- Limite d'une Méga-Évolution par Dresseur : une deuxième activation est rejetée ; la Méga-Gemme n'est pas consommée.
+- Kyogre/Orbe Bleu et Groudon/Orbe Rouge : Primo-Résurgence automatique à l'entrée en combat ; orbes non consommés ; aucune activation manuelle ni utilisation de la limite Méga.
+- Coexistence : les deux Primo-Résurgences peuvent coexister avec une Méga-Évolution de Rayquaza, sans compteur partagé.
+- B8 : Floette Éternelle et Zygarde Forme Parfaite sont évalués selon la forme exacte ; Floette ordinaire est rejetée ; la Méga-Gemme X/Y de Dracaufeu sélectionne la forme correspondante.
+
+**Limite correctement préservée par P2 :** les fixtures ne prétendent pas que les espèces/formes sont disponibles dans le Pokédex régional, ni que leurs assets sont licenciés, intégrés ou validés dans le runtime. Cette séparation est conforme à B7/B8.
+
+**Conclusion IA2 :** aucun écart fonctionnel matériel relevé dans les fixtures V1.3 examinées. P1.13 reste clôturée au niveau des règles générales ; P1.12 reste ouverte pour le roster propriétaire, les droits/provenances, les assets manquants et les validations ultérieures. Aucun test n'a été exécuté.
