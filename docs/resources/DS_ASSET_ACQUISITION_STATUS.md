@@ -60,7 +60,11 @@ These tools have not been vendored into the game repository. Their source trees,
 
 ## Audio
 
-No Nintendo music files are in this repository: the current asset tree contains **zero files** under `assets/audio/` or `assets/music/`. The owner will supply the music separately later. No ROM, music dump or SDAT archive is to be uploaded as part of this acquisition pass.
+The community battle SFX workflow completed successfully (run 50873036473): six third-party CC0 OGG effects and the original shiny discovery WAV are committed under `assets/audio/sfx/`, with `SHA256SUMS.txt`. The generator script now defines three original WAV cues (shiny discovery, super-effective, critical hit); the first completed run appears to have used the earlier script revision, so a follow-up run is being triggered to verify that all three generated WAVs are committed.
+
+No Nintendo music files are in this repository. Music remains deferred for the owner to supply separately. No ROM, music dump or SDAT archive is to be uploaded as part of this acquisition pass.
+
+Pokémon cries are researched separately in [POKEMON_CRY_ACQUISITION_RESEARCH.md](POKEMON_CRY_ACQUISITION_RESEARCH.md). The preferred coverage candidate is PokeAPI/cries (Gen 1–9, OGG; 1,351 latest and 673 legacy files), but its CC0 file itself identifies the audio as copyrighted by The Pokémon Company and disclaims third-party rights clearance. No cries have been imported. ROM Kit can extract cries from supported Gen 3–5 games, but does not provide complete Gen 1–9 cry coverage.
 
 ## Next concrete work
 
