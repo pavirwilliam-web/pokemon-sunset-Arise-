@@ -487,3 +487,21 @@ Le document `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` étend l'analyse de
 
 ### Limites et statut
 Aucun fournisseur d'identité, stockage, protocole, mécanisme de session ou politique de rétention n'est sélectionné. Aucun audit dynamique, test d'intrusion, test de concurrence, POC, code, intégration ou déploiement n'a été réalisé. Les vérifications SEC-ID-01 à SEC-ID-10 exigent un GO pratique distinct du propriétaire.
+
+
+## 22. Consolidation des contrats — identité, profils et sauvegardes
+
+Après la publication du modèle de menaces identité/profils/sauvegardes, les contrats de référence ont été raccordés :
+
+- `CLIENT_SERVICE_CONTRACTS.md` §26 : contexte d'autorisation, contrôles des opérations, révocation et confidentialité des réponses ;
+- `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` §15 : invariants de sécurité du compte, des profils, des sauvegardes et de la présence ;
+- `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §8 : responsabilités de contrôle par domaine ;
+- `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §10 : traçabilité de la consolidation.
+
+### Résultat documentaire
+Les identifiants fournis par le client ne sont pas des preuves de droit ; les domaines propriétaires vérifient chacun leurs invariants ; le quota de trois profils reste atomique ; la révocation est séparée de la suppression ; la sauvegarde candidate ne remplace pas une tête valide avant validation ; la présence ne révèle pas la campagne.
+
+### Restent ouverts
+Fournisseur/mécanisme d'identité, durée et renouvellement des sessions, propagation de révocation, transactions de quota et de sauvegarde, cryptographie, rétention et politique de journalisation. Les seuils et comportements exacts nécessitent arbitrage ou preuve technique.
+
+**Statut :** raccordement documentaire uniquement. Aucun code, schéma API définitif, POC, test, audit dynamique, intégration ou déploiement. SEC-ID-01 à SEC-ID-10 restent non exécutés et nécessitent un GO pratique distinct.
