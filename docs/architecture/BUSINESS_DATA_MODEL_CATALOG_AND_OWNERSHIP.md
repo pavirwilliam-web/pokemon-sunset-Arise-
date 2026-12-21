@@ -304,6 +304,7 @@ Invariants:
 - Party size and legal composition follow the approved functional rules.
 - Collection mutations are profile-scoped and must respect active trade/battle reservations.
 - Exact box capacity and UI organization are not chosen here unless already fixed by functional specifications.
+- The catalogue does not yet define stable identities for party/box positions, the uniqueness key for an ordered membership, or the exact cardinality/ownership relation between a PC box and its contained Pokémon references. The existing single-position invariant remains authoritative at the logical level; physical slot keys, ordering constraints and box limits must not be inferred.
 
 ### 6.5 SavedTeam / TeamPreset
 
