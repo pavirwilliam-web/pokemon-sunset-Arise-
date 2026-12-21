@@ -291,3 +291,34 @@ Le complément P2.09 du modèle `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md`
 | TH-TRA-10 | Anti-abus, invitations et contention ; §11 | Transaction d'échange + Sécurité/Exploitation | SEC-TRA-10 |
 
 **Statut :** NET-05 dispose désormais d'un contrat transactionnel, d'une frontière de domaine et d'un raccordement aux menaces. Les contrôles et vérifications sont des propositions documentaires ; aucune preuve pratique n'existe. Les règles P1 d'éligibilité et les choix techniques restent ouverts.
+
+
+## 14. Traçabilité P2.05 — suppression, rétention et anti-résurrection
+
+Références :
+- exigences SAVE-06 à SAVE-12 dans `TECHNICAL_REQUIREMENTS_MATRIX.md` §12 ;
+- cycle logique dans `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md` ;
+- propriétaires et frontières dans `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §10 ;
+- menaces et vérifications candidates dans `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` §10 ;
+- décisions propriétaires connexes DEC-06, DEC-38 et DEC-39.
+
+| Exigence | Clause / garantie principale | Menace(s) | Domaine propriétaire de la garantie | Vérification future | État et dépendance |
+|---|---|---|---|---|---|
+| SAVE-06 — Portée compte/profil/installation | Suppression §§2–4 ; frontières domaines §10 | TH-PRO-03 ; TH-IDP-03 | Compte/Identité pour l'acteur ; Profils pour portée/propriété | SEC-ID-11 | Portée, récupération et comptabilisation du quota à arbitrer. |
+| SAVE-07 — Fencing et opérations en vol | Suppression §§3, 5 ; protocole sync §11 | TH-PRO-05 ; TH-SAV-08 | Profils pour cycle de vie ; chaque domaine pour son effet durable | SEC-ID-12 | Point de fencing physique et coordination interservices à concevoir. |
+| SAVE-08 — Inventaire et collecte sûre | Suppression §6 ; matrice domaines §10 | TH-SAV-09 ; TH-OPS-06 | Synchronisation/Sauvegarde ; Sécurité/Exploitation pour politique de collecte | SEC-ID-14 | Graphe de dépendances, références et mécanisme de collecte non définis. |
+| SAVE-09 — Rétention par catégorie | Suppression §7 ; DEC-39 ; OWNER-TGT-09 | TH-OPS-02 ; TH-OPS-05 | Sécurité/Exploitation et chaque domaine émetteur | SEC-ID-16 | Finalités, exceptions, accès et durées à approuver avant mise en production. |
+| SAVE-10 — Copies hors ligne et exports | Suppression §§4.2, 7–8 | TH-SAV-07 ; TH-IDP-02 | Client pour information locale ; Profils/Identité pour accès et révocation | SEC-ID-11 et revue UX/plateforme | Copies distantes non contrôlables ; limites client à concevoir. |
+| SAVE-11 — Statut idempotent de suppression | Suppression §9 ; contrat d'opération durable à compléter | TH-PRO-05 ; TH-OPS-06 | Profils pour demande/résultat ; chaque domaine pour son statut local | SEC-ID-17 | Identifiant, statut durable et reprise physique à concevoir. |
+| SAVE-12 — Anti-résurrection | Suppression §5 ; protocole sync §11 | TH-PRO-05 ; TH-SAV-08 ; TH-OPS-04 | Profils pour état/fencing ; Synchronisation/Sauvegarde pour promotion ; Exploitation pour restauration | SEC-ID-13 et SEC-ID-15 | Réconciliation post-restore, génération/fencing et mécanisme de promotion à concevoir. |
+
+### 14.1 Règles de lecture des preuves futures
+
+- SEC-ID-11 à SEC-ID-17 sont des vérifications candidates documentaires. Elles ne sont ni exécutées, ni planifiées dans un environnement, ni autorisées par ce raccordement.
+- Chaque vérification devra couvrir au moins le résultat nominal, la répétition idempotente, l'interruption/reprise et les courses pertinentes, selon la portée exacte de son exigence.
+- Une preuve de suppression logique ne prouve pas la purge physique ; une preuve de révocation d'accès ne prouve pas l'effacement d'une copie hors ligne.
+- Les restaurations d'infrastructure doivent faire l'objet d'une preuve distincte : un snapshot restauré ne peut pas être réouvert au jeu avant réconciliation avec les suppressions déjà validées.
+- Les durées, finalités, exceptions et responsabilités juridiques doivent être approuvées avant de définir des attentes de rétention mesurables.
+- Les tests SEC-ID-11 à SEC-ID-17 nécessitent le choix d'une pile candidate, un environnement isolé, des contrats approuvés et un GO pratique distinct du propriétaire.
+
+**Statut P2.05 :** exigences, menaces, propriétaires et preuves futures raccordés au niveau documentaire. Le cycle de suppression demeure ouvert tant que les décisions DEL-01 à DEL-12, DEC-38/39 et les mécanismes P4 ne sont pas arbitrés. Aucun code, test, POC, benchmark ou effacement réel n'a été effectué.
