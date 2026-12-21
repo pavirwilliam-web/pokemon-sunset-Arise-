@@ -299,3 +299,33 @@ Le cycle de vie détaillé des données, la promotion des révisions, les fronti
 This is a conceptual architecture document only. It does not authorize implementation, prototyping, engine selection, backend selection, or testing.
 
 Next architecture work: reconcile this model with the independent multiplayer feasibility audit when the owner explicitly authorizes IA2 to begin that mission; then review the combined architecture and resolve open decisions before any development authorization.
+
+
+## 15. Invariants de sécurité — compte, profils et sauvegardes
+
+Le modèle de menaces dédié `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` et le contrat client/service §26 précisent les invariants suivants, sans fixer de technologie.
+
+### 15.1 Compte et session
+- L'identité du compte est établie par une session vérifiée ; le client ne peut pas choisir librement le compte propriétaire d'une opération.
+- Les sessions et associations d'installations ont un cycle de vie révocable distinct de celui du compte et des profils.
+- Une installation révoquée ne conserve aucun droit du seul fait qu'elle possède un cache local ou une ancienne référence de session.
+- Les parcours de récupération et de liaison d'identités doivent prouver le contrôle requis et ne pas divulguer l'existence de comptes tiers.
+
+### 15.2 Isolation et quota des profils
+- Toute lecture ou mutation de profil vérifie côté autorité l'appartenance du `profile_id` au compte authentifié.
+- Le nom affiché n'est jamais une clé d'autorisation.
+- Le maximum de trois profils actifs est vérifié atomiquement avec la création ; deux créations concurrentes ne peuvent dépasser le quota.
+- Une suppression, restauration ou migration est strictement limitée au profil ciblé et ne modifie pas les autres profils du compte.
+
+### 15.3 Sauvegardes et mutations durables
+- Une sauvegarde entrante reste une candidate tant que l'autorisation, la lignée, la révision parente, la compatibilité, l'intégrité et la validation métier ne sont pas acceptées.
+- Une empreinte valide ne transforme pas des données de jeu manipulées en données légitimes.
+- Les mutations durables utilisent une identité d'opération stable ; une répétition ne crée pas un second effet.
+- Un rollback, import ou conflit ne remplace pas silencieusement une tête valide et ne fusionne pas implicitement des ressources couplées.
+- Une restauration crée une nouvelle révision rattachée au profil autorisé ; elle ne transplante pas la progression vers un autre profil.
+
+### 15.4 Présence et confidentialité
+Les flux de présence, invitations, notifications et diagnostics n'exposent que des attributs explicitement autorisés. Ils ne constituent jamais une voie indirecte de lecture de campagne, d'équipe, d'inventaire, de quêtes ou de sauvegardes.
+
+### 15.5 Statut
+Ces invariants sont des exigences documentaires. Les durées de session, mécanismes de révocation, règles de liaison, protections cryptographiques, politiques de journaux et mécanismes transactionnels restent à arbitrer et à démontrer. Aucun contrôle n'est déclaré implémenté ou testé.
