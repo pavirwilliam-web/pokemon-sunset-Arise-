@@ -618,3 +618,120 @@ Les tests SEC-ID-01 à SEC-ID-10 sont les preuves futures associées à ces règ
 - La limitation de débit ne doit pas devenir un verrouillage permanent facile à déclencher contre le titulaire ; les seuils et mécanismes restent à définir et mesurer.
 - La liaison/déliaison d'identité et l'ajout d'un nouvel appareil exigent une preuve récente du contrôle du compte, une confirmation adaptée, une notification de sécurité et une voie d'annulation/révocation.
 - Les services définissent une version minimale compatible par opération sensible. Les clients obsolètes sont refusés pour les mutations incompatibles ; un parcours de mise à niveau ou de récupération sûr est proposé. Les seuils, calendriers et exceptions restent à arbitrer par le propriétaire.
+
+
+## 27. Contrat client/services — demande de suppression et statut de traitement
+
+Cette section raccorde les contrats généraux §§7–11, les parcours de confidentialité §15.9, l'autorisation §26 et le modèle détaillé `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md`. Elle décrit les obligations visibles par le client et les responsabilités des services, sans définir d'endpoint, de transport ou de schéma physique.
+
+### 27.1 Familles de commandes distinctes
+
+| Intention cliente | Autorité logique | Portée obligatoire | Effet interdit |
+|---|---|---|---|
+| Révoquer une installation | Compte/Identité | Une installation enregistrée appartenant au compte authentifié | Supprimer ou archiver implicitement un profil |
+| Demander la suppression d'un profil | Profils | Un profil identifié et appartenant au compte authentifié | Étendre la suppression aux profils frères ou au compte |
+| Demander la suppression du compte | Compte/Identité, orchestrée avec Profils et propriétaires de données | Compte authentifié et ensemble des ressources relevant de la politique de suppression du compte | Traiter la demande comme une simple déconnexion ou comme une suppression isolée d'un profil |
+| Consulter le statut d'une suppression | Profils pour une suppression de profil ; Compte/Identité pour la portée compte | Opération initiée par le compte propriétaire ou accès interne expressément autorisé | Révéler l'existence, le contenu ou les exceptions d'un autre compte |
+
+Le client transmet une intention et des sélecteurs. Il ne décide ni de la portée effective, ni de l'état d'autorisation, ni de la fin de suppression.
+
+### 27.2 Enveloppe conceptuelle d'une demande
+
+Toute demande sensible de suppression transporte conceptuellement :
+- une version de contrat prise en charge ;
+- un identifiant d'opération stable ;
+- le type d'intention (révocation installation, suppression profil, suppression compte) ;
+- la ressource cible, sans possibilité de liste implicite ou de joker ;
+- la preuve d'authentification/session portée par le contexte sécurisé, jamais une identité déclarée librement dans la charge utile ;
+- la confirmation explicite rattachée à la portée présentée au joueur ;
+- une précondition d'état/version si nécessaire ;
+- une corrélation non secrète.
+
+Le service lie l'identifiant d'opération au type, au compte/ressource, à la portée confirmée et à une empreinte canonique de la demande. Même identifiant et même empreinte : retourner le résultat déjà connu. Même identifiant et charge différente : conflit, sans exécuter une deuxième opération.
+
+Les éléments de confirmation ne doivent pas être réutilisables pour viser une autre ressource ou transformer une suppression de profil en suppression de compte.
+
+### 27.3 Statut durable et présentation au joueur
+
+Le résultat consultable expose conceptuellement les champs suivants, selon les droits du demandeur :
+- identifiant d'opération et type de demande ;
+- portée confirmée (installation, profil ou compte) ;
+- état métier courant ;
+- indication des accès ordinaires bloqués ou non ;
+- indication de suppression logique terminée ou non ;
+- présence d'un traitement différé ou d'une exception de rétention, sans exposer de détail interne sensible ;
+- possibilité de reprise/consultation et motif public sûr si le traitement est bloqué ;
+- corrélation et version de contrat.
+
+États publics candidats :
+
+| État | Signification pour le client | Présentation permise |
+|---|---|---|
+| `RECEIVED` | Demande authentifiée reçue, portée en validation. | « Demande reçue » ; ne pas annoncer que le profil est supprimé. |
+| `ACCESS_BLOCKED` | Les accès et nouvelles mutations ordinaires sont bloqués par l'autorité. | « Accès au profil bloqué ; traitement en cours ». |
+| `PROCESSING` | Les opérations en vol et dépendances sont réconciliées. | « Suppression en cours ». |
+| `LOGICALLY_DELETED` | Suppression logique terminée selon la politique approuvée ; accès ordinaire impossible. | « Profil supprimé » avec précision qu'une purge de copies/sauvegardes peut rester différée si applicable. |
+| `RETENTION_PENDING` | Une ou plusieurs catégories suivent une exception ou une rétention autorisée. | Indiquer qu'une conservation limitée subsiste, sans révéler les données ni les détails de sécurité. |
+| `CLEANUP_PENDING` | Le profil n'est plus accessible ; la purge de catégories/objets reste à effectuer. | « Suppression logique effectuée ; nettoyage technique en attente ». |
+| `COMPLETED` | Le traitement a atteint le terme défini par la politique applicable. | « Demande terminée selon la politique de conservation applicable » ; ne pas promettre l'effacement des appareils hors ligne ou exports déjà téléchargés. |
+| `REJECTED` | Demande non autorisée, mal confirmée, invalide ou impossible selon une règle applicable. | Motif public minimal, sans divulgation de ressource tierce ou de détail interne. |
+| `REQUIRES_REVIEW` | Une condition nécessite une décision ou un examen autorisé. | « Traitement suspendu ; une vérification est nécessaire ». |
+
+Ces valeurs sont un vocabulaire de contrat candidat, pas des statuts API arrêtés. Leur regroupement, leur traduction et les transitions exactes devront être validés avant implémentation.
+
+### 27.4 Règles de comportement du client
+
+- Avant confirmation, présenter clairement le compte/profil ciblé et distinguer suppression de profil, suppression de compte et révocation d'installation.
+- Ne jamais afficher un état terminal sur la seule base d'un clic, d'une fermeture d'écran, d'un timeout ou d'une réponse locale.
+- Après perte de réponse, consulter le statut avec le même identifiant d'opération ; ne pas créer une nouvelle demande.
+- Après reconnexion, réauthentifier le compte et revalider l'accès à l'opération avant de présenter son statut.
+- Après `ACCESS_BLOCKED`, empêcher les mutations de campagne locales destinées à être synchronisées pour ce profil ; conserver les données locales uniquement selon la politique client décidée, sans les réinjecter.
+- Ne pas proposer de restauration ou d'annulation si la politique de récupération n'a pas été approuvée et si le service ne l'autorise pas explicitement.
+- Sur un appareil hors ligne ou révoqué, expliquer que l'effacement distant de sa copie locale ne peut pas être garanti ; à la reconnexion, ne pas réautoriser automatiquement la synchronisation d'une copie ancienne.
+- Ne pas afficher les raisons internes de sécurité, les identifiants d'autres titulaires, le détail des exceptions ou les journaux techniques.
+
+### 27.5 Responsabilités des services et coordination
+
+1. **Compte/Identité** authentifie l'acteur, valide la preuve et la portée de compte si nécessaire, et empêche l'ouverture de nouvelles sessions après le fencing du compte.
+2. **Profils** vérifie propriété, cible immuable, confirmation, état et quota ; enregistre la demande idempotente et l'état de cycle de vie.
+3. **Profils** établit le fencing logique et publie un statut durable consultable.
+4. **Chaque domaine propriétaire** vérifie l'état de suppression au point où sa mutation devient durable et retourne un résultat idempotent pour sa partie.
+5. **Synchronisation/Sauvegarde** interdit les promotions tardives, inventorie les révisions/branches/candidates et rapporte l'état du nettoyage.
+6. **Échange et Battle Authority** déterminent si une transaction/récompense a été commise avant le fencing ; aucun effet déjà commis n'est annulé implicitement.
+7. **Sécurité/Exploitation** applique les politiques approuvées aux journaux, sauvegardes d'infrastructure et exceptions de rétention.
+8. **Profils ou Compte/Identité**, selon la portée, agrège les statuts sans prétendre qu'une opération multi-domaines est atomique.
+
+L'orchestrateur n'est pas propriétaire du contenu de chaque domaine et ne peut pas contourner ses contrôles. Un sous-traitement indisponible maintient une opération en état partiel/reprenable ; il ne restaure pas les droits de jeu.
+
+### 27.6 Catégories d'erreurs et reprise
+
+| Situation | Résultat contractuel | Reprise |
+|---|---|---|
+| Session absente, expirée ou révoquée | Refus non authentifié | Réauthentification, puis consultation de l'opération si autorisée |
+| Cible inexistante ou non accessible | Réponse publique non révélatrice | Aucune recherche d'un autre profil par défaut |
+| Confirmation absente ou portée différente | Demande non exécutée | Nouvelle confirmation explicite et nouvelle opération si nécessaire |
+| Même clé, même demande | Statut existant retourné | Consultation sans second effet |
+| Même clé, demande différente | Conflit | Ne pas exécuter ; nouvelle opération explicite après clarification |
+| Timeout après réception | Résultat inconnu du client, pas échec métier | Consulter le statut avec la clé initiale |
+| Domaine destinataire temporairement indisponible | Traitement partiel/reprenable, accès bloqué maintenu si fencing déjà effectif | Reprise idempotente par le propriétaire |
+| Exception de rétention approuvée | Suppression logique possible avec traitement différé | Exposer uniquement le statut public minimal |
+| Ancienne synchronisation après fencing | Rejet de la mutation/promote | Ne jamais réessayer avec une nouvelle clé pour contourner le refus |
+
+### 27.7 Contrôles de contrat futurs
+
+| ID candidat | Scénario | Résultat exigé |
+|---|---|---|
+| DEL-API-01 | Confusion entre révocation installation et suppression profil | Une révocation ne supprime aucune progression. |
+| DEL-API-02 | Client change le profil cible après confirmation | La confirmation ne peut être réutilisée pour une autre cible. |
+| DEL-API-03 | Réponse perdue après enregistrement de la demande | Le même identifiant retourne le même statut sans double effet. |
+| DEL-API-04 | Client affiche « supprimé » sur timeout ou réponse `RECEIVED` | Le client n'annonce pas un état terminal prématuré. |
+| DEL-API-05 | Un domaine est indisponible après fencing | Les accès restent bloqués ; l'opération demeure reprenable. |
+| DEL-API-06 | Appareil hors ligne revient après suppression | Aucune ancienne mutation ne peut être synchronisée ou promue. |
+| DEL-API-07 | Statut de suppression demandé par un compte tiers | Aucune donnée ni existence de la ressource n'est divulguée. |
+| DEL-API-08 | Profil logiquement supprimé avec sauvegarde d'infrastructure conservée | Le client ne reçoit pas de fausse promesse d'effacement physique immédiat. |
+
+Ces cas sont des critères documentaires futurs, non des tests exécutés. Ils complètent SEC-ID-11 à SEC-ID-17 et SAVE-06 à SAVE-12 sans les remplacer.
+
+**Décisions toujours ouvertes :** API et transport, codes de statut définitifs, authentification renforcée, fenêtre de récupération, rétractation, durées de rétention, politique de purge, comportement exact des copies locales, exceptions juridiques et stratégie de restauration d'infrastructure.
+
+**Statut :** contrat logique client/services enrichi ; non implémenté, non testé et non validé en pratique. Aucun choix technologique n'est fait.
