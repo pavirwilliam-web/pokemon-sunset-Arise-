@@ -210,3 +210,11 @@ Ces lots sont un plan de tests, pas des tests exécutés. Il faudra disposer de 
 La décomposition des calculs publiés est maintenant détaillée dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md). Cette trace explicite notamment que les scores génériques offensifs sont additifs : meilleur jet de dégâts (+6/+8), puis bonus K.-O. (+3 lent ou +6 rapide/prioritaire), puis éventuels modificateurs spécifiques.
 
 Elle détaille aussi les moves exclus du calcul standard de meilleure attaque, les couches spéciales cumulables, les branches probabilistes et le sous-algorithme « Should AI Recover ». Les ambiguïtés de bornes, d'ordre des tirages et de source d'exécution restent expressément ouvertes. Cette précision documentaire ne transforme aucune valeur Run & Bun en paramètre approuvé de Sunset Arise.
+
+## Étape 7 — Catalogue des moves spéciaux
+
+Le détail des branches particulières est maintenant consigné dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §8 : Pursuit, Sucker Punch, Fell Stinger, Future Sight, Relic Song, Rollout, Counter/Mirror Coat, Shell Smash, Belly Drum et Coaching.
+
+La trace distingue les bonus additifs des scores totaux spéciaux, et signale les conditions de cumul non établies. En particulier, Fell Stinger est décrit comme un score total (+21/+23 ou +15/+17), tandis que Pursuit, Future Sight et Relic Song sont explicitement décrits comme des bonus qui se cumulent avec les branches génériques de K.-O. Cette distinction évite les doubles additions.
+
+Aucune de ces valeurs n'est adoptée par Sunset Arise. L'existence des moves, formes, talents, objets et partenaires concernés dans le contenu Gen 9 doit être vérifiée avant de créer une fixture applicable.
