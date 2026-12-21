@@ -145,3 +145,8 @@ B4 §2.2.3 ajoute une table conditionnelle couvrant 1 à 5 réservistes pour X=1
 ### Mise à jour P1.11 — harmonisation de B5 §8.2 avec le fixture d'observation
 
 La vérification du fixture P2 `BA-FX-B5-OBSERVATION-DEFAULT-01` a mis au jour une phrase obsolète dans B5 §8.2. Elle a été remplacée pour confirmer que la connaissance complète préalable de l'équipe est inactive par défaut et nécessite un scouting explicitement autorisé par le propriétaire. Le fixture V1.2 est cohérent avec cette frontière par défaut, mais son manifeste cite l'ancien blob SHA B5 : le responsable P2 doit le rafraîchir après cette correction. P1.11 reste ouverte pour l'arbitrage de la politique avancée et les paramètres de profils.
+
+
+### Revue P1/P2 des fixtures de transformation V1.3
+
+Les fixtures P2 V1.3 B7/B8 ont été comparées aux spécifications fonctionnelles et à leurs blob SHA courants. Les cas Rayquaza, limite Méga par Dresseur, déclenchements Primo, coexistence, Floette Éternelle/Floette ordinaire, Zygarde Forme Parfaite et choix Charizard X/Y correspondent aux règles documentées. Les fixtures ne confondent pas compatibilité mécanique et disponibilité régionale/licence d'asset. Aucun écart matériel relevé ; P1.13 reste clôturée, P1.12 reste ouverte pour le contenu/les droits/les assets. Aucun test exécuté.
