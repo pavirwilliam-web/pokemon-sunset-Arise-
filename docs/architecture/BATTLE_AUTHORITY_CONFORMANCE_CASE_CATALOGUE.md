@@ -331,3 +331,11 @@ No direct contradiction was identified in these six joins from the reviewed sour
 ## 11. B5 — couverture comparative Run & Bun 1.07
 
 Le crosswalk documentaire des mécanismes Run & Bun 1.07 vers les fixtures B5 V1.15/V1.16 est publié dans [B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md](B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md). Il confirme que les fixtures existantes couvrent les invariants structurels, mais pas les scores chiffrés Run & Bun, le barème Post-KO -1 à +5, ni les conditions spécifiques de soins/protections. Il évite de dupliquer les fixtures génériques et réserve les attentes numériques à l'arbitrage P1. Aucune fixture n'a été exécutée.
+
+## 12. B5 — extension candidate, non normative
+
+Le crosswalk [B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md](B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md) §6 et l'addendum V1.21 du pack [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) §25 réservent douze familles de cas candidats : attaque/K.-O., précision, priorité, pièges, protection répétée, contrôle de vitesse, récupération, contre/contrôle, classement Post-KO, égalité Post-KO, bonus d'espèce et filtre de switch volontaire.
+
+**Ces identifiants ne sont pas encore des cas CR-10 normatifs.** Ils restent conditionnés aux arbitrages P1.11, aux données approuvées de roster/rencontre et à une source exploitable pour chaque attente. Ils ne changent pas le périmètre BA-GAME-13 et ne prétendent pas que les fixtures tactiques sont exécutées.
+
+La validation future devra distinguer les deux profils demandés (profil inspiré et profil de fidélité Run & Bun 1.07), versionner séparément leurs paramètres, et documenter les branches non applicables ou non vérifiables. Aucun coefficient, seuil, score ou taux n'est approuvé par cette extension.
