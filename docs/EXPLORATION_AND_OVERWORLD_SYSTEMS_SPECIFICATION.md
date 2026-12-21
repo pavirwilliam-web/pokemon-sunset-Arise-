@@ -189,7 +189,7 @@ La liste des objets, les règles de tirage, la fréquence de renouvellement, les
 
 ### 6.4 Mew Caf et objets compétitifs
 
-Le Mew Caf conserve les fonctions et règles déjà établies dans sa documentation existante.
+Le Mew Caf est un circuit distinct du marché central. Dans le corpus actuellement contrôlé, la seule règle de service précise retrouvée est la vente des six objets Pouvoir mentionnée par B4 ; aucune autre fonction ne peut être présumée sans source.
 
 Les objets compétitifs restent dans le circuit commercial du Mew Caf ; ils ne sont pas transférés au marché central par cette spécification. B4 indique notamment que les six objets Pouvoir sont vendus au Mew Caf.
 
