@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.13 (documentary)
+# Battle Authority Fixture Pack — V1.14 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.13. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.14. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -21,7 +21,7 @@
 |---|---|---|
 | B1 — formats and encounter rules | `docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` | `f9d3536d9bffff53faf430e62a279f0658bfb5d9` |
 | B4 — rewards and progression | `docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` | `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c` |
-| Battle Authority contract | `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `1284083d70b56e84f3c47245bcb7b1b0b0f65e17` |
+| Battle Authority contract | `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `53554272f03110c7a9bc5fb9406f7a4f52dee8eb` |
 | CR-10 catalogue at pack creation | `docs/architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `fbebe144980c37d903166a625510608fd565a38a` |
 
 If a source blob changes, these fixtures must be reviewed and re-versioned before reuse.
@@ -506,3 +506,10 @@ These files already provide the structured reference inventory. The fixtures bel
 **Important catalogue correction to earlier pack wording:** the project repository already contains a 97-row official/technical Mega form catalogue and a 92-item Mega Stone catalogue with form mappings. The open work is validation and reconciliation, not creating those catalogues from scratch. The known gaps are the five unconfirmed Z-A talents, the Meowstic-female technical duplicate, the Mega Starmie source-profile split, official French-name verification, roster availability, and the 45 missing Z-A icon pairs. Rights, animation and runtime checks remain separate.
 
 **V1.13 status:** the conformance catalogue now has source-derived fixtures for the existing Mega/stone datasets and their known exceptions. This does not close B7/B8 or BA-06: no final Sunset Arise roster is approved, five talent records remain unresolved, 45 icon pairs are absent from the audited directories, and no assets, licences or runtime behavior have been validated. No tests were executed.
+
+
+## 20. Addendum V1.14 — Battle Authority source-manifest reconciliation
+
+A fresh repository read confirmed that the current `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` blob is `53554272f03110c7a9bc5fb9406f7a4f52dee8eb`. The source manifest in §2 previously retained the older contract blob `1284083d70b56e84f3c47245bcb7b1b0b0f65e17`; it now pins the current blob. The B1–B8 functional source SHAs in the manifest were independently re-fetched and remain unchanged. The B4 rule in contract §8 was checked against B4 §2.2: participant eligibility, the single 60% reserve envelope, no EXP for a fainted Pokémon on that knockout, and separate EV treatment remain aligned. Conditional floor/remainder, `s = 1`, level-100 reserve eligibility, and unattributed/simultaneous-KO cases remain owner-dependent. BA-01 is therefore already reconciled at the documentary level; this addendum corrects provenance, not gameplay rules.
+
+No tests, POC, implementation, or runtime validation were performed.
