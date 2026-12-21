@@ -517,3 +517,17 @@ La revue croisée de `BUSINESS_DATA_MODEL_CATALOG_AND_OWNERSHIP.md`, `ACCOUNT_PR
 Lacunes supplémentaires inscrites dans le catalogue et le registre P2.04 : identité stable et portée d'unicité de `NPCState`/`WorldEventState` par rapport aux définitions de contenu et à la campagne ; caractère durable ou non des choix/historiques de dialogue ; identité d'une instance de déclencheur et règles de répétition, expiration, complétion et attribution d'effet/récompense. La spécification Overworld interdit d'inventer dialogues, branches et conséquences : aucune règle fonctionnelle n'est ajoutée. Les clés physiques, cardinalités et politiques de rétention restent ouvertes.
 
 **Effet sur l'état officiel :** P2.04 reste ouverte ; P2 reste à **4/19** sous-étapes clôturées. Revue documentaire uniquement ; aucun code, test, POC, intégration ou déploiement.
+
+
+## 22. Identité des rencontres et cycle de vie des apparitions massives — 21 décembre 2026
+
+La revue croisée de B2, B4, de la spécification exploration/hors combat, du catalogue métier, du contrat de progression de campagne, de la Battle Authority et du cycle de persistance confirme les règles fonctionnelles B2 suivantes : rencontres par hautes herbes et par Pokémon visibles distinctes dans une même zone ; capture directe d'un Pokémon visible sans combat ; apparition massive consacrée à une seule espèce, durant sept minutes, avec un maximum de douze individus simultanés et remplacement d'un individu capturé après quinze secondes tant que le groupe est actif. La probabilité de déclenchement et le renouvellement après la fin restent ouverts.
+
+Le modèle métier ne définit pas encore l'identité stable d'une occurrence d'apparition massive, l'identité des individus générés, ni le lien de cycle de vie entre individu visible, tentative de combat/capture et instance Pokémon capturée. Il reste également à déterminer quelles données d'apparition sont éphémères ou durables, comment traiter expiration/interruption/reconnexion/restauration des apparitions et de leur remplacement en attente, et comment rendre capture/remplacement idempotents. La règle de sept minutes ne suffit pas à déduire que le compte à rebours doit être sauvegardé ou repris après rechargement/hors ligne.
+
+Le catalogue métier consigne ces lacunes dans la nouvelle sous-section 4.3.1. Aucun identifiant physique, politique de timer, durée de rétention, nouvelle règle de spawn ou contenu régional n'a été inventé.
+
+La revue confirme aussi que B4 définit les catégories de récompenses (ressources pour combat sauvage ; Poképièces et ressources pour combat de dresseur ; ressources, Poképièces et XP du protagoniste pour quête), mais que les quantités/tables de récompenses et tables des rencontres spéciales restent des données de contenu ouvertes. Le contrat de progression impose qu'un résultat de combat soit attesté par Battle Authority puis validé et appliqué par Campaign/Profile ; il ne doit pas écrire directement la sauvegarde. L'idempotence globale du résultat/récompense est déjà un invariant de Battle Authority. Aucun second mécanisme de récompense n'est créé ici.
+
+**Statut :** P2.04 reste ouverte ; P2 reste à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
+
