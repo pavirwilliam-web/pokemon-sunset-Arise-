@@ -25,6 +25,18 @@ IMAGE = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp"}
 DATA = {".rxdata", ".rb", ".json", ".yaml", ".yml", ".dat", ".bin", ".marshal", ".rvdata", ".rvdata2"}
 TEXT = {".txt", ".md", ".csv", ".ini", ".xml", ".po", ".mo"}
 SCRIPT = {".rb", ".js", ".py", ".dll", ".so", ".exe", ".bat", ".cmd", ".ps1"}
+DESTINATIONS = {
+    "01_POKEMON": "01_POKEMON",
+    "02_PERSONNAGES_PNJ": "02_PERSONNAGES",
+    "03_OBJETS": "06_OBJETS",
+    "04_ENVIRONNEMENT_TILESETS": "04_TILESETS",
+    "05_CARTES": "05_CARTES",
+    "06_INTERFACE": "03_INTERFACE",
+    "07_COMBATS_EFFETS": "08_EFFETS_VISUELS",
+    "08_AUDIO": "07_AUDIO",
+    "09_DONNEES_MECANIQUES": "09_DONNEES_ET_MECANIQUES",
+    "10_TEXTES_POLICES": "10_TEXTES_ET_POLICES",
+}
 RULES = [
     ("07_COMBATS_EFFETS", re.compile(r"(battle|battler|battleback|moveanim|animation|anim|mega|evolution|status|damage|hitfx|effect)", re.I)),
     ("06_INTERFACE", re.compile(r"(interface|(^|[/_. -])ui([/_. -]|$)|menu|window|hud|bag|storage|pcbox|boxscreen|party|command)", re.I)),
@@ -70,7 +82,8 @@ def main():
             "classification_basis": reason, "size_bytes": size,
             "review_required": category == "11_AUTRES_A_VERIFIER",
             "proposed_library_destination": (
-                f"bibliotheque/{category}/" if category != "11_AUTRES_A_VERIFIER"
+                f"bibliotheque/{DESTINATIONS[category]}/"
+                if category in DESTINATIONS
                 else "bibliotheque/11_DOCUMENTATION/a_verifier/"
             ),
         })
