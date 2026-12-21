@@ -1,0 +1,217 @@
+# Protocole conceptuel de synchronisation et de résolution des conflits
+
+**Projet :** Pokémon Sunset Arise  
+**Date :** 21 décembre 2026  
+**Statut :** contrat documentaire proposé ; non implémenté, non testé et non approuvé comme protocole technique définitif.  
+**Périmètre :** synchronisation d'un profil entre navigateur et APK Android, progression hors ligne, concurrence d'écriture, reprise après coupure et résolution explicite des divergences.  
+**Références :** `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md`, `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md`, `CLIENT_SERVICE_CONTRACTS.md`, `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md`, `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md`.
+
+## 1. Objet et invariants
+
+Ce document transforme les règles déjà établies en un protocole logique cohérent. Il ne choisit ni base de données, ni API, ni transport, ni format de sauvegarde, ni mécanisme de verrouillage.
+
+Invariants obligatoires :
+
+1. Le compte authentifié est dérivé de la session vérifiée ; le client ne choisit pas le propriétaire.
+2. Chaque opération cible un profil dont le service vérifie la propriété.
+3. Chaque profil possède une lignée de campagne indépendante.
+4. Une révision cloud validée n'est jamais remplacée par une sauvegarde incomplète, corrompue, incompatible ou fondée sur une tête obsolète.
+5. Une proposition de sauvegarde déclare explicitement la révision parente qu'elle a lue.
+6. La promotion de la nouvelle tête cloud est conditionnelle et atomique par rapport à la tête attendue.
+7. Une divergence crée un conflit récupérable ; elle n'est jamais résolue par « dernière écriture gagnante ».
+8. Les reprises utilisent le même identifiant d'opération ; une réponse perdue ne justifie pas une nouvelle mutation.
+9. Le mode hors ligne peut créer une branche locale, mais ne confère aucun droit d'écraser une tête cloud plus récente.
+10. Les événements temps réel sont des notifications ; l'état durable du service reste la référence.
+11. Une restauration produit une nouvelle révision traçable ; elle ne réécrit pas l'historique.
+12. Les campagnes, inventaires, Pokémon, monnaies, quêtes et événements ne sont jamais fusionnés automatiquement.
+
+## 2. Vocabulaire commun
+
+| Terme | Définition |
+|---|---|
+| Profil | Emplacement d'aventure indépendant appartenant à un compte. |
+| Lignée | Chaîne de révisions d'une campagne de profil. |
+| Révision | Instantané cohérent et immuable d'un état de profil. |
+| Tête cloud | Révision actuellement reconnue comme version cloud courante de la lignée. |
+| Base locale | Révision cloud/local connue comme parent de la copie de travail. |
+| Copie de travail | État local en cours d'évolution, pas nécessairement synchronisé. |
+| Candidate | Révision reçue et stockée provisoirement, pas encore promue comme tête. |
+| Branche divergente | Révision issue d'une base qui n'est plus la tête cloud courante. |
+| Promotion | Opération qui rend une candidate nouvelle tête cloud après validation. |
+| Conflit | Divergence qui empêche une promotion automatique sûre. |
+
+## 3. Enveloppe conceptuelle d'une opération de synchronisation
+
+Toute proposition durable comporte au minimum :
+
+- `operation_id` : identifiant stable de l'opération, réutilisé lors des reprises ;
+- compte authentifié : dérivé du contexte de session, jamais accepté comme preuve depuis un champ client ;
+- `profile_id` et `lineage_id` : cible explicite ;
+- `base_revision_id` : révision parente connue du client ;
+- `candidate_revision_id` : identifiant unique de la candidate proposée ;
+- `save_schema_version`, version de contenu/règles et version/build client ;
+- taille et preuve d'intégrité du contenu transféré ;
+- référence au contenu complet ou aux blocs nécessaires à sa reconstruction ;
+- contexte de compatibilité et éventuelles migrations déjà préparées ;
+- empreinte canonique de la demande, permettant de détecter la réutilisation d'un identifiant avec une charge différente.
+
+Les horodatages client peuvent aider au diagnostic, mais ne déterminent jamais l'ordre d'autorité ni le droit de promotion. Les identifiants de compte/profil présents dans une archive ne remplacent pas les contrôles d'autorisation côté service.
+
+## 4. Machine d'état logique
+
+| État | Signification | Transition autorisée |
+|---|---|---|
+| `CLEAN` | Copie locale identique à la révision cloud connue. | Modification locale → `LOCAL_DIRTY`. |
+| `LOCAL_DIRTY` | Modifications locales non confirmées dans le cloud. | Réseau disponible → `CHECKING_BASE` ; réseau absent → rester localement modifiable. |
+| `CHECKING_BASE` | Le client demande la tête cloud et compare sa base connue. | Base toujours courante → `UPLOAD_PENDING` ; tête différente → `CONFLICT`. |
+| `UPLOAD_PENDING` | Le transfert de la candidate peut commencer/reprendre. | Transfert complet → `VERIFYING` ; coupure → `PAUSED_OFFLINE`. |
+| `PAUSED_OFFLINE` | Transfert interrompu ou réseau indisponible. | Reprise avec même opération → `CHECKING_BASE` ou `UPLOAD_PENDING` après consultation du statut. |
+| `VERIFYING` | Le service vérifie autorisation, taille, intégrité, schéma, contenu et compatibilité. | Valide → `STAGED` ; invalide → `REJECTED`. |
+| `STAGED` | Candidate durablement reçue, pas encore tête cloud. | Comparaison/promote conditionnelle réussie → `PROMOTED` ; base devenue obsolète → `CONFLICT`. |
+| `PROMOTED` | Candidate promue comme tête cloud et accusé durable disponible. | Client confirme sa base locale → `CLEAN`. |
+| `CONFLICT` | La tête cloud et la branche locale divergent. | Choix explicite ou restauration contrôlée → nouveau flux ; aucune promotion automatique de la branche. |
+| `REJECTED` | Candidate refusée pour une cause explicite. | Correction ou nouvelle candidate avec nouvel identifiant ; l'opération refusée reste consultable. |
+
+Une implémentation peut regrouper des états internes, mais elle doit préserver leurs distinctions observables : transféré n'est pas vérifié ; vérifié n'est pas promu ; envoyé n'est pas confirmé.
+
+## 5. Règle de promotion conditionnelle
+
+La promotion doit respecter l'ordre logique suivant :
+
+1. Authentifier la session et vérifier l'autorisation sur le profil ciblé.
+2. Rechercher `operation_id`. Si la même opération et la même empreinte existent, retourner son statut/résultat existant. Si l'empreinte diffère, rejeter comme conflit d'idempotence.
+3. Vérifier que la candidate appartient à la bonne lignée et que son parent est explicitement déclaré.
+4. Recevoir et stocker le contenu comme candidate, sans modifier la tête cloud.
+5. Valider complétude, intégrité, structure, taille, schéma, versions et compatibilité.
+6. Comparer atomiquement `base_revision_id` à la tête cloud courante au moment de la promotion.
+7. Si elles correspondent, promouvoir la candidate et enregistrer le résultat durable de l'opération dans la même unité logique.
+8. Si elles diffèrent, conserver la candidate comme branche récupérable et déclarer `CONFLICT`. La tête cloud reste inchangée.
+9. Renvoyer au client l'identifiant de la tête effective et le statut final.
+
+Le contrôle de parenté effectué seulement avant le transfert est insuffisant : la tête peut changer pendant que le client téléverse. Le contrôle déterminant a lieu au point de promotion.
+
+Deux candidates concurrentes fondées sur la même tête ne peuvent pas toutes deux devenir la nouvelle tête dans la même lignée. Une promotion réussit ; l'autre est mise en conflit et préservée comme branche récupérable.
+
+## 6. Écriture concurrente et bail éventuel
+
+La sécurité ne dépend pas de l'existence d'un bail. Le contrôle de parenté et la promotion conditionnelle restent obligatoires dans tous les cas.
+
+- **Sans bail :** comparaison optimiste de la révision parente, promotion conditionnelle, détection des branches divergentes.
+- **Avec bail éventuel :** le bail peut réduire les conflits d'expérience utilisateur, mais ne remplace ni parenté, ni intégrité, ni idempotence, ni contrôle de promotion.
+- **Bail expiré ou client disparu :** l'expiration ne prouve pas que la copie locale est synchronisée ; la prochaine écriture relit la tête cloud.
+- **Prise de contrôle concurrente :** si un mécanisme de fencing est retenu, chaque mutation doit porter une époque/jeton monotone vérifié au point durable ; un ancien détenteur ne peut plus écrire.
+- **Horloge locale :** aucune décision d'autorité ou d'expiration ne repose exclusivement sur l'heure du téléphone.
+- **Hors ligne :** un client peut continuer localement sans bail cloud, mais sa branche doit être comparée à la tête courante avant toute promotion.
+
+Le choix entre bail, verrou logique ou comparaison optimiste seule reste ouvert à l'architecture cible et à l'arbitrage propriétaire si l'expérience produit en dépend.
+
+## 7. Résolution d'un conflit
+
+Lorsqu'un conflit est détecté :
+
+1. Geler toute tentative de promotion automatique de la branche conflictuelle.
+2. Préserver la tête cloud et la branche locale/candidate avec leurs identifiants, parents et versions.
+3. Vérifier que les deux états sont lisibles et compatibles ; sinon les marquer comme nécessitant récupération/migration.
+4. Présenter au joueur les informations utiles : profil, appareil/source, révision, date indicative, statut de synchronisation et versions. Ne pas utiliser une date client comme preuve d'ordre.
+5. Proposer les issues sûres autorisées :
+   - reprendre la tête cloud et archiver/exporter la branche locale ;
+   - restaurer la branche locale comme nouvelle révision après confirmation explicite ;
+   - restaurer une révision antérieure récupérable comme nouvelle révision ;
+   - utiliser une future fusion spécialisée uniquement si elle est conçue, testée et autorisée pour les catégories de données concernées.
+6. Enregistrer le choix et l'opération de restauration avec un identifiant stable.
+7. Confirmer la nouvelle tête et mettre à jour le curseur local seulement après commit durable.
+
+Aucune fusion générique n'est présumée sûre pour équipe, PC, Pokémon, objets, monnaie, quêtes, événements, drapeaux narratifs, position ou récompenses. Une fusion éventuelle devra avoir des règles par domaine, préserver les invariants métier et disposer de cas de conformité dédiés.
+
+## 8. Reconnexion, curseurs et événements
+
+- À la reconnexion, le client consulte le statut de toute opération dont le résultat est inconnu avant d'en créer une nouvelle.
+- Il récupère ensuite la tête cloud courante et compare son identifiant à la base locale.
+- Un événement « nouvelle révision disponible » est un signal de rafraîchissement, pas une preuve suffisante de contenu ni de propriété.
+- Les événements possèdent un identifiant et une séquence/version ; doublons et désordre sont tolérés.
+- En cas de trou de séquence, d'événement ancien ou de reprise après longue absence, le client demande un instantané/état autoritaire.
+- Le curseur de synchronisation est avancé seulement après vérification et enregistrement local réussi de l'état correspondant.
+- Une réponse perdue après promotion est résolue par consultation du même `operation_id`, jamais par une nouvelle promotion indépendante.
+
+## 9. Matrice des défaillances
+
+| Défaillance | État sûr exigé |
+|---|---|
+| Fermeture pendant l'écriture locale | La dernière copie locale valide reste récupérable ; l'écriture partielle n'est pas promue. |
+| Coupure pendant transfert cloud | La tête cloud reste inchangée ; reprise possible avec le même identifiant d'opération. |
+| Coupure après réception, avant réponse | Le client consulte le statut de l'opération ; aucune candidate n'est dupliquée. |
+| Tête cloud modifiée pendant transfert | La promotion conditionnelle échoue ; la candidate est conservée en conflit. |
+| Deux appareils écrivent depuis la même base | Une seule promotion gagne ; l'autre branche est préservée. |
+| Candidate corrompue/incomplète | Refus ou quarantaine ; tête cloud inchangée. |
+| Version de contenu non compatible | Promotion bloquée ; dernière révision valide préservée. |
+| Client révoqué pendant opération | Les contrôles d'autorisation sont revérifiés avant l'effet durable ; aucun nouvel effet protégé après révocation effective. |
+| Stockage local plein/évincé | Pas de confirmation mensongère ; afficher l'état et préserver toute copie valide restante. |
+| Événements dupliqués ou désordonnés | Déduplication/contrôle de séquence puis lecture de l'état autoritaire. |
+| Import vers un autre profil | Refus par défaut ; duplication éventuelle = opération distincte créant une nouvelle lignée. |
+
+## 10. Contrat de réponse observable
+
+Le service doit distinguer au minimum :
+
+- `ACCEPTED_PENDING` : opération enregistrée, transfert ou validation non terminé ;
+- `STAGED` : candidate reçue et vérifiée, non promue ;
+- `PROMOTED` : nouvelle tête durablement confirmée ;
+- `CONFLICT` : tête cloud différente, branche conservée ;
+- `REJECTED` : refus explicite avec catégorie de cause non sensible ;
+- `UNKNOWN_OPERATION` : aucun statut trouvé pour l'identifiant consulté, sans conclure automatiquement à l'échec d'un autre identifiant.
+
+Les noms sont conceptuels. Une API future peut choisir d'autres codes, à condition de préserver les distinctions. Les erreurs ne doivent pas divulguer l'existence ou le contenu d'un profil non autorisé.
+
+## 11. Dépendances et décisions non prises
+
+| Sujet | État |
+|---|---|
+| Parenté de révision et promotion conditionnelle | Invariant requis, indépendant du fournisseur. |
+| Politique de conflit sans écrasement | Invariant requis ; parcours conceptuel défini ici. |
+| Fusion automatique de campagne | Non approuvée. |
+| Bail/verrou/fencing physique | À comparer ; aucun mécanisme sélectionné. |
+| Format de sauvegarde, sérialisation et compression | Ouvert ; dépend du modèle de données et de la pile finale. |
+| Stockage local navigateur/Android | Ouvert ; compatibilité et quotas à valider ultérieurement. |
+| Taille maximale, fréquence, rétention et nombre de révisions | Arbitrages et mesures ultérieurs ; aucun seuil inventé. |
+| Transport, API, stockage cloud et transactions physiques | À décider en P4 ; faisabilité à démontrer en P5 après GO. |
+| Interface de résolution des conflits | Règles fonctionnelles à finaliser avec les documents produit ; aucune interface implémentée. |
+
+## 12. Cas de conformité documentaires à conserver pour une future validation
+
+Ces cas sont des scénarios à exécuter uniquement après sélection technique et autorisation pratique distincte.
+
+| ID | Scénario | Résultat attendu |
+|---|---|---|
+| SYNC-01 | Upload fondé sur la tête courante | Candidate vérifiée puis promue une seule fois. |
+| SYNC-02 | Upload fondé sur une tête obsolète | Conflit ; tête actuelle inchangée ; branche entrante récupérable. |
+| SYNC-03 | Deux uploads concurrents sur la même base | Une promotion au plus ; l'autre est conflictuelle. |
+| SYNC-04 | Même identifiant, même empreinte, requête répétée | Statut/résultat initial retourné sans second effet. |
+| SYNC-05 | Même identifiant, empreinte différente | Rejet de conflit d'idempotence. |
+| SYNC-06 | Coupure après commit avant accusé client | Consultation du même identifiant retrouve la promotion ; pas de double mutation. |
+| SYNC-07 | Transfert incomplet ou contenu corrompu | Candidate non promue ; tête valide préservée. |
+| SYNC-08 | Révocation avant promotion durable | Refus de l'effet protégé si la révocation a gagné le point de linéarisation. |
+| SYNC-09 | Reconnexion avec événements manquants/dupliqués | Instantané autoritaire rétablit un état cohérent. |
+| SYNC-10 | Import vers profil non ciblé | Refus sans altération de la cible ou d'un autre profil. |
+| SYNC-11 | Migration échouée | Source et tête précédente restent récupérables. |
+| SYNC-12 | Branche locale créée hors ligne pendant progression cloud ailleurs | Deux branches préservées ; aucune fusion/écrasement automatique. |
+
+## 13. Critères de complétude documentaire P2.08
+
+P2.08 pourra être proposée à la clôture documentaire lorsque :
+
+1. les contrats client/service, le modèle de sauvegarde et ce protocole emploient les mêmes notions de parent, candidate, tête, promotion, conflit et reprise ;
+2. chaque transition observable a un résultat sûr en cas de coupure ou de répétition ;
+3. la promotion conditionnelle est explicitement atomique au niveau métier ;
+4. les branches hors ligne et concurrentes sont préservées ;
+5. la règle de bail éventuel ne contredit pas le protocole sans bail ;
+6. les cas de conformité sont reliés aux exigences NET-03/04 et SAVE-03/05 ;
+7. les décisions propriétaires/techniques restent visibles et non tranchées par le document ;
+8. les limites de cette conception et l'absence de validation pratique sont indiquées.
+
+## 14. État final
+
+Ce protocole approfondit P2.08 sans choisir de technologie. Il doit être relu avec les contrats client/service, le modèle de compte/profil/sauvegarde et la matrice de traçabilité avant clôture de la sous-étape.
+
+**Non réalisé :** code, API, schéma de base, mécanisme de bail/fencing, stockage, migration réelle, export/import exécutable, prototype, test, benchmark ou déploiement.
+
+**Prochaine action documentaire :** intégrer les références et cas SYNC-01 à SYNC-12 dans la matrice de traçabilité, puis effectuer une revue croisée des contrats concernés. Les décisions de stockage, de transport, de seuils et de rétention restent ouvertes.
