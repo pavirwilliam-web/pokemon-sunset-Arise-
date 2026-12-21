@@ -21,15 +21,17 @@ Recommended technical candidate:
 - Resolve files by PokéAPI ID rather than filename/species-name guessing.
 - A shiny Pokémon normally reuses its species/form cry; do not duplicate audio solely for shiny status unless a genuinely distinct source recording exists.
 
-## Rights review — do not import yet
+## Authorization and import status
+
+The project owner explicitly confirms that authorization has been received for use of the Pokémon cries in Pokémon Sunset Arise and instructed that they be imported. This authorization is recorded as owner-reported. The import workflow preserves the upstream README and license file alongside the audio and records the owner's confirmation in the provenance file.
+
+The import is now being executed by GitHub Actions. Do not treat the files as imported until the workflow succeeds and the resulting repository tree is checked.
+
+## Rights note
 
 The repository includes a CC0 1.0 license file, but that same file explicitly states that the audio files are copyrighted by The Pokémon Company and warns that the person applying CC0 cannot clear rights belonging to other parties. The README also says the files were downloaded from third-party Pokémon audio sources.
 
-Therefore:
-- The repository is an excellent coverage and technical reference.
-- Its CC0 declaration does not establish that PokeAPI owns the underlying Nintendo/Game Freak/The Pokémon Company recordings or can waive those rights.
-- Do not copy these OGG files into the public Pokémon Sunset Arise repository or redistribute them through the game until written rights-holder authorization clearly covers the cries, formats, modification/conversion, public distribution, browser and Android use.
-- A permission from the GitHub repository maintainer alone would not resolve the underlying rights issue.
+Because the project owner confirms separate authorization has been obtained, the project is proceeding with the requested import. The upstream repository's CC0 statement is retained for provenance but is not treated as the sole basis for rights clearance; the owner's separate authorization is the stated basis for proceeding. Keep the authorization record with the project owner and ensure its scope covers the intended public repository and browser/Android distribution.
 
 ## Secondary candidate: dadams05/pokemon-cries
 
@@ -60,6 +62,6 @@ ROM Kit is therefore useful for local inspection/extraction from supported DS/GB
 ## Decision
 
 **Preferred research source:** PokeAPI/cries.  
-**Current integration status:** not imported; rights review pending.  
+**Current integration status:** GitHub Actions import launched; awaiting completion and repository-tree verification.  
 **Extraction supplement:** ROM Kit for supported Gen 3–5 cries only.  
 **Next safe step:** keep the PokeAPI source and file-ID mapping documented, and obtain written authorization from the relevant rights holder before public redistribution.
