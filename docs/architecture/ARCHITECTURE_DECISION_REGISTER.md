@@ -372,3 +372,19 @@ Le complément décline les zones déjà ouvertes par DEC-06, DEC-38 et DEC-39. 
 - **DEL-01 à DEL-12 :** questions de cadrage proposées dans le document de suppression ; elles restent non approuvées et ne remplacent pas les DEC du présent registre.
 
 **Limites :** aucun délai, mécanisme physique, procédure juridique, méthode d'effacement ou droit de récupération n'est choisi. Aucun code, test, POC ou déploiement n'est autorisé.
+
+
+## 20. Arbitrages propriétaire — persistance et synchronisation
+
+Référence : [PERSISTENCE_SYNC_OWNER_DECISION_BRIEF.md](PERSISTENCE_SYNC_OWNER_DECISION_BRIEF.md).
+
+| ID | Sujet | État | Décision attendue |
+|---|---|---|---|
+| DEC-43 | Expérience joueur lors d'un conflit de synchronisation | Options A/B/C documentées ; aucune option approuvée. | Choix guidé, branche secondaire en attente ou résolution assistée limitée ; présentation des différences et retour arrière. |
+| DEC-44 | Politique hors ligne et reprise multi-appareils | Options A/B/C documentées ; aucune option approuvée. | Activités autorisées/interdites hors ligne, concurrence inter-appareils et règles de reprise. |
+| DEC-45 | Conservation des révisions de campagne | Options A/B/C documentées ; aucune durée ni limite approuvée. | Fenêtre, jalons protégés, branches concurrentes et exceptions. À coordonner avec DEC-39. |
+| DEC-46 | Conservation des clés d'idempotence/statuts | Options A/B/C documentées ; aucune durée approuvée. | Durée par catégorie, preuve minimale, statut après expiration et cohérence avec suppression. |
+| DEC-47 | Autorité après restauration d'infrastructure | Options A/B/C documentées ; aucune autorité technique approuvée. | Registre séparé, journal durable ou restauration isolée ; critère de réouverture. |
+| DEC-48 | Compatibilité des migrations de sauvegarde | Options A/B/C documentées ; aucune politique de versions approuvée. | Migration directe, étapes intermédiaires ou refus conservatoire ; versions supportées. |
+
+Ces arbitrages complètent DEC-06, DEC-38 et DEC-39 sans les remplacer. Ils ne modifient aucun invariant de sécurité déjà publié. Aucune option ne devient une décision propriétaire par sa seule inscription au registre. Aucun test, POC ou implémentation n'est autorisé.
