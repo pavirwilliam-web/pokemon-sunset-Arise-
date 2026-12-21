@@ -318,3 +318,14 @@ L'analyse comparative en cinq étapes des scores d'attaque, actions non offensiv
 ## 13. Correction de traçabilité — extraction Post-KO
 
 La réserve de §10.6 indiquant que le tableur de remplacement devait encore être rendu accessible est **historique et supersédée** par l'extraction secondaire documentée en §11. La source actuellement disponible est une copie textuelle du tableur Post-KO, et non le tableur original directement vérifié ni le code runtime. Pour l'état actuel, utiliser §11 et le document comparatif B5 ; ne pas reprendre la réserve antérieure comme si aucun barème n'était connu. La limite de provenance secondaire reste applicable.
+
+## 14. Contrat de préparation des deux profils
+
+Le crosswalk de fixtures §6 et l'addendum V1.21 du pack CR-10 §25 définissent les entrées et assertions à préparer pour les deux profils demandés. Cette matrice les traite comme deux configurations distinctes, jamais comme trois niveaux globaux :
+
+- **Profil inspiré de Run & Bun 1.07 :** profil moins difficile ; architecture de raisonnement inspirée, avec un sous-ensemble ou une calibration simplifiée qui devra être explicitement choisi par P1.
+- **Profil fidèle à Run & Bun 1.07 :** reproduction des comportements publiquement documentés qui sont applicables aux mécaniques présentes dans Sunset Arise, sous réserve des écarts Gen 9, des limites de source et des bugs connus à ne pas reproduire.
+
+Chaque profil devra disposer d'un identifiant stable, d'une version de paramètres, d'une liste de branches activées/désactivées, de règles de connaissance autorisées et d'un rapport de décision comparable. Le profil fidèle ne peut pas être déclaré exact au niveau runtime : les sources consultées sont un guide communautaire déclaré non exhaustif, une copie secondaire pour le Post-KO et non le code exécuté du jeu.
+
+Les assertions indépendantes de P1 restent : légalité avant scoring, séparation score d'action / classement Post-KO / filtre de switch, observation allow-list, RNG autoritatif, revalidation moteur et absence de bonus caché. Les valeurs et comportements fonctionnels restent soumis à P1.11 ; cette matrice n'approuve aucun score, seuil, taux, bonus d'espèce ou accès au scouting.
