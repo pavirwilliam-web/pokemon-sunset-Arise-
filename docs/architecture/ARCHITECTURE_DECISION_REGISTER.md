@@ -1,7 +1,7 @@
 # Registre des décisions d'architecture — Pokémon Sunset Arise
 
 Date : 21 décembre 2026  
-Statut : document de pilotage de la phase architecture ; aucune architecture cible n'est approuvée.  
+Statut : document de pilotage de la phase architecture ; architecture de référence provisoire approuvée par le propriétaire le 21 décembre 2026, validation pratique non réalisée.  
 Périmètre : décisions techniques transversales, dépendances, preuves attendues et arbitrages réservés au propriétaire.
 
 ## 1. Objet et règle de lecture
@@ -47,7 +47,8 @@ Aucun statut ne vaut autorisation de coder, prototyper, tester, déployer, achet
 | BASE-11 | Sessions locales Android : Wi-Fi prioritaire à étudier ; Bluetooth optionnel et séparé. | Établi comme besoin, faisabilité non démontrée | NET-07, NET-08 |
 | BASE-12 | Présence parallèle : avatars visibles, campagnes individuelles strictement isolées. | Établi comme invariant de produit | NET-09 à NET-12 |
 | BASE-13 | Scénario et Pokédex régional fournis par le propriétaire, encore attendus. | Bloqué par une entrée | Consigne de coordination |
-| BASE-14 | Aucun moteur, backend, fournisseur, protocole ou schéma de base de données n'est approuvé. | Établi | Matrice de comparaison |
+| BASE-14 | Architecture de référence provisoire approuvée : GDevelop (client/moteur), Nakama (backend), étude d'une réutilisation ciblée de Pokémon Showdown pour la simulation des combats. | Orientation provisoire approuvée par le propriétaire ; faisabilité pratique à prouver | DEC-24 |
+| BASE-14a | Aucun composant tiers n'est cloné, intégré ou exécuté ; aucun prototype ni test pratique n'a été autorisé par ce choix. | Établi | DEC-24 |
 | BASE-15 | Aucun développement, prototype, test d'intégration ou import d'assets n'est autorisé à ce stade. | Établi | Plan de phase architecture |
 
 ## 3. Principes d'architecture proposés
@@ -128,7 +129,8 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 | DEC-20 | Cartes, contenu et données régionales | Bloqué par fichiers du propriétaire | Réception du scénario/Pokédex ; ne pas inventer les données |
 | DEC-21 | Compatibilité et droits des ressources | À instruire | Provenance, licences, autorisations, formats et usages de distribution |
 | DEC-22 | Réutilisation de projets open source | Audit documentaire complémentaire publié ; aucun composant sélectionné ou intégré | Vérifier les versions, licences et dépendances ; comparer GDevelop, Nakama, Colyseus et les références Pokémon avec les contraintes éliminatoires ; aucune réutilisation sans autorisation |
-| DEC-23 | Combinaison moteur + backend + temps réel | Comparaison consolidée publiée ; GDevelop/DreamMist et Nakama/Supabase/Colyseus restent des pistes non sélectionnées | Vérifier d’abord le moteur/workflow iPhone et les systèmes Pokémon ; comparer ensuite les backends sur transactions, sauvegardes, sécurité, coûts et présence ; aucun POC sans autorisation |
+| DEC-23 | Comparaison moteur + backend + temps réel | Comparaison consolidée publiée ; décision de référence désormais consignée en DEC-24 | Suivre les portes de faisabilité et les arbitrages encore ouverts ; aucun POC sans autorisation |
+| DEC-24 | Architecture de référence provisoire | **Approuvée par le propriétaire le 21 décembre 2026 : GDevelop + Nakama + étude d'adaptation ciblée de Pokémon Showdown pour les combats.** Ce choix fixe une base de travail réversible, pas une compatibilité démontrée ni une architecture finale techniquement validée. | Prouver séparément le workflow iPhone et les capacités Web/Android de GDevelop ; vérifier l'intégration client et les services Nakama ; comparer les règles B1–B8 à Showdown ; examiner licences, dépendances, contenu tiers, coûts, sécurité et maintenance. POC uniquement après autorisation spécifique.
 
 ## 5. Dépendances et ordre de résolution
 
@@ -138,10 +140,11 @@ L'ordre ci-dessous évite de choisir un outil avant de connaître les contrainte
 2. **Consolider les audits IA2 reçus** : moteur/workflow et faisabilité multijoueur ; exploiter la vérification croisée sans confondre preuve documentaire et test pratique.
 3. **Comparer les contraintes éliminatoires** : workflow iPhone, Web mobile, APK, systèmes de jeu, réseau, licence, coûts et maintenance.
 4. **Définir une architecture de référence indépendante des fournisseurs** : responsabilités client, noyau de règles, stockage local, services en ligne et flux de données.
-5. **Faire arbitrer les compromis de produit et de coût** : joueurs/session, hors ligne, versions minimales, budget et Bluetooth.
-6. **Préparer les POC ciblés** avec critères d'acceptation mesurables, sans les exécuter avant autorisation.
-7. **Présenter l'architecture cible et ses risques au propriétaire** pour validation explicite.
-8. **Seulement après validation et GO explicite**, planifier le développement et les tests.
+5. **Prendre DEC-24 comme référence de travail provisoire** : GDevelop côté client, Nakama côté services en ligne, Showdown comme candidat à adaptation du simulateur de combat.
+6. **Faire arbitrer les compromis encore ouverts** : joueurs/session, hors ligne, versions minimales, budget et Bluetooth.
+7. **Préparer les preuves ciblées** avec critères d'acceptation mesurables ; ne pas les exécuter avant autorisation spécifique.
+8. **Présenter les résultats et risques au propriétaire** pour validation technique finale.
+9. **Seulement après validation technique et GO explicite**, planifier le développement et les tests.
 
 ### Dépendances bloquantes
 
@@ -202,16 +205,17 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - Modèle compte/profil/sauvegarde : documenté conceptuellement.
 - Contrats client/service : documentés conceptuellement.
 - Exigences non fonctionnelles et risques : documentés initialement.
-- Comparaison initiale des candidats : publiée ; synthèse consolidée `ARCHITECTURE_FINAL_CANDIDATE_REVIEW.md` publiée ; aucune combinaison sélectionnée.
-- Audit complémentaire des projets open source : publié ; GDevelop, Nakama, Colyseus, Pokémon Showdown, Pokémon Studio/PSDK et Project Pokeworld étudiés documentalement ; aucune dépendance retenue.
+- Comparaison initiale des candidats : publiée ; synthèse consolidée `ARCHITECTURE_FINAL_CANDIDATE_REVIEW.md` publiée ; combinaison de référence provisoire approuvée en DEC-24.
+- Audit complémentaire des projets open source : publié ; GDevelop et Nakama retenus comme référence provisoire ; Pokémon Showdown retenu uniquement comme candidat à adaptation du simulateur de combat ; aucun code tiers intégré.
 - Réconciliation de l'audit IA2 multijoueur : publiée ; aucun fournisseur ni protocole sélectionné.
 - Audit IA2 moteur/workflow : publié antérieurement.
 - Audit IA2 multijoueur : rapport publié et consulté ; vérification croisée IA2 également publiée et consultée.
 - Scénario/Pokédex régional : en attente des fichiers du propriétaire.
-- Architecture cible : non sélectionnée et non validée.
-- Développement, prototypes, tests et déploiement : non autorisés.
+- Architecture de référence provisoire : GDevelop + Nakama + candidat Showdown pour la simulation des combats ; approuvée par le propriétaire, non validée techniquement.
+- Architecture finale après preuves : non validée.
+- Développement, prototypes, tests pratiques et déploiement : non autorisés.
 
-**Prochaine étape de ChatGPT :** établir une architecture de référence indépendante des fournisseurs à partir de la comparaison consolidée, puis présenter les arbitrages qui restent au propriétaire. Le scénario/Pokédex régional reste en attente. Aucun POC ni développement avant validation du propriétaire et GO explicite.
+**Prochaine étape de ChatGPT :** décliner DEC-24 dans l'architecture logique et les contrats client/service, en gardant les interfaces suffisamment séparées pour remplacer un candidat si une preuve échoue ; préparer ensuite les critères de validation ciblés. Le scénario/Pokédex régional reste en attente. Aucun POC ni développement avant autorisation spécifique.
 
 ---
-**Rappel impératif :** ce registre ne constitue ni une architecture finale approuvée ni une autorisation de développement. Aucun code, prototype, test pratique, déploiement, achat ou import d'assets n'est autorisé par sa publication.
+**Rappel impératif :** DEC-24 est une architecture de référence provisoire approuvée, pas une validation technique finale ni une autorisation de développement. Aucun code, prototype, test pratique, déploiement, achat ou import d'assets n'est autorisé par sa publication.
