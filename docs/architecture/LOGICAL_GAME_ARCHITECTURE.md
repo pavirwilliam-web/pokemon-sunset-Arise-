@@ -429,3 +429,9 @@ Principes à appliquer aux modules existants :
 - les référentiels, versions de règles, contenu et état de campagne restent distincts.
 
 Cette déclinaison ne démontre pas la capacité de GDevelop, de Nakama ou de Showdown. Aucun code tiers n'est intégré, aucun test n'est réalisé et le développement reste non autorisé.
+
+## 9. Matrice de responsabilités par domaine
+
+La synthèse des propriétaires logiques et frontières entre client, domaine de jeu et services est disponible dans `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md`. Elle complète les modules et flux définis dans cette architecture logique, notamment pour les domaines ajoutés de compte, synchronisation, échanges, combat en ligne, présence et session locale.
+
+Cette référence ne change pas la séparation des campagnes et ne sélectionne aucun fournisseur ou protocole.
