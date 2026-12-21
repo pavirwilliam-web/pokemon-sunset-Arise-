@@ -104,3 +104,8 @@ Cette matrice ne fixe pas :
 - une validation Run & Bun, une validation Showdown ou un benchmark.
 
 **Statut final :** frontière par défaut clarifiée et cas de conformité proposés ; scouting avancé, durée de rétention des révélations et calibration tactique restent ouverts. Aucun test, POC ou benchmark n'a été exécuté.
+
+
+## 7. Coordination des profils et de la référence Run & Bun
+
+Le brief propriétaire [P1_11_B5_RUN_AND_BUN_AI_PROFILE_DECISION_BRIEF.md](../P1_11_B5_RUN_AND_BUN_AI_PROFILE_DECISION_BRIEF.md) sépare les décisions de scoring/profils des décisions P1-11-A/B relatives au scouting et à la connaissance préalable de l'équipe. Jusqu'à arbitrage explicite, la frontière conservatrice des sections 2 à 4 reste inchangée : informations visibles/révélées/explicitement accessibles uniquement, pas de connaissance complète implicite.
