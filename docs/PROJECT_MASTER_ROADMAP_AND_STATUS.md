@@ -605,3 +605,14 @@ La lacune ne porte pas sur une nouvelle règle de récompense, mais sur son mod�
 Le catalogue §5.5 et §12 et le registre P2 sont enrichis. Aucune politique de claim, cardinalité, clé physique, transaction, outbox/inbox ou compensation n'est présumée ; aucune règle de montant n'est ajoutée.
 
 **Statut :** P2.04 reste ouverte ; P2 demeure à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
+
+
+## 42. Frontière de propriété des objets et stockage — 21 décembre 2026
+
+La revue du catalogue métier, de B3, de P1.14, de la progression de campagne et de B4 confirme trois autorités distinctes : Content Catalogue possède les définitions d'objets versionnées ; Inventory / Economy possède les quantités `InventoryEntry` et les opérations qui les modifient ; Campaign / Profile possède les faits de quête et de progression. B3 ne définit que le sous-ensemble des objets utilisables en combat et exclut les objets clés et ceux exclusivement utilisables hors combat des actions de combat.
+
+La décision P1.14 confirme que le modèle global reste incomplet : catégories de rangement, capacité/limites, empilement, consommables hors combat, objets clés/de quête, transfert vers PC ou stockage et acquisition/consommation hors combat ne sont pas définis. Les documents ne permettent pas de conclure si un objet clé/de quête doit être un InventoryEntry quantifié, un fait de campagne ou une représentation liée évitant le double comptage. `PCStorage` désigne le rangement des Pokémon et ne prouve pas l'existence d'un stockage d'objets dans le PC.
+
+Le catalogue §7.4 et §12 ainsi que le registre P2.04 sont enrichis pour tracer ces frontières et dépendances. Aucune règle de perte, consommation, transfert, capacité, empilement, persistance ou stockage n'est ajoutée ; aucune architecture physique n'est choisie. Le périmètre fonctionnel non résolu demeure une dépendance P1.14.
+
+**Statut :** P2.04 reste ouverte ; P2 demeure à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
