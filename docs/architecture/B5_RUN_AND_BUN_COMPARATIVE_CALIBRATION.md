@@ -204,3 +204,9 @@ Ces lots sont un plan de tests, pas des tests exécutés. Il faudra disposer de 
 - Aucun code n'a été exécuté ; aucun test, benchmark, POC ou intégration n'a été réalisé.
 
 **Statut :** les cinq étapes comparatives documentaires sont rédigées. La clôture de la calibration numérique reste dépendante des décisions P1 et d'une validation pratique ultérieure.
+
+## Étape 6 — Trace des calculs et ordre des couches
+
+La décomposition des calculs publiés est maintenant détaillée dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md). Cette trace explicite notamment que les scores génériques offensifs sont additifs : meilleur jet de dégâts (+6/+8), puis bonus K.-O. (+3 lent ou +6 rapide/prioritaire), puis éventuels modificateurs spécifiques.
+
+Elle détaille aussi les moves exclus du calcul standard de meilleure attaque, les couches spéciales cumulables, les branches probabilistes et le sous-algorithme « Should AI Recover ». Les ambiguïtés de bornes, d'ordre des tirages et de source d'exécution restent expressément ouvertes. Cette précision documentaire ne transforme aucune valeur Run & Bun en paramètre approuvé de Sunset Arise.
