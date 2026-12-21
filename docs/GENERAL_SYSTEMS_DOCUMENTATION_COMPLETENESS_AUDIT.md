@@ -198,3 +198,57 @@ Cette passe confronte la spécification hors combat, les règles de déclencheme
 - Aucun moteur, protocole, format de données ou mécanisme technique n'a été choisi.
 - Aucun code, POC, test pratique, intégration ou validation d'assets n'a été effectué.
 - Les règles de P1.03 et P1.05 sont clôturées uniquement au niveau documentaire général ; P1.04 reste ouvert.
+
+
+## 20. Revue fonctionnelle P1.14 — Économie, inventaire et services
+
+**Source principale :** `EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md` §§6 et 10 ; contrôles croisés B2, B3 et B4.
+
+### Couverture confirmée
+- Poképièces comme monnaie unique ;
+- marché central présent dans chaque ville, avec catégories générales d'objets de capture, de soin et d'exploration ;
+- marchand bazar distinct, à stock aléatoire ;
+- Mew Caf séparé du marché central, avec les objets compétitifs conservés dans son circuit ;
+- sources de Poképièces et ressources : combats de dresseurs et quêtes ; aucun gain monétaire des combats sauvages ;
+- coûts de soin après défaite, avec gratuité si le solde est insuffisant ;
+- B3 distingue clairement les consommables de combat des objets clés, objets de quête, objets de progression et objets utilisables hors combat.
+
+### Lacunes constatées
+- aucun catalogue de produits/prix/disponibilité/stock n'est arrêté ;
+- règles d'achat, de vente, de revente, de remboursement, de limite et de réapprovisionnement non définies ;
+- liste et fréquence de tirage du bazar non définies ;
+- fabrication mentionnée comme catégorie de ressources, mais aucune recette, station, coût, déblocage ou règle de fabrication n'est spécifié ;
+- aucun document dédié au Mew Caf n'a été retrouvé dans l'arborescence `docs/` contrôlée ; B4 indique uniquement que les six objets Pouvoir y sont vendus. Les autres services et règles restent une dépendance source/propriétaire ;
+- inventaire général hors combat et règles détaillées de circulation des objets ne sont pas consolidés dans un document fonctionnel dédié.
+
+**Conclusion P1.14 :** les principes sont documentés, mais la sous-étape reste ouverte. Les catalogues, les règles commerciales, la fabrication éventuelle et la source Mew Caf doivent être complétés avant clôture. Aucun prix, article, service ou recette n'a été inventé.
+
+## 21. Revue fonctionnelle P1.15 — Quêtes et progression de campagne
+
+**Sources contrôlées :** spécification exploration §§7 et 10 ; B2 §§7 et 12 ; B4 §§7–10 ; modèle de sauvegarde P2 utilisé uniquement pour vérifier la frontière de persistance.
+
+### Couverture confirmée
+- une quête attribuée apparaît dans un onglet dédié et le joueur choisit quand la réaliser ;
+- objectifs et conditions sont suivis ;
+- la validation peut être automatique, nécessiter un retour au PNJ ou suivre une procédure propre à la quête ;
+- la récompense est attribuée après la validation ;
+- les quêtes peuvent donner des ressources, des Poképièces et de l'expérience au protagoniste, mais aucune expérience directe aux Pokémon ;
+- les quêtes débloquées, en cours et terminées font partie de l'état de campagne conservé ;
+- la progression du protagoniste est distincte de celle des Pokémon ; les seuils d'expérience et déblocages des niveaux 1 à 5 restent à définir.
+
+### Lacunes constatées
+- pas de modèle commun des types d'objectifs, de leur suivi ou de leur agrégation ;
+- pas de règles génériques pour échec, abandon, répétition, expiration, suspension ou objectifs cachés ;
+- conditions de prérequis, chaînes de quêtes et quêtes simultanées non définies ;
+- aucune table de niveaux/récompenses du protagoniste ;
+- les services de gestion d'équipe/PC et leurs interactions avec les quêtes ne sont pas décrits de façon exhaustive ;
+- contenu réel des quêtes, PNJ, dialogues, déclencheurs, récompenses et conséquences attend le scénario du propriétaire.
+
+**Conclusion P1.15 :** partiellement documentée, non clôturée. Les règles générales existantes sont réconciliées avec B2/B4 ; les extensions de cycle de vie et les données concrètes ne doivent pas être inventées.
+
+## 22. Portée et limites de la revue P1.14–P1.15
+
+- Les principes déjà validés sont reliés à B2/B3/B4 ; aucune nouvelle devise ou règle de récompense n'est introduite.
+- Aucun catalogue de boutique, prix, stock, recette de fabrication, service Mew Caf ou contenu de quête n'a été inventé.
+- Le scénario et le Pokédex régional restent une entrée obligatoire du propriétaire pour P1.16.
+- Aucun code, test pratique, intégration ou validation d'interface n'a été réalisé.
