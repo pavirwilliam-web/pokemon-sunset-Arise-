@@ -219,3 +219,8 @@ Une inspection des données PBS, des dépendances graphiques/audio et du script 
 ## Correspondance avec le catalogue des événements
 
 La matrice événement → animation/audio/fallback est documentée dans [`BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md`](BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md). Elle sert de cible d'acquisition et ne constitue pas une preuve de disponibilité, de droits ou de test des médias.
+
+
+## Familles d'effets partagés
+
+Les familles visuelles et sonores à inventorier et à acquérir sont définies dans [`BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md`](BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md). Les clés sont conceptuelles et ne signifient pas que les médias sont disponibles.
