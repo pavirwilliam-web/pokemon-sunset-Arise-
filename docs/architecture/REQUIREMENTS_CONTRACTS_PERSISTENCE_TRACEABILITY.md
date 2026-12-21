@@ -64,3 +64,21 @@
 **Non réalisé :** code, schéma de données, API définitive, choix de fournisseur, POC, benchmark, test de sécurité, test de sauvegarde, test réseau ou déploiement.
 
 Après cette précision, SAVE-04 est couvert au niveau du parcours conceptuel ; sa faisabilité dépend encore du moteur, des navigateurs et des arbitrages techniques. Les écarts qui dépendent du scénario/Pokédex restent en attente des fichiers du propriétaire. La mission IA2 B reste en attente d'un GO distinct. Ce document n'autorise aucune activité pratique.
+
+
+## 7. Complément de traçabilité NET-06 — Battle Authority
+
+La ligne NET-06 doit maintenant être lue avec `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` §§1–14, en complément de `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` et de `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md`.
+
+**Couverture documentaire désormais explicitée :** CR-01 à CR-10 sont chacun reliés à des clauses et à une preuve future dans la table de fermeture du contrat détaillé. La persistance des résultats reste raccordée à `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §15 et à son §16.
+
+**Manques qui restent ouverts :**
+- approbation du modèle serveur autoritaire par le propriétaire ;
+- choix du simulateur, de l'emplacement physique du Battle Authority, du transport et du stockage ;
+- preuve que le simulateur retenu permet la sérialisation/restauration exacte de son état et de son RNG ;
+- définition des politiques de délai, égalité, abandon, reconnexion, récompense et rétention ;
+- réconciliation de la formule des niveaux des champions des Primas l'Arena ;
+- fixtures B7 dépendantes du scénario et du Pokédex régional ;
+- preuve par tests autorisés de l'idempotence, du fencing, de la non-divulgation et du commit.
+
+Le statut NET-06 devient donc : **contrat documentaire détaillé, en attente de revue et d'arbitrage ; aucune validation technique ou pratique**. Il ne doit plus être décrit comme dépourvu de contrat de reprise ou de spécification d'autorité, mais les garanties de fonctionnement restent à démontrer.
