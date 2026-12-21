@@ -559,3 +559,69 @@ Si une transaction commune n'est pas disponible, la coordination doit définir d
 | SYNC-45 | Fencing/révocation entre deux étapes | Étapes suivantes bloquées si non autorisées ; effets déjà commis réconciliés par leur propriétaire. |
 
 Ces scénarios complètent SYNC-01 à SYNC-38 et les cas TRADE/BA spécialisés. Ils sont documentaires, non exécutés ; mécanismes physiques et rétention restent ouverts.
+
+
+## 21. Restauration d'infrastructure et réconciliation des preuves métier
+
+### 21.1 Principe : restaurer des données n'annule pas les effets métier
+
+Une restauration d'infrastructure peut remettre en ligne un état de stockage antérieur à des opérations qui avaient déjà produit des effets durables. Elle ne constitue donc pas, à elle seule, un rollback métier.
+
+Avant toute réouverture des écritures après restauration, le périmètre restauré doit être identifié et isolé. Les statuts d'opération, preuves d'effets, événements publiés, inbox/outbox, curseurs et checkpoints doivent être comparés aux preuves indépendantes encore disponibles auprès des domaines propriétaires. Un statut restauré « en attente » ne suffit pas à conclure qu'un effet n'a jamais eu lieu ; un statut restauré « commis » ne suffit pas non plus si les preuves des effets requis manquent.
+
+### 21.2 Identité et génération de restauration
+
+Le processus de reprise doit pouvoir distinguer :
+- l'identité stable de l'opération métier et son empreinte ;
+- l'identifiant de chaque effet et son domaine propriétaire ;
+- la génération ou le contexte de restauration utilisé pour diagnostiquer l'état remis en service ;
+- les révisions, séquences, checkpoints et curseurs effectivement restaurés ;
+- les preuves d'effets déjà commis et les événements déjà publiés/consommés.
+
+La notion de génération de restauration est un besoin de traçabilité, pas l'approbation d'un compteur global, d'une époque technique ou d'un mécanisme particulier. La portée, l'autorité, la monotonie et la persistance d'un éventuel identifiant de génération restent à décider en P4/DEC-47.
+
+### 21.3 Réconciliation avant reprise
+
+Pour chaque opération dont l'état peut avoir été affecté par le point de restauration :
+1. isoler l'opération et empêcher les nouveaux effets ainsi que les rejeux automatiques ;
+2. retrouver son identité/empreinte et la liste des effets attendus ;
+3. interroger les domaines propriétaires des effets, sans déduire leur état du seul coordinateur restauré ;
+4. rapprocher les preuves propriétaires, le statut global, les événements/outbox/inbox, les séquences et les curseurs ;
+5. classer l'opération comme entièrement commise, non commise avec preuve suffisante, partielle/récupérable, ou indéterminée/contradictoire ;
+6. reconstruire ou corriger le statut global seulement à partir des preuves requises et avec une trace de réconciliation ;
+7. ne réautoriser le traitement d'un événement que si son identité, son effet attendu et son absence de consommation durable sont établis ;
+8. maintenir en quarantaine/lecture seule toute opération dont les preuves sont manquantes ou contradictoires.
+
+Un événement redélivré après restauration n'est jamais une preuve qu'il n'a pas déjà produit son effet. L'inbox, le curseur ou le statut d'un consommateur restauré peut être en retard sur l'effet métier. Le propriétaire de l'effet doit fournir la preuve déterminante ou déclarer l'incertitude.
+
+### 21.4 Snapshots, checkpoints et restauration partielle
+
+Un point de sauvegarde cohérent doit documenter, selon les capacités réellement retenues, les relations entre données métier et mécanismes de livraison/consommation : opérations, étapes, outbox, inbox, identifiants de messages, séquences, checkpoints et curseurs. La cohérence ne peut pas être présumée si ces éléments proviennent de snapshots indépendants ou de domaines/shards restaurés à des points différents.
+
+Une restauration partielle, par shard, zone ou domaine, doit rester isolée tant que les dépendances inter-domaines ne sont pas réconciliées. Les écarts de séquence ne doivent pas être comblés par rejeu aveugle ni par avancement artificiel d'un curseur. La réparation doit utiliser l'état propriétaire et les contrats spécialisés.
+
+### 21.5 Barrières de sécurité
+
+- Les suppressions, révocations et fences qui ont pris effet après le snapshot doivent rester effectives ; un snapshot ancien ne peut pas les annuler.
+- Une opération de campagne restaurée ne peut pas déplacer une tête cloud vers une ancienne révision ; les règles de §18 restent applicables.
+- Les opérations de migration restaurées doivent respecter les garanties non destructives de §19.
+- Les opérations de trade restent régies par `POKEMON_TRADE_TRANSACTION_CONTRACT.md` ; aucune compensation ou seconde remise de Pokémon ne peut être déduite du seul statut restauré.
+- Les combats, résultats scellés et récompenses restent régis par `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` ; une récompense ne doit pas être réappliquée parce que le registre de coordination ou l'inbox a reculé.
+
+### 21.6 Cas de conformité documentaires futurs
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SYNC-46 | Le snapshot restauré indique « pending » alors que le domaine propriétaire prouve le commit d'un effet | Reconstituer le statut sans réappliquer l'effet ; conserver la preuve de réconciliation. |
+| SYNC-47 | Le snapshot restauré indique « committed » mais une preuve d'effet requise est absente ou contradictoire | Isoler l'opération ; ne pas annoncer de succès global ni inventer un rollback. |
+| SYNC-48 | Outbox restaurée en retard alors que le consommateur a déjà appliqué l'événement | Redelivery dédupliquée par preuve durable côté consommateur/propriétaire ; aucun second effet. |
+| SYNC-49 | Inbox/cursor restauré en retard alors que l'effet métier a été commis | Ne pas rejouer sur la seule base du curseur ; réconcilier avec le propriétaire de l'effet. |
+| SYNC-50 | Snapshot et journal/outbox proviennent de points temporels différents | Maintenir l'isolement jusqu'à preuve de cohérence ou récupération contrôlée. |
+| SYNC-51 | Restauration partielle de domaines ou shards interdépendants | Pas de réouverture globale avant réconciliation des dépendances et invariants inter-domaines. |
+| SYNC-52 | Un événement ancien est redélivré après restauration | Identité/empreinte et preuve de consommation déterminent le traitement ; aucun double effet. |
+| SYNC-53 | Suppression ou révocation postérieure au snapshot | Fencing maintenu ; aucune résurrection ni nouvelle écriture protégée. |
+| SYNC-54 | Révision de campagne ancienne présente dans le snapshot | La tête actuelle n'est pas reculée ; toute restauration choisie crée une nouvelle révision selon §18. |
+| SYNC-55 | Statuts d'opération ou preuves propriétaires indisponibles | Opération isolée ; service concerné en mode non mutatif jusqu'à résolution. |
+| SYNC-56 | Trade ou récompense de combat potentiellement déjà appliqué avant restauration | Application exclusive des contrats spécialisés ; aucune remise ou récompense répétée sur simple rejeu. |
+
+Ces cas sont documentaires, non exécutés. Ils ne choisissent ni stratégie de backup/PITR, ni RPO/RTO, ni technologie, ni ordre universel de restauration, ni format de journal, ni durée de rétention, ni époque globale. Ils exigent une preuve indépendante suffisante ; si elle n'existe pas, l'état reste indéterminé et isolé.
