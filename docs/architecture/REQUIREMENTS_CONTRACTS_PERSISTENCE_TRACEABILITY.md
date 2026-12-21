@@ -499,3 +499,17 @@ SAVE-17 formalise la cohérence des opérations durables inter-domaines et compl
 | Trade et Battle Authority conservent leurs contrats propriétaires | Cloud sync §21.5 ; contrats Trade §8–12 et Battle Authority §§6/11/26 | SYNC-56 ; TRADE-01 à 14 ; BA-CR-04/06 | Frontières référencées, non substituées |
 
 SAVE-18 formalise les garanties transversales de reprise après restauration. Les vérifications SYNC-46 à SYNC-56 restent documentaires et non exécutées.
+
+## 14.14 Traçabilité — autorité et recevabilité des preuves post-restore
+
+| Garantie / exigence | Contrats et sections | Cas | État |
+|---|---|---|---|
+| Preuve liée à l'opération, empreinte et effet précis | Cloud sync §22.1–22.2 ; persistance §23 ; client/services §36 | SYNC-58 | Contrat documentaire |
+| Seul le domaine propriétaire atteste l'effet métier | Cloud sync §22.2–22.4 ; persistance §23 ; revue P2.08 §19 | SYNC-57/61/62 | Responsabilités définies ; implémentation ouverte |
+| Livraison, consommation et effet métier sont distincts | Cloud sync §22.1/22.3 ; persistance §23 ; client/services §36 | SYNC-57/62 | Contrat documentaire |
+| Opération composée : tous les effets requis prouvés avant statut global | Cloud sync §22.2/22.4 ; persistance §23 ; client/services §36 | SYNC-59/61/62 | Contrat documentaire |
+| Preuve valide au point de décision, ordre et contexte explicites | Cloud sync §22.2 ; persistance §23 | SYNC-60/64 | Mécanisme physique ouvert |
+| Preuves absentes, périmées ou contradictoires : pas de mutation automatique | Cloud sync §22.4 ; persistance §23 ; client/services §36 | SYNC-60/63/64 | Règle documentaire |
+| Trade et Battle conservent leurs autorités spécialisées | Cloud sync §22.3 ; contrats Trade et Battle Authority ; revue P2.08 §19 | SYNC-61/62 | Frontières documentées ; preuves physiques non démontrées |
+
+SAVE-19 formalise la qualité et l'autorité des preuves de reprise. SYNC-57 à SYNC-64 restent documentaires et non exécutés.
