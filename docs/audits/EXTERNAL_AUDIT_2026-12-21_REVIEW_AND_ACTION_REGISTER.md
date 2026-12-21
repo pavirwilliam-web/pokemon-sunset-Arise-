@@ -117,3 +117,21 @@ Ces propositions ne sont pas des décisions approuvées et ne donnent aucune aut
 ## 9. Historique des mises à jour
 
 - 2026-12-21 — Première intégration du PDF externe ; contradictions et recommandations classées ; aucune proposition de POC considérée comme autorisation.
+
+
+## 10. Exécution documentaire — 21 décembre 2026
+
+| Action | Résultat vérifié dans GitHub | Commit |
+|---|---|---|
+| V-01 — Réaligner le README | **Terminé.** Le README renvoie désormais vers les sources de vérité P0–P12, P1/P2 et la gouvernance actuelle ; il distingue référence provisoire et choix final. | `a2d5f2d5ea9a99b88758943882cd9e808d953ada` |
+| V-02 — Marquer les anciens briefs IA comme remplacés | **Terminé.** Un avertissement explicite a été ajouté en tête de AI_1_DIRECTOR_BRIEF.md et AI_2_DEVELOPER_INSTRUCTIONS.md ; leur contenu historique est conservé. | `4d1b2d9afc551d5431acb0034428011440c9d29e`, `59127701b6a9cabb0af3e1dc3132fe37cdbe226c` |
+| Enregistrer l'audit dans la feuille de route | **Terminé.** La feuille de route maîtresse contient un renvoi et les implications de pilotage. | `cea9874cff0ddc9536fe0836a8b16cfc8d464ebe` |
+| Enregistrer les options DreamMist dans le registre d'architecture | **Terminé.** DEC-42 conserve les trois voies, les contrôles de licence/maintenance/compatibilité et la porte P4/P5. | `dcd6df29eb9ec00b1e5c22f7244fe77dd215310c` |
+
+### Travail restant
+
+- V-03 : inventorier les fichiers réellement présents qui pourraient correspondre au scénario et au Pokédex régional, puis distinguer les documents de conception des fichiers sources du propriétaire. Ne rien réécrire.
+- V-04/V-05 : vérifier DreamMist à partir du dépôt upstream, du code et de la licence courante ; compléter la comparaison des trois voies avec des preuves datées.
+- V-06 : préparer les critères POC sans exécuter le POC.
+- V-07 : continuer la revue P2 des contrats et frontières en gardant le choix du simulateur comme dépendance explicite.
+- La recommandation de POC DreamMist sur téléphone reste non autorisée jusqu'à un GO distinct.
