@@ -218,3 +218,17 @@ Le détail des branches particulières est maintenant consigné dans [B5_RUN_AND
 La trace distingue les bonus additifs des scores totaux spéciaux, et signale les conditions de cumul non établies. En particulier, Fell Stinger est décrit comme un score total (+21/+23 ou +15/+17), tandis que Pursuit, Future Sight et Relic Song sont explicitement décrits comme des bonus qui se cumulent avec les branches génériques de K.-O. Cette distinction évite les doubles additions.
 
 Aucune de ces valeurs n'est adoptée par Sunset Arise. L'existence des moves, formes, talents, objets et partenaires concernés dans le contenu Gen 9 doit être vérifiée avant de créer une fixture applicable.
+
+
+## Étape 6 — Décomposition approfondie des actions non offensives
+
+La trace [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §9, sépare les branches de hazards, protection, contrôle de vitesse, statuts, boosts, soutien et récupération. Elle précise les valeurs rapportées et les limites de source sans les transformer en paramètres Sunset Arise.
+
+Les points particulièrement importants pour la comparaison :
+- hazards : distinguer le premier tour des tours ultérieurs et ne pas confondre Sticky Web avec Stealth Rock/Spikes/Toxic Spikes ;
+- Protect/King's Shield : conserver l'historique d'utilisation et la branche de répétition ;
+- Tailwind/Trick Room : utiliser les vitesses effectives des actifs et l'état du terrain ;
+- statuts : séparer l'éligibilité de la cible, le score de base, les synergies et les pénalités probabilistes ;
+- Recover/Rest : séparer le prédicat « Should AI Recover » du score propre à l'action, sans inventer les comportements aux seuils exacts.
+
+Le profil inspiré peut réduire le nombre de familles et de branches, mais son contenu et ses coefficients relèvent de P1. Le profil fidèle documentaire ne peut retenir que les règles sourcées, applicables au contenu Sunset Arise et compatibles avec Gen 9 ; les ambiguïtés restent explicitement non vérifiées.
