@@ -2,7 +2,7 @@
 
 Date : 21 décembre 2026  
 Statut : contrat documentaire proposé, à valider avant implémentation.  
-Dépendances : [contrat de données des animations](BATTLE_PRESENTATION_ANIMATION_DATA_CONTRACT.md), spécifications B2/B3 et architecture logique.  
+Dépendances : [contrat de données des animations](BATTLE_PRESENTATION_ANIMATION_DATA_CONTRACT.md), [schéma JSON version 1](schemas/battle-presentation-event.schema.json), [règles de validation](BATTLE_PRESENTATION_EVENT_SCHEMA_VALIDATION.md), spécifications B2/B3 et architecture logique.  
 Périmètre : événements affichables et audibles produits par un combat déjà résolu. Ce catalogue ne définit ni ne recalcule les règles Pokémon.
 
 ## 1. Règle d'autorité
@@ -184,3 +184,8 @@ Les événements de dialogue, d'exploration, de capture directe hors combat et d
 - Tester les événements dupliqués, retardés et reçus dans le désordre au niveau du consommateur, sans déplacer l'autorité du domaine vers le client.
 
 Aucun moteur de rendu, code d'exécution, ressource tierce ou média officiel n'est ajouté par ce document.
+
+
+## 8. Schéma formel et validation
+
+La structure exacte de l'enveloppe et les payloads autorisés par type sont définis dans [`schemas/battle-presentation-event.schema.json`](schemas/battle-presentation-event.schema.json). Les contrôles sémantiques, de sécurité, de version et les cas de test minimaux sont définis dans [`BATTLE_PRESENTATION_EVENT_SCHEMA_VALIDATION.md`](BATTLE_PRESENTATION_EVENT_SCHEMA_VALIDATION.md). Le schéma est version 1 et utilise JSON Schema Draft 2020-12.
