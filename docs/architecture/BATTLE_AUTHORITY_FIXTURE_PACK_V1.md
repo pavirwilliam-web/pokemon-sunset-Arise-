@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.16 (documentary)
+# Battle Authority Fixture Pack — V1.17 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.16. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.17. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -21,8 +21,8 @@
 |---|---|---|
 | B1 — formats and encounter rules | `docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` | `f9d3536d9bffff53faf430e62a279f0658bfb5d9` |
 | B4 — rewards and progression | `docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` | `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c` |
-| Battle Authority contract | `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `53554272f03110c7a9bc5fb9406f7a4f52dee8eb` |
-| CR-10 catalogue at pack creation | `docs/architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `fbebe144980c37d903166a625510608fd565a38a` |
+| Battle Authority contract | `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `a86a2978e25b9a3c11d103370abfb3f5061e339e` |
+| CR-10 catalogue at pack creation | `docs/architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `5aef679a05a3cfd556f32413baa69a97d17fb8ee` |
 
 If a source blob changes, these fixtures must be reviewed and re-versioned before reuse.
 
@@ -568,3 +568,42 @@ The companion matrix defines the sequence observation → candidate generation �
 | `BA-FX-B5-SCORE-NO-CHEAT-01` | AI and player actions use the same battle rules. | Inspect AI scoring/execution boundary. | No hidden damage, accuracy, PP, stat or information bonus is injected by the AI score. | B5 §10; fairness invariant. |
 
 **V1.16 conditionality guard:** fixtures define expected invariants, not exact action rankings or numeric scores. Weights, thresholds, switch probabilities, item-use policy, wild profile selection, horizon depth and actual character profiles remain unapproved/unset. No tactical benchmark, POC or tests were executed.
+
+
+## 23. Addendum V1.17 — protocol race and replay boundary fixtures
+
+These fixtures deepen the existing CR-01/02/04/06/08 cases. They define documentary race outcomes only; no concurrency, crash injection, storage, broker, or consumer test has been run.
+
+### 23.1 BA-02 — expiration/finalization serialization
+
+| Fixture ID | Preconditions | Action / interleaving | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-CR02-EXPIRY-WINS-01` | Battle is ACTIVE at version 20; no terminal result is sealed. | Conditional transition to EXPIRED commits first; a competing terminal-result seal retries against version 20. | EXPIRED remains terminal; the stale seal fails its state/version precondition; no RESULT_PENDING result or reward commit is created. | Battle Authority §3 BA-02; policy cause/eligibility remains owner-defined. |
+| `BA-FX-CR02-RESULT-WINS-01` | Battle is RESOLVING at version 20; a valid terminal result is ready to seal. | Conditional transition to RESULT_PENDING commits first; lease expiry and an EXPIRED request arrive afterward. | RESULT_PENDING remains the sealed terminal outcome; lease expiry cannot replace it; the same validated result remains eligible for idempotent commit recovery. | Battle Authority §§3, 12.1 BA-02; commit proof P5-only. |
+
+### 23.2 BA-03 — stale owner rejected at every durable/effect boundary
+
+| Fixture ID | Preconditions | Action / interleaving | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-CR01-FENCING-SINKS-02` | Current epoch is 42; old worker still runs with epoch 41. | Old worker independently attempts snapshot/state mutation, sequence advancement, journal append, outbox insertion/publication and result commit after epoch 42 is acquired. | Every sink checks the current epoch atomically and rejects epoch 41; no stale side effect escapes; epoch 42 remains sole writer. | Battle Authority §6.3 BA-03; physical enforcement proof P5-only. |
+
+### 23.3 BA-04 — outbox crash windows and consumer idempotence
+
+| Fixture ID | Preconditions | Action / interleaving | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-CR08-PUBLISH-CRASH-01` | State transition and event E are durably committed with a stable event ID; publisher has not sent E. | Publisher crashes before network publication, then restarts. | Recovery discovers E in the durable outbox and publishes the same event ID and sequence; it does not reconstruct a new event or advance battle state again. | Battle Authority §§6, 11 BA-04; durable outbox proof P5-only. |
+| `BA-FX-CR08-CONSUMER-ACK-LOST-01` | Consumer has durably applied event E and advanced its inbox/cursor, but acknowledgement to publisher is lost. | Publisher redelivers E after timeout/restart. | Consumer detects the stable event ID as already applied, returns/records duplicate acknowledgement, and does not repeat the domain effect or sequence advancement. | Battle Authority §11 BA-04; inbox/consumer proof P5-only. |
+
+### 23.4 BA-05 — reconnect and concurrent command sequencing
+
+| Fixture ID | Preconditions | Action / interleaving | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-CR04-RECONNECT-SEQUENCE-02` | Participant A's last accepted client sequence is 5; command-005 and its durable status exist. | Client reconnects, requests operation status and last accepted sequence, retries command-005 exactly, then submits sequence 6; a concurrent second sequence-6 command is also submitted. | Exact retry returns the stored status; client resumes from 5; at most one distinct sequence-6 command is accepted; the other conflicts; reconnect does not reset sequence. | Battle Authority §5 BA-05; concurrent serialization proof P5-only. |
+
+### 23.5 BA-06 — result commit retry after execution lease expiry
+
+| Fixture ID | Preconditions | Action / interleaving | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-CR06-COMMIT-LEASE-EXPIRED-02` | A validated result is sealed as RESULT_PENDING with result_id R and digest D; execution lease later expires before commit acknowledgement. | Recovery worker retries commit with the same result_id R, digest D, target profile and fencing-authorized context. | Commit may complete once from the sealed result; exact retry returns the existing commit; changed digest/target is rejected; lease expiry alone cannot erase or replace the sealed result. | Battle Authority §§3, 12.1 BA-02/CR-06; transaction/outbox proof P5-only. |
+
+**V1.17 status:** the documentary corpus now distinguishes both winners of the expiry/finalization race, stale writes at each effect boundary, publisher crash-before-send, consumer apply-before-ack loss, reconnect sequence recovery, and result retry after lease expiry. These are not executed tests and do not prove physical storage, fencing, broker or simulator behavior.
