@@ -497,3 +497,24 @@ Un instantané de resynchronisation est lié à une frontière explicite de séq
 ### 4.5 Restauration d'une branche comme nouvelle révision
 
 Une branche conflictuelle ou une révision historique sélectionnée est une source, jamais une tête à réactiver directement. Toute restauration prépare une candidate distincte, conserve la source immuable et déclare comme parent la tête cloud courante observée. Au commit, la tête attendue est comparée de nouveau de manière atomique à la tête courante, avec revalidation de l'autorisation, du fencing, de l'intégrité et de la compatibilité. Si la tête a changé, la résolution échoue en conflit sans déplacer la tête ; le joueur doit revoir explicitement son choix depuis l'état courant. Une résolution confirmée crée une nouvelle révision enfant de la tête antérieure, avec provenance vers la source choisie et identifiant d'opération stable. La restauration ne réécrit jamais l'historique ni ne fait reculer le pointeur de tête.
+
+## 20. Compatibilité des versions de sauvegarde, de contenu et de client
+
+Cette section complète §§4.4, 14.5, 14.10 et 19, et renvoie au protocole cloud sync §19 ainsi qu'au contrat client/services §33.
+
+Une sauvegarde n'est pas compatible sur la seule base de son numéro de schéma. Le contexte à vérifier distingue le schéma/format de sauvegarde, les paquets de contenu et leurs dépendances, les règles de jeu/progression, ainsi que le build et les capacités du client. Les définitions statiques (Pokédex, formes, attaques, capacités, objets, cartes, quêtes et autres contenus) sont versionnées indépendamment des instances possédées par le joueur.
+
+Avant chargement avec mutation, import, restauration ou promotion :
+- déterminer si le lecteur, le validateur métier et la cible comprennent les versions et dépendances déclarées ;
+- reconnaître une migration seulement si une chaîne source→cible explicitement prise en charge existe ;
+- refuser ou isoler les données incompatibles sans remplacer les références inconnues par des valeurs par défaut ;
+- préserver la source et la dernière révision valide jusqu'à validation métier et promotion autorisée ;
+- distinguer une lecture seule réellement sûre d'un chargement qui pourrait muter ou normaliser les données. Si cette garantie n'existe pas, exiger la mise à niveau ou une récupération assistée.
+
+Les transformations sont isolées sur une candidate et traçables par versions source/cible et identité de transformation. Les interruptions ne rendent pas une candidate partielle valide. Une migration inverse, un downgrade de client ou un retour à une ancienne version de contenu n'est pas automatiquement sûr ; toute correction après promotion produit une nouvelle révision depuis la tête courante, sans recul de l'historique.
+
+Les anciens appareils qui reviennent après une mise à jour doivent consulter la tête et sa compatibilité avant toute écriture. Une copie locale hors ligne incompatible reste intacte et non promue ; elle n'est ni supprimée ni fusionnée silencieusement. La capacité à conserver des champs inconnus de façon opaque dépend du format et devra être démontrée ; à défaut, les écritures sont bloquées plutôt que de perdre les données.
+
+**Cas documentaires :** SYNC-30 à SYNC-38 dans CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md §19. Ils complètent SAVE-04, SAVE-12 et SAVE-15/16. DEC-48 reste ouverte ; aucune matrice de versions, politique de support, durée, technologie ou migration réelle n'est approuvée.
+
+**Statut :** contrat de compatibilité et de préservation documentaire ; non implémenté et non testé.
