@@ -44,7 +44,64 @@ Le Multi Exp de Sunset Arise est un objet rare commun, et non un objet tenu :
 - Si un Pokémon participe, est remplacé, puis qu'un autre Pokémon termine le combat, les deux participants reçoivent chacun 100 % de leur EXP individuelle. Les Pokémon restés en réserve se partagent l'enveloppe de 60 % calculée à partir de l'EXP du Pokémon qui a porté le K.-O.
 - Si les six Pokémon entrent successivement sur le terrain, ils sont tous considérés comme participants : chacun reçoit 100 % de son EXP individuelle et aucune part de réserve n'est créée.
 
-La répartition de réserve doit être calculée après détermination de l'EXP individuelle du Pokémon ayant porté le K.-O., en tenant compte des multiplicateurs applicables à ce Pokémon. Les arrondis et le traitement des éventuels reliquats doivent être définis lors des tests techniques. Le total distribué aux réserves ne doit pas dépasser l'enveloppe de 60 %.
+La répartition de réserve est calculée après détermination de l'EXP individuelle finale du Pokémon participant ayant porté le K.-O., après multiplicateurs et plafond B2W2. La règle d'arrondi proposée et ses cas de bord sont détaillés en §2.2.1 ; ils restent soumis à l'approbation du propriétaire avant clôture de P1.10. Le total attribué aux réserves ne doit jamais dépasser l'enveloppe de 60 %.
+
+### 2.2.1 Arrondis, admissibilité et cas limites de la réserve — proposition à valider
+
+Cette sous-section formalise une proposition déterministe compatible avec les invariants déjà approuvés (enveloppe unique de 60 %, partage équitable, aucun dépassement). **Elle ne devient une règle approuvée qu'après validation du propriétaire.**
+
+Soit :
+- `X` : EXP entière effectivement attribuée au Pokémon participant ayant mis le Pokémon adverse K.-O., après calcul Gen V, multiplicateurs personnels et plafond de 100 000 EXP pour ce K.-O. ;
+- `E = floor(0,60 × X)` : enveloppe entière de réserve ;
+- `n` : nombre de Pokémon de l'équipe actuelle qui n'ont jamais été envoyés sur le terrain avant le K.-O. concerné et qui sont encore admissibles à recevoir de l'EXP (notamment niveau inférieur à 100).
+
+**Répartition proposée :**
+1. Si le Multi Exp est désactivé, aucune enveloppe de réserve n'est créée.
+2. Si le Multi Exp est activé mais que `n = 0`, aucune enveloppe n'est distribuée.
+3. Si `X = 0`, l'enveloppe est nulle.
+4. Sinon, chaque réserviste admissible reçoit `floor(E / n)` EXP.
+5. Le reliquat `E mod n` n'est pas distribué. Ce choix conserve une part identique pour chaque réserviste et garantit que le total attribué ne dépasse jamais l'enveloppe.
+6. Les multiplicateurs propres au Pokémon qui a porté le K.-O. sont déjà inclus dans `X`. Aucun multiplicateur personnel supplémentaire n'est appliqué une seconde fois aux parts de réserve.
+7. Les réservistes ne reçoivent toujours aucun EV ; les EV restent attribués uniquement aux Pokémon ayant participé, selon §3.
+
+**Interprétation proposée du calcul individuel :**
+- Multi Exp désactivé : le diviseur Gen V `s` est le nombre de participants admissibles non K.-O. pour ce K.-O. ; ils se partagent la récompense selon la formule Gen V.
+- Multi Exp activé : chaque participant admissible reçoit son calcul individuel complet, avec `s = 1` pour son calcul personnel ; la distribution standard de l'Exp. Share Gen V n'est pas cumulée avec le Multi Exp personnalisé, qui la remplace.
+- Le Multi Exp reste l'objet commun activable/désactivable depuis le sac décrit en §2.2, et non un objet tenu ni une seconde catégorie de bénéficiaires « Exp. Share ».
+
+**Participation et admissibilité proposées, évaluées pour chaque K.-O. :**
+- Un participant est un Pokémon déjà envoyé sur le terrain au moins une fois avant le K.-O. concerné ; il reste participant après avoir été remplacé.
+- Un Pokémon K.-O. au moment de l'attribution ne reçoit pas l'EXP de ce K.-O. S'il avait déjà participé, il ne devient pas pour autant un réserviste.
+- Un Pokémon envoyé sur le terrain après un K.-O. ne reçoit pas rétroactivement l'EXP de ce K.-O.
+- Un réserviste est un membre de l'équipe actuelle qui n'a jamais été envoyé sur le terrain avant ce K.-O. ; les Pokémon du PC ne sont pas concernés.
+- Un Pokémon de niveau 100 est exclu des bénéficiaires admissibles, conformément à §2.4.
+- Chaque K.-O. est traité séparément et dans l'ordre de résolution. Une montée de niveau acquise sur un K.-O. est prise en compte pour le calcul du K.-O. suivant.
+
+**Exemples numériques de contrôle de la réserve :**
+
+| EXP finale attribuée au participant ayant mis K.-O. (`X`) | Réservistes admissibles (`n`) | Enveloppe `E = floor(0,60 × X)` | Part par réserviste | Reliquat non distribué |
+|---:|---:|---:|---:|---:|
+| 1 000 | 5 | 600 | 120 | 0 |
+| 1 000 | 4 | 600 | 150 | 0 |
+| 1 000 | 3 | 600 | 200 | 0 |
+| 1 003 | 4 | 601 | 150 | 1 |
+| 4 339 | 2 | 2 603 | 1 301 | 1 |
+| 4 339 | 3 | 2 603 | 867 | 2 |
+| 4 339 | 5 | 2 603 | 520 | 3 |
+| 4 339 | 0 | 2 603 | aucune distribution | 2 603 non distribués |
+
+Pour le vecteur Gen V de §2.5 (Zekrom niveau 62, bénéficiaire niveau 55, 4 339 EXP pour un calcul individuel sans bonus) :
+- Multi Exp désactivé, trois participants admissibles de même niveau : le vecteur Gen V donne 1 446 EXP à chacun, comme indiqué en §2.4 ; aucune réserve ne reçoit d'EXP.
+- Multi Exp activé, trois participants admissibles de même niveau : chacun reçoit 4 339 EXP (calcul individuel avec `s = 1`). Si trois autres Pokémon sont réservistes admissibles, l'enveloppe vaut 2 603 EXP et chacun reçoit 867 EXP ; deux points d'EXP restent non distribués.
+- Si les six Pokémon ont participé, chacun reçoit son EXP individuelle complète avec le Multi Exp actif et aucune enveloppe de réserve n'est créée.
+- Si le Pokémon ayant porté le K.-O. est remplacé mais n'est pas K.-O., il reste admissible et sa propre EXP finale sert de base à l'enveloppe.
+- Si le Pokémon ayant porté le K.-O. est lui-même K.-O. au moment de l'attribution, il ne reçoit pas d'EXP. La création éventuelle d'une enveloppe à partir d'un K.-O. simultané ou d'un K.-O. provoqué par un effet résiduel/environnemental reste à arbitrer par le propriétaire ; aucun bénéficiaire de réserve ne doit être inventé dans ce cas.
+
+**Décisions propriétaire encore nécessaires :**
+1. Valider ou remplacer la règle `floor(0,60 × X)`, la division entière `floor(E / n)` et la perte du reliquat.
+2. Valider l'interprétation `s = 1` par participant lorsque le Multi Exp personnalisé est actif, et la suppression de toute distribution Exp. Share Gen V parallèle.
+3. Arbitrer les K.-O. sans participant identifiable comme auteur (dégâts résiduels, environnement, auto-K.-O.) et les K.-O. simultanés du Pokémon qui a porté le K.-O.
+4. Confirmer que les Pokémon de niveau 100 sont exclus du dénominateur des réservistes, plutôt que comptés puis privés de leur part.
 
 ### 2.3 Formule et facteurs
 
@@ -53,7 +110,7 @@ La formule de calcul suit la génération V, afin de rester cohérente avec le m
 - le niveau du Pokémon vaincu ;
 - le niveau du Pokémon qui reçoit l'expérience ;
 - le bonus éventuel d'un combat contre un dresseur ;
-- la répartition entre participants et détenteurs d'Exp. Share ;
+- le mode Multi Exp activé/désactivé et la répartition personnalisée des participants/réservistes ;
 - les multiplicateurs applicables, par exemple un Pokémon échangé ou un Pokémon tenant un Œuf Chance, si ces systèmes et objets sont disponibles.
 
 La formule de référence Gen V est la formule mise à l'échelle suivante. Son ordre d'opérations est important : la répartition de l'expérience intervient avant le facteur lié à la différence de niveau, puis les multiplicateurs personnels sont appliqués après le terme de base.
@@ -67,7 +124,7 @@ Avec :
 - `N = floor(sqrt(2L + 10) × (2L + 10)^2)` ;
 - `D = floor(sqrt(L + Lp + 10) × (L + Lp + 10)^2)` ; les racines carrées intermédiaires suivent la précision Gen V (multiple de 1/4096, arrondi standard) ;
 - `a = 1,5` si le Pokémon vaincu appartient à un Dresseur, sinon `1` ;
-- `s` : sans Exp. Share, nombre de participants non K.-O. ; avec au moins un Exp. Share, `2 × nombre de participants non K.-O.` pour une part de participant, ou `2 × nombre de détenteurs non K.-O. de l'Exp. Share` pour une part d'Exp. Share ; un Pokémon dans les deux catégories reçoit les deux calculs séparément ;
+- `s` : pour la formule Gen V de référence, nombre de participants non K.-O. lorsque le Multi Exp Sunset Arise est désactivé ; lorsque le Multi Exp personnalisé est activé, `s = 1` pour calculer séparément l'EXP individuelle complète de chaque participant (interprétation proposée en §2.2.1, en attente d'approbation). Le partage standard entre détenteurs d'Exp. Share Gen V n'est pas activé en parallèle dans la règle actuelle du projet ;
 - `t` : multiplicateur de provenance (1 pour le Dresseur d'origine ; 1,5 pour un Pokémon échangé ; environ 1,7, représenté en Gen V par `6963/4096`, pour un Pokémon échangé provenant d'une version de langue différente). Le bonus de langue remplace ici le multiplicateur 1,5 ; il ne s'y ajoute pas.
 - `e` : 1,5 si le bénéficiaire tient un Œuf Chance, sinon 1 ;
 - `p` : multiplicateur de pouvoir d'expérience Gen V, égal à 1 en l'absence d'un tel pouvoir.
