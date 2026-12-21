@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
 
+ # Trigger comment: allow the source sheet to be imported by a push.
 concurrency:
   group: import-modern-houses-candidate
   cancel-in-progress: false
