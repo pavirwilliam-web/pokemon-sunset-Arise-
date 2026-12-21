@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.12 (documentary)
+# Battle Authority Fixture Pack — V1.13 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.12. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.13. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -438,9 +438,9 @@ The three source blobs match the SHAs already recorded in §9. No new species or
 | `BA-FX-B8-TWO-TURN-STATE-PRESERVE-01` | Pokémon has a valid charge/preparation phase for a two-turn move and may legally Mega Evolve. | Mega Evolve, then resolve the move's next phase. | Transformation does not erase or restart the charge state; the next phase uses the active form's data at its own resolution point. | B8 §3.4. |
 | `BA-FX-B8-MEGAZ-CLASSIC-01` | A Mega Z form is explicitly included by content and all classic Mega conditions are satisfied. | Activate it under Sunset Arise's rules. | Use the classic one-Mega-per-trainer rule; do not import Z-A Mega Force gauge, limited duration, repeated activation or Z-A action cadence. | B8 §3.5 and B7 §2.1. |
 
-These fixtures extend the interaction matrix but do not constitute the complete species/form catalogue. B7 §2.1 defines the official reference scope (including Z-A/Mega Dimension and event forms) while explicitly separating reference-catalogue presence from Sunset Arise availability. The current specifications do not provide a complete, normalized row for every official Mega form, stone, exact stats, type and ability; that dataset remains a content/data deliverable and must not be fabricated here.
+These fixtures extend the interaction matrix. The repository already contains a 97-row technical Mega-form catalogue and a 92-item Mega Stone catalogue with explicit form mappings. Those are reference datasets, not an approved Sunset Arise roster. Their known unresolved points (five unconfirmed Z-A talents, the Meowstic-female technical duplicate, the Mega Starmie source-profile split, official French names, 45 missing Z-A icon pairs and asset/legal/runtime checks) are covered by pack §19 and must remain visible.
 
-**V1.11 status:** representative B7/B8 interaction coverage now includes activation prerequisites, same-turn action order, state preservation, object protection, weather priority, post-Mega event isolation, Primal independence, ordinary form changes, transformation stacking, Baton Pass, two-turn moves and Mega Z exclusions. Full per-form catalogue reconciliation, roster availability, asset rights and runtime simulator compatibility remain open. No tests were executed.
+**V1.11 status:** representative B7/B8 interaction coverage now includes activation prerequisites, same-turn action order, state preservation, object protection, weather priority, post-Mega event isolation, Primal independence, ordinary form changes, transformation stacking, Baton Pass, two-turn moves and Mega Z exclusions. Validation of the existing per-form catalogues, roster availability, 5 talent gaps, 45 missing icon pairs, asset rights and runtime simulator compatibility remain open. No tests were executed.
 
 
 
@@ -459,3 +459,50 @@ These fixtures extend the interaction matrix but do not constitute the complete 
 **Conditionality guard:** the Multi Exp-off Gen V vector and the sequential-KO chronology follow explicit B4 text. The late-entry case is identified as a proposal in B4 §2.2.1. The switched-out knockout author is explicitly described as the reserve-envelope reference, but the proposed rounding/remainder policy remains owner-dependent. The Multi Exp-on `s=1` vector is not normative until the owner approves it.
 
 **V1.12 status:** all five B4 fixture IDs referenced by BA-GAME-05/07 are now present in the pack. This corrects a catalogue-to-pack traceability gap; it does not close B4 arbitration or BA-06. No tests were executed.
+
+
+
+## 19. Addendum V1.13 — official Mega catalogue and Mega Stone data conformance
+
+**New sources rechecked:**
+
+| Source | Repository path | Blob SHA |
+|---|---|---|
+| Official Mega forms catalogue | `docs/battle/MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md` | `124162cad5c7a16f169b171ef4244bd907a39930` |
+| Mega Stones and Primal Orbs catalogue | `docs/battle/MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md` | `4545b74a8b9f6615057aa1cb4af4c42b5a0d2e6b` |
+| Mega sprite audit | `docs/battle/MEGA_BATTLE_SPRITES_ASSET_AUDIT.md` | `f800e0d3e3daf0bd03435b1e16a838a96099c8a6` |
+
+These files already provide the structured reference inventory. The fixtures below test its documented counts, joins and known exceptions; they do not assert that all entries are available in the Sunset Arise regional Pokédex.
+
+### 19.1 Official catalogue counts and row identity
+
+| Fixture ID | Preconditions / source values | Check | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B7-CATALOGUE-COUNTS-01` | Official Mega Pokédex reference after Mega Dimension: 93 entries and 87 unique species; 81 direct-access entries and 12 event/ranked-reward entries. | Reconcile the catalogue's official Pokédex counts. | Preserve all four counts as separate metrics; do not treat 93 entries as 93 species or as the Sunset Arise roster size. | Official forms catalogue §§1–2. |
+| `BA-FX-B7-TECHNICAL-FORM-COUNT-01` | PokeAPI snapshot: 97 technical `is_mega` rows; the reference catalogue identifies 48 historical XY/ROSA forms and 49 technical Z-A rows, of which 48 are official profiles plus one Meowstic-female technical duplicate. | Compare official entries with technical rows. | Retain technical variants for traceability but do not inflate official-form counts; the 97 technical rows, 93 Pokédex entries and 87 species are different units. | Official forms catalogue §§1, 5.2–5.3. |
+| `BA-FX-B7-MEOWSTIC-FEMALE-EXCLUDE-01` | Data contains `meowstic-male-mega` and `meowstic-female-mega`; the official Mega Pokédex lists one Mega Meowstic. | Build the official form/stone count and the runtime eligibility index. | The female row remains a technical compatibility record, not a second official Mega form or extra stone. It must not create a separate official species/form entitlement without new evidence. | Official forms catalogue §§1, 5.2, 5.4; stone catalogue §3. |
+| `BA-FX-B7-ZA-TALENT-GAPS-01` | Five Z-A profiles have no confirmed talent in the reviewed Champions reference: Zygarde, Darkrai, Magearna, Magearna Original Colour and Zeraora. | Prepare their combat-form records. | Preserve the talent field as unresolved; do not infer or fabricate a talent from type, stats, appearance or strategy. A final combat profile needs an authoritative compatible source or explicit owner decision. | Official forms catalogue §§5.1 and 5.4(C). |
+| `BA-FX-B7-STARMIE-DATA-PROFILE-01` | Two Mega Starmie profiles exist: classic talent-enabled profile (Attack 100 + Huge Power) and Z-A profile (Attack 140, no ability system). | Select the profile for Sunset Arise's classic battle rules with abilities. | Use the compatible classic profile 100 + Huge Power; never combine 140 Attack with Huge Power. Keep source-game provenance on the record. | Official forms catalogue §§5.2 and 5.4(B). |
+| `BA-FX-B7-HISTORIC-SHOWDOWN-CROSSCHECK-01` | The 48 historical XY/ROSA Mega forms were compared against the pinned Showdown `data/pokedex.ts` commit `bbd68c4f94134dda37434b8be0590e90b29db18a`. | Compare type, six base stats and Mega ability. | The catalogue records zero divergences in those three fields for this historical group. This is a technical cross-check, not official-source certification or runtime validation. | Official forms catalogue §5.3. |
+
+### 19.2 Mega Stone mapping and Primal Orbs
+
+| Fixture ID | Preconditions / source values | Check | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B7-STONE-COUNT-MAPPING-01` | Item export has 92 Mega Stones across 86 species; 47 historical Mega Stones plus 45 Z-A/Mega Dimension stones. | Reconcile item IDs with the form catalogue. | Preserve 92 item records and their exact form mappings; do not infer a one-stone-per-form or one-stone-per-species relationship. | Stone catalogue §§1–3. |
+| `BA-FX-B7-XY-Z-STONE-SELECT-01` | Charizard, Mewtwo and Raichu have X/Y stones; Absol, Garchomp and Lucario have dedicated Z stones. | Resolve the held stone against the active species/form. | The exact stone selects its exact form; X/Y/Z stones are not interchangeable or selected arbitrarily. | Stone catalogue §§3 and Z-A mapping; B8 §6.1. |
+| `BA-FX-B7-SHARED-STONE-VARIANTS-01` | Magearna colours share Magearnite; three Tatsugiri variants share Tatsugirinite. | Resolve each variant's stone mapping and official count. | Keep the variant identity in form data while reusing the shared stone ID; do not create extra Mega Stone inventory entries for those shared mappings. | Stone catalogue §3. |
+| `BA-FX-B7-FLOETTE-ZYGARDE-STONE-GATE-01` | Floettite is mapped to Floette Eternal only; Zygardite maps to the Zygarde Mega record with Complete Forme condition in Z-A. | Attempt eligibility with ordinary Floette or non-Complete Zygarde. | Reject unless the exact required form condition is met; species ID or held stone alone is insufficient. | Stone catalogue §3; B8 §6.1. |
+| `BA-FX-B7-RAYQUAZA-NO-STONE-01` | Rayquaza knows Draco-Ascension normally and has an ordinary held item; no Mega Stone exists for it. | Evaluate Mega eligibility. | Apply the documented Rayquaza exception; require normally learned Draco-Ascension and do not require or invent a held Mega Stone. | B7 §§2, 7.1; stone catalogue §§1 and 3. |
+| `BA-FX-B7-PRIMAL-ORB-DATA-IDENTITY-01` | PokeAPI item IDs: Red Orb 467; Blue Orb 468. | Resolve held item and entrant species. | Red Orb maps only to Groudon/Primal Groudon; Blue Orb maps only to Kyogre/Primal Kyogre. They are not Mega Stones and are not consumed. | Stone catalogue §4; Primal §2. |
+| `BA-FX-B7-ROSTER-SEPARATION-01` | A form appears in the official reference catalogue, but its base species has not been approved in the Sunset Arise Pokédex. | Build the playable encounter/party eligibility list. | Do not make the form playable or capturable solely because it exists in the reference catalogue; require an explicit roster/content decision. | Official forms catalogue §§1 and 5; stone catalogue §6. |
+
+### 19.3 Asset inventory is not runtime or rights validation
+
+| Fixture ID | Preconditions / source values | Check | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B7-MEGA-ICON-GAP-01` | Stone asset audit: 47/47 historical Mega Stone icons have normal/outline paths; 0/45 Z-A/Mega Dimension icons are present in those two PokeSprite directories; both Primal Orbs have normal/outline paths. | Build an asset-readiness report for the 92-item catalogue. | Report the 45 missing icon pairs explicitly; do not mark them integrated or replace them with fabricated paths. The presence of Orb icons does not prove transformation animation or runtime integration. | Stone catalogue §6.1 and IA2 P1.12 review §8–9. |
+
+**Important catalogue correction to earlier pack wording:** the project repository already contains a 97-row official/technical Mega form catalogue and a 92-item Mega Stone catalogue with form mappings. The open work is validation and reconciliation, not creating those catalogues from scratch. The known gaps are the five unconfirmed Z-A talents, the Meowstic-female technical duplicate, the Mega Starmie source-profile split, official French-name verification, roster availability, and the 45 missing Z-A icon pairs. Rights, animation and runtime checks remain separate.
+
+**V1.13 status:** the conformance catalogue now has source-derived fixtures for the existing Mega/stone datasets and their known exceptions. This does not close B7/B8 or BA-06: no final Sunset Arise roster is approved, five talent records remain unresolved, 45 icon pairs are absent from the audited directories, and no assets, licences or runtime behavior have been validated. No tests were executed.
