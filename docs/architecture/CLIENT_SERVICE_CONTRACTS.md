@@ -474,3 +474,24 @@ Ces points sont des critères futurs. Aucun test pratique n'est effectué ou aut
 - Développement, POC, tests pratiques, déploiement et import d'assets : non autorisés.
 
 **Cette mise à jour est documentaire uniquement. Elle ne constitue ni une architecture technique finale ni une autorisation de développement.**
+
+
+## 17. Déclinaison de la référence provisoire GDevelop + Nakama + Battle Engine Adapter
+
+Les contrats des sections précédentes restent indépendants du fournisseur et du transport. La référence provisoire précise uniquement les rôles :
+- GDevelop est le client Web prioritaire puis Android ; ses événements d'interface appellent des commandes métier sans devenir l'autorité des opérations sensibles.
+- Nakama est le backend candidat pour identité, sessions, profils, stockage, social, matchmaking, présence et orchestration.
+- Un Battle Engine Adapter encapsule le simulateur candidat Showdown. Il peut nécessiter une exécution isolée distincte ; son hébergement et son transport ne sont pas choisis.
+- Les services Nakama ne doivent pas supposer que les dépendances Node.js de Showdown sont exécutables directement dans le runtime Nakama.
+- Les échanges, sauvegardes et résultats de combats sont validés par les services propriétaires et protégés contre les doublons.
+- Les contrats continuent de porter versions, identifiants de requête/opération, profil ciblé et révision attendue lorsque nécessaire.
+
+Les flux et responsabilités sont détaillés dans `PROVISIONAL_TECHNICAL_ARCHITECTURE.md`.
+
+## 18. Statut de la déclinaison technique
+
+- Architecture technique de référence provisoire : documentée dans `PROVISIONAL_TECHNICAL_ARCHITECTURE.md`.
+- GDevelop, Nakama et Showdown : aucun n'a été exécuté ou intégré dans le projet.
+- Protocoles, hébergement, stockage détaillé et runtime de l'adaptateur Showdown : non sélectionnés.
+- Scénario/Pokédex régional : toujours en attente.
+- POC, développement, tests pratiques et déploiement : toujours non autorisés.
