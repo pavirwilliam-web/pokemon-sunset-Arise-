@@ -284,3 +284,12 @@ SAVE-13 complète SAVE-03, SAVE-04, SAVE-07, SAVE-11 et SAVE-12. Elle ne fixe ni
 | SAVE-14 | Le client ne doit avancer un curseur que pour une séquence contiguë dont l'état correspondant est récupérable localement. Les instantanés doivent être liés à un checkpoint cohérent du même flux ; les trous, curseurs invalides et changements d'époque déclenchent une resynchronisation autoritaire plutôt qu'un saut. Les événements restent des notifications et ne remplacent pas le statut durable du domaine propriétaire. | Protocole cloud sync §17 ; client/services §31 ; persistance §7.2. | Garantie documentaire ; stockage/checkpoint et rétention restent à concevoir. | SYNC-18 à SYNC-24 : doublon, désordre, crash état/curseur, snapshot concurrent, curseur invalide, trou non récupérable et événement non autoritaire. |
 
 SAVE-14 complète SAVE-03, SAVE-04 et SAVE-13. Aucun transport, stockage ou test n'est choisi/réalisé.
+
+
+## 15. Exigence SAVE-15 — restauration de branche sans recul de la tête
+
+| ID | Exigence | Source | État | Vérification future |
+|---|---|---|---|---|
+| SAVE-15 | La restauration d'une branche conflictuelle ou d'une révision historique doit préserver la source et créer une nouvelle révision enfant de la tête cloud courante. La tête attendue est revalidée au commit ; si elle a changé, aucune promotion n'a lieu et une nouvelle décision explicite est requise. La résolution est idempotente, traçable et soumise au fencing de suppression. | Protocole cloud sync §18 ; persistance §4.5 ; client/services §32. | Garantie documentaire ; atomicité, rétention et UX restent à concevoir. | SYNC-25 à SYNC-29 : branche historique, tête modifiée pendant choix, réponse perdue, empreinte modifiée et fencing concurrent. |
+
+SAVE-15 complète SAVE-03, SAVE-04, SAVE-12, SAVE-13 et SAVE-14. Aucun test/POC n'est réalisé.
