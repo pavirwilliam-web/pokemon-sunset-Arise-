@@ -313,3 +313,8 @@ Le guide IA principal indique que, lorsqu'un changement volontaire est envisagé
 ## 12. Référence comparative consolidée
 
 L'analyse comparative en cinq étapes des scores d'attaque, actions non offensives, remplacements Post-KO, changements volontaires, écarts et décisions P1 est publiée dans [B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md](B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md). Ce document distingue les valeurs Run & Bun rapportées des décisions Sunset Arise non arbitrées. Il ne modifie aucun coefficient fonctionnel et ne constitue pas une validation exécutée.
+
+
+## 13. Correction de traçabilité — extraction Post-KO
+
+La réserve de §10.6 indiquant que le tableur de remplacement devait encore être rendu accessible est **historique et supersédée** par l'extraction secondaire documentée en §11. La source actuellement disponible est une copie textuelle du tableur Post-KO, et non le tableur original directement vérifié ni le code runtime. Pour l'état actuel, utiliser §11 et le document comparatif B5 ; ne pas reprendre la réserve antérieure comme si aucun barème n'était connu. La limite de provenance secondaire reste applicable.
