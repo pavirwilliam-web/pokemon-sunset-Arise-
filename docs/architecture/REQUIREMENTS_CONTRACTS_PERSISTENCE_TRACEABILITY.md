@@ -438,3 +438,6 @@ Ces garanties complètent SAVE-07/11/12 et SYNC-01 à SYNC-12. Le statut des pre
 | Événement non autoritaire pour mutation métier | Protocole §17.1 ; client/services §31.2 | SYNC-24 | Règle définie, non testée |
 
 Ces critères complètent SYNC-01 à SYNC-17 ; le transport, la rétention et la persistance physique du checkpoint restent à arbitrer en P4.
+
+
+SAVE-14 formalise ces garanties au niveau des exigences de persistance et complète SAVE-03, SAVE-04 et SAVE-13. Les vérifications SYNC-18 à SYNC-24 restent futures et non exécutées.
