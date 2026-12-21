@@ -924,3 +924,12 @@ Tout instantané utilisé pour réparer un trou ou reprendre après une longue a
 ### 31.4 Critères de conformité
 
 SYNC-18 à SYNC-24 du protocole cloud sync définissent les cas documentaires associés. La rétention des événements, l'identité physique des flux, le transport, le stockage local et les checkpoints restent des décisions P4 ; aucun comportement technique n'est réputé implémenté ou testé.
+
+
+## 32. Contrat de résolution et restauration des branches
+
+La sélection d'une branche conflictuelle ou d'une révision historique déclenche une nouvelle opération durable, distincte de la synchronisation initiale. Le client fournit une identité d'opération stable, la source choisie et la tête cloud de base qu'il a présentée au joueur. Le service construit une candidate distincte, préserve la source, et ne la promeut que comme nouvelle révision enfant de la tête courante si la comparaison conditionnelle au point de commit réussit.
+
+Si la tête change pendant que le joueur examine ou confirme le choix, le service refuse ce commit comme conflit de résolution ; il ne rebase pas silencieusement la sélection et ne déplace pas la tête. Le client récupère l'état courant et sollicite une nouvelle décision explicite. Les répétitions réutilisent le même identifiant et la même empreinte ; une réponse perdue est résolue par consultation de cette opération. La résolution respecte les contrôles d'autorisation et de fencing de suppression. La source et la provenance restent conservées selon la politique de rétention.
+
+SYNC-25 à SYNC-29 du protocole cloud sync définissent les critères documentaires associés. Aucun parcours UI, endpoint, mécanisme de stockage ou test n'est réputé implémenté.
