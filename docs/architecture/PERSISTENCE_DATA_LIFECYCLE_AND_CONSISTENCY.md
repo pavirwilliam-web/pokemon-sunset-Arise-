@@ -383,3 +383,18 @@ La présente section complète §15 sans choisir de technologie, de rétention, 
 Les garanties de session, journal, RNG, résultat et commit sont détaillées dans `BATTLE_AUTHORITY_DETAILED_CONTRACT.md`. La revue de cohérence entre les contrats est consignée dans `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md`. Les fixtures B1/B4 du catalogue CR-10 sont versionnées dans `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md`.
 
 Les fixtures sont des données de conformité documentaires ; elles ne constituent ni des enregistrements exécutables ni une preuve que le stockage ou le simulateur satisfait les invariants. Les mécanismes physiques de transaction, outbox/inbox, fencing, snapshots et restauration restent à sélectionner et à prouver après autorisation P5.
+
+## 18. Suppression, rétention et récupération des objets persistants
+
+Le cycle logique de suppression, les opérations en vol, la barrière anti-résurrection et le nettoyage des objets orphelins sont détaillés dans [PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md](PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md).
+
+Cette extension complète les sections 3, 4, 7, 8 et 14 sans remplacer leurs règles :
+- suppression d'une installation ≠ suppression d'un profil ≠ suppression d'un compte ;
+- une demande de suppression doit établir un point de fencing empêchant les nouvelles mutations et les promotions retardées ;
+- les opérations déjà commises sont réconciliées selon leur autorité métier ; une réponse perdue n'autorise pas une seconde mutation ;
+- têtes, historiques, branches divergentes, candidates, transferts partiels, statuts d'opération, caches et projections doivent être inventoriés avant nettoyage ;
+- suppression logique, rétention exceptionnelle et purge physique sont des états distincts ;
+- les copies sur appareils hors ligne et les exports déjà téléchargés ne peuvent pas être présentés comme effaçables à distance ;
+- aucune durée de rétention, fenêtre de récupération ou méthode de purge n'est décidée.
+
+**Statut :** modèle documentaire proposé ; DEL-01 à DEL-12 sont des décisions candidates non approuvées. Aucun processus de suppression ou de purge n'est implémenté ni testé.
