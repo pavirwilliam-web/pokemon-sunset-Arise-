@@ -318,3 +318,20 @@ Le document `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` relie chaque ex
 Spécifier les états de sauvegarde autorisés dès que les règles de jeu et le scénario le permettent ; définir les arbitrages de politique sociale et de cycle de vie des données ; maintenir l'autorité du combat ouverte jusqu'à comparaison des modèles candidats.
 
 Aucun test, POC, développement, choix de fournisseur ou déploiement n'est lancé. Mission IA2 B et fichiers scénario/Pokédex restent en attente.
+
+## 15. Porte documentaire — stratégie SAVE-04 navigateur
+
+Le parcours conceptuel de sauvegarde navigateur, export/import et récupération est détaillé dans `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §14 et relié à SAVE-04 dans la matrice de traçabilité.
+
+### Résultat documentaire
+- séparation entre copie locale, révision cloud et export manuel ;
+- précautions de stockage navigateur potentiellement évictable ;
+- enveloppe d'export, contrôle d'intégrité et exclusions de secrets ;
+- import avec aperçu, validation, vérification du profil cible et restauration en branche ;
+- traitement explicite des conflits, corruptions, incompatibilités et pertes de stockage ;
+- absence de remplacement destructif et validation métier des données compétitives.
+
+### Restent à décider / démontrer
+Format et API de stockage, algorithme d'intégrité, chiffrement, quotas, nombre de révisions, rétention, comportement exact du moteur et compatibilité des navigateurs. Ces éléments nécessiteront les arbitrages et une validation pratique autorisée distinctement.
+
+**Statut :** SAVE-04 est précisé au niveau conceptuel, pas techniquement validé. Aucun code, POC, test, benchmark ou déploiement n'a été lancé. La mission IA2 B reste en attente de GO distinct.
