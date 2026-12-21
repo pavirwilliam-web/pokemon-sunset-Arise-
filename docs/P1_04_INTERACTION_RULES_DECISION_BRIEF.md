@@ -114,6 +114,22 @@ P1.04 pourra être proposé à la clôture documentaire seulement lorsque :
 
 La validation moteur, contrôles, collisions, interfaces et tests pratiques reste hors de la clôture documentaire P1 et relève des phases techniques appropriées.
 
+## 5.1 État du travail IA2 et dépendances externes
+
+**Travail documentaire IA2 effectué :**
+- classification des six familles d'interaction et invariants B2 recensés ;
+- fiche minimale et contrôles de complétude par famille établis dans la spécification d'exploration ;
+- sept arbitrages A–G formulés avec options, impacts et limites ;
+- matrice de cohérence et huit cas d'acceptation définis ;
+- critères de clôture documentaire explicités.
+
+**Ce qui ne peut pas être clôturé par IA2 seul :**
+- arbitrages A–G non encore approuvés par le propriétaire ou sourcés dans une règle Sunset Arise existante ;
+- extraction des interactions concrètes en attente de la copie de référence du scénario déjà préparé par le propriétaire ;
+- coordonnées, collisions, détection, hitboxes, contrôles et interface technique réservés aux phases P2/P4/P5.
+
+Aucun test d'exécution n'est revendiqué. Le fait que les cas d'acceptation soient rédigés signifie qu'ils sont prêts à être vérifiés après arbitrage ; cela ne signifie pas qu'ils ont été exécutés ni validés.
+
 ## 6. Actions suivantes
 
 1. Le propriétaire répond aux identifiants P1-04-A à P1-04-G dans `P1_OWNER_DECISION_REGISTER.md`, ou fournit une source existante qui tranche les points.
