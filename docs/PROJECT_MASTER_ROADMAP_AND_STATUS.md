@@ -296,3 +296,12 @@ Le pack V1.5 et le catalogue CR-10 ajoutent des fixtures protocolaires pour :
 Ces fixtures restent synthétiques et documentaires. Les capacités RNG du simulateur et les fixtures concrètes d'actions doivent encore être vérifiées. Aucun test n'a été exécuté.
 
 **État officiel inchangé :** P2.10 reste ouverte, BA-06 partiel ; P2 reste 4/19.
+
+
+## 22. Fixtures B1 — formats et restrictions Dominant — 21 décembre 2026
+
+Le pack V1.6 et le catalogue CR-10 ajoutent des fixtures pour le combat simple par défaut, le combat double explicitement déclaré, la sélection Prima 3v3 (trois parmi six de chaque côté), les restrictions de capture/soins/statuts des Dominants et le déclenchement unique de leur renforcement à 50 % PV.
+
+Les équipes concrètes, les statistiques renforcées de chaque Dominant et le choix technique d'entrée de son allié restent à définir à partir du contenu et des preuves de faisabilité. Aucun Pokémon, équipe ou donnée de scénario n'a été inventé.
+
+**État officiel :** BA-06 reste ouvert ; P2.10 non clôturée ; P2 reste 4/19. Aucun test pratique n'a été effectué.
