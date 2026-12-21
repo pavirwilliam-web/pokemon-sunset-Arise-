@@ -190,3 +190,12 @@ Points de pilotage à conserver :
 - L'audit externe n'a pas examiné les contrats P1/P2 ; il ne remplace donc pas les revues internes ni la vérification des preuves de clôture.
 
 Aucun statut P1/P2 ni aucune phase P0–P12 n'est automatiquement clôturé ou rouvert par la réception de cet audit.
+
+
+### Revue croisée P2.08 — 21 décembre 2026
+
+La revue documentaire croisée est maintenant publiée dans `architecture/P2_08_CLOUD_SYNC_CROSS_REVIEW.md`. Les contrats client/services, le modèle compte/profil, le cycle de vie de persistance, le protocole de synchronisation et la matrice NET/SAVE ont été comparés.
+
+**Résultat :** aucun conflit bloquant détecté entre les invariants de parenté, candidate, promotion conditionnelle, idempotence, branches hors ligne et restauration. P2.08 reste ouverte : durée de conservation des statuts idempotents, nettoyage des candidates orphelines, atomicité physique de la promotion, intégrité des transferts segmentés, migration, UX de conflit et arbitrages de stockage/rétention restent à documenter ou décider.
+
+Le statut détaillé P2.08 a été actualisé dans `PROJECT_P1_P2_SUBPHASES.md`. Le total officiel P2 reste **4/19 terminées** : cette revue améliore la preuve documentaire d'une sous-étape ouverte, sans la clôturer. Aucun test ou POC n'a été exécuté.
