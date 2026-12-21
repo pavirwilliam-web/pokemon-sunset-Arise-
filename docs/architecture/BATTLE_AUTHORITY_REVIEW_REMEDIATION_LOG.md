@@ -110,3 +110,8 @@ Le pack V1.5 ajoute des fixtures synthétiques pour la restauration RNG (CR-03) 
 ### Fixtures B1 — formats et restrictions Dominant, mise à jour V1.6
 
 Le pack ajoute des fixtures pour le combat simple par défaut, le double déclaré, la sélection Prima 3v3, les restrictions de capture/soins/statuts des Dominants et le déclenchement unique du renforcement à 50 % PV. Aucun roster concret ni statistique de renforcement n'a été inventé. Le choix technique de l'entrée différée ou simultanée de l'allié reste ouvert.
+
+
+### Fixtures B2/B3 — mise à jour V1.7
+
+Le pack V1.7 et le catalogue CR-10 étendent BA-GAME-03/04 avec les frontières de cycle de vie/sauvegarde B2 et des familles d'objets B3. Les effets d'objets sont des valeurs de référence B3, non une décision de disponibilité dans le contenu. La planification exacte des tours, les transactions de sauvegarde et la validation runtime restent hors preuve documentaire. Aucun test exécuté.
