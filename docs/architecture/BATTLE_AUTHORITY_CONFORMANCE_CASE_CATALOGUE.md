@@ -74,3 +74,22 @@ BA-06 can be marked documentary-complete only after:
 5. a later implementation/test owner can reproduce the fixture without inventing missing data.
 
 Even then, passing the documentary gate does not mean any test has run or any implementation is validated.
+
+
+## 6. Source manifest for the initial catalogue
+
+The following exact source versions were read when this catalogue was prepared. The SHA values identify the Git blobs used as documentary references; they are not proof of implementation behavior.
+
+| Source | Repository path | Blob SHA |
+|---|---|---|
+| B1 — Formats and encounter rules | docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md | f9d3536d9bffff53faf430e62a279f0658bfb5d9 |
+| B2 — Adventure battle flow/save state | docs/battle/GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md | 93de0585df2d131707b28ec0eb5a4b80df53b264 |
+| B3 — Bag and battle item use | docs/battle/GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md | c48e1d7e97348afeae7d41b91fe0f948b6f6d727 |
+| B4 — Rewards and progression | docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md | c12108e7141166976ef3e486a813a879eb29b7c0 |
+| B5 — Opponent AI | docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md | d5a1a8f6eea90be78a55e6f95d2d1a73e7bc242e |
+| B6 — Pokémon capture | docs/battle/GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md | d54dc07b8e8b6b903c548b763074b2e74676d287 |
+| B7 — Mega Evolution | docs/battle/GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md | 96edc8cdf4df881ed50c21e6a9e2bfdac5c13414 |
+| B7 — Primal Reversion | docs/battle/PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md | bdee3e41fe5301b422c02ed749dba92ac9cef5dd |
+| B8 — Form/transformation compatibility | docs/battle/FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md | d84530d52a5b47e14930fe326d447d34a4223eaa |
+
+If any source blob changes, re-read the relevant case and update its fixture/source manifest before relying on it. Scenario and regional Pokédex inputs remain intentionally absent until supplied by the owner.
