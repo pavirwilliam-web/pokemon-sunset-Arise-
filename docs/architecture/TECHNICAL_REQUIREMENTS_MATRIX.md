@@ -138,3 +138,28 @@ Aucun fournisseur, protocole, moteur ou backend n'est choisi. Les tests de preuv
 Les lignes BATTLE-08 à BATTLE-13 détaillent des exigences qui étaient auparavant regroupées dans BATTLE-01 à BATTLE-07. Elles ne changent pas les décisions de gameplay : elles rendent explicites les comportements qui devront être pris en charge par les données de rencontre, le domaine de combat ou l'adaptateur du simulateur. Les paramètres individuels des Dominants et les contenus de rencontres restent dépendants des fichiers du propriétaire.
 
 **Limite :** cette consolidation est documentaire. Elle ne prouve pas que GDevelop, Nakama ou Pokémon Showdown satisfont ces exigences et n'autorise aucun test ou développement.
+
+
+## 9. État de faisabilité documentaire après l'audit IA2
+
+L'audit IA2 `IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md` et sa vérification croisée `IA2_MULTIPLAYER_MODEL_CROSSCHECK.md` précisent le niveau de faisabilité des exigences NET-01 à NET-16. Cette lecture ne transforme pas les exigences en fonctions réalisées.
+
+| Exigences | État issu de l'audit documentaire | Conséquence pour la conception |
+|---|---|---|
+| NET-01 — Compte multiplateforme | Capacités d'authentification Web/Android documentées ; parcours Sunset Arise non testé | Comparer Auth Supabase/Firebase et référence Nakama ; prévoir récupération et liaison de comptes |
+| NET-02 — Trois profils | Règle métier non fournie automatiquement par les fournisseurs | Contrôle backend atomique, y compris demandes concurrentes |
+| NET-03/04 — Synchronisation et intégrité | Partiel ; aucune solution ne garantit seule une synchronisation de campagne sans conflit | Révisions, comparaison parent/tête, sauvegarde valide, récupération et conflits explicites |
+| NET-05 — Échanges | Transactions de base possibles ; opération métier non fournie prête à l'emploi | Service autoritaire, tout-ou-rien, idempotence, réservation et reprise |
+| NET-06 — Combats | Transport documenté ; autorité et conformité B1–B8 non validées | Choisir séparément transport et modèle d'autorité ; ne pas accepter un résultat déclaré par le client |
+| NET-07/08 — Session locale et Bluetooth | Options Android documentées ; compatibilité réelle à tester ; Bluetooth navigateur limité | Wi-Fi prioritaire à étudier ; Bluetooth reste optionnel et ne doit pas être promis entre APK et navigateur |
+| NET-09 à NET-12 — Présence et isolation | Primitives sociales disponibles ; isolation métier à concevoir | Liste blanche côté service ; commandes sociales distinctes des commandes de campagne |
+| NET-13 à NET-16 — Sécurité, reprise, confidentialité et interfaces communes | Capacités partielles et exigences applicatives encore à définir | Autorisations côté service, idempotence, cycle de vie des données, contrats communs et tests négatifs ultérieurs |
+
+**Précautions spécifiques aux candidats :**
+- Firestore documente une politique « dernière écriture gagnante » pour des écritures concurrentes d'un même document ; ne pas l'utiliser seule pour la progression de campagne.
+- Les transactions Realtime Database en attente ne sont pas conservées à travers un redémarrage ; elles ne remplacent pas un journal transactionnel métier.
+- Supabase fournit PostgreSQL/Auth/RLS/Realtime mais la synchronisation offline et la résolution de conflits doivent être conçues.
+- Nearby Connections est une piste native Android ; elle ne garantit pas la participation d'un navigateur Web.
+- WebRTC et WebSocket sont des options de transport, pas une autorité de combat ni une solution métier complète.
+
+**Statut général :** audit documentaire terminé ; aucun fournisseur, protocole ou transport sélectionné par IA2 ; aucun service connecté, test, prototype ou POC réalisé. Chaque ligne NET reste à valider dans le produit après autorisation distincte.
