@@ -2,8 +2,8 @@
 
 Date : 21 décembre 2026  
 Projet : Pokémon Sunset Arise  
-Statut : première extraction documentaire ; exigences à confronter à l'architecture et aux capacités du moteur.  
-Aucun moteur n'est choisi. Aucun développement ni test d'intégration n'a été effectué.
+Statut : exigences documentées à confronter à l'architecture de référence provisoire GDevelop + Nakama + candidat Showdown et à ses capacités réelles.  
+La référence provisoire est approuvée, mais aucun développement ni test d'intégration n'a été effectué.
 
 ## Légende des statuts
 
@@ -78,7 +78,7 @@ Aucun moteur n'est choisi. Aucun développement ni test d'intégration n'a été
 
 ## 7. Portes de validation et interdictions
 
-- Aucun moteur n'est choisi à ce stade.
+- GDevelop est le moteur/client de référence provisoire approuvé ; la capacité réelle et la validation technique restent à démontrer.
 - DreamMist reste un candidat à évaluer, pas une décision.
 - Cette matrice est une extraction initiale, pas une certification de faisabilité.
 - Les lignes « dépend du scénario/Pokédex » attendent les fichiers du propriétaire.
