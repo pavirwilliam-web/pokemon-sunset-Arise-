@@ -61,10 +61,12 @@ Cela ne constitue pas une bibliothèque d'animations visuelles par attaque ni de
 - Pour le son, rechercher le son de l'attaque dans les banques Gen9 Scarlet/Violet (notamment banque `PM_SKILLS` via PokeModelExporter / Wwise event names).
 - Conserver une ligne par attaque et signaler les sons partagés, absents ou contextuels.
 
-### B. Talents
-- Animation / signal visuel d'activation et bruitage associé.
-- Déclenchements successifs, effets persistants et conditions spéciales.
-- Le système d'ability splash d'Essentials et les animations communes EBDX constituent des références de comportement, mais pas une collection audio/visuelle officielle complète.
+### B. Talents — référence visuelle Gen9
+- Animation d'activation d'un talent : référence obligatoire = génération 9 (Pokémon Écarlate/Violet).
+- Rechercher le signal visuel Gen9 correspondant à l'activation d'un talent, y compris les variantes selon le talent ou le contexte ; ne pas remplacer par l'ability splash Gen5/Gen8 d'Essentials si une référence Gen9 existe.
+- Identifier séparément le bruitage Gen9 associé à l'activation, lorsqu'il existe ; ne pas supposer que tous les talents ont un son unique.
+- Déclenchements successifs, effets persistants et conditions spéciales doivent être répertoriés.
+- Le système d'ability splash d'Essentials et les animations communes EBDX restent des références techniques de comportement uniquement, sauf adaptation explicite à la référence visuelle Gen9.
 
 ### C. Poké Balls et cycle du Pokémon
 - Lancer, ouverture, sortie du Pokémon, rappel et retour dans la Ball.
@@ -72,10 +74,12 @@ Cela ne constitue pas une bibliothèque d'animations visuelles par attaque ni de
 - Envoi d'un Pokémon après changement volontaire ou K.-O.
 - Pistes publiques : spritesheets Balls style Gen4, animations système Essentials, animations Ball Burst EBDX. Séparer chaque étape visuelle et sonore.
 
-### D. Statistiques et états
-- Hausse et baisse de chaque statistique, changements multiples.
-- Statuts majeurs, protections, immunités, précision/esquive et effets volatils.
-- EBDX Stat Change Overlay et common animations Essentials/EBDX sont des pistes visuelles ; rechercher les effets sonores séparément.
+### D. Statistiques et états — référence visuelle Gen5
+- Augmentation et diminution d'une statistique : référence obligatoire = génération 5 (Pokémon Noir/Blanc et Noir 2/Blanc 2).
+- Reproduire le rendu/rythme pixel art Gen5 pour les hausses et baisses, y compris les changements de plusieurs niveaux ou de plusieurs statistiques ; adapter la durée sans remplacer le style par un overlay 3D récent.
+- Identifier séparément les bruitages correspondant aux hausses et baisses ; la référence visuelle Gen5 ne fixe pas à elle seule la génération du son.
+- Statuts majeurs, protections, immunités, précision/esquive et effets volatils sont inventoriés séparément.
+- EBDX Stat Change Overlay reste une piste technique à comparer, mais ne remplace pas la référence visuelle Gen5 demandée.
 
 ### E. Objets en combat
 - Animation du dresseur/de l'objet, application sur le Pokémon et son correspondant.
