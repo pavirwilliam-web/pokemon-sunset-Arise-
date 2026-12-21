@@ -215,3 +215,18 @@ Ce protocole approfondit P2.08 sans choisir de technologie. Il doit être relu a
 **Non réalisé :** code, API, schéma de base, mécanisme de bail/fencing, stockage, migration réelle, export/import exécutable, prototype, test, benchmark ou déploiement.
 
 **Prochaine action documentaire :** intégrer les références et cas SYNC-01 à SYNC-12 dans la matrice de traçabilité, puis effectuer une revue croisée des contrats concernés. Les décisions de stockage, de transport, de seuils et de rétention restent ouvertes.
+
+## 11. Barrière de suppression et prévention de résurrection
+
+Le cycle complet de suppression/rétention est décrit dans `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md`. Cette section ajoute la règle de coordination nécessaire au protocole de synchronisation :
+
+- avant toute promotion, le service vérifie que le profil et sa lignée autorisent toujours les écritures ;
+- une demande de suppression ayant franchi le point de fencing bloque toute nouvelle promotion, y compris celle d'une candidate reçue avant la demande mais non encore commise ;
+- une opération déjà promue avant le fencing reste consultable avec son résultat initial ; la suppression la traite ensuite dans son périmètre, sans rejouer la mutation ;
+- les reprises d'une opération dont le résultat est inconnu consultent son statut durable avant toute nouvelle tentative ;
+- les notifications et événements retardés ne peuvent pas contourner l'état de suppression ni réactiver un profil ;
+- les candidates, branches, transferts partiels et objets dérivés sont traités par l'inventaire et la politique de rétention, pas par une suppression aveugle de la seule tête cloud.
+
+La vérification au point durable doit utiliser le mécanisme de coordination/fencing qui sera choisi en P4. Aucun compteur d'époque, verrou, transaction physique ou TTL n'est sélectionné ici. Les états de suppression, les opérations en vol et les durées restent soumis aux décisions DEL-01 à DEL-12 et aux arbitrages propriétaire.
+
+**Statut :** invariant documentaire candidat ; non implémenté et non testé.
