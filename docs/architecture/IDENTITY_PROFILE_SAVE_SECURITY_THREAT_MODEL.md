@@ -203,3 +203,12 @@ Ce complément précise les menaces liées aux fichiers autonomes et aux tentati
 | TH-SAV-14 | Un import restaure une identité, un droit compétitif ou une autorisation déclarée dans le fichier | Attribution indue de droits ou contournement de l'autorité serveur | Le fichier ne transporte aucun droit ; identité et autorisations sont dérivées de la session et validées par les domaines propriétaires | SAVE-IMPORT-12 et SAVE-CLIENT-IMPORT-08 |
 
 **Statut :** TH-SAV-13/14 sont des menaces documentaires candidates. Les contrôles ne sont ni implémentés ni testés ; format et liste des champs restent ouverts.
+
+
+### 12.1 Vérification future proposée
+
+| ID | Vérification | Critère de réussite | Prérequis |
+|---|---|---|---|
+| SEC-ID-20 | Export/import limité au profil et sans transfert de droits | Aucun secret, donnée de profil frère, identité ou droit n'est transporté ou rétabli depuis le fichier. | Liste blanche de champs et format d'export définis ; validation des domaines propriétaires. |
+
+**Statut :** SEC-ID-20 est une vérification documentaire candidate, non exécutée.
