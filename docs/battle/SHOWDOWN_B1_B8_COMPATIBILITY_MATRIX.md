@@ -27,7 +27,7 @@ Ces statuts sont des conclusions documentaires, pas des résultats d'essais.
 
 | Dossier | Règle ou système Sunset Arise | Couverture Showdown estimée | Travail spécifique requis | Verdict documentaire |
 |---|---|---|---|---|
-| **B1** | Formats simples/doubles, rencontres et équipes | Le simulateur gère plusieurs formats de combat et des positions multiples ; les formats compétitifs ne sont pas les règles d'aventure du projet | Définir les formats autorisés par rencontre ; simple par défaut, double explicite ; équipes et ordre ; niveaux réels ; exceptions Primas l'Arena (six Pokémon, sélection 3 contre 3) et dominants | **Partielle / adaptation** |
+| **B1** | Formats simples/doubles, rencontres et équipes | Le simulateur gère plusieurs formats de combat et des positions multiples ; les formats compétitifs ne sont pas les règles d'aventure du projet | Définir les formats autorisés par rencontre ; simple par défaut, double explicite ; équipes et ordre ; niveaux réels ; Primas l'Arena : six Pokémon, exception 3 contre 3 et niveaux des cinq premiers à min(100, N + 2), dernier à min(100, N + 3) ; Dominants : min(100, N + 10 + rang) | **Partielle / adaptation** |
 | **B2** | Déclenchement, déroulement, fuite, transition et état de rencontre | Le cœur de tour, actions, changements, K.-O. et fin de combat est bien représenté | Construire déclenchement depuis la carte, annulation/priorité d'événements, transition exploration/combat, règles de fuite, reprise de campagne et sauvegarde de l'état d'aventure | **Partielle / adaptation** |
 | **B3** | Sac et objets utilisables en combat | Showdown gère surtout les objets tenus et les actions de combat ; son protocole de choix ne remplace pas le sac d'aventure | Ajouter le catalogue du sac, disponibilité/inventaire, consommation de l'action du Pokémon actif, règles de soin/capture/fuite et restrictions des rencontres | **À construire hors simulateur** |
 | **B4** | EXP, EV, récompenses, progression du joueur et Multi Exp personnalisé | Les calculs de combat et les données de Pokémon sont présents ; l'économie de progression d'une aventure n'est pas fournie comme système complet | Implémenter attribution après chaque K.-O., règles Gen5 retenues, Multi Exp (100 % participants + enveloppe 60 % réservistes selon spécification), EV, monnaies/récompenses et progression du protagoniste | **À construire hors simulateur** |
@@ -40,6 +40,12 @@ Ces statuts sont des conclusions documentaires, pas des résultats d'essais.
 
 ### B1 — Formats et rencontres
 
+**Règles de référence à traduire précisément**
+- Simple par défaut ; double uniquement si la rencontre le déclare.
+- Les champions des Primas l'Arena ont six Pokémon ; les cinq premiers sont au niveau `min(100, N + 2)` et le sixième à `min(100, N + 3)`, avec `N` égal au niveau maximal de l'équipe du joueur au début du combat.
+- Les Dominants suivent `min(100, N + 10 + rang du dominant)` ; le rang est une donnée de progression et non une valeur à inventer dans le simulateur.
+- La sélection 3 contre 3 des Primas l'Arena doit être gérée comme une règle de rencontre spécifique, pas supposée être un format compétitif natif.
+
 **Ce que Showdown peut apporter**
 - représentation d'un combat simple et d'un combat double ;
 - positions, cibles, changements, équipes et actions simultanées ;
@@ -51,7 +57,7 @@ Ces statuts sont des conclusions documentaires, pas des résultats d'essais.
 - l'exception 3 contre 3 où le joueur apporte six Pokémon mais trois sont sélectionnés aléatoirement ;
 - les rencontres et exceptions pilotées par le scénario.
 
-**À adapter :** un adaptateur de rencontre doit traduire les données de rencontre en format et état initial du simulateur. Il doit aussi conserver le format réellement autorisé et refuser les options compétitives non prévues.
+**À adapter :** un adaptateur de rencontre doit traduire les données de rencontre en format et état initial du simulateur. Il doit aussi calculer les niveaux adaptatifs exacts (avec plafond 100), appliquer la règle de sélection 3 contre 3, conserver le format réellement autorisé et refuser les options compétitives non prévues. Showdown ne doit pas être supposé responsable de ces règles de progression.
 
 ### B2 — Déroulement du combat et état de l'aventure
 
@@ -68,7 +74,7 @@ Ces statuts sont des conclusions documentaires, pas des résultats d'essais.
 - retour vers l'exploration et mise à jour atomique de la campagne ;
 - persistance/reprise de la rencontre dans le cycle de sauvegarde du jeu.
 
-Le simulateur peut être responsable de l'état tactique du combat ; le jeu reste responsable de la rencontre et de la campagne.
+Le simulateur peut être responsable de l'état tactique du combat ; le jeu reste responsable de la rencontre et de la campagne. Le déclenchement d'un Dominant exige l'interaction directe prévue par B2. Les règles spécifiques des Dominants (Poké Balls interdites, fuite interdite, absence d'objets de soin, immunités aux statuts majeurs et déclenchement d'un boost à 50 % de PV) doivent être appliquées par une couche de rencontre/adaptation et vérifiées contre la spécification dédiée ; elles ne découlent pas du simple format Showdown.
 
 ### B3 — Sac et objets de combat
 
@@ -108,7 +114,7 @@ La présence d'un composant d'IA dans Showdown ne permet pas de conclure que les
 
 Deux systèmes distincts doivent être conservés :
 1. capture pendant le combat, avec la formule Gen V documentée dans B6, sans capture critique ;
-2. capture directe hors combat, mécanique propre à Sunset Arise.
+2. capture directe hors combat, mécanique propre à Sunset Arise, calculée à partir de la difficulté/taux de capture de l'espèce, du niveau, de la Ball et du bonus temporaire de Parfum (durée en pas). Les coefficients/formules numériques de capture directe restent à définir.
 
 Le simulateur et sa base peuvent fournir des données de Pokémon, de Poké Balls et de taux de capture, mais ne remplacent pas le système de capture directe, les contrôles de rencontre, les restrictions de cible et l'intégration au sac et à la sauvegarde.
 
@@ -226,3 +232,10 @@ Chaque étape nécessite un GO distinct si elle constitue un POC ou une modifica
 Showdown est un **candidat de moteur de simulation tactique**, pas un moteur complet de combat d'aventure Sunset Arise. Son noyau peut potentiellement éviter de réécrire une grande quantité de logique Pokémon, mais B1–B8 exigent une couche métier importante et une vérification précise des différences de génération.
 
 La recommandation est de conserver provisoirement le simulateur derrière une interface/adaptateur indépendant, sans le considérer comme définitivement sélectionné ni compatible. B7 reste dépendant du scénario ; B8 reste soumis aux vérifications de formes et de contenu. Aucun POC, test ou intégration n'a été réalisé ou autorisé par cette matrice.
+
+
+## 11. Contrôle de cohérence B1–B8 effectué le 21 décembre 2026
+
+La matrice a été relue contre les spécifications B1 à B6 et les documents de Méga-Évolution / Primo-Résurgence disponibles dans `docs/battle/`. Corrections de précision intégrées : niveaux adaptatifs exacts des Primas l'Arena et des Dominants ; séparation entre capture Gen V en combat et capture directe hors combat ; dépendance aux paramètres encore ouverts pour cette dernière ; rappel que les restrictions de Dominants relèvent de règles de rencontre personnalisées. B7 reste bloqué par les fichiers de scénario du propriétaire. Les règles B8 restent à valider au niveau du comportement réel du format personnalisé, même si les mécaniques sont documentées.
+
+**Limite de cette relecture :** contrôle documentaire des spécifications et de la matrice uniquement. Elle ne remplace ni lecture exhaustive de chaque hook de Showdown, ni comparaison de cas de référence, ni POC. Aucun test, exécution ou intégration n'a été effectué.
