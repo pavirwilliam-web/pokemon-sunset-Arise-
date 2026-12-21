@@ -7,7 +7,7 @@
 
 ## 1. Executive result
 
-The repository still does **not** contain a complete, coherent world-environment tileset library for every route, town, interior, cave and biome. However, two new 16×16 CC0 starter sheets have now been imported: Puny World for outdoor terrain/vegetation/buildings and Puny Dungeon for cave/dungeon environments. Existing Gen 4 DS auxiliary assets remain available as additional components.
+The repository still does **not** contain a complete, coherent world-environment tileset library for every route, town, interior, cave and biome. However, three supplementary 16×16 CC0 sheets have now been imported: Puny World for outdoor terrain/vegetation/buildings, Puny Dungeon for cave/dungeon environments, and Puny Trees for denser forest/tree groupings. Existing Gen 4 DS auxiliary assets remain available as additional components.
 
 The repository **does already contain a substantial Gen 9 Pokémon overworld character set with normal and shiny variants**:
 - 1,025 canonical normal species sprite files.
@@ -54,6 +54,7 @@ The current Gen 4 PurpleZaffre pack includes:
 - 47 files under `Animations & Others/`, including grass, beach, lake, snow, sparkle, waterfall, smoke and other effects.
 - A small number of object sprites in the official overworld folder, including rocks and selected special objects.
 - The Gen 4 VanillaSunshine folder includes some object art such as a tree and a rock.
+- Puny Trees adds a supplementary dense-forest/tree-group sheet; its creator describes it as an extension of Shade's Puny Characters tileset. Treat it as an extra prop sheet pending visual alignment review, not as a guaranteed drop-in autotile extension for Puny World.
 
 These files are useful components, but they do not amount to a complete, consistently indexed tileset library for all required biomes and map categories.
 
@@ -84,6 +85,7 @@ Imported CC0 starter sources:
 - Shade, Puny World: https://merchant-shade.itch.io/16x16-puny-world and https://opengameart.org/content/16x16-puny-world-tileset. The creator identifies the pack as CC0 1.0; it contains 16×16 grass, trees, elevation, paths, animated river/sea tiles, buildings and resource nodes.
 - Shade, Puny Dungeon: https://merchant-shade.itch.io/16x16-puny-dungeon and https://opengameart.org/content/16x16-puny-dungeon-tileset. The creator identifies the pack as CC0; it contains 16×16 dungeon terrain, wall edges, animated water, torches, traps and interactables.
 - Source files and checksums are recorded in `docs/third-party/shade-puny-tilesets/ASSET_SOURCES.md`.
+- Puny Trees by MarmadileManteater: https://opengameart.org/content/puny-trees. CC0 1.0, 16×16-style PNG, for denser forest/tree groups. Imported at `assets/tilesets/environment/cc0/puny-trees/puny-trees-tileset.png`; source and SHA-256 are recorded in `docs/third-party/marmadilemanteater-puny-trees/ASSET_SOURCES.md`.
 
 The Pixel Nook, Retro RPG Overworld and Indoors remains a separate visual-review candidate, not imported: https://the-pixel-nook.itch.io/retro-rpg-overworld-and-indoors. Its palette/style fit and source conditions have not been approved.
 
@@ -138,6 +140,16 @@ Required behavior to carry into the encounter/rendering specifications:
 
 The two imports completed successfully and the resulting files were confirmed in the repository tree. These are source-asset imports only; there was no engine integration, map construction, runtime test, visual QA or prototype.
 
-## 7. Scope boundary
+## 7. Supplementary forest asset import — 21 December 2026
+
+- Workflow: `.github/workflows/import-puny-tree-extension.yml`
+- Successful run: https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50868781978
+- Imported file: `assets/tilesets/environment/cc0/puny-trees/puny-trees-tileset.png` (1,665 bytes).
+- Creator: MarmadileManteater; original listing: https://opengameart.org/content/puny-trees; license marked CC0 1.0.
+- SHA-256 and source details: `docs/third-party/marmadilemanteater-puny-trees/ASSET_SOURCES.md`.
+
+This is a supplementary forest prop sheet. The creator describes it as an extension of Shade's Puny Characters set, so it must not be assumed to be a fully compatible Puny World autotile extension without visual review.
+
+## 8. Scope boundary
 
 This document does not approve an engine, map format, tile size, collision model, final encounter probability, sound design parameters or third-party pack. It records the repository inventory and the owner's explicit shiny presentation requirement. No code, test, prototype, benchmark, visual QA or runtime integration was performed.
