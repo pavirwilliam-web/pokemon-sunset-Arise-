@@ -84,3 +84,8 @@ Pour P1.15, B4 fixe déjà le plafond du protagoniste à cinq niveaux et disting
 ## 8. Complément P1.15 — formalisation des arbitrages
 
 Le brief `P1_15_QUEST_LIFECYCLE_DECISION_BRIEF.md` détaille désormais sept décisions A–G, la matrice des règles déjà établies, neuf cas fonctionnels à vérifier après arbitrage et les critères de clôture documentaire. Il distingue notamment le suivi des objectifs (établi) de leur agrégation (non définie), et le plafond de niveau 5 (établi) des seuils/récompenses/déblocages (inconnus). Aucun cycle de vie, seuil ou contenu de quête supplémentaire n'est adopté.
+
+
+## 9. Complément P1.14 — formalisation des arbitrages économiques
+
+Le brief `P1_14_ECONOMY_AND_COMMERCE_DECISION_BRIEF.md` formalise six décisions A–F, la matrice des invariants déjà établis, neuf cas fonctionnels futurs et les critères de clôture. Il sépare les catégories générales du marché, le tirage aléatoire du bazar et le circuit Mew Caf ; il distingue aussi les ressources de fabrication de la preuve d'un système de crafting jouable. Aucun catalogue, prix, stock, service ou recette n'est ajouté.
