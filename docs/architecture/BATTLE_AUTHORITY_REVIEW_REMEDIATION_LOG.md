@@ -144,3 +144,10 @@ BA-06 a été renforcé par des fixtures B2 couvrant les quatre modes de déclen
 Les fixtures B7/Primo/B8 ont été étendues aux préconditions et refus d'activation, à l'ordre d'action et aux statistiques après Méga, à la conservation de l'instance, à la protection des objets, aux conditions de disponibilité, à l'ordre des pièges et des météos spéciales, à l'événement post-Méga, aux couches d'état, aux changements de forme ordinaires, au cumul, à Relais et aux attaques en deux tours. Les trois SHA sources B7 Méga, B7 Primo et B8 ont été recontrôlés sans changement.
 
 **Statut BA-06 :** toujours partiel. Les fixtures représentent les interactions mécaniques documentées ; elles ne remplacent pas la table exhaustive de 93 entrées de référence Méga ni le contrôle de disponibilité de chaque forme dans le Pokédex Sunset Arise. Les assets/droits, les données exactes par forme et la compatibilité du simulateur restent ouverts. Aucun test, POC ou validation pratique n'a été réalisé.
+
+
+## 10. Addendum P2.10 — correction de traçabilité B4 (pack V1.12)
+
+Le contrôle des IDs CR-10 a révélé cinq fixtures B4 référencées par BA-GAME-05/07 mais absentes du pack : `BA-FX-B4-LATE-ENTRY-NO-RETROACTIVE-01`, `BA-FX-B4-SWITCHED-KO-AUTHOR-01`, `BA-FX-B4-MULTIEXP-OFF-GENV-01`, `BA-FX-B4-MULTIEXP-ON-S1-01` et `BA-FX-B4-SEQUENTIAL-KO-LEVEL-UP-01`. Elles sont désormais définies au §18 du pack V1.12, avec distinction entre règles explicites et propositions conditionnelles. Le SHA B4 est inchangé.
+
+**Statut BA-06 :** la traçabilité de ces cinq IDs est corrigée ; les arbitrages B4 ne sont pas clos et le catalogue global reste partiel. Aucun test n'a été exécuté.
