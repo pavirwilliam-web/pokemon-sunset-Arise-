@@ -316,8 +316,8 @@ Les éléments ci-dessous sont des questions à soumettre au propriétaire. Les 
 | DEC-35 | Révocation et sessions en cours | Point de linéarisation documentaire défini au commit durable ; mécanisme et propagation physique restent à concevoir. | Délai maximal acceptable, durées de session et exceptions hors ligne. |
 | DEC-36 | Accès support / break-glass | Accès just-in-time, temporaire, motivé, limité et audité ; aucun accès permanent général implicite. | Support autorisé, périmètre de contenu privé, approbation et procédure d'urgence. |
 | DEC-37 | Version minimale client par opération | Exigence de politique de compatibilité ajoutée au contrat ; aucun seuil ni calendrier fixé. | Versions minimales, période de dépréciation et opérations autorisées pour clients obsolètes. |
-| DEC-38 | Cycle de vie des profils et quota de trois | Machine d'états et table de comptabilisation obligatoires ; aucune place libérée implicitement. | Quels états (suppression en cours, archive, récupération) consomment une place et quand elle est libérée. |
-| DEC-39 | Rétention des journaux et statuts d'idempotence | Minimisation, intégrité et audit d'accès exigés ; durées non fixées. | Durées de rétention, accès, export et suppression. |
+| DEC-38 | Cycle de vie des profils et quota de trois | Machine d'états et table de comptabilisation obligatoires ; le complément `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md` décrit les états candidats de suppression, le fencing et les opérations en vol. | Quels états (suppression en cours, archive, récupération) consomment une place et quand elle est libérée ; rétractation et restauration éventuelles. Voir DEL-01, DEL-03 et DEL-05. |
+| DEC-39 | Rétention des journaux et statuts d'idempotence | Minimisation, intégrité et audit d'accès exigés ; le complément `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md` distingue données de campagne, traces, transactions, présence, sauvegardes d'infrastructure et objets temporaires. Durées non fixées. | Durées par catégorie, accès, export, exceptions, purge des sauvegardes et suppression. Voir DEL-04, DEL-07 et DEL-12. |
 | DEC-40 | Niveaux adaptatifs des Primas près du niveau 100 | **Résolu par la décision propriétaire déjà publiée dans B1 §5.1, §5.3 et §9 (20 décembre 2026) : cinq Pokémon à min(100, N + 2), sixième à min(100, N + 3).** BA-07 ne reste plus ouvert ; le contrat Battle Authority et le catalogue CR-10 doivent refléter cette source approuvée. | Aucun arbitrage de formule restant ; vérifier uniquement que les implémentations futures respectent les fixtures de frontière N=97 à 100. |
 
 **Sources :** IDENTITY_PROFILE_REVIEW_REMEDIATION_LOG.md, ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md, BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md et BATTLE_AUTHORITY_DETAILED_CONTRACT.md.
@@ -359,3 +359,16 @@ Le rapport externe du 21 décembre 2026 et sa réconciliation sont consignés da
 - **Limite :** les chiffres de commits/étoiles/forks et les limites de DreamMist cités dans le PDF sont des observations datées du rapport, pas des métriques actuelles garanties.
 
 DEC-42 ne remplace pas DEC-24/DEC-25 et ne rend pas GDevelop, Nakama, Showdown ou DreamMist définitivement sélectionnés.
+
+## 19. Complément de décision — suppression, rétention et récupération des données
+
+Référence documentaire : `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md`.
+
+Le complément décline les zones déjà ouvertes par DEC-06, DEC-38 et DEC-39. Il ne crée pas de décision propriétaire supplémentaire et ne transforme pas ses identifiants DEL en décisions approuvées.
+
+- **DEC-06 — synchronisation :** toute promotion doit respecter l'état de suppression et le fencing du profil ; une candidate retardée ne peut pas devenir tête après suppression.
+- **DEC-38 — cycle de vie du profil :** la suppression, la récupération, l'archivage éventuel et la comptabilisation du quota doivent être arbitrés ensemble.
+- **DEC-39 — rétention :** les durées et exceptions doivent être décidées par catégorie, en séparant contenu de campagne, traces minimales, transactions, présence, sauvegardes d'infrastructure et objets temporaires.
+- **DEL-01 à DEL-12 :** questions de cadrage proposées dans le document de suppression ; elles restent non approuvées et ne remplacent pas les DEC du présent registre.
+
+**Limites :** aucun délai, mécanisme physique, procédure juridique, méthode d'effacement ou droit de récupération n'est choisi. Aucun code, test, POC ou déploiement n'est autorisé.
