@@ -38,8 +38,10 @@
 - **Portée :** cette décision fixe l'ordre des villes ; elle ne modifie pas à elle seule l'ordre des alliances/lettres ni les conditions d'accès aux zones et quêtes qui ne sont pas précisées dans cet arbitrage. La formulation provisoire de la page 4 est conservée dans la transcription source pour provenance.
 
 ### DEC-SC-05 — Déclenchement du Coliseum et seuil de la route des Hommes
-- **Source :** page 8 associe les 8 badges et le Coliseum prêt au seuil de 70 % de la route des Hommes. Pages 50–51 indiquent que la jonction et la convocation au Coliseum arrivent seulement lorsque les trois routes (Hommes, Sauvage, Mythes) ont chacune atteint au moins 70 %.
-- **Question :** les 8 badges rendent-ils seulement le bâtiment prêt, tandis que l'accès au tournoi reste verrouillé jusqu'aux trois seuils de 70 % ?
+- **Source :** page 8 définit les jalons de 70 % : route des Hommes = les 8 Primal Arenas et leurs badges ; route du Monde sauvage = tous les Dominants apaisés une première fois ; route des Mythes = les 17 plaques posées sur le socle d’Arceus. Pages 50–51 indiquent que la jonction et la convocation au Coliseum arrivent lorsque les trois barres atteignent au moins 70 %.
+- **Décision du propriétaire (21 décembre 2026) :** le tournoi et son arc narratif ne se déclenchent que lorsque **les trois barres sont chacune à 70 % ou plus**. Les jalons permettant d'atteindre ces seuils sont : **Hommes : obtenir les huit badges** ; **Mythes : réunir et poser toutes les plaques (les 17)** ; **Monde sauvage : avoir affronté tous les Dominants** (la page 8 formule le jalon comme « tous les dominants apaisés une première fois »). Les huit badges ne constituent donc pas, à eux seuls, le déclencheur du tournoi : ils sont la condition de progression qui fait atteindre 70 % à la route des Hommes. Même logique pour les plaques et les Dominants sur les deux autres routes.
+- **Déclenchement concret :** une fois les trois barres à 70 % ou plus, le héros retourne parler à Watson ; cette interaction lance la quête du Coliseum et le début de l'histoire du tournoi.
+- **Portée :** les conditions d'excellence au-delà de 70 % restent distinctes et ne sont pas des prérequis au déclenchement du tournoi.
 
 ### DEC-SC-06 — Règle de soin et retour après défaite
 - **Source :** pages 1–2 : Cynthia est la seule source de soins au début et toute défaite ramène au dispensaire de son laboratoire. Page 11 : après une défaite contre Luc à la sortie d'Unovar, le héros revient au centre-ville et un soigneur du marché soigne contre des Poké $.
