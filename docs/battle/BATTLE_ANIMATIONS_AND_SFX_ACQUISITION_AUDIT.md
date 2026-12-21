@@ -61,12 +61,12 @@ Cela ne constitue pas une bibliothèque d'animations visuelles par attaque ni de
 - Pour le son, rechercher le son de l'attaque dans les banques Gen9 Scarlet/Violet (notamment banque `PM_SKILLS` via PokeModelExporter / Wwise event names).
 - Conserver une ligne par attaque et signaler les sons partagés, absents ou contextuels.
 
-### B. Talents — référence visuelle Gen9
+### B. Talents — référence visuelle Gen8
 - Animation d'activation d'un talent : référence obligatoire = génération 8 (Pokémon Épée/Bouclier).
-- Rechercher le signal visuel Gen8 correspondant à l'activation d'un talent, y compris les variantes selon le talent ou le contexte ; ne pas remplacer par l'ability splash Gen5/Gen8 d'Essentials si une référence Gen9 existe.
+- Rechercher le signal visuel Gen8 correspondant à l'activation d'un talent, y compris les variantes selon le talent ou le contexte ; ne pas remplacer par l'ability splash Gen5/Gen8 d'Essentials si une référence Sword/Shield existe.
 - Identifier séparément le bruitage Gen8 associé à l'activation, lorsqu'il existe ; ne pas supposer que tous les talents ont un son unique.
 - Déclenchements successifs, effets persistants et conditions spéciales doivent être répertoriés.
-- Le système d'ability splash d'Essentials et les animations communes EBDX restent des références techniques de comportement uniquement, sauf adaptation explicite à la référence visuelle Gen9.
+- Le système d'ability splash d'Essentials et les animations communes EBDX restent des références techniques de comportement uniquement, sauf adaptation explicite à la référence visuelle Gen8.
 
 ### C. Poké Balls et cycle du Pokémon
 - Lancer, ouverture, sortie du Pokémon, rappel et retour dans la Ball.
@@ -144,3 +144,32 @@ La provenance des six effets génériques et des trois cues originaux est dans `
 - **Stats Gen5 :** la référence est la séquence de Noir/Blanc ou Noir 2/Blanc 2. Les recherches ont trouvé des références communautaires aux particules de hausse/baisse, mais pas un pack complet prêt à intégrer. L'extraction du jeu nécessite les fichiers Gen5 du propriétaire ; AnimaEngine est un outil d'extraction de sprites de combat Pokémon Gen5 et ne doit pas être confondu avec un extracteur d'effets UI/statistiques.
 - **PokeModelExporter :** dépôt MIT, code outil uniquement ; il lit des fichiers de jeu déjà extraits. Sa documentation précise que les assets Pokémon restent la propriété de Nintendo/Game Freak/The Pokémon Company et que les sorties extraites ne doivent pas être partagées selon les conditions de l'outil. Son code MIT ne couvre donc pas les sons ou graphismes extraits.
 - **Workflow ajouté :** `.github/workflows/audit-public-battle-animation-sources.yml`. Il inventorie le dépôt public V22 Gen9 et l'outil PokeModelExporter sans importer leurs animations/sons/graphismes dans le jeu. Son exécution GitHub Actions n'a pas encore été confirmée par l'API de suivi consultée ; ne pas déclarer le workflow réussi tant qu'un run réel n'est pas visible.
+
+
+## 10. Projets communautaires supplémentaires à inventorier
+
+Les projets ci-dessous élargissent les pistes d'acquisition. Ils ne sont pas encore importés dans le jeu.
+
+| Projet | Ressources / intérêt | Décision |
+|---|---|---|
+| [Elite Battle System (EBS4)](https://luka-sj.com/essentials/resources/ebs4) | Système de combat Essentials orienté Gen5 : spritesheets Pokémon/dresseurs animés, mouvement de scène, météo, transitions, animations communes et attaques, messages de talents stylés Gen5, plusieurs fichiers audio. | Étudier comme référence de séquençage et source de ressources individuelles ; ne pas reprendre son message de talent comme rendu final, car la référence choisie est Sword/Shield Gen8. Vérifier les conditions et crédits asset par asset. |
+| [pokemon-assets](https://github.com/hexparrot/pokemon-assets) | Icônes de menu jusqu'à Gen8, icônes d'objets, symboles UI, polices GBC/GBA/DS, données, musique d'événements et effets sonores d'actions courantes. | Très utile pour l'inventaire du sac et les sons UI candidats. Examiner le fichier de licence et les notices de chaque média avant toute copie ; ne pas considérer le README comme une licence globale. |
+| [AnimaEngine](https://github.com/KillDaWill/AnimaEngine) | Outil C99 MIT pour extraire/visualiser les sprites de combat Gen5 à partir d'un dump légal fourni par l'utilisateur ; export PNG, GIF animés et JSON de reconstruction. | Candidat technique pour les sprites Pokémon et l'étude des animations idle Gen5. Ce n'est pas un extracteur confirmé des effets UI de hausse/baisse de statistiques ; aucune donnée Nintendo n'est incluse. |
+| [pku-spu](https://github.com/prof64/pku-spu) | Bibliothèque de 750 sprites animés B2/W2 au format éditable SPU, avec parties, animations, variantes shiny et aperçus animés. | Très utile comme référence technique / aperçu des sprites de combat. Les auteurs signalent explicitement que les illustrations appartiennent à leurs créateurs et que le dépôt ne confère aucune licence sur ces artworks : ne pas importer sans autorisation distincte. |
+| [PokemonBattleCreator](https://github.com/SenshiSentou/PokemonBattleCreator) | Outil de création de combats ; code et contenu original du créateur annoncés CC0, avec exclusion explicite des sprites Pokémon officiels et contenus tiers. | Peut aider à comprendre la composition d'un combat et la génération de scènes. N'autorise pas la redistribution des sprites Pokémon officiels ni des ressources tierces. |
+| [Crystal Battle Simulator](https://github.com/Radnyx/crystal) | Projet de combat web utilisant PIXI.js ; utile pour étudier une architecture navigateur et le rendu d'effets animés. | Référence d'architecture et de synchronisation d'événements ; pas une bibliothèque complète d'assets à copier. |
+| [Animated Sprites by Ghasty001](https://github.com/Ghasty001/Animated_sprites_by_Ghasty001) | Animations pixel art supplémentaires de Pokémon, réutilisation annoncée avec crédit par l'auteur, avec crédits des sprites de base. | Candidat complémentaire pour les sprites animés de Pokémon (pas les animations d'attaques). Vérifier la liste d'attribution et les autorisations des sprites de base avant import. |
+
+### Priorité d'acquisition mise à jour
+
+1. **Inventaire sans copie** des dépôts publics ci-dessus : fichiers, formats, nombre de séquences, couverture des attaques/objets/effets et licences/attributions.
+2. **Récupération des ressources originales explicitement réutilisables** (code, outils, créations propres, CC0 ou licences documentées), dans un espace de staging distinct, sans mélanger avec les médias Pokémon officiels.
+3. **Adaptation technique** des animations Essentials/PIXI vers le format du moteur Sunset Arise, après analyse des dépendances.
+4. **Ressources Pokémon officielles extraites** : ne pas les télécharger depuis des sources non autorisées ni les publier automatiquement ; les traiter seulement dans le cadre des autorisations et fichiers locaux fournis par le propriétaire, en conservant la portée de chaque autorisation.
+5. **Contrôle** : manifestes, checksums, attribution, licence par fichier et test visuel/audio avant toute intégration.
+
+### Correction de référence
+
+- Le bandeau / animation d'activation des talents demandé par le propriétaire est **Gen8 Sword/Shield**, et non Gen9.
+- Les effets de hausse/baisse des statistiques restent **Gen5 Black/White et Black2/White2**.
+- Les bruitages de mouvements restent **Gen9 Scarlet/Violet** ; les sons du sac et de navigation restent **Gen8 Sword/Shield**.
