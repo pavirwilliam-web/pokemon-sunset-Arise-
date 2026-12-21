@@ -436,3 +436,14 @@ Une seule autorité doit posséder l'état vivant et l'ordre des commandes d'une
 ### 15.5 Statut
 
 La lacune documentaire du contrat interservices est couverte au niveau conceptuel. Le schéma final, le transport, la topologie, le propriétaire de l'état vivant, les versions et la reprise après crash restent à décider. La revue IA2 n'a exécuté aucun test et n'autorise aucune intégration.
+
+
+## 16. DreamMist — preferred external implementation candidate to assess
+
+The project owner has strongly recommended using/reusing **DreamMist** (https://dreammist.games) for implementation-oriented work to reduce development effort, subject to a feasibility and integration check first.
+
+This does not automatically replace the current provisional GDevelop + Nakama + Showdown reference. The assessment must establish whether DreamMist is an engine/runtime/editor, whether it can replace GDevelop, complement it, or contribute selected modules, and whether its save/data model, game mechanics, mobile browser workflow, Android packaging, multiplayer, licensing and extension points fit Sunset Arise.
+
+For analysis-only tasks, DreamMist is not required and must not substitute for independent analysis. For implementation tasks, reuse is strongly preferred if feasibility, license, security and product requirements pass. If not, document the evidence and possible limited reuse.
+
+**No integration is claimed.** No source was cloned, no asset/code imported, no POC/test/benchmark run, and no development authorized by this recommendation. The owner retains the final adoption decision. See `../coordination/EXTERNAL_AI_TECHNICAL_AUDIT_BRIEF.md` and DEC-41.
