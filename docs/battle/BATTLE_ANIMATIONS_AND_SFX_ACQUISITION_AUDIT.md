@@ -214,3 +214,8 @@ Analyse détaillée et listes extraites : [V22 Gen9 Move Coverage](source-invent
 ## Inspection technique complémentaire — 21 décembre 2026
 
 Une inspection des données PBS, des dépendances graphiques/audio et du script Ruby du pack V22 a été publiée : [V22_ANIMATION_DATA_TECHNICAL_INSPECTION.md](source-inventories/V22_ANIMATION_DATA_TECHNICAL_INSPECTION.md). Elle recense 213 définitions PBS, explique leur structure déclarative et confirme que le pack dépend du moteur d'animations Pokémon Essentials V22. Aucun média tiers n'a été importé.
+
+
+## Correspondance avec le catalogue des événements
+
+La matrice événement → animation/audio/fallback est documentée dans [`BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md`](BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md). Elle sert de cible d'acquisition et ne constitue pas une preuve de disponibilité, de droits ou de test des médias.
