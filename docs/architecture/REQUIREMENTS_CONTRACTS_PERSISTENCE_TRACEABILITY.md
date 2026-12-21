@@ -19,7 +19,7 @@
 | NET-03 | Progression multi-appareil | CLIENT_SERVICE_CONTRACTS §5.2, §15.3 | PERSISTENCE §4, §5 | Révisions et conflits couverts conceptuellement ; format, stockage local Web/Android et stratégie de fusion non décidés. |
 | NET-04 | Intégrité de sauvegarde | CLIENT_SERVICE_CONTRACTS §5.2, §8, §15.3-15.4 | PERSISTENCE §4, §6-7, §9 | Conservation de la dernière révision valide et reprise idempotente couvertes ; mécanismes concrets et restauration à éprouver plus tard. |
 | NET-05 | Échanges en ligne | CLIENT_SERVICE_CONTRACTS §5.4, §15.5 | PERSISTENCE §2, §6-7 | Transaction tout-ou-rien et idempotence décrites ; réservation, verrouillage, reprise et stockage à spécifier pour le fournisseur retenu. |
-| NET-06 | Combats en ligne | CLIENT_SERVICE_CONTRACTS §5.5, §15.6, §20 | PERSISTENCE §2, §6-7 ; BATTLE_SERVICE_INTERSERVICE_CONTRACT §2-7 | Frontière simulateur/commit décrite ; autorité du match, topologie, état temporaire, historique et politique de résultat restent ouverts. |
+| NET-06 | Combats en ligne | CLIENT_SERVICE_CONTRACTS §5.5, §15.6, §20, §24 | PERSISTENCE §2, §6-7 ; BATTLE_SERVICE_INTERSERVICE_CONTRACT §2-7, §12 ; BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT §1-10 | Recommandation serveur autoritaire documentée : Battle Authority unique, clients à intentions, profil seul propriétaire du commit. Arbitrage propriétaire, simulateur, topologie, persistance/reprise, délais et politique de résultat restent ouverts. |
 | NET-07 | Session locale Android | CLIENT_SERVICE_CONTRACTS §5.3, §15.8 | PERSISTENCE §2, §5.3, §10 | Session temporaire et limites d'hôte couvertes ; protocole Wi-Fi, découverte, sécurité locale et comportement hors Internet à décider/valider. |
 | NET-08 | Bluetooth local | CLIENT_SERVICE_CONTRACTS §13, §15.8 | PERSISTENCE §2, §5.3 | Option explicitement facultative ; aucun engagement d'interopérabilité navigateur, étude pratique non autorisée. |
 | NET-09 | Présence dans le monde | CLIENT_SERVICE_CONTRACTS §5.3, §6, §15.7 | PERSISTENCE §2, §8 | Données sociales éphémères et liste blanche couvertes ; attributs exacts, fréquence, expiration et capacité restent à définir. |
@@ -45,7 +45,7 @@
 
 1. **SAVE-02 dépend du contenu de jeu.** Les moments sûrs de sauvegarde ne peuvent pas être fixés exhaustivement avant la définition des états de jeu et des transitions de scénario. La règle générique doit rester conditionnelle.
 2. **SAVE-04 — procédure conceptuelle précisée.** Le déclenchement, le manifeste, l'intégrité, la confidentialité, l'aperçu, le profil cible, la restauration en branche, les conflits et les échecs sont décrits dans PERSISTENCE §14. Le format concret, les API, les quotas, le chiffrement et la rétention restent ouverts.
-3. **NET-06 conserve une décision d'autorité centrale.** Le contrat interservices sépare les responsabilités, mais n'a pas encore choisi qui possède l'état vivant du match ni comment le résultat est durablement attesté.
+3. **NET-06 — recommandation d'autorité formulée.** Le document BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT compare les modèles et recommande une autorité serveur unique pour les matchs en ligne officiels/récompensés, distincte du domaine qui commit les résultats. L'approbation propriétaire, le moteur, la persistance/reprise et les politiques de match restent ouverts.
 4. **NET-09/12 nécessitent une politique sociale.** La liste blanche est un invariant, mais le détail des attributs, invitations, blocages, visibilité et expiration doit être décidé.
 5. **NET-13/15 nécessitent un modèle de menace et une politique de données.** Les contrôles sont listés sans spécification concrète des secrets, clés, journaux, durées et demandes de suppression/export.
 
@@ -60,7 +60,7 @@
 ## 6. État
 
 **Audit documentaire effectué :** chaque exigence NET-01 à NET-16 et SAVE-01 à SAVE-05 est reliée aux contrats et aux sections de persistance pertinentes.  
-**Écarts connus :** SAVE-02, SAVE-04, NET-06, NET-09/12 et NET-13/15 demandent encore des décisions ou spécifications ciblées.  
+**Écarts connus :** SAVE-02, NET-06, NET-09/12 et NET-13/15 demandent encore des décisions ou spécifications ciblées ; SAVE-04 est couvert conceptuellement mais reste à valider techniquement.  
 **Non réalisé :** code, schéma de données, API définitive, choix de fournisseur, POC, benchmark, test de sécurité, test de sauvegarde, test réseau ou déploiement.
 
 Après cette précision, SAVE-04 est couvert au niveau du parcours conceptuel ; sa faisabilité dépend encore du moteur, des navigateurs et des arbitrages techniques. Les écarts qui dépendent du scénario/Pokédex restent en attente des fichiers du propriétaire. La mission IA2 B reste en attente d'un GO distinct. Ce document n'autorise aucune activité pratique.
