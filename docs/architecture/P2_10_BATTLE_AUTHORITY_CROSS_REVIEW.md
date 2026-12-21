@@ -85,7 +85,7 @@ Le contrat Battle Authority ne doit pas verrouiller ces quatre points. Les fixtu
 
 ## 6. État réel de CR-10 / BA-06
 
-Le pack de fixtures a progressé jusqu'à V1.6 ; les sections 10–12 ajoutent des fixtures protocolaires CR-01 à CR-10 et des cas B1 de formats/restrictions. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
+Le pack de fixtures a progressé jusqu'à V1.8 ; les sections 10–14 ajoutent des fixtures protocolaires CR-01 à CR-10 et des cas B1–B8 représentatifs. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
 
 **Couverture déjà documentée :**
 - B1 : niveaux Primas N=97–100, combat simple/double, sélection Prima 3v3 et restrictions/trigger Dominant ; le boost statique et l'entrée de l'allié restent dépendants du contenu ou d'un choix technique.
@@ -99,10 +99,10 @@ Le pack de fixtures a progressé jusqu'à V1.6 ; les sections 10–12 ajoutent d
 
 **Couverture encore à compléter :**
 - B1 : compléter les formats/restrictions si de nouveaux cas source l'exigent ; les cas simples, doubles, Prima 3v3 et Dominant principaux ont déjà des fixtures représentatives.
-- B2 : séquence complète d'un tour, changements, K.-O., fin et retour à la campagne.
-- B3 : couverture élargie des familles d'objets et de leurs cibles.
+- B2 : séquence tactique complète d'un tour, ordonnancement des commandes, changements, K.-O. et fin de combat.
+- B3 : couverture exhaustive de toutes les familles/variantes d'objets et de leurs cibles.
 - B5 : décision propriétaire sur scouting avancé, puis fixture si cette option est retenue ; profils tactiques et benchmark de force restent un travail distinct.
-- B7/B8 : étendre les fixtures représentatives à la matrice exhaustive de compatibilité, gemmes, formes et cas spéciaux ; les assets et la disponibilité Pokédex restent séparés.
+- B7/B8 : étendre les fixtures représentatives à la matrice exhaustive espèce/forme, gemmes, formes et cas spéciaux ; les assets et la disponibilité Pokédex restent séparés.
 - Données de scénario, espèces régionales, équipes de dresseurs et Dominants spécifiques : toujours bloquées par les fichiers du propriétaire.
 
 Les fixtures génériques CR-01 à CR-10 décrivent les états attendus, mais ne choisissent pas les schémas d'API, le format canonique, le digest réel, le mécanisme de fencing, le stockage, l'outbox/broker ou le simulateur. Les essais de concurrence, crash, RNG, sécurité, latence et charge sont P5/P9 et ne sont pas exécutés.
@@ -181,3 +181,8 @@ Le pack V1.7 étend B2 avec les frontières de priorité d'événement, fuite in
 ### Mise à jour V1.8 — B8 états et timing des transformations
 
 Le pack V1.8 ajoute des cas B8 pour l'événement post-Méga exactement une fois, l'absence de cet événement sur Primo-Résurgence, la conservation des statuts/états volatils, le non-rejeu des pièges d'entrée sur Méga-Évolution, l'ordre des pièges avant Primo, la différence de persistance après K.-O. (Méga réinitialisée, Primo conservée), le blocage de Méga sous Morphing/Imposteur, les changements de forme ordinaires sans consommation de Méga et la non-importation des règles de jauge Z-A. BA-GAME-12 référence ces cas. La matrice complète espèce/forme et la compatibilité du simulateur restent à vérifier ; aucune exécution n'a eu lieu.
+
+
+### Mise à jour V1.7/V1.8 — B2/B3/B8
+
+Le pack V1.7 élargit B2 et B3 ; le pack V1.8 ajoute des cas B8 sur le timing et la conservation d'état des transformations. Les cas sont raccordés au catalogue CR-10, mais les séquences tactiques complètes, la couverture exhaustive des objets/formes et la compatibilité runtime restent non prouvées. Aucun test exécuté.
