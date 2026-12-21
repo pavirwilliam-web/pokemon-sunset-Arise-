@@ -1,0 +1,72 @@
+# Revue fonctionnelle IA2 — P1.11 et P1.12
+
+**Projet :** Pokémon Sunset Arise  
+**Date :** 21 décembre 2026  
+**Responsable :** IA2 — P1  
+**Portée :** revue documentaire fonctionnelle uniquement
+
+## 1. Résumé exécutif
+
+La revue confirme une couverture générale solide des règles B5 (IA des adversaires) et B7/B8 (Méga-Évolution, Primo-Résurgence et compatibilité des formes). Deux réserves empêchent de proposer une clôture complète : la politique de connaissance de l'équipe du joueur par les profils d'IA avancés, et les données de contenu/ressources nécessaires pour instancier les règles de transformation.
+
+Aucun benchmark, test pratique, test d'animation, import d'assets ou validation de licence n'a été réalisé.
+
+## 2. P1.11 — B5, IA des adversaires
+
+### Points couverts
+- actions légales et vérification par les règles normales du combat ;
+- notation tactique des attaques et effets ;
+- choix de remplaçant, changement volontaire, objets en quantité finie ;
+- coordination des actions en combat double ;
+- profils configurables, hasard de départage et exigences d'équité ;
+- objectif Run & Bun clairement qualifié de cible à démontrer, non de résultat acquis.
+
+### Correction publiée
+B5 §8.1 précise la liaison fonctionnelle avec B7 : l'IA peut évaluer la Méga-Évolution comme une décision distincte de l'attaque du tour, seulement lorsque toutes les conditions B7 sont réunies. L'attaque reste sélectionnée et exécutée normalement au même tour ; les limites et règles Z-A ne sont pas importées.
+
+### Réserve P1.11-01 — Informations connues par l'IA
+B5 §1.4 autorisait les profils avancés à exploiter les données de l'équipe du joueur (Pokémon, statistiques, attaques, talents), alors que §10 exclut les informations cachées/non révélées. B5 §8.2 encadre désormais cette connaissance comme option non activée par défaut et demande un arbitrage propriétaire sur le renseignement complet préalable ou la seule information observée/révélée.
+
+**Décision requise :** déterminer quelles informations les profils avancés peuvent connaître avant de les rencontrer en combat, et si cette connaissance doit être explicitement attribuée par scénario/scouting.
+
+### Réserves non bloquantes pour la règle générale
+Profils des personnages, pondérations et seuils numériques, seuils de soin/changement/objets, sélection précise des attaques sauvages. Ces données dépendent des rencontres et des équipes P3 ou d'une calibration P5/P9.
+
+**Statut proposé :** documenté, mais non clôturé ; la politique d'information et la configuration des profils restent à préciser.
+
+## 3. P1.12 — B7, Primo-Résurgence et B8
+
+### Points couverts
+- éligibilité, Gemme Sésame, Méga-Anneau, Méga-Gemmes, exception Rayquaza ;
+- une activation Méga par Dresseur et par combat, sans remplacer l'attaque du tour ;
+- application immédiate des statistiques, types et talents de la forme ;
+- persistance au rappel et retour normal à la fin du combat ou au K.-O. ;
+- Primo-Résurgence automatique, objets requis, indépendance du compteur Méga et persistance distincte après K.-O. ;
+- coexistence Méga/Primo et remplacement mutuel des météos extrêmes ;
+- exclusions explicites des mécaniques Téracristal, Dynamax/Gigamax et de la jauge/durée Z-A.
+
+### Cohérence documentaire
+Aucune contradiction bloquante n'a été trouvée entre B7, la spécification Primo et B8 dans le périmètre relu. Le catalogue des formes Z-A est distingué de l'adoption des règles de combat Z-A ; les formes restent des candidates de contenu.
+
+### Réserves P1.12-01 — Données et ressources
+Le roster réel, les Méga-Gemmes disponibles, les dispositifs des adversaires, les quêtes/emplacements/récompenses et les autorisations de rencontre dépendent du scénario et du Pokédex du propriétaire. Les audits de sprites n'établissent pas la licence d'utilisation ni la validation artistique finale.
+
+**Décision/entrée requise :** fournir les sources P3 (scénario/Pokédex) et arbitrer les formes réellement disponibles ; les assets doivent ensuite disposer de preuves de provenance/licence.
+
+**Statut proposé :** règles générales documentées et cohérentes ; non clôturé pour les dépendances de contenu, droits et validations.
+
+## 4. Fichiers contrôlés
+
+- `docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md`
+- `docs/battle/GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md`
+- `docs/battle/PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md`
+- `docs/battle/FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md`
+- `docs/battle/MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md`
+- `docs/battle/MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md`
+- `docs/battle/MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`
+- `docs/battle/GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md`
+- `docs/PROJECT_P1_P2_SUBPHASES.md`
+
+## 5. Hors périmètre
+
+Aucun code, POC, benchmark, test pratique, import ou modification d'assets, vérification de licence externe ou validation d'animation n'a été effectué. Aucun roster, équipe, profil de personnage ou paramètre numérique n'a été inventé.
