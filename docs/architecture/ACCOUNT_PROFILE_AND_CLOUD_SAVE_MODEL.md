@@ -290,7 +290,11 @@ The architecture phase is not complete until the proposed design can demonstrate
 11. Security, privacy, operational cost, and recovery requirements are addressed.
 12. The design is compatible with the selected browser-first and Android distribution strategy.
 
-## 13. Status and next step
+## 13. Complement de persistance
+
+Le cycle de vie détaillé des données, la promotion des révisions, les frontières transactionnelles, les règles hors ligne et les politiques de suppression/export sont complétés dans [`PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md`](PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md). Ce complément précise les invariants sans choisir de stockage, de format ni de fournisseur.
+
+## 14. Status and next step
 
 This is a conceptual architecture document only. It does not authorize implementation, prototyping, engine selection, backend selection, or testing.
 
