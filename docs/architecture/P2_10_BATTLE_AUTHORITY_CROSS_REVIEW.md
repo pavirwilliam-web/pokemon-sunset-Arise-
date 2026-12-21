@@ -211,3 +211,8 @@ Un contrôle automatique des IDs du catalogue contre le pack a détecté cinq r�
 ### Mise à jour V1.13 — raccordement des catalogues Méga existants
 
 Une relecture du dépôt a retrouvé les fichiers `MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md` et `MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md`, qui avaient été omis dans l'analyse précédente. Le pack §19 les épingle par SHA et ajoute des fixtures sur les comptes 93/87/97, la ligne technique Mistigrix femelle, les cinq talents Z-A non confirmés, les deux profils Méga-Staross, les 92 Méga-Gemmes, les mappings X/Y/Z et gemmes partagées, les exceptions Rayquaza/Primo, la séparation catalogue/roster et les 45 icônes Z-A manquantes. Le diagnostic est corrigé : les catalogues existent ; leur validation et les dépendances de contenu/asset restent ouvertes. Aucun test n'a été exécuté.
+
+
+### Mise à jour V1.15 — matrice d'accès aux informations B5
+
+Le document `B5_AI_INFORMATION_ACCESS_MATRIX.md` formalise une allowlist documentaire entre données propres à la rencontre IA, état public/révélé, faits révélés, données privées du joueur, commandes non résolues, RNG et scouting. Le pack §21 ajoute 12 fixtures raccordées à BA-GAME-08. La frontière par défaut B5 est clarifiée sans trancher P1-11-A/B : connaissance complète préalable et étendue du scouting restent des arbitrages propriétaires. La durée de conservation des révélations est également ouverte. Aucun test, benchmark ou calibration n'a été exécuté.
