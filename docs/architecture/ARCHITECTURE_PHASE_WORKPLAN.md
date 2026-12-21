@@ -21,6 +21,8 @@ Contraintes de base :
 
 ### A. Transformer les spécifications en exigences techniques
 
+**État au 21 décembre 2026 :** matrice initiale publiée puis consolidée avec des exigences explicites BATTLE-08 à BATTLE-13 (formats spéciaux des Primas l'Arena, règles des Dominants, capture directe, Multi Exp personnalisé, exclusion de la Téracristallisation et coexistence Méga/Primo). Voir `TECHNICAL_REQUIREMENTS_MATRIX.md`. Cette consolidation reste documentaire ; la traçabilité indépendante IA2 demeure un contrôle distinct, planifié après sa mission multijoueur.
+
 Créer une matrice avec :
 - identifiant d'exigence ;
 - règle ou besoin source ;
