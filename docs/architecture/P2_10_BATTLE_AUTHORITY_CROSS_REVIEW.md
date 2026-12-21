@@ -148,3 +148,8 @@ Une fixture source-dérivée `BA-FX-B5-OBSERVATION-DEFAULT-01` est maintenant pu
 ### Mise à jour V1.3 — transformations B7/B8
 
 Le pack CR-10 inclut maintenant des fixtures représentatives pour l'exception Méga de Rayquaza, la limite d'une Méga-Évolution par Dresseur, les déclenchements automatiques Primo-Kyogre/Primo-Groudon, leur coexistence avec une Méga-Évolution et des contrôles de compatibilité Floette Éternelle/Floette ordinaire, Zygarde Forme Parfaite et variantes X/Y. Le catalogue BA-GAME-11/12 référence ces fixtures. Elles ne valident ni le roster complet, ni les assets/animations, ni la disponibilité régionale des espèces.
+
+
+### Mise à jour V1.4 — fixtures protocolaires génériques
+
+Le pack et le catalogue relient maintenant des fixtures synthétiques aux familles CR-01/02/04/06/07/08/09/10 : admission inter-profils, fencing, reprise après accusé perdu, idempotence de commande, séquence participant, commit résultat, version épinglée, replay outbox, projection des informations et course expiration/finalisation. Les identifiants et digests sont symboliques et ne représentent ni secrets ni vraies empreintes. Ces fixtures structurent les attentes mais ne constituent pas des tests exécutés ; mécanismes physiques et preuves P5 restent ouverts.
