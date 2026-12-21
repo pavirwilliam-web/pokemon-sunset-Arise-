@@ -117,7 +117,7 @@ Pour chaque catégorie, indiquer :
 
 **Bilan de remise :** les deux livrables (`TECHNICAL_AUDIT_IA2.md` et `TECHNICAL_INDEX_IA2.csv`) ont été remis et leur cohérence a fait l'objet d'un audit croisé. Les 1 064 dimensions sont renseignées ; les limites de contrôle restent explicites. La mission d'inventaire technique est donc livrée et l'inspection visuelle exhaustive est acquise ; la certification complète des PNG reste à faire. IA2 attend une nouvelle instruction avant tout autre travail.
 
-### Troisième mission : audit ciblé des lacunes et documentation des ressources hors combat — LIVRÉE, REVUE EN ATTENTE
+### Troisième mission : audit ciblé des lacunes et documentation des ressources hors combat — LIVRÉE ET REVUE DOCUMENTAIRE TERMINÉE
 
 **Autorisation du propriétaire :** mission réduite et recentrée, avec deux priorités supplémentaires expressément validées : vérifier la couverture et la compatibilité de l'interface Galar téléchargée, et exploiter la documentation officielle/amont des projets déjà réutilisés.
 
@@ -368,7 +368,7 @@ Aucun code, prototype, test pratique, déploiement, achat, abonnement, asset ou 
 
 ## IA2 — Missions complémentaires proposées pour la suite (21 décembre 2026)
 
-La mission multijoueur et la mission A sont terminées. La mission B demeure une proposition en attente de GO distinct ; IA2 doit attendre l'instruction du propriétaire avant de commencer.
+La mission multijoueur, la mission A et la mission B sont terminées et leurs rapports sont remis. La troisième mission hors combat est également livrée et sa revue documentaire est terminée ; IA2 attend une nouvelle instruction distincte du propriétaire.
 
 ### Mission A — Revue indépendante de l'architecture technique provisoire
 
@@ -419,10 +419,19 @@ Vérifications attendues :
 - Après remise de l'audit multijoueur, IA2 a attendu l'instruction suivante.
 - La mission A a ensuite été autorisée séparément, réalisée et remise dans `IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md`.
 - Le GO distinct pour la mission B a été reçu le 21 décembre 2026 ; l'audit indépendant est publié dans `docs/architecture/IA2_REQUIREMENTS_TRACEABILITY_AUDIT.md` (commit `856174dc81f620a47456d6c12f49ce6bb7c6b96c`).
-- La mission B est close ; IA2 attend une nouvelle instruction distincte.
+- La mission B est close ; la mission hors combat a également été revue et close (voir `docs/architecture/IA2_GENERAL_ASSETS_AUDIT_REVIEW.md`). IA2 attend une nouvelle instruction distincte.
 - Aucune mission ne vaut autorisation de développement, de prototype, d'intégration ou de test pratique.
 
 
 ### Mise à jour de statut — revue indépendante A reçue
 
 La revue indépendante A est désormais terminée et consultée. ChatGPT prend en charge l'intégration de ses conclusions dans les documents d'architecture. **La mission B est également terminée et remise** dans `docs/architecture/IA2_REQUIREMENTS_TRACEABILITY_AUDIT.md`. Elle relève deux écarts prioritaires de matrice (BATTLE-08 et BATTLE-10) et plusieurs compléments de traçabilité. IA2 attend une nouvelle instruction distincte.
+
+
+### Mise à jour — revue documentaire de la mission hors combat terminée
+
+La revue ChatGPT du livrable IA2 consigné dans `docs/GENERAL_ASSETS_AUDIT.md` §10 est terminée. Le rapport de revue est disponible dans `docs/architecture/IA2_GENERAL_ASSETS_AUDIT_REVIEW.md`.
+
+**Décision :** troisième mission IA2 acceptée et clôturée au niveau documentaire, avec réserves conservées (notamment révisions immuables des branches Montmoguri, limites de droits, compatibilité UI non testée, données de cartes/scénario/audio hors dépôt et validations techniques futures). Ces réserves ne constituent pas des livrables IA2 non remis ; elles dépendent des arbitrages, fichiers du propriétaire, du choix du moteur ou d'une autorisation pratique ultérieure.
+
+**État global IA2 :** audit général initial, audit technique des sprites humains DS, audit ciblé hors combat, audit multijoueur, revue indépendante A et traçabilité B sont remis. Aucun travail IA2 actif restant n'est identifié. IA2 attend une nouvelle mission explicite. Aucun développement, POC, intégration ou test pratique n'est autorisé par cette clôture.
