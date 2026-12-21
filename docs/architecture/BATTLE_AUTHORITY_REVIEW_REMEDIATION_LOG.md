@@ -219,3 +219,15 @@ Le document [BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md](BATTLE_AUTHORITY_P
 Les trois lacunes ont des critères de fermeture et des fixtures candidates décrits dans l'audit ; elles ne sont pas déclarées corrigées ni ajoutées au pack tant que le protocole n'est pas approuvé. Les garanties physiques restent P5-only.
 
 **Statut :** amélioration de traçabilité uniquement ; BA-06 reste partiel, P2.10 reste ouverte. Aucun code, test, POC, benchmark ou validation pratique n'a été effectué.
+
+
+## 16. Proposition d'addendum protocolaire — 21 décembre 2026
+
+Le contrat détaillé Battle Authority §26 consigne des formulations candidates pour les trois lacunes isolées dans l'audit de traçabilité :
+1. réservation atomique de première utilisation de `battle_id + command_id` (portée candidate à confirmer) ;
+2. transaction commune effet métier + inbox/cursor, ou idempotence/réconciliation durable si l'effet est externe ;
+3. curseur d'événements contigu, attente des séquences manquantes, rejeu ou snapshot autoritaire de réparation, quarantaine des événements poison.
+
+**Gouvernance :** §26 est explicitement non approuvé. Il s'agit d'une proposition documentaire, pas d'une décision propriétaire ni d'une garantie implémentée. Aucun nouveau fixture n'a été ajouté avant arbitrage. La durée de rétention post-combat demeure ouverte.
+
+**Statut :** P2.10 reste ouverte ; BA-06 reste partiel. Aucun code, test, POC, benchmark ou validation pratique n'a été réalisé.
