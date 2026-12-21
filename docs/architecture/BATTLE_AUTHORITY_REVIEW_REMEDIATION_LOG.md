@@ -105,3 +105,8 @@ Les cas génériques CR-01/02/04/06/07/08/09/10 ont maintenant des fixtures synt
 ### Fixtures CR-03/CR-05 — mise à jour V1.5
 
 Le pack V1.5 ajoute des fixtures synthétiques pour la restauration RNG (CR-03) et la validation/rejet d'action côté serveur (CR-05). Le catalogue CR-10 les référence. Les capacités de sérialisation/restauration RNG du simulateur restent à prouver en P5 ; les fixtures concrètes d'actions doivent être extraites des sources approuvées B1–B8. Aucun test n'a été exécuté.
+
+
+### Fixtures B1 — formats et restrictions Dominant, mise à jour V1.6
+
+Le pack ajoute des fixtures pour le combat simple par défaut, le double déclaré, la sélection Prima 3v3, les restrictions de capture/soins/statuts des Dominants et le déclenchement unique du renforcement à 50 % PV. Aucun roster concret ni statistique de renforcement n'a été inventé. Le choix technique de l'entrée différée ou simultanée de l'allié reste ouvert.
