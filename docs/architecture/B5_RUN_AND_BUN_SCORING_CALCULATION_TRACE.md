@@ -137,3 +137,106 @@ Pour établir une fidélité supérieure au niveau documentaire, il faudrait au 
 ### 3.1 Traitement propre aux attaques de piégeage
 
 Les attaques de piégeage infligeant des dégâts sont exclues du jet standard « meilleure attaque », mais le guide leur attribue néanmoins un score propre : +6 environ 80 % / +8 environ 20 %. Il ne faut donc pas les traiter comme des actions sans score offensif, ni leur attribuer deux fois le bonus +6/+8. Leurs éventuels bonus de K.-O. doivent être tracés séparément conformément à la règle générale des exceptions décrite ci-dessus.
+
+
+## 8. Catalogue détaillé des attaques et branches spéciales
+
+Les valeurs ci-dessous sont celles rapportées par le guide 1.07. La mention « score spécial » ne signifie pas toujours « total final » : le guide indique explicitement quelles branches s'ajoutent au score générique et lesquelles donnent un total déjà calculé. Les distinctions suivantes évitent les doubles additions.
+
+### 8.1 Pursuit
+
+| Condition documentée | Score spécial Pursuit |
+|---|---:|
+| Pursuit peut mettre K.-O. la cible | +10 |
+| Ne met pas K.-O. et cible sous 20 % PV | +10 |
+| Ne met pas K.-O. et cible sous 40 % PV | +8 avec 50 % de probabilité, sinon aucun bonus |
+| IA plus rapide, quelle que soit la branche ci-dessus | +3 additionnel |
+
+Le guide précise que ces bonus se cumulent avec les bonus génériques de K.-O. Exemple explicitement donné : Pursuit qui met K.-O. une cible alors que l'IA est plus lente = +10 (Pursuit) +3 (bonus K.-O. lent) +6/+8 (meilleure attaque si elle est retenue comme telle) ; le guide donne comme exemple le cumul Pursuit + bonus K.-O., mais la question de l'éligibilité « meilleure attaque » doit être traitée selon la règle exacte de la version de source. Ne pas présumer une couche si le move n'entre pas dans la sélection du jet standard.
+
+### 8.2 Sucker Punch
+
+Si l'IA a utilisé Sucker Punch au tour précédent, le score reçoit -20 avec 50 % de probabilité, sinon aucun changement. Le fait que le Sucker Punch précédent ait échoué ou réussi ne change pas cette règle décrite.
+
+La condition est l'historique d'utilisation, pas une prédiction de l'action du joueur au tour précédent. Le test doit donc distinguer « utilisé et échoué », « utilisé et réussi » et « non utilisé », sans inventer de branche de réussite.
+
+### 8.3 Fell Stinger
+
+Si l'Attaque de l'IA n'est pas au maximum et que Fell Stinger met K.-O. :
+- IA plus rapide : **score total** +21 (80 %) ou +23 (20 %) ;
+- IA plus lente : **score total** +15 (80 %) ou +17 (20 %).
+
+Le guide présente ces valeurs comme un total, contrairement aux bonus additifs de Pursuit/Future Sight/Relic Song. Ne pas ajouter une seconde fois le +6/+8 de meilleure attaque ou le bonus générique de K.-O. sans preuve que l'implémentation les cumule malgré la formulation « Total score ». Si la condition de K.-O. ou le plafond d'Attaque n'est pas satisfait, le move est traité comme une attaque ordinaire.
+
+### 8.4 Future Sight
+
+Score spécial de base :
+- +8 si l'IA est plus rapide que la cible et est elle-même mise K.-O. par la cible ;
+- +6 dans les autres cas.
+
+Le guide indique explicitement que ce score spécial s'ajoute aux bonus génériques de K.-O. Il faut donc enregistrer séparément le score spécial, le test de K.-O. différé et les éventuels bonus génériques. Le texte ne détaille pas entièrement la simulation temporelle du coup différé ni les effets de changement de cible ; ceux-ci ne doivent pas être inventés.
+
+### 8.5 Relic Song
+
+- Meloetta en forme de base : bonus spécial +10 ;
+- Meloetta en forme Pirouette : score -20 / ne choisit pas Relic Song.
+
+Le +10 se cumule avec les bonus génériques de K.-O. Le guide donne l'exemple d'un K.-O. lent : +10 +3 = +13, avant tout autre modificateur applicable. La forme est une précondition explicite ; ne pas extrapoler cette règle à d'autres espèces ou formes.
+
+### 8.6 Rollout et attaques à traitement de dégâts spécial
+
+Rollout reçoit toujours +7 selon le guide. Il est explicitement exclu du jet standard « meilleure attaque » et des vérifications génériques de K.-O. mentionnées pour les autres exceptions. Ne pas lui ajouter automatiquement +6/+8 ou un bonus de K.-O.
+
+Explosion et Final Gambit sont également exclus du jet standard et de la liste des exceptions qui conservent le contrôle générique de K.-O. Le document de référence ne fournit pas, dans les extraits vérifiés, un barème spécial complet pour ces deux moves : leur score doit donc rester « non spécifié dans la source consultée » plutôt que d'être déduit de Rollout.
+
+### 8.7 Counter et Mirror Coat
+
+Score de base +6. Branches conditionnelles rapportées :
+- si la cible peut mettre l'IA K.-O., mais que l'IA possède Sturdy ou Focus Sash actif à 100 % PV, et que la cible ne possède que des attaques du type correspondant à Counter/Mirror Coat : +2 ;
+- si la cible ne peut pas mettre l'IA K.-O. et ne possède que des attaques du type correspondant : +2 avec environ 80 % de probabilité, aucun bonus dans les autres cas ;
+- indépendamment : si l'IA est plus rapide, -1 avec 25 % de probabilité ;
+- indépendamment : si le joueur possède des attaques de statut, -1 avec 25 % de probabilité ;
+- si la cible peut mettre l'IA K.-O. sans Sturdy/Sash actif, le guide indique une pénalité -20 dans la description étendue de la branche Counter/Mirror Coat.
+
+Les conditions « uniquement physique » / « uniquement spécial » sont déterminantes. Un set mixte ne doit pas être assimilé à un set pur. Les branches probabilistes peuvent se cumuler selon le texte, mais leur ordre et l'indépendance des tirages ne sont pas spécifiés.
+
+### 8.8 Shell Smash
+
+Score de base +6, puis ajustements rapportés :
+- cible incapacitated (gel sans move de dégel, sommeil ou recharge) : +3 ;
+- si la cible ne peut pas mettre l'IA K.-O. après Shell Smash : +2 ;
+- si elle peut mettre l'IA K.-O. après Shell Smash : -2 ;
+- si l'Attaque de l'IA est déjà au moins à +1, ou si l'une de ses statistiques offensives est à +6 : move inutilisé, -20.
+
+Le guide précise que l'IA tient compte des baisses de défense et de White Herb si elle est plus rapide. La simulation doit donc comparer l'état après application des changements de stats, et non seulement l'état initial. Le traitement exact des égalités et de l'ordre d'application des effets doit être validé avec le moteur Gen 9.
+
+### 8.9 Belly Drum
+
+- cible incapacitated (gel, sommeil ou recharge) : +9 ;
+- sinon, si la cible ne peut pas mettre l'IA K.-O. après Belly Drum : +8 ;
+- sinon : +4.
+
+Le guide indique que l'IA prend en compte une Sitrus Berry détenue par elle. Le calcul de survie doit donc intégrer le soin de l'objet si ses conditions d'activation sont remplies. Le guide ne précise pas dans cet extrait toutes les interactions d'objets/anti-soin ; ne pas les extrapoler.
+
+### 8.10 Coaching (doubles)
+
+Score de base +6. En double, si le partenaire n'a pas Contrary :
+- si son Attaque est sous +2, ajouter 1 moins le stage d'Attaque actuel ;
+- si sa Défense est sous +2, ajouter 1 moins le stage de Défense actuel ;
+- ajouter ensuite +1 environ 80 % du temps, selon la description détaillée du guide.
+
+Hors double ou si le partenaire a Contrary, le guide indique que Coaching n'est pas utilisé (score -20). Cette branche illustre que le choix dépend de l'état du partenaire et que l'évaluation d'un move ne peut pas être réduite à l'état du Pokémon actif.
+
+### 8.11 Limites et règles d'implémentation de la trace
+
+Pour chaque move spécial, une fixture future doit porter :
+- la condition d'entrée exacte et l'état qui la rend vraie/fausse ;
+- le score spécial séparé du score générique ;
+- l'indication explicite « bonus additif » ou « total spécial » ;
+- le ou les tests K.-O. et l'instant de résolution considéré ;
+- les conditions d'espèce, de forme, d'objet, de talent et de format ;
+- chaque branche probabiliste, son résultat et sa provenance RNG ;
+- la liste des interactions non documentées qui restent en statut inconnu.
+
+Aucune valeur de ce catalogue n'est adoptée pour Sunset Arise avant décision P1. Les mécaniques absentes du roster ou incompatibles avec Gen 9 doivent être marquées non applicables. Les erreurs connues du guide ou du jeu d'origine ne doivent pas être reproduites automatiquement.
+
