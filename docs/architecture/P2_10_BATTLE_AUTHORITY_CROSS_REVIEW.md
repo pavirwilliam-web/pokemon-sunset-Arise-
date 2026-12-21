@@ -17,7 +17,7 @@
 | `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | Frontières d'orchestration, du simulateur et du domaine Profil. |
 | `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md` | Recommandation de modèle d'autorité et commit du résultat. |
 | `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §15–16 | Persistance temporaire du match et des résultats. |
-| `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §7 | Autorité du combat et propriété des mutations. |
+| `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §7 | Autorité du combat et propriété des mutations. |\n| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §§4–6, 14 | Enveloppe, états de commande, anti-rejeu et questions de sécurité interservices. |\n| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 16–17 | Frontières transactionnelles, idempotence, rétention et outbox/inbox récupérable. |
 | `SHOWDOWN_CONTRACT_CROSS_REVIEW.md` | Revue initiale Showdown/interservices, antérieure au contrat détaillé. |
 | B1 `GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` | Règles approuvées des formats et niveaux adaptatifs. |
 | B4 `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` | EXP, Multi Exp, EV et propositions d'arrondi. |
@@ -232,7 +232,7 @@ The new `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` maps functional ownership
 
 ### Mise à jour V1.2 — audit de traçabilité protocolaire — 21 décembre 2026
 
-Le document [BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md](BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md) compare les clauses du contrat aux fixtures et au catalogue CR-10, sans répéter les cas V1.17/V1.18 déjà présents.
+Le document [BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md](BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md) compare les clauses du contrat aux fixtures et au catalogue CR-10, ainsi qu'aux contrats interservices et de persistance, sans répéter les cas V1.17/V1.18 déjà présents.
 
 **Constat :** le protocole est cohérent sur les grandes garanties (idempotence, séquences, fencing, outbox/rejeu et commit terminal), mais trois frontières nécessitent une formulation plus précise avant clôture :
 - réservation atomique d'un `command_id lors de deux premières soumissions simultanées ;
