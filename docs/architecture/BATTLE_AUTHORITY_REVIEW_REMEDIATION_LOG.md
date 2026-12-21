@@ -115,3 +115,8 @@ Le pack ajoute des fixtures pour le combat simple par défaut, le double déclar
 ### Fixtures B2/B3 — mise à jour V1.7
 
 Le pack V1.7 et le catalogue CR-10 étendent BA-GAME-03/04 avec les frontières de cycle de vie/sauvegarde B2 et des familles d'objets B3. Les effets d'objets sont des valeurs de référence B3, non une décision de disponibilité dans le contenu. La planification exacte des tours, les transactions de sauvegarde et la validation runtime restent hors preuve documentaire. Aucun test exécuté.
+
+
+### Fixtures B8 — mise à jour V1.8
+
+Le pack V1.8 étend BA-GAME-12 avec des cas de timing/état de transformation, notamment post-Méga, Primo, statuts, pièges d'entrée, K.-O., Morphing et séparation des changements de forme ordinaires. Le catalogue CR-10 est raccordé. Cela ne remplace pas la vérification exhaustive de la matrice de formes ni la preuve de compatibilité Showdown ; aucun test exécuté.
