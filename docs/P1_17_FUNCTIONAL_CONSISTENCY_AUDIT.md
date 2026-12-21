@@ -39,6 +39,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 ## 3. Contrôles de cohérence inter-systèmes
 
 ### 3.1 Exploration, rencontres et capture — P1.02 à P1.05
+- P1.04 : une note de décision détaille désormais les options et impacts pour les sept arbitrages, une matrice par famille, huit cas d'acceptation fonctionnels et les critères de clôture ; aucun comportement n'est approuvé implicitement. Voir `P1_04_INTERACTION_RULES_DECISION_BRIEF.md`.
 - P1.04 distingue maintenant dialogue, service, objet/décor, passage, obstacle/capacité et rencontre spéciale ; chaque interaction de contenu doit être sourcée et préciser disponibilité, déclencheur, résultat, effets et état après interaction.
 - Les règles générales de priorité, sélection, activation, répétition, annulation et persistance restent explicitement ouvertes ; aucune règle n'est déduite de la seule référence Gen V.
 - Les interactions concrètes avec les Pokémon visibles sont distinguées des rencontres en hautes herbes.
