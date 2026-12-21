@@ -250,3 +250,98 @@ Deux précisions sont importantes pour la suite :
 Les autres écarts structurants restent : autorité du match et preuve du résultat (NET-06), politique détaillée de présence (NET-09/12), modèle de menace et cycle de vie des données sensibles (NET-13/15).
 
 **Statut :** précisions documentaires uniquement ; aucun mécanisme de sauvegarde, export/import, test ou migration n'est implémenté.
+
+## 14. Stratégie conceptuelle SAVE-04 — stockage navigateur et export/import
+
+**Statut :** politique de conception proposée, indépendante du fournisseur ; non implémentée et non validée sur navigateur ou moteur. Elle fixe les garanties attendues sans choisir d'API de stockage ni de format binaire définitif.
+
+### 14.1 Principe : trois niveaux de protection
+
+1. **Copie locale de travail :** permet de reprendre la partie sur le même navigateur/appareil. Elle doit être écrite de manière à ne jamais remplacer la dernière copie locale valide par un état incomplet.
+2. **Révision cloud :** dès que le compte est connecté, les révisions validées côté service constituent la référence de synchronisation multi-appareils. Une copie locale non synchronisée ne doit jamais écraser silencieusement une révision cloud plus récente.
+3. **Export manuel :** fichier de secours contrôlé par le joueur, destiné à la récupération, au transfert volontaire et à l'archivage. Il complète le stockage local et cloud ; il ne les remplace pas.
+
+La progression solo peut rester jouable hors connexion dans les limites définies par le jeu. Les opérations qui exigent une autorité distante (échange, combat en ligne, validation cloud) restent indisponibles hors connexion. Une exportation ne transforme pas une sauvegarde locale en résultat compétitif certifié.
+
+### 14.2 Politique de stockage local navigateur
+
+- Le stockage doit être persistant autant que le navigateur et l'appareil le permettent, mais ne doit jamais être présenté comme garanti contre l'effacement, le manque d'espace, la navigation privée, les politiques de nettoyage ou la désinstallation.
+- Une base structurée et transactionnelle côté navigateur est le candidat conceptuel à étudier ; IndexedDB peut être comparé au stockage fichier fourni par le moteur, sans le sélectionner à ce stade. Éviter de considérer `localStorage` comme stockage principal de sauvegardes volumineuses.
+- Le jeu doit détecter et traiter les erreurs de quota, refus d'écriture, données illisibles et stockage indisponible. L'échec doit être visible et ne doit pas être annoncé comme une sauvegarde réussie.
+- Une nouvelle sauvegarde locale est préparée séparément, vérifiée, puis promue comme copie courante. La dernière copie valide est conservée jusqu'à la promotion réussie. Si la plateforme le permet, garder au moins une révision locale précédente ; le nombre exact dépendra des quotas et de l'arbitrage OWNER-TGT-09.
+- La sauvegarde locale identifie toujours le compte logique, le profil, la lignée, la révision parente, les versions de schéma/contenu/règles et l'état de synchronisation. Les données de profils différents ne sont jamais mélangées.
+- Prévoir une information claire sur la dernière sauvegarde locale réussie, la dernière synchronisation cloud confirmée et l'existence éventuelle de changements non synchronisés.
+- Les politiques navigateur de persistance renforcée (si disponibles) peuvent être évaluées après sélection du moteur et des navigateurs cibles ; elles ne doivent pas être supposées acquises.
+
+### 14.3 Contenu logique du fichier d'export
+
+Le format final reste à choisir. Quel que soit le conteneur, l'export doit inclure au minimum :
+- une enveloppe/manifest lisible par le système avec identifiant de format et version ;
+- identifiants opaques de compte/profil et de lignée, sans donnée d'authentification ;
+- date de création de l'export et révision source ;
+- version du schéma de sauvegarde, du contenu du jeu et des règles pertinentes ;
+- contenu de sauvegarde cohérent et complet pour le profil exporté ;
+- tailles et empreintes d'intégrité des composants, avec algorithme identifié dans le manifeste ;
+- indication de compatibilité ou de migration requise lorsque connue.
+
+Ne jamais exporter les mots de passe, jetons d'accès/renouvellement, clés privées, secrets d'administration ou données d'autres joueurs. Les journaux techniques et historiques sociaux ne sont pas inclus par défaut. Le fichier est un élément privé : l'interface avertit le joueur de le conserver dans un emplacement sûr et de ne pas le partager publiquement.
+
+### 14.4 Parcours d'export
+
+1. Le joueur ouvre la gestion du profil et choisit explicitement **Exporter cette sauvegarde**.
+2. L'interface identifie clairement le profil sélectionné et la date/révision exportée.
+3. Le système construit un instantané cohérent ; il n'exporte pas un état partiellement écrit ni une transaction métier en cours.
+4. Il vérifie la structure, les tailles et les empreintes avant de proposer le fichier.
+5. Le navigateur déclenche le téléchargement ou le partage via les mécanismes réellement disponibles. Si cette étape échoue, l'interface indique l'échec ; elle ne prétend pas que le fichier a été créé.
+6. Le joueur reçoit un récapitulatif : profil, révision, date, version et avertissement de confidentialité.
+
+L'export doit pouvoir être demandé hors connexion si une copie locale valide existe. Dans ce cas, le fichier porte explicitement l'état « non synchronisé » et la révision cloud connue au moment de l'export, le cas échéant.
+
+### 14.5 Parcours d'import et de restauration
+
+1. Le joueur choisit explicitement **Importer une sauvegarde** et sélectionne un fichier.
+2. Le système vérifie le type, la version d'enveloppe, les limites de taille, la structure, les empreintes, les références internes et les versions requises avant toute modification durable.
+3. Il affiche un aperçu : profil source, lignée, date, révision, versions et éventuelle incompatibilité. Les identifiants de fichier ne constituent jamais une preuve de propriété ni une autorisation.
+4. Le joueur choisit le profil cible parmi ses profils accessibles. Par défaut, l'import vers un autre profil est refusé ; une duplication volontaire, si elle est un jour autorisée, doit être une opération distincte qui crée une nouvelle lignée et ne remplace jamais la cible.
+5. Le système vérifie la compatibilité et détermine si une migration est nécessaire. Une version inconnue, plus récente ou non migrable est refusée sans altérer la sauvegarde courante.
+6. L'import est préparé comme une restauration candidate/branche séparée. Il ne remplace pas directement la dernière révision valide.
+7. Si le compte est connecté, le service compare la révision source/parent à la tête cloud du profil cible. En cas de divergence, il préserve les deux états et demande une résolution explicite ; aucune fusion automatique de Pokémon, objets, argent, équipe, quêtes ou événements n'est présumée sûre.
+8. Après confirmation, le service ou le mécanisme local autorisé promeut la restauration comme nouvelle révision, avec identifiant d'opération idempotent et trace de provenance.
+9. En cas d'échec à n'importe quelle étape, la révision active précédente reste récupérable et l'interface indique clairement le résultat.
+
+Un fichier importé ne peut pas autoriser à lui seul les opérations compétitives. Les propriétés, échanges, récompenses et résultats de combat doivent être validés par leur service métier. Les données importées qui ne peuvent pas être vérifiées restent hors des opérations compétitives jusqu'à résolution.
+
+### 14.6 Cas de récupération
+
+| Situation | Comportement attendu |
+|---|---|
+| Cache/stockage navigateur effacé, compte connecté | Recharger la dernière révision cloud valide ; signaler toute progression locale non synchronisée qui ne peut être récupérée. |
+| Stockage local indisponible ou quota atteint | Ne pas annoncer la sauvegarde comme réussie ; préserver la dernière copie valide et proposer une synchronisation cloud ou un export si disponible. |
+| Appareil perdu, compte récupéré | Restaurer le profil depuis le cloud ; un export externe peut servir de secours si aucune révision cloud suffisante n'existe. |
+| Fichier incomplet/corrompu | Refuser l'import sans toucher au profil cible ; expliquer que l'empreinte ou la structure est invalide. |
+| Fichier d'une version plus ancienne migrable | Préparer une nouvelle révision migrée ; garder l'original et la dernière révision valide jusqu'à confirmation. |
+| Fichier plus récent ou incompatible | Refuser la promotion ; conserver le fichier et les données existantes sans rétrogradation destructive. |
+| Import vers le mauvais profil | Bloquer par défaut ; aucune substitution silencieuse de profil. |
+| Import pendant une transaction ou synchronisation | Refuser ou différer l'opération jusqu'à un état stable ; ne jamais interrompre une transaction en cours. |
+| Deux branches locales/cloud divergentes | Préserver les deux branches et demander une décision explicite ; pas de fusion automatique. |
+
+### 14.7 Sécurité et confidentialité du fichier
+
+- Le fichier ne contient aucun secret de session ni jeton réutilisable.
+- Les empreintes détectent une corruption accidentelle, mais ne prouvent pas l'authenticité ni la légitimité du contenu.
+- Le chiffrement du fichier au repos peut être proposé comme option après arbitrage UX/sécurité ; s'il dépend d'un mot de passe joueur, l'oubli de ce mot de passe doit être clairement présenté comme pouvant rendre l'archive irrécupérable. Aucun mécanisme de chiffrement ni de récupération de clé n'est choisi ici.
+- Toute restauration cloud nécessite une session authentifiée et l'autorisation sur le profil cible ; le service contrôle les versions et les champs sensibles.
+- Les fichiers temporaires, aperçus et copies de travail doivent être supprimés selon une politique définie après usage, dans les limites des capacités du navigateur.
+
+### 14.8 Décisions encore réservées au propriétaire ou à l'architecture cible
+
+- Format de fichier et algorithme d'intégrité.
+- Export en clair, chiffrement optionnel ou obligatoire, et parcours de récupération de clé.
+- Nombre de copies locales et nombre de révisions cloud conservées.
+- Taille maximale d'un export et comportement pour un fichier trop volumineux.
+- Export manuel seul ou export automatique additionnel.
+- Autorisation éventuelle de dupliquer une sauvegarde vers un autre profil.
+- Durées de rétention, suppression, obligations juridiques et coût.
+- API de stockage locale et compatibilité par navigateur/moteur.
+
+**Conclusion SAVE-04 :** le parcours fonctionnel de secours est désormais défini au niveau conceptuel. Le stockage local navigateur reste potentiellement évictable ; le cloud est la référence multi-appareils après synchronisation confirmée ; l'export manuel constitue une sauvegarde indépendante. Aucun format, fournisseur, API ou seuil n'est sélectionné et aucune validation pratique n'est effectuée.
