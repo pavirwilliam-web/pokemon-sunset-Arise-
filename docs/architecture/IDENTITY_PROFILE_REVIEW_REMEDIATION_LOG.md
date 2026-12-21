@@ -1,0 +1,57 @@
+# Journal de réconciliation — revue IA2 Identité / Profils
+
+**Projet :** Pokémon Sunset Arise  
+**Date :** 21 décembre 2026  
+**Sous-étape :** P2.07 — Identité, comptes, profils et autorisations  
+**Rapport source :** [IA2_IDENTITY_PROFILE_AUTHORIZATION_REVIEW.md](IA2_IDENTITY_PROFILE_AUTHORIZATION_REVIEW.md)  
+**Contrat principal :** [IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md](IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md)  
+**Spécification complémentaire :** [ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md](ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md)  
+**Nature :** réconciliation documentaire uniquement ; aucun test, code ou configuration d'identité.
+
+## 1. Résultat de la réconciliation
+
+Le rapport IA2 ne relevait pas de contradiction fondamentale, mais identifiait des réserves importantes. Les principales réserves sont maintenant traduites en exigences contractuelles plus précises. Les choix qui relèvent du propriétaire restent ouverts et ne sont pas remplacés par des valeurs inventées.
+
+P2.07 reste ouverte : la revue doit encore être relue après correction, les arbitrages propriétaire doivent être collectés, et les contrats dépendants doivent être réconciliés.
+
+## 2. Suivi des constats
+
+| ID | Réserve IA2 | Traitement actuel | Statut |
+|---|---|---|---|
+| IDP-REV-01 | Liaison d'identité/nouvel appareil sans preuve renforcée, notification ni révocation claire. | Contrat §4.5 : preuve récente/renforcée, confirmation indépendante lorsque disponible, notification, état PENDING et voie d'annulation/révocation. | **Traité documentairement — facteurs/canaux à arbitrer** |
+| IDP-REV-02 | Anti-énumération et limitation de débit insuffisantes. | Contrat §§4.1 et 6 : réponses observables résistantes à l'énumération et contrôles anti-abus/limitation de débit, sans seuil arbitraire. | **Traité documentairement — seuils à arbitrer/mesurer** |
+| IDP-REV-03 | Course révocation/opération en vol non tranchée. | Contrat §5.1 : révocation linéarisée au commit durable de l'époque ; opérations non commises revérifient l'autorisation ; commits antérieurs restent consultables ; étapes de saga revérifient l'époque. | **Traité conceptuellement — mécanisme physique à définir** |
+| IDP-REV-04 | Accès opérateur/support trop générique. | Contrat §7 : accès just-in-time, temporaire, dossier/ressource limitée, motif, audit, revue et procédure d'urgence à arbitrer. | **Traité documentairement — politique support à arbitrer** |
+| IDP-REV-05 | Politique de version minimale/refus des clients obsolètes absente. | Contrat §9 : politique de version minimale par opération sensible et parcours de mise à niveau/récupération ajoutés comme décision ouverte. | **Exigence ajoutée — seuils/calendrier à arbitrer** |
+| IDP-REV-06 | États supprimé/archivé/récupération et quota des trois profils ambigus. | Contrat §9 : table de comptabilisation obligatoire ; aucune libération de place implicite ; décision explicite requise. | **En attente du propriétaire** |
+| IDP-REV-07 | Protection des journaux et preuves d'audit incomplètes. | Contrat §7 : schéma minimal d'audit, minimisation/pseudonymisation, intégrité, accès journalisés et revue. | **Traité documentairement — rétention à arbitrer** |
+| IDP-REV-08 | Récupération de compte et parcours de secours peu explicites. | Spécification dédiée ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md : états, preuves, challenges, anti-rejeu, notifications, révocation, support et cas futurs. | **Documenté conceptuellement — facteurs et délais à arbitrer** |
+| IDP-REV-09 | Portée d'idempotence et préconditions par opération à harmoniser. | Contrat §5 rappelle l'identifiant stable, les préconditions et le contrôle au point d'effet ; la matrice opération → clé → version → rétention reste à compléter avec P2.05/P2.06. | **Partiellement traité — matrice détaillée à faire** |
+| IDP-REV-10 | Chaîne de livraison/build hors du contrat identité. | Conservé comme risque transversal P2.14/contrôles de livraison ; pas dupliqué dans le contrat d'identité. | **Hors P2.07 — suivi transversal requis** |
+| IDP-REV-11 | Sécurité Wi-Fi/Bluetooth local hors périmètre. | Maintenu dans P2.12/P2.14, avec revue séparée avant validation locale. | **Hors P2.07 — suivi P2.12/P2.14** |
+
+## 3. Arbitrages à demander au propriétaire
+
+1. Facteurs de récupération autorisés et niveau de preuve renforcée pour l'ajout d'un appareil ou la liaison d'identité.
+2. Canaux de notification et éventuel délai de sécurité en cas de récupération à risque.
+3. Politique de révocation des sessions/installations lors d'une récupération terminée.
+4. Périmètre de support, approbation, durée et éventuelle procédure d'urgence.
+5. Version minimale client par opération sensible et calendrier de dépréciation.
+6. États de profil qui consomment une place parmi les trois et moment exact où une place est libérée.
+7. Durée de rétention des statuts d'idempotence, journaux et preuves de récupération.
+8. Seuils de limitation de débit/anti-abus, à choisir après définition des parcours et mesure.
+
+Aucune de ces valeurs n'est décidée dans le présent journal.
+
+## 4. Revue croisée encore nécessaire
+
+Avant de clore P2.07 :
+- relire le contrat corrigé contre CLIENT_SERVICE_CONTRACTS.md §§15 et 26 ;
+- relire contre ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md et PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md ;
+- compléter la matrice opération → clé d'idempotence → précondition/version → statut consultable → rétention ;
+- mettre à jour le registre de décisions propriétaire avec les arbitrages réellement requis ;
+- réexaminer les IDP-REV-01 à IDP-REV-09 après intégration des changements.
+
+## 5. Limites
+
+Les ajouts sont conceptuels. Aucun fournisseur d'identité, facteur, jeton, durée, seuil, base, API ou protocole n'est choisi. Aucun test d'intrusion, test de concurrence, audit dynamique, POC, configuration, code ou déploiement n'a été réalisé. Les contrôles pratiques SEC-ID-01 à SEC-ID-10 nécessitent un GO distinct.
