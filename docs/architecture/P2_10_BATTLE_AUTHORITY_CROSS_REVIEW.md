@@ -201,3 +201,8 @@ Les fixtures §16 du pack V1.10 renforcent la couverture B2 des déclencheurs de
 ### Mise à jour V1.11 — interactions B7/B8
 
 Le pack et le catalogue CR-10 ont été étendus aux préconditions/refus Méga, à l'ordre de résolution, à la préservation des données individuelles, à la protection des objets, aux statuts/états, à l'ordre des météos extrêmes, à l'isolation de l'événement post-Méga, aux changements de forme ordinaires, au cumul, à Relais et aux attaques en deux tours. La matrice B8 reste représentative et ne contient pas la table complète des 93 entrées de référence Méga. L'inventaire exhaustif, la disponibilité Pokédex, les droits d'assets et la compatibilité runtime restent ouverts. Aucun test n'a été exécuté.
+
+
+### Mise à jour V1.12 — correction de traçabilité B4
+
+Un contrôle automatique des IDs du catalogue contre le pack a détecté cinq références B4 présentes dans BA-GAME-05/07 mais absentes du corps du pack. §18 V1.12 les définit maintenant : entrée tardive, auteur du K.-O. remplacé, vecteur Gen V Multi Exp désactivé, vecteur `s=1` conditionnel et séquence multi-K.-O./montée de niveau. La correspondance catalogue → pack est rétablie pour ces cinq IDs. L'approbation propriétaire des propositions B4 reste ouverte ; aucun test n'a été exécuté.
