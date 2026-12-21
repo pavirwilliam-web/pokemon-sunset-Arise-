@@ -86,12 +86,12 @@ The following exact source versions were read when this catalogue was prepared. 
 | Source | Repository path | Blob SHA |
 |---|---|---|
 | B1 — Formats and encounter rules | docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md | f9d3536d9bffff53faf430e62a279f0658bfb5d9 |
-| B2 — Adventure battle flow/save state | docs/battle/GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md | 93de0585df2d131707b28ec0eb5a4b80df53b264 |
+| B2 — Adventure battle flow/save state | docs/battle/GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md | e73608854120bb250fa1eb7d7e9fafe0c6858382 |
 | B3 — Bag and battle item use | docs/battle/GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md | c48e1d7e97348afeae7d41b91fe0f948b6f6d727 |
-| B4 — Rewards and progression | docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md | c12108e7141166976ef3e486a813a879eb29b7c0 |
-| B5 — Opponent AI | docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md | d5a1a8f6eea90be78a55e6f95d2d1a73e7bc242e |
+| B4 — Rewards and progression | docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md | a1199a74e41b2c3a1f776dcc84f15daa22e32e8f |
+| B5 — Opponent AI | docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md | 2bb9f76fd012714072c77757a862c2172e9a4721 |
 | B6 — Pokémon capture | docs/battle/GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md | d54dc07b8e8b6b903c548b763074b2e74676d287 |
-| B7 — Mega Evolution | docs/battle/GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md | 96edc8cdf4df881ed50c21e6a9e2bfdac5c13414 |
+| B7 — Mega Evolution | docs/battle/GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md | e7df55c3abb15b5d6c986fa44e86500538db9639 |
 | B7 — Primal Reversion | docs/battle/PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md | bdee3e41fe5301b422c02ed749dba92ac9cef5dd |
 | B8 — Form/transformation compatibility | docs/battle/FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md | d84530d52a5b47e14930fe326d447d34a4223eaa |
 
@@ -101,3 +101,8 @@ If any source blob changes, re-read the relevant case and update its fixture/sou
 ### Fixture pack V1.1 update
 
 The catalogue's selected B2/B3/B6 cases now reference source-derived fixture IDs in `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` §§7.1–7.4. This is partial coverage only; it does not close BA-06. The fixture pack's B1/B4 entries remain in §§3–4.
+
+
+### 7. Manifest refresh — V1.1
+
+The initial catalogue manifest has been refreshed against the current default-branch source blobs on 21 December 2026. In particular, B2, B4, B5 and the Mega Evolution B7 source had changed since the initial catalogue snapshot. The table in §6 now records the current SHA values used for this V1.1 fixture set. The fixture pack V1.1 separately records the exact B1/B2/B3/B4/B6 source blobs used for its selected cases. If any source changes again, the affected fixture and case must be re-reviewed before reuse.
