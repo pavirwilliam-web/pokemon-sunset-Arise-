@@ -84,3 +84,48 @@ Le corpus actuel couvre les invariants structurels (légalité, observation, éq
 **Recommandation P2 :** garder les fixtures V1.15/V1.16 comme socle d'invariants ; ne pas dupliquer leurs cas génériques. Une fois P1-11 arbitrée, créer un addendum de fixtures chiffrées versionné, séparant profil « référence inspirée » et profil « reproduction Run & Bun », avec paramètres attendus explicitement approuvés.
 
 **État :** audit documentaire seulement. Aucune fixture exécutée ; aucun score Sunset Arise, seuil, probabilité ou profil adopté. P1 conserve l'autorité fonctionnelle.
+
+## Étape 6 — Spécification des lacunes de couverture
+
+L'audit des 14 fixtures V1.16 montre qu'elles sont volontairement qualitatives. Pour rendre les deux profils comparables sans préjuger des arbitrages P1, les cas ci-dessous définissent les entrées et assertions à rendre observables, mais aucun score attendu Sunset Arise. Ils complètent les fixtures existantes sans les remplacer.
+
+### 6.1 Offensif : dégâts, K.-O. et risque
+
+| Cas candidat | Entrées minimales à figer | Assertions neutres de profil | Décision P1 encore requise |
+|---|---|---|---|
+| B5-CAND-OFF-DAMAGE-VS-SLOW-KO | candidats légaux, dégâts projetés, vitesse/priorité, PV et séquence de résolution | distinguer K.-O. avant action adverse, K.-O. après action adverse et dégâts sans K.-O. ; aucun candidat illégal ne participe | barème et bonus de vitesse |
+| B5-CAND-OFF-ACCURACY-EXPECTED-VALUE | puissance, précision, immunité, modificateurs autorisés, conséquences d'un échec | séparer dégâts conditionnels et risque d'échec ; ne pas traiter une attaque immunisée comme dégâts possibles | formule d'espérance et poids de précision |
+| B5-CAND-OFF-PRIORITY-REVERSAL | priorité, vitesse effective, effets de terrain/statut et ordre Gen 9 | l'ordre projeté respecte le moteur ; la priorité peut modifier la classe fast/slow sans modifier les règles | définition des catégories de K.-O. et bonus |
+
+### 6.2 Non offensif : effets à valeur conditionnelle
+
+| Cas candidat | Entrées minimales à figer | Assertions neutres de profil | Décision P1 encore requise |
+|---|---|---|---|
+| B5-CAND-SETUP-HAZARD-LAYERS | couches déjà posées, côté visé, immunités/vol, réserves connues légalement | valeur marginale dépend des couches existantes et des cibles réellement accessibles à l'observation | barèmes distincts Stealth Rock/Spikes/Toxic Spikes/Sticky Web |
+| B5-CAND-PROTECT-REPEAT | historique d'utilisation, protection active, menace adverse, tour actif | distinguer première utilisation, répétition et absence d'effet utile | pénalité exacte et probabilités |
+| B5-CAND-SPEED-CONTROL | vitesses des actifs visibles, Tailwind/Trick Room actif, durée et partenaires | évaluer l'effet sur l'ordre réel des actions, pas sur une comparaison abstraite | seuils et scores Tailwind/Trick Room |
+| B5-CAND-RECOVERY-PREDICATE | PV actuels/max, montant de soin, dégâts entrants projetés, poison/météo et état de sommeil | séparer utilité du soin, capacité à survivre et coût d'action ; ne pas créditer un soin empêché/inutile | prédicat Should AI Recover, seuils PV et Rest |
+| B5-CAND-COUNTER-CONTROL | type de dégâts entrant, dégâts projetés, Sturdy/Sash si connus à l'IA, statut et immunité | Counter/Mirror Coat/Provoc/statuts ne reçoivent de valeur que si leur condition réelle peut se produire | poids et branches spécifiques par action |
+
+### 6.3 Remplacement Post-KO et switch volontaire
+
+| Cas candidat | Entrées minimales à figer | Assertions neutres de profil | Décision P1 encore requise |
+|---|---|---|---|
+| B5-CAND-POSTKO-ALL-CATEGORIES | réserves légales, vitesse, K.-O. projeté, pourcentages de dégâts infligés/reçus | le classement Post-KO est un sous-système distinct du score d'action ; une catégorie doit être déterminée par des conditions explicites | adoption/adaptation du barème documenté -1 à +5 |
+| B5-CAND-POSTKO-TIE-PARTY-ORDER | deux réserves ex æquo, ordre de party stable | le départage suit exclusivement la politique approuvée et reste reproductible | ordre de party ou autre départage |
+| B5-CAND-POSTKO-SPECIAL-SPECIES | espèce et conditions d'éligibilité issues du roster approuvé | aucun bonus d'espèce ne s'applique à une espèce absente/non éligible | pertinence des bonus Ditto/Wynaut/Wobbuffet |
+| B5-CAND-VOLUNTARY-SWITCH-GATES | scores d'actions légales, PV actif, viabilité de chaque réserve, hazards, format | filtre d'éligibilité → éventuel tirage → classement réserve → revalidation moteur ; aucune étape ne se substitue à une autre | seuils, taux, cas doubles et exceptions |
+
+### 6.4 Deux profils : matrice de comparaison sans valeur présumée
+
+Pour chaque cas candidat, la future fixture devra enregistrer deux résultats séparés :
+- Profil inspiré : paramètres propres au profil simplifié, définis et approuvés par P1 ; les différences de décision doivent être intentionnelles et explicables.
+- Profil fidèle à Run & Bun 1.07 : seulement les branches documentées et applicables aux mécaniques réellement présentes ; les incertitudes de source, les adaptations Gen 9 et les exclusions de bugs doivent être explicites.
+
+Un résultat de profil ne peut être déclaré fidèle que si chaque branche comparée porte une provenance, une règle de correspondance et une limite connue. Les éléments absents ou ambigus dans la documentation externe doivent rester marqués non vérifiés, pas être complétés par intuition.
+
+### 6.5 Schéma minimal de fixture numérique après arbitrage
+
+Chaque futur cas chiffré devra conserver : identifiant de fixture, règle source, identifiant de profil, version des paramètres, état de combat initial, observation réellement autorisée, candidats légaux, calculs intermédiaires, score final, éventuel tirage RNG avec seed de test contrôlée hors observation IA, résultat attendu, raison du résultat et statut de validation.
+
+Les scores, probabilités, seuils et valeurs attendus sont volontairement absents de ce crosswalk tant que P1 n'a pas arbitré les profils. Les données d'équipe/scénario ne doivent pas être fabriquées.
