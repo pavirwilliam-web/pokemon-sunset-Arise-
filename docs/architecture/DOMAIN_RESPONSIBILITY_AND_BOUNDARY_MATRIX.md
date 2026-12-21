@@ -105,3 +105,46 @@ Le modèle de menaces `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` et le con
 Une requête peut traverser plusieurs domaines, mais chaque domaine vérifie ses propres invariants avant l'effet dont il est propriétaire. L'identifiant fourni par le client sert à désigner une cible, jamais à prouver un droit.
 
 **Statut :** frontières logiques consolidées ; mécanismes de session, transaction, révocation et audit restent à choisir. Aucun contrôle pratique n'a été exécuté.
+
+### 8.1 Chaîne d'autorisation et propriété des mutations
+
+Une requête traversant plusieurs domaines ne crée pas une autorité partagée. Il faut distinguer trois décisions :
+
+1. **Identité/Compte — qui agit ?** Ce domaine authentifie le titulaire, établit le contexte de compte et gère l'état des sessions/installations. Il ne décide pas à lui seul qu'un profil appartient au compte ni qu'une sauvegarde candidate est valide.
+2. **Domaine propriétaire de la ressource — cette action est-elle permise sur cette cible ?** Profils vérifie la relation compte-profil, le statut du profil, le quota et les droits du cycle de vie du profil. Campagne/Profil vérifie les règles métier des mutations de campagne. Présence vérifie sa liste blanche et les règles de visibilité.
+3. **Domaine propriétaire de l'état durable — quelle mutation devient la référence ?** Profils reste propriétaire des métadonnées et du cycle de vie du profil. Campagne/Profil reste propriétaire de l'état de campagne. Synchronisation/Sauvegarde orchestre la validation technique et la promotion des révisions, sans acquérir la propriété métier du contenu.
+
+Le contexte d'identité transmis entre services est une preuve d'acteur, pas une autorisation universelle. Chaque domaine destinataire vérifie les droits sur la ressource et l'opération qu'il possède.
+
+#### Matrice de décision par opération
+
+| Opération | Identité/Compte | Profils | Campagne/Profil | Synchronisation/Sauvegarde | Autorité de l'effet |
+|---|---|---|---|---|---|
+| Connexion / renouvellement | Authentifie et émet/renouvelle le contexte | Aucun rôle | Aucun | Aucun | Identité/Compte |
+| Lister / sélectionner un profil | Fournit le compte authentifié | Vérifie propriété, statut et accès | Aucun avant sélection autorisée | Aucun | Profils |
+| Créer un profil | Fournit le compte authentifié | Vérifie atomiquement quota, idempotence et création | Initialise les données de campagne sur commande autorisée | Aucun | Profils pour l'existence/propriété ; Campagne/Profil pour l'initialisation |
+| Renommer / supprimer un profil | Fournit le contexte valide | Vérifie propriétaire, confirmation, état et idempotence ; orchestre le cycle de vie | Bloque les mutations incompatibles et applique gel/fermeture | Préserve ou clôt les révisions selon l'ordre demandé ; ne décide pas de supprimer le profil | Profils pour statut/suppression logique ; rétention/effacement à arbitrer |
+| Muter la campagne | Fournit le contexte d'acteur | Confirme l'accès et l'état autorisant l'écriture | Valide les règles métier et décide de la mutation | N'intervient pas dans chaque mutation de jeu | Campagne/Profil |
+| Envoyer une sauvegarde candidate | Fournit le contexte d'acteur | Confirme propriété et statut du profil cible | Valide la cohérence métier lorsque nécessaire | Vérifie lignée, parent, version, intégrité, idempotence et promotion | Synchronisation pour la révision ; Campagne/Profil pour le sens métier |
+| Restaurer / importer | Fournit le contexte d'acteur | Vérifie le profil cible et le droit de restauration | Valide les invariants métier et les règles de progression | Vérifie format, intégrité, parenté et compatibilité ; prépare une révision candidate | Synchronisation pour la révision ; Campagne/Profil pour l'acceptation métier |
+| Publier la présence | Fournit le contexte de session | Aucun accès implicite | Ne transmet aucune donnée privée | Aucun | Présence, pour les seuls champs autorisés |
+
+#### Règles de coordination
+
+- **Pas de confiance transitive :** une réponse positive d'Identité/Compte ne dispense jamais le domaine destinataire de vérifier ses propres invariants.
+- **Pas de double écriture :** toute opération inter-domaines possède un initiateur, un identifiant idempotent et un propriétaire désigné pour chaque effet durable. Un domaine secondaire ne modifie pas directement les données d'un autre propriétaire.
+- **Suppression de profil :** Profils est l'autorité de cycle de vie. La fermeture de campagne et le traitement des révisions doivent être coordonnés avant l'effacement définitif. L'ordre technique, la rétention et la récupération restent à décider ; aucune suppression distribuée atomique n'est présumée.
+- **Sauvegarde :** Synchronisation peut refuser ou promouvoir une révision selon les contrôles techniques, mais ne peut ni changer le propriétaire du profil ni inventer une progression métier que Campagne/Profil n'a pas acceptée.
+- **Conflit de campagne :** Synchronisation conserve les branches divergentes ; Campagne/Profil ne reçoit pas un écrasement silencieux présenté comme une mutation ordinaire.
+- **Révocation pendant une opération :** le contrat interservices doit définir le point de recontrôle et le sort des opérations déjà acceptées. La matrice ne suppose pas qu'un effet puisse être annulé après commit.
+- **Création distribuée :** le quota est réservé et confirmé par Profils. L'initialisation de campagne ne crée pas un second profil et ne devient pas une seconde autorité sur le quota. La reprise après échec d'initialisation reste à spécifier.
+
+#### Écarts à arbitrer avant conception technique
+
+1. Définir si création du profil et initialisation de campagne relèvent d'une transaction coordonnée, d'une saga idempotente ou d'un autre protocole ; préciser le traitement d'une création partielle.
+2. Définir suppression logique, période de récupération et effacement des révisions locales/cloud.
+3. Définir le contrat de validation métier entre Campagne/Profil et Synchronisation pour les imports/restaurations, notamment les ressources compétitives.
+4. Définir la garantie de révocation pour les opérations en cours : contrôle au début, au point d'effet, ou les deux selon la sensibilité.
+5. Définir la preuve interservices et la corrélation/idempotence de bout en bout après sélection du backend.
+
+**Statut :** clarification documentaire uniquement. Aucun protocole de transaction distribuée, saga, fournisseur, schéma API, code, test ou POC n'est choisi ou réalisé.
