@@ -56,9 +56,11 @@
 - **Lecture canonique :** les souvenirs du nom, de la vie passée et du grand flash mentionnés pour le héros ne constituent pas un privilège ou une différence qui l'isole des autres habitants. Le héros partage la condition générale des habitants.
 - **Limite de l'arbitrage :** la décision établit que tous sont dans cette situation, mais ne précise pas que chaque personne se souvient exactement des mêmes éléments, avec la même précision ou du même événement. Ne pas inventer un contenu de mémoire uniforme pour tous.
 
-### DEC-SC-08 — Accès précoce aux trois stèles originelles
-- **Source :** page 6 : les stèles de Dialga, Palkia et Giratina sont accessibles dès le début. Pages 37–38 : le chemin vers le centre et le début de la route des Mythes sont décrits à partir de Johtomne.
-- **Question :** « accessibles dès le début » signifie-t-il que les trois lieux peuvent être visités dès le prologue, ou seulement que leurs stèles ne sont pas verrouillées une fois la zone centrale atteinte ?
+### DEC-SC-08 — Accès aux trois stèles originelles — DÉCIDÉ
+<badge>Décision du propriétaire enregistrée — 21 décembre 2026</badge>
+- **Source :** page 6 : les stèles de Dialga, Palkia et Giratina sont dites accessibles dès le début. Pages 37–38 : le chemin vers le centre et le début de la route des Mythes sont décrits à partir de Johtomne.
+- **Décision du propriétaire :** les trois stèles originelles sont accessibles lorsque le héros atteint **l'Île Centrale**. Elles ne sont donc pas accessibles dès le prologue, avant l'accès à cette zone.
+- **Portée :** le jalon d'accès est l'arrivée sur l'Île Centrale. Cette décision ne précise pas les conditions détaillées permettant d'y entrer, ni si les trois temples sont visitables simultanément dès l'arrivée.
 
 ### DEC-SC-09 — Origine de l'ignorance d'Arceus
 - **Source :** page 3 : Mewtwo Obscur a rencontré Arceus, l'a emprisonné au centre de l'île et a créé la dimension. Page 6 : Arceus ignore qui l'a enfermé.
