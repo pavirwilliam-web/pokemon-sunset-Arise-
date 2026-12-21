@@ -30,6 +30,7 @@ Lire dans cet ordre :
 5. docs/coordination/EXTERNAL_AI_TECHNICAL_AUDIT_BRIEF.md — dossier de contexte pour audit externe.
 6. docs/audits/EXTERNAL_AUDIT_2026-12-21_REVIEW_AND_ACTION_REGISTER.md — constats de l'audit externe, contradictions à résoudre et solutions à vérifier.
 7. Les spécifications fonctionnelles P1 et les contrats techniques P2 référencés par les deux registres.
+8. docs/scenario/README.md — bible du scénario fournie par le propriétaire et registre des décisions narratives à arbitrer.
 
 Les anciens rapports d'inventaire et d'audit moteur restent consultables comme sources historiques ou comparatives ; leur date et leur périmètre doivent être vérifiés avant de les traiter comme l'état actuel.
 
