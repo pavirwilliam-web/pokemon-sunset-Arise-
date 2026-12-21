@@ -346,3 +346,14 @@ La revue [P2_07_IDENTITY_PROFILE_CROSS_REVIEW.md](architecture/P2_07_IDENTITY_PR
 **État :** P2.07 reste ouverte. DEC-32 à DEC-39 demeurent des arbitrages du propriétaire. La consolidation commune clé d'idempotence, charge canonique, précondition/version, statut durable, comportement de conflit et rétention reste à faire ; la propagation physique/fencing de révocation dépend des choix techniques ultérieurs. SEC-ID-01 à SEC-ID-10 ne sont pas exécutés et exigent un GO distinct.
 
 Cette revue est documentaire uniquement : aucun fournisseur, protocole, seuil, délai, durée de rétention, code, test ou POC n'a été choisi ou exécuté. Le total officiel P2 reste 4/19 sous-étapes clôturées.
+
+
+## 24. Extension des fixtures Battle Authority B2/B3 — V1.10 — 21 décembre 2026
+
+Le pack de fixtures passe à V1.10 et le catalogue CR-10 a été raccordé aux nouveaux identifiants.
+
+- **B2 :** fixtures documentaires supplémentaires pour les déclencheurs herbes hautes, Pokémon visibles, détection des dresseurs et interaction Dominant ; échec de capture avec consommation de Ball, absence de Ball et fuite possible, capture interdite, égalité traitée comme défaite, restrictions des boss/gardiens et persistance au retour à l'exploration.
+- **B3 :** effets nommés supplémentaires pour Potion Max, Guérison, restauration PP, rappels, confusion, Muscle +, Précision +, plafonds sans effet, cibles de réserve, ordre objet-avant-attaques et exclusions du sac de combat.
+- **Références :** [pack V1.10](architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md), [catalogue CR-10](architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md), [revue croisée P2.10](architecture/P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md), [journal de réconciliation](architecture/BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md).
+
+**Statut :** P2.10 reste ouverte ; BA-06 est partiellement avancé. Le séquencement tactique complet B2, l'inventaire final B3, les matrices B7/B8 et les dépendances propriétaire restent ouverts. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
