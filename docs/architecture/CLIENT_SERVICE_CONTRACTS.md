@@ -873,3 +873,31 @@ L'export doit suivre une liste blanche de données appartenant au profil ciblé 
 - Au moment de l'import, reconstruire les droits et l'identité depuis la session et les autorités serveur ; ne jamais importer une preuve d'autorisation depuis le contenu du fichier.
 
 **Vérification future SAVE-CLIENT-IMPORT-08 :** un fichier d'export ne contient ni secret d'authentification, ni secret d'installation, ni donnée d'un profil frère ; l'import ne restaure aucun droit ou identité depuis le fichier. Cas documentaire uniquement, non exécuté.
+
+
+## 30. Contrat client/services — opération de synchronisation au résultat inconnu
+
+Cette section précise §§8 et 28 pour les mutations de sauvegarde multi-appareils. Elle ne choisit aucun endpoint, code HTTP ou transport.
+
+### 30.1 Persistance de l'intention côté client
+
+Avant le premier envoi d'une mutation durable, le client conserve une intention récupérable comprenant l'identifiant d'opération, l'empreinte canonique, le profil/la lignée, la révision parente, la candidate et l'état local de l'envoi. Cette intention reste liée à la même clé jusqu'à résultat terminal connu ou procédure de récupération explicitement résolue. Un redémarrage ou une reconnexion ne crée pas une nouvelle clé pour remplacer une opération incertaine.
+
+### 30.2 Sémantique des réponses
+
+| Résultat | Signification | Comportement client |
+|---|---|---|
+| PROMOTED, CONFLICT, REJECTED | Résultat terminal durable connu | Appliquer le parcours correspondant et conserver la trace. Une nouvelle mutation exige une nouvelle intention explicite. |
+| UNKNOWN_OPERATION | Aucun résultat exploitable retrouvé ; issue réelle non prouvée | Ne conclure ni au succès ni à l'échec ; conserver clé, empreinte et candidate ; aucune nouvelle clé ou mutation de substitution. |
+| STATUS_UNAVAILABLE | Source de statut non consultable | Réessayer la consultation lorsque disponible ; ne pas interpréter comme absence ou échec. |
+| NOT_ACCEPTED | Le service prouve que la demande n'a jamais été acceptée durablement et qu'aucun effet n'a pu se produire | Reprise permise après revalidation de l'autorisation et de la tête ; preuve positive exigée. |
+
+L'absence d'un enregistrement, une erreur de lecture, un timeout, une réplication non confirmée ou l'expiration d'une clé ne suffisent jamais à produire NOT_ACCEPTED. Si la période de déduplication est échue ou inconnue, le client bloque le rejeu automatique et passe par une récupération contrôlée.
+
+### 30.3 Clé et empreinte immuables
+
+La clé d'opération reste liée à une empreinte incluant au minimum la cible, la lignée, la révision parente attendue et le contenu/candidate. Toute modification de ces éléments constitue une nouvelle intention et ne peut réutiliser l'identifiant initial. Le résultat terminal de l'opération initiale reste consultable selon la politique de rétention à arbitrer.
+
+### 30.4 Vérifications futures
+
+Les scénarios SYNC-13 à SYNC-17 du protocole cloud sync sont les critères de conformité associés. Ils sont documentaires, non exécutés ; la durée de déduplication, la disponibilité de consultation après incident et la procédure de récupération restent à arbitrer (DEC-46/47).
