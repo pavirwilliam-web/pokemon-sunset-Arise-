@@ -460,3 +460,21 @@ Les règles suivantes précisent §14.5 sans créer de format ni de protocole te
 | SAVE-IMPORT-10 | Restauration demandée après fencing | Refus de promotion ; seule une procédure distincte de récupération post-suppression, si approuvée, pourrait être examinée. |
 
 Ces cas sont des critères de conformité documentaires à rattacher aux futures campagnes P5/P9 après choix de la pile et GO distinct. Ils ne sont ni exécutés ni une autorisation de test.
+
+
+### 14.12 Périmètre minimal et confidentialité des exports
+
+L'export est limité aux données du profil sélectionné qui sont nécessaires à la restauration d'une campagne. Il suit une liste blanche explicite, révisée avec les propriétaires de domaines ; aucune collecte exhaustive des données accessibles au client n'est présumée.
+
+- Les secrets d'authentification, mots de passe, jetons de session/renouvellement, clés privées, secrets d'installation et preuves d'autorisation sont exclus.
+- Les données d'autres profils/comptes, secrets de service, journaux internes non nécessaires et états opérationnels temporaires ou dérivés sont exclus, sauf justification de restauration documentée.
+- Le fichier ne transporte ni propriété de compte, ni identité authentifiée, ni droits compétitifs, ni autorisation d'écriture. Ces éléments sont réévalués à partir de la session et des autorités responsables lors de l'import.
+- L'aperçu doit expliquer le périmètre du fichier et distinguer données de campagne, provenance déclarée et droits qui ne sont pas transférables.
+- Les domaines restent propriétaires de la définition des données de campagne nécessaires ; cette clause ne fige pas encore la liste exhaustive des champs ou le format.
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SAVE-IMPORT-11 | Export d'un profil contenant des secrets de session, secrets d'installation ou données de profils frères accessibles au client | Les secrets et données hors périmètre sont exclus ; l'export ne transporte aucun droit ni preuve d'autorisation. |
+| SAVE-IMPORT-12 | Import d'un fichier qui déclare une identité, un droit compétitif ou une autorisation serveur | Ces déclarations ne restaurent aucun droit ; les autorisations sont recalculées depuis la session et les autorités métier. |
+
+Ces cas sont documentaires et non exécutés. La liste exacte des champs exportables, les contrôles de confidentialité du format et leur vérification automatisée restent à définir avant implémentation.
