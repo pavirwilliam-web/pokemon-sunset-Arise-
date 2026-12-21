@@ -469,3 +469,10 @@ La matrice `architecture/DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §8.1 a �
 
 Le statut P2.03 a été actualisé dans `PROJECT_P1_P2_SUBPHASES.md`. P2.03 reste ouverte et P2 reste à **4/19** sous-étapes clôturées. Aucun choix fournisseur, schéma API, code, test, POC ou validation pratique n'a été ajouté.
 
+## 21. Première réconciliation des possessions d'objets P2.04 — 21 décembre 2026
+
+La lecture croisée du catalogue métier, du modèle compte/profil/sauvegarde, des frontières de domaines, du cycle de persistance et des contrats client/services confirme les propriétaires principaux des données : Compte/Identité, Profils, Campagne/Profil, Collection Pokémon, Inventaire/Économie, Référentiel de contenu, Échange, Battle Authority, Présence/Session et Synchronisation/Sauvegarde. Les relations campagne/profil, collection/profil, snapshot de combat/instance Pokémon et transaction d'échange/propriété de collection sont explicitement séparées.
+
+Un point de modèle reste toutefois insuffisamment défini : le catalogue cite un objet tenu dans les attributs de `OwnedPokemon`, tandis que `InventoryEntry` porte les quantités d'objets, sans préciser la représentation canonique de la possession, le retrait de l'inventaire lors de l'équipement, ni le traitement lors de l'utilisation ou du transfert du Pokémon. Le catalogue et le registre P2.04 signalent désormais cette lacune comme décision ouverte. Aucune règle fonctionnelle P1 ni structure physique n'a été inventée.
+
+**Statut :** P2.04 reste partiellement documentée et ouverte. Les champs exhaustifs, les données de contenu, les formules de progression et plusieurs décisions de modèle restent à établir. P2 demeure à **4/19** sous-étapes terminées. Aucun code, test, POC ou validation pratique n'a été réalisé.
