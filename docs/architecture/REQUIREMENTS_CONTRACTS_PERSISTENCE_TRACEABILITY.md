@@ -426,3 +426,15 @@ Le contrat client/services §29 couvre le modèle de persistance §§14.1–14.1
 | Clé immuable liée à cible, parent et empreinte | Protocole §§3, 5, 16 ; client/services §30 | SYNC-17 | Règle définie, non testée |
 
 Ces garanties complètent SAVE-07/11/12 et SYNC-01 à SYNC-12. Le statut des preuves idempotentes après incident reste dépendant de DEC-46/47 ; aucun mécanisme de persistance ou délai n'est choisi.
+
+
+### 14.9 Traçabilité — événements, checkpoints et curseurs
+
+| Garantie | Référence | Critère documentaire | État |
+|---|---|---|---|
+| Curseur borné au flux/contexte/époque et séquence contiguë | Protocole §17 ; client/services §31.1 | SYNC-18/19/22 | Règle définie, non testée |
+| État local récupérable avant avancement du curseur | Protocole §17.1 ; persistance §7.2 | SYNC-20 | Règle définie, non testée |
+| Instantané lié à un checkpoint cohérent | Protocole §17.2 ; client/services §31.3 | SYNC-21/23 | Règle définie, non testée |
+| Événement non autoritaire pour mutation métier | Protocole §17.1 ; client/services §31.2 | SYNC-24 | Règle définie, non testée |
+
+Ces critères complètent SYNC-01 à SYNC-17 ; le transport, la rétention et la persistance physique du checkpoint restent à arbitrer en P4.
