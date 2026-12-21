@@ -284,3 +284,22 @@ Consolider les contrats conceptuels et les responsabilités par domaine (compte/
 
 ### Limites
 Aucun seuil ni arbitrage produit n'est fermé par cette porte. Aucun POC, test pratique ou développement n'est lancé. La mission IA2 B reste en attente d'un GO distinct ; le scénario et le Pokédex régional restent en attente des fichiers du propriétaire.
+
+## 13. Matrice des responsabilités et frontières par domaine
+
+Le document `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` consolide les responsabilités de compte/identité, profils, campagne, sauvegarde/synchronisation, contenu, échanges, combats, simulateur, présence, session locale et sécurité.
+
+Cette étape vise à éviter :
+- les doubles autorités sur une même donnée persistante ;
+- les écritures de campagne par le client ou l'hôte local sans autorisation ;
+- la confusion entre transport et autorité métier ;
+- la fuite d'état de campagne dans la présence ;
+- les commits répétés ou partiels d'échanges et résultats de combat.
+
+### Vérifications documentaires suivantes
+1. vérifier que les contrats client/service couvrent chaque domaine et flux ;
+2. vérifier que la persistance décrit les révisions, transactions, reprise et cycle de vie correspondants ;
+3. vérifier que la matrice des exigences référence les bons contrats et invariants ;
+4. maintenir les décisions de fournisseur, transport, capacité et budget ouvertes tant que les preuves et arbitrages requis manquent.
+
+Aucun test ou développement n'est lancé. La mission IA2 B reste en attente de GO distinct.
