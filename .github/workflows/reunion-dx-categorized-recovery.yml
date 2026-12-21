@@ -6,7 +6,9 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/reunion-dx-categorized-recovery.yml"
+      - "scripts/reunion_dx/analyze_resources.py"
       - "scripts/reunion_dx/classify_resources.py"
+      - "scripts/reunion_dx/compare_with_project_library.py"
       - "scripts/reunion_dx/download_mega_folder.mjs"
 
 permissions:
@@ -49,13 +51,19 @@ jobs:
           npm install --no-save --no-package-lock megajs@1.3.10
           node scripts/reunion_dx/download_mega_folder.mjs
 
-      - name: Classify recovered files into resource families
+      - name: Safely inspect ZIP archives without running their contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/reunion_dx/analyze_resources.py
+
+      - name: Classify loose and extracted resources into library families
         shell: bash
         run: |
           set -euo pipefail
           python scripts/reunion_dx/classify_resources.py
 
-      - name: Compare recovered resources with the current project library
+      - name: Compare extracted resources with the current project library
         shell: bash
         run: |
           set -euo pipefail
@@ -73,8 +81,9 @@ jobs:
           lines = [
               "# Re:Union DX — categorized recovery",
               "",
-              f"- Original files recovered: {len(download.get('files', []))}",
+              f"- Original MEGA files recovered: {len(download.get('files', []))}",
               f"- Original bytes recovered: {download.get('total_bytes', 0)}",
+              f"- ZIP archive inspection: {len(json.loads(Path('work/reunion-dx/reports/REUNION_DX_COMPATIBILITY.json').read_text(encoding='utf-8')).get('archives', []))} archive(s) processed",
               "",
               "## Resource families",
               "",
@@ -85,21 +94,24 @@ jobs:
               lines.append(f"| {category} | {count} |")
           lines += [
               "",
-              "Original files remain unchanged. Classification is heuristic and does not establish compatibility or redistribution rights.",
-              "No archives were extracted and no scripts, plugins or executables were run.",
+              "Original files remain unchanged. ZIP contents were extracted only for static inspection with path and size safeguards.",
+              "No scripts, plugins or executables were run. Classification is heuristic and does not establish compatibility or redistribution rights.",
+              "Raw game files and extracted assets are not uploaded as public GitHub artifacts.",
               "The per-file index is RESOURCE_CLASSIFICATION.json.",
           ]
           Path("work/reunion-dx/RECOVERY_SUMMARY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
           print("\n".join(lines))
           PY
 
-      - name: Upload original files and categorized indexes
+      - name: Upload reports only (never publish source game assets)
         uses: actions/upload-artifact@v4
         with:
-          name: reunion-dx-categorized-source-recovery
+          name: reunion-dx-categorized-analysis-reports
           path: |
-            work/reunion-dx/download/
             work/reunion-dx/reports/MEGA_DOWNLOAD_MANIFEST.json
+            work/reunion-dx/reports/REUNION_DX_FULL_INVENTORY.csv
+            work/reunion-dx/reports/REUNION_DX_RESOURCE_REPORT.md
+            work/reunion-dx/reports/REUNION_DX_COMPATIBILITY.json
             work/reunion-dx/reports/RESOURCE_CLASSIFICATION.json
             work/reunion-dx/reports/RESOURCE_CLASSIFICATION.md
             work/reunion-dx/reports/RESOURCE_COMPARISON.json
