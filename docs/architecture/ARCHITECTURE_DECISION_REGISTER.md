@@ -253,3 +253,16 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - **Limites :** aucun fournisseur, protocole, base, transport ou modèle d'autorité n'est sélectionné par IA2 ; aucun service n'a été connecté et aucun test réel n'a été effectué.
 - **Missions IA2 :** audit multijoueur et revue indépendante A terminés et consultés. La matrice de traçabilité B reste soumise à un GO distinct et n'est pas lancée.
 - **Interdiction maintenue :** aucun POC, développement, intégration ou déploiement n'est autorisé par cet audit.
+
+
+## 12. Mise à jour — contrat interservices du combat et comparaison backend
+
+**DEC-28 — Frontière interservices du simulateur de combat**
+
+- **Statut :** contrat conceptuel préparé après la revue indépendante IA2 ; non implémenté et non testé.
+- **Référence :** `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md`.
+- **Invariant :** le runtime TypeScript Nakama ne peut pas héberger directement le simulateur Node.js Showdown ; si Showdown est conservé, son exécution doit être séparée.
+- **Exigences ajoutées :** propriétaire unique de l'état vivant par combat, commandes séquencées/idempotentes, authentification service-à-service, résolution non bloquante du chemin temps réel et commit unique du résultat dans le domaine de profil.
+- **Toujours ouvert :** topologie du match, service maître, transport, persistance de l'état temporaire, versions, délais, capacité et coût.
+- **Comparaison backend :** `ARCHITECTURE_CANDIDATE_COMPARISON_MATRIX.md` enrichie par les résultats IA2 ; Nakama reste la référence provisoire DEC-24, Supabase et Firebase sont des candidats non sélectionnés.
+- **Limite :** cette entrée n'autorise aucun code, service, POC, test pratique ou déploiement.
