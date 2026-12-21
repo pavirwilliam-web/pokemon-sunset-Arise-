@@ -178,7 +178,7 @@ Le document `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md` devient la référence
 | OWNER-TGT-06 — Budget | NFR-MAINT-07, RISK-08, RISK-15 | Plafond de dépense et compromis d'exploitation | Facture réelle sous charge de production |
 | OWNER-TGT-07 — Hors ligne | NFR-DATA-04 à 07, NFR-OFF-01 à 03, SAVE-01 à 05 | Périmètre fonctionnel hors connexion et reprise attendue | Persistance effective de chaque navigateur/moteur |
 | OWNER-TGT-08 — Session locale Android | NFR-NET-07/08, NET-07/08, NFR-SEC-10 | Périmètre minimal et contraintes d'usage local | Interopérabilité, découverte ou stabilité Wi-Fi/Bluetooth |
-| OWNER-TGT-09 — Conservation/récupération | NFR-DATA-01 à 07, NFR-MAINT-06, SAVE-03 à 05 | Politique de rétention et objectifs de récupération | Durées et coûts réels de restauration |
+| OWNER-TGT-09 — Conservation/récupération | NFR-DATA-01 à 07, NFR-MAINT-06, SAVE-03 à 12 | Politique de rétention et objectifs de récupération | Durées et coûts réels de restauration |
 | OWNER-TGT-10 — Confidentialité sociale | NFR-NET-10, NFR-SEC-07 à 10, NET-10 à 15 | Valeurs par défaut de visibilité et règles sociales | Sécurité effective sans revue et tests autorisés |
 
 ### Règles de traçabilité
@@ -193,7 +193,7 @@ Le document `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md` devient la référence
 
 ## 11. Traçabilité croisée contrats et persistance
 
-Le document `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` relie individuellement NET-01 à NET-16 et SAVE-01 à SAVE-05 aux sections des contrats client/service et du cycle de vie des données.
+Le document `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` relie individuellement NET-01 à NET-16 et SAVE-01 à SAVE-12 aux sections des contrats client/service et du cycle de vie des données.
 
 Les écarts documentaires encore ouverts sont explicités :
 - SAVE-02 : les moments sûrs de sauvegarde dépendent des états de jeu et du scénario ;
@@ -220,3 +220,12 @@ Ces exigences complètent SAVE-01 à SAVE-05 sans modifier leur portée. Leur so
 | SAVE-12 | Aucune synchronisation, restauration, migration, outbox ou candidate retardée ne peut réactiver un profil après son point de fencing ; les identifiants de profil supprimés ne doivent pas être réutilisés sans décision explicite. | Complément suppression §§5 et 8 ; protocole cloud sync §11. | Invariant candidat ; mécanisme anti-résurrection et politique d'identifiant à arbitrer. | Tests de rejeu d'anciennes commandes/révisions et de restauration depuis sauvegarde d'infrastructure après suppression. |
 
 **Limites :** SAVE-06 à SAVE-12 ne fixent aucune durée, période de grâce, obligation juridique, politique de récupération, méthode d'effacement ou technologie. Les preuves sont futures et requièrent les choix P4 ainsi qu'un GO pratique distinct en P5/P9.
+
+### Références complémentaires P2.05 / suppression
+
+- [Cycle de suppression, rétention et récupération](PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md)
+- [Traçabilité exigences, contrats, menaces et preuves](REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md) §14
+- [Propriétaires de données et responsabilités de suppression](DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md) §10
+- [Menaces identité/profils/sauvegardes — suppression](IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md) §10
+
+SAVE-06 à SAVE-12 complètent maintenant le lien entre cycle de suppression et exigences futures. Les contrôles restent documentaires ; aucune validation pratique n'est acquise.
