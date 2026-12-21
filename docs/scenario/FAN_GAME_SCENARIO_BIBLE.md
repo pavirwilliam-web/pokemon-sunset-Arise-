@@ -25,6 +25,10 @@ Le propriétaire confirme que **la liste des huit Primal Arenas des pages 54–5
 
 **Ordre officiel de visite des cinq villes :** Unovar → Johtomne → Hoéna → Cantoroc → Sinneige. Le propriétaire confirme l'ordre proposé pour DEC-SC-04. Cette décision fixe la chronologie des villes, sans déduire à elle seule des conditions d'accès aux zones ou quêtes non arbitrées. La formulation provisoire de la page 4 de la transcription reste inchangée pour préserver la source.
 
+## Décision canonique validée par le propriétaire — 21 décembre 2026 — Déclenchement du Coliseum
+
+Le tournoi et son arc narratif commencent uniquement lorsque les trois barres de progression atteignent chacune **70 % ou plus**. Les jalons de 70 % sont : **Route des Hommes : les huit badges des Primal Arenas** ; **Route des Mythes : les 17 plaques posées sur le socle d’Arceus** ; **Route du Monde sauvage : tous les Dominants affrontés et apaisés une première fois** (formulation de la page 8). Les badges, les plaques et les Dominants sont donc les moyens d'atteindre les seuils de leurs routes, et non des déclencheurs autonomes du tournoi. Une fois les trois barres à 70 % ou plus, le héros doit retourner parler à Watson ; cette interaction lance la quête du Coliseum et l'histoire du tournoi. Les conditions d'excellence au-delà de 70 % ne sont pas requises pour ce déclenchement.
+
 ## Repère sur la carte illustrée (PDF, page 4)
 
 La carte représente une île entourée par une route en anneau, avec les cinq villes périphériques : **Unovar**, **Johtomne**, **Hoéna**, **Cantoroc** et **Sinneige**. Le **Grand Coliseum** est indiqué au sud-est du littoral comme étant en travaux. Les repères intérieurs lisibles sur l'illustration comprennent notamment le **Sanctuaire**, le **Désert**, le **Lac**, **Serpente-Eau**, **Zarude**, **Ogerpon**, **Volcanion**, **Bamboiselle**, **Ékaïser**, **Zeraora**, ainsi que les plaques/temples **Psy**, **Roche**, **Spectre**, **Insecte**, **Acier**, **Glace** et **Dragon englouti**. Cette description n'ajoute pas de géométrie ni d'ordre de progression qui ne soit pas explicitement donné dans le document.
