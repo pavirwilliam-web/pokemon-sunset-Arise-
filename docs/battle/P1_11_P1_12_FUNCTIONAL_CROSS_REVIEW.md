@@ -81,3 +81,17 @@ La revue a identifié une ambiguïté de formulation : l'ancien §1.4 disait que
 **Décision propriétaire toujours requise :** autoriser ou refuser la connaissance complète préalable pour certains profils avancés, et préciser si elle doit être gagnée par scénario/scouting ou accordée autrement. Aucun profil ne l'active automatiquement.
 
 Cette harmonisation supprime la contradiction rédactionnelle, mais ne clôt pas P1.11 : la politique d'information reste un choix de conception du propriétaire ; les profils, poids et seuils tactiques restent à définir/calibrer.
+
+## 8. Revue de préparation des ressources — P1.12
+
+La lecture croisée du catalogue Méga et de MEGA_BATTLE_SPRITES_ASSET_AUDIT.md précise l'état réel des ressources :
+- Le catalogue de référence compte 93 entrées Z-A / Mega Dimension pour 87 espèces uniques ; le snapshot PokeAPI contient 97 lignes techniques is_mega. Ce sont deux unités différentes, et la ligne Meowstic femelle est identifiée comme doublon technique/non-forme officielle distincte.
+- 57 formes techniques disposent de quatre GIF dans le dépôt Showdown local.
+- Les 40 autres lignes techniques ont une correspondance EBDX externe de quatre PNG chacune (160 PNG) au commit source audité. Les 160 fichiers ont été contrôlés au niveau de l'intégrité PNG, de la transparence, de la grille et des métadonnées EBDX ; les particularités Pyroar, Golurk, Barbaracle, Absol, Darkrai et Meowstic doivent rester tracées.
+- Le runtime EBDX et ses métadonnées ne sont pas directement compatibles avec Sunset Arise. Aucun PNG n'a été importé ; aucune conversion ni validation dans le moteur final n'a eu lieu.
+- La présence de fichiers et la déclaration du propriétaire quant aux autorisations ne remplacent pas les preuves écrites et les crédits par artiste/fichier. Les droits des sprites, des effets/sons et de la cinématique sont des périmètres séparés.
+- Aucun audit équivalent de sprites Primo ni preuve de disponibilité des assets de cinématique n'a été retrouvé dans le corpus contrôlé.
+
+**Décisions/entrées toujours requises :** roster réel depuis le Pokédex propriétaire ; validation des données officielles manquantes du catalogue ; confirmation traçable des autorisations/attributions pour chaque lot ; stratégie de création/acquisition des animations Primo et de la cinématique Méga.
+
+**Statut P1.12 :** la préparation documentaire et l'inventaire des sprites Méga sont plus avancés que ne le laissait entendre le résumé initial, mais les droits, le roster, les ressources Primo/cinématiques et l'intégration restent non résolus. P1.12 reste ouvert.
