@@ -575,7 +575,7 @@ Toute opération protégée doit être évaluée à partir d'un contexte de séc
 - profil ciblé, si l'opération concerne un profil, avec vérification de son appartenance au compte ;
 - type d'opération demandé et droits associés ;
 - identifiant d'opération stable pour les mutations durables, et révision parente attendue lorsqu'une sauvegarde est concernée ;
-- versions client, schéma et contenu lorsque la compatibilité conditionne l'opération.
+- versions client, schéma et contenu ; toute opération sensible doit être soumise à une politique de compatibilité/version minimale définie côté service.
 
 Le client peut transmettre un identifiant de profil ou d'installation comme sélecteur, mais cet identifiant n'accorde aucun droit. L'autorité doit vérifier la relation et le statut au moment de l'effet métier.
 
@@ -586,25 +586,35 @@ Le client peut transmettre un identifiant de profil ou d'installation comme sél
 | Lecture/édition de profil | Session valide ; profil existant, actif et appartenant au compte authentifié ; droit correspondant à l'opération |
 | Création de profil | Compte autorisé ; quota de trois profils actifs contrôlé atomiquement avec la création |
 | Suppression de profil | Appartenance vérifiée ; cible immuable identifiée ; confirmation explicite et politique de récupération applicable |
-| Liaison d'identité / installation | Preuve suffisante de contrôle du compte ; action explicite ; association révocable |
+| Liaison d'identité / installation | Preuve récente/renforcée du contrôle du compte ; confirmation indépendante lorsque disponible ; notification de sécurité ; association révocable et annulable tant qu'elle est en attente |
 | Promotion de sauvegarde | Compte/profil/lignée autorisés ; parent attendu égal à la tête courante ; versions et intégrité validées ; idempotence |
 | Export/import/restauration | Droit sur la source et la cible ; lignée et compatibilité contrôlées ; aucune substitution destructive implicite |
 | Présence et notifications | Projection en liste blanche ; aucun droit d'accès aux données de campagne privées |
 
 ### 26.3 Révocation et opérations en cours
 
-- Une révocation doit empêcher les nouvelles opérations protégées selon une politique de propagation explicitement définie.
-- Les opérations déjà engagées doivent avoir une règle de course documentée : soit elles sont annulées avant effet, soit elles terminent uniquement si une validation finale confirme encore leur autorisation.
+- La révocation prend effet au point durable où l'autorité de session/installation enregistre le nouvel état ou l'époque de révocation.
+- Toute opération protégée qui n'a pas encore franchi son commit durable revérifie l'autorisation immédiatement avant l'effet irréversible ; si la révocation est déjà effective, l'opération est arrêtée avant cet effet.
+- Une opération dont le commit durable précède la révocation reste commise et consultable ; elle n'est ni rejouée ni annulée implicitement.
+- Pour une opération multi-domaines/saga, chaque étape durable vérifie l'époque d'autorisation. Après révocation, aucune nouvelle étape protégée ne peut commencer ; la reprise/compensation suit une procédure documentée sans restaurer le droit révoqué.
 - Un cache client, une session sociale active ou un identifiant d'installation connu ne peut prolonger un droit révoqué.
 - La révocation d'une installation ne supprime ni le compte ni les profils ; elle coupe son accès futur et déclenche le traitement des credentials locaux selon la politique retenue.
-- Les fenêtres de propagation, durées de session et comportements hors ligne restent des décisions techniques à arbitrer.
+- Les fenêtres de propagation chiffrées, durées de session et comportements hors ligne restent des décisions techniques/propriétaire à arbitrer.
 
 ### 26.4 Réponses, confidentialité et observabilité
 
 Les réponses publiques ne doivent pas révéler inutilement si un compte, un profil ou une installation appartenant à un tiers existe. Les erreurs destinées au client doivent distinguer les catégories utiles à l'expérience sans exposer les détails internes, les secrets ou les données d'un autre titulaire.
 
-Les journaux et diagnostics doivent privilégier les identifiants de corrélation non secrets et les résultats d'autorisation minimaux. Ils ne doivent pas contenir de mots de passe, preuves de session, credentials de renouvellement, sauvegardes intégrales ou contenus privés sans nécessité approuvée.
+Les journaux et diagnostics doivent privilégier les identifiants de corrélation non secrets et les résultats d'autorisation minimaux. Ils ne doivent pas contenir de mots de passe, preuves de session, credentials de renouvellement, sauvegardes intégrales ou contenus privés sans nécessité approuvée. Les événements d'audit d'identité doivent au minimum tracer acteur/service, opération, décision, motif, corrélation et horodatage serveur, avec minimisation/pseudonymisation des identifiants. Leur intégrité, leur accès et leur rétention doivent être contrôlés ; les accès de support sont temporaires, limités à un dossier, motivés et révisables.
 
 ### 26.5 Portes de validation
 
 Les tests SEC-ID-01 à SEC-ID-10 sont les preuves futures associées à ces règles. Ils restent non exécutés et exigent un GO pratique distinct. Le présent contrat ne choisit pas de mécanisme d'identité, de stockage, de transaction, de cryptographie ou de transport.
+
+
+### 26.6 Liaison, anti-énumération et compatibilité des clients
+
+- Les parcours publics de connexion, récupération, vérification et liaison appliquent une limitation de débit et des contrôles anti-abus ; les réponses observables ne doivent pas permettre d'énumérer les comptes par leur contenu, leurs codes publics ou leurs effets secondaires.
+- La limitation de débit ne doit pas devenir un verrouillage permanent facile à déclencher contre le titulaire ; les seuils et mécanismes restent à définir et mesurer.
+- La liaison/déliaison d'identité et l'ajout d'un nouvel appareil exigent une preuve récente du contrôle du compte, une confirmation adaptée, une notification de sécurité et une voie d'annulation/révocation.
+- Les services définissent une version minimale compatible par opération sensible. Les clients obsolètes sont refusés pour les mutations incompatibles ; un parcours de mise à niveau ou de récupération sûr est proposé. Les seuils, calendriers et exceptions restent à arbitrer par le propriétaire.
