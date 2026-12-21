@@ -988,3 +988,41 @@ Un downgrade ou une migration inverse n'est pas présumé sûr. Une correction a
 | SAVE-CLIENT-VERSION-06 | Tentative de downgrade après migration | Aucun recul de tête ; nouvelle révision corrective seulement si validée. |
 
 Les scénarios complètent SYNC-30 à SYNC-38 et SAVE-IMPORT-08. Ils sont documentaires et non exécutés. DEC-48 reste ouverte ; aucune politique de compatibilité, durée de support, technologie ou preuve pratique n'est approuvée.
+
+## 34. Contrat client/services — opérations durables inter-domaines
+
+Cette section complète les §§3–4, 15, 27–33 et les contrats spécialisés d'échange et de combat. Elle définit les garanties observables sans imposer une topologie ou un protocole.
+
+### 34.1 Déclaration de l'opération
+
+Une opération traversant plusieurs domaines possède un identifiant stable, une empreinte canonique, un coordinateur nommé, la liste des effets attendus, le domaine propriétaire de chaque effet, les préconditions/version de base et le résultat global attendu. Chaque domaine valide ses propres autorisations et invariants au point où il produit son effet durable.
+
+### 34.2 Statut et réponse au client
+
+Le client distingue :
+- NOT_ACCEPTED avec preuve que l'opération n'a produit aucun effet ;
+- IN_PROGRESS / PREPARED, sans annoncer de réussite métier ;
+- COMMITTED, uniquement après preuve durable de tous les effets requis ;
+- REJECTED, avec preuve d'absence d'effet ou état de récupération explicitement décrit ;
+- UNKNOWN_OPERATION ou STATUS_UNAVAILABLE, qui ne prouvent ni succès ni échec.
+
+Une répétition conserve l'identifiant et l'empreinte. Une réponse perdue déclenche une consultation du même identifiant, jamais une nouvelle opération de substitution. Un identifiant associé à une empreinte différente est refusé.
+
+### 34.3 Coordination et événements
+
+Le coordinateur ne modifie pas directement les données d'un domaine participant. Les étapes préparées restent invisibles comme résultats métier terminaux. Chaque propriétaire rend son effet durable et consultable ; la reprise retrouve les étapes déjà commises et ne les réapplique pas. Le résultat global n'est confirmé qu'une fois tous les effets requis prouvés.
+
+Un événement de domaine ne peut être publié qu'après la durabilité de l'effet qu'il décrit. La livraison peut être répétée, avec identifiant stable et déduplication durable chez le consommateur. Une notification ou projection ne remplace pas la consultation de l'état propriétaire.
+
+Si une transaction commune est impossible, un protocole de coordination durable doit définir les étapes, les statuts, la reprise et les éventuelles compensations. Une compensation n'est valable que si le propriétaire de l'effet la déclare sûre, autorisée et idempotente ; sinon l'opération est isolée en récupération contrôlée et n'est pas présentée comme réussie.
+
+### 34.4 Applications spécialisées
+
+- Les échanges suivent exclusivement les garanties tout-ou-rien et de reprise de POKEMON_TRADE_TRANSACTION_CONTRACT.md.
+- Les combats suivent le résultat scellé et le commit de récompense de BATTLE_AUTHORITY_DETAILED_CONTRACT.md.
+- Pour une campagne, une mutation locale valide peut subsister sans promotion cloud ; le client indique alors clairement « non synchronisé ». Il n'annonce « synchronisé » qu'après confirmation durable de la tête cloud.
+- La suppression/révocation est revalidée au point de chaque effet ; aucun événement ou étape retardée ne contourne le fencing.
+
+### 34.5 Vérifications documentaires futures
+
+SYNC-39 à SYNC-45 du protocole cloud sync §20 vérifient reprise après étape partielle, statuts divergents/inconnus, publication prématurée, doublons outbox, compensation non sûre, mutation locale non synchronisée et fencing entre étapes. Ces scénarios ne sont pas exécutés et ne sélectionnent aucune technologie.
