@@ -88,9 +88,16 @@
 - **Choix 4 — Rentrer ou rester (page 53) :** après la bonne fin, lorsque Mewtwo est convaincu et qu'Arceus est libéré, le héros choisit de rentrer ou de rester. Si le héros rentre, il pourra revenir grâce au pouvoir donné par Arceus à Mew. Le déroulé détaillé confirme ce choix de fin ; il ne lui attribue pas d'autre conséquence immédiate.
 - **Portée :** le déroulé détaillé ne spécifie pas d'autres conséquences globales pour les choix 1 et 2. Ne pas en inventer. Le choix 4 est explicitement lié à la bonne fin ; la fin parfaite dépend des trois routes à 100 % et permet en plus la capture de Mewtwo Obscur.
 
-### DEC-SC-12 — Convaincre Mewtwo Obscur
-- **Source :** page 53 : le vaincre par un combat ne suffit pas ; le duel 1 contre 1 mené par Mew désactive sa transe protectrice et ouvre la discussion. La méthode permettant au héros de le convaincre n'est pas définie.
-- **Question :** quels arguments, preuves ou choix antérieurs permettent de convaincre Mewtwo ? Est-ce une scène de dialogue unique ou une résolution qui dépend des trois routes et des choix du joueur ?
+### DEC-SC-12 — Convaincre Mewtwo Obscur — MÉCANISME NON DÉFINI
+- **Sources détaillées examinées :** pages 3 et 50–53, ainsi que les éléments de caractérisation de N et des trois routes.
+- **Faits déjà établis :**
+  - Mewtwo Obscur a été forcé par les humains de se battre dans sa dimension d'origine ; il a ravagé leur monde, puis a créé cette dimension et y a déplacé les habitants en modifiant leurs souvenirs (page 3).
+  - Son mobile déclaré est l'ennui et le désir de prouver sa supériorité ; il estime que les humains répètent les mêmes erreurs malgré leur nouveau départ (page 3).
+  - Il utilise les Zarbi pour régénérer son existence ailleurs : une simple victoire au combat ne peut donc pas le vaincre définitivement (page 53).
+  - Après les combats du Coliseum, le combat 6 contre 6 est suivi d'un duel 1 contre 1 mené par Mew. Ce duel désactive la transe protectrice de Mewtwo et ouvre la discussion (pages 51 et 53).
+  - La seule victoire définitive est de convaincre Mewtwo. Si la discussion échoue, il reste instable et se volatilise ; s'il est convaincu, Arceus est libéré et peut maintenir le monde. Avec les trois routes à 100 %, Mewtwo Obscur peut en plus être capturé et choisit de suivre le héros (page 53).
+- **Ce qui n'est pas défini dans le déroulé détaillé :** les paroles ou arguments du héros, la preuve éventuelle à présenter, l'intervention éventuelle de personnages, le rôle éventuel des choix antérieurs et le critère qui distingue réussite et échec de la discussion. Aucun de ces mécanismes ne doit être inventé à partir du seul mobile de Mewtwo ou des arcs des trois routes.
+- **Question à arbitrer :** qu'est-ce qui convainc précisément Mewtwo Obscur après le duel de Mew ? Le héros doit-il lui démontrer quelque chose par ses actes/les trois routes, lui présenter une preuve, ou le convaincre par un dialogue ? Si les trois routes à 100 % ont un rôle dans cette discussion, préciser lequel.
 
 ### DEC-SC-13 — Transfert des Pokémon remis à Cynthia
 - **Source :** pages 10–12 : Cynthia remet des listes de huit Pokémon à capturer et les garde lorsqu'ils sont rapportés ; le héros peut également déposer chez elle des Pokémon capturés. Pages 8–9 : les captures servent aussi aux récompenses et à la construction d'équipes.
