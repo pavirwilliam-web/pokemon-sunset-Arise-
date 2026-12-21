@@ -357,3 +357,16 @@ Le pack de fixtures passe à V1.10 et le catalogue CR-10 a été raccordé aux n
 - **Références :** [pack V1.10](architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md), [catalogue CR-10](architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md), [revue croisée P2.10](architecture/P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md), [journal de réconciliation](architecture/BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md).
 
 **Statut :** P2.10 reste ouverte ; BA-06 est partiellement avancé. Le séquencement tactique complet B2, l'inventaire final B3, les matrices B7/B8 et les dépendances propriétaire restent ouverts. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
+
+
+## 25. Extension des fixtures Battle Authority B7/B8 — V1.11 — 21 décembre 2026
+
+Le pack de fixtures passe à V1.11 et le catalogue CR-10 référence de nouveaux cas B7/Primo/B8.
+
+- **B7 Méga :** préconditions dispositif/gemme/rencontre, ordre d'action avec la Vitesse Méga, conservation des attributs individuels, protection de la gemme, statuts, Chute Libre et absence de double application par l'animation.
+- **B7 Primo :** refus d'Orbe incompatible, ordre des pièges avant transformation et indépendance du compteur Méga.
+- **B8 :** remplacement des météos spéciales et ordre d'activation, non-remplacement par météo ordinaire, événement post-Méga unique, persistance des états, séparation des changements ordinaires, refus du cumul non documenté, Relais, attaques en deux tours et non-importation des règles de jauge Z-A.
+
+**Limite importante :** les fixtures sont des cas d'interaction, pas la table exhaustive de toutes les formes officielles. Les 93 entrées de référence mentionnées dans B7 doivent être normalisées (forme, gemme, types, statistiques, talent, source) puis comparées au Pokédex réellement retenu pour Sunset Arise. Aucune disponibilité régionale, licence ou compatibilité runtime n'est déduite du catalogue de référence.
+
+**Statut :** BA-06 reste partiel ; P2.10 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
