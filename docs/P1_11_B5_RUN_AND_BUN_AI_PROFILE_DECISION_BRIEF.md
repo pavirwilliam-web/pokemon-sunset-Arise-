@@ -92,6 +92,13 @@ Cette revue n'approuve aucune valeur et ne ferme aucun point du brief.
 
 ## 10. Complément P2 — actions non offensives
 
+## 11. Complément P2 — branches move par move retrouvées
+
+P2 a ajouté le §11 à [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](architecture/B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md). Le complément couvre notamment les attaques prioritaires, les réductions de statistiques, les moves sacrificiels, les écrans/terrains, Protect, les interactions doubles, Fake Out, Baton Pass, Substitute, Destiny Bond et plusieurs moves de soutien.
+
+P1 devra arbitrer l'applicabilité de ces branches au roster, aux formats et aux règles de Sunset Arise avant toute intégration dans l'un des deux profils. La divergence Toxic entre les copies est désormais localisée ; elle ne doit pas être masquée par une fusion des formulations. Aucune valeur n'est approuvée par cette extension.
+
+
 La trace [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](architecture/B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §9, détaille les hazards, Protect/King's Shield, Tailwind/Trick Room, statuts, Taunt, boosts, soutien et récupération. Cette extension prépare les fixtures et ne ferme aucun arbitrage.
 
 P1 doit notamment décider :
