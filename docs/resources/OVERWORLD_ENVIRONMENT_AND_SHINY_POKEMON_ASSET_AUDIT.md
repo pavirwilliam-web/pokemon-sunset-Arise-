@@ -88,6 +88,7 @@ Imported CC0 starter sources:
 - Puny Trees by MarmadileManteater: https://opengameart.org/content/puny-trees. CC0 1.0, 16×16-style PNG, for denser forest/tree groups. Imported at `assets/tilesets/environment/cc0/puny-trees/puny-trees-tileset.png`; source and SHA-256 are recorded in `docs/third-party/marmadilemanteater-puny-trees/ASSET_SOURCES.md`.
 
 The Pixel Nook, Retro RPG Overworld and Indoors remains a separate visual-review candidate, not imported: https://the-pixel-nook.itch.io/retro-rpg-overworld-and-indoors. Its palette/style fit and source conditions have not been approved.
+- Ritpop, Modern Houses TopDown: https://opengameart.org/content/modern-houses-tileset-topdown. The CC0 source sheet has been downloaded into `assets/tilesets/candidates/cc0/ritpop-modern-houses/tiletest.png`, but its exact tile grid, palette and compatibility with Puny World are not yet confirmed. It is kept in the candidates area, not approved for map composition.
 
 Other packs found during research are not automatically selected. In particular, avoid mixing incompatible tile scales, palettes, outlines, perspective or autotile conventions just because a pack contains many objects.
 
@@ -150,6 +151,17 @@ The two imports completed successfully and the resulting files were confirmed in
 
 This is a supplementary forest prop sheet. The creator describes it as an extension of Shade's Puny Characters set, so it must not be assumed to be a fully compatible Puny World autotile extension without visual review.
 
-## 8. Scope boundary
+## 8. Additional building/interior candidate import — 21 December 2026
+
+- Workflow: `.github/workflows/import-modern-houses-candidate.yml`
+- Successful run: https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50869020111
+- Imported source sheet: `assets/tilesets/candidates/cc0/ritpop-modern-houses/tiletest.png` (18,513 bytes).
+- Creator: Ritpop; original listing: https://opengameart.org/content/modern-houses-tileset-topdown.
+- The source listing marks the sheet CC0 and describes it as a top-down house/interior tileset. Its precise tile dimensions, palette compatibility, transparency and fit with Puny World have not been visually validated.
+- Source details and SHA-256: `docs/third-party/ritpop-modern-houses/ASSET_SOURCES.md`.
+
+**Status:** retrieved as a candidate only. It is not approved for active map composition and has not been integrated or modified.
+
+## 9. Scope boundary
 
 This document does not approve an engine, map format, tile size, collision model, final encounter probability, sound design parameters or third-party pack. It records the repository inventory and the owner's explicit shiny presentation requirement. No code, test, prototype, benchmark, visual QA or runtime integration was performed.
