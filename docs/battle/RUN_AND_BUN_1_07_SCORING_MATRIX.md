@@ -168,3 +168,15 @@ En conséquence, aucun score de switch-in ni aucune politique de changement volo
 - La suite doit auditer les fonctions de switch et de sélection post-K.-O., puis confronter le résultat à la feuille de calcul et au guide Croven.
 - Le code communautaire possède des dépendances et hypothèses de format qui ne sont pas équivalentes à Sunset Arise Gen 9.
 - Aucun test pratique, benchmark ni validation dans le jeu n'est revendiqué par cet ajout.
+
+
+### 12.1 Résultat de l'audit du dépôt sur le switch post-K.-O.
+
+L'audit complémentaire du dépôt communautaire confirme une limite importante : le README classe explicitement **Post-KO switch-in AI** et **Switch percentage** parmi les éléments non terminés (liste TODO du README, lignes 112–113 dans la version auditée). La recherche de fonctions de switch dans `calc/src/ai.ts` n'a pas identifié de moteur de sélection de remplaçant ; ce fichier décrit principalement la distribution de choix d'attaques.
+
+Conséquences :
+- le dépôt ne fournit pas, à ce stade, une règle complète et vérifiable de choix du Pokémon entrant après K.-O. ;
+- il serait incorrect d'inventer un ordre de switch ou une probabilité d'entrée et de les attribuer à Run & Bun 1.07 ;
+- la feuille Google Sheets post-K.-O. référencée dans le dossier de provenance devient indispensable pour reconstruire ce sous-système ;
+- jusqu'à cette confrontation, le profil 2 peut être fidèle sur les familles d'attaques auditées, mais sa fidélité globale au switch post-K.-O. reste non démontrée ;
+- Sunset Arise doit définir sa propre règle de remplacement à partir des Pokémon adverses effectivement disponibles et des informations du joueur révélées, sans inspection de l'équipe cachée.
