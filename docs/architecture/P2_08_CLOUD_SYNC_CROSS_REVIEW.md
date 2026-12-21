@@ -353,3 +353,20 @@ Le gap de contrat logique est couvert au niveau documentaire sous réserve de pr
 DEC-47 reste ouverte : registre séparé, journal durable ou isolement manuel ne sont pas départagés. Aucun choix de backup/PITR, RPO/RTO, réplication, snapshot coordonné, génération globale, format, ordre de reprise, technologie ou rétention n'est fait. Les contrats Trade et Battle Authority ne sont pas remplacés ni modifiés par le contrat transversal.
 
 P2.08 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été réalisé.
+
+## 19. Revue complémentaire — autorité et recevabilité des preuves post-restore
+
+### 19.1 Gap constaté
+Le protocole §21 définissait la réconciliation avec les domaines propriétaires, mais précisait insuffisamment le contenu minimal d'une attestation, la distinction effet métier/livraison d'événement et la conclusion pour une opération multi-domaines. Le coordinateur pouvait être interprété à tort comme autorité de vérité.
+
+### 19.2 Contrat documentaire ajouté
+Le protocole §22 définit identité/empreinte/effet, autorité productrice, état attesté, ordre local, intégrité/provenance, complétude, contexte de restauration et validité au point de décision. La matrice sépare campagne, collection de profil, trade, Battle Authority/récompenses, suppression/fencing, consommation d'événement et données métier.
+
+Un trade global requiert l'attestation de la transaction et des deux mutations de collection. Pour un combat, le résultat tactique scellé par Battle Authority et l'application durable des conséquences par le domaine profil sont deux preuves distinctes. Un accusé de transport n'atteste jamais l'effet métier.
+
+Les états CONFIRMED_COMMITTED, CONFIRMED_NOT_APPLIED, PARTIAL, INDETERMINATE et CONTRADICTORY sont ajoutés ; SYNC-57 à SYNC-64 couvrent les erreurs d'autorité, d'identité, de complétude, de fraîcheur et les contradictions. Persistance §23, contrat client/services §36, traçabilité §14.14 et SAVE-19 raccordent ces règles.
+
+### 19.3 Limites et verdict
+Le contrat logique est plus précis, mais la capacité réelle à émettre, conserver et vérifier ces preuves n'est pas démontrée. DEC-47 doit arbitrer l'autorité de réconciliation et le critère de réouverture ; les contrats propriétaires Trade, Battle, profil et suppression restent nécessaires. Aucune signature, clé, horloge, journal, quorum, stockage ou technologie n'est choisi.
+
+P2.08 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été réalisé.
