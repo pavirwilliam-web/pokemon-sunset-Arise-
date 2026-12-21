@@ -7,6 +7,7 @@ on:
         description: "MEGA shared folder URL"
         required: true
         type: string
+        default: "https://mega.nz/folder/GFphEZhC#M3beSqdU3In_IPgZjegsAg"
       max_download_gb:
         description: "Maximum total download size in GB (safety limit)"
         required: true
