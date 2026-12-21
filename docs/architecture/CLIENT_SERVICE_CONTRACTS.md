@@ -1046,3 +1046,16 @@ Un événement ancien ou redélivré ne peut pas être présenté comme une opé
 Les règles spécialisées demeurent prioritaires pour les effets métier : Trade dans `POKEMON_TRADE_TRANSACTION_CONTRACT.md`, combat/récompenses dans `BATTLE_AUTHORITY_DETAILED_CONTRACT.md`, et restauration de branche de campagne dans le protocole cloud sync §18. Le client ne doit pas déclencher de seconde remise, de seconde récompense ni de recul de tête.
 
 SYNC-46 à SYNC-56 du protocole §21 constituent les vérifications documentaires futures. Elles ne sont pas exécutées et ne définissent aucun code API, délai de reprise, RPO/RTO ou technologie.
+
+## 36. Contrat de preuve pour la reprise et la réconciliation
+
+Le service de reprise expose une conclusion fondée sur les attestations des domaines propriétaires, pas sur le seul statut de son coordinateur. Pour chaque effet, il distingue demande acceptée, préparation/réservation, commit métier, publication, consommation et notification.
+
+Les résultats logiques sont :
+- CONFIRMED_COMMITTED : tous les effets requis sont attestés ;
+- CONFIRMED_NOT_APPLIED : tous les propriétaires attestent l'absence d'effet et de commit concurrent ; reprise seulement après revalidation ;
+- PARTIAL : certains effets sont commis ; seuls les effets manquants peuvent être récupérés selon leur contrat ;
+- INDETERMINATE : preuve absente, inaccessible, périmée ou non attribuable ; état non mutatif ;
+- CONTRADICTORY : attestations incompatibles ; état isolé jusqu'à résolution autorisée.
+
+Ces libellés sont conceptuels, pas des valeurs API définitives. Le client ne choisit pas la conclusion et ne force pas la reprise. Il reçoit un état explicite, sans promesse de succès/échec lorsque les preuves sont indéterminées. Autorités, critères et frontières Trade/Battle sont définis dans le protocole cloud sync §22. SYNC-57 à SYNC-64 restent documentaires ; aucun format de preuve ni délai de résolution n'est fixé.
