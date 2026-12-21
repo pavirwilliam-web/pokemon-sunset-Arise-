@@ -231,3 +231,14 @@ Avant d'affirmer que le cycle de suppression/rétention est suffisamment spécif
 
 **Dépendances :** arbitrages propriétaire/produit, politique d'identité, contrats d'échange et de combat, choix techniques P4 et preuves P5. Les données du scénario et du Pokédex ne sont pas nécessaires pour définir ces invariants de cycle de vie.
 
+
+
+## 13. Préservation du fencing après restauration d'infrastructure
+
+Une restauration de snapshot peut remettre en ligne un état de compte, profil ou installation antérieur à une demande de suppression, une révocation ou un fencing déjà effectif. Le snapshot restauré ne peut pas annuler cette barrière.
+
+Avant toute réouverture des écritures ou accès protégés, le service doit vérifier l'état courant de suppression/révocation auprès de l'autorité retenue par DEC-47. Si cette autorité est indisponible, si les preuves sont contradictoires ou si le fencing ne peut pas être établi, le périmètre concerné reste isolé et non mutatif. Les opérations et événements retardés ne peuvent pas recréer un profil, réactiver une installation ou promouvoir une candidate après fencing.
+
+Cette règle s'applique aussi aux restaurations partielles et aux reprises de messages/outbox/inbox. La collecte d'orphelins ne doit pas être lancée sur un inventaire restauré incomplet avant réconciliation des références et des effets métier.
+
+**Limite :** aucune autorité physique, aucun registre/journal, génération, délai, procédure de reprise ou rétention n'est choisi. DEC-47 reste ouverte ; règle documentaire non implémentée et non testée.
