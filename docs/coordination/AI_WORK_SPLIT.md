@@ -305,3 +305,39 @@ Limites obligatoires pour IA2 :
 5. Le propriétaire examine et valide l'architecture.
 6. Aucun développement, prototype moteur ou intégration n'est autorisé avant validation de l'architecture et GO explicite du propriétaire.
 7. Le scénario/Pokédex régional seront intégrés dès réception et viendront compléter les données dépendantes du contenu, sans invalider les principes d'architecture déjà validés.
+---
+
+## Complément de mission — faisabilité multijoueur et multiplateforme (21 décembre 2026)
+
+Ce complément précise la mission d'audit IA2 déjà préparée. Il ne signifie pas que la mission a été transmise, acceptée ou commencée. Le propriétaire doit la transmettre manuellement.
+
+### Axes supplémentaires à auditer
+
+1. **Comptes multiplateformes** : possibilité d'utiliser la même identité sur navigateur et APK, authentification, récupération de compte, gestion des sessions et séparation compte/profils/appareils.
+2. **Sauvegarde cloud** : synchronisation multi-appareil, stockage, versionnement, conflits, reprise après interruption, sécurité et fonctionnement dégradé/hors ligne.
+3. **Échanges Pokémon** : transactions atomiques et autoritaires, prévention des duplications/pertes, confirmations, déconnexion et traçabilité.
+4. **Combats en ligne** : compatibilité navigateur/Android, transport, synchronisation des actions, modèle d'autorité, latence, abandon, reconnexion et intégrité des résultats.
+5. **Présence dans le monde** : sessions partagées, invitations, visibilité, synchronisation des avatars et positions, capacité à conserver une simulation individuelle de chaque campagne.
+6. **Sessions locales Android** : hébergement par un joueur, découverte et connexion Wi-Fi local ; étudier Bluetooth séparément, ses API, permissions et limites.
+7. **Backend et exploitation** : comparer les options de services indépendants du moteur pour identité, stockage, transactions, matchmaking/présence et sécurité ; relever coûts, quotas, régions, maintenance, dépendance fournisseur et possibilités d'export.
+8. **Compatibilité du workflow** : administration et maintenance de ces services depuis le workflow iPhone/cloud envisagé ; tâches nécessitant un ordinateur ou une console d'administration externe.
+
+### Invariant non négociable à évaluer
+
+Le concept de **Présence parallèle** : plusieurs joueurs peuvent se voir dans un espace partagé, mais chacun conserve une campagne strictement indépendante. La présence d'un visiteur ne doit pas déclencher ou modifier les quêtes, dialogues, PNJ, événements, rencontres, inventaire, équipe, Pokémon ou sauvegarde de l'hôte, et inversement. Seules les interactions sociales explicitement autorisées sont communes. L'audit doit vérifier si les candidats permettent de maintenir cette isolation et identifier les risques ; il ne doit pas simplifier cette exigence en coopération narrative partagée.
+
+### Format attendu dans le rapport IA2
+
+Ajouter une matrice dédiée avec, pour chaque capacité : preuve officielle ou essai documenté, compatibilité navigateur, compatibilité Android, dépendance à un backend externe, statut (confirmé/partiel/non vérifié/absent), limites, coût/effort et risques. Séparer les capacités natives du moteur de celles qui exigeraient un service externe ou du développement spécifique.
+
+Évaluer Wi-Fi local comme priorité d'étude et Bluetooth comme option distincte. Ne pas déclarer une fonction réalisable sur la seule base d'une API théorique : préciser les restrictions des navigateurs mobiles et des versions Android réellement documentées.
+
+### Limites inchangées
+
+- Aucun code, prototype, service, compte ou infrastructure à créer.
+- Aucun moteur ou fournisseur à choisir à la place du propriétaire.
+- Aucun asset à modifier/importer.
+- Aucun contenu narratif ou régional à inventer.
+- Aucune modification des documents d'architecture de ChatGPT sans coordination.
+- Aucun travail sur Toryguite.
+- Les essais pratiques restent soumis à validation de l'architecture et autorisation explicite.
