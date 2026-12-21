@@ -248,3 +248,28 @@ La revue croisée P2.08 a relevé une différence de précision entre le protoco
 **Limite restante :** cette harmonisation fixe la garantie métier, pas le mécanisme de transaction physique. La base de données, le contrôle de concurrence, le fencing éventuel, le stockage des candidates et la rétention restent à sélectionner et à démontrer en P4/P5. Aucun test n'a été exécuté.
 
 **Statut P2.08 :** écart documentaire identifié et corrigé ; revue croisée globale des contrats et décisions techniques toujours ouverte. Aucun changement du décompte de clôture P2.
+
+
+## 13. Complément P2.09 — transactions d'échange Pokémon
+
+Le contrat détaillé `POKEMON_TRADE_TRANSACTION_CONTRACT.md` approfondit NET-05 et les garanties de cohérence des collections. Il complète sans les remplacer `CLIENT_SERVICE_CONTRACTS.md` §5.4, `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` §7.1 et `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md`.
+
+### 13.1 Correspondance exigences / garanties
+
+| Garantie | Référence | Exigences / menaces | État documentaire |
+|---|---|---|---|
+| Identité, propriété et autorisation des deux profils | Contrat échange §§2, 7 ; contrat identité/profils §§2–5 | NET-01, NET-02, NET-13 ; TH-IDP-01/03, TH-PRO-01 | Règles définies ; fournisseur et preuves techniques ouverts. |
+| Propriété et disponibilité des deux Pokémon au commit | Contrat échange §§5, 7 | NET-05, NET-13 ; menaces de fraude/propriété à maintenir dans le modèle transactionnel | Revalidation au point d'effet exigée ; aucun contrôle exécuté. |
+| Double confirmation de termes versionnés | Contrat échange §§3, 6 | NET-05, NET-14 | Consentement lié à `terms_version` ; UX et transport ouverts. |
+| Réservation et concurrence | Contrat échange §§4–5, 10 | NET-05, NET-14 | Réservation exclusive et course expiration/commit spécifiées ; durée et stockage ouverts. |
+| Commit tout-ou-rien | Contrat échange §8 ; persistance §6 | NET-05, NET-14 | Garantie métier explicite ; transaction physique/coordination non choisie. |
+| Idempotence et reprise | Contrat échange §9 ; client/service §§4, 8 | NET-05, NET-14 | Identifiants stables et empreinte de charge exigés ; rétention à arbitrer. |
+| Confidentialité et audit | Contrat échange §11 ; client/service §§9, 11 | NET-13, NET-15 | Liste blanche et journaux minimaux documentés ; rétention et contrôles pratiques ouverts. |
+
+### 13.2 Cas de conformité futurs
+
+Les cas TRADE-01 à TRADE-14 du contrat détaillé doivent être repris dans une future campagne P5/P9, après choix de la pile et GO pratique distinct. Ils couvrent notamment la propriété inter-comptes, la réservation concurrente, la confirmation de termes, les modifications après confirmation, la déconnexion avant/après commit, la course expiration/commit, la révocation, l'idempotence, l'échec partiel et la confidentialité.
+
+Les règles d'éligibilité métier et les effets éventuels d'un échange restent dépendants de P1 ; les cas correspondants ne doivent pas inventer une règle Pokémon non validée.
+
+**Statut P2.09 :** contrat transactionnel détaillé et traçabilité documentaire publiés ; revue croisée finale avec les contrats et le modèle de menaces à poursuivre. Aucun code, test, POC ou mécanisme transactionnel réel n'a été réalisé.
