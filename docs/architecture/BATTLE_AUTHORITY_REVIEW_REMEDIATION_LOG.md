@@ -181,3 +181,12 @@ Le pack V1.15 et `B5_AI_INFORMATION_ACCESS_MATRIX.md` détaillent la frontière 
 La matrice `B5_AI_TACTICAL_DECISION_MATRIX.md` documente le pipeline de sélection et 14 fixtures supplémentaires raccordées à BA-GAME-13. Le filtre de légalité précède le scoring ; le moteur revalide toujours la commande. Les familles couvertes incluent attaques, statuts, boosts, soins, changements, objets, doubles, Méga, profils sauvages, départage RNG et équité.
 
 **Réserves non closes :** pondérations et seuils, probabilités de changement, politique d'objets, sélection tactique des Pokémon sauvages, horizon d'anticipation, profils concrets, scouting et rétention des révélations. La cible Run & Bun est un objectif de validation future, pas une performance démontrée. Aucun test/benchmark/POC n'a été exécuté.
+
+
+## 14. Addendum P2.10 — extension des fixtures protocolaires BA-02 à BA-05/CR-06 (pack V1.17)
+
+La revue du contrat détaillé et du corpus CR-10 a montré que les clauses BA-02 à BA-05 existaient, mais que plusieurs interleavings critiques méritaient des fixtures distinctes : les deux gagnants possibles de la course expiration/finalisation, les points d'effet fencing, le crash avant publication, l'accusé consommateur perdu après application durable, la reprise de séquence après reconnexion et le commit d'un résultat scellé après expiration du bail d'exécution.
+
+Le pack V1.17 ajoute ces cas au §23. Le catalogue CR-10 ajoute BA-CR02-02/03, BA-CR01-03, BA-CR08-02/03, BA-CR04-03 et BA-CR06-02. Les attentes restent alignées sur les clauses existantes du contrat (§§3, 5, 6.3, 11 et 12.1) ; aucune règle métier nouvelle, technologie ou politique de délai n'est introduite.
+
+**Statut :** couverture documentaire des races et reprises renforcée ; BA-06 demeure partiel, P2.10 reste ouverte. Les preuves physiques de concurrence, fencing, stockage, outbox/inbox et transaction sont P5-only. Aucun test, POC, implémentation ou validation pratique n'a été effectué.
