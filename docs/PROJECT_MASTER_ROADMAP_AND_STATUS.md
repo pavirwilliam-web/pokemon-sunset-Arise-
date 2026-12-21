@@ -248,3 +248,15 @@ La revue [P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md](architecture/P2_10_BATTLE_AUTH
 Une contradiction documentaire BA-07 a été corrigée : la formule des Primas était déjà approuvée dans B1, contrairement à DEC-40 et à certaines lignes historiques du contrat. Le pack [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) documente les frontières N=97–100 et les exemples/états de participation B4. Les propositions d'arrondi Multi Exp demeurent conditionnelles à l'approbation du propriétaire.
 
 **État :** BA-07 résolu documentairement ; BA-06 partiellement avancé et toujours ouvert. P2.10 reste non clôturée. P2 reste officiellement à 4/19. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
+
+
+## 17. Extension des fixtures Battle Authority B2/B3/B6 — 21 décembre 2026
+
+Le pack [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) a été étendu (V1.1) et le [catalogue CR-10](architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) raccordé :
+- B2 : K.-O. simultané, défaite équipe complète, dresseur déjà battu et frontière de sauvegarde stable ;
+- B3 : utilisation d'une Potion consommant l'action, objet sans effet, action indépendante en double et interdiction de soin contre Dominant ;
+- B6 : vecteurs numériques de capture en combat sans capture critique et exemples numériques de capture directe.
+
+Ces fixtures sont dérivées des SHA sources indiqués dans le pack. Elles définissent des attentes documentaires, pas des résultats d'exécution. BA-06 reste ouvert pour les formats/restrictions B1, la couverture B2/B3 complémentaire, B5, B7/B8 et les cas génériques d'autorité, de reprise et de commit.
+
+**État officiel inchangé :** P2.10 ouverte ; P2 reste 4/19. Aucun test, POC, benchmark ou intégration n'a été exécuté.
