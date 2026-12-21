@@ -570,3 +570,15 @@ Publication de l'extension CC0 **Puny Trees** de MarmadileManteater, qui ajoute 
 **Précaution d'assemblage :** l'auteur présente Puny Trees comme extension de Puny Characters. Il est conservé comme feuille supplémentaire de végétation ; aucune compatibilité automatique avec tous les autotiles Puny World n'est présumée.
 
 **État réel des ressources monde :** trois feuilles CC0 sont désormais présentes (Puny World, Puny Dungeon, Puny Trees). Elles constituent une base de départ, pas un kit complet de cartes. Les autres besoins — diversité des bâtiments Pokémon, intérieurs, meubles, biomes, transitions, rochers/props et effets — restent à couvrir. Aucun montage de carte ni test moteur n'a été effectué.
+
+
+## 40. Récupération d'une feuille candidate pour maisons et intérieurs — 21 décembre 2026
+
+- Workflow : `.github/workflows/import-modern-houses-candidate.yml`
+- Exécution réussie : https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50869020111
+- Fichier récupéré : `assets/tilesets/candidates/cc0/ritpop-modern-houses/tiletest.png` (18 513 octets).
+- Créateur : Ritpop ; source : https://opengameart.org/content/modern-houses-tileset-topdown
+- Licence indiquée par la source : CC0.
+- Provenance, dimensions du fichier et SHA-256 : `docs/third-party/ritpop-modern-houses/ASSET_SOURCES.md`.
+
+**Statut :** la feuille est conservée comme candidate, pas encore validée pour composer les cartes. La source indique un usage top-down et des maisons/intérieurs, mais la grille de tuiles exacte, la palette et la compatibilité avec Puny World doivent encore être vérifiées visuellement avant de la promouvoir dans les tilesets actifs.
