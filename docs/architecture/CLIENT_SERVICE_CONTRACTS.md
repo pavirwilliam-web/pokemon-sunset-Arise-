@@ -1026,3 +1026,23 @@ Si une transaction commune est impossible, un protocole de coordination durable 
 ### 34.5 Vérifications documentaires futures
 
 SYNC-39 à SYNC-45 du protocole cloud sync §20 vérifient reprise après étape partielle, statuts divergents/inconnus, publication prématurée, doublons outbox, compensation non sûre, mutation locale non synchronisée et fencing entre étapes. Ces scénarios ne sont pas exécutés et ne sélectionnent aucune technologie.
+
+
+## 35. Contrat client/services — reprise après restauration d'infrastructure
+
+Après une restauration d'infrastructure, le client ne doit pas interpréter un statut d'opération, un accusé, un curseur ou une notification restaurés comme une preuve suffisante de l'état métier. Tant que la réconciliation n'est pas achevée, le service concerné expose un état de reprise/indisponibilité non mutatif et ne confirme aucune nouvelle opération protégée.
+
+Le service propriétaire/coordinateur doit :
+- identifier le périmètre et le contexte de restauration ;
+- conserver l'identité stable et l'empreinte de chaque opération connue ;
+- établir les effets attendus et leurs domaines propriétaires ;
+- recueillir les preuves durables des effets, événements publiés/consommés et checkpoints/cursors ;
+- reconstruire le statut global seulement après rapprochement suffisant ;
+- isoler les états partiels, inconnus ou contradictoires ;
+- maintenir les fences de suppression/révocation et empêcher le rejeu produisant un double effet.
+
+Un événement ancien ou redélivré ne peut pas être présenté comme une opération nouvelle. Le client reçoit un résultat explicite : état réconcilié, reprise en cours/non mutative, ou résultat indéterminé nécessitant une récupération. Aucun succès, échec définitif ou rollback métier ne doit être annoncé sur la seule base d'un snapshot restauré.
+
+Les règles spécialisées demeurent prioritaires pour les effets métier : Trade dans `POKEMON_TRADE_TRANSACTION_CONTRACT.md`, combat/récompenses dans `BATTLE_AUTHORITY_DETAILED_CONTRACT.md`, et restauration de branche de campagne dans le protocole cloud sync §18. Le client ne doit pas déclencher de seconde remise, de seconde récompense ni de recul de tête.
+
+SYNC-46 à SYNC-56 du protocole §21 constituent les vérifications documentaires futures. Elles ne sont pas exécutées et ne définissent aucun code API, délai de reprise, RPO/RTO ou technologie.
