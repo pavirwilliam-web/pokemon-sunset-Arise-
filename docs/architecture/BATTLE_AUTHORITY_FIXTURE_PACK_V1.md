@@ -21,7 +21,7 @@
 |---|---|---|
 | B1 — formats and encounter rules | `docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` | `f9d3536d9bffff53faf430e62a279f0658bfb5d9` |
 | B4 — rewards and progression | `docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` | `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c` |
-| Battle Authority contract | `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `a86a2978e25b9a3c11d103370abfb3f5061e339e` |
+| Battle Authority contract | `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `b33540b8b77ba1728c71ededf94793f689c0f8a8` |
 | CR-10 catalogue at pack creation | `docs/architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `5aef679a05a3cfd556f32413baa69a97d17fb8ee` |
 
 If a source blob changes, these fixtures must be reviewed and re-versioned before reuse.
@@ -626,3 +626,10 @@ The V1.18 documentary extension connects previously separate domain fixtures at 
 These cases test cross-domain traceability on paper only. They do not settle B2's full turn scheduler, B4 owner-dependent rounding, B5 tactical calibration, B7/B8 roster/assets/runtime, or P1.16 scenario content. No scenario species, trainer teams, item/reward catalogues or map data are introduced.
 
 **Status:** BA-06 remains partial; P2.10 remains open. No executable test, POC, benchmark, simulator integration, concurrency proof or practical validation has been performed.
+
+
+### Manifest refresh — V1.19 — 21 December 2026
+
+The Battle Authority contract source hash in §2 was refreshed after the documentary references to the current V1.18 corpus were corrected. The pinned contract blob is now `b33540b8b77ba1728c71ededf94793f689c0f8a8`. The B4 source blob remains `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c`; the Multi Exp contract wording was rechecked against B4 §2.2. BA-01 remains reconciled at the documentary level. This refresh updates provenance only; it does not change gameplay rules or turn conditional B4 proposals into approved rules.
+
+No tests, POC, implementation, or runtime validation were performed.
