@@ -448,3 +448,10 @@ Publication de [BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md](architecture/BA
 Les garanties déjà documentées (identité/hash de commande, séquences participant, fencing, outbox/rejeu, course expiration/finalisation et commit terminal) sont reconnues comme existantes ; aucune fixture redondante n'a été ajoutée. Trois lacunes de précision sont isolées : réservation atomique d'un même `command_id sous soumissions simultanées, atomicité effet métier/inbox côté consommateur, et récupération d'un trou ou d'un événement hors ordre. La rétention post-combat des commandes reste à arbitrer.
 
 **Statut officiel inchangé :** P2.10 reste ouverte, BA-06 reste partiel et P2 reste à 4/19 sous-étapes clôturées. Aucun code, test, POC, benchmark, intégration ou validation pratique n'a été réalisé.
+
+
+## 34. Proposition d'addendum protocolaire Battle Authority — 21 décembre 2026
+
+Le contrat détaillé [Battle Authority §26](architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md) propose des règles pour la réservation atomique des commandes, l'effet consommateur couplé à l'inbox/cursor et la récupération des séquences d'événements manquantes. Ces règles restent explicitement **en attente d'approbation du propriétaire** ; elles ne changent pas le baseline fonctionnel approuvé.
+
+L'audit de traçabilité et la revue croisée ont été alignés sur cette proposition. Aucun nouveau fixture n'a été ajouté avant arbitrage. La rétention post-combat reste à décider. **P2.10 reste ouverte, BA-06 reste partiel ; aucun test, POC, benchmark ou validation pratique n'a été exécuté.**
