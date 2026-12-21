@@ -87,7 +87,7 @@ Le projet n'est donc ni au stade prototype, ni au stade développement du jeu. I
 
 ## 5. Prochaines actions dans l'ordre — sans changer les phases
 
-1. Terminer la revue croisée des corrections P2.07 (identité/profils), soumettre les arbitrages propriétaire DEC-32 à DEC-39 et conserver les choix non décidés comme ouverts.
+1. Poursuivre P2.07 après la revue croisée documentaire publiée : consolider la matrice commune idempotence/statut/rétention, puis soumettre DEC-32 à DEC-39 au propriétaire ; conserver les choix non décidés comme ouverts.
 2. Continuer la fermeture documentaire de P1 : vérifier les systèmes et règles encore incomplets, sans inventer le scénario ni le Pokédex régional.
 3. Continuer P2 : compléter le catalogue CR-10 et les fixtures restantes de BA-06 pour P2.10 ; BA-07 a été résolu par la décision B1 approuvée ; P2.08 dispose maintenant d'un protocole logique de synchronisation et de cas SYNC-01 à SYNC-12, à relire avec les contrats dépendants avant toute proposition de clôture. Poursuivre ensuite les modèles de données, les échanges, la présence, les sessions locales et l'audit architecture.
 4. Mettre à jour les inventaires P3 uniquement à partir des ressources réellement disponibles et des preuves de provenance/licence ; attendre les fichiers du propriétaire pour le scénario et le Pokédex régional.
@@ -335,3 +335,14 @@ Après les modifications de B4 et B5 par Lia numéro deux, les SHA de ces deux s
 - **B5 :** §8.2 précise que l'accès anticipé à l'équipe complète du joueur n'est possible que par un scouting explicitement approuvé et déclaré dans les données de rencontre. La fixture IA par défaut reste alignée sur l'absence de connaissance cachée.
 
 **État officiel :** BA-06 partiel ; P2.10 reste ouverte ; P2 reste 4/19. Aucun test pratique n'a été effectué.
+
+
+## 11. Revue croisée P2.07 — 21 décembre 2026
+
+La revue [P2_07_IDENTITY_PROFILE_CROSS_REVIEW.md](architecture/P2_07_IDENTITY_PROFILE_CROSS_REVIEW.md) a été publiée et le [journal de réconciliation](architecture/IDENTITY_PROFILE_REVIEW_REMEDIATION_LOG.md) actualisé.
+
+**Résultat documentaire :** aucun conflit normatif matériel détecté entre le contrat identité/profils, le flux récupération/liaison, les contrats client/services, le modèle compte/profil, la persistance, la traçabilité NET/SAVE et le modèle de menaces.
+
+**État :** P2.07 reste ouverte. DEC-32 à DEC-39 demeurent des arbitrages du propriétaire. La consolidation commune clé d'idempotence, charge canonique, précondition/version, statut durable, comportement de conflit et rétention reste à faire ; la propagation physique/fencing de révocation dépend des choix techniques ultérieurs. SEC-ID-01 à SEC-ID-10 ne sont pas exécutés et exigent un GO distinct.
+
+Cette revue est documentaire uniquement : aucun fournisseur, protocole, seuil, délai, durée de rétention, code, test ou POC n'a été choisi ou exécuté. Le total officiel P2 reste 4/19 sous-étapes clôturées.
