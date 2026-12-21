@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.10 (documentary)
+# Battle Authority Fixture Pack — V1.11 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.10. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.11. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -115,7 +115,7 @@ Still required:
 - B3 final project item availability and any remaining per-entry coverage from the eventual approved inventory; the documented action families and additional named effects are expanded in §16.
 - B5 a field-level AI observation allow-list and a source-derived decision fixture.
 - B6 exact direct-capture and battle-capture numerical fixtures from its approved formula.
-- B7/B8 compatible and incompatible transformation fixtures from the approved compatibility data.
+- B7/B8 full per-form catalogue reconciliation and any additional species-specific cases; representative interaction fixtures are expanded in §17, but the complete official Mega reference dataset is not embedded in the current functional sources.
 - Generic identity, command, fencing, recovery, result, event, and version fixtures with explicit schema/record IDs; practical concurrency and crash injection remain P5-only.
 - Owner decisions listed in §4.4 and DEC-40 must remain visible; no missing source data is to be invented.
 
@@ -386,3 +386,58 @@ These fixtures intentionally do not invent exact grass encounter tables, vision-
 The B3 fixtures now cover each documented action family and additional named effects, but do not claim that every individual inventory entry is approved for distribution in Sunset Arise. The final item availability, quantities, prices, friendship-system decision and any project-specific value changes remain outside this fixture pack.
 
 **V1.10 status:** B2 encounter triggers, capture failure/prohibition, tie result, boss/guardian restrictions and post-battle persistence have source-derived documentary fixtures. B3 has expanded exact-item and family fixtures for HP, PP, revive, status/confusion, battle-stage boosts, targeting, action timing and exclusions. This remains partial CR-10 documentary coverage; no tests were executed.
+
+
+
+## 17. Addendum V1.11 — B7/B8 transformation interaction fixtures
+
+**Sources rechecked against the source manifest:**
+
+| Source | Repository path | Blob SHA |
+|---|---|---|
+| B7 — Mega Evolution | `docs/battle/GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md` | `e7df55c3abb15b5d6c986fa44e86500538db9639` |
+| B7 — Primal Reversion | `docs/battle/PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md` | `bdee3e41fe5301b422c02ed749dba92ac9cef5dd` |
+| B8 — Form/transformation compatibility | `docs/battle/FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md` | `d84530d52a5b47e14930fe326d447d34a4223eaa` |
+
+The three source blobs match the SHAs already recorded in §9. No new species or regional availability is inferred.
+
+### 17.1 B7 — Mega Evolution activation and state boundaries
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B7-MEGA-DEVICE-MISSING-01` | Pokémon and held Mega Stone are compatible, but trainer has no active Key Stone device. | Request Mega Evolution. | Reject; no form mutation, animation or Mega-use consumption. | B7 §§2.3–2.4. |
+| `BA-FX-B7-MEGA-GEM-WRONG-01` | Trainer has an active device; active Pokémon holds a Mega Stone for a different form/species. | Request Mega Evolution. | Reject; eligibility is checked against the exact species/form-to-stone mapping, not a generic “has a Mega Stone” flag. | B7 §§2–2.1 and B8 §6.1. |
+| `BA-FX-B7-MEGA-ENCOUNTER-DISABLED-01` | Trainer and Pokémon otherwise satisfy all Mega conditions; encounter data explicitly disables Mega Evolution. | Request Mega Evolution. | Reject for the encounter; no state or use counter changes. | B7 §2.3 and §3. |
+| `BA-FX-B7-MEGA-SPEED-ORDER-01` | Mega-capable active Pokémon has a selected legal attack; the Mega form has a different Speed stat from its base form. | Resolve Mega activation and the same-turn action order. | Mega transformation resolves before attacks; the Pokémon still executes its selected attack; the Mega form's Speed is used for the turn's action order under the adopted Gen VII reference. | B7 §§3 and 4.1; B8 §3.4. |
+| `BA-FX-B7-MEGA-INSTANCE-PRESERVE-01` | Pokémon has non-default current HP, PP, level, IVs, EVs, nature and in-battle stat stages. | Mega Evolve. | Preserve individual attributes, current/max HP, PP and existing stat stages; recalculate derived stats from the exact Mega base-stat record; do not apply a generic +100-stat formula. | B7 §§4 and 4.1. |
+| `BA-FX-B7-MEGA-GEM-PROTECT-01` | A compatible Mega Stone is held by its eligible Pokémon. | Apply ordinary item-removal, transfer or consumption effects. | The compatible Mega Stone remains protected and is not removed, transferred, exchanged or consumed by ordinary item-manipulation effects. | B7 §4.2 and B8 §3.2. |
+| `BA-FX-B7-MEGA-STATUS-ACTION-01` | Eligible active Pokémon has a major status or volatile status but has a legal action selected. | Request Mega Evolution. | Status/volatile condition alone does not block Mega Evolution; the condition may still prevent the subsequent attack. Transformation does not cure or reset that condition. | B7 §7.1 and B8 §3.3–3.5. |
+| `BA-FX-B7-MEGA-FREEFALL-BLOCK-01` | Eligible Pokémon is in the airborne phase of Sky Drop / Chute Libre. | Request Mega Evolution. | Reject while the Pokémon is in that state; no Mega-use consumption. | B7 §7.1 and B8 §3.5. |
+| `BA-FX-B7-MEGA-ANIMATION-ONCE-01` | A valid Mega request is accepted; animation may be played, skipped or accelerated. | Process the transformation and visual sequence. | Mechanical form/stat/type/ability changes and post-Mega event are committed once only; skipping frames or replaying presentation cannot reapply mechanics. | B7 §§5.2 and 7; B8 §§3.1 and 3.5. |
+
+### 17.2 B7 — Primal Reversion entry and independence
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B7-PRIMAL-ORB-MISMATCH-01` | Kyogre holds Red Orb, or Groudon holds Blue Orb. | Pokémon enters battle. | No Primal Reversion occurs; only the exact species/orb pair is valid. | Primal §2. |
+| `BA-FX-B7-PRIMAL-ENTRY-HAZARD-01` | Kyogre with Blue Orb or Groudon with Red Orb is about to enter while entry hazards are active. | Resolve the entry sequence. | Entry hazards resolve before automatic Primal Reversion; the Primal weather ability follows the documented entry timing. | Primal §3 and B8 §3.3. |
+| `BA-FX-B7-PRIMAL-NO-MEGA-COUNTER-01` | Trainer has already used its one Mega activation; Kyogre/Groudon with its correct Orb enters later. | Resolve the Primal trigger. | Primal Reversion still occurs automatically and does not consume or depend on the Mega activation counter. | Primal §§3–4 and B8 §§2–3. |
+
+### 17.3 B8 — weather, events and state-layer compatibility
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B8-PRIMAL-WEATHER-REPLACE-01` | Two or more of Primordial Sea, Desolate Land and Delta Stream are eligible to activate during the same battle. | Resolve their ability activations in the actual battle order. | The later eligible special-weather activation replaces the previous special weather; the active weather is not fixed by team-slot order. | B8 §§3 and 3.1. |
+| `BA-FX-B8-WEATHER-ORDER-01` | Multiple weather-setting abilities activate on a simultaneous entry; Speed values and Trick Room state are known. | Resolve ability activation order. | Use the documented ability order (normally faster first, slower first under Trick Room); the last eligible special-weather activation determines the active special weather. | B8 §3.1. |
+| `BA-FX-B8-ORDINARY-WEATHER-NO-OVERRIDE-01` | Primordial Sea, Desolate Land or Delta Stream is active. | An ordinary weather move/ability attempts to replace it. | Ordinary weather does not replace the active special weather; only the documented competing special-weather effects can replace one another. | B8 §3 and §3.1. |
+| `BA-FX-B8-POST-MEGA-REACTION-ONCE-01` | A Mega transformation occurs while one or more eligible post-Mega reactions are pending. | Resolve the accepted Mega transformation and event dispatch. | `onAnyAfterMega` is emitted exactly once; eligible reactions resolve according to their own conditions; visual animation steps do not emit additional events. | B8 §§3.1–3.2. |
+| `BA-FX-B8-STATE-LAYERS-PERSIST-01` | Pokémon has a major status, volatile state, side condition, position condition, weather or terrain with remaining duration. | Mega Evolve or undergo Primal Reversion without switching out. | Existing Pokémon-, position-, side- and field-level states remain; their timers/normal triggers continue; transformation alone does not clean, renew or replay them. | B8 §3.3. |
+| `BA-FX-B8-ORDINARY-FORM-ISOLATION-01` | A species with an ordinary form-changing ability/move/weather condition is included in the roster. | Resolve its ordinary form change. | Apply only its canonical form change; do not emit `onAnyAfterMega`, play the Mega animation or consume the trainer's Mega activation. | B8 §§3.1, 4 and 5. |
+| `BA-FX-B8-FORM-STACK-REJECT-01` | A Pokémon already has one major temporary transformation; another transformation is requested but no explicit species-specific compatibility rule permits stacking. | Attempt to apply the second transformation. | Reject the unsupported combination rather than stacking incompatible form data or overwriting the active form arbitrarily. | B8 §5. |
+| `BA-FX-B8-RELAY-NO-FORM-TRANSFER-01` | A Mega- or Primal-transformed Pokémon uses Baton Pass / Relais. | Resolve the replacement. | Transfer only the stat stages and volatile states defined by Baton Pass; do not transfer the Mega/Primal form, its transformation identity or non-transferable type/ability changes. | B8 §3.4. |
+| `BA-FX-B8-TWO-TURN-STATE-PRESERVE-01` | Pokémon has a valid charge/preparation phase for a two-turn move and may legally Mega Evolve. | Mega Evolve, then resolve the move's next phase. | Transformation does not erase or restart the charge state; the next phase uses the active form's data at its own resolution point. | B8 §3.4. |
+| `BA-FX-B8-MEGAZ-CLASSIC-01` | A Mega Z form is explicitly included by content and all classic Mega conditions are satisfied. | Activate it under Sunset Arise's rules. | Use the classic one-Mega-per-trainer rule; do not import Z-A Mega Force gauge, limited duration, repeated activation or Z-A action cadence. | B8 §3.5 and B7 §2.1. |
+
+These fixtures extend the interaction matrix but do not constitute the complete species/form catalogue. B7 §2.1 defines the official reference scope (including Z-A/Mega Dimension and event forms) while explicitly separating reference-catalogue presence from Sunset Arise availability. The current specifications do not provide a complete, normalized row for every official Mega form, stone, exact stats, type and ability; that dataset remains a content/data deliverable and must not be fabricated here.
+
+**V1.11 status:** representative B7/B8 interaction coverage now includes activation prerequisites, same-turn action order, state preservation, object protection, weather priority, post-Mega event isolation, Primal independence, ordinary form changes, transformation stacking, Baton Pass, two-turn moves and Mega Z exclusions. Full per-form catalogue reconciliation, roster availability, asset rights and runtime simulator compatibility remain open. No tests were executed.
