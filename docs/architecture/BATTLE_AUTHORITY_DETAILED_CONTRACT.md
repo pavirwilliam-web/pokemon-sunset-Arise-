@@ -179,7 +179,7 @@ Les règles personnalisées ne doivent pas être déléguées implicitement à u
 - Méga-Évolution et Primo-Résurgence selon B8 ;
 - Téracristallisation interdite.
 
-**Règles à ne pas inventer :** la matrice Showdown actuellement consultée mentionne pour les champions des Primas l'Arena cinq premiers Pokémon à `min(100, N + 2)` et le sixième à `min(100, N + 3)`. Cette formule doit être réconciliée avec la décision finale du propriétaire avant d'être épinglée dans un ruleset. **Multi Exp (règle B4 faisant autorité) :** lorsque l'objet est actif, chaque Pokémon ayant participé au combat et encore admissible pour le K.-O. concerné reçoit 100 % de son EXP individuelle normale, même s'il a été remplacé avant le K.-O. Les Pokémon n'ayant jamais été envoyés sur le terrain se partagent une enveloppe unique égale à 60 % de l'EXP attribuée au Pokémon participant qui a porté le K.-O. Cette enveloppe est répartie entre les réservistes admissibles ; ce n'est pas un bonus de 60 % par Pokémon. Un Pokémon K.-O. ne reçoit pas l'EXP de ce K.-O. Les EV suivent séparément les règles de participation B4. La formule, les multiplicateurs et les arrondis de l'EXP individuelle restent ceux de B4 ; les arrondis/reliquats de l'enveloppe de réserve restent à préciser selon B4, sans modifier le total plafond de 60 %. B7 reste bloqué par le scénario et le Pokédex régional.
+**Règles à ne pas inventer :** la matrice Showdown actuellement consultée mentionne pour les champions des Primas l'Arena cinq premiers Pokémon à `min(100, N + 2)` et le sixième à `min(100, N + 3)`. B1 étant approuvé par le propriétaire, cette formule est la règle fonctionnelle de référence à épingler dans le ruleset. **Multi Exp (règle B4 faisant autorité) :** lorsque l'objet est actif, chaque Pokémon ayant participé au combat et encore admissible pour le K.-O. concerné reçoit 100 % de son EXP individuelle normale, même s'il a été remplacé avant le K.-O. Les Pokémon n'ayant jamais été envoyés sur le terrain se partagent une enveloppe unique égale à 60 % de l'EXP attribuée au Pokémon participant qui a porté le K.-O. Cette enveloppe est répartie entre les réservistes admissibles ; ce n'est pas un bonus de 60 % par Pokémon. Un Pokémon K.-O. ne reçoit pas l'EXP de ce K.-O. Les EV suivent séparément les règles de participation B4. La formule, les multiplicateurs et les arrondis de l'EXP individuelle restent ceux de B4 ; les arrondis/reliquats de l'enveloppe de réserve restent à préciser selon B4, sans modifier le total plafond de 60 %. B7 reste bloqué par le scénario et le Pokédex régional.
 
 ## 9. État complet, observations publiques et IA (CR-09)
 
@@ -330,7 +330,7 @@ La conformité réelle, la sérialisation du simulateur, les garanties de stocka
 | Délais, abandon, reconnexion et politique d'égalité | À arbitrer par format |
 | Récompenses des combats amicaux, classés, campagne et sessions locales | À arbitrer ; session locale non compétitive par défaut dans la recommandation actuelle |
 | Conservation des traces, accès et contestation | À arbitrer |
-| Règle exacte des niveaux champions Primas l'Arena | Réconciliation propriétaire requise avant ruleset |
+| Règle des niveaux champions Primas l'Arena | Décision propriétaire déjà approuvée dans B1 §§5.1, 5.3 et 9 : cinq Pokémon à `min(100, N + 2)`, sixième à `min(100, N + 3)` ; fixtures de frontière N=97–100 publiées dans `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` |
 | B7 scénario et Pokédex régional | Bloqué en attente des fichiers du propriétaire |
 | Seuils de charge, latence et budget | À définir puis mesurer après GO pratique |
 
@@ -338,9 +338,9 @@ La conformité réelle, la sérialisation du simulateur, les garanties de stocka
 
 **Documenté dans cette version :** invariants, responsabilités, cycle de vie, admission gelée, commandes idempotentes, sémantique des séquences, journal/outbox et reprise, fencing vérifiable au point d'effet, RNG, validation métier, vues privées, versionnement, transport asynchrone, attestation/résultat, commit idempotent et erreurs.
 
-**Non réalisé :** finalisation des fixtures CR-10 (un catalogue initial existe, mais il n'est pas encore complet), arbitrage B1 sur les niveaux près du plafond, schéma API définitif, code, service Node.js, intégration Nakama/Showdown, choix de stockage/transport, test RNG, test de sérialisation, test de charge, POC, benchmark, déploiement ou validation de sécurité.
+**Non réalisé :** finalisation des fixtures CR-10 (un catalogue initial existe, mais il n'est pas encore complet), vérification future de conformité B1 sur les niveaux près du plafond, schéma API définitif, code, service Node.js, intégration Nakama/Showdown, choix de stockage/transport, test RNG, test de sérialisation, test de charge, POC, benchmark, déploiement ou validation de sécurité.
 
-**Conclusion :** la spécification documentaire a été corrigée après la revue IA2. BA-01 à BA-05 et BA-08 disposent maintenant de clauses contractuelles plus précises ; BA-06 reste partiel et BA-07 demeure réservé au propriétaire. Le contrat n'est pas techniquement validé, le simulateur n'est pas sélectionné définitivement et l'architecture n'est pas approuvée définitivement.
+**Conclusion :** la spécification documentaire a été corrigée après la revue IA2. BA-01 à BA-05 et BA-08 disposent maintenant de clauses contractuelles plus précises ; BA-06 reste partiel ; BA-07 est résolu par la décision B1 approuvée et ses fixtures documentaires. Le contrat n'est pas techniquement validé, le simulateur n'est pas sélectionné définitivement et l'architecture n'est pas approuvée définitivement.
 
 Aucun développement, POC ou test pratique n'est autorisé par cette publication.
 
@@ -365,4 +365,4 @@ Cette table signifie que chaque lacune a désormais une réponse contractuelle e
 
 ## 18. Mise à jour documentaire — catalogue initial CR-10
 
-Le catalogue [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) a été publié comme base de travail. Il contient des cas d'autorité, d'idempotence, de reprise, de fencing, de versionnement, de confidentialité et de conformité B1–B8. Les fixtures source/versionnées restent à instancier et à relire. **BA-06 reste donc ouvert.** Aucun cas n'a été exécuté et aucune autorisation de test n'est créée.
+Le catalogue [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et le [pack de fixtures V1](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) ont été publiés comme base de travail. Il contient des cas d'autorité, d'idempotence, de reprise, de fencing, de versionnement, de confidentialité et de conformité B1–B8. Les fixtures source/versionnées restent à instancier et à relire. **BA-06 reste donc ouvert.** Aucun cas n'a été exécuté et aucune autorisation de test n'est créée.
