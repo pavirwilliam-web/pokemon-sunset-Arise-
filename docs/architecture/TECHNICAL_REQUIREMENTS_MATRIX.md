@@ -163,3 +163,30 @@ L'audit IA2 `IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md` et sa vérification croisée 
 - WebRTC et WebSocket sont des options de transport, pas une autorité de combat ni une solution métier complète.
 
 **Statut général :** audit documentaire terminé ; aucun fournisseur, protocole ou transport sélectionné par IA2 ; aucun service connecté, test, prototype ou POC réalisé. Chaque ligne NET reste à valider dans le produit après autorisation distincte.
+
+## 10. Traçabilité des cibles techniques et arbitrages propriétaire
+
+Le document `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md` devient la référence pour distinguer les décisions produit des mesures techniques futures. La table ci-dessous relie ces arbitrages aux exigences existantes afin d'éviter les seuils isolés ou contradictoires.
+
+| Arbitrage | Exigences principalement concernées | Ce que la décision débloque | Ce qu'elle ne prouve pas |
+|---|---|---|---|
+| OWNER-TGT-01 — Appareils minimaux | NFR-PLAT-01 à 06, NFR-PERF-01 à 05, PERF-01/02 | Matrice d'appareils de référence et priorités de compatibilité | Que le moteur tient les performances sur ces appareils |
+| OWNER-TGT-02 — Navigateurs | NFR-PLAT-01, 02, 05 | Matrice de navigateurs et versions à examiner | Compatibilité réelle de toutes les fonctions |
+| OWNER-TGT-03 — Fluidité | NFR-PERF-01 à 05, NFR-STAB-02 | Objectifs de qualité à mesurer | FPS ou stabilité réels avant benchmark autorisé |
+| OWNER-TGT-04 — Taille/installation | NFR-ASSET-01 à 05, NFR-PLAT-03, PERF-01 | Enveloppes produit pour Web, mises à jour et APK | Taille réelle des builds et ressources |
+| OWNER-TGT-05 — Multijoueur | NFR-NET-01 à 10, NET-05 à 12, NFR-ARCH-01 à 09 | Scénarios de capacité par type de session | Capacité simultanée, latence ou coût réel |
+| OWNER-TGT-06 — Budget | NFR-MAINT-07, RISK-08, RISK-15 | Plafond de dépense et compromis d'exploitation | Facture réelle sous charge de production |
+| OWNER-TGT-07 — Hors ligne | NFR-DATA-04 à 07, NFR-OFF-01 à 03, SAVE-01 à 05 | Périmètre fonctionnel hors connexion et reprise attendue | Persistance effective de chaque navigateur/moteur |
+| OWNER-TGT-08 — Session locale Android | NFR-NET-07/08, NET-07/08, NFR-SEC-10 | Périmètre minimal et contraintes d'usage local | Interopérabilité, découverte ou stabilité Wi-Fi/Bluetooth |
+| OWNER-TGT-09 — Conservation/récupération | NFR-DATA-01 à 07, NFR-MAINT-06, SAVE-03 à 05 | Politique de rétention et objectifs de récupération | Durées et coûts réels de restauration |
+| OWNER-TGT-10 — Confidentialité sociale | NFR-NET-10, NFR-SEC-07 à 10, NET-10 à 15 | Valeurs par défaut de visibilité et règles sociales | Sécurité effective sans revue et tests autorisés |
+
+### Règles de traçabilité
+
+- Une décision propriétaire doit référencer les exigences qu'elle influence ; elle ne les valide pas automatiquement.
+- Une exigence « à mesurer » reste dans cet état tant qu'une preuve reproductible n'a pas été produite.
+- Une mesure ne peut pas être transformée en seuil accepté sans approbation explicite du propriétaire.
+- Si une décision modifie le périmètre, les exigences et les contrats concernés doivent être révisés ensemble.
+- Les identifiants OWNER-TGT ne sont pas des décisions prises : ils sont des questions structurées encore ouvertes.
+
+**Statut :** consolidation documentaire uniquement ; aucun seuil, appareil, navigateur, budget ou nombre de joueurs n'est approuvé par cette table. Aucun test ni POC n'a été exécuté.
