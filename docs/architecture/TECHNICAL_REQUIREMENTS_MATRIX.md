@@ -229,3 +229,12 @@ Ces exigences complètent SAVE-01 à SAVE-05 sans modifier leur portée. Leur so
 - [Menaces identité/profils/sauvegardes — suppression](IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md) §10
 
 SAVE-06 à SAVE-12 complètent maintenant le lien entre cycle de suppression et exigences futures. Les contrôles restent documentaires ; aucune validation pratique n'est acquise.
+
+### Contrats opérationnels associés à SAVE-06 à SAVE-12
+
+- [Client/services — suppression et statut consultable](CLIENT_SERVICE_CONTRACTS.md) §27
+- [Identité/profils — autorisation et états de suppression](IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md) §12
+- [Modèle compte/profil/sauvegarde — propriété et cycle de vie](ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md) §16
+- [Traçabilité exigences, contrats et preuves](REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md) §14.2
+
+Les états publics de suivi ne doivent pas être confondus avec les états internes du profil ou la preuve de purge physique. Les vérifications DEL-API-01 à DEL-API-08 et ID-DEL-01 à ID-DEL-09 restent futures et non exécutées.
