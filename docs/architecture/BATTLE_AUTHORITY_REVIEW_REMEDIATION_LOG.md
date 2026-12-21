@@ -1,0 +1,57 @@
+# Journal de réconciliation — revue IA2 Battle Authority
+
+**Projet :** Pokémon Sunset Arise  
+**Date :** 21 décembre 2026  
+**Sous-étape :** P2.10 — Autorité et architecture des combats en ligne  
+**Rapport source :** [IA2_BATTLE_AUTHORITY_CONTRACT_REVIEW.md](IA2_BATTLE_AUTHORITY_CONTRACT_REVIEW.md)  
+**Contrat corrigé :** [BATTLE_AUTHORITY_DETAILED_CONTRACT.md](BATTLE_AUTHORITY_DETAILED_CONTRACT.md)  
+**Nature :** corrections documentaires uniquement ; aucun code, POC, test, benchmark, intégration ou déploiement.
+
+## 1. Résultat de la réconciliation
+
+La revue IA2 avait conclu à un contrat cohérent avec réserves importantes. Le constat bloquant BA-01 et plusieurs réserves majeures ont été traités dans une nouvelle version documentaire du contrat détaillé.
+
+La correction ne vaut pas validation technique. P2.10 reste ouverte jusqu'à la constitution du catalogue CR-10, à la résolution ou à l'arbitrage des réserves restantes, et à la revue de cohérence des documents dépendants.
+
+## 2. Suivi des constats IA2
+
+| ID | Constat initial | Traitement documentaire actuel | Statut |
+|---|---|---|---|
+| BA-01 | Le contrat attribuait l'EXP au seul Pokémon actif et contredisait B4. | §8 corrigé : chaque participant admissible reçoit 100 % de son EXP individuelle ; les réservistes se partagent une enveloppe unique de 60 % calculée sur l'EXP du participant ayant mis K.-O. ; les Pokémon K.-O. ne reçoivent pas l'EXP du K.-O. concerné. | **Corrigé dans le contrat — relecture croisée à faire** |
+| BA-02 | Course entre expiration, RESULT_PENDING et commit. | §3 et §12.1 précisent la transition sérialisée : avant scellement, l'expiration peut gagner ; après scellement en RESULT_PENDING, le commit reste récupérable et l'expiration ne peut plus invalider le résultat. | **Traité documentairement — preuve pratique future** |
+| BA-03 | Fencing exigé mais pas imposé au point d'effet. | §6.3 exige l'époque de fencing sur mutations, séquences, journal/outbox et commits ; contrôle atomique au point de persistance/effet ; invalidation des anciens propriétaires. | **Traité documentairement — preuve pratique future** |
+| BA-04 | Publication/rejeu des événements et déduplication insuffisamment spécifiés. | §11 définit journal/outbox durable, identifiants stables, curseurs/accusés, livraison au moins une fois, déduplication consommateur et récupération par état versionné. | **Traité documentairement — technologie ouverte** |
+| BA-05 | Sémantique des séquences client incomplète. | §5 définit portée par combat/participant, compteur strictement croissant, gaps permis, conflits de séquence, sérialisation des requêtes concurrentes et reprise après reconnexion. | **Traité documentairement — preuve pratique future** |
+| BA-06 | Corpus CR-10 trop générique, sans fixtures et résultats détaillés. | §14 conserve les familles de tests ; un catalogue détaillé versionné reste à produire avec préconditions, fixtures, actions, résultats attendus et preuves reliés aux spécifications B1–B8. | **Ouvert — priorité suivante** |
+| BA-07 | Règle des niveaux des champions Primas près du plafond de niveau à arbitrer. | Aucune règle inventée ni modifiée. La question est maintenue dans les arbitrages réservés au propriétaire. | **En attente du propriétaire** |
+| BA-08 | Cycle de vie de l'attestation et des clés insuffisamment détaillé. | §12.2 fixe les exigences d'identité de service, autorisation, rotation, chevauchement, révocation et vérification des attestations historiques ; mécanisme/fournisseur restent ouverts. | **Traité documentairement — technologie ouverte** |
+
+## 3. Référentiel EXP à préserver
+
+La règle source est B4 §2.2. Le contrat ne doit pas la simplifier en « Pokémon actif » ou en « Pokémon ayant porté le K.-O. seulement ».
+
+- Chaque Pokémon ayant participé au combat reçoit sa propre EXP individuelle normale pour chaque K.-O. auquel il est admissible, même s'il a été remplacé avant le K.-O.
+- Un Pokémon K.-O. ne reçoit pas l'EXP du K.-O. concerné.
+- Les Pokémon jamais envoyés sur le terrain se partagent une enveloppe de 60 % de l'EXP attribuée au participant qui a porté le K.-O.
+- Les 60 % constituent une enveloppe unique répartie entre les réservistes admissibles, pas 60 % par réserviste.
+- Les EV sont attribués selon la règle distincte de participation B4.
+- Les arrondis et reliquats de l'enveloppe de réserve restent à préciser selon B4 ; aucun test ne doit changer le plafond global de l'enveloppe.
+
+## 4. Travaux encore requis pour P2.10
+
+1. Créer le catalogue CR-10 détaillé avec cas versionnés, préconditions, données de test provenant des règles sources, commandes/événements et résultats attendus.
+2. Relier chaque cas aux clauses B1–B8 et aux exigences CR correspondantes.
+3. Marquer explicitement les cas impossibles à instancier avant réception du scénario/Pokédex régional.
+4. Demander au propriétaire l'arbitrage B1 relatif aux niveaux adaptatifs proches du plafond 100, sans le déduire d'une formule partielle.
+5. Effectuer une revue croisée du contrat corrigé avec B4, le contrat interservices, le modèle d'autorité, la persistance et la matrice des responsabilités.
+6. Préparer les critères de preuve P5, sans les exécuter avant un GO pratique distinct.
+
+## 5. Portes de validation non franchies
+
+Les éléments suivants restent non prouvés : sérialisation/restauration réelle du simulateur, contrôle et restauration du RNG, fencing effectif, atomicité/durabilité du journal, livraison/rejeu des événements, commit au plus une fois sous concurrence, non-divulgation des vues, conformité réelle B1–B8, latence, capacité et coût.
+
+Aucun test pratique n'a été effectué. Le présent journal n'autorise aucun développement ni POC.
+
+## 6. Historique
+
+- **2026-12-21 :** première réconciliation documentaire après réception du rapport IA2 ; corrections BA-01 à BA-05 et BA-08 intégrées au contrat détaillé ; BA-06 reste ouvert et BA-07 reste réservé au propriétaire.
