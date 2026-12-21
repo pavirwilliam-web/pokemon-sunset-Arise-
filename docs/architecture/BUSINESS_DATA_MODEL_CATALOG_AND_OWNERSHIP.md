@@ -397,6 +397,19 @@ Invariants:
 - Balance cannot become negative unless an explicitly approved mechanic permits it.
 - The architecture does not invent prices, stocks, recipes, or vendor inventories.
 
+
+### 7.4 Item definitions, consumables, key/quest items and storage boundary
+
+**Definition ownership:** Content Catalogue owns versioned ItemDefinition records and their static classification/parameters. This is distinct from any profile-owned quantity, campaign fact or Pokémon-held reference.
+
+**Quantity ownership:** Inventory / Economy owns profile-owned quantities represented by InventoryEntry and the durable operations that acquire, consume or otherwise mutate those quantities. B3 defines the combat-use subset and explicitly excludes key items and items exclusively usable outside combat from combat actions; it does not define the complete out-of-combat inventory or its custody model.
+
+**Campaign relationship:** Campaign / Profile owns quest and progression facts. The reviewed sources do not establish whether a key/quest item is represented as an InventoryEntry quantity, a campaign progression flag/reference, both under a defined non-duplicating relationship, or another approved model. No ownership or duplication rule is inferred here. A quest reward that changes campaign progression remains distinct from a resource/item quantity effect owned by Inventory / Economy.
+
+**Storage boundary:** P1.14 explicitly leaves categories, capacity, stacking, key/quest items, transfer to PC or storage, and out-of-combat acquisition/consumption unresolved. The current PCStorage entity describes Pokémon collection storage; it does not establish that item quantities can be placed in Pokémon PC storage. No item-storage container, capacity, transfer path, stacking rule or persistence behavior is assumed.
+
+The model therefore requires an explicit functional source before fixing: (1) which item classes are quantity-bearing inventory entries versus campaign-state facts; (2) whether key/quest items can be consumed, lost, transferred or retained across quest/campaign transitions; (3) whether any item storage exists outside the carried inventory and how its owner relates to Inventory / Economy; and (4) the stable identity/idempotency and recovery contract for acquisition, consumption and transfer operations. These are open dependencies, not proposed gameplay rules.
+
 ### 7.3 ShopDefinition and CraftingRecipeDefinition
 
 **Owner:** Content Catalogue.
@@ -572,6 +585,7 @@ The following are intentionally not guessed:
 - Held-item custody and quantity semantics across `OwnedPokemon` held-item slots, `InventoryEntry`, item use/removal and Pokémon transfer; the current sources do not yet establish one unambiguous canonical representation or transfer rule.
 - Quest objective-progress identity and cardinality: the current catalogue names `QuestInstance`, `ObjectiveProgress`, `QuestDefinition` and `ObjectiveDefinition`, but does not explicitly define how each progress record is scoped to a quest instance and a versioned objective definition, nor the uniqueness key/cardinality. The source material reviewed does not authorize choosing those constraints; they remain a model decision.
 - Quest reward claim/application identity and recovery: the catalogue distinguishes quest/objective progress conceptually but does not define the stable claim/grant identity, the separate durable stages (completion, eligibility, claim and effect application), the link to EconomyOperation/protagonist experience, or recovery of partially applied cross-domain rewards. B4 defines reward categories but not amounts/tables; no claim policy or physical protocol is inferred.
+- Item classes and storage boundary: Content Catalogue owns item definitions and Inventory / Economy owns quantity-bearing InventoryEntry records, but B3 only defines the combat-use subset. P1.14 leaves out-of-combat consumables, key/quest-item representation, categories, capacity, stacking, PC/storage transfer and acquisition/consumption unresolved. Campaign owns quest/progression facts; the sources do not say whether a key/quest item is an inventory quantity, a campaign fact or a non-duplicating linked representation. PCStorage currently means Pokémon storage, not item storage. No item custody, consumption, transfer or storage rule is inferred.
 - Presence privacy fields, retention and local session capacity.
 - Physical service boundaries, storage technology, indexes, constraints, API envelopes and deployment topology.
 
