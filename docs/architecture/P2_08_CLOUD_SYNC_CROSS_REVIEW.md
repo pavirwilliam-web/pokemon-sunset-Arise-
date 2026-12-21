@@ -239,3 +239,12 @@ Le protocole §17, le contrat client/services §31 et le modèle de persistance 
 - une notification ne confirme jamais à elle seule une sauvegarde, un échange, un résultat de combat ou une suppression.
 
 SYNC-18 à SYNC-24 ajoutent les cas de conformité documentaires correspondants. Aucun transport, format, stockage, délai de rétention ou mécanisme de checkpoint physique n'est choisi. **P2.08 reste ouverte ; aucun test/POC n'a été exécuté.**
+
+
+## 15. Revue complémentaire — restauration des branches et tête courante
+
+La revue des règles existantes a confirmé la préservation des branches conflictuelles et l'interdiction de fusion générique. Un risque résiduel subsistait dans l'expression « restaurer la branche locale comme nouvelle révision » : sans préciser le parent au moment du commit, une implémentation pourrait réactiver une ancienne révision ou écraser une progression arrivée pendant le choix du joueur.
+
+Le protocole §18, le modèle de persistance §4.5 et le contrat client/services §32 précisent désormais que toute restauration est une **nouvelle candidate enfant de la tête cloud courante**, avec source immuable et provenance explicite. La tête est revalidée atomiquement au commit. Si elle a changé depuis la présentation du choix, la résolution échoue sans déplacement de tête et nécessite une nouvelle décision du joueur. La résolution possède sa propre identité/empreinte idempotente et respecte le fencing de suppression.
+
+SYNC-25 à SYNC-29 couvrent la restauration d'une branche ancienne, la course avec une nouvelle tête, la réponse perdue, la réutilisation d'identifiant avec empreinte différente et le fencing concurrent. P2.08 reste ouverte : atomicité physique, politique de rétention, arbitrage UX et validation pratique restent à faire. Aucun test/POC n'a été exécuté.
