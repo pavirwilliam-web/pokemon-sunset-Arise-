@@ -106,3 +106,10 @@ Pour les objets, 47/47 icônes historiques de Méga-Gemmes existent dans les var
 Aucun asset de cinématique Méga/Primo n'a été identifié par le contrôle des chemins. Les GIF de combat Primo ne remplacent pas les animations dédiées de transformation.
 
 **Conséquence :** l'inventaire est plus complet, mais P1.12 reste ouvert : le roster Sunset Arise, les preuves de droits/crédits, l'audit visuel/technique des sprites Primo, les 45 icônes manquantes, les cinématiques et l'intégration restent à résoudre.
+
+
+## 10. Correction complémentaire B5 §8.2 — alignement de la règle d'information
+
+La revue du fixture d'observation IA V1.2 a révélé qu'une phrase d'ouverture de B5 §8.2 affirmait encore que §1.4 permettait aux profils avancés d'exploiter l'équipe complète du joueur. Cette phrase contredisait la correction déjà appliquée à §1.4 et le reste de §8.2. Elle est remplacée : la connaissance complète préalable reste une option proposée, inactive par défaut, et exige une autorisation de scouting explicitement approuvée et déclarée dans la rencontre. B5 §10 continue d'interdire les informations cachées/non révélées hors autorisation explicite.
+
+**Dépendance P2 :** le fixture V1.2 et le catalogue CR-10 référencent le blob SHA précédent de B5. Après cette correction, le responsable P2 devra rafraîchir le manifeste de source/fixture pack vers le nouveau blob SHA. IA2 ne modifie pas les fichiers P2.
