@@ -156,3 +156,8 @@ The B4 and B5 source SHA values in §6 were refreshed to the current repository 
 ### Fixture pack V1.11 update — B7/B8 interaction expansion
 
 `BA-GAME-11` and `BA-GAME-12` now reference the additional B7/Primal/B8 interaction fixtures in pack §17. The B7 Mega, Primal and B8 source blobs were rechecked and match the existing source manifest. This is representative interaction coverage only; the full official per-form catalogue, Sunset Arise roster availability, asset rights and runtime compatibility remain open.
+
+
+### Fixture pack V1.12 update — B4 chronology and EXP vectors
+
+The five B4 fixture IDs previously referenced by `BA-GAME-05` and `BA-GAME-07` are now explicitly defined in pack §18: late entry, switched-out knockout author, Multi Exp disabled Gen V vector, conditional Multi Exp enabled `s=1` vector and sequential knockout/level-up chronology. The B4 source SHA was rechecked and remains unchanged. The `s=1`, late-entry and floor/remainder interpretations remain conditional where B4 marks them as proposals.
