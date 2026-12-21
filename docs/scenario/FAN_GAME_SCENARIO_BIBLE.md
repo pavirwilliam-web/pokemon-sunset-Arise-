@@ -113,9 +113,10 @@ rappelle son nom, une vie passée et un grand flash.
  N               Allié, vit en cohésion avec la nature.                  Avec les nomades
 
  Luc             Rival et compétiteur. Prend le starter que le héros     De ville en ville
-                 n’a pas choisi, le défie aux frontières d’Unovar puis
-                 à la sortie de la 2e ville, et finit champion de la
-                 seconde arène d’Unovar.
+                 n’a pas choisi, le défie à la sortie d’Unovar puis
+                 à la sortie de Johtomne, où le combat est obligatoire
+                 pour progresser ; il finit champion de la seconde
+                 arène d’Unovar.
 
 
 
@@ -289,22 +290,21 @@ fabrication.
 
  Arène      Ville          Champion                             Style d’équipe
 
- 1          Unovar         Terry (Conseil 4 de Sinnoh)          Équilibré, pour apprendre les
-                                                                bases
+ 1          Unovar         Terry                                Équilibré, pour apprendre les bases
 
- 2          Unovar         Luc                                  Arène vide qu’il prend lui-même,
-                                                                ouverte tardivement
+ 2          Cantoroc       Blue                                 Puissance brute et polyvalence
 
- 3          Cantoroc       Blue                                 Puissance brute et polyvalence
+ 3          Hoéna          Edmund Hale                           Imprévisible, le plus difficile
 
- 4          Cantoroc       Elias Corvane (inédit), ancien       Pièges et entraves de terrain
-                           informateur de la Team Rocket
+ 4          Sinneige       Nival ou Marion                       À déterminer selon le vote
 
- 5          Sinneige       Ingrid Vael (inédite), cartographe   Endurance et défense
-                           polaire
+ 5          Johtomne       Elias Corvane                         Pièges et entraves de terrain
 
- 6          Johtomne       Rafe Dunmore (inédit),               Assauts continus, ultra-agressif
-                           commandant du fort
+ 6          Johtomne       Guajava                              Arène formée au deuxième passage
+
+ 7          Hoéna          Ingrid Vael                           Endurance et défense
+
+ 8          Unovar         Luc                                  Arène ouverte tardivement
 
 
 
@@ -316,14 +316,7 @@ fabrication.
 
 ### Page 6 / 60
 
- Arène    Ville        Champion                              Style d’équipe
-
- 7        Johtomne     Marion (Conseil 4 de Johto)           Très résistante, pivots défensifs
-                                                             et contre-attaques
-
- 8        Hoéna        Edmund Hale (inédit), chevalier       Imprévisible, le plus difficile
-                       discret au parler légèrement
-                       britannique
+**La liste canonique complète des huit arènes est désormais présentée page 5.** Cette ancienne table récapitulative est remplacée par la liste canonique ; l'alternative « Nival ou Marion » reste inchangée tant que le vote n'est pas précisé.
 
 
 
@@ -754,7 +747,9 @@ Johtomne, la ville de Peter
  9. La sortie. En repartant vers Unovar, rien ne se passe. En allant vers la ville suivante,
     Guajava l’arrête, le prévient que le concours de sélection sera bientôt lancé et qu’il
     peut y participer. Luc arrive : il cherchait un défi et pense que devenir champion est sa
-    voie. Guajava et Luc entrent dans la ville.
+    voie. Luc affronte obligatoirement le héros pour prouver à Guajava qu’il mérite de
+    participer au concours et de devenir champion. Après ce combat, Guajava et Luc entrent
+    dans la ville.
 10. Le choix libre. Le héros peut continuer vers la ville suivante ou retourner remettre la
     lettre à Watson. Tout cela se joue sous forme de quêtes.
 
@@ -795,8 +790,9 @@ un demandeur, des étapes et éventuellement des embranchements.
 
         ▪ Demandeur : Guajava, à la sortie de la ville.
         ▪ Déroulement : 1) Guajava annonce qu’un concours va sélectionner les
-          champions. 2) Luc arrive et veut participer. 3) Guajava et Luc entrent dans la
-          ville.
+          champions. 2) Luc arrive et veut participer. 3) Luc affronte obligatoirement le
+          héros pour prouver qu’il mérite de participer au concours et de devenir champion.
+          4) Guajava et Luc entrent dans la ville.
 • Quêtes facultatives (celles de Peter). Elles forment une chaîne qui montre peu à peu
   l’autorité de Peter et le malaise de Guajava.
    ◦ Les sentinelles.
@@ -2715,9 +2711,9 @@ Les huit champions des Primal Arenas.
 
  4         Sinneige    Nival ou Marion   Premier tour (vote du colloque)
 
- 5         Johtomne    Rafe Dunmore      Concours de Peter
+ 5         Johtomne    Elias Corvane     Premier tour
 
- 6         Johtomne    Elias Corvane     Second tour (arène de Guajava)
+ 6         Johtomne    Guajava           Second tour (arène formée au deuxième passage)
 
 
 
@@ -2751,6 +2747,10 @@ Monde des hommes (H).
 
  H2      Johtomne, entrée               Combat obligatoire à 5          Guajava
                                         Pokémon
+
+ H2a     Johtomne, sortie               Duel obligatoire : Luc affronte  Luc
+                                        le héros pour prouver qu’il
+                                        mérite le concours
 
  H3      Johtomne, égouts               Trois combats contre les        Sbires Plasma
                                         sbires de la première galerie
