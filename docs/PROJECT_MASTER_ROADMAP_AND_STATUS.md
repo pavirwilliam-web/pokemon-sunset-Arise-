@@ -462,3 +462,10 @@ L'audit de traçabilité et la revue croisée ont été alignés sur cette propo
 Publication de [BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md](architecture/BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md), document compagnon de l'audit §33 et de la proposition d'addendum §34. Il transforme les trois lacunes GAP-01 à GAP-03 en tables de cycle de vie, points de crash/reprise, règles candidates de curseur contigu et décisions propriétaire encore ouvertes.
 
 Le document distingue les effets consommateur transactionnels locaux des effets externes nécessitant idempotence aval ou réconciliation. Il ne choisit aucune technologie, durée de rétention, portée de clé, politique de poison-event ou format de snapshot. Toutes les règles restent des propositions non approuvées ; aucun nouveau fixture n'est ajouté avant arbitrage. **P2.10 reste ouverte, BA-06 partiel, P2 reste à 4/19 ; aucun code, test, POC, benchmark ou validation pratique.** Aucun fichier du scénario n'a été consulté.
+
+## 20. Réconciliation des frontières de domaines P2.03 — 21 décembre 2026
+
+La matrice `architecture/DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §8.1 a été réconciliée avec les contrats Identité/Profils, client/services, persistance et suppression les plus récents. Les points précédemment listés comme des écarts génériques sont maintenant classés selon leur état réel : suppression et fencing logique précisés ; import/restauration avec responsabilités réparties précisées ; révocation revalidée au point d'effet durable ; idempotence et responsabilité par domaine précisées. Restent ouverts la reprise d'une création de profil partielle, la propagation physique du fencing, les garanties physiques transaction/outbox-inbox, la preuve interservices et les politiques de rétention.
+
+Le statut P2.03 a été actualisé dans `PROJECT_P1_P2_SUBPHASES.md`. P2.03 reste ouverte et P2 reste à **4/19** sous-étapes clôturées. Aucun choix fournisseur, schéma API, code, test, POC ou validation pratique n'a été ajouté.
+
