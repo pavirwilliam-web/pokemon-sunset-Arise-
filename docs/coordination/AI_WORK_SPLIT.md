@@ -271,7 +271,7 @@ Livrable de travail ChatGPT : `docs/architecture/ARCHITECTURE_PHASE_WORKPLAN.md`
 
 ### IA numéro 2 — Nouvelle mission proposée : audit indépendant de faisabilité moteurs/outils
 
-Statut : mission préparée pour transmission à IA2 ; elle n'est pas réputée commencée tant qu'IA2 ne l'a pas reçue et acceptée explicitement.
+Statut : TERMINÉE — rapport livré sur `main` dans `docs/architecture/IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md` (commit `6eda0657bd596cd58030f4a7e0269b4c52295bd9`). Le rapport atteste une mission documentaire reçue et exécutée ; aucun test pratique ni choix final de moteur n'en découle.
 
 Objectif : comparer les moteurs, studios et outils pertinents pour construire Pokémon Sunset Arise, en vérifiant leurs capacités à partir de documentation officielle et/ou d'essais documentés existants. Ne pas choisir le moteur à la place du propriétaire.
 
@@ -435,3 +435,12 @@ La revue ChatGPT du livrable IA2 consigné dans `docs/GENERAL_ASSETS_AUDIT.md` �
 **Décision :** troisième mission IA2 acceptée et clôturée au niveau documentaire, avec réserves conservées (notamment révisions immuables des branches Montmoguri, limites de droits, compatibilité UI non testée, données de cartes/scénario/audio hors dépôt et validations techniques futures). Ces réserves ne constituent pas des livrables IA2 non remis ; elles dépendent des arbitrages, fichiers du propriétaire, du choix du moteur ou d'une autorisation pratique ultérieure.
 
 **État global IA2 :** audit général initial, audit technique des sprites humains DS, audit ciblé hors combat, audit multijoueur, revue indépendante A et traçabilité B sont remis. Aucun travail IA2 actif restant n'est identifié. IA2 attend une nouvelle mission explicite. Aucun développement, POC, intégration ou test pratique n'est autorisé par cette clôture.
+
+
+### Mise à jour — audit indépendant moteurs/outils reçu (21 décembre 2026)
+
+Le rapport IA2 `docs/architecture/IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md` est présent sur `main`, publié par le commit `6eda0657bd596cd58030f4a7e0269b4c52295bd9`. Il compare DreamMist, GDevelop, Construct 3 et plusieurs références, ainsi que les workflows iPhone/Web/Android, les sauvegardes, les licences, les coûts et les critères éliminatoires.
+
+**Statut :** mission documentaire livrée. La revue de ChatGPT est consignée dans `docs/architecture/IA2_ENGINE_AND_WORKFLOW_AUDIT_REVIEW.md`. L'audit ne constitue ni un essai sur iPhone, ni un POC, ni une validation technique finale, ni un choix de moteur. La référence provisoire GDevelop + Nakama + candidat Showdown demeure inchangée jusqu'à décision du propriétaire.
+
+IA2 n'a pas de mission active supplémentaire identifiée dans le cadre de cet audit ; toute nouvelle mission distincte doit être autorisée par le propriétaire. Aucun développement, prototype, intégration ou test pratique n'est autorisé par cette mise à jour.
