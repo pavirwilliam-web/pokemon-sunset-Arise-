@@ -31,8 +31,8 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1.11 | Documenté, non clôturé | B5 §1.4 harmonisé avec §§8.2/10 : connaissance complète préalable = option proposée, désactivée par défaut ; seules les informations révélées sont utilisées en attendant l'arbitrage. Politique d'information, profils/poids/seuils et benchmarks restent ouverts. Voir revue croisée P1.11–P1.12 et audit de complétude §§17–19/§24. |
 | P1.12 | Revue de préparation des assets approfondie, non clôturé | B7 §9.1 et audit de complétude §25 : 93 entrées de catalogue Z-A / 87 espèces distinctes vs 97 lignes techniques PokeAPI ; 57 × 4 GIF Showdown présents et 40 × 4 PNG EBDX externes contrôlés techniquement. Aucun import EBDX ; droits/crédits, roster propriétaire, assets Primo/cinématiques et intégration restent ouverts. |
 | P1.13 | Terminé au niveau des règles générales | B8 et matrice de compatibilité ; contenu final du Pokédex, assets et tests restent P3/P5/P9. |
-| P1.14 | Documenté en principes, non clôturé | Marché, bazar et économie réconciliés B2/B3/B4 ; catalogue/prix/stock, vente, fabrication et source détaillée Mew Caf manquent. |
-| P1.15 | Partiellement documenté | Journal, objectifs, validation, récompenses et persistance réconciliés ; cycle de vie complet des quêtes, progression protagoniste et données scénario restent ouverts. |
+| P1.14 | Documenté en principes, non clôturé | Marché, bazar et économie réconciliés B2/B3/B4 ; seule la vente des six objets Pouvoir est précisément attestée pour le Mew Caf ; catalogue/prix/stock, vente, fabrication et autres services Mew Caf restent sans source. |
+| P1.15 | Partiellement documenté | Journal, objectifs, validation, récompenses et persistance réconciliés ; B4 fixe le niveau de Dresseur 1–5, mais ses seuils/récompenses/déblocages, le cycle de vie complet des quêtes et les données scénario restent ouverts. |
 | P1.16 | En attente du propriétaire — préparation terminée | Checklist d'extraction publiée ; scénario et Pokédex régional absents du corpus contrôlé. |
 | P1.17 | En cours | Le présent audit constitue le premier snapshot consolidé ; les écarts doivent être résolus ou attribués avant clôture. |
 
@@ -65,7 +65,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 
 ### 3.4 Économie, quêtes et campagne — P1.14 à P1.16
 - Les Poképièces constituent l'unique monnaie ; B2/B4 distinguent les sources de revenus et les coûts de soin après défaite.
-- Le marché central, le bazar et le Mew Caf sont des circuits distincts. Le document Mew Caf détaillé n'a pas été retrouvé dans `docs/`.
+- Le marché central, le bazar et le Mew Caf sont des circuits distincts. Seule la vente des six objets Pouvoir est précisément attestée pour le Mew Caf dans B4 ; aucun autre service/catalogue n'est présumé.
 - Les quêtes sont journalisées, suivies et validées selon leur type ; les récompenses de quête incluent l'expérience du protagoniste et pas l'EXP directe des Pokémon.
 - B2 et le modèle P2 identifient la conservation des quêtes dans l'état de campagne/profil.
 - Réserves : catalogues commerciaux, règles de cycle de vie des quêtes et scénario/Pokédex manquants.
@@ -112,3 +112,7 @@ Cette consolidation est documentaire. Aucun code, POC, benchmark, test pratique,
 
 ### Mise à jour P1.12 — préparation des ressources
 Le contrôle du catalogue et de MEGA_BATTLE_SPRITES_ASSET_AUDIT.md établit une couverture technique des sprites Méga plus avancée que le seul état « assets à inventorier » : 57 formes × 4 GIF Showdown présents et 40 lignes techniques × 4 PNG EBDX externes contrôlés. Ce constat ne vaut ni autorisation juridique ni intégration. Les ressources Primo et les cinématiques dédiées restent sans dossier équivalent ; P1.12 reste ouvert.
+
+
+### Mise à jour P1.14–P1.15 — précisions de source
+Le Mew Caf ne doit pas être décrit comme disposant d'une documentation dédiée confirmée : seule la vente des six objets Pouvoir est précisément attestée par B4 dans le corpus contrôlé. Pour le protagoniste, le plafond de cinq niveaux est déjà fixé ; les seuils, récompenses et déblocages restent ouverts.
