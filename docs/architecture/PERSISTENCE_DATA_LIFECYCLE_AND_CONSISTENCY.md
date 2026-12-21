@@ -376,3 +376,10 @@ Précisions de cohérence :
 La présente section complète §15 sans choisir de technologie, de rétention, de fournisseur ou de mécanisme de stockage.
 
 **Statut :** alignement documentaire ; journalisation, restauration, transactions et idempotence non testées.
+
+
+## 17. Référence croisée Battle Authority — fixtures et revue P2.10
+
+Les garanties de session, journal, RNG, résultat et commit sont détaillées dans `BATTLE_AUTHORITY_DETAILED_CONTRACT.md`. La revue de cohérence entre les contrats est consignée dans `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md`. Les fixtures B1/B4 du catalogue CR-10 sont versionnées dans `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md`.
+
+Les fixtures sont des données de conformité documentaires ; elles ne constituent ni des enregistrements exécutables ni une preuve que le stockage ou le simulateur satisfait les invariants. Les mécanismes physiques de transaction, outbox/inbox, fencing, snapshots et restauration restent à sélectionner et à prouver après autorisation P5.
