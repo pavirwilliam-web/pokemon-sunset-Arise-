@@ -17,7 +17,9 @@
 | `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | Frontières d'orchestration, du simulateur et du domaine Profil. |
 | `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md` | Recommandation de modèle d'autorité et commit du résultat. |
 | `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 15–17 | Frontières transactionnelles, idempotence, rétention et persistance temporaire du match/résultat. |
-| `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §7 | Autorité du combat et propriété des mutations. |\n| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §§4–6, 14 | Enveloppe, états de commande, anti-rejeu et questions de sécurité interservices. |\n| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 16–17 | Frontières transactionnelles, idempotence, rétention et outbox/inbox récupérable. |
+| `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §7 | Autorité du combat et propriété des mutations. |
+| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §§4–6, 14 | Enveloppe, états de commande, anti-rejeu et questions de sécurité interservices. |
+| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 16–17 | Frontières transactionnelles, idempotence, rétention et outbox/inbox récupérable. |
 | `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §§4–6, 14 | Enveloppe, états de commande, anti-rejeu et questions de sécurité interservices. |
 | `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 16–17 | Frontières transactionnelles, idempotence, rétention et outbox/inbox récupérable. |
 | `SHOWDOWN_CONTRACT_CROSS_REVIEW.md` | Revue initiale Showdown/interservices, antérieure au contrat détaillé. |
