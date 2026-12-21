@@ -281,7 +281,7 @@ Les métriques opérationnelles peuvent compter latences, erreurs, files, repris
 
 ## 14. Corpus de conformité et critères d'acceptation (CR-10)
 
-Le catalogue CR-10 est maintenu dans [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et ses fixtures source-dérivées/protocolaires, avec versions/empreintes, dans [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) (V1.12). Les cas B2/B3 ont été étendus aux déclencheurs/captures/retours et aux effets nommés d'objets ; les cas B7/B8 couvrent désormais davantage de préconditions, d'interactions météo/états et de transformations ; les cinq IDs B4 de chronologie/EXP du catalogue ont été rétablis dans le pack. La séquence tactique complète B2, l'inventaire final B3, le catalogue exhaustif par forme B7/B8 et les dépendances du propriétaire restent à compléter avant de considérer BA-06 clos.
+Le catalogue CR-10 est maintenu dans [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et ses fixtures source-dérivées/protocolaires, avec versions/empreintes, dans [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) (V1.12). Les cas B2/B3 ont été étendus aux déclencheurs/captures/retours et aux effets nommés d'objets ; les cas B7/B8 couvrent désormais davantage de préconditions, d'interactions météo/états et de transformations ; les cinq IDs B4 de chronologie/EXP du catalogue ont été rétablis dans le pack. La séquence tactique complète B2, l'inventaire final B3, la validation des catalogues par forme B7/B8 et de leurs lacunes et les dépendances du propriétaire restent à compléter avant de considérer BA-06 clos.
 
 Avant tout POC, préparer un corpus versionné couvrant au minimum :
 
@@ -385,3 +385,10 @@ Cette extension ne ferme pas BA-06. Le catalogue de référence officiel compte 
 ## 21. Mise à jour documentaire — traçabilité B4 et pack V1.12
 
 Le contrôle des identifiants BA-GAME-05/07 a révélé cinq références B4 manquantes dans le pack. Le §18 V1.12 ajoute les fixtures d'entrée tardive, d'auteur du K.-O. remplacé, de partage Gen V avec Multi Exp désactivé, de partage `s=1` conditionnel avec Multi Exp activé et de K.-O. séquentiels avec montée de niveau. La correspondance catalogue → pack est rétablie. Les décisions B4 concernant l'entrée tardive, `s=1`, l'arrondi et le reliquat restent conditionnelles selon la source. Aucun test n'a été exécuté.
+
+
+## 22. Mise à jour documentaire — catalogues Méga existants et pack V1.13
+
+La relecture a retrouvé les deux catalogues déjà présents dans le dépôt : `MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md` (93 entrées officielles de référence, 87 espèces uniques, 97 lignes techniques PokeAPI) et `MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md` (92 Méga-Gemmes, mappings de formes et Orbes). Le pack §19 ajoute les contrôles de comptage, de mapping, de variants partagés, de la ligne Mistigrix femelle, des cinq talents Z-A non confirmés, de la divergence Méga-Staross et des 45 icônes Z-A absentes.
+
+La réserve n'est donc pas l'absence de catalogue : elle porte sur sa validation, les champs non résolus, le roster réel, les assets/droits et l'intégration. Aucun test n'a été exécuté.
