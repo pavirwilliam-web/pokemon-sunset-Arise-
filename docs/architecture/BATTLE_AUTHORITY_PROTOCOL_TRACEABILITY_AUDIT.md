@@ -23,7 +23,7 @@ The audit re-fetched the following default-branch files before review:
 | `BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `f8bb7680ee9746a878225aed622a9089949b5b76` | protocol cases BA-CR04-01/02/03, BA-CR08-01/02/03, BA-CR06-01/02 |
 | `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` | `e13fbe9f45e49aba21d4db1a5ad0a5b6a5eba749` | §§3–5 |
 | `BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md` | `cbf687b180adc0714ea5499eba8728f3b9ec4bea` | §§2, 14 |
-| `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md` | `23e7ed33eb6fda6345b6ae1b213222e98d40a231` | §§3–5 |
+| `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md` | `23e7ed33eb6fda6345b6ae1b213222e98d40a231` | §§3–5 |\n| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | `7a04a2af8c2f471678787c8a4365a73dcd01c2d9` | §§4–6, 14.3–14.5 |\n| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` | `b5da20b45a00d2c82396a11eff6582d11ffb775f` | §§6–8, 16–17 |
 
 Line references below refer to the fetched contract revision above.
 
@@ -46,7 +46,7 @@ Line references below refer to the fetched contract revision above.
 
 ### GAP-01 — Atomic first reservation of a command ID
 
-**Evidence:** Contract §5 (lines 91–109) requires lookup by `command_id`, returning an existing operation for the same hash and rejecting a different hash. It also requires durable acceptance before acknowledgement. It does not explicitly state that the first lookup-and-reserve operation is atomic under two simultaneous first submissions carrying the same previously unseen ID.
+**Evidence:** Contract §5 (lines 91–109) requires lookup by `command_id`, returning an existing operation for the same hash and rejecting a different hash. It also requires durable acceptance before acknowledgement. The interservice contract §§4–5 also defines stable operation/command IDs and a command state machine, and §14.3 requires an idempotency registry. However, none of these clauses explicitly states that the first lookup-and-reserve operation is atomic under two simultaneous first submissions carrying the same previously unseen ID.
 
 **Risk:** Two workers could both observe no registry row before either records the operation. The existing same-participant sequence serialization reduces some races, but it does not explicitly define the unique claim boundary for the command ID itself or cross-route duplicate delivery.
 
@@ -56,7 +56,7 @@ Line references below refer to the fetched contract revision above.
 
 ### GAP-02 — Atomic consumer effect and inbox advancement
 
-**Evidence:** Contract §11 (line 221) requires durable consumer deduplication by event ID. V1.17 fixture `BA-FX-CR08-CONSUMER-ACK-LOST-01` starts after the consumer has already durably applied the event and advanced its inbox/cursor. The contract does not define what must happen if the process crashes between the domain effect and the inbox/cursor write.
+**Evidence:** Contract §11 (line 221) requires durable consumer deduplication by event ID. The persistence contract §§6 and 16 requires a transaction or recoverable outbox/inbox protocol for cross-domain effects, but does not define the exact atomic boundary between a consumer's inbox record and its domain effect. V1.17 fixture `BA-FX-CR08-CONSUMER-ACK-LOST-01` starts after the consumer has already durably applied the event and advanced its inbox/cursor. The contract does not define what must happen if the process crashes between the domain effect and the inbox/cursor write.
 
 **Risk:** If the effect commits first and inbox advancement does not, redelivery can repeat the effect. If inbox advancement commits first and the effect does not, redelivery can be discarded while the effect is missing.
 
@@ -66,7 +66,7 @@ Line references below refer to the fetched contract revision above.
 
 ### GAP-03 — Explicit event-gap and out-of-order recovery
 
-**Evidence:** Contract §11 (line 221) specifies stable event IDs, per-consumer cursors, retry of unacknowledged events, and rejection of already-applied sequences. Catalogue BA-CR08-01 expects ordered application. The documents do not state the consumer behavior when sequence N+2 arrives while N+1 is absent, or when an event is permanently invalid/poisoned.
+**Evidence:** Contract §11 (line 221) specifies stable event IDs, per-consumer cursors, retry of unacknowledged events, and rejection of already-applied sequences. The interservice contract §14.3 adds sequence/nonce validation and anti-replay. Catalogue BA-CR08-01 expects ordered application. The documents do not state the consumer behavior when sequence N+2 arrives while N+1 is absent, or when an event is permanently invalid/poisoned.
 
 **Risk:** A consumer could silently skip a missing event, apply later state out of order, or block indefinitely without a defined repair/escalation path.
 
@@ -76,7 +76,7 @@ Line references below refer to the fetched contract revision above.
 
 ## 5. Open decision — post-terminal deduplication retention
 
-Contract §5 explicitly retains command deduplication through the battle and its recovery but leaves post-match retention to audit policy. This is not a contradiction; it is an unresolved operational decision.
+Contract §5 explicitly retains command deduplication through the battle and its recovery but leaves post-match retention to audit policy. The persistence contract §7 independently says the retention of idempotency keys and queryable statuses must be defined by risk and cost; the interservice contract §14.5 likewise leaves log retention open. This is not a contradiction; it is an unresolved operational decision.
 
 Before implementation, define a retention window or archival rule that is at least compatible with the maximum retry/recovery window, support investigations, and any result-correction procedure. The duration must be chosen from operational/legal requirements, not invented in this audit. Keep terminal `result_id` uniqueness for as long as duplicate reward application remains a risk.
 
