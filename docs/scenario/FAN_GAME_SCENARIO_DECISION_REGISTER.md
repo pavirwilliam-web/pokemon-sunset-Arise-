@@ -1,0 +1,99 @@
+# Registre des décisions — Scénario du fan game Pokémon
+
+**Source examinée :** *Fan game Pokémon – bible du scénario*, PDF de 60 pages transmis le 21 décembre 2026 (document daté du 16 décembre 2026).  
+**Statut :** revue documentaire initiale. Les constats ci-dessous ne modifient pas la bible source. Les propositions explicitement signalées comme « proposition », « à valider », « provisoire » ou « reste à décider » restent non arbitrées.  
+**Principe :** aucune contradiction n'est résolue par hypothèse. Le propriétaire du projet tranche.
+
+## 1. Incohérences ou divergences à arbitrer
+
+### DEC-SC-01 — Ordre et attribution des huit Primal Arenas
+- **Source A :** pages 5–6 : Unovar = Terry et Luc ; Cantoroc = Blue et Elias Corvane ; Sinneige = Ingrid Vael ; Johtomne = Rafe Dunmore et Marion ; Hoéna = Edmund Hale.
+- **Source B :** pages 54–55 : arène 1 Terry (Unovar), 2 Blue (Cantoroc), 3 Edmund Hale (Hoéna), 4 Nival ou Marion (Sinneige), 5 Rafe Dunmore (Johtomne), 6 Elias Corvane (Johtomne), 7 Ingrid Vael (Hoéna), 8 Luc (Unovar).
+- **Question :** quelle table définitive des arènes 1 à 8 est canonique ? La table des pages 54–55 semble plus tardive et plus détaillée, mais le PDF ne dit pas explicitement qu'elle remplace les pages 5–6.
+
+### DEC-SC-02 — Champion de la seconde arène de Johtomne
+- **Source A :** page 29 : « l'arène de Guajava ouvre » au second tour.
+- **Source B :** pages 54–56 : la sixième arène de Johtomne est attribuée à **Elias Corvane** ; Rafe Dunmore est champion de la cinquième.
+- **Question :** le champion de la seconde arène de Johtomne est-il Guajava ou Elias Corvane ? Guajava doit-il seulement fonder/administrer l'arène, ou en être le champion ?
+
+### DEC-SC-03 — Chronologie des combats de Luc
+- **Source :** page 2 indique un défi aux frontières d'Unovar, puis un autre à la sortie de la deuxième ville. Pages 9–11 décrivent le duel à la sortie d'Unovar ; pages 13–14 placent Luc à Johtomne puis le font repartir ; pages 25–26 prévoient deux entraînements de Luc à Sinneige ; pages 29–31 le font revenir pour le second tour et obtenir l'arène d'Unovar.
+- **Question :** quels sont les combats obligatoires de Luc, dans quel ordre et à quels endroits ? Le défi annoncé à la sortie de la deuxième ville existe-t-il toujours, ou a-t-il été remplacé par les entraînements de Sinneige ?
+
+### DEC-SC-04 — Ordre de visite des villes
+- **Source :** page 4 dit que seul Unovar puis Johtomne sont fixés et que la troisième ville ainsi que l'ordre des deux dernières restent indécis. Pages 16 et 19 développent Hoéna puis Cantoroc ; page 29 décrit la chaîne de lettres Peter → Watson → Pierre Rochard → Giovanni → Sorbier → Watson.
+- **Question :** faut-il fixer l'ordre de visite comme Unovar → Johtomne → Hoéna → Cantoroc → Sinneige, ou la chaîne de lettres décrit-elle seulement l'ordre des alliances et non l'itinéraire obligatoire ?
+
+### DEC-SC-05 — Déclenchement du Coliseum et seuil de la route des Hommes
+- **Source :** page 8 associe les 8 badges et le Coliseum prêt au seuil de 70 % de la route des Hommes. Pages 50–51 indiquent que la jonction et la convocation au Coliseum arrivent seulement lorsque les trois routes (Hommes, Sauvage, Mythes) ont chacune atteint au moins 70 %.
+- **Question :** les 8 badges rendent-ils seulement le bâtiment prêt, tandis que l'accès au tournoi reste verrouillé jusqu'aux trois seuils de 70 % ?
+
+### DEC-SC-06 — Règle de soin et retour après défaite
+- **Source :** pages 1–2 : Cynthia est la seule source de soins au début et toute défaite ramène au dispensaire de son laboratoire. Page 11 : après une défaite contre Luc à la sortie d'Unovar, le héros revient au centre-ville et un soigneur du marché soigne contre des Poké $.
+- **Question :** le soigneur du marché est-il débloqué après une étape précise ? Si oui, laquelle ? Sinon, quelle règle remplace l'affirmation « toute défaite ramène au laboratoire » ?
+
+### DEC-SC-07 — Mémoire du héros au réveil
+- **Source :** page 1 : les habitants se réveillent sans savoir pourquoi, avec seulement quelques souvenirs. Page 9 : le héros se rappelle son nom, une vie passée et un grand flash.
+- **Question :** le héros fait-il exception aux autres réfugiés, ou les autres habitants ont-ils eux aussi des fragments de mémoire comparables ? Que recouvre exactement « une vie passée » ?
+
+### DEC-SC-08 — Accès précoce aux trois stèles originelles
+- **Source :** page 6 : les stèles de Dialga, Palkia et Giratina sont accessibles dès le début. Pages 37–38 : le chemin vers le centre et le début de la route des Mythes sont décrits à partir de Johtomne.
+- **Question :** « accessibles dès le début » signifie-t-il que les trois lieux peuvent être visités dès le prologue, ou seulement que leurs stèles ne sont pas verrouillées une fois la zone centrale atteinte ?
+
+### DEC-SC-09 — Origine de l'ignorance d'Arceus
+- **Source :** page 3 : Mewtwo Obscur a rencontré Arceus, l'a emprisonné au centre de l'île et a créé la dimension. Page 6 : Arceus ignore qui l'a enfermé.
+- **Question :** Arceus ignore-t-il l'identité de son geôlier à cause d'une perte de mémoire, d'une dissimulation ou d'une autre raison narrative ? Le PDF ne l'explique pas.
+
+## 2. Points incomplets ou décisions explicitement laissées ouvertes
+
+### DEC-SC-10 — Niveau initial du héros et progression personnelle
+- **Source :** pages 8–9 : le niveau de départ est « à fixer » ; le niveau 5 déclenche le duel contre Cynthia et l'obtention de la plaque Sol, quel que soit le résultat du combat.
+- **Question :** quel niveau personnel initial est retenu, et le niveau 5 est-il un palier narratif obligatoire ou seulement atteignable librement ?
+
+### DEC-SC-11 — Trois premiers choix et conséquences
+- **Source :** pages 9 et 60 : quatre choix majeurs sont listés ; le document dit explicitement que les conséquences entre le début et la fin des choix 1 à 3 restent à décider. Le choix 1 (rester/partir) a déjà des effets locaux sur les dialogues et quêtes de Hoéna, mais les conséquences globales restent à préciser.
+- **Question :** quelles conséquences durables doivent avoir les choix 1 (rester/partir), 2 (libérer/protéger/utiliser le légendaire) et 3 (sauver une communauté/une plaque) ? Le choix 4 est-il le seul qui influe directement sur la dernière scène ?
+
+### DEC-SC-12 — Convaincre Mewtwo Obscur
+- **Source :** page 53 : le vaincre par un combat ne suffit pas ; le duel 1 contre 1 mené par Mew désactive sa transe protectrice et ouvre la discussion. La méthode permettant au héros de le convaincre n'est pas définie.
+- **Question :** quels arguments, preuves ou choix antérieurs permettent de convaincre Mewtwo ? Est-ce une scène de dialogue unique ou une résolution qui dépend des trois routes et des choix du joueur ?
+
+### DEC-SC-13 — Transfert des Pokémon remis à Cynthia
+- **Source :** pages 10–12 : Cynthia remet des listes de huit Pokémon à capturer et les garde lorsqu'ils sont rapportés ; le héros peut également déposer chez elle des Pokémon capturés. Pages 8–9 : les captures servent aussi aux récompenses et à la construction d'équipes.
+- **Question :** les huit Pokémon de chaque liste sont-ils définitivement retirés de l'équipe/du PC du joueur ? Le dépôt libre chez Cynthia est-il distinct de la remise de quête, et peut-on récupérer les Pokémon déposés ?
+
+### DEC-SC-14 — Accès aux capacités du monde sauvage
+- **Source :** page 60 classe encore le moment et le lieu d'obtention de Coupe, Surf, Éclate-roc, Force, Cascade, Plongée, Vol et Escalade parmi les points à décider. Pages 44–50 détaillent pourtant déjà l'ordre, les prérequis et les récompenses des sept Dominants.
+- **Question :** confirmes-tu que les pages 44–50 remplacent l'ancien point « reste à décider » de la page 60 ? Si oui, ce point peut être marqué comme résolu dans une future version de la bible.
+
+### DEC-SC-15 — Définition des cinq sections de jungle
+- **Source :** page 1 : la jungle est divisée en cinq grandes sections à embranchements. La carte de la page 4 montre des zones et repères, mais le document ne fournit pas une nomenclature formelle des cinq sections ni leurs frontières.
+- **Question :** les cinq sections sont-elles celles décrites par les différentes zones de jungle/lacs/désert/montagnes, ou faut-il une carte de zones dédiée avec cinq noms canoniques ?
+
+### DEC-SC-16 — Les trois routes et leurs pourcentages
+- **Source :** pages 8, 50 et 53 : chaque route a un seuil de 70 %, des objectifs de 90/100 % pour certaines, et la jonction survient à 70 % sur les trois routes. Les conditions de fin associent une ou deux routes à 100 % à la bonne fin et trois routes à 100 % à la fin parfaite.
+- **Question :** confirmes-tu qu'une bonne fin est possible avec une seule route à 100 % et les deux autres simplement à 70 %, et que la fin parfaite exige les trois routes à 100 % ? Faut-il définir précisément comment le pourcentage est calculé entre les objectifs listés ?
+
+### DEC-SC-17 — Soins, économie et monnaie
+- **Source :** pages 1, 10–11, 13–20 : fabrication locale, marchés, inflation, soins payants, péages et contrats économiques sont décrits, mais les coûts, prix, gains et déblocages sont reportés aux données de jeu.
+- **Question :** veux-tu garder tous les montants et seuils dans une future annexe de données de jeu plutôt que les figer dans la bible narrative ? Aucun montant n'est inventé ici.
+
+### DEC-SC-18 — Données de jeu explicitement reportées
+- **Source :** pages 54–60 : le Pokédex principal et post-game, équipes des champions et des combats, personnages et lieux cachés, conditions de recrutement, récompenses, ressources, recettes et inventaire sont explicitement reportés à une section de données de jeu à remplir après les trois scénarios.
+- **Question :** ces catalogues seront-ils fournis dans un ou plusieurs fichiers séparés ? La bible actuelle ne contient pas les données nécessaires pour les inventer.
+
+## 3. Points cohérents à préserver (aucun arbitrage demandé)
+
+- **Répartition des 17 plaques :** 7 dans les temples, 6 dans le monde sauvage et 4 dans le monde des hommes (pages 6–8). Les listes détaillées totalisent bien 17 : temples = Acier, Glace, Roche, Insecte, Psy, Spectre, Dragon ; monde sauvage = Feu, Eau, Vol, Électrik, Plante, Fée ; monde des hommes = Ténèbres, Combat, Poison, Sol.
+- **Cinq villes :** Unovar, Cantoroc, Sinneige, Johtomne et Hoéna (page 4).
+- **Trois routes obligatoires :** Hommes, Monde sauvage et Mythes (pages 6–8).
+- **Capacités des Dominants :** la progression détaillée pages 44–50 fournit un ordre de déblocage cohérent avec les prérequis décrits dans cette même section ; seul le point obsolète de la page 60 doit être confirmé.
+- **Multijoueur :** le PDF mentionne 3 ou 4 joueurs pouvant se voir, marcher ensemble, combattre, discuter et échanger (page 54). Les règles détaillées restent à définir.
+
+## 4. Consigne de mise à jour
+
+Lorsqu'une décision est reçue du propriétaire :
+1. inscrire sa réponse et sa date dans ce registre ;
+2. mettre à jour la bible narrative uniquement sur les passages concernés, sans effacer la provenance de la décision ;
+3. vérifier les conséquences sur les sections dépendantes (carte, quêtes, arènes, combats, progression, variables et données de jeu) ;
+4. conserver un historique des choix remplacés plutôt que réécrire silencieusement l'historique.
