@@ -326,3 +326,8 @@ No direct contradiction was identified in these six joins from the reviewed sour
 6. **Excluded/other systems:** Cendre Sacrée is explicitly blocked by `BA-FX-B3-SACRED-ASH-BLOCK-01`; Poké Balls remain B6-owned; held berries and automatic held-item effects remain outside B3's manual bag action set.
 
 **Audit conclusion:** all 42 named B3 reference items are now individually traceable to an existing representative fixture or an explicit shared rule family. This is not equivalent to 42 item-specific executable assertions: five HP magnitudes and four status-target variants remain without dedicated numeric/target fixtures, and item-to-effect data integrity is not proven. No fixture was executed. BA-GAME-04 is improved at the documentary inventory-traceability level but remains partial; P2.10 remains open.
+
+
+## 11. B5 — couverture comparative Run & Bun 1.07
+
+Le crosswalk documentaire des mécanismes Run & Bun 1.07 vers les fixtures B5 V1.15/V1.16 est publié dans [B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md](B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md). Il confirme que les fixtures existantes couvrent les invariants structurels, mais pas les scores chiffrés Run & Bun, le barème Post-KO -1 à +5, ni les conditions spécifiques de soins/protections. Il évite de dupliquer les fixtures génériques et réserve les attentes numériques à l'arbitrage P1. Aucune fixture n'a été exécutée.
