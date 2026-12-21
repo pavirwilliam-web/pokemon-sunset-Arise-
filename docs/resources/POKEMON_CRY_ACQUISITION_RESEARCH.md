@@ -1,7 +1,7 @@
 # Pokémon cry acquisition research — Pokémon Sunset Arise
 
 **Checked:** 21 December 2026  
-**Purpose:** identify a source covering Pokémon cries from Generation I through Generation IX, without importing Nintendo-owned audio into the public game repository before rights are cleared.
+**Purpose:** identify a source covering Pokémon cries from Generation I through Generation IX, with the project owner's authorization confirmation recorded and the imported files verified in the public repository.
 
 ## Best coverage candidate: PokeAPI/cries
 
@@ -25,7 +25,7 @@ Recommended technical candidate:
 
 The project owner explicitly confirms that authorization has been received for use of the Pokémon cries in Pokémon Sunset Arise and instructed that they be imported. This authorization is recorded as owner-reported. The import workflow preserves the upstream README and license file alongside the audio and records the owner's confirmation in the provenance file.
 
-The import is now being executed by GitHub Actions. Do not treat the files as imported until the workflow succeeds and the resulting repository tree is checked.
+**Import completed and verified:** GitHub Actions run [50873947070](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50873947070) succeeded on attempt 2. The repository tree contains 1,351 `latest` OGG files and 673 `legacy` OGG files (2,024 total), plus `IMPORT_COUNTS.txt`, `SHA256SUMS.txt`, `LICENSE-UPSTREAM.txt`, `README-UPSTREAM.md` and `PROVENANCE.txt`. The files are committed under `assets/audio/pokemon-cries/pokeapi/pokemon/`.
 
 ## Rights note
 
@@ -62,6 +62,6 @@ ROM Kit is therefore useful for local inspection/extraction from supported DS/GB
 ## Decision
 
 **Preferred research source:** PokeAPI/cries.  
-**Current integration status:** GitHub Actions import launched; awaiting completion and repository-tree verification.  
+**Current integration status:** cry files imported and repository-tree verified; runtime playback integration in the game engine is still pending.  
 **Extraction supplement:** ROM Kit for supported Gen 3–5 cries only.  
-**Next safe step:** keep the PokeAPI source and file-ID mapping documented, and obtain written authorization from the relevant rights holder before public redistribution.
+**Next technical step:** add a PokéAPI-ID-to-species/form lookup and connect the chosen `latest` cry to the audio playback system; retain `legacy` as an optional alternate set.
