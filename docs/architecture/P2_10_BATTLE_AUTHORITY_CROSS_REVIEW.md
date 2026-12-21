@@ -16,8 +16,10 @@
 | `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` | Fixtures numériques B1/B4 source-dérivées. |
 | `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | Frontières d'orchestration, du simulateur et du domaine Profil. |
 | `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md` | Recommandation de modèle d'autorité et commit du résultat. |
-| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §15–16 | Persistance temporaire du match et des résultats. |
+| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 15–17 | Frontières transactionnelles, idempotence, rétention et persistance temporaire du match/résultat. |
 | `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §7 | Autorité du combat et propriété des mutations. |\n| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §§4–6, 14 | Enveloppe, états de commande, anti-rejeu et questions de sécurité interservices. |\n| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 16–17 | Frontières transactionnelles, idempotence, rétention et outbox/inbox récupérable. |
+| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §§4–6, 14 | Enveloppe, états de commande, anti-rejeu et questions de sécurité interservices. |
+| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 16–17 | Frontières transactionnelles, idempotence, rétention et outbox/inbox récupérable. |
 | `SHOWDOWN_CONTRACT_CROSS_REVIEW.md` | Revue initiale Showdown/interservices, antérieure au contrat détaillé. |
 | B1 `GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` | Règles approuvées des formats et niveaux adaptatifs. |
 | B4 `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` | EXP, Multi Exp, EV et propositions d'arrondi. |
@@ -235,10 +237,17 @@ The new `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` maps functional ownership
 Le document [BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md](BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md) compare les clauses du contrat aux fixtures et au catalogue CR-10, ainsi qu'aux contrats interservices et de persistance, sans répéter les cas V1.17/V1.18 déjà présents.
 
 **Constat :** le protocole est cohérent sur les grandes garanties (idempotence, séquences, fencing, outbox/rejeu et commit terminal), mais trois frontières nécessitent une formulation plus précise avant clôture :
-- réservation atomique d'un `command_id lors de deux premières soumissions simultanées ;
+- réservation atomique d'un `command_id` lors de deux premières soumissions simultanées ;
 - atomicité entre l'effet métier du consommateur et son registre inbox/déduplication ;
 - détection et récupération explicites d'un trou ou d'un événement hors ordre.
 
-La rétention post-combat de la déduplication des commandes reste une décision opérationnelle ouverte, pas une contradiction. Les critères de clôture proposés sont conditionnels à une approbation de conception ; aucun nouveau comportement n'est réputé accepté.
+La rétention post-combat de la déduplication des commandes reste une décision opérationnelle ouverte, pas une contradiction. Le §26 du contrat détaillé consigne désormais des formulations candidates pour ces trois frontières, toutes explicitement non approuvées. Aucun nouveau comportement n'est réputé accepté et aucune fixture n'a été ajoutée avant arbitrage.
 
 **Statut :** BA-06 reste partiel ; P2.10 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été exécuté.
+
+
+### Mise à jour V1.3 — proposition d'addendum protocolaire — 21 décembre 2026
+
+Le §26 de `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` propose des règles précises pour (1) la réservation atomique de première utilisation d'un identifiant de commande, (2) l'effet métier et l'avancement inbox/cursor, et (3) les trous de séquence, snapshots de réparation et événements poison.
+
+**Statut de gouvernance :** ces formulations sont explicitement des propositions en attente d'approbation du propriétaire ; elles ne modifient pas le baseline approuvé. Aucun nouveau fixture n'a été ajouté. La rétention post-combat reste sans durée choisie. P2.10 reste ouverte et BA-06 partiel ; aucune validation pratique.
