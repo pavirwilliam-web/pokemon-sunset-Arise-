@@ -335,3 +335,20 @@ Le parcours conceptuel de sauvegarde navigateur, export/import et récupération
 Format et API de stockage, algorithme d'intégrité, chiffrement, quotas, nombre de révisions, rétention, comportement exact du moteur et compatibilité des navigateurs. Ces éléments nécessiteront les arbitrages et une validation pratique autorisée distinctement.
 
 **Statut :** SAVE-04 est précisé au niveau conceptuel, pas techniquement validé. Aucun code, POC, test, benchmark ou déploiement n'a été lancé. La mission IA2 B reste en attente de GO distinct.
+
+## 16. Porte documentaire — NET-06 autorité des combats en ligne
+
+Le document `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md` compare les modèles serveur, déterministe vérifiable, pair-à-pair et hybride, puis formule une recommandation.
+
+### Résultat documentaire
+- serveur autoritaire recommandé pour les matchs en ligne officiels, compétitifs ou récompensés ;
+- responsabilités séparées entre identité/admission, autorité de match, simulateur, clients et commit de profil ;
+- règle d'un propriétaire unique de l'état vivant par battle_id ;
+- intentions client uniquement, séquences, RNG serveur, événements de référence ;
+- résultat versionné et commit de profil idempotent ;
+- reprise après déconnexion/redémarrage et séparation des sessions locales Android.
+
+### Arbitrages encore nécessaires
+Approbation du propriétaire, choix du simulateur, emplacement physique du Battle Authority, transport, journal/snapshot, politique de délai/abandon, récompenses par type de match, contestation/rétention et seuils de performance/coût.
+
+**Statut :** recommandation documentaire, pas décision approuvée ni validation technique. Aucun POC, test, code, intégration ou déploiement n'est lancé. La mission IA2 B reste en attente de GO distinct.
