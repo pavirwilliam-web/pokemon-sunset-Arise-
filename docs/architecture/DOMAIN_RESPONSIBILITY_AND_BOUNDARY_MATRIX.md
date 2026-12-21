@@ -174,3 +174,43 @@ Le contrat `POKEMON_TRADE_TRANSACTION_CONTRACT.md` précise la frontière logiqu
 - L'hôte local Android et les autres participants ne sont jamais autorités d'un échange persistant.
 
 **Statut :** frontière logique précisée ; topologie, protocole interservices, stockage et transaction physique restent ouverts. Aucun code, test ou POC n'a été réalisé.
+
+
+## 10. Propriété et coordination — suppression, rétention et récupération
+
+Référence détaillée : `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md`. La suppression ne crée pas une autorité globale qui écrirait directement dans tous les domaines. Chaque domaine conserve la propriété de son état et applique la décision de suppression qui lui est transmise de façon authentifiée, idempotente et vérifiable.
+
+| Étape / objet | Domaine propriétaire logique | Responsabilité pendant la suppression | Interdiction / frontière |
+|---|---|---|---|
+| Identité du compte, sessions et installations | Compte/Identité | Authentifier la demande, vérifier la propriété, établir l'état de suppression du compte si la portée le vise, empêcher les nouvelles sessions et appliquer la révocation. | Ne décide pas seul de la suppression du contenu de campagne ni de la purge des révisions. |
+| Existence, propriété et cycle de vie du profil | Profils | Valider la cible, la confirmation, l'idempotence, l'état et le quota ; établir le fencing logique du profil et orchestrer son cycle de vie. | Ne modifie pas directement les données de campagne ni les objets techniques de sync. |
+| État de campagne | Campagne/Profil | Refuser les nouvelles mutations après fencing ; réconcilier les opérations de campagne et exposer le statut métier de la campagne. | Ne décide pas de la rétention physique, des snapshots ou des clés d'idempotence techniques. |
+| Révisions, branches, candidates et transferts partiels | Synchronisation/Sauvegarde | Inventorier les objets, vérifier parenté/intégrité/références, refuser les promotions tardives, appliquer la politique de conservation et de nettoyage. | Ne décide pas de la portée métier de suppression et ne peut pas réattribuer un profil. |
+| Échanges et résultats de combat déjà engagés | Transaction d'échange / Battle Authority et domaine Profil | Déterminer si l'effet a été durablement commis avant fencing ; exposer le résultat existant et neutraliser les effets tardifs non autorisés. | La suppression ne réécrit pas rétroactivement un commit métier valide ; ces domaines ne recréent pas le profil. |
+| Présence, invitations et notifications | Présence/Session | Expirer ou supprimer les associations et projections selon les règles de confidentialité ; ne publier que le statut minimal autorisé. | Ne conserve pas une copie de la campagne ou une preuve d'accès après suppression. |
+| Journaux, exceptions de rétention et sauvegardes d'infrastructure | Sécurité/Exploitation, avec chaque domaine émetteur | Appliquer minimisation, finalité, accès limité, conservation approuvée, propagation de suppression et réconciliation avant restauration. | N'acquiert pas de propriété métier ; aucune exception générale ne donne accès au contenu de campagne. |
+
+### 10.1 Opérations de suppression — chaîne d'autorité
+
+1. **Compte/Identité** prouve qui demande et si la session est autorisée.
+2. **Profils** vérifie l'appartenance et la portée compte/profil, confirme l'état cible et initie l'opération idempotente.
+3. **Profils** publie/consigne le fencing logique ; les domaines destinataires doivent revalider l'autorisation au point de leur effet durable.
+4. **Campagne/Profil** bloque les mutations métier nouvelles et réconcilie les commandes déjà engagées selon leur ordre de commit.
+5. **Synchronisation/Sauvegarde** bloque les promotions tardives, inventorie les révisions/branches/candidates et traite les objets conformément à la politique décidée.
+6. **Domaines transactionnels** (échange, combat) confirment si leurs effets ont déjà été commis ; ils ne font ni double commit ni annulation rétroactive implicite.
+7. **Sécurité/Exploitation** applique les politiques de traces, exceptions et sauvegardes d'infrastructure ; les copies restaurées sont réconciliées avec les suppressions déjà validées.
+8. **Profils** expose un résultat idempotent qui distingue accès bloqué, suppression logique, exception conservée et purge différée.
+
+Cette chaîne décrit les propriétaires logiques et l'ordre de responsabilité, pas une transaction distribuée atomique. Le mécanisme de propagation, l'ordre physique, les garanties de livraison, la stratégie de reprise et les compensations restent à concevoir en P4 et à prouver en P5.
+
+### 10.2 Règles de coordination
+
+- Une demande de suppression possède un identifiant stable ; chaque domaine conserve un résultat consultable pour sa partie.
+- Le domaine qui reçoit un message de suppression ne se fie pas à la seule identité de l'émetteur : il valide le contexte, la cible, la portée et la version/état pertinents.
+- Un message retardé ou rejoué ne peut pas faire reculer un état de suppression ni réactiver une écriture.
+- L'échec d'un sous-traitement ne réactive pas les droits de jeu ; il laisse un état de suppression partiel/à reprendre, clairement exposé.
+- Une purge technique n'est autorisée qu'après vérification des dépendances, références, exceptions et possibilités de récupération.
+- Les politiques de rétention et la restauration d'infrastructure sont des responsabilités partagées entre Sécurité/Exploitation et chaque propriétaire de données ; aucune équipe technique ne peut inventer seule une finalité de conservation.
+- Le mécanisme de fencing (transaction, comparaison conditionnelle, génération monotone ou équivalent), la topologie et les délais ne sont pas choisis par cette matrice.
+
+**Statut :** propriété logique et responsabilités de suppression détaillées au niveau documentaire. Aucune transaction distribuée, propagation réelle, purge, API, code, test ou POC n'est réalisée.
