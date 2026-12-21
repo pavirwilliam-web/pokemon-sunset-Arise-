@@ -250,6 +250,8 @@ Cette passe confronte la spécification hors combat, les règles de déclencheme
 - les services de gestion d'équipe/PC et leurs interactions avec les quêtes ne sont pas décrits de façon exhaustive ;
 - contenu réel des quêtes, PNJ, dialogues, déclencheurs, récompenses et conséquences attend le scénario du propriétaire.
 
+**Complément de revue :** `P1_15_QUEST_LIFECYCLE_DECISION_BRIEF.md` décompose les lacunes en sept arbitrages A–G (cycle de vie, agrégation des objectifs, prérequis/branches, simultanéité, répétition/expiration, progression du protagoniste, services équipe/PC), une matrice de traçabilité, neuf cas fonctionnels et des critères de clôture. Les choix restent à confirmer ; le brief ne transforme aucune proposition en règle.
+
 **Conclusion P1.15 :** partiellement documentée, non clôturée. Les règles générales existantes sont réconciliées avec B2/B4 ; les extensions de cycle de vie et les données concrètes ne doivent pas être inventées.
 
 ## 22. Portée et limites de la revue P1.14–P1.15
