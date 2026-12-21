@@ -399,3 +399,10 @@ La réserve n'est donc pas l'absence de catalogue : elle porte sur sa validation
 Le contrat Battle Authority renvoie à la matrice `B5_AI_INFORMATION_ACCESS_MATRIX.md` et aux fixtures V1.15 §21. La projection d'observation doit distinguer les données propres à la rencontre IA des informations du joueur effectivement visibles, révélées ou explicitement autorisées. L'accès technique à l'état complet côté serveur ne constitue pas une permission logique de l'exposer au profil IA. Les données cachées du joueur, les réserves non révélées, l'inventaire privé, les commandes non résolues, la graine RNG et les tirages futurs restent exclus par défaut.
 
 Cette règle ne tranche pas les décisions propriétaires P1-11-A/B. Aucun scouting implicite n'est permis ; tout renseignement additionnel doit être déclaré explicitement par rencontre après arbitrage. La durée de rétention des faits révélés reste à définir. Aucun test ni benchmark tactique n'a été exécuté.
+
+
+## 24. B5 — pipeline de décision tactique
+
+La matrice `B5_AI_TACTICAL_DECISION_MATRIX.md` et les fixtures V1.16 §22 définissent le pipeline documentaire de décision adverse : projection d'observation autorisée, génération de candidats, filtre de légalité, comparaison tactique, contraintes déclarées, départage via RNG autoritatif, soumission puis revalidation par le moteur. L'évaluateur ne peut ni rendre légale une action interdite ni modifier les règles de dégâts, précision, PP, statistiques ou ordre de résolution.
+
+Les actions d'attaque, statut, renforcement, récupération, protection, terrain, changement, objets, double, Méga et Pokémon sauvages sont couvertes au niveau des critères. Les poids, seuils, probabilités, profondeur d'anticipation, sélection sauvage et profils de personnages restent non fixés. Aucun benchmark Run & Bun, test, POC ou calibration n'est revendiqué.
