@@ -370,9 +370,13 @@ Aucun code, prototype, test pratique, déploiement, achat, abonnement, asset ou 
 
 Ces missions sont **des propositions en attente de GO**. Elles ne remplacent pas la mission multijoueur déjà autorisée ci-dessus et ne doivent pas être lancées en parallèle. IA2 doit d'abord terminer l'audit multijoueur/multiplateforme, remettre son rapport, puis attendre une nouvelle instruction du propriétaire.
 
-### Mission suivante A — Revue indépendante de l'architecture technique provisoire
+### Mission A — Revue indépendante de l'architecture technique provisoire
 
-**Statut : PROPOSÉE — GO NON ACCORDÉ — NE PAS COMMENCER.**
+**Statut : TERMINÉE — GO reçu — rapport livré et consulté.**
+
+Livrable reçu : `docs/architecture/IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md`. La revue confirme la cohérence conceptuelle générale et identifie les lacunes à corriger avant validation, notamment le runtime Nakama/Showdown, le contrat interservices, la propriété de l'état vivant, les appels synchrones sur la boucle temps réel, le commit du résultat et la sécurité service-à-service. ChatGPT a commencé la réconciliation documentaire et a préparé `docs/architecture/BATTLE_SERVICE_INTERSERVICE_CONTRACT.md`.
+
+
 
 **Livrable proposé :** `docs/architecture/IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md`.
 
@@ -412,8 +416,12 @@ Vérifications attendues :
 ### Règle de séquencement des missions A et B
 
 - L'audit multijoueur déjà autorisé reste prioritaire et doit être transmis à IA2 dès qu'un canal est disponible.
-- Après remise de cet audit, IA2 s'arrête et attend le GO du propriétaire.
-- La mission A ne commencera qu'après un GO explicite distinct.
-- Après la mission A, IA2 remet son rapport puis attend un nouveau GO.
-- La mission B ne commencera qu'après ce nouveau GO explicite.
+- Après remise de l'audit multijoueur, IA2 a attendu l'instruction suivante.
+- La mission A a ensuite été autorisée séparément, réalisée et remise dans `IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md`.
+- IA2 attend maintenant un GO distinct pour la mission B ; elle ne doit pas commencer la matrice de traçabilité sans cette autorisation.
 - Aucune mission ne vaut autorisation de développement, de prototype, d'intégration ou de test pratique.
+
+
+### Mise à jour de statut — revue indépendante A reçue
+
+La revue indépendante A est désormais terminée et consultée. ChatGPT prend en charge l'intégration de ses conclusions dans les documents d'architecture. **La mission B reste en attente d'un GO distinct du propriétaire.** Aucun travail de traçabilité IA2 n'est considéré commencé ou livré.
