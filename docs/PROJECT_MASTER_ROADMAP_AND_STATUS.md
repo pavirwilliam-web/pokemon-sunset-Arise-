@@ -531,3 +531,27 @@ La revue confirme aussi que B4 définit les catégories de récompenses (ressour
 
 **Statut :** P2.04 reste ouverte ; P2 reste à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
 
+
+
+## 39. Import des sprites PC/équipe et des premiers tilesets — 21 décembre 2026
+
+Deux workflows de récupération ont été exécutés avec succès.
+
+### Sprites Pokémon d'affichage et interface Galar
+
+- Workflow : `.github/workflows/import-galar-ui-and-pokesprite.yml`
+- Exécution réussie : https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50868236401
+- PokéSprite Gen 8 : 1 352 sprites box normaux et 1 353 sprites box shiny, soit 2 710 fichiers avec cinq images de support, dans `assets/pokemon/box/pokesprite/gen8/`.
+- Interface Galar : 13 fichiers du menu équipe, 56 fichiers du système de stockage PC, 23 fichiers du résumé Pokémon et 13 fichiers du sac.
+- Icônes d'objets PokéSprite : 1 074 fichiers normaux et 1 074 fichiers avec contour.
+- Les crédits, notices et fichiers de licence/contributeurs sont conservés dans `docs/third-party/`.
+
+### Premiers tilesets environnement et donjon
+
+- Workflow : `.github/workflows/import-cc0-world-tilesets.yml`
+- Exécution réussie : https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50868355217
+- Puny World (CC0, tuiles 16×16) : terrains, arbres, relief, chemins, eau animée, bâtiments et ressources naturelles.
+- Puny Dungeon (CC0, tuiles 16×16) : base de donjon, murs, eau animée, torches, pièges et éléments interactifs.
+- Sources, provenance CC0 et empreintes SHA-256 : `docs/third-party/shade-puny-tilesets/ASSET_SOURCES.md`.
+
+**État réel :** les fichiers ont été récupérés et leur présence dans le dépôt a été vérifiée. Les sprites PC/équipe ne sont pas encore raccordés aux identifiants espèce/forme de l'interface. Les tilesets sont une première base, pas une bibliothèque complète ni une validation de leur adéquation visuelle finale. Aucun moteur, construction de carte, test runtime, POC ou benchmark n'a été lancé.
