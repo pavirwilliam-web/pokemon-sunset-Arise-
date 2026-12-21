@@ -85,3 +85,43 @@ Aucun moteur n'est choisi. Aucun développement ni test d'intégration n'a été
 - Les lignes « à valider sur moteur/appareil » nécessitent un candidat et une autorisation de preuve de concept.
 - Aucun code, prototype, import d'assets ou test d'intégration n'est autorisé par cette matrice.
 - Le développement ne commencera qu'après validation explicite de l'architecture et GO du propriétaire.
+---
+
+## Extension — exigences comptes, cloud et multijoueur (21 décembre 2026)
+
+Statut : besoins exprimés et documentés ; architecture et faisabilité non validées. Les identifiants ci-dessous complètent la matrice existante.
+
+| ID | Domaine | Exigence vérifiable attendue | Priorité | Dépendance / statut |
+|---|---|---|---|---|
+| NET-01 | Compte multiplateforme | Un compte créé depuis l'APK peut se connecter au navigateur, et inversement. | Haute | Authentification commune ; à étudier |
+| NET-02 | Profils | Le compte donne accès à un maximum de trois profils de partie indépendants ; compte, profil et appareil ont des identifiants distincts. | Haute | Modèle d'identité/profil à définir |
+| NET-03 | Progression multi-appareil | Un profil peut retrouver une progression cohérente sur un autre appareil après authentification et synchronisation. | Haute | Cloud, versionnement et conflits à définir |
+| NET-04 | Intégrité de sauvegarde | Une synchronisation interrompue ou conflictuelle ne détruit jamais la dernière sauvegarde valide. | Haute | Autorité et stratégie de reprise à définir |
+| NET-05 | Échanges en ligne | Les joueurs peuvent échanger des Pokémon depuis les clients compatibles, y compris navigateur ; transactions atomiques, sans duplication ni perte. | Haute | Service autoritaire à étudier |
+| NET-06 | Combats en ligne | Les joueurs peuvent lancer et terminer des combats en ligne depuis navigateur et Android. | Haute | Transport, autorité et règles de déconnexion à définir |
+| NET-07 | Session locale Android | Un joueur Android peut héberger une session locale rejoignable par d'autres appareils compatibles. | Moyenne/haute | Wi-Fi local prioritaire à étudier |
+| NET-08 | Bluetooth local | La possibilité d'héberger/rejoindre via Bluetooth est évaluée séparément ; aucune compatibilité n'est présumée. | Optionnelle | Étude de faisabilité |
+| NET-09 | Présence dans le monde | Les avatars des joueurs d'une session partagée sont visibles et leurs données de présence se synchronisent. | Haute | Session réseau et réplication minimale |
+| NET-10 | Isolation des campagnes | Chaque joueur conserve son scénario, ses quêtes, dialogues, PNJ, événements, rencontres, Pokémon, inventaire, équipe et sauvegarde. | Critique | Invariant d'architecture |
+| NET-11 | Interactions privées | Les interactions de campagne d'un joueur ne déclenchent ni ne modifient la progression narrative de l'autre joueur, même dans un espace visuellement partagé. | Critique | Isolation par profil/contexte |
+| NET-12 | Interactions partagées | Seules les interactions sociales explicitement autorisées (ex. présence, emotes, échange ou défi accepté) sont communes. | Haute | Règles de consentement à définir |
+| NET-13 | Sécurité | Authentification, autorisation, communications protégées, validation des opérations sensibles et prévention du rejeu/double exécution. | Critique | Backend et modèle de menace à étudier |
+| NET-14 | Déconnexion | Une déconnexion pendant présence, échange, combat ou synchronisation suit des règles explicites et préserve les profils. | Haute | Résilience et reprise |
+| NET-15 | Confidentialité | La présence, les invitations et les données de compte/profil ont des règles de visibilité et d'accès contrôlées. | Haute | Politique de confidentialité à définir |
+| NET-16 | Compatibilité commune | Échanges, combats et comptes reposent sur des interfaces utilisables par navigateur et APK, sans logique métier dupliquée par plateforme. | Haute | Architecture multiplateforme |
+
+### Invariant de conception — « Présence parallèle »
+
+Le monde peut afficher plusieurs avatars, mais chaque joueur continue de résoudre sa propre campagne. Le partage de présence ne partage pas l'état narratif. Quêtes, dialogues, PNJ, déclencheurs, événements, rencontres, inventaires, équipes, Pokémon et sauvegardes sont isolés par profil. Une interaction avec un élément de campagne est traitée dans le contexte du joueur qui l'effectue ; elle n'altère pas l'état de l'autre. Les actions communes doivent être explicitement conçues et autorisées.
+
+### Questions de faisabilité à comparer entre candidats
+
+- Support des clients Web et Android pour les connexions en ligne et la reconnexion.
+- Besoin et possibilités d'un backend indépendant du moteur : comptes, authentification, profils, stockage cloud, échanges, combats et présence.
+- Modèle d'autorité serveur et transactions atomiques pour les opérations sensibles.
+- Synchronisation multi-appareil, gestion des conflits et fonctionnement hors ligne/dégradé.
+- Sessions locales Android par Wi-Fi ; contraintes de découverte et de réseau.
+- Bluetooth : API, permissions, compatibilité, limites de débit et restrictions Android.
+- Coûts, quotas, hébergement, sécurité, confidentialité et maintenance.
+
+Aucun fournisseur, protocole, moteur ou backend n'est choisi. Les tests de preuve de concept restent interdits avant validation de l'architecture et autorisation explicite.
