@@ -464,7 +464,7 @@ Ces cas sont des critères de conformité documentaires à rattacher aux futures
 
 ### 14.12 Périmètre minimal et confidentialité des exports
 
-L'export est limité aux données du profil sélectionné qui sont nécessaires à la restauration d'une campagne. Il suit une liste blanche explicite, révisée avec les propriétaires de domaines ; aucune collecte exhaustive des données accessibles au client n'est présumée.
+L'export est limité aux données du profil sélectionné qui sont nécessaires à la restauration d'une campagne. Il suit le principe contractuel d'une liste blanche, à établir et réviser avec les propriétaires de domaines ; aucune collecte exhaustive des données accessibles au client n'est présumée. La présente section définit les catégories admissibles et exclues, pas encore l'inventaire exhaustif des champs.
 
 - Les secrets d'authentification, mots de passe, jetons de session/renouvellement, clés privées, secrets d'installation et preuves d'autorisation sont exclus.
 - Les données d'autres profils/comptes, secrets de service, journaux internes non nécessaires et états opérationnels temporaires ou dérivés sont exclus, sauf justification de restauration documentée.
