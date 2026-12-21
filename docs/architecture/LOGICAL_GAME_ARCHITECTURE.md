@@ -414,3 +414,18 @@ Le Wi-Fi local est une priorité d'étude, pas une décision d'implémentation. 
 - Quitter ou perdre la connexion ne fusionne ni ne corrompt les campagnes.
 
 Ces critères sont des objectifs à vérifier ultérieurement, pas des tests déjà exécutés.
+
+
+## 8. Déclinaison de la référence technique provisoire
+
+La référence approuvée est GDevelop pour le client, Nakama pour les services de jeu et Pokémon Showdown comme candidat à adapter derrière un Battle Engine Adapter. Les responsabilités et flux détaillés sont définis dans `PROVISIONAL_TECHNICAL_ARCHITECTURE.md`.
+
+Principes à appliquer aux modules existants :
+- les événements GDevelop présentent et orchestrent les commandes ; ils ne deviennent pas l'unique emplacement des règles métier ;
+- les opérations d'identité, profils, sauvegardes cloud, échanges et multijoueur passent par des contrats applicatifs contrôlés ;
+- le simulateur de combat est isolé derrière un adaptateur et ne modifie jamais directement les données persistantes ;
+- les résultats sensibles sont validés et appliqués par le domaine propriétaire avec idempotence ;
+- les données de campagne et les données de présence restent strictement séparées ;
+- les référentiels, versions de règles, contenu et état de campagne restent distincts.
+
+Cette déclinaison ne démontre pas la capacité de GDevelop, de Nakama ou de Showdown. Aucun code tiers n'est intégré, aucun test n'est réalisé et le développement reste non autorisé.
