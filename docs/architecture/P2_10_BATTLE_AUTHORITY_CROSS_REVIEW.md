@@ -20,8 +20,6 @@
 | `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §7 | Autorité du combat et propriété des mutations. |
 | `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §§4–6, 14 | Enveloppe, états de commande, anti-rejeu et questions de sécurité interservices. |
 | `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 16–17 | Frontières transactionnelles, idempotence, rétention et outbox/inbox récupérable. |
-| `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §§4–6, 14 | Enveloppe, états de commande, anti-rejeu et questions de sécurité interservices. |
-| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§6–8, 16–17 | Frontières transactionnelles, idempotence, rétention et outbox/inbox récupérable. |
 | `SHOWDOWN_CONTRACT_CROSS_REVIEW.md` | Revue initiale Showdown/interservices, antérieure au contrat détaillé. |
 | B1 `GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` | Règles approuvées des formats et niveaux adaptatifs. |
 | B4 `GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` | EXP, Multi Exp, EV et propositions d'arrondi. |
