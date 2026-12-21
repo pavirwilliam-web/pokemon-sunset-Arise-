@@ -98,6 +98,10 @@ These remain documentary fixtures; none proves a real database transaction, brok
 
 Resolve GAP-01 through GAP-03 as protocol wording before adding fixtures. Then add only the minimum fixtures that prove the approved boundaries, update the CR-10 catalogue and cross-review, and retain the current no-test/no-POC boundary unless the owner separately authorizes P5 work.
 
-## 8. Proposed contract addendum (not approved)\n\nContract §26 now records candidate wording for the three gaps: atomic first reservation of a command ID, atomic consumer effect/inbox progression (or an external idempotency/reconciliation equivalent), and contiguous event-sequence recovery with snapshot repair and poison-event quarantine. Each rule is marked as a proposal pending owner approval. The post-match retention duration remains undecided. No fixture was added because the proposed boundaries have not been approved.\n\n## 9. Status
+## 8. Proposed contract addendum (not approved)
+
+Contract §26 now records candidate wording for the three gaps: atomic first reservation of a command ID, atomic consumer effect/inbox progression (or an external idempotency/reconciliation equivalent), and contiguous event-sequence recovery with snapshot repair and poison-event quarantine. Each rule is marked as a proposal pending owner approval. The post-match retention duration remains undecided. No fixture was added because the proposed boundaries have not been approved.
+
+## 9. Status
 
 **P2.10 remains open. BA-06 remains partial.** This audit improves protocol traceability and identifies exact specification gaps. It does not close any requirement, choose a storage/broker technology, define retention duration, implement code, or authorize practical validation. No tests, POC, benchmark, simulator integration or concurrency proof have been executed.
