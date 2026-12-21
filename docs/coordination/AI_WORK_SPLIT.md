@@ -368,7 +368,7 @@ Aucun code, prototype, test pratique, déploiement, achat, abonnement, asset ou 
 
 ## IA2 — Missions complémentaires proposées pour la suite (21 décembre 2026)
 
-Ces missions sont **des propositions en attente de GO**. Elles ne remplacent pas la mission multijoueur déjà autorisée ci-dessus et ne doivent pas être lancées en parallèle. IA2 doit d'abord terminer l'audit multijoueur/multiplateforme, remettre son rapport, puis attendre une nouvelle instruction du propriétaire.
+La mission multijoueur et la mission A sont terminées. La mission B demeure une proposition en attente de GO distinct ; IA2 doit attendre l'instruction du propriétaire avant de commencer.
 
 ### Mission A — Revue indépendante de l'architecture technique provisoire
 
@@ -378,7 +378,7 @@ Livrable reçu : `docs/architecture/IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md`. La 
 
 
 
-**Livrable proposé :** `docs/architecture/IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md`.
+**Livrable remis :** `docs/architecture/IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md`.
 
 Objectif : effectuer une revue critique indépendante de `docs/architecture/PROVISIONAL_TECHNICAL_ARCHITECTURE.md`, sans réécrire l'architecture et sans remettre en cause une décision simplement par préférence.
 
