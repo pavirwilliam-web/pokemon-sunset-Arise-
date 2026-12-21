@@ -362,6 +362,13 @@ Avant toute fixture numérique, il faut vérifier les préconditions exactes, le
 
 ## 17. Trace des actions non offensives et exigences de couverture
 
+## 18. Couverture complémentaire des branches move par move
+
+Le complément détaillé est consigné dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §11. Il couvre les attaques prioritaires sous menace de K.-O., les réductions de Vitesse et d'Attaque/Attaque Spéciale, Acid Spray, les moves sacrificiels, les terrains/écrans, Protect, les interactions de partenaire en double, Fake Out, Imprison, Baton Pass, Substitute, Destiny Bond, Meteor Beam et Focus Energy.
+
+Cette extension améliore la couverture documentaire des branches publiées ; elle n'approuve aucun score Sunset Arise. Les cas dépendants du format, de la composition adverse, du partenaire, des objets et des capacités doivent rester séparés. Les divergences entre copies (notamment Toxic) et les détails non prouvés du runtime restent explicitement signalés. Aucun test ni benchmark n'a été exécuté.
+
+
 La décomposition move par move est consignée dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §9. Elle complète les tableaux de référence du §10 sans approuver leurs valeurs pour Sunset Arise.
 
 Les familles à distinguer dans toute implémentation ou fixture sont :
