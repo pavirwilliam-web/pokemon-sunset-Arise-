@@ -289,3 +289,16 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - **Invariants rappelés :** un propriétaire logique par donnée persistante ; transaction atomique pour les échanges ; résultat de combat appliqué au plus une fois ; simulateur sans écriture directe dans les profils ; présence sans état privé de campagne ; hôte local sans privilège persistant.
 - **Toujours ouvert :** fournisseurs, autorités d'exécution précises, transport, topologie du combat, persistance du simulateur, Wi-Fi/Bluetooth, capacité, budget et politique de rétention.
 - **Limite :** DEC-30 est documentaire. Aucun schéma de base/API, code, service, POC, test pratique ou déploiement n'est créé ou autorisé.
+
+## 15. Mise à jour — recommandation sur l'autorité des combats en ligne
+
+**DEC-31 — Modèle d'autorité des combats en ligne (recommandation non approuvée)**
+
+- **Statut :** recommandation documentaire soumise au propriétaire ; aucune décision finale n'est prise à sa place.
+- **Référence :** `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md`.
+- **Recommandation :** serveur autoritaire pour les combats en ligne officiels, compétitifs ou récompensés.
+- **Répartition proposée :** Nakama candidat pour identité/admission/coordination ; Battle Authority logique unique pour l'état vivant, l'ordre, le RNG et la résolution ; service de profil pour vérifier et appliquer les conséquences persistantes au plus une fois.
+- **Condition Showdown :** si Showdown est retenu, son exécution se fait dans un service Node.js séparé qui porte l'autorité du match ; Nakama ne constitue pas une seconde autorité de simulation.
+- **Sessions locales :** l'hôte Android éventuel est traité séparément ; aucun résultat local non vérifiable ne doit attribuer de récompense compétitive ni modifier un classement.
+- **Toujours ouvert :** approbation propriétaire, simulateur, topologie physique, transport, journal/snapshot et reprise, délais/abandons, politique de récompenses, traces et rétention, capacité et coût.
+- **Limite :** DEC-31 n'approuve pas définitivement ce modèle et n'autorise aucun code, service, POC, test pratique, benchmark, intégration ou déploiement.
