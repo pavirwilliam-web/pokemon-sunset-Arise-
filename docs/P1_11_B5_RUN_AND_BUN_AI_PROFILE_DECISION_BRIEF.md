@@ -1,0 +1,59 @@
+# Brief d'arbitrage propriétaire — P1.11 / IA adverse B5 et référence Run & Bun 1.07
+
+**Statut :** soumis à décision du propriétaire ; aucune option ci-dessous n'est considérée approuvée.  
+**Responsabilité :** P1 décide les comportements fonctionnels. P2/IA2 assure la traçabilité, les contrats et la cohérence technique après arbitrage.  
+**Sources :** `GEN9_ADVENTURE_OPPONENT_AI.md`, `B5_AI_TACTICAL_DECISION_MATRIX.md`, `B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md`, `B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md`, `B5_AI_INFORMATION_ACCESS_MATRIX.md`, `P1_OWNER_DECISION_REGISTER.md` P1-11-A/B.
+
+## 1. Objet de la décision
+
+Le propriétaire a demandé deux profils d'IA adverses :
+- un profil moins difficile, inspiré des raisonnements et calculs de Run & Bun ;
+- un profil visant une fidélité exacte à l'IA Run & Bun 1.07.
+
+Cette demande ne doit pas être interprétée comme l'autorisation de copier des valeurs sans adaptation, d'utiliser des informations cachées, ni de reproduire des bugs signalés. Les deux profils doivent rester dans les règles de combat Gen 9 et dans les données/mécaniques réellement présentes dans Sunset Arise.
+
+## 2. Neuf arbitrages fonctionnels à confirmer
+
+| ID | Question | Options à arbitrer | État conservatoire |
+|---|---|---|---|
+| B5-DEC-01 | Quel est le sens exact du profil « inspiré Run & Bun » ? | A. Même architecture de scoring mais nombre réduit de critères ; B. mêmes critères, barème simplifié ; C. autre définition. | Aucun profil n'est encore spécifié numériquement. |
+| B5-DEC-02 | Quel est le périmètre du profil « fidèle Run & Bun » ? | A. Reproduction des règles publiées applicables ; B. reproduction limitée aux mécaniques présentes dans Sunset Arise ; C. reproduction avec adaptations Gen 9 documentées. | Fidélité au guide publié ne signifie pas accès au code source ni reproduction des bugs. |
+| B5-DEC-03 | Le barème offensif est-il repris ? | A. +6/+8 meilleur dégât, +9/+11 slow KO, +12/+14 fast KO ; B. adaptation chiffrée ; C. nouvelle échelle. | Valeurs externes non adoptées. |
+| B5-DEC-04 | Comment traiter les actions non offensives ? | A. Base +6 et exceptions Run & Bun ; B. barème propre ; C. seulement les familles tactiques sans scores identiques. | Aucun score de base Sunset Arise approuvé. |
+| B5-DEC-05 | Quel algorithme de remplacement après K.-O. retenir ? | A. Barème discret -1 à +5 et départage ordre d'équipe ; B. adaptation ; C. autre scoring. | Aucun algorithme fonctionnel choisi ; le moteur conserve la légalité. |
+| B5-DEC-06 | Quels bonus spéciaux d'espèces appliquer ? | A. Ditto/Wynaut/Wobbuffet si présents ; B. autres bonus documentés ; C. aucun bonus spécial. | Roster régional et intention de design à confirmer ; pas de bonus présumé. |
+| B5-DEC-07 | Quelle politique de switch volontaire ? | A. Conditions Run & Bun (actions ≤ -5, actif ≥50 % PV, chance 50 %) ; B. adaptation ; C. politique distincte. | Aucun seuil ni taux Sunset Arise approuvé. |
+| B5-DEC-08 | Quelle politique en combat double ? | A. éviter le switch volontaire sauf exceptions ; B. évaluer les switches tactiquement ; C. autre politique. | Les couples action-cible doivent rester évalués conjointement ; politique de switch ouverte. |
+| B5-DEC-09 | Quel départage et quelle reproductibilité ? | A. hasard parmi les actions de score égal ; B. ordre stable ; C. départage selon profil. | Toute variante doit utiliser un chemin RNG autoritatif contrôlé et testable ; aucune graine future exposée. |
+
+## 3. P1-11-A / P1-11-B — frontière d'information
+
+Les décisions déjà présentes dans `P1_OWNER_DECISION_REGISTER.md` restent distinctes des neuf décisions de scoring ci-dessus :
+
+- **P1-11-A :** connaissance préalable de l'équipe complète du joueur : interdite, autorisée à certains profils, autorisée après scouting/événement, ou autre.
+- **P1-11-B :** étendue du scouting : aucune, espèces seulement, équipe complète, ou champs précis définis par scénario.
+
+**Par défaut :** informations visibles, révélées ou explicitement accessibles ; aucun scouting implicite ; aucun accès à la commande non résolue du joueur, aux statistiques privées, à la graine RNG ou aux résultats futurs. Le fait que Run & Bun connaisse l'équipe complète du joueur ne change pas cette règle par défaut.
+
+## 4. Garde-fous non négociables de l'architecture
+
+1. Le filtre de légalité précède le scoring et l'autorité de combat revalide toute commande.
+2. Les scores d'action, le classement Post-KO et le filtre de switch volontaire restent trois mécanismes distincts.
+3. Un profil ne modifie jamais dégâts, précision, PP, stats, priorités ou règles de combat.
+4. Les paramètres sont versionnés et la décision doit pouvoir être expliquée/reproduite en environnement de test.
+5. Les bugs rapportés dans la documentation Run & Bun ne sont pas reproduits.
+6. Un score ou seuil n'est pas une décision approuvée simplement parce qu'il apparaît dans une source externe.
+
+## 5. Après arbitrage
+
+Lorsque le propriétaire répond, P1 met à jour la spécification fonctionnelle B5 et le registre de décisions. P2/IA2 :
+- vérifie la cohérence avec B1/B2/B3/B7/B8 et la matrice d'accès ;
+- traduit les choix en paramètres de profil versionnés et contrats ;
+- met à jour le crosswalk et prépare des fixtures numériques ;
+- marque explicitement les éléments documentés, non testés et restant à prouver.
+
+Aucune modification des coefficients ou du comportement final ne doit être effectuée avant une décision propriétaire explicite.
+
+## 6. Statut
+
+**En attente d'arbitrage propriétaire.** Ce brief ne constitue pas une approbation de l'un des choix proposés et n'autorise ni code, ni POC, ni benchmark, ni test d'exécution.
