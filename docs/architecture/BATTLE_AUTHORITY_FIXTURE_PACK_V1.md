@@ -180,3 +180,17 @@ These use the B6 §3.2.1 formula `P = min(95, C × B × L × F)` and the explici
 These are formula fixtures only. Species class examples are generic categories from B6, not assertions about regional Pokédex content. A test must prove that the direct-capture path never reads target HP or status and does not enter the battle system.
 
 **V1.1 status:** B2/B3/B6 now have source-derived fixture IDs and expected outcomes for selected cases. B2 story encounter data, B3 complete item coverage, B5 AI observation fields, B7/B8 compatibility combinations, and generic authority/storage fixtures remain open. No tests were executed.
+
+
+## 8. Addendum V1.2 — B5 AI observation boundary
+
+**Source:** B5 `docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md`, blob SHA `2bb9f76fd012714072c77757a862c2172e9a4721` (current source at fixture creation). Related authority rule: `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` §9.
+
+| Fixture ID | Preconditions | Action | Expected result | Status |
+|---|---|---|---|---|
+| `BA-FX-B5-OBSERVATION-DEFAULT-01` | Default/ordinary opponent AI profile; no scouting or explicit scenario intelligence has been granted. The battle state contains a mix of currently visible/revealed information and hidden opponent/player information. | Build the AI decision observation from the authoritative battle state. | The AI receives the current battle state and only information actually revealed, visible or explicitly accessible under the encounter rules. It does not receive unrevealed commands, future events, RNG draws/seed, hidden inventory contents, or hidden team details. | Source-derived default rule from B5 §§1.4, 8.2, 9–10; no full-team prior knowledge. |
+| `BA-FX-B5-OBSERVATION-ADVANCED-SCOUTING-BLOCKED` | An advanced AI profile is proposed, but no owner-approved scouting permission/data scope is present in the encounter. | Attempt to populate a complete pre-known player-team view. | Full-team species/stats/moves/abilities remain unavailable. Do not activate the optional advanced knowledge model by default. | Explicit owner decision pending in B5 §8.2; blocked until scope is approved. |
+
+This fixture defines the default information boundary only. It does not set tactical weights, switching thresholds, benchmark strength, or the optional scouting policy. The AI must still select only legal actions, and its random tie-breaking must use the game's authoritative RNG path. No tactical-strength test is implied.
+
+**V1.2 status:** a source-derived default AI information-boundary fixture is documented. The optional advanced scouting profile remains blocked by owner decision. No test was executed.
