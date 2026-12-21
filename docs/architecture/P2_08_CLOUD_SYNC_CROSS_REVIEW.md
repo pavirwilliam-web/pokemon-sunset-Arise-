@@ -117,3 +117,14 @@ Le flux « envoyer une sauvegarde candidate » et le flux « restaurer/importer 
 **Point restant :** si la validation métier et la promotion technique sont hébergées dans des domaines/services distincts, il faudra définir leur coordination durable. Il ne faut pas annoncer une promotion réussie si la validation métier n'a pas été acceptée, ni créer un état où la campagne est validée mais la tête de sauvegarde n'est pas cohérente. La transaction commune, saga idempotente ou autre protocole dépendra du choix de stockage et de topologie ; aucune solution physique n'est sélectionnée.
 
 Cette vérification confirme l'attribution logique des responsabilités, mais ne clôt ni P2.03 ni P2.08.
+
+
+## 9. Addendum — précision de promotion harmonisée
+
+Une relecture ciblée effectuée après la publication de cette revue a détecté que la garantie de comparaison atomique au point de promotion était explicite dans le protocole cloud et dans le verdict de cette revue, mais pas formulée avec la même précision dans les étapes du modèle général de persistance `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §4.2. Le modèle pouvait donc être lu comme ne faisant qu'une comparaison avant le stockage de la candidate.
+
+Cette ambiguïté documentaire a été corrigée dans §4.2 : une comparaison atomique de `base_revision_id` avec la tête cloud courante est désormais obligatoire au point de promotion, même si un précontrôle a déjà eu lieu. En cas de différence, la tête ne bouge pas et la candidate reste récupérable comme branche conflictuelle.
+
+La matrice `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §12.3 consigne l'écart, la règle harmonisée et les preuves futures. Le verdict de cohérence logique reste valable **après cette correction**, mais l'historique est conservé : la première formulation du modèle de persistance était insuffisamment explicite et a été renforcée.
+
+Cette correction ne résout pas les questions physiques déjà ouvertes (atomicité stockage + statut idempotent, rétention, nettoyage des candidates, intégrité segmentée, migrations et UX). P2.08 reste ouverte ; aucun test pratique n'a été exécuté.
