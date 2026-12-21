@@ -392,3 +392,10 @@ Le contrôle des identifiants BA-GAME-05/07 a révélé cinq références B4 man
 La relecture a retrouvé les deux catalogues déjà présents dans le dépôt : `MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md` (93 entrées officielles de référence, 87 espèces uniques, 97 lignes techniques PokeAPI) et `MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md` (92 Méga-Gemmes, mappings de formes et Orbes). Le pack §19 ajoute les contrôles de comptage, de mapping, de variants partagés, de la ligne Mistigrix femelle, des cinq talents Z-A non confirmés, de la divergence Méga-Staross et des 45 icônes Z-A absentes.
 
 La réserve n'est donc pas l'absence de catalogue : elle porte sur sa validation, les champs non résolus, le roster réel, les assets/droits et l'intégration. Aucun test n'a été exécuté.
+
+
+## 24. B5 — frontière d'observation de l'IA adverse
+
+Le contrat Battle Authority renvoie à la matrice `B5_AI_INFORMATION_ACCESS_MATRIX.md` et aux fixtures V1.15 §21. La projection d'observation doit distinguer les données propres à la rencontre IA des informations du joueur effectivement visibles, révélées ou explicitement autorisées. L'accès technique à l'état complet côté serveur ne constitue pas une permission logique de l'exposer au profil IA. Les données cachées du joueur, les réserves non révélées, l'inventaire privé, les commandes non résolues, la graine RNG et les tirages futurs restent exclus par défaut.
+
+Cette règle ne tranche pas les décisions propriétaires P1-11-A/B. Aucun scouting implicite n'est permis ; tout renseignement additionnel doit être déclaré explicitement par rencontre après arbitrage. La durée de rétention des faits révélés reste à définir. Aucun test ni benchmark tactique n'a été exécuté.
