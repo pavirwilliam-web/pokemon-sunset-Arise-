@@ -274,3 +274,143 @@ Prochaines étapes :
 5. architecture cible à soumettre au propriétaire.
 
 Aucun code, prototype, test d'intégration, import d'assets ou choix final de moteur n'est autorisé. Le développement reste conditionné à la validation explicite de l'architecture par le propriétaire.
+---
+
+## 9. Extension d'architecture — comptes, réseau et multijoueur multiplateforme
+
+Statut : exigences ajoutées le 21 décembre 2026 ; conception logique à examiner, non validée. Aucun service, protocole, moteur ou fournisseur n'est choisi. Aucun système réseau n'est implémenté ou testé.
+
+### 9.1 Objectifs fonctionnels
+
+- Les joueurs peuvent échanger des Pokémon et participer à des combats en ligne, notamment depuis la version navigateur.
+- Un compte utilisateur créé depuis l'APK doit pouvoir être utilisé depuis le navigateur, et inversement.
+- Le joueur peut retrouver sa progression sur plusieurs appareils après authentification et synchronisation.
+- Sur Android, un joueur peut héberger une session locale que d'autres rejoignent. Le Wi-Fi local est la voie prioritaire à étudier ; Bluetooth reste une possibilité secondaire à évaluer.
+- Plusieurs joueurs peuvent être présents dans un même espace de monde et voir leurs avatars respectifs.
+- La présence d'un visiteur ne doit jamais fusionner ni altérer les aventures individuelles.
+
+### 9.2 Distinction identité, profil et appareil
+
+Trois niveaux doivent rester distincts :
+1. **Compte utilisateur** : identité commune aux plateformes, authentification et droits en ligne.
+2. **Profil de partie** : campagne indépendante, avec un maximum de trois profils conformément aux règles déjà définies. Chaque profil possède son propre état narratif et sa propre sauvegarde.
+3. **Appareil/session** : navigateur ou installation Android actuellement connectée, avec ses capacités locales et son état temporaire.
+
+L'identifiant du compte ne remplace pas l'identifiant du profil. La synchronisation doit permettre de retrouver les profils autorisés sur un autre appareil sans mélanger les campagnes. Les règles de création, association, récupération de compte et conflits de synchronisation restent à spécifier.
+
+### 9.3 Nouveaux domaines logiques
+
+Ces responsabilités peuvent être des modules ou des services séparés selon le moteur et l'architecture cible ; leur découpage final reste ouvert.
+
+**MOD-14 — Identité, authentification et comptes**
+- Inscription, connexion, déconnexion, récupération de compte et gestion des sessions.
+- Identité indépendante de la plateforme ; mêmes comptes utilisables sur navigateur et APK.
+- Contrôle d'accès aux profils et opérations en ligne.
+- Ne stocke pas les règles métier ni ne modifie directement une campagne.
+
+**MOD-15 — Synchronisation et sauvegarde cloud**
+- Synchroniser les profils entre appareils après authentification.
+- Définir versionnement, intégrité, reprise après interruption, conflits et stratégie de résolution.
+- Préserver les sauvegardes locales valides ; une synchronisation incomplète ne doit jamais détruire la dernière version récupérable.
+- Prévoir les états hors ligne, en attente, synchronisé et conflit.
+- Définir précisément l'autorité des données pour chaque opération ; ne pas appliquer une règle simpliste « dernière écriture gagnante » aux opérations sensibles.
+
+**MOD-16 — Services multijoueur en ligne**
+- Gérer demandes et transactions d'échange, combats en ligne, invitations, présence, création/rejoindre/quitter une session et reconnexion.
+- Valider côté serveur les opérations qui affectent des ressources ou Pokémon transférés afin d'empêcher duplications, pertes et falsifications.
+- Garantir l'idempotence des transactions et leur traçabilité.
+- Définir matchmaking/invitations, délais d'attente, abandon, déconnexion, reprise et résultats.
+- Les échanges et combats doivent rester utilisables par les clients navigateur et Android via des interfaces communes.
+
+**MOD-17 — Sessions locales et présence parallèle**
+- Découvrir/rejoindre une session Android locale ; étudier Wi-Fi local en priorité et Bluetooth en option, sans présumer de leur compatibilité simultanée ni de leurs limites.
+- Synchroniser les avatars et les informations minimales nécessaires à la présence dans le monde.
+- Distinguer la session de présence partagée des états individuels de campagne.
+- Permettre à un joueur de rejoindre l'espace de monde d'un ami sans prendre le contrôle de sa campagne.
+
+### 9.4 Règle fondamentale : présence parallèle et isolation des aventures
+
+La présence partagée est une couche sociale superposée à deux campagnes indépendantes, et non une campagne coopérative fusionnée.
+
+Pour chaque joueur, restent strictement individuels :
+- scénario, progression narrative et drapeaux d'événements ;
+- quêtes, objectifs, dialogues et choix ;
+- état des PNJ et interactions avec eux ;
+- événements déclenchés ou terminés ;
+- rencontres, apparitions et état des Pokémon sauvages ;
+- équipe, PC, inventaire, monnaie, objets et récompenses ;
+- position de progression et sauvegarde de campagne.
+
+Le visiteur apparaît comme un avatar distant dans l'espace partagé, mais ses actions ne doivent pas déclencher, valider, annuler ou modifier les événements narratifs de l'hôte. Réciproquement, l'état narratif de l'hôte ne doit pas modifier la progression du visiteur.
+
+Les interactions communes devront être explicitement définies comme sociales et autorisées : par exemple présence, emotes ou échanges/combat lancés par un service multijoueur dédié. Elles ne deviennent jamais des modifications implicites du scénario ou de la campagne de l'autre joueur.
+
+Les interactions avec un PNJ, un objet, un déclencheur, une porte, une quête ou un événement de campagne sont résolues dans le contexte individuel du joueur qui agit. Si l'espace visuel est commun, le résultat de cette interaction reste privé à ce joueur. Les détails de représentation des divergences de monde devront être conçus sans inventer de contenu scénaristique.
+
+### 9.5 Autorité, sécurité et cohérence
+
+- L'authentification identifie le compte ; l'autorisation vérifie l'accès au profil, à la session et à l'opération demandée.
+- Les clients ne doivent pas être considérés comme autorités fiables pour les échanges, les résultats compétitifs ou les modifications sensibles de données.
+- Les opérations critiques doivent être validées et enregistrées de manière atomique côté service autoritaire, avec identifiants d'opération et protection contre rejeu/double exécution.
+- Chiffrer les communications et protéger les jetons de session selon les capacités des plateformes.
+- Prévoir validation des entrées, limitation des abus, journalisation utile sans exposer de données privées, et mécanismes de signalement/blocage si les fonctions sociales l'exigent.
+- Définir confidentialité, visibilité de présence, invitations et consentement à rejoindre une session.
+- Ne jamais exposer les données narratives, inventaires ou sauvegardes d'un joueur à un autre par le seul fait de partager un monde.
+
+### 9.6 Flux réseau conceptuels
+
+**Connexion et récupération multiplateforme**
+1. Le client navigateur ou Android authentifie le compte.
+2. Le service vérifie l'identité et les droits.
+3. Le joueur choisit un profil parmi ceux de son compte.
+4. Le service de synchronisation compare versions et intégrité locale/cloud.
+5. Les conflits sont présentés ou résolus selon des règles définies par type de donnée ; aucune sauvegarde valide n'est écrasée par une opération partielle.
+6. Le profil cohérent est chargé dans la session locale.
+
+**Échange en ligne**
+1. Les joueurs consentent à une proposition d'échange.
+2. Le service vérifie comptes, profils, Pokémon éligibles et état courant.
+3. Les deux côtés confirment les termes exacts.
+4. Une transaction atomique transfère les Pokémon ; en cas d'échec, aucun côté ne perd son Pokémon.
+5. Un résultat traçable est renvoyé aux deux clients.
+
+**Combat en ligne**
+1. Les joueurs créent ou rejoignent un défi.
+2. Les règles, équipes et paramètres sont validés.
+3. Le service coordonne le combat et l'échange des actions/résultats selon un modèle d'autorité à déterminer.
+4. Les déconnexions, délais, abandons et résultats sont traités selon des règles explicites.
+5. Les conséquences autorisées sont appliquées à chaque profil sans modifier la progression narrative de l'autre.
+
+**Présence parallèle**
+1. Un hôte ouvre une session et définit sa visibilité/accès.
+2. Un visiteur rejoint avec consentement et autorisation.
+3. Les clients échangent les données minimales d'avatar et de position.
+4. Chaque client continue de simuler et résoudre sa propre campagne.
+5. Les interactions de campagne restent locales ; seules les interactions sociales explicitement prévues sont partagées.
+6. À la sortie ou déconnexion, chaque campagne demeure cohérente et indépendante.
+
+**Session locale Android**
+1. L'hôte démarre une session locale.
+2. Les appareils découvrent la session par un mécanisme compatible avec la plateforme.
+3. L'invité accepte et rejoint.
+4. Les messages de présence sont synchronisés ; les règles d'isolation restent identiques au mode en ligne.
+5. La session se termine sans fusion de sauvegardes ni transfert implicite de progression.
+
+### 9.7 Dépendances et questions ouvertes
+
+À étudier avant le choix du moteur : transport réseau navigateur/Android, connectivité Web, backend, authentification, stockage cloud, autorité serveur, hébergement de sessions locales Android, découverte réseau, restrictions Bluetooth, reconnexion, coûts d'exploitation, confidentialité, sécurité et maintenance.
+
+Le Wi-Fi local est une priorité d'étude, pas une décision d'implémentation. Bluetooth est optionnel et ne doit pas devenir un critère éliminatoire avant étude. Le fonctionnement des échanges et combats depuis le navigateur est une exigence de compatibilité, pas la preuve qu'un moteur ou service candidat la satisfait.
+
+### 9.8 Critères d'acceptation à définir avant tout test
+
+- Un compte créé sur Android peut se connecter au navigateur avec les mêmes identifiants, et réciproquement.
+- Un profil retrouve une progression cohérente sur un autre appareil, avec récupération après interruption et gestion explicite des conflits.
+- Un échange ne peut ni dupliquer ni faire perdre un Pokémon en cas d'échec ou de déconnexion.
+- Les combats en ligne sont accessibles depuis navigateur et Android.
+- Une session Android locale peut être rejointe par Wi-Fi local si la faisabilité est confirmée ; Bluetooth est évalué séparément.
+- Deux joueurs voient leurs avatars dans la session partagée.
+- Les interactions, quêtes, dialogues, événements, PNJ, inventaires, équipes et sauvegardes de chaque joueur restent indépendants.
+- Quitter ou perdre la connexion ne fusionne ni ne corrompt les campagnes.
+
+Ces critères sont des objectifs à vérifier ultérieurement, pas des tests déjà exécutés.
