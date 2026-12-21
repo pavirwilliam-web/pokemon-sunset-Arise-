@@ -202,3 +202,25 @@ La section 14.12 du modèle de persistance et la section 29.6 du contrat client/
 La référence du contrat client/services §29 est corrigée pour inclure §§14.1–14.12. La traçabilité §14.5 inclut les garanties d'export ; SAVE-IMPORT-11/12, SAVE-CLIENT-IMPORT-08, TH-SAV-13/14 et SEC-ID-20 restent des critères documentaires non exécutés.
 
 **Verdict :** incohérence de référence et ambiguïté de formulation corrigées ; aucun contrôle pratique ni validation d'implémentation. P2.08 reste ouverte.
+
+
+## 13. Revue complémentaire — sémantique du résultat inconnu et reprise idempotente
+
+La relecture du contrat a identifié une ambiguïté de sûreté : UNKNOWN_OPERATION était défini comme absence de statut trouvé, mais les documents ne disaient pas explicitement que cette observation ne prouve pas l'absence d'effet. Le contrat général indiquait qu'un timeout ne vaut pas échec et recommandait la consultation du même identifiant, sans distinguer l'indisponibilité de la source, l'expiration d'une preuve et la non-acceptation positivement démontrée.
+
+### 13.1 Correction documentaire
+
+Le protocole §12 et le contrat client/services §30 distinguent désormais :
+- NOT_ACCEPTED : preuve positive que l'opération n'a jamais été acceptée et qu'aucun effet n'a pu être commis ;
+- UNKNOWN_OPERATION : issue inconnue, sans inférence de succès ou d'échec ;
+- STATUS_UNAVAILABLE : source de statut inaccessible, sans information sur l'opération.
+
+Le client conserve la même intention, clé et empreinte. Il n'émet pas une nouvelle clé ou mutation de remplacement. Le rejeu automatique n'est permis que si la garantie de déduplication est encore valable ; si sa durée est expirée ou inconnue, il faut une récupération contrôlée. Une nouvelle intention ne peut pas réutiliser une clé liée à une autre empreinte.
+
+### 13.2 Nouveaux critères documentaires
+
+SYNC-13 à SYNC-17 couvrent le timeout avec statut inconnu, l'indisponibilité de consultation, l'expiration de la preuve idempotente, la preuve positive de non-acceptation et la réutilisation d'une clé avec une cible/empreinte différente. Ils complètent SYNC-01 à SYNC-12 sans remplacer les scénarios existants.
+
+### 13.3 Limites et verdict
+
+Cette clarification renforce la sûreté logique de la reprise sans résoudre la durée de conservation, la disponibilité de consultation après restauration d'infrastructure ni le support physique des preuves idempotentes. Ces points restent ouverts via DEC-46/47 et SYNC-OPEN-01/03. Aucun délai, fournisseur, transport ou mécanisme transactionnel n'est choisi. Aucun test, POC ou validation pratique n'a été réalisé. **P2.08 reste ouverte.**
