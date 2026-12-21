@@ -85,7 +85,7 @@ Le contrat Battle Authority ne doit pas verrouiller ces quatre points. Les fixtu
 
 ## 6. État réel de CR-10 / BA-06
 
-Le pack de fixtures a progressé jusqu'à V1.8 ; les sections 10–14 ajoutent des fixtures protocolaires CR-01 à CR-10 et des cas B1–B8 représentatifs. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
+Le pack de fixtures a progressé jusqu'à V1.9 ; les sections 10–15 ajoutent des fixtures protocolaires CR-01 à CR-10 et des cas B1–B8 représentatifs. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
 
 **Couverture déjà documentée :**
 - B1 : niveaux Primas N=97–100, combat simple/double, sélection Prima 3v3 et restrictions/trigger Dominant ; le boost statique et l'entrée de l'allié restent dépendants du contenu ou d'un choix technique.
@@ -186,3 +186,8 @@ Le pack V1.8 ajoute des cas B8 pour l'événement post-Méga exactement une fois
 ### Mise à jour V1.7/V1.8 — B2/B3/B8
 
 Le pack V1.7 élargit B2 et B3 ; le pack V1.8 ajoute des cas B8 sur le timing et la conservation d'état des transformations. Les cas sont raccordés au catalogue CR-10, mais les séquences tactiques complètes, la couverture exhaustive des objets/formes et la compatibilité runtime restent non prouvées. Aucun test exécuté.
+
+
+### Mise à jour V1.9 — actualisation B4/B5 et chronologie EXP
+
+Les SHA B4 et B5 ont été rafraîchis après des modifications de leurs sources par Lia numéro deux. B5 §8.2 confirme désormais explicitement que la connaissance préalable de l'équipe complète n'est possible que par un scouting approuvé et déclaré dans les données de rencontre ; la fixture d'observation par défaut reste valide. B4 clarifie la participation pour chaque K.-O., l'absence de gain rétroactif pour les entrants tardifs et l'usage de l'EXP du participant ayant porté le K.-O. comme base de réserve même s'il a été remplacé, tant qu'il n'est pas K.-O. Des fixtures V1.9 documentent ces cas et distinguent les propositions d'arrondi/s=1/chronologie des règles approuvées. Aucun arbitrage B4 n'est considéré approuvé par cette mise à jour ; aucun test n'a été exécuté.
