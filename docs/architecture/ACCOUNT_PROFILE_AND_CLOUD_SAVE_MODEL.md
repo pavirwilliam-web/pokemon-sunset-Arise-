@@ -329,3 +329,21 @@ Les flux de présence, invitations, notifications et diagnostics n'exposent que 
 
 ### 15.5 Statut
 Ces invariants sont des exigences documentaires. Les durées de session, mécanismes de révocation, règles de liaison, protections cryptographiques, politiques de journaux et mécanismes transactionnels restent à arbitrer et à démontrer. Aucun contrôle n'est déclaré implémenté ou testé.
+
+
+## 16. Suppression du profil — états visibles et propriété des données
+
+Le cycle complet est décrit dans `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md`. Les contrats d'autorisation et client/services définissent respectivement les contrôles d'accès et les statuts consultables.
+
+- Le service Profil reste propriétaire de l'existence, de l'identifiant, de l'appartenance, du cycle de vie et du quota du profil.
+- La campagne reste propriétaire de son état métier ; Synchronisation/Sauvegarde reste propriétaire de ses révisions, branches, candidates et transferts ; ces domaines traitent les instructions de suppression sans abandonner leur autorité.
+- Un profil en suppression n'est plus considéré comme un profil jouable dès que son fencing est effectif, même si des opérations de nettoyage restent en attente.
+- La suppression logique, la rétention exceptionnelle et la purge physique sont des notions distinctes. Le champ conceptuel `lifecycle_status` ne suffit pas à prouver l'effacement de toutes les copies.
+- La tête cloud, les révisions historiques, branches divergentes, candidates, objets temporaires et projections dérivées doivent être rattachés au profil et inventoriés avant nettoyage.
+- Une restauration depuis une sauvegarde d'infrastructure doit être réconciliée avec les suppressions déjà validées avant réouverture des accès.
+- Une copie locale hors ligne ou un export déjà téléchargé ne peut pas être garanti effacé à distance ; une ancienne copie ne doit toutefois jamais retrouver le droit de synchroniser après fencing.
+- La règle de quota reste « trois profils actifs maximum ». La place n'est pas libérée par la seule demande, par le blocage des accès ou par une tâche partielle ; le point de libération est DEC-38, encore ouvert.
+
+**Références de contrat :** `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §12 ; `CLIENT_SERVICE_CONTRACTS.md` §27 ; `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §10.
+
+**Statut :** complément conceptuel ; aucune politique de rétention, règle de récupération, technologie ou implémentation n'est choisie.
