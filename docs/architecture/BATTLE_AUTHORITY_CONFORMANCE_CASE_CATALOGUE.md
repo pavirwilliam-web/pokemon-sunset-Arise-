@@ -1,0 +1,76 @@
+# Battle Authority Conformance Case Catalogue — CR-10
+
+**Project:** Pokémon Sunset Arise  
+**Owner:** P2 / ChatGPT  
+**Date:** 21 December 2026  
+**Status:** Documentary catalogue draft; not executable, not run, and not a practical-test authorization.  
+**Contract:** [BATTLE_AUTHORITY_DETAILED_CONTRACT.md](BATTLE_AUTHORITY_DETAILED_CONTRACT.md)  
+**Review remediation:** [BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md](BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md)
+
+## 1. Purpose and rules
+
+This catalogue turns the CR-10 families into traceable conformance cases. It is a documentation artifact for later implementation review and authorized P5 testing.
+
+Rules:
+- Each case has a stable ID, source rule, preconditions, action, expected outcome, and evidence requirement.
+- Fixtures must be versioned and derived from the cited source documents. Do not invent species, moves, teams, story encounters, or regional data.
+- A case marked **Owner data pending** cannot be considered fully instantiated until the owner supplies the missing input.
+- A documentary expected result is not proof that an implementation passes.
+- No test in this catalogue has been executed.
+
+## 2. Core authority, recovery, and protocol cases
+
+| Case ID | CR criterion | Source | Preconditions / fixture | Action / fault injection | Expected result | Documentary readiness |
+|---|---|---|---|---|---|---|
+| BA-CR01-01 | CR-01 / admission | Identity/profile contract; Battle Authority §2–4 | Participant A is authenticated; profile belongs to participant B. | Attempt to admit B's profile using A's session. | Admission rejected; no battle snapshot is created; no profile or team data is exposed. | Fixture schema defined; identity fixture to be supplied by P2.07. |
+| BA-CR01-02 | CR-01 / fencing | Battle Authority §6.3 | One battle has owner epoch E; a replacement owner acquires E+1. | Old owner E attempts state write, event publication, and result commit after E+1 is current. | Every stale effect is rejected at its point of effect; only E+1 may advance the battle. | Expected invariant defined; concurrency test is P5-only. |
+| BA-CR02-01 | CR-02 / crash recovery | Battle Authority §6 | A versioned snapshot and journal contain a resolved command and its resulting sequence/RNG state. | Simulate process loss after durable resolution but before the client receives the acknowledgement; recover and retry the same command. | Restore the exact committed state; do not resolve the command twice or consume RNG again; return the prior operation status. | Fixture fields defined; simulator serialization proof is P5-only. |
+| BA-CR03-01 | CR-03 / RNG restore | Battle Authority §7 | Versioned simulator fixture exposes a known RNG state and deterministic sequence of draws. | Snapshot, consume a draw, restore from the prior snapshot, and replay the same accepted command. | Restored execution produces the same authorized draw sequence; no extra draw occurs for an already-resolved command. | Requires simulator-specific fixture and RNG capability proof; P5-only. |
+| BA-CR04-01 | CR-04 / idempotent command | Battle Authority §5 | Valid command C has command_id X and canonical payload hash H. | Submit X/H twice, including after a lost response. | Second submission returns the original recorded outcome; state, battle sequence, and RNG advance only once. | Contract case defined; implementation proof P5-only. |
+| BA-CR04-02 | CR-04 / conflicting command ID | Battle Authority §5 | Registry already contains command_id X with hash H1. | Submit command_id X with a different canonical payload hash H2. | Reject as idempotency conflict; do not mutate battle state or RNG; record a security/consistency event. | Contract case defined; implementation proof P5-only. |
+| BA-CR05-01 | CR-05 / stale or illegal action | Battle Authority §5 and §8 | Active battle; fixture defines a closed decision window or an action illegal under the pinned ruleset. | Submit an action for the closed window or an illegal move/item/target. | Reject with a typed error; no state, inventory, PP, reward, or RNG mutation. | Rule fixture must be selected from approved B1–B8 sources. |
+| BA-CR06-01 | CR-06 / duplicate result commit | Battle Authority §12–12.2; persistence lifecycle | One sealed, eligible result has result_id R and canonical hash H. | Submit the same result twice, including concurrent retries; also try R with a different hash. | Same R/H returns the existing commit; conflicting R/hash is rejected; profile rewards are applied once at most. | Contract case defined; transaction/outbox proof P5-only. |
+| BA-CR07-01 | CR-07 / pinned versions | Battle Authority §4 and §10 | Battle admitted with simulator, adapter, ruleset, data, snapshot, and event versions V1. | Deploy V2 while the V1 battle remains active, then attempt to resume it. | Existing battle resumes only with compatible pinned V1 components or follows an explicit safe-abort policy; no silent version mixing. | Version fixture schema defined; compatibility matrix required. |
+| BA-CR08-01 | CR-08 / event replay | Battle Authority §6.1 and §11 | Durable event log/outbox contains ordered events E1…En and consumer cursor k. | Drop acknowledgement after E(k+1), restart publisher, replay events, and deliver a duplicate. | Publisher resumes from durable cursor; consumer deduplicates stable event IDs and never applies a sequence twice; state snapshot remains authoritative. | Contract case defined; broker/storage implementation P5-only. |
+| BA-CR09-01 | CR-09 / hidden information | Battle Authority §9 | Fixture contains public battle fields plus hidden opponent team data, unrevealed choices, RNG state, and internal metadata. | Generate participant A's observation and the opponent-AI observation. | Only allow-listed information appears in each view; hidden fields, secrets, and internal metadata are absent. | Field-level allow-list must be derived from game rules before implementation. |
+| BA-CR10-01 | CR-10 / owner handoff and fencing | Battle Authority §14; §6.3 | Same as BA-CR01-02 with a durable outbox entry pending. | Old owner attempts to publish after new epoch acquisition; recovery worker replays the persisted event. | Old owner cannot publish; recovery may republish the same event ID under current authority after verifying journal/outbox; consumer applies it once. | Contract case defined; P5-only. |
+| BA-CR10-02 | CR-10 / expiration vs finalization | Battle Authority §3 and §12.1 | Two competing operations target the same versioned battle state: expire and seal terminal result. | Run both transitions concurrently. | Exactly one conditional transition wins. If expiry wins before result sealing, no reward commit; if RESULT_PENDING wins, commit remains recoverable and cannot be invalidated by later lease expiry. | Contract case defined; concurrency proof P5-only. |
+| BA-CR10-03 | CR-10 / participant sequence | Battle Authority §5 | Participant has accepted client sequence n; command IDs and hashes are recorded. | Submit n again with same ID/hash; n with a different ID; n-1; n+2; and two concurrent n+3 submissions. | Exact retry returns prior result; conflicting same sequence is rejected; lower sequence is stale; gaps are allowed; only one concurrent progression is accepted. | Contract case defined; P5-only. |
+
+## 3. Game-rule conformance cases
+
+| Case ID | Source | Preconditions / fixture | Action | Expected result | Documentary readiness |
+|---|---|---|---|---|---|
+| BA-GAME-01 | B1 — battle formats and encounter rules | Use approved single, double, special 3v3, and Dominant fixtures from B1; do not fabricate trainer teams. | Admit each encounter type and attempt an action forbidden by its format. | Correct format and team constraints are enforced server-side; illegal formats/actions are rejected. | B1 fixture extraction required; some concrete trainer data belongs to P3. |
+| BA-GAME-02 | B1 — Dominant restrictions | Dominant fixture with the approved rank and battle state. | Attempt capture, item use, or a prohibited major status; then cross the 50% HP threshold. | Capture is blocked; healing items are blocked; major status immunity is enforced; the one-time threshold trigger occurs only once. | Rules are known; exact Dominant data/triggered stat list remain content/owner-dependent where unspecified. |
+| BA-GAME-03 | B2 — adventure battle flow | Versioned encounter fixture with valid player/opponent teams and turn state. | Resolve actions through a complete turn, a switch, a knockout, and battle end. | Turn order and event resolution follow B2; save-state transition and return to exploration are coherent; no duplicate end result. | B2 fixture extraction required. |
+| BA-GAME-04 | B3 — bag item consumes action | Valid battle state with an allowed usable bag item and active Pokémon. | Use the item during the player's turn. | Item is consumed according to B3 and the active Pokémon's action is consumed; client cannot apply the item without server resolution. | B3 item fixture must be selected from the approved catalogue. |
+| BA-GAME-05 | B4 — participant EXP | Fixture with at least two participants, one switched out before the opponent's knockout, and a defined eligible knockout. | Award EXP for that knockout. | Every eligible participant receives 100% of their own individual normal EXP, even if switched out; a fainted Pokémon does not receive EXP for that knockout. | Rule source complete; exact numeric fixture should use B4's numerical vectors and a documented participant-level case. |
+| BA-GAME-06 | B4 — reserve Multi Exp envelope | Multi Exp enabled; one eligible participant delivers the knockout; five eligible team members never entered the field. | Distribute the reserve envelope. | A single 60% envelope based on the knockout participant's awarded EXP is split equally among the five reserves (not 60% each); no reserve EVs are awarded. | Source examples provide 1,000 EXP → 600 total → 120 each; verify final rounding policy remains open. |
+| BA-GAME-07 | B4 — Multi Exp edge cases | Multi Exp enabled; use fixtures with two reserves and with all six Pokémon having participated. | Distribute the reserve envelope. | Two reserves split one 60% envelope equally; if all six participated, no reserve envelope is distributed. | Rule source complete; rounding/remainder behavior remains open. |
+| BA-GAME-08 | B5 — opponent AI information boundary | AI observation fixture contains only information legally observable by that opponent. | Ask the AI decision component to choose an action. | Decision input contains no hidden opponent choices, hidden team data, RNG seed, or private state unavailable under B5's information rules. | B5 information model and action fixture extraction required; strategic strength is not tested here. |
+| BA-GAME-09 | B6 — direct overworld capture | Visible wild Pokémon fixture with its level, capture difficulty, Ball level, and Parfum state. | Attempt direct capture without entering battle. | Server uses the approved direct-capture formula and Parfum modifier; no HP/status modifier is imported from battle capture; success/failure consumes resources consistently. | Formula parameters must come from B6; species/zone fixtures depend on P3. |
+| BA-GAME-10 | B6 — battle capture separation | Battle encounter fixture and a direct-overworld capture fixture for the same species. | Run capture resolution through each path. | The two capture systems remain distinct; battle capture uses its approved battle formula, direct capture uses its approved direct-capture formula. | B6 fixture extraction required. |
+| BA-GAME-11 | B7 — Mega Evolution / Primal Reversion | Compatible Pokémon/form/stone fixture from the approved B7 catalog and B8 matrix. | Activate the allowed transformation, then attempt an incompatible or repeated activation. | Only compatible transformations are accepted; limits and return-to-normal behavior follow B7/B8; invalid attempts are rejected. | Asset/story encounter details are not needed for generic compatibility; scenario-dependent Dominant content remains pending. |
+| BA-GAME-12 | B8 — form compatibility | Matrix fixture with compatible and incompatible species/form/item combinations. | Request each transformation or form transition. | Compatibility is determined by the approved B8 matrix; unsupported combinations are rejected without mutating the Pokémon. | Matrix fixture extraction required; do not infer missing forms from asset availability. |
+
+## 4. Owner-dependent and unresolved inputs
+
+The following are deliberately not fabricated:
+
+- Concrete regional species, encounter locations, trainer teams, dialogue, quest triggers, and scenario-specific Dominant data: pending owner scenario/Pokédex files (P1.16/P3).
+- Final Primas level behavior near level 100: owner arbitration required (BA-07).
+- Final rounding/remainder allocation for the Multi Exp reserve envelope: B4 states that the total must not exceed 60%; exact remainder policy remains to be defined.
+- Exact AI tactical quality threshold and benchmark opponent set: later functional/QA work; this catalogue checks information boundaries and action legality only.
+- Physical storage, broker, simulator, transport, and cryptographic provider: P4/P5 decisions, not assumed here.
+
+## 5. Exit condition for BA-06
+
+BA-06 can be marked documentary-complete only after:
+1. every case above has a fixture ID and source version/hash;
+2. cases that depend on P3 or owner arbitration are explicitly marked blocked rather than silently omitted;
+3. each case maps to at least one CR requirement and one B1–B8 source section where applicable;
+4. expected outcomes have been reviewed against the cited source;
+5. a later implementation/test owner can reproduce the fixture without inventing missing data.
+
+Even then, passing the documentary gate does not mean any test has run or any implementation is validated.
