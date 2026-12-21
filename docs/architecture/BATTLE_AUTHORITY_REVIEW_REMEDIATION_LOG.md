@@ -59,3 +59,8 @@ Aucun test pratique n'a été effectué. Le présent journal n'autorise aucun d�
 ### Avancement complémentaire BA-06
 
 - **2026-12-21 :** catalogue initial CR-10 publié. Le catalogue structure les cas et leurs attentes, mais ne clôt pas BA-06 : les fixtures versionnées et les données dépendant du propriétaire restent à finaliser.
+
+
+### Sources B1–B8 épinglées
+
+Le catalogue CR-10 inclut maintenant le manifeste des SHA blob des documents B1 à B8 utilisés pour ses cas initiaux. Cela améliore la reproductibilité documentaire ; les fixtures versionnées et les données dépendant du propriétaire restent à finaliser, donc BA-06 demeure ouvert.
