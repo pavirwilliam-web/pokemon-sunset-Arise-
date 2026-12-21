@@ -8,6 +8,10 @@ Deux intervenants IA contribuent au projet en parallèle : ChatGPT et l'IA numé
 
 Le dépôt concerné est `pavirwilliam-web/pokemon-sunset-Arise-`.
 
+## Autorité actuelle — mise à jour du 21 décembre 2026
+
+La répartition des responsabilités ci-dessous contient des consignes et comptes rendus historiques. **Pour toute mission actuelle, l'accord de référence est `DUAL_AI_WORKING_AGREEMENT.md`, complété par `LIA2_P1_AUTONOMOUS_MANDATE.md` : ChatGPT est propriétaire de P2 (architecture, contrats, données, persistance et sécurité) ; Lia numéro deux / IA2 est propriétaire de P1 (règles fonctionnelles du jeu, exploration, rencontres, capture, combats d'aventure, progression, IA des adversaires, économie et quêtes).** En cas de contradiction, ces deux documents récents prévalent. Les missions antérieures listées ci-dessous restent un historique et ne constituent pas le mandat courant.
+
 ## Règle commune obligatoire avant toute modification
 
 Avant toute modification du dépôt, l'IA annonce :
@@ -23,7 +27,7 @@ Les deux IA peuvent consulter le dépôt entier pour comprendre le projet. Les r
 
 ---
 
-## ChatGPT — Responsable principal de la documentation et de la coordination
+## Historique antérieur — ChatGPT, documentation générale et mécaniques de combat
 
 ### Mission actuelle
 
@@ -49,7 +53,7 @@ Ne pas modifier les fichiers de `docs/battle/`, les audits de combat, les sprite
 
 ---
 
-## IA numéro 2 — Responsable de l'audit des ressources générales hors combat
+## Historique des missions IA2 — inventaire et audits de ressources hors combat
 
 ### Bilan des mesures dimensionnelles — trois packs (20 décembre 2026)
 
@@ -249,7 +253,7 @@ Aucune IA ne doit commencer le développement du moteur avant une autorisation e
 
 ---
 
-## Nouvelle phase — Architecture technique (21 décembre 2026)
+## Historique de la phase architecture technique — remplacé par l'accord du 21 décembre 2026
 
 Le propriétaire a validé le passage à la préparation de l'architecture technique. Le scénario et le Pokédex régional sont mis en attente jusqu'à réception des fichiers préparés par le propriétaire ; cette attente ne bloque pas l'étude d'architecture générique. Aucun contenu narratif ou régional ne doit être inventé pour combler cette attente.
 
