@@ -511,3 +511,11 @@ Cette frontière doit distinguer l'identité et l'autorisation du participant, l
 Le runtime TypeScript Nakama ne peut pas héberger directement les dépendances Node.js de Showdown. Si Showdown est retenu, son environnement d'exécution doit être séparé. Un appel réseau synchrone à chaque tick Nakama n'est pas présumé acceptable.
 
 La topologie, le transport, le propriétaire de l'état vivant et le modèle d'autorité restent ouverts. Aucun service n'est créé et aucun test n'est réalisé.
+
+## 21. Matrice de lecture des responsabilités
+
+La vue synthétique des propriétaires logiques, rôles client/service et interdictions par domaine est maintenant consignée dans `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md`.
+
+Cette matrice complète les opérations et enveloppes décrites dans le présent document ; elle ne remplace pas les contrats détaillés. En cas de changement d'une responsabilité, mettre à jour ensemble la matrice de frontières, le catalogue d'opérations, la matrice des exigences et les règles de persistance concernées.
+
+Aucun contrat API définitif ni test n'est créé par ce renvoi.
