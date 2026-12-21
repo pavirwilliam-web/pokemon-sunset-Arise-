@@ -281,7 +281,7 @@ Les métriques opérationnelles peuvent compter latences, erreurs, files, repris
 
 ## 14. Corpus de conformité et critères d'acceptation (CR-10)
 
-Le catalogue initial des cas est maintenu dans [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md). Il fournit des identifiants stables, des préconditions, des actions, des résultats attendus et les sources à utiliser. Il reste un brouillon documentaire : les fixtures concrètes, leurs versions/empreintes et les cas dépendant du propriétaire doivent encore être complétés avant de considérer BA-06 clos.
+Le catalogue CR-10 est maintenu dans [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et ses premières fixtures source-dérivées, avec versions/empreintes, dans [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md). Les fixtures B1 Primas N=97–100 et les exemples numériques/participation B4 sont documentés ; les autres familles et les cas dépendant du propriétaire restent à compléter avant de considérer BA-06 clos.
 
 Avant tout POC, préparer un corpus versionné couvrant au minimum :
 
@@ -312,7 +312,7 @@ Le contrat est prêt à être soumis à revue d'implémentation uniquement lorsq
 - les arbitrages propriétaires sont listés séparément ;
 - les cas du catalogue CR-10 disposent de fixtures versionnées et de résultats attendus reliés aux règles sources, ou sont explicitement marqués comme dépendants de données du propriétaire.
 
-**État à cette version :** les corrections contractuelles BA-01 à BA-05 et BA-08 sont rédigées ; BA-06 reste partiel tant que le catalogue de cas détaillés/fixtures n'est pas publié ; BA-07 reste un arbitrage propriétaire.
+**État à cette version :** les corrections contractuelles BA-01 à BA-05 et BA-08 sont rédigées ; BA-06 reste partiel malgré le catalogue et le pack initial de fixtures ; BA-07 est résolu par la formule B1 approuvée le 20 décembre 2026.
 
 La conformité réelle, la sérialisation du simulateur, les garanties de stockage, la latence et la sécurité restent à démontrer par tests autorisés. Ce document seul ne satisfait pas ces preuves.
 
