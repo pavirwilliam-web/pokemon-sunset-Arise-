@@ -278,3 +278,14 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - **Conséquence :** aucune cible chiffrée ne doit être inventée. Les résultats futurs devront préciser appareil, navigateur/version, scénario, réseau, méthode et répétitions, puis être soumis à approbation.
 - **Toujours ouvert :** appareils/navigateurs minimaux, fluidité, taille, capacité, budget, périmètre hors ligne/local, rétention et préférences de confidentialité.
 - **Limite :** DEC-29 ne modifie pas DEC-24/DEC-25, ne valide aucun candidat et n'autorise ni benchmark, POC, test, développement, achat ou déploiement.
+
+## 14. Mise à jour — matrice des responsabilités et frontières par domaine
+
+**DEC-30 — Frontières logiques des domaines**
+
+- **Statut :** responsabilités conceptuelles consolidées ; aucun fournisseur, protocole ou runtime final n'est sélectionné par cette entrée.
+- **Référence :** `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md`.
+- **Alignement :** compte/identité, profils, campagne, sauvegarde/synchronisation, contenu, échange, combat/simulateur, présence, session locale et sécurité sont distingués par propriétaire logique, rôle client, rôle service et interdictions.
+- **Invariants rappelés :** un propriétaire logique par donnée persistante ; transaction atomique pour les échanges ; résultat de combat appliqué au plus une fois ; simulateur sans écriture directe dans les profils ; présence sans état privé de campagne ; hôte local sans privilège persistant.
+- **Toujours ouvert :** fournisseurs, autorités d'exécution précises, transport, topologie du combat, persistance du simulateur, Wi-Fi/Bluetooth, capacité, budget et politique de rétention.
+- **Limite :** DEC-30 est documentaire. Aucun schéma de base/API, code, service, POC, test pratique ou déploiement n'est créé ou autorisé.
