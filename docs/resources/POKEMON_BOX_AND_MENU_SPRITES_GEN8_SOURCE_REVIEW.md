@@ -3,7 +3,7 @@
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Review date:** 21 December 2026  
-**Status:** Source research and documentation. The project owner confirms that all necessary permissions for the Pokémon resources discussed here have already been obtained. No asset files were downloaded, copied, modified, integrated or tested in this review.
+**Status:** Source review followed by successful import. The project owner confirms that all necessary permissions for the Pokémon resources discussed here have already been obtained. Gen 8 box sprites and associated UI assets were imported by GitHub Actions on 21 December 2026; no engine integration or runtime test was performed.
 
 ## 1. Purpose and terminology
 
@@ -87,3 +87,17 @@ No bulk download, asset inventory, visual QA, format conversion, sprite-sheet ge
 - PokéSprite Gen 8 new-sprites overview: https://msikma.github.io/pokesprite/overview/dex-gen8-new.html
 - PokeAPI sprites repository: https://github.com/PokeAPI/sprites
 - PokeAPI sprite browser: https://pokeapi.github.io/sprites/
+
+
+## 9. Import execution update — 21 December 2026
+
+The resource workflow was extended to import the Gen 8 `pokemon-gen8` source directory into `assets/pokemon/box/pokesprite/gen8/`.
+
+- Successful workflow run: https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50868236401
+- Regular sprites: 1,352 PNG files.
+- Shiny sprites: 1,353 PNG files.
+- Additional top-level support images: 5.
+- Total imported files: 2,710.
+- The same workflow successfully imported Galar-inspired party menu, PC storage, summary and bag UI graphics.
+
+This import makes the source assets available in the repository. The later UI/data-mapping work must decide which species/form sprite to show in each team slot and PC box cell. It does not itself implement the UI or verify rendering in-game.
