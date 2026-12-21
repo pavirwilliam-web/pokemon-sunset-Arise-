@@ -18,7 +18,7 @@
 
 # 2. P1 — Documentation fonctionnelle du jeu
 
-**Nombre officiel de sous-étapes : 17.**  
+**Nombre officiel de sous-étapes : 17 — 7 terminées, 10 ouvertes ou dépendantes.**  
 **Objectif de sortie :** les règles fonctionnelles du périmètre jouable sont décrites, cohérentes entre elles et traçables. Les éléments qui dépendent du scénario/Pokédex sont identifiés sans être inventés.
 
 | ID | Sous-étape | Périmètre / livrable attendu | État au 21-12-2026 |
@@ -62,7 +62,7 @@ Les paramètres dépendant du moteur (dimensions, collisions exactes, formats, p
 
 # 3. P2 — Architecture logique, contrats et sécurité
 
-**Nombre officiel de sous-étapes : 19.**  
+**Nombre officiel de sous-étapes : 19 — 4 terminées, 15 ouvertes ou dépendantes.**  
 **Objectif de sortie :** architecture logique et contrats cohérents, frontières de responsabilité explicites, exigences traçables, risques connus et décisions ouvertes attribuées. P2 ne choisit pas à elle seule le moteur définitif et ne réalise aucun POC.
 
 | ID | Sous-étape | Périmètre / livrable attendu | État au 21-12-2026 |
