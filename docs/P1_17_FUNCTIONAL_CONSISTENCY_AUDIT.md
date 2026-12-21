@@ -27,7 +27,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1.07 | Terminé au niveau documentaire général | Corpus Gen 9 et audit de complétude B1–B8 ; conformité d'exécution réservée aux validations ultérieures. |
 | P1.08 | Terminé pour le flux fonctionnel général | B2 décrit les cycles et issues de combat ; données et tests restent P3/P5/P9. |
 | P1.09 | Terminé pour les règles d'utilisation | B3 décrit les actions d'objet, restrictions et consommations ; sélection finale du catalogue/prix en P3/P1.14. |
-| P1.10 | En cours | B4 : proposition Multi Exp §2.2.1 en attente de quatre arbitrages propriétaire ; cohérence P2.10 à préserver. |
+| P1.10 | En cours | B4 §§2.2.1–2.2.2 : principe de distribution établi ; matrice de cas limites et vecteurs arithmétiques ajoutés. `floor`/reliquat, `s = 1`, niveau 100 et K.-O. sans auteur identifiable restent soumis à quatre arbitrages propriétaire ; P2.10 reste cohérent sur le principe et garde les arrondis ouverts. |
 | P1.11 | Documenté, non clôturé | B5 renforcé ; connaissance complète de l'équipe du joueur à arbitrer ; profils/poids/seuils et benchmarks restent ouverts. Voir audit de complétude §§17–19. |
 | P1.12 | Documenté, non clôturé | B7/Primo/B8 cohérents au niveau documentaire ; roster, dispositifs adverses, obtention, droits/assets et tests restent ouverts. |
 | P1.13 | Terminé au niveau des règles générales | B8 et matrice de compatibilité ; contenu final du Pokédex, assets et tests restent P3/P5/P9. |
@@ -48,6 +48,8 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 - Réserve : règles génériques d'interaction PNJ/objets et contenus régionaux encore manquants.
 
 ### 3.2 Combat, objets et progression — P1.06 à P1.10
+- P1.10 distingue le principe Multi Exp établi des détails arithmétiques proposés : enveloppe `floor(0,60 × X)`, division entière et reliquat non distribué ne sont pas approuvés avant arbitrage propriétaire.
+- Les cas participants remplacés, participants K.-O., réservistes, niveau 100 et K.-O. sans auteur identifiable sont explicitement recensés dans B4 §§2.2.1–2.2.2 ; le contrat P2.10 ne fixe pas de politique de reliquat et reste aligné sur cette réserve.
 - B1 fixe les formats et restrictions de rencontre.
 - B2 fixe le flux, les issues, les récompenses personnalisées et la persistance.
 - B3 fixe les objets utilisables pendant le combat et renvoie les objets de progression/hors combat vers l'inventaire général.
