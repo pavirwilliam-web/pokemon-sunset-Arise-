@@ -295,9 +295,13 @@ Le catalogue officiel et l'audit des sprites doivent être lus ensemble, sans co
 | Données techniques | 97 lignes de formes is_mega dans le snapshot PokeAPI | Couverture technique des formes décrites dans le snapshot | 97 formes officielles distinctes ou jouables |
 | Sprites Showdown déjà présents | 57 formes techniques possèdent quatre GIF dans l'arborescence locale contrôlée | Présence des quatre chemins de sprites dans le dépôt | Autorisation juridique de redistribution ou qualité runtime |
 | Complément EBDX externe | 40 lignes techniques manquantes ont chacune quatre PNG correspondants, soit 160 fichiers, au commit source identifié dans l'audit | Correspondance et intégrité des fichiers contrôlés dans le dépôt EBDX externe | Droit de copie, import dans Sunset Arise ou compatibilité directe avec son runtime |
+| Sprites de combat Primo | 4 GIF par forme pour Kyogre-Primo (ID 10077) et Groudon-Primo (ID 10078), soit 8 chemins présents dans les quatre répertoires Showdown | Présence des variantes face/dos et shiny dans l'arborescence | Intégrité visuelle, dimensions, animation et compatibilité runtime |
+| Icônes des Orbes Bleu/Rouge | Icônes normales et contour présentes pour les deux orbes | Présence des quatre chemins PNG | Validation des droits et intégration UI |
 | Animation de transformation | Une spécification de séquence existe en §§5.1–5.5 | Besoins fonctionnels et visuels décrits | Existence d'une cinématique finale prête à intégrer |
 
 Les 97 lignes techniques comprennent des variantes distinctes de données et une ligne Meowstic femelle signalée comme doublon technique/non-forme officielle distincte. Elles ne doivent pas être additionnées au nombre d'entrées de Pokédex Z-A.
+
+Le contrôle de l'arborescence montre également les huit GIF de combat Primo (quatre vues/variantes par forme) et les icônes normale/contour des deux Orbes. Ce contrôle établit uniquement l'existence des chemins ; il ne constitue pas une validation visuelle, technique, juridique ou d'intégration.
 
 ### 9.2 Particularités qui doivent rester dans le manifeste
 
