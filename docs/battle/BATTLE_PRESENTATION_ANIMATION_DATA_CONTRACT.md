@@ -163,3 +163,8 @@ Aucun moteur de rendu ni code d'exécution n'est choisi par ce document. L'impl�
 ## 9. Catalogue des événements
 
 Les identifiants canoniques, leurs conditions de publication et les données autorisées sont définis dans [BATTLE_PRESENTATION_EVENT_CATALOG.md](BATTLE_PRESENTATION_EVENT_CATALOG.md). Le catalogue complète ce contrat sans déplacer l'autorité du domaine combat vers la présentation.
+
+
+## 10. Schéma formel des événements
+
+Le schéma JSON version 1 des événements et ses règles de validation sont publiés dans [`schemas/battle-presentation-event.schema.json`](schemas/battle-presentation-event.schema.json) et [`BATTLE_PRESENTATION_EVENT_SCHEMA_VALIDATION.md`](BATTLE_PRESENTATION_EVENT_SCHEMA_VALIDATION.md). Le catalogue fonctionnel des types reste la référence pour leur signification et leur déclenchement.
