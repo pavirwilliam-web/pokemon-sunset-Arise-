@@ -15,6 +15,7 @@ Il complète, sans les remplacer :
 - `CLIENT_SERVICE_CONTRACTS.md` — contrats conceptuels client/service ;
 - `NON_FUNCTIONAL_REQUIREMENTS_AND_RISK_REGISTER.md` — qualités attendues et risques ;
 - `ARCHITECTURE_CANDIDATE_COMPARISON_MATRIX.md` — comparaison initiale des candidats ;
+- `OPEN_SOURCE_PROJECTS_REUSE_AUDIT.md` — audit complémentaire des projets open source réutilisables ;
 - `ARCHITECTURE_PHASE_WORKPLAN.md` — périmètre et portes de validation.
 
 ### 1.1 Statuts normalisés
@@ -126,6 +127,7 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 | DEC-19 | Stratégie de migration des sauvegardes | Principe requis, format ouvert | Schémas, compatibilité descendante, sauvegardes de sécurité et rollback |
 | DEC-20 | Cartes, contenu et données régionales | Bloqué par fichiers du propriétaire | Réception du scénario/Pokédex ; ne pas inventer les données |
 | DEC-21 | Compatibilité et droits des ressources | À instruire | Provenance, licences, autorisations, formats et usages de distribution |
+| DEC-22 | Réutilisation de projets open source | Audit documentaire complémentaire publié ; aucun composant sélectionné ou intégré | Vérifier les versions, licences et dépendances ; comparer GDevelop, Nakama, Colyseus et les références Pokémon avec les contraintes éliminatoires ; aucune réutilisation sans autorisation |
 
 ## 5. Dépendances et ordre de résolution
 
@@ -199,7 +201,8 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - Modèle compte/profil/sauvegarde : documenté conceptuellement.
 - Contrats client/service : documentés conceptuellement.
 - Exigences non fonctionnelles et risques : documentés initialement.
-- Comparaison des candidats : publiée, orientation provisoire seulement.\n- Réconciliation de l'audit IA2 multijoueur : publiée ; aucun fournisseur ni protocole sélectionné.
+- Comparaison des candidats : publiée, orientation provisoire seulement.
+- Audit complémentaire des projets open source : publié ; GDevelop, Nakama, Colyseus, Pokémon Showdown, Pokémon Studio/PSDK et Project Pokeworld étudiés documentalement ; aucune dépendance retenue.\n- Réconciliation de l'audit IA2 multijoueur : publiée ; aucun fournisseur ni protocole sélectionné.
 - Audit IA2 moteur/workflow : publié antérieurement.
 - Audit IA2 multijoueur : rapport publié et consulté ; vérification croisée IA2 également publiée et consultée.
 - Scénario/Pokédex régional : en attente des fichiers du propriétaire.
