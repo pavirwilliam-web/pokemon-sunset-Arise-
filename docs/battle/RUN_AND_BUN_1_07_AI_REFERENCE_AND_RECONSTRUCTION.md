@@ -411,3 +411,116 @@ The Scribd listing identifies the mirror as “All Rights Reserved” and names 
 The guide itself states that it is not fully exhaustive. The community code is independently incomplete in several places. A missing score in either source must be marked “unknown / needs observation”, not filled by guesswork.
 
 The dossier intentionally stores source locations, concise factual summaries and project-specific analysis, not a full copied PDF or a wholesale copy of the third-party source code.
+
+
+## 16. Second-pass source-code audit (exact inspected blob)
+
+**Code revision audited:** `SynchEleven/rnb-calc-ultimate/calc/src/ai.ts`, blob SHA `f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28`, 2,621 lines. The README at the same inspection reports approximately 2,600 lines of AI logic.
+
+This pass inspected the implementation around the major scoring branches and all AI-specific TODO markers. It is a code audit, not a validation against a running copy of Run & Bun.
+
+### 16.1 Exact mechanics confirmed in the implementation
+
+| Code lines | Implementation detail | Consequence for reconstruction |
+|---:|---|---|
+| 368–392 | `getAISeesKill` uses recognized kill-score buckets and checks Moxie/Beast Boost/Chilling Neigh/Grim Neigh | Kill recognition is inferred from the score-state encoding; it is not a fresh independent battle simulation |
+| 479–517 | `shouldAIRecover` uses current HP percentage, recovery amount, maximum player roll and speed order; Toxic and damage >= heal amount return false | Recovery is a distinct probability helper; its exact thresholds should be ported as explicit tests |
+| 596–792 | `calculateHighestDamage` builds damage-roll distributions and compares capped rolls; source contains unresolved multi-hit and critical-hit TODOs | Do not assume its damage-distribution model is complete |
+| 830–905 | Player maximum roll, KO / 2HKO / 3HKO estimates, status and field flags are assembled | The predictor uses coarse roll-based tactical indicators for several move rules |
+| 920–962 | Base score-state distribution is expanded; per-move score changes are collected | The algorithm retains a distribution of possible score vectors rather than one fixed score per move |
+| 958–959 | Code itself flags missing `anyValidDamageRolls` checks and a possible performance refactor | Some special scoring branches may not consistently reject impossible damage outcomes |
+| 963–1060 | Priority, Psychic Terrain blocking, trapping, speed reduction, attack reduction, Acid Spray and Future Sight branches | The move-family catalogue must be compared branch-by-branch; the code includes extra cases not necessarily in the short guide summary |
+| 1285–1450 | Protect, Imprison, Baton Pass, Tailwind, Trick Room, Fake Out, Helping Hand / Follow Me | Several doubles interactions are explicitly incomplete or disabled |
+| 1780–1810 | Sleep scoring adds conditional bonuses for incapacitation and Dream Eater/Nightmare/Hex; doubles TODO remains | Status scoring has move-set and partner-context dependencies |
+| 2105–2125 | Coaching receives -20 in this implementation and has a doubles TODO | This community build does not implement the documented positive doubles support behaviour |
+| 2165–2335 | Sun recovery is flagged as unfinished; recovery and Rest use `shouldAIRecover`; Encore has an explicitly assumed case | Distinguish documented rule from code author's assumption |
+| 2515–2555 | Status moves with no custom rule default to +6; weather moves are penalized if weather is already active | Default scoring is conditional on a status move having no custom rule; it is not a universal +6 for every non-damaging action |
+| 2550–2621 | Final probability mass is assigned to all moves tied for the maximum score in each score-state; each tied move gets an equal share | The final output is a probability distribution across move choices, not a single deterministic argmax |
+
+### 16.2 Recovery helper — exact branch conditions
+
+The inspected helper at lines 479–517 behaves as follows (all percentages refer to truncated current-HP percentage):
+
+1. Return false if the AI is Toxic'd.
+2. Return false if the player's maximum damage roll is greater than or equal to the amount that the recovery move would heal.
+3. If AI acts first:
+   - return true if the player can KO before recovery but cannot KO after recovery;
+   - when the player cannot currently KO, return 50% if AI HP is strictly between 40% and 66%;
+   - return true at 40% HP or below;
+   - otherwise return false.
+4. If AI acts second:
+   - return true below 50% HP;
+   - return 75% true / 25% false below 70% HP;
+   - otherwise return false.
+
+The helper's recovery amount is calculated with `Math.trunc(maxHP * recoveryPercentage)`. Callers supply the recovery fraction, so caller mistakes can change the result.
+
+**Important correction to avoid:** the helper itself does not return a universal “75% below 70%” rule for all speeds; the faster/slower branches differ. Also, it does not explicitly model every end-of-turn residual, healing block, or all possible recovery modifiers in this function.
+
+### 16.3 Source TODO and known-issue register with line references
+
+The README at the audited revision records these AI issues:
+
+| README lines | Item | Interpretation |
+|---:|---|---|
+| 63–72 | Multi-hit damage, Tail Glow, Flame Charge, Sleep Talk, Shore Up, critical-hit treatment, thaw/recharge/Truant, incomplete `statusApplyingMoves` | Known AI prediction coverage gaps |
+| 74–85 | About 15 doubles TODO markers; README enumerates spread damage/targeting, Protect, Tailwind, Helping Hand, Trick Room, sleep+Hex, Coaching and general doubles selection | Doubles prediction is not complete |
+| 112 | Post-KO switch-in AI display is deterministic except critical variance cases | Calculator display should not be mistaken for a complete stochastic switch policy |
+| 131 | Move-rate display is a desired feature | UI TODO, not evidence that the AI engine lacks move probabilities |
+
+The inspected `ai.ts` contains these additional explicit comments:
+
+| ai.ts lines | Comment / issue | Risk |
+|---:|---|---|
+| 368 | Kill checking needs rework for Explosion, Final Gambit and Rollout | KO recognition can miss these special cases |
+| 597 | Multi-hit damage calculations need updating | Damage ranking / KO estimates may be wrong |
+| 617 | Consider disabling crits except where guaranteed | Critical damage assumptions are unresolved |
+| 846 | Player damage check should not apply this correction to guaranteed critical hits | KO-risk estimation can be wrong for guaranteed crits |
+| 893–894 | A helper was not created; thaw moves, recharge and Truant need handling | Turn availability / action eligibility gaps |
+| 958 | Add `anyValidDamageRolls` to more checks | Some move bonuses may be awarded without valid damage |
+| 1017, 1040 | Doubles bonus for spread speed-reduction / spread attacks missing | Doubles scoring incomplete |
+| 1307, 1376, 1409, 1444 | Doubles updates needed for Protect, Tailwind, Trick Room and Helping Hand/Follow Me | Context-sensitive support scoring incomplete |
+| 1795, 2116 | Doubles updates needed for status / Coaching | Partner-aware move evaluation incomplete |
+| 2175, 2194 | Sun-based recovery is deferred and uses an incorrect placeholder recovery fraction of 1 | Recovery choice can overestimate healing in weather |
+| 2301–2304 | Encore case is not specified by the guide; implementation author assumes a score | This is an assumption, not a confirmed Run & Bun rule |
+
+### 16.4 Material discrepancies between guide and community code
+
+These differences must remain visible in the evidence ledger; do not silently merge them:
+
+- **Coaching:** the guide describes a positive score in qualifying doubles cases; the inspected code currently applies -20 and marks doubles update as TODO.
+- **Sun-based recovery:** the guide describes weather-adjusted healing; the code comment says the current fraction is temporarily set to 1 and needs correction.
+- **Encore:** the code explicitly says the guide does not specify the faster-but-not-encouraged case and the author assumes a score. Treat that branch as low-confidence.
+- **Multi-hit / critical damage:** the code openly flags unresolved calculations, so any apparent numerical agreement with the guide is not sufficient validation.
+- **Doubles:** a guide-described doubles bonus does not establish that this community implementation supports the relevant interaction.
+
+### 16.5 README bug list — keep separate from AI-specific TODOs
+
+The README's general known issues include:
+- Collision Drive / Electro Drift type checking reuses the first defender type for both checks;
+- Triage healing detection uses `move.drain` rather than `move.flags.heal`;
+- status-applying moves can still receive +6 when the target already has a status;
+- Sitrus/Figy Berry plus Unburden does not update defender speed;
+- Triple Axel / Triple Kick base-power handling is acknowledged as problematic.
+
+These are calculator/mechanics defects, not all direct AI scoring defects. They can nevertheless corrupt AI damage or tactical predictions. Keep them in a separate calculator-reliability bucket.
+
+### 16.6 Test fixtures required by this audit
+
+Before declaring the reproduction complete, create explicit fixtures for:
+1. equal-score move tie and probability split;
+2. highest-damage distribution with overlapping damage rolls;
+3. fast KO, slow KO, and priority KO;
+4. guaranteed critical hit versus ordinary critical probability;
+5. multi-hit move and each hit-count branch;
+6. target immune to a damaging move and invalid damage-roll filtering;
+7. recovery at 40%, 50%, 66%, 70%, 85%, and 100% HP for both speed orders;
+8. Toxic status and damage >= recovery amount;
+9. Sun-based recovery with the actual Gen 9 healing fraction;
+10. Coaching, Helping Hand, Follow Me, Protect and spread attacks in doubles;
+11. Encore when faster/slower and encouraged/not encouraged;
+12. switch-in tie-break and special-case Pokémon;
+13. status move against already statused target;
+14. Truant, recharge, thaw and sleep move eligibility.
+
+No fixture has been executed in this documentary pass. The list is a proposed validation plan, not test results.
