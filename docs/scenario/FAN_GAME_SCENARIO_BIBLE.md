@@ -372,8 +372,10 @@ divisées, en réglant leurs intrigues et en remportant 8 badges. Seul Peter ne 
 convaincre ; Guajava prend alors le contrôle de Johtomne et accepte l’aide du héros. Les
 villes réunies achèvent ensuite le Coliseum pour un grand tournoi.
 
-Plaques : 3 arènes donnent les plaques Ténèbres, Combat et Poison, et Cynthia donne la
-plaque Sol quand le héros atteint le niveau 5, quel que soit le résultat du combat.
+Plaques : 3 arènes donnent les plaques Ténèbres, Combat et Poison. À partir du niveau 5,
+le duel contre Cynthia devient disponible si le héros retourne la voir ; le joueur peut alors
+choisir de la combattre. Cynthia donne la plaque Sol à l'issue du duel, quel que soit le
+résultat. Atteindre le niveau 5 ne déclenche pas automatiquement le combat.
 
 
 Route du Monde sauvage
@@ -435,9 +437,11 @@ d’excellence mènent à 100 %.
 
  Route       70 %                                     Au-delà
 
- Hommes      Les 8 Primal Arenas et leurs 8 badges.   100 % : niveau 5 du héros avec le duel
-             Le Coliseum est prêt.                    de Cynthia, et 10 quêtes de service
-                                                      auprès des citadins
+ Hommes      Les 8 Primal Arenas et leurs 8 badges.   100 % : compléter les quêtes
+             Le Coliseum est prêt.                    d'excellence de la route, dont les
+                                                      10 quêtes de service auprès des
+                                                      citadins. Le niveau 5 et le duel
+                                                      contre Cynthia ne sont pas requis.
 
  Sauvage     Tous les dominants apaisés une           100 % : capturer les 20 Pokémon rares
              première fois                            du carnet d’observation de N, et
@@ -464,7 +468,7 @@ barre de niveau est indépendante de celle des Pokémon. À chaque niveau :
  • La limite d’obéissance des Pokémon capturés augmente. Un Pokémon dont le niveau
     dépasse la limite désobéit à chaque fois. Référence : Noir et Blanc, où chaque badge
     relève la limite de 10 niveaux (20 au premier badge, tous les Pokémon au huitième).
-    Niveau de départ à fixer.
+    Le héros commence au niveau 1.
  • La réputation grandit : des quêtes de ville mieux rémunérées et de nouveaux
     dialogues.
 
@@ -477,7 +481,9 @@ barre de niveau est indépendante de celle des Pokémon. À chaque niveau :
 
 ### Page 9 / 60
 
-Le niveau 5 déclenche aussi le duel contre Cynthia.
+À partir du niveau 5, le duel contre Cynthia devient disponible si le héros retourne la voir.
+Le joueur peut alors choisir de la combattre ; atteindre le niveau 5 ne lance pas le duel
+automatiquement. Cynthia remet la plaque Sol à l'issue du combat, quel qu'en soit le résultat.
 
 
 La capture au centre du jeu
@@ -2656,7 +2662,7 @@ Hors histoire, 3 ou 4 joueurs peuvent se voir, marcher ensemble, combattre, s’
 
 
 13. Variables techniques
- • Héros : niveau_heros (palier à 5 pour Cynthia), quetes_ville_validees (0 à 10).
+ • Héros : niveau_heros (départ au niveau 1), quetes_ville_validees (0 à 10).
  • Progression : progression_hommes , progression_sauvage et progression_mythes
      (0 à 100), nb_plaques_collectees (0 à 17).
  • Hommes : primal_arenas_terminees (0 à 8), cynthia_combat_effectue ,
@@ -2849,8 +2855,9 @@ H31   Sinneige, L’attaque de       Quatre combats, salle par      Sbires Plasm
  H37   Unovar, Primal Arena 2         Combat d’arène, dernier           Luc
                                       badge
 
- H38   Unovar, niveau 5 du héros      Duel de Cynthia (plaque Sol,      Cynthia
-                                      quel que soit le résultat)
+ H38   Unovar, retour auprès de       Duel facultatif disponible à      Cynthia
+       Cynthia à partir du niveau 5   partir du niveau 5 ; plaque Sol
+                                      remise quel que soit le résultat
 
 
 Monde des mythes (M).
