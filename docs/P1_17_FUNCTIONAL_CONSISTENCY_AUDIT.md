@@ -135,3 +135,8 @@ CHARTER.md et GLOBAL_INVENTORY_AND_ROADMAP.md confirment que le scénario princi
 ### Clarification de dépendance P1.12 / P1.13
 
 Le roster propriétaire des formes Méga/Primo relève de P1.12. P1.13 couvre la compatibilité fonctionnelle générale des transformations et des formes ; cette sous-étape est déjà clôturée au niveau documentaire. L'absence du Pokédex régional laisse les données concrètes et la couverture du roster en attente, mais ne constitue pas à elle seule une lacune des règles générales P1.13. Ne rouvrir P1.13 que si une contradiction de compatibilité ou une nouvelle règle propriétaire est identifiée.
+
+
+### P1.10 — complément des vecteurs Multi Exp
+
+B4 §2.2.3 ajoute une table conditionnelle couvrant 1 à 5 réservistes pour X=1 000 et X=4 339, ainsi qu'une séquence illustrative sur deux K.-O. qui montre la réévaluation des réservistes à chaque K.-O. Les résultats restent conditionnels à l'approbation de floor, du reliquat et de s = 1 ; aucun résultat n'est présenté comme règle approuvée ou test moteur.
