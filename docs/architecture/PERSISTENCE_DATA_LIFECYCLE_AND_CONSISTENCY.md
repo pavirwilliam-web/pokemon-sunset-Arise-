@@ -345,3 +345,17 @@ Un fichier importé ne peut pas autoriser à lui seul les opérations compétiti
 - API de stockage locale et compatibilité par navigateur/moteur.
 
 **Conclusion SAVE-04 :** le parcours fonctionnel de secours est désormais défini au niveau conceptuel. Le stockage local navigateur reste potentiellement évictable ; le cloud est la référence multi-appareils après synchronisation confirmée ; l'export manuel constitue une sauvegarde indépendante. Aucun format, fournisseur, API ou seuil n'est sélectionné et aucune validation pratique n'est effectuée.
+
+## 15. Persistance des résultats de combat en ligne (NET-06)
+
+La séparation entre état vivant du match et conséquences persistantes est détaillée dans `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md`.
+
+- L'état de combat en cours appartient à une seule autorité logique par match. Il ne constitue pas une sauvegarde de campagne modifiable par les clients.
+- Le résultat final porte un identifiant stable (result_id), l'identifiant de match, les participants autorisés, les versions des règles/données/simulateur, la séquence finale et une référence d'audit.
+- Le domaine de profil vérifie l'origine autorisée, l'éligibilité, l'appartenance des profils et l'absence de résultat déjà consommé.
+- Les conséquences persistantes (récompenses, statistiques, classement ou progression autorisée) sont appliquées au plus une fois. Une répétition avec le même result_id renvoie le statut déjà connu.
+- Un résultat produit mais dont le commit n'est pas confirmé est repris avec le même identifiant ; un commit réussi dont l'accusé est perdu est consulté, jamais appliqué une seconde fois.
+- Un résultat déclaré par le client, une session expirée ou une réponse tardive non liée à la session active ne peut pas être accepté comme preuve officielle.
+- Les journaux, snapshots, preuves minimales et durées de rétention restent à choisir selon le mode de combat et les règles de confidentialité.
+
+**Statut :** garantie métier et frontière de responsabilité documentées ; mécanisme de stockage/transaction physique non choisi, non implémenté et non testé.
