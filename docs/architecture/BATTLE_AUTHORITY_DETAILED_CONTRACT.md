@@ -281,7 +281,7 @@ Les métriques opérationnelles peuvent compter latences, erreurs, files, repris
 
 ## 14. Corpus de conformité et critères d'acceptation (CR-10)
 
-Le catalogue CR-10 est maintenu dans [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et ses fixtures source-dérivées/protocolaires, avec versions/empreintes, dans [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) (V1.8). Des cas représentatifs B1–B8 et des fixtures synthétiques CR-01 à CR-10 sont publiés ; la couverture exhaustive des flux tactiques B2, des familles d'objets B3, de la matrice complète B8 et des dépendances du propriétaire reste à compléter avant de considérer BA-06 clos.
+Le catalogue CR-10 est maintenu dans [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et ses fixtures source-dérivées/protocolaires, avec versions/empreintes, dans [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) (V1.9). Des cas représentatifs B1–B8 et des fixtures synthétiques CR-01 à CR-10 sont publiés ; la couverture exhaustive des flux tactiques B2, des familles d'objets B3, de la matrice complète B8 et des dépendances du propriétaire reste à compléter avant de considérer BA-06 clos.
 
 Avant tout POC, préparer un corpus versionné couvrant au minimum :
 
@@ -338,7 +338,7 @@ La conformité réelle, la sérialisation du simulateur, les garanties de stocka
 
 **Documenté dans cette version :** invariants, responsabilités, cycle de vie, admission gelée, commandes idempotentes, sémantique des séquences, journal/outbox et reprise, fencing vérifiable au point d'effet, RNG, validation métier, vues privées, versionnement, transport asynchrone, attestation/résultat, commit idempotent et erreurs.
 
-**Non réalisé :** couverture exhaustive des fixtures CR-10 (pack V1.8 partiel), fixtures de flux B2 et catalogue d'objets B3 complets, décisions propriétaire B4/B5 encore ouvertes, schéma API définitif, code, service Node.js, intégration Nakama/Showdown, choix de stockage/transport, preuve RNG/sérialisation, test de charge, POC, benchmark, déploiement ou validation de sécurité.
+**Non réalisé :** couverture exhaustive des fixtures CR-10 (pack V1.9 partiel), fixtures de flux B2 et catalogue d'objets B3 complets, décisions propriétaire B4/B5 encore ouvertes, schéma API définitif, code, service Node.js, intégration Nakama/Showdown, choix de stockage/transport, preuve RNG/sérialisation, test de charge, POC, benchmark, déploiement ou validation de sécurité.
 
 **Conclusion :** la spécification documentaire a été corrigée après la revue IA2. BA-01 à BA-05 et BA-08 disposent maintenant de clauses contractuelles plus précises ; BA-06 reste partiel ; BA-07 est résolu par la décision B1 approuvée et ses fixtures documentaires. Le contrat n'est pas techniquement validé, le simulateur n'est pas sélectionné définitivement et l'architecture n'est pas approuvée définitivement.
 
@@ -358,11 +358,11 @@ Aucun développement, POC ou test pratique n'est autorisé par cette publication
 | CR-07 — versions exactes | §4, §10 | Versions et empreintes épinglées à l'admission | Politique de support, migration et conservation des versions |
 | CR-08 — transport, ordre et backpressure | §5, §11, §13 | Ordre serveur, accusés distincts, outbox/cursor, livraison au moins une fois et déduplication | Choisir transport et mesurer latence/capacité après GO |
 | CR-09 — état complet / observations / IA | §9 | Vues séparées par liste d'autorisation et séquence | Tests de non-divulgation et audit des projections |
-| CR-10 — corpus de conformité B1–B8 | §8, §14, BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md et BATTLE_AUTHORITY_FIXTURE_PACK_V1.md | Catalogue et pack V1.8 : fixtures représentatives B1–B8 et protocolaires CR-01 à CR-10 avec IDs, préconditions, actions, résultats attendus et SHA source | Compléter la couverture B2/B3/B5/B7/B8 et les cas dépendants du propriétaire ; exécuter uniquement après autorisation |
+| CR-10 — corpus de conformité B1–B8 | §8, §14, BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md et BATTLE_AUTHORITY_FIXTURE_PACK_V1.md | Catalogue et pack V1.9 : fixtures représentatives B1–B8 et protocolaires CR-01 à CR-10 avec IDs, préconditions, actions, résultats attendus et SHA source | Compléter la couverture B2/B3/B5/B7/B8 et les cas dépendants du propriétaire ; exécuter uniquement après autorisation |
 
 Cette table signifie que chaque lacune a désormais une réponse contractuelle explicite ; elle ne signifie pas que les preuves de fonctionnement correspondantes existent.
 
 
-## 18. Mise à jour documentaire — catalogue CR-10 et pack V1.8
+## 18. Mise à jour documentaire — catalogue CR-10 et pack V1.9
 
-Le catalogue [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et le [pack de fixtures V1.8](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) couvrent des cas représentatifs d'autorité, d'idempotence, de reprise, de fencing, de versionnement, de confidentialité et de conformité B1–B8, ainsi que des fixtures protocolaires CR-01 à CR-10. La couverture exhaustive et les dépendances du propriétaire restent à compléter. **BA-06 reste donc ouvert.** Aucun cas n'a été exécuté et aucune autorisation de test n'est créée.
+Le catalogue [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et le [pack de fixtures V1.9](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) couvrent des cas représentatifs d'autorité, d'idempotence, de reprise, de fencing, de versionnement, de confidentialité et de conformité B1–B8, ainsi que des fixtures protocolaires CR-01 à CR-10. La couverture exhaustive et les dépendances du propriétaire restent à compléter. **BA-06 reste donc ouvert.** Aucun cas n'a été exécuté et aucune autorisation de test n'est créée.
