@@ -1,0 +1,22 @@
+[package]
+name = "romkit"
+description = "Identify game ROMs and extract their data and assets as structured files."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+keywords = ["rom", "pokemon", "nintendo-ds", "3ds", "game-boy"]
+categories = ["emulators", "parser-implementations", "game-development", "multimedia"]
+
+[dependencies]
+crc32fast.workspace = true
+png.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+gltf.workspace = true

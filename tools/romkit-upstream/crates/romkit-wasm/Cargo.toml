@@ -1,0 +1,17 @@
+[package]
+name = "romkit-wasm"
+description = "romkit for browsers: wasm32 entry points over Rom, with JSON results."
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+romkit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
