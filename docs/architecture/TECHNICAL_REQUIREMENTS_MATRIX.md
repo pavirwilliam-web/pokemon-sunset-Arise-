@@ -104,7 +104,7 @@ Statut : besoins exprimés et documentés ; architecture et faisabilité non val
 | NET-03 | Progression multi-appareil | Un profil peut retrouver une progression cohérente sur un autre appareil après authentification et synchronisation. | Haute | Cloud, versionnement et conflits à définir |
 | NET-04 | Intégrité de sauvegarde | Une synchronisation interrompue ou conflictuelle ne détruit jamais la dernière sauvegarde valide. | Haute | Autorité et stratégie de reprise à définir |
 | NET-05 | Échanges en ligne | Les joueurs peuvent échanger des Pokémon depuis les clients compatibles, y compris navigateur ; transactions atomiques, sans duplication ni perte. | Haute | Service autoritaire à étudier |
-| NET-06 | Combats en ligne | Les joueurs peuvent lancer et terminer des combats en ligne depuis navigateur et Android. | Haute | Transport, autorité et règles de déconnexion à définir |
+| NET-06 | Combats en ligne | Les joueurs peuvent lancer et terminer des combats en ligne depuis navigateur et Android ; les résultats officiels/récompensés sont validés par une autorité serveur unique. | Haute | Modèle serveur autoritaire recommandé dans BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT ; arbitrage propriétaire, moteur, transport et règles de déconnexion ouverts |
 | NET-07 | Session locale Android | Un joueur Android peut héberger une session locale rejoignable par d'autres appareils compatibles. | Moyenne/haute | Wi-Fi local prioritaire à étudier |
 | NET-08 | Bluetooth local | La possibilité d'héberger/rejoindre via Bluetooth est évaluée séparément ; aucune compatibilité n'est présumée. | Optionnelle | Étude de faisabilité |
 | NET-09 | Présence dans le monde | Les avatars des joueurs d'une session partagée sont visibles et leurs données de présence se synchronisent. | Haute | Session réseau et réplication minimale |
@@ -150,7 +150,7 @@ L'audit IA2 `IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md` et sa vérification croisée 
 | NET-02 — Trois profils | Règle métier non fournie automatiquement par les fournisseurs | Contrôle backend atomique, y compris demandes concurrentes |
 | NET-03/04 — Synchronisation et intégrité | Partiel ; aucune solution ne garantit seule une synchronisation de campagne sans conflit | Révisions, comparaison parent/tête, sauvegarde valide, récupération et conflits explicites |
 | NET-05 — Échanges | Transactions de base possibles ; opération métier non fournie prête à l'emploi | Service autoritaire, tout-ou-rien, idempotence, réservation et reprise |
-| NET-06 — Combats | Transport documenté ; autorité et conformité B1–B8 non validées | Choisir séparément transport et modèle d'autorité ; ne pas accepter un résultat déclaré par le client |
+| NET-06 — Combats | Transport documenté ; recommandation d'autorité serveur unique formulée ; conformité B1–B8 non validée | Arbitrage propriétaire requis ; ne pas accepter un résultat déclaré par le client ; domaine de profil commit au plus une fois |
 | NET-07/08 — Session locale et Bluetooth | Options Android documentées ; compatibilité réelle à tester ; Bluetooth navigateur limité | Wi-Fi prioritaire à étudier ; Bluetooth reste optionnel et ne doit pas être promis entre APK et navigateur |
 | NET-09 à NET-12 — Présence et isolation | Primitives sociales disponibles ; isolation métier à concevoir | Liste blanche côté service ; commandes sociales distinctes des commandes de campagne |
 | NET-13 à NET-16 — Sécurité, reprise, confidentialité et interfaces communes | Capacités partielles et exigences applicatives encore à définir | Autorisations côté service, idempotence, cycle de vie des données, contrats communs et tests négatifs ultérieurs |
@@ -198,7 +198,7 @@ Le document `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` relie individue
 Les écarts documentaires encore ouverts sont explicités :
 - SAVE-02 : les moments sûrs de sauvegarde dépendent des états de jeu et du scénario ;
 - SAVE-04 : le parcours conceptuel export/import et récupération est désormais spécifié dans PERSISTENCE §14 ; les API, quotas, format, chiffrement et tests sur navigateur restent ouverts ;
-- NET-06 : l'autorité de l'état vivant du combat et l'attestation durable du résultat restent à décider ;
+- NET-06 : une recommandation serveur autoritaire et une frontière de commit de résultat sont documentées ; approbation propriétaire, moteur, topologie, reprise et règles de déconnexion restent ouverts ;
 - NET-09/NET-12 : les règles détaillées de présence, visibilité, blocage, invitations et expiration restent à arbitrer ;
 - NET-13/NET-15 : modèle de menace, gestion des secrets, journaux et durées de conservation restent à préciser.
 
