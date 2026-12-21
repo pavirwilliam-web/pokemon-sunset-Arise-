@@ -251,3 +251,13 @@ These fixtures use synthetic protocol identifiers only. They do not represent pl
 **Protocol fixture limitations:** the records above define stable synthetic preconditions and expected outcomes, not executable test code. Actual payload schemas, canonical serialization, digest algorithms, storage transaction boundaries, fencing primitive, outbox transport and recovery worker remain technology decisions. Concurrency, crash, RNG and security fault injection remain P5-only and require separate GO.
 
 **V1.4 status:** core protocol fixture identifiers now cover the main CR-01/02/04/06/07/08/09/10 case families. This improves documentary reproducibility but does not prove any implementation behavior. No tests were executed.
+
+
+## 11. Addendum V1.5 — RNG restore and server-side action validation
+
+| Fixture ID | Synthetic preconditions | Action / fault | Expected result | Contract source |
+|---|---|---|---|---|
+| `BA-FX-CR03-RNG-RESTORE-01` | `battle-fixture-005` snapshot contains opaque RNG algorithm/version `rng-version-1` and state token `rng-state-A`; the journal proves no draw for `command-001` has yet been committed. | Resolve `command-001`, persist the resulting RNG state, simulate loss before acknowledgement, restore the prior durable snapshot/journal boundary and retry the same command. | The restored execution uses the pinned RNG version and exact state; the accepted command is resolved once; no extra draw is consumed on retry. If the selected simulator cannot serialize/restore the RNG state exactly, the session must not be resumed as if deterministic recovery were proven. | Battle Authority §7; CR-03. RNG algorithm and actual state serialization remain simulator-specific P5 proof. |
+| `BA-FX-CR05-ILLEGAL-ACTION-01` | `battle-fixture-006` is ACTIVE but the participant's decision window is closed; a second fixture state contains a move/target combination explicitly illegal under its pinned ruleset. | Submit an out-of-window command and an illegal move/target command. | Both are rejected with typed errors; battle state, sequence, PP, inventory, RNG and rewards remain unchanged. | Battle Authority §§5, 8; CR-05. Concrete move/target fixture must be drawn from approved B1–B8 data, not invented. |
+
+**V1.5 status:** CR-03 and CR-05 now have synthetic protocol fixture IDs. This does not prove the candidate simulator's RNG capabilities or complete rule legality. No tests were executed.
