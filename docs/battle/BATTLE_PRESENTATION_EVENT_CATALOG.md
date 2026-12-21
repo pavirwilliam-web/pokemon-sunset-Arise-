@@ -189,3 +189,8 @@ Aucun moteur de rendu, code d'exécution, ressource tierce ou média officiel n'
 ## 8. Schéma formel et validation
 
 La structure exacte de l'enveloppe et les payloads autorisés par type sont définis dans [`schemas/battle-presentation-event.schema.json`](schemas/battle-presentation-event.schema.json). Les contrôles sémantiques, de sécurité, de version et les cas de test minimaux sont définis dans [`BATTLE_PRESENTATION_EVENT_SCHEMA_VALIDATION.md`](BATTLE_PRESENTATION_EVENT_SCHEMA_VALIDATION.md). Le schéma est version 1 et utilise JSON Schema Draft 2020-12.
+
+
+## Correspondance des événements et des ressources
+
+La matrice de correspondance entre événements, familles d'animations, bruitages et fallbacks est définie dans [`BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md`](BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md). Elle est documentaire : elle ne déclare aucun média acquis ou validé.
