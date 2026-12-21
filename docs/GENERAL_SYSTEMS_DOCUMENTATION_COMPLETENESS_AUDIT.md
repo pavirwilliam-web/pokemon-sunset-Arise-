@@ -262,11 +262,11 @@ Cette passe confronte la spécification hors combat, les règles de déclencheme
 
 Une checklist et une matrice de destination ont été publiées dans `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md`.
 
-Le contrôle de l'arborescence n'a pas retrouvé de fichier source identifiable comme scénario Sunset Arise ni de Pokédex régional propriétaire. Le snapshot PokéAPI (187 CSV, commit amont épinglé) constitue un référentiel générique ; ses espèces, formes, lieux et rencontres ne peuvent pas être interprétés comme le roster ou les rencontres personnalisés du projet.
+CHARTER.md et GLOBAL_INVENTORY_AND_ROADMAP.md confirment que le scénario principal est déjà préparé par le propriétaire et ne doit pas être réécrit. Le contrôle de l'arborescence n'a retrouvé ni sa copie de référence intégrée au dépôt ni un Pokédex régional propriétaire. La distinction est donc : scénario existant côté propriétaire, copie à intégrer ; Pokédex régional distinct à fournir ou désigner. Le snapshot PokéAPI (187 CSV, commit amont épinglé) constitue un référentiel générique ; ses espèces, formes, lieux et rencontres ne peuvent pas être interprétés comme le roster ou les rencontres personnalisés du projet.
 
 La checklist couvre la conservation des sources, la traçabilité par page/section/ligne/cellule, l'extraction des lieux, cartes, PNJ, dialogues, quêtes, événements, rencontres, équipes, espèces/formes, objets, services, récompenses et assets, ainsi que les contrôles de cohérence P1.02–P1.15.
 
-**Conclusion P1.16 :** préparation documentaire terminée ; extraction bloquée en attente des fichiers du propriétaire. Aucun contenu régional, narratif ou de rencontre n'a été créé.
+**Conclusion P1.16 :** préparation documentaire terminée ; extraction bloquée jusqu'à l'intégration de la copie de référence du scénario déjà préparé par le propriétaire et à la réception/identification du Pokédex régional. Le scénario ne doit pas être réécrit. Aucun contenu régional, narratif ou de rencontre n'a été créé.
 
 
 ## 24. P1.11 — Harmonisation de la politique d'information de l'IA
