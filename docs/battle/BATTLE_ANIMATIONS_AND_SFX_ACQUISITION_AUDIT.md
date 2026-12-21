@@ -62,9 +62,9 @@ Cela ne constitue pas une bibliothèque d'animations visuelles par attaque ni de
 - Conserver une ligne par attaque et signaler les sons partagés, absents ou contextuels.
 
 ### B. Talents — référence visuelle Gen9
-- Animation d'activation d'un talent : référence obligatoire = génération 9 (Pokémon Écarlate/Violet).
-- Rechercher le signal visuel Gen9 correspondant à l'activation d'un talent, y compris les variantes selon le talent ou le contexte ; ne pas remplacer par l'ability splash Gen5/Gen8 d'Essentials si une référence Gen9 existe.
-- Identifier séparément le bruitage Gen9 associé à l'activation, lorsqu'il existe ; ne pas supposer que tous les talents ont un son unique.
+- Animation d'activation d'un talent : référence obligatoire = génération 8 (Pokémon Épée/Bouclier).
+- Rechercher le signal visuel Gen8 correspondant à l'activation d'un talent, y compris les variantes selon le talent ou le contexte ; ne pas remplacer par l'ability splash Gen5/Gen8 d'Essentials si une référence Gen9 existe.
+- Identifier séparément le bruitage Gen8 associé à l'activation, lorsqu'il existe ; ne pas supposer que tous les talents ont un son unique.
 - Déclenchements successifs, effets persistants et conditions spéciales doivent être répertoriés.
 - Le système d'ability splash d'Essentials et les animations communes EBDX restent des références techniques de comportement uniquement, sauf adaptation explicite à la référence visuelle Gen9.
 
