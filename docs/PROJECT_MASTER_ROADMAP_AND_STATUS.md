@@ -616,3 +616,14 @@ La décision P1.14 confirme que le modèle global reste incomplet : catégories 
 Le catalogue §7.4 et §12 ainsi que le registre P2.04 sont enrichis pour tracer ces frontières et dépendances. Aucune règle de perte, consommation, transfert, capacité, empilement, persistance ou stockage n'est ajoutée ; aucune architecture physique n'est choisie. Le périmètre fonctionnel non résolu demeure une dépendance P1.14.
 
 **Statut :** P2.04 reste ouverte ; P2 demeure à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
+
+
+## 43. Objets tenus, consommation automatique des Baies et échanges — 21 décembre 2026
+
+La revue ciblée du catalogue métier, de B3, de B2/B4, du contrat d'échange, de la persistance et du brief économie confirme que `OwnedPokemon` peut porter une référence d'objet tenu, tandis que `InventoryEntry` porte les quantités d'objets. Le catalogue précise déjà que cette référence ne constitue pas une seconde preuve de propriété et que la relation de garde/comptabilisation entre les deux n'est pas définie. Il n'existe donc pas de base documentaire pour décider si l'équipement retire une unité de l'inventaire, comment un objet est détaché, ni comment éviter qu'une même unité soit comptée deux fois.
+
+B3 §11.1 sépare explicitement les Baies tenues et leurs déclenchements automatiques des actions ordinaires du sac de combat. Les règles B3 relatives aux objets consommés depuis le sac ne définissent donc pas le cycle durable d'une Baie déclenchée automatiquement : identité de consommation, lien au résultat autoritaire du combat, mise à jour de l'objet tenu et reprise sans double consommation après rejeu ou réponse perdue restent à préciser. Le document B3 renvoie ce sujet à un système dédié d'objets tenus ; aucune règle supplémentaire de Baie n'est inventée ici.
+
+Le contrat Trade §5 indique explicitement que l'éligibilité des objets tenus et leurs effets d'échange doivent provenir des spécifications P1. Son commit atomique actuel décrit les transferts des deux Pokémon et le résultat de transaction, mais ne spécifie pas si l'objet tenu accompagne le Pokémon, est détaché ou produit une opération d'inventaire. L'atomicité de propriété du Pokémon ne permet pas de présumer l'une de ces règles. Il faut encore définir la frontière de commit/récupération entre Collection Pokémon et Inventaire / Économie pour préserver la cohérence sans perte ni duplication.
+
+**Effet documentaire :** le catalogue §6.3 et le registre P2.04 sont enrichis pour tracer explicitement la séparation B3 et le renvoi P1 du contrat Trade. Les règles d'équipement/retrait, de comptabilisation, de consommation automatique, de persistance et de transfert restent ouvertes. P2.04 demeure partiellement documentée ; P2 reste à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
