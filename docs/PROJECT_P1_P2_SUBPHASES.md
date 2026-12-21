@@ -246,3 +246,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **Complément Version 1.27 — reprise idempotente au résultat inconnu :** protocole cloud sync §16, contrat client/services §30 et persistance §7.1 distinguent NOT_ACCEPTED, UNKNOWN_OPERATION et STATUS_UNAVAILABLE. SAVE-13 et SYNC-13 à SYNC-17 interdisent de déduire l'échec d'une absence de statut et de rejouer aveuglément après expiration/inconnue de la preuve idempotente. P2.05/P2.06/P2.08/P2.17 restent ouvertes ; DEC-46/47 non arbitrées ; aucun délai, stockage, test ou POC.
+
+
+- **Complément Version 1.28 — cohérence des événements et curseurs :** protocole cloud sync §17, contrat client/services §31 et persistance §7.2 définissent l'identité/portée du curseur, l'application contiguë, l'état local récupérable avant avancement, la frontière checkpoint/instantané et le repli autoritaire en cas de trou ou de curseur invalide. SAVE-14 et SYNC-18 à SYNC-24 ajoutent les critères documentaires. P2.08 reste ouverte ; rétention, transport, stockage/checkpoint physique et tests restent ouverts ; aucun POC.
