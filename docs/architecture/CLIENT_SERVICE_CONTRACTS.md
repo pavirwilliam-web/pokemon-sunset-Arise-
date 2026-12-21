@@ -860,3 +860,16 @@ Les statuts de transfert, validation métier, promotion et cycle de vie du profi
 | SAVE-CLIENT-IMPORT-07 | Import hors ligne puis reconnexion | Réauthentification, statut, état de cible et tête cloud contrôlés avant promotion. |
 
 Ces cas complètent SAVE-IMPORT-01 à 10, SYNC-01 à 12 et DEL-CLIENT-01 à 05. Ils sont documentaires et non exécutés. Aucun endpoint, code HTTP, schéma JSON, transport ou choix de stockage n'est défini.
+
+
+### 29.6 Périmètre de données exportées et exclusion des secrets
+
+L'export doit suivre une liste blanche de données appartenant au profil ciblé et strictement nécessaires à la reprise de sa campagne. Le fait qu'une donnée soit techniquement accessible au client ne suffit pas à l'inclure.
+
+- Exclure les mots de passe, secrets d'authentification, jetons de session/renouvellement, clés privées, secrets d'installation et éléments permettant d'usurper une session ou une identité.
+- Exclure les données d'autres profils, les données privées d'autres comptes, les secrets de service, les journaux internes non nécessaires et les métadonnées opérationnelles sans utilité de restauration.
+- Ne pas inclure les états temporaires ou dérivés qui doivent être recalculés par leur domaine propriétaire, sauf justification métier documentée.
+- Présenter avant export la portée fonctionnelle du fichier et les limites connues ; distinguer les données de campagne exportées des droits de compte, des droits compétitifs et des autorisations serveur qui ne sont jamais transférés par le fichier.
+- Au moment de l'import, reconstruire les droits et l'identité depuis la session et les autorités serveur ; ne jamais importer une preuve d'autorisation depuis le contenu du fichier.
+
+**Vérification future SAVE-CLIENT-IMPORT-08 :** un fichier d'export ne contient ni secret d'authentification, ni secret d'installation, ni donnée d'un profil frère ; l'import ne restaure aucun droit ou identité depuis le fichier. Cas documentaire uniquement, non exécuté.
