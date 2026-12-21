@@ -211,6 +211,8 @@ Cette liste décrit les catégories retenues, pas un catalogue exhaustif. Les ar
 
 La vente d'objets par le joueur, les remboursements, les limites d'achat, les stocks partagés/individuels et les éventuelles restrictions par progression ne sont pas définis par les règles actuellement consignées ; aucune de ces fonctions ne doit être supposée.
 
+**Récolte et fabrication :** la direction approuvée prévoit un catalogue conséquent de ressources récoltables ou obtenables, avec des usages documentés pour presque chacune. Les sources possibles incluent l'environnement, les points de récolte, les objets cachés, les récompenses de Pokémon et les quêtes. Les catégories de matériaux, les débouchés et les règles de conception sont détaillés dans `CRAFTING_AND_HARVESTABLE_RESOURCES_SPECIFICATION.md`. Cette spécification distingue les matériaux de référence des propositions propres à Sunset Arise ; elle ne fixe pas encore les emplacements, taux de récolte, quantités ni recettes finales. Les effets dépendant d'une mise en scène 3D, tels que les fumigènes de Pokémon Z, ne sont pas repris tels quels dans le jeu 2D.
+
 ### 6.3 Marchand bazar
 
 Un marchand bazar, distinct du marché central, propose des objets aléatoires tirés d'une liste dédiée.
