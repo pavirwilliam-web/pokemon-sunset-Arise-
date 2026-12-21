@@ -358,3 +358,20 @@ Les règles documentées par move sont regroupées dans [B5_RUN_AND_BUN_SCORING_
 - **action à évaluation d'état/partenaire** : Counter/Mirror Coat, Shell Smash, Belly Drum et Coaching.
 
 Avant toute fixture numérique, il faut vérifier les préconditions exactes, les interactions d'état, la disponibilité Gen 9 et la provenance. Les branches dont le cumul ou l'ordre RNG ne sont pas spécifiés doivent rester marquées inconnues. Cette matrice ne choisit aucun comportement de profil.
+
+
+## 17. Trace des actions non offensives et exigences de couverture
+
+La décomposition move par move est consignée dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §9. Elle complète les tableaux de référence du §10 sans approuver leurs valeurs pour Sunset Arise.
+
+Les familles à distinguer dans toute implémentation ou fixture sont :
+1. hazards : Stealth Rock, Spikes, Toxic Spikes, Sticky Web ; premier tour, tours suivants, couches existantes ;
+2. protection : Protect/King's Shield, historique et répétition probabiliste ;
+3. contrôle de vitesse : Tailwind/Trick Room, vitesse effective, partenaires et terrain ;
+4. statuts : Toxic, Thunder Wave, Will-O-Wisp et sommeil, éligibilité, synergies et pénalités ;
+5. soutien/boost : Taunt, Agility/Rock Polish/Autotomize, Helping Hand, Follow Me et Coaching ;
+6. récupération : prédicat Should AI Recover, projection du soin, survie avant/après et score Recover/Rest.
+
+**Contrat de traçabilité :** stocker score de base, chaque bonus/pénalité, préconditions, branches probabilistes, état observé, score final et provenance séparément. Ne pas convertir les probabilités en espérance sans décision explicite. Les seuils aux frontières non précisés dans le guide restent indéterminés. Les règles de combat et le RNG de résolution restent sous l'autorité du moteur.
+
+Aucune de ces règles externes n'est une constante B5 approuvée ; les deux profils demeurent à arbitrer par P1.
