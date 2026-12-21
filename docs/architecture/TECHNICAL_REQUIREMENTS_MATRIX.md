@@ -266,3 +266,12 @@ Le brief `PERSISTENCE_SYNC_OWNER_DECISION_BRIEF.md` regroupe DEC-43 à DEC-48 :
 ## Complément — périmètre de confidentialité des exports (P2.05/P2.08)
 
 Le principe de liste blanche est établi dans le modèle de persistance §14.12 et le contrat client/services §29.6 : seules les données du profil ciblé nécessaires à la reprise de campagne sont admissibles, avec exclusions explicites des secrets et données hors profil. L'inventaire exhaustif des champs exportables reste à définir par domaine avant l'implémentation. Cette distinction ne constitue pas une autorisation de collecte plus large.
+
+
+## 13. Exigence SAVE-13 — reprise sûre des opérations de synchronisation incertaines
+
+| ID | Exigence | Source | État | Vérification future |
+|---|---|---|---|---|
+| SAVE-13 | Une opération de synchronisation dont le résultat est inconnu ne doit jamais être considérée comme échouée sur la seule absence de réponse ou de statut. Le client conserve la même intention/clé/empreinte, distingue absence prouvée, état inconnu et indisponibilité de consultation, et bloque tout rejeu automatique lorsque la garantie de déduplication est expirée ou inconnue. | Protocole cloud sync §12 ; client/services §30 ; persistance §7.1. | Garantie documentaire ; rétention et preuves physiques ouvertes (DEC-46/47). | SYNC-13 à SYNC-17 : timeout, statut indisponible, expiration de preuve, non-acceptation prouvée et clé réutilisée avec autre empreinte. |
+
+SAVE-13 complète SAVE-03, SAVE-04, SAVE-07, SAVE-11 et SAVE-12. Elle ne fixe ni durée de déduplication, ni mécanisme de stockage, ni procédure technique de récupération.
