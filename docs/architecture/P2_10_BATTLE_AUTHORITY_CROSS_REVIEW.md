@@ -85,9 +85,12 @@ Le contrat Battle Authority ne doit pas verrouiller ces quatre points. Les fixtu
 
 ## 6. État réel de CR-10 / BA-06
 
-**Fixtures maintenant documentées :**
+**Fixtures maintenant documentées (pack V1.1) :**
 - B1 : niveaux Primas N=97, 98, 99, 100 et gel du snapshot d'admission ;
+- B2 : K.-O. simultané, défaite équipe complète, dresseur déjà battu et sauvegarde sur état stable ;
+- B3 : Potion/action, objet sans effet, action distincte en double et blocage soin contre Dominant ;
 - B4 : exemples explicites 1 000 EXP avec cinq ou deux réservistes ; exemple 4 339 EXP avec trois réservistes ; participation après remplacement, Pokémon K.-O., six participants, réservistes sans EV et Multi Exp désactivé ;
+- B6 : vecteurs de capture en combat sans capture critique et exemples numériques de capture directe.
 - B4 : vecteurs conditionnels de floor/reliquat clairement séparés des règles approuvées.
 
 **Fixtures encore à produire :**
@@ -125,3 +128,8 @@ Ordre de travail documentaire restant :
 5. faire relire le tout par Lia numéro deux avant toute proposition de clôture P2.10.
 
 **Non effectué :** code, API, service, intégration, POC, test, benchmark, fuzzing, déploiement ou validation pratique. Toute activité pratique requiert un GO spécifique distinct.
+
+
+### Mise à jour V1.1 — 21 décembre 2026
+
+Le pack de fixtures a été étendu avec des cas source-dérivés B2, B3 et B6 ; le catalogue CR-10 référence maintenant ces identifiants. Les résultats sont des attentes documentaires, pas des résultats de moteur. BA-06 reste ouvert pour la couverture B1/B2/B3 complète, B5/B7/B8, les cas génériques d'autorité et les dépendances propriétaire.
