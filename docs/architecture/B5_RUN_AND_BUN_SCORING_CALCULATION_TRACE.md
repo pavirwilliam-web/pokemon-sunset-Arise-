@@ -240,3 +240,78 @@ Pour chaque move spécial, une fixture future doit porter :
 
 Aucune valeur de ce catalogue n'est adoptée pour Sunset Arise avant décision P1. Les mécaniques absentes du roster ou incompatibles avec Gen 9 doivent être marquées non applicables. Les erreurs connues du guide ou du jeu d'origine ne doivent pas être reproduites automatiquement.
 
+
+
+## 9. Actions non offensives — décomposition des branches documentées
+
+Cette section complète les attaques spéciales du §8. Les valeurs sont rapportées par le guide communautaire Run & Bun 1.07 ; elles ne sont ni des paramètres Sunset Arise ni une preuve du code runtime. Le guide étant déclaré non exhaustif, les branches absentes restent inconnues.
+
+### 9.1 Pose de hazards : valeur marginale et probabilités
+
+| Action | Premier tour de pose | Tours ultérieurs | Ajustement documenté |
+|---|---:|---:|---|
+| Stealth Rock | +8 (25 %) / +9 (75 %) | +6 (25 %) / +7 (75 %) | réduction de 1 si au moins une couche pertinente est déjà présente |
+| Spikes | +8 (25 %) / +9 (75 %) | +6 (25 %) / +7 (75 %) | réduction de 1 si au moins une couche pertinente est déjà présente |
+| Toxic Spikes | +8 (25 %) / +9 (75 %) | +6 (25 %) / +7 (75 %) | réduction de 1 si au moins une couche pertinente est déjà présente |
+| Sticky Web | +9 (25 %) / +12 (75 %) | +6 (25 %) / +9 (75 %) | barème distinct ; ne pas lui appliquer le barème des trois autres hazards |
+
+La source ne doit pas être interprétée comme un simple « score par couche » : les valeurs dépendent du premier tour de pose et des couches déjà présentes. La pertinence tactique des cibles de réserve, les immunités, les absorptions/nettoyages et la possibilité réelle de poser l'effet doivent être évaluées séparément par le moteur et par le filtre d'utilité. Les règles exactes de réduction par chaque nombre de couches doivent être confirmées avant toute reproduction plus fine.
+
+### 9.2 Protect et King's Shield
+
+Le score de base rapporté est +6. Le guide décrit des pénalités dépendant notamment de l'historique de protection, de l'état du Pokémon et de la situation tactique ; la répétition peut recevoir -20 avec 50 % de probabilité dans la branche décrite. King's Shield possède des conditions propres à son effet et ne doit pas être supposé identique à Protect pour toutes les interactions.
+
+Pour une trace exploitable, conserver séparément : capacité utilisée, tour/présence, historique de protection, effet réellement activable, menaces qui seraient bloquées, état/statut de l'adversaire, branche probabiliste et score de base/modificateur. Le détail complet des cas de statut et de première utilisation n'est pas entièrement spécifié dans le résumé de source disponible : ne pas compléter par intuition.
+
+### 9.3 Contrôle de vitesse : Tailwind et Trick Room
+
+- **Tailwind :** +9 si l'IA ou son partenaire est plus lent qu'au moins un Pokémon joueur présent ; sinon +5.
+- **Trick Room :** +10 si l'IA ou son partenaire est plus lent qu'un Pokémon joueur présent ; sinon +5 ; -20 si Trick Room est déjà actif.
+
+Ces règles exigent un instantané des combattants actifs, des vitesses effectives et du terrain. Elles ne justifient pas de comparer les vitesses de base seulement. Les durées restantes, la priorité, les effets qui inversent/modifient l'ordre et la compatibilité avec les règles Gen 9 doivent être traités par le moteur. Le guide ne donne pas dans ces extraits une formule générale pour chaque interaction de durée/ordre ; celles-ci restent à vérifier.
+
+### 9.4 Toxic, Thunder Wave, Will-O-Wisp et sommeil
+
+| Action | Base / score rapporté | Branche additionnelle ou condition |
+|---|---:|---|
+| Toxic | +6 | Dans environ 38 % des évaluations sans K.-O., si cible empoisonnable et au-dessus de 20 % PV : bonus conditionnel ; +1 si elle n'a aucune attaque offensive ; +2 si l'IA possède Hex, Venom Drench ou Merciless, sinon +1. Environ 62 % : pas de bonus correspondant. |
+| Thunder Wave | +8 si la paralysie change le rapport de vitesse ou active une synergie ; sinon +7 | Pénalité -1 avec 50 % de probabilité dans la branche décrite. |
+| Will-O-Wisp | +6 | Environ 37 % des évaluations testent les conditions liées aux attaques physiques adverses et/ou à Hex, avec jusqu'à +1 par condition ; le reste reste à +6. Pénalité -1 séparée avec 50 % de probabilité selon le guide. |
+| Sommeil non offensif | +6 | Dans 25 % des évaluations, conditions d'éligibilité/synergie pouvant ajouter jusqu'à +3 ; sinon +6. |
+
+Pour chaque statut, distinguer l'immunité/éligibilité de la cible, le statut déjà présent, les effets de terrain/talent, la valeur tactique attendue et la branche RNG. Ne pas additionner une condition de synergie si l'effet principal ne peut pas s'appliquer. Le guide ne permet pas de reconstruire toutes les conditions d'immunité et de durée ; les règles Gen 9 applicables doivent provenir du moteur Sunset Arise.
+
+### 9.5 Taunt, boosts et autres actions de soutien
+
+- **Taunt :** +9 dans certains cas documentés, notamment empêcher Trick Room, Aurora Veil ou Defog ; +5 sinon.
+- **Agility / Rock Polish / Autotomize :** +7 si l'IA est plus lente ; -20 sinon.
+- **Coaching :** voir §8.10 ; évaluation liée au partenaire et à ses stages.
+- **Helping Hand / Follow Me :** score de base +6 selon la comparaison ; restrictions liées au couple d'actions et au partenaire.
+- **Stealth Rock/Spikes/Toxic Spikes/Sticky Web :** ne pas les ramener au score de base générique, leurs branches sont définies au §9.1.
+
+Les exemples Taunt ne constituent pas une liste exhaustive de toutes les cibles valables. Les boosts doivent prendre en compte l'état après modification et la menace adverse, pas uniquement le stage initial.
+
+### 9.6 Récupération : séparer le prédicat et le score
+
+Le sous-algorithme « Should AI Recover » et les taux de récupération sont décrits au §5. Pour les fixtures, conserver deux décisions séparées :
+1. le prédicat d'utilité/survie du soin (PV actuels/max, soin projeté, dégâts entrants, statut, météo, vitesse et possibilité d'être mis K.-O. avant/après soin) ;
+2. le score de l'action Recover/Rest qui consomme ce prédicat.
+
+Repères rapportés : soin standard +7 si le prédicat est vrai, +5 sinon ; -20 à PV max et -6 à partir de 85 % PV. Rest : +8 si le soin est utile et la condition de soutien/sommeil est satisfaite, +7 si utile sans cette condition, +5 sinon. Les soins météo ont un rendement de projection rapporté d'environ 67 %, avec une branche soleil pouvant recalculer à 50 % si ses conditions ne sont pas réunies.
+
+Les seuils stricts « sous 66 % », « sous 40 % », « sous 70 % » et « sous 50 % » du §5 ne fixent pas la valeur exacte aux frontières. Ne pas choisir arbitrairement le comportement à 40/50/66/70 %.
+
+### 9.7 Couches de score et limites de reproduction
+
+Pour chaque action non offensive, la trace future doit distinguer :
+- admissibilité et effet déjà présent ;
+- score de base propre à l'action ;
+- bonus conditionnels, avec préconditions ;
+- pénalités et leur portée ;
+- branche probabiliste, résultat et trace RNG ;
+- état du terrain/partenaire/cibles utilisé ;
+- score final et raison de sélection.
+
+Les probabilités du guide ne doivent pas être transformées automatiquement en espérance mathématique. Leur ordre, leur indépendance et leur portée entre réévaluations ne sont pas tous connus. Les deux profils Sunset Arise doivent conserver les mêmes règles moteur, la même frontière d'information autorisée et une séparation stricte entre décision IA et RNG de résolution du combat.
+
+**Statut :** décomposition documentaire uniquement ; aucune règle non offensive n'est approuvée pour Sunset Arise ; aucun test, benchmark, POC ou runtime n'a été exécuté.
