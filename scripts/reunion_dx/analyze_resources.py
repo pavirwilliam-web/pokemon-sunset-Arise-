@@ -10,7 +10,6 @@ REPORTS = Path("work/reunion-dx/reports")
 EXTRACTED = Path("work/reunion-dx/extracted")
 MAX_UNPACKED_BYTES = 10 * 1024**3
 MAX_ARCHIVES = 100
-MAX_DEPTH = 2
 REPORTS.mkdir(parents=True, exist_ok=True)
 EXTRACTED.mkdir(parents=True, exist_ok=True)
 
@@ -22,7 +21,7 @@ CATEGORIES = {
     "audio_music": ("audio", "music", "sound", "cry", "bgm", "se", "voice"),
     "battle_effects": ("animation", "effect", "battle", "move", "vfx", "particle"),
     "game_data": ("pbs", "moves", "abilities", "items", "type", "encounter"),
-    "scripts_plugins": ("script", "plugin", "dll", "exe", "rgss", "ruby", "js"),
+    "scripts_plugins": ("script", "plugin", "dll", "exe", "rgss", "ruby"),
 }
 
 def classify(relative: str, suffix: str) -> str:
@@ -30,6 +29,8 @@ def classify(relative: str, suffix: str) -> str:
     for category, keywords in CATEGORIES.items():
         if any(word in text for word in keywords):
             return category
+    if suffix in {".rb", ".js", ".dll", ".exe", ".so", ".bat", ".cmd"}:
+        return "scripts_plugins"
     if suffix in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"}:
         return "image_other"
     if suffix in {".ogg", ".wav", ".mp3", ".mid", ".midi", ".flac"}:
@@ -129,7 +130,6 @@ compatibility = {
     "limits": {
         "zip_archives_processed": archive_count,
         "max_archives": MAX_ARCHIVES,
-        "max_nesting_depth": MAX_DEPTH,
         "max_combined_unpacked_bytes": MAX_UNPACKED_BYTES,
     },
     "warnings": [
