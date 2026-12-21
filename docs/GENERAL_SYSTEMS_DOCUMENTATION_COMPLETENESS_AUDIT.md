@@ -179,6 +179,8 @@ Cette passe confronte la spécification hors combat, les règles de déclencheme
 
 **Décisions à obtenir :** sélection/priorité des cibles, distance/orientation, activation automatique ou explicite, répétition, annulation/interruption et persistance d'état après transition/défaite/rechargement. Les critères de préparation d'une interaction concrète sont désormais explicites : source, cible/famille, disponibilité, déclencheur, résultat, effets, état après interaction et références croisées.
 
+**Complément de revue :** `P1_04_INTERACTION_RULES_DECISION_BRIEF.md` détaille les sept arbitrages P1-04-A à P1-04-G, les impacts des modèles possibles, la matrice de cohérence des six familles, huit cas fonctionnels d'acceptation et les critères de clôture. La spécification hors combat comporte aussi un contrat documentaire par famille (§5.2.1) et des contrôles de complétude communs (§5.2.2). Ces éléments structurent les fiches et leur vérification sans approuver de règle de gameplay.
+
 **Conclusion P1.04 :** revue documentaire approfondie effectuée, mais sous-étape toujours ouverte. La classification et le modèle de fiche réduisent l'ambiguïté sans inventer de règle de jeu ; les arbitrages généraux et les données scénaristiques restent nécessaires.
 
 ### 11.3 P1.05 — Rencontres et capture
