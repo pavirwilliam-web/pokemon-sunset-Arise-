@@ -8,7 +8,7 @@ from pathlib import Path, PurePosixPath
 ROOT = Path("work/reunion-dx/download")
 REPORTS = Path("work/reunion-dx/reports")
 EXTRACTED = Path("work/reunion-dx/extracted")
-MAX_UNPACKED_BYTES = 10 * 1024**3
+MAX_UNPACKED_BYTES = 6 * 1024**3
 MAX_ARCHIVES = 100
 REPORTS.mkdir(parents=True, exist_ok=True)
 EXTRACTED.mkdir(parents=True, exist_ok=True)
@@ -49,7 +49,7 @@ def safe_extract(zf: zipfile.ZipFile, destination: Path, budget: list[int]) -> l
             raise ValueError("Unsafe ZIP path rejected: " + info.filename)
         budget[0] += info.file_size
         if budget[0] > MAX_UNPACKED_BYTES:
-            raise ValueError("Combined ZIP extraction limit exceeded (10 GiB).")
+            raise ValueError("Combined ZIP extraction limit exceeded (6 GiB).")
         target = (destination / Path(*member.parts)).resolve()
         if not target.is_relative_to(destination.resolve()):
             raise ValueError("ZIP path escapes extraction directory: " + info.filename)
@@ -171,7 +171,7 @@ lines += [
     "",
     "## Important limits",
     "- Static inventory only: no executable or plugin was launched.",
-    "- ZIP extraction is path-traversal protected and capped at 10 GiB combined uncompressed data.",
+    "- ZIP extraction is path-traversal protected and capped at 6 GiB combined uncompressed data.",
     "- Non-ZIP formats are listed, not extracted.",
     "- Raw downloads and extracted media are intentionally **not uploaded** as GitHub Actions artifacts because this repository is public.",
     "- Compatibility and reuse rights require separate manual review.",
