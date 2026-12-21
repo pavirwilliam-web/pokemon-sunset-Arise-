@@ -338,3 +338,64 @@ Aucune de ces portes ne peut être exécutée sans autorisation explicite du pro
 **Toujours interdit sans GO distinct :** toute activité de développement ou POC.
 
 **Prochaine étape documentaire :** transformer les portes A à E en critères de validation traçables et en matrice de conformité des règles de combat Showdown/B1–B8, sans exécuter de test ni intégrer de code.
+
+
+## 14. Réconciliation documentaire avec l'audit multijoueur IA2
+
+**Sources internes :** `IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md` et `IA2_MULTIPLAYER_MODEL_CROSSCHECK.md`, remis le 21 décembre 2026. La vérification croisée ne relève aucune contradiction fondamentale avec le modèle comptes/profils/sauvegardes. Elle confirme l'alignement conceptuel, pas la faisabilité pratique.
+
+### 14.1 Backend : conserver la référence provisoire, ne pas la confondre avec un choix final
+
+Nakama reste la référence provisoire approuvée en DEC-24. L'audit IA2 ne l'a ni validé ni invalidé : il recommande de comparer également Supabase et Firebase selon les besoins réels.
+
+Conséquences :
+- Nakama ne fournit pas automatiquement les règles métier du jeu : quota atomique de trois profils, contrôle des révisions, conflits, échanges atomiques, autorité de combat et isolation doivent être conçus.
+- Supabase apporte PostgreSQL, Auth, RLS et Realtime, mais pas une synchronisation hors ligne multi-appareil complète prête à l'emploi.
+- Firebase Auth fournit une piste multiplateforme ; Firestore documente la persistance hors ligne Web/Android, mais sa règle « dernière écriture gagnante » ne protège pas seule une campagne.
+- Realtime Database apporte des primitives de présence et de file d'écritures ; les transactions en attente ne sont pas conservées après redémarrage.
+- Aucun fournisseur d'identité, base, stockage ou backend final n'est choisi par l'audit.
+
+La comparaison doit séparer identité, stockage, synchronisation, transactions, présence, temps réel, exploitation, coûts et portabilité. Plusieurs services peuvent être combinés, mais cette complexité devra être justifiée.
+
+### 14.2 Sauvegardes et multi-appareil
+
+Conserver les exigences déjà décrites à la section 5.2 et dans `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` : révision parent, comparaison avec la tête cloud, copie locale valide, conflit explicite, reprise idempotente et absence d'écrasement aveugle.
+
+Compléments issus de la vérification croisée :
+- compte, profil, installation et session restent quatre concepts distincts ;
+- un seul écrivain actif par profil peut être étudié (bail serveur ou mécanisme équivalent), mais ce n'est pas une décision retenue ;
+- toute hypothèse de bail doit traiter expiration, arrêt brutal, perte réseau, progression hors ligne et reprise concurrente ;
+- l'identifiant d'installation doit être révocable et ne pas devenir un identifiant matériel permanent par défaut ;
+- suppression de compte, suppression de profil, révocation d'installation, export et rétention restent des cycles de vie distincts.
+
+### 14.3 Échanges et combats
+
+**Échanges :** transaction serveur tout-ou-rien, idempotence, réservation ou contrôle concurrent, double accord et reprise après déconnexion sont des exigences. La base candidate doit démontrer qu'elle permet l'opération atomique entre les deux propriétaires ; une succession d'écritures client ne suffit pas.
+
+**Combats :** transport et autorité sont deux problèmes distincts. WebRTC fournit un transport pair-à-pair avec signalisation et relais possibles, pas un arbitre métier complet. WebSocket est une autre piste de transport. Le choix reste ouvert entre résolution serveur, simulation déterministe vérifiable ou modèle hybride. Aucun résultat compétitif ne peut dépendre uniquement d'une déclaration client ou de l'hôte local.
+
+### 14.4 Présence parallèle
+
+La séparation des contextes reste obligatoire :
+- présence sociale : liste blanche de données de présentation strictement nécessaire ;
+- campagne : progression, PNJ, quêtes, rencontres, équipe, inventaire et sauvegardes privés au profil ;
+- invitations et interactions sociales : consentement et commandes dédiées ;
+- aucune commande reçue par présence ne modifie implicitement la campagne d'un autre joueur.
+
+L'isolation doit être appliquée par les services et autorisations de données, pas seulement masquée dans l'interface.
+
+### 14.5 Session locale Android et Bluetooth
+
+- Wi-Fi local reste la priorité d'étude.
+- Nearby Connections, Wi-Fi Direct et découverte sur réseau Wi-Fi existant sont des options à comparer, non des choix.
+- Nearby Connections est une piste Android native ; elle ne prouve pas une interopérabilité navigateur ↔ APK.
+- Bluetooth reste optionnel et séparé. Les limites de Web Bluetooth ne permettent pas de promettre une session Bluetooth universelle depuis le navigateur.
+- L'hôte Android reste un relais non fiable : aucune autorité sur comptes, sauvegardes cloud, échanges ou résultats compétitifs.
+
+### 14.6 Statut après réconciliation
+
+**Intégré au niveau documentaire :** compte/profil/appareil/session, limites de synchronisation offline, transaction d'échange, séparation transport/autorité, présence isolée et limites du local Android.
+
+**Toujours ouvert :** fournisseur/backend, base, mécanisme de synchronisation, bail d'écriture, autorité des combats, transport Web, protocole Wi-Fi, Bluetooth, coûts, quotas, région d'hébergement et politique de rétention.
+
+**Non réalisé :** connexion de services, code, POC, test pratique, déploiement ou mesure de performance. La mission IA2 est terminée ; les missions complémentaires IA2 A et B restent soumises à leur GO distinct.
