@@ -138,3 +138,8 @@ Le pack de fixtures a été étendu avec des cas source-dérivés B2, B3 et B6 ;
 ### Manifest source refresh — V1.1
 
 La relecture a également comparé le manifeste initial CR-10 aux blobs actuels B1–B8. Des SHA historiques de B2, B4, B5 et B7 étaient périmés ; le manifeste §6 du catalogue CR-10 a été actualisé aux SHA courants. Le pack V1.1 épingle séparément les versions exactes de B1/B2/B3/B4/B6 utilisées pour ses fixtures. Cette mise à jour évite de prétendre que les fixtures reposent sur des sources plus anciennes que celles effectivement consultées.
+
+
+### Mise à jour V1.2 — frontière d'observation B5
+
+Une fixture source-dérivée `BA-FX-B5-OBSERVATION-DEFAULT-01` est maintenant publiée : le profil IA par défaut ne reçoit que l'état courant et les informations visibles/révélées ou explicitement autorisées par la rencontre. L'option de connaissance préalable de l'équipe complète reste bloquée par l'arbitrage propriétaire B5 §8.2. Le catalogue CR-10 référence ce cas. La qualité tactique, les pondérations et les benchmarks ne sont pas couverts.
