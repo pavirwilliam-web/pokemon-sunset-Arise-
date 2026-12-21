@@ -329,3 +329,21 @@ Le crosswalk de fixtures §6 et l'addendum V1.21 du pack CR-10 §25 définissent
 Chaque profil devra disposer d'un identifiant stable, d'une version de paramètres, d'une liste de branches activées/désactivées, de règles de connaissance autorisées et d'un rapport de décision comparable. Le profil fidèle ne peut pas être déclaré exact au niveau runtime : les sources consultées sont un guide communautaire déclaré non exhaustif, une copie secondaire pour le Post-KO et non le code exécuté du jeu.
 
 Les assertions indépendantes de P1 restent : légalité avant scoring, séparation score d'action / classement Post-KO / filtre de switch, observation allow-list, RNG autoritatif, revalidation moteur et absence de bonus caché. Les valeurs et comportements fonctionnels restent soumis à P1.11 ; cette matrice n'approuve aucun score, seuil, taux, bonus d'espèce ou accès au scouting.
+
+## 15. Traçabilité des calculs de référence
+
+La décomposition détaillée des couches de score et du sous-algorithme de soin est consignée dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md).
+
+Pour toute future fixture, la trace attendue devra distinguer :
+1. résultat du filtre d'utilité/légalité ;
+2. estimation des dégâts par candidat et jet considéré ;
+3. statut de meilleure attaque ;
+4. K.-O. projeté et ordre vitesse/priorité ;
+5. bonus génériques additifs ;
+6. bonus/pénalités spécialisés ;
+7. tirages probabilistes et provenance ;
+8. score final, sélection et motif.
+
+Pour les soins, la trace doit conserver séparément le rendement projeté, les conditions bloquantes (poison toxique/dégâts au moins égaux au soin), la branche de vitesse, la branche de PV, le résultat du prédicat, puis le score du move. Les bornes exactes et l'ordre RNG non établis dans le guide doivent rester non vérifiés.
+
+Cette liste est une exigence de traçabilité P2, non une décision de score. Les paramètres et le niveau de fidélité des deux profils restent soumis à P1.
