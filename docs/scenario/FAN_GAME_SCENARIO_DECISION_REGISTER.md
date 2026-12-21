@@ -7,14 +7,18 @@
 ## 1. Incohérences ou divergences à arbitrer
 
 ### DEC-SC-01 — Ordre et attribution des huit Primal Arenas
-- **Source A :** pages 5–6 : Unovar = Terry et Luc ; Cantoroc = Blue et Elias Corvane ; Sinneige = Ingrid Vael ; Johtomne = Rafe Dunmore et Marion ; Hoéna = Edmund Hale.
-- **Source B :** pages 54–55 : arène 1 Terry (Unovar), 2 Blue (Cantoroc), 3 Edmund Hale (Hoéna), 4 Nival ou Marion (Sinneige), 5 Rafe Dunmore (Johtomne), 6 Elias Corvane (Johtomne), 7 Ingrid Vael (Hoéna), 8 Luc (Unovar).
-- **Question :** quelle table définitive des arènes 1 à 8 est canonique ? La table des pages 54–55 semble plus tardive et plus détaillée, mais le PDF ne dit pas explicitement qu'elle remplace les pages 5–6.
+<badge>Décision validée — 21 décembre 2026</badge>
+- **Décision du propriétaire :** la liste des pages 54–55 est canonique et remplace les attributions des pages 5–6.
+- **Table retenue :** 1 Terry (Unovar) ; 2 Blue (Cantoroc) ; 3 Edmund Hale (Hoéna) ; 4 Nival ou Marion (Sinneige) ; 5 Rafe Dunmore (Johtomne) ; 6 Elias Corvane (Johtomne) ; 7 Ingrid Vael (Hoéna) ; 8 Luc (Unovar).
+- **Réserve :** l'alternative « Nival ou Marion » à l'arène 4 n'est pas tranchée par cette validation.
+- **Conséquence :** pour toute documentation ultérieure, utiliser la table des pages 54–55 ; conserver les pages 5–6 uniquement comme historique de la source.
 
-### DEC-SC-02 — Champion de la seconde arène de Johtomne
-- **Source A :** page 29 : « l'arène de Guajava ouvre » au second tour.
-- **Source B :** pages 54–56 : la sixième arène de Johtomne est attribuée à **Elias Corvane** ; Rafe Dunmore est champion de la cinquième.
-- **Question :** le champion de la seconde arène de Johtomne est-il Guajava ou Elias Corvane ? Guajava doit-il seulement fonder/administrer l'arène, ou en être le champion ?
+
+### DEC-SC-02 — Rôle de Guajava dans l'ouverture de l'arène de Johtomne
+- **Élément désormais confirmé :** selon la table canonique approuvée (pages 54–55), le champion de la sixième arène, située à Johtomne, est **Elias Corvane**.
+- **Passage restant à clarifier :** page 29 : « l'arène de Guajava ouvre » au second tour.
+- **Question :** Guajava est-il le propriétaire, le fondateur, le responsable de l'ouverture ou un autre personnage lié à l'arène d'Elias Corvane ? Ou bien la phrase de la page 29 doit-elle être corrigée ? Le rôle exact de Guajava reste non confirmé.
+
 
 ### DEC-SC-03 — Chronologie des combats de Luc
 - **Source :** page 2 indique un défi aux frontières d'Unovar, puis un autre à la sortie de la deuxième ville. Pages 9–11 décrivent le duel à la sortie d'Unovar ; pages 13–14 placent Luc à Johtomne puis le font repartir ; pages 25–26 prévoient deux entraînements de Luc à Sinneige ; pages 29–31 le font revenir pour le second tour et obtenir l'arène d'Unovar.
