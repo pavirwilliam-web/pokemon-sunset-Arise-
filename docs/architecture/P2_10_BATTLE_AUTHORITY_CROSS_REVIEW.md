@@ -228,3 +228,17 @@ La matrice `B5_AI_TACTICAL_DECISION_MATRIX.md` formalise le pipeline observation
 The new `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` maps functional ownership and Authority enforcement across admission, commands, items, AI, capture, switches, Mega/Primal/forms, KO rewards and terminal persistence. Eight cross-domain fixtures are linked as BA-GAME-14 and fixture pack §24.
 
 **Review result:** no new gameplay rule or owner arbitration was introduced. The matrix makes hand-offs explicit and preserves unresolved areas rather than guessing: B2 scheduler/event ordering, B4 conditional Multi Exp arithmetic, B5 scouting/calibration, B7/B8 roster/assets/runtime, and scenario/Pokédex inputs. P2.10 remains open and BA-06 partial. No executable tests, POC, benchmark, simulator integration or practical validation were performed.
+
+
+### Mise à jour V1.2 — audit de traçabilité protocolaire — 21 décembre 2026
+
+Le document [BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md](BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md) compare les clauses du contrat aux fixtures et au catalogue CR-10, sans répéter les cas V1.17/V1.18 déjà présents.
+
+**Constat :** le protocole est cohérent sur les grandes garanties (idempotence, séquences, fencing, outbox/rejeu et commit terminal), mais trois frontières nécessitent une formulation plus précise avant clôture :
+- réservation atomique d'un `command_id lors de deux premières soumissions simultanées ;
+- atomicité entre l'effet métier du consommateur et son registre inbox/déduplication ;
+- détection et récupération explicites d'un trou ou d'un événement hors ordre.
+
+La rétention post-combat de la déduplication des commandes reste une décision opérationnelle ouverte, pas une contradiction. Les critères de clôture proposés sont conditionnels à une approbation de conception ; aucun nouveau comportement n'est réputé accepté.
+
+**Statut :** BA-06 reste partiel ; P2.10 reste ouverte. Aucun test, POC, benchmark, intégration ou validation pratique n'a été exécuté.
