@@ -158,3 +158,12 @@ Le contrôle des IDs CR-10 a révélé cinq fixtures B4 référencées par BA-GA
 La vérification du dépôt a retrouvé `MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md` et `MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md`. Le pack §19 épingle les SHAs et relie leurs données à BA-GAME-11 : 93 entrées officielles/87 espèces, 97 lignes techniques, 92 gemmes, correspondances X/Y/Z et gemmes partagées, exceptions Rayquaza/Primo, 5 talents Z-A non confirmés, ligne Mistigrix femelle non distincte, profil Méga-Staross classique vs Z-A, et 45 icônes Z-A absentes.
 
 **Correction du diagnostic :** les catalogues ne sont pas absents ; ils existent et contiennent déjà des mappings et statistiques. La validation individuelle des données Z-A, les talents manquants, le roster P3, les droits/assets et la compatibilité runtime restent ouverts. Aucun test n'a été exécuté.
+
+
+## 12. Réconciliation du manifeste de sources BA-01/BA-06 — pack V1.14
+
+Une relecture directe du contrat détaillé et de B4 §2.2 confirme que BA-01 avait déjà été corrigé : chaque participant admissible conserve son calcul individuel, les réservistes se partagent une enveloppe unique de 60 % fondée sur l'EXP du participant auteur du K.-O., les Pokémon K.-O. ne reçoivent pas l'EXP de ce K.-O. et les EV restent traités séparément. Les arrondis/reliquats, `s = 1`, l'admissibilité niveau 100 et les K.-O. sans auteur identifiable ou simultanés restent des propositions/arbitrages propriétaire.
+
+Le contrôle des SHA a détecté un seul manifeste obsolète dans le pack : l'empreinte du contrat Battle Authority. Le pack V1.14 épingle maintenant le blob courant `53554272f03110c7a9bc5fb9406f7a4f52dee8eb`. Les huit documents fonctionnels B1–B8 listés dans le manifeste ont été relus par empreinte ; leurs SHA restent inchangés. Cette correction améliore la reproductibilité et ne modifie aucune règle de jeu.
+
+**Statut :** BA-01 réconcilié documentairement ; BA-06 demeure partiel pour les lacunes décrites dans le catalogue CR-10. P2.10 reste ouverte. Aucun test, POC, développement ou validation pratique n'a été effectué.
