@@ -78,6 +78,19 @@ Les drapeaux de scénario et états de quête déjà sauvegardés par B2 restent
 
 Les modèles sont : interaction prioritaire ; transition prioritaire ; sélection explicite du joueur ; ou priorité définie par famille. Le propriétaire doit confirmer notamment le cas d'une cible interactive placée dans l'emprise d'une porte ou d'une sortie. Aucun ordre implicite n'est ajouté.
 
+### P1-04-H — Hiérarchie entre règle globale, famille et scénario
+
+Plusieurs niveaux de règles sont possibles : une règle générale commune, une exception applicable à une famille (par exemple les services ou les passages), puis une exception propre à une interaction définie par le scénario. La documentation actuelle autorise ces niveaux mais ne dit pas lequel prévaut en cas de contradiction.
+
+**Hiérarchie candidate à confirmer par le propriétaire :**
+1. invariant fonctionnel explicitement approuvé et identifié comme non dérogeable (notamment B2 §1.4 pour l'interaction directe avec un Dominant) ;
+2. règle explicite propre à une interaction/scène, si elle est autorisée à déroger aux règles générales ;
+3. règle approuvée de la famille concernée ;
+4. règle globale par défaut.
+
+**Question propriétaire :** approuver cette hiérarchie, en proposer une autre, ou interdire les dérogations entre niveaux. Toute dérogation doit être explicite, sourcée et limitée à son périmètre ; l'ordre de déclaration dans un fichier ne constitue jamais une priorité. Cette hiérarchie est une proposition de gouvernance fonctionnelle, pas une règle actuellement adoptée.
+
+
 ## 3. Matrice minimale de cohérence par famille
 
 | Famille | Source du comportement concret | Déclencheur à documenter | Résultat à documenter | Répétition / persistance |
@@ -101,12 +114,14 @@ Ces cas sont des exigences de vérification documentaire/fonctionnelle ; ils ne 
 6. **Dominant :** aucun combat de Dominant ne commence sans interaction directe du joueur (B2 §1.4).
 7. **Passage et cible voisine :** le conflit suit la priorité ou le choix explicite approuvé ; aucune transition involontaire.
 8. **Service indisponible :** les conditions de service proviennent de sa source et le refus ne crée pas de coût ou d'effet non documenté.
+9. **Conflit entre niveaux de règle :** lorsqu'une règle générale, une règle de famille et une exception scénaristique divergent, le résultat suit la hiérarchie explicitement approuvée ; aucune dérogation implicite n'est appliquée et l'invariant B2 §1.4 reste respecté.
 
 ## 5. Critères de clôture documentaire P1.04
 
 P1.04 pourra être proposé à la clôture documentaire seulement lorsque :
 
-- les décisions P1-04-A à P1-04-G ont une réponse explicite du propriétaire ou une source Sunset Arise approuvée qui les tranche ;
+- les décisions P1-04-A à P1-04-H ont une réponse explicite du propriétaire ou une source Sunset Arise approuvée qui les tranche ;
+- la hiérarchie entre invariants, exceptions scénaristiques, règles par famille et règles globales est explicite ;
 - les exceptions par famille sont listées sans contradiction ;
 - les interactions concrètes extraites du scénario ont une source, une cible/famille, des conditions, un déclencheur, un résultat, les effets/coûts, l'état après interaction et la règle d'interruption/persistance ;
 - les renvois vers B2 (notamment les Dominants), les quêtes, services, objets et transitions sont cohérents ;
@@ -119,7 +134,7 @@ La validation moteur, contrôles, collisions, interfaces et tests pratiques rest
 **Travail documentaire IA2 effectué :**
 - classification des six familles d'interaction et invariants B2 recensés ;
 - fiche minimale et contrôles de complétude par famille établis dans la spécification d'exploration ;
-- sept arbitrages A–G formulés avec options, impacts et limites ;
+- huit arbitrages A–H formulés avec options, impacts et limites ;
 - matrice de cohérence et huit cas d'acceptation définis ;
 - critères de clôture documentaire explicités.
 
@@ -132,7 +147,7 @@ Aucun test d'exécution n'est revendiqué. Le fait que les cas d'acceptation soi
 
 ## 6. Actions suivantes
 
-1. Le propriétaire répond aux identifiants P1-04-A à P1-04-G dans `P1_OWNER_DECISION_REGISTER.md`, ou fournit une source existante qui tranche les points.
+1. Le propriétaire répond aux identifiants P1-04-A à P1-04-H dans `P1_OWNER_DECISION_REGISTER.md`, ou fournit une source existante qui tranche les points.
 2. IA2 reporte uniquement les décisions explicitement approuvées dans la spécification hors combat.
 3. Après intégration de la copie de référence du scénario, IA2 extrait les interactions concrètes sans réécrire le scénario.
 4. IA2 réconcilie ensuite P1.04 et l'audit consolidé P1.17. Aucun statut de clôture n'est anticipé.
