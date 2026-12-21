@@ -57,3 +57,15 @@ Aucune modification des coefficients ou du comportement final ne doit être effe
 ## 6. Statut
 
 **En attente d'arbitrage propriétaire.** Ce brief ne constitue pas une approbation de l'un des choix proposés et n'autorise ni code, ni POC, ni benchmark, ni test d'exécution.
+
+## 7. Complément P2 — validation préparatoire
+
+P2 a approfondi la couverture des 14 fixtures tactiques V1.16 sans en modifier les attentes. Le résultat est consigné dans :
+- [Crosswalk tactique Run & Bun](architecture/B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md), §6 : douze familles de cas candidats et leurs entrées minimales ;
+- [Pack de fixtures CR-10](architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md), §25 : addendum V1.21 non normatif ;
+- [Catalogue CR-10](architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md), §12 : traçabilité de cette extension sans activation normative ;
+- [Matrice tactique B5](architecture/B5_AI_TACTICAL_DECISION_MATRIX.md), §14 : contrat de comparaison des deux profils.
+
+Ces documents ne ferment aucun arbitrage du présent brief. Le propriétaire doit toujours décider du sens du profil inspiré, du périmètre de fidélité, des barèmes offensifs/non offensifs, du Post-KO, des bonus d'espèces, du switch volontaire, du comportement double et du départage. P1-11-A/B restent également ouverts pour le scouting.
+
+**Proposition P2 de méthode, non décision fonctionnelle :** après arbitrage, produire une paire de résultats pour chaque fixture retenue, avec mêmes entrées autorisées, versions de paramètres distinctes, calculs intermédiaires, motif du choix et statut de vérification des sources. Les écarts doivent être explicables ; les branches non vérifiables ne doivent pas être présentées comme fidèles.
