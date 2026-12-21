@@ -276,3 +276,15 @@ B5 §1.4 a été harmonisé avec §§8.2 et 10 : la connaissance préalable de l
 Cette correction retire l'affirmation contradictoire selon laquelle Sunset Arise aurait déjà adopté la connaissance complète inspirée de Run & Bun. Elle ne résout pas l'arbitrage d'équité, ne définit pas de scouting et ne fixe aucun profil/poids/seuil.
 
 **Conclusion P1.11 :** cohérence documentaire améliorée ; sous-étape toujours ouverte en attente de la décision propriétaire et des données/calibrages de contenu.
+
+## 25. P1.12 — État vérifiable du catalogue Méga et des assets
+
+La spécification B7 §9.1 réconcilie désormais les résultats du catalogue et de l'audit de sprites :
+- 93 entrées de Pokédex Z-A / Mega Dimension (87 espèces uniques) ne sont pas équivalentes aux 97 lignes techniques is_mega du snapshot PokeAPI ; Meowstic femelle est signalé comme doublon technique.
+- 57 formes techniques ont quatre GIF Showdown présents localement ; les 40 autres ont quatre correspondances PNG EBDX externes chacune, soit 160 fichiers contrôlés.
+- Les 160 PNG EBDX ont été vérifiés pour intégrité, transparence, cellules carrées et métadonnées. Pyroar, Golurk, les variantes shiny particulières et le doublon Meowstic nécessitent un traitement explicite dans tout manifeste.
+- Les fichiers EBDX et leurs conventions ne sont pas directement intégrables dans le runtime Sunset Arise. Aucun import, conversion ou test dans le runtime final n'a été réalisé.
+- Les déclarations d'autorisation du propriétaire sont consignées comme telles, mais les autorisations écrites et crédits par artiste/fichier doivent être traçables ; la licence du code source ne suffit pas à autoriser les sprites.
+- Aucun dossier équivalent de ressources Primo ou de cinématique dédiée n'a été retrouvé dans le corpus contrôlé.
+
+**Conclusion P1.12 :** inventaire technique des sprites Méga avancé, mais droits/provenance, roster Sunset Arise, assets Primo et cinématiques, validation des données officielles et intégration restent ouverts. La sous-étape n'est pas clôturée.
