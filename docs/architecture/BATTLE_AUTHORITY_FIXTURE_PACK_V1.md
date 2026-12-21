@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.17 (documentary)
+# Battle Authority Fixture Pack — V1.18 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.17. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.18. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -607,3 +607,22 @@ These fixtures deepen the existing CR-01/02/04/06/08 cases. They define document
 | `BA-FX-CR06-COMMIT-LEASE-EXPIRED-02` | A validated result is sealed as RESULT_PENDING with result_id R and digest D; execution lease later expires before commit acknowledgement. | Recovery worker retries commit with the same result_id R, digest D, target profile and fencing-authorized context. | Commit may complete once from the sealed result; exact retry returns the existing commit; changed digest/target is rejected; lease expiry alone cannot erase or replace the sealed result. | Battle Authority §§3, 12.1 BA-02/CR-06; transaction/outbox proof P5-only. |
 
 **V1.17 status:** the documentary corpus now distinguishes both winners of the expiry/finalization race, stale writes at each effect boundary, publisher crash-before-send, consumer apply-before-ack loss, reconnect sequence recovery, and result retry after lease expiry. These are not executed tests and do not prove physical storage, fencing, broker or simulator behavior.
+
+
+## 24. Cross-domain integration fixtures B1–B8 — V1.18 — 21 December 2026
+
+**Companion matrix:** `docs/architecture/BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md`.
+
+The V1.18 documentary extension connects previously separate domain fixtures at their Authority hand-offs. Eight integration fixtures are defined:
+- `BA-FX-XDOMAIN-ADMISSION-SNAPSHOT-01` — B1/B2 encounter admission and frozen Prima level snapshot;
+- `BA-FX-XDOMAIN-DOMINANT-GATES-01` — B1/B2/B3/B6 capture, healing and major-status restrictions;
+- `BA-FX-XDOMAIN-ITEM-ACTION-DOUBLE-01` — B2/B3 item action consumption and independent double-battle actor;
+- `BA-FX-XDOMAIN-AI-LEGALITY-REVALIDATE-01` — B5 observation boundary and Authority revalidation of stale AI commands;
+- `BA-FX-XDOMAIN-MEGA-PRIMAL-STATE-01` — B7/B8 distinct Mega/Primal state transitions and one-time application;
+- `BA-FX-XDOMAIN-SWITCH-FORM-PERSIST-01` — B2/B8 entity-bound form state across switching and entry effects;
+- `BA-FX-XDOMAIN-KO-REWARD-CHRONOLOGY-01` — B2/B4 per-KO participation chronology and conditional EXP rules;
+- `BA-FX-XDOMAIN-TERMINAL-REWARD-COMMIT-01` — B2/B4 terminal outcome and idempotent reward commit.
+
+These cases test cross-domain traceability on paper only. They do not settle B2's full turn scheduler, B4 owner-dependent rounding, B5 tactical calibration, B7/B8 roster/assets/runtime, or P1.16 scenario content. No scenario species, trainer teams, item/reward catalogues or map data are introduced.
+
+**Status:** BA-06 remains partial; P2.10 remains open. No executable test, POC, benchmark, simulator integration, concurrency proof or practical validation has been performed.
