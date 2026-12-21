@@ -535,3 +535,13 @@ Le parcours conceptuel de stockage local, export manuel, import contrôlé, rest
 Le contrat métier reste le suivant : un import ne remplace jamais directement une révision valide ; le profil cible est vérifié ; les conflits préservent les branches ; une opération durable est idempotente ; un fichier exporté ne constitue pas une autorisation ni une preuve de légitimité compétitive.
 
 Les API navigateur, le format de fichier, le chiffrement, les quotas et les durées de rétention restent à choisir et à valider sur les cibles retenues.
+
+## 24. Recommandation d'autorité pour les combats en ligne
+
+Le document `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md` compare les modèles et recommande un serveur autoritaire pour tout combat en ligne officiel, compétitif ou produisant des récompenses persistantes.
+
+Le client transmet uniquement des intentions. Une seule responsabilité Battle Authority valide l'ordre, la légalité, l'aléatoire, la résolution et le résultat. Dans la référence provisoire, Nakama peut gérer identité/admission/coordination ; si Showdown est retenu, un service Node.js séparé porte l'état vivant. Il ne doit pas exister deux maîtres de match.
+
+Le domaine de profil reste l'unique propriétaire des conséquences durables et applique un résultat éligible une seule fois par result_id. Un résultat déclaré par un client est toujours non fiable. Les sessions locales Android hébergées par un joueur sont séparées et ne confèrent aucun droit sur les classements ou récompenses compétitives.
+
+**Statut :** recommandation à arbitrer, pas décision finale du propriétaire ; aucune validation technique ou pratique.
