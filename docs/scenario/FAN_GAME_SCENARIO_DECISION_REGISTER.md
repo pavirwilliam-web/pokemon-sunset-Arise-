@@ -97,9 +97,12 @@
 - **Articulation avec les fins :** cette décision précise la condition de la bonne fin déjà décrite : une ou deux routes à 100 % suffisent à rendre possible la conviction automatique et la libération d'Arceus. Les trois routes à 100 % restent nécessaires à la fin parfaite, qui ajoute la possibilité de capturer Mewtwo Obscur et le fait qu'il choisit de suivre le héros.
 - **Portée :** aucune route particulière n'est imposée ; le propriétaire dit « au moins une des trois ». Aucun contenu d'argumentaire verbal précis n'est ajouté.
 
-### DEC-SC-13 — Transfert des Pokémon remis à Cynthia
-- **Source :** pages 10–12 : Cynthia remet des listes de huit Pokémon à capturer et les garde lorsqu'ils sont rapportés ; le héros peut également déposer chez elle des Pokémon capturés. Pages 8–9 : les captures servent aussi aux récompenses et à la construction d'équipes.
-- **Question :** les huit Pokémon de chaque liste sont-ils définitivement retirés de l'équipe/du PC du joueur ? Le dépôt libre chez Cynthia est-il distinct de la remise de quête, et peut-on récupérer les Pokémon déposés ?
+### DEC-SC-13 — Transfert des Pokémon remis à Cynthia — PARTIELLEMENT CLARIFIÉ
+<badge>Lecture du déroulé détaillé — 21 décembre 2026</badge>
+- **Remise des listes de huit (pages 10–12) : DÉCIDÉ PAR LE TEXTE SOURCE.** Cynthia garde les huit Pokémon rapportés pour sa mission de création du Pokédex régional ; le texte précise explicitement qu'ils ne reviennent pas au héros. Ils sont donc définitivement transférés à Cynthia et ne sont pas restitués à l'équipe/au PC du joueur.
+- **Dépôt libre :** le déroulé précise séparément que le héros peut aussi déposer chez Cynthia les Pokémon qu'il capture, mais ne dit pas si ces Pokémon déposés librement peuvent ensuite être récupérés. Cette action est distincte de la remise des huit Pokémon de quête.
+- **Question restante à arbitrer :** les Pokémon déposés librement chez Cynthia (hors listes de quête) peuvent-ils être récupérés par le joueur, ou sont-ils eux aussi conservés définitivement par Cynthia ?
+- **Règle de prudence :** ne pas étendre la perte définitive des Pokémon remis dans les listes de quête aux dépôts libres sans décision explicite du propriétaire.
 
 ### DEC-SC-14 — Accès aux capacités du monde sauvage
 - **Source :** page 60 classe encore le moment et le lieu d'obtention de Coupe, Surf, Éclate-roc, Force, Cascade, Plongée, Vol et Escalade parmi les points à décider. Pages 44–50 détaillent pourtant déjà l'ordre, les prérequis et les récompenses des sept Dominants.
