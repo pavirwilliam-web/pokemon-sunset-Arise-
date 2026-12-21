@@ -133,3 +133,8 @@ Ordre de travail documentaire restant :
 ### Mise à jour V1.1 — 21 décembre 2026
 
 Le pack de fixtures a été étendu avec des cas source-dérivés B2, B3 et B6 ; le catalogue CR-10 référence maintenant ces identifiants. Les résultats sont des attentes documentaires, pas des résultats de moteur. BA-06 reste ouvert pour la couverture B1/B2/B3 complète, B5/B7/B8, les cas génériques d'autorité et les dépendances propriétaire.
+
+
+### Manifest source refresh — V1.1
+
+La relecture a également comparé le manifeste initial CR-10 aux blobs actuels B1–B8. Des SHA historiques de B2, B4, B5 et B7 étaient périmés ; le manifeste §6 du catalogue CR-10 a été actualisé aux SHA courants. Le pack V1.1 épingle séparément les versions exactes de B1/B2/B3/B4/B6 utilisées pour ses fixtures. Cette mise à jour évite de prétendre que les fixtures reposent sur des sources plus anciennes que celles effectivement consultées.
