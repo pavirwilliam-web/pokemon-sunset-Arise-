@@ -410,3 +410,12 @@ Les arbitrages P1-11-A (connaissance préalable de l'équipe complète) et P1-11
 Publication de `docs/architecture/B5_AI_TACTICAL_DECISION_MATRIX.md` et ajout de 14 fixtures au §22 du pack, reliées à BA-GAME-13. Le pipeline impose l'observation autorisée, la génération de candidats, le filtre de légalité avant scoring, l'évaluation, les contraintes de rencontre, le départage RNG autoritatif, puis la revalidation par le moteur. Les familles tactiques couvertes comprennent attaques, statuts, boosts, récupération, changements, objets, doubles, Méga, profils sauvages, égalités et équité.
 
 Les coefficients, seuils, profils, profondeur d'anticipation, scouting, mémoire des révélations et cible Run & Bun restent non validés. Aucun test, benchmark, POC ou intégration n'a été exécuté.
+
+
+## 30. Renforcement du corpus de conformité Battle Authority — V1.17 — 21 décembre 2026
+
+Le pack Battle Authority V1.17 (§23) et le catalogue CR-10 ont été étendus avec des cas documentaires supplémentaires : les deux issues possibles de la course expiration/finalisation (BA-02), le rejet d'un ancien propriétaire à chaque frontière d'effet durable (BA-03), le crash du publisher avant envoi et la perte d'accusé après application par le consommateur (BA-04), la reprise du compteur de commande après reconnexion (BA-05), et la reprise idempotente d'un commit RESULT_PENDING après expiration du bail d'exécution (CR-06).
+
+Les nouveaux IDs sont BA-CR02-02/03, BA-CR01-03, BA-CR08-02/03, BA-CR04-03 et BA-CR06-02. Les clauses du contrat détaillé étaient déjà présentes ; cette livraison améliore la reproductibilité des scénarios et la traçabilité catalogue → fixture, sans introduire de technologie ni arbitrage propriétaire.
+
+**Statut :** BA-06 reste partiel ; P2.10 reste ouverte ; P2 demeure à **4/19 sous-étapes terminées**. Aucun test de concurrence, crash, stockage, broker, fencing ou simulateur n'a été exécuté.
