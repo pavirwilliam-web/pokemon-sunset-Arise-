@@ -196,3 +196,8 @@ Les SHA B4 et B5 ont été rafraîchis après des modifications de leurs sources
 ### Mise à jour V1.10 — extension B2/B3
 
 Les fixtures §16 du pack V1.10 renforcent la couverture B2 des déclencheurs de rencontre, captures échouées/interdites, égalité, boss/gardiens et persistance, ainsi que B3 des effets exacts PV/PP/rappels/statuts/boosts, cibles et exclusions. BA-06 reste ouvert : le séquencement tactique complet n'est pas spécifié, l'inventaire final du projet n'est pas arrêté et les matrices B7/B8 restent à étendre. Aucun test n'a été exécuté.
+
+
+### Mise à jour V1.11 — interactions B7/B8
+
+Le pack et le catalogue CR-10 ont été étendus aux préconditions/refus Méga, à l'ordre de résolution, à la préservation des données individuelles, à la protection des objets, aux statuts/états, à l'ordre des météos extrêmes, à l'isolation de l'événement post-Méga, aux changements de forme ordinaires, au cumul, à Relais et aux attaques en deux tours. La matrice B8 reste représentative et ne contient pas la table complète des 93 entrées de référence Méga. L'inventaire exhaustif, la disponibilité Pokédex, les droits d'assets et la compatibilité runtime restent ouverts. Aucun test n'a été exécuté.
