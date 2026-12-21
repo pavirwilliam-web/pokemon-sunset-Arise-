@@ -1,3 +1,3 @@
-# especes
+# Dossier de bibliothèque
 
-Classer les ressources par espèce avec le numéro National Dex sur quatre chiffres. Les formes et variantes doivent être identifiées explicitement. Les animations appartenant à cette ressource restent dans ce dossier.
+Emplacement réservé aux ressources de cette catégorie. Déposer uniquement les fichiers validés, avec provenance, crédits, dimensions, format et compatibilité documentés. Les animations restent intégrées au dossier de la ressource à laquelle elles appartiennent. Ne pas dupliquer les fichiers entre catégories.
