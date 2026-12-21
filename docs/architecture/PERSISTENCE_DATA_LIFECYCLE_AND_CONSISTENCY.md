@@ -596,3 +596,13 @@ La génération/contexte de restauration peut être consignée pour l'audit, mai
 ### 22.1 Cas documentaires
 
 SYNC-46 à SYNC-56 du protocole cloud sync §21 couvrent le statut global en retard, les preuves contradictoires, les écarts outbox/inbox, les snapshots incohérents, la restauration partielle, les événements anciens, le fencing, les têtes de campagne et les frontières Trade/Battle. Ils sont documentaires et non exécutés.
+
+## 23. Autorité, qualité et portée des preuves de reprise
+
+La réconciliation post-restauration sépare la preuve d'un effet métier de la preuve de livraison/consommation de son événement. Chaque effet est attesté par son domaine propriétaire, avec identité/empreinte d'opération, référence d'effet, frontière de commit, portée d'ordre et contexte de validité. Le coordinateur recueille et rapproche ces preuves ; il n'est pas une autorité métier universelle.
+
+Une opération composée n'est globalement commise que si tous les effets requis sont prouvés. Un état partiel reste partiel ; les effets déjà commis ne sont pas rejoués. L'absence, l'inaccessibilité, la péremption ou la contradiction d'une preuve ne démontre pas l'absence d'effet : l'opération reste indéterminée/isolée.
+
+La matrice d'autorité et les résultats CONFIRMED_COMMITTED, CONFIRMED_NOT_APPLIED, PARTIAL, INDETERMINATE et CONTRADICTORY sont définis dans le protocole cloud sync §22. Ils s'appliquent à la campagne, aux collections de profil, aux trades, aux résultats/récompenses de combat, à la suppression/révocation et aux événements. Les contrats Trade et Battle Authority restent spécialisés ; les preuves des mutations profil restent nécessaires en complément.
+
+Une preuve n'est pas valide uniquement parce qu'elle est signée, horodatée, présente dans un journal ou fournie par le coordinateur : autorité, intégrité, portée, lien causal, complétude et validité au point de décision doivent être établis. Aucun format cryptographique, protocole d'attestation, stockage, quorum ou journal n'est choisi. SYNC-57 à SYNC-64 sont documentaires et non exécutés.
