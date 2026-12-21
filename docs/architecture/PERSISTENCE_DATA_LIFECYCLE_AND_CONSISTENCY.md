@@ -359,3 +359,19 @@ La séparation entre état vivant du match et conséquences persistantes est dé
 - Les journaux, snapshots, preuves minimales et durées de rétention restent à choisir selon le mode de combat et les règles de confidentialité.
 
 **Statut :** garantie métier et frontière de responsabilité documentées ; mécanisme de stockage/transaction physique non choisi, non implémenté et non testé.
+
+
+## 16. Raccordement du contrat détaillé Battle Authority
+
+Le détail des garanties de session et de résultat est désormais spécifié dans `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` §§6, 7 et 12.
+
+Précisions de cohérence :
+- « état de session éphémère » décrit son cycle de vie métier et sa non-promotion en sauvegarde de campagne ; cela n'interdit pas une journalisation/sauvegarde technique temporaire durable pendant la fenêtre de reprise du match ;
+- les snapshots et journaux du match appartiennent au domaine Combat/Battle Authority, avec une durée de conservation à décider ; ils ne sont pas des révisions de campagne du profil ;
+- seul le résultat validé et les conséquences explicitement autorisées traversent la frontière vers le domaine Profil ;
+- le `result_id` et l'empreinte du résultat permettent une reprise idempotente ; une réponse perdue conduit à consulter le statut, jamais à réappliquer la récompense ;
+- les garanties d'atomicité restent des garanties métier. La transaction physique, ou le protocole durable outbox/inbox si plusieurs domaines sont impliqués, dépend du stockage et du fournisseur qui seront choisis.
+
+La présente section complète §15 sans choisir de technologie, de rétention, de fournisseur ou de mécanisme de stockage.
+
+**Statut :** alignement documentaire ; journalisation, restauration, transactions et idempotence non testées.
