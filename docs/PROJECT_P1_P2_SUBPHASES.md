@@ -165,3 +165,5 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 - **2026-12-21 — Version 1.13 :** P1.12 — rapprochement du catalogue de référence et de l'audit technique des 160 PNG EBDX ; statut des droits, des ressources Primo/cinématiques et de l'intégration clarifié. P1.12 reste ouvert.
 
 - **2026-12-21 — Version 1.14 :** P1.14–P1.15 — formulation Mew Caf resserrée sur la seule règle attestée dans B4 (six objets Pouvoir) ; plafond du protagoniste (niveaux 1–5) distingué de ses seuils/récompenses encore ouverts. Les deux sous-étapes restent ouvertes.
+
+- **2026-12-21 — Version 1.13 :** création de P1_OWNER_DECISION_REGISTER.md, registre central des décisions attendues du propriétaire pour P1.04, P1.10–P1.12 et P1.14–P1.16 ; lien ajouté à l'audit P1.17. Aucune option proposée n'est approuvée par ce registre.
