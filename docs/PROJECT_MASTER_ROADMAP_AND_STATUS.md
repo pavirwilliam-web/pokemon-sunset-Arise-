@@ -555,3 +555,18 @@ Deux workflows de récupération ont été exécutés avec succès.
 - Sources, provenance CC0 et empreintes SHA-256 : `docs/third-party/shade-puny-tilesets/ASSET_SOURCES.md`.
 
 **État réel :** les fichiers ont été récupérés et leur présence dans le dépôt a été vérifiée. Les sprites PC/équipe ne sont pas encore raccordés aux identifiants espèce/forme de l'interface. Les tilesets sont une première base, pas une bibliothèque complète ni une validation de leur adéquation visuelle finale. Aucun moteur, construction de carte, test runtime, POC ou benchmark n'a été lancé.
+
+
+## 39. Import complémentaire de végétation — Puny Trees — 21 décembre 2026
+
+Publication de l'extension CC0 **Puny Trees** de MarmadileManteater, qui ajoute des groupes d'arbres/forêt denses au-delà des arbres espacés du tileset de base.
+
+- Workflow : `.github/workflows/import-puny-tree-extension.yml`
+- Exécution réussie : https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50868781978
+- Fichier importé : `assets/tilesets/environment/cc0/puny-trees/puny-trees-tileset.png` (1 665 octets).
+- Source : https://opengameart.org/content/puny-trees
+- Licence affichée par la source : CC0 1.0 ; SHA-256 et provenance : `docs/third-party/marmadilemanteater-puny-trees/ASSET_SOURCES.md`.
+
+**Précaution d'assemblage :** l'auteur présente Puny Trees comme extension de Puny Characters. Il est conservé comme feuille supplémentaire de végétation ; aucune compatibilité automatique avec tous les autotiles Puny World n'est présumée.
+
+**État réel des ressources monde :** trois feuilles CC0 sont désormais présentes (Puny World, Puny Dungeon, Puny Trees). Elles constituent une base de départ, pas un kit complet de cartes. Les autres besoins — diversité des bâtiments Pokémon, intérieurs, meubles, biomes, transitions, rochers/props et effets — restent à couvrir. Aucun montage de carte ni test moteur n'a été effectué.
