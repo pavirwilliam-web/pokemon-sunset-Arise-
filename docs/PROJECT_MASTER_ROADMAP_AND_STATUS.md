@@ -211,3 +211,12 @@ Références :
 - [Revue croisée P2.08 §9](architecture/P2_08_CLOUD_SYNC_CROSS_REVIEW.md)
 
 **Effet sur l'état officiel :** P2.08 reste ouverte ; le nombre de sous-étapes clôturées ne change pas (P2 reste 4/19). Cette correction est documentaire uniquement. Les mécanismes de stockage/transaction, la rétention, les migrations et l'UX restent à instruire ; aucun test ni POC n'a été effectué.
+
+
+## 13. Complément de travail P2.09 — 21 décembre 2026
+
+Un contrat détaillé des transactions d'échange Pokémon a été publié : [POKEMON_TRADE_TRANSACTION_CONTRACT.md](architecture/POKEMON_TRADE_TRANSACTION_CONTRACT.md). Il formalise la machine d'état, les réservations, le consentement des deux joueurs lié à une version des termes, la revalidation des deux profils et Pokémon au point de commit, le transfert tout-ou-rien, l'idempotence, la reprise après déconnexion et 14 cas de conformité futurs.
+
+Le contrat client/service renvoie maintenant vers ce document ; DEC-08 et la matrice de traçabilité NET-05 ont été actualisés. Les règles d'éligibilité des Pokémon et les effets éventuels d'un échange restent dépendants des spécifications P1 : aucune règle non fournie n'a été inventée.
+
+**Effet sur l'état officiel :** P2.09 reste ouverte pour revue croisée et arbitrages (durées, auto-échange, rétention, stockage/coordination physique). Le total de sous-étapes clôturées ne change pas : P2 reste 4/19. Aucun code, test, POC ou intégration n'a été effectué.
