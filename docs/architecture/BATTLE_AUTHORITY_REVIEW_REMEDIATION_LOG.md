@@ -231,3 +231,17 @@ Le contrat détaillé Battle Authority §26 consigne des formulations candidates
 **Gouvernance :** §26 est explicitement non approuvé. Il s'agit d'une proposition documentaire, pas d'une décision propriétaire ni d'une garantie implémentée. Aucun nouveau fixture n'a été ajouté avant arbitrage. La durée de rétention post-combat demeure ouverte.
 
 **Statut :** P2.10 reste ouverte ; BA-06 reste partiel. Aucun code, test, POC, benchmark ou validation pratique n'a été réalisé.
+
+## 17. Actualisation des références CR-10 et confirmation BA-01 — 21 décembre 2026
+
+Une nouvelle lecture des sources courantes confirme que BA-01 n'est pas une lacune active : le contrat §8 reprend les invariants B4 §2.2 (EXP individuelle complète pour les participants admissibles, enveloppe de réserve unique de 60 % calculée sur l'EXP du participant auteur du K.-O., aucun gain pour le Pokémon K.-O. sur ce K.-O., EV séparés). Les propositions B4 d'arrondi/reliquat, `s = 1`, admissibilité niveau 100 et K.-O. sans auteur identifiable/simultanés restent conditionnelles et ne sont pas promues en règles.
+
+**Correction de traçabilité effectuée :**
+- Le contrat détaillé référençait encore le pack V1.12 en §14, V1.10 en §16 et V1.10 dans la table CR-10 §17, alors que le pack courant est V1.18. Ces trois références de statut ont été actualisées à V1.18.
+- Le manifeste du pack V1.18 référençait un ancien blob du contrat. La ligne source §2 est maintenant épinglée sur le blob courant du contrat après correction.
+- Le pack conserve le SHA B4 courant `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c`.
+
+**Limites inchangées :** BA-06 reste partiel. Les trois lacunes protocolaires GAP-01 à GAP-03 du rapport `BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md` ont des propositions de fermeture non approuvées ; aucun fixture candidat n'a été ajouté avant arbitrage. La rétention post-combat reste ouverte. Les validations pratiques restent interdites sans GO distinct.
+
+Aucun changement de règle B4, aucun test, POC, code ou validation pratique n'a été réalisé.
+
