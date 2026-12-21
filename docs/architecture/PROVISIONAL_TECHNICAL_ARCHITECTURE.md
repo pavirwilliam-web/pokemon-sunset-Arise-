@@ -398,7 +398,7 @@ L'isolation doit être appliquée par les services et autorisations de données,
 
 **Toujours ouvert :** fournisseur/backend, base, mécanisme de synchronisation, bail d'écriture, autorité des combats, transport Web, protocole Wi-Fi, Bluetooth, coûts, quotas, région d'hébergement et politique de rétention.
 
-**Non réalisé :** connexion de services, code, POC, test pratique, déploiement ou mesure de performance. La mission IA2 est terminée ; les missions complémentaires IA2 A et B restent soumises à leur GO distinct.
+**Non réalisé :** connexion de services, code, POC, test pratique, déploiement ou mesure de performance. La mission multijoueur IA2 et la revue indépendante A sont terminées. La mission B (traçabilité indépendante) reste soumise à un GO distinct.
 
 
 ## 15. Réconciliation de la revue indépendante IA2 — frontière du service de combat
