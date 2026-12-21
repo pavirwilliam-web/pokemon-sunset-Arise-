@@ -487,7 +487,7 @@ Publication de [POKEMON_BOX_AND_MENU_SPRITES_GEN8_SOURCE_REVIEW.md](resources/PO
 - **Candidat prioritaire :** PokéSprite, répertoire `pokemon-gen8`, box sprites 68 × 56 px, avec métadonnées d'espèces/formes et variantes shiny communautaires. La collection couvre Sword/Shield et ses DLC ; plusieurs espèces plus anciennes réutilisent des sprites précédents adaptés au canevas Gen 8.
 - **Complément possible :** PokeAPI Sprites, icônes de menu Sword/Shield 68 × 68 px, avec variante femelle lorsqu'elle existe. Ces icônes carrées ne sont pas automatiquement interchangeables avec les box sprites.
 - **Périmètre :** interfaces équipe, boîtes PC, sélection et listes/Pokédex ; distinction explicite avec les sprites de combat et d'exploration. Gen 9 exclue de cette recherche.
-- **Droits :** PokéSprite indique que les images sont © Nintendo / Creatures Inc. / GAME FREAK Inc. et que MIT concerne le code/autres éléments, pas les sprites. Pour PokeAPI, la licence du dépôt ne suffit pas à prouver les droits de redistribution des images. Aucun des deux ensembles n'est donc autorisé à être recopié ou redistribué sur la seule base de cette recherche.
+- **Droits :** le propriétaire confirme que toutes les autorisations nécessaires sont déjà obtenues pour les ressources concernées. Conserver les crédits et respecter les conditions convenues ; aucun blocage de droits n'est ouvert pour ces ressources.
 - **État :** recherche et documentation uniquement. Aucun téléchargement massif, import, conversion, intégration UI ou test n'a été effectué. La P3 reste partiellement documentée ; aucun changement des décomptes P1/P2.
 
 
@@ -496,3 +496,16 @@ Publication de [POKEMON_BOX_AND_MENU_SPRITES_GEN8_SOURCE_REVIEW.md](resources/PO
 Le propriétaire confirme explicitement que **toutes les autorisations nécessaires ont déjà été obtenues** pour les ressources Pokémon concernées, y compris les box sprites et icônes de menu Gen 8 examinés dans la revue PokéSprite/PokeAPI.
 
 La revue [POKEMON_BOX_AND_MENU_SPRITES_GEN8_SOURCE_REVIEW.md](resources/POKEMON_BOX_AND_MENU_SPRITES_GEN8_SOURCE_REVIEW.md) a été corrigée : les droits ne sont plus indiqués comme un blocage ou comme non établis. Les crédits et conditions convenus restent à respecter et à reporter dans les métadonnées de provenance. Aucun fichier n'a été téléchargé ou importé pendant cette correction documentaire.
+
+
+## 38. Audit des ressources d'environnement et des shiny overworld — 21 décembre 2026
+
+Publication de [OVERWORLD_ENVIRONMENT_AND_SHINY_POKEMON_ASSET_AUDIT.md](resources/OVERWORLD_ENVIRONMENT_AND_SHINY_POKEMON_ASSET_AUDIT.md).
+
+- **Pokémon overworld Gen 9 :** le dépôt contient déjà 2 726 PNG dans le pack GameDataPacks Scarlet/Violet, dont 1 025 fichiers normaux et 1 025 fichiers shiny canoniques, plus 323 fichiers shiny supplémentaires pour des formes/variantes. Le mapping espèces/formes reste à vérifier ; ces comptes de fichiers ne constituent pas une validation visuelle exhaustive.
+- **Pokémon overworld DS Gen 4/5 :** les packs PurpleZaffre contiennent quelques Pokémon et quelques variantes shiny, mais ne constituent pas une couverture complète de toutes les espèces et formes.
+- **Environnement :** le pack DS Gen 4 comprend 11 autotiles et 47 fichiers d'animations/effets, ainsi que quelques objets. Il n'existe pas encore de collection organisée et complète de tilesets pour les sols, transitions, arbres, bâtiments, intérieurs, rochers et accessoires du monde. Aucun répertoire audio dédié n'a été trouvé.
+- **Shiny visible :** le besoin du propriétaire est enregistré : le shiny doit être sélectionné avant sa première apparition, être visible dans sa palette shiny dès sa sortie de l'herbe, puis recevoir une petite animation d'étoiles et un son court déclenchés une seule fois à la révélation. Le statut shiny doit rester identique lors du passage au combat et de la capture.
+- **Piste de tileset :** The Pixel Nook (Retro RPG Overworld and Indoors) est ajouté comme candidat à examiner visuellement ; il n'est ni approuvé ni importé. Les conditions d'utilisation de nouveaux packs tiers doivent être vérifiées séparément des autorisations déjà obtenues pour les ressources existantes.
+
+**Statut :** audit documentaire et besoin fonctionnel consignés. Le pack shiny Gen 9 existe déjà dans le dépôt ; le mapping et l'intégration restent à faire. La collection de tilesets d'environnement reste incomplète. Aucun test, POC, benchmark, import de nouveau pack tiers ou intégration moteur n'a été effectué.
