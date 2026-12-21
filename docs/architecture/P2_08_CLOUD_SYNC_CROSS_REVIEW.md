@@ -191,3 +191,14 @@ Le modèle de persistance §14.11 ajoute SAVE-IMPORT-01 à 10. Le contrat client
 Aucune contradiction avec les invariants existants n'a été trouvée. Le parcours d'import/export était déjà défini dans SAVE-04 ; les lacunes concernaient surtout les limites de révocation des copies externes, la provenance non-authentifiante, le statut du profil source/cible après suppression, le mode hors ligne et la liaison explicite anti-rejeu/validation sémantique. Ces précisions sont maintenant documentées dans le contrat source et raccordées aux menaces et exigences.
 
 **P2.08 reste ouverte.** Restent à arbitrer : format et intégrité définitifs, chiffrement et gestion des clés, expiration éventuelle, rétention, duplication inter-profil, durée des statuts idempotents, coordination physique validation métier/promotion et procédure distincte de récupération post-suppression. Aucun test, POC, benchmark ou validation pratique n'a été réalisé.
+
+
+## 12. Revue complémentaire — périmètre de confidentialité des exports
+
+La section 14.12 du modèle de persistance et la section 29.6 du contrat client/services établissent désormais le principe de liste blanche : seuls les éléments du profil ciblé nécessaires à la reprise de campagne sont admissibles ; secrets, données de profils frères, journaux internes non nécessaires, états temporaires non justifiés et preuves d'autorisation sont exclus. Les droits et l'identité sont reconstruits à partir de la session et des domaines faisant autorité.
+
+**Distinction importante :** le principe de liste blanche et ses exclusions sont définis au niveau contractuel, mais l'inventaire exhaustif des champs exportables n'est pas encore écrit. Chaque domaine reste propriétaire de la sélection de ses champs ; le format, les contrôles automatisés et leur preuve restent ouverts. Il n'y a donc pas de contradiction entre la règle de liste blanche publiée et le travail restant sur son contenu détaillé.
+
+La référence du contrat client/services §29 est corrigée pour inclure §§14.1–14.12. La traçabilité §14.5 inclut les garanties d'export ; SAVE-IMPORT-11/12, SAVE-CLIENT-IMPORT-08, TH-SAV-13/14 et SEC-ID-20 restent des critères documentaires non exécutés.
+
+**Verdict :** incohérence de référence et ambiguïté de formulation corrigées ; aucun contrôle pratique ni validation d'implémentation. P2.08 reste ouverte.
