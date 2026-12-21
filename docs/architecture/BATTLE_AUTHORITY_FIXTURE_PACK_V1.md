@@ -277,3 +277,44 @@ These fixtures use synthetic protocol identifiers only. They do not represent pl
 | `BA-FX-B1-DOMINANT-ALLY-ENTRY-BLOCKED` | Dominant has an allied wild Pokémon; technical entry mode not yet selected. | Attempt to assert a delayed-entry event. | No expected timing is asserted until the architecture decision selects delayed entry or both-at-start fallback. | B1 §5.4; implementation-mode decision pending technical feasibility. |
 
 **V1.6 status:** core B1 format and Dominant restriction fixtures are documented. The 3v3 selection fixture uses only party-slot positions, not fabricated species or trainer teams. Dominant boost target stats and ally-entry timing remain explicit data/technical dependencies. No tests were executed.
+
+
+## 13. Addendum V1.7 — B2 lifecycle boundaries and B3 item-family fixtures
+
+**Source versions:** B2 `docs/battle/GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md` blob `e73608854120bb250fa1eb7d7e9fafe0c6858382`; B3 `docs/battle/GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md` blob `c48e1d7e97348afeae7d41b91fe0f948b6f6d727`.
+
+### 13.1 B2 — encounter lifecycle and campaign-state boundaries
+
+These cases deliberately test the documented lifecycle boundaries, not an invented tactical turn order. The exact turn scheduler and animation/event sequencing remain engine-independent contracts to be specified separately.
+
+| Fixture ID | Preconditions | Action / transition | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B2-ENCOUNTER-PRIORITY-01` | A battle encounter is being prepared; a higher-priority event interrupts before battle begins. | Dispatch the higher-priority event. | Pending battle preparation is cancelled; the priority event starts; no partially initialized battle is persisted. | Explicit B2 §2. |
+| `BA-FX-B2-ESCAPE-RESTRICTION-01` | Prepare one ordinary wild encounter and one trainer/Dominant/boss/temple-guardian encounter. | Request ordinary flee in each encounter. | Flee may be evaluated only in the ordinary wild encounter; it is rejected for the restricted encounter categories and any scenario-locked encounter. | Explicit B2 §3 and §9. |
+| `BA-FX-B2-CAPTURE-TERMINAL-01` | Capture is allowed in a wild battle and the target capture succeeds. | Commit successful capture. | Battle ends immediately; captured Pokémon goes to party if a slot exists, otherwise PC; player may choose a party replacement and the replaced Pokémon goes to PC. | Explicit B2 §4.2–4.3. |
+| `BA-FX-B2-WIN-RETURN-01` | A wild or trainer battle is won. | Finalize victory and return to exploration. | Protagonist returns to the battle-start location; persistent Pokémon HP/PP/status values remain as specified; battle-only effects end. | Explicit B2 §§7.1, 11. |
+| `BA-FX-B2-DEFEAT-RETURN-01` | Player's entire party is knocked out. | Finalize defeat. | Protagonist returns to the city near a healer; healing costs Poképièces if sufficient funds exist, otherwise is free. | Explicit B2 §8. |
+| `BA-FX-B2-MANUAL-SAVE-BLOCK-01` | Battle active, or important event active. | Request manual save. | Manual save is unavailable; no partial campaign write is accepted. | Explicit B2 §12.1. |
+| `BA-FX-B2-AUTOSAVE-STABLE-ONLY-01` | Game is outside battle and outside important event at a stable point; separately, an encounter is half-initialized or an event is in progress. | Trigger automatic safety-save policy. | Stable exploration state may be saved; in-progress encounter/event state must not be committed as a stable save. Exact trigger frequency remains technical. | Explicit B2 §12.2. |
+| `BA-FX-B2-CAMPAIGN-PERSISTENCE-SET-01` | Stable campaign state contains story flags, party/PC, HP/PP/status, inventory/currency, trainer level/XP, location, quests and defeated-trainer flags. | Save and restore the campaign. | All listed persistent fields are preserved; no battle-only temporary effect is restored as a campaign effect. | Explicit B2 §11–12.3. Serialization format/recovery remain technical. |
+
+### 13.2 B3 — item-family action and target fixtures
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B3-HP-RESTORE-50-01` | Target has 10/100 HP; Eau Fraîche is in bag. | Use Eau Fraîche on target. | Target reaches 60/100 HP; item consumed; acting Pokémon's action consumed. | B3 §11.1; +50 HP reference value. |
+| `BA-FX-B3-HP-RESTORE-CAP-01` | Target has 90/100 HP; Limonade is in bag. | Use Limonade (+80 HP). | Target reaches 100/100 HP, not 170; item consumed; action consumed. | B3 §3 and §11.1. |
+| `BA-FX-B3-REVIVE-01` | Target Pokémon is K.-O.; Rappel is in bag. | Use Rappel. | Target is revived with half its maximum HP; item and acting action consumed. | B3 §5 / §11.1. |
+| `BA-FX-B3-REVIVE-INVALID-01` | Target is not K.-O.; Rappel is in bag. | Attempt to use Rappel. | No effect; item not consumed and acting action not lost. | B3 §2 and §5. |
+| `BA-FX-B3-PP-RESTORE-01` | Target move has 0/10 PP; Huile is in bag. | Use Huile on that move. | Move reaches 10/10 PP; item and acting action consumed. | B3 §4 / §11.1. |
+| `BA-FX-B3-PP-NO-EFFECT-01` | All target moves are already at maximum PP. | Attempt a PP-restoration item. | No effect; item not consumed and acting action not lost. | B3 §2 and §4. |
+| `BA-FX-B3-STATUS-REMEDY-01` | Target is poisoned; Antidote is in bag. | Use Antidote. | Poison is removed; item and acting action consumed. | B3 §6 / §11.1. |
+| `BA-FX-B3-STAT-BOOST-01` | Target is below the relevant battle-stage cap; Attaque + is in bag. | Use Attaque +. | Target's Attack rises by one stage; item and acting action consumed; normal stage limits apply. | B3 §7 / §11.1. |
+| `BA-FX-B3-TEAM-GUARD-01` | Team is eligible for stat-drop protection; Défense Spéc. is in bag. | Use the item. | Team receives protection against stat reductions for five turns; item and acting action consumed. | B3 §7 / §11.1. |
+| `BA-FX-B3-WILD-ESCAPE-ITEM-01` | Ordinary wild encounter; Poké Poupée is in bag. | Use the escape item. | Wild battle ends by guaranteed escape under Gen V reference; item consumed. | B3 §8 and §11.1. |
+| `BA-FX-B3-RESTRICTED-ESCAPE-ITEM-01` | Trainer, Dominant, boss, temple guardian or scenario-locked encounter. | Use Poké Poupée / Queue Skitty / Poképlumet. | Escape is rejected; item not consumed; encounter restrictions cannot be bypassed by an item. | B2 §3/§9; B3 §8/§11.1. |
+| `BA-FX-B3-SACRED-ASH-BLOCK-01` | Cendre Sacrée is in bag during battle. | Open item action list and attempt to select it. | It is not offered as a battle item; its reference use is outside combat. | B3 §5 and §11.1. |
+
+All these B3 cases are reference-effect fixtures. The final Sunset Arise item availability, friendship penalties, prices and content placement remain separate inventory decisions. The exact multi-action resolution schedule in a double battle follows B3 §2 and the battle-format contract; this pack does not invent a new initiative order.
+
+**V1.7 status:** B2 now has a broader set of lifecycle/persistence boundary fixtures; B3 has representative numeric fixtures across HP, revive, PP, status, stat boost, team guard, escape and excluded items. This is not exhaustive coverage of every catalogued item or every turn sequence. No tests were executed.
