@@ -87,3 +87,21 @@ Le domaine Profil reste l'unique propriétaire des conséquences persistantes. I
 Cette précision est détaillée dans `BATTLE_AUTHORITY_DETAILED_CONTRACT.md`. Elle ne ferme pas le choix de topologie, de fournisseur, de transport ou de simulateur. La recommandation serveur autoritaire demeure soumise à l'approbation du propriétaire.
 
 **Statut :** frontière logique précisée ; propriété physique, transactions et garanties de reprise non validées en pratique.
+
+
+## 8. Frontières de sécurité — compte, profils et sauvegardes
+
+Le modèle de menaces `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` et le contrat client/service §26 précisent la répartition suivante :
+
+| Domaine | Décision d'autorisation qui lui appartient | Interdiction |
+|---|---|---|
+| Compte/Identité | Établir l'identité authentifiée, vérifier session, récupération, liaison et révocation | Ne pas décider seul de l'appartenance métier à un profil ni lire la campagne |
+| Profils | Vérifier l'appartenance compte-profil, statut, quota atomique et cycle de vie | Ne pas déléguer l'autorisation au client ou au nom affiché |
+| Campagne/Profil | Valider les mutations métier de campagne dans le profil autorisé | Ne pas accepter un profil cible non vérifié ni exposer son état dans la présence |
+| Synchronisation/Sauvegarde | Vérifier lignée, parent, versions, intégrité, idempotence et promotion | Ne pas promouvoir une candidate non validée ou écraser une tête divergente |
+| Présence/Session | Appliquer la liste blanche, visibilité, consentement et expiration | Ne pas devenir un canal d'accès aux données privées de campagne |
+| Sécurité/Exploitation | Définir les politiques transversales, privilèges, journaux et réponse aux incidents | Ne pas créer une autorité métier concurrente ni conserver des secrets dans les traces |
+
+Une requête peut traverser plusieurs domaines, mais chaque domaine vérifie ses propres invariants avant l'effet dont il est propriétaire. L'identifiant fourni par le client sert à désigner une cible, jamais à prouver un droit.
+
+**Statut :** frontières logiques consolidées ; mécanismes de session, transaction, révocation et audit restent à choisir. Aucun contrôle pratique n'a été exécuté.
