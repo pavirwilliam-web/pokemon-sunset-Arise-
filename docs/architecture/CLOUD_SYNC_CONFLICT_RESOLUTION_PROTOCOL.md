@@ -625,3 +625,64 @@ Une restauration partielle, par shard, zone ou domaine, doit rester isolée tant
 | SYNC-56 | Trade ou récompense de combat potentiellement déjà appliqué avant restauration | Application exclusive des contrats spécialisés ; aucune remise ou récompense répétée sur simple rejeu. |
 
 Ces cas sont documentaires, non exécutés. Ils ne choisissent ni stratégie de backup/PITR, ni RPO/RTO, ni technologie, ni ordre universel de restauration, ni format de journal, ni durée de rétention, ni époque globale. Ils exigent une preuve indépendante suffisante ; si elle n'existe pas, l'état reste indéterminé et isolé.
+
+## 22. Contrat minimal de preuve et autorité de réconciliation
+
+### 22.1 Une preuve est liée à un effet précis
+
+Une preuve recevable est rattachée sans ambiguïté à l'opération stable, à son empreinte, à l'effet attendu, à son domaine propriétaire et à la portée de données concernée. Elle distingue l'acceptation d'une demande, la préparation/réservation, le commit métier, la publication d'un événement, sa consommation et la notification au client. Ces faits ne sont pas interchangeables. Un accusé de transport, une notification, une entrée outbox/inbox ou un statut du coordinateur ne prouve pas à lui seul l'application de l'effet métier.
+
+### 22.2 Critères minimaux de recevabilité
+
+La preuve du domaine propriétaire doit permettre de vérifier, selon le type d'effet :
+1. **Identité** : opération, empreinte, effet, cible et domaine concernés.
+2. **Autorité** : producteur métier habilité ; le coordinateur transversal ne s'attribue pas la propriété.
+3. **État** : fait précis attesté et frontière de commit correspondante.
+4. **Ordre** : séquence/révision/époque locale et portée explicite ; aucune comparaison inter-domaines n'est présumée.
+5. **Intégrité et provenance** : preuve attribuable au producteur autorisé et protégée contre altération/rejeu dans le modèle à concevoir.
+6. **Complétude** : liste des effets requis et état de chacun ; une preuve partielle ne certifie pas le commit global.
+7. **Contexte de restauration** : périmètre/génération de restauration concerné, ou déclaration explicite d'indépendance.
+8. **Fraîcheur/validité** : preuve toujours valable au point de décision, face aux mutations, révocations et fences plus récents.
+
+Une preuve absente, inaccessible, périmée, non attribuable, de portée différente ou contradictoire n'est pas convertie en « aucun effet ». Elle conduit à un état indéterminé et à l'isolement de l'effet concerné.
+
+### 22.3 Matrice des autorités métier
+
+| Effet | Autorité qui atteste l'effet métier | Preuve à rapprocher | Ce qui ne suffit pas |
+|---|---|---|---|
+| Tête/révisions de campagne | Domaine propriétaire de la campagne/sauvegarde | Révision, parent, empreinte, promotion conditionnelle et tête courante | Snapshot restauré ou curseur client seul |
+| Propriété d'un Pokémon | Domaine de profil/campagne propriétaire des collections | Propriété courante et référence à l'opération mutatrice | Offre ou réservation d'échange |
+| Échange entre profils | Autorité de transaction d'échange pour le résultat global, avec preuves des deux mutations auprès des domaines de profil | Même identifiant/empreinte, commit, transfert de chacun des Pokémon, résultat terminal | Confirmation, réservation, notification ou seul statut coordinateur |
+| Résultat/récompenses de combat | Battle Authority pour le résultat tactique scellé ; domaine profil pour chaque conséquence durable | battle_id, result_id, séquence/empreinte du résultat et preuve de commit profil | Animation, résultat client, outbox ou seul RESULT_PENDING |
+| Suppression/révocation/fencing | Autorité de compte/profil/installation propriétaire de l'état | Demande stable, portée, transition de fencing et état courant | Snapshot antérieur, drapeau client ou notification |
+| Consommation d'événement | Domaine consommateur pour son effet ; messagerie uniquement pour la livraison | Identifiant/empreinte d'événement, effet appliqué ou déduplication durable, séquence | Accusé transport ou curseur isolé |
+| Solde, inventaire, progression, récompense | Domaine métier propriétaire de la donnée | État durable et lien avec l'opération/effet causal | Coordinateur global ou journal non rapproché |
+
+La matrice décrit des responsabilités logiques, pas des services physiques. Pour Trade, l'autorité de transaction ne remplace pas les preuves des deux collections ; pour Battle, la Battle Authority ne remplace pas la preuve que le domaine profil a appliqué les récompenses.
+
+### 22.4 Décision de réconciliation
+
+Le coordinateur collecte les attestations, vérifie leur correspondance et applique les transitions ; il ne fabrique pas une preuve propriétaire et ne transforme pas une absence de réponse en preuve négative.
+
+- **CONFIRMED_COMMITTED** : tous les effets requis sont attestés par leurs propriétaires et liés à la même opération/empreinte.
+- **CONFIRMED_NOT_APPLIED** : chaque propriétaire atteste l'absence d'effet et de commit concurrent ; reprise possible uniquement selon le contrat métier et après revalidation.
+- **PARTIAL** : au moins un effet est attesté, mais tous les effets requis ne le sont pas ; récupération spécifique au domaine, sans rejouer les effets commis.
+- **INDETERMINATE** : preuve manquante, invalide, périmée ou inaccessible ; aucune mutation ni déclaration de succès/échec définitif.
+- **CONTRADICTORY** : attestations incompatibles ; quarantaine et résolution explicitement autorisée, sans arbitrage automatique.
+
+Ces libellés sont logiques, pas des états API définitifs.
+
+### 22.5 Cas documentaires supplémentaires
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SYNC-57 | Coordinateur fournit une preuve de commit sans attestation propriétaire | Refuser la certification globale ; isoler. |
+| SYNC-58 | Preuve sans empreinte ou effet précis | Ne pas associer par approximation ; isoler. |
+| SYNC-59 | Preuves valides pour certains effets seulement | PARTIAL ; récupérer seulement les effets manquants selon leur propriétaire. |
+| SYNC-60 | Preuve d'absence ancienne suivie d'une mutation concurrente | Revalider au point de décision ; pas de reprise sur preuve périmée. |
+| SYNC-61 | Trade déclaré commis mais une seule mutation de collection attestée | Ne pas confirmer globalement ni rejouer un transfert sans procédure propriétaire. |
+| SYNC-62 | Résultat de combat scellé mais récompense profil non prouvée | Conserver le résultat terminal ; reprendre le commit profil sans recalculer le résultat. |
+| SYNC-63 | Attestations de deux propriétaires contradictoires | Quarantaine ; aucune priorité arbitraire au coordinateur. |
+| SYNC-64 | Preuve de suppression/fencing indisponible après restauration | Aucun accès/mutation protégé ne reprend. |
+
+Cas documentaires non exécutés. Formats, signatures, clés, horodatages, stockage, quorum, arbitre de conflit et disponibilité restent à décider.
