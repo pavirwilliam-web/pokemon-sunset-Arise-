@@ -15,7 +15,7 @@ Les règles générales d'économie et de quêtes sont présentes dans la spéci
 - Les Poképièces sont l'unique monnaie.
 - Chaque ville possède un marché central proposant des catégories courantes d'objets de capture, de soin et d'exploration.
 - Le bazar est distinct et propose des objets tirés aléatoirement d'une liste dédiée.
-- Le Mew Caf conserve son circuit d'objets compétitifs ; B4 indique que les six objets Pouvoir y sont vendus.
+- Le Mew Caf est un circuit distinct ; seule la vente des six objets Pouvoir est précisément attestée par B4 dans le corpus contrôlé. Aucun autre service ou catalogue ne peut être présumé.
 - Les combats sauvages ne donnent pas de Poképièces ; les combats de dresseurs et les quêtes peuvent en donner.
 - Les soins après défaite sont payants si le joueur a suffisamment de Poképièces, gratuits sinon.
 - B3 distingue l'utilisation du sac en combat des objets clés, de quête et de progression.
@@ -39,13 +39,13 @@ Les règles générales d'économie et de quêtes sont présentes dans la spéci
 - La récompense est attribuée après validation.
 - Les quêtes donnent ressources, Poképièces et expérience au protagoniste, pas d'EXP directe aux Pokémon.
 - Les états débloqué/en cours/terminé sont conservés dans l'état de campagne.
-- La progression du protagoniste est distincte de la progression des Pokémon.
+- La progression du protagoniste est distincte de la progression des Pokémon ; B4 fixe un niveau de Dresseur de 1 à 5 maximum, avec l'expérience de protagoniste provenant des quêtes. Les seuils d'expérience, les récompenses et les déblocages de chaque niveau restent ouverts.
 
 ### Réserves
 - Types d'objectifs et règles de progression/agrégation.
 - Échec, abandon, répétition, expiration, suspension, objectifs cachés.
 - Prérequis, chaînes de quêtes et nombre de quêtes simultanées.
-- Seuils d'expérience et déblocages des niveaux du protagoniste.
+- Seuils d'expérience, récompenses et déblocages des niveaux de Dresseur 1 à 5.
 - Services équipe/PC et règles de gestion Pokémon hors capture.
 - Identités, dialogues, déclencheurs, récompenses et conséquences du scénario réel.
 
@@ -72,3 +72,10 @@ Les règles générales d'économie et de quêtes sont présentes dans la spéci
 ## 6. Hors périmètre
 
 Aucun prix, catalogue, recette, service Mew Caf, PNJ, dialogue, quête, récompense concrète ou règle de cycle de vie supplémentaire n'a été inventé. Aucun développement, test pratique, intégration ou choix technique n'a été effectué.
+
+
+## 7. Précision de portée — Mew Caf et niveaux du protagoniste
+
+La formulation de la spécification exploration a été resserrée : elle ne renvoie plus à une documentation Mew Caf supposée disponible. Le corpus contrôlé ne confirme que la vente des six objets Pouvoir par B4 ; le reste du fonctionnement attend une source propriétaire.
+
+Pour P1.15, B4 fixe déjà le plafond du protagoniste à cinq niveaux et distingue son EXP de celle des Pokémon. Les éléments encore manquants sont les seuils, récompenses et déblocages de ces cinq niveaux, pas le plafond lui-même.
