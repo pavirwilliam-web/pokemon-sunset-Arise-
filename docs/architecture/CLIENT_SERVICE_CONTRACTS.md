@@ -800,7 +800,7 @@ Ces cas sont des critères documentaires futurs. Ils ne sont ni exécutés ni pl
 
 ## 29. Contrat client/services — export et import de sauvegarde
 
-Cette section complète le catalogue général §5.2 et les parcours SAVE-04 de PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md §§14.1–14.11. Elle définit les opérations logiques et leurs propriétaires sans choisir d'API, de transport, de format de fichier ou de fournisseur.
+Cette section complète le catalogue général §5.2 et les parcours SAVE-04 de PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md §§14.1–14.12. Elle définit les opérations logiques et leurs propriétaires sans choisir d'API, de transport, de format de fichier ou de fournisseur.
 
 ### 29.1 Opérations logiques
 
