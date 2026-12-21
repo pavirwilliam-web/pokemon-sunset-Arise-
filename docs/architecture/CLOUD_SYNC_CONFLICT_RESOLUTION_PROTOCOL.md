@@ -366,3 +366,31 @@ Ces cas complètent SYNC-01 à SYNC-12, DEL-API-01 à DEL-API-08 et ID-DEL-01 à
 - Contrat final des erreurs/statuts, sans figer ici un transport ou code réseau.
 
 **Statut :** interverrouillage logique suppression/synchronisation/restauration/migration précisé. Aucun mécanisme physique, endpoint, schéma réseau, TTL, code, test, POC ou validation pratique n'est choisi ou réalisé.
+
+
+## 12. Résultat inconnu : distinction entre absence de preuve et non-acceptation
+
+UNKNOWN_OPERATION signifie uniquement que la consultation n'a pas obtenu de résultat durable exploitable pour l'identifiant demandé. Il ne prouve ni que la demande n'a jamais atteint le service, ni qu'elle n'a pas été commise, ni qu'elle a échoué. Une indisponibilité, une réplication incomplète, une rétention expirée ou une perte de preuve peuvent produire la même observation ; ces causes ne doivent pas être confondues côté client.
+
+Le contrat distingue donc :
+
+- **NOT_ACCEPTED (preuve positive uniquement)** : le service peut établir de manière autoritaire que cette opération précise n'a jamais été acceptée durablement et qu'aucun effet n'a pu être commis. Seul ce résultat autorise le client à soumettre la même intention comme nouvelle opération après réévaluation de la tête et de l'autorisation. Il ne peut pas être déduit d'une simple absence de ligne ou d'un timeout.
+- **UNKNOWN_OPERATION** : aucune conclusion sur l'exécution n'est possible. Le client conserve l'identifiant, l'empreinte, la candidate locale et l'état de l'intention ; il n'émet ni nouvelle clé ni mutation de substitution. Il consulte à nouveau le même identifiant lorsque le service est disponible ou passe en récupération contrôlée si la preuve ne peut être retrouvée.
+- **STATUS_UNAVAILABLE** : la source d'état n'est pas consultable. Ce résultat n'est pas UNKNOWN_OPERATION et ne permet aucune conclusion sur l'opération.
+- **Résultat terminal connu** (PROMOTED, CONFLICT, REJECTED) : le client applique le parcours propre à ce résultat ; une nouvelle tentative métier est une nouvelle intention explicite avec une nouvelle clé, jamais une réutilisation de la clé avec une empreinte modifiée.
+
+Une répétition de la même demande avec le même identifiant et la même empreinte ne peut être autorisée comme reprise automatique que tant que la garantie de déduplication correspondante est encore valable. Si la durée de conservation de la preuve est dépassée ou inconnue, le client ne suppose pas que le rejeu est sûr : il bloque l'envoi automatique et demande une réconciliation contrôlée. DEC-46 reste ouvert pour définir la durée et les preuves minimales conservées ; aucun TTL n'est fixé ici.
+
+**Invariants :** l'identifiant et l'empreinte sont liés à la cible, à la lignée, à la révision parente et au contenu ; une clé n'est jamais réaffectée à une autre intention. L'état NOT_ACCEPTED ne peut être émis que si l'autorité peut prouver l'absence d'acceptation et d'effet, pas par expiration d'un statut.
+
+### 12.1 Cas documentaires complémentaires
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SYNC-13 | Consultation retourne UNKNOWN_OPERATION après timeout d'envoi | Le client ne conclut ni au succès ni à l'échec ; il conserve la même intention et n'émet aucune nouvelle clé. |
+| SYNC-14 | Consultation retourne STATUS_UNAVAILABLE | Le client ne traite pas l'indisponibilité comme une opération absente ou échouée ; aucune mutation de substitution. |
+| SYNC-15 | Le statut idempotent a expiré ou sa durée de conservation est inconnue | Aucun rejeu automatique susceptible de doubler l'effet ; récupération contrôlée et vérification de la tête/branche. |
+| SYNC-16 | Le service retourne NOT_ACCEPTED avec preuve autoritaire | L'absence d'effet est établie ; le client peut reprendre la même intention selon l'autorisation et la tête actuelles, sans réutiliser une clé associée à une empreinte différente. |
+| SYNC-17 | Même operation_id réutilisé avec autre cible, parent ou empreinte | Refus d'idempotence ; l'opération initiale et son résultat restent inchangés. |
+
+Ces scénarios sont des critères documentaires futurs, non exécutés. Ils complètent SYNC-01 à SYNC-12 et ne fixent aucune durée de rétention ni technologie.
