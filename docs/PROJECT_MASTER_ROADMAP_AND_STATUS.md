@@ -509,3 +509,11 @@ Publication de [OVERWORLD_ENVIRONMENT_AND_SHINY_POKEMON_ASSET_AUDIT.md](resource
 - **Piste de tileset :** The Pixel Nook (Retro RPG Overworld and Indoors) est ajouté comme candidat à examiner visuellement ; il n'est ni approuvé ni importé. Les conditions d'utilisation de nouveaux packs tiers doivent être vérifiées séparément des autorisations déjà obtenues pour les ressources existantes.
 
 **Statut :** audit documentaire et besoin fonctionnel consignés. Le pack shiny Gen 9 existe déjà dans le dépôt ; le mapping et l'intégration restent à faire. La collection de tilesets d'environnement reste incomplète. Aucun test, POC, benchmark, import de nouveau pack tiers ou intégration moteur n'a été effectué.
+
+## 22. Revue des identités d'états PNJ et événements du monde — 21 décembre 2026
+
+La revue croisée de `BUSINESS_DATA_MODEL_CATALOG_AND_OWNERSHIP.md`, `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md`, `CAMPAIGN_PROGRESSION_AND_STORY_GATE_ARCHITECTURE.md` et `EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md` confirme la propriété des états PNJ, dialogues et événements par la campagne privée du profil, distincte des définitions statiques de contenu. Le contrat de progression fixe déjà l'identité stable des jalons et l'idempotence du gate Coliseum ; ces règles ne suffisent toutefois pas à définir tous les états PNJ/événements.
+
+Lacunes supplémentaires inscrites dans le catalogue et le registre P2.04 : identité stable et portée d'unicité de `NPCState`/`WorldEventState` par rapport aux définitions de contenu et à la campagne ; caractère durable ou non des choix/historiques de dialogue ; identité d'une instance de déclencheur et règles de répétition, expiration, complétion et attribution d'effet/récompense. La spécification Overworld interdit d'inventer dialogues, branches et conséquences : aucune règle fonctionnelle n'est ajoutée. Les clés physiques, cardinalités et politiques de rétention restent ouvertes.
+
+**Effet sur l'état officiel :** P2.04 reste ouverte ; P2 reste à **4/19** sous-étapes clôturées. Revue documentaire uniquement ; aucun code, test, POC, intégration ou déploiement.
