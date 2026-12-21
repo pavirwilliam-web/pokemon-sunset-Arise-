@@ -266,3 +266,15 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - **Toujours ouvert :** topologie du match, service maître, transport, persistance de l'état temporaire, versions, délais, capacité et coût.
 - **Comparaison backend :** `ARCHITECTURE_CANDIDATE_COMPARISON_MATRIX.md` enrichie par les résultats IA2 ; Nakama reste la référence provisoire DEC-24, Supabase et Firebase sont des candidats non sélectionnés.
 - **Limite :** cette entrée n'autorise aucun code, service, POC, test pratique ou déploiement.
+
+## 13. Mise à jour — traçabilité des cibles techniques et arbitrages propriétaire
+
+**DEC-29 — Cadre de traçabilité des seuils non fonctionnels**
+
+- **Statut :** cadre documentaire créé ; aucune valeur ni aucun arbitrage produit n'est approuvé par cette entrée.
+- **Référence principale :** `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md`.
+- **Traçabilité :** `TECHNICAL_REQUIREMENTS_MATRIX.md` relie les dix arbitrages OWNER-TGT-01 à OWNER-TGT-10 aux exigences NFR, NET, SAVE et PERF concernées.
+- **Principe :** le propriétaire décide des objectifs de produit (appareils, qualité attendue, tailles, nombre de participants, budget, hors ligne, sessions locales, rétention et confidentialité). Les mesures techniques caractérisent ensuite les candidats ; elles ne décident pas seules des objectifs.
+- **Conséquence :** aucune cible chiffrée ne doit être inventée. Les résultats futurs devront préciser appareil, navigateur/version, scénario, réseau, méthode et répétitions, puis être soumis à approbation.
+- **Toujours ouvert :** appareils/navigateurs minimaux, fluidité, taille, capacité, budget, périmètre hors ligne/local, rétention et préférences de confidentialité.
+- **Limite :** DEC-29 ne modifie pas DEC-24/DEC-25, ne valide aucun candidat et n'autorise ni benchmark, POC, test, développement, achat ou déploiement.
