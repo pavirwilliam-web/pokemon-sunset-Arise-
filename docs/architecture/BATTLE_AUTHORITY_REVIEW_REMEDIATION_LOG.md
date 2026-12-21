@@ -167,3 +167,10 @@ Une relecture directe du contrat détaillé et de B4 §2.2 confirme que BA-01 av
 Le contrôle des SHA a détecté un seul manifeste obsolète dans le pack : l'empreinte du contrat Battle Authority. Le pack V1.14 épingle maintenant le blob courant `53554272f03110c7a9bc5fb9406f7a4f52dee8eb`. Les huit documents fonctionnels B1–B8 listés dans le manifeste ont été relus par empreinte ; leurs SHA restent inchangés. Cette correction améliore la reproductibilité et ne modifie aucune règle de jeu.
 
 **Statut :** BA-01 réconcilié documentairement ; BA-06 demeure partiel pour les lacunes décrites dans le catalogue CR-10. P2.10 reste ouverte. Aucun test, POC, développement ou validation pratique n'a été effectué.
+
+
+## 13. Addendum P2.10 — frontière d'information IA B5 (pack V1.15)
+
+Le pack V1.15 et `B5_AI_INFORMATION_ACCESS_MATRIX.md` détaillent la frontière d'observation : données propres à l'IA, état public/révélé, attaques/talents/objets révélés, stats cachées, réserves non vues, inventaire privé, commandes non résolues, RNG et scouting non autorisé. Douze fixtures sont reliées à BA-GAME-08.
+
+**Résultat documentaire :** le cas conservateur est explicite — informations courantes, révélées ou explicitement autorisées seulement ; pas de connaissance complète préalable ni de scouting implicite. **Réserves non closes :** arbitrages P1-11-A/B, durée de rétention des révélations, poids tactiques et calibration. L'allowlist et l'isolation de commande non résolue sont des garanties d'architecture proposées, non des décisions propriétaires. Aucun test ou benchmark n'a été exécuté.
