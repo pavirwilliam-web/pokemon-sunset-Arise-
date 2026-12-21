@@ -205,3 +205,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-21 — P2.10 / audit de traçabilité protocolaire :** comparaison des clauses §§5–6 et 11–13 aux fixtures V1.17/V1.18 ; identification de trois lacunes de précision et d'une décision de rétention, sans dupliquer les fixtures existantes. BA-06 reste partiel ; aucune validation pratique.
+
+
+- **2026-12-21 — P2.10 / tables de reprise protocolaire :** publication de `BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md`, compagnon de l'audit GAP-01 à GAP-03. Les états candidats, matrices de crash/reprise et décisions propriétaire sont explicités sans choisir de technologie ni ajouter de fixtures avant approbation. P2.10 reste ouverte ; BA-06 reste partiel ; aucun test/POC pratique.
