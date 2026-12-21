@@ -285,6 +285,38 @@ Les règles de coexistence de la Méga-Évolution, de la Primo-Résurgence, des 
 
 Ces paramètres ne doivent pas être inventés avant que les données de contenu et les choix techniques correspondants soient disponibles.
 
+## 9.1 État vérifiable du catalogue et des ressources graphiques
+
+Le catalogue officiel et l'audit des sprites doivent être lus ensemble, sans confondre les unités de comptage ni le statut juridique des fichiers.
+
+| Périmètre | Résultat vérifié dans le dépôt | Ce que cela prouve | Ce que cela ne prouve pas |
+|---|---|---|---|
+| Catalogue Z-A / Mega Dimension | 93 entrées de Pokédex, 87 espèces uniques selon le catalogue de référence | Périmètre documentaire du Pokédex Z-A utilisé comme référence | Disponibilité dans Sunset Arise |
+| Données techniques | 97 lignes de formes is_mega dans le snapshot PokeAPI | Couverture technique des formes décrites dans le snapshot | 97 formes officielles distinctes ou jouables |
+| Sprites Showdown déjà présents | 57 formes techniques possèdent quatre GIF dans l'arborescence locale contrôlée | Présence des quatre chemins de sprites dans le dépôt | Autorisation juridique de redistribution ou qualité runtime |
+| Complément EBDX externe | 40 lignes techniques manquantes ont chacune quatre PNG correspondants, soit 160 fichiers, au commit source identifié dans l'audit | Correspondance et intégrité des fichiers contrôlés dans le dépôt EBDX externe | Droit de copie, import dans Sunset Arise ou compatibilité directe avec son runtime |
+| Animation de transformation | Une spécification de séquence existe en §§5.1–5.5 | Besoins fonctionnels et visuels décrits | Existence d'une cinématique finale prête à intégrer |
+
+Les 97 lignes techniques comprennent des variantes distinctes de données et une ligne Meowstic femelle signalée comme doublon technique/non-forme officielle distincte. Elles ne doivent pas être additionnées au nombre d'entrées de Pokédex Z-A.
+
+### 9.2 Particularités qui doivent rester dans le manifeste
+
+L'audit MEGA_BATTLE_SPRITES_ASSET_AUDIT.md établit notamment :
+- les 160 PNG EBDX sont lisibles, transparents et divisibles en cellules carrées sans reste ;
+- Pyroar face shiny (69 frames contre 61 pour les autres vues) et Golurk face/dos (22 contre 60 frames) ont des séquences de longueur différente, acceptées par le modèle EBDX mais à valider artistiquement ;
+- Barbaracle shiny est identique aux planches normales contrôlées ; certaines vues shiny d'Absol et Darkrai sont également identiques ;
+- les entrées Meowstic mâle/femelle sont un doublon d'assets ; aucune double importation ne doit être planifiée ;
+- les paramètres de positionnement face/dos sont extraits pour 40 formes ; l'échelle, la vitesse et la boucle personnalisées ne sont pas définies par forme dans les données contrôlées, et EBDX applique ses valeurs par défaut.
+
+Ces constats sont des contraintes de provenance et de mapping à conserver. Ils ne constituent pas une validation artistique complète des 160 planches.
+
+### 9.3 Porte d'entrée avant intégration
+
+Aucun asset EBDX ne doit être copié, transformé ou publié dans Sunset Arise sur la seule base de la correspondance technique. Avant import, le propriétaire/responsable des droits doit fournir ou confirmer une autorisation écrite traçable pour les artistes et fichiers concernés, couvrant explicitement l'usage dans le jeu, les adaptations, la republication du dépôt et la distribution navigateur/Android, avec les crédits et éventuelles restrictions. La déclaration antérieure d'autorisations obtenues reste enregistrée comme déclaration du propriétaire ; elle n'est pas une vérification indépendante de chaque droit.
+
+Les sprites Showdown déjà présents ont une déclaration d'autorisation rapportée séparément ; elle ne couvre pas automatiquement les 160 PNG EBDX, les sons, les effets ou la cinématique de transformation. Les droits des marques et illustrations Pokémon restent un sujet distinct de la licence du code des dépôts.
+
+**État P1.12 des assets :** inventaire technique approfondi ; intégration non autorisée par ce seul audit. Les assets Primo et la cinématique dédiée Méga/Primo ne disposent pas d'un dossier de validation équivalent dans les fichiers contrôlés.
 ## 10. Sources
 
 - Pokémon — présentation officielle de la Méga-Évolution et des objets requis : https://mega.pokemon.com/fr-fr/
