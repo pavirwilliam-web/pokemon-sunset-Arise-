@@ -212,7 +212,7 @@ Cette passe confronte la spécification hors combat, les règles de déclencheme
 - Poképièces comme monnaie unique ;
 - marché central présent dans chaque ville, avec catégories générales d'objets de capture, de soin et d'exploration ;
 - marchand bazar distinct, à stock aléatoire ;
-- Mew Caf séparé du marché central, avec les objets compétitifs conservés dans son circuit ;
+- Mew Caf séparé du marché central ; seule la vente des six objets Pouvoir est précisément attestée dans B4 au sein du corpus contrôlé ;
 - sources de Poképièces et ressources : combats de dresseurs et quêtes ; aucun gain monétaire des combats sauvages ;
 - coûts de soin après défaite, avec gratuité si le solde est insuffisant ;
 - B3 distingue clairement les consommables de combat des objets clés, objets de quête, objets de progression et objets utilisables hors combat.
@@ -238,7 +238,7 @@ Cette passe confronte la spécification hors combat, les règles de déclencheme
 - la récompense est attribuée après la validation ;
 - les quêtes peuvent donner des ressources, des Poképièces et de l'expérience au protagoniste, mais aucune expérience directe aux Pokémon ;
 - les quêtes débloquées, en cours et terminées font partie de l'état de campagne conservé ;
-- la progression du protagoniste est distincte de celle des Pokémon ; les seuils d'expérience et déblocages des niveaux 1 à 5 restent à définir.
+- B4 fixe le niveau de Dresseur du protagoniste de 1 à 5 maximum et une progression d'expérience distincte de celle des Pokémon ; les seuils, récompenses et déblocages associés à ces niveaux restent à définir.
 
 ### Lacunes constatées
 - pas de modèle commun des types d'objectifs, de leur suivi ou de leur agrégation ;
@@ -288,3 +288,9 @@ La spécification B7 §9.1 réconcilie désormais les résultats du catalogue et
 - Aucun dossier équivalent de ressources Primo ou de cinématique dédiée n'a été retrouvé dans le corpus contrôlé.
 
 **Conclusion P1.12 :** inventaire technique des sprites Méga avancé, mais droits/provenance, roster Sunset Arise, assets Primo et cinématiques, validation des données officielles et intégration restent ouverts. La sous-étape n'est pas clôturée.
+
+## 26. Précisions P1.14–P1.15 — limites des sources
+
+La spécification exploration ne renvoie plus à une documentation Mew Caf supposée disponible : le corpus contrôlé n'établit précisément que la vente des six objets Pouvoir dans B4. Tout autre service, prix ou catalogue attend une source propriétaire.
+
+Pour P1.15, le plafond de progression du protagoniste (niveaux de Dresseur 1 à 5) est déjà fixé par B4 ; seuls les seuils d'expérience, récompenses et déblocages par niveau sont encore ouverts. Cette précision évite de classer le plafond lui-même comme une donnée manquante.
