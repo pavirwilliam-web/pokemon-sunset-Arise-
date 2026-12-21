@@ -394,3 +394,35 @@ Une répétition de la même demande avec le même identifiant et la même empre
 | SYNC-17 | Même operation_id réutilisé avec autre cible, parent ou empreinte | Refus d'idempotence ; l'opération initiale et son résultat restent inchangés. |
 
 Ces scénarios sont des critères documentaires futurs, non exécutés. Ils complètent SYNC-01 à SYNC-12 et ne fixent aucune durée de rétention ni technologie.
+
+
+## 17. Curseurs d'événements, instantanés cohérents et reprise sans perte
+
+La séquence d'événements est interprétée dans un **flux identifié et borné** (au minimum le domaine/flux et le profil ou la session concernés). Un numéro de séquence isolé n'est jamais un curseur portable entre deux flux, profils, lignées ou installations. Le contexte du curseur comprend l'identité du flux, son époque/génération lorsque celle-ci change, la séquence contiguë effectivement appliquée et le contexte de profil/installation auquel il appartient. Les identifiants d'événement permettent la déduplication ; ils ne remplacent pas le contrôle de séquence.
+
+### 17.1 Règles d'application
+
+1. Le client applique les événements dans l'ordre requis par leur flux. Un événement déjà appliqué est sans effet supplémentaire ; un événement reçu en avance reste en attente tant que le trou précédent n'est pas résolu.
+2. Le curseur n'avance que sur la dernière séquence contiguë dont les effets utiles ont été validés et enregistrés localement. Recevoir, afficher ou mettre en file un événement ne suffit pas.
+3. L'état local résultant et le curseur correspondant doivent être persistés comme un seul point de reprise logique. Si la plateforme ne permet pas une écriture atomique commune, l'ordre sûr est : rendre d'abord l'état résultant récupérable, puis avancer durablement le curseur ; au redémarrage, rejouer les événements déjà appliqués doit rester sans effet supplémentaire. Le curseur ne doit jamais dépasser un état local récupérable.
+4. Les événements sont des notifications et des deltas de transport, non une preuve d'autorité métier. Toute mutation durable sensible (sauvegarde, échange, résultat de combat, suppression) exige la lecture de son statut ou de son état autoritaire.
+
+### 17.2 Instantané et frontière de reprise
+
+Un instantané de resynchronisation doit être cohérent avec une frontière de séquence explicite du flux concerné (checkpoint/high-water mark). Le client installe l'instantané et cette frontière comme un point de reprise logique, puis ne consomme que les événements postérieurs à cette frontière. Le service ne doit pas fournir un instantané dont le contenu correspond à un instant indéterminé par rapport à la séquence de reprise.
+
+Si le flux a changé d'époque, si le curseur est invalide/inconnu, si l'historique nécessaire n'est plus disponible, ou si un trou ne peut être comblé, le client abandonne la reprise incrémentale de ce flux et demande un nouvel instantané cohérent. Il ne saute pas le trou et ne fabrique pas de séquence manquante. Un ancien curseur d'une installation révoquée ou réinstallée n'est pas réutilisable sans réauthentification et rattachement explicite au flux courant.
+
+### 17.3 Cas documentaires complémentaires
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SYNC-18 | Événement reçu deux fois | L'effet local est appliqué au plus une fois ; le curseur reste cohérent. |
+| SYNC-19 | Événement N+1 reçu avant N | N+1 est mis en attente ; le curseur contigu ne saute pas N. |
+| SYNC-20 | Arrêt après écriture de l'état mais avant avancement du curseur | Le rejeu de l'événement est sans effet supplémentaire ; la reprise converge. |
+| SYNC-21 | Instantané récupéré pendant que le flux continue d'émettre | L'instantané expose une frontière de séquence cohérente ; les événements postérieurs sont rejoués après installation. |
+| SYNC-22 | Curseur expiré, inconnu ou d'une autre époque/installation | Reprise incrémentale refusée ; nouvel instantané cohérent requis. |
+| SYNC-23 | Trou de séquence sans historique disponible | Le client ne saute pas le trou ; récupération autoritaire par instantané. |
+| SYNC-24 | Événement de notification prétend confirmer une mutation métier | Le client consulte le statut durable ou l'état propriétaire ; l'événement seul ne confirme pas le commit. |
+
+Ces critères complètent SYNC-01 à SYNC-17. Ils sont documentaires, non exécutés. L'identité physique des flux, la durée de rétention des événements, le transport, le stockage local et les mécanismes de checkpoint restent à définir en P4.
