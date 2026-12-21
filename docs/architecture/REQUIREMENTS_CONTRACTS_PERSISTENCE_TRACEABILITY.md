@@ -38,13 +38,13 @@
 | SAVE-01 | Profils indépendants | CLIENT_SERVICE_CONTRACTS §5.2, §15.2 | PERSISTENCE §2, §3.2, §6 | Couvert conceptuellement ; quota atomique et isolation à implémenter/valider ultérieurement. |
 | SAVE-02 | Sauvegarde manuelle et automatique selon contexte | CLIENT_SERVICE_CONTRACTS §5.2, §15.3 | PERSISTENCE §4.1-4.2 | Le cycle de sauvegarde existe, mais les états de jeu autorisant/interdisant la sauvegarde doivent être définis par les règles du jeu et le scénario. |
 | SAVE-03 | Récupération de la dernière sauvegarde valide | CLIENT_SERVICE_CONTRACTS §8, §15.3-15.4 | PERSISTENCE §4.3, §6-7, §9 | Garantie conceptuelle couverte ; snapshots, stockage redondant et restauration réelle restent à concevoir et tester. |
-| SAVE-04 | Limites de stockage navigateur mobile et export/import | CLIENT_SERVICE_CONTRACTS §13, §15.8 | PERSISTENCE §3.3, §5.3, §10 | Point identifié mais partiel : quotas exacts, comportement après nettoyage et solution export/import ne sont pas encore spécifiés. |
+| SAVE-04 | Limites de stockage navigateur mobile et export/import | CLIENT_SERVICE_CONTRACTS §13, §15.8 | PERSISTENCE §3.3, §5.3, §10, §14 | Parcours conceptuel export/import et récupération maintenant spécifié (§14) ; quotas exacts, API, format, chiffrement et rétention restent à arbitrer et valider sur les cibles. |
 | SAVE-05 | Versionnement et migration | CLIENT_SERVICE_CONTRACTS §10, §15.3 | PERSISTENCE §4.4, §9-10 | Versionnement conceptuel couvert ; schéma, politique de compatibilité, migrations et rollback restent à concevoir. |
 
 ## 4. Écarts documentaires relevés
 
 1. **SAVE-02 dépend du contenu de jeu.** Les moments sûrs de sauvegarde ne peuvent pas être fixés exhaustivement avant la définition des états de jeu et des transitions de scénario. La règle générique doit rester conditionnelle.
-2. **SAVE-04 manque de procédure de secours précise.** Le besoin d'export/import est noté, mais le déclenchement, le format, la protection, la restauration et la prévention des imports vers le mauvais profil doivent être décrits avant la mise en production.
+2. **SAVE-04 — procédure conceptuelle précisée.** Le déclenchement, le manifeste, l'intégrité, la confidentialité, l'aperçu, le profil cible, la restauration en branche, les conflits et les échecs sont décrits dans PERSISTENCE §14. Le format concret, les API, les quotas, le chiffrement et la rétention restent ouverts.
 3. **NET-06 conserve une décision d'autorité centrale.** Le contrat interservices sépare les responsabilités, mais n'a pas encore choisi qui possède l'état vivant du match ni comment le résultat est durablement attesté.
 4. **NET-09/12 nécessitent une politique sociale.** La liste blanche est un invariant, mais le détail des attributs, invitations, blocages, visibilité et expiration doit être décidé.
 5. **NET-13/15 nécessitent un modèle de menace et une politique de données.** Les contrôles sont listés sans spécification concrète des secrets, clés, journaux, durées et demandes de suppression/export.
@@ -63,4 +63,4 @@
 **Écarts connus :** SAVE-02, SAVE-04, NET-06, NET-09/12 et NET-13/15 demandent encore des décisions ou spécifications ciblées.  
 **Non réalisé :** code, schéma de données, API définitive, choix de fournisseur, POC, benchmark, test de sécurité, test de sauvegarde, test réseau ou déploiement.
 
-Les écarts qui dépendent du scénario/Pokédex restent en attente des fichiers du propriétaire. La mission IA2 B reste en attente d'un GO distinct. Ce document n'autorise aucune activité pratique.
+Après cette précision, SAVE-04 est couvert au niveau du parcours conceptuel ; sa faisabilité dépend encore du moteur, des navigateurs et des arbitrages techniques. Les écarts qui dépendent du scénario/Pokédex restent en attente des fichiers du propriétaire. La mission IA2 B reste en attente d'un GO distinct. Ce document n'autorise aucune activité pratique.
