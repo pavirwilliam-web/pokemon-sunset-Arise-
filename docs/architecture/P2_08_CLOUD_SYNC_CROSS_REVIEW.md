@@ -164,3 +164,30 @@ Le protocole §15.8 ajoute DEL-SYNC-01 à DEL-SYNC-10 ; le contrat client/servic
 Aucune contradiction de règle approuvée n'a été découverte. En revanche, le parcours de coordination suppression ↔ synchronisation/restauration/migration était insuffisamment explicite pour être considéré comme complet ; cette lacune documentaire est maintenant raccordée dans le protocole sync, le modèle général de persistance et le contrat client/services.
 
 P2.08 reste ouverte : l'ordre physique fencing/commit, l'atomicité tête/statut, les durées des preuves idempotentes, la rétention des candidates, la restauration d'infrastructure, les migrations et les choix P4 doivent encore être arbitrés et conçus. Aucun test, POC ou validation pratique n'a été réalisé.
+
+
+## 11. Revue complémentaire — export externe, import et récupération post-suppression
+
+La revue des sections 14.3–14.11 du modèle de persistance confirme que le parcours SAVE-04 existait déjà. Le besoin n'était donc pas de créer un second système d'import/export, mais de renforcer les garanties qui n'étaient pas assez explicites autour de la provenance, des fichiers externes et des réimportations après suppression.
+
+### 11.1 Constats
+
+| Sujet | Couverture existante | Précision ajoutée | Verdict |
+|---|---|---|---|
+| Manifeste et provenance | Format/version, IDs opaques, révision, date, versions et empreintes en §14.3 | Identifiant d'export unique et état cloud confirmé/non synchronisé explicitement distingués ; provenance non assimilée à une preuve | Renforcé §14.9–14.10 |
+| Révocation d'un export téléchargé | Limite des copies hors ligne dans les sections suppression | Impossibilité de garantir effacement/révocation distante ; aucune expiration automatique présumée | Renforcé §14.9 |
+| Import après suppression/fencing | Interverrouillage déjà décrit en §19 et protocole sync §15 | Source supprimée jamais réactivée par un fichier ; cible active et autorisation revérifiées au point de promotion | Renforcé §14.9–14.10 |
+| Import hors ligne | Export local non synchronisé déjà signalé | Import hors ligne limité à une candidate locale non confirmée, sans promotion cloud avant réauthentification et contrôle de l'état | Renforcé §14.9 |
+| Rejeu et contenu modifié | Idempotence générale et validation métier déjà présentes | Empreinte canonique liée à la cible, même clé/charge différente refusée, validation sémantique détaillée | Renforcé §14.10 |
+| Mauvaise cible et duplication | Import inter-profil refusé par défaut, duplication laissée ouverte | Duplication maintenue comme flux séparé et non approuvé, nouvelle lignée si elle est autorisée | Confirmé §14.10 |
+| Migration et conflit | Candidate séparée, source préservée, comparaison de tête | Liaison explicite versions/source/cible, validation métier avant promotion et conservation de la dernière révision valide | Renforcé §14.10 |
+
+### 11.2 Scénarios et traçabilité
+
+Le modèle de persistance §14.11 ajoute SAVE-IMPORT-01 à 10. Le modèle de menaces ajoute TH-SAV-10 à 12 et SEC-ID-18/19 ; la matrice de traçabilité §14.4 relie ces cas à SAVE-04, SAVE-10, SAVE-12 et aux propriétaires de domaines.
+
+### 11.3 Verdict
+
+Aucune contradiction avec les invariants existants n'a été trouvée. Le parcours d'import/export était déjà défini dans SAVE-04 ; les lacunes concernaient surtout les limites de révocation des copies externes, la provenance non-authentifiante, le statut du profil source/cible après suppression, le mode hors ligne et la liaison explicite anti-rejeu/validation sémantique. Ces précisions sont maintenant documentées dans le contrat source et raccordées aux menaces et exigences.
+
+**P2.08 reste ouverte.** Restent à arbitrer : format et intégrité définitifs, chiffrement et gestion des clés, expiration éventuelle, rétention, duplication inter-profil, durée des statuts idempotents, coordination physique validation métier/promotion et procédure distincte de récupération post-suppression. Aucun test, POC, benchmark ou validation pratique n'a été réalisé.
