@@ -29,7 +29,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1.09 | Terminé pour les règles d'utilisation | B3 décrit les actions d'objet, restrictions et consommations ; sélection finale du catalogue/prix en P3/P1.14. |
 | P1.10 | En cours | B4 §§2.2.1–2.2.2 : principe de distribution établi ; matrice de cas limites et vecteurs arithmétiques ajoutés. `floor`/reliquat, `s = 1`, niveau 100 et K.-O. sans auteur identifiable restent soumis à quatre arbitrages propriétaire ; P2.10 reste cohérent sur le principe et garde les arrondis ouverts. |
 | P1.11 | Documenté, non clôturé | B5 §1.4 harmonisé avec §§8.2/10 : connaissance complète préalable = option proposée, désactivée par défaut ; seules les informations révélées sont utilisées en attendant l'arbitrage. Politique d'information, profils/poids/seuils et benchmarks restent ouverts. Voir revue croisée P1.11–P1.12 et audit de complétude §§17–19/§24. |
-| P1.12 | Documenté, non clôturé | B7/Primo/B8 cohérents au niveau documentaire ; roster, dispositifs adverses, obtention, droits/assets et tests restent ouverts. |
+| P1.12 | Revue de préparation des assets approfondie, non clôturé | B7 §9.1 et audit de complétude §25 : 93 entrées de catalogue Z-A / 87 espèces distinctes vs 97 lignes techniques PokeAPI ; 57 × 4 GIF Showdown présents et 40 × 4 PNG EBDX externes contrôlés techniquement. Aucun import EBDX ; droits/crédits, roster propriétaire, assets Primo/cinématiques et intégration restent ouverts. |
 | P1.13 | Terminé au niveau des règles générales | B8 et matrice de compatibilité ; contenu final du Pokédex, assets et tests restent P3/P5/P9. |
 | P1.14 | Documenté en principes, non clôturé | Marché, bazar et économie réconciliés B2/B3/B4 ; catalogue/prix/stock, vente, fabrication et source détaillée Mew Caf manquent. |
 | P1.15 | Partiellement documenté | Journal, objectifs, validation, récompenses et persistance réconciliés ; cycle de vie complet des quêtes, progression protagoniste et données scénario restent ouverts. |
@@ -81,7 +81,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1-INT-05 | Mew Caf P1.14 | Les services/catalogues spécialisés ne sont pas vérifiables | Propriétaire | Fournir ou désigner le document source ; préciser si la fabrication est une fonction jouable |
 | P1-INT-06 | Cycle de vie des quêtes P1.15 | Échec, abandon, répétition et chaînes non définis | Propriétaire/scénario | Extraire les règles existantes ; arbitrer uniquement les cas réellement requis |
 | P1-INT-07 | Scénario/Pokédex régional P1.16 | L'extraction du contenu concret est bloquée | Propriétaire | Transmettre les sources ; suivre `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md` |
-| P1-INT-08 | Provenance/licences des assets Méga et contenu P3 | L'existence d'un asset ne prouve pas le droit de redistribution | Propriétaire / responsables de provenance P3 | Joindre preuves d'autorisation/licence et crédits à chaque lot |
+| P1-INT-08 | Provenance/licences des assets Méga et contenu P3 | L'existence d'un asset ne prouve pas le droit de redistribution | Propriétaire / responsables de provenance P3 | Joindre preuves d'autorisation/licence et crédits à chaque lot ; distinguer les lots Showdown, EBDX, effets/sons et cinématique |
 
 ## 5. Dépendances et règles de non-régression
 
@@ -108,3 +108,7 @@ L'audit final ne pourra être clôturé que lorsque :
 ## 7. Limites de la présente revue
 
 Cette consolidation est documentaire. Aucun code, POC, benchmark, test pratique, intégration, déploiement ou validation sur appareil n'a été effectué. Les sources absentes n'ont pas été reconstituées par recherche externe ou supposition. Le présent audit est un état de travail, pas une approbation finale du propriétaire.
+
+
+### Mise à jour P1.12 — préparation des ressources
+Le contrôle du catalogue et de MEGA_BATTLE_SPRITES_ASSET_AUDIT.md établit une couverture technique des sprites Méga plus avancée que le seul état « assets à inventorier » : 57 formes × 4 GIF Showdown présents et 40 lignes techniques × 4 PNG EBDX externes contrôlés. Ce constat ne vaut ni autorisation juridique ni intégration. Les ressources Primo et les cinématiques dédiées restent sans dossier équivalent ; P1.12 reste ouvert.
