@@ -173,3 +173,23 @@ Ce complément étend les scénarios TH-PRO/TH-SAV/TH-OPS existants. Il s'appuie
 | SEC-ID-17 | Idempotence et reprise d'une demande de suppression | Répéter ou reprendre une demande ne provoque pas de double effet ; le statut distingue suppression logique et purge différée. | Contrat d'opération durable et stockage candidat sélectionnés. |
 
 **Statut :** TH-PRO-05, TH-SAV-08/09 et TH-OPS-04/05/06, ainsi que SEC-ID-11 à SEC-ID-17, sont des compléments documentaires proposés. Ils n'élargissent pas l'autorisation de test : toutes les vérifications restent conditionnées à un GO distinct. Les politiques légales, durées, mécanismes de fencing, stockage et purge restent ouverts.
+
+
+## 11. Complément de menaces — export externe et import/restauration
+
+Ce complément précise les menaces liées aux fichiers autonomes et aux tentatives d'import après changement de cycle de vie. Il s'appuie sur les sections 14.9–14.11 de `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md`. Les contrôles et vérifications restent documentaires.
+
+| ID | Scénario | Conséquence redoutée | Contrôle requis / preuve future |
+|---|---|---|---|
+| TH-SAV-10 | Un export téléchargé est considéré comme révocable, authentique ou effaçable à distance | Fausse garantie de suppression, fuite persistante ou confiance accordée à un fichier manipulé | Avertir que les copies externes échappent au contrôle distant ; distinguer intégrité et authenticité ; ne jamais traiter les identifiants/empreintes du manifeste comme preuve de propriété. |
+| TH-SAV-11 | Import d'un export ancien ou d'une source supprimée vers une cible active/fencée sans contrôle du cycle de vie | Réactivation indirecte d'un profil supprimé, transplantation de progression ou écrasement d'une autre campagne | Vérifier l'appartenance et l'état du profil cible au point de promotion ; refuser la cible fenced ; interdire l'import inter-profil par défaut et toute fusion implicite. |
+| TH-SAV-12 | Rejeu d'un import ou contenu modifié sous un identifiant d'opération déjà utilisé | Double mutation, substitution de contenu ou état incohérent | Identifiant stable + empreinte canonique liée à la cible ; même clé/charge différente refusée ; validation sémantique par les domaines propriétaires. |
+
+### 11.1 Vérifications futures proposées
+
+| ID | Vérification | Critère de réussite | Prérequis |
+|---|---|---|---|
+| SEC-ID-18 | Export externe après suppression/révocation | Le produit ne promet aucune révocation distante impossible et aucun fichier n'autorise la réactivation du profil. | Parcours export/import et politique de suppression approuvés. |
+| SEC-ID-19 | Import falsifié, rejoué ou dirigé vers une mauvaise cible | Les valeurs métier illégitimes, les charges différentes sous la même clé et les cibles non autorisées sont refusées sans mutation partielle. | Format/version, validation par domaine et mécanisme d'idempotence définis. |
+
+**Statut :** TH-SAV-10 à TH-SAV-12 et SEC-ID-18/19 sont des ajouts documentaires. Aucune vérification n'a été exécutée ; un GO distinct reste obligatoire pour tout test pratique.
