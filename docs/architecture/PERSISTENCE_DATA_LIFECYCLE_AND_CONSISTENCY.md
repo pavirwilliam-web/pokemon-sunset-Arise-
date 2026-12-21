@@ -97,8 +97,9 @@ Une proposition de sauvegarde contient au minimum, conceptuellement :
 4. comparer la révision parente à la tête cloud ;
 5. stocker la nouvelle révision comme candidate ;
 6. vérifier que le stockage est complet et durable ;
-7. promouvoir atomiquement la candidate comme nouvelle tête ;
-8. confirmer au client avec l'identifiant de révision.
+7. au point de promotion, comparer de nouveau de manière atomique `base_revision_id` à la tête cloud courante ; cette vérification est obligatoire même si une comparaison a déjà été faite avant ou pendant le transfert ;
+8. si la base correspond toujours, promouvoir atomiquement la candidate comme nouvelle tête ; sinon, ne pas déplacer la tête, conserver la candidate comme branche récupérable et déclarer un conflit ;
+9. confirmer au client avec l'identifiant de révision et le statut durable de l'opération.
 
 Une candidate incomplète, incompatible ou corrompue ne devient jamais la tête cloud. Si la réponse de confirmation est perdue, le client interroge le statut avec le même identifiant d'opération.
 
