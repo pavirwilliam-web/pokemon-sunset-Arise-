@@ -23,7 +23,7 @@ La correction ne vaut pas validation technique. P2.10 reste ouverte jusqu'à la 
 | BA-04 | Publication/rejeu des événements et déduplication insuffisamment spécifiés. | §11 définit journal/outbox durable, identifiants stables, curseurs/accusés, livraison au moins une fois, déduplication consommateur et récupération par état versionné. | **Traité documentairement — technologie ouverte** |
 | BA-05 | Sémantique des séquences client incomplète. | §5 définit portée par combat/participant, compteur strictement croissant, gaps permis, conflits de séquence, sérialisation des requêtes concurrentes et reprise après reconnexion. | **Traité documentairement — preuve pratique future** |
 | BA-06 | Corpus CR-10 trop générique, sans fixtures et résultats détaillés. | §14 conserve les familles de tests ; un catalogue détaillé versionné reste à produire avec préconditions, fixtures, actions, résultats attendus et preuves reliés aux spécifications B1–B8. | **Ouvert — priorité suivante** |
-| BA-07 | Règle des niveaux des champions Primas près du plafond de niveau à arbitrer. | Aucune règle inventée ni modifiée. La question est maintenue dans les arbitrages réservés au propriétaire. | **En attente du propriétaire** |
+| BA-07 | Règle des niveaux des champions Primas près du plafond de niveau. | Réconciliation effectuée : B1 §§5.1, 5.3 et 9 indique explicitement que la politique a été approuvée par le propriétaire le 20 décembre 2026 : cinq Pokémon à `min(100, N + 2)`, sixième à `min(100, N + 3)`. Fixtures de frontière N=97–100 publiées dans `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md`. | **Résolu documentairement par la décision B1 déjà approuvée ; conformité pratique future** |
 | BA-08 | Cycle de vie de l'attestation et des clés insuffisamment détaillé. | §12.2 fixe les exigences d'identité de service, autorisation, rotation, chevauchement, révocation et vérification des attestations historiques ; mécanisme/fournisseur restent ouverts. | **Traité documentairement — technologie ouverte** |
 
 ## 3. Référentiel EXP à préserver
@@ -41,7 +41,7 @@ La règle source est B4 §2.2. Le contrat ne doit pas la simplifier en « Pokém
 
 1. Finaliser le catalogue CR-10 déjà publié avec fixtures versionnées/empreintes, liens précis vers les clauses B1–B8 et résultats attendus relus.
 2. Marquer explicitement les cas impossibles à instancier avant réception du scénario/Pokédex régional.
-3. Demander au propriétaire l'arbitrage B1 relatif aux niveaux adaptatifs proches du plafond 100, sans le déduire d'une formule partielle.
+3. Réconcilier le registre DEC-40 avec B1 : cette vérification a confirmé que le propriétaire avait déjà approuvé la formule B1 le 20 décembre 2026 ; ne pas redemander un arbitrage déjà donné.
 4. Effectuer une revue croisée du contrat corrigé avec B4, le contrat interservices, le modèle d'autorité, la persistance et la matrice des responsabilités.
 5. Préparer les critères de preuve P5, sans les exécuter avant un GO pratique distinct.
 
@@ -53,7 +53,7 @@ Aucun test pratique n'a été effectué. Le présent journal n'autorise aucun d�
 
 ## 6. Historique
 
-- **2026-12-21 :** première réconciliation documentaire après réception du rapport IA2 ; corrections BA-01 à BA-05 et BA-08 intégrées au contrat détaillé ; BA-06 reste ouvert et BA-07 reste réservé au propriétaire.
+- **2026-12-21 :** première réconciliation documentaire après réception du rapport IA2 ; corrections BA-01 à BA-05 et BA-08 intégrées au contrat détaillé ; BA-06 reste ouvert ; BA-07 est désormais résolu documentairement par la décision B1 approuvée.
 
 
 ### Avancement complémentaire BA-06
@@ -64,3 +64,12 @@ Aucun test pratique n'a été effectué. Le présent journal n'autorise aucun d�
 ### Sources B1–B8 épinglées
 
 Le catalogue CR-10 inclut maintenant le manifeste des SHA blob des documents B1 à B8 utilisés pour ses cas initiaux. Cela améliore la reproductibilité documentaire ; les fixtures versionnées et les données dépendant du propriétaire restent à finaliser, donc BA-06 demeure ouvert.
+
+
+### Réconciliation BA-07 — 21 décembre 2026
+
+La relecture du document B1 a confirmé que son en-tête porte le statut « approuvé par l'utilisateur le 20 décembre 2026 » et que §9 réaffirme expressément la formule des Primas et son plafond. Le registre DEC-40 et le contrat Battle Authority conservaient pourtant une mention obsolète « arbitrage requis ». Cette contradiction documentaire a été corrigée : BA-07 est résolu au niveau documentaire, sans nouvelle question au propriétaire. Les fixtures `BA-FX-B1-PRIMA-097` à `BA-FX-B1-PRIMA-100` sont publiées dans `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md`. Aucun test n'a été exécuté.
+
+### Fixtures B4 — approfondissement BA-06
+
+Le pack `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` formalise les exemples numériques B4 et les cas de participation, de réservistes et d'EV. Il distingue strictement les invariants B4 des propositions de floor/reliquat, de `s = 1`, d'admissibilité niveau 100 et des K.-O. sans auteur identifiable, qui restent à valider par le propriétaire. BA-06 reste ouvert pour les autres domaines B1–B8 et les fixtures génériques.
