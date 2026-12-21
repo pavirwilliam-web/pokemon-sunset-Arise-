@@ -170,6 +170,8 @@ Conceptual attributes:
 
 Invariants:
 - The definition of an NPC/event is not the same as the player's state for that NPC/event.
+- NPC/event state is campaign-scoped, but the current sources do not define a stable state-record identity or uniqueness scope for a given campaign and content-definition instance; nor do they define whether dialogue-choice history is a separate durable entity or only a field/reference within NPC/event state. Do not infer one row per NPC, per event, per interaction, or a replay policy without approved scenario rules.
+- World-event trigger identity, repeatability/expiry, and the relationship between an active trigger instance and its durable completion/reward fact must be explicit before physical modelling. The campaign progression contract establishes idempotent milestone/gate effects, but does not settle the general lifecycle of every world event.
 - State is scoped to one campaign.
 - An event that grants a reward must be applied idempotently.
 - Narrative content and dialogue text are not invented by this architecture catalogue.
