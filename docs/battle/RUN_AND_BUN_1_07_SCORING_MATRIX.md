@@ -107,3 +107,64 @@ Les deux profils doivent partager le même moteur légal, le même état de comb
 - Tester les attaques multi-coups, coups critiques, immunités et rolls de dégâts nuls.
 - Définir les règles doubles uniquement après validation de B1 et des scénarios doubles.
 - Aucun benchmark ni test pratique n'est revendiqué par cette matrice.
+
+
+## 9. Configuration, écrans, statuts et échanges d'objets
+
+| Famille | Règle observée | Conditions / probabilités | Code |
+|---|---|---|---|
+| Terrain | +8 ; +9 avec Terrain Extender ; -40 si un terrain est déjà actif. | Le code teste l'existence d'un terrain actif globalement. | 1475–1498 |
+| Mur Lumière / Protection | Base +6 ; +1 avec Light Clay et +1 à 50 % si l'adversaire possède une attaque correspondante. | La branche n'ajoute pas le bonus de pertinence si aucune attaque correspondante n'est connue. | 1500–1534 |
+| Clonage | Base +6 ; +2 si la cible dort ; +2 si l'IA est plus rapide et la cible est vampigraine ; -8 si l'adversaire a une attaque sonore. | Refus -40 si Infiltration adverse, PV IA <=50 %, ou clone déjà présent ; ajoute aussi -1 à 50 %. | 1536–1567 |
+| Explosion / Destruction / Brume Explosive | -40 si aucun dégât valide ou si l'IA sacrifie son dernier Pokémon alors que le joueur en a encore ; sinon +10 sous 10 % PV, +8 à 70 % sous 33 %, +7 à 50 % sous 66 %, +7 à 5 % au-dessus. | Si les deux camps sont au dernier Pokémon, ajoute -1. La branche est spécifique au sacrifice et doit être testée dans les règles de combat réelles. | 1569–1613 |
+| Souvenir | -40 si dernier Pokémon ; +16 sous 10 % PV ; sinon base +6 et bonus +8 à 70 % sous 33 %, +7 à 50 % sous 66 %, +7 à 5 % au-dessus. | Le score tient compte des PV de l'utilisateur, pas uniquement de la cible. | 1615–1657 |
+| Paralysie | Refus -40 si cible déjà affectée, immunité électrique pertinente ou talent Limber ; sinon +8 si la paralysie rend l'IA plus rapide / active Hex / exploite confusion ou attraction, +7 autrement ; -1 à 50 %. | Thunder Wave, Stun Spore, Nuzzle, Glare. Les immunités sont à recalculer en Gen 9. | 1659–1693 |
+| Feu Follet | Refus -20 si cible déjà sous statut ou de type Feu ; sinon +6, puis bonus de 0 à +2 à 37 % selon présence de Hex et d'une attaque physique chez l'adversaire. | La condition de type Feu et le taux 37 % sont à confirmer avec le guide primaire. | 1695–1725 |
+| Tourmagik / Passe-Passe | +6 et +1 à 50 % avec Orbe Toxique, Orbe Flamme ou Boue Noire ; +7 avec Balle Fer, Queue de Fer ou Piquants ; +5 autrement. | Le code ne vérifie pas dans cette branche toute la valeur de l'objet reçu par l'adversaire : réserve de fidélité importante. | 1727–1753 |
+| Sommeil infligé | -20 si immunité de sommeil (Insomnia, Vital Spirit, Sweet Veil), statut déjà présent, terrain Électrik ou Brumeux ; sinon base +6. | Yawn, Dark Void, Grass Whistle, Sing, Hypnosis. La suite de la branche ajoute des incitations probabilistes. | 1755–1778 |
+| Poison / Toxic | Base +6 ; à 38 %, bonus conditionnel jusqu'à +2 si cible au-dessus de 20 % PV, non mise K.-O. et synergie Hex / Venom Drench / Merciless. | Refus -40 si cible déjà affectée ou immunisée Poison/Acier sans Corrosion. | 1815–1845 |
+
+## 10. Placement, boosts et préparation offensive
+
+| Famille | Règle observée | Conditions / probabilités | Code |
+|---|---|---|---|
+| Configuration générale | Certaines attaques de setup reçoivent -40 si l'IA est menacée de K.-O. ; Unaware adverse bloque une partie des boosts. | Exception dans la liste pour Power-Up Punch, Swords Dance et Howl. | 1847–1872 |
+| Setup offensif | Base +6 ; +3 si l'adversaire est incapable d'agir ; -5 si l'IA est plus lente et se fait mettre K.-O. en deux coups. | Le code contient des blocs commentés « Run and bug » pour certains ajustements ; ils ne sont donc pas actifs. | 1905–1934 |
+| Setup défensif | Base +6, avec -5 si l'IA est plus lente et se fait mettre K.-O. en deux coups ; branche secondaire à 95 % ajoute jusqu'à +2 si adversaire incapable d'agir et/ou boosts Défense/Déf. Spé. utiles. | Le commentaire précise que ce bloc peut nécessiter une mise à jour et repose partiellement sur la mémoire du contributeur. | 1936–1967 |
+| Agilité / Poliroche / Allègement | +7 si l'IA est plus lente ; -20 si elle est déjà plus rapide. | Pas de contrôle plus fin de l'utilité réelle du gain de vitesse dans la branche. | 1969–1985 |
+| Plénitude offensive Tail Glow / Machination / Gonflette | Base +6 ; +3 si cible incapable d'agir ; sinon +1 si l'IA n'est pas mise K.-O. en trois coups, +1 supplémentaire si plus rapide ; -5 si plus lente et mise K.-O. en deux coups ; -1 si Att. Spé. déjà >= +2. | Branche spécifique, distincte du setup générique. | 1987–2015 |
+| Exuviation | Base +6 ; +3 si cible incapable d'agir ; +2 si l'IA peut survivre à la réponse après Exuviation, sinon -2 ; -20 si les boosts sont déjà jugés inutiles. | Vérification de survie dépendante des dégâts calculés. | 2017–2042 |
+| Cognobidon | -40 si Attaque déjà maxée ou si le coût de PV tue l'utilisateur ; +9 si cible incapable d'agir ; +8 si l'IA survit après le coût ; +4 sinon. | La Baie Sitrus est incluse dans le calcul des PV après Cognobidon. | 2044–2066 |
+| Énergie / Laser Focus | +7 si Super Luck, Sniper, Scope Lens ou attaque à haut taux de critique ; +6 autrement. | Refus -40 si Focus Energy déjà actif, cible Battle Armor / Shell Armor ou IA menacée de K.-O. | 2068–2095 |
+| Coaching | -20 dans ce calculateur. | TODO doubles ; connu comme écart avec le guide et ne doit pas être reproduit comme comportement fidèle. | 2109–2120 |
+| Lame de Roc / attaques à setup différé | Meteor Beam : +9 avec Power Herb, -20 sinon. | Les autres branches spéciales sont indexées dans le dossier de reconstruction et restent à comparer au guide. | 2122–2140 |
+
+## 11. Contre-attaques, assurance et interactions spéciales
+
+| Famille | Règle observée | Conditions / probabilités | Code |
+|---|---|---|---|
+| Lien du Destin | Si l'IA est plus rapide et menacée : +6 et +1 à 81 % ; si plus lente : +5 et +1 à 50 %. | La lecture littérale des valeurs de `rate` doit être interprétée avec `updateMoveKVPWithMoveStrings`, pas comme une probabilité directe de sélection. | 2130–2158 |
+| Riposte / Voile Miroir | -20 si IA menacée de K.-O., si immunité de type, absence de move adverse correspondant, ou absence de Fermeté / Ceinture Force à PV max. | Sinon base +6 ; +2 si l'adversaire ne dispose que de la catégorie correspondante et peut K.-O. l'IA ; bonus +2 à 80 % dans le cas prévu ; pénalités -1 à 25 % si l'IA est plus rapide ou si la cible a une attaque de statut. | 2322–2377 |
+| Lévikinésie | -40 si déjà active ; +8 si l'IA est plus rapide et l'adversaire possède une attaque Sol infligeant des dégâts ; +5 autrement. | La présence d'une attaque Sol est déterminée à partir des mouvements adverses connus par le calculateur. Pour Sunset Arise, seules les attaques révélées doivent être utilisées. | 2379–2408 |
+| Sommeil Talk | -40 si l'IA n'est pas endormie. | Les autres restrictions d'éligibilité doivent être garanties par le moteur de combat, pas seulement par le score. | 2420–2426 |
+| Boutefeu / Flame Charge | +6 si non HD, IA plus lente et dégâts valides. | Le commentaire source dit explicitement que cette règle est une supposition du contributeur, pas une règle confirmée du guide. | 2428–2435 |
+| Poudre | -50 contre type Plante, talent Overcoat ou Safety Goggles. | À recalculer avec les immunités et objets Gen 9. | 2437–2446 |
+| Statut déjà présent | -40 pour les attaques de statut listées dans `statusApplyingMoves` si la cible a déjà un statut. | Le commentaire README signale que la liste `statusApplyingMoves` est incomplète. | 2448–2454 |
+| Vampigraine | -20 contre type Plante. | La légalité et l'efficacité doivent être calculées par le moteur Gen 9. | 2456–2462 |
+| Première Impression | -50 si ce n'est pas le premier tour de sortie. | La légalité doit aussi être vérifiée par le moteur. | 2464–2470 |
+| Anti-Air / Mille Flèches | +6 si la cible peut être mise au sol (Vol ou Lévitation). | Règle attribuée par le commentaire à Grintoul et Berry ; à confirmer avec le guide primaire. | 2472–2478 |
+| Météo déjà active | -40 si Danse Pluie / Zénith / Tempête de Sable / Grêle correspond à la météo déjà active. | Ne pas transposer « Hail » sans vérifier l'équivalent Gen 9 (neige/grêle selon le jeu). | 2480–2490 |
+
+## 12. Limite de périmètre : changements de Pokémon
+
+Cette matrice décrit les branches de notation des attaques dans `generateMoveDist()`. Elle **ne constitue pas** une matrice de sélection des changements de Pokémon. Le code de switch-in, les scores d'entrée, les pivots, les retraits forcés et les tie-breaks doivent être audités séparément dans les fonctions dédiées, puis comparés à la feuille Google Sheets post-K.-O. référencée dans le dossier principal.
+
+En conséquence, aucun score de switch-in ni aucune politique de changement volontaire n'est affirmé ici. Pour Sunset Arise, le calcul des changements devra respecter les informations réellement révélées : pas de connaissance de l'équipe complète cachée du joueur.
+
+## 13. Revue des preuves et suite immédiate
+
+- Les lignes ci-dessus sont des **observations du code communautaire** ; elles ne deviennent pas automatiquement des règles officielles Run & Bun.
+- Plusieurs commentaires sont explicitement des suppositions, souvenirs ou TODO du contributeur (Encore, Flame Charge, certains setup défensifs, Coaching, soin solaire, doubles).
+- La suite doit auditer les fonctions de switch et de sélection post-K.-O., puis confronter le résultat à la feuille de calcul et au guide Croven.
+- Le code communautaire possède des dépendances et hypothèses de format qui ne sont pas équivalentes à Sunset Arise Gen 9.
+- Aucun test pratique, benchmark ni validation dans le jeu n'est revendiqué par cet ajout.
