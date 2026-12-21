@@ -302,3 +302,24 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - **Sessions locales :** l'hôte Android éventuel est traité séparément ; aucun résultat local non vérifiable ne doit attribuer de récompense compétitive ni modifier un classement.
 - **Toujours ouvert :** approbation propriétaire, simulateur, topologie physique, transport, journal/snapshot et reprise, délais/abandons, politique de récompenses, traces et rétention, capacité et coût.
 - **Limite :** DEC-31 n'approuve pas définitivement ce modèle et n'autorise aucun code, service, POC, test pratique, benchmark, intégration ou déploiement.
+
+
+## 16. Arbitrages propriétaires issus des revues P2.07 et P2.10 — 21 décembre 2026
+
+Les éléments ci-dessous sont des questions à soumettre au propriétaire. Les exigences de sécurité conceptuelles sont documentées, mais aucun seuil, facteur, délai ou comportement produit n'est décidé par ChatGPT.
+
+| ID | Sujet | Proposition / état documentaire | Décision attendue du propriétaire |
+|---|---|---|---|
+| DEC-32 | Preuve renforcée pour liaison d'identité et nouvel appareil | Le contrat exige une preuve récente, confirmation indépendante lorsque disponible, notification et possibilité d'annulation ; aucun facteur n'est choisi. | Facteurs acceptés, niveau de preuve, canaux de confirmation et exceptions. |
+| DEC-33 | Récupération de compte | Le flux conceptuel est documenté dans ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md ; méthodes et durées ouvertes. | Facteurs de récupération, nombre de preuves, notifications, délai de sécurité et traitement des sessions existantes. |
+| DEC-34 | Anti-énumération et limitation de débit | Réponses publiques résistantes à l'énumération et contrôles anti-abus exigés ; aucun seuil chiffré inventé. | Seuils, fenêtres, stratégie de défi et politique de déblocage, après mesure. |
+| DEC-35 | Révocation et sessions en cours | Point de linéarisation documentaire défini au commit durable ; mécanisme et propagation physique restent à concevoir. | Délai maximal acceptable, durées de session et exceptions hors ligne. |
+| DEC-36 | Accès support / break-glass | Accès just-in-time, temporaire, motivé, limité et audité ; aucun accès permanent général implicite. | Support autorisé, périmètre de contenu privé, approbation et procédure d'urgence. |
+| DEC-37 | Version minimale client par opération | Exigence de politique de compatibilité ajoutée au contrat ; aucun seuil ni calendrier fixé. | Versions minimales, période de dépréciation et opérations autorisées pour clients obsolètes. |
+| DEC-38 | Cycle de vie des profils et quota de trois | Machine d'états et table de comptabilisation obligatoires ; aucune place libérée implicitement. | Quels états (suppression en cours, archive, récupération) consomment une place et quand elle est libérée. |
+| DEC-39 | Rétention des journaux et statuts d'idempotence | Minimisation, intégrité et audit d'accès exigés ; durées non fixées. | Durées de rétention, accès, export et suppression. |
+| DEC-40 | Niveaux adaptatifs des Primas près du niveau 100 | Contrat Battle Authority maintient la formule comme non épinglée ; BA-07 reste bloquant pour le ruleset. | Règle exacte lorsque le niveau du joueur approche du plafond et portée du cap 100. |
+
+**Sources :** IDENTITY_PROFILE_REVIEW_REMEDIATION_LOG.md, ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md, BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md et BATTLE_AUTHORITY_DETAILED_CONTRACT.md.
+
+Aucune décision de ce tableau n'est réputée prise par sa publication. Les arbitrages seront présentés au propriétaire de manière groupée lorsque les documents P2 seront suffisamment consolidés.
