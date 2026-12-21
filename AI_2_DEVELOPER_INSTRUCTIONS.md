@@ -39,5 +39,15 @@ Pour chaque tâche :
 
 Si une fonction est inachevée, le dire clairement. Ne pas maquiller un résultat partiel en réussite.
 
-## Première tâche
-Aucune tâche de développement n'est encore attribuée. Attendre les instructions de l'IA n°1 et le GO requis.
+## Instruction documentaire actuellement autorisée
+
+Une mission documentaire précise est consignée ici :
+`docs/coordination/IA2_BATTLE_AUTHORITY_CONTRACT_REVIEW_MISSION.md`.
+
+- Lire intégralement cette mission avant de commencer.
+- Le GO du porteur du projet pour cette revue documentaire a été donné le 21 décembre 2026 ; aucun second GO n'est nécessaire pour commencer cette tâche précise.
+- Le seul fichier autorisé à créer/modifier est `docs/architecture/IA2_BATTLE_AUTHORITY_CONTRACT_REVIEW.md`.
+- Les documents sources restent en lecture seule.
+- Aucun code, POC, test pratique, intégration, service ou déploiement n'est autorisé.
+- Cette mission ponctuelle ne remplace pas la mission 16 et n'active pas les missions 17 à 28.
+- Après remise du rapport, arrêter et attendre une nouvelle instruction.
