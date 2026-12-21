@@ -1,0 +1,76 @@
+name: Import CC0 Puny Trees extension
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-puny-tree-extension.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-puny-tree-extension
+  cancel-in-progress: false
+
+jobs:
+  import-puny-trees:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          path: sunset-arise
+          ref: main
+
+      - name: Download and verify CC0 Puny Trees extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE/sunset-arise"
+          OUT="$ROOT/assets/tilesets/environment/cc0/puny-trees"
+          DOCS="$ROOT/docs/third-party/marmadilemanteater-puny-trees"
+          mkdir -p "$OUT" "$DOCS"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://opengameart.org/sites/default/files/puny-trees-tileset.png" \
+            --output "$OUT/puny-trees-tileset.png"
+          test -s "$OUT/puny-trees-tileset.png"
+          file "$OUT/puny-trees-tileset.png" | grep -qi 'PNG image'
+          SHA=$(sha256sum "$OUT/puny-trees-tileset.png" | cut -d ' ' -f 1)
+          SIZE=$(wc -c < "$OUT/puny-trees-tileset.png" | tr -d ' ')
+          cat > "$DOCS/ASSET_SOURCES.md" <<EOF
+          # Puny Trees — CC0 extension
+
+          - Creator: MarmadileManteater
+          - Original listing: https://opengameart.org/content/puny-trees
+          - License: CC0 1.0 (public-domain dedication); source listing labels the asset CC0.
+          - Format: PNG; 16×16 tile style.
+          - Purpose: denser forest/tree groupings; the creator describes it as an extension of Shade's Puny Characters tileset.
+          - Download source: https://opengameart.org/sites/default/files/puny-trees-tileset.png
+          - SHA-256: $SHA
+          - Download size: $SIZE bytes
+
+          Keep the original sheet unchanged. Treat this as a supplementary forest prop sheet, not proof that it is a fully interchangeable autotile extension for every Puny World tile.
+          EOF
+          {
+            echo "## Puny Trees import"
+            echo "- SHA-256: $SHA"
+            echo "- Size: $SIZE bytes"
+            echo "- License: CC0 1.0"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push
+        working-directory: sunset-arise
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/tilesets/environment/cc0/puny-trees docs/third-party/marmadilemanteater-puny-trees
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Import CC0 Puny Trees extension"
+          git push origin HEAD:main
