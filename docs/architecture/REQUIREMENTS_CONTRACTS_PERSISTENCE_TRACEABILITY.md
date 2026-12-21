@@ -16,8 +16,8 @@
 |---|---|---|---|---|
 | NET-01 | Compte multiplateforme | CLIENT_SERVICE_CONTRACTS §5.1, §15.1 | PERSISTENCE §2, §3.1, §3.3 | Concept couvert ; fournisseur d'identité, liaison/récupération et révocation des sessions restent à décider. |
 | NET-02 | Trois profils indépendants | CLIENT_SERVICE_CONTRACTS §5.2, §15.2 | PERSISTENCE §2, §3.2, §6 | Règle des trois profils et quota atomique couverts ; technologie transactionnelle et politique de suppression/récupération ouvertes. |
-| NET-03 | Progression multi-appareil | CLIENT_SERVICE_CONTRACTS §5.2, §15.3 | PERSISTENCE §4, §5 | Révisions et conflits couverts conceptuellement ; format, stockage local Web/Android et stratégie de fusion non décidés. |
-| NET-04 | Intégrité de sauvegarde | CLIENT_SERVICE_CONTRACTS §5.2, §8, §15.3-15.4 | PERSISTENCE §4, §6-7, §9 | Conservation de la dernière révision valide et reprise idempotente couvertes ; mécanismes concrets et restauration à éprouver plus tard. |
+| NET-03 | Progression multi-appareil | CLIENT_SERVICE_CONTRACTS §5.2, §15.3-15.4 ; CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL §§3-8 | PERSISTENCE §4-5 ; CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL §§4-8 | Parent/révision, promotion conditionnelle, concurrence, reprise et conflit explicités ; stockage, bail/fencing physique, format et fusion spécialisée restent ouverts. |
+| NET-04 | Intégrité de sauvegarde | CLIENT_SERVICE_CONTRACTS §5.2, §8, §15.3-15.4 ; CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL §§5, 9-10 | PERSISTENCE §4, §6-7, §9 ; CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL §9 | Candidate distincte, promotion après validation, réponse observable et reprise par identifiant stable explicitées ; stockage et preuves restent à concevoir/tester. |
 | NET-05 | Échanges en ligne | CLIENT_SERVICE_CONTRACTS §5.4, §15.5 | PERSISTENCE §2, §6-7 | Transaction tout-ou-rien et idempotence décrites ; réservation, verrouillage, reprise et stockage à spécifier pour le fournisseur retenu. |
 | NET-06 | Combats en ligne | CLIENT_SERVICE_CONTRACTS §5.5, §15.6, §20, §24 | PERSISTENCE §2, §6-7 ; BATTLE_SERVICE_INTERSERVICE_CONTRACT §2-7, §12 ; BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT §1-10 | Recommandation serveur autoritaire documentée : Battle Authority unique, clients à intentions, profil seul propriétaire du commit. Arbitrage propriétaire, simulateur, topologie, persistance/reprise, délais et politique de résultat restent ouverts. |
 | NET-07 | Session locale Android | CLIENT_SERVICE_CONTRACTS §5.3, §15.8 | PERSISTENCE §2, §5.3, §10 | Session temporaire et limites d'hôte couvertes ; protocole Wi-Fi, découverte, sécurité locale et comportement hors Internet à décider/valider. |
@@ -27,7 +27,7 @@
 | NET-11 | Interactions privées | CLIENT_SERVICE_CONTRACTS §9, §15.7 | PERSISTENCE §2, §5, §9 | Séparation logique documentée ; catalogue exhaustif des événements/commandes privés attend le contenu/scénario. |
 | NET-12 | Interactions partagées | CLIENT_SERVICE_CONTRACTS §5.3, §6, §9, §15.7 | PERSISTENCE §2, §8 | Liste blanche et consentement conceptuels ; politique de visibilité, blocage et règles sociales à arbitrer. |
 | NET-13 | Sécurité | CLIENT_SERVICE_CONTRACTS §3-4, §9-11, §15.1, §15.9 | PERSISTENCE §9 | Contrôles requis identifiés ; modèle de menace, clés, secrets, limites et procédures concrètes non finalisés. |
-| NET-14 | Déconnexion et reprise | CLIENT_SERVICE_CONTRACTS §4, §7-8, §15.4, §15.10 | PERSISTENCE §4-7 | États d'opérations et reprise idempotente décrits ; délais, rétention des statuts et politiques par service ouverts. |
+| NET-14 | Déconnexion et reprise | CLIENT_SERVICE_CONTRACTS §4, §7-8, §15.4, §15.10 ; CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL §§8-10 | PERSISTENCE §4-7 ; CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL §§8-9 | Reprise des opérations de sync et traitement des événements incomplets explicités ; délais, rétention et mécanismes physiques restent ouverts. |
 | NET-15 | Confidentialité | CLIENT_SERVICE_CONTRACTS §9, §11, §15.7, §15.9 | PERSISTENCE §2, §8-9 | Minimisation, séparation et cycle de vie documentés ; durées, export/suppression et réglages par défaut à décider. |
 | NET-16 | Interfaces communes Web/Android | CLIENT_SERVICE_CONTRACTS §10, §17-18 | PERSISTENCE §3-5, §9 | Contrats communs indépendants de la plateforme décrits ; compatibilité effective des stockages, runtimes et versions non démontrée. |
 
@@ -37,7 +37,7 @@
 |---|---|---|---|---|
 | SAVE-01 | Profils indépendants | CLIENT_SERVICE_CONTRACTS §5.2, §15.2 | PERSISTENCE §2, §3.2, §6 | Couvert conceptuellement ; quota atomique et isolation à implémenter/valider ultérieurement. |
 | SAVE-02 | Sauvegarde manuelle et automatique selon contexte | CLIENT_SERVICE_CONTRACTS §5.2, §15.3 | PERSISTENCE §4.1-4.2 | Le cycle de sauvegarde existe, mais les états de jeu autorisant/interdisant la sauvegarde doivent être définis par les règles du jeu et le scénario. |
-| SAVE-03 | Récupération de la dernière sauvegarde valide | CLIENT_SERVICE_CONTRACTS §8, §15.3-15.4 | PERSISTENCE §4.3, §6-7, §9 | Garantie conceptuelle couverte ; snapshots, stockage redondant et restauration réelle restent à concevoir et tester. |
+| SAVE-03 | Récupération de la dernière sauvegarde valide | CLIENT_SERVICE_CONTRACTS §8, §15.3-15.4 ; CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL §§7-9 | PERSISTENCE §4.3, §6-7, §9 ; CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL §§7-9 | Branches et restauration explicitement préservées ; snapshots, stockage redondant et restauration réelle restent à concevoir et tester. |
 | SAVE-04 | Limites de stockage navigateur mobile et export/import | CLIENT_SERVICE_CONTRACTS §13, §15.8 | PERSISTENCE §3.3, §5.3, §10, §14 | Parcours conceptuel export/import et récupération maintenant spécifié (§14) ; quotas exacts, API, format, chiffrement et rétention restent à arbitrer et valider sur les cibles. |
 | SAVE-05 | Versionnement et migration | CLIENT_SERVICE_CONTRACTS §10, §15.3 | PERSISTENCE §4.4, §9-10 | Versionnement conceptuel couvert ; schéma, politique de compatibilité, migrations et rollback restent à concevoir. |
 
@@ -200,3 +200,26 @@ Le contrat `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §8 définit les cas de 
 - Les cas ID-AUTH/PROF/SESS/PRIV/CONC sont des critères documentaires futurs ; aucun n'a été exécuté. La sécurité Wi-Fi/Bluetooth Android reste hors de cette matrice.
 
 **Statut :** raccordement documentaire des onze cas du contrat Identité/Profils aux exigences NET/SAVE, aux menaces TH-IDP/TH-PRO/TH-SAV et aux vérifications SEC-ID. Les choix techniques, politiques ouvertes et validations pratiques restent non résolus.
+
+
+## 12. Complément P2.08 — protocole de synchronisation et conflits
+
+Le protocole `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` complète le modèle de sauvegarde et les contrats client/service.
+
+### 12.1 Correspondance des garanties
+
+| Garantie | Référence | Exigences | État |
+|---|---|---|---|
+| Enveloppe d'opération stable et autorisée | Protocole §§2-3 ; contrat identité/profils | NET-01, NET-02, NET-13 | Documentée ; mécanismes d'identité et d'API non sélectionnés. |
+| Machine d'état de synchronisation | Protocole §4 | NET-03, NET-04, NET-14, SAVE-03 | Documentée conceptuellement ; non implémentée. |
+| Promotion conditionnelle au moment du commit | Protocole §5 | NET-03, NET-04, SAVE-03 | Garantie métier explicitée ; atomicité physique à concevoir. |
+| Concurrence, bail éventuel et fencing | Protocole §6 ; registre DEC-06 | NET-03, NET-04, NET-13 | Contrôles requis explicités ; stratégie physique non choisie. |
+| Résolution et préservation des branches | Protocole §7 | NET-03, NET-04, SAVE-03 | Parcours sûr documenté ; UX et éventuelle fusion spécialisée ouvertes. |
+| Reconnexion, curseurs et événements | Protocole §8 ; CLIENT_SERVICE_CONTRACTS §6 | NET-03, NET-14 | Sémantique de reprise explicitée ; transport et rétention ouverts. |
+| Défaillances et réponses observables | Protocole §§9-10 | NET-04, NET-14, SAVE-03 | Résultats sûrs documentés ; preuves d'exécution futures. |
+
+### 12.2 Cas de conformité à reporter
+
+Les cas SYNC-01 à SYNC-12 du protocole doivent être repris dans la future campagne de validation P5/P9 après choix de la pile et GO distinct. Ils couvrent notamment deux écritures concurrentes, une base obsolète, la répétition d'opération, la coupure après commit, la révocation avant promotion, l'import ciblé et la progression hors ligne divergente.
+
+**Statut P2.08 après ce complément :** le protocole logique et les cas de conformité sont désormais documentés. La sous-étape reste ouverte à la revue croisée des contrats et à l'arbitrage des mécanismes techniques (stockage, bail/fencing, format, rétention et UX). Aucun test, POC ou mécanisme réel n'a été exécuté.
