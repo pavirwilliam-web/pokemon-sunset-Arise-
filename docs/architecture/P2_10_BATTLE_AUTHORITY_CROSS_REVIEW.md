@@ -206,3 +206,8 @@ Le pack et le catalogue CR-10 ont été étendus aux préconditions/refus Méga,
 ### Mise à jour V1.12 — correction de traçabilité B4
 
 Un contrôle automatique des IDs du catalogue contre le pack a détecté cinq références B4 présentes dans BA-GAME-05/07 mais absentes du corps du pack. §18 V1.12 les définit maintenant : entrée tardive, auteur du K.-O. remplacé, vecteur Gen V Multi Exp désactivé, vecteur `s=1` conditionnel et séquence multi-K.-O./montée de niveau. La correspondance catalogue → pack est rétablie pour ces cinq IDs. L'approbation propriétaire des propositions B4 reste ouverte ; aucun test n'a été exécuté.
+
+
+### Mise à jour V1.13 — raccordement des catalogues Méga existants
+
+Une relecture du dépôt a retrouvé les fichiers `MEGA_EVOLUTION_OFFICIAL_FORMS_CATALOG.md` et `MEGA_STONES_AND_PRIMAL_ORBS_CATALOG.md`, qui avaient été omis dans l'analyse précédente. Le pack §19 les épingle par SHA et ajoute des fixtures sur les comptes 93/87/97, la ligne technique Mistigrix femelle, les cinq talents Z-A non confirmés, les deux profils Méga-Staross, les 92 Méga-Gemmes, les mappings X/Y/Z et gemmes partagées, les exceptions Rayquaza/Primo, la séparation catalogue/roster et les 45 icônes Z-A manquantes. Le diagnostic est corrigé : les catalogues existent ; leur validation et les dépendances de contenu/asset restent ouvertes. Aucun test n'a été exécuté.
