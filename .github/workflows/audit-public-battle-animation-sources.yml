@@ -30,6 +30,12 @@ jobs:
           mkdir -p /tmp/battle-sources docs/battle/source-inventories
           git clone --depth 1 https://github.com/HazyCrazy/Essen-V22-Gen9-Animation-Pack.git /tmp/battle-sources/essentials-v22
           git clone --depth 1 https://github.com/GoldenCarrotMLP/PokeModelExporter.git /tmp/battle-sources/pokemodelexporter
+          git clone --depth 1 https://github.com/hexparrot/pokemon-assets.git /tmp/battle-sources/pokemon-assets
+          git clone --depth 1 https://github.com/KillDaWill/AnimaEngine.git /tmp/battle-sources/animaengine
+          git clone --depth 1 https://github.com/prof64/pku-spu.git /tmp/battle-sources/pku-spu
+          git clone --depth 1 https://github.com/SenshiSentou/PokemonBattleCreator.git /tmp/battle-sources/battlecreator
+          git clone --depth 1 https://github.com/Radnyx/crystal.git /tmp/battle-sources/crystal
+          git clone --depth 1 https://github.com/Ghasty001/Animated_sprites_by_Ghasty001.git /tmp/battle-sources/animated-sprites-ghasty
 
           animation_commit="$(git -C /tmp/battle-sources/essentials-v22 rev-parse HEAD)"
           exporter_commit="$(git -C /tmp/battle-sources/pokemodelexporter rev-parse HEAD)"
@@ -67,6 +73,27 @@ jobs:
             echo "- Gen 5 stat changes: use Black/White or B2W2 visual reference; actual extraction requires the owner's locally extracted Gen 5 game files and a suitable effect extractor."
             echo "- This workflow cannot access a user's phone, local ROM/ROMFS, console keys, or private files."
             echo "- No extracted Nintendo game content is uploaded, committed, or redistributed by this workflow."
+            echo
+            echo "## Additional community repositories (inventory only)"
+            for source in pokemon-assets animaengine pku-spu battlecreator crystal animated-sprites-ghasty; do
+              if [ -d "/tmp/battle-sources/$source/.git" ]; then
+                source_commit="$(git -C "/tmp/battle-sources/$source" rev-parse HEAD)"
+                source_files="$(find "/tmp/battle-sources/$source" -type f -not -path "*/.git/*" | wc -l)"
+                license_files="$(find "/tmp/battle-sources/$source" -maxdepth 3 -type f \( -iname "LICENSE" -o -iname "LICENSE.*" -o -iname "COPYING*" \) -printf "%P " | head -c 500)"
+                echo "### $source"
+                echo "- Commit: $source_commit"
+                echo "- Files observed: $source_files"
+                echo "- License/notice files: ${license_files:-NONE FOUND}"
+                echo "- Handling: inventory only; no third-party media copied."
+                echo
+                find "/tmp/battle-sources/$source" -maxdepth 2 -type f -not -path "*/.git/*" -printf "%P\n" | sort | head -n 100
+                echo
+              else
+                echo "### $source"
+                echo "- Clone unavailable or repository path changed; manual review required."
+                echo
+              fi
+            done
           } > docs/battle/source-inventories/PUBLIC_BATTLE_ANIMATION_SOURCE_INVENTORY.md
 
           mkdir -p artifacts/battle-animation-source-inventory
