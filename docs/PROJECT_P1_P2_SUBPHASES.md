@@ -1,0 +1,139 @@
+# Sous-étapes officielles P1 et P2 — Pokémon Sunset Arise
+
+**Version :** 1.0  
+**Date de référence :** 21 décembre 2026  
+**Document maître global :** [PROJECT_MASTER_ROADMAP_AND_STATUS.md](../PROJECT_MASTER_ROADMAP_AND_STATUS.md)  
+**Règle :** ce document détaille P1 et P2 sans modifier les phases globales P0–P12. Les identifiants P1.01, P2.01, etc. sont stables.
+
+## 1. Règles de suivi
+
+- Une sous-étape peut contenir plusieurs documents et tâches.
+- **Terminé** signifie que le livrable documentaire attendu existe et a été relu ; cela ne signifie jamais implémenté ou testé.
+- **Documenté — clôture à vérifier** signifie que la règle existe, mais qu'une correction, une revue croisée ou une validation de complétude reste nécessaire.
+- **En cours** signifie qu'un travail documentaire est encore nécessaire.
+- **En attente du propriétaire** signifie qu'une entrée du propriétaire est indispensable ; aucune donnée ne doit être inventée.
+- **À faire** signifie que le travail n'est pas encore suffisamment effectué.
+- Les tests pratiques, POC, intégrations et développement sont hors de P1/P2 et exigent une autorisation distincte.
+
+# 2. P1 — Documentation fonctionnelle du jeu
+
+**Nombre officiel de sous-étapes : 17.**  
+**Objectif de sortie :** les règles fonctionnelles du périmètre jouable sont décrites, cohérentes entre elles et traçables. Les éléments qui dépendent du scénario/Pokédex sont identifiés sans être inventés.
+
+| ID | Sous-étape | Périmètre / livrable attendu | État au 21-12-2026 |
+|---|---|---|---|
+| P1.01 | Inventaire et périmètre fonctionnel | Indexer les systèmes, leurs documents sources, les décisions propriétaires et les dépendances ; identifier les trous de couverture. | **Terminé comme audit initial** — l'audit de complétude existe ; il doit être maintenu à jour. |
+| P1.02 | Exploration et déplacement sur la carte | Déplacement, collisions de principe, portes, transitions, intérieurs/extérieurs, interactions avec le décor et objets cachés. | **Documenté — clôture à vérifier** — spécification exploration publiée ; paramètres dépendants du moteur/cartes réservés. |
+| P1.03 | Monde vivant et Pokémon visibles | Temps de jeu, jour/nuit, météos, comportements des Pokémon visibles, déplacements, repos, réactions, groupes et apparitions massives. | **Documenté — clôture à vérifier** — règles générales décrites ; fréquences et données par zone/espèce restent ouvertes. |
+| P1.04 | Interactions, PNJ et services du monde | Interaction avec PNJ/objets, dialogues en principe, services, obstacles et capacités de terrain ; distinguer règles générales et contenu scénaristique. | **Documenté en principes** — dialogues, identités et déclencheurs concrets attendent le scénario. |
+| P1.05 | Rencontres et capture des Pokémon | Rencontres d'aventure, capture en combat, capture directe des Pokémon visibles, Balls, Parfums, formules, restrictions et apparitions massives. | **Documenté — clôture à vérifier** — B6 et règles d'aventure présentes ; paramètres par espèce et contenu régional restent ouverts. |
+| P1.06 | Formats de combat et règles de rencontre (B1) | Formats simples/doubles/particuliers, composition des équipes, règles des Primas l'Arena, Dominants et conditions de rencontre. | **Documenté — données à compléter** — règles générales présentes ; équipes, lieux, niveaux et rencontres dépendent du scénario et d'arbitrages ouverts. |
+| P1.07 | Mécaniques tactiques Pokémon Gen 9 | Types, dégâts, précision, capacités, attaques, statuts, effets secondaires, objets tenus, météo, terrains, protections et effets de terrain. | **Documenté — revue de cohérence à maintenir** — corpus spécialisé présent ; conformité et intégration ne sont pas testées. |
+| P1.08 | Déroulement d'un combat d'aventure (B2) | Initialisation, choix d'actions, ordre des tours, résolution, changements, K.-O., fin de combat, retour à l'exploration et état de sauvegarde. | **Documenté — clôture à vérifier** — spécifications détaillées présentes ; cas liés au contenu et validation ultérieure restent ouverts. |
+| P1.09 | Sac et objets utilisables en combat (B3) | Objets utilisables, restrictions, consommations, action du Pokémon actif, catégories d'objets et séparation combat/hors combat. | **Documenté — clôture à vérifier** — spécification présente ; catalogue, prix et disponibilité sont des données de contenu. |
+| P1.10 | Récompenses et progression après combat (B4) | EXP, Multi Exp, EV, argent, objets, progression, règles des Pokémon participants et non-participants, arrondis et cas limites. | **Documenté — correction de l'audit requise** — B4 porte la règle courante ; l'audit B1–B8 contient encore une ancienne description du Multi Exp à corriger. |
+| P1.11 | Intelligence artificielle des adversaires (B5) | Choix d'attaques, changements, objets, priorités tactiques, profils de difficulté, règles d'adaptation et comportement attendu. | **Documenté — calibration ultérieure** — principes décrits ; comparaison et équilibrage pratiques non effectués. |
+| P1.12 | Méga-Évolution et Primo-Résurgence (B7) | Conditions, activation, objets requis, formes, compatibilité, restrictions, retours à la forme normale et règles propres au jeu. | **Documenté — contenu et assets à vérifier** — spécifications et catalogues présents ; sélection narrative, droits et tests d'animation restent ouverts. |
+| P1.13 | Compatibilité des transformations et formes (B8) | Compatibilité des formes, transitions, données, capacités, objets et interactions avec les règles de combat. | **Documenté — validation ultérieure** — matrice et spécification présentes ; aucune implémentation n'est validée. |
+| P1.14 | Économie, inventaire et services spécialisés | Poképièces, marché central, bazar, fabrication éventuelle, Mew Caf, services et circulation des objets. | **Documenté en principes — détails à compléter** — règles générales présentes ; catalogues, prix, stocks et disponibilité restent à établir. |
+| P1.15 | Quêtes, progression narrative et gestion de campagne | Journal des quêtes, objectifs, conditions, validation, récompenses, progression du joueur, équipe/PC et services de gestion des Pokémon. | **Partiellement documenté** — principes de quête décrits ; contenu concret et contrôle de complétude des systèmes de gestion à consolider. |
+| P1.16 | Déclinaison fonctionnelle du scénario et du Pokédex régional | Extraire lieux, cartes, connexions, PNJ, dialogues, quêtes, rencontres, espèces, formes, équipes, objets et événements depuis les fichiers du propriétaire. | **En attente du propriétaire** — scénario et Pokédex régional non intégrés au corpus contrôlé ; ne rien inventer. |
+| P1.17 | Audit final de cohérence fonctionnelle | Vérifier contradictions, règles manquantes, dépendances, exceptions, termes et critères d'acceptation ; mettre à jour l'index. | **En cours** — plusieurs audits existent ; corrections croisées et clôture globale non terminées. |
+
+### 2.1 Références centrales P1
+
+- [Audit de complétude des systèmes généraux](GENERAL_SYSTEMS_DOCUMENTATION_COMPLETENESS_AUDIT.md)
+- [Spécification exploration et systèmes hors combat](EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md)
+- [Audit de complétude du combat Gen 9](battle/GEN9_BATTLE_DOCUMENTATION_COMPLETENESS_AUDIT.md)
+- Dossier [battle](battle/) : spécifications B1–B8 et documents mécaniques spécialisés.
+
+### 2.2 Critères de clôture P1
+
+P1 ne sera déclarée terminée que lorsque :
+1. les 17 sous-étapes ont un statut de sortie explicite ;
+2. les règles générales ne présentent plus de contradiction connue ;
+3. les règles propriétaires sont distinguées des propositions et paramètres ouverts ;
+4. les systèmes de combat et hors combat sont reliés sans doublons contradictoires ;
+5. les éléments dépendant du scénario/Pokédex sont intégrés après réception, ou explicitement enregistrés comme dépendance acceptée pour la suite ;
+6. l'audit de complétude est à jour et les documents de référence sont indexés.
+
+Les paramètres dépendant du moteur (dimensions, collisions exactes, formats, performance, etc.) ne bloquent pas la clôture fonctionnelle s'ils sont clairement reportés vers P2/P4/P5.
+
+# 3. P2 — Architecture logique, contrats et sécurité
+
+**Nombre officiel de sous-étapes : 19.**  
+**Objectif de sortie :** architecture logique et contrats cohérents, frontières de responsabilité explicites, exigences traçables, risques connus et décisions ouvertes attribuées. P2 ne choisit pas à elle seule le moteur définitif et ne réalise aucun POC.
+
+| ID | Sous-étape | Périmètre / livrable attendu | État au 21-12-2026 |
+|---|---|---|---|
+| P2.01 | Transformer les besoins fonctionnels en exigences techniques | Matrice des exigences, identifiants stables, priorités, dépendances, source fonctionnelle et preuve future attendue. | **Terminé comme matrice initiale** — TECHNICAL_REQUIREMENTS_MATRIX existe ; enrichissements et traçabilité se poursuivent. |
+| P2.02 | Architecture logique indépendante du moteur | Couches, modules, flux, commandes, événements, données et principes d'indépendance vis-à-vis du moteur. | **Documenté** — LOGICAL_GAME_ARCHITECTURE existe ; alignement à maintenir. |
+| P2.03 | Responsabilités et frontières entre domaines | Propriétaires des données et mutations, contrôles d'autorisation, frontières client/jeu/services, absence de double écriture. | **Documenté — points ouverts** — matrice publiée ; coordination distribuée et révocation restent à arbitrer. |
+| P2.04 | Modèles de données métier | Modèles compte, profil, appareil, session, campagne, Pokémon, équipe, inventaire, monde, quête et référentiels. | **Partiellement documenté** — modèle compte/profil/sauvegarde et architecture logique existent ; certains modèles détaillés restent à consolider. |
+| P2.05 | Persistance, sauvegardes et cycle de vie des données | Données locales/cloud, révisions, promotion, restauration, migration, conflits, hors-ligne, suppression, export et rétention. | **Documenté — décisions ouvertes** — modèle et cycle de vie publiés ; stockage, transactions physiques, rétention et seuils restent non choisis. |
+| P2.06 | Contrats conceptuels clients ↔ services | Opérations, enveloppes, erreurs, événements, authentification, autorisation, idempotence, versionnement et observabilité. | **Documenté — revue croisée continue** — contrat publié ; protocoles et schémas définitifs non sélectionnés. |
+| P2.07 | Identité, comptes, profils et autorisations | Sessions, installations, propriété des profils, quota de trois profils, création/suppression, révocation et opérations sensibles. | **Documenté — revue IA2 reçue, réserves à traiter** — contrat, menaces et rapport IA2 existent ; arbitrages et raccordements correctifs restent nécessaires. |
+| P2.08 | Synchronisation cloud et cohérence multi-appareils | Révisions, synchronisation, conflits, reprise, fonctionnement dégradé, import/export et intégrité des sauvegardes. | **Documenté en partie — à consolider** — invariants et parcours conceptuels décrits ; mécanismes techniques et preuves restent ouverts. |
+| P2.09 | Architecture des échanges Pokémon | Invitations, réservation/transaction, validation, transfert atomique, reprise, anti-doublon et cohérence des profils. | **Contrats conceptuels présents — approfondissement requis** — opérations décrites ; garanties techniques et preuves restent à fermer. |
+| P2.10 | Autorité et architecture des combats en ligne | Autorité par combat, admission, commandes, séquences, RNG, journal/snapshots, reprise, résultat et commit de récompense. | **Contrat détaillé documenté — réserves à traiter** — contrat et raccordements publiés ; revue IA2 relève notamment un écart B4 Multi Exp et des points de concurrence/idempotence. |
+| P2.11 | Présence parallèle et confidentialité sociale | Avatars visibles, liste blanche, consentement, visibilité, blocage, invitations et isolation stricte des campagnes. | **Documenté en principes — détails ouverts** — invariant décrit ; règles de visibilité et cycle de vie à finaliser. |
+| P2.12 | Sessions locales Android (Wi-Fi et Bluetooth) | Modèle hôte/client local, découverte, sécurité, synchronisation, déconnexion et limites navigateur/Android. | **Exigences identifiées — conception à compléter** — Wi-Fi prioritaire à étudier, Bluetooth optionnel ; aucune faisabilité démontrée. |
+| P2.13 | Exigences non fonctionnelles et risques | Performance, mémoire, compatibilité, accessibilité, taille, chargement, réseau, coûts, maintenance et exploitation. | **Documenté — seuils non fixés** — registre de risques présent ; arbitrages propriétaire et mesures futures nécessaires. |
+| P2.14 | Modèles de menaces et architecture de sécurité | Actifs, acteurs, frontières de confiance, menaces, contrôles, journaux, secrets, anti-rejeu et preuves futures. | **Documenté — validation pratique ultérieure** — modèles de menaces publiés ; contrôles techniques non testés. |
+| P2.15 | Compatibilité architecturale des ressources et données | Formats, chargement, animations, cartes, UI, audio, provenance/licences et adaptation au pipeline futur. | **Partiellement documenté** — audits présents ; certaines provenances, conversions et compatibilités restent à vérifier. |
+| P2.16 | Architecture technique provisoire et comparaison des candidats | Déclinaison candidate moteur/backend/combat, critères éliminatoires, dépendances, coûts, risques et solutions de repli. | **Référence provisoire documentée, non validée en pratique** — GDevelop + Nakama + candidat Showdown sont la référence de travail ; pas le choix définitif P4. |
+| P2.17 | Registre des décisions et arbitrages propriétaire | Décisions établies, principes proposés, orientations provisoires, questions ouvertes, responsable et preuve nécessaire. | **En cours** — registre publié et enrichi ; plusieurs arbitrages et seuils restent ouverts. |
+| P2.18 | Revues indépendantes IA2 et réconciliation | Revue des contrats et matrices, réception des rapports, classification des réserves, corrections et vérification documentaire. | **En cours** — revues Battle Authority et Identité/Profils reçues ; réserves à traiter. Lia numéro deux attend de nouvelles instructions selon le propriétaire. |
+| P2.19 | Audit final et clôture de l'architecture documentaire | Vérifier exigences, contrats, frontières, menaces, fermer ou attribuer chaque écart et préparer la décision P4/P5. | **À faire** — cohérence globale et risques bloquants non déclarés clos. |
+
+### 3.1 Références centrales P2
+
+- [Plan de travail de la phase architecture](architecture/ARCHITECTURE_PHASE_WORKPLAN.md)
+- [Architecture logique](architecture/LOGICAL_GAME_ARCHITECTURE.md)
+- [Matrice des exigences techniques](architecture/TECHNICAL_REQUIREMENTS_MATRIX.md)
+- [Contrats clients/services](architecture/CLIENT_SERVICE_CONTRACTS.md)
+- [Modèle compte/profil/sauvegarde](architecture/ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md)
+- [Cycle de vie des données et cohérence](architecture/PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md)
+- [Matrice des responsabilités et frontières](architecture/DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md)
+- [Registre des décisions d'architecture](architecture/ARCHITECTURE_DECISION_REGISTER.md)
+- [Exigences non fonctionnelles et risques](architecture/NON_FUNCTIONAL_REQUIREMENTS_AND_RISK_REGISTER.md)
+- [Contrat détaillé Battle Authority](architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md)
+- [Modèles de menaces](architecture/BATTLE_AUTHORITY_SECURITY_THREAT_MODEL.md) et (architecture/IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md)
+- [Revue IA2 Identité/Profils](architecture/IA2_IDENTITY_PROFILE_AUTHORIZATION_REVIEW.md)
+- [Revue IA2 Battle Authority](architecture/IA2_BATTLE_AUTHORITY_CONTRACT_REVIEW.md)
+
+### 3.2 Critères de clôture P2
+
+P2 ne sera déclarée terminée que lorsque :
+1. les exigences importantes ont une source, un propriétaire logique et un critère de vérification ;
+2. les domaines et frontières de responsabilité ne se contredisent pas ;
+3. les contrats critiques couvrent identité, profils, sauvegardes, synchronisation, échanges, combat en ligne et présence ;
+4. les menaces critiques ont des contrôles proposés et des preuves futures définies ;
+5. les réserves IA2 ont été acceptées, corrigées ou explicitement arbitrées ;
+6. les décisions techniques ouvertes sont consignées avec leur responsable et leur phase de résolution ;
+7. aucune hypothèse provisoire n'est présentée comme une technologie validée ;
+8. l'audit final de cohérence est publié.
+
+# 4. Relation entre P1, P2 et les autres phases
+
+- P1 définit **ce que le jeu doit faire** et les règles visibles par le joueur.
+- P2 définit **comment les responsabilités, les données et les échanges doivent être structurés**, sans imposer prématurément le moteur définitif.
+- P3 fournit les contenus concrets (scénario, Pokédex régional, cartes, personnages et ressources).
+- P4 tranche le moteur et la pile technique finale.
+- P5 seulement permet les validations pratiques/POC autorisés.
+
+P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigence P2 ; une contrainte P2 peut signaler une règle P1 impossible ou ambiguë. Toute modification doit être répercutée dans les deux registres sans changer leurs identifiants.
+
+# 5. Règle de mise à jour
+
+À chaque bilan :
+- conserver exactement les 17 identifiants P1.01–P1.17 ;
+- conserver exactement les 19 identifiants P2.01–P2.19 ;
+- mettre à jour uniquement les statuts, les preuves et les notes ;
+- ajouter une nouvelle sous-étape seulement si une lacune réelle n'entre dans aucune sous-étape actuelle ;
+- consigner toute fusion/suppression et son motif ;
+- ne jamais compter un rapport IA2 comme une validation technique, ni une spécification comme une fonctionnalité développée.
+
+## 6. Historique
+
+- **2026-12-21 — Version 1.0 :** création des décompositions stables P1 (17 sous-étapes) et P2 (19 sous-étapes), à partir du corpus documentaire présent dans le dépôt et du plan de travail architecture existant.
