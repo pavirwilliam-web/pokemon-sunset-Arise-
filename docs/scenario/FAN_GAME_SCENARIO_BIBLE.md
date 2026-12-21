@@ -243,10 +243,7 @@ une zone automnale. Il y a 5 villes.
  Hoéna              Pierre Rochard       Lisière de la jungle   1
 
 
-Ordre des visites (en cours de définition). 1. Unovar. 2. Johtomne, la ville de Peter. La
-troisième ville n’est pas décidée, ni l’ordre des deux autres. Port-Brume (les docks) et Val-
-Cendre (le quartier thermique) sont des lieux de la troisième ville, sous des noms
-provisoires.
+Ordre officiel des visites : Unovar → Johtomne → Hoéna → Cantoroc → Sinneige. Port-Brume (les docks) et Val-Cendre (le quartier thermique) restent des noms provisoires de lieux de Hoéna.
 
 
 
@@ -364,8 +361,7 @@ retrouve l'intégralité de ses souvenirs et de ses pouvoirs. Le procédé exact
 d'effacement et les modalités de restauration ne sont pas détaillés.
 
 Trois stèles originelles, dans les temples de Dialga, de Palkia et de Giratina, sont
-accessibles dès le début de l’aventure. Celle de Giratina mentionne Percupio, l’ancêtre de
-Cynthia.
+deviennent accessibles lorsque le héros atteint l’Île Centrale ; elles ne sont pas accessibles dès le début de l’aventure. Celle de Giratina mentionne Percupio, l’ancêtre de Cynthia.
 
 
 
@@ -522,8 +518,8 @@ dans le même combat. Il le met au niveau d’une méga.
 
 Les choix
  1. La ville en crise : soutenir ceux qui veulent rester ou partir.
- 2. Le légendaire scellé : le libérer, le protéger ou l’utiliser.
- 3. Deux attaques à la fois : sauver une communauté ou une plaque.
+ 2. Le légendaire scellé : le libérer ou le laisser scellé.
+ 3. (Choix abandonné selon DEC-SC-11 : sauver une communauté ou une plaque.)
  4. Choix final : rentrer, ou rester et défendre.
 
 
@@ -3037,13 +3033,10 @@ La jonction (J).
 
 
 15. Reste à décider
- • L’ordre des villes après Unovar et Johtomne, et la troisième ville.
  • Les noms définitifs de Port-Brume et de Val-Cendre.
- • Comment le héros convainc Mewtwo.
  • Le niveau d’obéissance de départ.
- • Ce qui se passe entre le début et la fin pour les choix 1 à 3.
- • Quand et où le héros obtient chaque capacité (Coupe, Surf, Éclate-roc, Force,
-   Cascade, Plongée, Vol, Escalade) une fois le monde sauvage déroulé.
+
+Les autres points de cette ancienne liste sont résolus par les décisions canoniques DEC-SC-04, DEC-SC-11, DEC-SC-12 et DEC-SC-14.
 
 
 
