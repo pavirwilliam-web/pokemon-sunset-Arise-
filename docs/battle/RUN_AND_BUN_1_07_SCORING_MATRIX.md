@@ -102,7 +102,7 @@ Les deux profils doivent partager le même moteur légal, le même état de comb
 ## 8. Prochaines preuves nécessaires
 
 - Comparer les tableaux exacts du guide Croven à chaque famille de score, et non seulement à la réimplémentation.
-- Vérifier séparément la feuille Google Sheets de sélection post-K.-O.
+- Construire des fixtures chiffrées pour les scores post-K.-O. (+5 à −1), les deux exceptions, les égalités de score et l'ordre d'équipe.
 - Construire des fixtures chiffrées pour chaque seuil de soin (40/50/66/70/85/100 %), vitesse, priorité, K.-O., égalité de score et statut.
 - Tester les attaques multi-coups, coups critiques, immunités et rolls de dégâts nuls.
 - Définir les règles doubles uniquement après validation de B1 et des scénarios doubles.
@@ -165,18 +165,42 @@ En conséquence, aucun score de switch-in ni aucune politique de changement volo
 
 - Les lignes ci-dessus sont des **observations du code communautaire** ; elles ne deviennent pas automatiquement des règles officielles Run & Bun.
 - Plusieurs commentaires sont explicitement des suppositions, souvenirs ou TODO du contributeur (Encore, Flame Charge, certains setup défensifs, Coaching, soin solaire, doubles).
-- La suite doit auditer les fonctions de switch et de sélection post-K.-O., puis confronter le résultat à la feuille de calcul et au guide Croven.
+- Le scoring post-K.-O. est maintenant transcrit depuis la feuille originale ; la politique de switch volontaire demeure une branche distincte à auditer et à tester.
 - Le code communautaire possède des dépendances et hypothèses de format qui ne sont pas équivalentes à Sunset Arise Gen 9.
 - Aucun test pratique, benchmark ni validation dans le jeu n'est revendiqué par cet ajout.
 
 
 ### 12.1 Résultat de l'audit du dépôt sur le switch post-K.-O.
 
-L'audit complémentaire du dépôt communautaire confirme une limite importante : le README classe explicitement **Post-KO switch-in AI** et **Switch percentage** parmi les éléments non terminés (liste TODO du README, lignes 112–113 dans la version auditée). La recherche de fonctions de switch dans `calc/src/ai.ts` n'a pas identifié de moteur de sélection de remplaçant ; ce fichier décrit principalement la distribution de choix d'attaques.
+L'audit du dépôt communautaire confirme que son README classe explicitement **Post-KO switch-in AI** et **Switch percentage** parmi les éléments non terminés. La recherche dans `calc/src/ai.ts` n'a pas identifié de moteur complet de sélection du remplaçant ; ce fichier décrit principalement la distribution de choix d'attaques. La feuille de calcul originale est donc une preuve distincte et nécessaire.
 
-Conséquences :
-- le dépôt ne fournit pas, à ce stade, une règle complète et vérifiable de choix du Pokémon entrant après K.-O. ;
-- il serait incorrect d'inventer un ordre de switch ou une probabilité d'entrée et de les attribuer à Run & Bun 1.07 ;
-- la feuille Google Sheets post-K.-O. référencée dans le dossier de provenance devient indispensable pour reconstruire ce sous-système ;
-- jusqu'à cette confrontation, le profil 2 peut être fidèle sur les familles d'attaques auditées, mais sa fidélité globale au switch post-K.-O. reste non démontrée ;
-- Sunset Arise doit définir sa propre règle de remplacement à partir des Pokémon adverses effectivement disponibles et des informations du joueur révélées, sans inspection de l'équipe cachée.
+### 12.2 Règle post-K.-O. retrouvée dans la feuille originale
+
+**Source primaire distincte :** [Post-KO Switch-in AI — Google Sheets](https://docs.google.com/spreadsheets/d/12lf3HKbiAaMdpIK6caS2n3mA0CE4RJtOfMtpy7zpHgc/edit), onglet/document intitulé « Post-KO Switch-in AI ». Le contenu des cellules est également reproduit dans le miroir [PokemonRunAndBunHelper — Post-KO Switch-in AI.txt](https://github.com/pranavmenonx/PokemonRunAndBunHelper/blob/main/Post-KO%20Switch-in%20AI.txt) et dans [Seatgem — Post-KO Switch-in AI](https://seatgem.com/2023/03/pokemon-run-bun-post-ko-switch-in-ai.html).
+
+La feuille indique que, lorsqu'un Pokémon de l'IA doit entrer (après un K.-O. ou situation similaire), l'IA calcule le score de chacun de ses Pokémon éligibles face au Pokémon du joueur actuellement actif. Elle choisit le score maximal ; en cas d'égalité, elle prend le premier Pokémon dans l'ordre de l'équipe.
+
+| Score | Condition de la feuille | Lecture opérationnelle |
+|---:|---|---|
+| +5 | Le Pokémon IA est plus rapide et met le Pokémon joueur K.-O. en un coup. | Priorité maximale à une entrée capable d'éliminer immédiatement tout en agissant avant. |
+| +4 | Le Pokémon IA est plus lent, met K.-O. en un coup et ne se fait pas lui-même mettre K.-O. en un coup. | Entrée létale mais plus lente, à condition de survivre au coup adverse. |
+| +3 | Le Pokémon IA est plus rapide et inflige davantage de dégâts qu'il n'en reçoit ; les dégâts sont comparés en pourcentage, pas en valeurs brutes. | Avantage d'échange favorable avec vitesse. |
+| +2 | Le Pokémon IA est plus lent et inflige davantage de dégâts qu'il n'en reçoit ; comparaison en pourcentage. | Avantage d'échange favorable sans avantage de vitesse. |
+| +1 | Le Pokémon IA est plus rapide. | Avantage de vitesse sans condition supérieure validée. |
+| 0 | Cas par défaut. | Aucun des cas précédents n'est satisfait. |
+| −1 | Le Pokémon IA est plus lent et se fait mettre K.-O. en un coup. | Entrée défavorable. |
+
+**Cas particuliers explicitement listés :** Métamorph (Ditto) reçoit +2 ; Qulbutoké et Wynaut reçoivent +2 tant qu'ils ne sont pas plus lents que le Pokémon joueur et ne sont pas mis K.-O. en un coup.
+
+**Portée et réserves :** la feuille documente le classement des remplaçants après K.-O. ; elle ne décrit pas à elle seule toutes les conditions d'éligibilité du moteur de combat (Pokémon déjà K.-O., choix forcés, effets de pivot, etc.). Les calculs de dégâts, les PV courants, les priorités, les égalités de vitesse et les interactions Gen 9 doivent être définis/testés côté Sunset Arise. La comparaison en pourcentage est explicitement confirmée pour les cas +3/+2, mais la feuille ne détaille pas ici les formules de dégâts ou les règles d'arrondi.
+
+### 12.3 Ne pas confondre le switch post-K.-O. et le switch volontaire
+
+La feuille post-K.-O. ne doit pas être utilisée comme preuve suffisante du switch volontaire en plein tour. Le guide Croven décrit séparément un switch volontaire rare, soumis à des conditions de coups inefficaces (score ≤ −5), existence d'un remplaçant satisfaisant le filtre de survie/vitesse et PV du remplaçant au-dessus de 50 %, puis une chance de switch de 50 %. Le Pokémon choisi réutilise la logique post-K.-O., avec une restriction d'éligibilité supplémentaire. Cette politique doit rester une règle distincte dans le moteur et ses tests ; les détails de l'itération du filtre et les éventuels bugs décrits dans le guide doivent être vérifiés contre le texte primaire avant implémentation.
+
+Conséquences pour Sunset Arise :
+- le profil fidèle peut désormais reproduire le classement post-K.-O. documenté, sous réserve d'adaptation Gen 9 et de tests ;
+- il faut implémenter deux fonctions séparées : `scorePostKOSwitchIn()` et `shouldVoluntarySwitch()` ;
+- le tie-break post-K.-O. est le premier Pokémon dans l'ordre de l'équipe, pas un tirage aléatoire ;
+- aucun des deux profils ne doit consulter l'équipe cachée du joueur : seuls le Pokémon adverse actif et les éléments effectivement révélés entrent dans les calculs ;
+- les règles de switch volontaire restent à confronter au guide et ne doivent pas être déduites de la feuille post-K.-O.
