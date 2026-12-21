@@ -140,3 +140,8 @@ Le roster propriétaire des formes Méga/Primo relève de P1.12. P1.13 couvre la
 ### P1.10 — complément des vecteurs Multi Exp
 
 B4 §2.2.3 ajoute une table conditionnelle couvrant 1 à 5 réservistes pour X=1 000 et X=4 339, ainsi qu'une séquence illustrative sur deux K.-O. qui montre la réévaluation des réservistes à chaque K.-O. Les résultats restent conditionnels à l'approbation de floor, du reliquat et de s = 1 ; aucun résultat n'est présenté comme règle approuvée ou test moteur.
+
+
+### Mise à jour P1.11 — harmonisation de B5 §8.2 avec le fixture d'observation
+
+La vérification du fixture P2 `BA-FX-B5-OBSERVATION-DEFAULT-01` a mis au jour une phrase obsolète dans B5 §8.2. Elle a été remplacée pour confirmer que la connaissance complète préalable de l'équipe est inactive par défaut et nécessite un scouting explicitement autorisé par le propriétaire. Le fixture V1.2 est cohérent avec cette frontière par défaut, mais son manifeste cite l'ancien blob SHA B5 : le responsable P2 doit le rafraîchir après cette correction. P1.11 reste ouverte pour l'arbitrage de la politique avancée et les paramètres de profils.
