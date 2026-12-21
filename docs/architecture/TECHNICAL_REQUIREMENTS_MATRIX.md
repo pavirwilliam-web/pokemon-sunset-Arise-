@@ -275,3 +275,12 @@ Le principe de liste blanche est établi dans le modèle de persistance §14.12 
 | SAVE-13 | Une opération de synchronisation dont le résultat est inconnu ne doit jamais être considérée comme échouée sur la seule absence de réponse ou de statut. Le client conserve la même intention/clé/empreinte, distingue absence prouvée, état inconnu et indisponibilité de consultation, et bloque tout rejeu automatique lorsque la garantie de déduplication est expirée ou inconnue. | Protocole cloud sync §16 ; client/services §30 ; persistance §7.1. | Garantie documentaire ; rétention et preuves physiques ouvertes (DEC-46/47). | SYNC-13 à SYNC-17 : timeout, statut indisponible, expiration de preuve, non-acceptation prouvée et clé réutilisée avec autre empreinte. |
 
 SAVE-13 complète SAVE-03, SAVE-04, SAVE-07, SAVE-11 et SAVE-12. Elle ne fixe ni durée de déduplication, ni mécanisme de stockage, ni procédure technique de récupération.
+
+
+## 14. Exigence SAVE-14 — reprise sans perte des flux d'événements
+
+| ID | Exigence | Source | État | Vérification future |
+|---|---|---|---|---|
+| SAVE-14 | Le client ne doit avancer un curseur que pour une séquence contiguë dont l'état correspondant est récupérable localement. Les instantanés doivent être liés à un checkpoint cohérent du même flux ; les trous, curseurs invalides et changements d'époque déclenchent une resynchronisation autoritaire plutôt qu'un saut. Les événements restent des notifications et ne remplacent pas le statut durable du domaine propriétaire. | Protocole cloud sync §17 ; client/services §31 ; persistance §7.2. | Garantie documentaire ; stockage/checkpoint et rétention restent à concevoir. | SYNC-18 à SYNC-24 : doublon, désordre, crash état/curseur, snapshot concurrent, curseur invalide, trou non récupérable et événement non autoritaire. |
+
+SAVE-14 complète SAVE-03, SAVE-04 et SAVE-13. Aucun transport, stockage ou test n'est choisi/réalisé.
