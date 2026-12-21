@@ -171,3 +171,32 @@ Le modèle `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` est maintenant décl
 
 ### Limites
 Cette couverture est contractuelle et logique. Les mécanismes d'identité, durées de session, propagation de révocation, transactions, cryptographie, stockage, journaux et seuils de limitation restent ouverts. SEC-ID-01 à SEC-ID-10 ne sont ni exécutés ni approuvés comme tests ; tout essai pratique requiert un GO distinct.
+
+## 11. Traçabilité des cas d'autorisation — contrat Identité/Profils
+
+Le contrat `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §8 définit les cas de contrôle ID-AUTH-01 à ID-CONC-01. La présente table relie chaque cas à ses exigences, menaces et vérifications futures. Elle complète les regroupements de menaces de §9 sans les remplacer.
+
+| Cas du contrat | Exigence(s) / frontière(s) | Menace(s) liée(s) | Vérification future correspondante | Résultat attendu à préserver |
+|---|---|---|---|---|
+| ID-AUTH-01 — requête sans session valide | NET-01, NET-13 ; CLIENT_SERVICE_CONTRACTS §§4, 5.1, 9, 26 | TH-IDP-01, TH-IDP-02 | SEC-ID-01, SEC-ID-02 | Refus de toute lecture/écriture protégée ; aucune donnée de profil divulguée. |
+| ID-AUTH-02 — compte A cible le profil B | NET-02, NET-10, SAVE-01 ; CLIENT_SERVICE_CONTRACTS §§5.2, 9, 26 | TH-IDP-03, TH-PRO-01 | SEC-ID-01, SEC-ID-04 | Refus fondé sur la relation propriétaire-profil, même si l'identifiant est connu. |
+| ID-AUTH-03 — compte/propriétaire falsifié par le client | NET-01, NET-13 ; CLIENT_SERVICE_CONTRACTS §§3–4, 26 | TH-IDP-03, TH-IDP-06 | SEC-ID-01, SEC-ID-09 | Le compte authentifié provient de la session vérifiée ; les champs de propriétaire client ne donnent aucun droit. |
+| ID-PROF-01 — quatrième profil | NET-02, SAVE-01 ; PERSISTENCE §§3.2, 6 | TH-PRO-02 | SEC-ID-03 | Refus lorsque trois profils actifs sont déjà comptabilisés. |
+| ID-PROF-02 — deux créations pour une place | NET-02, NET-14 ; CLIENT_SERVICE_CONTRACTS §§5.2, 8, 15.2 | TH-PRO-02 | SEC-ID-03 | Au plus une création acceptée ; aucune fenêtre de dépassement du quota. |
+| ID-PROF-03 — répétition de la même création | NET-02, NET-14 ; CLIENT_SERVICE_CONTRACTS §§3–4, 8 | TH-PRO-02, TH-SAV-02 | SEC-ID-03, SEC-ID-05 | Une seule mutation durable ; la répétition retrouve le résultat de l'opération initiale. |
+| ID-PROF-04 — suppression ciblée | NET-02, NET-10, SAVE-01 ; PERSISTENCE §§3.2, 6 | TH-PRO-03 | SEC-ID-04 | Seul le profil explicitement ciblé change d'état ; les autres profils restent intacts. |
+| ID-SESS-01 — session révoquée réutilisée | NET-01, NET-13, NET-14 ; CLIENT_SERVICE_CONTRACTS §§5.1, 15.1, 26 | TH-IDP-01, TH-IDP-02 | SEC-ID-02 | Refus selon le délai maximal de propagation qui devra être arbitré et mesuré. |
+| ID-SESS-02 — installation révoquée | NET-01, NET-13 ; CLIENT_SERVICE_CONTRACTS §§5.1, 15.1, 26 | TH-IDP-02, TH-IDP-05 | SEC-ID-02 | L'installation ne peut ouvrir une nouvelle session protégée ; compte et profils sont conservés. |
+| ID-PRIV-01 — présence demandant une donnée de campagne | NET-09, NET-10, NET-11, NET-12, NET-15 ; PERSISTENCE §§2, 8 | TH-PRO-04, TH-IDP-03 | SEC-ID-08 | Aucune campagne, équipe, PC, inventaire ou monnaie ne traverse la frontière de présence. |
+| ID-CONC-01 — modifications concurrentes | NET-02, NET-03, NET-04, NET-14 ; PERSISTENCE §§4–7 | TH-SAV-02, TH-SAV-03, TH-SAV-06 | SEC-ID-05 | Conflit explicite ou sérialisation cohérente ; jamais d'écrasement silencieux. |
+
+### 11.1 Vérification de couverture et écarts restants
+
+- Les trois cas ID-AUTH couvrent l'absence de session, l'accès inter-compte et la falsification de contexte ; ils ne remplacent pas les parcours de récupération et de liaison d'identité, qui restent associés à TH-IDP-04 et TH-IDP-05.
+- Les quatre cas ID-PROF couvrent le quota, la concurrence, l'idempotence et la suppression ciblée. La politique de comptabilisation des profils archivés, supprimés ou en récupération reste ouverte au contrat §9.
+- Les deux cas ID-SESS ne suffisent pas à définir une garantie chiffrée de révocation. Le délai maximal, la rotation, la détection de réutilisation et les sessions déjà émises doivent être arbitrés avant les essais SEC-ID-02.
+- ID-PRIV-01 couvre une fuite via présence, mais la revue devra aussi examiner erreurs, notifications, journaux et diagnostics, conformément à SEC-ID-08.
+- ID-CONC-01 doit être décliné séparément pour le quota de profils et pour les révisions de sauvegarde : les invariants métier sont communs, mais les autorités et transactions ne sont pas nécessairement les mêmes.
+- Les cas ID-AUTH/PROF/SESS/PRIV/CONC sont des critères documentaires futurs ; aucun n'a été exécuté. La sécurité Wi-Fi/Bluetooth Android reste hors de cette matrice.
+
+**Statut :** raccordement documentaire des onze cas du contrat Identité/Profils aux exigences NET/SAVE, aux menaces TH-IDP/TH-PRO/TH-SAV et aux vérifications SEC-ID. Les choix techniques, politiques ouvertes et validations pratiques restent non résolus.
