@@ -1,0 +1,206 @@
+# B5 — Comparaison tactique Run & Bun 1.07 / Sunset Arise
+
+**Responsable :** P2 / ChatGPT  
+**Date :** 21 décembre 2026  
+**Statut :** analyse comparative documentaire, non arbitrée fonctionnellement.  
+**Sources principales :**
+- Croven, *Pokémon Run and Bun (1.07) AI document* : https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07
+- Nuzlocke Atlas, *Pokémon Run & Bun 1.07: rules and docs* (version indiquée 1.07, dernière vérification affichée le 4 décembre 2026) : https://nuzlockeatlas.com/run-and-bun/
+- Copie textuelle du barème Post-KO : https://github.com/pranavmenonx/PokemonRunAndBunHelper/blob/main/Post-KO%20Switch-in%20AI.txt
+- Spécification fonctionnelle Sunset Arise : [GEN9_ADVENTURE_OPPONENT_AI.md](../battle/GEN9_ADVENTURE_OPPONENT_AI.md)
+- Matrice tactique P2 : [B5_AI_TACTICAL_DECISION_MATRIX.md](B5_AI_TACTICAL_DECISION_MATRIX.md)
+- Matrice d'accès B5 : [B5_AI_INFORMATION_ACCESS_MATRIX.md](B5_AI_INFORMATION_ACCESS_MATRIX.md)
+
+## 0. Résumé exécutif
+
+Cette analyse compare les comportements documentés de Run & Bun 1.07 avec les exigences B5. Elle distingue cinq étapes : (1) qualification des sources et du modèle, (2) barème offensif, (3) actions non offensives, (4) remplacements et changements, (5) écarts, risques et décisions à transmettre à P1.
+
+**Résultat majeur :** Run & Bun ne repose pas sur un unique poids global. Son guide décrit un système additif : score de base, bonus conditionnels, pénalités, parfois contrôles probabilistes, puis sélection du score maximal. Les remplacements après K.-O. utilisent une routine distincte à score discret de -1 à +5 et un départage par ordre d'équipe. Le changement volontaire utilise encore un filtre préalable distinct, puis le classement Post-KO.
+
+**Aucun score de Run & Bun n'est adopté automatiquement pour Sunset Arise.** P1 conserve l'arbitrage des comportements et des deux profils d'IA demandés. P2 fournit la comparaison, les frontières de données et les exigences de traçabilité.
+
+## Étape 1 — Qualifier le modèle Run & Bun et la preuve disponible
+
+### 1.1 Architecture observée
+
+| Dimension | Run & Bun 1.07 documenté | Conséquence pour Sunset Arise |
+|---|---|---|
+| Sélection d'action | Évalue chaque action/move et choisit le score maximal. | Compatible avec le pipeline B5 « candidats légaux → scoring → sélection ». |
+| Égalités d'action | Choix aléatoire parmi les actions à score égal. | Politique possible, mais doit utiliser le RNG autoritatif et être explicitement choisie. |
+| Double | Évalue chaque couple attaque-cible possible et choisit le meilleur. | Confirme que le double doit scorer les couples et interactions conjointement. |
+| Connaissance du joueur | Le guide indique que l'IA connaît dès le début les stats, attaques et talents de toute l'équipe du joueur. | Non transférable par défaut : B5 Sunset Arise interdit la connaissance cachée et laisse le scouting avancé en attente d'arbitrage. |
+| Scores non offensifs | Le guide indique +6 comme score de base général de la plupart des actions non offensives, avec exceptions propres aux actions. | Ne pas traiter +6 comme une constante universelle ; la documentation comporte des exceptions et des scores spécifiques. |
+| Actions inutiles | Un filtre retire les actions manifestement inutiles (ex. pièges déjà présents, statut déjà appliqué). | B5 doit conserver un filtre de légalité/inefficacité distinct du scoring. |
+| Exhaustivité | L'auteur précise que le guide n'est pas exhaustif et peut contenir des erreurs/omissions. | Toute valeur est une référence documentaire, non une vérité exhaustive ni une preuve du code source. |
+
+### 1.2 Hiérarchie de confiance
+
+1. **Guide Croven 1.07 :** source principale des règles de score des actions et de la politique de switch volontaire ; l'auteur la présente comme non exhaustive.
+2. **Nuzlocke Atlas :** index/version de la documentation et confirmation synthétique de l'architecture générale ; utile pour provenance/version.
+3. **Copie textuelle Post-KO :** retranscription du barème de remplacement, corroborée par la référence au tableur Post-KO sur Nuzlocke Atlas ; source secondaire, non code source.
+4. **Aucune source consultée ici ne constitue une preuve d'exécution, un dump du code runtime ou un benchmark contrôlé.**
+
+## Étape 2 — Comparer le scoring offensif et ses conditions
+
+### 2.1 Barème offensif générique rapporté
+
+| Cas | Score de base rapporté | Bonus/condition |
+|---|---:|---|
+| Meilleure attaque en dégâts calculés | +6 (≈80 %) ou +8 (≈20 %) | Les dégâts sont calculés avec un jet de dégâts aléatoire pour les attaques considérées. Si plusieurs attaques sont à égalité au plus haut dégât, elles peuvent toutes recevoir ce statut. |
+| K.-O. par l'IA plus lente | +9 (≈80 %) ou +11 (≈20 %) | Valeur totale rapportée pour slow kill. |
+| K.-O. par l'IA plus rapide | +12 (≈80 %) ou +14 (≈20 %) | Valeur totale rapportée pour fast kill ; les égalités de vitesse sont considérées comme favorables à l'IA par ce guide. |
+| Bonus de capacité après K.-O. | +1 | Moxie, Beast Boost, Chilling Neigh ou Grim Neigh, selon les conditions documentées. |
+| Priorité défensive | +11 additionnel dans le cas décrit | Lorsque l'IA est plus lente et serait mise K.-O. par le joueur ; les attaques prioritaires peuvent recevoir ce bonus. |
+| Attaque à forte chance de critique super efficace | +1 dans 50 % des cas décrits | Bonus conditionnel, pas garanti. |
+
+**Précaution d'interprétation :** +9/+11 et +12/+14 sont les scores de kill présentés par le guide. Il ne faut pas additionner une deuxième fois un bonus de kill déjà incorporé dans ces totaux. Les bonus explicitement additionnels (talent, priorité, effets spéciaux) restent séparés.
+
+### 2.2 Exemples d'actions offensives à traitement spécial
+
+| Famille | Traitement documenté | Limite de reprise |
+|---|---|---|
+| Attaques de piégeage avec dégâts (Whirlpool, Fire Spin, Sand Tomb, Magma Storm, Infestation…) | Le guide donne un traitement de meilleure attaque +6/+8 selon le cas. | Revalider l'effet et la disponibilité en Gen 9 Sunset Arise. |
+| Réduction de vitesse avec dégâts (Icy Wind, Electroweb, Rock Tomb, Mud Shot, Low Sweep) | Règles spéciales selon l'effet de réduction, les talents qui empêchent/renversent la baisse et le format double ; l'attaque meilleure en dégâts conserve le barème générique. | La source contient des branches conditionnelles ; ne pas simplifier en bonus universel. |
+| Baisse offensive garantie (Trop Kick, Skitter Smack…) | Score ajusté selon le type de statistique, la cible et le fait qu'elle dispose d'attaques correspondantes ; règles particulières en double. | Le bonus dépend de la cible et de la branche du guide. |
+| Acid Spray et baisse de Déf. Spé. de deux rangs | Le guide indique un bonus spécifique additionnel +6, cumulable avec le scoring offensif normal. | Exemple clair du modèle additif ; confirmer que la mécanique et la valeur existent dans le corpus du jeu. |
+| Relic Song / actions à IA propre | Exemple du guide : un score spécial +10 peut s'additionner au score générique de K.-O. lent pour produire +13. | Démonstration que le score d'une attaque peut être composé de plusieurs couches ; ne pas copier l'exemple sans l'espèce/capacité correspondante. |
+
+### 2.3 Ce que B5 doit préserver
+
+- Comparer les dégâts calculés et le résultat tactique (K.-O., ordre, survie), pas seulement puissance/type.
+- Conserver une distinction explicite entre score générique et modificateurs propres à une attaque, capacité, talent, objet ou format.
+- Évaluer les attaques prioritaires selon l'ordre réel Gen 9 et les conditions de priorité.
+- Ne pas attribuer un bonus si l'effet est bloqué, immunisé, déjà présent ou impossible.
+- Ne pas convertir l'estimation tactique en modification des dégâts, de la précision ou des règles de combat.
+- Documenter chaque score avec sa condition, sa probabilité éventuelle et sa portée (simple/double).
+
+## Étape 3 — Comparer les actions non offensives
+
+### 3.1 Exemples chiffrés rapportés
+
+| Famille / capacité | Règle rapportée dans le guide | Observation comparative |
+|---|---|---|
+| Pièges : Stealth Rock / Spikes / Toxic Spikes | Premier tour : +8 (25 %) ou +9 (75 %) ; tours suivants : +6 (25 %) ou +7 (75 %) ; réduction si couches déjà posées. | Score conditionné au nombre de couches et à l'état du terrain. |
+| Sticky Web | Premier tour : +9 (25 %) ou +12 (75 %) ; ensuite +6 (25 %) ou +9 (75 %). | Valeur distincte des autres hazards. |
+| Protect / King's Shield | Base +6 ; pénalités/ajustements selon situation, statut, premier tour actif et répétition ; le guide cite une pénalité de -20 dans un cas de répétition. | L'historique d'utilisation peut fortement modifier l'évaluation. |
+| Tailwind | +9 si l'IA ou son partenaire est plus lent qu'un Pokémon joueur présent ; sinon +5. | Valeur de soutien fondée sur le rapport de vitesse en double/terrain. |
+| Trick Room | +10 si l'IA ou son partenaire est plus lent qu'un Pokémon joueur ; sinon +5 ; -20 si déjà actif. | L'état du terrain et les vitesses sont des entrées nécessaires. |
+| Fake Out | +9 dans la situation de premier tour de présence décrite, sous réserve de talents ciblés. | Fortement dépendant du tour d'entrée et de l'éligibilité de la cible. |
+| Helping Hand / Follow Me | Base +6, avec restrictions de combinaison/partenaire. | En double, l'action de soutien doit être évaluée avec celle du partenaire. |
+| Thunder Wave et paralysie équivalente | +8 si la paralysie change le rapport de vitesse ou active une synergie décrite, sinon +7 ; pénalité aléatoire de -1 dans 50 % des cas. | Score probabiliste avec condition de valeur tactique. |
+| Will-O-Wisp | Base +6 ; environ 37 % des évaluations testent des conditions et ajoutent +1 selon attaque physique adverse et/ou Hex ; environ 63 % restent à +6 ; une pénalité indépendante de -1 est aussi décrite dans 50 % des cas. | Plusieurs tirages/conditions peuvent se cumuler ; documenter précisément leur ordre si implémenté. |
+| Sommeil non offensif | Base +6 ; dans 25 % des évaluations, des conditions peuvent ajouter jusqu'à +3 ; 75 % restent à +6. | Les synergies Hex, Dream Eater/Nightmare et immunités sont pertinentes. |
+| Belly Drum | +9 si la cible est incapacitated ; sinon +8 si l'IA survit au K.-O. après le boost ; sinon +4. La baie Sitrus est prise en compte. | Évaluation conditionnée par l'état adverse et la survie après coût de PV. |
+| Agility / Rock Polish / Autotomize | +7 si l'IA est plus lente ; -20 sinon. | Exemple d'action de setup à forte condition de vitesse. |
+| Récupération standard | +7 si la fonction de décision de soin renvoie vrai ; +5 sinon ; -20 à PV max et -6 à partir de 85 % PV. | Le score dépend d'un sous-algorithme de récupération distinct. |
+| Rest | +8 si le soin est jugé utile et condition de sommeil/soutien satisfaite ; +7 si utile sans cette condition ; +5 sinon. | Ne pas fusionner Rest et soins instantanés. |
+| Taunt | +9 dans certains cas (ex. empêcher Trick Room, Aurora Veil/Defog) ; sinon +5. | La cible et sa capacité à agir sont déterminantes. |
+| Counter / Mirror Coat | Base +6 ; -20 si la cible peut mettre K.-O. l'IA sans Sturdy/Sash ; bonus +2 dans des conditions liées au type de dégâts disponibles ; pénalités aléatoires possibles. | Les contres ne sont utiles que si la catégorie de dégâts attendue est compatible. |
+
+### 3.2 Sous-algorithme de soin
+
+Le guide décrit une fonction « Should AI Recover » distincte, avec valeurs de récupération supposées pour les calculs :
+- soins standard : 50 % ;
+- soins météo : 67 % ;
+- Rest : 100 %.
+
+Parmi les conditions documentées : poison toxique de l'IA ou dégâts adverses au moins égaux aux PV restaurés font échouer la décision ; les seuils de PV, la vitesse relative et la possibilité de survivre après soin déterminent ensuite des branches conditionnelles et probabilistes. Le détail est plus long que ce résumé ; ces valeurs ne doivent pas être utilisées comme une formule exhaustive.
+
+### 3.3 Implications pour Sunset Arise
+
+- Le « +6 par défaut » est un point de départ propre à Run & Bun, pas une règle universelle de B5.
+- Les actions de soutien doivent être comparées aux attaques sur une même échelle, avec des conditions d'effet explicites.
+- Les probabilités de bonus doivent être isolées du RNG du combat : le moteur conserve la propriété des tirages et de leur reproductibilité.
+- Les règles Gen 9 de Sunset Arise et les données de rencontre priment sur les exemples externes.
+- Les doubles nécessitent des évaluations combinées : Helping Hand, Follow Me, Tailwind, Trick Room, dégâts de zone et protection alliée ne peuvent pas être scorés comme décisions indépendantes incohérentes.
+
+## Étape 4 — Comparer le remplacement après K.-O. et le changement volontaire
+
+### 4.1 Remplacement après K.-O. (routine distincte)
+
+La copie textuelle du tableur Post-KO décrit un score discret pour chaque réserve contre le Pokémon joueur actuellement actif :
+
+| Score | Condition rapportée |
+|---:|---|
+| +5 | Plus rapide et met K.-O. en un coup. |
+| +4 | Plus lent, met K.-O. en un coup et ne se fait pas mettre K.-O. en un coup. |
+| +3 | Plus rapide et inflige plus de dégâts qu'il n'en reçoit, comparaison en pourcentage. |
+| +2 | Plus lent et inflige plus de dégâts qu'il n'en reçoit, comparaison en pourcentage. |
+| +1 | Plus rapide. |
+| 0 | Valeur par défaut. |
+| -1 | Plus lent et se fait mettre K.-O. en un coup. |
+
+Cas spéciaux rapportés : Ditto +2 ; Wynaut/Wobbuffet +2 s'ils ne sont pas plus lents et ne sont pas mis K.-O. en un coup. Le meilleur score est choisi ; l'égalité est départagée par le premier Pokémon dans l'ordre d'équipe.
+
+**Différence structurante :** ce score de remplacement n'est pas sur la même échelle que le score d'action. Il ne faut ni comparer directement +5 Post-KO à +14 attaque, ni fusionner ces deux moteurs.
+
+### 4.2 Changement volontaire (filtre distinct)
+
+Le guide principal décrit une politique volontaire restrictive, en combat simple :
+1. Toutes les actions disponibles doivent être inefficaces, avec score ≤ -5.
+2. Une réserve doit satisfaire une condition de viabilité : plus rapide sans être mise K.-O. en un coup, ou plus lente sans être mise K.-O. en deux coups.
+3. Le Pokémon actif ne doit pas être sous 50 % PV.
+4. Si ces conditions sont satisfaites, chance de switch de 50 %.
+5. Le choix de la réserve reprend la logique Post-KO, avec exclusion d'une réserve qui échoue au contrôle de viabilité du switch.
+
+La source signale un bug dans le contrôle de vitesse de la réserve : après avoir trouvé un Pokémon plus rapide, les réserves suivantes peuvent être traitées à tort comme plus rapides. Elle indique aussi que le switch volontaire est normalement absent en double, sauf cas particuliers comme Perish Song.
+
+**Séparation obligatoire dans B5 :**
+- le filtre d'éligibilité décide si un switch volontaire est candidat ;
+- le classement Post-KO classe les remplaçants autorisés ;
+- le filtre de légalité moteur décide finalement si le switch est permis.
+
+Le seuil ≤ -5, le seuil de PV 50 %, la chance 50 % et la politique double sont des paramètres/comportements Run & Bun. Ils ne sont pas approuvés pour Sunset Arise.
+
+## Étape 5 — Écarts, décisions P1 et plan de validation
+
+### 5.1 Écarts documentés entre les deux systèmes
+
+| Sujet | Run & Bun 1.07 | Sunset Arise B5 actuel | Écart / action |
+|---|---|---|---|
+| Modèle de score d'attaque | Barème additif avec valeurs et probabilités documentées. | Score multi-critères prévu, coefficients non fixés. | P1 doit choisir les comportements des deux profils ; P2 garde un registre de paramètres versionné. |
+| K.-O. rapide/lent | Valeurs explicites +12/+14 et +9/+11. | K.-O. et ordre d'action cités, sans chiffres. | Définir une comparaison chiffrée Gen 9 seulement après arbitrage P1. |
+| Actions non offensives | Nombreuses règles spécifiques, seuils et probabilités. | Familles couvertes, barème non chiffré. | Construire des cas représentatifs par famille, pas un bonus générique. |
+| Remplacement Post-KO | Score discret -1 à +5, bonus espèces, égalité par ordre d'équipe. | Critères listés, score absent. | P1 arbitre la politique de sélection et les cas spéciaux. |
+| Switch volontaire | Filtre strict, seuils et 50 %, simple seulement en règle générale. | B5 permet un changement si gain tactique, seuils ouverts. | P1 arbitre fréquence, seuils et traitement double. |
+| Information équipe joueur | Équipe complète connue au début du combat selon le guide. | Pas de connaissance complète par défaut ; scouting non approuvé. | Maintenir la frontière d'information Sunset Arise, même si cela diverge de Run & Bun. |
+| Départage action | Aléatoire parmi les scores égaux. | Profil peut autoriser hasard, détails ouverts. | P1 choisit ; P2 garantit isolation et reproductibilité. |
+| Départage Post-KO | Ordre d'équipe stable. | B5 propose un départage stable possible. | Décision P1 ; ne pas confondre avec les égalités d'action. |
+| Exhaustivité / bugs | Guide non exhaustif et bug de switch déclaré. | B5 vise une spécification vérifiable. | Reprendre les mécanismes, pas les défauts ; maintenir provenance et limites. |
+
+### 5.2 Décisions à transmettre à P1 (aucune n'est prise par P2)
+
+1. Le profil tactique « référence Run & Bun » doit-il reprendre les scores génériques +6/+8, +9/+11 et +12/+14, après adaptation aux règles Gen 9 Sunset Arise ?
+2. Le profil tactique « fidèle Run & Bun » doit-il reproduire également les scores particuliers par move, probabilités et pénalités, dans la limite des capacités et données existantes ?
+3. Les actions non offensives doivent-elles reprendre le +6 de base Run & Bun ou avoir un barème Sunset Arise propre ?
+4. Le score Post-KO discret -1 à +5 et le départage par ordre d'équipe sont-ils adoptés, adaptés ou rejetés ?
+5. Les bonus Ditto/Wynaut/Wobbuffet sont-ils pertinents pour le roster Sunset Arise, et les espèces correspondantes existent-elles dans le contenu retenu ?
+6. Le switch volontaire reprend-il le filtre strict (actions ≤ -5, actif ≥ 50 % PV, 50 % de probabilité) ou une autre politique ?
+7. Quelle politique de switch volontaire appliquer en double, sachant que Run & Bun l'évite normalement ?
+8. Quelle connaissance d'équipe est permise à chacun des deux profils ? La règle conservatrice B5 demeure active jusqu'à décision explicite.
+9. Le hasard des scores probabilistes et le départage des actions doivent-ils être séparés du hasard du combat et comment les tests seront-ils reproductibles ?
+
+### 5.3 Plan de validation à préparer après arbitrage
+
+| Lot | Scénarios minimaux | Mesures / preuve attendue |
+|---|---|---|
+| A — dégâts et K.-O. | Meilleur dégât, slow kill, fast kill, égalité de vitesse, priorité, plusieurs attaques K.-O. | Score calculé, action retenue, justification et reproductibilité. |
+| B — précision et risque | Attaque forte imprécise vs attaque fiable ; immunité ; protection ; contrecoup. | Estimation correcte, aucune règle moteur modifiée, zéro action illégale. |
+| C — statuts / setup / soin | Statut immunisé/déjà présent, setup sous menace, soin à différents seuils, Rest, Abri répété. | Branches et pénalités conformes au profil arbitré. |
+| D — terrain / doubles | Hazards existants, Tailwind/Trick Room, Follow Me, Helping Hand, attaques de zone, cible alliée. | Évaluation des couples action-cible et cohérence des deux actions. |
+| E — remplacements | Chaque score -1 à +5, bonus spéciaux, égalité, hazards d'entrée, réserves illégales. | Choix attendu et départage conforme ; aucun Pokémon indisponible envoyé. |
+| F — switch volontaire | Actions toutes inutiles ou une utile, actif sous/au-dessus seuil, réserve fragile/viable, double, Perish Song. | Filtre séparé du classement ; pas de boucle stérile ; probabilité contrôlée. |
+| G — information | Pokémon de banc caché, attaques/talents non révélés, scouting non autorisé, RNG futur. | Aucun champ non autorisé consommé par la décision. |
+
+Ces lots sont un plan de tests, pas des tests exécutés. Il faudra disposer de l'implémentation, de fixtures déterministes, d'une version de paramètres et d'une autorisation de validation pratique.
+
+## 6. Conclusions P2
+
+- Le scoring des actions et le scoring des remplacements sont deux sous-systèmes distincts.
+- Le switch volontaire est une décision en trois niveaux : éligibilité, classement du remplaçant, validation autoritative.
+- Les valeurs Run & Bun sont documentées, mais ne doivent pas être présentées comme des paramètres Sunset Arise approuvés.
+- Le modèle de connaissance complète du joueur de Run & Bun est incompatible avec la règle par défaut de confidentialité B5 ; il reste bloqué par les décisions P1-11-A/B.
+- Les deux profils de difficulté demandés doivent être définis fonctionnellement par P1. P2 peut ensuite transformer ces arbitrages en paramètres versionnés, contrats et fixtures.
+- Aucun code n'a été exécuté ; aucun test, benchmark, POC ou intégration n'a été réalisé.
+
+**Statut :** les cinq étapes comparatives documentaires sont rédigées. La clôture de la calibration numérique reste dépendante des décisions P1 et d'une validation pratique ultérieure.
