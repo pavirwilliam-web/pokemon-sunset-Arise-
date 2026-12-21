@@ -13,7 +13,7 @@
 1. En l'absence d'une règle personnalisée, l'IA suit le comportement d'aventure des jeux Pokémon de référence.
 2. L'IA doit choisir uniquement des actions réellement disponibles : attaque avec PP, changement légal, objet autorisé et disponible, ou autre action permise par la rencontre.
 3. L'IA ne reçoit aucun avantage artificiel : pas de PP supplémentaires, d'objets illimités, de statistiques modifiées sans règle de rencontre, ni d'informations auxquelles l'adversaire ne devrait pas avoir accès.
-4. Les décisions sont prises à partir de l'état réel du combat et des informations accessibles au profil d'IA. Une connaissance préalable de l'équipe complète du joueur (Pokémon, statistiques, attaques et talents), inspirée du modèle documenté dans Run & Bun, est une **option de profil avancé proposée**, et non une connaissance accordée par défaut à Sunset Arise. Elle reste désactivée tant que le propriétaire n'a pas confirmé si et comment un profil peut obtenir ces informations (par exemple par scénario ou scouting). En attendant cette décision, chaque profil ne peut exploiter que l'état courant du combat et les informations effectivement révélées ou explicitement accessibles selon les règles. Cette option, si elle est ultérieurement autorisée, ne modifie jamais les règles de combat.
+4. Les décisions sont prises à partir de l'état réel du combat et des informations accessibles au profil d'IA. Conformément à la décision du propriétaire du 21 décembre 2026, l'IA ne connaît pas à l'avance l'équipe complète non révélée du joueur (Pokémon, statistiques, attaques et talents). Aucun scouting implicite n'est autorisé. Seules les informations visibles, révélées ou explicitement obtenues par un événement/scénario approuvé peuvent être exploitées. Une éventuelle extension de scouting devra préciser les champs accessibles et être approuvée explicitement ; elle ne donnera jamais accès aux commandes futures ni aux tirages aléatoires cachés.
 5. Le niveau tactique varie selon le dresseur et la rencontre. Les profils les plus avancés doivent pouvoir exploiter l'ensemble des mécanismes tactiques documentés dans Run & Bun, sans être limités artificiellement aux décisions élémentaires.
 6. Les profils d'IA sont des paramètres de données de rencontre, séparés des données intrinsèques des Pokémon et de leurs attaques.
 7. Les combats simples restent le format normal. Les décisions propres aux combats doubles ne s'activent que pour les rencontres déclarées doubles dans B1.
@@ -37,6 +37,12 @@ Elle ne signifie pas que chaque détail interne de l'IA DS doit être reproduit 
 Les décisions tactiques doivent utiliser les règles de combat Gen 9 déjà documentées dans les autres spécifications : types, dégâts, précision, priorités, statuts, capacités, objets tenus, terrains, météo, protections, changements et formats.
 
 Les données et scripts de simulation de Pokémon Showdown peuvent aider à vérifier les règles de combat utilisées par l'évaluation, mais son IA compétitive ou ses formats de tournoi ne constituent pas automatiquement l'IA d'aventure de Sunset Arise.
+
+### 2.3 Référence comportementale Run & Bun 1.07
+
+Le dossier de recherche et de provenance est maintenu dans [`RUN_AND_BUN_1_07_AI_REFERENCE_AND_RECONSTRUCTION.md`](RUN_AND_BUN_1_07_AI_REFERENCE_AND_RECONSTRUCTION.md). Il conserve les liens canoniques vers le document AI de Croven (Google Docs), le tableau distinct de sélection post-K.-O. (Google Sheets), le miroir PDF communautaire et le code communautaire `SynchEleven/rnb-calc-ultimate` (`calc/src/ai.ts`, blob SHA relevé dans le dossier).
+
+La hiérarchie de preuve est obligatoire : le guide de Croven est la référence écrite du comportement Run & Bun 1.07 ; le dépôt du calculateur est une réimplémentation communautaire utile mais non officielle, qui documente lui-même des bugs, TODO et lacunes ; B5 et les décisions du propriétaire restent la source d'autorité pour Sunset Arise. Les valeurs et comportements Run & Bun ne sont pas copiés sans adaptation aux règles Gen 9 de Sunset Arise. La matrice chiffrée vérifiée, qui sépare règles du guide, branches de code et réserves, est maintenue dans [`RUN_AND_BUN_1_07_SCORING_MATRIX.md`](RUN_AND_BUN_1_07_SCORING_MATRIX.md).
 
 ## 3. Choix des attaques par un Pokémon contrôlé par l'IA
 
@@ -140,11 +146,20 @@ Run & Bun documente un système de scores de remplacement qui valorise notamment
 
 ### 5.2 Changement volontaire en cours de combat
 
-L'IA avancée doit pouvoir envisager un changement volontaire lorsqu'elle ne dispose plus d'attaque utile, lorsqu'un autre Pokémon offre une entrée nettement plus favorable, ou lorsque le maintien du Pokémon actif expose l'équipe à un risque excessif. L'évaluation doit comparer le coût de céder un tour, les dégâts d'entrée, les pièges, les capacités de l'adversaire et l'avantage attendu du remplaçant.
+Les deux profils appliquent les mêmes règles de légalité, d'information et de connaissance de l'état de combat. Le profil tactique allégé peut utiliser une heuristique simplifiée de changement ; le profil fidèle doit implémenter la politique de référence ci-dessous, adaptée au moteur Gen 9.
 
-Run & Bun 1.07 décrit une politique volontaire relativement restrictive, reposant notamment sur l'absence d'attaques utiles, une entrée suffisamment sûre, un seuil de PV du Pokémon actif et une probabilité de changement. Cette politique est conservée comme comportement de référence possible ; ses seuils et probabilités seront ajustés et testés dans Sunset Arise. L'IA ne doit pas changer de manière répétitive sans gain tactique.
+**Référence Run & Bun 1.07 — combats simples uniquement :**
+1. Le Pokémon actif de l'IA ne possède que des attaques notées ≤ −5.
+2. Au moins un remplaçant de réserve passe le filtre d'admissibilité : plus rapide que le Pokémon adverse et ne subissant pas de OHKO, OU plus lent et ne subissant pas de 2HKO.
+3. Le Pokémon actif de l'IA n'est pas sous 50 % de ses PV (50 % exactement passe le seuil décrit).
+4. Si les trois conditions sont satisfaites, la décision de switch est prise avec une probabilité de 50 %.
+5. Le remplaçant est choisi par le scoring post-K.-O. décrit en §5.1, après exclusion des candidats qui échouent au filtre d'admissibilité.
 
-Les seuils exacts de changement et la fréquence à laquelle un profil donné envisage cette action ne sont pas fixés ici.
+**Correction obligatoire :** le guide signale un bug de référence dans le parcours des remplaçants : après avoir trouvé un candidat plus rapide, le code peut traiter à tort les candidats suivants comme plus rapides. Sunset Arise doit recalculer vitesse et survie indépendamment pour chaque candidat ; ne pas reproduire ce défaut.
+
+Le guide ne précise pas ici le cas d'égalité de vitesse pour le filtre volontaire : cette égalité doit être traitée selon la règle de combat Gen 9 et explicitement couverte par un test, sans lui attribuer une règle Run & Bun non prouvée. La politique ordinaire ne s'applique pas aux combats doubles ; les situations particulières (par exemple Requiem) nécessitent une règle dédiée si elles existent dans le jeu.
+
+Pour le profil tactique allégé, une politique moins exigeante peut être utilisée, mais elle doit rester explicable, légale et sans information cachée. Les seuils de cette heuristique doivent être calibrés séparément ; ils ne doivent pas être présentés comme des règles Run & Bun.
 
 ## 6. Objets utilisés par les dresseurs
 
@@ -232,17 +247,14 @@ L'IA ne doit jamais :
 
 Les seuils de décision et les pondérations restent des paramètres de profil à calibrer. Cette section relie le comportement fonctionnel de B5 à la règle déjà approuvée de B7 ; elle ne crée pas une nouvelle mécanique de transformation.
 
-### 8.2 Informations connues par l'IA — réserve à arbitrer
+### 8.2 Informations connues par l'IA — décision propriétaire du 21 décembre 2026
 
-Le §1.4 présente la connaissance préalable de l'équipe complète du joueur (Pokémon, statistiques, attaques et talents) comme une option avancée proposée, inactive par défaut et soumise à décision du propriétaire. Le §10 interdit l'accès aux informations cachées ou non révélées. Il n'existe donc pas de droit d'accès général à l'équipe complète : seule une autorisation de scouting explicitement approuvée et déclarée dans les données de rencontre pourrait étendre les informations accessibles au profil concerné.
+La connaissance préalable de l'équipe complète non révélée du joueur (espèces, statistiques, attaques et talents) est interdite par défaut et ne fait pas partie du profil tactique avancé. Aucun scouting implicite n'est autorisé. L'IA utilise uniquement :
+- l'état courant du combat et les informations effectivement révélées ou visibles selon les règles ;
+- les informations explicitement obtenues par un événement/scénario approuvé, limitées aux champs que cet événement déclare ;
+- les données propres au dresseur contrôlé par l'IA et à sa rencontre.
 
-En attendant un arbitrage du propriétaire :
-- l'IA peut utiliser l'état courant du combat et les informations effectivement révélées ou visibles selon les règles de combat ;
-- aucune information future, commande non révélée, tirage aléatoire, contenu de sac non déclaré ou donnée cachée ne peut être déduite ;
-- l'utilisation d'un relevé complet de l'équipe du joueur (espèces, statistiques, attaques et talents, y compris non révélés) reste une option de profil avancé non activée par défaut ;
-- chaque rencontre devra préciser si un renseignement préalable/scouting donne accès à des informations supplémentaires, et lesquelles.
-
-**Décision propriétaire requise :** confirmer si les profils tactiques avancés peuvent connaître l'équipe complète du joueur avant qu'elle soit révélée en combat, ou s'ils doivent rester limités aux informations déjà observées et aux données explicitement obtenues par scénario. Ce choix affecte l'équité et le niveau tactique, pas les règles de calcul du combat.
+L'IA ne peut jamais déduire ni consulter les commandes futures, les tirages aléatoires cachés, les données privées du joueur ou le contenu non déclaré de son sac. Toute extension future du scouting nécessite une décision explicite du propriétaire et une liste précise des champs accessibles. Cette politique porte sur l'équité informationnelle et ne modifie pas les règles de combat.
 
 ## 9. Hasard, reproductibilité et équité
 
