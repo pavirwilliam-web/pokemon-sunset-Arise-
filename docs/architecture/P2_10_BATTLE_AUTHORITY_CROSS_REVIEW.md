@@ -85,7 +85,7 @@ Le contrat Battle Authority ne doit pas verrouiller ces quatre points. Les fixtu
 
 ## 6. État réel de CR-10 / BA-06
 
-Le pack de fixtures a progressé jusqu'à V1.5. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
+Le pack de fixtures a progressé jusqu'à V1.6 ; les sections 10–12 ajoutent des fixtures protocolaires CR-01 à CR-10 et des cas B1 de formats/restrictions. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
 
 **Couverture déjà documentée :**
 - B1 : niveaux Primas N=97–100, combat simple/double, sélection Prima 3v3 et restrictions/trigger Dominant ; le boost statique et l'entrée de l'allié restent dépendants du contenu ou d'un choix technique.
@@ -98,11 +98,11 @@ Le pack de fixtures a progressé jusqu'à V1.5. Les fixtures source-dérivées e
 - CR-01/02/03/04/05/06/07/08/09/10 : fixtures protocolaires synthétiques d'admission, fencing, reprise, RNG, idempotence, séquences, validation d'action, commit, versions, outbox, projections et course expiration/finalisation.
 
 **Couverture encore à compléter :**
-- B1 : fixtures de formats simples/doubles/3v3 et restrictions Dominant, sans inventer d'équipes de scénario.
+- B1 : compléter les formats/restrictions si de nouveaux cas source l'exigent ; les cas simples, doubles, Prima 3v3 et Dominant principaux ont déjà des fixtures représentatives.
 - B2 : séquence complète d'un tour, changements, K.-O., fin et retour à la campagne.
 - B3 : couverture élargie des familles d'objets et de leurs cibles.
 - B5 : décision propriétaire sur scouting avancé, puis fixture si cette option est retenue ; profils tactiques et benchmark de force restent un travail distinct.
-- B7/B8 : couverture exhaustive des matrices de compatibilité, gemmes, formes et cas spéciaux ; les assets et la disponibilité Pokédex restent séparés.
+- B7/B8 : étendre les fixtures représentatives à la matrice exhaustive de compatibilité, gemmes, formes et cas spéciaux ; les assets et la disponibilité Pokédex restent séparés.
 - Données de scénario, espèces régionales, équipes de dresseurs et Dominants spécifiques : toujours bloquées par les fichiers du propriétaire.
 
 Les fixtures génériques CR-01 à CR-10 décrivent les états attendus, mais ne choisissent pas les schémas d'API, le format canonique, le digest réel, le mécanisme de fencing, le stockage, l'outbox/broker ou le simulateur. Les essais de concurrence, crash, RNG, sécurité, latence et charge sont P5/P9 et ne sont pas exécutés.
@@ -166,3 +166,8 @@ Le pack et le catalogue comportent désormais des fixtures synthétiques pour la
 ### Mise à jour V1.6 — formats et Dominants B1
 
 Les fixtures B1 couvrent maintenant les formats simple/double/Prima 3v3, les niveaux Primas près du plafond, les restrictions des Dominants et le déclenchement unique du boost à 50 % HP. Les équipes réelles, la liste de statistiques renforcées et le mode d'entrée de l'allié restent des dépendances de contenu ou d'arbitrage technique. Aucun test n'a été exécuté.
+
+
+### Mise à jour V1.6 — 21 décembre 2026
+
+La couverture documentaire a été élargie aux formats simples/doubles/Prima 3v3 et aux restrictions Dominant (pack §12), en plus des cas représentatifs B7/B8 (pack §9). Le catalogue CR-10 référence BA-GAME-01/02 et BA-GAME-11/12. Ces fixtures ne signifient pas que le tableau complet des formes ou les données de contenu sont validés. Les tâches documentaires prioritaires restantes sont désormais les flux complets B2, la couverture B3 élargie, l'extension exhaustive B7/B8 et les cas génériques qui exigent encore des précisions de contrat.
