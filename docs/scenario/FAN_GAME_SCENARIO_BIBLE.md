@@ -342,6 +342,10 @@ et se termine par un combat contre un Pokémon sauvage gardien de la plaque.
 (Dialga, Palkia et Giratina) deviennent accessibles lorsque le héros atteint l'Île Centrale ;
 elles ne sont pas accessibles dès le prologue, avant l'accès à cette zone.
 
+**Note canonique — DEC-SC-09 (21 décembre 2026) :** Arceus ignore l'identité de
+son geôlier en raison d'une perte de mémoire. L'origine, le mécanisme, l'étendue et la
+durée de cette perte de mémoire ne sont pas précisés par la décision.
+
 Trois stèles originelles, dans les temples de Dialga, de Palkia et de Giratina, sont
 accessibles dès le début de l’aventure. Celle de Giratina mentionne Percupio, l’ancêtre de
 Cynthia.
