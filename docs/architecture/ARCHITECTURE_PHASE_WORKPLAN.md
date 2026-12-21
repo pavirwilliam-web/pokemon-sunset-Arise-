@@ -217,3 +217,24 @@ Le protocole détaillé des essais POC-01 à POC-14 est maintenant consigné dan
 
 Cette publication complète la préparation documentaire de la validation ; elle ne lance aucun essai. Les appareils et seuils de performance restent à décider, les environnements et coûts à approuver, et chaque phase A à D nécessite un GO explicite distinct du propriétaire.
 
+
+
+## 10. Intégration de l'audit IA2 multijoueur — 21 décembre 2026
+
+L'audit multijoueur IA2 et sa vérification croisée ont été reçus et examinés :
+- `IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md` ;
+- `IA2_MULTIPLAYER_MODEL_CROSSCHECK.md`.
+
+**Résultat :** alignement conceptuel satisfaisant avec le modèle compte/profil/appareil/session et les exigences NET-01 à NET-16 ; aucune contradiction fondamentale identifiée. Les conclusions sont intégrées dans `PROVISIONAL_TECHNICAL_ARCHITECTURE.md`, `OPEN_ARCHITECTURE_DECISIONS_AND_RECOMMENDATIONS.md` et `ARCHITECTURE_DECISION_REGISTER.md`.
+
+**Conséquences :**
+1. Nakama reste la référence provisoire approuvée en DEC-24, sans validation métier ; Supabase et Firebase restent des candidats à comparer par fonction.
+2. La synchronisation offline doit conserver les révisions et conflits ; aucun last-write-wins aveugle n'est acceptable pour une campagne.
+3. Les échanges exigent une transaction serveur atomique et idempotente.
+4. L'autorité des combats reste à arbitrer ; WebRTC/WebSocket ne sont que des pistes de transport.
+5. Présence parallèle conserve l'isolation stricte des campagnes côté service.
+6. Wi-Fi local Android reste prioritaire à étudier ; Nearby Connections et Wi-Fi Direct ne prouvent pas l'interopérabilité navigateur ; Bluetooth reste optionnel.
+
+**Statut des missions IA2 :** la mission multijoueur est terminée. Les missions complémentaires A (revue indépendante de l'architecture) et B (traçabilité indépendante) demeurent soumises à des GO distincts ; aucune n'est lancée par la seule remise du rapport multijoueur.
+
+**Aucune validation pratique n'a été exécutée.** Aucun fournisseur ou protocole final n'est sélectionné ; aucun compte, service, prototype, code, POC ou déploiement n'a été créé. Les phases de validation restent bloquées jusqu'à GO spécifique du propriétaire.
