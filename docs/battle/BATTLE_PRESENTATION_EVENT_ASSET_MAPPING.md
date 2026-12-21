@@ -41,7 +41,7 @@ Les clés ci-dessous sont des identifiants logiques proposés. Elles ne sont pas
 | Capture | `capture.ball.{ballId}.{phase}` | Lancer, absorption, secousses, échec ou réussite selon le résultat. |
 | Fuite | `common.battle-flee` | Clôture visuelle de la rencontre. |
 
-`visualClass` et `itemCategory` sont des classifications de présentation définies par un catalogue de contenu ultérieur. Elles ne changent pas les règles de combat.
+`visualClass` et `itemCategory` sont des classifications de présentation calculées à partir des identifiants de contenu et d'une table de correspondance locale versionnée ; elles ne sont pas des champs supplémentaires de l'événement v1 et ne sont jamais fournies par un client distant. Elles ne changent pas les règles de combat.
 
 ## 3. Matrice complète des événements
 
