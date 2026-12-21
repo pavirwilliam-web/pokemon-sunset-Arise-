@@ -144,9 +144,8 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 - **2026-12-21 — Version 1.3 :** P2.07 renforcée après revue IA2 : ajouts contractuels sur liaison d'identité, anti-énumération, limitation de débit, révocation/opérations en vol, support, versions clientes, audit et récupération. Les arbitrages propriétaire restent ouverts ; aucun statut de clôture n'est accordé.
 - **2026-12-21 — Version 1.4 :** matrice d'idempotence et de préconditions par opération ajoutée au contrat identité ; les durées de rétention et les arbitrages propriétaire restent ouverts.
 
-- **2026-12-21 — Version 1.6 :** revue croisée P2.08 approfondie ; harmonisation explicite du contrôle atomique de la révision parente au point de promotion dans le modèle de persistance et la matrice de traçabilité. Statut maintenu ouvert pour les décisions techniques et preuves futures ; aucun test pratique.
-
 - **2026-12-21 — Version 1.5 :** clôture documentaire générale de P1.03 et P1.05 après revue croisée de la spécification hors combat et des dossiers B2/B6 ; correction des renvois obsolètes de B2 vers B6. P1.04 reste ouvert, car les règles génériques d'interaction ne sont pas encore suffisamment spécifiées. Le total passe à 9/17 ; données de scénario/Pokédex et validations pratiques restent distinctes.
+- **2026-12-21 — Version 1.6 :** revue croisée P2.08 approfondie ; harmonisation explicite du contrôle atomique de la révision parente au point de promotion dans le modèle de persistance et la matrice de traçabilité. Statut maintenu ouvert pour les décisions techniques et preuves futures ; aucun test pratique.
 
 - **2026-12-21 — Version 1.6 :** ajout dans B4 d'une proposition de calcul individuel avec Multi Exp actif, d'arrondis entiers pour l'enveloppe de réserve, d'exemples numériques et de cas limites. La proposition n'est pas déclarée approuvée ; P1.10 reste ouverte en attente des arbitrages du propriétaire et de la réconciliation P2.10.
 
