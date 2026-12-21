@@ -21,7 +21,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1.01 | Terminé | Inventaire initial et index fonctionnel existants ; mises à jour ultérieures sans remise à zéro. |
 | P1.02 | Terminé | `EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md` ; détails dépendants du moteur reportés à P2/P4/P5. |
 | P1.03 | Terminé au niveau des règles générales | Audit de complétude §11.1 ; fréquences, zones et affectations par espèce restent des données P3. |
-| P1.04 | Documenté en principes | Audit §11.2 ; manque un contrat générique d'interaction (priorité, activation, annulation, répétition et états). Le scénario est nécessaire pour les interactions concrètes. |
+| P1.04 | Revue documentaire approfondie, non clôturé | Audit §11.2 et spécification §§5.1–5.3 : six familles d'interaction et fiche de traçabilité ajoutées ; priorité/sélection, distance/orientation, activation, répétition, annulation et persistance d'état restent à arbitrer. Scénario requis pour le contenu concret. |
 | P1.05 | Terminé au niveau des règles générales | B2/B6 réconciliés ; audit §11.3. Données régionales et tests restent P3/P5/P9. |
 | P1.06 | Terminé pour les règles générales | B1 couvre les formats et règles de rencontre ; équipes et configurations concrètes restent P3. |
 | P1.07 | Terminé au niveau documentaire général | Corpus Gen 9 et audit de complétude B1–B8 ; conformité d'exécution réservée aux validations ultérieures. |
@@ -39,6 +39,8 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 ## 3. Contrôles de cohérence inter-systèmes
 
 ### 3.1 Exploration, rencontres et capture — P1.02 à P1.05
+- P1.04 distingue maintenant dialogue, service, objet/décor, passage, obstacle/capacité et rencontre spéciale ; chaque interaction de contenu doit être sourcée et préciser disponibilité, déclencheur, résultat, effets et état après interaction.
+- Les règles générales de priorité, sélection, activation, répétition, annulation et persistance restent explicitement ouvertes ; aucune règle n'est déduite de la seule référence Gen V.
 - Les interactions concrètes avec les Pokémon visibles sont distinguées des rencontres en hautes herbes.
 - B2 décrit les déclencheurs et restrictions ; B6 porte les formules de capture.
 - La contradiction B2/B6 sur les formules de capture a été corrigée : B2 renvoie désormais à B6.
