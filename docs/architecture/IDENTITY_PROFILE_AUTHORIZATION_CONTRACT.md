@@ -218,3 +218,79 @@ La récupération de compte, la liaison/déliaison d'identité et l'ajout d'une 
 Les réserves IDP-REV-01 à IDP-REV-07 et IDP-REV-09 ont été traduites en exigences conceptuelles plus explicites dans les sections 4.1, 4.5, 4.6, 5.1, 6, 7 et 9 : preuve récente pour liaison sensible, anti-énumération et limitation de débit, linéarisation révocation/opérations en vol, support temporaire et audité, compatibilité client par opération, politique explicite de quota/cycle de vie, journalisation minimisée et matrice d'idempotence à compléter. IDP-REV-08 reste à traiter dans une spécification dédiée de récupération ; IDP-REV-10 demeure un risque transversal de chaîne de livraison ; IDP-REV-11 relève de la sécurité locale Android, hors de ce contrat.
 
 Ces ajouts n'arbitrent pas les choix réservés au propriétaire : fournisseur d'identité, facteurs exacts, seuils, politique de support, versions minimales, cycle de vie/quota et rétention restent ouverts. Aucun test, audit dynamique ou implémentation n'a été réalisé.
+
+
+## 12. Contrat de suppression — autorisation, transition d'état et statut durable
+
+Le contrat client/services §27 définit la présentation et la coordination interservices. La présente section précise l'autorité Profil et les contrôles d'autorisation de la suppression. Le cycle détaillé et les limites de rétention restent dans `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md`.
+
+### 12.1 Préconditions d'une demande
+
+Une demande de suppression de profil n'est recevable que si l'autorité confirme :
+1. une session authentifiée et valide pour le compte demandeur ;
+2. l'appartenance du profil cible à ce compte ;
+3. un identifiant de profil opaque unique et immuable, non remplacé par un nom affiché ;
+4. une confirmation explicite portant sur cette cible et cette portée ;
+5. un identifiant d'opération stable, associé à une empreinte canonique de la demande ;
+6. un état de profil compatible avec la transition, ou une demande répétée identique déjà enregistrée.
+
+La suppression de compte exige un parcours distinct, une confirmation de portée compte et l'inventaire des ressources de compte. Elle ne peut pas être déduite d'une suppression de profil ou d'une révocation d'installation.
+
+### 12.2 États d'autorisation du profil
+
+Les états candidats `ACTIVE`, `DELETE_REQUESTED`, `DELETION_FENCED`, `DELETION_PENDING`, `DELETED` et `RETENTION_EXCEPTION` sont définis dans le document de cycle de suppression. Pour l'autorisation, la règle minimale proposée est :
+
+| État logique | Lecture privée | Mutation de campagne | Consultation du statut de suppression |
+|---|---|---|---|
+| `ACTIVE` | Selon droits habituels | Selon droits habituels | Autorisée au propriétaire |
+| `DELETE_REQUESTED` | Selon politique de transition à approuver ; ne pas ouvrir de nouveau droit | Nouvelle mutation ordinaire refusée dès le fencing ; avant fencing, comportement à arbitrer | Autorisée au propriétaire |
+| `DELETION_FENCED` | Refusée pour le jeu ordinaire ; statut minimal seulement | Refusée | Autorisée au propriétaire |
+| `DELETION_PENDING` | Refusée pour le jeu ordinaire | Refusée | Autorisée au propriétaire |
+| `DELETED` | Refusée ; aucun contenu privé retourné | Refusée | Statut minimal conservé selon politique |
+| `RETENTION_EXCEPTION` | Refusée pour le jeu ; accès interne restreint selon finalité approuvée | Refusée | Statut minimal autorisé au propriétaire |
+
+La distinction entre `DELETE_REQUESTED` et `DELETION_FENCED` doit être définie sans fenêtre d'écriture ambiguë dans le mécanisme final. Une fois le fencing effectif, aucun client ni service ne peut utiliser une ancienne session ou une ancienne copie locale pour créer une mutation de campagne.
+
+### 12.3 Vérification au point d'effet durable
+
+Toute mutation durable de compte/profil doit vérifier à nouveau :
+- état courant et appartenance de la ressource ;
+- autorisation/session et éventuelle époque de révocation ;
+- absence de fencing de suppression incompatible ;
+- identifiant d'opération et empreinte canonique ;
+- précondition de version/état attendue ;
+- statut du commit déjà enregistré.
+
+Cette vérification est nécessaire pour création/renommage, promotion/restauration, import, migration, récompense de campagne et tout autre effet persistant. Les domaines échange et combat restent propriétaires de leurs transactions ; ils confirment si l'effet a été commis avant fencing et ne réécrivent pas rétroactivement un commit valide.
+
+### 12.4 Statut et idempotence de suppression
+
+La demande doit produire un statut métier durable consultable avec le même identifiant d'opération. Les états publics candidats `RECEIVED`, `ACCESS_BLOCKED`, `PROCESSING`, `LOGICALLY_DELETED`, `RETENTION_PENDING`, `CLEANUP_PENDING`, `COMPLETED`, `REJECTED` et `REQUIRES_REVIEW` sont définis au contrat client/services §27.3 ; ils ne remplacent pas les états internes du profil.
+
+- Même identifiant + même portée/empreinte : retourner le statut enregistré.
+- Même identifiant + cible, portée ou empreinte différente : conflit, aucun effet supplémentaire.
+- Résultat inconnu après timeout : consulter le statut, ne pas soumettre une nouvelle suppression.
+- Une erreur de sous-domaine après fencing ne réactive pas le profil ; elle laisse une opération partielle reprenable.
+- La durée de conservation du statut, des clés et des preuves minimales reste à arbitrer avec DEC-39 et DEL-04.
+
+### 12.5 Quota des trois profils
+
+Aucune place de profil ne doit être considérée comme libérée sur la seule réception de la demande, sur `ACCESS_BLOCKED` ou sur une erreur de traitement. Le moment où `DELETED` cesse de consommer une place, et le traitement d'une récupération, d'une exception de rétention ou d'une suppression partielle, restent liés à DEC-38 et doivent être approuvés avant implémentation. La règle de trois profils actifs reste contrôlée atomiquement par l'autorité Profil.
+
+### 12.6 Vérifications documentaires candidates
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| ID-DEL-01 | Suppression par un compte non propriétaire | Refus sans divulgation de l'existence ou du contenu du profil |
+| ID-DEL-02 | Confirmation réutilisée pour un autre profil | Refus ; la confirmation est liée à la cible et à la portée initiales |
+| ID-DEL-03 | Mutation concurrente au fencing | Un seul ordre durable cohérent ; aucune mutation ne passe après le fencing |
+| ID-DEL-04 | Rejeu d'une ancienne session, commande ou candidate | Aucune réactivation ni promotion |
+| ID-DEL-05 | Répétition avec même identifiant et même empreinte | Même statut, aucun double effet |
+| ID-DEL-06 | Même identifiant avec empreinte différente | Conflit, aucun effet |
+| ID-DEL-07 | Profil en suppression et création concurrente d'un nouveau profil | Quota cohérent selon la règle DEC-38 approuvée, sans libération implicite |
+| ID-DEL-08 | Un domaine est temporairement indisponible après fencing | Accès bloqué maintenu ; statut partiel reprenable |
+| ID-DEL-09 | Restauration d'une sauvegarde d'infrastructure ancienne | Profil supprimé non réactivé avant réconciliation avec l'état de suppression |
+
+Ces vérifications sont futures et n'ont pas été exécutées.
+
+**Statut :** contrat d'autorisation enrichi ; politique de quota, fenêtre de transition, récupération, rétention et mécanisme de fencing encore à arbitrer. Aucun endpoint, fournisseur, stockage ou mécanisme physique n'est sélectionné.
