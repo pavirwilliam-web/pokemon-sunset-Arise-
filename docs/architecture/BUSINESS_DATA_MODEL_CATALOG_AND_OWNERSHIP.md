@@ -323,6 +323,19 @@ Invariants:
 - Exact box capacity and UI organization are not chosen here unless already fixed by functional specifications.
 - The catalogue does not yet define stable identities for party/box positions, the uniqueness key for an ordered membership, or the exact cardinality/ownership relation between a PC box and its contained Pokémon references. The existing single-position invariant remains authoritative at the logical level; physical slot keys, ordering constraints and box limits must not be inferred.
 
+### 6.6 CaptureAttempt and PokémonAcquisition
+
+**Logical ownership:** the capture interaction/result is produced by the encounter or battle flow; Pokémon collection owns the resulting OwnedPokemon; Inventory / Economy owns the Poké Ball quantity and its consumption. This is a cross-domain acquisition, not a transfer of ownership from the encounter or battle.
+
+B2/B6 define both in-battle capture and direct capture without creating a battle. A failed attempt consumes the Ball; a successful capture creates an owned Pokémon and places it in the party or PC under the approved capacity rules. The current entity catalogue does not yet define:
+- a stable identity and durable outcome record for each capture attempt, including direct captures that have no battle_id / BattleResult;
+- the canonical source reference connecting the targeted encounter individual, capture attempt, consumed Ball operation and newly created pokemon_instance_id;
+- how a repeated request or a lost response resolves to the same accepted outcome, without consuming another Ball or creating a second Pokémon;
+- the recoverable boundary between the Inventory / Economy consumption and Pokémon collection acquisition if the two owners cannot commit together;
+- how an in-battle capture outcome is distinguished from ordinary battle victory rewards and how the final capture result is consumed exactly once.
+
+These are model and cross-domain recovery gaps. Do not assume a physical transaction, invent a new gameplay rule, or change B2/B6 capture odds, Ball consumption, party/PC placement or encounter behavior. The source documents define the gameplay outcome, but not the complete durable identity/hand-off contract for capture acquisition.
+
 ### 6.5 SavedTeam / TeamPreset
 
 **Owner:** Pokémon collection domain.
