@@ -262,3 +262,49 @@ La documentation Nuzlocke Atlas référence séparément un tableur *Post-KO Swi
 - Le tableur de remplacement doit être consulté directement ou exporté par une source accessible avant de prétendre avoir reproduit son algorithme.
 
 **Conclusion de la section 10 :** l'extraction confirme un système additif, conditionnel et partiellement probabiliste, avec un barème général explicite pour dégâts et K.-O., des règles distinctes pour plusieurs actions non offensives, et une politique de switch volontaire restrictive. Elle ne permet pas encore de reconstituer intégralement l'IA Run & Bun : le guide est incomplet par déclaration de son auteur et le tableur de remplacement n'a pas pu être lu. Aucun test, benchmark, POC ou code Run & Bun n'a été exécuté.
+
+
+## 11. Complément vérifié — barème de remplacement après K.-O. et correction de limite
+
+La première consultation du tableur Google Sheets n'avait pas permis d'en lire les cellules. Une copie textuelle du document Post-KO Switch-in AI est désormais consultable dans le dépôt public pranavmenonx/PokemonRunAndBunHelper, fichier Post-KO Switch-in AI.txt. Nuzlocke Atlas référence séparément le tableur Post-KO dans la documentation Run & Bun et indique que son ensemble documentaire est vérifié contre la version 1.07. La copie textuelle est donc une source secondaire concordante avec le document référencé ; elle n'est pas le code source du jeu. Le barème ci-dessous est attribué à cette documentation, sans prétendre à une vérification du code exécuté.
+
+### 11.1 Algorithme de sélection
+
+Pour chaque Pokémon de réserve de l'IA, calculer un score contre le Pokémon joueur actuellement sur le terrain. Envoyer le Pokémon ayant le score le plus élevé. En cas d'égalité, choisir le premier dans l'ordre de l'équipe (ordre de party), et non un tirage aléatoire.
+
+| Score | Condition documentée |
+|---:|---|
+| +5 | Le Pokémon de l'IA est plus rapide et met K.-O. le Pokémon joueur en un coup. |
+| +4 | Il est plus lent, mais met K.-O. le Pokémon joueur en un coup et ne se fait pas lui-même mettre K.-O. en un coup. |
+| +3 | Il est plus rapide et inflige davantage de dégâts qu'il n'en reçoit. Les dégâts sont comparés en pourcentage, pas en valeurs brutes. |
+| +2 | Il est plus lent et inflige davantage de dégâts qu'il n'en reçoit, en pourcentage. |
+| +1 | Il est plus rapide que le Pokémon joueur. |
+| 0 | Score par défaut si aucune condition supérieure ne s'applique. |
+| -1 | Il est plus lent et se fait mettre K.-O. en un coup. |
+
+**Cas spéciaux :** Ditto reçoit +2. Wynaut et Wobbuffet reçoivent +2 à condition de ne pas être plus lents que le Pokémon joueur et de ne pas se faire mettre K.-O. en un coup.
+
+### 11.2 Interprétation et points non spécifiés
+
+- Le score combine des catégories de vitesse, de K.-O. et de comparaison des dégâts en pourcentage. La source ne fournit pas de formule continue de dégâts : elle donne des conditions discrètes.
+- « Inflige davantage qu'il ne reçoit » est une comparaison de pourcentages ; les sources consultées ne précisent pas le protocole de calcul (fenêtre de dégâts, arrondis, hypothèses sur les attaques adverses).
+- Le calcul est effectué contre le Pokémon joueur actuellement actif. La source ne décrit pas de score multi-tour ni une évaluation explicite de toute l'équipe adverse.
+- Le départage est déterministe par ordre de l'équipe, contrairement au départage aléatoire des actions de combat décrit dans le guide IA principal.
+- Aucun coefficient supplémentaire n'est déduit des catégories. Les cas non spécifiés restent non spécifiés.
+
+### 11.3 Relation avec le changement volontaire
+
+Le guide IA principal indique que, lorsqu'un changement volontaire est envisagé, l'IA réutilise le classement Post-KO, mais exclut les réserves qui ne passent pas son contrôle d'éligibilité au switch volontaire. Il faut donc séparer deux étages : (1) le filtre de switch volontaire, qui exige des actions disponibles toutes inefficaces (score ≤ -5), une réserve satisfaisant une condition de vitesse/survie, et un actif au-dessus de 50 % PV ; puis une chance de switch de 50 % ; (2) le classement de la réserve avec le barème Post-KO ci-dessus. Le guide signale un bug dans le contrôle de vitesse de la réserve. Ces conditions ne doivent pas être confondues avec le barème Post-KO, et le bug ne doit pas être reproduit.
+
+### 11.4 Conséquences pour B5 — comparaison, sans arbitrage fonctionnel
+
+| Élément Run & Bun | Constat comparatif B5 | Décision réservée |
+|---|---|---|
+| Score discret de -1 à +5 | B5 prévoit déjà vitesse, K.-O., dégâts et dangers d'entrée, mais sans formule. | P1 décide si le modèle discret est repris ou adapté. |
+| Dégâts comparés en pourcentage | Évite de comparer des valeurs brutes entre Pokémon de PV différents. | P1 valide la définition exacte des dégâts projetés et de la fenêtre d'évaluation. |
+| Priorité à la vitesse et au K.-O. | Cohérent avec la famille remplacement après K.-O. de B5. | P1 décide des cas où vitesse réelle, priorités et effets Gen 9 modifient le classement. |
+| +2 Ditto ; +2 Wynaut/Wobbuffet sous condition | Bonus spécifiques à des espèces de Run & Bun. | Ne pas transposer sans espèces, règles et intention de design correspondantes. |
+| Égalité départagée par ordre d'équipe | Offre un résultat stable, non aléatoire. | P1 choisit la politique de départage Sunset Arise ; P2 garantit la reproductibilité technique. |
+| Filtre volontaire distinct du classement Post-KO | Un bon score de remplacement ne suffit pas à autoriser un switch. | Le filtre de légalité et d'éligibilité demeure séparé du scoring dans B5. |
+
+**Conclusion mise à jour :** la logique Post-KO est maintenant documentée au niveau du barème discret, des bonus spéciaux et du départage. La réserve précédente « tableur inaccessible, aucun barème reproduit » ne s'applique plus à cette copie textuelle. La limite restante est la provenance secondaire de la copie et l'absence de vérification du code source/runtime. Aucun coefficient Run & Bun n'est adopté automatiquement pour Sunset Arise ; aucun test, benchmark ou POC n'a été exécuté.
