@@ -4,7 +4,7 @@
 **Date :** 21 décembre 2026  
 **Statut :** décomposition documentaire des calculs publiés ; non arbitrée par P1 ; non implémentée et non exécutée.  
 **Source primaire de règles :** Croven, *Pokémon Run and Bun (1.07) AI document*, https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07 (le guide précise lui-même qu'il n'est pas exhaustif et peut comporter des erreurs/omissions).  
-**Source de recoupement consultée :** https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07.  
+**Source de recoupement consultée :** copie secondaire intitulée *Run and Bun AI Strategy Guide*, https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07. Cette copie présente des écarts rédactionnels et des précisions qui sont signalés au §10 ; elle n'est pas assimilée à une seconde preuve indépendante du runtime.  
 **Documents Sunset Arise liés :** `B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md`, `B5_AI_TACTICAL_DECISION_MATRIX.md`, `B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md`, `B5_AI_INFORMATION_ACCESS_MATRIX.md`.
 
 ## 1. Résultat principal : le score offensif est additif
@@ -315,3 +315,68 @@ Pour chaque action non offensive, la trace future doit distinguer :
 Les probabilités du guide ne doivent pas être transformées automatiquement en espérance mathématique. Leur ordre, leur indépendance et leur portée entre réévaluations ne sont pas tous connus. Les deux profils Sunset Arise doivent conserver les mêmes règles moteur, la même frontière d'information autorisée et une séparation stricte entre décision IA et RNG de résolution du combat.
 
 **Statut :** décomposition documentaire uniquement ; aucune règle non offensive n'est approuvée pour Sunset Arise ; aucun test, benchmark, POC ou runtime n'a été exécuté.
+
+
+## 10. Recoupement des deux copies du guide — divergences et niveau de confiance
+
+Deux copies du document attribué à Croven ont été consultées :
+- copie de référence : [AI Document for RnB 1.07](https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07) ;
+- copie de recoupement : [Run and Bun AI Strategy Guide](https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07).
+
+Il s'agit de deux publications du même guide attribué au même auteur, et non de deux implémentations indépendantes. Leur accord augmente la confiance dans la transcription des règles, mais ne prouve pas le comportement du code exécuté.
+
+### 10.1 Switch volontaire : précision importante de la copie secondaire
+
+La copie secondaire précise que le switch volontaire décrit concerne les combats simples. En double, l'IA ne switcherait pas, sauf situations de niche telles que Perish Song.
+
+Conditions rapportées pour le switch simple :
+1. toutes les actions disponibles de l'IA sont considérées inefficaces (score inférieur ou égal à -5) ;
+2. au moins un Pokémon de réserve passe le filtre de viabilité : plus rapide que le Pokémon joueur sans être mis K.-O. en un coup, ou plus lent sans être mis K.-O. en deux coups ;
+3. le Pokémon actif de l'IA n'est pas déjà sous 50 % PV ;
+4. si les conditions sont réunies, une décision probabiliste de switch à 50 % est rapportée ;
+5. le choix de la réserve utilise le classement Post-KO, mais exclut les réserves qui échouent au filtre de viabilité.
+
+**Alerte de bug explicitement signalée par la copie secondaire :** le deuxième filtre serait mal codé dans le jeu d'origine : après avoir trouvé une réserve plus rapide, le code pourrait traiter à tort toutes les réserves suivantes comme plus rapides. Ce bug est une observation rapportée par le guide, pas une règle stratégique à reproduire. La spécification Sunset Arise doit appliquer le filtre indépendamment à chaque candidat.
+
+### 10.2 Classement Post-KO : règle distincte du switch volontaire
+
+La source secondaire décrit un classement de Pokémon à envoyer après un K.-O. :
+- +5 : plus rapide et met K.-O. le Pokémon adverse ;
+- +4 : plus lent, met K.-O. l'adversaire et ne se fait pas mettre K.-O. ;
+- +3 : plus rapide et inflige davantage de dégâts en pourcentage qu'il n'en reçoit ;
+- +2 : plus lent et inflige davantage de dégâts en pourcentage qu'il n'en reçoit ;
+- +1 : plus rapide ;
+- 0 : valeur par défaut ;
+- -1 : plus lent et se fait mettre K.-O. en un coup.
+
+Cas particuliers rapportés : Ditto +2 ; Wynaut/Wobbuffet +2 s'ils ne sont ni plus lents ni mis K.-O. en un coup. En cas d'égalité, l'ordre de l'équipe départage.
+
+Ce classement ne doit pas être confondu avec le filtre de switch volontaire : le premier classe les entrées après K.-O. ; le second vérifie si un switch volontaire est autorisé/pertinent avant de sélectionner une réserve. La source Post-KO disponible est une transcription secondaire distincte ; sa fidélité à la feuille de calcul d'origine n'a pas été vérifiée.
+
+### 10.3 Divergence de transcription sur les moves de poison
+
+La copie de référence décrit Toxic avec un bonus conditionnel lié notamment à Hex, Venom Drench ou Merciless. La copie secondaire présente une formulation différente pour les moves de poison et signale que certaines vérifications attendues ne se produisent pas à cause d'un bug, et qu'elles ont été retirées du guide.
+
+Conséquence : le détail du scoring des attaques de poison doit être considéré comme **confiance limitée / transcription divergente**. Ne pas fusionner les deux formulations ni inventer une version « corrigée ». Conserver les deux observations comme éléments de provenance et demander une preuve primaire (code ou reproduction contrôlée) avant de qualifier cette branche de fidèle.
+
+### 10.4 Tableau de confiance documentaire
+
+| Sujet | État de preuve | Traitement P2 |
+|---|---|---|
+| Pipeline offensif + meilleure attaque + bonus K.-O. | Accord des deux copies | Référence documentaire, runtime non prouvé |
+| Switch volontaire simple | Copie secondaire apporte précision et bug signalé | Conditions transcrites ; bug explicitement exclu de toute reproduction |
+| Switch volontaire en double | Copie secondaire : généralement absent, exceptions de niche | Ne pas généraliser au double ; cas particuliers à documenter séparément |
+| Classement Post-KO | Copie secondaire + fichier texte tiers | Source indirecte ; preuve primaire manquante |
+| Moves de poison | Formulations différentes / bug signalé | Confiance limitée ; aucune fusion automatique |
+| Ordre exact des tirages RNG | Non établi par les copies | Inconnu ; exiger code ou expérimentation |
+| Exhaustivité des scores par move | Guide explicitement non exhaustif | Les absences de règle restent inconnues, pas équivalentes à zéro |
+
+### 10.5 Conséquence pour les deux profils Sunset Arise
+
+- Le profil **inspiré** peut retenir une architecture de filtre de switch et de classement de réserve séparés, mais leurs seuils et leur fréquence restent des décisions P1.
+- Le profil **fidèle documenté** ne peut reprendre les conditions que dans la limite des éléments publiés, en marquant les règles issues de copies secondaires et les branches divergentes.
+- Aucun profil ne doit reproduire le bug de sélection de réserve signalé.
+- Le comportement en double ne doit pas être extrapolé à partir du simple ; les exceptions doivent être confirmées par le périmètre des combats Sunset Arise.
+- Les deux profils restent soumis à la frontière d'information approuvée par P1-11-A/B.
+
+**Statut du §10 :** recoupement documentaire ajouté ; aucune règle ni aucun score n'est approuvé pour Sunset Arise ; aucune vérification du code runtime Run & Bun n'a été effectuée.
