@@ -236,3 +236,16 @@ Aucune étape de cette liste n'autorise implicitement l'étape suivante.
 La matrice B1–B8 et le contrat interservices racontent la même architecture logique, mais il manque encore des contrats essentiels pour passer à une implémentation fiable. Les priorités sont l'autorité unique, la récupération exacte de l'état, le RNG, l'idempotence de bout en bout, la validation des actions et le commit des conséquences.
 
 **Statut final :** revue croisée rédigée ; aucune incompatibilité fondamentale démontrée entre la piste Showdown séparée et le contrat conceptuel ; plusieurs garanties critiques restent ouvertes. Showdown n'est pas validé ni définitivement sélectionné. Aucun code, POC, test, intégration ou déploiement n'a été exécuté ou autorisé.
+
+
+## 9. Addendum de statut — revue P2.10 du 21 décembre 2026
+
+Cette revue Showdown est la revue initiale des lacunes conceptuelles. Depuis sa rédaction, `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` a développé les réponses documentaires CR-01 à CR-10, et `BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` ainsi que `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` fournissent un premier corpus de cas/fixtures. Pour connaître l'état courant, lire `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md` et non déduire l'avancement de la seule photographie historique des portes G1–G8 ci-dessus.
+
+Réconciliations importantes :
+- BA-07 : la formule des niveaux Primas n'est plus en attente d'arbitrage ; B1 §§5.1, 5.3 et 9 porte déjà l'approbation propriétaire du 20 décembre 2026. Fixtures N=97–100 publiées.
+- BA-06 : partiellement avancé ; fixtures B1/B4 source-dérivées publiées, mais B2/B3/B5/B6/B7/B8 et les cas génériques restent à compléter.
+- B4 : les principes de Multi Exp sont distincts des propositions d'arrondi, de `s=1`, d'admissibilité niveau 100 et des K.-O. sans auteur identifiable ; ces dernières restent à valider.
+- Autorité serveur : le modèle reste une recommandation soumise à l'arbitrage propriétaire ; le contrat exige une autorité logique unique par `battle_id`, mais ne choisit pas le composant physique.
+
+Cet addendum ne signifie pas que Showdown a été sélectionné, que ses capacités de sérialisation/RNG sont prouvées, ou que les portes techniques sont franchies. Aucun POC, test, benchmark ou intégration n'a été effectué.
