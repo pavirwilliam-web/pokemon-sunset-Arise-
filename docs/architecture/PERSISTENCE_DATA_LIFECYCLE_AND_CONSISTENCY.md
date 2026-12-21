@@ -573,3 +573,26 @@ Une compensation n'est pas un rollback magique. Elle n'est admise que si le doma
 | SYNC-45 | Fencing/révocation intervient entre deux étapes d'une opération | Toute étape ultérieure non autorisée est bloquée ; les effets déjà commis sont réconciliés selon leur propriétaire. |
 
 Ces scénarios sont documentaires, non exécutés. Ils complètent SYNC-01 à SYNC-38 et les scénarios spécialisés TRADE/BA. Les mécanismes de transaction, journal, outbox/inbox, coordinateur, compensation, rétention et récupération physique restent à concevoir après arbitrages P4 et GO pratique distinct.
+
+
+## 22. Restauration d'infrastructure : cohérence entre snapshots, opérations et événements
+
+La restauration d'un stockage à un point temporel peut faire reculer le registre de coordination, une inbox, un curseur ou une outbox sans annuler les effets déjà appliqués dans un autre domaine. La restauration physique n'est donc pas une transaction métier inverse.
+
+Avant réouverture des écritures, le périmètre restauré doit être isolé et rapproché des domaines propriétaires. Pour chaque opération potentiellement touchée, la réconciliation vérifie l'identité/empreinte, les effets attendus, les preuves durables par domaine, les statuts d'étapes, les messages publiés/consommés et les séquences/checkpoints/cursors. Le statut global n'est reconstruit qu'à partir de preuves suffisantes ; le coordinateur ou le snapshot restauré ne peut pas s'auto-certifier.
+
+Les états de reprise doivent distinguer au minimum :
+- effet durable prouvé et statut global à reconstruire ;
+- absence d'effet prouvée et reprise éventuellement autorisée ;
+- effets partiels dont la suite doit être récupérée par le propriétaire ;
+- preuves manquantes, contradictoires ou inaccessibles, impliquant isolement et absence de mutation.
+
+Les snapshots doivent être évalués quant à leur cohérence avec les opérations, étapes, outbox, inbox, identifiants de messages, séquences, checkpoints et curseurs. Si ces composants ou domaines sont restaurés à des points différents, aucune cohérence globale n'est présumée. Une restauration partielle par shard/zone/domaine reste isolée jusqu'à réconciliation de ses dépendances.
+
+Les suppressions et révocations postérieures au snapshot demeurent des barrières : un état ancien ne peut pas annuler un fencing. Les têtes de campagne ne reculent pas ; les restaurations de branches suivent §4.5. Les échanges et récompenses de combat restent sous leurs contrats propriétaires spécialisés ; aucune opération ne doit être rejouée sur la seule base d'un curseur restauré.
+
+La génération/contexte de restauration peut être consignée pour l'audit, mais aucun compteur global, journal, registre séparé, ordre de reprise ou mécanisme de réplication n'est approuvé ici. DEC-47 demeure ouverte. En l'absence de preuve indépendante suffisante, le statut reste indéterminé, l'opération est isolée et le service concerné n'accepte pas de mutation.
+
+### 22.1 Cas documentaires
+
+SYNC-46 à SYNC-56 du protocole cloud sync §21 couvrent le statut global en retard, les preuves contradictoires, les écarts outbox/inbox, les snapshots incohérents, la restauration partielle, les événements anciens, le fencing, les têtes de campagne et les frontières Trade/Battle. Ils sont documentaires et non exécutés.
