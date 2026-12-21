@@ -285,3 +285,14 @@ Le pack V1.4 formalise des fixtures synthétiques pour les familles CR-01/02/04/
 Les identifiants et empreintes symboliques ne sont pas des secrets ni de vraies empreintes cryptographiques. Ces fixtures ne sont pas exécutables et ne prouvent pas le comportement d'un stockage ou d'un simulateur. Les tests de concurrence, panne, RNG, sécurité et commit réel restent en P5 après GO distinct.
 
 **État officiel inchangé :** BA-06 reste ouvert ; P2.10 non clôturée ; P2 reste 4/19. Aucun test pratique n'a été effectué.
+
+
+## 21. Fixtures Battle Authority CR-03/CR-05 — 21 décembre 2026
+
+Le pack V1.5 et le catalogue CR-10 ajoutent des fixtures protocolaires pour :
+- CR-03 : restauration de l'état RNG exact après résolution, perte d'accusé et reprise ; si le simulateur retenu ne peut pas prouver cette restauration, le match ne doit pas être repris comme déterministe ;
+- CR-05 : rejet d'une commande hors fenêtre ou d'une action illégale selon le ruleset épinglé, sans mutation de l'état, de la séquence, des PP, de l'inventaire, du RNG ou des récompenses.
+
+Ces fixtures restent synthétiques et documentaires. Les capacités RNG du simulateur et les fixtures concrètes d'actions doivent encore être vérifiées. Aucun test n'a été exécuté.
+
+**État officiel inchangé :** P2.10 reste ouverte, BA-06 partiel ; P2 reste 4/19.
