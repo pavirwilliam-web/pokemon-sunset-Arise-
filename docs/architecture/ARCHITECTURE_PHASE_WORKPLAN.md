@@ -382,3 +382,10 @@ La référence Nakama reste provisoire. Supabase et Firebase demeurent des compa
 La matrice GDEVELOP_VALIDATION_MATRIX.md relie les exigences de jeu et de production aux capacités du client GDevelop : édition iPhone, scènes/cartes, événements, données, ressources, sauvegardes, intégration réseau, export Web et packaging Android. Elle distingue les capacités documentées dans l'audit IA2 des fonctions Sunset Arise qui restent à construire et des preuves qui nécessitent un POC.
 
 GDevelop reste le moteur/client de référence provisoire approuvé, sans validation pratique. Les essais POC-01 à POC-05, POC-06 à POC-10 et POC-13/14 restent bloqués jusqu'à autorisation spécifique du propriétaire.
+
+
+## 15. Revue croisée Showdown ↔ contrat interservices — 21 décembre 2026
+
+La revue SHOWDOWN_CONTRACT_CROSS_REVIEW.md confronte la matrice B1–B8 à BATTLE_SERVICE_INTERSERVICE_CONTRACT.md. Elle confirme la cohérence de la séparation Nakama/Node.js/Showdown et consigne les contrats encore manquants : propriété unique de l'état vivant, sérialisation et reprise de l'état, RNG, validation des commandes/résultats, idempotence de bout en bout, versions épinglées et frontière de commit des conséquences de campagne.
+
+Cette revue reste documentaire. Elle ne choisit pas le propriétaire final de l'état de combat, le transport, l'orchestrateur, la stratégie de persistance ni le fournisseur. Elle ne lance aucun POC et n'autorise aucun développement. Les arbitrages du propriétaire et le contenu scénario/Pokédex restent des prérequis distincts.
