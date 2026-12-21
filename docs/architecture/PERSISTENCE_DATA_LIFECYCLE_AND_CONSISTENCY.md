@@ -398,3 +398,22 @@ Cette extension complète les sections 3, 4, 7, 8 et 14 sans remplacer leurs rè
 - aucune durée de rétention, fenêtre de récupération ou méthode de purge n'est décidée.
 
 **Statut :** modèle documentaire proposé ; DEL-01 à DEL-12 sont des décisions candidates non approuvées. Aucun processus de suppression ou de purge n'est implémenté ni testé.
+
+
+## 19. Interverrouillage du cycle de vie avec sync, restauration et migration
+
+Le protocole détaillé figure dans `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` §15 et le contrat client/services dans `CLIENT_SERVICE_CONTRACTS.md` §28. Cette section fixe le raccordement au modèle général de persistance.
+
+- Une candidate de sauvegarde, une branche hors ligne ou une migration préparée ne confère aucun droit durable de mutation ; l'état d'autorisation du profil est revalidé au point de promotion.
+- Le fencing du profil et la promotion de la tête cloud doivent être ordonnés. Une promotion commitée avant fencing reste un résultat consultable et entre dans l'inventaire de suppression ; un fencing effectif avant commit interdit la promotion.
+- Une restauration d'une révision historique est une nouvelle opération et une nouvelle révision uniquement pour un profil actif et autorisé. Après fencing, elle ne peut pas réactiver le profil.
+- Une migration conserve sa source valide jusqu'à validation/promotion ; une candidate migrée non promue avant fencing est bloquée et traitée selon les règles d'inventaire/rétention.
+- Au retour réseau, le client consulte d'abord les opérations de résultat inconnu avec leur identifiant d'origine, puis l'état de suppression du profil, avant de reprendre une écriture.
+- Une copie locale hors ligne peut subsister selon les limites de la plateforme, mais ne peut pas être automatiquement promue ou fusionnée après suppression.
+- Une sauvegarde d'infrastructure restaurée ne peut pas rouvrir les écritures avant réconciliation avec les suppressions et révocations durables intervenues depuis le snapshot.
+
+Les axes de statut restent séparés : statut de transfert/promotion, statut de suppression du profil et statut de nettoyage/rétention ne sont pas interchangeables.
+
+**Décisions ouvertes :** ordre physique fencing/commit, support durable des preuves anti-résurrection, rétention des clés/statuts, récupération après suppression, comportement des copies locales, coordination de migration et restauration d'infrastructure. Ces sujets dépendent de P4 et des arbitrages DEL/DEC propriétaires.
+
+**Statut :** raccordement logique documenté ; aucune technologie, transaction, TTL, migration exécutable, restauration réelle, test ou POC choisi ou réalisé.
