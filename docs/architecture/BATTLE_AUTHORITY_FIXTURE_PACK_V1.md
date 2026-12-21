@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.9 (documentary)
+# Battle Authority Fixture Pack — V1.10 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.9. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.10. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -110,9 +110,9 @@ These fixtures exercise the proposal `E = floor(0.60 × X)`, `share = floor(E / 
 This pack makes the B1 Prima level boundary and the B4 numerical examples reproducible on paper. It does not complete the full catalogue.
 
 Still required:
-- B1 encounter-format fixtures for single/double/special 3v3 and Dominant restrictions; scenario-specific teams remain owner data.
-- B2 turn/knockout/end-of-battle event fixtures.
-- B3 an exact item fixture from the approved item catalogue.
+- B1 scenario-specific teams and Dominants remain owner data.
+- B2 full tactical turn scheduling, exact command ordering and engine event/animation sequencing; B2 encounter/lifecycle boundaries are now more broadly represented in §16.
+- B3 final project item availability and any remaining per-entry coverage from the eventual approved inventory; the documented action families and additional named effects are expanded in §16.
 - B5 a field-level AI observation allow-list and a source-derived decision fixture.
 - B6 exact direct-capture and battle-capture numerical fixtures from its approved formula.
 - B7/B8 compatible and incompatible transformation fixtures from the approved compatibility data.
@@ -340,3 +340,49 @@ All these B3 cases are reference-effect fixtures. The final Sunset Arise item av
 These fixtures cover state/timing boundaries, not the complete species-form catalogue, move-specific mechanics, every ability interaction or actual Showdown compatibility. They must be expanded if the final Pokédex includes additional forms with bespoke conditions. No tests were executed.
 
 **V1.8 status:** B8 now has representative transformation-state, event, entry-hazard, fainting, Transform and Z-A-rule-boundary fixtures. Full species/form matrix coverage and simulator compatibility remain open.
+
+
+
+## 16. Addendum V1.10 — B2 encounter/capture boundaries and B3 expanded item coverage
+
+**Source versions rechecked:** B2 `docs/battle/GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md`, blob SHA `e73608854120bb250fa1eb7d7e9fafe0c6858382`; B3 `docs/battle/GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md`, blob SHA `c48e1d7e97348afeae7d41b91fe0f948b6f6d727`. Both source blobs match the manifest already recorded in §7.
+
+### 16.1 B2 — encounter triggers, capture failure and special outcomes
+
+| Fixture ID | Preconditions | Action / transition | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B2-GRASS-TRIGGER-01` | Protagonist enters a configured tall-grass encounter zone; its encounter table is distinct from the visible-overworld species set. | Resolve the grass contact encounter. | A grass encounter may begin from the grass encounter table; species reserved for visible map encounters are not silently duplicated into that zone's grass table. | B2 §1.1; concrete species/table values remain P3 content. |
+| `BA-FX-B2-VISIBLE-CONTACT-01` | A configured visible wild Pokémon is moving on the map and its encounter collider is active. | Protagonist contacts that Pokémon. | A battle begins from the visible encounter assignment; merely sharing the map does not replace the documented contact trigger. Direct capture remains a separate non-battle action. | B2 §§1.2 and 5; map/collider implementation remains technical. |
+| `BA-FX-B2-TRAINER-DETECTION-01` | A placed trainer has a configured detection/vision zone. | Protagonist enters that zone. | Trainer detects and approaches the protagonist, then starts the trainer battle. Exact detection distance, movement and animation timing remain map/encounter data. | B2 §1.3; numerical zone values are not specified. |
+| `BA-FX-B2-DOMINANT-INTERACTION-01` | A Dominant is present on the map; no interaction has yet been accepted. | Protagonist approaches without interacting, then performs the direct interaction. | Contact/vision alone does not start the Dominant battle; the battle begins only after direct player interaction. | B2 §1.4. |
+| `BA-FX-B2-CAPTURE-FAIL-CONSUME-01` | A wild target is capturable; at least one Poké Ball is in inventory. | Capture attempt fails. | Exactly one Poké Ball is consumed; the battle continues and a later attempt may be made when the turn flow permits. | B2 §4.2; capture probability details remain B6. |
+| `BA-FX-B2-NO-BALL-ESCAPE-01` | Wild target is capturable, but inventory contains no Poké Balls; ordinary flee is allowed. | Open capture action, then choose flee. | No capture attempt is possible without a Ball; the player is not forced to defeat the target and may flee when the encounter permits it. | B2 §4.2. |
+| `BA-FX-B2-CAPTURE-FORBIDDEN-01` | Encounter target belongs to a trainer, or is a Dominant, boss or temple guardian. | Attempt a Poké Ball capture. | Reject capture; no Ball is consumed for an invalid prohibited target. | B2 §4.4 and B3 §9–10; Dominant restrictions also B1. |
+| `BA-FX-B2-TIE-LOSE-01` | Battle resolves to an equality, including a simultaneous knockout. | Finalize the terminal result. | The protagonist is recorded as the loser; client input cannot override the authoritative outcome. | B2 §9. |
+| `BA-FX-B2-BOSS-GUARDIAN-RESTRICTIONS-01` | Boss/temple-guardian encounter is configured; highest player-team level is N. | Admit encounter and attempt capture, flee and each major status. | Opponent Pokémon level is `min(100,N+20)`; capture and flee are rejected; paralysis, burn, freeze, sleep, poison and toxic are ineffective against these opponents. | B2 §§3, 4.4, 10; encounter-specific teams/parameters remain content data. |
+| `BA-FX-B2-WILD-REMOVAL-AND-PERSISTENCE-01` | A wild Pokémon is defeated or captured; party members have modified HP/PP and persistent status. | Return to exploration and inspect campaign state. | Defeated/captured wild target is removed from the current encounter; Pokémon HP, PP and persistent statuses remain; battle-only effects end. | B2 §11. |
+
+These fixtures intentionally do not invent exact grass encounter tables, vision-zone dimensions, trainer approach timing, map collision details, or a full tactical turn scheduler. Those values are absent from B2 or belong to P3/engine design.
+
+### 16.2 B3 — expanded exact item-effect and action fixtures
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B3-MAX-RESTORE-01` | Target has missing HP; Potion Max is in the bag. | Use Potion Max. | Target reaches maximum HP; item and acting Pokémon's action are consumed. | B3 §§3 and 11.1. |
+| `BA-FX-B3-FULL-RESTORE-01` | Target has missing HP and a major status; Guérison is in the bag. | Use Guérison. | Target reaches maximum HP and its major status is cured; item and action are consumed. | B3 §§3, 6 and 11.1. |
+| `BA-FX-B3-MAX-PP-ONE-MOVE-01` | One selected move has missing PP; Huile Max is in the bag. | Use Huile Max on that move. | Selected move reaches its PP maximum and does not exceed it; item and action are consumed. | B3 §§4 and 11.1. |
+| `BA-FX-B3-ELIXIR-ALL-MOVES-01` | Multiple moves on the target have missing PP; Élixir is in the bag. | Use Élixir. | Each move recovers up to 10 PP, independently capped at its maximum; item and action are consumed. | B3 §§4 and 11.1. |
+| `BA-FX-B3-MAX-ELIXIR-01` | One or more moves have missing PP; Élixir Max is in the bag. | Use Élixir Max. | All moves on the target reach their PP maxima; item and action are consumed. | B3 §§4 and 11.1. |
+| `BA-FX-B3-MAX-REVIVE-01` | Target is K.-O.; Rappel Max is in the bag. | Use Rappel Max. | Target is revived at maximum HP; item and action are consumed. | B3 §§5 and 11.1. |
+| `BA-FX-B3-HERB-REVIVE-01` | Target is K.-O.; Herbe Rappel is in the bag. | Use Herbe Rappel. | Target is revived at maximum HP; item and action are consumed. Any friendship penalty applies only if the project retains the friendship system. | B3 §§5 and 11.1; friendship system remains conditional. |
+| `BA-FX-B3-CONFUSION-REMEDY-01` | Target is confused; Total Soin (or another explicitly listed confusion-curing item) is in the bag. | Use the remedy. | Confusion and any other conditions covered by that item's stated effect are cured; unrelated volatile effects are not implicitly removed. | B3 §6. |
+| `BA-FX-B3-CRITICAL-BOOST-01` | Target is below the applicable critical-hit stage cap; Muscle + is in the bag. | Use Muscle +. | Critical-hit ratio rises by one stage subject to normal battle-stage limits; item and action are consumed. | B3 §§7 and 11.1. |
+| `BA-FX-B3-ACCURACY-BOOST-01` | Target is below the accuracy stage cap; Précision + is in the bag. | Use Précision +. | Accuracy rises by one stage subject to normal stage limits; item and action are consumed. | B3 §§7 and 11.1. |
+| `BA-FX-B3-STAT-BOOST-CAP-NO-EFFECT-01` | Target's selected stat or critical-hit stage is already at its applicable maximum. | Attempt the corresponding X item. | If the item cannot produce any applicable effect, it is not consumed and the acting Pokémon does not lose its action. | B3 §§2 and 7. |
+| `BA-FX-B3-BENCH-TARGET-01` | A living reserve Pokémon is not currently active; an applicable item is in the bag. | Select that reserve Pokémon as the target. | A compatible team member may be targeted even when it is not currently on the field; the target's state must still satisfy the item's conditions. | B3 §2. |
+| `BA-FX-B3-ITEM-BEFORE-ATTACKS-01` | A legal item action and one or more attacks are queued for the same turn. | Resolve the turn. | Item effect resolves before attacks; the acting Pokémon's item action replaces its own attack for that turn. No new initiative order between other actions is inferred. | B3 §2. |
+| `BA-FX-B3-ITEM-FAMILY-EXCLUSIONS-01` | Bag includes an item that is outside the battle-use catalogue (for example a key item, flute, Miracle Shooter item or Cendre Sacrée). | Build the battle action list. | Excluded items are not offered as battle actions; opening the bag does not make them usable. Poké Balls and held berries remain governed by their separate specifications. | B3 §§1, 5, 11.1. |
+
+The B3 fixtures now cover each documented action family and additional named effects, but do not claim that every individual inventory entry is approved for distribution in Sunset Arise. The final item availability, quantities, prices, friendship-system decision and any project-specific value changes remain outside this fixture pack.
+
+**V1.10 status:** B2 encounter triggers, capture failure/prohibition, tie result, boss/guardian restrictions and post-battle persistence have source-derived documentary fixtures. B3 has expanded exact-item and family fixtures for HP, PP, revive, status/confusion, battle-stage boosts, targeting, action timing and exclusions. This remains partial CR-10 documentary coverage; no tests were executed.
