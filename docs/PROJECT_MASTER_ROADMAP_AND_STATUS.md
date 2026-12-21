@@ -89,7 +89,7 @@ Le projet n'est donc ni au stade prototype, ni au stade développement du jeu. I
 
 1. Terminer la revue croisée des corrections P2.07 (identité/profils), soumettre les arbitrages propriétaire DEC-32 à DEC-39 et conserver les choix non décidés comme ouverts.
 2. Continuer la fermeture documentaire de P1 : vérifier les systèmes et règles encore incomplets, sans inventer le scénario ni le Pokédex régional.
-3. Continuer P2 : finaliser le catalogue CR-10 et les réserves BA-06/BA-07 de P2.10, puis poursuivre les modèles de données, la persistance, la synchronisation, les échanges, la présence, les sessions locales et l'audit architecture.
+3. Continuer P2 : finaliser le catalogue CR-10 et les réserves BA-06/BA-07 de P2.10 ; P2.08 dispose maintenant d'un protocole logique de synchronisation et de cas SYNC-01 à SYNC-12, à relire avec les contrats dépendants avant toute proposition de clôture. Poursuivre ensuite les modèles de données, les échanges, la présence, les sessions locales et l'audit architecture.
 4. Mettre à jour les inventaires P3 uniquement à partir des ressources réellement disponibles et des preuves de provenance/licence ; attendre les fichiers du propriétaire pour le scénario et le Pokédex régional.
 5. Préparer la décision P4 : comparer les candidats selon les critères du projet, les coûts, le workflow iPhone, les possibilités Web/Android et les besoins réseau.
 6. Présenter au propriétaire un bilan de préparation et demander ses arbitrages/GO avant P5.
@@ -150,3 +150,12 @@ Travaux documentaires P2 commencés, sans changement du décompte de clôture (P
 - **P2.17 Registre des décisions :** les arbitrages propriétaires issus des revues sont enregistrés sous DEC-32 à DEC-40 dans [ARCHITECTURE_DECISION_REGISTER.md](architecture/ARCHITECTURE_DECISION_REGISTER.md).
 
 Ces travaux sont des corrections et compléments documentaires. Ils ne constituent ni une implémentation, ni une validation pratique, ni une autorisation de POC.
+
+
+## 7. Mise à jour documentaire P2.08 — 21 décembre 2026
+
+Un protocole logique dédié de synchronisation cloud et de résolution des conflits a été publié dans `architecture/CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md`. La matrice de traçabilité NET/SAVE et le registre des sous-étapes P1/P2 renvoient désormais à ce protocole.
+
+**Apport documentaire :** machine d'état de synchronisation, enveloppe d'opération, promotion conditionnelle au moment du commit, gestion des écritures concurrentes, bail éventuel sans dépendance de sécurité, préservation des branches divergentes, reconnexion/curseurs/événements, matrice de défaillances et cas de conformité SYNC-01 à SYNC-12.
+
+**Statut inchangé :** P2 reste en cours ; P2.08 n'est pas clôturée car la revue croisée des contrats et les choix techniques (stockage, bail/fencing physique, format, rétention et UX) restent ouverts. Aucun code, POC, test pratique, intégration ou déploiement n'a été effectué.
