@@ -238,3 +238,13 @@ SAVE-06 à SAVE-12 complètent maintenant le lien entre cycle de suppression et 
 - [Traçabilité exigences, contrats et preuves](REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md) §14.2
 
 Les états publics de suivi ne doivent pas être confondus avec les états internes du profil ou la preuve de purge physique. Les vérifications DEL-API-01 à DEL-API-08 et ID-DEL-01 à ID-DEL-09 restent futures et non exécutées.
+
+### Coordination suppression ↔ synchronisation ↔ restauration ↔ migration
+
+- Protocole de sync : `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` §15.
+- Contrat client/services : `CLIENT_SERVICE_CONTRACTS.md` §28.
+- Modèle général de persistance : `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §19.
+- Revue croisée P2.08 : `P2_08_CLOUD_SYNC_CROSS_REVIEW.md` §10.
+- Traçabilité des cas : `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §14.3.
+
+La garantie est un ordre logique entre fencing et promotion, non une technologie choisie. Les cas DEL-SYNC-01 à 10 et DEL-CLIENT-01 à 05 restent futurs, non exécutés, et exigent un GO pratique distinct après arbitrage P4.
