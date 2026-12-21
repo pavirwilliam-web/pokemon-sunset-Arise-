@@ -323,3 +323,21 @@ La conformité réelle, la sérialisation du simulateur, les garanties de stocka
 **Conclusion :** les dix lacunes CR-01 à CR-10 sont maintenant traitées au niveau des exigences contractuelles. Cela fait passer le dossier de « contrat conceptuel incomplet » à « spécification documentaire détaillée à revoir ». Cela ne signifie ni contrat techniquement validé, ni simulateur sélectionné, ni architecture approuvée définitivement.
 
 Aucun développement, POC ou test pratique n'est autorisé par cette publication.
+
+
+## 17. Table de fermeture des lacunes CR-01 à CR-10
+
+| Lacune de la revue croisée | Sections de ce contrat | Traitement documentaire | Preuve encore nécessaire |
+|---|---|---|---|
+| CR-01 — propriétaire unique de l'état vivant | §1, §2, §3, §6.3 | Invariant d'autorité unique, responsabilités, fencing et reprise | Choix du composant physique et test de concurrence/fencing |
+| CR-02 — sérialisation, snapshot et reprise | §6 | Snapshot versionné, journal, règle de reprise ou arrêt sûr | Prouver sérialisation/restauration de la version du simulateur et durabilité du stockage |
+| CR-03 — RNG et reproductibilité | §7 | Seed serveur, état RNG versionné, consommation ordonnée et non-rejeu | Prouver contrôle et restauration du RNG du simulateur |
+| CR-04 — idempotence de bout en bout | §5, §6, §12.1, §13 | Déduplication commande, conflit même ID/payload différent, résultat et commit rejouables | Tests de répétition/perte de réponse et concurrence des consommateurs |
+| CR-05 — validation serveur des actions/règles | §5, §8 | Validation d'identité, séquence, fenêtre, payload, action et règles de rencontre | Corpus B1–B8 et validation des règles encore ambiguës |
+| CR-06 — validation et commit durable du résultat | §12, §12.1 | Résultat versionné/attesté, contrôles d'éligibilité et effet métier au plus une fois | Prouver transactions ou protocole outbox/inbox et contrôle d'origine |
+| CR-07 — versions exactes | §4, §10 | Versions et empreintes épinglées à l'admission | Définir politique de support, migration et conservation des anciennes versions |
+| CR-08 — transport, ordre et backpressure | §5, §11, §13 | Ordre serveur, accusés distincts, files bornées, délais et reprise | Choisir transport et mesurer latence/capacité après GO |
+| CR-09 — état complet / observations / IA | §9 | Vues séparées par liste d'autorisation et séquence | Tests de non-divulgation et audit des projections |
+| CR-10 — corpus de conformité B1–B8 | §8, §14 | Familles de cas, fixtures versionnées et critères de preuve | Écrire les cas détaillés depuis les règles approuvées et les exécuter après autorisation |
+
+Cette table signifie que chaque lacune a désormais une réponse contractuelle explicite ; elle ne signifie pas que les preuves de fonctionnement correspondantes existent.
