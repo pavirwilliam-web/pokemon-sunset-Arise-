@@ -1,6 +1,6 @@
 # Dual-AI Working Agreement — Pokémon Sunset Arise
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Effective date:** 21 December 2026  
 **Owner:** Project owner  
 **Scope:** Documentation and architecture preparation only; no implementation or practical testing is authorized by this agreement.
@@ -18,7 +18,7 @@ The stable task IDs remain P1.01–P1.17 and P2.01–P2.19 as defined in PROJECT
 
 - All messages, missions, technical reports, review comments, and cross-AI coordination between ChatGPT and Lia numéro deux must be written in **English**.
 - All explanations, progress reports, decisions requested, and status updates addressed to the project owner must be written in **French**.
-- Do not create or refer to a third AI contributor.
+- The ongoing internal organization has exactly two AI contributors: ChatGPT and Lia numéro deux. There is no IA numéro un. A one-off external AI reviewer may be invited for an independent audit, but is not a permanent internal contributor and does not change phase ownership.
 
 ## 3. Autonomous execution rules
 
@@ -102,8 +102,24 @@ Always distinguish:
 - implemented vs tested;
 - tested vs validated in the target environment.
 
-At the effective date, the baseline remains **P1: 7/17 closed** and **P2: 4/19 closed**. No practical prototype, production implementation, or Sunset Arise device test is implied by this agreement.
+At the effective date of this update, the verified roadmap baseline is **P1: 9/17 closed** and **P2: 4/19 closed**. No practical prototype, production implementation, or Sunset Arise device test is implied by this agreement.
 
-## 9. Change control
+## 9. External project use policy — DreamMist
+
+The project owner has given a strong direction for implementation-oriented work: **DreamMist is very strongly recommended as the preferred external project/base to simplify implementation, provided integration feasibility is checked first.** Starting point: https://dreammist.games.
+
+- For analysis-only work (requirements analysis, architecture review, comparison, security review, documentation audit), DreamMist is not required and must not replace independent analysis.
+- For implementation-oriented work, first assess DreamMist's source repository, license, current maintenance, architecture, extension points, mobile/browser support, iPhone workflow, data formats, save model, game-system coverage, multiplayer and integration boundaries.
+- Determine whether it can replace GDevelop, complement it, or provide only selected reusable components. Do not assume compatibility or that it replaces the provisional GDevelop + Nakama + Showdown reference.
+- If integration is feasible, prefer using/reusing DreamMist rather than rebuilding equivalent capabilities from scratch, unless a documented technical, licensing, security or product constraint justifies otherwise.
+- If integration is not feasible, record the evidence and the smallest useful reusable subset. The project owner makes the final adoption decision.
+- This recommendation does not authorize cloning, importing, coding, POC, tests, purchases, deployment or production. Each requires a separate explicit owner GO.
+
+## 10. Change control
 
 This agreement does not change the official roadmap or phase definitions. Changes to responsibility ownership, scope, or exit criteria must be recorded here and reflected in the master roadmap only when necessary. The project owner remains the final decision-maker.
+
+
+## 11. Independent audit handoff
+
+The consolidated reviewer brief is [EXTERNAL_AI_TECHNICAL_AUDIT_BRIEF.md](EXTERNAL_AI_TECHNICAL_AUDIT_BRIEF.md). An external AI may review the documents and return findings only. It must not edit the repository, alter the P1/P2 ownership split, or execute practical work unless the owner explicitly expands the mandate.
