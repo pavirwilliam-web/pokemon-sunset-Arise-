@@ -85,24 +85,27 @@ Le contrat Battle Authority ne doit pas verrouiller ces quatre points. Les fixtu
 
 ## 6. État réel de CR-10 / BA-06
 
-**Fixtures maintenant documentées (pack V1.1) :**
-- B1 : niveaux Primas N=97, 98, 99, 100 et gel du snapshot d'admission ;
-- B2 : K.-O. simultané, défaite équipe complète, dresseur déjà battu et sauvegarde sur état stable ;
-- B3 : Potion/action, objet sans effet, action distincte en double et blocage soin contre Dominant ;
-- B4 : exemples explicites 1 000 EXP avec cinq ou deux réservistes ; exemple 4 339 EXP avec trois réservistes ; participation après remplacement, Pokémon K.-O., six participants, réservistes sans EV et Multi Exp désactivé ;
+Le pack de fixtures a progressé jusqu'à V1.5. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
+
+**Couverture déjà documentée :**
+- B1 : niveaux Primas N=97, 98, 99, 100 et gel du snapshot d'admission.
+- B2 : K.-O. simultané, défaite équipe complète, dresseur déjà battu et sauvegarde sur état stable.
+- B3 : Potion/action, objet sans effet, action distincte en double et blocage soin contre Dominant.
+- B4 : exemples explicites de réserve 1 000 EXP, vecteurs 4 339 EXP, participation après remplacement, Pokémon K.-O., six participants, réservistes sans EV et Multi Exp désactivé ; propositions d'arrondi clairement conditionnelles.
+- B5 : frontière d'observation du profil IA par défaut ; scouting avancé reste bloqué en attente de décision propriétaire.
 - B6 : vecteurs de capture en combat sans capture critique et exemples numériques de capture directe.
-- B4 : vecteurs conditionnels de floor/reliquat clairement séparés des règles approuvées.
+- B7/B8 : Rayquaza et Draco-Ascension, limite de Méga-Évolution, Primo-Kyogre/Groudon, coexistence Méga/Primo, Floette Éternelle, Floette ordinaire, Zygarde Forme Parfaite et variantes X/Y.
+- CR-01/02/03/04/05/06/07/08/09/10 : fixtures protocolaires synthétiques d'admission, fencing, reprise, RNG, idempotence, séquences, validation d'action, commit, versions, outbox, projections et course expiration/finalisation.
 
-**Fixtures encore à produire :**
-- B1 : formats simple/double/3v3 et restrictions Dominant sans inventer d'équipes de scénario ;
-- B2 : séquence de tour, changement, K.-O., fin et retour campagne ;
-- B3 : item de combat choisi dans le catalogue approuvé et consommation de l'action ;
-- B5 : allow-list d'observation et fixture décisionnelle ;
-- B6 : vecteurs numériques des deux chemins de capture à partir de la formule source ;
-- B7/B8 : cas compatibles/incompatibles à partir des matrices approuvées, sans contenu régional absent ;
-- CR-01 à CR-10 : fixtures génériques de schémas, versions, séquences, identifiants, journal/outbox, commit et autorisations.
+**Couverture encore à compléter :**
+- B1 : fixtures de formats simples/doubles/3v3 et restrictions Dominant, sans inventer d'équipes de scénario.
+- B2 : séquence complète d'un tour, changements, K.-O., fin et retour à la campagne.
+- B3 : couverture élargie des familles d'objets et de leurs cibles.
+- B5 : décision propriétaire sur scouting avancé, puis fixture si cette option est retenue ; profils tactiques et benchmark de force restent un travail distinct.
+- B7/B8 : couverture exhaustive des matrices de compatibilité, gemmes, formes et cas spéciaux ; les assets et la disponibilité Pokédex restent séparés.
+- Données de scénario, espèces régionales, équipes de dresseurs et Dominants spécifiques : toujours bloquées par les fichiers du propriétaire.
 
-Les données de scénario, espèces régionales, équipes de dresseurs et Dominants spécifiques restent bloquées par les fichiers du propriétaire. Les essais de concurrence, crash, RNG, sécurité, latence et charge sont P5/P9 et ne sont pas exécutés.
+Les fixtures génériques CR-01 à CR-10 décrivent les états attendus, mais ne choisissent pas les schémas d'API, le format canonique, le digest réel, le mécanisme de fencing, le stockage, l'outbox/broker ou le simulateur. Les essais de concurrence, crash, RNG, sécurité, latence et charge sont P5/P9 et ne sont pas exécutés.
 
 ## 7. Statut des décisions techniques
 
@@ -121,9 +124,9 @@ La cohérence documentaire n'approuve pas automatiquement le modèle d'autorité
 La revue croisée documentaire a supprimé une réserve périmée BA-07 et a amélioré BA-06 avec un premier ensemble de fixtures reproductibles. Elle ne clôt pas P2.10.
 
 Ordre de travail documentaire restant :
-1. produire les fixtures B2/B3 et les cas génériques de commandes/résultat à partir des contrats déjà présents ;
-2. produire les fixtures B5/B6/B7/B8 sans inventer les données manquantes ;
-3. relier chaque fixture à un cas CR-10, à une exigence et à un SHA source ;
+1. compléter les formats et restrictions B1, les flux complets B2 et la couverture d'objets B3 ;
+2. terminer les cas B5/B7/B8 qui peuvent être définis sans contenu régional, et conserver les décisions propriétaire ouvertes ;
+3. vérifier chaque fixture contre les versions B1–B8 et maintenir le manifeste SHA ;
 4. conserver les arbitrages B4 et les dépendances scénario/Pokédex comme blocages explicites ;
 5. faire relire le tout par Lia numéro deux avant toute proposition de clôture P2.10.
 
@@ -153,3 +156,8 @@ Le pack CR-10 inclut maintenant des fixtures représentatives pour l'exception M
 ### Mise à jour V1.4 — fixtures protocolaires génériques
 
 Le pack et le catalogue relient maintenant des fixtures synthétiques aux familles CR-01/02/04/06/07/08/09/10 : admission inter-profils, fencing, reprise après accusé perdu, idempotence de commande, séquence participant, commit résultat, version épinglée, replay outbox, projection des informations et course expiration/finalisation. Les identifiants et digests sont symboliques et ne représentent ni secrets ni vraies empreintes. Ces fixtures structurent les attentes mais ne constituent pas des tests exécutés ; mécanismes physiques et preuves P5 restent ouverts.
+
+
+### Mise à jour V1.5 — CR-03 et CR-05
+
+Le pack et le catalogue comportent désormais des fixtures synthétiques pour la restauration RNG (CR-03) et le rejet d'une action hors fenêtre/illégale (CR-05). Les capacités RNG réelles du simulateur et les fixtures concrètes d'actions restent à démontrer/extraire ; aucun test n'a été exécuté.
