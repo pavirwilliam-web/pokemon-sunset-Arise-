@@ -1,0 +1,70 @@
+name: REUNION_DX_RESOURCE_PIPELINE
+
+on:
+  workflow_dispatch:
+    inputs:
+      mega_folder_url:
+        description: "MEGA shared folder URL"
+        required: true
+        type: string
+        default: "https://mega.nz/folder/GFphEZhC#M3beSqdU3In_IPgZjegsAg"
+      max_download_gb:
+        description: "Maximum total download size in GB (safety limit)"
+        required: true
+        type: choice
+        options: ["2", "4", "8", "10"]
+        default: "8"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reunion-dx-resource-pipeline
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    name: Download and inventory shared resources
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MEGA folder reader
+        run: npm install --no-save --no-package-lock megajs@1.3.10
+      - name: Download shared MEGA folder
+        env:
+          MEGA_FOLDER_URL: ${{ inputs.mega_folder_url }}
+          MAX_DOWNLOAD_GB: ${{ inputs.max_download_gb }}
+        run: node scripts/reunion_dx/download_mega_folder.mjs
+      - name: Inventory files and safely inspect ZIP archives
+        run: python scripts/reunion_dx/analyze_resources.py
+      - name: Upload reports only
+        uses: actions/upload-artifact@v4
+        with:
+          name: reunion-dx-resource-reports
+          path: |
+            work/reunion-dx/reports/REUNION_DX_FULL_INVENTORY.csv
+            work/reunion-dx/reports/REUNION_DX_RESOURCE_REPORT.md
+            work/reunion-dx/reports/REUNION_DX_COMPATIBILITY.json
+            work/reunion-dx/reports/MEGA_DOWNLOAD_MANIFEST.json
+          if-no-files-found: error
+          retention-days: 3
+      - name: Summarize run
+        if: always()
+        run: |
+          {
+            echo "## Pokémon Re:Union DX resource scan"
+            echo ""
+            echo "- Raw game files and extracted assets are not uploaded as artifacts."
+            echo "- Only inventory, compatibility and download reports are retained."
+            echo "- Inspect rights and compatibility before any reuse or republication."
+          } >> "$GITHUB_STEP_SUMMARY"
