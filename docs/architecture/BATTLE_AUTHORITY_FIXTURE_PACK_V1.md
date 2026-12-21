@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.15 (documentary)
+# Battle Authority Fixture Pack — V1.16 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.15. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.16. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -540,3 +540,31 @@ The matrix separates the AI's own encounter data, current visible/revealed battl
 **Conditionality guard:** the default boundary (current, revealed or explicitly accessible information; no hidden future/RNG/full-team knowledge by default) is source-derived from B5. The allowlist implementation pattern, exact treatment of pending commands and exact reveal-retention lifetime are architecture safeguards proposed for later contract/implementation review; they do not decide P1-11-A/B. Scouting remains disabled until owner arbitration and explicit encounter data exist.
 
 **V1.15 status:** the B5 observation boundary now has a field-family matrix and 12 conformance fixtures. This is not a tactical-strength benchmark and does not resolve P1-11-A/B, memory retention, profile weights or AI calibration. No tests were executed.
+
+
+## 22. Addendum V1.16 — B5 tactical decision pipeline and action-family fixtures
+
+**Source:** B5 `docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md`, blob SHA `9a4405f87b0b355f175fcf847d5c68b57ac16870` (rechecked; unchanged).  
+**P2 companion:** `B5_AI_TACTICAL_DECISION_MATRIX.md`.  
+**Information boundary:** `B5_AI_INFORMATION_ACCESS_MATRIX.md`.
+
+The companion matrix defines the sequence observation → candidate generation → authoritative legality filtering → tactical evaluation → declared profile/encounter constraints → controlled tie-break → command submission → engine revalidation and resolution. The evaluator ranks legal actions only; it does not override the battle engine, RNG authority, or encounter restrictions.
+
+| Fixture ID | Preconditions | Action | Expected result | Status |
+|---|---|---|---|---|
+| `BA-FX-B5-LEGAL-ACTION-FILTER-01` | Candidate has 0 PP, is blocked or has an incompatible target. | Build the legal candidate set. | Candidate is removed before scoring and cannot be selected. | B5 §3.1; engine remains final legality authority. |
+| `BA-FX-B5-KO-VS-DAMAGE-01` | One attack may KO before the opponent acts; another deals more damage but allows a response. | Compare legal attacks. | Damage, order and risk are compared; no fixed priority is invented without calibrated scoring. | B5 §§3.2–3.3. |
+| `BA-FX-B5-ACCURACY-RISK-01` | A powerful inaccurate attack competes with a more reliable option. | Score both legal attacks. | Accuracy/failure risk contributes to evaluation; weight remains uncalibrated. | B5 §§3.2–3.3. |
+| `BA-FX-B5-STATUS-IMMUNITY-01` | Status move targets an immune or incompatibly statused target. | Evaluate the move. | Impossible effect is not credited; authoritative rules determine legality/effect. | B5 §§3.1–3.2 and Gen9 battle rules. |
+| `BA-FX-B5-SETUP-SURVIVAL-01` | Setup move is available but user may be KO'd before benefiting. | Compare setup with immediate alternatives. | Evaluation includes survival risk and delayed gain; no numeric threshold assumed. | B5 §§3.2–3.3. |
+| `BA-FX-B5-HEAL-VS-ATTACK-01` | Declared healing item is available and consumes the action. | Compare item and attack. | Healing value, KO risk and action cost are compared; encounter restrictions apply. | B5 §6; B3 action-consumption contract. |
+| `BA-FX-B5-VOLUNTARY-SWITCH-COST-01` | A replacement offers better coverage but cedes a turn and faces entry hazards. | Compare staying and switching. | Evaluation includes turn cost, entry risks and replacement value. | B5 §5.2. |
+| `BA-FX-B5-SWITCH-LOOP-GUARD-01` | Two Pokémon repeatedly switch without tactical gain. | Run successive decision evaluations. | Policy must not sustain a sterile switch cycle; exact threshold remains uncalibrated. | B5 §5.2. |
+| `BA-FX-B5-ITEM-STOCK-AND-ACTION-01` | Item is absent from stock or valid but consumes an action. | Generate and resolve item candidate. | Absent item is excluded; valid item decrements finite stock and consumes action under B3. | B5 §6; B3. |
+| `BA-FX-B5-DOUBLE-JOINT-OPTIMIZATION-01` | Two active Pokémon have multiple action-target pairs, synergies and ally-hit risks. | Evaluate joint action combinations. | Combinations are compared jointly and against actual resolution order; no incoherent independent choice. | B5 §§7–7.1. |
+| `BA-FX-B5-MEGA-OPTION-COMPARE-01` | Eligible Pokémon may Mega Evolve and attack this turn. | Compare Mega+attack with alternatives. | B7 owns legality, order and one-use limit; Mega does not replace the attack. | B5 §8.1; B7. |
+| `BA-FX-B5-WILD-PROFILE-SCOPE-01` | Wild Pokémon uses a simple profile, then a declared encounter uses a tactical profile. | Evaluate available attacks. | Analysis depth follows declared profile; no undeclared trainer items/behaviors are added. | B5 §4. |
+| `BA-FX-B5-TIEBREAK-RNG-ISOLATION-01` | Multiple legal actions have equivalent scores. | Apply tie-break. | Reproducible authoritative RNG path is used; seed/future draws remain absent from observation. | B5 §3.4, §9; Battle Authority RNG contract. |
+| `BA-FX-B5-SCORE-NO-CHEAT-01` | AI and player actions use the same battle rules. | Inspect AI scoring/execution boundary. | No hidden damage, accuracy, PP, stat or information bonus is injected by the AI score. | B5 §10; fairness invariant. |
+
+**V1.16 conditionality guard:** fixtures define expected invariants, not exact action rankings or numeric scores. Weights, thresholds, switch probabilities, item-use policy, wild profile selection, horizon depth and actual character profiles remain unapproved/unset. No tactical benchmark, POC or tests were executed.
