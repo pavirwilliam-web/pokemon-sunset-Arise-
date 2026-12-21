@@ -13,6 +13,19 @@
 5. Do not treat a tool's open-source license as a license for the files it extracts.
 6. Convert only after provenance and intended use are recorded. Preserve originals and credits; use checksums to detect accidental changes.
 
+## Verified acquisition status — 21 December 2026
+
+The current repository tree was inspected after the latest resource workflows:
+
+- **1,067 DS human overworld files** are already committed under `assets/characters/overworld/ds/source-packs/`: 235 Gen 4 VanillaSunshine compilation files, 496 Gen 4 PurpleZaffre files, and 336 Gen 5 PurpleZaffre files. See `docs/third-party/ds-human-overworlds/IMPORT_AND_CREDITS.md` for the owner-reported permission scope and credits.
+- **Four tileset PNGs** are already committed: Shade's Puny World and Puny Dungeon, MarmadileManteater's Puny Trees extension, and Ritpop's Modern Houses candidate. Their source records are under `docs/third-party/`.
+- Successful Actions runs: [Puny World/Dungeon](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50868355217), [Puny Trees](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50868819156), and [Modern Houses candidate](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/50869031054).
+- A later repeat attempt of the DS human-overworld importer failed because the Eevee Expo Gen 5 download URL returned HTML instead of a ZIP. This did not remove the previously imported files; all 336 Gen 5 files remain in the repository.
+- The current asset tree has no files under `assets/audio/` or `assets/music/`. Music remains deferred for the owner to supply later.
+- The current `assets/tilesets/` tree contains no complete Platinum/HGSS/BW/B2W2 map/environment extraction. Generic CC0 sheets are starter assets only, not substitutes for complete DS environment resources.
+
+See [DS_ASSET_ACQUISITION_STATUS.md](DS_ASSET_ACQUISITION_STATUS.md) for the verified inventory, source links, workflow runs, and next actions.
+
 ## Tooling candidates
 
 | Project | Intended role | What it provides | Acquisition status |
@@ -42,6 +55,4 @@
 
 ## Current execution boundary
 
-The owner has authorized beginning acquisition work. The next operation is to verify the exact source files and permission scope, then import eligible original/community-created assets with credits and checksums. ROM Kit may be used as a local/browser-side inspection tool with a legally obtained user-supplied dump; its extracted output is not automatically eligible for upload to this public repository.
-
-No asset files are marked as imported or tested by this register alone.
+The owner has authorized beginning acquisition work. The DS human-overworld packs and CC0 tileset sheets listed in the verified status section are already imported. Further DS map/environment assets remain in research and rights review. ROM Kit may be used as a local/browser-side inspection tool with a legally obtained user-supplied dump; its extracted output is not automatically eligible for upload to this public repository. No music files have been imported.
