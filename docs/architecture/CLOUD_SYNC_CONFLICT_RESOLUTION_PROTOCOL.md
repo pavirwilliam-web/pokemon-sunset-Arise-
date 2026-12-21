@@ -368,7 +368,7 @@ Ces cas complètent SYNC-01 à SYNC-12, DEL-API-01 à DEL-API-08 et ID-DEL-01 à
 **Statut :** interverrouillage logique suppression/synchronisation/restauration/migration précisé. Aucun mécanisme physique, endpoint, schéma réseau, TTL, code, test, POC ou validation pratique n'est choisi ou réalisé.
 
 
-## 12. Résultat inconnu : distinction entre absence de preuve et non-acceptation
+## 16. Résultat inconnu : distinction entre absence de preuve et non-acceptation
 
 UNKNOWN_OPERATION signifie uniquement que la consultation n'a pas obtenu de résultat durable exploitable pour l'identifiant demandé. Il ne prouve ni que la demande n'a jamais atteint le service, ni qu'elle n'a pas été commise, ni qu'elle a échoué. Une indisponibilité, une réplication incomplète, une rétention expirée ou une perte de preuve peuvent produire la même observation ; ces causes ne doivent pas être confondues côté client.
 
