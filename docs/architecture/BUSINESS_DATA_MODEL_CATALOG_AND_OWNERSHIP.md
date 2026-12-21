@@ -276,7 +276,8 @@ Invariants:
 Conceptual attributes:
 - Stable `pokemon_instance_id`, owning `profile_id`.
 - Species/form definition references and content version compatibility.
-- Level, experience, current HP/status where persistent, nature, ability, IVs, EVs, moves, held item and other individual state required by P1.
+- Level, experience, current HP/status where persistent, nature, ability, IVs, EVs, moves, a held-item slot/reference where required by P1, and other individual state required by P1.
+- The held-item reference is not, by itself, a second item-ownership record; the authoritative custody/counting relationship between a held item and inventory is not yet specified.
 - Acquisition/provenance metadata where needed for legality, trade and support.
 - Current collection location/state (party, PC box, temporary transaction reservation or other approved state).
 
@@ -324,9 +325,10 @@ Invariants:
 **Owner:** Inventory / Economy.
 
 Conceptual attributes:
-- Profile reference, item-definition key/version and quantity.
+- Profile reference, item-definition key/version and quantity for inventory-held quantities.
 - Optional lot/provenance metadata only if required by item rules.
 - Revision/update metadata.
+- The relationship between inventory-held quantities and items assigned to Pokémon held-item slots must be defined by the item/equipment model; this catalogue does not assume that the same unit is counted in both places.
 
 Invariants:
 - Item definition and owned quantity are distinct.
@@ -521,6 +523,7 @@ The following are intentionally not guessed:
 - Exact save schema, serialization format, version migration rules and retention policy.
 - Whether battle event payloads are stored inline, in a journal, or through another recoverable mechanism.
 - Exact trade eligibility restrictions and any additional profile/collection lock states.
+- Held-item custody and quantity semantics across `OwnedPokemon` held-item slots, `InventoryEntry`, item use/removal and Pokémon transfer; the current sources do not yet establish one unambiguous canonical representation or transfer rule.
 - Presence privacy fields, retention and local session capacity.
 - Physical service boundaries, storage technology, indexes, constraints, API envelopes and deployment topology.
 
