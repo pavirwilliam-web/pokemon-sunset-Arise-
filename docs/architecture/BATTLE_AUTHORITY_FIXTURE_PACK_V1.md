@@ -120,3 +120,63 @@ Still required:
 - Owner decisions listed in §4.4 and DEC-40 must remain visible; no missing source data is to be invented.
 
 **No tests have been executed.** This pack is documentary only and grants no permission for implementation, POC, benchmark, deployment, or practical validation.
+
+
+## 7. Addendum V1.1 — fixtures B2/B3/B6
+
+**Sources added to the manifest:**
+
+| Source | Repository path | Blob SHA used |
+|---|---|---|
+| B2 — adventure battle flow/save state | `docs/battle/GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md` | `e73608854120bb250fa1eb7d7e9fafe0c6858382` |
+| B3 — bag and battle item use | `docs/battle/GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md` | `c48e1d7e97348afeae7d41b91fe0f948b6f6d727` |
+| B6 — capture system | `docs/battle/GEN9_ADVENTURE_POKEMON_CAPTURE_SYSTEM.md` | `d54dc07b8e8b6b903c548b763074b2e74676d287` |
+
+### 7.1 B2 — battle outcome and persistence fixtures
+
+| Fixture ID | Preconditions | Action / outcome | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B2-SIMULTANEOUS-KO-01` | A battle reaches a simultaneous knockout outcome. | Resolve the terminal event. | The protagonist is treated as the loser, per B2 §9; no client-supplied winner may override the result. | Explicit B2 rule. Exact tactical event fixture depends on B1/B2 battle-state data. |
+| `BA-FX-B2-PARTY-WIPE-01` | All Pokémon in the player's team are knocked out. | Finalize the defeat and return from battle. | The protagonist respawns in the city near a person able to heal the team; healing is paid if the player has enough Poképièces, otherwise free. | Explicit B2 §8. City/NPC placement remains scenario data. |
+| `BA-FX-B2-TRAINER-REPEAT-01` | A trainer encounter has been won and its persistent state committed. | Re-enter the same trainer interaction. | The defeated trainer remains marked as beaten and does not immediately start the same battle again. | Explicit B2 §11. |
+| `BA-FX-B2-SAVE-STABLE-STATE-01` | Battle has ended and the game has returned to a stable exploration state. | Request the documented automatic safety-save boundary. | The saved campaign state must not contain a partially initialized encounter or an in-progress event. | Explicit B2 §12; persistence implementation remains future work. |
+
+### 7.2 B3 — battle item action fixture
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B3-POTION-ACTION-01` | Single battle; active Pokémon has 10/50 HP; a Potion exists in the bag; target is a living team Pokémon at 10/50 HP. | Use one Potion on the target. | Target reaches 30/50 HP; one Potion is consumed; the active Pokémon's action is consumed; the item effect resolves before attacks. | Directly derived from B3 §§2–3 and its +20 PV Potion value. |
+| `BA-FX-B3-NO-EFFECT-01` | The selected item cannot produce an applicable effect on the chosen target. | Attempt to use it. | Item is not consumed and the action is not lost. | Explicit B3 §2. |
+| `BA-FX-B3-DOUBLE-ACTION-01` | Double battle with two active Pokémon on the player's side. | One active Pokémon uses an item while the other selects a legal action. | Item use replaces only the action of the Pokémon that selected it; the other active Pokémon retains its own action. | Explicit B3 §2. |
+| `BA-FX-B3-DOMINANT-HEAL-BLOCK-01` | Battle against a Dominant. | Attempt to use a healing item. | Healing item use is rejected under B1/B3; no item consumption or effect. | Explicit B1/B3 restriction. |
+
+### 7.3 B6 — battle capture numeric fixtures
+
+These vectors use the synthetic target explicitly defined by B6 §2.2.1: maximum HP 100, current HP 1, species capture rate 45, `G=1`, `E=100`. They are calculation fixtures, not real species data.
+
+| Fixture ID | Ball | Status | X (1/4096 precision) | Shake threshold Y | Approx. success probability |
+|---|---|---|---:|---:|---:|
+| `BA-FX-B6-BATTLE-A` | Poké Ball ×1 | None | 44.699951 | 42,406 | 27.09% |
+| `BA-FX-B6-BATTLE-B` | Super Ball ×1.5 | None | 67.049805 | 46,929 | 36.72% |
+| `BA-FX-B6-BATTLE-C` | Ultra Ball ×2 | None | 89.399902 | 50,429 | 45.56% |
+| `BA-FX-B6-BATTLE-D` | Ultra Ball ×2 | Paralysis/burn/poison ×1.5 | 134.099854 | 55,807 | 61.75% |
+| `BA-FX-B6-BATTLE-E` | Ultra Ball ×2 | Sleep/freeze ×2.5 | 223.499756 | 63,414 | 90.60% |
+| `BA-FX-B6-BATTLE-GUARANTEED` | Ultra Ball ×2; capture rate 255 | None | 506.599853515625 | Not applicable | Guaranteed because X ≥ 255 |
+
+For `BA-FX-B6-BATTLE-C`, three independent uniform integer draws are each in [0, 65,535]; each succeeds iff the draw is strictly less than 50,429. All three must succeed. No critical-capture draw is performed. The fixture fixes the formula's intermediate rounding and threshold; actual RNG integration/replay remains a separate P5 proof.
+
+### 7.4 B6 — direct overworld capture numeric fixtures
+
+These use the B6 §3.2.1 formula `P = min(95, C × B × L × F)` and the explicit examples from that source. HP and status are intentionally absent from the fixture input.
+
+| Fixture ID | Source example | Expected probability |
+|---|---|---:|
+| `BA-FX-B6-DIRECT-01` | Common species C=55%, level 5, Poké Ball ×1, no Parfum | 52.9% |
+| `BA-FX-B6-DIRECT-02` | Common species C=55%, level 20, Super Ball ×1.5, no Parfum | 69.3% |
+| `BA-FX-B6-DIRECT-03` | Rare species C=25%, level 50, Poké Ball ×1, no Parfum | 16.8% |
+| `BA-FX-B6-DIRECT-04` | Rare species C=25%, level 50, Ultra Ball ×2, Parfum ×1.25 | 42.0% |
+| `BA-FX-B6-DIRECT-05` | Exceptional species C=5%, level 70, Ultra Ball ×2, Parfum ×1.25 | 7.4% |
+
+These are formula fixtures only. Species class examples are generic categories from B6, not assertions about regional Pokédex content. A test must prove that the direct-capture path never reads target HP or status and does not enter the battle system.
+
+**V1.1 status:** B2/B3/B6 now have source-derived fixture IDs and expected outcomes for selected cases. B2 story encounter data, B3 complete item coverage, B5 AI observation fields, B7/B8 compatibility combinations, and generic authority/storage fixtures remain open. No tests were executed.
