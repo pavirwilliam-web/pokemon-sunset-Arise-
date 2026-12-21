@@ -396,9 +396,9 @@ Vérifications attendues :
 
 ### Mission suivante B — Matrice indépendante de traçabilité des exigences
 
-**Statut : PROPOSÉE — GO NON ACCORDÉ — NE PAS COMMENCER.**
+**Statut : TERMINÉE — GO REÇU — RAPPORT PUBLIÉ.**
 
-**Livrable proposé :** `docs/architecture/IA2_REQUIREMENTS_TRACEABILITY_AUDIT.md`.
+**Livrable :** `docs/architecture/IA2_REQUIREMENTS_TRACEABILITY_AUDIT.md` (commit `856174dc81f620a47456d6c12f49ce6bb7c6b96c`).
 
 Objectif : contrôler indépendamment que les besoins déjà décidés dans B1 à B8 et les documents d'exploration/hors combat sont bien représentés dans l'architecture logique et les contrats techniques.
 
@@ -418,10 +418,11 @@ Vérifications attendues :
 - L'audit multijoueur déjà autorisé reste prioritaire et doit être transmis à IA2 dès qu'un canal est disponible.
 - Après remise de l'audit multijoueur, IA2 a attendu l'instruction suivante.
 - La mission A a ensuite été autorisée séparément, réalisée et remise dans `IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md`.
-- IA2 attend maintenant un GO distinct pour la mission B ; elle ne doit pas commencer la matrice de traçabilité sans cette autorisation.
+- Le GO distinct pour la mission B a été reçu le 21 décembre 2026 ; l'audit indépendant est publié dans `docs/architecture/IA2_REQUIREMENTS_TRACEABILITY_AUDIT.md` (commit `856174dc81f620a47456d6c12f49ce6bb7c6b96c`).
+- La mission B est close ; IA2 attend une nouvelle instruction distincte.
 - Aucune mission ne vaut autorisation de développement, de prototype, d'intégration ou de test pratique.
 
 
 ### Mise à jour de statut — revue indépendante A reçue
 
-La revue indépendante A est désormais terminée et consultée. ChatGPT prend en charge l'intégration de ses conclusions dans les documents d'architecture. **La mission B reste en attente d'un GO distinct du propriétaire.** Aucun travail de traçabilité IA2 n'est considéré commencé ou livré.
+La revue indépendante A est désormais terminée et consultée. ChatGPT prend en charge l'intégration de ses conclusions dans les documents d'architecture. **La mission B est également terminée et remise** dans `docs/architecture/IA2_REQUIREMENTS_TRACEABILITY_AUDIT.md`. Elle relève deux écarts prioritaires de matrice (BATTLE-08 et BATTLE-10) et plusieurs compléments de traçabilité. IA2 attend une nouvelle instruction distincte.
