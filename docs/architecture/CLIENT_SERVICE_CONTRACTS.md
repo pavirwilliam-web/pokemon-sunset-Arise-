@@ -796,3 +796,67 @@ Si le profil n'autorise plus les écritures, le client :
 Ces cas sont des critères documentaires futurs. Ils ne sont ni exécutés ni planifiés dans un environnement à ce stade.
 
 **Statut :** contrat de coordination client enrichi ; l'ordre physique entre fencing et commit, les statuts définitifs, les politiques de copies locales et les parcours de récupération restent à arbitrer en P4/DEC propriétaire.
+
+
+## 29. Contrat client/services — export et import de sauvegarde
+
+Cette section complète le catalogue général §5.2 et les parcours SAVE-04 de PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md §§14.1–14.11. Elle définit les opérations logiques et leurs propriétaires sans choisir d'API, de transport, de format de fichier ou de fournisseur.
+
+### 29.1 Opérations logiques
+
+| Opération logique | Exécution / entrée conceptuelle | Résultat attendu | Autorité |
+|---|---|---|---|
+| Préparer un export local | Profil local sélectionné, dernière copie locale valide, état de synchronisation connu | Fichier local cohérent et manifeste indiquant la révision et le caractère synchronisé/non synchronisé | Client, à partir de la copie locale valide |
+| Demander un export cloud | Session authentifiée, profil ciblé et révision cloud autorisée | Snapshot cohérent de la révision confirmée, ou refus/conflit explicite | Profils pour l'accès ; Synchronisation/Sauvegarde pour la révision |
+| Prévisualiser un import | Fichier choisi, lecture locale du manifeste et des limites | Aperçu non autoritaire : origine déclarée, profil/lignée, révision, versions, état annoncé et erreurs structurelles | Client pour la lecture ; aucune autorité d'écriture |
+| Soumettre un import/restauration | Session authentifiée, operation_id, cible, empreinte du fichier, provenance déclarée, versions et révision cible attendue | Candidate acceptée, refusée ou conflit ; aucune promotion par simple réception | Synchronisation/Sauvegarde, avec contrôle de Profils et validation des domaines métier |
+| Consulter le statut d'import | Même operation_id et cible | Statut/résultat durable de l'opération initiale | Synchronisation/Sauvegarde |
+| Confirmer une restauration | Opération et aperçu exacts, cible active, confirmation explicite | Promotion d'une nouvelle révision dans la lignée autorisée, ou refus/conflit | Synchronisation/Sauvegarde après validation de Profils et des domaines métier |
+
+Un export local peut être préparé hors connexion si une copie locale valide existe ; le client doit alors signaler les changements non synchronisés. Un export cloud ne peut être fourni qu'à partir d'une révision confirmée et autorisée. L'export ne confère aucun droit compétitif et n'est jamais une preuve d'identité ou de propriété.
+
+### 29.2 Enveloppe et contrôles d'autorisation
+
+Pour un import durable, l'enveloppe conceptuelle comprend au minimum :
+- un identifiant d'opération stable et une empreinte canonique liée au contenu et à la cible ;
+- le profil cible et la révision cloud attendue, si le service est joignable ;
+- le manifeste/provenance déclarés par le fichier (identifiant d'export, profil/lignée source, révision, versions et état synchronisé annoncé) ;
+- les informations de format, intégrité et compatibilité nécessaires à la validation.
+
+Les identifiants présents dans le fichier sont des données déclaratives. Le compte acteur est dérivé de la session vérifiée ; Profils contrôle l'appartenance, l'état actif et le droit d'écriture sur la cible. La provenance ne remplace ni l'authentification ni l'autorisation.
+
+Même identifiant d'opération avec même empreinte et même cible : retourner l'état/résultat déjà connu. Même identifiant avec contenu ou cible différents : refuser. Une réponse perdue impose la consultation du même identifiant ; le client ne crée pas une nouvelle opération de substitution.
+
+### 29.3 Frontières et cycle d'import
+
+1. Le client lit et prévisualise le fichier sans l'exécuter ni modifier la sauvegarde active.
+2. Le joueur confirme le profil cible exact et l'opération proposée.
+3. Le service vérifie session, installation si pertinente, propriété de la cible, état de cycle de vie, fencing et révision attendue.
+4. Synchronisation/Sauvegarde reçoit une candidate distincte et vérifie intégrité, versions, compatibilité et idempotence.
+5. Les domaines propriétaires valident sémantiquement leurs données (Pokémon/formes, attaques/capacités, objets, monnaie, équipe/PC, progression, quêtes, récompenses et événements).
+6. La promotion ne peut intervenir qu'après validation métier et comparaison de la tête attendue au point d'effet durable. Une tête modifiée produit un conflit ; elle n'est pas écrasée.
+7. La restauration confirmée crée une nouvelle révision traçable ; la révision antérieure reste récupérable selon la politique approuvée.
+
+L'import vers un profil frère ou un autre compte est refusé par défaut. Une éventuelle duplication est un flux distinct soumis à approbation, avec nouvelle lignée ; elle ne doit pas être simulée par un import ordinaire. Aucune fusion générique des ressources couplées n'est autorisée.
+
+Si le client est hors ligne, il peut uniquement préparer une candidate locale non confirmée selon les capacités de la plateforme. Avant toute promotion cloud, il doit réauthentifier, consulter le statut de l'opération, vérifier que la cible est active et autorisée, puis comparer la tête cloud. Un fichier provenant d'un profil supprimé/fencé ne réactive jamais ce profil.
+
+### 29.4 Résultats et erreurs conceptuels
+
+Le client distingue au minimum : fichier illisible/corrompu, format ou version incompatible, provenance non vérifiable, cible non autorisée, cible fenced/supprimée, validation métier refusée, conflit de révision, candidate en cours, candidate staged non promue, promotion confirmée et résultat d'opération inconnu. Les réponses ne révèlent pas l'existence ni les données d'un autre compte/profil.
+
+Les statuts de transfert, validation métier, promotion et cycle de vie du profil restent distincts. STAGED n'est jamais présenté comme « import terminé » ; seul un résultat de promotion confirmé permet de l'annoncer.
+
+### 29.5 Vérifications futures client/services
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SAVE-CLIENT-IMPORT-01 | Export local avec changements non synchronisés | Aperçu et manifeste affichent l'état local non synchronisé. |
+| SAVE-CLIENT-IMPORT-02 | Import avec compte/profil source déclarés mais non autorisés | Les déclarations du fichier ne donnent aucun droit ; la cible est contrôlée par session et propriété. |
+| SAVE-CLIENT-IMPORT-03 | Import vers profil frère ou compte tiers | Refus par défaut, aucune mutation de la cible. |
+| SAVE-CLIENT-IMPORT-04 | Réponse perdue après staging ou promotion | Consultation du même operation_id, sans seconde mutation. |
+| SAVE-CLIENT-IMPORT-05 | Cible fenced pendant la préparation | Promotion refusée ; le client n'annonce pas de restauration réussie. |
+| SAVE-CLIENT-IMPORT-06 | Contenu structurellement valide mais métier invalide | Refus avant promotion par le domaine propriétaire. |
+| SAVE-CLIENT-IMPORT-07 | Import hors ligne puis reconnexion | Réauthentification, statut, état de cible et tête cloud contrôlés avant promotion. |
+
+Ces cas complètent SAVE-IMPORT-01 à 10, SYNC-01 à 12 et DEL-CLIENT-01 à 05. Ils sont documentaires et non exécutés. Aucun endpoint, code HTTP, schéma JSON, transport ou choix de stockage n'est défini.
