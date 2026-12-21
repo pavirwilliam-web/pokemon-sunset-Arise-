@@ -18,14 +18,14 @@ The audit re-fetched the following default-branch files before review:
 
 | Source | Blob SHA | Relevant sections |
 |---|---|---|
-| `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `bd2d5c3a88d24c003818a8d5b6904c7e0e3152a4` | §§3, 5, 6.1–6.3, 10–13, 26 (proposition) |
-| `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` | `c9a15a421dbbdafb39802f3d37c8cb4a3d02d16d` | §§23–24 |
+| `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `b33540b8b77ba1728c71ededf94793f689c0f8a8` | §§3, 5, 6.1–6.3, 10–13, 26 (proposition) |
+| `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` | `ce71b87d4fcdb3c4a7979837327bf11689f1d7b0` | §§23–24 |
 | `BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `f8bb7680ee9746a878225aed622a9089949b5b76` | protocol cases BA-CR04-01/02/03, BA-CR08-01/02/03, BA-CR06-01/02 |
 | `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` | `e13fbe9f45e49aba21d4db1a5ad0a5b6a5eba749` | §§3–5 |
-| `BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md` | `cbf687b180adc0714ea5499eba8728f3b9ec4bea` | §§2, 14 |
-| `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md` | `23e7ed33eb6fda6345b6ae1b213222e98d40a231` | §§3–5 |
+| `BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md` | `06a52794711196efcc8625b72acdd190e2aec9b3` | §§2, 14 |
+| `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md` | `b9a25c491566bc64c2a18d05f912d45d7125e5f2` | §§3–5 |
 | `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | `7a04a2af8c2f471678787c8a4365a73dcd01c2d9` | §§4–6, 14.3–14.5 |
-| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` | `b5da20b45a00d2c82396a11eff6582d11ffb775f` | §§6–8, 16–17 |
+| `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` | `cf27d77c323c058a1dccf347e892e859acab5216` | §§6–8, 16–17 |
 
 Line references below refer to the fetched contract revision above.
 
@@ -134,3 +134,25 @@ The current catalogue and fixture pack were rechecked before any new fixture was
 ### 11.2 Status and governance
 
 This audit is a traceability clarification, not an approval of contract §26.1–§26.3. The candidate fixtures remain unadded pending owner approval. No technology, key scope, stream key, snapshot format, TTL or poison-event disposition is selected here. No code, test, POC, benchmark or practical validation was performed.
+
+
+## 12. Source manifest refresh after cross-contract review — 21 December 2026
+
+The source baseline in §2 was re-fetched from `main` and refreshed. The current blob SHAs used for this documentary review are:
+
+| Source | Repository path | Current blob SHA | Review scope |
+|---|---|---|---|
+| Battle Authority detailed contract | `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `b33540b8b77ba1728c71ededf94793f689c0f8a8` | §§3, 5–7, 11–14, 26 (proposal) |
+| Protocol recovery decision table | `docs/architecture/BATTLE_AUTHORITY_PROTOCOL_RECOVERY_DECISION_TABLE.md` | `fddddfa27186f59ee25abcc26c92368bbf3ff991` | §§2–8; BA-PROT-01..04 and cross-contract dependency audit |
+| Fixture pack V1 | `docs/architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` | `ce71b87d4fcdb3c4a7979837327bf11689f1d7b0` | §§23–24; V1.17/V1.18 documentary fixtures |
+| CR-10 conformance catalogue | `docs/architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `f8bb7680ee9746a878225aed622a9089949b5b76` | protocol cases BA-CR04-01/02/03, BA-CR08-01/02/03, BA-CR06-01/02 and BA-GAME-14 |
+| B1–B8 integration matrix | `docs/architecture/BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` | `e13fbe9f45e49aba21d4db1a5ad0a5b6a5eba749` | §§3–5 |
+| Battle review remediation log | `docs/architecture/BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md` | `06a52794711196efcc8625b72acdd190e2aec9b3` | §§2, 14 |
+| P2.10 cross-review | `docs/architecture/P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md` | `b9a25c491566bc64c2a18d05f912d45d7125e5f2` | §§3–5 |
+| Battle interservice contract | `docs/architecture/BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | `7a04a2af8c2f471678787c8a4365a73dcd01c2d9` | §§4–7, 12, 14 |
+| Client/service contract | `docs/architecture/CLIENT_SERVICE_CONTRACTS.md` | `576b3e8b29616dfea0ad0125857260c05998950f` | §§6, 8 |
+| Persistence lifecycle/consistency | `docs/architecture/PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` | `cf27d77c323c058a1dccf347e892e859acab5216` | §§6–8, 22–23 |
+
+The recovery decision table is included explicitly because it is now a direct source for the cross-contract findings. The §2 baseline above is corrected for the stale contract, fixture-pack, remediation-log, cross-review and persistence hashes. No gameplay source was changed by this manifest refresh.
+
+**Verification boundary:** hashes identify the exact Git blobs fetched from the default branch; they do not prove runtime behavior. No fixture was added, no owner decision was inferred, and no executable test, POC, benchmark or practical validation was performed. P2.10 remains open and BA-06 remains partial.
