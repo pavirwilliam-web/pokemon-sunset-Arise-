@@ -180,11 +180,57 @@ Les éléments suivants doivent être renseignés à partir de preuves, pas de s
 
 Avant de recommander une architecture cible, il faut :
 
-- confronter ces exigences à l'audit moteur/workflow IA2 ;
-- recevoir et analyser séparément l'audit multijoueur IA2 après son GO explicite ;
+- confronter ces exigences à l'audit moteur/workflow IA2 et à la revue indépendante IA2 ;
+- intégrer l'audit multijoueur IA2 et sa vérification croisée, désormais reçus et examinés ;
 - identifier les exigences impossibles, coûteuses ou dépendantes d'un fournisseur ;
 - fixer avec le propriétaire les priorités et seuils qui ont un impact produit ;
 - distinguer les risques acceptés, mitigés et bloquants ;
 - préparer une matrice de validation future sans exécuter les tests.
 
 **Ce document ne constitue pas une validation de faisabilité.** Aucun moteur, backend, service, protocole ou fournisseur n'est choisi. Aucun développement, prototype, import d'assets ou test n'est autorisé.
+
+
+## 13. Exigences et risques complémentaires issus des revues IA2
+
+Les rapports `IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md`, `IA2_MULTIPLAYER_MODEL_CROSSCHECK.md` et `IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md` ont été reçus et examinés. Ils n'ont exécuté aucun test pratique. Les éléments ci-dessous complètent le registre sans fixer de seuil non mesuré.
+
+### 13.1 Exigences non fonctionnelles complémentaires
+
+| ID | Exigence | Conséquence d'architecture | Validation future |
+|---|---|---|---|
+| NFR-ARCH-01 | Les domaines métier doivent rester indépendants des scènes, objets et variables runtime GDevelop. | Commandes métier explicites ; adaptateurs de présentation, moteur, stockage et réseau ; dépendances unidirectionnelles. | Revue de modularité et tests de logique hors moteur. |
+| NFR-ARCH-02 | Le simulateur de combat doit s'exécuter dans un environnement compatible avec ses dépendances. | Si Showdown est retenu, environnement Node.js distinct du runtime TypeScript Nakama ; alternative possible seulement si conformité B1–B8 démontrée. | Vérification de versions et essai isolé après autorisation. |
+| NFR-ARCH-03 | Chaque session de combat doit avoir un propriétaire unique de son état vivant et de l'ordre des commandes. | Choisir explicitement orchestrateur, service de combat ou modèle hybride ; éviter deux autorités concurrentes. | Tests de séquence, reprise et arrêt de service. |
+| NFR-ARCH-04 | Les appels interservices doivent être authentifiés, autorisés, bornés et traçables sans secrets. | Authentification service-à-service, rotation/révocation, validation stricte, limites de taille/débit et corrélation. | Revue de sécurité et tests négatifs. |
+| NFR-ARCH-05 | La résolution du combat ne doit pas bloquer le chemin critique d'une boucle temps réel par des appels réseau synchrones non maîtrisés. | Traitement asynchrone/ordonnancé à concevoir ; budgets de timeout et de latence à définir. | Mesures de latence et charge sur scénario représentatif. |
+| NFR-ARCH-06 | Le résultat d'un combat ne doit appliquer les conséquences persistantes qu'une seule fois. | Résultat versionné, identifiant stable, commit idempotent par le domaine de profil ; statut consultable après timeout. | Tests de rejeu, crash et réponse perdue. |
+| NFR-ARCH-07 | Les transactions d'échange doivent couvrir les deux profils et leurs ressources dans une opération métier cohérente. | Vérifier les garanties exactes du stockage et de la transaction multi-propriétaires ; ne pas assimiler une écriture atomique de plusieurs objets à une machine d'état complète d'échange. | Tests de concurrence et de déconnexion. |
+| NFR-ARCH-08 | Les opérations de présence doivent rester isolées des données de campagne et être autorisées par profil/session. | Liste blanche sociale côté service ; rejet des références de profil non autorisées ; données de présence éphémères. | Tests négatifs d'accès croisé et d'injection de commandes. |
+| NFR-ARCH-09 | Les versions client, contrat, schéma, règles, simulateur et adaptateur doivent être identifiables séparément. | Métadonnées de compatibilité dans session et résultat ; versions épinglées et stratégie de mise à niveau. | Tests de compatibilité et refus des versions incompatibles. |
+
+### 13.2 Risques complémentaires
+
+| ID | Risque | Niveau initial | Prévention / réponse | Dépendance |
+|---|---|---|---|---|
+| RISK-17 | Showdown est intégré directement au runtime Nakama malgré l'incompatibilité Node.js/Goja. | Élevé / bloquant | Imposer une frontière d'exécution séparée ou choisir un simulateur compatible prouvé ; aucun import direct. | Runtime Nakama et Showdown |
+| RISK-18 | Un appel synchrone au simulateur bloque un match Nakama à tick fixe et provoque délais ou désynchronisation. | Élevé | Définir orchestration asynchrone, propriétaire de l'état et budget de latence avant intégration. | Service de combat |
+| RISK-19 | Un résultat de combat est validé deux fois ou reste ambigu après perte d'accusé. | Élevé | Identifiant stable, journal d'état et commit idempotent vérifiable. | Domaine de profil |
+| RISK-20 | Le service de combat accepte une requête usurpant un compte, profil ou participant. | Élevé | Authentification service-à-service, autorisation côté backend, séquences et validation de session. | Sécurité interservices |
+| RISK-21 | La transaction de stockage est confondue avec la transaction métier complète d'un échange. | Élevé | Spécifier réservation, double consentement, expiration, commit/annulation et reprise. | Stockage et service d'échange |
+| RISK-22 | Les coûts augmentent en raison d'un service Node.js séparé, des appels interservices et de la supervision. | Moyen/élevé | Inclure hébergement, trafic, logs, disponibilité, sauvegardes, quotas et maintenance dans le comparatif. | Backend et simulateur |
+| RISK-23 | Les versions du simulateur, de ses dépendances et des règles divergent entre clients et serveur. | Élevé | Épingler les versions, refuser les sessions incompatibles et tracer le ruleset appliqué. | Pipeline de publication |
+
+### 13.3 Seuils qui restent à définir
+
+Aucune valeur numérique n'est inventée. Avant une validation autorisée, il faudra fixer :
+- latence acceptable par action de combat et durée maximale d'attente ;
+- nombre de combats simultanés et charge de pointe ;
+- taille maximale des équipes, commandes, états et journaux transmis ;
+- durée de reconnexion et de conservation d'un match interrompu ;
+- coût mensuel maximal du backend et du service de combat ;
+- objectifs de disponibilité et de reprise après panne ;
+- versions minimales des navigateurs, Android, Node.js, Nakama, GDevelop et simulateur.
+
+### 13.4 État de la phase
+
+Les audits IA2 ont été reçus et leurs constats prioritaires sont intégrés au registre. Les valeurs de performance, appareils de référence, budget, capacité simultanée et niveaux de service restent des arbitrages à préparer avec le propriétaire. Aucune mesure réelle, connexion de service, intégration, POC ou test n'a été réalisé.
