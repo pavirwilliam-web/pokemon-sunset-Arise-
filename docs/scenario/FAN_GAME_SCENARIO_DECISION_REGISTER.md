@@ -14,10 +14,12 @@
 - **Conséquence :** pour toute documentation ultérieure, utiliser la table des pages 54–55 ; conserver les pages 5–6 uniquement comme historique de la source.
 
 
-### DEC-SC-02 — Rôle de Guajava dans l'ouverture de l'arène de Johtomne
-- **Élément désormais confirmé :** selon la table canonique approuvée (pages 54–55), le champion de la sixième arène, située à Johtomne, est **Elias Corvane**.
-- **Passage restant à clarifier :** page 29 : « l'arène de Guajava ouvre » au second tour.
-- **Question :** Guajava est-il le propriétaire, le fondateur, le responsable de l'ouverture ou un autre personnage lié à l'arène d'Elias Corvane ? Ou bien la phrase de la page 29 doit-elle être corrigée ? Le rôle exact de Guajava reste non confirmé.
+### DEC-SC-02 — Rôle de Guajava dans l'ouverture de la seconde arène de Johtomne
+<badge>Décision validée — 21 décembre 2026</badge>
+- **Passage source :** page 29 : « Guajava rappelle le héros. Pour donner un contrepoids aux habitants, il veut ouvrir une arène qui ne dépende pas de Peter. Le héros l’aide à réunir les soutiens, et l’arène de Guajava ouvre. »
+- **Décision du propriétaire :** Guajava est bien le **maître de cette arène**. Il en est donc la figure responsable/dirigeante ; il ne remplace pas le champion indiqué dans la table canonique.
+- **Articulation avec DEC-SC-01 :** Elias Corvane reste le **champion** de la sixième arène du tableau canonique, située à Johtomne. Guajava en est le maître. Les deux fonctions sont distinctes.
+- **Conséquence :** conserver Guajava comme maître de la seconde arène de Johtomne et Elias Corvane comme son champion. Ne pas modifier la table canonique des huit champions.
 
 
 ### DEC-SC-03 — Chronologie des combats de Luc
