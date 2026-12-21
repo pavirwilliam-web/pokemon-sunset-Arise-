@@ -1488,7 +1488,7 @@ Premier tour : une arène par ville.
  4. Sinneige (Marion ou Nival). Elle ouvre après le vote du colloque.
  5. Johtomne. Quand le héros revient à Unovar avec la lettre de Sorbier, un messager de
     Peter annonce que le concours de sélection est lancé. Le héros y participe. Le
-    vainqueur, un nouveau venu que Peter considère comme « à lui », devient champion.
+    vainqueur, Elias Corvane, devient le champion de la première arène de Johtomne.
 
 Second tour : les retours, dans un climat de conflit. Tout repose sur la fissure entre
 Watson, Peter et Guajava, déjà posée : Peter fait de la protection un pouvoir, Watson tarde
@@ -2831,11 +2831,11 @@ H25   Johtomne, concours           Manche 1, combat en double     Odile et Pasca
 
 H26   Johtomne, concours           Manche 3                       Guajava
 
-H27   Johtomne, concours           Finale                         Rafe Dunmore
+H27   Johtomne, concours           Finale                         Elias Corvane
 
-H28   Johtomne, Primal Arena       Combat d’arène, badge          Rafe Dunmore
+H28   Johtomne, première Primal Arena  Combat d’arène, badge       Elias Corvane
 
-H29   Johtomne, arène de Guajava   Combat d’arène, badge          Elias Corvane
+H29   Johtomne, seconde Primal Arena   Combat d’arène, badge       Guajava
 
 H30   Hoéna, seconde arène         Combat d’arène, badge          Ingrid Vael
 
