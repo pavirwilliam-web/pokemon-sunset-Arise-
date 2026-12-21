@@ -1,0 +1,212 @@
+# Registre des décisions d'architecture — Pokémon Sunset Arise
+
+Date : 21 décembre 2026  
+Statut : document de pilotage de la phase architecture ; aucune architecture cible n'est approuvée.  
+Périmètre : décisions techniques transversales, dépendances, preuves attendues et arbitrages réservés au propriétaire.
+
+## 1. Objet et règle de lecture
+
+Ce registre centralise les décisions prises, les orientations provisoires et les questions encore ouvertes afin d'éviter qu'une hypothèse répétée dans plusieurs documents soit prise pour un choix validé.
+
+Il complète, sans les remplacer :
+- `LOGICAL_GAME_ARCHITECTURE.md` — domaines et responsabilités du jeu ;
+- `TECHNICAL_REQUIREMENTS_MATRIX.md` — exigences fonctionnelles et techniques ;
+- `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` — modèle conceptuel compte/profil/appareil/session ;
+- `CLIENT_SERVICE_CONTRACTS.md` — contrats conceptuels client/service ;
+- `NON_FUNCTIONAL_REQUIREMENTS_AND_RISK_REGISTER.md` — qualités attendues et risques ;
+- `ARCHITECTURE_CANDIDATE_COMPARISON_MATRIX.md` — comparaison initiale des candidats ;
+- `ARCHITECTURE_PHASE_WORKPLAN.md` — périmètre et portes de validation.
+
+### 1.1 Statuts normalisés
+
+- **Établi** : besoin ou contrainte exprimé et documenté ; cela ne signifie pas que la solution technique est implémentée.
+- **Principe d'architecture proposé** : règle structurante proposée par ChatGPT, à examiner par le propriétaire.
+- **Orientation provisoire** : piste de travail qui reste réversible et non sélectionnée.
+- **À instruire** : nécessite recherche documentaire, audit ou comparaison.
+- **À prouver** : nécessite une preuve de concept ou un essai contrôlé ultérieur, après autorisation.
+- **Arbitrage propriétaire** : décision de produit, de coût, de plateforme ou de compromis qui ne doit pas être prise par ChatGPT ou IA2.
+- **Bloqué par une entrée** : dépend d'un fichier ou d'une information non encore fournie.
+
+Aucun statut ne vaut autorisation de coder, prototyper, tester, déployer, acheter ou importer des ressources.
+
+## 2. Base établie du projet
+
+| ID | Élément | Statut | Référence |
+|---|---|---|---|
+| BASE-01 | Navigateur mobile et desktop comme première cible de distribution. | Établi | Matrice exigences PLAT-01 |
+| BASE-02 | APK Android propre comme cible de distribution ultérieure. | Établi | Matrice exigences PLAT-02 |
+| BASE-03 | iPhone comme environnement principal de pilotage de la création, dans la mesure du possible. | Établi | Matrice exigences PLAT-03 |
+| BASE-04 | Exécutable Windows éventuellement ultérieur, non prioritaire. | Établi | Matrice exigences PLAT-05 |
+| BASE-05 | Référence fonctionnelle Pokémon Noir 2/Blanc 2 pour déplacement, collisions, interactions et transitions. | Établi | Spécification exploration |
+| BASE-06 | Règles de combat et de progression B1–B8 à respecter sans substitution silencieuse. | Établi | Documents B1–B8 |
+| BASE-07 | Maximum de trois profils de partie indépendants par compte. | Établi | B2, NET-02 |
+| BASE-08 | Comptes utilisables entre navigateur et APK, dans les deux sens. | Établi | NET-01 |
+| BASE-09 | Synchronisation de progression entre appareils. | Établi | NET-03, NET-04 |
+| BASE-10 | Échanges et combats en ligne accessibles depuis les plateformes compatibles, navigateur compris. | Établi | NET-05, NET-06 |
+| BASE-11 | Sessions locales Android : Wi-Fi prioritaire à étudier ; Bluetooth optionnel et séparé. | Établi comme besoin, faisabilité non démontrée | NET-07, NET-08 |
+| BASE-12 | Présence parallèle : avatars visibles, campagnes individuelles strictement isolées. | Établi comme invariant de produit | NET-09 à NET-12 |
+| BASE-13 | Scénario et Pokédex régional fournis par le propriétaire, encore attendus. | Bloqué par une entrée | Consigne de coordination |
+| BASE-14 | Aucun moteur, backend, fournisseur, protocole ou schéma de base de données n'est approuvé. | Établi | Matrice de comparaison |
+| BASE-15 | Aucun développement, prototype, test d'intégration ou import d'assets n'est autorisé à ce stade. | Établi | Plan de phase architecture |
+
+## 3. Principes d'architecture proposés
+
+Ces principes sont des propositions structurantes, pas des choix de produits ou de technologies.
+
+### P-01 — Séparer les règles métier des plateformes
+
+Les règles Pokémon, les états de campagne, les calculs de combat, les captures, les quêtes et l'économie ne doivent pas être dupliqués dans des implémentations différentes pour navigateur et Android. Les adaptateurs de plateforme gèrent les capacités propres au navigateur ou à Android ; ils ne redéfinissent pas les règles du jeu.
+
+**À vérifier :** capacité du moteur candidat à appeler une logique commune et à partager les données/contrats entre Web et APK.
+
+### P-02 — Distinguer contenu statique et état de partie
+
+Les catalogues Pokémon, capacités, objets, cartes, dialogues et définitions de quêtes sont des données de référence versionnées. L'état évolutif d'un profil contient les changements du joueur et de sa campagne. Les deux catégories doivent pouvoir évoluer et être validées séparément.
+
+**À vérifier :** formats d'import, validation de schéma, références stables et migration lors d'une mise à jour du contenu.
+
+### P-03 — Une autorité explicite par catégorie de données
+
+Chaque donnée doit avoir un propriétaire logique et une règle d'autorité. Une interface cliente peut afficher ou préparer une action, mais ne doit pas pouvoir s'attribuer seule une opération sensible qui doit être validée par un service ou par le contexte local autorisé.
+
+**À préciser :** autorité du profil hors ligne, synchronisation, échanges, combats classés/non classés, présence et sessions locales.
+
+### P-04 — Préserver les sauvegardes valides
+
+Une sauvegarde en cours ne doit jamais rendre irrécupérable la dernière version valide. Les écritures critiques doivent prévoir validation, version, intégrité, reprise et gestion des interruptions. Une stratégie « dernière écriture gagne » sans contrôle n'est pas acceptable pour les conflits de profils.
+
+**À vérifier :** garanties réelles du stockage choisi et mécanisme de récupération sur navigateur mobile et Android.
+
+### P-05 — Présence réseau minimale et isolée
+
+La présence d'un autre avatar ne donne pas accès à son état de campagne. Les données répliquées pour la présence doivent être limitées à ce qui est nécessaire à l'affichage et aux interactions sociales autorisées. Les interactions de scénario sont résolues dans le profil de leur initiateur.
+
+**Invariant obligatoire :** un visiteur ne modifie pas les quêtes, dialogues, PNJ, événements, rencontres, inventaires, équipes, Pokémon ou sauvegardes de l'hôte, et inversement.
+
+### P-06 — Transactions sensibles explicites
+
+Échanges, récompenses et autres opérations qui déplacent ou créent des actifs doivent avoir des identifiants d'opération, des contrôles d'autorisation, des règles d'idempotence et des résultats récupérables après déconnexion. Une opération ne doit pas être exécutée deux fois parce qu'un client répète une requête.
+
+**À vérifier :** mécanismes transactionnels et limites de chaque backend candidat.
+
+### P-07 — Architecture observable et récupérable
+
+Les erreurs de chargement, de sauvegarde, de synchronisation et de réseau doivent être identifiables sans exposer les secrets ou données privées. Les opérations doivent produire assez de traces techniques pour diagnostiquer une panne et reprendre proprement.
+
+**À préciser :** politique de journalisation, durée de conservation, données personnelles exclues et outils d'exploitation.
+
+### P-08 — Garder les dépendances remplaçables autant que raisonnablement possible
+
+Les interfaces entre jeu, moteur, identité, stockage cloud et services multijoueur doivent limiter le verrouillage fournisseur. La portabilité n'est pas absolue : son coût doit être comparé au coût et à la complexité d'une solution trop abstraite.
+
+**À arbitrer :** niveau de portabilité acceptable au regard du budget, du temps et de la capacité de maintenance.
+
+## 4. Registre des décisions et questions ouvertes
+
+| ID | Sujet | État actuel | Ce qui manque avant décision |
+|---|---|---|---|
+| DEC-01 | Moteur/runtime principal | Ouvert | Audit moteur/workflow, comparaison des contraintes éliminatoires et POC autorisés |
+| DEC-02 | Éditeur et workflow de production depuis iPhone | Ouvert | Parcours réel d'édition, sauvegarde, collaboration et publication |
+| DEC-03 | Backend en ligne | Ouvert | Audit IA2 multijoueur, comparaison géré/sur mesure/hybride, coûts et portabilité |
+| DEC-04 | Fournisseur d'identité/authentification | Ouvert | Connexion Web/APK, récupération, sécurité, coût et dépendance |
+| DEC-05 | Stockage et base de données cloud | Ouvert | Modèle de données, transactions, sauvegardes, quotas et restauration |
+| DEC-06 | Synchronisation multi-appareil | Principe défini, mécanisme ouvert | Résolution de conflits, fonctionnement hors ligne, reprise et autorité |
+| DEC-07 | Autorité des combats en ligne | Ouvert | Menaces, modèle de triche, latence, validation des actions et reconnexion |
+| DEC-08 | Transactions d'échange | Besoin d'atomicité établi | Garanties du backend, idempotence, réservation et compensation éventuelle |
+| DEC-09 | Transport temps réel Web/Android | Ouvert | Compatibilité navigateur, Android, proxy/réseaux mobiles et reconnexion |
+| DEC-10 | Présence parallèle | Invariant établi, réplication à concevoir | Données minimales partagées, fréquence, interpolation et isolation |
+| DEC-11 | Nombre maximal de joueurs par session | Arbitrage propriétaire | Objectif de conception, coût et résultats de charge futurs |
+| DEC-12 | Session locale Android par Wi-Fi | Priorité d'étude | Découverte locale, permissions, topologies, compatibilité et mode hôte |
+| DEC-13 | Session locale Bluetooth | Option non confirmée | API Android, permissions, débit, portée, stabilité et intérêt réel |
+| DEC-14 | Jeu hors ligne et mode dégradé | Besoin à préciser | Fonctions autorisées hors ligne, synchronisation différée et conflits |
+| DEC-15 | Version minimale Android et navigateurs | Arbitrage propriétaire | Appareils réellement visés et matrice de compatibilité |
+| DEC-16 | Seuils de performance et mémoire | Ouvert | Appareils de référence et budgets mesurables |
+| DEC-17 | Budget récurrent et plafond de coût | Arbitrage propriétaire | Budget outils, backend, stockage, trafic et maintenance |
+| DEC-18 | Politique de confidentialité et visibilité sociale | À concevoir | Paramètres de visibilité, invitations, blocage et conservation des données |
+| DEC-19 | Stratégie de migration des sauvegardes | Principe requis, format ouvert | Schémas, compatibilité descendante, sauvegardes de sécurité et rollback |
+| DEC-20 | Cartes, contenu et données régionales | Bloqué par fichiers du propriétaire | Réception du scénario/Pokédex ; ne pas inventer les données |
+| DEC-21 | Compatibilité et droits des ressources | À instruire | Provenance, licences, autorisations, formats et usages de distribution |
+
+## 5. Dépendances et ordre de résolution
+
+L'ordre ci-dessous évite de choisir un outil avant de connaître les contraintes qui peuvent l'éliminer.
+
+1. **Consolider les exigences** : contrôler les liens entre spécifications B1–B8, exploration, NET-01 à NET-16 et modules MOD-01 à MOD-17.
+2. **Recevoir l'audit IA2 moteur/workflow déjà réalisé** et l'audit IA2 multijoueur lorsqu'il sera effectivement transmis et publié.
+3. **Comparer les contraintes éliminatoires** : workflow iPhone, Web mobile, APK, systèmes de jeu, réseau, licence, coûts et maintenance.
+4. **Définir une architecture de référence indépendante des fournisseurs** : responsabilités client, noyau de règles, stockage local, services en ligne et flux de données.
+5. **Faire arbitrer les compromis de produit et de coût** : joueurs/session, hors ligne, versions minimales, budget et Bluetooth.
+6. **Préparer les POC ciblés** avec critères d'acceptation mesurables, sans les exécuter avant autorisation.
+7. **Présenter l'architecture cible et ses risques au propriétaire** pour validation explicite.
+8. **Seulement après validation et GO explicite**, planifier le développement et les tests.
+
+### Dépendances bloquantes
+
+- La sélection du moteur dépend de la faisabilité Web/Android, du workflow de production et de la charge réelle des systèmes Pokémon.
+- La sélection du backend dépend des besoins de synchronisation, de transaction, de présence, de combat et de coûts.
+- La conception détaillée des données de contenu dépend du scénario et du Pokédex régional.
+- Les seuils de performance dépendent des appareils minimaux et du nombre de joueurs ciblé.
+- Les POC dépendent d'une présélection argumentée et d'une autorisation spécifique.
+
+## 6. Preuves à exiger avant toute sélection
+
+Une affirmation commerciale ou une simple présence dans une documentation ne prouve pas que le besoin du projet est satisfait.
+
+Pour chaque candidat, la fiche de preuve devra indiquer :
+- le besoin et les exigences concernés ;
+- la source officielle et sa date/version ;
+- la capacité native, le service externe ou le développement spécifique requis ;
+- les plateformes et versions couvertes ;
+- les limites et conditions d'utilisation ;
+- les coûts connus, quotas et dépendances ;
+- le statut : confirmé documentairement, partiel, non vérifié, absent ou contradictoire ;
+- le test pratique futur nécessaire, son critère de réussite et son autorisation.
+
+Aucun candidat ne peut être déclaré compatible sur la seule base d'une fonctionnalité annoncée si les restrictions de navigateur mobile, d'export Android, de licence ou de plan tarifaire peuvent l'empêcher.
+
+## 7. Points de contrôle spécifiques au multijoueur
+
+Avant de valider une architecture multijoueur, démontrer sur documents puis, après autorisation, par essais que :
+
+1. un compte créé sur Android fonctionne sur navigateur et inversement ;
+2. les trois profils maximum restent indépendants et correctement rattachés au compte ;
+3. une synchronisation interrompue ne détruit pas la dernière sauvegarde valide ;
+4. une même opération d'échange ne peut pas être validée deux fois ;
+5. une déconnexion pendant un échange ne crée ni perte ni duplication de Pokémon ;
+6. les combats ont une règle d'autorité, de résultat et de reconnexion explicite ;
+7. la présence partagée ne réplique pas les états privés de campagne ;
+8. le Wi-Fi local Android est étudié indépendamment du réseau Internet ;
+9. Bluetooth reste optionnel tant que ses limites et sa valeur ne sont pas démontrées ;
+10. les contrôles de sécurité et de confidentialité s'appliquent côté service, et non uniquement dans l'interface cliente.
+
+## 8. Décisions réservées au propriétaire
+
+ChatGPT peut documenter, comparer, relever les risques et recommander une option avec ses preuves. Il ne doit pas décider à la place du propriétaire :
+- du moteur/runtime final ;
+- du backend et des fournisseurs payants ;
+- du budget et du plafond de dépenses ;
+- du nombre maximal de joueurs par session ;
+- de la version minimale des appareils ;
+- du compromis entre fonctionnalités hors ligne et complexité cloud ;
+- de l'inclusion du Bluetooth ;
+- de l'acceptation d'un workflow nécessitant ponctuellement un ordinateur ;
+- de la validation finale de l'architecture ;
+- du démarrage du développement et des tests.
+
+## 9. État de la phase au moment de la rédaction
+
+- Architecture logique : documentée, proposition à examiner.
+- Modèle compte/profil/sauvegarde : documenté conceptuellement.
+- Contrats client/service : documentés conceptuellement.
+- Exigences non fonctionnelles et risques : documentés initialement.
+- Comparaison des candidats : publiée, orientation provisoire seulement.
+- Audit IA2 moteur/workflow : publié antérieurement.
+- Audit IA2 multijoueur : GO du propriétaire accordé ; transmission à IA2 non effectuée et rapport non disponible à ce jour.
+- Scénario/Pokédex régional : en attente des fichiers du propriétaire.
+- Architecture cible : non sélectionnée et non validée.
+- Développement, prototypes, tests et déploiement : non autorisés.
+
+**Prochaine étape de ChatGPT :** poursuivre la consolidation de la vue de référence et des flux de données, puis effectuer la revue croisée dès que l'audit IA2 multijoueur sera disponible. Ne pas attendre passivement cet audit pour avancer sur les sujets indépendants, mais ne pas figer les décisions qui en dépendent.
+
+---
+**Rappel impératif :** ce registre ne constitue ni une architecture finale approuvée ni une autorisation de développement. Aucun code, prototype, test pratique, déploiement, achat ou import d'assets n'est autorisé par sa publication.
