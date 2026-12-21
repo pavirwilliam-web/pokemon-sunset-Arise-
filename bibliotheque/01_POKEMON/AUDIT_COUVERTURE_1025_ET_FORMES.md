@@ -83,3 +83,33 @@ Le registre `assets/pokemon/battle/mega/animated/README.md` décrit dix GIF reç
 6. Ne pas annoncer une espèce ou une forme comme « disponible » tant que chacun des huit éléments requis n'est pas vérifié pour cette forme précise.
 
 Cet audit vérifie la présence et l'absence de chemins de fichiers dans Git. Il ne constitue pas une validation visuelle individuelle, un test runtime, une vérification juridique de provenance, ni une décision de disponibilité dans le Pokédex régional/scénario.
+
+
+## 7. Correction après adoption du filtre visuel 5G
+
+Le propriétaire a précisé que les sprites et animations de combat doivent impérativement être du pixel art de style Génération 5 (Noir/Blanc et Noir 2/Blanc 2). Les modèles 3D et rendus 3D sont exclus. Les sprites PC/équipe peuvent provenir des générations 8 ou 9 ; les overworlds doivent rester en pixel art.
+
+En conséquence, le résultat historique « 905 espèces complètes » est un résultat de présence de fichiers, pas une validation finale du style des GIF. Chaque animation de combat doit maintenant être contrôlée par sa source, sa forme et son apparence. Les quatre fichiers présents sous la famille Showdown ne suffisent pas, à eux seuls, à prouver qu'ils respectent le standard 5G.
+
+### Manques de base certains au contrôle de chemins précédent
+
+- **120/120 espèces 906–1025 :** sprite PC/équipe normal absent du référentiel PokéSprite Gen 8 actuel.
+- **14/120 espèces 906–1025 :** aucun des quatre GIF de combat attendu sous l'identifiant numérique n'a été trouvé : 990 Iron Treads, 991 Iron Bundle, 992 Iron Hands, 993 Iron Jugulis, 994 Iron Moth, 995 Iron Thorns, 1006 Iron Valiant, 1008 Miraidon, 1010 Iron Leaves, 1017 Ogerpon, 1022 Iron Boulder, 1023 Iron Crown, 1024 Terapagos, 1025 Pecharunt.
+- **106/120 autres espèces 906–1025 :** les quatre GIF existent selon les chemins de l'audit historique, mais leur conformité au style 5G doit encore être contrôlée.
+- **120/120 espèces 906–1025 :** overworld normal, overworld shiny et cri présents selon le contrôle de chemins historique ; les planches n'ont pas toutes été inspectées individuellement.
+
+La liste complète des 120 espèces et leurs noms figure dans la section « Liste des 120 espèces 906–1025 sans sprite PC/équipe normal ».
+
+### Formes alternatives : statut honnête
+
+Le précédent audit confirme la présence de certaines icônes PC et de 193 variantes Showdown disposant d'un quadruplet GIF. Il ne fournit pas encore une matrice exhaustive, espèce + identifiant de forme, des huit critères. Il est donc impossible, à ce stade, d'affirmer une liste exhaustive des formes absentes. La prochaine étape d'audit doit comparer un catalogue de formes officiel à chaque chemin PC, combat 5G, overworld pixel art et cri ; toute forme non appariée sera inscrite comme manquante, sans la déduire d'un simple nom de fichier.
+
+### Priorité de récupération
+
+1. Obtenir les 120 sprites PC/équipe normaux manquants, avec priorité aux ressources pixel art 8G/9G.
+2. Obtenir les quatre animations de combat 5G pour les 14 espèces listées ci-dessus.
+3. Auditer les 106 quadruplets existants et les 905 espèces antérieures contre le filtre visuel 5G ; remplacer seulement les GIF non conformes.
+4. Produire la matrice exhaustive des formes alternatives et lister chaque élément manquant par forme.
+5. Auditer les overworlds normal/shiny et les cris par forme ; ne pas supposer qu'une forme hérite automatiquement des ressources de sa forme de base.
+
+Ce complément remplace toute interprétation selon laquelle la présence historique de quatre GIF Showdown suffit à valider le style 5G.
