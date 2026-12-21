@@ -169,3 +169,32 @@ Ce document ne choisit pas :
 Les six sujets sont désormais structurés en options, invariants, recommandations conditionnelles et questions réservées au propriétaire. Il s'agit d'une consolidation documentaire, pas d'une validation technique.
 
 **Prochaine étape de ChatGPT :** mettre en cohérence le registre de décisions avec la référence provisoire déjà approuvée, puis préparer une liste courte des arbitrages produit qui nécessitent réellement une réponse du propriétaire. Les POC restent soumis à des GO distincts.
+
+
+## 12. Mise à jour après l'audit IA2 multijoueur
+
+Les rapports `IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md` et `IA2_MULTIPLAYER_MODEL_CROSSCHECK.md` ont été remis et examinés. La vérification croisée ne relève aucune contradiction fondamentale avec le modèle compte/profil/sauvegarde. Elle renforce les sujets ouverts ci-dessous, sans sélectionner de fournisseur.
+
+### 12.1 Backend et persistance
+
+Nakama reste la référence provisoire approuvée en DEC-24, mais sa validation métier reste à faire. Supabase et Firebase restent dans la comparaison : Supabase fournit une base relationnelle, Auth, RLS et Realtime mais pas une synchronisation offline complète ; Firestore propose du cache offline mais son « last write wins » ne protège pas seul les campagnes ; les transactions en attente de Realtime Database ne sont pas garanties après redémarrage.
+
+**Conséquence :** comparer les solutions par fonction (identité, stockage, transaction, synchronisation, présence, temps réel, exploitation et coût), sans déclarer un gagnant sur la seule présence d'un SDK.
+
+### 12.2 Sessions et autorité
+
+Le modèle doit distinguer compte, profil, installation et session. Un seul écrivain actif par profil est une hypothèse à étudier, pas une décision ; son traitement des baux expirés et du jeu hors ligne reste à définir.
+
+Pour les combats, transport pair-à-pair et autorité sont distincts. WebRTC/WebSocket ne choisissent pas le modèle d'arbitrage. Résolution serveur, simulation déterministe vérifiable et modèle hybride restent ouverts.
+
+### 12.3 Session locale
+
+Wi-Fi Android reste prioritaire à étudier. Nearby Connections, Wi-Fi Direct et réseau Wi-Fi existant sont des pistes, sans sélection. Une capacité Android native ne démontre pas l'interopérabilité avec un navigateur. Bluetooth demeure optionnel ; Web Bluetooth ne permet pas de garantir une disponibilité universelle.
+
+### 12.4 Présence parallèle
+
+La vérification IA2 confirme l'alignement de l'invariant. Les données sociales doivent être limitées à une liste blanche ; les autorisations et l'isolation des campagnes doivent être imposées côté service. L'hôte local n'obtient aucun pouvoir sur les transactions persistantes.
+
+### 12.5 État des arbitrages
+
+Aucun des sujets réservés au propriétaire n'est fermé par les audits. Les choix de backend, de stockage, d'autorité de combat, de transport, de réseau local, de nombre de joueurs, de budget, de versions minimales et de rétention restent ouverts. Les audits ne constituent pas une validation pratique.
