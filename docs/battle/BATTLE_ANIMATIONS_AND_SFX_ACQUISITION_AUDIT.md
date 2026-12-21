@@ -224,3 +224,7 @@ La matrice événement → animation/audio/fallback est documentée dans [`BATTL
 ## Familles d'effets partagés
 
 Les familles visuelles et sonores à inventorier et à acquérir sont définies dans [`BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md`](BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md). Les clés sont conceptuelles et ne signifient pas que les médias sont disponibles.
+
+## Classification des attaques Gen9
+
+La première classification des 685 IDs d'attaques standard du snapshot Gen9 est disponible dans [`GEN9_MOVE_PRESENTATION_CLASSIFICATION.md`](GEN9_MOVE_PRESENTATION_CLASSIFICATION.md), avec les données détaillées dans `../../data/battle/gen9_move_presentation_classification.json`. Les appariements de sons restent non effectués et les candidates dédiées doivent être revues.
