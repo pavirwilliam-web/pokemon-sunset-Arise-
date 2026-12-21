@@ -107,22 +107,22 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 |---|---|---|---|
 | DEC-01 | Moteur/runtime principal | Ouvert | Audit moteur/workflow, comparaison des contraintes éliminatoires et POC autorisés |
 | DEC-02 | Éditeur et workflow de production depuis iPhone | Ouvert | Parcours réel d'édition, sauvegarde, collaboration et publication |
-| DEC-03 | Backend en ligne | Ouvert | Audit IA2 multijoueur, comparaison géré/sur mesure/hybride, coûts et portabilité |
-| DEC-04 | Fournisseur d'identité/authentification | Ouvert | Connexion Web/APK, récupération, sécurité, coût et dépendance |
-| DEC-05 | Stockage et base de données cloud | Ouvert | Modèle de données, transactions, sauvegardes, quotas et restauration |
-| DEC-06 | Synchronisation multi-appareil | Principe défini, mécanisme ouvert | Résolution de conflits, fonctionnement hors ligne, reprise et autorité |
-| DEC-07 | Autorité des combats en ligne | Ouvert | Menaces, modèle de triche, latence, validation des actions et reconnexion |
-| DEC-08 | Transactions d'échange | Besoin d'atomicité établi | Garanties du backend, idempotence, réservation et compensation éventuelle |
-| DEC-09 | Transport temps réel Web/Android | Ouvert | Compatibilité navigateur, Android, proxy/réseaux mobiles et reconnexion |
-| DEC-10 | Présence parallèle | Invariant établi, réplication à concevoir | Données minimales partagées, fréquence, interpolation et isolation |
+| DEC-03 | Backend en ligne | Audit IA2 reçu ; familles géré/sur mesure/hybride toujours ouvertes | Comparaison coûts, quotas, portabilité, exploitation et adéquation métier |
+| DEC-04 | Fournisseur d'identité/authentification | Supabase Auth et Firebase Authentication documentés comme candidats, non sélectionnés | Parcours Web/APK, récupération, sécurité, coût et dépendance |
+| DEC-05 | Stockage et base de données cloud | Comparaison IA2 disponible ; aucune base sélectionnée | Modèle de données, transactions, sauvegardes, quotas et restauration |
+| DEC-06 | Synchronisation multi-appareil | Révision parent/tête cloud et conflits explicites à conserver ; bail d'écriture candidat seulement | Protocole, fonctionnement hors ligne, expiration/récupération du bail et reprise |
+| DEC-07 | Autorité des combats en ligne | Deux modèles documentés, non arbitrés : serveur autoritaire ou simulation déterministe vérifiable | Menaces, anti-triche, latence, B1–B8, validation des actions et reconnexion |
+| DEC-08 | Transactions d'échange | Atomicité, autorité et idempotence confirmées comme exigences ; non implémentées | Machine d'état, réservation, double confirmation, expiration et reprise |
+| DEC-09 | Transport temps réel Web/Android | WebRTC et WebSocket documentés comme pistes ; aucun transport choisi | Signalisation, relais éventuels, compatibilité, latence, confidentialité et reconnexion |
+| DEC-10 | Présence parallèle | Invariant établi ; primitives de présence documentées ; liste blanche sociale à définir | Champs publiés, fréquence, interpolation, visibilité, rétention et tests d'isolation |
 | DEC-11 | Nombre maximal de joueurs par session | Arbitrage propriétaire | Objectif de conception, coût et résultats de charge futurs |
-| DEC-12 | Session locale Android par Wi-Fi | Priorité d'étude | Découverte locale, permissions, topologies, compatibilité et mode hôte |
-| DEC-13 | Session locale Bluetooth | Option non confirmée | API Android, permissions, débit, portée, stabilité et intérêt réel |
+| DEC-12 | Session locale Android par Wi-Fi | Nearby Connections, Wi-Fi Direct et NSD/mDNS documentés comme options ; aucune sélection | Découverte, permissions, appareils/versions, mode hôte et fonctionnement sans Internet |
+| DEC-13 | Session locale Bluetooth | Option secondaire ; Web Bluetooth limité et non universel selon l'audit IA2 | API Android, permissions, débit, portée, stabilité et intérêt réel |
 | DEC-14 | Jeu hors ligne et mode dégradé | Besoin à préciser | Fonctions autorisées hors ligne, synchronisation différée et conflits |
 | DEC-15 | Version minimale Android et navigateurs | Arbitrage propriétaire | Appareils réellement visés et matrice de compatibilité |
 | DEC-16 | Seuils de performance et mémoire | Ouvert | Appareils de référence et budgets mesurables |
 | DEC-17 | Budget récurrent et plafond de coût | Arbitrage propriétaire | Budget outils, backend, stockage, trafic et maintenance |
-| DEC-18 | Politique de confidentialité et visibilité sociale | À concevoir | Paramètres de visibilité, invitations, blocage et conservation des données |
+| DEC-18 | Politique de confidentialité et visibilité sociale | À concevoir ; audit croisé précise export, suppression, rétention et révocation des installations | Visibilité, invitations, blocage, données de présence, journaux et conservation |
 | DEC-19 | Stratégie de migration des sauvegardes | Principe requis, format ouvert | Schémas, compatibilité descendante, sauvegardes de sécurité et rollback |
 | DEC-20 | Cartes, contenu et données régionales | Bloqué par fichiers du propriétaire | Réception du scénario/Pokédex ; ne pas inventer les données |
 | DEC-21 | Compatibilité et droits des ressources | À instruire | Provenance, licences, autorisations, formats et usages de distribution |
@@ -132,7 +132,7 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 L'ordre ci-dessous évite de choisir un outil avant de connaître les contraintes qui peuvent l'éliminer.
 
 1. **Consolider les exigences** : contrôler les liens entre spécifications B1–B8, exploration, NET-01 à NET-16 et modules MOD-01 à MOD-17.
-2. **Recevoir l'audit IA2 moteur/workflow déjà réalisé** et l'audit IA2 multijoueur lorsqu'il sera effectivement transmis et publié.
+2. **Consolider les audits IA2 reçus** : moteur/workflow et faisabilité multijoueur ; exploiter la vérification croisée sans confondre preuve documentaire et test pratique.
 3. **Comparer les contraintes éliminatoires** : workflow iPhone, Web mobile, APK, systèmes de jeu, réseau, licence, coûts et maintenance.
 4. **Définir une architecture de référence indépendante des fournisseurs** : responsabilités client, noyau de règles, stockage local, services en ligne et flux de données.
 5. **Faire arbitrer les compromis de produit et de coût** : joueurs/session, hors ligne, versions minimales, budget et Bluetooth.
@@ -199,14 +199,14 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - Modèle compte/profil/sauvegarde : documenté conceptuellement.
 - Contrats client/service : documentés conceptuellement.
 - Exigences non fonctionnelles et risques : documentés initialement.
-- Comparaison des candidats : publiée, orientation provisoire seulement.
+- Comparaison des candidats : publiée, orientation provisoire seulement.\n- Réconciliation de l'audit IA2 multijoueur : publiée ; aucun fournisseur ni protocole sélectionné.
 - Audit IA2 moteur/workflow : publié antérieurement.
-- Audit IA2 multijoueur : GO du propriétaire accordé ; transmission à IA2 non effectuée et rapport non disponible à ce jour.
+- Audit IA2 multijoueur : rapport publié et consulté ; vérification croisée IA2 également publiée et consultée.
 - Scénario/Pokédex régional : en attente des fichiers du propriétaire.
 - Architecture cible : non sélectionnée et non validée.
 - Développement, prototypes, tests et déploiement : non autorisés.
 
-**Prochaine étape de ChatGPT :** poursuivre la consolidation de la vue de référence et des flux de données, puis effectuer la revue croisée dès que l'audit IA2 multijoueur sera disponible. Ne pas attendre passivement cet audit pour avancer sur les sujets indépendants, mais ne pas figer les décisions qui en dépendent.
+**Prochaine étape de ChatGPT :** intégrer les compléments de l'audit IA2 aux contrats client/service, préciser les flux offline, de présence, de sauvegarde et d'opérations transactionnelles, puis préparer une architecture cible indépendante des fournisseurs. Le scénario/Pokédex régional reste en attente. Aucun POC ni développement avant validation du propriétaire et GO explicite.
 
 ---
 **Rappel impératif :** ce registre ne constitue ni une architecture finale approuvée ni une autorisation de développement. Aucun code, prototype, test pratique, déploiement, achat ou import d'assets n'est autorisé par sa publication.
