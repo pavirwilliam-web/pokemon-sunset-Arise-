@@ -82,3 +82,46 @@ La ligne NET-06 doit maintenant être lue avec `BATTLE_AUTHORITY_DETAILED_CONTRA
 - preuve par tests autorisés de l'idempotence, du fencing, de la non-divulgation et du commit.
 
 Le statut NET-06 devient donc : **contrat documentaire détaillé, en attente de revue et d'arbitrage ; aucune validation technique ou pratique**. Il ne doit plus être décrit comme dépourvu de contrat de reprise ou de spécification d'autorité, mais les garanties de fonctionnement restent à démontrer.
+
+
+## 8. Traçabilité sécurité — Battle Authority
+
+Le modèle de menaces `BATTLE_AUTHORITY_SECURITY_THREAT_MODEL.md` identifie TH-BAT-01 à TH-BAT-22 et SEC-01 à SEC-12. La matrice ci-dessous relie ces menaces aux contrats existants et au domaine responsable. « Responsable » désigne le propriétaire logique de la garantie, pas une équipe ou un service physique déjà sélectionné.
+
+| Menaces | Garantie / contrat principal | Domaine responsable de la garantie | État documentaire et preuve restante |
+|---|---|---|---|
+| TH-BAT-01, 04, 21 | `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` §§5, 8, 14 ; `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §§6, 8 | Battle Authority | Validation serveur et contexte de match décrits ; corpus d'actions falsifiées et règles B1–B8 à exécuter après GO |
+| TH-BAT-02, 22 | `CLIENT_SERVICE_CONTRACTS.md` §§5, 15 ; contrat détaillé §§3, 5, 12 | Identité/Compte pour l'identité ; Battle Authority pour l'association participant-session | Liaison logique documentée ; révocation, reconnexion et tests inter-comptes restent à spécifier/prouver |
+| TH-BAT-03, 16 | Contrat détaillé §§5, 12.1, 13 ; interservices §§5–7 | Battle Authority pour commandes ; domaine Profil pour commit | Idempotence métier définie ; unicité durable et concurrence du stockage à prouver |
+| TH-BAT-05, 06 | Contrat détaillé §9 ; modèle de menaces §6.5 | Battle Authority pour projections participant ; composant IA pour sa vue restreinte | Listes d'autorisation requises ; inspection de tous les canaux secondaires non effectuée |
+| TH-BAT-07 | Contrat détaillé §§1, 6.3, 17 | Battle Authority et couche de persistance qui vérifie le fencing | Invariant de fencing écrit ; mécanisme physique et test de bascule non définis |
+| TH-BAT-08, 17 | Interservices §§6, 8 ; contrat détaillé §§12–13 | Identité des services / domaine Profil selon l'opération | Authentification et validation de contexte exigées ; mécanisme, clés et preuve anti-rejeu restent ouverts |
+| TH-BAT-09, 18, 20 | Modèle de menaces §§6.1–6.2 ; exigences sécurité des contrats client/service | Sécurité/Exploitation et chaîne de livraison | Règles de moindre privilège et absence de secrets client documentées ; inventaire, rotation et provenance non audités |
+| TH-BAT-10, 11 | Contrat détaillé §6 ; `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§15–16 | Battle Authority pour état/journal de combat ; persistance pour durabilité | Reprise et intégrité spécifiées conceptuellement ; stockage, anti-rollback et tests de coupure non prouvés |
+| TH-BAT-12 | Contrat détaillé §7 | Battle Authority / adaptateur du simulateur | RNG serveur et restauration exigés ; capacité réelle du candidat simulateur inconnue |
+| TH-BAT-13 | Contrat détaillé §10 ; interservices §9 | Publication de contenu/versionnement et Battle Authority | Versions épinglées ; politique de support et conservation des runtimes à décider |
+| TH-BAT-14, 15 | Interservices §§8–10 ; contrat détaillé §§11, 13 | Point d'entrée/orchestration et Battle Authority | Limites et backpressure exigés ; seuils et tests de charge non définis |
+| TH-BAT-19 | Modèle de menaces §6.6 ; contrats interservices §8 | Observabilité/Sécurité, avec responsabilité de chaque service émetteur | Minimisation requise ; classification, accès, rétention et revue des traces à définir |
+
+### 8.1 Correspondance des vérifications futures
+
+| Vérifications | Menaces principalement couvertes | Porte préalable |
+|---|---|---|
+| SEC-01 à SEC-03 | Falsification, autorisation, rejeu et idempotence | Contrats et fixtures approuvés ; environnement isolé |
+| SEC-04 | Fuites de projections, erreurs, journaux et traces | Classification des données et profils d'accès définis |
+| SEC-05 à SEC-08 | Fencing, messages interservices, intégrité/reprise et commit | Topologie et stockage candidats sélectionnés |
+| SEC-09 | RNG et versions | Simulateur/adaptateur candidat et versions épinglées |
+| SEC-10 | Limites, fuzzing et surcharge | Limites de service et budget de test approuvés |
+| SEC-11 | Secrets et chaîne de build | Dépôt, artefacts et procédure de livraison disponibles |
+| SEC-12 | Révocation et reconnexion | Politique de session/transfert décidée |
+
+### 8.2 Écarts et dépendances non fermés
+
+1. Les contrats spécifient les garanties métier, mais aucun mécanisme concret d'identité interservices, de gestion des clés, de stockage inviolable ou de fencing n'est choisi.
+2. La politique de conservation, accès, export et suppression des journaux n'est pas arbitrée.
+3. La sécurité de l'adaptateur et du simulateur dépend de la sélection et de l'audit de versions précises.
+4. La confidentialité doit être contrôlée sur les réponses, événements, notifications, rejeux, erreurs, métriques et traces ; la seule séparation des DTO ne constitue pas une preuve.
+5. Les protections contre déni de service dépendent des seuils de capacité, quotas et budget qui restent à définir.
+6. La sécurité des sessions locales Android Wi-Fi/Bluetooth n'est pas couverte par ce modèle de menaces en ligne et nécessite un dossier séparé avant leur validation.
+
+**Statut NET-13 mis à jour :** modèle de menaces et traçabilité des contrôles Battle Authority documentés ; conception opérationnelle détaillée, arbitrages de données et preuves techniques restent ouverts. Aucun contrôle n'est déclaré implémenté ou testé.
