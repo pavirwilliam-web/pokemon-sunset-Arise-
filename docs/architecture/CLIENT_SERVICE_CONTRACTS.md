@@ -933,3 +933,58 @@ La sélection d'une branche conflictuelle ou d'une révision historique déclenc
 Si la tête change pendant que le joueur examine ou confirme le choix, le service refuse ce commit comme conflit de résolution ; il ne rebase pas silencieusement la sélection et ne déplace pas la tête. Le client récupère l'état courant et sollicite une nouvelle décision explicite. Les répétitions réutilisent le même identifiant et la même empreinte ; une réponse perdue est résolue par consultation de cette opération. La résolution respecte les contrôles d'autorisation et de fencing de suppression. La source et la provenance restent conservées selon la politique de rétention.
 
 SYNC-25 à SYNC-29 du protocole cloud sync définissent les critères documentaires associés. Aucun parcours UI, endpoint, mécanisme de stockage ou test n'est réputé implémenté.
+
+## 33. Contrat client/services — compatibilité interversions et migration
+
+Ce contrat complète §§10, 15, 28–32 et le protocole cloud sync §19. Il ne choisit ni endpoint, ni sérialisation, ni outil de migration, ni calendrier de support.
+
+### 33.1 Informations et décision de compatibilité
+
+Toute lecture/écriture de sauvegarde expose au contrôle, selon le périmètre concerné :
+- version de schéma/format de sauvegarde ;
+- versions et dépendances des paquets de contenu ;
+- version des règles de jeu/progression ;
+- build, plateforme et capacités déclarées du client ;
+- versions source/cible et identité de transformation lorsqu'une migration est préparée.
+
+Le service propriétaire évalue ces dimensions séparément. Une version numérique supérieure, un build récent ou une égalité de build ne constituent pas à eux seuls une preuve de compatibilité.
+
+### 33.2 Résultats observables
+
+Le client/service distingue au minimum :
+- compatible sans migration ;
+- migration disponible et prise en charge ;
+- mise à niveau du client ou du contenu requise ;
+- lecture seule sûre, uniquement si le client garantit l'absence de mutation ;
+- incompatible ou nécessitant une récupération assistée ;
+- migration échouée/interrompue, source préservée.
+
+Le service refuse les mutations d'un ancien client lorsque son interprétation des données ou des règles n'est plus compatible. Il ne transforme pas ce refus en suppression de la copie locale et ne présente pas une copie locale incompatible comme synchronisée.
+
+### 33.3 Données inconnues et validation métier
+
+- Un client ne doit pas supprimer, ignorer en écriture, réinitialiser ou remplacer par défaut les champs ou références qu'il ne comprend pas.
+- Une conservation opaque n'est admise que si le format et le parcours garantissent que les données restent intactes ; cette capacité est à démontrer.
+- Les références de contenu absentes localement sont distinguées des références invalides. Le domaine propriétaire décide si un remplacement est autorisé et traçable.
+- Une donnée inconnue qui peut affecter une règle, une propriété ou une conséquence métier bloque la mutation jusqu'à mise à niveau ou validation appropriée.
+
+### 33.4 Migration et appareils hétérogènes
+
+Une migration prépare une candidate séparée, identifie la source exacte, la cible et la transformation, conserve la source, valide les invariants métier et revalide la tête cloud, l'autorisation et le fencing au commit. Une migration partielle n'est jamais promue. Les répétitions utilisent la même intention et empreinte ; une transformation différente constitue une nouvelle opération autorisée.
+
+Un ancien appareil reconnecté après une promotion consulte d'abord le statut de son opération, l'état du profil, la tête courante et les versions supportées. S'il ne peut pas lire/écrire sans risque, il doit se mettre à niveau ou suivre une récupération assistée. La lecture seule n'est proposée que si elle ne déclenche aucune migration, normalisation ou mutation. Deux migrations concurrentes depuis la même base sont départagées par la comparaison de tête au point de promotion ; la seconde ne peut pas écraser la première.
+
+Un downgrade ou une migration inverse n'est pas présumé sûr. Une correction après migration promue crée une nouvelle révision enfant de la tête courante, sans réécrire l'historique.
+
+### 33.5 Vérifications documentaires futures
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| SAVE-CLIENT-VERSION-01 | Ancien client après migration cloud | Mise à niveau/lecture seule sûre ; aucune écriture incompatible. |
+| SAVE-CLIENT-VERSION-02 | Champ ou référence inconnue | Préservation opaque démontrée ou mutation bloquée ; aucune valeur par défaut destructive. |
+| SAVE-CLIENT-VERSION-03 | Paquet de contenu absent localement | Mise à niveau/téléchargement ou récupération ; aucune référence réputée invalide par défaut. |
+| SAVE-CLIENT-VERSION-04 | Migration interrompue ou partielle | Source préservée, candidate non promue, reprise contrôlée. |
+| SAVE-CLIENT-VERSION-05 | Deux clients migrent la même source | Promotion conditionnelle ; conflit explicite pour la candidate perdante. |
+| SAVE-CLIENT-VERSION-06 | Tentative de downgrade après migration | Aucun recul de tête ; nouvelle révision corrective seulement si validée. |
+
+Les scénarios complètent SYNC-30 à SYNC-38 et SAVE-IMPORT-08. Ils sont documentaires et non exécutés. DEC-48 reste ouverte ; aucune politique de compatibilité, durée de support, technologie ou preuve pratique n'est approuvée.
