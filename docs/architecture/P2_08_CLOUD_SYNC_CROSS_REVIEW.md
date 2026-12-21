@@ -210,7 +210,7 @@ La relecture du contrat a identifié une ambiguïté de sûreté : UNKNOWN_OPERA
 
 ### 13.1 Correction documentaire
 
-Le protocole §12 et le contrat client/services §30 distinguent désormais :
+Le protocole §16 et le contrat client/services §30 distinguent désormais :
 - NOT_ACCEPTED : preuve positive que l'opération n'a jamais été acceptée et qu'aucun effet n'a pu être commis ;
 - UNKNOWN_OPERATION : issue inconnue, sans inférence de succès ou d'échec ;
 - STATUS_UNAVAILABLE : source de statut inaccessible, sans information sur l'opération.
