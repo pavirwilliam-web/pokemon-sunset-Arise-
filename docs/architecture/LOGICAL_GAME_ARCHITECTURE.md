@@ -435,3 +435,8 @@ Cette déclinaison ne démontre pas la capacité de GDevelop, de Nakama ou de Sh
 La synthèse des propriétaires logiques et frontières entre client, domaine de jeu et services est disponible dans `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md`. Elle complète les modules et flux définis dans cette architecture logique, notamment pour les domaines ajoutés de compte, synchronisation, échanges, combat en ligne, présence et session locale.
 
 Cette référence ne change pas la séparation des campagnes et ne sélectionne aucun fournisseur ou protocole.
+
+
+## Présentation des combats — contrat de données
+
+Le rendu des animations et effets audio relève de la couche de présentation, séparée des règles du domaine combat. Les événements métier déjà résolus sont consommés par un lecteur de séquences de données versionnées ; ce lecteur ne modifie jamais les résultats de combat et doit disposer de solutions de repli si une ressource manque. Le contrat proposé est décrit dans [`BATTLE_PRESENTATION_ANIMATION_DATA_CONTRACT.md`](../battle/BATTLE_PRESENTATION_ANIMATION_DATA_CONTRACT.md). Il reste à valider avec les contrats de combat et l'architecture technique avant toute implémentation.
