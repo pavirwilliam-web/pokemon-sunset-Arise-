@@ -322,3 +322,26 @@ Références :
 - Les tests SEC-ID-11 à SEC-ID-17 nécessitent le choix d'une pile candidate, un environnement isolé, des contrats approuvés et un GO pratique distinct du propriétaire.
 
 **Statut P2.05 :** exigences, menaces, propriétaires et preuves futures raccordés au niveau documentaire. Le cycle de suppression demeure ouvert tant que les décisions DEL-01 à DEL-12, DEC-38/39 et les mécanismes P4 ne sont pas arbitrés. Aucun code, test, POC, benchmark ou effacement réel n'a été effectué.
+
+
+### 14.2 Contrats d'opération, d'autorisation et de statut consultable
+
+Les exigences SAVE-06 à SAVE-12 sont maintenant déclinées dans les contrats suivants :
+
+| Contrat | Référence | Responsabilité vérifiable |
+|---|---|---|
+| Client ↔ services | `CLIENT_SERVICE_CONTRACTS.md` §27 | Portées distinctes, enveloppe conceptuelle, confirmation liée à la cible, états consultables, présentation honnête, erreurs et reprise. |
+| Identité ↔ profils | `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §12 | Préconditions, états d'autorisation, contrôle au point d'effet, idempotence, quota et refus des mutations après fencing. |
+| Modèle compte/profil/sauvegarde | `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` §16 | Propriété du profil, séparation des objets persistants, limite des copies hors ligne et règle de libération du quota. |
+| Cycle de suppression | `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md` §§3–9 | États internes candidats, opérations en vol, dépendances, rétention, reprise et anti-résurrection. |
+| Propriétaires de domaines | `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §10 | Chaque service reste propriétaire de ses mutations et résultats durables. |
+
+| Vérification de contrat | Couverture | Contrats associés | Preuve future |
+|---|---|---|---|
+| DEL-API-01 à DEL-API-08 | Portée, confirmation, idempotence, statut, reprise, appareil hors ligne, confidentialité et rétention | CLIENT_SERVICE_CONTRACTS §27 | Tests de contrat client/service après approbation et GO distinct. |
+| ID-DEL-01 à ID-DEL-09 | Propriété, fencing, rejeu, quota, statut, reprise et restauration | IDENTITY_PROFILE_AUTHORIZATION_CONTRACT §12 | Tests d'autorisation/concurrence et de reprise après choix P4. |
+| SAVE-06 à SAVE-12 | Garanties de persistance et anti-résurrection | Matrice technique §12 | Matrice de conformité complète, puis preuves pratiques autorisées. |
+
+**Règle de cohérence :** les statuts publics DEL-API et les états internes du profil ne sont pas interchangeables. Un état client tel que `LOGICALLY_DELETED` n'autorise pas à conclure que toutes les copies physiques sont purgées ; un état `ACCESS_BLOCKED` interdit les mutations ordinaires même si le nettoyage est différé. Les états finaux et leurs transitions restent candidats jusqu'à arbitrage.
+
+**Statut :** contrats documentaires raccordés ; aucun endpoint, schéma réseau, statut définitif, test ou mécanisme physique n'est choisi.
