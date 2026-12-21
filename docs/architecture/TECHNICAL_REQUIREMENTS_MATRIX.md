@@ -1,4 +1,4 @@
-# Matrice initiale des exigences techniques
+# Matrice des exigences techniques — consolidation
 
 Date : 21 décembre 2026  
 Projet : Pokémon Sunset Arise  
@@ -47,6 +47,12 @@ La référence provisoire est approuvée, mais aucun développement ni test d'in
 | BATTLE-05 | Capture en combat et capture directe hors combat doivent être deux flux distincts conformes à B2/B6. | B2 et B6. | Documenté ; intégration à concevoir | Tests probabilistes reproductibles et cas limites. |
 | BATTLE-06 | Méga-Évolution et Primo-Résurgence doivent respecter les règles et compatibilités documentées. | B7/B8 et documents associés. | Documenté ; intégration à concevoir | Tests de transitions, formes, talents, objets et états. |
 | BATTLE-07 | Les règles d'EXP, Multi Exp et EV de B4 doivent être implémentables avec des calculs déterministes et testables. | B4. | Documenté ; détails d'arrondis à tester | Tests unitaires de répartition, K.-O., EV et arrondis. |
+| BATTLE-08 | Les combats des Primas l'Arena doivent gérer une équipe adverse de six Pokémon et la rencontre spéciale 3 contre 3 : le joueur apporte six Pokémon, trois sont sélectionnés aléatoirement selon B1 ; les cinq premiers membres du champion sont à min(100, N + 2), le sixième à min(100, N + 3). | B1, § formats spéciaux et niveaux adaptatifs. | Documenté ; sélection et adaptation à concevoir | Tests de sélection, ordre, niveaux et plafond 100. |
+| BATTLE-09 | Les Dominants doivent respecter leur formule de niveau min(100, N + 10 + rang), leur déclenchement après interaction directe, l'interdiction de capture/fuite/objets de soin, l'immunité aux statuts principaux et leur renforcement unique à 50 % de PV ou moins. | B1 §5.2 ; B2 §1.4 et règles de rencontre ; B5. | Documenté ; paramètres par Dominant dépendants du scénario | Tests de seuil, déclenchement unique, immunités, restrictions et allié. |
+| BATTLE-10 | La capture directe hors combat doit être un flux indépendant, sans facteur PV/statut, fondé sur l'espèce, le niveau, la Ball et le bonus temporaire du Parfum mesuré en pas. | B2 §5 ; B6. | Facteurs documentés ; formule et coefficients numériques à définir | Tests de probabilité et limites après définition de la formule. |
+| BATTLE-11 | Le Multi Exp personnalisé doit donner 100 % de l'expérience individuelle normale aux participants et répartir une enveloppe fixe de 60 % entre les Pokémon restés en réserve ; les réservistes ne reçoivent pas d'EV. | B4 §2.2. | Documenté ; calculs et arrondis à tester | Tests avec 0 à 5 réservistes, K.-O., remplacements et EV. |
+| BATTLE-12 | La Téracristallisation doit être absente des systèmes, interfaces, données de rencontre et règles ; elle ne doit pas être activable par un format Showdown standard. | Décision de conception et spécification Méga-Évolution. | Documenté | Revue des formats et tests de refus lors d'une future validation autorisée. |
+| BATTLE-13 | Méga-Évolution et Primo-Résurgence doivent coexister selon leurs règles distinctes : Méga-Évolution soumise au dispositif/gemme et à la limite du Dresseur ; Primo-Résurgence automatique à l'entrée avec l'orbe correspondant et indépendante de cette limite. | Spécifications Méga-Évolution et Primo-Résurgence. | Documenté ; compatibilité du simulateur à vérifier | Tests de forme, ordre d'activation, objets, talents et coexistence. |
 
 ## 4. Progression, économie et contenu
 
@@ -125,3 +131,10 @@ Le monde peut afficher plusieurs avatars, mais chaque joueur continue de résoud
 - Coûts, quotas, hébergement, sécurité, confidentialité et maintenance.
 
 Aucun fournisseur, protocole, moteur ou backend n'est choisi. Les tests de preuve de concept restent interdits avant validation de l'architecture et autorisation explicite.
+
+
+## 8. Précisions de traçabilité — règles de combat
+
+Les lignes BATTLE-08 à BATTLE-13 détaillent des exigences qui étaient auparavant regroupées dans BATTLE-01 à BATTLE-07. Elles ne changent pas les décisions de gameplay : elles rendent explicites les comportements qui devront être pris en charge par les données de rencontre, le domaine de combat ou l'adaptateur du simulateur. Les paramètres individuels des Dominants et les contenus de rencontres restent dépendants des fichiers du propriétaire.
+
+**Limite :** cette consolidation est documentaire. Elle ne prouve pas que GDevelop, Nakama ou Pokémon Showdown satisfont ces exigences et n'autorise aucun test ou développement.
