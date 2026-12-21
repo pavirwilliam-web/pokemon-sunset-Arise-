@@ -500,3 +500,14 @@ Les flux et responsabilités sont détaillés dans `PROVISIONAL_TECHNICAL_ARCHIT
 ## 19. Complément sur le cycle de vie des données
 
 Les contrats de requêtes et d'événements sont complétés par [`PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md`](PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md), qui détaille la classification des données, la création et la promotion des révisions, les opérations atomiques, les limites hors ligne et la suppression/export. Les contrats restent indépendants du fournisseur et du transport.
+
+
+## 20. Contrat interservices du moteur de combat
+
+La revue indépendante IA2 a identifié que les contrats généraux client/service ne suffisent pas à décrire la frontière Nakama ↔ éventuel service Node.js de combat. Le complément conceptuel est détaillé dans [`BATTLE_SERVICE_INTERSERVICE_CONTRACT.md`](BATTLE_SERVICE_INTERSERVICE_CONTRACT.md).
+
+Cette frontière doit distinguer l'identité et l'autorisation du participant, l'état temporaire du combat, la validation/résolution des commandes, et le commit durable du résultat. Elle exige des versions explicites, des séquences, des identifiants idempotents, une authentification service-à-service, une reprise après timeout et une protection contre les résultats tardifs ou rejoués.
+
+Le runtime TypeScript Nakama ne peut pas héberger directement les dépendances Node.js de Showdown. Si Showdown est retenu, son environnement d'exécution doit être séparé. Un appel réseau synchrone à chaque tick Nakama n'est pas présumé acceptable.
+
+La topologie, le transport, le propriétaire de l'état vivant et le modèle d'autorité restent ouverts. Aucun service n'est créé et aucun test n'est réalisé.
