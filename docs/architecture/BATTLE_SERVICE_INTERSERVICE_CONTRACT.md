@@ -225,3 +225,57 @@ Répartition de lecture :
 Les documents se complètent : le contrat détaillé ne choisit pas l'emplacement physique du Battle Authority, le transport, le stockage, le simulateur final ni les politiques de délai/récompense. Il n'annule pas les arbitrages réservés au propriétaire.
 
 **Statut :** référence croisée documentaire ajoutée ; aucune implémentation ni preuve technique.
+
+
+## 14. Complément de sécurité interservices — identité, autorisation et anti-rejeu
+
+Cette section transforme les principes de sécurité du §8 en exigences vérifiables de frontière. Elle complète le modèle de menaces `BATTLE_AUTHORITY_SECURITY_THREAT_MODEL.md` et sa traçabilité dans `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md`. Elle ne choisit aucun fournisseur ni protocole.
+
+### 14.1 Enveloppe minimale d'un message interne sensible
+
+Chaque commande, événement ou attestation interservice sensible doit être associée, selon le type d'opération, aux éléments suivants :
+- identité authentifiée du service émetteur ;
+- service destinataire ou audience attendue ;
+- type d'opération explicitement autorisé ;
+- `battle_id` et identifiant stable de l'opération ;
+- participant/profil ciblé si l'opération les concerne ;
+- version du contrat et identifiants/empreintes de versions métier applicables ;
+- époque/jeton de fencing pour toute écriture ou publication sous autorité ;
+- séquence ou nonce vérifiable côté serveur ;
+- contenu canonique dont l'intégrité peut être vérifiée.
+
+L'horodatage fourni par le client n'est pas une preuve d'authenticité ou de fraîcheur. Les champs exacts, leur encodage et leur format restent à spécifier après choix du transport et du mécanisme d'identité.
+
+### 14.2 Autorisation par opération et contexte
+
+L'autorisation est évaluée à chaque frontière, et non héritée implicitement d'un appel précédent :
+- l'orchestrateur peut demander une admission et relayer une intention autorisée, mais ne peut pas fabriquer une résolution ;
+- le Battle Authority peut ordonner/résoudre le combat et attester son résultat, mais ne peut pas écrire directement dans les profils ;
+- l'adaptateur/simulateur ne reçoit que les données nécessaires à la résolution et ne peut pas appeler le domaine Profil ;
+- le domaine Profil accepte uniquement les opérations de commit explicitement autorisées et vérifie le contexte complet du résultat ;
+- les services d'observabilité n'ont pas accès aux secrets ni à l'état tactique complet par défaut.
+
+Un service authentifié mais non autorisé pour l'opération, le combat, le participant ou l'audience doit être refusé.
+
+### 14.3 Fraîcheur, rejeu et intégrité
+
+L'authentification du canal ou du message ne remplace pas la déduplication. Toute opération sensible doit être protégée par un identifiant stable, une validation de séquence/nonce et un registre d'idempotence adapté à sa durée de vie. Une répétition identique retourne l'état déjà connu ; un identifiant réutilisé avec un contenu différent constitue un conflit et est rejeté.
+
+Les écritures et publications du Battle Authority doivent en outre vérifier le fencing au point d'effet. Une vérification faite uniquement lors de l'ouverture de la connexion ou de l'acquisition initiale de leadership est insuffisante.
+
+### 14.4 Confidentialité et erreurs
+
+Les messages interservices transportent des données minimales. Les projections vers les clients sont construites séparément et selon une liste d'autorisation ; les DTO internes ne sont jamais renvoyés directement. Les erreurs externes ne révèlent ni existence d'un profil privé, ni choix caché, ni seed, ni secret, ni détail d'infrastructure exploitable. Les journaux internes utilisent des identifiants de corrélation et une expurgation cohérente.
+
+### 14.5 Questions techniques à résoudre avant implémentation
+
+- mécanisme d'identité de service et d'authentification mutuelle ;
+- autorité d'émission, durée de vie, rotation et révocation des credentials ;
+- format canonique et protection d'intégrité des messages ;
+- stockage durable des clés d'idempotence et des séquences consommées ;
+- autorité qui délivre et vérifie les époques de fencing ;
+- segmentation réseau, contrôle d'accès opérationnel et audit des administrateurs ;
+- classification, accès et rétention des journaux ;
+- limites de taille, débit, files et quotas par opération.
+
+**Statut :** exigences de sécurité interservices détaillées au niveau contractuel. Les mécanismes et formats ne sont pas choisis ; aucune clé, infrastructure, API, implémentation, intégration ou vérification pratique n'a été créée. Les tests SEC-01 à SEC-12 restent non autorisés et non exécutés.
