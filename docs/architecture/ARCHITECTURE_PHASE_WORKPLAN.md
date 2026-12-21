@@ -240,3 +240,31 @@ L'audit multijoueur IA2 et sa vérification croisée ont été reçus et examin�
 **Travail ChatGPT après la revue A :** contrat conceptuel interservices du combat publié dans `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` ; architecture provisoire et contrats client/service mis à jour ; exigences non fonctionnelles enrichies avec NFR-ARCH-01 à NFR-ARCH-09 et risques RISK-17 à RISK-23. Les choix de topologie, transport, propriétaire de l'état vivant, latence, charge et budget restent ouverts.
 
 **Aucune validation pratique n'a été exécutée.** Aucun fournisseur ou protocole final n'est sélectionné ; aucun compte, service, prototype, code, POC ou déploiement n'a été créé. Les phases de validation restent bloquées jusqu'à GO spécifique du propriétaire.
+
+## 11. Cibles techniques et arbitrages réservés au propriétaire
+
+Le document `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md` formalise les informations à obtenir avant de fixer les seuils non fonctionnels.
+
+### 11.1 Arbitrages produit à recueillir
+- appareils et navigateurs prioritaires ;
+- niveau de fluidité attendu et compromis acceptables ;
+- limites souhaitées de téléchargement initial, mises à jour et APK ;
+- nombre de participants visé par type de session ;
+- budget mensuel de départ et règle d'évolution ;
+- fonctions qui doivent rester disponibles hors ligne ;
+- périmètre minimum de la session locale Android ;
+- attentes de conservation/récupération des sauvegardes et préférences de confidentialité sociale.
+
+Ces choix sont réservés au propriétaire. Ils ne doivent pas être remplacés par des valeurs supposées par ChatGPT ou IA2.
+
+### 11.2 Mesures à réaliser uniquement après GO pratique
+FPS/temps d'image, mémoire, chargements, poids réel des builds, durées de sauvegarde/synchronisation/restauration, latence, reconnexion, capacité simultanée, consommation serveur, disponibilité et workflow de publication.
+
+Chaque résultat devra préciser appareil, version, scénario, réseau, répétitions et méthode. Les seuils proposés à partir des mesures devront ensuite être approuvés par le propriétaire.
+
+### 11.3 État et interdictions
+- Aucun seuil chiffré n'est fixé par ce plan.
+- Aucun benchmark, test de charge, essai réseau ou test d'appareil n'est lancé.
+- Les validations pratiques restent bloquées jusqu'à un GO distinct pour la phase concernée.
+- La mission IA2 B reste en attente de GO ; elle n'est pas incluse dans cette étape.
+- Scénario et Pokédex régional restent en attente des fichiers du propriétaire.
