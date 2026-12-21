@@ -527,3 +527,11 @@ La correspondance détaillée NET-01 à NET-16 / SAVE-01 à SAVE-05 vers les con
 Les contrats sont des garanties métier attendues et ne présument pas qu'un fournisseur offre nativement une transaction physique. Les opérations sensibles doivent préserver le résultat métier atomique par les mécanismes adaptés au fournisseur qui sera éventuellement retenu.
 
 Les points SAVE-02, SAVE-04, NET-06, NET-09/12 et NET-13/15 restent explicitement ouverts selon les décisions de contenu, d'autorité, de confidentialité et d'exploitation.
+
+## 23. Référence au parcours de sauvegarde navigateur SAVE-04
+
+Le parcours conceptuel de stockage local, export manuel, import contrôlé, restauration en branche et récupération après perte/effacement du stockage est détaillé dans `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §14.
+
+Le contrat métier reste le suivant : un import ne remplace jamais directement une révision valide ; le profil cible est vérifié ; les conflits préservent les branches ; une opération durable est idempotente ; un fichier exporté ne constitue pas une autorisation ni une preuve de légitimité compétitive.
+
+Les API navigateur, le format de fichier, le chiffrement, les quotas et les durées de rétention restent à choisir et à valider sur les cibles retenues.
