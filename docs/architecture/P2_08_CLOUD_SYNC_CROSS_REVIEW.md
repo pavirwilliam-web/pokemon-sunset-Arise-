@@ -1,0 +1,102 @@
+# Revue croisée P2.08 — synchronisation cloud et conflits
+
+**Date :** 21 décembre 2026  
+**Responsable :** ChatGPT (P2)  
+**Statut :** revue documentaire croisée réalisée ; P2.08 reste ouverte.  
+**Périmètre relu :** protocole de synchronisation, contrats client/services, modèle compte/profil/sauvegarde, cycle de vie de persistance et matrice de traçabilité.  
+**Limite :** aucune API, base, transaction physique, implémentation, POC ou test pratique n'a été réalisé.
+
+## 1. Verdict
+
+Les cinq documents sont cohérents sur les invariants essentiels :
+- une sauvegarde entrante est une candidate, pas une tête cloud ;
+- chaque candidate déclare son parent ;
+- l'autorisation est vérifiée à partir de la session et du profil ciblé ;
+- une tête cloud modifiée entre la lecture et la promotion provoque un conflit ;
+- la promotion est conditionnelle au point de commit, pas seulement au début du transfert ;
+- les branches concurrentes/hors ligne sont préservées ;
+- l'idempotence permet de reprendre une opération après perte de réponse ;
+- aucune fusion générique des ressources de campagne n'est présumée sûre ;
+- une restauration crée une nouvelle révision et ne réécrit pas l'historique.
+
+**Conclusion :** pas de contradiction bloquante détectée entre les contrats actuellement relus. Le protocole est suffisamment cohérent pour rester la base documentaire indépendante du fournisseur. La clôture P2.08 est néanmoins prématurée : les décisions de mécanisme physique, les politiques d'exploitation et la revue croisée avec les contrats dépendants restent à terminer.
+
+## 2. Matrice de cohérence
+
+| Sujet | Protocole cloud sync | Contrats client/services | Modèle compte/profil | Persistance | Verdict |
+|---|---|---|---|---|---|
+| Propriété et autorisation | Session vérifiée + profil/ligne | Session et profil autorisés | Compte/profil isolés | Autorisation avant import/promotion | Cohérent |
+| Révision parente | `base_revision_id` obligatoire | Parent comparé à la tête | Parent et tête cloud | Candidate issue d'une base connue | Cohérent |
+| Candidate non promue | `STAGED` distinct de `PROMOTED` | Transfert/vérification/acceptation séparés | Upload non valide par simple réception | Candidate avant restauration | Cohérent |
+| Concurrence | Comparaison atomique à la promotion | Conflit si tête modifiée | Pas de dernière écriture gagnante | Branches préservées | Cohérent |
+| Idempotence | `operation_id` + empreinte canonique | Même ID pour reprise | Révision et opération traçables | Reprise sans double mutation | Cohérent |
+| Bail/fencing | Optionnel, ne remplace pas CAS/parent | Bail éventuel, politique à définir | Bail ou coordination comme candidat | Aucun choix physique | Cohérent |
+| Hors ligne | Branche locale comparée à la reconnexion | Reconnexion et conflit | Progression locale possible | Export local explicitement non synchronisé | Cohérent |
+| Restauration/import | Flux nouveau et traçable | Nouvelle tête issue de restauration | Profil cible vérifié | Candidate, confirmation, nouvelle révision | Cohérent |
+| Fusion | Aucune fusion générique | Stratégie explicite, non aveugle | Pas de fusion des ressources couplées | Fusion spécialisée seulement après conception | Cohérent |
+| Réponse perdue | Statut consulté par le même ID | Même ID pour reprise | État cloud autoritaire | Opération durable consultable | Cohérent |
+
+## 3. Précisions à conserver dans les futurs contrats
+
+### 3.1 La promotion conditionnelle doit être une opération atomique métier
+
+Le document de protocole exige que la comparaison de la tête, la promotion de la candidate et l'enregistrement du résultat idempotent appartiennent à la même unité logique durable. Cette exigence ne signifie pas qu'une technologie transactionnelle est déjà choisie.
+
+Si le fournisseur ne peut pas garantir cette unité en une transaction, une conception alternative (par exemple un protocole durable de coordination) devra démontrer qu'aucun état intermédiaire ne peut être pris pour une promotion réussie.
+
+### 3.2 Bail et comparaison optimiste sont deux stratégies d'expérience, pas deux autorités concurrentes
+
+La comparaison parent/tête et la promotion conditionnelle restent obligatoires avec ou sans bail. Un bail ne donne jamais le droit d'écraser une tête plus récente. Si un fencing token est utilisé, il doit être contrôlé au point de chaque effet durable protégé, pas uniquement à l'acquisition du bail.
+
+### 3.3 Horodatages clients non autoritaires
+
+Les dates du téléphone peuvent être affichées comme indices et servir au diagnostic, mais elles ne prouvent ni l'ordre des révisions ni l'expiration d'un droit. Les choix d'autorité utilisent les révisions et les décisions du service.
+
+### 3.4 Réponse perdue et opération durable
+
+Le statut d'une opération doit rester consultable assez longtemps pour qu'une reprise après interruption puisse distinguer « non reçue », « candidate reçue », « promue », « conflit » et « rejetée ». La durée de conservation de ces statuts est encore ouverte et doit être coordonnée avec la rétention des candidates et révisions.
+
+## 4. Écarts et questions ouvertes — non bloquants pour la cohérence logique, bloquants pour la clôture
+
+| ID | Question | Pourquoi elle compte | À résoudre quand |
+|---|---|---|---|
+| SYNC-OPEN-01 | Quelle durée de conservation pour les opérations idempotentes et leurs statuts ? | Une reprise tardive ne doit pas recréer une mutation parce que son statut a été purgé trop tôt. | P2.05/P4 |
+| SYNC-OPEN-02 | Quelle politique de nettoyage des candidates orphelines, uploads partiels et branches abandonnées ? | Éviter stockage infini sans supprimer une branche encore récupérable. | P2.05/P4 |
+| SYNC-OPEN-03 | Comment garantir l'atomicité tête cloud + statut d'opération si le stockage choisi ne fournit pas une transaction commune ? | Éviter une tête promue mais non consultable, ou une réponse « promue » sans tête durable. | P4/P5 |
+| SYNC-OPEN-04 | Quelle granularité d'intégrité pour transfert segmenté (empreinte globale, blocs, manifeste) ? | Détecter corruption/reprise partielle sans accepter un assemblage incohérent. | P2.15/P4 |
+| SYNC-OPEN-05 | Comment une migration de schéma s'intègre-t-elle à la branche et à l'idempotence ? | La migration ne doit pas changer le sens d'une même opération rejouée. | P2.04/P2.05/P4 |
+| SYNC-OPEN-06 | Quelle UX permet au joueur de choisir entre tête cloud et branche locale sans confondre date et autorité ? | Les règles de récupération doivent être compréhensibles et éviter la perte volontaire involontaire. | P1.15/P2.11, après données de scénario si nécessaires |
+| SYNC-OPEN-07 | Quelle durée de rétention et quel quota pour les révisions récupérables ? | Impact coût, récupération et obligations de suppression. | Arbitrage propriétaire/P4 |
+| SYNC-OPEN-08 | Quel niveau de disponibilité hors ligne et quel message avant changement d'appareil ? | Une progression locale non synchronisée ne sera pas automatiquement disponible sur l'autre appareil. | P1/P2, puis P4 |
+| SYNC-OPEN-09 | Quelles opérations doivent être bloquées pendant restauration, migration ou transaction sensible ? | Éviter un état de campagne partiellement muté. | P2.05/P2.09/P2.10 |
+
+Ces points ne justifient pas d'inventer maintenant un fournisseur, un délai, un quota ou une interface. Ils doivent rester visibles dans les registres.
+
+## 5. Vérifications futures à rattacher à P5
+
+Les cas SYNC-01 à SYNC-12 de `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` restent la base minimale. Lorsqu'une pile est choisie et qu'un GO pratique est donné, les preuves devront couvrir au minimum :
+- deux appareils écrivant depuis la même révision parente ;
+- coupure avant transfert complet, après staging et après commit ;
+- répétition du même `operation_id` avec empreinte identique puis différente ;
+- révocation avant et pendant la promotion ;
+- candidate corrompue, migration échouée et format incompatible ;
+- reprise hors ligne sur une tête cloud plus récente ;
+- récupération d'une branche locale et d'une révision cloud sans fusion silencieuse ;
+- absence de fuite ou d'accès inter-profil.
+
+Aucun de ces scénarios n'a été exécuté dans le cadre de cette revue.
+
+## 6. Actions documentaires effectuées et suite
+
+- Les références et cas SYNC-01 à SYNC-12 sont déjà raccordés à NET/SAVE dans `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §12.
+- La présente revue formalise la cohérence inter-documents et les questions restantes.
+- La prochaine action P2 est de vérifier que le modèle de domaines attribue sans ambiguïté la propriété de la tête de sauvegarde, du stockage des candidates et du statut idempotent, puis de raccorder ces responsabilités au modèle de menaces.
+- P2.08 ne doit pas être clôturée tant que cette revue des frontières, les politiques de rétention et les décisions de stockage/transaction ne sont pas suffisamment documentées.
+
+## 7. Sources examinées
+
+- `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` §§1–14
+- `CLIENT_SERVICE_CONTRACTS.md` §§5.2, 6, 15.3–15.4, 26
+- `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` §§5–6, 14–16
+- `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§4–9, 14–16
+- `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §§9–12
