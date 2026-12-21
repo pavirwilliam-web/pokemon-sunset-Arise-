@@ -128,3 +128,39 @@ Cette ambiguïté documentaire a été corrigée dans §4.2 : une comparaison at
 La matrice `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §12.3 consigne l'écart, la règle harmonisée et les preuves futures. Le verdict de cohérence logique reste valable **après cette correction**, mais l'historique est conservé : la première formulation du modèle de persistance était insuffisamment explicite et a été renforcée.
 
 Cette correction ne résout pas les questions physiques déjà ouvertes (atomicité stockage + statut idempotent, rétention, nettoyage des candidates, intégrité segmentée, migrations et UX). P2.08 reste ouverte ; aucun test pratique n'a été exécuté.
+
+
+## 10. Revue complémentaire — course suppression, sync, restauration et migration
+
+La revue précédente vérifiait principalement les courses entre uploads, parenté, concurrence, reprise et conflits. La lecture croisée des contrats de suppression publiés depuis a permis d'identifier un besoin de précision supplémentaire : les documents attribuaient déjà les responsabilités et interdisaient les promotions après fencing, mais le protocole sync ne déroulait pas complètement les parcours de restauration, migration et retour hors ligne lorsqu'une suppression intervient en cours d'opération.
+
+### 10.1 Résultat de l'analyse
+
+| Cas | Couverture antérieure | Complément nécessaire | Verdict |
+|---|---|---|---|
+| Upload reçu, pas encore promu au fencing | Matrice suppression §5.1 et barrière sync §11 | Définir explicitement la course avec `STAGED` et le statut client | Précisé dans protocole §15 |
+| Promotion commise avant fencing, accusé perdu | Idempotence sync et matrice suppression | Relier la révision commitée à l'inventaire de suppression et imposer la consultation du même ID | Précisé §15.1–15.2 |
+| Restauration historique pendant/après fencing | Restauration nouvelle révision déjà établie ; fencing déjà requis | Distinguer restauration normale d'une éventuelle récupération post-suppression | Précisé §15.3 |
+| Migration préparée puis fencing | Source préservée et candidate distincte | Lier explicitement candidate, versions, cible et état de suppression au commit | Précisé §15.4 |
+| Appareil hors ligne revient après suppression | Limite de copie locale déjà connue | Ordonner réauthentification, statut d'opération, état profil, puis reprise éventuelle | Précisé §15.5 et client/services §28 |
+| Restauration d'infrastructure | Responsabilité Exploitation identifiée | Interdire la réouverture des écritures avant réconciliation des suppressions | Précisé §15.6 |
+| Événement/outbox retardé | Anti-résurrection et propriétaire de domaine déjà identifiés | Cas explicite de rejet après fencing | Précisé §15.6 et DEL-SYNC-09 |
+
+### 10.2 Règle d'ordre à préserver
+
+Le fencing et la promotion doivent avoir un ordre durable non ambigu, sans choisir ici le mécanisme :
+- commit de promotion avant fencing : résultat historique conservé et inclus dans la suppression ;
+- fencing avant commit : promotion refusée, même pour une candidate déjà reçue ou staged ;
+- résultat inconnu après coupure : consultation du même identifiant, jamais une nouvelle mutation de substitution.
+
+Une sauvegarde restaurée, une migration ou une copie locale ne peut pas faire reculer le cycle de vie du profil. Une éventuelle récupération post-suppression est une opération distincte qui nécessite une politique approuvée.
+
+### 10.3 Vérifications futures ajoutées
+
+Le protocole §15.8 ajoute DEL-SYNC-01 à DEL-SYNC-10 ; le contrat client/services §28 ajoute DEL-CLIENT-01 à DEL-CLIENT-05. Ces cas complètent SYNC-01 à SYNC-12 et DEL-API/ID-DEL. Aucun cas n'a été exécuté.
+
+### 10.4 Conclusion mise à jour
+
+Aucune contradiction de règle approuvée n'a été découverte. En revanche, le parcours de coordination suppression ↔ synchronisation/restauration/migration était insuffisamment explicite pour être considéré comme complet ; cette lacune documentaire est maintenant raccordée dans le protocole sync, le modèle général de persistance et le contrat client/services.
+
+P2.08 reste ouverte : l'ordre physique fencing/commit, l'atomicité tête/statut, les durées des preuves idempotentes, la rétention des candidates, la restauration d'infrastructure, les migrations et les choix P4 doivent encore être arbitrés et conçus. Aucun test, POC ou validation pratique n'a été réalisé.
