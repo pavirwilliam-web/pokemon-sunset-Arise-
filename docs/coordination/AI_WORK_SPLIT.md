@@ -1,6 +1,6 @@
 # Coordination des IA — Pokémon Sunset Arise
 
-Dernière mise à jour : 20 décembre 2026
+Dernière mise à jour : 21 décembre 2026
 
 ## Objectif
 
@@ -50,7 +50,6 @@ Ne pas modifier les fichiers de `docs/battle/`, les audits de combat, les sprite
 ---
 
 ## IA numéro 2 — Responsable de l'audit des ressources générales hors combat
-
 
 ### Bilan des mesures dimensionnelles — trois packs (20 décembre 2026)
 
@@ -306,7 +305,6 @@ Limites obligatoires pour IA2 :
 6. Aucun développement, prototype moteur ou intégration n'est autorisé avant validation de l'architecture et GO explicite du propriétaire.
 7. Le scénario/Pokédex régional seront intégrés dès réception et viendront compléter les données dépendantes du contenu, sans invalider les principes d'architecture déjà validés.
 ---
-
 ## Complément de mission — faisabilité multijoueur et multiplateforme (21 décembre 2026)
 
 Ce complément précise la mission d'audit IA2 déjà préparée. Il ne signifie pas que la mission a été transmise, acceptée ou commencée. Le propriétaire doit la transmettre manuellement.
@@ -342,10 +340,7 @@ Ajouter une matrice dédiée avec, pour chaque capacité : preuve officielle ou 
 - Aucun travail sur Toryguite.
 - Les essais pratiques restent soumis à validation de l'architecture et autorisation explicite.
 
-
 ---
-
-
 > **Mise à jour de coordination — 21 décembre 2026 :** GO explicite du propriétaire reçu. Le propriétaire ne peut pas transmettre le message à IA2 ; la transmission effective reste en attente. IA2 n'a donc pas encore reçu ni commencé cette mission. Aucun nouveau GO du propriétaire ne sera requis après transmission.
 
 ## IA2 — Mission suivante préparée : audit dédié de faisabilité multijoueur et multiplateforme
@@ -402,3 +397,57 @@ Plusieurs joueurs peuvent se voir et partager un espace social, mais chacun cons
 - Ne jamais toucher à l'ancien projet Toryguite.
 
 **Fin de mission :** remettre le rapport et les sources, signaler les incertitudes et décisions nécessaires, puis s'arrêter. Toute étape suivante nécessitera une nouvelle validation explicite du propriétaire.
+
+---
+
+## IA2 — Missions complémentaires proposées pour la suite (21 décembre 2026)
+
+Ces missions sont **des propositions en attente de GO**. Elles ne remplacent pas la mission multijoueur déjà autorisée ci-dessus et ne doivent pas être lancées en parallèle. IA2 doit d'abord terminer l'audit multijoueur/multiplateforme, remettre son rapport, puis attendre une nouvelle instruction du propriétaire.
+
+### Mission suivante A — Revue indépendante de l'architecture technique provisoire
+
+**Statut : PROPOSÉE — GO NON ACCORDÉ — NE PAS COMMENCER.**
+
+**Livrable proposé :** `docs/architecture/IA2_INDEPENDENT_ARCHITECTURE_REVIEW.md`.
+
+Objectif : effectuer une revue critique indépendante de `docs/architecture/PROVISIONAL_TECHNICAL_ARCHITECTURE.md`, sans réécrire l'architecture et sans remettre en cause une décision simplement par préférence.
+
+Vérifications attendues :
+1. Vérifier que les responsabilités attribuées à GDevelop, Nakama et au simulateur Pokémon Showdown sont cohérentes avec leurs documentations officielles.
+2. Examiner en priorité la séparation entre le runtime JavaScript/TypeScript de Nakama et le simulateur Showdown fonctionnant sous Node.js : relever les incompatibilités, frontières de service, échanges API, authentification interservices, validation des commandes et risques de sécurité.
+3. Vérifier que les échanges Pokémon, sauvegardes, profils et résultats de combat ont un propriétaire de données et une autorité clairement définis.
+4. Contrôler les flux de connexion, reprise de session, synchronisation multi-appareil et gestion des erreurs/déconnexions.
+5. Vérifier que la Présence parallèle conserve l'isolation des campagnes individuelles.
+6. Identifier les dépendances externes, composants non décidés, hypothèses non prouvées et risques d'exploitation.
+7. Distinguer les défauts bloquants, les améliorations importantes et les sujets qui peuvent attendre les POC autorisés.
+8. Fournir des références précises aux sections des documents et aux sources officielles consultées.
+
+**Limites :** aucun code, POC, test pratique, déploiement ou intégration ; ne pas modifier les documents de ChatGPT ; ne pas choisir un autre moteur ou backend. Le rapport doit proposer des corrections motivées, pas les appliquer.
+
+### Mission suivante B — Matrice indépendante de traçabilité des exigences
+
+**Statut : PROPOSÉE — GO NON ACCORDÉ — NE PAS COMMENCER.**
+
+**Livrable proposé :** `docs/architecture/IA2_REQUIREMENTS_TRACEABILITY_AUDIT.md`.
+
+Objectif : contrôler indépendamment que les besoins déjà décidés dans B1 à B8 et les documents d'exploration/hors combat sont bien représentés dans l'architecture logique et les contrats techniques.
+
+Vérifications attendues :
+1. Lire les spécifications B1 à B8 ainsi que les documents d'exploration/hors combat pertinents.
+2. Pour chaque exigence, relever son identifiant/source, le module responsable, le contrat ou modèle de données associé, les dépendances et le statut de couverture.
+3. Classer chaque exigence : couverte, partiellement couverte, non couverte, contradictoire, dépendante du scénario/Pokédex ou à valider par POC.
+4. Vérifier notamment les règles de combat, objets consommant une action, capture directe, apparitions massives, Dominants, Prima Arenas, Méga-Évolution/Primo-Résurgence, progression, sauvegardes et exigences réseau.
+5. Rechercher les contradictions entre les documents de spécification, l'architecture logique, les contrats client-service et la matrice technique.
+6. Signaler les exigences oubliées ou traduites de manière ambiguë, sans inventer de nouvelles règles de jeu.
+7. Produire une matrice exploitable et une courte liste des corrections documentaires prioritaires.
+
+**Limites :** aucun code, POC, test pratique ou modification des documents sources ; ne pas inventer le scénario ou le Pokédex régional ; ne pas toucher aux assets ni aux documents de combat. Les écarts doivent être rapportés à ChatGPT et au propriétaire pour arbitrage.
+
+### Règle de séquencement des missions A et B
+
+- L'audit multijoueur déjà autorisé reste prioritaire et doit être transmis à IA2 dès qu'un canal est disponible.
+- Après remise de cet audit, IA2 s'arrête et attend le GO du propriétaire.
+- La mission A ne commencera qu'après un GO explicite distinct.
+- Après la mission A, IA2 remet son rapport puis attend un nouveau GO.
+- La mission B ne commencera qu'après ce nouveau GO explicite.
+- Aucune mission ne vaut autorisation de développement, de prototype, d'intégration ou de test pratique.
