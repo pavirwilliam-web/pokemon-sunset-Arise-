@@ -261,3 +261,19 @@ These fixtures use synthetic protocol identifiers only. They do not represent pl
 | `BA-FX-CR05-ILLEGAL-ACTION-01` | `battle-fixture-006` is ACTIVE but the participant's decision window is closed; a second fixture state contains a move/target combination explicitly illegal under its pinned ruleset. | Submit an out-of-window command and an illegal move/target command. | Both are rejected with typed errors; battle state, sequence, PP, inventory, RNG and rewards remain unchanged. | Battle Authority §§5, 8; CR-05. Concrete move/target fixture must be drawn from approved B1–B8 data, not invented. |
 
 **V1.5 status:** CR-03 and CR-05 now have synthetic protocol fixture IDs. This does not prove the candidate simulator's RNG capabilities or complete rule legality. No tests were executed.
+
+
+## 12. Addendum V1.6 — B1 encounter formats and Dominant restrictions
+
+**Source:** B1 `docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md`, blob SHA `f9d3536d9bffff53faf430e62a279f0658bfb5d9`.
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B1-SINGLE-DEFAULT-01` | Encounter declares ordinary single battle; both sides have valid teams. | Admit battle and initialize active slots. | One active Pokémon per side; no automatic team preview or competitive selection rules. | B1 §§2, 3, 6. |
+| `BA-FX-B1-DOUBLE-EXPLICIT-01` | Encounter explicitly declares double battle; both sides have valid teams. | Admit and initialize active slots. | Two active Pokémon per side; double rules are not enabled merely because multiple trainers/participants exist. | B1 §§2–3. |
+| `BA-FX-B1-PRIMA-3V3-SELECT-01` | Prima Arena special 3v3 encounter; player party has six available members; champion encounter data supplies six members. | Player selects exactly three of six; champion selection routine selects three of its six. | Only selected three on each side can battle; player's three unselected Pokémon cannot be called as replacements; triple is not enabled as a general adventure format. | B1 §6.1. Champion roster values remain content data. |
+| `BA-FX-B1-DOMINANT-RESTRICTIONS-01` | Dominant encounter with a Dominant and optional ally. | Attempt capture, healing item and each major status on Dominant; attempt status on ally. | Capture and healing blocked; Dominant immune to paralysis, burn, freeze, sleep and poison/toxic; ally does not inherit this immunity. | B1 §5.5. |
+| `BA-FX-B1-DOMINANT-THRESHOLD-01` | Dominant starts above 50% HP; its encounter data defines one or more stat stages to raise. | Reduce HP to exactly 50% or below; heal above 50%; cross threshold again. | Stat boost fires once on first crossing to 50% or below and never repeats in the same battle. Exact stat list is supplied by encounter data, not invented in this fixture. | B1 §5.5; exact stat list is owner scenario/content data. |
+| `BA-FX-B1-DOMINANT-ALLY-ENTRY-BLOCKED` | Dominant has an allied wild Pokémon; technical entry mode not yet selected. | Attempt to assert a delayed-entry event. | No expected timing is asserted until the architecture decision selects delayed entry or both-at-start fallback. | B1 §5.4; implementation-mode decision pending technical feasibility. |
+
+**V1.6 status:** core B1 format and Dominant restriction fixtures are documented. The 3v3 selection fixture uses only party-slot positions, not fabricated species or trainer teams. Dominant boost target stats and ally-entry timing remain explicit data/technical dependencies. No tests were executed.
