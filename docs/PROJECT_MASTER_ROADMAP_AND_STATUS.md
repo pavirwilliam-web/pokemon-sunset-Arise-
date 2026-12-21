@@ -396,3 +396,10 @@ Le pack V1.13 ajoute les fixtures de comptage, mapping, exceptions, séparation 
 La vérification de cohérence a confirmé que BA-01 est déjà réconcilié dans le contrat détaillé §8 et dans le journal : les participants admissibles reçoivent leur EXP individuelle, les réservistes se partagent une seule enveloppe de 60 % et les cas d'arrondi/admissibilité non approuvés restent conditionnels. Le manifeste du pack V1.13 contenait toutefois l'ancien SHA du contrat Battle Authority. Le pack passe en V1.14 et épingle le SHA courant `53554272f03110c7a9bc5fb9406f7a4f52dee8eb`. Les SHA des sources fonctionnelles B1–B8 ont été recontrôlés et sont inchangés. Le registre P2.10 et le journal de réconciliation pointent désormais vers V1.14.
 
 **Effet sur l'état officiel :** BA-01 confirmé réconcilié documentairement ; BA-06 reste partiel et P2.10 reste ouverte. Le total P2 reste **4/19 sous-étapes terminées**. Aucun test, POC, implémentation, benchmark ou validation pratique n'a été effectué.
+
+
+## 29. Matrice d'accès de l'IA adverse B5 — Battle Authority V1.15 — 21 décembre 2026
+
+Publication de `docs/architecture/B5_AI_INFORMATION_ACCESS_MATRIX.md` et de 12 fixtures supplémentaires au §21 du pack. La matrice sépare données de rencontre de l'IA, état visible/révélé, informations cachées du joueur, commandes non résolues, RNG et scouting. La règle par défaut reste limitée aux informations courantes, révélées ou explicitement autorisées ; aucun scouting implicite.
+
+Les arbitrages P1-11-A (connaissance préalable de l'équipe complète) et P1-11-B (étendue du scouting) restent au propriétaire. La durée de rétention des révélations, les paramètres tactiques et la calibration restent ouverts. Aucun test, benchmark ou POC n'a été exécuté.
