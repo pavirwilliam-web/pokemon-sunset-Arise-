@@ -70,3 +70,14 @@ Le roster réel, les Méga-Gemmes disponibles, les dispositifs des adversaires, 
 ## 5. Hors périmètre
 
 Aucun code, POC, benchmark, test pratique, import ou modification d'assets, vérification de licence externe ou validation d'animation n'a été effectué. Aucun roster, équipe, profil de personnage ou paramètre numérique n'a été inventé.
+
+
+## 7. Harmonisation B5 §1.4 / §8.2 — connaissance de l'équipe du joueur
+
+La revue a identifié une ambiguïté de formulation : l'ancien §1.4 disait que Sunset Arise « adopte » la connaissance de l'équipe complète inspirée de Run & Bun, alors que §8.2 la décrivait comme une option avancée non activée par défaut et soumise au propriétaire.
+
+**Correction documentaire :** B5 §1.4 présente désormais la connaissance complète préalable comme une option proposée, inactive par défaut. En attendant l'arbitrage, l'IA n'utilise que l'état courant et les informations effectivement révélées ou explicitement accessibles. B5 §8.2 et §10 restent la référence sur cette limite.
+
+**Décision propriétaire toujours requise :** autoriser ou refuser la connaissance complète préalable pour certains profils avancés, et préciser si elle doit être gagnée par scénario/scouting ou accordée autrement. Aucun profil ne l'active automatiquement.
+
+Cette harmonisation supprime la contradiction rédactionnelle, mais ne clôt pas P1.11 : la politique d'information reste un choix de conception du propriétaire ; les profils, poids et seuils tactiques restent à définir/calibrer.
