@@ -134,6 +134,35 @@ Chaque interaction concrète ajoutée depuis le scénario ou une décision du pr
 - **Annulation et interruption :** comportement défini par le scénario ou une règle générale approuvée ; ne pas supposer de retour arrière ou de répétition.
 - **Références croisées :** quête, dialogue, événement, service, objet, rencontre ou règle B1–B8 concernée.
 
+### 5.2.1 Contrat documentaire par famille
+
+Le tableau ci-dessous précise les preuves et champs à relever pour chaque famille. Il s'agit de critères de complétude documentaire : il ne crée ni déclencheur, ni priorité, ni effet de jeu.
+
+| Famille | Informations obligatoires dans la fiche | Contrôle de cohérence avant validation documentaire |
+|---|---|---|
+| Dialogue / interrogation d'un PNJ | Référence du PNJ et du dialogue ; conditions d'apparition ; point d'entrée ; choix/branches si présents ; effets de scénario explicitement indiqués ; état de répétition. | Chaque branche et chaque effet renvoient à une source ; ne pas inventer de dialogue, de choix ou de conséquence. |
+| Service d'un PNJ | Identité du service ; conditions d'accès ; données d'entrée (objets/monnaie/équipe) ; opération offerte ; coût/consommation ; résultat ; comportement en cas de refus ou d'annulation si la source le précise. | Distinguer le service de la simple conversation ; prix, catalogue et conditions ne sont jamais déduits du seul fait qu'un PNJ existe. |
+| Objet / élément de décor | Identifiant de l'objet ; état de visibilité/découverte ; condition d'examen ou d'utilisation ; résultat ; récompense/consommation éventuelle ; état après interaction. | Distinguer examiner, révéler, ramasser et utiliser lorsque la source le fait ; ne pas supposer qu'un objet caché est ramassable ou répétable. |
+| Passage / transition | Zone source et destination ; référence de la carte ; conditions d'accès ; point d'arrivée défini par la source ; éventuel changement d'état de campagne. | La destination et le point d'arrivée doivent être traçables ; ne pas inventer de coordonnées, de verrou ou de transition automatique. |
+| Obstacle / capacité de terrain | Obstacle concerné ; capacité/personnage/objet requis si spécifié ; condition de déblocage ; résultat attendu ; état de l'obstacle après usage. | La prise en charge conceptuelle ne prouve pas qu'une capacité précise est retenue ; ne pas déduire les capacités depuis une autre génération. |
+| Rencontre spéciale par interaction directe | Référence du Pokémon/Dominant et de l'événement ; condition d'accès ; interaction directe ; configuration de rencontre liée ; issue et retour vers l'exploration selon B2. | Conserver le déclenchement direct documenté dans B2 ; ne pas le remplacer par un contact générique ou une rencontre d'herbes. |
+
+### 5.2.2 Contrôles de complétude communs
+
+Une fiche d'interaction est **documentée** lorsque les éléments applicables sont traçables et que les champs inconnus sont explicitement marqués « à confirmer » plutôt que complétés par supposition :
+
+1. source et identifiant stables ;
+2. cible, famille et contexte de zone ;
+3. conditions de disponibilité et déclencheur ;
+4. séquence fonctionnelle observable, sans détail d'implémentation ;
+5. résultat attendu et effets sur objets, monnaie, progression ou état de campagne ;
+6. consommation, répétabilité et état après interaction ;
+7. annulation/interruption et reprise, si définies par une source ;
+8. liens vers dialogues, quêtes, événements, services, objets et règles B1–B8 ;
+9. cas alternatifs/échecs explicitement décrits ou identifiés comme inconnus.
+
+**Important :** une fiche complète sur le plan documentaire ne signifie pas que le comportement est approuvé, équilibré, implémenté ou testé. Les champs non décidés au niveau global restent soumis aux arbitrages du §5.3 ; les détails de détection, de collision, d'interface et de persistance technique restent du ressort P2/P4/P5.
+
 ### 5.3 Décisions générales encore requises
 
 Aucune règle générale approuvée dans les sources contrôlées ne fixe actuellement :
