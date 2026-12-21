@@ -129,3 +129,7 @@ Aucun média tiers ou officiel n'est copié, converti ou publié par ce document
 ## Familles d'effets réutilisables
 
 Les familles visuelles et sonores, leurs variantes et les règles de composition sont définies dans [`BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md`](BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md). Ce catalogue complète la matrice sans ajouter de nouveaux événements au schéma v1.
+
+## Classification des attaques par ID
+
+La première classification de toutes les 685 entrées d'attaques de la base Gen9 disponible est publiée dans [`GEN9_MOVE_PRESENTATION_CLASSIFICATION.md`](GEN9_MOVE_PRESENTATION_CLASSIFICATION.md), avec la table détaillée `../../data/battle/gen9_move_presentation_classification.json`. Elle distingue les familles partagées, les candidates dédiées et les niveaux de confiance ; elle reste à revoir visuellement et ne prouve pas la disponibilité de chaque attaque dans Scarlet/Violet.
