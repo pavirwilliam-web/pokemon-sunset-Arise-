@@ -87,9 +87,9 @@ Le projet n'est donc ni au stade prototype, ni au stade développement du jeu. I
 
 ## 5. Prochaines actions dans l'ordre — sans changer les phases
 
-1. Examiner le rapport IA2 Identité/Profils et enregistrer les corrections/arbitrages nécessaires dans les documents propriétaires.
+1. Terminer la revue croisée des corrections P2.07 (identité/profils), soumettre les arbitrages propriétaire DEC-32 à DEC-39 et conserver les choix non décidés comme ouverts.
 2. Continuer la fermeture documentaire de P1 : vérifier les systèmes et règles encore incomplets, sans inventer le scénario ni le Pokédex régional.
-3. Continuer P2 : traiter les écarts entre contrats, responsabilités, persistance, sécurité et autorité des combats ; garder les choix technologiques ouverts tant que les critères ne sont pas satisfaits.
+3. Continuer P2 : finaliser le catalogue CR-10 et les réserves BA-06/BA-07 de P2.10, puis poursuivre les modèles de données, la persistance, la synchronisation, les échanges, la présence, les sessions locales et l'audit architecture.
 4. Mettre à jour les inventaires P3 uniquement à partir des ressources réellement disponibles et des preuves de provenance/licence ; attendre les fichiers du propriétaire pour le scénario et le Pokédex régional.
 5. Préparer la décision P4 : comparer les candidats selon les critères du projet, les coûts, le workflow iPhone, les possibilités Web/Android et les besoins réseau.
 6. Présenter au propriétaire un bilan de préparation et demander ses arbitrages/GO avant P5.
@@ -138,3 +138,15 @@ La répartition de responsabilité est fixée et détaillée dans [DUAL_AI_WORKI
 - Cette répartition ne modifie pas le statut de départ : **P1 = 7/17** et **P2 = 4/19** sous-étapes clôturées au 21 décembre 2026.
 - Aucun POC, test pratique, développement, intégration ou déploiement n'est autorisé par cette organisation ; ces étapes conservent leur GO distinct du propriétaire.
 
+
+
+## 10. Avancement documentaire P2 après mise en place de la répartition — 21 décembre 2026
+
+La répartition ChatGPT/P2 et Lia numéro deux/P1 est publiée dans [DUAL_AI_WORKING_AGREEMENT.md](coordination/DUAL_AI_WORKING_AGREEMENT.md). Le mandat autonome P1 de Lia numéro deux est détaillé dans [LIA2_P1_AUTONOMOUS_MANDATE.md](coordination/LIA2_P1_AUTONOMOUS_MANDATE.md).
+
+Travaux documentaires P2 commencés, sans changement du décompte de clôture (P2 reste 4/19) :
+- **P2.10 Battle Authority :** contrat détaillé corrigé après revue IA2 ; BA-01 à BA-05 et BA-08 ont reçu des clauses plus précises ; catalogue CR-10 initial publié ; BA-06 reste en cours (fixtures à finaliser) et BA-07 attend l'arbitrage du propriétaire. Références : [contrat](architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md), [journal](architecture/BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md), [catalogue](architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md).
+- **P2.07 Identité/Profils :** contrat renforcé après revue IA2 ; ajout du flux de récupération/liaison, des règles de révocation en vol, de l'anti-énumération, de l'audit, du support et de la matrice d'idempotence. Les arbitrages propriétaire restent ouverts. Références : [contrat](architecture/IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md), [flux récupération](architecture/ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md), [journal](architecture/IDENTITY_PROFILE_REVIEW_REMEDIATION_LOG.md).
+- **P2.17 Registre des décisions :** les arbitrages propriétaires issus des revues sont enregistrés sous DEC-32 à DEC-40 dans [ARCHITECTURE_DECISION_REGISTER.md](architecture/ARCHITECTURE_DECISION_REGISTER.md).
+
+Ces travaux sont des corrections et compléments documentaires. Ils ne constituent ni une implémentation, ni une validation pratique, ni une autorisation de POC.
