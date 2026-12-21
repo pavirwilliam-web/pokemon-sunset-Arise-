@@ -62,11 +62,12 @@
 - **Décision du propriétaire :** les trois stèles originelles sont accessibles lorsque le héros atteint **l'Île Centrale**. Elles ne sont donc pas accessibles dès le prologue, avant l'accès à cette zone.
 - **Portée :** le jalon d'accès est l'arrivée sur l'Île Centrale. Cette décision ne précise pas les conditions détaillées permettant d'y entrer, ni si les trois temples sont visitables simultanément dès l'arrivée.
 
-### DEC-SC-09 — Origine de l'ignorance d'Arceus — DÉCIDÉ
+### DEC-SC-09 — Origine, durée et résolution de l'amnésie d'Arceus — DÉCIDÉ ET PRÉCISÉ
 <badge>Décision du propriétaire enregistrée — 21 décembre 2026</badge>
-- **Source :** page 3 : Mewtwo Obscur a rencontré Arceus, l'a emprisonné au centre de l'île et a créé la dimension. Page 6 : Arceus ignore qui l'a enfermé.
-- **Décision du propriétaire :** Arceus ne reconnaît pas son geôlier en raison d'une **perte de mémoire**.
-- **Portée :** cette décision établit la perte de mémoire comme explication de son ignorance. Elle ne précise pas l'origine, le mécanisme, l'étendue ni la durée de cette perte de mémoire ; ne pas ajouter ces détails sans nouvel arbitrage.
+- **Source :** page 3 : Mewtwo Obscur a rencontré Arceus, l'a emprisonné au centre de l'île et a créé la dimension. Page 6 : Arceus ignore qui l'a enfermé. La fin du scénario (page 53) décrit la résolution après la confrontation avec Mewtwo.
+- **Décision du propriétaire :** Mewtwo Obscur a effacé la mémoire d'Arceus à l'aide des **Zarbi**. L'amnésie dure jusqu'à la fin du jeu, et Arceus ne revient qu'après le combat contre Mewtwo, lorsque le héros parvient à le convaincre.
+- **Restauration :** après que Mewtwo est convaincu, Arceus arrive et retrouve **l'intégralité de ses souvenirs et de ses pouvoirs**.
+- **Portée et limites :** la décision confirme le rôle des Zarbi dans l'effacement, mais ne détaille pas le procédé exact ni les modalités de restauration. Ne pas extrapoler ces mécanismes.
 
 ## 2. Points incomplets ou décisions explicitement laissées ouvertes
 
