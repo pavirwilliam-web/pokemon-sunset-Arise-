@@ -76,3 +76,14 @@ Avant toute proposition de POC, vérifier que :
 **Non réalisé :** code, schéma de base, API définitive, service, intégration, prototype, POC, test ou déploiement.
 
 Le présent document ne ferme aucune décision réservée au propriétaire et n'autorise aucune activité pratique. La mission IA2 B reste en attente de GO distinct ; le scénario et le Pokédex régional restent en attente des fichiers du propriétaire.
+
+
+## 7. Précision de frontière — autorité et résultat du combat
+
+La responsabilité logique Battle Authority est unique par `battle_id`, même si son emplacement physique reste à décider. Elle détient l'ordre des commandes, l'état tactique faisant autorité, le RNG de session et la décision de fin de match. Le service de simulation/adaptateur exécute les transitions autorisées mais ne possède pas les profils ni leurs sauvegardes.
+
+Le domaine Profil reste l'unique propriétaire des conséquences persistantes. Il vérifie l'attestation, le rattachement aux participants/profils, les versions, l'éligibilité et l'absence de commit déjà consommé avant d'appliquer les effets au plus une fois.
+
+Cette précision est détaillée dans `BATTLE_AUTHORITY_DETAILED_CONTRACT.md`. Elle ne ferme pas le choix de topologie, de fournisseur, de transport ou de simulateur. La recommandation serveur autoritaire demeure soumise à l'approbation du propriétaire.
+
+**Statut :** frontière logique précisée ; propriété physique, transactions et garanties de reprise non validées en pratique.
