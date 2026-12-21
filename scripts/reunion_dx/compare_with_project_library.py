@@ -7,7 +7,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-SOURCE = Path("work/reunion-dx/download")
+SOURCE_ROOTS = [("mega_download", Path("work/reunion-dx/download")), ("zip_extracted", Path("work/reunion-dx/extracted"))]
 LIBRARY = Path("bibliotheque")
 REPORTS = Path("work/reunion-dx/reports")
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".gif", ".webp"}
@@ -75,12 +75,18 @@ def category_for(rel):
     return "11_AUTRES_A_VERIFIER"
 
 def main():
-    if not SOURCE.is_dir():
-        raise SystemExit("Missing Re:Union DX download directory.")
+    available_roots = [(area, root) for area, root in SOURCE_ROOTS if root.is_dir()]
+    if not available_roots:
+        raise SystemExit("Missing both MEGA download and extracted resource directories.")
     if not LIBRARY.is_dir():
         raise SystemExit("Project library directory bibliotheque/ is missing from checkout.")
     REPORTS.mkdir(parents=True, exist_ok=True)
-    source_files = [p for p in SOURCE.rglob("*") if p.is_file()]
+    source_files = [
+        (p, area, p.relative_to(root).as_posix())
+        for area, root in available_roots
+        for p in root.rglob("*")
+        if p.is_file() and not (area == "mega_download" and p.suffix.lower() == ".zip")
+    ]
     library_files = [p for p in LIBRARY.rglob("*") if p.is_file()]
     by_hash, by_name, by_category = defaultdict(list), defaultdict(list), defaultdict(list)
     library_meta = {}
@@ -96,8 +102,8 @@ def main():
 
     results = []
     counts = Counter()
-    for src in source_files:
-        rel = src.relative_to(SOURCE).as_posix()
+    for src, source_area, relative_path in source_files:
+        rel = f"{source_area}/{relative_path}"
         cat = category_for(rel)
         digest = sha256(src)
         exact = by_hash.get(digest, [])
@@ -126,7 +132,7 @@ def main():
             status = "no_match_found_in_current_library"
         counts[status] += 1
         results.append({
-            "source_path": src.as_posix(),
+            "source_path": rel,
             "category": cat,
             "sha256": digest,
             "size_bytes": src.stat().st_size,
@@ -138,7 +144,7 @@ def main():
         })
 
     payload = {
-        "source": "work/reunion-dx/download",
+        "source": "loose files in work/reunion-dx/download plus safely extracted files in work/reunion-dx/extracted",
         "comparison_target": "bibliotheque/",
         "method": "SHA-256 exact comparison, normalized filename candidates, and perceptual dHash for images",
         "limits": [
@@ -158,7 +164,7 @@ def main():
             writer.writerow({k: json.dumps(item[k], ensure_ascii=False) if isinstance(item[k], (list, dict)) else item[k] for k in writer.fieldnames})
     lines = [
         "# Re:Union DX — comparison with Pokémon Sunset Arise library", "",
-        f"- Re:Union DX files checked: {len(source_files)}",
+        f"- Re:Union DX resource files checked (ZIP containers excluded): {len(source_files)}",
         f"- Existing library files checked: {len(library_files)}",
         "- Comparison target: bibliotheque/",
         "", "| Result | Files |", "|---|---:|",
