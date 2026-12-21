@@ -194,3 +194,38 @@ These are formula fixtures only. Species class examples are generic categories f
 This fixture defines the default information boundary only. It does not set tactical weights, switching thresholds, benchmark strength, or the optional scouting policy. The AI must still select only legal actions, and its random tie-breaking must use the game's authoritative RNG path. No tactical-strength test is implied.
 
 **V1.2 status:** a source-derived default AI information-boundary fixture is documented. The optional advanced scouting profile remains blocked by owner decision. No test was executed.
+
+
+## 9. Addendum V1.3 — B7/B8 transformation fixtures
+
+**Sources:**
+
+| Source | Repository path | Blob SHA used |
+|---|---|---|
+| B7 — Mega Evolution | `docs/battle/GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md` | `e7df55c3abb15b5d6c986fa44e86500538db9639` |
+| B7 — Primal Reversion | `docs/battle/PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md` | `bdee3e41fe5301b422c02ed749dba92ac9cef5dd` |
+| B8 — form/transformation compatibility | `docs/battle/FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md` | `d84530d52a5b47e14930fe326d447d34a4223eaa` |
+
+### 9.1 B7 — Mega Evolution and Primal Reversion
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B7-RAYQUAZA-MEGA-01` | Trainer has the required active Key Stone device; Rayquaza knows Draco-Ascension normally; no Mega Evolution has yet been used by that trainer this battle. | Request Mega Evolution for Rayquaza. | Accept without requiring a held Mega Stone; apply the Mega form once; Draco-Ascension copied temporarily by Mimic is insufficient. | Explicit B7 exception. |
+| `BA-FX-B7-RAYQUAZA-MEGA-REJECT-01` | Same conditions except Rayquaza does not know Draco-Ascension, or only has a temporary copied version. | Request Mega Evolution. | Reject; no form/stat/ability/event mutation and no Mega use consumed. | Explicit B7 exception. |
+| `BA-FX-B7-MEGA-ONCE-01` | Trainer has an eligible device and a compatible Mega-capable Pokémon with its corresponding held Mega Stone. | Mega Evolve once, then request a second Mega Evolution in the same battle. | First activation may be accepted; second is rejected for that trainer. Mega Stone is not consumed. | Explicit B7 rule. |
+| `BA-FX-B7-PRIMAL-KYOGRE-01` | Kyogre holds Blue Orb. | Kyogre enters battle. | Primal Reversion triggers automatically; no manual button, Key Stone or Mega Stone required; Blue Orb is not consumed. | Explicit Primal Reversion rule. |
+| `BA-FX-B7-PRIMAL-GROUDON-01` | Groudon holds Red Orb. | Groudon enters battle. | Primal Reversion triggers automatically; no manual button, Key Stone or Mega Stone required; Red Orb is not consumed. | Explicit Primal Reversion rule. |
+| `BA-FX-B7-MEGA-PRIMAL-COEXIST-01` | Same trainer has a valid Mega-capable Rayquaza (with Draco-Ascension and Key Stone device), Kyogre with Blue Orb, and Groudon with Red Orb; all are admitted to the same battle team/format. | Enter Kyogre and Groudon, then Mega Evolve Rayquaza. | Both Primal transformations occur automatically and do not consume the trainer's one Mega activation; Rayquaza can Mega Evolve once. No shared counter/button merges the systems. | Explicit B7, Primal and B8 coexistence rule; requires a compatible encounter format/fixture. |
+
+### 9.2 B8 — species/form compatibility
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B8-FLOETTE-ETERNAL-01` | Floette Eternal form is present and the corresponding Mega compatibility entry is enabled by content. | Request Mega Floette with the required Key Stone/device condition. | Form-specific eligibility is accepted; validation is against Floette Eternal, not species ID alone. | Explicit B8 §6.1; content availability remains separate. |
+| `BA-FX-B8-FLOETTE-ORDINARY-REJECT-01` | Ordinary Floette form, not Eternal. | Request Mega Floette. | Reject even if a generic species-level lookup would otherwise suggest eligibility. | Explicit B8 §6.1. |
+| `BA-FX-B8-ZYGARDE-COMPLETE-01` | Zygarde Complete form is active and the Mega-Zygarde compatibility entry is enabled by content. | Request the form-specific Mega transformation. | Eligibility check recognizes the required Complete form. | Explicit B8 §6.1; content availability remains separate. |
+| `BA-FX-B8-CHARIZARD-X-Y-DATA-01` | A Charizard has either the X or Y Mega Stone equipped and all required trainer conditions. | Resolve the selected Mega form. | The precise held stone selects the corresponding X or Y form; the engine must not choose arbitrarily. | Explicit B8 §6.1; exact stone/form rows must remain linked to the current Mega Stone catalogue. |
+
+These fixtures check the transformation eligibility and authority boundary only. They do not validate sprites, animations, rights, asset availability, scenario unlocks, or the complete species catalogue. A form being represented by an asset does not make it available in the regional Pokédex.
+
+**V1.3 status:** selected B7/B8 transformation fixtures are documented. Full compatibility table coverage and the current complete Mega Stone catalogue still require cross-checking; no tests were executed.
