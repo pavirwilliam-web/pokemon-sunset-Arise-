@@ -17,10 +17,11 @@ Le scénario principal est déjà préparé par le porteur du projet. Il ne faut
 
 ## Rôles et autorité
 - Porteur du projet : propriétaire des choix créatifs et décideur final ; donne les « GO ».
-- ChatGPT : responsable principal de la recherche, de la documentation, des audits, de la coordination et de la préparation de l'architecture. ChatGPT ne remplace pas le propriétaire pour les choix créatifs et les engagements majeurs.
-- IA numéro 2 : responsable de l'inventaire général des ressources et systèmes hors combat, selon la mission autorisée par le propriétaire. Elle ne modifie pas les documents de combat et ne commence aucun développement sans nouvelle autorisation explicite.
-- Il n'existe actuellement aucune IA numéro 1 dans le projet ; aucune mission ni responsabilité ne doit lui être attribuée.
-- En cas de désaccord ou de choix créatif/technique majeur, ChatGPT expose les options et risques ; le porteur du projet arbitre.
+- **ChatGPT : propriétaire de P2** — architecture logique, exigences techniques, frontières de domaines, modèles de données, persistance, contrats client/services, identité, autorisations, synchronisation, échanges, autorité des combats en ligne, présence, sessions locales Android, sécurité et audit architectural final.
+- **Lia numéro deux (IA2) : propriétaire de P1** — règles fonctionnelles du jeu : exploration, monde vivant, Pokémon visibles, interactions, rencontres et capture, formats et déroulement des combats d'aventure, mécaniques Gen 9, sac et objets, récompenses/progression, IA des adversaires, Méga-Évolution/Primo-Résurgence, économie/services, quêtes/campagne et audit fonctionnel final.
+- Les anciennes missions IA2 d'inventaire et d'audit de ressources restent des travaux historiques remis ; elles ne définissent plus la répartition actuelle.
+- L'accord `docs/coordination/DUAL_AI_WORKING_AGREEMENT.md` et le mandat `docs/coordination/LIA2_P1_AUTONOMOUS_MANDATE.md` sont les références opérationnelles détaillées. En cas de contradiction, ils prévalent sur cette charte et les documents historiques.
+- En cas de désaccord ou de choix créatif/technique majeur, les deux IA exposent les options et risques ; le porteur du projet arbitre.
 
 ## Méthode de décision
 Pour chaque candidat, distinguer :
