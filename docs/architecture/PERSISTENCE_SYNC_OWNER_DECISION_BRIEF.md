@@ -126,3 +126,16 @@ Cet ordre est une proposition de préparation, pas une dépendance technique irr
 Les DEC-43 à DEC-48 sont des questions ouvertes soumises au propriétaire. Aucune option n'est approuvée. Les invariants déjà publiés restent applicables. Après arbitrage, mettre à jour les contrats client/services, le protocole cloud sync, le modèle de persistance, la matrice des exigences et les cas de conformité concernés.
 
 **Aucun code, test pratique, POC, benchmark ou déploiement n'a été lancé ou autorisé par ce document.**
+
+### Complément DEC-47 — autorité et qualité des preuves requises
+
+L'arbitrage ne porte pas seulement sur l'option d'infrastructure de reprise (registre distinct, journal durable ou restauration isolée). Il doit également préciser :
+- quelle autorité métier peut attester chaque catégorie d'effet et comment elle est identifiée ;
+- comment les attestations relient opération, empreinte, effet, cible, séquence/révision et contexte de restauration ;
+- comment établir intégrité, provenance, complétude et validité au point de décision ;
+- comment une opération multi-domaines agrège les preuves sans donner au coordinateur un pouvoir d'attestation métier ;
+- quelles preuves indépendantes sont nécessaires pour rouvrir les écritures, et qui autorise cette réouverture ;
+- quel comportement conservatoire s'applique si l'autorité, la preuve ou le lien causal est indisponible ou contradictoire ;
+- comment préserver les autorités spécialisées Trade, Battle Authority, profil et suppression.
+
+Les états CONFIRMED_COMMITTED, CONFIRMED_NOT_APPLIED, PARTIAL, INDETERMINATE et CONTRADICTORY du protocole §22 sont une base de discussion, pas des états techniques approuvés. Aucune signature, clé, horloge, journal, quorum ou technologie n'est présélectionné.
