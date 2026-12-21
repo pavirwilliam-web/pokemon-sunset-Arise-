@@ -23,7 +23,7 @@ Contraintes de base :
 **Complément persistance publié :** `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` formalise la classification des données, les cycles de vie compte/profil/sauvegarde, la promotion atomique des révisions, la cohérence multi-appareils, les limites hors ligne, les reprises idempotentes et les questions de rétention/export. Il complète `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` et `CLIENT_SERVICE_CONTRACTS.md` sans sélectionner de technologie ni autoriser de test.
 
 
-**État au 21 décembre 2026 :** matrice initiale publiée puis consolidée avec des exigences explicites BATTLE-08 à BATTLE-13 (formats spéciaux des Primas l'Arena, règles des Dominants, capture directe, Multi Exp personnalisé, exclusion de la Téracristallisation et coexistence Méga/Primo). Voir `TECHNICAL_REQUIREMENTS_MATRIX.md`. Cette consolidation reste documentaire ; la traçabilité indépendante IA2 demeure un contrôle distinct, planifié après sa mission multijoueur.
+**État au 21 décembre 2026 :** matrice initiale publiée puis consolidée avec des exigences explicites BATTLE-08 à BATTLE-13 (formats spéciaux des Primas l'Arena, règles des Dominants, capture directe, Multi Exp personnalisé, exclusion de la Téracristallisation et coexistence Méga/Primo). Voir `TECHNICAL_REQUIREMENTS_MATRIX.md`. Cette consolidation reste documentaire ; la traçabilité indépendante IA2 B est également livrée et publiée dans `IA2_REQUIREMENTS_TRACEABILITY_AUDIT.md` (commit `856174dc81f620a47456d6c12f49ce6bb7c6b96c`).
 
 Créer une matrice avec :
 - identifiant d'exigence ;
@@ -100,7 +100,7 @@ Ne pas lancer ces tests ni créer un prototype sans autorisation.
 
 ## 3. Coordination avec IA2
 
-IA2 examine indépendamment les moteurs et outils, leurs documentations, leur maturité, leurs licences, les coûts et le workflow iPhone/Web/Android. Son rapport attendu est `docs/architecture/IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md`.
+IA2 a remis son audit indépendant des moteurs et outils, de leur maturité, de leurs licences, des coûts et du workflow iPhone/Web/Android dans `docs/architecture/IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md` (commit `6eda0657bd596cd58030f4a7e0269b4c52295bd9`). La revue de ChatGPT et la réconciliation avec l'architecture sont consignées dans `docs/architecture/IA2_ENGINE_AND_WORKFLOW_AUDIT_REVIEW.md`.
 
 ChatGPT ne délègue pas à IA2 la conception de l'architecture logique. Les deux travaux seront rapprochés après remise du rapport.
 
@@ -235,7 +235,7 @@ L'audit multijoueur IA2 et sa vérification croisée ont été reçus et examin�
 5. Présence parallèle conserve l'isolation stricte des campagnes côté service.
 6. Wi-Fi local Android reste prioritaire à étudier ; Nearby Connections et Wi-Fi Direct ne prouvent pas l'interopérabilité navigateur ; Bluetooth reste optionnel.
 
-**Statut des missions IA2 :** la mission multijoueur et la revue indépendante A sont terminées et leurs rapports ont été consultés. La mission B (traçabilité indépendante) reste en attente d'un GO distinct ; elle n'est pas lancée.
+**Statut des missions IA2 :** la mission multijoueur et la revue indépendante A sont terminées et leurs rapports ont été consultés. La mission B (traçabilité indépendante) a été autorisée, réalisée et livrée dans `IA2_REQUIREMENTS_TRACEABILITY_AUDIT.md` ; elle est close.
 
 **Travail ChatGPT après la revue A :** contrat conceptuel interservices du combat publié dans `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` ; architecture provisoire et contrats client/service mis à jour ; exigences non fonctionnelles enrichies avec NFR-ARCH-01 à NFR-ARCH-09 et risques RISK-17 à RISK-23. Les choix de topologie, transport, propriétaire de l'état vivant, latence, charge et budget restent ouverts.
 
@@ -352,3 +352,17 @@ Le document `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md` compare les modèles s
 Approbation du propriétaire, choix du simulateur, emplacement physique du Battle Authority, transport, journal/snapshot, politique de délai/abandon, récompenses par type de match, contestation/rétention et seuils de performance/coût.
 
 **Statut :** recommandation documentaire, pas décision approuvée ni validation technique. Aucun POC, test, code, intégration ou déploiement n'est lancé. La mission IA2 B reste en attente de GO distinct.
+
+
+## 12. Revue de l'audit IA2 moteurs et workflow — 21 décembre 2026
+
+Le rapport IA2 `IA2_ENGINE_AND_WORKFLOW_FEASIBILITY_AUDIT.md` a été reçu et confronté à l'architecture provisoire. La revue `IA2_ENGINE_AND_WORKFLOW_AUDIT_REVIEW.md` retient les points suivants :
+
+- La référence provisoire GDevelop + Nakama + candidat Showdown reste celle approuvée dans le cadrage ; elle n'est pas une validation pratique ni une sélection irréversible.
+- DreamMist est un candidat à comparer, mais le plafond documentaire de cartes, les règles de combat Génération III, la Ligue non démontrée, le pipeline APK non établi et le risque AGPL empêchent de le traiter comme solution prête.
+- GDevelop correspond mieux au workflow iPhone et à la cible Web/Android, mais les systèmes Pokémon, les sauvegardes de campagne et l'ergonomie réelle sur iPhone restent à prouver.
+- Construct 3 reste un comparateur secondaire en raison des limites d'édition mobile et de son modèle d'abonnement.
+- L'audit IA2 ne remplace pas les matrices dédiées à Nakama et à la conformité de Showdown contre B1–B8. Ces travaux restent documentaires et sans POC.
+- Les données de scénario et le Pokédex régional restent attendus ; aucun volume de cartes ou contenu régional ne doit être supposé.
+
+Aucun moteur n'est définitivement validé. Les POC-01 à POC-14 restent interdits jusqu'à un GO pratique explicite du propriétaire.
