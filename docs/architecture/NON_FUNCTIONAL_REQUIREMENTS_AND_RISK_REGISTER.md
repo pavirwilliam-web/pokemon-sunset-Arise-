@@ -234,3 +234,28 @@ Aucune valeur numérique n'est inventée. Avant une validation autorisée, il fa
 ### 13.4 État de la phase
 
 Les audits IA2 ont été reçus et leurs constats prioritaires sont intégrés au registre. Les valeurs de performance, appareils de référence, budget, capacité simultanée et niveaux de service restent des arbitrages à préparer avec le propriétaire. Aucune mesure réelle, connexion de service, intégration, POC ou test n'a été réalisé.
+
+## 14. Séparation des arbitrages produit et des seuils mesurables
+
+Le document `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md` distingue les décisions qui relèvent du propriétaire des mesures qui relèvent d'une future validation technique.
+
+**Arbitrages produit réservés au propriétaire :**
+- appareils et navigateurs prioritaires ;
+- niveau de fluidité attendu ;
+- limites souhaitées de téléchargement et de taille APK ;
+- nombre de participants par type de session ;
+- plafond de dépenses récurrentes ;
+- périmètre hors ligne et périmètre de session locale Android ;
+- attentes de conservation/récupération et préférences de confidentialité sociale.
+
+**Mesures techniques futures :**
+- FPS/temps d'image, mémoire et chargements ;
+- taille réelle des builds et ressources ;
+- durées de sauvegarde, synchronisation et restauration ;
+- latence, pertes, reconnexion et stabilité réseau ;
+- capacité simultanée, consommation de ressources et coût associé ;
+- disponibilité et délais de rétablissement.
+
+Les valeurs doivent être mesurées dans des scénarios et sur des appareils identifiés, puis proposées au propriétaire. Une valeur mesurée n'est pas automatiquement une cible approuvée.
+
+**Statut :** aucune cible chiffrée n'est approuvée, aucun benchmark ou test de charge n'a été exécuté. Cette clarification ne modifie ni la référence technique provisoire ni les autorisations : aucun POC, test pratique ou développement n'est lancé.
