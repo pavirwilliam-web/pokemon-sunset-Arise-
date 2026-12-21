@@ -285,3 +285,129 @@ These are design parameters to be specified and calibrated later. They are not c
 - A new mirror is not the original source. Record publisher, author, version, URL, retrieval date and mirror status.
 - Do not store a full third-party guide or source-code copy in Sunset Arise unless redistribution rights are established. A reference map, short factual summaries and links are sufficient for traceability.
 - This dossier is documentary only. It does not authorize code implementation, benchmarking, POC, integration or deployment.
+
+
+## 13. Detailed score catalogue transcribed from Croven's guide
+
+The following catalogue preserves the guide's stated rules at a functional level. Scores are Run & Bun 1.07 reference values; they must not be treated as Sunset Arise constants until the Gen 9 rule compatibility and the corresponding game data are checked.
+
+### 13.1 Damaging attacks and move-specific exceptions
+
+| Move family / move | Guide-described scoring |
+|---|---|
+| Highest damage | +6 (80%) / +8 (20%) |
+| KO by ordinary damaging move | +6 if AI acts first (or priority lets it KO first); +3 if AI is slower |
+| KO ability bonus | Additional +1 for Moxie, Beast Boost, Chilling Neigh or Grim Neigh |
+| High-critical move, super effective | Additional +1 with 50% probability |
+| Damaging priority | If AI is slower and expects to be KO'd by the player, all its attacking priority moves receive +11 |
+| Damaging trapping | +6 (80%) / +8 (20%); excluded from ordinary highest-damage comparison |
+| Icy Wind / Electroweb / Rock Tomb / Mud Shot / Low Sweep | If not already highest-damage: +6 when target lacks Contrary/Clear Body/White Smoke and AI is slower; otherwise +5. Icy Wind/Electroweb gain +1 in doubles |
+| Guaranteed Attack/Sp. Atk reduction (e.g. Trop Kick, Skitter Smack) | If not highest-damage: +6 if target lacks Contrary/Clear Body/White Smoke and has a move of the relevant attacking category; otherwise +5. Spread move in doubles: +1 |
+| Future Sight | +8 if AI is faster and is KO'd by the target; otherwise +6. KO bonuses can stack |
+| Relic Song | +10 in Meloetta's base form; -20 in Pirouette form. KO bonuses can stack |
+| Sucker Punch | If used on the previous turn: -20 with 50% probability; otherwise no score change |
+| Pursuit | +10 if it KOs. If it cannot KO: +10 when target <20% HP; +8 with 50% probability when target <40% HP. Additional +3 if AI is faster. Bonuses stack |
+| Fell Stinger | If it KOs and AI is not at maximum Attack: total +21/+23 (80%/20%) if faster, +15/+17 if slower; otherwise ordinary damaging-move logic |
+| Rollout | Always +7; excluded from ordinary highest-damage comparison |
+
+The guide excludes Explosion, Final Gambit, Relic Song, Rollout, Meteor Beam, damaging trapping moves and Future Sight from the normal highest-damage roll comparison. It separately states that some of these still receive KO bonuses; Explosion, Final Gambit and Rollout are exceptions to that generic KO check.
+
+### 13.2 Entry hazards, protection and field control
+
+| Move family | Guide-described scoring / conditions |
+|---|---|
+| Stealth Rock | First turn out: +8 (25%) / +9 (75%); later: +6 (25%) / +7 (75%) |
+| Spikes / Toxic Spikes | Same first-turn/later distributions as Stealth Rock; reduce score by 1 if at least one corresponding layer is already present |
+| Sticky Web | First turn out: +9 (25%) / +12 (75%); later: +6 (25%) / +9 (75%) |
+| Protect / King's Shield | Base +6; -2 if AI has listed residual/volatile conditions; +1 if target has one; -1 on AI's first turn out in singles; unusable if residual damage will KO the AI afterwards. If Protect was used last turn, 50% chance of -20; after two consecutive uses, -20 is certain |
+| Fling | Special doubles synergy: +12 if the fling effect boosts target speed, partner has Weakness Policy and Fling is super effective; +9 if speed boost applies but the Weakness Policy/super-effective condition is not met |
+| Role Play | +9 if partner has Huge Power, Pure Power, Protean or Tough Claws and AI does not; otherwise -20 |
+| Shadow Sneak / Aqua Jet / Ice Shard | +12 total in the stated doubles case where partner has Weakness Policy and the move is super effective on that partner |
+| Magnitude / Earthquake | In doubles, +2 if partner is not hit (e.g. airborne/not grounded or faster Magnet Rise); if partner is hit and is Fire/Poison/Electric/Rock, -10; otherwise -3. The immunity check can bypass the penalty |
+| Imprison | +9 if player shares at least one move with AI; otherwise -20 |
+| Baton Pass | +14 if a living reserve exists and AI has Substitute and/or raised stats; 0 if reserve exists but neither condition; -20 if AI is last Pokémon |
+| Tailwind | +9 if AI or partner is slower than any player Pokémon on field; otherwise +5 |
+| Trick Room | +10 if AI or partner is slower than any player Pokémon; otherwise +5; -20 if Trick Room is already active |
+| Fake Out | +9 on AI Pokémon's first turn out, except into Shield Dust / Inner Focus |
+| Helping Hand / Follow Me | +6; not used if partner also selects the same move or partner selects a status move |
+| Final Gambit | +8 if AI is faster and has strictly more current HP than target; otherwise +7 if faster and expected to die to target; otherwise +6 |
+| Terrain | Electric/Psychic/Grassy/Misty Terrain: +9 with Terrain Extender, otherwise +8 |
+| Light Screen / Reflect | Base +6; when target has a move matching the screen, Light Clay adds +1 and another +1 occurs with 50% probability |
+| Substitute | Base +6; +2 if target is asleep; +2 if target is Leech Seeded and AI is faster; -1 with 50% probability; -8 if target has a sound move; -20 if AI is at or below 50% HP or target has Infiltrator |
+
+### 13.3 Self-sacrifice, status and disruption
+
+| Move family | Guide-described scoring / conditions |
+|---|---|
+| Explosion / Self-Destruct / Misty Explosion / Memento | Under 10% AI HP: +10; under 33%: +8 (~70%) or 0 (~30%); under 66%: +7 (50%) or 0 (50%); otherwise +7 (~5%) or 0 (~95%). Not used into immunity or when AI is last and player has more than one Pokémon. If both sides have one Pokémon left, -1 |
+| Thunder Wave / Stun Spore / Glare / Nuzzle | +8 when paralysis changes the speed order or AI/partner has Hex or flinch synergy, or target is infatuated/confused; otherwise +7; additionally -1 with 50% probability |
+| Will-O-Wisp | Base +6; in ~37% of cases, +1 if target has a physical attack and +1 if AI/partner has Hex; remaining ~63% no extra bonus |
+| Trick / Switcheroo | Toxic Orb/Flame Orb/Black Sludge: +6 (50%) / +7 (50%); Iron Ball/Lagging Tail/Sticky Barb: +7; otherwise +5 |
+| Yawn / Dark Void / Grass Whistle / Sing | Base +6; in 25% of cases, +1 if target can be put to sleep; another +1 for Dream Eater/Nightmare synergy without Snore/Sleep Talk; another +1 if AI/partner has Hex |
+| Toxic | Base +6; in ~38% of cases, if AI cannot KO and target can be poisoned above 20% HP, add +1 if target has no damaging move; add +2 if AI has Hex/Venom Drench/Merciless, otherwise +1. Remaining ~62% no extra bonus |
+| Taunt | +9 against target's Trick Room when it is not active; also +9 in the described Defog/Aurora Veil/faster-AI case; otherwise +5 |
+| Encore | +7 if AI is faster and target's last move is on the encouraged list; if slower +6 (50%) / +5 (50%). Not used if target is already Encored or on its first turn out |
+| Counter / Mirror Coat | Base +6; +2 in the documented single-damage-category and KO/Sturdy/Sash case; otherwise +2 with ~80% probability when target cannot KO and only has matching damage-category moves; small 25% penalties for AI being faster or target having status moves |
+| Magnet Rise | Code contains special-case logic; exact guide-level score needs line-by-line source reconciliation before being treated as settled |
+
+### 13.4 Setup, boosts and critical-hit preparation
+
+| Move family | Guide-described scoring / conditions |
+|---|---|
+| General setup (e.g. Dragon Dance, Calm Mind) | -20 if target can KO AI (unless Sturdy/Focus Sash active); -20 against Unaware except listed exceptions such as Power-up Punch, Swords Dance and Howl |
+| Dragon Dance / Shift Gear / Swords Dance / Howl / Sharpen / Meditate / Hone Claws | Base +6; +3 if target is incapacitated; +1 if target cannot 3HKO AI; another +1 if AI is faster; -5 if AI is slower and is 2HKO'd; -1 if already at +2 Attack or higher |
+| Agility / Rock Polish / Autotomize | +7 if AI is slower than target; otherwise -20 |
+| Tail Glow / Nasty Plot / Work Up | Base +6; +3 if target incapacitated; +1 if target cannot 3HKO AI; another +1 if AI is faster; -5 if AI is slower and 2HKO'd; -1 if already at +2 Sp. Atk or higher |
+| Shell Smash | Base +6; +3 if target incapacitated; +2 if target cannot KO AI after the setup turn; -2 if target can KO AI after setup; -20 if AI's Attack is already +1 or higher, or either attacking stat is +6. The guide says the AI accounts for the stat drops and White Herb when faster |
+| Belly Drum | +9 if target incapacitated; otherwise +8 if target cannot KO AI after Drum (including Sitrus Berry); otherwise +4 |
+| Focus Energy / Laser Focus | +7 with Super Luck, Sniper, Scope Lens or high-critical move; otherwise +6; not used against Shell Armor/Battle Armor |
+| Coaching | Base +6; in doubles with partner not having Contrary, increases score according to partner's Attack and Defense stages up to the described +2 caps; additional +1 occurs ~80% of the time. -20 outside doubles or with Contrary partner |
+| Meteor Beam | +9 with Power Herb; otherwise -20 |
+| Destiny Bond | If AI is faster and dies to target: +7 (~81%) / +6 (~19%); if slower: +5 (50%) / +6 (50%) |
+
+### 13.5 Recovery decision subroutine
+
+The guide describes a separate probabilistic helper for deciding whether recovery is worthwhile:
+
+- Standard recovery restores 50%; weather-based recovery is treated as 67%; Rest is 100%.
+- If the AI is Toxic'd, recovery decision returns false.
+- If the player's damage is equal to or greater than the amount healed, recovery decision returns false.
+- If AI is faster:
+  - if the player can KO AI now but cannot KO it after the recovery, return true;
+  - if player cannot KO AI and AI is between 40% and 66% HP, return true/false at 50% each;
+  - if AI is below 40%, return true.
+- If AI is slower:
+  - below 70% HP, return true 75% / false 25%;
+  - below 50% HP, return true.
+- Otherwise, return false.
+- Recovery moves are -20 at full HP and -6 at 85% HP or higher. If recovery is judged useful, score +7; otherwise +5.
+- Weather recovery first checks the 67% heal case when sun is active; otherwise it recalculates using 50%.
+- Rest is +8 when the AI has a sleep-curing item, Sleep Talk/Snore, Shed Skin/Early Bird, or Hydration in rain; otherwise +7 when recovery is wanted, and +5 when not.
+
+These rules should be checked against the helper `shouldAIRecover` (approximately lines 479–517) and recovery branch in `generateMoveDist` (approximately lines 2174–2273) at the exact inspected blob SHA.
+
+## 14. Code-to-guide reconciliation priorities
+
+The guide's move rules should be cross-checked against these principal code regions in the inspected `ai.ts` blob:
+
+| Guide topic | Code region to reconcile |
+|---|---|
+| Highest damage / KO / critical probability | `calculateHighestDamage`, lines 596–792 |
+| Base move distribution and generic bonuses | `generateMoveDist`, lines 793–962 and finalization lines 2530–2621 |
+| Priority / trapping / speed reduction / stat reduction | lines 963–1053 |
+| Future Sight / Relic Song / Sucker Punch / Pursuit / Fell Stinger / Rollout | lines 1053–1173 |
+| Hazards / Protect / doubles partner synergies | lines 1174–1330 |
+| Imprison / Baton Pass / Tailwind / Trick Room / Fake Out / Helping Hand | lines 1330–1475 |
+| Terrain / screens / Substitute / self-sacrifice | lines 1476–1666 |
+| Paralysis / burn / sleep / poison | lines 1667–1842 |
+| Setup and boosts | lines 1843–2173 |
+| Recovery / Rest / Taunt / Encore / Counter / Mirror Coat / Magnet Rise | lines 2174–2440 |
+| Special-case fallback moves and status prevention | lines 2441–2529 |
+
+## 15. Evidence limits and no-copy rule
+
+The Scribd listing identifies the mirror as “All Rights Reserved” and names a third-party uploader. It is not the original publisher location and should be treated only as a reading mirror. The canonical Google Docs link in §2.1 remains the primary locator.
+
+The guide itself states that it is not fully exhaustive. The community code is independently incomplete in several places. A missing score in either source must be marked “unknown / needs observation”, not filled by guesswork.
+
+The dossier intentionally stores source locations, concise factual summaries and project-specific analysis, not a full copied PDF or a wholesale copy of the third-party source code.
