@@ -216,3 +216,8 @@ Une relecture du dépôt a retrouvé les fichiers `MEGA_EVOLUTION_OFFICIAL_FORMS
 ### Mise à jour V1.15 — matrice d'accès aux informations B5
 
 Le document `B5_AI_INFORMATION_ACCESS_MATRIX.md` formalise une allowlist documentaire entre données propres à la rencontre IA, état public/révélé, faits révélés, données privées du joueur, commandes non résolues, RNG et scouting. Le pack §21 ajoute 12 fixtures raccordées à BA-GAME-08. La frontière par défaut B5 est clarifiée sans trancher P1-11-A/B : connaissance complète préalable et étendue du scouting restent des arbitrages propriétaires. La durée de conservation des révélations est également ouverte. Aucun test, benchmark ou calibration n'a été exécuté.
+
+
+### Mise à jour V1.16 — décision tactique B5
+
+La matrice `B5_AI_TACTICAL_DECISION_MATRIX.md` formalise le pipeline observation → candidats → filtre de légalité → évaluation → contraintes de profil/rencontre → départage RNG → commande → revalidation moteur. Quatorze fixtures sont raccordées à BA-GAME-13 et au pack §22. Elles couvrent attaques, statut, renforcement, soin, changement, objets, doubles, Méga, profils sauvages, égalités et absence de bonus cachés. Aucun poids, seuil ou profil numérique n'est inventé. La cible Run & Bun reste non validée ; aucun test ni benchmark n'a été exécuté.
