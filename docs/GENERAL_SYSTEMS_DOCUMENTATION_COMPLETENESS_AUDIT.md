@@ -175,7 +175,11 @@ Cette passe confronte la spécification hors combat, les règles de déclencheme
 
 **Lacunes non résolues :** aucun contrat fonctionnel commun ne définit encore la priorité d'interaction, les conditions d'activation, l'annulation, la répétition, les états préalables/postérieurs, ni la distinction entre dialogue, service et interaction d'objet. Les identités, dialogues, déclencheurs, listes d'objets, capacités de terrain et obstacles concrets dépendent du scénario et du contenu. Il ne faut pas déduire ces règles des seules références Noir 2 / Blanc 2.
 
-**Conclusion P1.04 :** reste ouvert au niveau documentaire. La prochaine passe devra s'appuyer sur des décisions du propriétaire ou sur les fichiers de scénario ; aucune règle nouvelle n'est proposée comme approuvée dans cet audit.
+**Revue complémentaire :** la spécification distingue désormais six familles (dialogue PNJ, service, objet/décor, passage, obstacle/capacité, rencontre spéciale par interaction directe) et fournit une fiche de traçabilité minimale pour les interactions concrètes. La règle B2 de démarrage d'un combat contre un dominant par interaction directe est conservée. Cette structuration ne fixe aucun comportement d'activation non approuvé.
+
+**Décisions à obtenir :** sélection/priorité des cibles, distance/orientation, activation automatique ou explicite, répétition, annulation/interruption et persistance d'état après transition/défaite/rechargement. Les critères de préparation d'une interaction concrète sont désormais explicites : source, cible/famille, disponibilité, déclencheur, résultat, effets, état après interaction et références croisées.
+
+**Conclusion P1.04 :** revue documentaire approfondie effectuée, mais sous-étape toujours ouverte. La classification et le modèle de fiche réduisent l'ambiguïté sans inventer de règle de jeu ; les arbitrages généraux et les données scénaristiques restent nécessaires.
 
 ### 11.3 P1.05 — Rencontres et capture
 
