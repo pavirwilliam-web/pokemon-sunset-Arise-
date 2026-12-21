@@ -32,9 +32,10 @@
 - **Écart documentaire à corriger dans les livrables fonctionnels :** la page 14 décrit la rencontre à la sortie de Johtomne (Guajava annonce le concours, Luc arrive et cherche un défi) mais omet le combat confirmé par le propriétaire. Le tableau des combats H, pages 55–57, ne comporte pas non plus d'entrée dédiée à ce duel. La transcription source reste inchangée pour préserver sa provenance ; ajouter ce combat dans les documents fonctionnels dérivés et leurs listes de combats.
 - **Formulation générale page 1 :** elle mentionne un défi « aux frontières d'Unovar », alors que le déroulement détaillé situe le premier duel à la sortie d'Unovar. Cette différence de formulation est conservée comme telle ; elle ne doit pas être interprétée comme un troisième combat sans nouvel arbitrage.
 
-### DEC-SC-04 — Ordre de visite des villes
+### DEC-SC-04 — Ordre de visite des villes — DÉCIDÉ
 - **Source :** page 4 dit que seul Unovar puis Johtomne sont fixés et que la troisième ville ainsi que l'ordre des deux dernières restent indécis. Pages 16 et 19 développent Hoéna puis Cantoroc ; page 29 décrit la chaîne de lettres Peter → Watson → Pierre Rochard → Giovanni → Sorbier → Watson.
-- **Question :** faut-il fixer l'ordre de visite comme Unovar → Johtomne → Hoéna → Cantoroc → Sinneige, ou la chaîne de lettres décrit-elle seulement l'ordre des alliances et non l'itinéraire obligatoire ?
+- **Décision du propriétaire (21 décembre 2026) :** confirmation de l'ordre proposé : **Unovar → Johtomne → Hoéna → Cantoroc → Sinneige**. Cet ordre est désormais la chronologie officielle de visite des cinq villes.
+- **Portée :** cette décision fixe l'ordre des villes ; elle ne modifie pas à elle seule l'ordre des alliances/lettres ni les conditions d'accès aux zones et quêtes qui ne sont pas précisées dans cet arbitrage. La formulation provisoire de la page 4 est conservée dans la transcription source pour provenance.
 
 ### DEC-SC-05 — Déclenchement du Coliseum et seuil de la route des Hommes
 - **Source :** page 8 associe les 8 badges et le Coliseum prêt au seuil de 70 % de la route des Hommes. Pages 50–51 indiquent que la jonction et la convocation au Coliseum arrivent seulement lorsque les trois routes (Hommes, Sauvage, Mythes) ont chacune atteint au moins 70 %.
