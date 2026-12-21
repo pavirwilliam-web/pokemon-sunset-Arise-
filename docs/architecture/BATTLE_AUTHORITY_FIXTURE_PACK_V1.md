@@ -638,3 +638,45 @@ No tests, POC, implementation, or runtime validation were performed.
 ### V1.20 — Crosswalk Run & Bun 1.07
 
 Le document [B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md](B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md) relie les fixtures tactiques B5 V1.16 aux mécanismes publiés de Run & Bun 1.07 et identifie les assertions non couvertes. Il ne crée pas de score Sunset Arise normatif et ne modifie pas les attentes des fixtures existantes. Des fixtures chiffrées ne seront ajoutées qu'après arbitrage P1. Aucune fixture n'a été exécutée.
+
+## 25. Addendum V1.21 — candidats de fixtures de calibration B5 (non normatifs)
+
+**Compagnon :** B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md, §6.  
+**Statut :** propositions de couverture uniquement. Aucun résultat numérique, coefficient, seuil, profil ou comportement fonctionnel n'est approuvé par cet addendum. Aucune exécution n'a eu lieu.
+
+Les identifiants ci-dessous réservent des cas de test à compléter après arbitrage P1. Ils ne sont pas des fixtures normatives et ne doivent pas être interprétés comme des attentes de production.
+
+| ID candidat | Domaine | Entrées à figer | Assertions communes aux profils | Dépendance |
+|---|---|---|---|---|
+| B5-CAND-OFF-DAMAGE-VS-SLOW-KO | Attaque/K.-O. | dégâts projetés, vitesse, priorité, PV, ordre | distinguer K.-O. avant/après réponse et dégâts sans K.-O. | P1-11 scoring offensif |
+| B5-CAND-OFF-ACCURACY-EXPECTED-VALUE | Précision | puissance, précision, immunité, échec | séparer résultat conditionnel et risque d'échec | P1-11 pondération précision |
+| B5-CAND-OFF-PRIORITY-REVERSAL | Priorité | priorité, vitesse effective, terrain/statut | suivre l'ordre Gen 9 autoritatif | P1-11 catégorie fast/slow |
+| B5-CAND-SETUP-HAZARD-LAYERS | Pièges | couches, côté, immunités, réserves accessibles | mesurer la valeur marginale, ne pas créditer une couche redondante | P1-11 barèmes non offensifs |
+| B5-CAND-PROTECT-REPEAT | Protection | historique, menace, état de protection | distinguer première utilisation et répétition | P1-11 Protect/King's Shield |
+| B5-CAND-SPEED-CONTROL | Vitesse | vitesses, Vent Arrière, Distorsion, durée | vérifier l'effet sur l'ordre réel | P1-11 contrôle de vitesse |
+| B5-CAND-RECOVERY-PREDICATE | Soin | PV, soin, dégâts entrants, météo, poison, sommeil | distinguer utilité, survie et coût d'action | P1-11 soin/Rest |
+| B5-CAND-COUNTER-CONTROL | Contre/contrôle | type et dégâts entrants, immunités, conditions | ne créditer que les conditions réalisables | P1-11 branches spécifiques |
+| B5-CAND-POSTKO-ALL-CATEGORIES | Remplacement | vitesse, K.-O., dégâts en pourcentage | isoler le classement Post-KO du score d'action | P1-11 barème de remplacement |
+| B5-CAND-POSTKO-TIE-PARTY-ORDER | Égalité Post-KO | scores égaux, ordre de party | appliquer uniquement le départage approuvé | P1-11 départage |
+| B5-CAND-POSTKO-SPECIAL-SPECIES | Bonus espèce | espèce et roster approuvés | aucun bonus pour une espèce non confirmée | P1-11 + roster |
+| B5-CAND-VOLUNTARY-SWITCH-GATES | Switch volontaire | scores légaux, PV actif, réserves, hazards, format | séparer filtre, tirage éventuel, classement et revalidation | P1-11 switch/doubles |
+
+### 25.1 Protocole de comparaison des deux profils
+
+Une fois les décisions P1 prises, chaque cas retenu devra être instancié séparément pour :
+1. le profil inspiré, avec son propre jeu de paramètres versionné ;
+2. le profil de fidélité Run & Bun 1.07, limité aux règles documentées et applicables à Sunset Arise.
+
+Les résultats doivent conserver les scores intermédiaires et les motifs de décision, et pas seulement le choix final. Toute divergence entre les deux profils doit être attribuable à un paramètre ou à une branche documentée. Les branches non documentées, non applicables, incompatibles Gen 9 ou connues seulement par source secondaire doivent être signalées comme telles.
+
+### 25.2 Conditions d'activation
+
+Avant de transformer un candidat en fixture normative :
+- P1 approuve la règle fonctionnelle et les paramètres concernés ;
+- les données de scénario/roster nécessaires sont disponibles et autorisées ;
+- le calcul attendu est dérivé d'une source identifiée ;
+- la frontière d'information de B5 est respectée ;
+- les assertions sont reliées à la version des paramètres ;
+- l'équipe de validation définit l'exécution et rapporte les résultats séparément de la documentation.
+
+**Garde-fou :** cet addendum ne complète pas les données manquantes par des Pokémon, équipes, statistiques, probabilités ou scores synthétiques. Il ne constitue ni un benchmark, ni une preuve de parité, ni une autorisation d'implémentation.
