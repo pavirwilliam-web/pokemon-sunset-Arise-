@@ -1,7 +1,7 @@
 # Architecture logique du jeu — Pokémon Sunset Arise
 
 Date : 21 décembre 2026  
-Statut : proposition indépendante du moteur, à examiner et valider par le propriétaire.  
+Statut : architecture logique déclinée dans la référence provisoire GDevelop + Nakama + candidat Showdown ; faisabilité pratique non validée.  
 Aucun code, prototype, test d'intégration ou choix de moteur n'est réalisé par ce document.
 
 ## 1. Objectif et principes
@@ -260,7 +260,7 @@ Un candidat ne doit pas être retenu uniquement parce qu'il affiche une carte 2D
 6. fonctionner sur navigateurs mobiles et permettre un APK Android ;
 7. rester maintenable dans le workflow réellement accessible au propriétaire.
 
-L'audit IA2 et les tests ultérieurs mesureront ces capacités. Aucun moteur n'est choisi par ce document.
+L'audit IA2 et les preuves ultérieures mesureront ces capacités. GDevelop est désormais le moteur/client de référence provisoire approuvé ; ce choix reste réversible et non validé techniquement.
 
 ## 10. Statut et suite
 
