@@ -78,7 +78,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1-INT-01 | Interactions génériques P1.04 | Les interactions PNJ/objets ne sont pas assez déterministes | IA2 + propriétaire pour les règles non présentes dans le scénario | Définir le contrat d'interaction général à partir des règles approuvées ; ne pas inventer dialogues/PNJ |
 | P1-INT-02 | Multi Exp P1.10 / P2.10 | Risque de divergence entre règle de récompense et contrat d'autorité de combat | Propriétaire pour les arbitrages B4 ; ChatGPT/P2 pour réconciliation contractuelle | Approuver ou remplacer la proposition B4 et reporter le résultat en P2.10 |
 | P1-INT-03 | Connaissance de l'équipe du joueur par l'IA P1.11 | Risque d'avantage informationnel caché | Propriétaire | Définir si l'IA voit uniquement les données révélées ou bénéficie d'un scouting déclaré |
-| P1-INT-04 | Roster Méga/Primo P1.12–P1.13 | Impossible de déterminer les formes jouables sans Pokédex final | Propriétaire | Fournir le Pokédex régional et décider les formes retenues |
+| P1-INT-04 | Roster Méga/Primo P1.12 | Impossible de déterminer les formes jouables sans Pokédex final | Propriétaire | Fournir le Pokédex régional et décider les formes retenues ; P1.13 (compatibilité générale des transformations/formes) est clôturée au niveau documentaire et ne doit pas être rouverte pour ce seul manque de données de roster. |
 | P1-INT-05 | Mew Caf P1.14 | Les services/catalogues spécialisés ne sont pas vérifiables | Propriétaire | Fournir ou désigner le document source ; préciser si la fabrication est une fonction jouable |
 | P1-INT-06 | Cycle de vie des quêtes P1.15 | Échec, abandon, répétition et chaînes non définis | Propriétaire/scénario | Extraire les règles existantes ; arbitrer uniquement les cas réellement requis |
 | P1-INT-07 | Scénario/Pokédex régional P1.16 | L'extraction du contenu concret est bloquée | Propriétaire | Transmettre les sources ; suivre `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md` |
@@ -126,3 +126,8 @@ Le Mew Caf ne doit pas être décrit comme disposant d'une documentation dédié
 ### Mise à jour P1.16 — distinction scénario existant / copie à intégrer
 
 CHARTER.md et GLOBAL_INVENTORY_AND_ROADMAP.md confirment que le scénario principal est déjà préparé par le propriétaire et ne doit pas être réécrit. L'absence constatée dans GitHub concerne la copie de référence et ses annexes, pas l'existence du scénario côté propriétaire. Le Pokédex régional reste une source distincte à fournir ou désigner. La checklist P1.16 a été corrigée pour refléter cette distinction.
+
+
+### Clarification de dépendance P1.12 / P1.13
+
+Le roster propriétaire des formes Méga/Primo relève de P1.12. P1.13 couvre la compatibilité fonctionnelle générale des transformations et des formes ; cette sous-étape est déjà clôturée au niveau documentaire. L'absence du Pokédex régional laisse les données concrètes et la couverture du roster en attente, mais ne constitue pas à elle seule une lacune des règles générales P1.13. Ne rouvrir P1.13 que si une contradiction de compatibilité ou une nouvelle règle propriétaire est identifiée.
