@@ -248,3 +248,31 @@ La revue des règles existantes a confirmé la préservation des branches confli
 Le protocole §18, le modèle de persistance §4.5 et le contrat client/services §32 précisent désormais que toute restauration est une **nouvelle candidate enfant de la tête cloud courante**, avec source immuable et provenance explicite. La tête est revalidée atomiquement au commit. Si elle a changé depuis la présentation du choix, la résolution échoue sans déplacement de tête et nécessite une nouvelle décision du joueur. La résolution possède sa propre identité/empreinte idempotente et respecte le fencing de suppression.
 
 SYNC-25 à SYNC-29 couvrent la restauration d'une branche ancienne, la course avec une nouvelle tête, la réponse perdue, la réutilisation d'identifiant avec empreinte différente et le fencing concurrent. P2.08 reste ouverte : atomicité physique, politique de rétention, arbitrage UX et validation pratique restent à faire. Aucun test/POC n'a été exécuté.
+
+## 16. Revue complémentaire — compatibilité interversions et migrations
+
+**Documents relus :** protocole cloud sync §§3–5, 9, 15, 18–19 ; persistance §§4.4–4.5, 14.10, 19–20 ; contrat client/services §§10, 29–33 ; modèle compte/profil/sauvegarde §§5 et 5.3 ; catalogue métier §9.1 ; exigences SAVE-04, SAVE-12 et SAVE-15/16.
+
+### 16.1 Constat
+
+Les documents antérieurs exigeaient déjà des versions de schéma/contenu/client, des migrations non destructives et la préservation de la source. La revue a identifié une lacune de précision : ils ne distinguaient pas suffisamment les dimensions de version, les versions de règles, les dépendances de contenu et les capacités effectives d'un client ancien après migration cloud. Le traitement des champs/références inconnus et les migrations partielles/concurrentes n'étaient pas raccordés à une exigence dédiée.
+
+### 16.2 Cohérence après complément
+
+| Sujet | Règle documentaire consolidée | Référence |
+|---|---|---|
+| Dimensions de version | Schéma/format, contenu/dépendances, règles et build/capacités client évalués séparément | Protocole §19.1 ; contrat §33.1 |
+| Compatibilité | Matrice explicite de prise en charge, pas comparaison naïve des numéros | Protocole §19.2 ; contrat §33.2 |
+| Champs/références inconnus | Préservation opaque si garantie démontrée ; sinon mutation bloquée, jamais de suppression/default silencieux | Protocole §19.3 ; persistance §20 ; contrat §33.3 |
+| Migration partielle | Candidate isolée, source et tête préservées, reprise idempotente et validation métier | Protocole §19.4 ; contrat §33.4 |
+| Ancien appareil reconnecté | Vérification de la tête et des capacités avant toute écriture ; mise à niveau ou lecture seule sûre | Protocole §19.5 ; contrat §33.4 |
+| Migrations concurrentes | Revalidation conditionnelle de la tête ; candidate perdante conservée en conflit | SYNC-35 ; SAVE-CLIENT-VERSION-05 |
+| Downgrade/correction | Aucun recul de tête ; correction par nouvelle révision traçable | SYNC-38 ; persistance §20 |
+
+### 16.3 Scénarios et limites
+
+SYNC-30 à SYNC-38 couvrent les versions hétérogènes, contenus absents, champs inconnus, chaînes incomplètes, migrations interrompues/concurrentes et correction post-migration. SAVE-CLIENT-VERSION-01 à 06 relient ces règles au contrat observable du client.
+
+La lacune documentaire ciblée est maintenant couverte au niveau logique. Restent ouvertes : matrice exacte des versions supportées, politique de compatibilité ascendante/descendante, durée de support des clients, conservation opaque effective, outillage/chaînes de migration, rétention des sources, atomicité et stratégie d'exploitation. Ces choix relèvent de DEC-48 et de P4 ; aucun n'est approuvé par cette revue.
+
+**Conclusion :** aucune contradiction bloquante détectée dans le périmètre documentaire révisé. P2.08 reste ouverte : cette clarification ne clôt pas les décisions de stockage/transaction/rétention, les dépendances restantes ni les preuves pratiques. Aucun test, POC, benchmark ou migration réelle n'a été effectué.
