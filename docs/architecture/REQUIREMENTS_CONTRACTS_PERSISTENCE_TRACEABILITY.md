@@ -223,3 +223,28 @@ Le protocole `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` complète le modèle d
 Les cas SYNC-01 à SYNC-12 du protocole doivent être repris dans la future campagne de validation P5/P9 après choix de la pile et GO distinct. Ils couvrent notamment deux écritures concurrentes, une base obsolète, la répétition d'opération, la coupure après commit, la révocation avant promotion, l'import ciblé et la progression hors ligne divergente.
 
 **Statut P2.08 après ce complément :** le protocole logique et les cas de conformité sont désormais documentés. La sous-étape reste ouverte à la revue croisée des contrats et à l'arbitrage des mécanismes techniques (stockage, bail/fencing, format, rétention et UX). Aucun test, POC ou mécanisme réel n'a été exécuté.
+
+
+### 12.3 Réconciliation croisée — point de contrôle de promotion
+
+La revue croisée P2.08 a relevé une différence de précision entre le protocole cloud et le modèle général de persistance : le protocole imposait explicitement une comparaison de la base au moment de la promotion, tandis que le modèle décrivait une comparaison avant stockage de la candidate sans répéter aussi clairement cette précondition au point de commit.
+
+**Correction documentaire appliquée :** `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §4.2 exige maintenant une nouvelle comparaison atomique de `base_revision_id` avec la tête cloud courante au point de promotion. Une comparaison antérieure au transfert ne suffit pas. Si la tête a changé, la candidate reste récupérable comme branche et la tête courante n'est pas déplacée.
+
+| Élément | Règle harmonisée |
+|---|---|
+| Précontrôle avant transfert | Peut détecter tôt une base déjà obsolète et éviter un transfert inutile ; il ne garantit pas la promotion. |
+| Vérification au point de promotion | Obligatoire, atomique avec le déplacement de tête ; c'est le contrôle décisif. |
+| Deux candidates concurrentes sur la même tête | Une seule au plus peut être promue ; l'autre devient une branche conflictuelle récupérable. |
+| Répétition après réponse perdue | Consultation du même `operation_id` et de son empreinte ; aucune nouvelle mutation indépendante. |
+| Candidate invalide/incomplète | Jamais promue ; tête précédente conservée. |
+
+**Références normatives à lire ensemble :**
+- `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` §§5–6 ;
+- `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§4.2, 5.2, 6–7 ;
+- `CLIENT_SERVICE_CONTRACTS.md` §§4, 5.2, 8 ;
+- `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §§5.1–5.2 pour révocation, idempotence et préconditions.
+
+**Limite restante :** cette harmonisation fixe la garantie métier, pas le mécanisme de transaction physique. La base de données, le contrôle de concurrence, le fencing éventuel, le stockage des candidates et la rétention restent à sélectionner et à démontrer en P4/P5. Aucun test n'a été exécuté.
+
+**Statut P2.08 :** écart documentaire identifié et corrigé ; revue croisée globale des contrats et décisions techniques toujours ouverte. Aucun changement du décompte de clôture P2.
