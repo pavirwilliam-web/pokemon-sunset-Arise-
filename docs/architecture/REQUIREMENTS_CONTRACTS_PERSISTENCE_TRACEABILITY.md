@@ -483,3 +483,19 @@ Cette traçabilité complète SAVE-04, SAVE-12 et SAVE-15. DEC-48 reste ouverte 
 
 Cette traçabilité complète SAVE-03/04/07/11/12, NET-05/06/14 et les contrats spécialisés. Aucun mécanisme physique, format, délai, broker ou politique de compensation n'est choisi.
 SAVE-17 formalise la cohérence des opérations durables inter-domaines et complète SAVE-03/04/07/11/12 ainsi que NET-05/06/14. Les vérifications SYNC-39 à SYNC-45 restent documentaires et non exécutées.
+
+
+## 14.13 Traçabilité — restauration d'infrastructure et réconciliation post-restore
+
+| Garantie / exigence | Contrats et sections | Cas | État |
+|---|---|---|---|
+| Une restauration de snapshot n'annule pas les effets métier déjà commis | Cloud sync §21 ; persistance §22 ; client/services §35 | SYNC-46/47 | Garantie documentaire ; preuves physiques ouvertes |
+| Réconciliation du statut global à partir des preuves des domaines propriétaires | Cloud sync §21.2–21.3 ; persistance §22 ; client/services §35 | SYNC-46/47/55 | Règle définie ; autorité DEC-47 ouverte |
+| Outbox/inbox, événements redélivrés, séquences, checkpoints et curseurs ne causent pas de double effet | Cloud sync §21.3–21.4 ; persistance §22 ; client/services §35 | SYNC-48/49/52 | Règle définie ; mécanismes physiques ouverts |
+| Snapshots incohérents et restaurations partielles restent isolés | Cloud sync §21.4 ; persistance §22 ; client/services §35 | SYNC-50/51 | Règle définie ; capacité de preuve non démontrée |
+| Suppression/révocation postérieure au snapshot reste fenced | Cloud sync §21.5 ; persistance §22 ; contrat suppression §8 ; client/services §35 | SYNC-53 | Invariant défini ; autorité DEC-47 ouverte |
+| Tête de campagne non reculée après restauration | Cloud sync §§18/21.5 ; persistance §§4.5/22 | SYNC-54 | Règle définie |
+| État indéterminé ou preuves contradictoires : isolement sans mutation | Cloud sync §21.3 ; persistance §22 ; client/services §35 | SYNC-47/55 | Règle définie ; validation future |
+| Trade et Battle Authority conservent leurs contrats propriétaires | Cloud sync §21.5 ; contrats Trade §8–12 et Battle Authority §§6/11/26 | SYNC-56 ; TRADE-01 à 14 ; BA-CR-04/06 | Frontières référencées, non substituées |
+
+SAVE-18 formalise les garanties transversales de reprise après restauration. Les vérifications SYNC-46 à SYNC-56 restent documentaires et non exécutées.
