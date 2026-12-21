@@ -237,6 +237,22 @@ Rayquaza constitue une exception : il n'utilise pas de Méga-Gemme. Sa Méga-Év
 - Noms français officiels des gemmes nouvellement introduites et vérification des éventuelles traductions PokeAPI manquantes.
 - Licences et disponibilité des icônes/sprites des objets.
 
+### 6.1 Contrôle statique des icônes présentes dans le dépôt
+
+Contrôle de l'arborescence assets/items/pokesprite/ sur la branche main :
+
+| Catégorie | Inventaire de référence | Icônes normales présentes | Icônes contour présentes | Écart |
+|---|---:|---:|---:|---|
+| Méga-Gemmes historiques | 47 | 47 | 47 | Aucun chemin manquant dans le lot historique |
+| Méga-Gemmes Z-A / Mega Dimension | 45 | 0 | 0 | 45 icônes manquantes dans chaque variante |
+| Orbes de Primo-Résurgence | 2 | 2 | 2 | Aucun chemin manquant pour Orbe Bleu et Orbe Rouge |
+
+Les 45 identifiants sans icône Méga normale ni contour sont : clefablite, victreebelite, starminite, dragoninite, meganiumite, feraligite, skarmorite, froslassite, heatranite, darkranite, emboarite, excadrite, scolipite, scraftinite, eelektrossite, chandelurite, chesnaughtite, delphoxite, greninjite, pyroarite, floettite, malamarite, barbaracite, dragalgite, hawluchanite, zygardite, drampanite, zeraorite, falinksite, raichunite-x, raichunite-y, chimechite, absolite-z, staraptite, garchompite-z, lucarionite-z, golurkite, meowsticite, crabominite, golisopite, magearnite, scovillainite, baxcalibrite, tatsugirinite, glimmoranite.
+
+Les chemins des orbes présents sont items/hold-item/{blue-orb,red-orb}.png et items-outline/hold-item/{blue-orb,red-orb}.png. Les 47 icônes Méga présentes correspondent au lot historique ; les nouvelles Méga-Gemmes Z-A n'ont pas d'icône correspondante dans ces deux répertoires.
+
+**Limites :** contrôle de présence des chemins Git uniquement ; aucune inspection pixel par pixel, validation de traduction, de licence individuelle, de mapping UI ou d'intégration n'a été réalisée. Le fichier docs/third-party/pokesprite/IMPORT_SOURCE.md rapporte une autorisation du propriétaire, mais précise que les droits des illustrations Pokémon et la licence du code sont des sujets distincts. La licence MIT conservée dans docs/third-party/pokesprite/license.md ne doit pas être interprétée comme une autorisation générale des illustrations.
+
 ## 7. Sources et provenance
 
 - Données PokeAPI importées dans le dépôt : `data/pokemon/pokeapi/v2/csv/items.csv`, `item_names.csv`, `item_categories.csv`.
