@@ -89,7 +89,7 @@ Le projet n'est donc ni au stade prototype, ni au stade développement du jeu. I
 
 1. Terminer la revue croisée des corrections P2.07 (identité/profils), soumettre les arbitrages propriétaire DEC-32 à DEC-39 et conserver les choix non décidés comme ouverts.
 2. Continuer la fermeture documentaire de P1 : vérifier les systèmes et règles encore incomplets, sans inventer le scénario ni le Pokédex régional.
-3. Continuer P2 : finaliser le catalogue CR-10 et les réserves BA-06/BA-07 de P2.10 ; P2.08 dispose maintenant d'un protocole logique de synchronisation et de cas SYNC-01 à SYNC-12, à relire avec les contrats dépendants avant toute proposition de clôture. Poursuivre ensuite les modèles de données, les échanges, la présence, les sessions locales et l'audit architecture.
+3. Continuer P2 : compléter le catalogue CR-10 et les fixtures restantes de BA-06 pour P2.10 ; BA-07 a été résolu par la décision B1 approuvée ; P2.08 dispose maintenant d'un protocole logique de synchronisation et de cas SYNC-01 à SYNC-12, à relire avec les contrats dépendants avant toute proposition de clôture. Poursuivre ensuite les modèles de données, les échanges, la présence, les sessions locales et l'audit architecture.
 4. Mettre à jour les inventaires P3 uniquement à partir des ressources réellement disponibles et des preuves de provenance/licence ; attendre les fichiers du propriétaire pour le scénario et le Pokédex régional.
 5. Préparer la décision P4 : comparer les candidats selon les critères du projet, les coûts, le workflow iPhone, les possibilités Web/Android et les besoins réseau.
 6. Présenter au propriétaire un bilan de préparation et demander ses arbitrages/GO avant P5.
@@ -145,7 +145,7 @@ La répartition de responsabilité est fixée et détaillée dans [DUAL_AI_WORKI
 La répartition ChatGPT/P2 et Lia numéro deux/P1 est publiée dans [DUAL_AI_WORKING_AGREEMENT.md](coordination/DUAL_AI_WORKING_AGREEMENT.md). Le mandat autonome P1 de Lia numéro deux est détaillé dans [LIA2_P1_AUTONOMOUS_MANDATE.md](coordination/LIA2_P1_AUTONOMOUS_MANDATE.md).
 
 Travaux documentaires P2 commencés, sans changement du décompte de clôture (P2 reste 4/19) :
-- **P2.10 Battle Authority :** contrat détaillé corrigé après revue IA2 ; BA-01 à BA-05 et BA-08 ont reçu des clauses plus précises ; catalogue CR-10 initial publié ; BA-06 reste en cours (fixtures à finaliser) et BA-07 attend l'arbitrage du propriétaire. Références : [contrat](architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md), [journal](architecture/BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md), [catalogue](architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md).
+- **P2.10 Battle Authority :** contrat détaillé corrigé après revue IA2 ; BA-01 à BA-05 et BA-08 ont reçu des clauses plus précises ; catalogue CR-10 initial publié ; BA-06 reste partiel (fixtures B1/B4 publiées, autres domaines à compléter) ; BA-07 est résolu par B1 approuvé. Références : [contrat](architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md), [journal](architecture/BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md), [catalogue](architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md).
 - **P2.07 Identité/Profils :** contrat renforcé après revue IA2 ; ajout du flux de récupération/liaison, des règles de révocation en vol, de l'anti-énumération, de l'audit, du support et de la matrice d'idempotence. Les arbitrages propriétaire restent ouverts. Références : [contrat](architecture/IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md), [flux récupération](architecture/ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md), [journal](architecture/IDENTITY_PROFILE_REVIEW_REMEDIATION_LOG.md).
 - **P2.17 Registre des décisions :** les arbitrages propriétaires issus des revues sont enregistrés sous DEC-32 à DEC-40 dans [ARCHITECTURE_DECISION_REGISTER.md](architecture/ARCHITECTURE_DECISION_REGISTER.md).
 
@@ -239,3 +239,12 @@ Le pack [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](architecture/BATTLE_AUTHORITY_FIXT
 La relecture de B1 a confirmé que la formule Primas était déjà approuvée par le propriétaire le 20 décembre 2026 (§§5.1, 5.3 et 9). DEC-40 et le contrat Battle Authority ont été corrigés pour retirer une réserve obsolète ; BA-07 est résolu documentairement. BA-06 est partiellement avancé mais reste ouvert pour les autres cas B1–B8 et les fixtures génériques.
 
 **Effet sur l'état officiel :** P2.10 reste ouverte ; P2 reste à 4/19 sous-étapes clôturées. Aucun code, test, POC, benchmark ou validation pratique n'a été effectué.
+
+
+## 16. Revue croisée P2.10 — 21 décembre 2026
+
+La revue [P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md](architecture/P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md) a comparé le contrat Battle Authority détaillé aux contrats interservices, de persistance, de frontières de domaines et aux sources B1/B4. Aucun conflit fondamental n'a été relevé dans les invariants de propriété, de résultat idempotent, de reprise et de séparation des données.
+
+Une contradiction documentaire BA-07 a été corrigée : la formule des Primas était déjà approuvée dans B1, contrairement à DEC-40 et à certaines lignes historiques du contrat. Le pack [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) documente les frontières N=97–100 et les exemples/états de participation B4. Les propositions d'arrondi Multi Exp demeurent conditionnelles à l'approbation du propriétaire.
+
+**État :** BA-07 résolu documentairement ; BA-06 partiellement avancé et toujours ouvert. P2.10 reste non clôturée. P2 reste officiellement à 4/19. Aucun test, POC, benchmark, intégration ou validation pratique n'a été effectué.
