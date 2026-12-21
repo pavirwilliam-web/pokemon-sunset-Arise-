@@ -62,9 +62,11 @@
 - **Décision du propriétaire :** les trois stèles originelles sont accessibles lorsque le héros atteint **l'Île Centrale**. Elles ne sont donc pas accessibles dès le prologue, avant l'accès à cette zone.
 - **Portée :** le jalon d'accès est l'arrivée sur l'Île Centrale. Cette décision ne précise pas les conditions détaillées permettant d'y entrer, ni si les trois temples sont visitables simultanément dès l'arrivée.
 
-### DEC-SC-09 — Origine de l'ignorance d'Arceus
+### DEC-SC-09 — Origine de l'ignorance d'Arceus — DÉCIDÉ
+<badge>Décision du propriétaire enregistrée — 21 décembre 2026</badge>
 - **Source :** page 3 : Mewtwo Obscur a rencontré Arceus, l'a emprisonné au centre de l'île et a créé la dimension. Page 6 : Arceus ignore qui l'a enfermé.
-- **Question :** Arceus ignore-t-il l'identité de son geôlier à cause d'une perte de mémoire, d'une dissimulation ou d'une autre raison narrative ? Le PDF ne l'explique pas.
+- **Décision du propriétaire :** Arceus ne reconnaît pas son geôlier en raison d'une **perte de mémoire**.
+- **Portée :** cette décision établit la perte de mémoire comme explication de son ignorance. Elle ne précise pas l'origine, le mécanisme, l'étendue ni la durée de cette perte de mémoire ; ne pas ajouter ces détails sans nouvel arbitrage.
 
 ## 2. Points incomplets ou décisions explicitement laissées ouvertes
 
