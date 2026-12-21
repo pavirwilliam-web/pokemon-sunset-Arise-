@@ -69,3 +69,7 @@ P2 a approfondi la couverture des 14 fixtures tactiques V1.16 sans en modifier l
 Ces documents ne ferment aucun arbitrage du présent brief. Le propriétaire doit toujours décider du sens du profil inspiré, du périmètre de fidélité, des barèmes offensifs/non offensifs, du Post-KO, des bonus d'espèces, du switch volontaire, du comportement double et du départage. P1-11-A/B restent également ouverts pour le scouting.
 
 **Proposition P2 de méthode, non décision fonctionnelle :** après arbitrage, produire une paire de résultats pour chaque fixture retenue, avec mêmes entrées autorisées, versions de paramètres distinctes, calculs intermédiaires, motif du choix et statut de vérification des sources. Les écarts doivent être explicables ; les branches non vérifiables ne doivent pas être présentées comme fidèles.
+
+## 8. Trace détaillée des calculs Run & Bun
+
+P2 a ajouté [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](architecture/B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), qui décompose les couches offensives, les exceptions de moves, les tirages probabilistes et le sous-algorithme « Should AI Recover ». Cette trace sert de référence technique préparatoire pour les fixtures après arbitrage. Elle ne modifie pas les décisions attendues de P1 et ne constitue pas une preuve d'exécution de l'IA originale.
