@@ -380,3 +380,132 @@ Conséquence : le détail du scoring des attaques de poison doit être considér
 - Les deux profils restent soumis à la frontière d'information approuvée par P1-11-A/B.
 
 **Statut du §10 :** recoupement documentaire ajouté ; aucune règle ni aucun score n'est approuvé pour Sunset Arise ; aucune vérification du code runtime Run & Bun n'a été effectuée.
+
+
+## 11. Compléments move par move retrouvés dans le guide primaire
+
+L'ouverture directe du document Scribd attribué à Croven a permis de relever des branches qui n'étaient pas encore retranscrites dans les sections précédentes. Les lignes correspondantes sont visibles dans la version consultée du guide (notamment dégâts prioritaires, réduction de stats, moves de soutien, terrain et doubles). Cette section complète la couverture ; elle ne transforme pas ces valeurs en paramètres approuvés de Sunset Arise.
+
+### 11.1 Attaques prioritaires lorsque l'IA est menacée
+
+Si le Pokémon IA est plus lent et peut être mis K.-O. par le Pokémon joueur, toutes les attaques offensives à priorité reçoivent un bonus additionnel de +11 selon le guide.
+
+À tracer séparément :
+- menace de K.-O. avant l'action ;
+- priorité effective du move candidat ;
+- vitesse comparée ;
+- bonus +11 ;
+- éventuel bonus de K.-O. propre au move si l'attaque candidate met elle-même la cible K.-O.
+
+Le guide ne détaille pas dans ce passage l'ordre de calcul de tous les modificateurs de priorité propres à chaque move ; ne pas extrapoler au-delà de la branche décrite.
+
+### 11.2 Réduction de Vitesse par dégâts
+
+Pour Icy Wind, Electroweb, Rock Tomb, Mud Shot et Low Sweep :
+- si le move est le meilleur dégât, il reçoit le bonus standard de meilleure attaque (+6/+8) et les bonus spécifiques de réduction de vitesse décrits ci-dessous ne s'appliquent pas ;
+- sinon, si la cible n'a ni Contrary, ni Clear Body, ni White Smoke et que l'IA est plus lente : +6 ;
+- dans les autres cas : +5 ;
+- en double, Icy Wind et Electroweb reçoivent un +1 additionnel.
+
+Le guide distingue donc le rôle « meilleur dégât » de la valeur tactique de la baisse de vitesse. Une fixture doit couvrir les talents qui empêchent/inversent la baisse, la vitesse avant/après et le format simple/double.
+
+### 11.3 Réduction garantie d'Attaque / Attaque Spéciale
+
+Pour Trop Kick, Skitter Smack et attaques analogues :
+- si le move est le meilleur dégât, la branche spécialisée ci-dessous est remplacée par le bonus standard +6/+8 ;
+- sinon, si la cible n'a ni Contrary, ni Clear Body, ni White Smoke et possède une attaque du split correspondant (ex. attaque spéciale adverse pour Skitter Smack) : +6 ;
+- sinon : +5 ;
+- en double, un move de zone reçoit +1 additionnel.
+
+La condition « possède une attaque du split correspondant » est une condition de set adverse, pas simplement le type de dégâts infligés par l'attaque candidate. Elle doit être conservée comme donnée d'entrée distincte.
+
+### 11.4 Acid Spray et baisses de Défense Spéciale de deux stages
+
+Acid Spray et les moves analogues qui réduisent la Défense Spéciale de deux stages reçoivent un +6 additionnel, que le move soit ou non le meilleur dégât, selon le guide.
+
+La formulation publiée dit « additional +6 » : conserver ce bonus dans une couche distincte du meilleur dégât et du K.-O. ; ne pas le convertir en score total. Les conditions exactes de talent, d'immunité et de cumul doivent être vérifiées avec une source d'implémentation avant une reproduction stricte.
+
+### 11.5 Attaques de sacrifice et moves de soutien sacrificiels
+
+Pour Explosion, Self-Destruct, Misty Explosion et Memento, le score rapporté dépend des PV actuels du Pokémon IA :
+- moins de 10 % : +10 ;
+- moins de 33 % : +8 (~70 %) ou +0 (~30 %) ;
+- moins de 66 % : +7 (50 %) ou +0 (50 %) ;
+- sinon : +7 (~5 %) ou +0 (~95 %).
+
+Restrictions rapportées :
+- move inutilisé si la cible est immunisée ;
+- move inutilisé si le Pokémon IA est son dernier Pokémon et que le joueur en possède plus d'un ;
+- si les deux camps sont à leur dernier Pokémon : -1 au score.
+
+Cette branche est distincte du calcul générique de dégâts : les valeurs dépendent des PV de l'utilisateur et de l'état des équipes. Les seuils sont formulés « less than » ; les valeurs exactement à 10 %, 33 % et 66 % ne sont pas établies par le texte.
+
+### 11.6 Terrain et écrans
+
+- **Electric / Psychic / Grassy / Misty Terrain :** +9 si l'IA tient Terrain Extender, sinon +8.
+- **Light Screen / Reflect :** base +6. Si le joueur possède une attaque du split contré par l'écran et que l'IA tient Light Clay, +1 ; un autre +1 est appliqué 50 % du temps selon la branche publiée.
+
+Les règles ne disent pas ici comment chaque terrain est pondéré en fonction des Pokémon de réserve, de la durée ou des synergies de l'équipe. Le score publié ne doit pas être présenté comme une fonction exhaustive de l'utilité du terrain.
+
+### 11.7 Protect / King's Shield : conditions détaillées
+
+Le guide primaire précise les modificateurs suivants sur la base +6 :
+- IA affectée par Poison, Burn, Curse, Infatuation, Perish Song, Leech Seed ou Yawn : -2 ;
+- joueur affecté par l'un de ces effets : +1 ;
+- premier tour de l'IA sur le terrain en combat simple : -1 ;
+- ne protège pas si les dégâts secondaires après Protect (météo, statut, etc.) mettent l'IA K.-O. ;
+- si Protect a été utilisé au tour précédent : 50 % de chance d'appliquer -20 ;
+- si Protect a été utilisé lors des deux tours précédents : -20 / ne protège pas ;
+- King's Shield est décrit comme équivalent à Protect pour l'IA, sans scoring distinct.
+
+Un cas particulier observé pour un combat double Clifford/Macey attribue apparemment +8 supplémentaire à Protect de Passimian, lié à Receiver et Huge Power du partenaire. Le guide présente ce cas comme une observation (« appears ») : le classer comme cas particulier à confiance limitée, non comme règle générale de Protect.
+
+### 11.8 Moves dépendants du partenaire en double
+
+Le guide donne plusieurs branches spécifiques au partenaire :
+- **Fling :** si l'effet de l'objet augmente la Vitesse de la cible et que le partenaire de l'IA a Weakness Policy, avec Fling super efficace : +12 ; si l'effet augmente la Vitesse mais sans cette combinaison : +9.
+- **Role Play :** +9 si le partenaire possède Huge Power, Pure Power, Protean ou Tough Claws et que l'utilisateur ne possède aucune de ces capacités ; sinon -20.
+- **Shadow Sneak / Aqua Jet / Ice Shard :** si le partenaire tient Weakness Policy et que le move est super efficace sur ce partenaire : score total +12.
+- **Earthquake / Magnitude :** +2 si le partenaire n'est pas au sol ou utilise Magnet Rise et agit avant l'utilisateur ; -10 si le partenaire sera touché et est Fire, Poison, Electric ou Rock ; -3 s'il sera touché et n'appartient pas à ces types. Le test de pénalité ne s'applique pas si le partenaire est immunisé à Earthquake.
+- **Helping Hand / Follow Me :** +6, mais non utilisés si le partenaire choisit aussi l'un de ces moves ou un move de statut.
+- **Coaching :** détail et progression par stages déjà au §8.10 ; le guide primaire précise +1 environ 80 % du temps, donnant +8 environ 20 % du temps et +9 environ 80 % lorsque le partenaire est à +0/+0.
+- **Fake Out :** +9 si c'est le premier tour de l'IA sur le terrain et si la cible ne possède ni Shield Dust ni Inner Focus.
+
+Ces cas ne sont applicables qu'en double et montrent que le score dépend du plan simultané du partenaire. Ils ne doivent pas être convertis en simples bonus du Pokémon actif.
+
+### 11.9 Baton Pass, Imprison, Substitute et autres utilitaires
+
+- **Imprison :** +9 si le Pokémon joueur possède au moins une attaque en commun avec le Pokémon IA ; sinon -20.
+- **Baton Pass :** +14 si une réserve est encore disponible et que l'IA possède Substitute ou au moins un stage de statistique augmenté ; -20 si l'IA est son dernier Pokémon ; +0 si une réserve existe mais sans Substitute ni boost.
+- **Substitute :** base +6 ; +2 si le joueur dort ; +2 si le joueur est sous Leech Seed et que l'IA est plus rapide ; pénalité -1 avec 50 % de probabilité ; -8 si le joueur possède une attaque sonore ; inutilisé (-20) si l'IA est à 50 % PV ou moins ou si le joueur possède Infiltrator.
+- **Destiny Bond :** si l'IA est plus rapide et est mise K.-O. par le joueur : +7 (~81 %) / +6 (~19 %) ; si l'IA est plus lente : +5 (50 %) / +6 (50 %).
+- **Meteor Beam :** +9 avec Power Herb ; sinon -20.
+- **Focus Energy / Laser Focus :** +7 si l'IA possède Super Luck, Sniper, Scope Lens ou une attaque à taux de critique élevé ; sinon +6. Non utilisés contre Shell Armor ou Battle Armor.
+- **Fake Out :** voir §11.8 ; ne pas confondre le bonus du premier tour avec la priorité générique.
+
+### 11.10 Divergence Toxic : formulation primaire et secondaire
+
+La lecture directe de la copie primaire confirme cette formulation :
+- base +6 ;
+- dans environ 38 % des évaluations, si l'IA ne peut pas mettre K.-O. le joueur, vérifier si la cible peut être empoisonnée et possède plus de 20 % PV ;
+- si la cible n'a aucune attaque offensive : +1 ;
+- si l'IA possède Hex, Venom Drench ou Merciless : +2 ; sinon +1 ;
+- environ 62 % des évaluations : aucun bonus supplémentaire.
+
+La copie secondaire reformule cette branche en citant également Venoshock et indique que certaines vérifications attendues ont été retirées à cause d'un bug. La formulation primaire consultée ne mentionne pas Venoshock dans la liste des synergies Toxic. Conclusion : la divergence est réelle et localisée ; pour la transcription fidèle du guide primaire, conserver Hex/Venom Drench/Merciless et marquer Venoshock comme non confirmé dans cette branche. Ne pas déduire si le code runtime utilise la version initiale, une version corrigée ou une version différente.
+
+### 11.11 Couverture et priorisation des fixtures
+
+Les familles nouvellement explicitées à couvrir sont :
+1. priorités offensives sous menace de K.-O. ;
+2. réduction de vitesse avec et sans meilleur dégât, immunités de stage et doubles ;
+3. réduction d'Attaque/Attaque Spéciale garantie et moves de zone ;
+4. Acid Spray / baisse de Défense Spéciale de deux stages ;
+5. sacrifice selon PV et composition des équipes ;
+6. terrain et écrans avec objets ;
+7. Protect selon statuts, premier tour, dégâts résiduels et historique ;
+8. coordination partenaire pour Fling, Role Play, attaques sur partenaire et Earthquake ;
+9. Fake Out, Helping Hand, Follow Me, Coaching ;
+10. Imprison, Baton Pass, Substitute, Destiny Bond, Meteor Beam et Focus Energy.
+
+**Statut :** extraction documentaire complémentaire du guide primaire effectuée ; les règles et valeurs restent des observations de la source Run & Bun, non approuvées pour Sunset Arise ; aucune fixture n'a été exécutée et aucun runtime n'a été testé.
