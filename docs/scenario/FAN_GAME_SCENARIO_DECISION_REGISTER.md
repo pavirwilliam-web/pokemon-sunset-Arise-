@@ -105,10 +105,20 @@
 - **Séparation des espaces :** le joueur conserve sa propre boîte/son propre PC, distinct de la collection de Cynthia. Aucun Pokémon remis ou déposé chez Cynthia ne peut être récupéré depuis le PC du joueur ni par une autre procédure.
 - **Conséquence de jeu :** toute remise ou tout dépôt chez Cynthia est un transfert définitif, et non une opération de rangement ou de stockage récupérable.
 
-### DEC-SC-14 — Accès aux capacités du monde sauvage
-- **Source :** page 60 classe encore le moment et le lieu d'obtention de Coupe, Surf, Éclate-roc, Force, Cascade, Plongée, Vol et Escalade parmi les points à décider. Pages 44–50 détaillent pourtant déjà l'ordre, les prérequis et les récompenses des sept Dominants.
-- **Question :** confirmes-tu que les pages 44–50 remplacent l'ancien point « reste à décider » de la page 60 ? Si oui, ce point peut être marqué comme résolu dans une future version de la bible.
-
+### DEC-SC-14 — Accès aux capacités du monde sauvage — DÉCIDÉ
+<badge>Décision du propriétaire enregistrée — 21 décembre 2026</badge>
+- **Décision du propriétaire :** confirmation explicite que le déroulé des pages 44–50 est désormais la référence officielle pour l'obtention des capacités du Monde sauvage. Il remplace le point « reste à décider » de la page 60.
+- **Ordre canonique et prérequis :**
+  1. **Surf** — Volcanion, près du village de jungle ; aucun prérequis.
+  2. **Coupe** — Zarude, près du village côtier ; prérequis : Surf.
+  3. **Cascade et Plongée** — Serpente-Eau, près du village de plaine ; prérequis : Coupe.
+  4. **Éclate-roc** — Zeraora, près du village de plaine ; prérequis : Cascade.
+  5. **Force** — Ékaïser, près du village de montagne ; prérequis : Éclate-roc.
+  6. **Escalade** — Ogerpon, près du village de montagne ; prérequis : Force.
+  7. **Vol** — Bamboiselle, dans les hauts sommets ; exception sans prérequis.
+- **Portée :** les lieux, l'ordre, les prérequis et les chemins débloqués décrits dans les pages 44–50 sont validés comme règle officielle. Le point correspondant de la page 60 est résolu. La mention « (proposition) » du titre de la page 44 est conservée uniquement dans la transcription historique du PDF ; elle ne signifie plus que ce déroulé reste à valider.
+- **Limite :** cette confirmation ne tranche aucun autre point de la route du Monde sauvage qui ne figure pas dans ce déroulé.
+ 
 ### DEC-SC-15 — Définition des cinq sections de jungle
 - **Source :** page 1 : la jungle est divisée en cinq grandes sections à embranchements. La carte de la page 4 montre des zones et repères, mais le document ne fournit pas une nomenclature formelle des cinq sections ni leurs frontières.
 - **Question :** les cinq sections sont-elles celles décrites par les différentes zones de jungle/lacs/désert/montagnes, ou faut-il une carte de zones dédiée avec cinq noms canoniques ?
