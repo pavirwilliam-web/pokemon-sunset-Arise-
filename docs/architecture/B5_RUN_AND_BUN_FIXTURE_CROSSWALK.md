@@ -164,3 +164,20 @@ Le catalogue détaillé est dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B
 | Coaching | partenaire, stages, Contrary, double | évaluer le move sans son partenaire |
 
 Les tests devront enregistrer score spécial et score générique dans des champs séparés et marquer chaque règle comme additive, total spécial, fixe ou pénalité. Les scores attendus restent soumis à P1.
+
+
+## Étape 9 — Couverture candidate des actions non offensives
+
+La trace détaillée des règles et de leurs ambiguïtés figure dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §9. Les cas suivants complètent le crosswalk et restent non normatifs jusqu'à arbitrage P1.
+
+| ID candidat | Entrées minimales | Assertions de traçabilité | Décision P1 requise |
+|---|---|---|---|
+| B5-CAND-HAZARD-FIRST-VS-LATER | hazard choisi, premier tour ou non, couches présentes, immunités et réserves observables | différencier le barème de premier tour, tours suivants et Sticky Web ; conserver la valeur marginale | scores, réduction par couches et périmètre du profil inspiré |
+| B5-CAND-PROTECT-HISTORY | Protect/King's Shield, historique, présence, statut, menace bloquée | première utilisation et répétition doivent être des branches distinctes ; tirage isolé | pénalités exactes et politique RNG |
+| B5-CAND-TAILWIND-TRICKROOM | vitesses effectives, priorité, actifs/partenaires, terrain et durée | résultat fondé sur l'ordre réel Gen 9 ; état déjà actif empêche une pose redondante | barèmes et règles de durée |
+| B5-CAND-STATUS-UTILITY | statut, immunité, PV cible, attaques visibles, synergies, terrain | distinguer admissibilité, base, bonus, pénalité et probabilité | quelles synergies/mécaniques intégrer à chaque profil |
+| B5-CAND-TAUNT-SETUP | move, cible, capacité de la cible à agir, Trick Room/écrans/Defog, vitesses | bonus Taunt seulement si effet tactiquement pertinent ; setup vérifié après boost | conditions et poids |
+| B5-CAND-RECOVERY-BOUNDARIES | PV exacts, soin projeté, dégâts entrants, statut, météo, vitesse | prédicat de soin et score d'action séparés ; tester les valeurs juste sous/au-dessus des seuils connus sans présumer les égalités | choix des frontières non documentées et adaptation du prédicat |
+| B5-CAND-DOUBLE-SUPPORT-PAIR | partenaire, stages, Contrary, actions combinées, cibles | l'action de soutien doit être évaluée dans le contexte du partenaire et des couples action-cible | sous-ensemble double de chaque profil |
+
+Les fixtures devront inclure les valeurs aux frontières (par exemple 40/50/66/70/85 %) uniquement comme cas d'observation ; les résultats attendus aux égalités ne seront définis qu'après source complémentaire ou décision P1. Aucun score attendu n'est attribué ici.
