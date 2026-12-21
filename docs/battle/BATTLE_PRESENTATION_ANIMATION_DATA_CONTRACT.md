@@ -110,15 +110,20 @@ Une animation ne peut être déclarée prête à intégrer que si toutes ses dé
 
 ## 5. Types d'événements de présentation
 
-Événements candidats, à relier aux événements du domaine sans leur donner d'autorité :
-- `battle.move.started`, `battle.move.resolved`, `battle.move.missed`, `battle.move.blocked` ;
-- `battle.damage.applied`, `battle.heal.applied`, `battle.pokemon.fainted` ;
-- `battle.ability.activated`, `battle.item.used` ;
-- `battle.stat.changed`, `battle.status.applied`, `battle.status.cleared` ;
-- `battle.mega.started`, `battle.mega.completed` ;
-- `battle.weather.changed`, `battle.terrain.changed`.
+La liste initiale est désormais normalisée dans le [catalogue des événements de présentation](BATTLE_PRESENTATION_EVENT_CATALOG.md), qui fait foi pour les identifiants, les déclencheurs et les payloads.
 
-Chaque événement doit transporter uniquement le contexte nécessaire à l'affichage : identifiants d'acteurs, cible, identifiant d'attaque/effet, résultat déjà calculé et paramètres de présentation sûrs. Il ne transporte pas une commande permettant de recalculer ou de modifier le résultat.
+Familles couvertes :
+- cycle global : `battle.started`, `battle.turn.started`, `battle.turn.completed`, `battle.ended` ;
+- attaques : `battle.move.started`, `battle.move.resolved`, `battle.move.missed`, `battle.move.blocked` ;
+- PV et K.-O. : `battle.damage.applied`, `battle.heal.applied`, `battle.pokemon.fainted` ;
+- capacités et objets : `battle.ability.activated`, `battle.item.used` ;
+- statistiques et statuts : `battle.stat.changed`, `battle.status.applied`, `battle.status.cleared` ;
+- entrée/sortie : `battle.pokemon.entered`, `battle.pokemon.withdrawn` ;
+- transformations : `battle.mega.started`, `battle.mega.completed` ;
+- environnement : `battle.weather.changed`, `battle.terrain.changed` ;
+- capture et fuite : `battle.capture.attempted`, `battle.capture.failed`, `battle.capture.succeeded`, `battle.fled`.
+
+Chaque événement transporte uniquement le contexte nécessaire à l'affichage : identifiants d'acteurs, cible, identifiant d'attaque/effet et résultat déjà calculé. L'enveloppe commune, les payloads autorisés, l'ordre causal, la déduplication et les fallbacks sont définis dans le catalogue. Aucun événement ne transporte une commande permettant de recalculer ou de modifier le résultat.
 
 ## 6. Règles de lecture et robustesse
 
@@ -153,3 +158,8 @@ Ces références décrivent des objectifs artistiques/fonctionnels ; elles n'aut
 6. Vérifier que la simulation et les sauvegardes donnent exactement le même résultat avec animation activée, désactivée ou interrompue.
 
 Aucun moteur de rendu ni code d'exécution n'est choisi par ce document. L'implémentation attend la validation de l'architecture technique générale.
+
+
+## 9. Catalogue des événements
+
+Les identifiants canoniques, leurs conditions de publication et les données autorisées sont définis dans [BATTLE_PRESENTATION_EVENT_CATALOG.md](BATTLE_PRESENTATION_EVENT_CATALOG.md). Le catalogue complète ce contrat sans déplacer l'autorité du domaine combat vers la présentation.
