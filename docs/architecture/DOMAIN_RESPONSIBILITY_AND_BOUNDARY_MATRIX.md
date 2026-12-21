@@ -148,3 +148,29 @@ Le contexte d'identité transmis entre services est une preuve d'acteur, pas une
 5. Définir la preuve interservices et la corrélation/idempotence de bout en bout après sélection du backend.
 
 **Statut :** clarification documentaire uniquement. Aucun protocole de transaction distribuée, saga, fournisseur, schéma API, code, test ou POC n'est choisi ou réalisé.
+
+
+## 9. Frontière détaillée — transaction d'échange Pokémon
+
+Le contrat `POKEMON_TRADE_TRANSACTION_CONTRACT.md` précise la frontière logique de l'échange sans créer une nouvelle autorité de propriété des Pokémon.
+
+| Étape | Domaine responsable | Règle |
+|---|---|---|
+| Authentification des deux participants | Identité/Compte | Fournit le contexte de session vérifié et l'état de révocation ; aucun compte déclaré par le client n'est accepté comme preuve. |
+| Vérification des profils | Profils | Vérifie que chaque profil est actif et appartient au participant authentifié. |
+| Vérification de propriété/disponibilité Pokémon | Campagne/Profil | Vérifie la propriété actuelle et les contraintes métier P1 ; reste l'autorité des mutations de collection. |
+| Offre, consentement, réservations et cycle de vie | Transaction d'échange | Orchestration des états, version des termes, réservations, expiration, idempotence et statut consultable. |
+| Commit du transfert | Transaction d'échange + Campagne/Profil | L'échange orchestre ; Campagne/Profil applique/valide les mutations propriétaires. Les deux transferts et le résultat doivent être atomiques du point de vue métier. |
+| Notifications | Session/Présence | Publie des événements minimaux après les transitions durables ; ne constitue pas une preuve de commit. |
+| Historique et audit | Transaction d'échange / Sécurité | Conserve les éléments minimaux nécessaires à la reprise et au support selon une rétention à arbitrer. |
+
+### 9.1 Règles de coordination
+
+- Le service d'échange ne modifie pas directement les données privées d'un profil sans passer par l'autorité Campagne/Profil selon un contrat interservices vérifiable.
+- Campagne/Profil ne décide pas seul du consentement des deux participants ni de l'état de la transaction.
+- La réservation empêche les mutations incompatibles mais ne transfère pas la propriété.
+- L'état `COMMITTED` n'est émis qu'après confirmation durable des deux mutations et du résultat idempotent.
+- Si les domaines sont déployés séparément, la coordination transactionnelle doit être conçue ; aucune atomicité distribuée n'est supposée par la matrice.
+- L'hôte local Android et les autres participants ne sont jamais autorités d'un échange persistant.
+
+**Statut :** frontière logique précisée ; topologie, protocole interservices, stockage et transaction physique restent ouverts. Aucun code, test ou POC n'a été réalisé.
