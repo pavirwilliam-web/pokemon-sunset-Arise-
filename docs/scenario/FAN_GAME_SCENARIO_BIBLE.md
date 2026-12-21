@@ -19,7 +19,7 @@ Le propriétaire confirme que **la liste des huit Primal Arenas des pages 54–5
 | 7 | Ingrid Vael | Hoéna |
 | 8 | Luc | Unovar |
 
-**Réserve conservée :** la quatrième arène reste attribuée à « Nival ou Marion » dans le PDF ; l'approbation de la table ne permet pas de choisir entre ces deux noms. La mention de Guajava à la page 29 est suivie séparément dans le registre des décisions. La transcription des pages originales ci-dessous est conservée telle quelle pour préserver la provenance.
+**Réserve conservée :** la quatrième arène reste attribuée à « Nival ou Marion » dans le PDF ; l'approbation de la table ne permet pas de choisir entre ces deux noms. Décision complémentaire du propriétaire (21 décembre 2026) : Guajava est le maître de la seconde arène de Johtomne ; Elias Corvane demeure le champion de cette arène selon la table canonique. Les fonctions de maître et de champion sont distinctes. La mention de Guajava à la page 29 est suivie dans le registre des décisions. La transcription des pages originales ci-dessous est conservée telle quelle pour préserver la provenance.
 
 ## Repère sur la carte illustrée (PDF, page 4)
 
