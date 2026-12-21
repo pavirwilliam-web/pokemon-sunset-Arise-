@@ -263,7 +263,11 @@ Les événements d'échange, de combat et de sauvegarde peuvent nécessiter des 
 - Rétention, export, suppression, confidentialité et obligations applicables.
 - Compatibilité entre versions de clients et de contenu.
 
-## 14. Conditions de validation et statut
+## 16. Complément sur le cycle de vie des données
+
+Les contrats de requêtes et d'événements sont complétés par [`PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md`](PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md), qui détaille la classification des données, la création et la promotion des révisions, les opérations atomiques, les limites hors ligne et la suppression/export. Les contrats restent indépendants du fournisseur et du transport.
+
+## 17. Conditions de validation et statut
 
 Les contrats ont été confrontés à l'audit indépendant de faisabilité moteur/workflow, à l'audit multijoueur IA2 et à sa vérification croisée. Les compléments documentaires de cette confrontation sont ajoutés en section 15. Les scénarios concrets devront encore être revus avec les spécifications du jeu et les fichiers scénario/Pokédex fournis par le propriétaire.
 
