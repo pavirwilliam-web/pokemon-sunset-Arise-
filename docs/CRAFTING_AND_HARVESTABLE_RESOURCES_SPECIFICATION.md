@@ -61,6 +61,7 @@ Les noms ci-dessous constituent un catalogue de conception. Les matériaux signa
 | Racine Sootfoot | Référence Arceus | Préparations de terrain et ingrédients de soin. |
 | Bois | Référence Z | Supports, manches, composants de fabrication et appâts. |
 | Fibre végétale | Proposition Sunset Arise | Cordages, filets, supports et objets de capture. |
+| Fibre élastique | Référence Z | Cordages souples, composants de capture et objets nécessitant une matière extensible. |
 | Fleur médicinale | Proposition Sunset Arise | Potions, baumes et remèdes d'altérations. |
 | Herbe aromatique | Proposition Sunset Arise | Appâts, nourriture et préparations attractives. |
 | Racine énergisante | Proposition Sunset Arise | Soins, restauration et objets d'amélioration. |
