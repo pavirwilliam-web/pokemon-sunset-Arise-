@@ -453,3 +453,5 @@ SAVE-14 formalise ces garanties au niveau des exigences de persistance et compl�
 | Fencing de suppression prioritaire sur la résolution | Protocole §18.1 et §15 ; persistance §4.5 | SYNC-29 | Règle documentaire définie, non testée |
 
 Ces critères complètent SAVE-03/04/12/13/14 et SYNC-01 à SYNC-24. La politique de rétention des branches et l'atomicité physique restent à arbitrer.
+
+SAVE-15 formalise les garanties de restauration de branche sans recul de tête et complète SAVE-03, SAVE-04, SAVE-12, SAVE-13 et SAVE-14. Les vérifications SYNC-25 à SYNC-29 restent futures et non exécutées.
