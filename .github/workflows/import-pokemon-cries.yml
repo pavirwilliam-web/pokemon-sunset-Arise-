@@ -1,0 +1,64 @@
+name: Import Pokémon cries Gen 1-9
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-pokemon-cries.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pokemon-cries-import
+  cancel-in-progress: false
+
+jobs:
+  import-cries:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download pinned PokeAPI cries source
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_COMMIT="b3a9044bb839b5e3152aaa536c7b463a0fcf0140"
+          mkdir -p /tmp/pokeapi-cries
+          curl --fail --location --retry 3 \
+            "https://github.com/PokeAPI/cries/archive/${SOURCE_COMMIT}.tar.gz" \
+            -o /tmp/pokeapi-cries/source.tar.gz
+          tar -xzf /tmp/pokeapi-cries/source.tar.gz -C /tmp/pokeapi-cries
+          SOURCE_DIR="$(find /tmp/pokeapi-cries -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -d "${SOURCE_DIR}/cries/pokemon/latest"
+          test -d "${SOURCE_DIR}/cries/pokemon/legacy"
+          mkdir -p assets/audio/pokemon-cries/pokeapi
+          cp -a "${SOURCE_DIR}/cries/pokemon" assets/audio/pokemon-cries/pokeapi/
+          cp "${SOURCE_DIR}/README.md" assets/audio/pokemon-cries/pokeapi/README-UPSTREAM.md
+          cp "${SOURCE_DIR}/LICENSE" assets/audio/pokemon-cries/pokeapi/LICENSE-UPSTREAM.txt
+          printf "Upstream repository: https://github.com/PokeAPI/cries\nPinned commit: %s\nImported from upstream: cries/pokemon/latest and cries/pokemon/legacy\nOwner-reported authorization: project owner confirms permission has been received; see project owner for the authorization record and scope.\n" "${SOURCE_COMMIT}" > assets/audio/pokemon-cries/pokeapi/PROVENANCE.txt
+          latest_count="$(find assets/audio/pokemon-cries/pokeapi/pokemon/latest -type f -name '*.ogg' | wc -l)"
+          legacy_count="$(find assets/audio/pokemon-cries/pokeapi/pokemon/legacy -type f -name '*.ogg' | wc -l)"
+          test "${latest_count}" -gt 0
+          test "${legacy_count}" -gt 0
+          printf "latest_ogg=%s\nlegacy_ogg=%s\n" "${latest_count}" "${legacy_count}" | tee assets/audio/pokemon-cries/pokeapi/IMPORT_COUNTS.txt
+          find assets/audio/pokemon-cries/pokeapi/pokemon -type f -name '*.ogg' -print0 | sort -z | xargs -0 sha256sum > assets/audio/pokemon-cries/pokeapi/SHA256SUMS.txt
+
+      - name: Commit Pokémon cries and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add assets/audio/pokemon-cries/pokeapi
+          if git diff --cached --quiet; then
+            echo "No Pokémon cry changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(audio): import Pokemon cries generations 1-9"
+          git push origin HEAD:main
