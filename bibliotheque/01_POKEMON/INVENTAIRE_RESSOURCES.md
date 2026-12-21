@@ -58,7 +58,30 @@ Ces nombres ne doivent pas être additionnés à des nombres d'espèces : plusie
 5. **Méga et Primo :** récupérer les dix GIF reçus, puis combler les formes manquantes et séparer transformation, sprite de combat, icône et effets.
 6. **Compatibilité navigateur/mobile :** vérifier poids, cadence, transparence, dimensions et formats sans présumer du moteur final.
 
-## 4. Règles de rangement
+## 5. Résultat du croisement strict des six familles
+
+Une comparaison automatique des chemins du dépôt `main`, avec le dictionnaire espèce/slug PokéSprite Gen 8, a été effectuée le 22 décembre 2026.
+
+**905 espèces de base sur 905 entrées du référentiel PokéSprite Gen 8 satisfont actuellement la présence des six groupes de fichiers suivants :**
+
+1. GIF de combat face avant ;
+2. GIF de combat face arrière ;
+3. GIF de combat shiny face avant ;
+4. GIF de combat shiny face arrière ;
+5. sprite overworld normal et son équivalent shiny ;
+6. sprite d'équipe/PC normal et son équivalent shiny ;
+7. cri Pokémon OGG.
+
+Les groupes 1 à 4 correspondent aux quatre vues/familles demandées ; le groupe 5 aux deux apparences overworld ; le groupe 6 aux deux apparences PC. Les sept lignes ci-dessus représentent donc les **six familles fonctionnelles** : combat animé, overworld, PC/équipe, et leurs variantes requises.
+
+**Périmètre exact :** les 905 espèces de base du référentiel Gen 8, du numéro National Dex 001 au 905. Cela ne valide pas automatiquement toutes les formes régionales, formes alternatives, Méga-Évolutions, formes Gigamax, différences de sexe, formes de motifs ou formes spéciales. Ces formes doivent être croisées séparément, forme par forme.
+
+Les espèces 906 à 1025 ne sont pas couvertes par le PokéSprite Gen 8 actuel pour la paire de sprites PC/équipe normal + shiny ; elles ne passent donc pas ce critère strict même si d'autres ressources existent.
+
+**Contrôle de prudence :** le croisement confirme la présence des fichiers attendus par nom/chemin. Un sprite overworld échantillon (Bulbizarre, normal) a été ouvert et montre une planche multi-directions ; les 905 planches n'ont pas encore fait l'objet d'un contrôle visuel individuel, ni d'un test d'animation dans le moteur. Le résultat signifie « kit de ressources présent dans le dépôt », pas encore « Pokémon intégré, rencontré ou capturable dans le scénario ».
+
+
+## 6. Règles de rangement
 
 - Ne pas dupliquer les fichiers déjà présents sous `assets/pokemon/` dans `bibliotheque/01_POKEMON/` tant que la migration vers un emplacement canonique n'est pas planifiée avec les workflows.
 - Les cris sont référencés ici comme famille Pokémon, mais leur emplacement technique reste actuellement sous `assets/audio/pokemon-cries/`.
