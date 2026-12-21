@@ -70,7 +70,7 @@ La référence provisoire est approuvée, mais aucun développement ni test d'in
 | SAVE-01 | Le système doit prendre en charge plusieurs profils de partie indépendants selon les règles B2. | B2. | Documenté ; stockage à concevoir | Créer, charger, supprimer et isoler les profils. |
 | SAVE-02 | La sauvegarde manuelle doit respecter les restrictions de contexte définies ; la sauvegarde automatique intervient uniquement aux moments sûrs prévus. | B2. | Documenté ; intégration à concevoir | Tests des états autorisés/interdits. |
 | SAVE-03 | Après fermeture brutale ou interruption, le jeu doit pouvoir récupérer la dernière sauvegarde valide. | B2. | Documenté ; mécanisme à concevoir | Tests d'interruption et corruption simulée. |
-| SAVE-04 | La solution de stockage doit tenir compte des limites et politiques de conservation du navigateur mobile ; une stratégie d'export/import ou de sauvegarde externe devra être étudiée. | Cible Web mobile ; risque technique à instruire. | À concevoir / À valider sur moteur/appareil | Tests de persistance après fermeture, mise à jour et nettoyage du stockage. |
+| SAVE-04 | La solution de stockage doit tenir compte des limites et politiques de conservation du navigateur mobile ; le parcours d'export/import doit préserver la provenance, l'intégrité, la compatibilité, l'autorisation de la cible et la dernière révision valide. | Cible Web mobile ; `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§14.1–14.11. | Documenté conceptuellement ; format, chiffrement, expiration éventuelle, duplication et validation sur moteur/appareil restent ouverts. | Vérifier persistance navigateur, export non synchronisé, import mauvaise cible, anti-rejeu, contenu falsifié, suppression/fencing et migration. |
 | SAVE-05 | Les données sauvegardées doivent être versionnées afin de permettre une évolution contrôlée des formats. | Exigence d'ingénierie à concevoir. | À concevoir | Tests de migration et de compatibilité de versions. |
 
 ## 6. Interface, ressources et performances
@@ -197,7 +197,7 @@ Le document `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` relie individue
 
 Les écarts documentaires encore ouverts sont explicités :
 - SAVE-02 : les moments sûrs de sauvegarde dépendent des états de jeu et du scénario ;
-- SAVE-04 : le parcours conceptuel export/import et récupération est désormais spécifié dans PERSISTENCE §14 ; les API, quotas, format, chiffrement et tests sur navigateur restent ouverts ;
+- SAVE-04 : le parcours conceptuel export/import et récupération est détaillé dans PERSISTENCE §§14.1–14.11 ; provenance, état non synchronisé, limites des copies externes, autorisation de cible, anti-rejeu et validation métier sont précisés ; API, format, chiffrement, expiration éventuelle, duplication et tests sur navigateur restent ouverts ;
 - NET-06 : une recommandation serveur autoritaire et une frontière de commit de résultat sont documentées ; approbation propriétaire, moteur, topologie, reprise et règles de déconnexion restent ouverts ;
 - NET-09/NET-12 : les règles détaillées de présence, visibilité, blocage, invitations et expiration restent à arbitrer ;
 - NET-13/NET-15 : modèle de menace, gestion des secrets, journaux et durées de conservation restent à préciser.
