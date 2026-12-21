@@ -455,3 +455,16 @@ SAVE-14 formalise ces garanties au niveau des exigences de persistance et compl�
 Ces critères complètent SAVE-03/04/12/13/14 et SYNC-01 à SYNC-24. La politique de rétention des branches et l'atomicité physique restent à arbitrer.
 
 SAVE-15 formalise les garanties de restauration de branche sans recul de tête et complète SAVE-03, SAVE-04, SAVE-12, SAVE-13 et SAVE-14. Les vérifications SYNC-25 à SYNC-29 restent futures et non exécutées.
+
+### 14.11 Traçabilité — compatibilité interversions et migration non destructive
+
+| Garantie | Référence | Critère documentaire | État |
+|---|---|---|---|
+| Dimensions de version séparées (schéma/format, contenu/dépendances, règles, build/capacités client) | Protocole cloud sync §19.1 ; client/services §33.1 ; persistance §20 | SYNC-30/32 ; SAVE-CLIENT-VERSION-01/03 | Règle définie, non testée |
+| Compatibilité évaluée par relation de support explicite, pas par ordre numérique des versions | Protocole §19.2 ; client/services §33.2 | SYNC-30/33 | Règle définie, matrice exacte ouverte (DEC-48) |
+| Données/champs/références inconnus préservés sans interprétation destructive, ou écriture bloquée | Protocole §19.3 ; persistance §20 ; client/services §33.3 | SYNC-31/32/37 ; SAVE-CLIENT-VERSION-02/03 | Règle définie ; capacité de conservation opaque à démontrer |
+| Migration isolée, source et tête préservées, validation métier et reprise idempotente | Protocole §19.4 ; client/services §33.4 ; persistance §§4.4 et 20 | SYNC-33/34 ; SAVE-CLIENT-VERSION-04 | Règle définie, non testée |
+| Ancien appareil et migrations concurrentes contrôlés avant écriture/promotion | Protocole §19.5 ; client/services §33.4 | SYNC-35/36 ; SAVE-CLIENT-VERSION-01/05 | Règle définie, non testée |
+| Downgrade/correction sans recul de tête | Protocole §19.4–19.5 ; persistance §20 ; client/services §33.4 | SYNC-38 ; SAVE-CLIENT-VERSION-06 | Règle définie, non testée |
+
+Cette traçabilité complète SAVE-04, SAVE-12 et SAVE-15. DEC-48 reste ouverte pour la matrice supportée, les politiques de compatibilité, les chaînes/outils de migration et la rétention des sources. Aucun format, calendrier, technologie, test ou POC n'est choisi.
