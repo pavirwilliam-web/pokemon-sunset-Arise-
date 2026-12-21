@@ -1,0 +1,112 @@
+# Modèle de menaces — identité, profils et sauvegardes
+
+**Projet :** Pokémon Sunset Arise  
+**Statut :** analyse documentaire proposée — non approuvée définitivement, non implémentée et non testée.  
+**Portée :** compte, sessions d'authentification, installations, profils, accès aux campagnes et synchronisation des sauvegardes Web/Android.  
+**Hors périmètre :** modèle de menaces Battle Authority déjà séparé ; sécurité du réseau local Android Wi-Fi/Bluetooth, à traiter dans un dossier distinct.
+
+## 1. Objectif et règles de lecture
+
+Ce document identifie les abus susceptibles de compromettre l'identité d'un compte, l'isolation des trois profils, la confidentialité des campagnes ou l'intégrité des sauvegardes.
+
+- Une menace identifiée n'est pas la preuve qu'une vulnérabilité existe.
+- Un contrôle formulé est une exigence de conception, pas une mesure déjà implémentée.
+- Une empreinte de fichier prouve au mieux l'intégrité par rapport à une valeur attendue ; elle ne prouve pas que les données de jeu sont légitimes.
+- Les composants et fournisseurs restent logiques ou candidats. Aucun protocole, fournisseur d'identité, stockage ou mécanisme cryptographique définitif n'est choisi ici.
+- Toute vérification pratique exige un GO spécifique du propriétaire.
+
+## 2. Actifs à protéger
+
+| Actif | Propriété logique | Impact d'une compromission |
+|---|---|---|
+| Identité du compte et méthodes de connexion | Compte/Identité | Prise de contrôle du compte et des profils associés |
+| Sessions et mécanismes de renouvellement | Compte/Identité | Usurpation persistante ou accès après révocation |
+| Association des installations | Compte/Identité | Appareil non autorisé conservant un accès |
+| Métadonnées des profils | Profils | Lecture, création, renommage ou suppression non autorisés |
+| Identifiants et lignées de campagne | Profil | Confusion entre profils ou transfert de progression |
+| Sauvegardes locales et cloud | Profil/Synchronisation | Perte, corruption, rollback ou écrasement |
+| Pokémon, inventaire, monnaie et progression | Profil | Duplication, vol ou altération des ressources |
+| Historique de révisions et opérations | Synchronisation | Rejeu, falsification ou impossibilité de reprise fiable |
+| Données sociales de présence | Session/Présence | Divulgation d'informations privées ou corrélation abusive |
+
+## 3. Acteurs et frontières de confiance
+
+- **Client Web / Android :** environnement contrôlé par l'utilisateur ; ses champs, horloges, caches et déclarations ne sont pas une autorité.
+- **Compte/Identité :** valide l'identité, la session, la révocation et les associations d'installations.
+- **Domaine Profils :** contrôle l'appartenance, le quota, les droits et le cycle de vie des profils.
+- **Domaine Synchronisation/Sauvegarde :** valide les révisions, leur parenté, leur intégrité, leur compatibilité et leur promotion.
+- **Services sociaux :** ne reçoivent que les attributs publics explicitement autorisés.
+- **Opérateurs et chaîne de livraison :** accès privilégié à encadrer, journaliser et limiter.
+- **Réseau :** considéré comme non fiable ; un identifiant opaque ou un canal chiffré ne remplace pas l'autorisation métier.
+
+## 4. Scénarios de menace
+
+| ID | Scénario | Conséquence redoutée | Contrôle requis / preuve future |
+|---|---|---|---|
+| TH-IDP-01 | Vol ou réutilisation d'une preuve de session | Prise de contrôle d'une session | Sessions révocables, durée et renouvellement définis, protection contre rejeu ; vérifier qu'une preuve révoquée est refusée |
+| TH-IDP-02 | Révocation d'une session ou installation non propagée | Appareil révoqué continuant d'accéder au compte | Révocation vérifiée côté autorité à chaque opération sensible ; vérifier les accès après révocation et reconnexion |
+| TH-IDP-03 | Confusion entre compte, profil et installation | Accès à un profil non possédé | Autorisation par relation compte-profil et état d'installation, jamais par identifiant fourni seul ; tests croisés entre comptes |
+| TH-IDP-04 | Énumération de comptes lors de connexion/récupération | Découverte d'identifiants ou d'existence de comptes | Réponses publiques uniformes, limitation de débit et procédure de récupération résistante à l'énumération |
+| TH-IDP-05 | Liaison frauduleuse d'une identité externe ou d'un nouvel appareil | Ajout d'un moyen de connexion contrôlé par un tiers | Preuve récente et explicite du titulaire, notification et possibilité de révocation ; vérifier les parcours de liaison |
+| TH-IDP-06 | Opération sensible acceptée depuis un client obsolète ou compromis | Contournement de règles ou de contrôles de sécurité | Version minimale/compatibilité et validation serveur des opérations ; vérifier refus des versions interdites |
+| TH-PRO-01 | Accès direct à un profil en changeant son identifiant | Lecture ou modification d'une autre campagne | Contrôle d'appartenance à chaque lecture/écriture ; tests IDOR entre comptes et profils |
+| TH-PRO-02 | Créations concurrentes contournant la limite de trois profils | Quatrième profil ou état incohérent | Quota appliqué atomiquement dans le domaine propriétaire ; test de concurrence après GO |
+| TH-PRO-03 | Suppression ou renommage appliqué au mauvais profil | Perte ou corruption d'une autre campagne | Ciblage par identifiant immuable, confirmation explicite et vérification d'appartenance ; tests de séparation |
+| TH-PRO-04 | Présence sociale ou notification contenant des données de campagne | Fuite de quêtes, équipe, inventaire ou progression | Liste blanche stricte des champs et projections distinctes ; inspection de réponses, événements, erreurs et notifications |
+| TH-SAV-01 | Téléversement d'une sauvegarde pour le mauvais compte/profil | Substitution de campagne ou écrasement de données | Vérifier compte, profil, lignée et révision parente côté service ; tests de permutations d'identifiants |
+| TH-SAV-02 | Rejeu d'une promotion de sauvegarde après réponse perdue | Double promotion ou effets répétés | Identifiant d'opération stable, statut durable et idempotence ; test de répétition après commit |
+| TH-SAV-03 | Rollback vers une ancienne révision valide mais obsolète | Perte de progression ou réintroduction de ressources dépensées | Parenté et tête courante contrôlées ; restauration comme nouvelle révision, sans recul silencieux |
+| TH-SAV-04 | Sauvegarde partielle/corrompue promue comme tête cloud | Perte de la dernière sauvegarde récupérable | Candidate séparée, validation complète et promotion atomique ; tests de coupure et corruption |
+| TH-SAV-05 | Import d'une sauvegarde manipulée avec ressources illégitimes | Pokémon, monnaie, objets ou progression non légitimes | Validation métier des champs sensibles ; ne pas considérer le hash comme preuve de légitimité |
+| TH-SAV-06 | Deux appareils écrivent à partir de la même révision | Écrasement concurrent ou duplication | Contrôle de parenté/concurrence et conflit explicite ; scénarios multi-appareils et hors ligne |
+| TH-SAV-07 | Fuite de sauvegarde ou export vers un autre profil | Divulgation ou transplantation de campagne | Contrôle du profil cible, aperçu, séparation des lignées et absence de secrets dans l'export ; tests de mauvaise cible |
+| TH-OPS-01 | Accès opérateur ou outil d'administration trop large | Lecture ou altération massive de données | Moindre privilège, séparation des environnements, accès temporaire et journal d'audit ; revue des rôles |
+| TH-OPS-02 | Journaux, sauvegardes ou exports contiennent des secrets | Exposition secondaire de comptes et données privées | Classification, minimisation, masquage et rétention limitée ; inspection des journaux et artefacts |
+| TH-OPS-03 | Compromission de la chaîne de build ou d'une dépendance | Client malveillant ou fuite de secrets | Provenance, dépendances contrôlées, secrets hors client et processus de publication vérifiable ; audit de chaîne |
+
+## 5. Contrôles transversaux à conserver dans l'architecture
+
+1. **Autorisation objet par objet :** vérifier compte, profil, installation, session et opération ; aucun identifiant n'est un droit.
+2. **Autorité par domaine :** Compte possède l'identité ; Profils possède les relations et le quota ; Profil possède la campagne ; Synchronisation possède la promotion des révisions.
+3. **Séparation des données :** présence sociale, notifications, diagnostics et sauvegardes ont des projections distinctes.
+4. **Révocation effective :** une session ou installation révoquée ne doit pas conserver un droit par cache ou jeton non contrôlé.
+5. **Idempotence et concurrence :** toute opération durable possède une clé stable, un statut consultable et une règle de conflit.
+6. **Protection contre rollback :** la restauration crée une nouvelle révision et ne déplace pas silencieusement la tête vers le passé.
+7. **Validation sémantique :** les ressources et conséquences de jeu sont validées par leur domaine métier, pas seulement par la structure ou le hash.
+8. **Minimisation :** ne pas journaliser de secrets, jetons, sauvegardes intégrales ou données privées sans nécessité strictement justifiée.
+9. **Compatibilité contrôlée :** versions de client, schéma, contenu et règles sont vérifiées avant écriture.
+10. **Récupération :** préserver une dernière révision valide et définir les effets de chaque échec avant mise en production.
+
+## 6. Vérifications futures proposées
+
+| ID | Vérification | Critère de réussite | Prérequis |
+|---|---|---|---|
+| SEC-ID-01 | Matrice d'autorisation compte/profil/installation | Toute lecture/écriture croisée non autorisée est refusée | Contrats d'identité et profils approuvés |
+| SEC-ID-02 | Révocation et renouvellement | Une preuve révoquée ne peut plus réaliser d'opération protégée | Politique de session décidée |
+| SEC-ID-03 | Quota de trois profils sous concurrence | Aucun compte ne dépasse trois profils actifs | Stockage et transaction candidats sélectionnés |
+| SEC-ID-04 | Isolation des profils et des campagnes | Aucune opération n'affecte un profil voisin ou d'un autre compte | Fixtures de profils approuvées |
+| SEC-ID-05 | Révision, rejeu et rollback | Une répétition ne duplique pas l'effet ; une ancienne tête ne remplace pas la tête courante | Contrat de synchronisation et stockage candidats |
+| SEC-ID-06 | Sauvegarde corrompue et interruption | La tête valide précédente reste récupérable | Format et pipeline de sauvegarde disponibles |
+| SEC-ID-07 | Import/export et mauvaise cible | Import refusé ou isolé sans écrasement d'un autre profil | Parcours d'import approuvé |
+| SEC-ID-08 | Fuites par présence, erreurs et journaux | Aucun champ privé ou secret n'apparaît dans les canaux inspectés | Classification et politique de journalisation définies |
+| SEC-ID-09 | Compatibilité et contenu falsifié | Versions incompatibles et états métier invalides sont rejetés | Règles et versions épinglées |
+| SEC-ID-10 | Revue des privilèges opérateur et de la chaîne de livraison | Accès et provenance sont justifiés, minimaux et traçables | Processus opérationnel défini |
+
+## 7. Dépendances et questions non résolues
+
+- Fournisseur et méthode d'authentification, récupération, liaison et authentification renforcée.
+- Durée de session, renouvellement, révocation, détection d'abus et politique multi-appareils.
+- Modèle exact des installations et appareils associés.
+- Stockage et mécanisme transactionnel pour le quota de trois profils.
+- Stratégie d'écriture simultanée, bail éventuel et fonctionnement hors ligne.
+- Format, chiffrement, empreinte, rétention et export des sauvegardes.
+- Politique de suppression de compte/profil et obligations applicables.
+- Classification des journaux, accès opérateur, support et conservation.
+- Sécurité du réseau local Android Wi-Fi/Bluetooth, hors de cette analyse.
+
+## 8. Statut
+
+**Documenté :** actifs, frontières de confiance, 20 scénarios de menace, contrôles conceptuels et 10 vérifications futures proposés.  
+**À arbitrer :** mécanismes concrets, politiques de session, stockage, rétention, accès opérateur et exigences dépendant des appareils cibles.  
+**Non réalisé :** aucun audit dynamique, test d'intrusion, fuzzing, test de concurrence, POC, code, intégration ou déploiement.  
+**Autorisation :** ce document n'autorise aucune vérification pratique. Les SEC-ID-01 à SEC-ID-10 nécessitent un GO distinct du propriétaire. La sécurité Wi-Fi/Bluetooth local reste à analyser séparément.
