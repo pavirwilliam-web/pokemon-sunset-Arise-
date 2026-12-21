@@ -143,6 +143,21 @@ Invariants:
 - A world transition must not leave the campaign with an invalid map/position pair.
 - Spawned entities and temporary events require explicit persistence/expiry semantics; they are not all automatically saved.
 
+### 4.3.1 Encounter, mass-outbreak and spawned-entity lifecycle
+
+**Owner:** Campaign / Profile for campaign-specific active/completed occurrence state; Content Catalogue for eligible species, placement and encounter definitions. Runtime presence may be ephemeral until a gameplay outcome requires a durable campaign fact.
+
+The approved B2 encounter specification distinguishes grass encounters, visible map Pokémon and trainer detection; visible wild Pokémon can be captured directly without entering battle. B2 also defines mass outbreaks at specific island locations: one species per outbreak, a seven-minute duration, at most twelve simultaneous individuals, and a replacement individual fifteen seconds after a capture while the outbreak remains active. Trigger probability and renewal after an outbreak ends remain open.
+
+The current logical model does not yet define:
+- a stable identity and uniqueness scope for each outbreak occurrence, distinct from its reusable content/placement definition;
+- stable identity and lifecycle linkage for each spawned individual, including the relationship between a visible individual, its battle/capture attempt and its resulting captured Pokémon instance;
+- which spawn/position/runtime facts are ephemeral versus which outcomes must be recorded durably in campaign state;
+- expiry, interruption, reconnect and save/restore behavior for an outbreak and its pending replenishment, without assuming that a seven-minute runtime is necessarily persisted across offline or reload boundaries;
+- idempotent handling of capture and replacement so retries cannot capture the same individual twice or create duplicate replacements.
+
+These are model/persistence gaps, not permission to alter the approved gameplay values. Do not infer a new spawn count, timer policy, respawn rule, persistence duration or physical key. The content catalogue and the campaign-owned occurrence/instance state must remain separate.
+
 ### 4.3 WorldContentDefinition
 
 **Owner:** Content Catalogue / release.
