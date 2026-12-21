@@ -50,7 +50,8 @@ Cette matrice exprime les permissions métier. Les rôles techniques, scopes et 
 ### 4.1 Création de compte et ouverture de session
 
 - Vérifier la preuve d'authentification avec le mécanisme retenu.
-- Ne jamais révéler si une adresse ou un identifiant est déjà enregistré au-delà des réponses publiques décidées.
+- Ne jamais révéler si une adresse ou un identifiant est déjà enregistré au-delà des réponses publiques décidées ; les réponses observables des parcours publics doivent être résistantes à l'énumération.
+- Appliquer des contrôles anti-abus et de limitation de débit aux parcours de connexion, récupération, vérification et liaison ; les seuils, fenêtres et mécanismes restent à arbitrer et mesurer.
 - Créer un contexte de session associé au compte authentifié, à l'installation et au contexte client minimal nécessaire.
 - Ne jamais accepter un `account_id` envoyé par le client comme preuve d'identité.
 - Ne pas inclure de secret d'authentification dans les journaux, erreurs, URL ou données analytiques.
@@ -85,19 +86,24 @@ Un identifiant de profil deviné, copié depuis un autre appareil ou reçu via u
 
 ### 4.5 Installations et révocation
 
-- Une installation est associée à un compte après authentification réussie.
+- Une installation est associée à un compte après authentification réussie et validation explicite de la liaison.
+- Toute liaison/déliaison d'identité ou association d'un nouvel appareil exige une preuve récente du contrôle du compte, renforcée par un facteur ou une confirmation indépendante lorsque disponible ; une session persistante seule ne suffit pas pour une opération sensible.
+- Le titulaire reçoit une notification de sécurité par un canal déjà vérifié lorsque cela est possible, et dispose d'un parcours pour annuler/révoquer une liaison non reconnue.
+- La liaison reste en état en attente tant que les confirmations requises ne sont pas terminées ; aucune nouvelle identité ou installation ne devient un moyen d'accès actif avant cette transition.
 - Le compte peut consulter des métadonnées minimales de ses installations et demander la révocation d'une installation autorisée.
-- Une révocation doit empêcher l'installation concernée d'ouvrir de nouvelles sessions protégées ; l'invalidation des sessions déjà émises doit suivre une politique de propagation à définir.
+- Une révocation doit empêcher l'installation concernée d'ouvrir de nouvelles sessions protégées ; l'invalidation des sessions déjà émises suit la règle de linéarisation de la section 5 et une propagation contrôlée.
 - Une installation révoquée ne peut pas supprimer ou réinitialiser les profils.
 - L'identifiant d'installation ne constitue pas à lui seul un facteur d'authentification.
+- Le niveau de preuve renforcée, les canaux de confirmation et les exceptions de récupération restent à arbitrer par le propriétaire.
 
 ### 4.6 Sessions et renouvellement
 
 - Les sessions ont une durée de validité et un état contrôlé par le service.
 - Le renouvellement ne peut être accepté qu'à partir d'une preuve de renouvellement valide et non révoquée.
 - La rotation, la détection de réutilisation, l'expiration, la révocation et la propagation entre services doivent être spécifiées avant implémentation.
+- Une révocation possède une version/époque ou un état d'autorité monotone consulté au point d'effet des opérations sensibles ; un cache client ou un jeton non revérifié ne peut prolonger un droit révoqué.
 - Les erreurs d'authentification ne doivent pas divulguer de secrets ni d'informations internes.
-- Les délais de propagation de révocation et les garanties hors ligne restent des décisions ouvertes.
+- Les délais chiffrés de propagation, les durées de session et les garanties hors ligne restent des décisions ouvertes.
 
 ## 5. Concurrence, répétition et changement d'état
 
@@ -109,6 +115,14 @@ Toute commande qui modifie durablement un compte, un profil ou une installation 
 - le résultat explicite et corrélable.
 
 Le service doit vérifier les droits et les préconditions au point d'effet. Une répétition ne doit pas exécuter deux fois la même mutation. Une modification concurrente doit être rejetée ou signalée comme conflit ; elle ne doit pas écraser silencieusement un état plus récent.
+
+### 5.1 Point de linéarisation entre révocation et opérations en cours
+
+- La révocation devient effective au point durable où l'autorité de session/installation enregistre le nouvel état ou la nouvelle époque de révocation.
+- Toute opération protégée qui n'a pas encore franchi son point de commit durable doit revérifier l'état d'autorisation immédiatement avant son effet irréversible. Si la révocation est déjà effective, l'opération est rejetée ou arrêtée avant cet effet.
+- Une opération dont le commit durable a été validé avant la révocation reste commise ; elle ne doit pas être rejouée ni annulée implicitement. Son statut doit rester consultable.
+- Pour une opération multi-domaines/saga, chaque étape durable vérifie l'époque d'autorisation ; après révocation, aucune nouvelle étape protégée ne peut être lancée. Une procédure de reprise/compensation documentée traite l'opération partielle sans recréer le droit révoqué.
+- Le propriétaire logique de la ressource décide du commit final ; la propagation technique de l'époque et les garanties transactionnelles sont définies en P2/P4, sans seuil de délai inventé.
 
 ## 6. Erreurs et réponses minimales
 
@@ -123,14 +137,15 @@ Les réponses doivent distinguer, sans fuite d'information :
 - opération déjà traitée ;
 - indisponibilité temporaire.
 
-Pour limiter l'énumération, « inexistant » et « appartenant à un autre compte » peuvent devoir produire une réponse publique identique. La politique exacte doit être fixée selon les parcours de compte.
+Pour les parcours publics, les cas « identifiant inexistant », « identifiant existant mais preuve invalide » et « compte temporairement limité » ne doivent pas permettre une énumération par différence de contenu, de code public ou d'effet secondaire observable. Une limitation de débit/anti-abus doit compléter l'uniformité des réponses. Les mécanismes et seuils restent à définir sans imposer de blocage permanent du compte qui pourrait être détourné en déni de service.
 
 ## 7. Journalisation et confidentialité
 
-- Journaliser les événements de sécurité nécessaires : ouverture/fermeture de session, renouvellement, révocation, refus d'accès, changement de profil et opérations administratives.
-- Associer les événements à des identifiants de corrélation et aux identifiants internes minimaux.
-- Ne jamais journaliser mots de passe, jetons, secrets de renouvellement ou sauvegardes complètes.
-- Restreindre l'accès aux journaux, définir leur rétention et protéger leur intégrité.
+- Journaliser les événements de sécurité nécessaires : ouverture/fermeture de session, renouvellement, révocation, liaison/déliaison d'identité, ajout/révocation d'installation, refus d'accès, changement de profil et opérations administratives.
+- Associer les événements à un identifiant d'acteur/service, des identifiants de compte/profil minimisés ou pseudonymisés selon le besoin, l'opération, la décision, le motif, la corrélation et l'horodatage serveur.
+- Ne jamais journaliser mots de passe, jetons, secrets de renouvellement, preuves d'authentification, sauvegardes complètes ou contenus privés de campagne.
+- Restreindre l'accès aux journaux, définir leur rétention et protéger leur intégrité contre l'altération/suppression ; les accès aux journaux sont eux-mêmes journalisés et révisables.
+- Les accès de support sont just-in-time, temporaires, limités à un dossier et à une ressource, motivés et audités ; aucun accès permanent général aux profils/sauvegardes n'est implicite. Tout accès au contenu privé requiert une politique et un arbitrage explicites du propriétaire ; une procédure d'urgence éventuelle doit être limitée, alertée et revue.
 - Éviter de placer des données privées de campagne dans les événements de présence ou les diagnostics clients.
 
 ## 8. Cas de contrôle à couvrir avant validation pratique
@@ -154,14 +169,16 @@ Ces cas sont des exigences de validation futures, pas des tests exécutés.
 ## 9. Décisions toujours ouvertes
 
 1. Fournisseur et méthode d'identité (mot de passe, fournisseur tiers, passkeys ou combinaison).
-2. Politique de récupération et d'association/dissociation des identités.
-3. Durées de session, renouvellement, rotation et délai maximal de révocation.
-4. Modèle de rôles internes et procédure d'accès de support.
-5. Politique de suppression, archivage, récupération et rétention des profils.
-6. Traitement du quota en cas de suppression différée ou de restauration.
-7. Mécanismes techniques de concurrence, transactions et déduplication.
-8. Politique hors ligne : opérations autorisées localement et revalidation à la reconnexion.
-9. Protection des données, export et suppression du compte selon les obligations applicables.
+2. Politique de récupération de compte, facteurs de récupération, preuves, délais, notifications et révocation des sessions existantes.
+3. Niveau exact de preuve renforcée pour liaison/déliaison d'identité et ajout d'appareil, canaux de confirmation et exceptions.
+4. Durées de session, renouvellement, rotation, seuils anti-abus et délai maximal de propagation de révocation.
+5. Modèle de rôles internes, périmètre de support, approbation, durée d'accès et politique break-glass.
+6. Version minimale client/contrat par opération sensible, fenêtre de dépréciation et parcours de mise à niveau ; les opérations de récupération doivent rester explicitement cadrées.
+7. Politique de suppression, archivage, récupération et rétention des profils.
+8. Table de comptabilisation du quota : quels états consomment une place parmi les trois et à quel état exact une place est libérée ; aucune libération implicite n'est permise.
+9. Mécanismes techniques de concurrence, transactions, époque de révocation et durée de conservation des statuts d'idempotence.
+10. Politique hors ligne : opérations autorisées localement et revalidation à la reconnexion.
+11. Protection des données, export et suppression du compte selon les obligations applicables.
 
 Aucun fournisseur, protocole, stockage, format de jeton ou durée chiffrée n'est sélectionné ici.
 
@@ -171,3 +188,10 @@ Le contrat rend explicites les règles d'autorisation et les cas de validation a
 
 **Non réalisé :** implémentation, configuration d'identité, schéma physique, API définitive, POC, test de sécurité, test de concurrence, audit externe ou déploiement.  
 **Prérequis restant :** revue de cohérence avec les contrats existants, arbitrage des politiques ouvertes, puis autorisation distincte avant toute validation pratique.
+
+
+## 11. Complément documentaire après revue IA2 — 21 décembre 2026
+
+Les réserves IDP-REV-01 à IDP-REV-07 et IDP-REV-09 ont été traduites en exigences conceptuelles plus explicites dans les sections 4.1, 4.5, 4.6, 5.1, 6, 7 et 9 : preuve récente pour liaison sensible, anti-énumération et limitation de débit, linéarisation révocation/opérations en vol, support temporaire et audité, compatibilité client par opération, politique explicite de quota/cycle de vie, journalisation minimisée et matrice d'idempotence à compléter. IDP-REV-08 reste à traiter dans une spécification dédiée de récupération ; IDP-REV-10 demeure un risque transversal de chaîne de livraison ; IDP-REV-11 relève de la sécurité locale Android, hors de ce contrat.
+
+Ces ajouts n'arbitrent pas les choix réservés au propriétaire : fournisseur d'identité, facteurs exacts, seuils, politique de support, versions minimales, cycle de vie/quota et rétention restent ouverts. Aucun test, audit dynamique ou implémentation n'a été réalisé.
