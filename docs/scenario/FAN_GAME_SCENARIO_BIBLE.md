@@ -33,6 +33,10 @@ Le tournoi et son arc narratif commencent uniquement lorsque les trois barres de
 
 Le passage présentant Cynthia comme la seule source de soins au début et indiquant que toute défaite ramène au dispensaire de son laboratoire est supprimé conformément à la demande du propriétaire. **Au début de l'aventure, le héros arrive au marché central d'Unovar et se fait soigner auprès d'un soigneur du marché.** Cynthia conserve ses autres rôles (professeure/archéologue, remise du premier Pokémon et quêtes) mais n'est pas la soigneuse du héros. La règle de soin après une défaite contre Luc à la sortie d'Unovar (retour au centre-ville, auprès du soigneur du marché, contre des Poké $) reste cohérente. Cette décision ne généralise pas le retour au marché à toutes les défaites ultérieures et ne fixe pas de tarif supplémentaire.
 
+## Décision canonique validée par le propriétaire — 21 décembre 2026 — Amnésie et retour d'Arceus
+
+Mewtwo Obscur a effacé la mémoire d'Arceus à l'aide des **Zarbi**. Cette amnésie dure jusqu'à la fin du jeu. Arceus ne revient qu'après le combat contre Mewtwo, une fois que le héros est parvenu à le convaincre ; il arrive alors en retrouvant **l'intégralité de ses souvenirs et de ses pouvoirs**. Le procédé exact d'effacement et les modalités de restauration ne sont pas précisés et ne doivent pas être inventés.
+
 ## Repère sur la carte illustrée (PDF, page 4)
 
 La carte représente une île entourée par une route en anneau, avec les cinq villes périphériques : **Unovar**, **Johtomne**, **Hoéna**, **Cantoroc** et **Sinneige**. Le **Grand Coliseum** est indiqué au sud-est du littoral comme étant en travaux. Les repères intérieurs lisibles sur l'illustration comprennent notamment le **Sanctuaire**, le **Désert**, le **Lac**, **Serpente-Eau**, **Zarude**, **Ogerpon**, **Volcanion**, **Bamboiselle**, **Ékaïser**, **Zeraora**, ainsi que les plaques/temples **Psy**, **Roche**, **Spectre**, **Insecte**, **Acier**, **Glace** et **Dragon englouti**. Cette description n'ajoute pas de géométrie ni d'ordre de progression qui ne soit pas explicitement donné dans le document.
@@ -342,9 +346,11 @@ et se termine par un combat contre un Pokémon sauvage gardien de la plaque.
 (Dialga, Palkia et Giratina) deviennent accessibles lorsque le héros atteint l'Île Centrale ;
 elles ne sont pas accessibles dès le prologue, avant l'accès à cette zone.
 
-**Note canonique — DEC-SC-09 (21 décembre 2026) :** Arceus ignore l'identité de
-son geôlier en raison d'une perte de mémoire. L'origine, le mécanisme, l'étendue et la
-durée de cette perte de mémoire ne sont pas précisés par la décision.
+**Note canonique — DEC-SC-09 (21 décembre 2026) :** Mewtwo Obscur a effacé
+la mémoire d'Arceus à l'aide des Zarbi. Son amnésie dure jusqu'à la fin du jeu.
+Après le combat, lorsque le héros parvient à convaincre Mewtwo, Arceus arrive et
+retrouve l'intégralité de ses souvenirs et de ses pouvoirs. Le procédé exact
+d'effacement et les modalités de restauration ne sont pas détaillés.
 
 Trois stèles originelles, dans les temples de Dialga, de Palkia et de Giratina, sont
 accessibles dès le début de l’aventure. Celle de Giratina mentionne Percupio, l’ancêtre de
