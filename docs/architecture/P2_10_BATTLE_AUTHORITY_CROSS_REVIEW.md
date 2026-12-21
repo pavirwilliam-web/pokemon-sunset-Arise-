@@ -85,12 +85,12 @@ Le contrat Battle Authority ne doit pas verrouiller ces quatre points. Les fixtu
 
 ## 6. État réel de CR-10 / BA-06
 
-Le pack de fixtures a progressé jusqu'à V1.9 ; les sections 10–15 ajoutent des fixtures protocolaires CR-01 à CR-10 et des cas B1–B8 représentatifs. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
+Le pack de fixtures a progressé jusqu'à V1.10 ; les sections 10–16 ajoutent des fixtures protocolaires CR-01 à CR-10 et des cas B1–B8 représentatifs. Les fixtures source-dérivées et protocolaires sont des attentes documentaires, non des tests exécutés.
 
 **Couverture déjà documentée :**
 - B1 : niveaux Primas N=97–100, combat simple/double, sélection Prima 3v3 et restrictions/trigger Dominant ; le boost statique et l'entrée de l'allié restent dépendants du contenu ou d'un choix technique.
-- B2 : K.-O. simultané, défaite équipe complète, dresseur déjà battu et sauvegarde sur état stable.
-- B3 : Potion/action, objet sans effet, action distincte en double et blocage soin contre Dominant.
+- B2 : déclencheurs distincts herbes/visibles/dresseurs/Dominants, échec et interdiction de capture, absence de Ball, égalité/K.-O. simultané, restrictions boss/gardiens, retour et persistance ; la séquence tactique complète reste à spécifier.
+- B3 : familles PV/PP/rappel/statut/confusion/boost/fuite, valeurs exactes additionnelles, cibles de réserve, ordre objet-avant-attaques, plafonds sans effet et exclusions ; disponibilité finale des objets reste séparée.
 - B4 : exemples explicites de réserve 1 000 EXP, vecteurs 4 339 EXP, participation après remplacement, Pokémon K.-O., six participants, réservistes sans EV et Multi Exp désactivé ; propositions d'arrondi clairement conditionnelles.
 - B5 : frontière d'observation du profil IA par défaut ; scouting avancé reste bloqué en attente de décision propriétaire.
 - B6 : vecteurs de capture en combat sans capture critique et exemples numériques de capture directe.
@@ -99,8 +99,8 @@ Le pack de fixtures a progressé jusqu'à V1.9 ; les sections 10–15 ajoutent d
 
 **Couverture encore à compléter :**
 - B1 : compléter les formats/restrictions si de nouveaux cas source l'exigent ; les cas simples, doubles, Prima 3v3 et Dominant principaux ont déjà des fixtures représentatives.
-- B2 : séquence tactique complète d'un tour, ordonnancement des commandes, changements, K.-O. et fin de combat.
-- B3 : couverture exhaustive de toutes les familles/variantes d'objets et de leurs cibles.
+- B2 : séquence tactique complète d'un tour, ordre précis des commandes, changements, résolution détaillée des K.-O. et calendrier des événements/animations ; ces éléments ne sont pas définis assez précisément dans B2 pour créer des attentes normatives sans décision supplémentaire.
+- B3 : disponibilité finale des objets dans Sunset Arise, décisions d'amitié et couverture ligne par ligne de tout catalogue projet final ; les familles fonctionnelles et effets de référence sont maintenant mieux couverts.
 - B5 : décision propriétaire sur scouting avancé, puis fixture si cette option est retenue ; profils tactiques et benchmark de force restent un travail distinct.
 - B7/B8 : étendre les fixtures représentatives à la matrice exhaustive espèce/forme, gemmes, formes et cas spéciaux ; les assets et la disponibilité Pokédex restent séparés.
 - Données de scénario, espèces régionales, équipes de dresseurs et Dominants spécifiques : toujours bloquées par les fichiers du propriétaire.
@@ -191,3 +191,8 @@ Le pack V1.7 élargit B2 et B3 ; le pack V1.8 ajoute des cas B8 sur le timing et
 ### Mise à jour V1.9 — actualisation B4/B5 et chronologie EXP
 
 Les SHA B4 et B5 ont été rafraîchis après des modifications de leurs sources par Lia numéro deux. B5 §8.2 confirme désormais explicitement que la connaissance préalable de l'équipe complète n'est possible que par un scouting approuvé et déclaré dans les données de rencontre ; la fixture d'observation par défaut reste valide. B4 clarifie la participation pour chaque K.-O., l'absence de gain rétroactif pour les entrants tardifs et l'usage de l'EXP du participant ayant porté le K.-O. comme base de réserve même s'il a été remplacé, tant qu'il n'est pas K.-O. Des fixtures V1.9 documentent ces cas et distinguent les propositions d'arrondi/s=1/chronologie des règles approuvées. Aucun arbitrage B4 n'est considéré approuvé par cette mise à jour ; aucun test n'a été exécuté.
+
+
+### Mise à jour V1.10 — extension B2/B3
+
+Les fixtures §16 du pack V1.10 renforcent la couverture B2 des déclencheurs de rencontre, captures échouées/interdites, égalité, boss/gardiens et persistance, ainsi que B3 des effets exacts PV/PP/rappels/statuts/boosts, cibles et exclusions. BA-06 reste ouvert : le séquencement tactique complet n'est pas spécifié, l'inventaire final du projet n'est pas arrêté et les matrices B7/B8 restent à étendre. Aucun test n'a été exécuté.
