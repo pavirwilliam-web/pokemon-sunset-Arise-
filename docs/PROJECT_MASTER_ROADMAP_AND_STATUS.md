@@ -267,3 +267,12 @@ Ces fixtures sont dérivées des SHA sources indiqués dans le pack. Elles défi
 Le pack de fixtures V1.2 ajoute `BA-FX-B5-OBSERVATION-DEFAULT-01`, fondé sur B5 §§1.4, 8.2 et 9–10 : l'IA par défaut ne reçoit que l'état courant et les informations effectivement visibles/révélées ou explicitement autorisées. Le cas d'une connaissance préalable complète de l'équipe reste bloqué en attente de la décision propriétaire sur le scouting avancé. Le catalogue CR-10 référence la fixture.
 
 **État :** BA-06 est partiellement avancé ; les pondérations, la qualité tactique et les benchmarks de l'IA ne sont pas évalués. Aucun test pratique n'a été exécuté. P2.10 reste ouverte et P2 reste 4/19.
+
+
+## 19. Extension des fixtures Battle Authority B7/B8 — 21 décembre 2026
+
+Le pack V1.3 et le catalogue CR-10 incluent des fixtures représentatives des transformations : exception Méga de Rayquaza, limite d'une Méga-Évolution par Dresseur, déclenchements automatiques de Primo-Kyogre et Primo-Groudon, coexistence Méga/Primo, compatibilité de Floette Éternelle versus Floette ordinaire, Zygarde Forme Parfaite et choix de variante X/Y par la gemme.
+
+Ces cas contrôlent des règles mécaniques documentées ; ils ne prouvent pas la disponibilité des espèces dans le Pokédex régional, l'exhaustivité du catalogue de formes, les droits/assets, les animations ou le runtime. La couverture B7/B8 reste partielle.
+
+**État officiel :** BA-06 reste ouvert ; P2.10 non clôturée ; P2 reste 4/19. Aucun test pratique n'a été exécuté.
