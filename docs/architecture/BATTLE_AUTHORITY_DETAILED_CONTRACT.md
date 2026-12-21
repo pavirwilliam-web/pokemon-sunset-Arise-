@@ -281,7 +281,7 @@ Les métriques opérationnelles peuvent compter latences, erreurs, files, repris
 
 ## 14. Corpus de conformité et critères d'acceptation (CR-10)
 
-Le catalogue CR-10 est maintenu dans [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et ses fixtures source-dérivées/protocolaires, avec versions/empreintes, dans [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) (V1.10). Les cas B2/B3 ont été étendus aux déclencheurs/captures/retours et aux effets nommés d'objets ; la séquence tactique complète B2, l'inventaire final B3, la matrice complète B7/B8 et les dépendances du propriétaire restent à compléter avant de considérer BA-06 clos.
+Le catalogue CR-10 est maintenu dans [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) et ses fixtures source-dérivées/protocolaires, avec versions/empreintes, dans [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) (V1.11). Les cas B2/B3 ont été étendus aux déclencheurs/captures/retours et aux effets nommés d'objets ; les cas B7/B8 couvrent désormais davantage de préconditions, d'interactions météo/états et de transformations. La séquence tactique complète B2, l'inventaire final B3, le catalogue exhaustif par forme B7/B8 et les dépendances du propriétaire restent à compléter avant de considérer BA-06 clos.
 
 Avant tout POC, préparer un corpus versionné couvrant au minimum :
 
@@ -373,3 +373,10 @@ Le catalogue [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_C
 Le pack [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md) est passé à V1.10. §16 ajoute des cas B2 sur les déclencheurs herbes/visibles/dresseurs/Dominants, les captures échouées ou interdites, le cas sans Ball, l'égalité, les restrictions boss/gardiens et la persistance après retour. Les cas B3 couvrent davantage d'effets exacts PV/PP/rappels/statuts/confusion/boosts, les cibles de réserve, l'ordre de résolution, les plafonds sans effet et les exclusions.
 
 Ces ajouts améliorent la reproductibilité documentaire mais ne ferment pas BA-06. Le détail de l'ordonnancement tactique complet n'est pas défini par B2, l'inventaire final d'objets du projet reste à décider, les matrices B7/B8 doivent encore être étendues et les validations pratiques demeurent interdites sans GO distinct. Aucun test n'a été exécuté.
+
+
+## 20. Mise à jour documentaire — interactions B7/B8 et pack V1.11
+
+Le pack V1.11 ajoute des fixtures B7 pour les préconditions et refus Méga, l'ordre d'action et la Vitesse après transformation, la conservation des données individuelles, la protection de la Méga-Gemme, les statuts, Chute Libre et l'idempotence de l'animation ; les cas Primo couvrent la correspondance des Orbes, l'ordre après pièges et l'indépendance du compteur Méga. B8 est étendu aux priorités des météos spéciales, à l'événement post-Méga, à la persistance des couches d'état, aux changements de forme ordinaires, au refus de cumul non documenté, à Relais, aux attaques en deux tours et aux règles Mega Z.
+
+Cette extension ne ferme pas BA-06. Le catalogue de référence officiel compte 93 entrées selon B7, mais les sources fonctionnelles présentes ne fournissent pas encore une table normalisée exhaustive de chaque forme, gemme, statistiques, types et talent. La disponibilité dans le Pokédex Sunset Arise, les assets/licences et la compatibilité du simulateur restent à vérifier séparément. Aucun test n'a été exécuté.
