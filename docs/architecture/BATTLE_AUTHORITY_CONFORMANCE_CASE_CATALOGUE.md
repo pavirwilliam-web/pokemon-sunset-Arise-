@@ -5,7 +5,8 @@
 **Date:** 21 December 2026  
 **Status:** Documentary catalogue draft; not executable, not run, and not a practical-test authorization.  
 **Contract:** [BATTLE_AUTHORITY_DETAILED_CONTRACT.md](BATTLE_AUTHORITY_DETAILED_CONTRACT.md)  
-**Review remediation:** [BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md](BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md)
+**Review remediation:** [BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md](BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md)  
+**Versioned fixtures:** [BATTLE_AUTHORITY_FIXTURE_PACK_V1.md](BATTLE_AUTHORITY_FIXTURE_PACK_V1.md)
 
 ## 1. Purpose and rules
 
@@ -41,13 +42,13 @@ Rules:
 
 | Case ID | Source | Preconditions / fixture | Action | Expected result | Documentary readiness |
 |---|---|---|---|---|---|
-| BA-GAME-01 | B1 — battle formats and encounter rules | Use approved single, double, special 3v3, and Dominant fixtures from B1; do not fabricate trainer teams. | Admit each encounter type and attempt an action forbidden by its format. | Correct format and team constraints are enforced server-side; illegal formats/actions are rejected. | B1 fixture extraction required; some concrete trainer data belongs to P3. |
+| BA-GAME-01 | B1 — battle formats and encounter rules | Prima level boundary fixtures `BA-FX-B1-PRIMA-097` through `BA-FX-B1-PRIMA-100` from the fixture pack; encounter-format fixture extraction still required. | Admit a Prima encounter at N=97, 98, 99 and 100; also verify simple/double/special 3v3 constraints when corresponding non-story fixtures are available. | Five champion slots use `min(100,N+2)`, sixth uses `min(100,N+3)`; no level exceeds 100; encounter format is enforced server-side. | Prima level formula fixture-ready and owner-approved by B1; trainer/encounter teams and additional format fixtures remain P3/content-dependent. |
 | BA-GAME-02 | B1 — Dominant restrictions | Dominant fixture with the approved rank and battle state. | Attempt capture, item use, or a prohibited major status; then cross the 50% HP threshold. | Capture is blocked; healing items are blocked; major status immunity is enforced; the one-time threshold trigger occurs only once. | Rules are known; exact Dominant data/triggered stat list remain content/owner-dependent where unspecified. |
 | BA-GAME-03 | B2 — adventure battle flow | Versioned encounter fixture with valid player/opponent teams and turn state. | Resolve actions through a complete turn, a switch, a knockout, and battle end. | Turn order and event resolution follow B2; save-state transition and return to exploration are coherent; no duplicate end result. | B2 fixture extraction required. |
 | BA-GAME-04 | B3 — bag item consumes action | Valid battle state with an allowed usable bag item and active Pokémon. | Use the item during the player's turn. | Item is consumed according to B3 and the active Pokémon's action is consumed; client cannot apply the item without server resolution. | B3 item fixture must be selected from the approved catalogue. |
-| BA-GAME-05 | B4 — participant EXP | Fixture with at least two participants, one switched out before the opponent's knockout, and a defined eligible knockout. | Award EXP for that knockout. | Every eligible participant receives 100% of their own individual normal EXP, even if switched out; a fainted Pokémon does not receive EXP for that knockout. | Rule source complete; exact numeric fixture should use B4's numerical vectors and a documented participant-level case. |
-| BA-GAME-06 | B4 — reserve Multi Exp envelope | Multi Exp enabled; one eligible participant delivers the knockout; five eligible team members never entered the field. | Distribute the reserve envelope. | A single 60% envelope based on the knockout participant's awarded EXP is split equally among the five reserves (not 60% each); no reserve EVs are awarded. | Source examples provide 1,000 EXP → 600 total → 120 each; verify final rounding policy remains open. |
-| BA-GAME-07 | B4 — Multi Exp edge cases | Multi Exp enabled; use fixtures with two reserves and with all six Pokémon having participated. | Distribute the reserve envelope. | Two reserves split one 60% envelope equally; if all six participated, no reserve envelope is distributed. | Rule source complete; rounding/remainder behavior remains open. |
+| BA-GAME-05 | B4 — participant EXP | `BA-FX-B4-PARTICIPANT-SWITCHED-01`, `BA-FX-B4-PARTICIPANT-FAINTED-01`, `BA-FX-B4-ALL-SIX-PARTICIPATED-01`. | Award EXP for the defined knockout using each participation state. | Eligible participants each receive their own full individual EXP under Multi Exp; switched-out participants remain eligible; fainted participant receives none for that knockout; six participants means no reserve envelope. | Source-derived fixture IDs and expected rule outcomes documented; the exact individual EXP arithmetic remains governed by B4 §2.3 and its own vectors. |
+| BA-GAME-06 | B4 — reserve Multi Exp envelope | `BA-FX-B4-RESERVE-1000-5` and `BA-FX-B4-RESERVE-1000-2`. | Distribute the source-example reserve envelope. | X=1,000 gives a single 600 EXP envelope; five reserves receive 120 each, or two reserves receive 300 each; no reserve EVs. | Explicit B4 examples captured as versioned fixtures; arithmetic is source-derived. |
+| BA-GAME-07 | B4 — Multi Exp edge cases | `BA-FX-B4-RESERVE-4339-3`, `BA-FX-B4-FLOOR-1003-4`, `BA-FX-B4-FLOOR-4339-2`, `BA-FX-B4-FLOOR-4339-5`, plus participation fixtures. | Apply the explicit 4,339/3 source example and inspect conditional floor/remainder boundary vectors. | The explicit example gives a 2,603 EXP envelope and 867 per reserve under the B4 example; other floor/remainder outputs are conditional on owner approval of B4 §2.2.1. | Source example fixture-ready; conditional arithmetic fixtures are documented but blocked from normative acceptance pending owner decision. |
 | BA-GAME-08 | B5 — opponent AI information boundary | AI observation fixture contains only information legally observable by that opponent. | Ask the AI decision component to choose an action. | Decision input contains no hidden opponent choices, hidden team data, RNG seed, or private state unavailable under B5's information rules. | B5 information model and action fixture extraction required; strategic strength is not tested here. |
 | BA-GAME-09 | B6 — direct overworld capture | Visible wild Pokémon fixture with its level, capture difficulty, Ball level, and Parfum state. | Attempt direct capture without entering battle. | Server uses the approved direct-capture formula and Parfum modifier; no HP/status modifier is imported from battle capture; success/failure consumes resources consistently. | Formula parameters must come from B6; species/zone fixtures depend on P3. |
 | BA-GAME-10 | B6 — battle capture separation | Battle encounter fixture and a direct-overworld capture fixture for the same species. | Run capture resolution through each path. | The two capture systems remain distinct; battle capture uses its approved battle formula, direct capture uses its approved direct-capture formula. | B6 fixture extraction required. |
@@ -59,12 +60,14 @@ Rules:
 The following are deliberately not fabricated:
 
 - Concrete regional species, encounter locations, trainer teams, dialogue, quest triggers, and scenario-specific Dominant data: pending owner scenario/Pokédex files (P1.16/P3).
-- Final Primas level behavior near level 100: owner arbitration required (BA-07).
+- Final Primas level behavior near level 100: resolved by owner-approved B1 §§5.1, 5.3 and 9; fixtures N=97–100 are in the fixture pack. No further owner arbitration is pending for this formula.
 - Final rounding/remainder allocation for the Multi Exp reserve envelope: B4 states that the total must not exceed 60%; exact remainder policy remains to be defined.
 - Exact AI tactical quality threshold and benchmark opponent set: later functional/QA work; this catalogue checks information boundaries and action legality only.
 - Physical storage, broker, simulator, transport, and cryptographic provider: P4/P5 decisions, not assumed here.
 
 ## 5. Exit condition for BA-06
+
+The B1 Prima level boundary and the explicit B4 reserve examples now have source-derived fixture IDs in `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md`. This is partial fixture completion only; the catalogue is not yet complete.
 
 BA-06 can be marked documentary-complete only after:
 1. every case above has a fixture ID and source version/hash;
