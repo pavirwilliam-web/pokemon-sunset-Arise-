@@ -328,3 +328,14 @@ Aucune décision de ce tableau n'est réputée prise par sa publication. Les arb
 ## 17. Mise à jour documentaire DEC-06 — protocole de synchronisation
 
 Le protocole `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` formalise les garanties logiques de synchronisation. Il ne sélectionne pas la stratégie physique de coordination des écritures : comparaison optimiste seule, bail ou mécanisme équivalent restent à comparer. Le contrôle de parenté et la promotion conditionnelle restent obligatoires quel que soit le choix. Aucun seuil, fournisseur, stockage ou délai n'est décidé par cette mise à jour.
+
+
+## 18. DEC-41 — Priorité d'étude et recommandation d'utilisation de DreamMist
+
+- **Orientation propriétaire :** DreamMist (https://dreammist.games) est très fortement recommandé comme projet externe à réutiliser pour les tâches orientées réalisation, afin de faciliter le développement.
+- **Condition préalable :** vérifier la source canonique, la licence, la maintenance, les capacités réelles, les extensions, la compatibilité navigateur/mobile/iPhone, l'export Android, les données/sauvegardes, les systèmes de jeu et les frontières d'intégration.
+- **Analyse seule :** DreamMist n'est pas requis pour les tâches d'analyse documentaire, de comparaison, de revue d'architecture ou de sécurité ; ces travaux doivent rester indépendants.
+- **Relation avec DEC-24/DEC-25 :** DreamMist n'annule pas automatiquement la référence provisoire GDevelop + Nakama + candidat Showdown. L'audit doit établir s'il peut remplacer GDevelop, le compléter, remplacer certains modules, ou ne pas être retenu.
+- **Statut :** priorité d'étude/recommandation forte, mais intégration non décidée et faisabilité non prouvée. La décision finale appartient au propriétaire.
+- **Interdiction maintenue :** aucun clonage, import, code, POC, test, achat ou déploiement n'est autorisé par DEC-41 ; GO distinct requis.
+- **Audit indépendant :** voir `docs/coordination/EXTERNAL_AI_TECHNICAL_AUDIT_BRIEF.md`.
