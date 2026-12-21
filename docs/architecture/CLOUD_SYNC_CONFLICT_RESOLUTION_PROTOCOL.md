@@ -230,3 +230,139 @@ Le cycle complet de suppression/rétention est décrit dans `PERSISTENCE_DELETIO
 La vérification au point durable doit utiliser le mécanisme de coordination/fencing qui sera choisi en P4. Aucun compteur d'époque, verrou, transaction physique ou TTL n'est sélectionné ici. Les états de suppression, les opérations en vol et les durées restent soumis aux décisions DEL-01 à DEL-12 et aux arbitrages propriétaire.
 
 **Statut :** invariant documentaire candidat ; non implémenté et non testé.
+
+
+## 15. Interverrouillage suppression ↔ synchronisation, restauration et migration
+
+Cette section complète la barrière de suppression déjà décrite en section 11 et harmonise le protocole avec :
+- `PERSISTENCE_DELETION_RETENTION_AND_ORPHAN_RECOVERY.md` §§3–5 ;
+- `CLIENT_SERVICE_CONTRACTS.md` §§27 et 28 ;
+- `IDENTITY_PROFILE_AUTHORIZATION_CONTRACT.md` §12 ;
+- `ACCOUNT_PROFILE_AND_CLOUD_SAVE_MODEL.md` §16 ;
+- `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §10 ;
+- `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §§4.2–4.4 et 18.
+
+Les états de synchronisation (`STAGED`, `PROMOTED`, `CONFLICT`, etc.) et les états de suppression du profil (`DELETION_FENCED`, `DELETION_PENDING`, `DELETED`, etc.) sont deux axes distincts. Aucun statut de transfert ou de candidate ne prouve que le profil reste autorisé à écrire.
+
+### 15.1 Ordre logique au point de promotion
+
+La promotion d'une candidate doit vérifier dans une même décision durable cohérente :
+1. session et installation encore autorisées, si l'opération dépend de cette installation ;
+2. propriété et portée du profil ;
+3. état courant du cycle de vie du profil ;
+4. absence d'un fencing de suppression effectif ;
+5. parent/révision attendue toujours égale à la tête cloud ;
+6. intégrité, compatibilité et validation métier requises ;
+7. idempotence de l'opération et résultat durable déjà connu.
+
+Le point de linéarisation de la promotion et celui du fencing doivent être ordonnés par le mécanisme P4 qui sera choisi. La règle métier est sans ambiguïté :
+- si la promotion est durablement commise avant le fencing, son résultat existant reste consultable et la suppression inclut la nouvelle révision dans son inventaire ;
+- si le fencing gagne avant le commit de promotion, la candidate ne peut pas devenir tête, même si son transfert ou son staging a commencé auparavant ;
+- si le résultat du commit est inconnu du client, celui-ci consulte le même `operation_id` avant toute nouvelle action ; il ne crée pas une nouvelle promotion pour contourner l'incertitude.
+
+Une candidate refusée par suppression peut être conservée temporairement comme preuve ou branche selon la politique approuvée, mais elle n'est ni une sauvegarde active ni une branche récupérable accessible au joueur par défaut.
+
+### 15.2 Matrice de course entre synchronisation et suppression
+
+| Situation | Résultat contractuel exigé | Action interdite |
+|---|---|---|
+| Upload non commencé, profil déjà fenced | Refuser l'opération protégée | Commencer un transfert en vue d'une promotion |
+| Upload en cours, fencing effectif avant promotion | Arrêter ou terminer le transfert sans promotion ; statut consultable | Promouvoir la candidate après fencing |
+| Candidate `STAGED`, puis fencing | Bloquer la promotion ; classer la candidate pour inventaire/rétention | Interpréter `STAGED` comme droit acquis |
+| Promotion commise avant fencing, réponse perdue | Retourner le résultat initial au même identifiant ; inclure la révision dans le périmètre de suppression | Rejouer comme nouvelle mutation ou nier le commit |
+| Deux appareils en concurrence avec suppression | Une seule décision ordonnée entre promotion(s) et fencing ; toute promotion post-fencing est refusée | Laisser une branche hors ligne gagner sur la seule base de son horodatage |
+| Événement de sync retardé après fencing | Relecture de l'état autoritaire puis rejet/neutralisation de la mutation obsolète | Appliquer l'événement comme autorité suffisante |
+| Révocation d'installation seule | Bloquer les opérations de cette installation selon la politique de révocation ; ne pas supprimer le profil | Étendre la révocation à tous les appareils/profils sans demande distincte |
+| Suppression d'un autre profil du compte | Continuer à autoriser le profil frère si son propre état le permet | Propager le fencing au mauvais profil |
+| Suppression de compte | Appliquer la portée compte, puis les profils et opérations dépendantes conformément au parcours distinct | Traiter cette demande comme une simple suppression d'un seul profil |
+
+### 15.3 Restauration d'une révision historique
+
+La restauration ordinaire et la récupération après suppression sont deux opérations différentes.
+
+- Pour un profil actif, une restauration autorisée choisit une révision source lisible et compatible, prépare une candidate distincte, revalide la tête courante et produit une nouvelle révision traçable. La révision source n'est pas réécrite.
+- Dès que le profil est fenced, toute restauration visant à réactiver sa campagne est refusée, y compris depuis une révision historique, une branche locale ou un export importé.
+- Une restauration déjà promue avant fencing reste un fait durable ; la suppression la traite ensuite comme une révision du profil.
+- Après suppression logique, une éventuelle récupération ne peut exister que comme une opération métier distincte, explicitement autorisée par une politique approuvée, avec une nouvelle preuve d'autorisation et une nouvelle opération traçable. Elle ne retire pas simplement un marqueur de suppression et ne réutilise pas une ancienne clé de sync.
+- Une archive contenant un ancien `profile_id` ne constitue jamais une preuve de propriété ni un droit de réactivation.
+
+### 15.4 Migration de schéma ou de contenu pendant le cycle de suppression
+
+Toute migration préparée doit être liée conceptuellement à :
+- la cible profil/lignée ;
+- l'opération de migration stable ;
+- la révision source et ses versions de schéma/contenu ;
+- la version cible ;
+- la candidate de migration ;
+- l'état d'autorisation et le statut de suppression contrôlés au commit.
+
+Règles :
+1. conserver la source valide tant que la candidate migrée n'a pas été validée et promue ;
+2. ne jamais changer le contenu d'une révision immuable en place ;
+3. si le fencing intervient avant la promotion, empêcher la candidate migrée de devenir tête ;
+4. si la migration a été promue avant le fencing, inclure la nouvelle révision dans l'inventaire de suppression ;
+5. une reprise réutilise le même identifiant et la même empreinte ; une transformation différente est une nouvelle opération explicitement autorisée ;
+6. une migration ne peut pas convertir un état `DELETED` en profil actif ni contourner une révocation.
+
+La conversion locale hors ligne peut rester dans un espace de travail isolé si le produit le permet, mais elle n'acquiert aucun droit de synchronisation ou de restauration vers le cloud.
+
+### 15.5 Reconnexion après une période hors ligne
+
+À la reconnexion, l'ordre de vérification est :
+1. réauthentifier l'acteur et vérifier l'installation ;
+2. consulter le statut de toute opération de sync dont le résultat était inconnu, avec son identifiant d'origine ;
+3. consulter l'état autoritaire du profil et le droit de synchroniser ;
+4. seulement si le profil est actif et autorisé, récupérer la tête cloud et comparer la base locale ;
+5. sinon, bloquer toute promotion et afficher un message public sûr, sans envoyer le contenu local comme nouvelle candidate.
+
+Une copie locale hors ligne peut rester sur l'appareil selon les capacités et la politique de la plateforme. Le service ne promet pas son effacement distant ; toutefois, elle ne peut pas être automatiquement réautorisée, promue ou fusionnée après suppression. La révocation d'une installation n'autorise pas un appareil réinstallé à réutiliser aveuglément un ancien curseur ou une ancienne session.
+
+### 15.6 Restauration d'infrastructure et rejeu des événements
+
+Avant de rendre à nouveau accessible une sauvegarde d'infrastructure restaurée :
+- réconcilier son état de profils avec les suppressions et révocations durables intervenues depuis la sauvegarde ;
+- bloquer l'ouverture de session et les mutations sur tout profil dont le statut de suppression n'a pas été résolu ;
+- neutraliser les événements/outbox/candidates qui pourraient réappliquer une mutation antérieure au fencing ;
+- vérifier que les statuts idempotents et preuves minimales nécessaires à la non-résurrection sont disponibles ou reconstruits par une procédure approuvée ;
+- ne jamais considérer la date du snapshot comme une autorité supérieure au registre de suppression.
+
+Le support physique de ces preuves, leur rétention, leur réplication et le mode de réconciliation restent des arbitrages P4/DEC-39. Si l'état de suppression ne peut pas être vérifié, le comportement sûr est de ne pas réouvrir les écritures concernées.
+
+### 15.7 Statuts et erreurs observables
+
+Le statut de sync reste propre à l'opération de sync. Un refus lié au cycle de vie du profil doit être une catégorie de résultat distincte d'un conflit de parent ou d'une corruption. Le client peut présenter le statut public de suppression défini au contrat client/services §27, mais ne doit pas convertir automatiquement :
+- `STAGED` en « sauvegarde synchronisée » ;
+- `REJECTED` en « profil supprimé » ;
+- `UNKNOWN_OPERATION` en « opération échouée » ;
+- `DELETION_FENCED` en « toutes les copies effacées ».
+
+Les erreurs restent non révélatrices pour les profils tiers. Les détails de branches conservées, rétention, journaux et restauration d'infrastructure ne sont pas exposés au client ordinaire.
+
+### 15.8 Cas de conformité documentaires futurs
+
+| ID | Scénario | Résultat attendu |
+|---|---|---|
+| DEL-SYNC-01 | Fencing avant démarrage d'un upload | Aucun transfert destiné à une promotion n'est accepté. |
+| DEL-SYNC-02 | Fencing pendant upload, avant staging | La candidate ne peut pas être promue ; résultat idempotent consultable. |
+| DEL-SYNC-03 | Fencing après staging, avant promotion | Candidate classée pour inventaire/rétention ; tête inchangée. |
+| DEL-SYNC-04 | Promotion commise avant fencing, accusé perdu | Le même identifiant retourne le commit initial ; la suppression inclut cette révision. |
+| DEL-SYNC-05 | Restauration d'une révision historique après fencing | Refus ; aucune nouvelle tête ou réactivation. |
+| DEL-SYNC-06 | Migration préparée puis fencing | Candidate migrée non promue ; source conservée selon politique. |
+| DEL-SYNC-07 | Ancien client hors ligne se reconnecte après suppression | Statut consulté ; aucune promotion de sa copie locale. |
+| DEL-SYNC-08 | Snapshot d'infrastructure antérieur restauré | Réconciliation des suppressions avant toute réouverture des profils concernés. |
+| DEL-SYNC-09 | Événement/outbox retardé après fencing | Rejet ou neutralisation ; aucune résurrection. |
+| DEL-SYNC-10 | Suppression d'un profil frère | Aucune propagation du fencing au profil non ciblé. |
+
+Ces cas complètent SYNC-01 à SYNC-12, DEL-API-01 à DEL-API-08 et ID-DEL-01 à ID-DEL-09. Ils sont documentaires, non exécutés et soumis à un GO pratique distinct.
+
+### 15.9 Questions qui restent ouvertes
+
+- Mécanisme exact d'ordre/linéarisation entre fencing et promotion.
+- Traitement physique des uploads déjà en transfert et des candidates partiellement écrites.
+- Durée de conservation des statuts idempotents, tombstones/preuves et événements de suppression.
+- Stratégie de restauration d'infrastructure et autorité du registre de suppression.
+- Politique produit de récupération après suppression et droit de réimport.
+- Politique de conservation des branches/candidates et des copies locales.
+- Contrat final des erreurs/statuts, sans figer ici un transport ou code réseau.
+
+**Statut :** interverrouillage logique suppression/synchronisation/restauration/migration précisé. Aucun mécanisme physique, endpoint, schéma réseau, TTL, code, test, POC ou validation pratique n'est choisi ou réalisé.
