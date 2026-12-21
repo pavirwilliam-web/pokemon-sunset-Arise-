@@ -137,3 +137,10 @@ Les SHA B4/B5 du manifeste ont été actualisés aux blobs courants. B5 §8.2 cl
 BA-06 a été renforcé par des fixtures B2 couvrant les quatre modes de déclenchement documentés, l'échec et l'interdiction de capture, le cas sans Ball, l'égalité, les restrictions boss/gardiens et la persistance au retour. B3 couvre désormais davantage d'effets nommés et de limites : restauration maximale, PP, rappels, confusion, taux critique, précision, plafonds sans effet, cibles de réserve, ordre de résolution et exclusions. Les sources B2/B3 ont été relues et leurs SHA n'ont pas changé.
 
 **Statut BA-06 :** toujours partiel. Le séquencement tactique complet ne peut pas être spécifié à partir de B2 seul ; il faut une définition fonctionnelle/technique sans inventer l'ordre. La liste finale d'objets de Sunset Arise, le système d'amitié et les matrices exhaustives B7/B8 restent ouverts. Aucun code, test, POC ou validation pratique n'a été réalisé.
+
+
+## 9. Addendum P2.10 — extension documentaire B7/B8 (pack V1.11)
+
+Les fixtures B7/Primo/B8 ont été étendues aux préconditions et refus d'activation, à l'ordre d'action et aux statistiques après Méga, à la conservation de l'instance, à la protection des objets, aux conditions de disponibilité, à l'ordre des pièges et des météos spéciales, à l'événement post-Méga, aux couches d'état, aux changements de forme ordinaires, au cumul, à Relais et aux attaques en deux tours. Les trois SHA sources B7 Méga, B7 Primo et B8 ont été recontrôlés sans changement.
+
+**Statut BA-06 :** toujours partiel. Les fixtures représentent les interactions mécaniques documentées ; elles ne remplacent pas la table exhaustive de 93 entrées de référence Méga ni le contrôle de disponibilité de chaque forme dans le Pokédex Sunset Arise. Les assets/droits, les données exactes par forme et la compatibilité du simulateur restent ouverts. Aucun test, POC ou validation pratique n'a été réalisé.
