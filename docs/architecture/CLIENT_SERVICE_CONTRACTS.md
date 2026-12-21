@@ -735,3 +735,64 @@ Ces cas sont des critères documentaires futurs, non des tests exécutés. Ils c
 **Décisions toujours ouvertes :** API et transport, codes de statut définitifs, authentification renforcée, fenêtre de récupération, rétractation, durées de rétention, politique de purge, comportement exact des copies locales, exceptions juridiques et stratégie de restauration d'infrastructure.
 
 **Statut :** contrat logique client/services enrichi ; non implémenté, non testé et non validé en pratique. Aucun choix technologique n'est fait.
+
+
+## 28. Contrat de coordination synchronisation ↔ suppression ↔ restauration
+
+Cette section complète §§15.3–15.4 et 27. Elle aligne le client avec la barrière du protocole `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` §15, les états d'autorisation du profil §12 et le cycle de suppression.
+
+### 28.1 Ordre obligatoire au retour réseau
+
+Avant de reprendre un upload, une migration, un import ou une restauration :
+1. réauthentifier le compte et vérifier l'installation ;
+2. consulter avec le même identifiant le statut de toute opération antérieure dont le résultat est inconnu ;
+3. vérifier l'état autoritaire et l'autorisation du profil ciblé ;
+4. si le profil est actif, récupérer la tête cloud et comparer la base connue ;
+5. seulement ensuite reprendre le flux autorisé, avec la même opération si son empreinte n'a pas changé.
+
+Un client ne doit jamais envoyer une copie locale comme nouvelle candidate avant d'avoir vérifié que le profil reste autorisé à écrire. Un ancien jeton, curseur, événement ou identifiant d'opération ne remplace pas cette vérification.
+
+### 28.2 Résultats contractuels en cas de suppression concurrente
+
+| Course observée | Réponse métier attendue | Comportement client |
+|---|---|---|
+| Suppression fenced avant promotion | Refus de promotion, même si candidate reçue/stagée | Afficher que la synchronisation est bloquée par l'état du profil ; ne pas retenter avec une nouvelle clé |
+| Promotion commitée avant fencing, réponse perdue | Statut initial consultable avec le même identifiant | Lire le résultat ; ne pas recréer l'upload |
+| Restauration demandée après fencing | Refus d'écriture/réactivation | Ne pas proposer une reprise automatique de la branche |
+| Migration préparée avant fencing, non promue | Candidate non promue, source préservée selon politique | Afficher une migration interrompue/refusée, sans annoncer une sauvegarde migrée |
+| Appareil revient hors ligne après suppression | Statut de profil vérifié avant tout envoi | Ne pas synchroniser ni promouvoir la copie locale |
+| Profil frère toujours actif | Opérations sur ce profil évaluées indépendamment | Ne pas bloquer les autres profils du compte par simple effet de portée |
+
+### 28.3 Séparer les familles de statuts
+
+Les statuts de sync (`ACCEPTED_PENDING`, `STAGED`, `PROMOTED`, `CONFLICT`, `REJECTED`, `UNKNOWN_OPERATION`) décrivent une opération de sauvegarde. Les états publics de suppression (§27.3) décrivent le cycle de vie de la ressource. Le client conserve les deux dimensions lorsqu'elles sont pertinentes.
+
+En particulier :
+- `STAGED` ne signifie pas « sauvegarde synchronisée » ;
+- `PROMOTED` signifie que cette révision a été commitée, pas que le profil reste actif pour de futures écritures ;
+- `UNKNOWN_OPERATION` exige une consultation/reprise avec la même identité, pas une mutation de remplacement ;
+- un refus pour profil fenced ne doit pas être présenté comme un simple conflit de révision ;
+- un état de suppression ne doit pas être traduit en preuve de purge physique.
+
+### 28.4 Présentation et conservation locale
+
+Si le profil n'autorise plus les écritures, le client :
+- désactive les actions de synchronisation, restauration et import qui écriraient dans ce profil ;
+- conserve ou efface la copie locale uniquement selon la politique produit/plateforme qui sera approuvée ;
+- n'affiche pas une copie locale non synchronisée comme progression cloud disponible sur un autre appareil ;
+- informe clairement que le service ne peut pas garantir l'effacement distant d'une copie sur un appareil hors ligne ;
+- ne propose une récupération qu'au moyen d'un parcours distinct explicitement autorisé.
+
+### 28.5 Vérifications futures client/services
+
+| ID | Scénario | Résultat exigé |
+|---|---|---|
+| DEL-CLIENT-01 | Retour réseau avec upload inconnu et profil fenced | Consultation de l'ancien statut, puis aucune nouvelle promotion |
+| DEL-CLIENT-02 | Profil actif, upload précédent commit avant fencing | Résultat initial retourné ; aucune duplication |
+| DEL-CLIENT-03 | Restauration d'une branche locale après suppression | Refus de la restauration vers le profil supprimé |
+| DEL-CLIENT-04 | Profil A supprimé, profil B actif | Aucune fuite de portée ; B reste utilisable |
+| DEL-CLIENT-05 | Client affiche un statut sync et un statut suppression distincts | Aucune confusion entre candidate, commit, fencing et purge |
+
+Ces cas sont des critères documentaires futurs. Ils ne sont ni exécutés ni planifiés dans un environnement à ce stade.
+
+**Statut :** contrat de coordination client enrichi ; l'ordre physique entre fencing et commit, les statuts définitifs, les politiques de copies locales et les parcours de récupération restent à arbitrer en P4/DEC propriétaire.
