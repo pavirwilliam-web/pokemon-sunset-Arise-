@@ -189,3 +189,22 @@ The five B4 fixture IDs previously referenced by `BA-GAME-05` and `BA-GAME-07` a
 ### Fixture pack V1.17 update — protocol race and replay hardening
 
 The V1.17 pack adds explicit paired outcomes for BA-02 (EXPIRED wins versus RESULT_PENDING wins), a stale-owner sink matrix for BA-03, publisher crash-before-send and consumer apply-before-ack-loss cases for BA-04, reconnect sequence recovery for BA-05, and result-commit retry after execution-lease expiry for CR-06. New catalogue IDs are BA-CR02-02/03, BA-CR01-03, BA-CR08-02/03, BA-CR04-03 and BA-CR06-02. All are documentary fixtures; physical concurrency, fencing, storage, broker, inbox/outbox and transaction proofs remain P5-only.
+
+
+## 7. BA-GAME-14 — B1–B8 cross-domain integration
+
+**Companion:** `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md`  
+**Fixture pack:** `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` §24 (V1.18).
+
+| Case | Fixture | Combined domains | Expected invariant |
+|---|---|---|---|
+| Admission snapshot | `BA-FX-XDOMAIN-ADMISSION-SNAPSHOT-01` | B1/B2/Authority | Approved adaptive values are calculated once from the admitted snapshot and are not silently recalculated mid-battle. |
+| Dominant gates | `BA-FX-XDOMAIN-DOMINANT-GATES-01` | B1/B2/B3/B6 | Prohibited healing, capture and major-status paths are rejected without side effects. |
+| Double item/action | `BA-FX-XDOMAIN-ITEM-ACTION-DOUBLE-01` | B2/B3/Authority | Valid item use consumes only its acting Pokémon's action; the partner action remains independent. |
+| AI command revalidation | `BA-FX-XDOMAIN-AI-LEGALITY-REVALIDATE-01` | B5/Authority | A stale or newly illegal AI command is rejected against current authoritative state without partial mutation. |
+| Mega/Primal state | `BA-FX-XDOMAIN-MEGA-PRIMAL-STATE-01` | B7/B8/Authority | Mega and Primal remain distinct; state transitions and presentation side effects apply once. |
+| Switch/form persistence | `BA-FX-XDOMAIN-SWITCH-FORM-PERSIST-01` | B2/B8/Authority | Form/state remains attached to the correct Pokémon through switch and return; source-defined entry/restore rules govern. |
+| KO/reward chronology | `BA-FX-XDOMAIN-KO-REWARD-CHRONOLOGY-01` | B2/B4/Authority | Each KO uses its own participation chronology; conditional Multi Exp arithmetic is not promoted to a rule. |
+| Terminal reward commit | `BA-FX-XDOMAIN-TERMINAL-REWARD-COMMIT-01` | B2/B4/Authority | One terminal result and one idempotent reward commit survive retry; stable save boundaries are respected. |
+
+**Coverage note:** BA-GAME-14 adds integration traceability, not new gameplay decisions. It does not close BA-06 or P2.10. Scenario-dependent inputs and owner-dependent arithmetic remain blocked/conditional, and no tests have run.
