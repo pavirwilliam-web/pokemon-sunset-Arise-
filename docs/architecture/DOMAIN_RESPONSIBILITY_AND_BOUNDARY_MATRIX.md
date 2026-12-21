@@ -1,0 +1,78 @@
+# Matrice des responsabilités et frontières par domaine
+
+**Projet :** Pokémon Sunset Arise  
+**Statut :** architecture logique documentaire — responsabilités conceptuelles, fournisseurs et transports non figés.  
+**Références :** `LOGICAL_GAME_ARCHITECTURE.md`, `CLIENT_SERVICE_CONTRACTS.md`, `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md`, `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md`, `PROVISIONAL_TECHNICAL_ARCHITECTURE.md`.  
+**Limite :** ce document ne constitue ni un schéma d'implémentation ni une autorisation de développement, POC ou test.
+
+## 1. Règles communes
+
+1. Le client Web/Android présente l'interface, collecte les commandes et affiche les résultats ; il n'est pas l'autorité des opérations persistantes sensibles.
+2. Chaque donnée persistante a un domaine propriétaire clairement identifié.
+3. Une opération traversant plusieurs domaines doit déclarer son initiateur, son autorité, sa frontière transactionnelle, son identifiant idempotent et son comportement de reprise.
+4. Les événements temps réel de présence ne sont pas des commandes de campagne.
+5. Un transport (WebSocket, WebRTC, Wi-Fi local ou autre) ne définit pas à lui seul l'autorité métier.
+6. Les interfaces doivent rester indépendantes de GDevelop, Nakama, Showdown et de tout fournisseur de stockage afin de permettre un remplacement si une preuve échoue.
+
+## 2. Matrice des domaines
+
+| Domaine | Propriétaire logique de l'état | Rôle du client | Rôle du service / autorité | Frontière et interdictions |
+|---|---|---|---|---|
+| Compte et identité | Domaine Identité/Compte | Inscription, connexion, récupération, affichage de session | Authentifier, autoriser, révoquer et relier les installations | Un profil de partie n'est pas un compte ; aucun secret n'est transmis à un hôte local. |
+| Profils de partie | Domaine Profils | Sélection et demande de création/suppression | Appliquer atomiquement le maximum de trois profils et les droits d'accès | Le client ne peut pas contourner le quota ni accéder au profil d'un autre compte. |
+| Campagne active | Domaine Campagne du profil | Afficher le monde et émettre des commandes de jeu | Valider les transitions persistantes et les règles qui ne doivent pas dépendre du client | L'état narratif d'un profil reste privé ; la présence partagée ne le modifie pas. |
+| Sauvegarde locale | Adaptateur de persistance local, sous propriété du profil | Écrire une copie locale, signaler son état et proposer une synchronisation | Définir les révisions reconnues et les conditions de promotion cloud | Une copie locale n'écrase pas silencieusement une tête cloud plus récente. |
+| Synchronisation cloud | Domaine Synchronisation/Sauvegarde | Envoyer une révision et traiter les conflits présentés | Vérifier parenté, version, intégrité, autorisation et idempotence ; promouvoir ou refuser | Pas de last-write-wins aveugle pour une campagne ; préserver les révisions divergentes. |
+| Référentiels et contenu | Domaine Publication de contenu versionné | Charger les lots nécessaires et annoncer leurs versions | Publier des manifestes, versions et dépendances compatibles | Les données de contenu ne sont pas modifiées par un client en session ; scénario/Pokédex attendus du propriétaire. |
+| Échanges Pokémon | Domaine Transaction d'échange | Proposer, examiner, accepter et afficher l'état | Réserver/valider les deux côtés et appliquer l'échange tout-ou-rien, avec idempotence | Ni perte ni duplication ; aucun échange persistant par simple message pair-à-pair ou autorité d'hôte. |
+| Combats en ligne | Domaine Combat / autorité de match à décider | Envoyer les commandes légales et afficher les événements/résultats | Authentifier les participants, ordonner/résoudre les actions selon l'autorité choisie, finaliser le résultat | Le client et l'hôte local ne déclarent pas seuls un résultat compétitif ; le simulateur ne modifie pas directement le profil. |
+| Adaptateur du simulateur | Frontière d'intégration du domaine Combat | Aucun accès direct requis ; affichage via événements de combat | Adapter le moteur de règles, valider versions et messages, retourner une résolution structurée | Si Showdown est retenu, son runtime Node.js reste séparé du runtime TypeScript Nakama ; aucun appel bloquant à chaque tick n'est présumé acceptable. |
+| Présence sociale | Domaine Présence éphémère | Publier/recevoir uniquement les attributs autorisés : avatar, position sociale, état de présence et interactions explicitement permises | Appliquer liste blanche, visibilité, consentement, expiration et blocage | Aucune quête, dialogue, PNJ, rencontre, inventaire, équipe, Pokémon ou sauvegarde privée n'est répliqué. |
+| Session locale Android | Domaine Session locale éphémère | Découvrir, rejoindre, quitter et relayer les interactions autorisées | L'hôte gère admission/transport, sans devenir autorité de compte ou de campagne | Wi-Fi prioritaire à étudier ; Bluetooth optionnel ; la session locale ne donne aucun droit d'écriture sur les profils d'autrui. |
+| Confidentialité et sécurité | Domaine Sécurité/Autorisation transversal | Présenter les réglages et demandes de consentement | Vérifier les droits côté service, limiter les données, gérer révocation, blocage et cycle de vie | Masquer un bouton côté client ne constitue pas un contrôle d'accès. |
+
+## 3. Flux transversaux à traiter comme opérations distinctes
+
+| Flux | Initiateur | Validation obligatoire | Résultat attendu |
+|---|---|---|---|
+| Connexion et sélection de profil | Client | Identité authentifiée, droit d'accès, quota et statut du profil | Session autorisée sur un profil précis |
+| Synchronisation de sauvegarde | Client ou reprise automatique | Révision parent, versions, intégrité, conflit, idempotence | Révision promue ou conflit explicite sans perte |
+| Échange | Deux clients consentants | Double accord, propriété, disponibilité et transaction atomique | Transfert complet une fois, ou aucun transfert |
+| Combat en ligne | Participants autorisés | Format, versions, autorité, séquence des commandes et règles B1–B8 | Résultat validé et appliqué au profil au plus une fois |
+| Présence parallèle | Client connecté à une session | Liste blanche et paramètres de visibilité | Avatars visibles sans fusion des campagnes |
+| Session locale | Hôte et participants Android compatibles | Admission, version, expiration, transport et permissions | Session temporaire sans privilège persistant de l'hôte |
+
+## 4. Décisions toujours ouvertes
+
+Cette matrice ne tranche pas :
+- fournisseur d'identité, stockage ou backend final ;
+- emplacement exact de l'autorité de campagne et politique d'écriture concurrente ;
+- modèle d'autorité du combat et topologie du service de match ;
+- runtime, hébergement, versions et persistance de l'adaptateur Showdown ;
+- transport Web/Android et région d'hébergement ;
+- protocole Wi-Fi local et éventuel support Bluetooth ;
+- nombre de participants par type de session ;
+- durées de rétention, règles de suppression et objectifs de restauration ;
+- appareils, navigateurs, seuils de performance et budget.
+
+Les arbitrages de produit sont suivis dans `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md` et le registre de décisions. Les questions de persistance sont détaillées dans `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md`, les contrats client/service dans `CLIENT_SERVICE_CONTRACTS.md`, et la frontière du simulateur dans `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md`.
+
+## 5. Contrôles de cohérence documentaire
+
+Avant toute proposition de POC, vérifier que :
+1. chaque donnée persistante possède un seul propriétaire logique déclaré ;
+2. les profils et campagnes sont isolés, y compris dans la présence parallèle ;
+3. les échanges et récompenses de combat ont des frontières atomiques et idempotentes ;
+4. le simulateur ne peut pas écrire directement dans la sauvegarde ;
+5. l'hôte local n'obtient pas de privilège de compte ou de campagne ;
+6. les commandes réseau sont autorisées côté service ;
+7. les versions client, contenu, contrat et règles sont contrôlées ;
+8. chaque déconnexion et reprise possède un état final défini.
+
+## 6. État
+
+**Documenté :** responsabilités conceptuelles et frontières par domaine, alignées avec les contrats et la référence provisoire.  
+**Non décidé :** fournisseurs, protocoles, topologie finale, propriétaires d'exécution précis et valeurs de capacité.  
+**Non réalisé :** code, schéma de base, API définitive, service, intégration, prototype, POC, test ou déploiement.
+
+Le présent document ne ferme aucune décision réservée au propriétaire et n'autorise aucune activité pratique. La mission IA2 B reste en attente de GO distinct ; le scénario et le Pokédex régional restent en attente des fichiers du propriétaire.
