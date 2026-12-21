@@ -61,3 +61,36 @@ Aucun déplacement d'assets n'a été effectué. Les sources restent dans leurs 
 ## 8. Prochaine vérification utile
 
 Produire un contrôle de couverture par identifiant pour Showdown (front/back/shiny), overworld (normal/shiny) et box sprites (normal/shiny/formes), puis relever les dimensions des échantillons représentatifs et les éventuels fichiers manquants.
+
+## 7. Contrôle comparatif par identifiants (scan du commit `915883eace15c04278eafb91b878cfb4737d11d9`)
+
+Le scan récursif du commit examiné a recensé **18 326 fichiers suivis**, sans troncature de l'arborescence.
+
+### Overworld Scarlet/Violet
+- 2 726 fichiers PNG dans `assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/`.
+- Les noms permettent d'identifier **1 025 identifiants de Pokédex distincts** : 1 à 1 025, sans identifiant de base manquant.
+- Le suffixe `s` est présent pour les **1 025 identifiants** en variante shiny.
+- Conclusion limitée : couverture des identifiants de base et shiny confirmée par nommage. Cela ne certifie pas les animations, directions, dimensions, ni la présence de chaque forme régionale ou spéciale.
+
+### Showdown — comparaison des quatre répertoires
+- Racine (avant normal) : 1 476 GIF.
+- `back/` : 1 468 GIF.
+- `shiny/` : 1 476 GIF.
+- `back/shiny/` : 1 468 GIF.
+- `female/` : 102 GIF ; `back/female/` : 102 GIF ; les dossiers femelles shiny correspondants contiennent également 102 GIF.
+- La comparaison des noms de fichiers montre 8 fichiers présents à la racine mais absents de `back/` : `10084.gif`, `10195.gif`, `10197.gif`, `10209.gif`, `10210.gif`, `10211.gif`, `10226.gif`, `10227.gif`.
+- Les répertoires `shiny/` et la racine ont les mêmes noms de fichiers ; même constat entre `back/shiny/` et `back/`.
+- Le contrôle strict des noms numériques 1–1025 trouve 1 011 identifiants et 14 absences : 990–995, 1006, 1008, 1010, 1017 et 1022–1025. Aucune correspondance par nom alternatif simple n'a été trouvée pour ces 14 numéros dans l'arborescence Showdown.
+- **Interprétation prudente :** ce sont des absences de fichiers portant directement ces identifiants numériques, pas encore une preuve d'absence des espèces dans tous les formats ou sous des noms alternatifs. Les identifiants de formes et la convention de nommage Showdown doivent être rapprochés d'une table d'espèces avant de déclarer des manques définitifs.
+
+### PokéSprite — sprites PC
+- 2 710 PNG dans `assets/pokemon/box/pokesprite/gen8/`.
+- Répartition : 1 332 dans `regular/`, 1 333 dans `shiny/`, 40 dans `female/`, plus 5 PNG au niveau supérieur.
+- Les comptes de dossiers ne sont pas additionnables comme espèces uniques : les variantes se recoupent. La complétude espèce par espèce reste à établir à partir du manifeste PokéSprite et des noms de fichiers.
+
+### Cris
+- Les 1 351 fichiers OGG numérotés contiennent les 1 025 identifiants de base, sans absence.
+- Le résultat vérifie les noms et la présence des fichiers, pas l'écoute ni l'intégrité acoustique.
+
+## 8. Décision pour la bibliothèque
+Aucun fichier n'a été déplacé. La couverture des identifiants overworld et des cris est confirmée au niveau des noms. Le point prioritaire restant est la validation Showdown (mapping des identifiants de formes et des 14 numéros absents) puis le manifeste PokéSprite. Ne pas recopier les ressources dans `bibliotheque/` avant d'avoir dédoublonné et validé les catégories.
