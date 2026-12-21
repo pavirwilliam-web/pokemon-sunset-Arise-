@@ -235,6 +235,6 @@ L'audit multijoueur IA2 et sa vérification croisée ont été reçus et examin�
 5. Présence parallèle conserve l'isolation stricte des campagnes côté service.
 6. Wi-Fi local Android reste prioritaire à étudier ; Nearby Connections et Wi-Fi Direct ne prouvent pas l'interopérabilité navigateur ; Bluetooth reste optionnel.
 
-**Statut des missions IA2 :** la mission multijoueur est terminée. Les missions complémentaires A (revue indépendante de l'architecture) et B (traçabilité indépendante) demeurent soumises à des GO distincts ; aucune n'est lancée par la seule remise du rapport multijoueur.
+**Statut des missions IA2 :** la mission multijoueur et la revue indépendante A sont terminées et leurs rapports ont été consultés. La mission B (traçabilité indépendante) reste en attente d'un GO distinct ; elle n'est pas lancée.
 
 **Aucune validation pratique n'a été exécutée.** Aucun fournisseur ou protocole final n'est sélectionné ; aucun compte, service, prototype, code, POC ou déploiement n'a été créé. Les phases de validation restent bloquées jusqu'à GO spécifique du propriétaire.
