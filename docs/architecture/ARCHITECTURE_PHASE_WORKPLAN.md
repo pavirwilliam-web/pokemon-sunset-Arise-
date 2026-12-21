@@ -268,3 +268,19 @@ Chaque résultat devra préciser appareil, version, scénario, réseau, répéti
 - Les validations pratiques restent bloquées jusqu'à un GO distinct pour la phase concernée.
 - La mission IA2 B reste en attente de GO ; elle n'est pas incluse dans cette étape.
 - Scénario et Pokédex régional restent en attente des fichiers du propriétaire.
+
+## 12. Porte documentaire — traçabilité des arbitrages et exigences
+
+La traçabilité des dix arbitrages OWNER-TGT-01 à OWNER-TGT-10 est ajoutée à `TECHNICAL_REQUIREMENTS_MATRIX.md` et enregistrée en DEC-29.
+
+### Résultat attendu de cette porte
+- chaque arbitrage propriétaire pointe vers les exigences qu'il conditionne ;
+- les décisions produit restent distinctes des mesures techniques ;
+- les exigences mesurables conservent leur statut « à mesurer » jusqu'à preuve autorisée ;
+- toute décision ultérieure entraîne la mise à jour coordonnée des exigences et contrats concernés.
+
+### Étape suivante de ChatGPT
+Consolider les contrats conceptuels et les responsabilités par domaine (compte/profil, sauvegarde/synchronisation, échange, combat, présence et session locale) en une matrice de responsabilités et de frontières, sans figer les fournisseurs ni les transports non décidés.
+
+### Limites
+Aucun seuil ni arbitrage produit n'est fermé par cette porte. Aucun POC, test pratique ou développement n'est lancé. La mission IA2 B reste en attente d'un GO distinct ; le scénario et le Pokédex régional restent en attente des fichiers du propriétaire.
