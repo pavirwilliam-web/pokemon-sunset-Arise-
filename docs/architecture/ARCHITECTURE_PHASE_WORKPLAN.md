@@ -206,3 +206,10 @@ Le détail des frontières, flux, données, sécurité, versions et dépendances
 - Aucun POC, prototype, test pratique, clonage, import de code, achat, abonnement ou déploiement n'est autorisé par le présent plan.
 - Scénario et Pokédex régional restent en attente des fichiers du propriétaire.
 - Toute porte de preuve pratique exige un GO distinct et explicite.
+
+## 9. Protocole de validation pratique future
+
+Le protocole détaillé des essais POC-01 à POC-14 est maintenant consigné dans `POC_VALIDATION_PROTOCOL.md`. Il précise les prérequis, critères de réussite, preuves attendues, portes de validation et conditions d'arrêt.
+
+Cette publication complète la préparation documentaire de la validation ; elle ne lance aucun essai. Les appareils et seuils de performance restent à décider, les environnements et coûts à approuver, et chaque phase A à D nécessite un GO explicite distinct du propriétaire.
+
