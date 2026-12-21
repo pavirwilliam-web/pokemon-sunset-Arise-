@@ -281,6 +281,8 @@ Les métriques opérationnelles peuvent compter latences, erreurs, files, repris
 
 ## 14. Corpus de conformité et critères d'acceptation (CR-10)
 
+Le catalogue initial des cas est maintenu dans [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md). Il fournit des identifiants stables, des préconditions, des actions, des résultats attendus et les sources à utiliser. Il reste un brouillon documentaire : les fixtures concrètes, leurs versions/empreintes et les cas dépendant du propriétaire doivent encore être complétés avant de considérer BA-06 clos.
+
 Avant tout POC, préparer un corpus versionné couvrant au minimum :
 
 | Famille | Cas à couvrir | Résultat attendu |
@@ -336,7 +338,7 @@ La conformité réelle, la sérialisation du simulateur, les garanties de stocka
 
 **Documenté dans cette version :** invariants, responsabilités, cycle de vie, admission gelée, commandes idempotentes, sémantique des séquences, journal/outbox et reprise, fencing vérifiable au point d'effet, RNG, validation métier, vues privées, versionnement, transport asynchrone, attestation/résultat, commit idempotent et erreurs.
 
-**Non réalisé :** catalogue CR-10 détaillé avec fixtures complètes, arbitrage B1 sur les niveaux près du plafond, schéma API définitif, code, service Node.js, intégration Nakama/Showdown, choix de stockage/transport, test RNG, test de sérialisation, test de charge, POC, benchmark, déploiement ou validation de sécurité.
+**Non réalisé :** finalisation des fixtures CR-10 (un catalogue initial existe, mais il n'est pas encore complet), arbitrage B1 sur les niveaux près du plafond, schéma API définitif, code, service Node.js, intégration Nakama/Showdown, choix de stockage/transport, test RNG, test de sérialisation, test de charge, POC, benchmark, déploiement ou validation de sécurité.
 
 **Conclusion :** la spécification documentaire a été corrigée après la revue IA2. BA-01 à BA-05 et BA-08 disposent maintenant de clauses contractuelles plus précises ; BA-06 reste partiel et BA-07 demeure réservé au propriétaire. Le contrat n'est pas techniquement validé, le simulateur n'est pas sélectionné définitivement et l'architecture n'est pas approuvée définitivement.
 
@@ -356,6 +358,11 @@ Aucun développement, POC ou test pratique n'est autorisé par cette publication
 | CR-07 — versions exactes | §4, §10 | Versions et empreintes épinglées à l'admission | Politique de support, migration et conservation des versions |
 | CR-08 — transport, ordre et backpressure | §5, §11, §13 | Ordre serveur, accusés distincts, outbox/cursor, livraison au moins une fois et déduplication | Choisir transport et mesurer latence/capacité après GO |
 | CR-09 — état complet / observations / IA | §9 | Vues séparées par liste d'autorisation et séquence | Tests de non-divulgation et audit des projections |
-| CR-10 — corpus de conformité B1–B8 | §8, §14 | Familles de cas et critères de preuve | Catalogue détaillé avec fixtures/résultats attendus puis exécution après autorisation |
+| CR-10 — corpus de conformité B1–B8 | §8, §14 et BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md | Catalogue initial avec IDs, préconditions, actions et résultats attendus | Finaliser fixtures versionnées/empreintes et cas dépendants du propriétaire ; exécuter uniquement après autorisation |
 
 Cette table signifie que chaque lacune a désormais une réponse contractuelle explicite ; elle ne signifie pas que les preuves de fonctionnement correspondantes existent.
+
+
+## 18. Mise à jour documentaire — catalogue initial CR-10
+
+Le catalogue [BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md](BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md) a été publié comme base de travail. Il contient des cas d'autorité, d'idempotence, de reprise, de fencing, de versionnement, de confidentialité et de conformité B1–B8. Les fixtures source/versionnées restent à instancier et à relire. **BA-06 reste donc ouvert.** Aucun cas n'a été exécuté et aucune autorisation de test n'est créée.
