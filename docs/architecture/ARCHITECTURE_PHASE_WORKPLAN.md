@@ -469,3 +469,21 @@ Les exigences de sécurité ne restent plus uniquement dans le modèle de menace
 Mécanisme d'identité interservices, credentials et rotation, format canonique, stockage durable des idempotency keys, autorité de fencing, segmentation réseau, journaux/rétention, quotas et seuils. La sécurité du réseau local Android Wi-Fi/Bluetooth reste hors de ce modèle et demandera une analyse séparée.
 
 **Statut :** consolidation documentaire uniquement. Aucun fournisseur, protocole, secret, infrastructure ou format définitif choisi ; aucun code, POC, test de sécurité, fuzzing, test de charge, intégration ou déploiement réalisé. Les vérifications SEC-01 à SEC-12 restent non exécutées et exigent un GO pratique distinct.
+
+
+## 21. Modèle de menaces — identité, profils et sauvegardes
+
+Le document `IDENTITY_PROFILE_SAVE_SECURITY_THREAT_MODEL.md` étend l'analyse de sécurité aux comptes, sessions, installations, profils, campagnes et révisions de sauvegarde.
+
+### Couverture documentaire ajoutée
+- 20 scénarios de menace couvrant vol/rejeu de session, révocation, confusion compte-profil-installation, énumération, liaison frauduleuse, accès inter-profils, quota concurrent, fuite sociale, mauvaise cible de sauvegarde, rollback, corruption, import manipulé, privilèges opérateur et chaîne de livraison.
+- 10 vérifications futures SEC-ID-01 à SEC-ID-10 avec critères de réussite et portes préalables.
+- Raccordement aux domaines propriétaires Compte/Identité, Profils, Profil et Synchronisation/Sauvegarde.
+
+### Suite documentaire
+- Raccorder ces menaces aux exigences NET/SAVE et aux contrats concernés.
+- Maintenir séparées les preuves documentaires et les validations pratiques.
+- Traiter séparément la sécurité du réseau local Android Wi-Fi/Bluetooth avant toute validation de cette fonction.
+
+### Limites et statut
+Aucun fournisseur d'identité, stockage, protocole, mécanisme de session ou politique de rétention n'est sélectionné. Aucun audit dynamique, test d'intrusion, test de concurrence, POC, code, intégration ou déploiement n'a été réalisé. Les vérifications SEC-ID-01 à SEC-ID-10 exigent un GO pratique distinct du propriétaire.
