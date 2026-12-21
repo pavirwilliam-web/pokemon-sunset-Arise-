@@ -2,6 +2,10 @@ name: Import Galar UI and PokéSprite assets
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-galar-ui-and-pokesprite.yml'
 
 permissions:
   contents: write
@@ -50,6 +54,7 @@ jobs:
             items
             items-outline
             data
+            pokemon-gen8
           sparse-checkout-cone-mode: true
 
       - name: Import authorized Galar UI resources and PokéSprite items
@@ -62,14 +67,15 @@ jobs:
           ROOT="$GITHUB_WORKSPACE/sunset-arise"
           GALAR="$ROOT/assets/ui/galar/montmoguri"
           ITEMS="$ROOT/assets/items/pokesprite"
+          BOX="$ROOT/assets/pokemon/box/pokesprite/gen8"
           DOCS="$ROOT/docs/third-party"
 
           test -d "$MONT/.git"
           test -d "$POKE/items"
           test -d "$POKE/items-outline"
 
-          rm -rf "$GALAR" "$ITEMS" "$DOCS/montmoguri" "$DOCS/pokesprite"
-          mkdir -p "$GALAR" "$ITEMS" "$DOCS/montmoguri" "$DOCS/pokesprite"
+          rm -rf "$GALAR" "$ITEMS" "$BOX" "$DOCS/montmoguri" "$DOCS/pokesprite"
+          mkdir -p "$GALAR" "$ITEMS" "$BOX" "$DOCS/montmoguri" "$DOCS/pokesprite"
 
           # Bag branch: Galar bag artwork, shared SWSH UI icons and move-type icons.
           mkdir -p "$GALAR/graphics/bag" "$GALAR/graphics/interface" "$GALAR/graphics/types"
@@ -145,6 +151,9 @@ jobs:
           cp -a "$POKE/items" "$ITEMS/"
           cp -a "$POKE/items-outline" "$ITEMS/"
           cp -a "$POKE/data" "$ITEMS/"
+
+          # Gen 8 Pokémon box sprites for PC storage and compact party/menu displays.
+          cp -a "$POKE/pokemon-gen8/." "$BOX/"
           cp "$POKE/license.md" "$DOCS/pokesprite/"
           cp "$POKE/readme.md" "$DOCS/pokesprite/"
           cp "$POKE/contributors.md" "$DOCS/pokesprite/"
@@ -164,8 +173,10 @@ jobs:
           SUMMARY_COUNT=$(find "$GALAR/graphics/summary_screen/swsh" -type f | wc -l | tr -d ' ')
           ITEM_COUNT=$(find "$ITEMS/items" -type f | wc -l | tr -d ' ')
           OUTLINE_COUNT=$(find "$ITEMS/items-outline" -type f | wc -l | tr -d ' ')
-          TOTAL_BYTES=$(du -sb "$GALAR" "$ITEMS" | awk '{sum += $1} END {printf "%.0f", sum}')
-          LARGEST_FILE=$(find "$GALAR" "$ITEMS" -type f -printf '%s\n' | sort -nr | head -n1)
+          BOX_REGULAR_COUNT=$(find "$BOX/regular" -type f -iname '*.png' | wc -l | tr -d ' ')
+          BOX_SHINY_COUNT=$(find "$BOX/shiny" -type f -iname '*.png' | wc -l | tr -d ' ')
+          TOTAL_BYTES=$(du -sb "$GALAR" "$ITEMS" "$BOX" | awk '{sum += $1} END {printf "%.0f", sum}')
+          LARGEST_FILE=$(find "$GALAR" "$ITEMS" "$BOX" -type f -printf '%s\n' | sort -nr | head -n1)
 
           echo "Galar bag files: $BAG_COUNT"
           echo "Galar party-menu files: $PARTY_COUNT"
@@ -173,6 +184,8 @@ jobs:
           echo "Galar summary-screen files: $SUMMARY_COUNT"
           echo "PokéSprite item files: $ITEM_COUNT"
           echo "PokéSprite outlined item files: $OUTLINE_COUNT"
+          echo "Gen 8 box sprites (regular): $BOX_REGULAR_COUNT"
+          echo "Gen 8 box sprites (shiny): $BOX_SHINY_COUNT"
           echo "Total imported bytes: $TOTAL_BYTES"
 
           test "$BAG_COUNT" -gt 0
@@ -181,6 +194,8 @@ jobs:
           test "$SUMMARY_COUNT" -gt 0
           test "$ITEM_COUNT" -gt 500
           test "$OUTLINE_COUNT" -gt 500
+          test "$BOX_REGULAR_COUNT" -gt 500
+          test "$BOX_SHINY_COUNT" -gt 500
           if [ "${LARGEST_FILE:-0}" -ge 100000000 ]; then
             echo "::error::An imported file exceeds GitHub's 100 MB file limit."
             exit 1
@@ -198,6 +213,8 @@ jobs:
             echo "- Galar summary-screen files: $SUMMARY_COUNT"
             echo "- PokéSprite item files: $ITEM_COUNT"
             echo "- PokéSprite outlined item files: $OUTLINE_COUNT"
+            echo "- Gen 8 box sprites (regular): $BOX_REGULAR_COUNT"
+            echo "- Gen 8 box sprites (shiny): $BOX_SHINY_COUNT"
             echo "- Total imported bytes: $TOTAL_BYTES"
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -208,7 +225,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ui/galar/montmoguri assets/items/pokesprite docs/third-party/montmoguri docs/third-party/pokesprite
+          git add assets/ui/galar/montmoguri assets/items/pokesprite assets/pokemon/box/pokesprite/gen8 docs/third-party/montmoguri docs/third-party/pokesprite
           if git diff --cached --quiet; then
             echo "No imported asset changes to commit."
             exit 0
