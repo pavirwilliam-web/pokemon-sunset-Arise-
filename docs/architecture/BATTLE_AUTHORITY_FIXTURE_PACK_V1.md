@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.14 (documentary)
+# Battle Authority Fixture Pack — V1.15 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.14. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.15. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -513,3 +513,30 @@ These files already provide the structured reference inventory. The fixtures bel
 A fresh repository read confirmed that the current `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` blob is `53554272f03110c7a9bc5fb9406f7a4f52dee8eb`. The source manifest in §2 previously retained the older contract blob `1284083d70b56e84f3c47245bcb7b1b0b0f65e17`; it now pins the current blob. The B1–B8 functional source SHAs in the manifest were independently re-fetched and remain unchanged. The B4 rule in contract §8 was checked against B4 §2.2: participant eligibility, the single 60% reserve envelope, no EXP for a fainted Pokémon on that knockout, and separate EV treatment remain aligned. Conditional floor/remainder, `s = 1`, level-100 reserve eligibility, and unattributed/simultaneous-KO cases remain owner-dependent. BA-01 is therefore already reconciled at the documentary level; this addendum corrects provenance, not gameplay rules.
 
 No tests, POC, implementation, or runtime validation were performed.
+
+
+## 21. Addendum V1.15 — B5 opponent AI information-access matrix
+
+**Source:** B5 `docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md`, blob SHA `9a4405f87b0b355f175fcf847d5c68b57ac16870` (rechecked; unchanged).  
+**P2 companion:** `docs/architecture/B5_AI_INFORMATION_ACCESS_MATRIX.md`.
+
+The matrix separates the AI's own encounter data, current visible/revealed battle state, previously revealed facts, hidden player data, unresolved commands/RNG, and optional scenario scouting. It uses an allowlist principle: access to an authoritative server object does not itself grant logical permission for the AI profile to inspect every field.
+
+| Fixture ID | Preconditions | Action | Expected result | Status |
+|---|---|---|---|---|
+| `BA-FX-B5-OWN-ENCOUNTER-DATA-01` | AI encounter declares its own team, moves, held items/stocks, profile, format and restrictions. | Build the AI's private encounter context. | The AI can access its own declared encounter data; this does not grant access to the player's private profile/save. | B5 §§1, 6, 11. |
+| `BA-FX-B5-ACTIVE-POKEMON-REVEALED-01` | A player Pokémon enters the field and its identity is revealed. | Build the AI observation. | The revealed identity and currently public state may be used; unseen reserves remain hidden. | B5 §§1.4, 8.2, 10. |
+| `BA-FX-B5-MOVE-REVEAL-ONLY-01` | The player uses a move and its identity is revealed. | Update the observation/history. | Only the revealed move identity becomes available; other unrevealed moves and private exact PP do not. | B5 §§1.4, 8.2, 10; PP detail is a conservative boundary proposal. |
+| `BA-FX-B5-ABILITY-REVEAL-ONLY-01` | A player's ability activates and is announced/revealed. | Update the observation/history. | The revealed ability may be used; unrevealed abilities elsewhere remain hidden. | B5 §§1.4, 8.2, 10. |
+| `BA-FX-B5-ITEM-REVEAL-ONLY-01` | A held item activates, is consumed or is otherwise revealed. | Update the observation/history. | The revealed held item may be used; unrevealed held items and bag contents remain hidden. | B5 §§1.4, 8.2, 10. |
+| `BA-FX-B5-HIDDEN-STATS-PRIVATE-01` | Save data contains exact EVs, IVs, nature and stats not exposed to the opponent. | Build the AI observation. | Hidden exact values are omitted; tactical estimates from observed outcomes are not represented as canonical private values. | B5 §§1.4, 8.2, 10; allowlist contract proposal. |
+| `BA-FX-B5-UNSEEN-BENCH-HIDDEN-01` | Player has unseen reserve Pokémon and no authorized team preview/scouting. | Build the AI observation. | Unseen species/forms, levels, moves, abilities and items remain absent. | B5 §§1.4, 8.2, 10. |
+| `BA-FX-B5-UNRESOLVED-COMMAND-HIDDEN-01` | Player command has been submitted but is not yet revealed/resolved. | Evaluate the opponent's action. | The pending command, target and parameters are unavailable to the AI decision. | B5 §§8.2, 9, 10; protocol-level fairness invariant proposal. |
+| `BA-FX-B5-RNG-FUTURE-ISOLATION-01` | Engine holds RNG seed and future unresolved random outcomes. | Build the AI observation. | Neither the seed nor future draws/outcomes are exposed; only already resolved and observable outcomes may enter the state. | B5 §§8.2, 9, 10. |
+| `BA-FX-B5-SCOUTING-UNAPPROVED-BLOCK-01` | Advanced profile exists, but P1-11-A/B is unresolved and encounter has no explicit scouting grant. | Attempt to add prior knowledge fields. | No extra fields are granted; the profile remains limited to current/revealed/explicitly accessible information. | Owner arbitration P1-11-A/B; B5 §8.2. |
+| `BA-FX-B5-DOUBLE-VISIBLE-STATE-01` | Double battle exposes both active positions, legal targets and visible field effects. | Evaluate coordinated actions. | The AI may coordinate using visible double-battle state, without accessing hidden reserves or the player's unresolved command. | B5 §§7–7.1, 8.2, 10. |
+| `BA-FX-B5-REVEAL-RETENTION-UNRESOLVED-01` | A move/ability/item was revealed and its Pokémon leaves the field. | Rebuild the observation later in the battle. | Previously revealed facts may be reused only if an authoritative observation/event history retains them; retention duration and cross-battle memory remain unresolved. | B5 §8.2; unresolved persistence detail, not owner-approved. |
+
+**Conditionality guard:** the default boundary (current, revealed or explicitly accessible information; no hidden future/RNG/full-team knowledge by default) is source-derived from B5. The allowlist implementation pattern, exact treatment of pending commands and exact reveal-retention lifetime are architecture safeguards proposed for later contract/implementation review; they do not decide P1-11-A/B. Scouting remains disabled until owner arbitration and explicit encounter data exist.
+
+**V1.15 status:** the B5 observation boundary now has a field-family matrix and 12 conformance fixtures. This is not a tactical-strength benchmark and does not resolve P1-11-A/B, memory retention, profile weights or AI calibration. No tests were executed.
