@@ -319,3 +319,12 @@ Deux différences de nombre de frames sont à valider :
 Ces différences ne proviennent pas de cellules tronquées. EBDX lit chaque vue indépendamment ; leur cohérence artistique doit néanmoins être confirmée. Particularités shiny déjà contrôlées : Barbaracle shiny identique au normal pour face et dos ; Absol Z et Darkrai ont une face shiny identique à leur face normale. Les deux lignes techniques Mistigrix partagent leurs assets et ne représentent pas deux Méga distinctes.
 
 Le détail des 40 comptes de frames par vue, les observations visuelles et les réserves figurent dans la section 13 de `MEGA_BATTLE_SPRITES_ASSET_AUDIT.md`. Aucun fichier n'a été importé, converti ou modifié.
+
+## 7. Correspondance avec le candidat Pokémon Showdown
+
+La matrice documentaire `SHOWDOWN_B1_B8_COMPATIBILITY_MATRIX.md` confronte maintenant les huit dossiers B1–B8 aux capacités du snapshot Showdown épinglé.
+
+Conclusion : **couverture partielle, adaptation métier importante obligatoire**. Le noyau tactique (attaques, dégâts, capacités, objets tenus, statuts, météo, changements et tours) est largement documenté dans Showdown, mais les systèmes d'aventure et règles propres au projet restent à construire ou adapter : sac consommant l'action, progression/Multi Exp, capture directe hors combat, Dominants, niveaux adaptatifs, IA de niveau Run & Bun, rencontres de scénario, et transformations personnalisées.
+
+B7 reste dépendant du scénario et B8 du contenu/formes et des validations dédiées. La base JSON conserve des noms de hooks, pas les fonctions exécutables. Aucun test de conformité ou POC n'a été exécuté ; cette correspondance ne vaut donc pas validation pratique.
+
