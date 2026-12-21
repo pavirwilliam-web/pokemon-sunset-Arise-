@@ -111,7 +111,7 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 |---|---|---|---|
 | DEC-01 | Moteur/runtime principal | **GDevelop : référence provisoire approuvée via DEC-24 ; non validée pratiquement.** | POC workflow iPhone, capacités Web/Android, systèmes d'aventure et maintenabilité ; GO spécifique requis |
 | DEC-02 | Éditeur et workflow de production depuis iPhone | **GDevelop : candidat de référence provisoire ; workflow réel non prouvé.** | Parcours réel d'édition, sauvegarde, collaboration, débogage, export et publication depuis le workflow disponible |
-| DEC-03 | Backend en ligne | **Nakama : backend de référence provisoire approuvé via DEC-24 ; capacité métier non validée.** | Vérifier stockage, transactions, sécurité, présence, matchmaking, coûts, quotas, portabilité et charge spécifique nécessaire |
+| DEC-03 | Backend en ligne | **Nakama : référence provisoire approuvée via DEC-24 ; non validée métier.** L'audit IA2 recommande de comparer aussi Supabase/Firebase par fonction ; il ne sélectionne aucun fournisseur. | Comparaison fonctionnelle identité/stockage/synchronisation/transactions/présence/temps réel/exploitation/coûts ; vérifier Nakama et options de repli sans présumer qu'un SDK fournit les règles métier |
 | DEC-04 | Fournisseur d'identité/authentification | Supabase Auth et Firebase Authentication documentés comme candidats, non sélectionnés | Parcours Web/APK, récupération, sécurité, coût et dépendance |
 | DEC-05 | Stockage et base de données cloud | Comparaison IA2 disponible ; aucune base sélectionnée | Modèle de données, transactions, sauvegardes, quotas et restauration |
 | DEC-06 | Synchronisation multi-appareil | Révision parent/tête cloud et conflits explicites à conserver ; bail d'écriture candidat seulement | Protocole, fonctionnement hors ligne, expiration/récupération du bail et reprise |
@@ -240,3 +240,16 @@ ChatGPT peut documenter, comparer, relever les risques et recommander une option
 - **Dépendances en attente :** scénario/Pokédex régional restent à fournir par le propriétaire.
 
 **Prochaine étape documentaire de ChatGPT :** préparer les matrices de validation traçables GDevelop, Nakama et Showdown/B1–B8. Ne lancer aucune preuve pratique sans GO distinct.
+
+
+## 11. Mise à jour — réception et réconciliation de l'audit multijoueur IA2
+
+**DEC-27 — Audit IA2 multijoueur et vérification croisée**
+
+- **Statut :** livrables reçus et examinés ; alignement conceptuel confirmé, aucune contradiction fondamentale relevée.
+- **Sources :** `IA2_MULTIPLAYER_FEASIBILITY_AUDIT.md` et `IA2_MULTIPLAYER_MODEL_CROSSCHECK.md`.
+- **Effet :** les exigences compte/profil/appareil/session, synchronisation versionnée, transaction d'échange, autorité de combat, présence isolée et session locale Android sont consolidées dans les documents d'architecture.
+- **Précision backend :** Nakama demeure la référence provisoire DEC-24. Supabase et Firebase restent des candidats de comparaison, non des remplacements approuvés.
+- **Limites :** aucun fournisseur, protocole, base, transport ou modèle d'autorité n'est sélectionné par IA2 ; aucun service n'a été connecté et aucun test réel n'a été effectué.
+- **Missions IA2 suivantes :** revue indépendante A et matrice de traçabilité B restent soumises chacune à un GO distinct. La mission multijoueur est close.
+- **Interdiction maintenue :** aucun POC, développement, intégration ou déploiement n'est autorisé par cet audit.
