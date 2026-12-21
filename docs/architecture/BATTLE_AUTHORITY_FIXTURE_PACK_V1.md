@@ -1,9 +1,9 @@
-# Battle Authority Fixture Pack — V1.8 (documentary)
+# Battle Authority Fixture Pack — V1.9 (documentary)
 
 **Project:** Pokémon Sunset Arise  
 **Owner:** P2 / ChatGPT  
 **Date:** 21 December 2026  
-**Status:** Latest documentary revision V1.8. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
+**Status:** Latest documentary revision V1.9. Versioned fixtures only; not executable, not tested, and not authorization for P5.  
 **Purpose:** Provide reproducible, source-derived and synthetic protocol inputs with expected outputs for the Battle Authority conformance catalogue (CR-10), without inventing regional Pokémon, trainer teams, moves, or story encounters.
 
 ## 1. Fixture rules
@@ -20,7 +20,7 @@
 | Source | Repository path | Blob SHA used |
 |---|---|---|
 | B1 — formats and encounter rules | `docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` | `f9d3536d9bffff53faf430e62a279f0658bfb5d9` |
-| B4 — rewards and progression | `docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` | `a1199a74e41b2c3a1f776dcc84f15daa22e32e8f` |
+| B4 — rewards and progression | `docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` | `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c` |
 | Battle Authority contract | `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `1284083d70b56e84f3c47245bcb7b1b0b0f65e17` |
 | CR-10 catalogue at pack creation | `docs/architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `fbebe144980c37d903166a625510608fd565a38a` |
 
@@ -184,7 +184,7 @@ These are formula fixtures only. Species class examples are generic categories f
 
 ## 8. Addendum V1.2 — B5 AI observation boundary
 
-**Source:** B5 `docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md`, blob SHA `2bb9f76fd012714072c77757a862c2172e9a4721` (current source at fixture creation). Related authority rule: `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` §9.
+**Source:** B5 `docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md`, blob SHA `9a4405f87b0b355f175fcf847d5c68b57ac16870` (current source at fixture creation). Related authority rule: `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` §9.
 
 | Fixture ID | Preconditions | Action | Expected result | Status |
 |---|---|---|---|---|
