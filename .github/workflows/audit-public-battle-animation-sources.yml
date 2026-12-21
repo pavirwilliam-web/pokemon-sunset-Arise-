@@ -105,12 +105,12 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add docs/battle/source-inventories/PUBLIC_BATTLE_ANIMATION_SOURCE_INVENTORY.md
           if git diff --cached --quiet; then
             echo "Source inventory is already current."
           else
             git commit -m "docs(battle): inventory public animation sources"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
 
