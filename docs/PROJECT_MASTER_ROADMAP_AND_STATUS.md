@@ -47,7 +47,7 @@
 | Phase | Statut | État précis et preuves |
 |---|---|---|
 | P0 — Vision et périmètre | **Terminé, avec mises à jour continues** | Vision, priorité navigateur mobile, workflow depuis iPhone, compte/progression partagés, multijoueur souhaité et grandes orientations de gameplay sont documentés. Les décisions nouvelles du propriétaire sont intégrées au fil de l'eau. |
-| P1 — Documentation fonctionnelle | **En cours — 7/17 sous-étapes clôturées** | Sept sous-étapes documentaires sont maintenant marquées terminées après relecture des livrables. Les autres restent ouvertes pour règles incomplètes, données de contenu, arbitrages ou audit final. Le scénario détaillé et le Pokédex régional ne sont pas encore intégrés. |
+| P1 — Documentation fonctionnelle | **En cours — 9/17 sous-étapes clôturées** | Neuf sous-étapes documentaires sont maintenant marquées terminées après relecture des livrables, dont P1.03 (monde vivant) et P1.05 (rencontres/capture) au niveau des règles générales. Les autres restent ouvertes pour règles incomplètes, données de contenu, arbitrages ou audit final. Le scénario détaillé et le Pokédex régional ne sont pas encore intégrés. |
 | P2 — Architecture et sécurité | **En cours — 4/19 sous-étapes clôturées** | Quatre sous-étapes documentaires sont maintenant marquées terminées après relecture des livrables. Les autres restent ouvertes pour réserves IA2, décisions, modèles de données, synchronisation, sécurité, ressources et audit final. La phase n'est donc pas déclarée close. |
 | P3 — Contenus et ressources | **Partiellement documenté / intégration en attente** | Des audits et inventaires de ressources existent. Le scénario et le Pokédex régional attendent les fichiers du propriétaire. La validation des droits et la couverture finale des ressources restent à consolider. |
 | P4 — Choix moteur/pile | **À faire** | Des candidats et audits existent ; aucune pile définitive n'est approuvée. GDevelop/Nakama/Showdown constituent une piste architecturale provisoire, pas un choix validé. |
@@ -116,7 +116,7 @@ Le document [GLOBAL_INVENTORY_AND_ROADMAP.md](GLOBAL_INVENTORY_AND_ROADMAP.md) r
 ## 8. Décomposition officielle des phases actives P1 et P2
 
 Les phases P1 et P2 disposent maintenant d'une décomposition détaillée et stable :
-- **P1 — Documentation fonctionnelle : 17 sous-étapes**, identifiées P1.01 à P1.17 ; **7 terminées**, 10 encore ouvertes ou dépendantes.
+- **P1 — Documentation fonctionnelle : 17 sous-étapes**, identifiées P1.01 à P1.17 ; **9 terminées**, 8 encore ouvertes ou dépendantes.
 - **P2 — Architecture, contrats et sécurité : 19 sous-étapes**, identifiées P2.01 à P2.19 ; **4 terminées**, 15 encore ouvertes ou dépendantes.
 
 Le détail des objectifs, livrables, statuts au 21 décembre 2026, références documentaires et critères de clôture est maintenu dans [PROJECT_P1_P2_SUBPHASES.md](PROJECT_P1_P2_SUBPHASES.md).
@@ -124,7 +124,7 @@ Le détail des objectifs, livrables, statuts au 21 décembre 2026, références 
 **Règle obligatoire pour les prochains bilans :** conserver les phases P0–P12 et, pour P1/P2, les identifiants P1.01–P1.17 et P2.01–P2.19. Ne modifier que les statuts et les preuves. Toute sous-étape nouvelle, fusionnée ou supprimée doit être justifiée et historisée dans les deux documents. Le document détaillé ne crée pas une feuille de route concurrente : il développe les deux phases actives de la feuille de route maîtresse.
 
 - **2026-12-21 — Version 1.1 :** ajout du lien vers la décomposition détaillée P1/P2 et fixation des nombres et identifiants officiels de sous-étapes.
-- **2026-12-21 — Version 1.2 :** réconciliation des statuts après relecture des livrables : 7/17 sous-étapes P1 et 4/19 sous-étapes P2 clôturées au niveau documentaire. Les phases P1 et P2 restent en cours ; aucun test pratique, prototype ou développement n'est ajouté à ce bilan.
+- **2026-12-21 — Version 1.2 :** réconciliation des statuts après relecture des livrables : 9/17 sous-étapes P1 et 4/19 sous-étapes P2 clôturées au niveau documentaire. Les phases P1 et P2 restent en cours ; aucun test pratique, prototype ou développement n'est ajouté à ce bilan.
 
 ## 9. Organisation de travail ChatGPT / Lia numéro deux
 
@@ -135,7 +135,7 @@ La répartition de responsabilité est fixée et détaillée dans [DUAL_AI_WORKI
 - Les deux responsables avancent de manière autonome dans leurs sous-étapes ouvertes, sans recréer les livrables déjà clôturés.
 - Les échanges et rapports internes entre les deux IA sont en anglais ; les comptes rendus au propriétaire sont en français.
 - Une revue croisée P1 ↔ P2 est obligatoire avant clôture des deux phases.
-- Cette répartition ne modifie pas le statut de départ : **P1 = 7/17** et **P2 = 4/19** sous-étapes clôturées au 21 décembre 2026.
+- Cette répartition ne modifie pas le statut de départ : **P1 = 9/17** et **P2 = 4/19** sous-étapes clôturées au 21 décembre 2026.
 - Aucun POC, test pratique, développement, intégration ou déploiement n'est autorisé par cette organisation ; ces étapes conservent leur GO distinct du propriétaire.
 
 
@@ -159,3 +159,5 @@ Un protocole logique dédié de synchronisation cloud et de résolution des conf
 **Apport documentaire :** machine d'état de synchronisation, enveloppe d'opération, promotion conditionnelle au moment du commit, gestion des écritures concurrentes, bail éventuel sans dépendance de sécurité, préservation des branches divergentes, reconnexion/curseurs/événements, matrice de défaillances et cas de conformité SYNC-01 à SYNC-12.
 
 **Statut inchangé :** P2 reste en cours ; P2.08 n'est pas clôturée car la revue croisée des contrats et les choix techniques (stockage, bail/fencing physique, format, rétention et UX) restent ouverts. Aucun code, POC, test pratique, intégration ou déploiement n'a été effectué.
+
+- **2026-12-21 — Version 1.3 :** clôture documentaire générale de P1.03 (monde vivant) et P1.05 (rencontres/capture) après revue de cohérence B2/B6 et des règles hors combat. P1 passe à 9/17 ; P1.04 reste ouvert pour préciser les règles génériques d'interaction. Aucun contenu scénario/Pokédex ni test pratique n'est ajouté.
