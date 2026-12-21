@@ -416,3 +416,25 @@ Le document `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` formalise les dix lacunes CR
 - Délais, abandon, égalité, récompenses, conservation des traces, capacité et budget restent à arbitrer/mesurer.
 
 **Statut :** les dix lacunes sont traitées au niveau contractuel documentaire ; le document doit encore être relu et approuvé. Aucune API définitive, aucun code, service, test, POC, intégration, benchmark ou déploiement n'a été réalisé. Cette étape n'autorise aucune activité pratique.
+
+
+## 18. Raccordement du contrat détaillé Battle Authority aux domaines et à la persistance
+
+Après la rédaction de `BATTLE_AUTHORITY_DETAILED_CONTRACT.md`, les documents voisins ont été mis à jour pour éviter que le nouveau niveau de détail reste isolé.
+
+Documents raccordés :
+- `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §13 : séparation entre frontière interservices et garanties détaillées de l'autorité ;
+- `PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` §16 : distinction entre état tactique temporaire, journaux/snapshots techniques de reprise et révisions durables de campagne ;
+- `CLIENT_SERVICE_CONTRACTS.md` §25 : clarification du statut de recommandation serveur autoritaire et des décisions encore ouvertes ;
+- `DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` §7 : autorité unique par battle_id et propriété des conséquences par le domaine Profil ;
+- `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §7 : mise à jour de la couverture documentaire NET-06 et des preuves encore requises.
+
+### Résultat de cette étape
+
+- CR-01 à CR-10 disposent maintenant d'un contrat détaillé et d'un raccordement explicite aux contrats interservices et à la persistance.
+- La notion de session « éphémère » est clarifiée : elle concerne son cycle de vie métier, sans interdire un journal/snapshot temporaire durable pour reprendre un match.
+- L'état tactique et ses traces ne deviennent pas des sauvegardes de campagne.
+- Le Battle Authority ne modifie pas les profils ; le domaine Profil reste seul propriétaire du commit durable.
+- La recommandation serveur autoritaire reste soumise à l'approbation du propriétaire ; aucune topologie, technologie ou politique de match n'est figée.
+
+**Statut :** consolidation documentaire publiée. Aucun schéma API définitif, code, POC, test pratique, benchmark, intégration ou déploiement n'a été réalisé. La revue indépendante IA2 du contrat détaillé est autorisée séparément et son rapport reste attendu.
