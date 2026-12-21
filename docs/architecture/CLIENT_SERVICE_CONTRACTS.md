@@ -519,3 +519,11 @@ La vue synthétique des propriétaires logiques, rôles client/service et interd
 Cette matrice complète les opérations et enveloppes décrites dans le présent document ; elle ne remplace pas les contrats détaillés. En cas de changement d'une responsabilité, mettre à jour ensemble la matrice de frontières, le catalogue d'opérations, la matrice des exigences et les règles de persistance concernées.
 
 Aucun contrat API définitif ni test n'est créé par ce renvoi.
+
+## 22. Traçabilité croisée exigences et persistance
+
+La correspondance détaillée NET-01 à NET-16 / SAVE-01 à SAVE-05 vers les contrats et règles de persistance est consignée dans `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md`.
+
+Les contrats sont des garanties métier attendues et ne présument pas qu'un fournisseur offre nativement une transaction physique. Les opérations sensibles doivent préserver le résultat métier atomique par les mécanismes adaptés au fournisseur qui sera éventuellement retenu.
+
+Les points SAVE-02, SAVE-04, NET-06, NET-09/12 et NET-13/15 restent explicitement ouverts selon les décisions de contenu, d'autorité, de confidentialité et d'exploitation.
