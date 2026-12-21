@@ -318,7 +318,7 @@ Les éléments ci-dessous sont des questions à soumettre au propriétaire. Les 
 | DEC-37 | Version minimale client par opération | Exigence de politique de compatibilité ajoutée au contrat ; aucun seuil ni calendrier fixé. | Versions minimales, période de dépréciation et opérations autorisées pour clients obsolètes. |
 | DEC-38 | Cycle de vie des profils et quota de trois | Machine d'états et table de comptabilisation obligatoires ; aucune place libérée implicitement. | Quels états (suppression en cours, archive, récupération) consomment une place et quand elle est libérée. |
 | DEC-39 | Rétention des journaux et statuts d'idempotence | Minimisation, intégrité et audit d'accès exigés ; durées non fixées. | Durées de rétention, accès, export et suppression. |
-| DEC-40 | Niveaux adaptatifs des Primas près du niveau 100 | Contrat Battle Authority maintient la formule comme non épinglée ; BA-07 reste bloquant pour le ruleset. | Règle exacte lorsque le niveau du joueur approche du plafond et portée du cap 100. |
+| DEC-40 | Niveaux adaptatifs des Primas près du niveau 100 | **Résolu par la décision propriétaire déjà publiée dans B1 §5.1, §5.3 et §9 (20 décembre 2026) : cinq Pokémon à min(100, N + 2), sixième à min(100, N + 3).** BA-07 ne reste plus ouvert ; le contrat Battle Authority et le catalogue CR-10 doivent refléter cette source approuvée. | Aucun arbitrage de formule restant ; vérifier uniquement que les implémentations futures respectent les fixtures de frontière N=97 à 100. |
 
 **Sources :** IDENTITY_PROFILE_REVIEW_REMEDIATION_LOG.md, ACCOUNT_RECOVERY_AND_IDENTITY_LINKING_FLOW.md, BATTLE_AUTHORITY_REVIEW_REMEDIATION_LOG.md et BATTLE_AUTHORITY_DETAILED_CONTRACT.md.
 
