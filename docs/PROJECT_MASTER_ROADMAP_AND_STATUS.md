@@ -439,3 +439,12 @@ La transcription conserve les formulations, propositions et points « reste à d
 Publication de [BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md](architecture/BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md), qui relie les responsabilités fonctionnelles B1–B8 aux frontières d'autorité : admission/snapshot, commandes, objets, IA, capture, changements, Méga/Primo/formes, K.-O./récompenses et résultat final/persistance. Le pack de fixtures passe en V1.18 avec huit fixtures d'intégration ; le catalogue CR-10 les relie à BA-GAME-14 ; le contrat détaillé §25 et le journal de remédiation §14 sont actualisés.
 
 Les points non résolus restent explicitement ouverts : ordonnanceur B2, cas conditionnels Multi Exp B4, scouting/calibration B5, roster/assets/runtime B7/B8 et entrées scénario/Pokédex. Aucun contenu de scénario n'a été inventé. P2.10 reste ouverte, BA-06 partiel et P2 reste à 4/19. Aucun test, POC, benchmark, intégration ou validation pratique n'a été exécuté.
+
+
+## 33. Audit de traçabilité protocolaire Battle Authority — 21 décembre 2026
+
+Publication de [BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md](architecture/BATTLE_AUTHORITY_PROTOCOL_TRACEABILITY_AUDIT.md). L'audit confronte le contrat détaillé §§5–6 et 11–13 aux fixtures V1.17/V1.18 et au catalogue CR-10.
+
+Les garanties déjà documentées (identité/hash de commande, séquences participant, fencing, outbox/rejeu, course expiration/finalisation et commit terminal) sont reconnues comme existantes ; aucune fixture redondante n'a été ajoutée. Trois lacunes de précision sont isolées : réservation atomique d'un même `command_id sous soumissions simultanées, atomicité effet métier/inbox côté consommateur, et récupération d'un trou ou d'un événement hors ordre. La rétention post-combat des commandes reste à arbitrer.
+
+**Statut officiel inchangé :** P2.10 reste ouverte, BA-06 reste partiel et P2 reste à 4/19 sous-étapes clôturées. Aucun code, test, POC, benchmark, intégration ou validation pratique n'a été réalisé.
