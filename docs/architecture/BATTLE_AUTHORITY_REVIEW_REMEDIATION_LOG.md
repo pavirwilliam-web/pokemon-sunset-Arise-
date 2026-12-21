@@ -90,3 +90,8 @@ La vérification du manifeste initial a détecté des SHA obsolètes pour B2, B4
 ### Fixtures B5 — mise à jour V1.2
 
 Le pack V1.2 ajoute `BA-FX-B5-OBSERVATION-DEFAULT-01` pour la frontière d'information de l'IA par défaut, ainsi qu'un cas explicitement bloqué pour le scouting avancé non approuvé. Le catalogue CR-10 est raccordé. La force tactique et les benchmarks restent hors de cette fixture ; l'arbitrage B5 §8.2 reste au propriétaire.
+
+
+### Fixtures B7/B8 — mise à jour V1.3
+
+Le pack ajoute des cas représentatifs de Méga-Évolution, de Primo-Résurgence, de leur coexistence et de compatibilité par forme (Rayquaza, Kyogre, Groudon, Floette Éternelle, Floette ordinaire, Zygarde Forme Parfaite et variantes X/Y). BA-GAME-11/12 du catalogue CR-10 y renvoient. La couverture complète des formes, la disponibilité dans le Pokédex régional et les assets restent des sujets distincts ; aucune validation pratique n'a été faite.
