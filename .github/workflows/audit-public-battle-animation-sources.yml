@@ -1,0 +1,96 @@
+name: Audit public battle animation sources
+
+on:
+  push:
+    paths:
+      - ".github/workflows/audit-public-battle-animation-sources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: battle-animation-source-audit
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Inventory public animation and extraction-tool repositories
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/battle-sources docs/battle/source-inventories
+          git clone --depth 1 https://github.com/HazyCrazy/Essen-V22-Gen9-Animation-Pack.git /tmp/battle-sources/essentials-v22
+          git clone --depth 1 https://github.com/GoldenCarrotMLP/PokeModelExporter.git /tmp/battle-sources/pokemodelexporter
+
+          animation_commit="$(git -C /tmp/battle-sources/essentials-v22 rev-parse HEAD)"
+          exporter_commit="$(git -C /tmp/battle-sources/pokemodelexporter rev-parse HEAD)"
+          animation_files="$(find /tmp/battle-sources/essentials-v22 -type f -not -path '*/.git/*' | wc -l)"
+          exporter_files="$(find /tmp/battle-sources/pokemodelexporter -type f -not -path '*/.git/*' | wc -l)"
+          animation_license="ABSENT"
+          exporter_license="ABSENT"
+          if find /tmp/battle-sources/essentials-v22 -maxdepth 2 -iname 'LICENSE*' -type f | grep -q .; then animation_license="PRESENT - inspect terms"; fi
+          if find /tmp/battle-sources/pokemodelexporter -maxdepth 2 -iname 'LICENSE*' -type f | grep -q .; then exporter_license="MIT"; fi
+
+          {
+            echo "# Battle animation source inventory"
+            echo
+            echo "Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## Essentials V22 Gen 9 animation pack"
+            echo "- Repository: https://github.com/HazyCrazy/Essen-V22-Gen9-Animation-Pack"
+            echo "- Pinned inventory commit: `$animation_commit`"
+            echo "- Files observed: $animation_files"
+            echo "- License file: $animation_license"
+            echo "- Handling: inventory only. No third-party animation, sound, graphic or PBS files are copied into the game repository."
+            echo
+            echo "### File listing (first 500 paths)"
+            find /tmp/battle-sources/essentials-v22 -type f -not -path '*/.git/*' -printf '%P\n' | sort | head -n 500
+            echo
+            echo "## PokeModelExporter"
+            echo "- Repository: https://github.com/GoldenCarrotMLP/PokeModelExporter"
+            echo "- Pinned inventory commit: `$exporter_commit`"
+            echo "- Files observed: $exporter_files"
+            echo "- License file: $exporter_license"
+            echo "- Purpose: reads user-supplied, already-extracted game files; it does not include game assets and its MIT license does not cover extracted Nintendo audio or graphics."
+            echo
+            echo "## Acquisition gates"
+            echo "- Gen 8 ability activation: use Sword/Shield visual/audio references; actual extraction requires the owner's locally extracted Sword/Shield files."
+            echo "- Gen 5 stat changes: use Black/White or B2W2 visual reference; actual extraction requires the owner's locally extracted Gen 5 game files and a suitable effect extractor."
+            echo "- This workflow cannot access a user's phone, local ROM/ROMFS, console keys, or private files."
+            echo "- No extracted Nintendo game content is uploaded, committed, or redistributed by this workflow."
+          } > docs/battle/source-inventories/PUBLIC_BATTLE_ANIMATION_SOURCE_INVENTORY.md
+
+          mkdir -p artifacts/battle-animation-source-inventory
+          cp docs/battle/source-inventories/PUBLIC_BATTLE_ANIMATION_SOURCE_INVENTORY.md artifacts/battle-animation-source-inventory/
+
+      - name: Commit source inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add docs/battle/source-inventories/PUBLIC_BATTLE_ANIMATION_SOURCE_INVENTORY.md
+          if git diff --cached --quiet; then
+            echo "Source inventory is already current."
+          else
+            git commit -m "docs(battle): inventory public animation sources"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload inventory artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-battle-animation-source-inventory
+          path: artifacts/battle-animation-source-inventory/
+          if-no-files-found: error
+          retention-days: 30
