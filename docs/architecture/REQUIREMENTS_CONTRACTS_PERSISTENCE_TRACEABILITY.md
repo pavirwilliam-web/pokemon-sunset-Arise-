@@ -386,3 +386,19 @@ Les dix cas SAVE-IMPORT-01 à 10 et les sept cas SAVE-CLIENT-IMPORT-01 à 07 son
 |---|---|---|---|---|---|
 | Export limité aux données nécessaires du profil ciblé ; exclusion des secrets, profils frères et journaux internes non nécessaires | Persistance §14.12 ; client/services §29.6 ; matrice des domaines §§8–10 | SAVE-04 ; SAVE-10 ; TH-SAV-13 | SAVE-IMPORT-11 ; SAVE-CLIENT-IMPORT-08 | Chaque domaine pour ses données ; Client pour l'aperçu ; Profils pour la portée | Liste blanche de champs et contrôle automatisé à définir |
 | Aucun droit, identité ou autorisation n'est restauré depuis un fichier | Persistance §14.12 ; client/services §§29.2 et 29.6 ; identité/autorisation §§3–4 et 12 | SAVE-12 ; TH-SAV-14 ; SEC-ID-20 | SAVE-IMPORT-12 ; SAVE-CLIENT-IMPORT-08 | Identité/Compte pour la session ; Profils pour la cible ; domaines pour les droits métier | Aucune preuve d'autorisation contenue dans le fichier n'est acceptée |
+
+
+### 14.6 Traçabilité des arbitrages persistance/synchronisation
+
+| Arbitrage | Contrats et exigences concernés | Propriétaires logiques | Dépendances / preuves futures |
+|---|---|---|---|
+| DEC-43 — résolution des conflits | Cloud sync §§4–8, 11–12 ; persistance §§14.5, 14.10 ; SAVE-04, SAVE-12 | Synchronisation/Sauvegarde ; Client pour l'expérience | SYNC-02/03/04/07 ; parcours produit et décision sur les branches conservées |
+| DEC-44 — hors ligne et reprise | Cloud sync §§8, 15 ; persistance §§14.9, 19 ; SAVE-04/10/12 | Client ; Synchronisation/Sauvegarde ; Profils | SYNC-08/09/11 ; DEL-SYNC-07/09 ; politique d'activités hors ligne |
+| DEC-45 — rétention des révisions | Persistance §§14.6–14.8, 18–19 ; suppression/rétention §§6–8 ; SAVE-06/10 | Campagne ; Synchronisation/Sauvegarde ; Sécurité | DEL-04/07/12 ; DEC-39 ; coût et volume à mesurer après GO |
+| DEC-46 — rétention idempotence | Client/services §§27–29 ; cloud sync §§5–6, 15 ; persistance §§14.10, 19 ; SAVE-07/12 | Domaine propriétaire de l'opération ; Identité/Profils pour cycle de vie | DEL-04/07/12 ; SEC-ID-19/20 ; rejeu tardif et suppression |
+| DEC-47 — restauration d'infrastructure | Cloud sync §15.6 ; persistance §19 ; suppression §§4–6 ; SAVE-06/12 | Exploitation ; Identité/Profils ; Synchronisation/Sauvegarde | DEL-SYNC-08 ; DEL-06/07/12 ; preuve de réconciliation avant réouverture |
+| DEC-48 — compatibilité migration | Persistance §§14.5, 14.10 ; cloud sync §15.4 ; SAVE-04/12 | Synchronisation/Sauvegarde ; domaines propriétaires des données | SAVE-IMPORT-08 ; DEL-SYNC-06 ; matrice de versions supportées |
+
+Le brief `PERSISTENCE_SYNC_OWNER_DECISION_BRIEF.md` expose les options et leurs compromis. DEC-43 à DEC-48 restent des arbitrages propriétaires non approuvés ; les scénarios cités sont des preuves futures documentaires/pratiques à programmer après choix technique et GO distinct.
+
+**Statut :** traçabilité ajoutée, aucune politique produit, durée, technologie ou preuve pratique décidée.
