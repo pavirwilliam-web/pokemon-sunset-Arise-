@@ -119,3 +119,55 @@ La couverture documentaire de la chaîne tactique sera considérée suffisante l
 La validation ultérieure devra comparer les actions choisies à toutes les alternatives légales dans des scénarios contrôlés, tester les formats simple/double, vérifier l'absence de cycles stériles et mesurer les résultats sur plusieurs compositions. Cette étape nécessite une autorisation distincte pour les tests pratiques/POC.
 
 **Conclusion :** la chaîne de décision et les familles tactiques sont structurées ; les poids, seuils, profils réels, scouting, équipes de scénario et performance restent ouverts. Aucun test, benchmark, POC ou intégration n'a été exécuté.
+
+
+## 9. Audit de calibration numérique — registre des paramètres à définir
+
+**Périmètre :** comparaison de B5 §§3.2–3.5, 5.1–5.2, 6, 8, 9, 12–13 avec les contrats de décision et d'accès ci-dessus. Cette section distingue les paramètres réellement requis des règles déjà imposées. Elle ne choisit aucun coefficient, seuil ou profil à la place du propriétaire P1.
+
+### 9.1 Paramètres tactiques requis, sans valeurs inventées
+
+| Famille | Paramètres à spécifier avant calibration | Entrées autorisées / contraintes | État |
+|---|---|---|---|
+| Dégâts et K.-O. | Conversion des dégâts attendus, valeur d'un K.-O., bonus conditionnel si la cible est neutralisée avant d'agir, traitement de l'incertitude | Calculs du moteur Gen 9, PV et vitesse observables/estimables ; pas de bonus caché ni de connaissance des tirages futurs | Non chiffré |
+| Précision et risque | Coût d'une attaque imprécise, prise en compte des protections, immunités et probabilités normales | Probabilités du moteur inchangées ; le score estime le résultat, ne modifie pas l'attaque | Non chiffré |
+| Statuts et effets | Valeur selon immunité, statut déjà présent, durée/conditions et utilité tactique | Cible et état visibles ; aucun effet impossible ne reçoit de valeur positive | Non chiffré |
+| Renforcement / protection | Gain futur estimé, horizon, risque de K.-O. avant bénéfice, coût d'opportunité | État courant et conséquences calculées ; pas de connaissance future | Non chiffré |
+| Soin / objets | Seuil de soin, valeur marginale des PV, priorité face à l'attaque, politique de stock et limite par rencontre | Stock et autorisations déclarés ; objet valide consomme l'action selon B3 | Non chiffré |
+| Changement volontaire | Seuil de danger, qualité d'entrée, dégâts de hazards, tour cédé, boucle anti-switch | Réserves légalement connues ; pas de lecture du banc caché | Non chiffré |
+| Remplacement après K.-O. | Barème vitesse/K.-O./survie/dégâts/entrée et départage stable | Réserves légales et données disponibles dans l'observation ; aucune sélection d'un Pokémon K.-O. ou actif | Non chiffré |
+| Combat double | Valeur d'une paire d'actions, synergies, redondance, protection alliée, risques de ciblage allié et ordre de résolution | Évaluer des paires cohérentes ; l'Authority reste seule arbitre de légalité/résolution | Non chiffré |
+| Méga-Évolution | Valeur de l'activation maintenant vs conservation, changements de stats/type/talent/vitesse et effets déclenchés | Éligibilité, limite et timing B7 ; la Méga ne remplace pas l'attaque | Non chiffré |
+| Horizon et profondeur | Nombre de conséquences futures simulées, coût de calcul, arrêt et gestion des branches incertaines | Seulement état observé et projections calculées ; aucun futur réel ni graine RNG | Non chiffré |
+| Variété / égalité | Définition d'une égalité, amplitude de variété, méthode de départage et reproductibilité | RNG autoritatif isolé ; aucune action illégale ni modification des probabilités du jeu | Non chiffré |
+| Profils de rencontre | Capacités activées, profondeur, paramètres, objets/stocks et profil sauvage | Chaque capacité doit être déclarée ; équipes et rencontres relèvent du contenu P3 | Non défini |
+
+### 9.2 Ce que les sources permettent — et ne permettent pas — de reprendre de Run & Bun
+
+B5 §3.3 cite Run & Bun 1.07 comme référence pour distinguer le score de dégâts du score de K.-O. et valoriser un K.-O. obtenu avant l'action adverse. B5 §5.1 cite un barème de sélection des remplaçants, et §5.2 une politique restrictive de changement volontaire. Ces références identifient des **comportements à reproduire fonctionnellement**, pas un barème complet transposable sans vérification.
+
+Le dossier actuel ne fixe pas, dans les documents B5 consultés, une table numérique complète et versionnée de poids, seuils, probabilités et profils de Sunset Arise. Les valeurs Run & Bun ne sont donc pas certifiées ici comme directement compatibles avec les formules, vitesses, priorités, effets, doubles et règles Gen 9 du projet. Les copier telles quelles créerait une calibration non démontrée.
+
+**Point de vigilance documentaire :** la source B5 ne contient pas les constantes numériques détaillées de Run & Bun dans son corps ; elle renvoie à un document externe et à un tableur de remplacement. Une extraction vérifiable de ces références et une comparaison de version restent nécessaires avant toute prétention de fidélité chiffrée.
+
+### 9.3 Ordre de calibration recommandé
+
+1. **Verrouiller les entrées et unités :** définir précisément dégâts attendus, probabilités, ordre d'action, PV, rangs, coûts d'action et effets différés, tous issus du moteur ou d'observations autorisées.
+2. **Calibrer les choix élémentaires en combat simple :** K.-O. vs dégâts, précision vs puissance, statut utile/inutile, renforcement sous menace et soin vs attaque.
+3. **Calibrer les remplacements :** choix après K.-O., changement volontaire, hazards et prévention des cycles sans gain.
+4. **Calibrer les décisions multi-actions :** objets, Méga-Évolution et paires d'actions en double, avec le même moteur de règles et l'ordre réel de résolution.
+5. **Définir les profils de rencontre :** n'activer que des capacités déclarées et des données propres à chaque rencontre ; conserver séparément les choix de contenu et les coefficients tactiques.
+6. **Comparer à Run & Bun 1.07 :** fixer la version de référence, constituer des situations équivalentes, comparer les choix et les alternatives légales, puis documenter les écarts justifiés par Gen 9.
+7. **Mesurer et réviser :** exécuter des lots reproductibles avec graines contrôlées par le moteur de test, mesurer qualité des décisions, taux de décisions illégales (attendu : zéro), cycles stériles, coût de calcul et stabilité des résultats.
+
+### 9.4 Conditions minimales d'une calibration recevable
+
+- chaque coefficient et seuil possède un nom, une unité, une plage autorisée, une valeur versionnée et une justification ;
+- les valeurs sont séparées par profil uniquement si une différence de comportement est explicitement voulue ;
+- les actions sont filtrées pour leur légalité avant scoring, puis revalidées par Battle Authority ;
+- aucune donnée cachée, commande non révélée, graine RNG ou tirage futur n'entre dans l'observation ;
+- les combats simples et doubles, les remplacements, objets, effets de terrain et transformations sont couverts ;
+- la comparaison Run & Bun est documentée avec version, cas comparables, résultats et limites ;
+- les résultats sont reproductibles et aucune pondération ne modifie les règles normales du jeu.
+
+**Conclusion d'audit :** B5 décrit correctement les dimensions tactiques, les contraintes d'information et les familles de décisions, mais ne fournit pas de calibration numérique prête à implémenter. Le manque n'est pas un unique « poids global » : il couvre au moins les douze familles du registre §9.1, ainsi que les profils de rencontre et les seuils de changement/soin. Aucun coefficient ne doit être inventé par P2. La calibration et l'arbitrage fonctionnel restent ouverts côté P1 ; le benchmark et les preuves d'exécution restent à réaliser. Aucun test, POC ou benchmark n'a été exécuté par cet audit.
