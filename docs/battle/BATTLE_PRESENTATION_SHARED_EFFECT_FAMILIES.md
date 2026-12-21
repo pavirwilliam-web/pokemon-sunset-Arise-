@@ -57,6 +57,7 @@ Cette table est une donnée de contenu locale. Elle n'ajoute aucun champ au sch�
 | Zone / piège | `fx.move.field` | Pose d'un effet sur une zone de scène | sol, côtés, emplacement ciblé |
 | Onde sonore | `fx.move.sound-wave` | Anneaux, pulsations ou glyphes sonores | courte/large, directionnelle |
 | Vent / air | `fx.move.wind` | Lignes de vitesse et particules légères | rafale, tourbillon, lame d'air |
+| Danse / mouvement chorégraphié | `fx.move.dance` | Pose rythmée et mouvement stylisé du Pokémon | solo, duo, tour, séquence de groupe |
 | Flamme / chaleur | `fx.element.fire` | Flammes pixelisées, étincelles, chaleur stylisée | jet, vague, explosion, aura |
 | Eau / glace liquide | `fx.element.water` | Gouttes, jet, vague et éclaboussures | jet, bulle, vague, tourbillon |
 | Électricité | `fx.element.electric` | Éclairs segmentés et arcs lumineux | arc, chaîne, rayon, impact |
@@ -71,6 +72,7 @@ Cette table est une donnée de contenu locale. Elle n'ajoute aucun champ au sch�
 | Fée | `fx.element.fairy` | Poussières lumineuses, étoiles et rubans | scintillement, rayon, cercle |
 | Dragon | `fx.element.dragon` | Énergie draconique stylisée | souffle, projectile, aura |
 | Insecte | `fx.element.bug` | Ailes, essaim et particules légères | essaim, piqûre, fil |
+| Air / vol | `fx.element.wind-air` | Courants d'air, plumes et traînées légères ; modificateur élémentaire distinct du mouvement | courant, rafale, vortex |
 | Acier | `fx.element.steel` | Éclats métalliques et reflets pixelisés | lame, projectile, armure |
 | Combat / aura | `fx.element.fighting` | Énergie cinétique et aura compacte | vague, impact, charge |
 | Normal / neutre | `fx.element.neutral` | Effet discret adapté au mouvement | souffle, impact, onde |
