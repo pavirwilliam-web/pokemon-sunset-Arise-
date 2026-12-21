@@ -1,0 +1,1140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pavirwilliam-web.github.io/pokemon-sunset-Arise/schemas/battle-presentation-event.schema.json",
+  "title": "Pokémon Sunset Arise — Battle Presentation Event",
+  "description": "Schéma version 1 des événements immuables destinés à la présentation des combats. Les résultats métier sont déjà résolus par le domaine combat.",
+  "oneOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.started"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "encounterKind": {
+                  "type": "string",
+                  "enum": [
+                    "wild",
+                    "trainer",
+                    "dominant",
+                    "boss",
+                    "scripted"
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.turn.started"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.turn.completed"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.ended"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "victory",
+                    "defeat",
+                    "draw",
+                    "captured",
+                    "fled"
+                  ]
+                }
+              },
+              "required": [
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.move.started"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "moveId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "moveId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.move.resolved"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "moveId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "resolution": {
+                  "type": "string",
+                  "enum": [
+                    "hit",
+                    "no_effect",
+                    "failed"
+                  ]
+                },
+                "hitCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
+              },
+              "required": [
+                "moveId",
+                "resolution"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.move.missed"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "moveId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "moveId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.move.blocked"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "moveId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "reasonId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "moveId",
+                "reasonId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.damage.applied"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "causeId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "hitIndex": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "hpBefore": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "hpAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "amount",
+                "causeId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.heal.applied"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "causeId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "hpBefore": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "hpAfter": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "amount",
+                "causeId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.pokemon.fainted"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "causeId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.ability.activated"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "abilityId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "activationContext": {
+                  "type": "string",
+                  "enum": [
+                    "entry",
+                    "before_move",
+                    "after_move",
+                    "on_impact",
+                    "end_of_turn",
+                    "other"
+                  ]
+                },
+                "announce": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "abilityId",
+                "activationContext",
+                "announce"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.item.used"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "itemId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "itemId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.stat.changed"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "changes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 7,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "statId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "description": "Identifiant stable du catalogue de contenu."
+                      },
+                      "stagesDelta": {
+                        "type": "integer",
+                        "minimum": -6,
+                        "maximum": 6,
+                        "not": {
+                          "const": 0
+                        }
+                      }
+                    },
+                    "required": [
+                      "statId",
+                      "stagesDelta"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "changes"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.status.applied"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "statusId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "statusClass": {
+                  "type": "string",
+                  "enum": [
+                    "major",
+                    "volatile"
+                  ]
+                },
+                "sourceId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "description": "Identifiant stable."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "statusId",
+                "statusClass"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.status.cleared"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "statusId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "statusClass": {
+                  "type": "string",
+                  "enum": [
+                    "major",
+                    "volatile"
+                  ]
+                },
+                "causeId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "statusId",
+                "statusClass"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.pokemon.entered"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "slotId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "initial",
+                    "voluntary_switch",
+                    "forced_switch",
+                    "replacement",
+                    "effect"
+                  ]
+                }
+              },
+              "required": [
+                "slotId",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.pokemon.withdrawn"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "slotId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "voluntary_switch",
+                    "forced_switch",
+                    "fainted",
+                    "effect"
+                  ]
+                }
+              },
+              "required": [
+                "slotId",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.mega.started"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "megaFormId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "megaFormId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.mega.completed"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "megaFormId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "megaFormId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.weather.changed"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "weatherId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "description": "Identifiant stable."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "durationTurns": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "weatherId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.terrain.changed"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "terrainId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "description": "Identifiant stable."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "durationTurns": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "terrainId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.capture.attempted"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "ballId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "ballId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.capture.failed"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "ballId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "reasonId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "ballId",
+                "reasonId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.capture.succeeded"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "ballId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                },
+                "capturedSpeciesId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [
+                "ballId",
+                "capturedSpeciesId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "eventType": {
+              "const": "battle.fled"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "reasonId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "description": "Identifiant stable du catalogue de contenu."
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "eventType",
+            "payload"
+          ]
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "envelope": {
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Identifiant opaque, unique dans le journal du combat."
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "battle.started",
+            "battle.turn.started",
+            "battle.turn.completed",
+            "battle.ended",
+            "battle.move.started",
+            "battle.move.resolved",
+            "battle.move.missed",
+            "battle.move.blocked",
+            "battle.damage.applied",
+            "battle.heal.applied",
+            "battle.pokemon.fainted",
+            "battle.ability.activated",
+            "battle.item.used",
+            "battle.stat.changed",
+            "battle.status.applied",
+            "battle.status.cleared",
+            "battle.pokemon.entered",
+            "battle.pokemon.withdrawn",
+            "battle.mega.started",
+            "battle.mega.completed",
+            "battle.weather.changed",
+            "battle.terrain.changed",
+            "battle.capture.attempted",
+            "battle.capture.failed",
+            "battle.capture.succeeded",
+            "battle.fled"
+          ]
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "const": 1
+        },
+        "battleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "turn": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "actorId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "Identifiant stable."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "targetIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Identifiant d'instance de Pokémon."
+          },
+          "uniqueItems": true,
+          "maxItems": 8
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "eventId",
+        "eventType",
+        "schemaVersion",
+        "battleId",
+        "sequence",
+        "turn",
+        "actorId",
+        "targetIds",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
