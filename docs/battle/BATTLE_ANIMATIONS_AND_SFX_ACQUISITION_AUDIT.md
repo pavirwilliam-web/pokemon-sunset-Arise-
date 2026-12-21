@@ -1,7 +1,7 @@
 # Audit des animations de combat et des bruitages — Pokémon Sunset Arise
 
 **Date :** 21 décembre 2026  
-**État :** critères corrigés selon les précisions du propriétaire ; recherche des sources en cours.
+**État :** critères corrigés ; premières sources publiques recherchées et classées. Aucun nouvel asset tiers n'est encore importé.
 
 ## 1. Critères de référence validés
 
@@ -9,7 +9,7 @@ Les animations visuelles et les bruitages d'attaques suivent deux règles diffé
 
 ### Animations visuelles des attaques
 - Objectif : couvrir les attaques des générations 1 à 9.
-- Priorité aux animations issues des jeux Pokémon ou fidèlement adaptées en pixel art / style DS, y compris lorsqu'une animation de génération récente a été recréée dans ce style.
+- Priorité aux animations issues des jeux Pokémon ou fidèlement adaptées en pixel art / style DS, y compris lorsqu'une animation d'une génération récente a été recréée dans ce style.
 - Si aucune adaptation pixel art convenable n'existe pour une attaque, utiliser comme référence l'animation des jeux jusqu'à la génération 5.
 - Ne pas substituer automatiquement une animation 3D récente à une animation pixel art recherchée.
 - Cataloguer par ID d'attaque, avec variantes et exceptions, et non par espèce.
@@ -20,9 +20,9 @@ Les animations visuelles et les bruitages d'attaques suivent deux règles diffé
 - Les bruitages des générations 1 à 7 trouvés dans des packs communautaires sont des références secondaires, pas le choix final demandé.
 
 ### Sac et navigation
-- Référence demandée : jeux Pokémon sur Wii U.
-- Cela concerne ouverture/fermeture, navigation, déplacement du curseur, changement de catégorie ou d'objet, sélection, validation, annulation et transitions.
-- **Jeu Wii U exact à confirmer** : les jeux Pokémon Wii U ne proposent pas tous un sac d'objets comparable à celui des RPG principaux. Ne pas remplacer cette référence par la Gen9 ni supposer qu'il s'agit d'un jeu Wii/3DS.
+- Référence demandée : génération 8 (Pokémon Épée/Bouclier).
+- Cela concerne ouverture/fermeture du sac, navigation, déplacement du curseur, changement de poche/catégorie ou d'objet, sélection, validation, annulation et transitions.
+- Les sons Gen8 doivent être identifiés dans les banques d'effets d'interface du jeu, et non remplacés par des sons Gen9 ou par un pack générique non vérifié.
 
 ## 2. Ressources déjà présentes dans le dépôt
 
@@ -35,46 +35,65 @@ Le dépôt contient :
 
 Cela ne constitue pas une bibliothèque d'animations visuelles par attaque ni de sons Gen9 individuels. Les sprites animés de Pokémon ne sont pas des animations d'attaques.
 
-## 3. Premières sources candidates identifiées — non importées
+## 3. Sources publiques trouvées — couverture et statut
 
-| Source candidate | Couverture annoncée | Évaluation par rapport au besoin |
+| Source publique | Ce qu'elle contient / annonce | Utilité et limites |
 |---|---|---|
-| Gen 9 Move Animation Project (Pokémon Essentials) | Animations de mouvements Gen1–9, héritage de Reborn/Gen8 et contributions communautaires | À examiner pour réutiliser ou adapter en pixel art ; ce n'est pas une reproduction officielle garantie des animations DS. |
-| EBDX move & common animation pack | Environ 95 % des mouvements standards dans le format Pokémon Essentials/EBDX | Candidate pour étudier les animations communes et les effets, mais vérifier style, versions, licence et autorisation de redistribution. |
-| Gen 3 Move Animation Pack | Plus de 100 animations annoncées, dont 89 mouvements Gen1–3 et effets communs | Bonne référence pixel art rétro ; couverture partielle seulement. |
-| Gen 9 Move Animations Pack V22 | Projet en cours visant plus de 900 mouvements, style de base Gen4 Essentials | Peut aider à combler les mouvements récents en style rétro, mais couverture incomplète et statut/licence à vérifier. |
-| BellBlitzKing — Pokémon SFX Gen1–7 | Collection annoncée de sons d'attaques de plusieurs générations | Ne correspond pas à la priorité sonore Gen9 ; utile uniquement comme référence de comparaison si nécessaire. |
-| Pokémon Showdown client | Animations de combat web et effets visuels programmés | Pas une banque d'animations pixel art officielles DS ; examiner le code, les médias, la licence et la faisabilité d'adaptation séparément. |
+| [Gen 8 Move Animation Project (PokeCommunity)](https://www.pokecommunity.com/threads/gen-8-move-animation-project-discontinued.446303/) | Animations personnalisées de tous les mouvements normaux Gen1–8 annoncées ; base issue de Pokémon Reborn, complétée par la communauté. | Piste centrale pour les animations style Essentials/pixel art. Projet arrêté et prévu pour Essentials v18.1 ; vérifier chaque animation et les dépendances. Ne contient pas les Max Moves ni les Z-Moves dans le format attendu par ZUD. |
+| [Gen 9 Move Animation Project (Eevee Expo)](https://www.eeveeexpo.com/resources/1480/) | Successeur du projet Gen8 ; animations regroupées par génération et corrections de compatibilité Essentials v20.1/v21.1. | Piste pour les attaques Gen1–9 en style rétro, mais projet déclaré incomplet. À comparer au pack V22 plus récent. |
+| [Essentials V22 Gen 9 Move Animations Pack](https://eeveeexpo.com/resources/2048/) et [dépôt GitHub HazyCrazy](https://github.com/HazyCrazy/Essen-V22-Gen9-Animation-Pack) | Projet collaboratif lancé en novembre 2026 visant plus de 900 animations d'attaques ; la page indique 91 animations incluses dans Essentials V22 de base et 22 animations communes/états/objets/météo déjà incluses sur environ 50+. Le pack vise aussi les Z-Moves, Dynamax et autres gimmicks. | Piste actuelle à examiner en priorité pour les trous Gen1–9. Le projet est explicitement en cours ; la page estime une fin entre fin 2027 et début 2029 selon le nombre de contributeurs. Les fichiers incluent PBS, graphiques et parfois audio, mais le format Essentials n'est pas directement celui du moteur Sunset Arise. |
+| [EBDX Renovation v21.1](https://www.eeveeexpo.com/resources/1831/) | Animations de mouvements et animations communes, animations Ball Burst pour Balls récentes, overlay de changements de stats et sprites animés Gen1–9. | Source utile pour effets communs, Ball, statistiques et architecture d'animation. Le projet est une base Essentials/EBDX, pas un pack prêt à brancher sur notre moteur. |
+| [Poké Ball sprites en style Gen4](https://www.pokecommunity.com/threads/all-pokeball-sprites-in-gen4-style.425316/) | Spritesheets annoncées avec lancer, aspiration, secousses, rupture/échec et capture réussie ; 32 frames 64×64 par Ball. | Piste pixel art très pertinente pour le cycle de capture. Vérifier la disponibilité du ZIP, les crédits et les conditions de redistribution avant import. |
+| [Pokémon Essentials v20.1](https://luka-sj.com/essentials/resources/PE20) | Animations système pour lancer de Ball, apparition/retrait de Pokémon, capture et scintillement de capture ; annonces de Gen8. | Référence de comportement et d'effets système. Le code/format Essentials nécessite une adaptation. |
+| [Pokémon Showdown — animations des attaques](https://github.com/smogon/pokemon-showdown-client/blob/master/play.pokemonshowdown.com/src/battle-animations-moves.ts) | Grand catalogue de code d'animations de combat web, mouvements et effets. | Référence pour cartographier les attaques et comprendre les séquences. Ce n'est pas le rendu pixel art DS demandé ; vérifier licence du code et droits séparés des médias avant réutilisation. |
+| [Showdown — ressources audio](https://pokemonshowdown.com/files/resources/) | Archives audio publiques de plusieurs centaines de Mo. | À inventorier pour déterminer les sons disponibles et leur provenance. Ne pas supposer que les sons sont les bruitages officiels Gen9 ni qu'ils sont classés un son par attaque. |
+| [BellBlitzKing — Pokémon SFX Gen1–7](https://bellblitzking.itch.io/pokemon-sound-collection) | Pack annoncé de plus de 4 500 bruitages d'attaques GB/GBA/NDS/3DS jusqu'à Alola. | Pas la génération 9 demandée ; utile comme référence comparative seulement. Conditions exactes de réutilisation/redistribution à confirmer. |
+| [PokeModelExporter](https://github.com/GoldenCarrotMLP/PokeModelExporter) | Outil MIT qui lit des fichiers de jeux déjà extraits ; supporte Sword/Shield et Scarlet/Violet. Pour Gen9, il identifie notamment `PM_SKILLS.bnk` comme banque des sons de mouvements et peut résoudre les événements Wwise. Pour Sword/Shield, il propose `swsh-sound`. | Outil d'extraction/inspection, pas un pack d'assets redistribuable. Il faut fournir les fichiers du jeu déjà extraits. La licence MIT porte sur l'outil, pas sur les sons Nintendo extraits. Très utile pour identifier les sons Gen9 et les sons d'interface Gen8. |
+| [The Sounds Resource — Sword/Shield](https://sounds.spriters-resource.com/nintendo_switch/pokemonswordshield/) | Page publique de sons de Sword/Shield avec catégories visibles, principalement des cris dans l'index consulté. | Ne fournit pas, dans la page vérifiée, une collection complète identifiée des sons de navigation du sac. Ne pas la considérer comme source complète pour l'UI. |
+| [KM-Editor Sound Studio](https://github.com/KotMatrosk1n/KM-Editor/wiki/Sound-Studio) | Outil d'exploration des enregistrements Wwise, avec catégories effets de combat, interface, ambiance et autres ; supporte Sword/Shield et Scarlet/Violet. | Excellent outil de repérage/écoute des événements et médias, mais pas une licence de redistribution des enregistrements du jeu. |
 
-Aucune de ces sources n'est déclarée importée. Les pages communautaires décrivent des ressources de fan games et ne prouvent pas à elles seules un droit de redistribution dans Sunset Arise. Les licences, crédits, conditions d'usage et formats doivent être vérifiés avant toute copie.
+## 4. Cartographie des familles demandées
 
-## 4. Autres familles à acquérir
+### A. Attaques : animation pixel art + son Gen9
+- Générer la liste maîtresse à partir de `data/battle/gen9_battle_database.json`.
+- Pour chaque ID, rechercher d'abord une animation pixel art/DS couvrant Gen1–9.
+- Si l'animation n'existe pas en adaptation pixel art convenable, utiliser une référence de jeu jusqu'à Gen5.
+- Pour le son, rechercher le son de l'attaque dans les banques Gen9 Scarlet/Violet (notamment banque `PM_SKILLS` via PokeModelExporter / Wwise event names).
+- Conserver une ligne par attaque et signaler les sons partagés, absents ou contextuels.
 
-### Talents
+### B. Talents
 - Animation / signal visuel d'activation et bruitage associé.
 - Déclenchements successifs, effets persistants et conditions spéciales.
+- Le système d'ability splash d'Essentials et les animations communes EBDX constituent des références de comportement, mais pas une collection audio/visuelle officielle complète.
 
-### Poké Balls et cycle du Pokémon
+### C. Poké Balls et cycle du Pokémon
 - Lancer, ouverture, sortie du Pokémon, rappel et retour dans la Ball.
 - Capture : absorption, fermeture, secousses, échec et réussite.
 - Envoi d'un Pokémon après changement volontaire ou K.-O.
-- Pour chaque étape, séparer animation et son.
+- Pistes publiques : spritesheets Balls style Gen4, animations système Essentials, animations Ball Burst EBDX. Séparer chaque étape visuelle et sonore.
 
-### Statistiques et états
+### D. Statistiques et états
 - Hausse et baisse de chaque statistique, changements multiples.
 - Statuts majeurs, protections, immunités, précision/esquive et effets volatils.
-- Son associé lorsqu'il existe dans la référence retenue.
+- EBDX Stat Change Overlay et common animations Essentials/EBDX sont des pistes visuelles ; rechercher les effets sonores séparément.
 
-### Objets en combat
+### E. Objets en combat
 - Animation du dresseur/de l'objet, application sur le Pokémon et son correspondant.
 - Distinguer soins, soins de statut, réanimation, boosts, Balls et objets tenus.
+- Les common animations / item-use animations du pack V22 et d'EBDX sont des pistes à examiner.
+
+### F. Sac et navigation Gen8
+- Référence : Sword/Shield.
+- Sons à identifier : ouverture/fermeture, curseur, changement de poche, changement de sélection, validation, annulation, objet sélectionné, objet utilisé, retour au menu.
+- Piste technique : extraire/inspecter les événements Wwise Sword/Shield via `PokeModelExporter swsh-sound` et KM-Editor Sound Studio, puis identifier les événements réellement utilisés par l'interface du sac.
+- Aucun pack public complet de sons du sac Gen8 n'a été confirmé dans cette première recherche. Les outils permettent d'identifier les médias à partir des fichiers du jeu, mais ne confèrent pas de droits sur les sons extraits.
 
 ## 5. Registre par attaque et contrôle qualité
 
 Pour chaque attaque retenue dans la base Gen9, enregistrer :
 - ID stable, nom FR/EN et génération d'introduction ;
 - animation : jeu/génération de référence, style, format, dimensions, durée et cadence ;
-- son : référence Gen9, format, durée et éventuel son partagé ;
+- son : référence Gen9, identifiant Wwise/event si disponible, format, durée et éventuel son partagé ;
 - synchronisation : départ, projectile, impact, dégâts et fin ;
 - variantes : lanceur, cible, allié/adversaire, cible simple/multiple, terrain, météo et formes ;
 - source, auteur, commit/version, licence ou autorisation déclarée, crédits et checksum ;
@@ -83,9 +102,9 @@ Pour chaque attaque retenue dans la base Gen9, enregistrer :
 ## 6. Méthode d'acquisition
 
 1. Établir la liste exacte des attaques depuis la base Gen9 existante.
-2. Chercher les animations pixel art DS/rétro pour les attaques Gen1–9 ; pour les mouvements sans adaptation appropriée, retenir les références de jeux jusqu'à Gen5.
-3. Chercher séparément les bruitages Gen9 par ID d'attaque.
-4. Étudier les ressources communautaires candidates, sans confondre compatibilité Pokémon Essentials et compatibilité avec notre moteur navigateur/Android.
+2. Récupérer et inventorier le projet Gen8 arrêté, son successeur Gen9 et le pack V22 actuel ; mesurer la couverture réelle et les dépendances.
+3. Examiner EBDX/Essentials pour les animations communes, Ball, stats, talents et objets.
+4. Identifier les sons d'attaque Gen9 dans les banques Scarlet/Violet et les sons d'interface Gen8 dans les banques Sword/Shield ; conserver les IDs d'événement et les correspondances.
 5. Vérifier la provenance, les droits, les crédits et les conditions de redistribution avant import.
 6. Importer les lots validés avec versions épinglées, manifestes, checksums et contrôles de doublons.
 7. Documenter les conversions ; ne pas prétendre que les fichiers sont joués par le moteur avant intégration et tests.
@@ -102,10 +121,13 @@ Pour les ressources extraites des jeux Pokémon, toute autorisation rapportée p
 
 La provenance des six effets génériques et des trois cues originaux est dans `docs/third-party/community-battle-sfx/PROVENANCE.md`.
 
-## 8. Statut
+## 8. Statut après recherche publique
 
-- Les données/règles de combat sont présentes ; elles ne constituent pas les animations.
-- Aucun pack d'animations d'attaques ou de sons individuels Gen9 n'est marqué comme importé par cet audit.
-- Les candidats listés ci-dessus sont des pistes de recherche, pas des acquisitions validées.
-- La référence Wii U pour le sac/navigation reste à préciser par le titre exact du jeu.
-- Aucun branchement au moteur audio/animation n'est revendiqué.
+- Piste d'animations rétro Gen1–8 identifiée : Gen8 Move Animation Project, mais projet arrêté et ancien format.
+- Piste rétro Gen1–9 identifiée : successeur Gen9, incomplet.
+- Piste actuelle V22 identifiée : vise plus de 900 animations, mais le projet est encore en cours et seule une fraction est déjà incluse dans Essentials de base.
+- Pistes pour Ball, états, stats, objets et effets communs identifiées dans Essentials/EBDX.
+- Piste technique crédible pour les sons d'attaques Gen9 : banque `PM_SKILLS` de Scarlet/Violet et événements Wwise.
+- Piste technique crédible pour l'interface Gen8 : événements Wwise Sword/Shield via PokeModelExporter et KM-Editor.
+- Aucune collection complète de sons d'interface Gen8 prête à télécharger n'a été confirmée.
+- Aucun des nouveaux packs de cette recherche n'est encore importé dans Sunset Arise ; aucun branchement au moteur audio/animation n'est revendiqué.
