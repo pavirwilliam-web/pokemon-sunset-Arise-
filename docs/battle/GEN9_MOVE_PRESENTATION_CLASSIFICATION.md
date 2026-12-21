@@ -16,11 +16,11 @@ La base Gen9 déjà présente dans le dépôt contient **685 entrées d'attaques
 | Attaques classées | **685** |
 | Fallbacks/familles partagées | **612** |
 | Candidates à une animation dédiée | **73** |
-| Classification à faible confiance | **101** |
-| Classification à confiance moyenne | **57** |
+| Classification à faible confiance | **0** |
+| Classification à confiance moyenne | **158** |
 | Classification à confiance élevée | **527** |
 
-Les niveaux de confiance indiquent la solidité de la première heuristique, pas une validation artistique. Même les 527 entrées à confiance élevée doivent être vérifiées au regard du rendu cible DS pixel art.
+Les niveaux de confiance indiquent la solidité de la classification, pas une validation artistique. Les 158 entrées de confiance moyenne sont des propositions affinées manuellement lors de la première revue des 101 fallbacks initiaux ; les 527 entrées à confiance élevée doivent également être vérifiées au regard du rendu cible DS pixel art.
 
 ## 2. Sources et limites
 
@@ -33,7 +33,13 @@ La classification utilise le fichier data/battle/gen9_battle_database.json, extr
 
 **Limite importante :** la génération d'introduction d'une attaque ne prouve pas qu'elle est disponible dans Pokémon Écarlate/Violet. La base regroupe les attaques standard du Dex Gen9 et n'est pas un manifeste d'inclusion exact du jeu commercial. La disponibilité dans SV et la présence d'un son propre à chaque attaque doivent être confirmées séparément.
 
-## 3. Règles de classification
+## 3. Première revue des anciennes classifications faibles
+
+Les 101 entrées initialement classées avec un fallback projectile générique ont été repassées une par une. La nouvelle proposition distingue notamment les jets et rayons, les ondes psychiques, les drains, les effets de zone, les explosions, les projectiles multiples et les mouvements de contact. Les drapeaux de contact priment désormais sur la catégorie spéciale lorsque le jeu de données les indique (par exemple certaines attaques à contact).
+
+Cette passe fait passer les 101 entrées de faible à moyenne confiance ; elle ne les déclare pas validées. Les 158 entrées à confiance moyenne restent donc la prochaine cible de revue artistique et de contrôle des exceptions. Le détail de chaque décision et son motif est conservé dans le JSON.
+
+## 4. Règles de classification
 
 Ordre de décision :
 1. Liste d'exceptions candidates pour les attaques à chorégraphie, état ou séquence différée particulière.
@@ -44,7 +50,7 @@ Ordre de décision :
 
 Les familles de mouvement et élémentaires sont séparées. Exemple : une attaque peut utiliser un profil de projectile avec une palette électrique ; elle ne devient pas une animation entièrement différente uniquement parce que son type change.
 
-## 4. Candidats dédiés
+## 5. Candidats dédiés
 
 Les 73 entrées marquées dedicatedAnimation: true sont des candidates à une revue dédiée, pas 73 ressources existantes. Les motifs comprennent notamment :
 
@@ -59,7 +65,7 @@ Les 73 entrées marquées dedicatedAnimation: true sont des candidates à une re
 
 La liste exacte et les motifs par identifiant sont conservés dans le JSON afin de ne pas tronquer le détail.
 
-## 5. Familles partagées détectées
+## 6. Familles partagées détectées
 
 | Famille de mouvement | Nombre |
 |---|---:|
@@ -79,7 +85,7 @@ La liste exacte et les motifs par identifiant sont conservés dans le JSON afin 
 
 Ces nombres sont des résultats de la classification initiale et peuvent changer après revue manuelle. Les mouvements classés field comprennent des effets de statut et de terrain ; ils ne sont pas tous des attaques de zone visuellement similaires.
 
-## 6. Audio : aucune correspondance confirmée à ce stade
+## 7. Audio : aucune correspondance confirmée à ce stade
 
 Chaque entrée porte une audioClass (famille de recherche/fallback), audioMatchStatus: not-matched et audioSourceTarget : cible Gen9 Scarlet/Violet.
 
@@ -91,7 +97,7 @@ Aucun identifiant de son officiel n'est associé automatiquement à un mouvement
 
 Un cue générique ne doit pas être présenté comme le son officiel de l'attaque.
 
-## 7. Statuts de revue
+## 8. Statuts de revue
 
 - auto-classified-review-required : proposition issue des règles de classification ; revue manuelle requise.
 - dedicated-review-required : candidate à un profil dédié ; ne pas créer une ressource avant revue.
@@ -99,13 +105,12 @@ Un cue générique ne doit pas être présenté comme le son officiel de l'attaq
 
 Aucune entrée n'est runtime-tested ou approved. Aucun média officiel n'est importé par cette classification.
 
-## 8. Prochaine revue
+## 9. Prochaine revue
 
 Ordre conseillé :
-1. Corriger d'abord les 101 entrées à faible confiance, en particulier les attaques spéciales qui ont reçu le fallback projectile par défaut.
-2. Vérifier les 57 entrées à confiance moyenne.
-3. Revoir les 73 candidates dédiées pour confirmer quelles attaques méritent réellement une séquence unique.
-4. Croiser la liste avec les attaques réellement présentes et apprenables dans Écarlate/Violet.
-5. Réaliser ensuite l'appariement audio Gen9 et consigner les droits par fichier.
+1. Vérifier les 158 entrées à confiance moyenne, notamment les effets de zone et les formes ambiguës.
+2. Revoir les 73 candidates dédiées pour confirmer quelles attaques méritent réellement une séquence unique.
+3. Croiser la liste avec les attaques réellement présentes et apprenables dans Écarlate/Violet.
+4. Réaliser ensuite l'appariement audio Gen9 et consigner les droits par fichier.
 
 La classification est une base de travail exhaustive pour les 685 IDs disponibles dans ce snapshot, pas une validation finale de couverture d'animations.
