@@ -75,7 +75,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 
 | ID | Sujet | Impact | Responsable / entrée nécessaire | Condition de résolution |
 |---|---|---|---|---|
-| P1-INT-01 | Interactions génériques P1.04 | Les interactions PNJ/objets ne sont pas assez déterministes | IA2 + propriétaire pour les règles non présentes dans le scénario | Définir le contrat d'interaction général à partir des règles approuvées ; ne pas inventer dialogues/PNJ |
+| P1-INT-01 | Interactions génériques P1.04 | Les interactions PNJ/objets ne sont pas assez déterministes | IA2 + propriétaire pour les règles non présentes dans le scénario | Définir le contrat d'interaction général et sa hiérarchie de priorité (global/famille/scénario/invariants) à partir des règles approuvées ; ne pas inventer dialogues/PNJ |
 | P1-INT-02 | Multi Exp P1.10 / P2.10 | Risque de divergence entre règle de récompense et contrat d'autorité de combat | Propriétaire pour les arbitrages B4 ; ChatGPT/P2 pour réconciliation contractuelle | Approuver ou remplacer la proposition B4 et reporter le résultat en P2.10 |
 | P1-INT-03 | Connaissance de l'équipe du joueur par l'IA P1.11 | Risque d'avantage informationnel caché | Propriétaire | Définir si l'IA voit uniquement les données révélées ou bénéficie d'un scouting déclaré |
 | P1-INT-04 | Roster Méga/Primo P1.12 | Impossible de déterminer les formes jouables sans Pokédex final | Propriétaire | Fournir le Pokédex régional et décider les formes retenues ; P1.13 (compatibilité générale des transformations/formes) est clôturée au niveau documentaire et ne doit pas être rouverte pour ce seul manque de données de roster. |
@@ -150,3 +150,8 @@ La vérification du fixture P2 `BA-FX-B5-OBSERVATION-DEFAULT-01` a mis au jour u
 ### Revue P1/P2 des fixtures de transformation V1.3
 
 Les fixtures P2 V1.3 B7/B8 ont été comparées aux spécifications fonctionnelles et à leurs blob SHA courants. Les cas Rayquaza, limite Méga par Dresseur, déclenchements Primo, coexistence, Floette Éternelle/Floette ordinaire, Zygarde Forme Parfaite et choix Charizard X/Y correspondent aux règles documentées. Les fixtures ne confondent pas compatibilité mécanique et disponibilité régionale/licence d'asset. Aucun écart matériel relevé ; P1.13 reste clôturée, P1.12 reste ouverte pour le contenu/les droits/les assets. Aucun test exécuté.
+
+
+### Mise à jour P1.04 — hiérarchie des règles d'interaction
+
+La revue croisée a isolé un arbitrage supplémentaire P1-04-H : la documentation permet des exceptions par famille et par scénario, sans fixer leur priorité relative face à la règle globale. Le brief et le registre propriétaire demandent maintenant une hiérarchie explicite. La hiérarchie candidate (invariant approuvé, exception explicite d'interaction, règle de famille, règle globale) reste une proposition non approuvée. B2 §1.4 demeure l'invariant de référence pour l'interaction directe avec un Dominant. P1.04 reste ouvert.
