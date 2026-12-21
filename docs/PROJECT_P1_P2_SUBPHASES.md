@@ -175,3 +175,5 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 - **2026-12-21 — Version 1.8 :** raccordement de P2.09 au modèle de menaces et à la matrice des frontières : TH-TRA-01 à TH-TRA-10, SEC-TRA-01 à SEC-TRA-10 et responsabilités inter-domaines publiés. P2.09 reste ouverte ; aucun test pratique.
 - **2026-12-21 — Version 1.9 :** P2.10 approfondie : publication du pack de fixtures documentaires V1, réconciliation de BA-07 avec la décision B1 déjà approuvée (DEC-40 corrigée), et raccordement des fixtures B1/B4 au catalogue CR-10. BA-06 reste partiel ; aucun test exécuté.
+
+- **2026-12-21 — Version 1.15 :** ajout de `P1_04_INTERACTION_RULES_DECISION_BRIEF.md`, détaillant les options/impacts des sept arbitrages, la matrice des six familles, huit cas d'acceptation et les critères de clôture P1.04. Aucune règle non approuvée n'est introduite.
