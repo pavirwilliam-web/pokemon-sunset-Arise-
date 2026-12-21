@@ -261,3 +261,8 @@ Le brief `PERSISTENCE_SYNC_OWNER_DECISION_BRIEF.md` regroupe DEC-43 à DEC-48 :
 - compatibilité et stratégie de migration des sauvegardes.
 
 **Statut :** questions ouvertes, aucune option approuvée. Ce complément n'ajoute aucune valeur chiffrée et n'autorise aucun test pratique. Les invariants SAVE et DEL existants restent applicables.
+
+
+## Complément — périmètre de confidentialité des exports (P2.05/P2.08)
+
+Le principe de liste blanche est établi dans le modèle de persistance §14.12 et le contrat client/services §29.6 : seules les données du profil ciblé nécessaires à la reprise de campagne sont admissibles, avec exclusions explicites des secrets et données hors profil. L'inventaire exhaustif des champs exportables reste à définir par domaine avant l'implémentation. Cette distinction ne constitue pas une autorisation de collecte plus large.
