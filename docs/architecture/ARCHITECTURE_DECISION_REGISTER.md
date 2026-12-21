@@ -339,3 +339,23 @@ Le protocole `CLOUD_SYNC_CONFLICT_RESOLUTION_PROTOCOL.md` formalise les garantie
 - **Statut :** priorité d'étude/recommandation forte, mais intégration non décidée et faisabilité non prouvée. La décision finale appartient au propriétaire.
 - **Interdiction maintenue :** aucun clonage, import, code, POC, test, achat ou déploiement n'est autorisé par DEC-41 ; GO distinct requis.
 - **Audit indépendant :** voir `docs/coordination/EXTERNAL_AI_TECHNICAL_AUDIT_BRIEF.md`.
+
+
+## 8. Revue externe et suivi des options moteur
+
+Le rapport externe du 21 décembre 2026 et sa réconciliation sont consignés dans [docs/audits/EXTERNAL_AUDIT_2026-12-21_REVIEW_AND_ACTION_REGISTER.md](../audits/EXTERNAL_AUDIT_2026-12-21_REVIEW_AND_ACTION_REGISTER.md).
+
+### DEC-42 — Statut de DreamMist et options de réutilisation après audit externe
+
+- **Statut :** à instruire ; aucune adoption finale ni autorisation de POC.
+- **Constat :** l'auditeur considère DreamMist utile pour prototyper cartes et récit, mais insuffisant tel quel pour les règles modernes, Méga-Évolution/Primo-Résurgence, échanges, PvP et monde partagé. Les commandes tactiles en jeu et l'APK ne sont pas démontrés dans le rapport.
+- **Options à comparer :**
+  1. DreamMist hébergé, limité à la validation de cartes/récit/confort mobile ;
+  2. fork DreamMist avec remplacement du combat et ajout des services réseau nécessaires ;
+  3. GDevelop + Nakama + Showdown comme composants séparés, avec construction des cartes/événements/interface.
+- **Principe :** ne pas empiler DreamMist et GDevelop pour remplir le même rôle sans frontière d'architecture justifiée.
+- **Vérifications obligatoires :** dépôt source et licence AGPL-3.0 alléguée, obligations de publication du code modifié hébergé, droits distincts des assets, état de maintenance, limites réelles de cartes, formats/export, sauvegarde, tactile en jeu, mobile, Android, compatibilité du moteur de combat et intégration réseau.
+- **Porte de décision :** comparaison documentaire en P4 ; toute preuve pratique relève de P5 et nécessite un GO explicite du propriétaire.
+- **Limite :** les chiffres de commits/étoiles/forks et les limites de DreamMist cités dans le PDF sont des observations datées du rapport, pas des métriques actuelles garanties.
+
+DEC-42 ne remplace pas DEC-24/DEC-25 et ne rend pas GDevelop, Nakama, Showdown ou DreamMist définitivement sélectionnés.
