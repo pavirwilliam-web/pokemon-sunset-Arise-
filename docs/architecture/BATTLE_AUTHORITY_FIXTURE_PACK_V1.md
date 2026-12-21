@@ -318,3 +318,25 @@ These cases deliberately test the documented lifecycle boundaries, not an invent
 All these B3 cases are reference-effect fixtures. The final Sunset Arise item availability, friendship penalties, prices and content placement remain separate inventory decisions. The exact multi-action resolution schedule in a double battle follows B3 §2 and the battle-format contract; this pack does not invent a new initiative order.
 
 **V1.7 status:** B2 now has a broader set of lifecycle/persistence boundary fixtures; B3 has representative numeric fixtures across HP, revive, PP, status, stat boost, team guard, escape and excluded items. This is not exhaustive coverage of every catalogued item or every turn sequence. No tests were executed.
+
+
+## 14. Addendum V1.8 — B8 transformation-state and timing fixtures
+
+**Source:** `docs/battle/FORME_TRANSFORMATION_COMPATIBILITY_MATRIX.md`, blob SHA `d84530d52a5b47e14930fe326d447d34a4223eaa`.
+
+| Fixture ID | Preconditions | Action | Expected result | Source status |
+|---|---|---|---|---|
+| `BA-FX-B8-MEGA-POST-EVENT-ONCE-01` | A valid Mega Evolution changes the active Pokémon's form and ability; a post-Mega listener is registered. | Resolve Mega activation and process transformation events. | New ability activation follows its own timing; global `onAnyAfterMega` is emitted exactly once; neither animation frames nor ordinary form changes emit it. | Explicit B8 §§3.1, 3.5. |
+| `BA-FX-B8-PRIMAL-NO-POST-MEGA-01` | Kyogre or Groudon enters with the corresponding Orb. | Apply Primal Reversion. | Primal ability activates under its entry timing; `onAnyAfterMega` is not emitted; no Mega-use counter is consumed. | Explicit B8 §§3.1, 3.5. |
+| `BA-FX-B8-MEGA-KEEP-STATUS-01` | Active Pokémon has a major status, volatile status and toxic counter before Mega Evolution. | Mega Evolve without leaving the field. | Existing status, volatile state and toxic progression are not reset merely by transformation; no artificial switch-out cleanup occurs. | Explicit B8 §3.3. |
+| `BA-FX-B8-MEGA-ENTRY-HAZARD-01` | Active Pokémon is already on field and eligible to Mega Evolve; entry hazards are present. | Mega Evolve. | Entry hazards are not applied again because Mega Evolution is not a new switch-in. | Explicit B8 §3.3. |
+| `BA-FX-B8-PRIMAL-ENTRY-HAZARD-ORDER-01` | Kyogre/Groudon with Orb is about to enter while entry hazards are present. | Resolve entry. | Entry hazards resolve before automatic Primal Reversion and its weather ability, following the documented Gen VI timing. | Explicit B8 §3.3. |
+| `BA-FX-B8-MEGA-KO-RESET-01` | A Pokémon has Mega Evolved and is later knocked out. | Revive and return it to the field during the same battle. | It returns in its ordinary form; the Mega form ended on knockout. | Explicit B8 §3.5. |
+| `BA-FX-B8-PRIMAL-KO-PERSIST-01` | Kyogre/Groudon has undergone Primal Reversion and is later knocked out. | Revive and return it to the field during the same battle. | It retains its Primal form and associated ability for the remainder of the battle. | Explicit B8 §3.5. |
+| `BA-FX-B8-TRANSFORMED-MEGA-BLOCK-01` | Pokémon is currently under Transform/Imposter, even if its copied target is Mega-compatible and appears to hold the corresponding stone. | Request Mega Evolution. | Reject; a transformed copy cannot Mega Evolve as its own species. | Explicit B8 §3.4. |
+| `BA-FX-B8-ORDINARY-FORM-NO-MEGA-COUNTER-01` | An eligible species performs an ordinary form change via its ability, move or weather condition. | Resolve the ordinary form change. | Apply only the species-specific form update; do not play Mega animation, emit post-Mega event or consume the trainer's Mega activation. | Explicit B8 §§4–5. |
+| `BA-FX-B8-ZA-MEGA-RULE-EXCLUDED-01` | Content references a Mega Z form introduced in Legends: Z-A, but no separate owner-approved ruleset has replaced the classic rules. | Resolve its activation. | If the form is included by content, it still follows Sunset Arise's classic single-Mega-per-trainer rule; do not import Z-A gauge, duration, repeated activations or action cadence. | Explicit B8 §3.5 and B7. |
+
+These fixtures cover state/timing boundaries, not the complete species-form catalogue, move-specific mechanics, every ability interaction or actual Showdown compatibility. They must be expanded if the final Pokédex includes additional forms with bespoke conditions. No tests were executed.
+
+**V1.8 status:** B8 now has representative transformation-state, event, entry-hazard, fainting, Transform and Z-A-rule-boundary fixtures. Full species/form matrix coverage and simulator compatibility remain open.
