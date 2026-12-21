@@ -450,3 +450,8 @@ Ces documents restent des contrats documentaires à valider avec les spécificat
 ## Matrice des ressources de présentation des combats
 
 La correspondance entre événements, animations, audio et fallbacks est définie dans [`BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md`](../battle/BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md). Elle ne déclare aucun média acquis ou validé.
+
+
+## Bibliothèque des effets partagés
+
+Les familles visuelles et sonores réutilisables, leurs règles de composition, de superposition et d'accessibilité sont définies dans [`BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md`](../battle/BATTLE_PRESENTATION_SHARED_EFFECT_FAMILIES.md).
