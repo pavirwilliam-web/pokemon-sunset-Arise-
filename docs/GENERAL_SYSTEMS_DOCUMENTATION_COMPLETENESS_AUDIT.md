@@ -287,7 +287,9 @@ La spécification B7 §9.1 réconcilie désormais les résultats du catalogue et
 - Les déclarations d'autorisation du propriétaire sont consignées comme telles, mais les autorisations écrites et crédits par artiste/fichier doivent être traçables ; la licence du code source ne suffit pas à autoriser les sprites.
 - Aucun dossier équivalent de ressources Primo ou de cinématique dédiée n'a été retrouvé dans le corpus contrôlé.
 
-**Conclusion P1.12 :** inventaire technique des sprites Méga avancé, mais droits/provenance, roster Sunset Arise, assets Primo et cinématiques, validation des données officielles et intégration restent ouverts. La sous-étape n'est pas clôturée.
+**Contrôle complémentaire :** huit GIF de combat Primo (4 par forme, IDs 10077/10078) et les icônes normales/contour des deux Orbes sont présents dans l'arborescence. Le catalogue d'objets a 47/47 icônes historiques en deux variantes, mais aucune des 45 icônes Z-A / Mega Dimension dans les répertoires PokeSprite contrôlés. Aucun asset de cinématique dédié n'a été identifié. Voir les §§6.1 du catalogue des objets et 11 de l'audit des sprites Méga.
+
+**Conclusion P1.12 :** inventaire technique enrichi, mais droits/provenance, roster Sunset Arise, audit technique/visuel des sprites Primo, 45 icônes Z-A, cinématiques, validation des données officielles et intégration restent ouverts. La sous-étape n'est pas clôturée.
 
 ## 26. Précisions P1.14–P1.15 — limites des sources
 
