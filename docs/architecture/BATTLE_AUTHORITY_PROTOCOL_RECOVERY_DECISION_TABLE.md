@@ -150,3 +150,34 @@ This documentary tranche is complete when:
 - the source SHA manifest is refreshed.
 
 P2.10 and BA-06 remain open until their broader coverage and later proof requirements are satisfied. This document is not implementation, test evidence, POC, benchmark or practical validation.
+
+
+## 8. Compact owner arbitration brief — 21 December 2026
+
+The owner can approve or reject each semantic boundary independently. Approval here would authorize contract wording and documentary fixtures only; it would not authorize implementation, technology selection, tests, POC or production guarantees.
+
+| ID | Exact question for owner | Conservative recommendation | Consequence if approved | Still not decided |
+|---|---|---|---|---|
+| BA-PROT-01 / GAP-01 | Should the first command claim be unique within `battle_id + command_id`, with simultaneous same-hash requests converging on one operation and different-hash reuse rejected? | **Approve this battle-scoped key**, subject to participant binding and the §5 sequence/acceptance commit boundary. | Make §26.1 normative and add CMD-ATOMIC-CLAIM to CR-10. | Physical uniqueness primitive, canonical encoding/digest, reservation state schema and recovery implementation. |
+| BA-PROT-02 / GAP-02 | Must a consumer commit domain effect + event dedupe + contiguous cursor atomically when they share a store; otherwise use stable downstream idempotency and durable reconciliation before marking applied? | **Approve the semantic invariant**, without requiring one physical transaction across independent domains. | Make §26.2 normative and add CONSUMER-EFFECT-INBOX to CR-10. | Downstream query API, outbox/inbox technology, transaction coordinator and retry schedule. |
+| BA-PROT-03 / GAP-03 | For ordered streams, should a gap hold later events, request targeted replay, then use a versioned authoritative snapshot if replay is unavailable; poison events remain quarantined and block the cursor pending audited repair? | **Approve the no-silent-skip invariant** and quarantine/block behavior. | Make §26.3 normative and add EVENT-GAP-REPAIR; add EVENT-POISON-BLOCK only if quarantine semantics are accepted. | Stream-key taxonomy, snapshot format/provider, replay retention and authorized repair roles. |
+| BA-PROT-04 / §26.4 | What post-battle retention applies to command IDs, operation statuses and evidence? | **Do not choose a duration yet.** Require a separate retention schedule by data class, aligned to maximum retry/recovery, support/audit and privacy obligations. | Record an owner-approved schedule when operational requirements are known. | Every numeric duration, archival tier, deletion exception and legal basis. |
+
+### 8.1 Approval vocabulary
+
+For each row, the owner response should be one of:
+- **APPROVE** — accept the stated semantic invariant and conservative recommendation.
+- **REJECT** — reject it and provide the required alternative behavior.
+- **DEFER** — leave it open pending named evidence or an operational requirement.
+
+Silence, review comments and inclusion in this document do not count as approval. Partial approval must identify the exact numbered clause accepted or changed.
+
+### 8.2 Dependency and change-control rules
+
+1. BA-PROT-01 must be reconciled with participant sequence advancement and authoritative ordering in contract §5; a reservation cannot independently consume sequence or RNG.
+2. BA-PROT-02 must be specified per consumer/domain boundary; exactly-once transport is neither assumed nor required.
+3. BA-PROT-03 applies only to streams whose domain contract requires contiguous ordering. Coalescible notifications need their own explicit policy.
+4. BA-PROT-04 is independent of event replay retention and terminal `result_id` uniqueness; do not collapse them into one TTL.
+5. After owner response, update §26, this table, the CR-10 catalogue and fixture pack together. Refresh the source SHA manifest. Do not mark P2.10 or BA-06 closed based only on documentary approval.
+
+**Current status:** all four rows remain OPEN. This brief does not record an owner decision.
