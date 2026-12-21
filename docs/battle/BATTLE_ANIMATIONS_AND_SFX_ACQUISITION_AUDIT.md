@@ -209,3 +209,8 @@ La liste canonique contient 953 entrées numérotées et la liste alphabétique 
 Analyse détaillée et listes extraites : [V22 Gen9 Move Coverage](source-inventories/V22_GEN9_MOVE_COVERAGE.md).
 
 **Décision :** utiliser ce document comme base de matrice de couverture, puis comparer avec les attaques réellement retenues pour Sunset Arise. Ne pas intégrer le pack tel quel : cohérence du style DS/pixel-art, dépendances, test des séquences, sons et droits restent à contrôler. La Téracristallisation est exclue du périmètre Sunset Arise ; la Méga-Évolution reste pertinente.
+
+
+## Inspection technique complémentaire — 21 décembre 2026
+
+Une inspection des données PBS, des dépendances graphiques/audio et du script Ruby du pack V22 a été publiée : [V22_ANIMATION_DATA_TECHNICAL_INSPECTION.md](source-inventories/V22_ANIMATION_DATA_TECHNICAL_INSPECTION.md). Elle recense 213 définitions PBS, explique leur structure déclarative et confirme que le pack dépend du moteur d'animations Pokémon Essentials V22. Aucun média tiers n'a été importé.
