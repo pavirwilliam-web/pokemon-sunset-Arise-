@@ -1,0 +1,121 @@
+# P1 — Registre consolidé des décisions attendues du propriétaire
+
+**Projet :** Pokémon Sunset Arise  
+**Responsable de préparation :** IA2 — P1  
+**Date de consolidation :** 21 décembre 2026  
+**Statut :** demandes préparées ; aucune option ci-dessous n'est approuvée par ce document.
+
+## 1. Objet et règles de lecture
+
+Ce registre rassemble les décisions qui ne peuvent pas être prises par IA2 sans autorisation du propriétaire. Il vise à éviter les contradictions entre documents et à permettre une réponse point par point.
+
+- **Établi** : règle déjà présente dans une source approuvée ou dans une spécification existante.
+- **À arbitrer** : choix de conception dont la source ne fixe pas la réponse.
+- **Proposition** : option de travail possible, non activée et non approuvée.
+- Une réponse du propriétaire doit identifier le choix retenu ou fournir une règle alternative. Une absence de réponse ne vaut jamais approbation.
+- Les valeurs et exemples ci-dessous n'ajoutent aucun contenu narratif, personnage, Pokémon ou asset au jeu.
+
+## 2. Décisions P1.04 — interactions du monde
+
+La spécification distingue dialogue/PNJ, service, objet/décor, passage, obstacle/capacité et rencontre spéciale. Le déclenchement direct d'un combat de Dominant décrit dans B2 reste inchangé.
+
+| ID | Décision attendue | Choix à confirmer | État en attendant |
+|---|---|---|---|
+| P1-04-A | Sélection quand plusieurs cibles sont proches | Cible indiquée par le joueur ; cible la plus proche ; priorité définie par famille ; autre règle. | Aucune priorité globale inventée. |
+| P1-04-B | Portée et orientation | Portée/orientation uniformes ; paramètres par famille ; règles propres à chaque interaction scénarisée. | Dépend du contenu et du moteur, aucune distance chiffrée fixée. |
+| P1-04-C | Déclenchement | Action explicite ; contact automatique ; combinaison selon famille. | Aucun déclencheur générique présumé. |
+| P1-04-D | Interactions répétées | Toujours répétable ; consommée après succès ; répétabilité définie par interaction. | Chaque interaction devra déclarer son état ; pas de répétition présumée. |
+| P1-04-E | Annulation / interruption | Annulation libre avant effet ; interruption avec reprise ; interaction atomique non annulable ; règles par famille. | Aucun retour arrière ou effet partiel présumé. |
+| P1-04-F | Persistance | État local à la zone ; état de campagne sauvegardé ; durée/condition propre à l'interaction. | Seuls les états déjà spécifiés dans les systèmes concernés sont conservés. |
+| P1-04-G | Conflit entre interaction et transition | Interaction prioritaire ; transition prioritaire ; choix explicite du joueur ; priorité par famille. | Aucun ordre générique inventé. |
+
+**Impact :** ces réponses déterminent le contrat général des interactions. Elles ne remplacent pas les dialogues, personnages, objets ou conditions qui devront être extraits du scénario.
+
+## 3. Décisions P1.10 — Multi Exp (B4)
+
+**Principe déjà établi dans B4 :** 100 % de l'EXP individuelle normale pour chaque participant admissible lorsque le Multi Exp personnalisé est actif, plus une enveloppe unique de 60 % de l'EXP du participant ayant porté le K.-O., distribuée aux Pokémon admissibles n'ayant jamais participé. Les réservistes ne reçoivent pas d'EV.
+
+| ID | Décision attendue | Proposition actuelle à accepter ou remplacer | État en attendant |
+|---|---|---|---|
+| P1-10-A | Arrondi de l'enveloppe | E = floor(0,60 × X) puis division entière floor(E/n) ; reliquat non distribué. | Calcul proposé, non approuvé. |
+| P1-10-B | Diviseur individuel s avec Multi Exp actif | s = 1 pour chaque participant admissible ; aucun partage Exp. Share Gen V parallèle. | Interprétation proposée, non approuvée. |
+| P1-10-C | K.-O. sans auteur identifiable ou simultané | Aucune enveloppe si aucun participant de référence admissible ne peut être identifié ; autre règle possible à préciser. | Aucun bénéficiaire ou auteur fictif. |
+| P1-10-D | Réserviste niveau 100 | Exclure le Pokémon niveau 100 du dénominateur n des réservistes admissibles. | Exclusion proposée, non approuvée. |
+
+**Coordination :** toute décision acceptée doit être répercutée dans B4 puis examinée par le responsable P2 dans le contrat P2.10. IA2 ne modifie pas le contrat P2.
+
+## 4. Décision P1.11 — informations accessibles à l'IA adverse
+
+B5 §1.4 est harmonisé avec §§8.2 et 10 : la connaissance complète préalable de l'équipe du joueur est une option avancée proposée, inactive par défaut.
+
+| ID | Décision attendue | Choix à confirmer | État en attendant |
+|---|---|---|---|
+| P1-11-A | Connaissance préalable de l'équipe complète | Interdite ; autorisée à certains profils ; autorisée seulement après scouting/événement explicite ; autre politique. | L'IA utilise uniquement les informations courantes, révélées ou explicitement accessibles. |
+| P1-11-B | Étendue du scouting | Aucune donnée supplémentaire ; espèces seulement ; équipe complète ; champs précis définis par scénario. | Aucun scouting n'est supposé. |
+
+**Impact :** équité et difficulté tactique. Cela ne modifie pas les règles de combat ni ne permet d'accéder aux commandes futures ou aux tirages cachés.
+
+## 5. Décisions P1.12 — roster, Primo et ressources Méga
+
+| ID | Décision / entrée | Choix ou pièce attendue | État en attendant |
+|---|---|---|---|
+| P1-12-A | Roster des formes Méga | Pokédex régional / liste des formes réellement disponibles dans Sunset Arise, y compris variantes et exclusions. | Le catalogue Z-A/PokeAPI est une référence, pas le roster du jeu. |
+| P1-12-B | Disponibilité Primo | Joueur, adversaires, les deux, ou aucune disponibilité jouable ; rencontres concernées. | La règle mécanique existe, mais son usage dans le contenu n'est pas présumé. |
+| P1-12-C | Provenance des sprites EBDX | Autorisations écrites par artiste/fichier, droits d'adaptation, republication et distribution, crédits et restrictions. | Aucun import EBDX sans preuves traçables. |
+| P1-12-D | Sprites Showdown existants | Confirmation/trace des autorisations rapportées, périmètre exact des fichiers et crédits. | La déclaration antérieure n'est pas une vérification indépendante ni une extension de droits. |
+| P1-12-E | Animations Méga et Primo | Assets originaux autorisés, prestataire/source et licence, ou décision d'une présentation sans cinématique dédiée. | Aucun effet, son ou cinématique tiers présumé autorisé. |
+| P1-12-F | Validation de la couverture | Validation du roster et des assets retenus, après contrôle visuel et technique dans le runtime cible. | Les inventaires techniques ne valent ni validation artistique ni test d'intégration. |
+
+**Faits techniques à conserver :** 57 formes × 4 GIF Showdown sont présentes dans le dépôt ; 40 lignes techniques manquantes ont 4 PNG EBDX chacune dans le dépôt source externe. Les 160 PNG EBDX sont des strips d'animation, non des APNG ; leur compatibilité runtime et leurs droits ne sont pas acquis. Le doublon Meowstic et les anomalies Pyroar/Golurk/Barbaracle/shiny doivent rester visibles dans la préparation.
+
+## 6. Décisions P1.14 — économie et Mew Caf
+
+| ID | Décision / entrée | Choix ou pièce attendue | État en attendant |
+|---|---|---|---|
+| P1-14-A | Source du Mew Caf | Fournir le document source ou désigner le fichier qui fait autorité. | Seule la vente des six objets Pouvoir est précisément attestée par B4. |
+| P1-14-B | Services Mew Caf | Confirmer les seuls services prévus et leurs conditions. | Aucun service supplémentaire n'est supposé. |
+| P1-14-C | Fabrication/crafting | Confirmer si la fabrication est une fonction jouable ; si oui, fournir stations, recettes, coûts, ressources et déblocages. | Mention de ressources/fabrication ne prouve pas à elle seule un système jouable. |
+| P1-14-D | Commerce | Fournir ou arbitrer catalogue, prix, stocks, achat/vente, règles du bazar et fréquence de renouvellement. | Aucun prix, article ou fréquence inventé. |
+
+## 7. Décisions P1.15 — quêtes et progression du protagoniste
+
+| ID | Décision / entrée | Choix ou pièce attendue | État en attendant |
+|---|---|---|---|
+| P1-15-A | Cycle de vie des quêtes | Pour chaque type : échec, abandon, reprise, répétition, expiration et simultanéité. | Seules les règles déjà présentes dans B2/B4 restent actives. |
+| P1-15-B | Prérequis et chaînes | Fournir les règles de déblocage, prérequis, branches et dépendances. | Aucune chaîne de quête inventée. |
+| P1-15-C | Niveaux du protagoniste | Seuils d'EXP, récompenses et déblocages pour les niveaux 1 à 5. | Le plafond de niveau 5 est établi ; seuils et récompenses restent inconnus. |
+| P1-15-D | Gestion d'équipe/PC | Source décrivant les services, conditions d'accès et effets sur la campagne/les quêtes. | Aucun service supplémentaire présumé. |
+
+## 8. Entrées requises pour P1.16
+
+Ces éléments sont des sources à transmettre, non des choix de conception :
+
+1. scénario de référence complet, avec version/date ;
+2. Pokédex régional autorisé, espèces et formes comprises ;
+3. cartes, lieux et connexions ;
+4. PNJ, dialogues, branches et conditions ;
+5. quêtes, objectifs, déclencheurs et récompenses ;
+6. rencontres sauvages, équipes de dresseurs et boss ;
+7. événements, objets, services et paramètres régionaux ;
+8. assets personnalisés avec provenance, autorisations et crédits.
+
+Les fichiers seront extraits avec les références de page/section/ligne/feuille/cellule conformément à P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md. Le snapshot générique PokéAPI ne remplace aucune de ces sources.
+
+## 9. Ordre de traitement recommandé
+
+1. **Sources P1.16 et arbitrages de roster/droits P1.12** : ils débloquent la définition du contenu régional et des formes réellement disponibles.
+2. **Arbitrages P1.10 et P1.11** : ils stabilisent les règles de récompense et d'équité de l'IA ; P1.10 requiert une coordination P2.10.
+3. **Arbitrages P1.04, P1.14 et P1.15** : ils ferment les règles générales et les systèmes de campagne/économie non couverts par les sources actuelles.
+4. IA2 réconciliera ensuite les décisions dans les spécifications concernées et mettra à jour P1.17. Une décision propriétaire ne sera pas appliquée avant d'être explicite et traçable.
+
+## 10. Références internes
+
+- EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md §§5.1–5.3
+- GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md §§2.2.1–2.2.2
+- GEN9_ADVENTURE_OPPONENT_AI.md §§1.4, 8.2, 10
+- GEN9_MEGA_EVOLUTION_FUNCTIONAL_SPECIFICATION.md
+- PRIMAL_REVERSION_FUNCTIONAL_SPECIFICATION.md
+- MEGA_BATTLE_SPRITES_ASSET_AUDIT.md
+- EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md §§6–7
+- P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md
+- P1_17_FUNCTIONAL_CONSISTENCY_AUDIT.md §4
