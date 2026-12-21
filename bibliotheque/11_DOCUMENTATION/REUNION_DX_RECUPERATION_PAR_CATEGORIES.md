@@ -40,3 +40,27 @@ Récupérer les ressources utiles à Pokémon Sunset Arise depuis la source Re:U
 - Artifact reunion-dx-original-source-files : originaux récupérés et manifeste MEGA.
 - RESOURCE_CLASSIFICATION.json : index détaillé de chaque fichier et de sa catégorie proposée.
 - RESOURCE_CLASSIFICATION.md : résumé par famille et règles de tri.
+
+
+## Comparaison avec la bibliothèque Pokémon Sunset Arise
+Après classification, le workflow compare les fichiers téléchargés avec les fichiers suivis dans \`bibliotheque/\` du dépôt, sur la révision GitHub checkoutée au début du run.
+
+Méthodes utilisées :
+- SHA-256 : détection de doublons strictement identiques octet par octet.
+- Nom de fichier normalisé : repérage de candidats ayant un nom équivalent malgré les séparateurs ou préfixes courants.
+- dHash perceptuel sur les images : repérage de sprites visuellement proches, avec comparaison limitée à leur famille de ressources. Ce signal ne prouve pas l'équivalence.
+
+Familles concernées : Pokémon et leurs sprites (avant/arrière, shiny, formes), personnages/PNJ, objets/icônes, tilesets/décors, cartes, interface, effets de combat et audio.
+
+Fichiers produits :
+- \`RESOURCE_COMPARISON.json\` : résultat détaillé par fichier source.
+- \`RESOURCE_COMPARISON.csv\` : tableau exploitable.
+- \`RESOURCE_COMPARISON.md\` : synthèse des doublons, candidats similaires et fichiers sans correspondance.
+
+Interprétation :
+- \`identical_sha256\` : copie exacte déjà présente.
+- \`same_normalized_filename\` : nom équivalent, contenu à vérifier.
+- \`visually_similar_image_candidate\` : image/sprite ressemblant, à examiner visuellement.
+- \`no_match_found_in_current_library\` : aucun candidat trouvé dans la bibliothèque versionnée du dépôt ; ce n'est pas une preuve d'absence ailleurs.
+
+La comparaison est en lecture seule : elle ne copie, ne remplace, ne supprime et ne publie aucun fichier. Les fichiers locaux non commités et les ressources externes non présentes dans le checkout ne sont pas comparés. Les résultats ne remplacent pas les contrôles de droits, crédits, compatibilité RPG Maker XP, qualité, dimensions et animations.
