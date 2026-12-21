@@ -445,3 +445,8 @@ Le rendu des animations et effets audio relève de la couche de présentation, s
 - Les identifiants d'événements, déclencheurs, enveloppes, payloads, ordre causal et fallbacks sont définis dans [`BATTLE_PRESENTATION_EVENT_CATALOG.md`](../battle/BATTLE_PRESENTATION_EVENT_CATALOG.md).
 
 Ces documents restent des contrats documentaires à valider avec les spécifications de combat et l'architecture technique avant toute implémentation.
+
+
+## Matrice des ressources de présentation des combats
+
+La correspondance entre événements, animations, audio et fallbacks est définie dans [`BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md`](../battle/BATTLE_PRESENTATION_EVENT_ASSET_MAPPING.md). Elle ne déclare aucun média acquis ou validé.
