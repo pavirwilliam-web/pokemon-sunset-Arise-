@@ -173,8 +173,9 @@ Aucune règle générale approuvée dans les sources contrôlées ne fixe actuel
 5. le comportement d'une interaction déjà terminée ou répétée ;
 6. les effets d'une annulation, d'une interruption ou d'une fermeture d'interface ;
 7. la reprise d'une interaction après changement de zone, défaite ou chargement de campagne.
+8. la hiérarchie de priorité entre invariants approuvés, règles globales, règles par famille et exceptions propres à une interaction/scène.
 
-Ces points ne sont pas des décisions implicites de la référence Noir 2 / Blanc 2. Ils doivent être confirmés par le propriétaire ou extraits d'une règle Sunset Arise déjà approuvée. Pour chaque point, le propriétaire peut retenir une règle globale, définir des exceptions par famille, ou renvoyer entièrement au scénario lorsque le comportement est propre au contenu.
+Ces points ne sont pas des décisions implicites de la référence Noir 2 / Blanc 2. Ils doivent être confirmés par le propriétaire ou extraits d'une règle Sunset Arise déjà approuvée. Pour chaque point, le propriétaire peut retenir une règle globale, définir des exceptions par famille, ou renvoyer entièrement au scénario lorsque le comportement est propre au contenu. La hiérarchie entre ces niveaux doit elle-même être explicite : aucune dérogation ne peut être déduite de l'ordre des documents ou de déclaration. La règle spéciale B2 §1.4 sur le déclenchement direct d'un combat de Dominant reste applicable tant qu'elle n'est pas formellement révisée par le propriétaire.
 
 **Critère de cohérence :** une interaction concrète ne doit pas être déclarée prête tant que son déclencheur, ses conditions, son résultat et son état après interaction ne sont pas traçables. Les détails techniques de détection, collisions, contrôles, hitboxes et interfaces restent réservés à P2/P4/P5.
 
