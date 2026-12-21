@@ -308,3 +308,8 @@ Le guide IA principal indique que, lorsqu'un changement volontaire est envisagé
 | Filtre volontaire distinct du classement Post-KO | Un bon score de remplacement ne suffit pas à autoriser un switch. | Le filtre de légalité et d'éligibilité demeure séparé du scoring dans B5. |
 
 **Conclusion mise à jour :** la logique Post-KO est maintenant documentée au niveau du barème discret, des bonus spéciaux et du départage. La réserve précédente « tableur inaccessible, aucun barème reproduit » ne s'applique plus à cette copie textuelle. La limite restante est la provenance secondaire de la copie et l'absence de vérification du code source/runtime. Aucun coefficient Run & Bun n'est adopté automatiquement pour Sunset Arise ; aucun test, benchmark ou POC n'a été exécuté.
+
+
+## 12. Référence comparative consolidée
+
+L'analyse comparative en cinq étapes des scores d'attaque, actions non offensives, remplacements Post-KO, changements volontaires, écarts et décisions P1 est publiée dans [B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md](B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md). Ce document distingue les valeurs Run & Bun rapportées des décisions Sunset Arise non arbitrées. Il ne modifie aucun coefficient fonctionnel et ne constitue pas une validation exécutée.
