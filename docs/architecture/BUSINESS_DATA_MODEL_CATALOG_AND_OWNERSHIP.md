@@ -310,6 +310,8 @@ Conceptual attributes:
 - Species/form definition references and content version compatibility.
 - Level, experience, current HP/status where persistent, nature, ability, IVs, EVs, moves, a held-item slot/reference where required by P1, and other individual state required by P1.
 - The held-item reference is not, by itself, a second item-ownership record; the authoritative custody/counting relationship between a held item and inventory is not yet specified.
+- B3 §11.1 explicitly separates held items and automatically consumed Berries from ordinary bag combat actions, and §11.1's closing notes defer them to a dedicated held-item system. The reviewed B3 rules therefore do not define an inventory-use operation or durable consumption contract for an automatically triggered held Berry.
+- The Trade contract §5 explicitly leaves held-item eligibility and exchange effects to approved P1 rules. Its atomic commit currently transfers the two Pokémon collection ownership records; it does not specify whether a held item follows the Pokémon, is detached, or causes an Inventory / Economy mutation. No such behavior may be inferred from Pokémon-only atomicity.
 - Acquisition/provenance metadata where needed for legality, trade and support.
 - Current collection location/state (party, PC box, temporary transaction reservation or other approved state).
 
