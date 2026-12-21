@@ -145,7 +145,33 @@ Les lignes X = 1, X = 0 et n = 0 vérifient les frontières arithmétiques de la
 6. Un K.-O. ne doit pas produire un gain rétroactif pour un Pokémon entré après sa résolution.
 7. La politique exacte de s = 1 en Multi Exp actif et celle du reliquat restent des propositions tant que le propriétaire ne les a pas approuvées.
 
-### 2.3 Formule et facteurs
+#### 2.2.3 Table complète de partage et séquence multi-K.-O. — calcul conditionnel
+
+Les tableaux suivants complètent les exemples numériques en couvrant chaque nombre possible de réservistes (1 à 5 dans une équipe de six) pour deux valeurs de référence déjà utilisées dans B4. **Ils illustrent uniquement la proposition** E = floor(0,60 × X), puis part = floor(E/n) ; ils ne rendent pas ces arrondis ou le reliquat normatifs avant décision du propriétaire.
+
+| EXP finale du participant de référence X | Enveloppe E proposée | Réservistes admissibles n | EXP proposée par réserviste | Reliquat non distribué |
+|---:|---:|---:|---:|---:|
+| 1 000 | 600 | 1 | 600 | 0 |
+| 1 000 | 600 | 2 | 300 | 0 |
+| 1 000 | 600 | 3 | 200 | 0 |
+| 1 000 | 600 | 4 | 150 | 0 |
+| 1 000 | 600 | 5 | 120 | 0 |
+| 4 339 | 2 603 | 1 | 2 603 | 0 |
+| 4 339 | 2 603 | 2 | 1 301 | 1 |
+| 4 339 | 2 603 | 3 | 867 | 2 |
+| 4 339 | 2 603 | 4 | 650 | 3 |
+| 4 339 | 2 603 | 5 | 520 | 3 |
+
+**Séquence illustrative sur deux K.-O. (Multi Exp actif, sous réserve d'approbation des calculs proposés) :**
+1. L'équipe contient A, B, C, D, E et F. A et B ont déjà participé ; C à F n'ont jamais été envoyés sur le terrain.
+2. A porte un K.-O. et reçoit une EXP finale de référence X = 1 000. L'enveloppe proposée vaut 600 ; C, D, E et F recevraient chacun 150. Les participants admissibles reçoivent séparément leur EXP individuelle complète selon le principe B4.
+3. Avant le K.-O. suivant, C est envoyé sur le terrain. Il devient participant pour les K.-O. ultérieurs, mais ne reçoit pas rétroactivement l'EXP du premier K.-O.
+4. B porte le K.-O. suivant avec X = 4 339. Les réservistes de ce K.-O. sont maintenant D, E et F : l'enveloppe proposée vaut 2 603 ; chacun recevrait 867 et le reliquat proposé de 2 EXP resterait non distribué.
+5. Les EV restent attribués selon §3 : seuls les Pokémon ayant participé reçoivent les EV associés, indépendamment du partage d'EXP de réserve.
+
+Cette séquence illustre la lecture « par K.-O. » de la proposition : le statut participant/réserviste est réévalué pour chaque K.-O. Elle ne tranche ni les quatre décisions du propriétaire, ni les cas d'auteur de K.-O. non identifiable/simultané. Les nombres sont des vecteurs arithmétiques documentaires, pas des résultats de test moteur.
+
+## 2.3 Formule et facteurs
 
 La formule de calcul suit la génération V, afin de rester cohérente avec le modèle DS de l'Exp. Share retenu ci-dessus. Elle applique la mise à l'échelle selon le niveau du bénéficiaire et prend en compte :
 - la récompense de base de l'espèce vaincue ;
