@@ -17,6 +17,10 @@ Ce registre rassemble les décisions qui ne peuvent pas être prises par IA2 san
 
 ## 2. Décisions P1.04 — interactions du monde
 
+**Détail de l'analyse et cas d'acceptation :** voir `P1_04_INTERACTION_RULES_DECISION_BRIEF.md`. Cette note explicite les options, impacts et critères de clôture sans approuver de règle à la place du propriétaire.
+
+
+
 La spécification distingue dialogue/PNJ, service, objet/décor, passage, obstacle/capacité et rencontre spéciale. Le déclenchement direct d'un combat de Dominant décrit dans B2 reste inchangé.
 
 | ID | Décision attendue | Choix à confirmer | État en attendant |
