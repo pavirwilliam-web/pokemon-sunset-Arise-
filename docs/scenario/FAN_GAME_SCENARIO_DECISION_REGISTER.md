@@ -79,9 +79,14 @@
 
 ## 2. Points incomplets ou décisions explicitement laissées ouvertes
 
-### DEC-SC-11 — Trois premiers choix et conséquences
-- **Source :** pages 9 et 60 : quatre choix majeurs sont listés ; le document dit explicitement que les conséquences entre le début et la fin des choix 1 à 3 restent à décider. Le choix 1 (rester/partir) a déjà des effets locaux sur les dialogues et quêtes de Hoéna, mais les conséquences globales restent à préciser.
-- **Question :** quelles conséquences durables doivent avoir les choix 1 (rester/partir), 2 (libérer/protéger/utiliser le légendaire) et 3 (sauver une communauté/une plaque) ? Le choix 4 est-il le seul qui influe directement sur la dernière scène ?
+### DEC-SC-11 — Choix du héros et conséquences — CLARIFIÉ PAR LE DÉROULÉ DÉTAILLÉ
+<badge>Lecture canonique établie selon la règle de priorité confirmée par le propriétaire — 21 décembre 2026</badge>
+- **Règle de lecture :** pour tout élément qui modifie l'histoire, le déroulé détaillé fait foi. Une idée présente dans une liste récapitulative mais absente du déroulé détaillé est considérée comme abandonnée ; elle ne doit pas être réintroduite comme question à arbitrer.
+- **Choix 1 — Hoéna, la ville en crise (pages 16–17) :** le héros choisit d'aider soit le convoi des habitants qui partent pour rentrer, soit les habitants qui restent en ramenant du matériel à leurs barricades. Dans les deux cas, il combat les attaquants. Le choix modifie les dialogues et les quêtes proposées ensuite dans la ville. **Aucune autre conséquence durable ou globale n'est spécifiée** dans le déroulé détaillé.
+- **Choix 2 — Temple 5, légendaire scellé (pages 39 et 41) :** le héros choisit entre libérer le légendaire ou le laisser scellé. S'il le libère, Ghetsis tente de s'en emparer ; s'il le laisse scellé, Ghetsis cherche à briser le sceau plus tard. Cynthia et Jane cessent de se parler pendant plusieurs jours. Le choix est conservé. L'option « utiliser le légendaire », présente dans le résumé, n'existe pas dans le déroulé détaillé et est donc considérée comme abandonnée.
+- **Choix 3 — Sauver une communauté ou une plaque : ABANDONNÉ SELON LA RÈGLE DE LECTURE.** Cette idée apparaît dans le récapitulatif, mais aucune scène, option ni conséquence correspondante n'est présente dans le déroulé détaillé des routes. Elle n'est donc pas une décision ouverte et ne doit pas être réintroduite.
+- **Choix 4 — Rentrer ou rester (page 53) :** après la bonne fin, lorsque Mewtwo est convaincu et qu'Arceus est libéré, le héros choisit de rentrer ou de rester. Si le héros rentre, il pourra revenir grâce au pouvoir donné par Arceus à Mew. Le déroulé détaillé confirme ce choix de fin ; il ne lui attribue pas d'autre conséquence immédiate.
+- **Portée :** le déroulé détaillé ne spécifie pas d'autres conséquences globales pour les choix 1 et 2. Ne pas en inventer. Le choix 4 est explicitement lié à la bonne fin ; la fin parfaite dépend des trois routes à 100 % et permet en plus la capture de Mewtwo Obscur.
 
 ### DEC-SC-12 — Convaincre Mewtwo Obscur
 - **Source :** page 53 : le vaincre par un combat ne suffit pas ; le duel 1 contre 1 mené par Mew désactive sa transe protectrice et ouvre la discussion. La méthode permettant au héros de le convaincre n'est pas définie.
