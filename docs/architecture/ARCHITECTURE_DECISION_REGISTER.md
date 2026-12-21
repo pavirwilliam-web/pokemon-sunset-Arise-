@@ -16,7 +16,9 @@ Il complète, sans les remplacer :
 - `NON_FUNCTIONAL_REQUIREMENTS_AND_RISK_REGISTER.md` — qualités attendues et risques ;
 - `ARCHITECTURE_CANDIDATE_COMPARISON_MATRIX.md` — comparaison initiale des candidats ;
 - `OPEN_SOURCE_PROJECTS_REUSE_AUDIT.md` — audit complémentaire des projets open source réutilisables ;
-- `ARCHITECTURE_PHASE_WORKPLAN.md` — périmètre et portes de validation.
+- `ARCHITECTURE_PHASE_WORKPLAN.md` — périmètre et portes de validation ;
+- `POC_VALIDATION_PROTOCOL.md` — protocole préparatoire des essais POC-01 à POC-14 ;
+- `OPEN_ARCHITECTURE_DECISIONS_AND_RECOMMENDATIONS.md` — analyse des arbitrages encore ouverts.
 
 ### 1.1 Statuts normalisés
 
@@ -107,9 +109,9 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 
 | ID | Sujet | État actuel | Ce qui manque avant décision |
 |---|---|---|---|
-| DEC-01 | Moteur/runtime principal | Ouvert | Audit moteur/workflow, comparaison des contraintes éliminatoires et POC autorisés |
-| DEC-02 | Éditeur et workflow de production depuis iPhone | Ouvert | Parcours réel d'édition, sauvegarde, collaboration et publication |
-| DEC-03 | Backend en ligne | Audit IA2 reçu ; familles géré/sur mesure/hybride toujours ouvertes | Comparaison coûts, quotas, portabilité, exploitation et adéquation métier |
+| DEC-01 | Moteur/runtime principal | **GDevelop : référence provisoire approuvée via DEC-24 ; non validée pratiquement.** | POC workflow iPhone, capacités Web/Android, systèmes d'aventure et maintenabilité ; GO spécifique requis |
+| DEC-02 | Éditeur et workflow de production depuis iPhone | **GDevelop : candidat de référence provisoire ; workflow réel non prouvé.** | Parcours réel d'édition, sauvegarde, collaboration, débogage, export et publication depuis le workflow disponible |
+| DEC-03 | Backend en ligne | **Nakama : backend de référence provisoire approuvé via DEC-24 ; capacité métier non validée.** | Vérifier stockage, transactions, sécurité, présence, matchmaking, coûts, quotas, portabilité et charge spécifique nécessaire |
 | DEC-04 | Fournisseur d'identité/authentification | Supabase Auth et Firebase Authentication documentés comme candidats, non sélectionnés | Parcours Web/APK, récupération, sécurité, coût et dépendance |
 | DEC-05 | Stockage et base de données cloud | Comparaison IA2 disponible ; aucune base sélectionnée | Modèle de données, transactions, sauvegardes, quotas et restauration |
 | DEC-06 | Synchronisation multi-appareil | Révision parent/tête cloud et conflits explicites à conserver ; bail d'écriture candidat seulement | Protocole, fonctionnement hors ligne, expiration/récupération du bail et reprise |
@@ -131,6 +133,7 @@ Les interfaces entre jeu, moteur, identité, stockage cloud et services multijou
 | DEC-22 | Réutilisation de projets open source | Audit documentaire complémentaire publié ; aucun composant sélectionné ou intégré | Vérifier les versions, licences et dépendances ; comparer GDevelop, Nakama, Colyseus et les références Pokémon avec les contraintes éliminatoires ; aucune réutilisation sans autorisation |
 | DEC-23 | Comparaison moteur + backend + temps réel | Comparaison consolidée publiée ; décision de référence désormais consignée en DEC-24 | Suivre les portes de faisabilité et les arbitrages encore ouverts ; aucun POC sans autorisation |
 | DEC-24 | Architecture de référence provisoire | **Approuvée par le propriétaire le 21 décembre 2026 : GDevelop + Nakama + étude d'adaptation ciblée de Pokémon Showdown pour les combats.** Ce choix fixe une base de travail réversible, pas une compatibilité démontrée ni une architecture finale techniquement validée. | Prouver séparément le workflow iPhone et les capacités Web/Android de GDevelop ; vérifier l'intégration client et les services Nakama ; comparer les règles B1–B8 à Showdown ; examiner licences, dépendances, contenu tiers, coûts, sécurité et maintenance. POC uniquement après autorisation spécifique.
+| DEC-26 | Arbitrages transversaux (autorité des données, hors ligne, combat, migration, confidentialité, session locale) | Analyse et recommandations conditionnelles publiées dans `OPEN_ARCHITECTURE_DECISIONS_AND_RECOMMENDATIONS.md` ; aucun arbitrage propriétaire effectué. | Recueillir les décisions du propriétaire et décliner les choix dans les contrats ; ne pas confondre recommandations et décisions approuvées.
 
 ## 5. Dépendances et ordre de résolution
 
