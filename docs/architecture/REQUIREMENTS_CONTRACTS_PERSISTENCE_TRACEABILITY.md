@@ -468,3 +468,17 @@ SAVE-15 formalise les garanties de restauration de branche sans recul de tête e
 | Downgrade/correction sans recul de tête | Protocole §19.4–19.5 ; persistance §20 ; client/services §33.4 | SYNC-38 ; SAVE-CLIENT-VERSION-06 | Règle définie, non testée |
 
 Cette traçabilité complète SAVE-04, SAVE-12 et SAVE-15. DEC-48 reste ouverte pour la matrice supportée, les politiques de compatibilité, les chaînes/outils de migration et la rétention des sources. Aucun format, calendrier, technologie, test ou POC n'est choisi.
+
+### 14.12 Traçabilité — opérations durables inter-domaines
+
+| Garantie | Référence | Critère documentaire | État |
+|---|---|---|---|
+| Identifiant/empreinte stables, coordinateur et propriétaire de chaque effet déclarés | Persistance §21.1 ; client/services §34.1 ; matrice de frontières §§8–9 | SYNC-39/40 ; TRADE-10 ; BA-CR-04 | Contrat défini, non testé |
+| Étapes préparées distinctes des effets engagés ; statut global après preuve de tous les effets | Persistance §21.2–21.3 ; client/services §34.2–34.4 | SYNC-39/40/43 ; TRADE-11 ; BA-CR-06 | Garantie logique définie ; coordination physique ouverte |
+| Reprise après effet partiel et réponse perdue sans double application | Persistance §21.2 ; client/services §34.2–34.3 | SYNC-39/42 ; TRADE-07/11 ; BA-CR-04/06 | Règle définie, non testée |
+| Événements publiés après durabilité et dédupliqués durablement | Persistance §21.2 ; client/services §34.3 ; Battle Authority §6.3/§11 | SYNC-41/42 ; BA-CR-04 | Règle définie, outbox/inbox physique ouverte |
+| Compensation uniquement si sûre, autorisée et idempotente | Persistance §21.3 ; client/services §34.3 | SYNC-43 ; TRADE-11 | Règle définie ; compensations métier à spécifier par domaine |
+| Mutation locale non synchronisée clairement distincte de la tête cloud | Persistance §21.4 ; client/services §34.4 | SYNC-44 ; SAVE-03/04 | Règle définie, non testée |
+| Fencing/revocation contrôlés entre les étapes | Persistance §21.4 ; client/services §34.4 ; protocole cloud §15 | SYNC-45 ; DEL-SYNC-01 à 09 | Règle définie, mécanisme physique ouvert |
+
+Cette traçabilité complète SAVE-03/04/07/11/12, NET-05/06/14 et les contrats spécialisés. Aucun mécanisme physique, format, délai, broker ou politique de compensation n'est choisi.
