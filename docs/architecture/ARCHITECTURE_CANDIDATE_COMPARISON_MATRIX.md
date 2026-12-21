@@ -279,3 +279,11 @@ Avant de modifier DEC-24, une comparaison traçable devra préciser pour chaque 
 - intégration possible avec un service de combat Node.js séparé.
 
 **Aucun gagnant n'est désigné ici.** Nakama reste la référence provisoire approuvée par le propriétaire ; Supabase et Firebase restent des candidats de comparaison. Aucun compte, service, test, prototype ou POC n'a été créé ou exécuté.
+
+## 15. Comparaison des modèles d'autorité de combat
+
+La comparaison détaillée serveur autoritaire / simulation déterministe vérifiable / pair-à-pair / hybride est consignée dans `BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md`.
+
+Pour les combats en ligne officiels, compétitifs ou récompensés, la recommandation est une autorité serveur unique. Cette recommandation ne sélectionne pas à elle seule un fournisseur backend : Nakama reste la référence provisoire DEC-24, et un service Node.js distinct serait nécessaire si Showdown est retenu. L'autorité du match et le service qui commit les conséquences dans les profils sont deux responsabilités séparées.
+
+Aucun modèle n'est encore approuvé définitivement par le propriétaire. Aucun POC, test, service ou mesure n'est lancé par cette comparaison.
