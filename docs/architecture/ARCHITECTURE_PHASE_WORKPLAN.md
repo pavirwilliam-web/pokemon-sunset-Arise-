@@ -453,3 +453,19 @@ Le document `BATTLE_AUTHORITY_SECURITY_THREAT_MODEL.md` complète le contrat dé
 Cette analyse est indépendante du fournisseur et ne choisit ni mécanisme d'authentification, ni hébergement, ni stockage, ni transport. Les mécanismes concrets restent à sélectionner après arbitrage et vérification des capacités.
 
 **Statut :** modèle de menaces publié, proposé et non approuvé définitivement ; aucune implémentation, analyse dynamique, fuzzing, test d'intrusion, POC ou déploiement n'a été effectué. Toute vérification pratique exige un GO distinct du propriétaire. La revue indépendante IA2 du contrat détaillé reste une tâche séparée et n'est pas remplacée par ce document.
+
+
+## 20. Traçabilité et contrat de sécurité interservices — 21 décembre 2026
+
+Après le modèle de menaces Battle Authority, deux raccordements documentaires ont été publiés :
+
+- `REQUIREMENTS_CONTRACTS_PERSISTENCE_TRACEABILITY.md` §8 : correspondance TH-BAT-01 à TH-BAT-22 avec les contrats, domaines responsables et preuves futures ; dépendances SEC-01 à SEC-12 ; mise à jour du statut NET-13.
+- `BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` §14 : enveloppe minimale des messages internes sensibles, autorisation par opération et contexte, fraîcheur/anti-rejeu, fencing au point d'effet, confidentialité et questions techniques ouvertes.
+
+### Résultat
+Les exigences de sécurité ne restent plus uniquement dans le modèle de menaces : elles sont reliées aux frontières interservices et à la traçabilité NET-13. Les rôles logiques sont distingués des composants physiques non sélectionnés.
+
+### Restent ouverts
+Mécanisme d'identité interservices, credentials et rotation, format canonique, stockage durable des idempotency keys, autorité de fencing, segmentation réseau, journaux/rétention, quotas et seuils. La sécurité du réseau local Android Wi-Fi/Bluetooth reste hors de ce modèle et demandera une analyse séparée.
+
+**Statut :** consolidation documentaire uniquement. Aucun fournisseur, protocole, secret, infrastructure ou format définitif choisi ; aucun code, POC, test de sécurité, fuzzing, test de charge, intégration ou déploiement réalisé. Les vérifications SEC-01 à SEC-12 restent non exécutées et exigent un GO pratique distinct.
