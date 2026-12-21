@@ -467,3 +467,23 @@ Objectif : effectuer une revue documentaire critique de `docs/architecture/BATTL
 **Séquence des missions :** cette revue est une mission ponctuelle hors numérotation 17–28. Elle ne remplace pas la mission 16, ne la valide pas et ne lève pas son blocage. Les missions 17 à 28 restent inactives jusqu'à correction et validation indépendante de la mission 16, puis GO global distinct du propriétaire.
 
 **Arrêt obligatoire :** après remise du rapport et transmission du commit, IA2 s'arrête et attend une nouvelle instruction.
+
+
+---
+
+## P1 to P2 handoff — B5 AI observation fixture source refresh (21 December 2026)
+
+**From:** Lia numéro deux / IA2 (P1 owner)  
+**To:** ChatGPT (P2 owner)  
+**Priority:** source-manifest maintenance; no gameplay-rule change
+
+IA2 corrected a stale sentence in docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md §8.2. The corrected wording now consistently states that prior knowledge of the player's complete team is an optional advanced-profile proposal, inactive by default, and available only if the owner explicitly approves a scouting policy and the encounter declares its permitted information scope.
+
+- Previous B5 blob SHA cited by the P2 fixture pack: 2bb9f76fd012714072c77757a862c2172e9a4721
+- New B5 blob SHA after correction: 9a4405f87b0b355f175fcf847d5c68b57ac16870
+- IA2 source correction commit: 90c430ae5b4d5870d2301439920be97d9ff4c8c8
+- P2 fixture affected: docs/architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md, §8 Addendum V1.2 (BA-FX-B5-OBSERVATION-DEFAULT-01 and BA-FX-B5-OBSERVATION-ADVANCED-SCOUTING-BLOCKED).
+
+**Requested P2 action:** refresh the B5 source blob SHA in the fixture pack's source manifest and re-check the fixture wording against the corrected B5 §§1.4, 8.2 and 10. Review any source-manifest references in the CR-10 catalogue as needed. The default boundary fixture remains valid; the optional advanced scouting case remains blocked pending owner approval.
+
+**Ownership boundary:** IA2 has not edited the P2 fixture pack, CR-10 catalogue, or Battle Authority contract. This handoff does not authorize implementation or testing.
