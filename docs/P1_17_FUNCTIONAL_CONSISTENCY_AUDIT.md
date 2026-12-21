@@ -33,7 +33,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1.13 | Terminé au niveau des règles générales | B8 et matrice de compatibilité ; contenu final du Pokédex, assets et tests restent P3/P5/P9. |
 | P1.14 | Documenté en principes, non clôturé | Marché, bazar et économie réconciliés B2/B3/B4 ; seule la vente des six objets Pouvoir est précisément attestée pour le Mew Caf ; catalogue/prix/stock, vente, fabrication et autres services Mew Caf restent sans source. |
 | P1.15 | Partiellement documenté | Journal, objectifs, validation, récompenses et persistance réconciliés ; B4 fixe le niveau de Dresseur 1–5, mais ses seuils/récompenses/déblocages, le cycle de vie complet des quêtes et les données scénario restent ouverts. |
-| P1.16 | En attente du propriétaire — préparation terminée | Checklist d'extraction publiée ; scénario et Pokédex régional absents du corpus contrôlé. |
+| P1.16 | En attente du propriétaire — préparation terminée | Checklist d'extraction publiée ; scénario confirmé comme déjà préparé par le propriétaire mais sa copie de référence n'est pas intégrée au dépôt ; Pokédex régional distinct toujours absent du corpus contrôlé. |
 | P1.17 | En cours | Le présent audit constitue le premier snapshot consolidé ; les écarts doivent être résolus ou attribués avant clôture. |
 
 ## 3. Contrôles de cohérence inter-systèmes
@@ -120,3 +120,8 @@ Le contrôle du catalogue et de MEGA_BATTLE_SPRITES_ASSET_AUDIT.md établit une 
 
 ### Mise à jour P1.14–P1.15 — précisions de source
 Le Mew Caf ne doit pas être décrit comme disposant d'une documentation dédiée confirmée : seule la vente des six objets Pouvoir est précisément attestée par B4 dans le corpus contrôlé. Pour le protagoniste, le plafond de cinq niveaux est déjà fixé ; les seuils, récompenses et déblocages restent ouverts.
+
+
+### Mise à jour P1.16 — distinction scénario existant / copie à intégrer
+
+CHARTER.md et GLOBAL_INVENTORY_AND_ROADMAP.md confirment que le scénario principal est déjà préparé par le propriétaire et ne doit pas être réécrit. L'absence constatée dans GitHub concerne la copie de référence et ses annexes, pas l'existence du scénario côté propriétaire. Le Pokédex régional reste une source distincte à fournir ou désigner. La checklist P1.16 a été corrigée pour refléter cette distinction.
