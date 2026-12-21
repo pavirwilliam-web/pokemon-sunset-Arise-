@@ -17,12 +17,12 @@ La correction ne vaut pas validation technique. P2.10 reste ouverte jusqu'à la 
 
 | ID | Constat initial | Traitement documentaire actuel | Statut |
 |---|---|---|---|
-| BA-01 | Le contrat attribuait l'EXP au seul Pokémon actif et contredisait B4. | §8 corrigé : chaque participant admissible reçoit 100 % de son EXP individuelle ; les réservistes se partagent une enveloppe unique de 60 % calculée sur l'EXP du participant ayant mis K.-O. ; les Pokémon K.-O. ne reçoivent pas l'EXP du K.-O. concerné. | **Corrigé dans le contrat — relecture croisée à faire** |
+| BA-01 | Le contrat attribuait l'EXP au seul Pokémon actif et contredisait B4. | §8 corrigé et revu contre B4 §2.2 : chaque participant admissible reçoit 100 % de son EXP individuelle ; les réservistes se partagent une enveloppe unique de 60 % calculée sur l'EXP du participant ayant mis K.-O. ; les Pokémon K.-O. ne reçoivent pas l'EXP du K.-O. concerné. Les propositions B4 d'arrondi et cas limites restent conditionnelles. | **Réconcilié documentairement ; arbitrages B4 distincts encore ouverts** |
 | BA-02 | Course entre expiration, RESULT_PENDING et commit. | §3 et §12.1 précisent la transition sérialisée : avant scellement, l'expiration peut gagner ; après scellement en RESULT_PENDING, le commit reste récupérable et l'expiration ne peut plus invalider le résultat. | **Traité documentairement — preuve pratique future** |
 | BA-03 | Fencing exigé mais pas imposé au point d'effet. | §6.3 exige l'époque de fencing sur mutations, séquences, journal/outbox et commits ; contrôle atomique au point de persistance/effet ; invalidation des anciens propriétaires. | **Traité documentairement — preuve pratique future** |
 | BA-04 | Publication/rejeu des événements et déduplication insuffisamment spécifiés. | §11 définit journal/outbox durable, identifiants stables, curseurs/accusés, livraison au moins une fois, déduplication consommateur et récupération par état versionné. | **Traité documentairement — technologie ouverte** |
 | BA-05 | Sémantique des séquences client incomplète. | §5 définit portée par combat/participant, compteur strictement croissant, gaps permis, conflits de séquence, sérialisation des requêtes concurrentes et reprise après reconnexion. | **Traité documentairement — preuve pratique future** |
-| BA-06 | Corpus CR-10 trop générique, sans fixtures et résultats détaillés. | §14 conserve les familles de tests ; un catalogue détaillé versionné reste à produire avec préconditions, fixtures, actions, résultats attendus et preuves reliés aux spécifications B1–B8. | **Ouvert — priorité suivante** |
+| BA-06 | Corpus CR-10 trop générique, sans fixtures et résultats détaillés. | Catalogue CR-10 et pack de fixtures V1.6 publiés ; cas source-dérivés B1–B8 représentatifs et fixtures protocolaires synthétiques CR-01 à CR-10 reliés par IDs stables, préconditions, actions, résultats attendus et manifeste SHA. La couverture exhaustive B2/B3/B5/B7/B8 et les données dépendant du propriétaire restent incomplètes. | **Partiellement traité — toujours ouvert, couverture documentaire à compléter** |
 | BA-07 | Règle des niveaux des champions Primas près du plafond de niveau. | Réconciliation effectuée : B1 §§5.1, 5.3 et 9 indique explicitement que la politique a été approuvée par le propriétaire le 20 décembre 2026 : cinq Pokémon à `min(100, N + 2)`, sixième à `min(100, N + 3)`. Fixtures de frontière N=97–100 publiées dans `BATTLE_AUTHORITY_FIXTURE_PACK_V1.md`. | **Résolu documentairement par la décision B1 déjà approuvée ; conformité pratique future** |
 | BA-08 | Cycle de vie de l'attestation et des clés insuffisamment détaillé. | §12.2 fixe les exigences d'identité de service, autorisation, rotation, chevauchement, révocation et vérification des attestations historiques ; mécanisme/fournisseur restent ouverts. | **Traité documentairement — technologie ouverte** |
 
@@ -39,11 +39,11 @@ La règle source est B4 §2.2. Le contrat ne doit pas la simplifier en « Pokém
 
 ## 4. Travaux encore requis pour P2.10
 
-1. Finaliser le catalogue CR-10 déjà publié avec fixtures versionnées/empreintes, liens précis vers les clauses B1–B8 et résultats attendus relus.
-2. Marquer explicitement les cas impossibles à instancier avant réception du scénario/Pokédex régional.
-3. Réconcilier le registre DEC-40 avec B1 : cette vérification a confirmé que le propriétaire avait déjà approuvé la formule B1 le 20 décembre 2026 ; ne pas redemander un arbitrage déjà donné.
-4. Effectuer une revue croisée du contrat corrigé avec B4, le contrat interservices, le modèle d'autorité, la persistance et la matrice des responsabilités.
-5. Préparer les critères de preuve P5, sans les exécuter avant un GO pratique distinct.
+1. Compléter les fixtures B2 (flux complet d'un tour, changements, K.-O. et fin) et B3 (couverture élargie des familles d'objets et cibles).
+2. Compléter la couverture des matrices B7/B8 et traiter les décisions propriétaire restantes B4 et B5 sans les convertir en règles par défaut.
+3. Maintenir les cas dépendants du scénario/Pokédex régional explicitement bloqués jusqu'à réception des fichiers du propriétaire.
+4. Conserver la revue croisée publiée dans `P2_10_BATTLE_AUTHORITY_CROSS_REVIEW.md` comme référence de cohérence ; toute modification ultérieure de B1–B8 doit entraîner la mise à jour des SHA et fixtures affectés.
+5. Préparer les critères de preuve P5 (RNG, fencing, atomicité, outbox, commit, projections), sans les exécuter avant un GO pratique distinct.
 
 ## 5. Portes de validation non franchies
 
