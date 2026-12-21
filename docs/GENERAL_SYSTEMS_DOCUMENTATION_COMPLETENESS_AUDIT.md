@@ -267,3 +267,12 @@ Le contrôle de l'arborescence n'a pas retrouvé de fichier source identifiable 
 La checklist couvre la conservation des sources, la traçabilité par page/section/ligne/cellule, l'extraction des lieux, cartes, PNJ, dialogues, quêtes, événements, rencontres, équipes, espèces/formes, objets, services, récompenses et assets, ainsi que les contrôles de cohérence P1.02–P1.15.
 
 **Conclusion P1.16 :** préparation documentaire terminée ; extraction bloquée en attente des fichiers du propriétaire. Aucun contenu régional, narratif ou de rencontre n'a été créé.
+
+
+## 24. P1.11 — Harmonisation de la politique d'information de l'IA
+
+B5 §1.4 a été harmonisé avec §§8.2 et 10 : la connaissance préalable de l'équipe complète du joueur est une option avancée proposée, désactivée par défaut et soumise à décision du propriétaire. Tant que cette décision n'est pas prise, les profils n'exploitent que l'état courant du combat et les informations effectivement révélées ou explicitement accessibles.
+
+Cette correction retire l'affirmation contradictoire selon laquelle Sunset Arise aurait déjà adopté la connaissance complète inspirée de Run & Bun. Elle ne résout pas l'arbitrage d'équité, ne définit pas de scouting et ne fixe aucun profil/poids/seuil.
+
+**Conclusion P1.11 :** cohérence documentaire améliorée ; sous-étape toujours ouverte en attente de la décision propriétaire et des données/calibrages de contenu.
