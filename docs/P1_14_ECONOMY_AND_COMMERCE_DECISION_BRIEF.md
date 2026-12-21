@@ -42,11 +42,13 @@ Pour chaque service ou article retenu, fournir :
 
 **État en attendant :** la vente des six objets Pouvoir est la seule fonction précisément attestée ; leurs détails commerciaux ne doivent pas être inventés.
 
-### P1-14-C — Fabrication / crafting
+### P1-14-C — Fabrication, récolte et ressources
 
-Les ressources de fabrication figurent parmi les catégories du marché, mais aucune recette, station, coût ou règle de fabrication n'est spécifiée.
+**Décision du propriétaire reçue le 21 décembre 2026 :** intégrer un système proposant un nombre conséquent de ressources récoltables/obtenables et donner une utilité à presque toutes. La priorité n'est pas de recopier les recettes exactes de Pokémon Z : sa référence sert surtout à enrichir les familles de matériaux. Les effets dépendant d'une mise en scène 3D (par exemple les fumigènes) sont exclus du catalogue de base d'un jeu 2D.
 
-**Question propriétaire :** la fabrication est-elle une mécanique jouable ? Si oui, fournir les stations, recettes, ingrédients, quantités, coûts éventuels, déblocages, résultats, restrictions et comportement en cas d'inventaire insuffisant. Si non, préciser le rôle des ressources concernées sans inventer une boucle de fabrication.
+La direction et le catalogue initial sont documentés dans `CRAFTING_AND_HARVESTABLE_RESOURCES_SPECIFICATION.md`. Ce document distingue les matériaux rapportés dans les références des ressources candidates proposées pour Sunset Arise, décrit les sources possibles et les débouchés envisagés, et réserve les emplacements, taux, quantités et recettes définitives au scénario, au Pokédex régional et à l'équilibrage.
+
+**État :** direction générale approuvée ; catalogue final, recettes exactes, quantités, stations/lieux de fabrication et règles économiques détaillées restent à compléter. Les recettes de Pokémon Z non vérifiées ne doivent pas être présentées comme des faits. Les recettes documentées de Légendes Pokémon : Arceus constituent une référence comparative, pas une transposition automatique.
 
 ### P1-14-D — Marché central et commerce joueur
 
