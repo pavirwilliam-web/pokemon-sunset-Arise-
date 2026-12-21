@@ -193,3 +193,13 @@ Ce complément précise les menaces liées aux fichiers autonomes et aux tentati
 | SEC-ID-19 | Import falsifié, rejoué ou dirigé vers une mauvaise cible | Les valeurs métier illégitimes, les charges différentes sous la même clé et les cibles non autorisées sont refusées sans mutation partielle. | Format/version, validation par domaine et mécanisme d'idempotence définis. |
 
 **Statut :** TH-SAV-10 à TH-SAV-12 et SEC-ID-18/19 sont des ajouts documentaires. Aucune vérification n'a été exécutée ; un GO distinct reste obligatoire pour tout test pratique.
+
+
+## 12. Complément de menaces — périmètre et confidentialité des exports
+
+| ID | Menace | Impact | Contrôle conceptuel | Vérification future |
+|---|---|---|---|---|
+| TH-SAV-13 | Un export inclut des secrets d'authentification, des secrets d'installation, des données d'un profil frère ou des états internes non nécessaires | Usurpation, fuite inter-profil ou exposition de données internes persistantes | Liste blanche des données du profil ciblé ; exclusion des secrets, des autres profils/comptes et des journaux non nécessaires ; droits reconstruits côté serveur | SAVE-IMPORT-11 et SAVE-CLIENT-IMPORT-08 |
+| TH-SAV-14 | Un import restaure une identité, un droit compétitif ou une autorisation déclarée dans le fichier | Attribution indue de droits ou contournement de l'autorité serveur | Le fichier ne transporte aucun droit ; identité et autorisations sont dérivées de la session et validées par les domaines propriétaires | SAVE-IMPORT-12 et SAVE-CLIENT-IMPORT-08 |
+
+**Statut :** TH-SAV-13/14 sont des menaces documentaires candidates. Les contrôles ne sont ni implémentés ni testés ; format et liste des champs restent ouverts.
