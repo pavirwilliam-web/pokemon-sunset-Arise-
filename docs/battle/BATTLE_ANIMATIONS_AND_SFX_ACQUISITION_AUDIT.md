@@ -1,130 +1,111 @@
 # Audit des animations de combat et des bruitages — Pokémon Sunset Arise
 
 **Date :** 21 décembre 2026  
-**Périmètre :** attaques, capacités, Poké Balls, changements de Pokémon, statistiques, objets et interface du sac.  
-**État :** audit initial du dépôt ; inventaire des besoins défini, récupération des nouveaux packs non encore effectuée.
+**État :** critères corrigés selon les précisions du propriétaire ; recherche des sources en cours.
 
-## 1. Conclusion de l'audit
+## 1. Critères de référence validés
 
-Le dépôt contient déjà :
-- les données Gen9 des attaques, capacités, objets et leurs effets dans `data/battle/gen9_battle_database.json` ;
-- les comportements de combat documentés dans `docs/battle/` et les sources de simulation Pokémon Showdown épinglées ;
+Les animations visuelles et les bruitages d'attaques suivent deux règles différentes.
+
+### Animations visuelles des attaques
+- Objectif : couvrir les attaques des générations 1 à 9.
+- Priorité aux animations issues des jeux Pokémon ou fidèlement adaptées en pixel art / style DS, y compris lorsqu'une animation de génération récente a été recréée dans ce style.
+- Si aucune adaptation pixel art convenable n'existe pour une attaque, utiliser comme référence l'animation des jeux jusqu'à la génération 5.
+- Ne pas substituer automatiquement une animation 3D récente à une animation pixel art recherchée.
+- Cataloguer par ID d'attaque, avec variantes et exceptions, et non par espèce.
+
+### Bruitages propres aux attaques
+- Référence sonore : génération 9 (Écarlate/Violet).
+- Chercher un son distinct pour chaque attaque lorsque le jeu en possède un ; consigner les sons partagés, absents ou contextuels.
+- Les bruitages des générations 1 à 7 trouvés dans des packs communautaires sont des références secondaires, pas le choix final demandé.
+
+### Sac et navigation
+- Référence demandée : jeux Pokémon sur Wii U.
+- Cela concerne ouverture/fermeture, navigation, déplacement du curseur, changement de catégorie ou d'objet, sélection, validation, annulation et transitions.
+- **Jeu Wii U exact à confirmer** : les jeux Pokémon Wii U ne proposent pas tous un sac d'objets comparable à celui des RPG principaux. Ne pas remplacer cette référence par la Gen9 ni supposer qu'il s'agit d'un jeu Wii/3DS.
+
+## 2. Ressources déjà présentes dans le dépôt
+
+Le dépôt contient :
+- les données Gen9 des attaques, capacités, objets et effets dans `data/battle/gen9_battle_database.json` ;
+- les comportements de combat documentés et les sources de simulation Pokémon Showdown épinglées ;
 - six bruitages génériques de combat sous `assets/audio/sfx/` ;
-- trois effets originaux : découverte shiny, super efficace et coup critique ;
+- trois cues originaux : découverte shiny, super efficace et coup critique ;
 - les cris Pokémon Gen1–9 sous `assets/audio/pokemon-cries/pokeapi/`.
 
-**Ce que cela ne fournit pas :** les animations visuelles officielles ou équivalentes de chaque attaque, une bibliothèque complète de sons propres à chaque attaque, ni les séquences complètes d'interface et de Poké Ball demandées ici. L'audit de l'arborescence n'a pas identifié de collection dédiée d'animations d'attaques ni de sons d'attaques individuels. Les sprites animés de Pokémon déjà présents ne sont pas des animations d'attaques.
+Cela ne constitue pas une bibliothèque d'animations visuelles par attaque ni de sons Gen9 individuels. Les sprites animés de Pokémon ne sont pas des animations d'attaques.
 
-## 2. Règle de catalogage : une animation par attaque, pas par espèce
+## 3. Premières sources candidates identifiées — non importées
 
-Les animations d'attaque doivent être inventoriées par **identifiant d'attaque**, et non dupliquées pour chaque Pokémon qui peut l'apprendre. Une même attaque peut être utilisée par de nombreuses espèces. Il faudra noter les exceptions : animations qui dépendent du lanceur, de la cible, de la forme, du terrain, de la météo ou du type de cible.
-
-Pour chaque attaque, le futur registre doit contenir au minimum :
-- identifiant stable et nom français/anglais ;
-- génération ou jeu de référence ;
-- disponibilité de l'animation visuelle et du bruitage ;
-- fichier source, format, durée, dimensions/framerate si pertinent ;
-- séquence et événements de synchronisation (départ, projectile, impact, dégâts, fin) ;
-- variantes face/dos, cible simple/multiple, lanceur/cible allié ou adverse si applicables ;
-- source, auteur, commit/version, licence ou autorisation déclarée, crédits et checksum ;
-- état : à rechercher, trouvé, droits à vérifier, importé, contrôlé, intégré.
-
-## 3. Familles à acquérir et documenter
-
-### A. Animations visuelles et bruitages des attaques
-- Couvrir toutes les attaques retenues dans la base Gen9 de Sunset Arise.
-- Rechercher séparément la séquence visuelle et le son associé ; un fichier audio générique d'impact ne remplace pas le son propre à une attaque.
-- Identifier les attaques qui partagent une animation ou un effet sonore.
-- Documenter les variantes et les cas sans animation dédiée.
-- Ne pas supposer que les données de combat de Pokémon Showdown contiennent les animations officielles : Showdown fournit surtout les règles et événements de simulation, pas une banque complète des assets officiels.
-
-### B. Activation des talents/capacités
-- Animation ou signal visuel d'activation ;
-- bruitage d'activation ;
-- affichage du nom de la capacité et ordre d'affichage lorsque plusieurs capacités se déclenchent ;
-- effets persistants ou déclenchements conditionnels à distinguer des activations ponctuelles.
-
-### C. Poké Balls et cycle de Pokémon
-- lancer de la Ball ;
-- ouverture et effet lumineux ;
-- sortie du Pokémon et apparition sur le terrain ;
-- rappel du Pokémon dans la Ball ;
-- tentative de capture : absorption, fermeture, secousses, échec ou capture réussie ;
-- libération après échec et retour à l'état sauvage ;
-- envoi d'un Pokémon lors d'un changement volontaire ou après K.-O.
-Documenter les animations et les sons correspondants séparément.
-
-### D. Changements de statistiques et états
-- hausse et baisse de chaque niveau de statistique ;
-- animations spécifiques ou communes aux changements multiples ;
-- activation de protections, immunités, altérations de précision/esquive ;
-- statuts majeurs et états volatils ;
-- son associé, lorsqu'il existe dans la référence retenue.
-
-### E. Utilisation d'objets en combat
-- animation du dresseur ou de l'objet ;
-- application sur le Pokémon ;
-- effets distincts pour soin, soin de statut, rappel/réanimation, boost de statistiques et objets tenus ;
-- bruitages et synchronisation avec la consommation de l'objet.
-
-### F. Sac et interface de combat — priorité au style 9G
-- navigation entre les objets et déplacement du curseur ;
-- changement de catégorie/poche ;
-- sélection, validation, annulation et retour ;
-- ouverture/fermeture du sac ;
-- choix d'une Ball et confirmation de lancer ;
-- transitions entre menu de combat, équipe et sac.
-La référence visuelle/sonore souhaitée est la neuvième génération (Écarlate/Violet) lorsque les éléments peuvent être légalement et techniquement réutilisés. Les sons de navigation ne doivent pas être remplacés par les sons génériques de menu d'un autre jeu sans validation.
-
-### G. Autres sons/animations de combat à ne pas oublier
-- entrée sur le terrain et sortie/rappel ;
-- K.-O. et disparition du Pokémon ;
-- changement de météo et de terrain ;
-- protections, murs, pièges et effets de terrain ;
-- Méga-Évolution et retour à la forme normale ;
-- coups critiques, super efficace, peu efficace, immunité et attaque manquée ;
-- soin passif, dégâts résiduels, recul, drain et activation d'objet tenu ;
-- victoire, défaite, fin de combat et récompenses.
-
-## 4. Ressources déjà présentes — ne pas les compter comme couverture complète
-
-| Ressource | Emplacement | Portée réelle |
+| Source candidate | Couverture annoncée | Évaluation par rapport au besoin |
 |---|---|---|
-| Bruitage attaque générique | `assets/audio/sfx/sfx-attack.ogg` | Effet générique, pas un son par attaque |
-| Blocage | `assets/audio/sfx/sfx-block.ogg` | Effet générique |
-| Dégâts | `assets/audio/sfx/sfx-damage.ogg` | Effet générique |
-| Commande | `assets/audio/sfx/sfx-command.ogg` | Confirmation générique |
-| Fin de tour | `assets/audio/sfx/sfx-turn-end.ogg` | Transition générique |
-| Charge | `assets/audio/sfx/sfx-charge.ogg` | Effet générique de charge |
-| Effets originaux | `assets/audio/sfx/{shiny-discovery,super-effective,critical-hit}.wav` | Trois cues originaux |
-| Cris Pokémon | `assets/audio/pokemon-cries/pokeapi/` | Cris des espèces/formes, pas sons d'attaques |
+| Gen 9 Move Animation Project (Pokémon Essentials) | Animations de mouvements Gen1–9, héritage de Reborn/Gen8 et contributions communautaires | À examiner pour réutiliser ou adapter en pixel art ; ce n'est pas une reproduction officielle garantie des animations DS. |
+| EBDX move & common animation pack | Environ 95 % des mouvements standards dans le format Pokémon Essentials/EBDX | Candidate pour étudier les animations communes et les effets, mais vérifier style, versions, licence et autorisation de redistribution. |
+| Gen 3 Move Animation Pack | Plus de 100 animations annoncées, dont 89 mouvements Gen1–3 et effets communs | Bonne référence pixel art rétro ; couverture partielle seulement. |
+| Gen 9 Move Animations Pack V22 | Projet en cours visant plus de 900 mouvements, style de base Gen4 Essentials | Peut aider à combler les mouvements récents en style rétro, mais couverture incomplète et statut/licence à vérifier. |
+| BellBlitzKing — Pokémon SFX Gen1–7 | Collection annoncée de sons d'attaques de plusieurs générations | Ne correspond pas à la priorité sonore Gen9 ; utile uniquement comme référence de comparaison si nécessaire. |
+| Pokémon Showdown client | Animations de combat web et effets visuels programmés | Pas une banque d'animations pixel art officielles DS ; examiner le code, les médias, la licence et la faisabilité d'adaptation séparément. |
 
-La provenance des six effets génériques et des trois cues originaux est documentée dans `docs/third-party/community-battle-sfx/PROVENANCE.md`.
+Aucune de ces sources n'est déclarée importée. Les pages communautaires décrivent des ressources de fan games et ne prouvent pas à elles seules un droit de redistribution dans Sunset Arise. Les licences, crédits, conditions d'usage et formats doivent être vérifiés avant toute copie.
 
-## 5. Stratégie de recherche et d'import
+## 4. Autres familles à acquérir
 
-1. Construire la liste de référence des attaques/capacités/objets/événements depuis la base Gen9 existante, sans recréer les données.
-2. Étudier les sources compatibles navigateur/Android et les ressources de combats DS/3DS/Switch disponibles, en séparant outils d'extraction et assets réutilisables.
-3. Examiner les packs communautaires indépendamment créés et leurs licences ; privilégier les animations et sons explicitement redistribuables.
-4. Pour les ressources dérivées des jeux Pokémon, consigner l'autorisation du propriétaire du projet comme déclarée, mais conserver séparément la source, le périmètre précis et les conditions de redistribution. Ne pas déduire qu'une licence d'outil couvre les fichiers extraits.
-5. Importer par lots thématiques via GitHub Actions, avec fichiers de provenance, crédits, manifeste, checksums et contrôle des doublons.
-6. Convertir uniquement après inventaire des formats et tests de qualité. Conserver les originaux autorisés et documenter chaque conversion.
-7. Préparer ensuite un mapping runtime entre événements du moteur de combat, animation, audio et synchronisation. L'import des fichiers ne signifie pas que le moteur les joue déjà.
+### Talents
+- Animation / signal visuel d'activation et bruitage associé.
+- Déclenchements successifs, effets persistants et conditions spéciales.
 
-## 6. Priorités d'exécution
+### Poké Balls et cycle du Pokémon
+- Lancer, ouverture, sortie du Pokémon, rappel et retour dans la Ball.
+- Capture : absorption, fermeture, secousses, échec et réussite.
+- Envoi d'un Pokémon après changement volontaire ou K.-O.
+- Pour chaque étape, séparer animation et son.
 
-1. **Attaques Gen9 :** établir le nombre exact d'attaques retenues et une matrice animation/son par ID.
-2. **Poké Ball et changement de Pokémon :** rechercher le cycle visuel et sonore complet, car il intervient dans les captures et les combats.
-3. **Talents et variations de statistiques :** inventorier les effets communs et les exceptions.
-4. **Objets de combat :** soin, statut, boosts, Balls et objets tenus.
-5. **Sac 9G :** sons de navigation, sélection et transitions d'interface.
-6. **Événements complémentaires :** K.-O., météo, terrains, protections, Méga-Évolution et résultats.
+### Statistiques et états
+- Hausse et baisse de chaque statistique, changements multiples.
+- Statuts majeurs, protections, immunités, précision/esquive et effets volatils.
+- Son associé lorsqu'il existe dans la référence retenue.
 
-## 7. Limites et statut
+### Objets en combat
+- Animation du dresseur/de l'objet, application sur le Pokémon et son correspondant.
+- Distinguer soins, soins de statut, réanimation, boosts, Balls et objets tenus.
 
-- Les données et règles de combat sont déjà présentes ; elles ne constituent pas les animations.
-- Les six effets génériques ne couvrent pas le catalogue des attaques.
-- Aucun inventaire exhaustif animation/son par attaque n'a encore été produit.
-- Aucun nouveau pack d'animations d'attaques, d'effets de capacités, de Poké Balls ou de sons du sac 9G n'est marqué comme importé par cet audit.
-- Les animations/sons doivent être testés dans un runtime navigateur et Android : poids, décodage, transparence, cadence, latence et synchronisation.
-- Le périmètre de ce document est un audit et un plan de récupération ; aucune intégration au moteur n'est revendiquée.
+## 5. Registre par attaque et contrôle qualité
+
+Pour chaque attaque retenue dans la base Gen9, enregistrer :
+- ID stable, nom FR/EN et génération d'introduction ;
+- animation : jeu/génération de référence, style, format, dimensions, durée et cadence ;
+- son : référence Gen9, format, durée et éventuel son partagé ;
+- synchronisation : départ, projectile, impact, dégâts et fin ;
+- variantes : lanceur, cible, allié/adversaire, cible simple/multiple, terrain, météo et formes ;
+- source, auteur, commit/version, licence ou autorisation déclarée, crédits et checksum ;
+- statut : à rechercher, trouvé, droits à vérifier, importé, contrôlé, intégré.
+
+## 6. Méthode d'acquisition
+
+1. Établir la liste exacte des attaques depuis la base Gen9 existante.
+2. Chercher les animations pixel art DS/rétro pour les attaques Gen1–9 ; pour les mouvements sans adaptation appropriée, retenir les références de jeux jusqu'à Gen5.
+3. Chercher séparément les bruitages Gen9 par ID d'attaque.
+4. Étudier les ressources communautaires candidates, sans confondre compatibilité Pokémon Essentials et compatibilité avec notre moteur navigateur/Android.
+5. Vérifier la provenance, les droits, les crédits et les conditions de redistribution avant import.
+6. Importer les lots validés avec versions épinglées, manifestes, checksums et contrôles de doublons.
+7. Documenter les conversions ; ne pas prétendre que les fichiers sont joués par le moteur avant intégration et tests.
+
+Pour les ressources extraites des jeux Pokémon, toute autorisation rapportée par le propriétaire doit être consignée avec son périmètre exact ; la licence d'un outil d'extraction ne couvre pas automatiquement les fichiers extraits.
+
+## 7. Ressources audio existantes — portée réelle
+
+| Ressource | Portée |
+|---|---|
+| `sfx-attack.ogg`, `sfx-block.ogg`, `sfx-damage.ogg`, `sfx-command.ogg`, `sfx-turn-end.ogg`, `sfx-charge.ogg` | Six effets génériques, pas un son par attaque |
+| `shiny-discovery.wav`, `super-effective.wav`, `critical-hit.wav` | Trois cues originaux |
+| `assets/audio/pokemon-cries/pokeapi/` | Cris de Pokémon, pas sons d'attaques |
+
+La provenance des six effets génériques et des trois cues originaux est dans `docs/third-party/community-battle-sfx/PROVENANCE.md`.
+
+## 8. Statut
+
+- Les données/règles de combat sont présentes ; elles ne constituent pas les animations.
+- Aucun pack d'animations d'attaques ou de sons individuels Gen9 n'est marqué comme importé par cet audit.
+- Les candidats listés ci-dessus sont des pistes de recherche, pas des acquisitions validées.
+- La référence Wii U pour le sac/navigation reste à préciser par le titre exact du jeu.
+- Aucun branchement au moteur audio/animation n'est revendiqué.
