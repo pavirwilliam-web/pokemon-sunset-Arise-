@@ -1851,3 +1851,65 @@ Ne pas réduire ces cas à une unique fonction « damage score ». Il faut au mi
 7. sélection finale / tie-break.
 
 **Limites :** la source précise ne pas être exhaustive ; probabilités et scores décrivent Run & Bun 1.07, pas une spécification déjà approuvée de Sunset Arise. Les conditions de calcul exactes, ordre de résolution et version des mécaniques doivent être validés avant portage. B5-DEC-01..09 restent OPEN.
+
+
+## 11.44 — Capacités non offensives : scores, filtres d'utilité et sous-décisions (22 décembre 2026)
+
+Source : guide Croven « Pokemon Run and Bun (1.07) AI document », sections visibles sur Scribd. La source se déclare non exhaustive et signale explicitement des bugs / checks manquants. Tous les scores ci-dessous sont des observations SOURCE_DOCUMENTED Run & Bun, pas des règles Sunset Arise approuvées.
+
+### A. Règle générale et architecture
+- Score par défaut d'une capacité non offensive : +6, égal au score de base de la meilleure attaque offensive.
+- Ce +6 n'est pas une autorisation d'exécution : un filtre séparé élimine les actions inutiles (ex. hazards déjà posés, statut déjà présent). Plusieurs capacités ont ensuite des pénalités -20, des réductions, ou des conditions de légalité spécifiques.
+- Le choix final reste une comparaison de scores entre actions ; en double, le guide décrit un score par action et cible possible. Ne pas confondre score de base, filtre d'utilité et choix final.
+
+### B. Hazards, protection, écrans et soutien
+- Stealth Rock : premier tour de présence +8 (25 %)/+9 (75 %) ; tours suivants +6/+7.
+- Spikes / Toxic Spikes : mêmes scores ; si au moins une couche correspondante est déjà posée, -1.
+- Sticky Web : premier tour +9 (25 %)/+12 (75 %) ; sinon +6/+9.
+- Protect / King's Shield : base +6 ; -2 si l'IA souffre de poison, brûlure, malédiction, attraction, Perish Song, Vampigraine ou Yawn ; +1 si la cible souffre de l'un de ces effets ; -1 au premier tour de l'IA en simple. Pas de protection si les dégâts résiduels après action la mettent K.-O. ; après une protection précédente, 50 % de chance d'une pénalité -20 ; après deux protections consécutives, refus systématique.
+- Reflect / Light Screen : base +6 ; si la cible a une attaque du type correspondant, Light Clay ajoute +1 et un autre +1 intervient à 50 %.
+- Tailwind : +9 si l'IA ou son partenaire est plus lent qu'au moins un adversaire présent ; sinon +5.
+- Trick Room : +10 si l'IA ou son partenaire est plus lent qu'un adversaire ; sinon +5 ; -20 si Trick Room est déjà actif.
+- Helping Hand / Follow Me : +6, mais refus si le partenaire utilise aussi ce move ou une capacité de statut.
+- Fake Out : +9 au premier tour de présence, sauf cible Shield Dust / Inner Focus.
+- Coaching : base +6 ; en double, bonus calculés selon les stages Atk/Def du partenaire jusqu'à +2, plus +1 environ 80 % du temps ; interdit hors double ou si le partenaire a Contrary.
+- Taunt : +9 contre une cible ayant Trick Room quand TR n'est pas actif ; autre cas spécial +9 contre Defog si Aurora Veil est actif et l'IA plus rapide ; sinon +5.
+- Encore : +7 si l'IA est plus rapide et la dernière action cible est dans la liste des actions à bloquer ; si plus lente +6 (50 %)/+5 (50 %). Refus si cible déjà sous Encore ou à son premier tour de présence.
+
+### C. Statuts et entrave
+- Paralysie (Thunder Wave, Stun Spore, Glare, Nuzzle, Zap Cannon) : +8 si la paralysie change l'ordre de vitesse ou si l'IA a Hex / une attaque de flinch, ou si la cible est attirée/confuse ; sinon +7 ; -1 avec 50 % de probabilité.
+- Will-O-Wisp : +6 ; environ 37 % du temps, +1 si la cible possède une attaque physique et +1 si l'IA ou son partenaire a Hex.
+- Sommeil non offensif (Yawn, Dark Void, Sing, etc.) : base +6 ; seulement 25 % du temps, +1 si cible endormissable, +1 additionnel si Dream Eater/Nightmare exploitable, +1 si IA/partenaire a Hex ; sinon aucun bonus.
+- Poison : base +6 ; environ 38 % du temps et seulement si l'IA ne peut pas mettre K.-O., vérifie si la cible est empoisonnable et au-dessus de 20 % PV ; synergies Hex/Venoshock/Venom Drench/Merciless documentées. Le guide signale des checks bogués et volontairement omis.
+- Trick / Switcheroo : +6 (50 %)/+7 (50 %) avec Toxic Orb, Flame Orb ou Black Sludge ; +7 avec Iron Ball, Lagging Tail ou Sticky Barb ; sinon +5.
+- Les capacités de statut ne sont donc pas une catégorie homogène : leurs scores sont modulés par la cible, les statuts existants, les capacités de l'équipe, la vitesse, le RNG et parfois des bugs connus.
+
+### D. Setup et boosts
+- Setup générique (ex. Dragon Dance, Calm Mind) : base +6 ; -20 si l'adversaire peut mettre l'IA K.-O. sans Sturdy/Focus Sash actif ; -20 contre Unaware, avec exceptions explicitement signalées (Power-Up Punch, Swords Dance, Howl).
+- Setup offensif : +6 ; +3 si la cible est incapacitée ; -5 si l'IA plus lente est mise K.-O. en deux coups.
+- Setup défensif : +6 ; -5 si l'IA plus lente est mise K.-O. en deux coups ; environ 95 % du temps +2 si la cible est incapable d'agir ; +2 si le move augmente Défense et Défense Spéciale et que l'un des stages est sous +2.
+- Coil / Bulk Up / No Retreat et Calm Mind / Quiver Dance changent de famille selon les types d'attaques connues de la cible active. Ce classement dépend donc du moveset adverse observé, pas uniquement de la capacité utilisée.
+- Agility / Rock Polish / Autotomize : +7 si l'IA est plus lente ; -20 sinon.
+- Tail Glow / Nasty Plot / Work Up : base +6 ; +3 si la cible est incapable d'agir ; sinon +1 si la cible ne peut pas mettre l'IA K.-O. en trois coups, +1 si l'IA est aussi plus rapide ; -5 si l'IA plus lente est mise K.-O. en deux coups ; -1 si SpA déjà à +2 ou plus.
+- Shell Smash : base +6 ; +3 si cible incapable d'agir ; +2 si après Shell Smash la cible ne peut pas mettre l'IA K.-O., -2 si elle le peut ; -20 si Attaque déjà au moins +1 ou une stat offensive à +6. Le guide indique prise en compte des baisses et de White Herb si l'IA est plus rapide.
+- Belly Drum : +9 si cible incapable d'agir ; sinon +8 si l'IA survit à une attaque létale après Drum (Sitrus Berry prise en compte) ; sinon +4.
+- Focus Energy / Laser Focus : +7 avec Super Luck, Sniper, Scope Lens ou attaque à haut taux de critique ; sinon +6 ; interdit face à Shell Armor / Battle Armor.
+- Contrary : Overheat, Leaf Storm et Superpower peuvent être traités comme setup si pas meilleure attaque et sans KO ; règles spéciales sans les mêmes filtres que setup normal.
+
+### E. Soin : sous-fonction indépendante
+- Recover / Slack Off / Heal Order / Soft-Boiled / Roost / Strength Sap : +7 si la fonction « should recover » retourne vrai, sinon +5 ; -20 à PV pleins, -6 à 85 % PV ou plus.
+- Morning Sun / Synthesis / Moonlight : si soleil actif et décision de soin vraie, +7 ; sinon réévalue avec un rendement de soin de 50 % puis +7/+5. Même interdiction à PV pleins et pénalité à partir de 85 %.
+- Rest : +7 si décision de soin vraie, +8 si en plus l'IA dispose d'une solution pour gérer le sommeil (baie, Sleep Talk/Snore, Shed Skin/Early Bird, Hydration sous pluie) ; sinon +5.
+- Fonction « should recover » : retourne faux si Toxic ou si les dégâts de la cible sont au moins égaux au soin récupéré. Si IA plus rapide : vrai si le soin évite un KO ; sinon probabilités entre 40 et 66 % PV, vrai sous 40 %. Si IA plus lente : vrai à 75 % entre les seuils documentés sous 70 % PV, vrai sous 50 %. Les seuils exacts sont documentés dans la source (voir § recovery du guide).
+
+### F. Conséquence pour le modèle Sunset Arise
+Le moteur ne doit pas implémenter une seule famille « statut/setup/support ». Au minimum, il faut séparer :
+1. filtre d'utilité / immunité / statut déjà présent / effet de terrain déjà actif ;
+2. score par famille de move ;
+3. conditions de terrain, météo, vitesse, moveset et partenaire ;
+4. décision de soin distincte de son score final ;
+5. probabilités/RNG et pénalités de répétition ;
+6. interdictions -20 et exceptions documentées ;
+7. agrégation avec score offensif et sélection cible/action.
+
+**Limites :** chiffres Run & Bun 1.07 uniquement ; guide non exhaustif et explicitement bogué sur certains checks ; aucune validation runtime ou transposition Sunset Arise. B5-DEC-01..09 restent OPEN.
