@@ -861,3 +861,14 @@ La comparaison guide 1.07 / calculateur communautaire confirme les branches suiv
 - **Objets/talents :** groupes Rest (Lum/Chesto, Sleep Talk/Snore, Shed Skin/Early Bird/Hydration), Trick/Switcheroo (Orbs/Black Sludge, Iron Ball/Lagging Tail/Sticky Barb), Sturdy/Sash, Infiltrator et moves sonores ; inventaire non exhaustif.
 
 Conclusion d’architecture : ne pas fusionner légalité, filtre d’utilité, score probabiliste et sélection. Guide = SOURCE_DOCUMENTED non exhaustif ; calculateur = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucune validation runtime, aucun test/build/benchmark, aucun code/P2 modifié. P1.11 et B5-DEC-01..09 restent ouverts.
+
+
+## 62. Tranche 20 — Switch volontaire et Post-KO
+
+Le guide 1.07 distingue le switch volontaire rare du remplacement après K.-O. Le switch volontaire exige : moves disponibles tous inefficaces (score ≤ -5), au moins un candidat de réserve plus rapide et non OHKO ou plus lent et non 2HKO, et Pokémon IA actif à au moins 50 % PV. Une fois les conditions réunies, switch à 50 %. Le choix suit la logique Post-KO, avec exclusion des candidats qui échouent au filtre de viabilité. En double, une copie du guide indique pas de switch sauf cas rares (ex. Perish Song).
+
+Le document Post-KO donne les scores : +5 rapide + OHKO ; +4 lent + OHKO sans être OHKO ; +3 rapide et meilleur ratio de dégâts en % ; +2 lent et meilleur ratio ; +1 rapide ; 0 défaut ; -1 lent et OHKO. Ditto +2 ; Wynaut/Wobbuffet +2 si non plus lent et non OHKO. Le plus haut score gagne, égalité départagée par le premier Pokémon dans l’ordre d’équipe.
+
+Le Battle Planner communautaire implémente cette hiérarchie dans `scoreAISwitchIn/predictAISwitchIn`, avec égalité générique de vitesse traitée comme non plus rapide (strict `>`), mais Wynaut/Wobbuffet utilisent `>=`. Le calculateur documente encore l’affichage du pourcentage de switch volontaire comme fonctionnalité manquante ; aucun handler de switch volontaire n’a été trouvé dans `calc/src/ai.ts`. La logique Post-KO reste secondaire et déterministe, pas une validation du runtime.
+
+Architecture à conserver : déclencheur de switch volontaire, test d’éligibilité des réserves, seuil PV, probabilité 50 %, sélection Post-KO et filtre supplémentaire d’éligibilité sont des étapes distinctes. SOURCE_DOCUMENTED pour guide/Post-KO ; SECONDARY_IMPLEMENTATION pour Battle Planner ; runtime UNKNOWN. Aucune validation runtime, aucun test/build/benchmark, aucun code/P2 modifié. P1.11 et B5-DEC-01..09 restent ouverts.
