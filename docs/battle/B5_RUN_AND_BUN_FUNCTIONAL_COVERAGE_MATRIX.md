@@ -204,3 +204,40 @@ Précisions d'interprétation :
 **Conséquence pour B5 :** l'inventaire permet de préparer le futur rattachement de chaque profil IA à une rencontre et d'identifier les combats doubles ou tailles particulières lorsqu'ils sont explicitement indiqués. Il ne permet toujours pas de conclure qu'une branche Run & Bun est présente ou absente du contenu. Les branches dépendant des espèces, movesets, talents, objets ou équipes restent `CONTENT_PENDING` jusqu'à réception des données propriétaires.
 
 **Référence exacte :** `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md`, pages 55–59 ; checklist d'extraction `docs/P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md`, sections 1–3.
+
+
+### 10.4 Espèces explicitement nommées dans la bible — niveau de preuve
+
+La relecture ciblée de `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md` permet d'extraire les noms ci-dessous. Cette liste est un **index de mentions narratives et fonctionnelles**, pas un Pokédex régional ni un roster de combat.
+
+| Espèce / nom source | Mention attestée | Ce que la mention permet de conclure | Ce qu'elle ne permet pas de conclure |
+|---|---|---|---|
+| Ouisticram → Simiabraz | Trio de départ ; lignée associée à l'« Aura du combattant ». | La lignée fait partie du contenu de départ ; un talent propre à la lignée est décrit. | Que Simiabraz soit utilisé par un adversaire, ni ses attaques, objet ou format. |
+| Grenousse | Trio de départ ; le joueur le choisit ou Luc le reçoit. | Espèce jouable de départ ; la branche Méga est mentionnée pour Grenousse dans la bible. | Forme finale, moveset, talent ou équipe adverse. |
+| Bulbizarre | Trio de départ ; le joueur le choisit ou Luc le reçoit. | Espèce jouable de départ ; la branche Méga est mentionnée pour Bulbizarre dans la bible. | Forme finale, moveset, talent ou équipe adverse. |
+| Volcanion | Dominant associé à l'obtention de Surf ; combats dans les antres puis duel contre Volcanion. | Une rencontre de combat avec Volcanion est explicitement prévue. | Son set, ses statistiques de rencontre, son objet ou les capacités exactes utilisées. |
+| Zarude | Dominant associé à l'obtention de Coupe après Surf. | Espèce/personnage de progression explicitement intégré au Monde sauvage. | Un moveset ou une équipe adverse détaillée. |
+| Serpente-Eau | Nom source du Dominant associé à Cascade et Plongée. | Rencontre/acteur du Monde sauvage explicitement prévu. | Son espèce Pokémon canonique, sa forme ou son set : le nom source ne doit pas être remplacé par supposition. |
+| Zeraora | Dominant associé à Éclate-roc. | Espèce explicitement intégrée au Monde sauvage. | Son moveset, talent, objet ou paramètres de combat. |
+| Ékaïser | Dominant associé à Force. | Espèce explicitement intégrée au Monde sauvage. | Son moveset, talent, objet ou paramètres de combat. |
+| Ogerpon | Dominant associé à Escalade. | Espèce explicitement intégrée au Monde sauvage. | Forme/masque retenu, moveset, talent ou objet. |
+| Bamboiselle | Dominant associé à Vol. | Espèce explicitement intégrée au Monde sauvage. | Son moveset, talent, objet ou paramètres de combat. |
+| Mew | Guide du héros ; intervient automatiquement aux côtés du héros pendant le combat contre Mewtwo. | Participation à un événement de combat scénarisé explicitement attestée. | Son set, son niveau, son statut de membre d'équipe permanent ou les règles détaillées de son tour conjoint. |
+| Mewtwo Obscur | Antagoniste ; combat prévu avant l'intervention de Mew. | Une rencontre de combat contre Mewtwo Obscur est explicitement prévue. | Son équipe complète, son set, ses objets, son talent ou ses règles spéciales détaillées. |
+| Arceus | Présent dans le lore ; retrouve souvenirs et pouvoirs après le combat contre Mewtwo. | Rôle narratif majeur explicitement attesté. | Une rencontre jouable ou une présence dans une équipe de combat. |
+| Zarbi | Utilisés par Mewtwo Obscur pour effacer la mémoire d'Arceus. | Présence dans le mécanisme narratif. | Une rencontre de combat, une équipe ou un moveset. |
+
+**Règle de classement :** les mentions de départ et les rencontres explicitement combattues peuvent alimenter un registre de contenu candidat, avec leur contexte et leur source. Les mentions de lore ou de progression ne deviennent pas des entrées de roster combattant sans preuve supplémentaire. Même pour une rencontre confirmée, aucun move Run & Bun ne peut être marqué applicable à partir du seul nom de l'espèce : il faut la fiche d'équipe/moveset approuvée ou une règle de génération de set explicitement adoptée.
+
+### 10.5 Conséquences directes pour les familles Run & Bun
+
+| Famille de la matrice | État après la relecture de la bible |
+|---|---|
+| Moves spéciaux (Pursuit, Sucker Punch, Fell Stinger, Future Sight, Relic Song, Rollout, Counter/Mirror Coat, etc.) | Toujours CONTENT_PENDING : aucune fiche de moveset Sunset Arise n'est fournie. |
+| Statuts, soins, hazards, écrans, météo et terrains | Toujours CONTENT_PENDING pour l'applicabilité move par move ; les règles générales Gen 9 ne prouvent pas qu'une équipe ou une rencontre les utilise. |
+| Talents et objets conditionnant les branches (Sturdy, Contrary, Unaware, Focus Sash, White Herb, Sitrus Berry, etc.) | Toujours CONTENT_PENDING : aucun inventaire d'équipe/objet tenu approuvé n'est disponible dans les sources consultées. L'Aura du combattant de la lignée d'Ouisticram est une capacité personnalisée documentée, mais ses interactions IA ne sont pas définies ici. |
+| Formes et bonus propres à une espèce (Relic Song/Meloetta, bonus Ditto/Wynaut/Wobbuffet, formes régionales) | Toujours CONTENT_PENDING ou SOURCE_PARTIAL : aucune inclusion de ces espèces/formes dans le contenu jouable n'est démontrée par la bible consultée. |
+| Post-KO et switch volontaire | Applicabilité générale conditionnée aux équipes réellement constituées ; les tailles d'équipe connues ne suffisent pas à établir l'ordre, les espèces disponibles ou les critères de sélection. |
+| Doubles et synergies de partenaire | Le format double existe comme possibilité déclarée par rencontre, mais aucune composition double concrète n'a été identifiée dans les sources examinées. Ne pas classer les branches doubles comme absentes. |
+
+**Conclusion de la passe complémentaire :** la bible fournit un petit ensemble d'espèces et de rencontres scénarisées identifiables, mais pas le roster complet, les équipes ni les sets. Elle permet donc d'affiner le registre des mentions et de distinguer les combats attestés des simples mentions de lore ; elle ne permet toujours pas de convertir une branche Run & Bun en règle applicable ou non applicable. Les statuts CONTENT_PENDING sont maintenus. Aucun score, talent, objet, move, forme ou comportement IA n'est adopté par inférence.
