@@ -19,8 +19,8 @@ Source analysée : dossier MEGA partagé, archive `Pokémon Reunion Trilogie.zip
 2. Les 112 candidats Mega ne sont pas tous des ressources Mega spécifiques. Le repérage par nom/mot-clé donne des candidats, pas une preuve de fonction.
 3. Les formats RPG Maker XP/RGSS ne sont pas directement compatibles avec l'architecture navigateur de Sunset Arise. Toute conversion doit être testée individuellement.
 4. Aucun exécutable, plugin ou script n'a été lancé. Aucun mécanisme de DRM ou de protection n'a été contourné.
-5. Les rapports d'audit ne prouvent pas une autorisation de réutilisation. Aucune autorisation spécifique de republication des ressources Re:Union DX dans le dépôt public Sunset Arise n'est enregistrée ici. Les permissions déclarées pour d'autres packs ne s'étendent pas automatiquement à cette source.
-6. Aucun asset brut Re:Union DX n'a été intégré à ce commit. Les fichiers temporaires des workflows GitHub Actions ne constituent pas une sauvegarde durable.
+5. Le propriétaire du projet a confirmé avoir obtenu l'autorisation de republier les ressources originales sélectionnées de Re:Union DX dans le dépôt public Sunset Arise. Cette déclaration est consignée dans le manifeste `assets/reunion-dx/staging/IMPORT_MANIFEST.json`. Conserver les crédits et avis de provenance. Cette autorisation ne justifie pas l'import automatique de l'ensemble de l'archive.
+6. Depuis cet audit initial, 19 171 ressources raster sélectionnées (286 866 084 octets) ont été enregistrées dans `assets/reunion-dx/staging/`. Elles restent en attente de validation individuelle et ne sont pas encore toutes approuvées pour le jeu.
 
 ## Candidats Mega intéressants à examiner en priorité
 
