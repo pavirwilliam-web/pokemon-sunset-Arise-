@@ -64,3 +64,7 @@ Les deux captures ouvertes montrent notamment une sélection d'objet dans la poc
 - Les commandes de validation et les actions contextuelles doivent être explicites au toucher ; ne pas dépendre uniquement des boutons de manette ou d'un survol souris.
 
 **Statut de cette comparaison :** les trois GIF de démonstration Montmoguri ont été ouverts et observés ; composition générale du sac, changement de poche, liste, quantités et description sont confirmés visuellement. Les autres états d'interaction, l'assemblage pixel-perfect et le portage web/Android restent à contrôler.
+
+## Registre complet des fichiers et compléments Pokémon Z
+
+La liste exhaustive des fichiers Galar de cette rubrique et les ressources Pokémon Z correspondantes sont centralisées dans [INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md](../../INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md). Les fichiers Z restent dans `assets/pokemon-z/interface/` ; ils sont référencés comme compléments de cette rubrique, sans déplacer ni dupliquer les sources. Les remarques de compatibilité présentes dans cette fiche sont conservées pour la phase ultérieure de conception des écrans et ne retirent aucun fichier du registre.
