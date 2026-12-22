@@ -1,0 +1,41 @@
+name: ASSEMBLE_GALAR_FIRST_INTERFACE
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/pokemon_z/assemble_galar_first_interface.py"
+      - ".github/workflows/assemble-galar-first-interface.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: galar-first-interface-assembly
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reclassify Pokémon Z and build interface catalog
+        run: python scripts/pokemon_z/assemble_galar_first_interface.py
+      - name: Commit assembled interface source catalog
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pokemon-z/ bibliotheque/03_INTERFACE/COMPLEMENTS_POKEMON_Z_CATALOGUE.md
+          if git diff --cached --quiet; then
+            echo "No changes required."
+            exit 0
+          fi
+          git commit -m "Reclassify Pokémon Z assets and assemble Galar-first UI catalog"
+          git push origin HEAD:main
