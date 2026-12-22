@@ -672,3 +672,49 @@ Deux transitions (Battle et vsBall) sont déjà copiées. Les autres restent des
 ## 6. Limite de cet audit
 
 Cet inventaire est exhaustif quant aux chemins catalogués, mais pas une certification visuelle pixel par pixel. La prochaine sélection doit ouvrir les candidats encore utiles, vérifier transparence/dimensions/style et tester leur composition. Aucun nouvel élément n'est déclaré intégré sur la seule base de son nom.
+
+## 5. Contrôle visuel ciblé complémentaire — 22 décembre 2026
+
+Les fichiers suivants ont été ouverts individuellement pour contrôler leur apparence réelle, au-delà du classement par nom. Ce contrôle reste ciblé : il ne transforme pas les 595 ressources en validation visuelle exhaustive.
+
+### Combat — choix d'objets EBS (5 fichiers)
+
+- `Pictures/EBS/battleBackButtons.png`
+- `Pictures/EBS/battleBagChoices.png`
+- `Pictures/EBS/battleBagLast.png`
+- `Pictures/EBS/battleItemConfirm.png`
+- `Pictures/EBS/battleLastItem.png`
+
+**Décision : non sélectionnés.** Les éléments visibles utilisent des cadres gris en dégradé, des contours noirs et des états de sélection rouges. Ils constituent des fragments de navigation/confirmation, pas un écran complet. Leur langage visuel ne s'harmonise pas suffisamment avec la base Galar/Montmoguri pour justifier une copie supplémentaire. Les choix d'objets en combat restent à composer dans le style retenu du projet.
+
+### Équipe / stockage / résumé — éléments alternatifs (7 fichiers)
+
+- `Pictures/partybg.png`
+- `Pictures/partyPanelRect.png`
+- `Pictures/partyPanelRectSel.png`
+- `Pictures/partyPanelRound.png`
+- `Pictures/partyHP.png`
+- `Pictures/summaryball00.png`
+- `Pictures/boxpartytab.PNG`
+
+**Décision : non sélectionnés.** Les panneaux rectangulaires et arrondis sont des composants verts de style ancien, tandis que le fond d'équipe est un quadrillage bleu. Les éléments de résumé/boîte sont des pièces isolées et ne démontrent pas une lacune de Galar. Galar reste donc la base de l'équipe, du PC et du résumé ; aucun remplacement n'est effectué.
+
+### Windowskins — échantillon de variantes (7 fichiers)
+
+- `Windowskins/Jess_Letreros/BW2.png` (déjà copié dans le lot initial)
+- `Windowskins/speech dp 1.png`
+- `Windowskins/speech hgss 1.png`
+- `Windowskins/speech pl 1.png`
+- `Windowskins/choice dp.png`
+- `Windowskins/Window.png`
+- `Windowskins/Windowskin.PNG`
+- `Windowskins/001-Blue01.png`
+
+**Décision : aucune nouvelle copie.** L'échantillon confirme plusieurs familles graphiques différentes (DP, HGSS, Platine, cadres génériques et skin bleu). Les variantes ne forment pas un système unique cohérent et ne doivent pas être empilées. BW2 reste un skin alternatif déjà conservé, pas un remplacement automatique des fenêtres Galar. Les autres variantes restent disponibles dans les sources pour un éventuel besoin précis.
+
+### Bilan de cette passe
+
+- 20 fichiers candidats environ ont été inspectés visuellement au cours de cette passe (les familles EBS, équipe/résumé et fenêtres ci-dessus).
+- **0 nouveau fichier ajouté** : aucun candidat ne démontre à la fois une lacune de Galar et une compatibilité visuelle suffisante.
+- Le lot complémentaire reste à 45 fichiers ; Galar demeure la base.
+- Cette passe ne couvre pas visuellement chaque fichier des 322 Pictures, 118 Windowskins et 149 Battlebacks. Les fonds de combat restent à examiner séparément par ensembles cohérents, et les autres Pictures encore pertinentes devront être traitées par priorité d'écran.
