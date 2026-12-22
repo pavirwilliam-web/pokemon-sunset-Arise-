@@ -246,3 +246,62 @@ Les dossiers Battlers contiennent des noms qui ne sont pas manifestement des esp
 ### Décision mise à jour
 
 Les Battlers EBDX sont un apport potentiellement important : la source présente des volumes conséquents de sprites avant/arrière et de variantes shiny, tandis que le dossier de production `assets/pokemon/battle/` ne contient actuellement qu'un README et une structure Mega/animated. Toutefois, les paires nominales, les formes et les contenus hors-Pokémon restent à valider visuellement et techniquement. Aucun import de production n'est autorisé par ce seul audit.
+
+
+## 10. Audit personnages, PNJ et suiveurs — première séparation par chemin (22 décembre 2026)
+
+Cette passe relit l'inventaire source complet `REUNION_DX_FULL_INVENTORY.csv` et l'arbre Git de Sunset Arise. Elle corrige les chiffres du tri lexical précédent : on compte ici les fichiers par chemin exact et extension, sans confondre les catégories automatiques.
+
+### 10.1 Inventaire source vérifié
+
+| Chemin source | PNG | Interprétation prudente |
+|---|---:|---|
+| `Graphics/Characters/Followers/` | 1 384 | Pokémon suiveurs, variantes non shiny |
+| `Graphics/Characters/Followers shiny/` | 1 377 | Pokémon suiveurs shiny |
+| `Graphics/Characters/` hors ces deux dossiers | 1 473 | Mélange de sprites humains, Pokémon overworld, décorations et ressources ambiguës |
+| `Graphics/Trainers/` | 316 | Planches/portraits de dresseurs pour les combats, à distinguer des sprites overworld |
+| `Graphics/Characters/MSteps/` | 8 | Ressources de pas/mouvements, usage exact à vérifier |
+| `Graphics/Characters/Shadows/` | 2 | Ombres, pas des personnages autonomes |
+
+Le dossier `Graphics/Characters/` contient 4 234 PNG au total, dont 2 761 suiveurs répartis dans les deux dossiers identifiés. Le dossier `Graphics/Trainers/` contient 316 PNG (318 entrées au total si l'on inclut les deux entrées non-PNG présentes dans les chemins associés).
+
+### 10.2 Mélanges et faux positifs dans Characters
+
+Les 1 473 PNG restants ne peuvent pas être appelés « humains » en bloc. L'échantillon de noms montre :
+- personnages humains identifiés par nom propre ou rôle (ex. Gladion, Kahili, Faba, Lusamine, Lillie, Cynthia, Ace Trainer, employés Aether) ;
+- Pokémon en overworld et animations dédiées, y compris des noms d'espèces et des suffixes comme `_OW`, `_Walking_OW`, `_Sleeping_OW` ;
+- éléments de carte/décor (arbres à baies, escaliers, bateaux, flammes, etc.) ;
+- fichiers numériques ou noms ambigus qui nécessitent un aperçu réel.
+
+Un tri lexical exploratoire des 1 473 noms repère 530 candidats avec mots-clés humains/PNJ, 104 candidats avec marqueurs Pokémon/overworld et 185 candidats avec marqueurs de décor. Ces ensembles se chevauchent et ne constituent PAS une répartition validée : ils servent uniquement à préparer une revue visuelle. Le reliquat ne doit pas être automatiquement classé comme humain.
+
+### 10.3 Comparaison au fonds personnages déjà suivi dans Sunset Arise
+
+L'arbre Git de la branche `main` contient 1 067 fichiers sous `assets/characters/` :
+- `gen4-purplezaffre` : 496 fichiers ;
+- `gen5-purplezaffre` : 336 fichiers ;
+- `gen4-vanillasunshine` : 235 fichiers.
+
+Ces sources existantes sont des packs d'overworld humains DS. Elles correspondent à la priorité artistique déclarée pour les personnages humains (HGSS / Noir-Blanc). Le corpus Re:Union n'est pas encore comparé octet par octet ni visuellement à ces 1 067 fichiers. Les noms, numéros de dresseurs ou noms propres ne suffisent pas à conclure à des doublons.
+
+Les 316 images de `Graphics/Trainers/` relèvent d'une autre fonction probable — portraits/planches de dresseurs de combat — et ne remplacent pas les sprites top-down d'overworld déjà présents. Les 2 761 suiveurs Pokémon constituent une famille séparée : aucun transfert automatique dans le fonds de sprites humains.
+
+### 10.4 Décision provisoire par famille
+
+| Famille | Bibliothèque | Utilisation possible dans le jeu | État |
+|---|---|---|---|
+| Humains/PNJ dans `Characters` | Conserver les candidats identifiables avec chemin source et provenance | Seulement si style, dimensions, directions et animations conviennent au top-down DS visé | À trier visuellement |
+| Dresseurs `Graphics/Trainers` | Conserver comme famille portraits/combat distincte | Candidat pour portraits de combat si format compatible | À inspecter |
+| Suiveurs Pokémon standard et shiny | Conserver dans une famille Pokémon overworld dédiée, pas personnages humains | Candidat de suiveurs après vérification des espèces/formes, animation, échelle et transparence | À auditer espèce par espèce |
+| Décorations trouvées dans `Characters` | Reclasser vers environnement/tilesets ou effets selon le contenu | Candidat uniquement après contrôle de grille et raccord | À reclasser |
+| Fichiers ambigus | Référencer dans une liste « à vérifier » | Aucune intégration avant identification | En attente |
+
+### 10.5 Limites et prochaines vérifications obligatoires
+
+- Les comptes ci-dessus proviennent de l'inventaire source complet, pas du seul staging raster de 19 171 fichiers.
+- Le manifeste staging classe automatiquement 4 416 fichiers dans la famille personnages/PNJ ; ce total n'est pas une validation sémantique et ne doit pas être additionné aux comptes source.
+- Les dimensions, modes couleur, transparences, grilles de frames et directions n'ont pas encore été mesurés sur chaque image.
+- Aucun hash SHA-256 des 2 761 suiveurs ni des 1 473 autres PNG n'a été comparé aux fichiers de production.
+- Aucun fichier n'est promu de `assets/reunion-dx/staging/` vers les dossiers de production à cette étape.
+
+Prochaine passe : établir une liste technique des candidats par sous-famille, inspecter dimensions/grilles et planches contact, calculer les empreintes SHA-256 contre `assets/characters/` et les familles Pokémon overworld existantes, puis sélectionner seulement les apports non redondants.
