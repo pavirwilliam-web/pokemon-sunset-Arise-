@@ -60,7 +60,10 @@ for key, (path_fn, title) in VARIANTS.items():
                 count = getattr(gif, "n_frames", 1)
                 width, height = gif.size
                 mode = gif.mode
-                duration = sum(int(getattr(gif.seek(i), "info", {}).get("duration", 0) or 0) for i in range(count))
+                duration = 0
+                for frame_index in range(count):
+                    gif.seek(frame_index)
+                    duration += int(gif.info.get("duration", 0) or 0)
                 frames = []
                 for frame_no in sample_indices(count):
                     gif.seek(frame_no)
