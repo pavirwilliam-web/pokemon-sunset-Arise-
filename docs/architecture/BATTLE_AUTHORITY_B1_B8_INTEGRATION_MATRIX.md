@@ -182,3 +182,67 @@ Before these candidates can become normative, the B2 owner should provide one ve
 The artifact must cite the functional B2/mechanics source for every rule. If a rule is not present or approved, it remains an owner question; IA2 must not fill it with a conventional Pokémon simulator assumption.
 
 **Conclusion:** the current contract defines a reliable authority lifecycle and several cross-domain invariants, but not a complete tactical scheduler. This audit makes the missing precedence dimensions and the future evidence requests explicit without selecting an action order, priority value, speed rule or RNG behavior. B2 remains open; BA-06 and P2.10 remain partial. No executable fixture, simulator test, code, POC or runtime validation was performed.
+
+
+## 10. B3 item-effect audit — catalogue integrity, assertions and owner gates (22 December 2026)
+
+### 10.1 Source and inventory status
+
+The current functional source is `docs/battle/GEN9_ADVENTURE_BAG_AND_BATTLE_ITEM_USE.md`, blob `c48e1d7e97348afeae7d41b91fe0f948b6f6d727`. It is explicitly a Gen V Black 2/White 2 reference with Sunset Arise exceptions where approved; it is not an engine implementation. §§1–10 define the functional rules, §11.1 enumerates the reference battle-bag inventory, and §11.2 (where present in later revisions) must not be assumed without refreshing the source SHA.
+
+The reference inventory is grouped by effect, not a final game-content list:
+
+| Family | Source-defined reference behavior | Current integration/fixture evidence | Remaining proof/data |
+|---|---|---|---|
+| HP restoration | Potion +20; Super Potion +50; Hyper Potion +200; Max Potion full missing HP; Fresh Water +50; Soda Pop +60; Lemonade +80; Moomoo Milk +100; EnergyPowder +50; Energy Root +200; Berry Juice +20; Sweet Heart +20; RageCandyBar +20; Full Restore full HP plus status cure. HP is capped at max. | One +50 case and one +80 overheal-cap case. | No item-by-item assertions for the full list; final project availability and any custom values are not established. |
+| PP restoration | Ether up to +10 to one move; Max Ether fills one move; Elixir up to +10 per move; Max Elixir fills all moves; never exceed each move's PP max. | One Ether full-restoration example and one all-at-cap no-effect example. | No per-item/per-move assertions, partial-restoration vector or multi-move assertion. |
+| Revives | Revive restores half max HP; Max Revive and Revival Herb restore all max HP; Revival Herb has conditional friendship penalty. | Revive success and invalid-target cases. | No dedicated Max Revive/Revival Herb assertion; friendship system/penalty remains conditional. |
+| Status remedies | Antidote→poison; Burn Heal→burn; Ice Heal→freeze; Awakening→sleep; Parlyz Heal→paralysis; Full Heal treats major status and confusion; bitter medicines/cakes and Casteliacone treat status plus confusion as listed. | One Antidote/poison example. | No dedicated assertion for each remedy, confusion inclusion/exclusion, or already-absent condition. |
+| Battle-stage / team guard | Six X items raise their named stat by one stage; Dire Hit raises critical-hit ratio by one stage; Guard Spec. protects the team against stat drops for five turns. Stage caps apply; volatile-on-switch and team-duration behavior differ. | One Attack + and one team guard example. | No per-boost family, stage-cap no-effect, switch reset, duration boundary or critical-ratio assertion. |
+| Escape items | Poké Doll, Fluffy Tail and Poké Toy guarantee escape from ordinary wild encounters in the Gen V reference; restrictions cannot be bypassed. | One allowed wild escape and one restricted encounter rejection. | No per-item assertion; encounter-specific exceptions remain B2/content-owned. |
+| Poké Balls | Capture actions are delegated to B6; failed attempts still consume the Ball. | Cross-domain/ B6 fixtures, not B3 effect fixtures. | B6 remains source owner; do not duplicate capture formula here. |
+| Exclusions | Sacred Ash is outside battle use; key/out-of-battle items and Wonder Launcher items are excluded. Held berries/automatic triggers are separate systems. | Sacred Ash exclusion example. | UI catalogue filtering and final inventory mapping are not runtime-proven. |
+
+### 10.2 Numeric HP and status-target gap — precise interpretation
+
+The earlier §8 gap label "five named HP magnitudes" is not a complete, unambiguous list of five unique numerical values in B3. The source actually contains the following named fixed restoration amounts: **+20, +50, +60, +80, +100, +200 PV** (with +50 and +200 each appearing on multiple items); in addition, Max Potion/Full Restore are missing-HP/full-restore operations rather than fixed magnitudes. Therefore the audit does not invent a five-value subset. The existing pack currently asserts only +50 and +80 capped at max; the remaining fixed magnitudes and item mappings need explicit item-level cases.
+
+Likewise, the "four status-target variants" wording in §8 is not sufficiently defined as a canonical four-case list. B3 explicitly names five major status targets (poison, burn, freeze, sleep, paralysis), plus confusion as a separate volatile condition and combinations of major status plus confusion for selected broad remedies. The missing assertions are therefore tracked by **condition/item mapping**, not by an invented four-variant taxonomy.
+
+### 10.3 Candidate documentary fixtures — not normative until source/data review
+
+The following IDs are proposed to make the missing assertions traceable. They are not executable tests, do not assert unapproved game availability, and must be reconciled with the final item catalogue before acceptance.
+
+| Candidate ID | Coverage target | Required input / expected invariant from B3 | Gate |
+|---|---|---|---|
+| `BA-FX-B3-HP-20-ITEM-MAP-01` | +20 family members | Assert each selected +20 item mapping separately; restore no more than missing HP. | Pin exact item IDs and final availability. |
+| `BA-FX-B3-HP-50-ITEM-MAP-01` | +50 family members | Distinguish Potion-family/reference mapping from Fresh Water/EnergyPowder; apply cap. | Item catalogue and friendship policy. |
+| `BA-FX-B3-HP-60-01` | Soda Pop | +60 reference effect, capped at max HP. | Confirm item retained and exact identifier. |
+| `BA-FX-B3-HP-80-01` | Lemonade | +80 reference effect, capped at max HP. | Existing representative fixture is not a full item-by-item proof. |
+| `BA-FX-B3-HP-100-01` | Moomoo Milk | +100 reference effect, capped at max HP. | Confirm item retained and exact identifier. |
+| `BA-FX-B3-HP-200-ITEM-MAP-01` | Hyper Potion / Energy Root | Assert +200 mapping separately for each retained item; cap at max HP. | Friendship penalty for bitter medicine remains conditional. |
+| `BA-FX-B3-HP-FULL-RESTORE-01` | Max Potion / Full Restore | Fill missing HP; Full Restore additionally removes only B3-listed conditions. | Pin target state and exact item. |
+| `BA-FX-B3-REVIVE-FULL-01` | Max Revive / Revival Herb | Only a KO target is eligible; restore to full HP. | Friendship side effect conditional for Revival Herb. |
+| `BA-FX-B3-STATUS-MAJOR-MAP-01` | Five major statuses | Verify each targeted remedy against poison, burn, paralysis, freeze and sleep; wrong/absent status has no effect. | Confirm per-item catalogue and simulator status representation. |
+| `BA-FX-B3-STATUS-CONFUSION-MAP-01` | Confusion | Verify Full Heal, Full Restore, Heal Powder, Lava Cookie, Old Gateau and Casteliacone clear confusion; targeted single-status remedies do not gain an unstated confusion effect. | Confirm exact Gen V adapter behavior and selected items. |
+| `BA-FX-B3-STATUS-COMBINED-01` | Major status + confusion | Test combined state only for broad remedies explicitly listed by B3; preserve unrelated volatile effects. | Source-defined item mapping; no blanket volatile cleanse. |
+| `BA-FX-B3-PP-PARTIAL-AND-MULTI-01` | Ether/Elixir variants | Check +10 ceilings, partial restoration, each move's independent PP cap and all-move targeting. | Confirm exact item IDs and PP fixture values. |
+| `BA-FX-B3-BOOST-STAGE-CAP-01` | Six X items and Dire Hit | One-stage effect below cap; no-effect boundary at cap follows B3 no-consumption rule. | Confirm engine's stage/critical-stage adapter. |
+| `BA-FX-B3-BOOST-SWITCH-RESET-01` | Pokémon-attached temporary boosts | Validate documented reset on switch; do not reset team guard as if it were Pokémon-attached. | B2 scheduler/engine event ordering. |
+| `BA-FX-B3-GUARD-DURATION-BOUNDARY-01` | Guard Spec. | Team-wide stat-drop protection for the source-defined five-turn duration. | B2 turn-boundary semantics and simulator proof. |
+| `BA-FX-B3-ESCAPE-ITEM-MAP-01` | Three escape items | Each retained item succeeds only in an eligible wild encounter; blocked encounters preserve stock/action. | B2 encounter restrictions and final content list. |
+| `BA-FX-B3-DOUBLE-ACTOR-ACTION-ISOLATION-01` | Item use in doubles | Valid item action replaces only the acting active Pokémon's action; partner action remains independently eligible. | B2 approved scheduler; no resolution precedence inferred. |
+| `BA-FX-B3-QUANTITY-CONSUME-RETRY-01` | Stock and one-time consumption | Valid effective use consumes one unit once; invalid/no-effect use consumes none; retry/replay must not double-apply. | Inventory transaction/idempotency contract and owner-approved item operation identity. |
+| `BA-FX-B3-DOMINANT-HEALING-BLOCK-01` | Dominant restrictions | Healing attempt against Dominant is rejected with no item/action consumption; do not generalize to allies. | B1/B3 source and encounter target identity. |
+
+### 10.4 Rule/data/engine/owner separation
+
+**Already specified by B3:** bag categories and combat-only eligibility; target may be any team Pokémon if compatible; valid effective use consumes actor action and item; invalid/no-effect use consumes neither; item effect precedes attacks at the B3 rule level; double item use replaces only that actor's action; HP/PP caps; revive eligibility; named status mapping and confusion exceptions; stage boosts/team guard; wild escape restrictions; Dominants cannot be healed; Poké Balls belong to B6.
+
+**Data still missing:** final Sunset Arise item IDs/catalogue and availability; which reference items are actually retained; exact bag stock values and acquisition/economy data; any customized effect values; whether the friendship system is retained and therefore whether bitter-item penalties apply; encounter-specific restrictions where content config is required.
+
+**Engine/runtime still unproven:** exact item-to-simulator identifier mapping; atomic inventory decrement with battle-state mutation; persistence/replay and no-double-consumption; simulator implementation of PP, status, confusion, stages, switch cleanup and team-duration boundaries; UI filtering; multi-target behavior where no B3 rule defines it. No runtime behavior is claimed.
+
+**Owner decisions / source gates:** approve final item catalogue and stable IDs; decide friendship-system adoption/penalties; decide any custom values or exceptions; supply item availability/quantity/pricing through content/economy; confirm simulator support and B2 action-window ordering. IA2 does not select any of these.
+
+**Conclusion:** B3's reference rules are sufficiently explicit to expand documentary assertions, but the current fixtures are representative rather than exhaustive. BA-06 remains partial and P2.10 remains open. No code, executable fixture, test, POC, benchmark, simulator integration or practical validation was performed by this audit.
