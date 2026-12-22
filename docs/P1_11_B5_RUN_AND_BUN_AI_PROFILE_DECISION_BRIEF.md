@@ -548,3 +548,14 @@ Ces fonctions appartiennent au simulateur d'état multi-tour, pas nécessairemen
 Le code communautaire définit et exporte `applyEndOfTurnEffects` dans `battle_planner_logic.js`, et l'interface contient un wrapper relais. Toutefois, dans `battle_planner_ui.js`, aucune invocation du wrapper n'a été trouvée hors sa définition ; `battle_planner.js` n'a pas d'appel correspondant. Des fichiers de tests dédiés appellent directement la fonction, mais cela établit seulement TESTS_WRITTEN. Le LCOV livré affiche `FNDA:0` pour la fonction et `FNH:0` pour le module, en tension avec les tests visibles ; son origine/actualité n'est pas établie. Conclusion : code présent, tests écrits, intégration au parcours normal non démontrée, couverture artifact ambiguë. Aucun test exécuté. Voir matrice §11.28.
 
 Cette fonction de simulation n'a pas de lien d'appel démontré avec `calc/src/ai.ts` : ses effets ne prouvent donc pas que l'IA les prend en compte dans ses scores. Type 2 reste fondé sur le guide Croven et les prédicats explicitement décrits ; aucune branche de scoring ne sera inférée du seul planner.
+
+
+### 40. Différentiel objet/capacité : quatre règles prioritaires (22 décembre 2026)
+
+Le comparatif guide Croven 1.07 ↔ snapshot communautaire `830b4c1f807299f25f7d8d88ed6f393e099e236e` établit quatre cas :
+1. Trick/Switcheroo : le guide distingue Toxic Orb/Flame Orb/Black Sludge (+6 puis +1 à 50%), Iron Ball/Lagging Tail/Sticky Barb (+7), autres (+5). `calc/src/ai.ts` suit ce barème ; le Battle Planner met les six objets à +7 fixe.
+2. Belly Drum : le guide exige de prendre Sitrus Berry en compte dans la survie après consommation de la moitié des PV. `ai.ts` ajoute le quart des PV max au HP post-Drum ; la branche planner n'intègre pas Sitrus.
+3. Focus Energy/Laser Focus : guide +7 avec Super Luck/Sniper, Scope Lens ou move high-crit, sinon +6, refus contre Shell/Battle Armor. `ai.ts` ajoute refus si déjà Focus Energy ou si menacé de K.-O. ; son commentaire reconnaît que ce dernier contrôle n'est pas dans le guide. Le planner accepte aussi Razor Claw, non cité par le guide.
+4. Rest : guide +5 si pas de récupération, +7 si récupération, +1 si synergie objet/capacité/move ; le test de récupération Rest emploie 100% de soin et des probabilités 50/75/100 selon les conditions. `ai.ts` représente ces taux ; le helper du planner les réduit à booléen et perd des branches probabilistes.
+
+La reconstruction `ai.ts` est ici plus proche du guide que le Battle Planner, mais reste une reconstruction non runtime. Type 2 doit suivre le guide, conserver les distributions discrètes et séparer effet d'objet, prédicat de survie et score. Les refus Focus Energy additionnels de `ai.ts` ne sont pas promus en règle Type 2 sans source. Type 1 reste en attente. Voir matrice §11.29. Aucun test exécuté.
