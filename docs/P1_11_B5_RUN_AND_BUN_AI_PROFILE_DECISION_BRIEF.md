@@ -758,3 +758,16 @@ Le guide 1.07 confirme +6 comme score de base général des capacités non offen
 - Soin : fonction « should recover » séparée du score +7/+5 ; seuils PV, vitesse, dégâts attendus, Toxic et rendement de récupération entrent dans la décision.
 
 **Décision d'architecture recommandée pour étude, non encore arbitrée :** implémenter des handlers par famille et un filtre d'utilité préalable ; ne pas assimiler le score de base +6 à une décision d'utiliser le move. La source se déclare non exhaustive et signale des bugs ; ces règles restent source-documented Run & Bun, non approuvées pour Sunset Arise. B5-DEC-01..09 restent ouverts. Aucun code/test moteur exécuté.
+
+
+## 55. Doubles : choix action-cible et coordination du partenaire (22 décembre 2026)
+
+Le guide 1.07 décrit un score pour chaque couple capacité + cible possible, puis sélection du score maximal ; les égalités sont aléatoires. L'état de décision doit donc inclure le partenaire et ses immunités, pas seulement les adversaires.
+
+Branches spéciales : Icy Wind/Electroweb (+1 en double hors branche meilleure attaque), attaques spread de réduction Atk/SpA (+1), Séisme/Magnitude (+2 si partenaire épargné, -10 ou -3 s'il est touché selon type, aucune pénalité si immunisé), Shadow Sneak/Aqua Jet/Ice Shard (+12 sur partenaire Weakness Policy si super efficace), Fling (+9/+12 selon activation Weakness Policy), Role Play (+9 ou -20 selon capacité partenaire), Helping Hand/Follow Me (coordination), Coaching (stages Atk/Def du partenaire), Tailwind/Trick Room (vitesse du terrain), Fake Out, Imprison et Baton Pass.
+
+Confrontation des fiches : Juan Double (Fake Out, Icy Wind, Coaching, Tailwind, Muddy Water, Blizzard), Glacia Double (Trick Room ×3 et attaques spread), Drake Double (Tailwind ×3, Heat Wave, Hyper Voice, Snarl, Breaking Swipe), Phoebe Double (Follow Me/Fake Out/Protect). Les équipes montrent que ces branches sont utiles à couvrir, pas qu'elles s'activent réellement.
+
+**Divergence switch :** une copie du guide présente les conditions génériques, une autre limite le switch normal aux simples, sauf exceptions rares en double. Statut SOURCE_CONFLICT ; ne pas figer une règle runtime sans clarification.
+
+Conséquence : scorer les couples (acteur, move, cible) avec partenaire, immunités, effets spread, synergies et tie-break. Règles Run & Bun non approuvées pour Sunset Arise. B5-DEC-01..09 restent ouverts. Aucun code/test moteur exécuté.
