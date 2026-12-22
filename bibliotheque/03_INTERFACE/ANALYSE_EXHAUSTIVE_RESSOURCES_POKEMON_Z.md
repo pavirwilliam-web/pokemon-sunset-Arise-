@@ -740,3 +740,33 @@ Les fichiers suivants ont été ouverts individuellement pour contrôler leur ap
 **Décision : non sélectionnés.** Les cinq panneaux de modes sont en espagnol et présentent des modes de difficulté/jeu spécifiques qui ne sont pas définis dans Sunset Arise. Les éléments d'équipe sont de petits composants bleus/rouges isolés et ne comblent pas une lacune démontrée de Galar. Les autres images concernent des indicateurs ou contextes de combat particuliers (colère, appât, safari, ombre, repères d'animation) qui ne sont pas requis dans le périmètre actuel. Aucun n'est copié.
 
 **Résultat cumulé de l'inspection visuelle ciblée : 35 fichiers ouverts** sur les familles EBS, équipe/résumé, Windowskins, menus de modes et éléments de combat. Aucun ajout : le lot reste strictement à 45 ressources, sans remplacement de Galar ni activation de modes annexes.
+
+## 6. Vérification visuelle des éléments restants du menu Pause et des transitions
+
+### Menu Pause — 10 variantes supplémentaires
+
+Fichiers ouverts :
+- `Pictures/DP Pause Menu/bagA.png`, `bagBf.png`, `bagBm.png` : icônes de sac selon état/variante.
+- `crafteoA.png`, `crafteoB.png` : icônes d'artisanat.
+- `logrosA.png`, `logrosB.png` : trophée/récompenses.
+- `radar.png`, `rider.png`, `vial.png` : radar, carte/parchemin et objet de type flacon.
+
+**Décision :** les variantes du sac sont redondantes avec la base Galar et les icônes d'artisanat/récompenses/radar/rider/flacon renvoient à des fonctions qui ne sont pas retenues comme entrées du menu principal actuel. Aucune copie supplémentaire.
+
+### Transitions — correction après inspection des 6 fichiers
+
+Les six images du dossier ont été ouvertes :
+- `Transitions/Battle.png` : masque de transition abstrait en niveaux de gris.
+- `Transitions/battle1.png` : dégradé radial en niveaux de gris.
+- `Transitions/battle2.png` : autre masque radial.
+- `Transitions/battle3.png` : motif en grille répétée.
+- `Transitions/battle4.png` : motif géométrique en losange.
+- `Transitions/vsBall.png` : **ce fichier n'est pas un masque de transition** ; l'image montre un portrait de personnage sur fond blanc. Son classement par dossier était trompeur.
+
+**Correction appliquée :** le script sélectionne désormais `Battle.png` et `battle1.png` comme deux masques candidats et nettoie les anciens fichiers de l'overlay qui ne figurent plus dans la sélection. Le portrait `vsBall.png` a été retiré du dossier de compléments, mais l'original reste conservé dans les sources Pokémon Z. Les masques battle2/3/4 restent non sélectionnés en attendant un besoin d'animation précis et un test moteur.
+
+### État précis de la sélection
+
+- La sélection logique du script reste de 45 fichiers : 42 Pictures, 1 Windowskin et 2 masques de transition.
+- Le dossier de compléments a été corrigé manuellement pour retirer le faux fichier de transition ; il contient donc temporairement 44 fichiers tant que le workflow corrigé n'a pas été exécuté.
+- Le workflow doit être relancé pour recopier `battle1.png`, nettoyer les anciens fichiers et confirmer le compte final de 45.
