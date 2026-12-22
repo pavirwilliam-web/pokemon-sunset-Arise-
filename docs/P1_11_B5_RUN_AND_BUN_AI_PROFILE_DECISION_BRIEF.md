@@ -848,3 +848,16 @@ La tranche 18 confronte les handlers paralysie, brûlure, sommeil, poison, Taunt
 Décision d'architecture : séparer légalité mécanique, filtre d'utilité, score et bonus, puis override/filtre final. Ne pas fusionner toutes les immunités ou tous les statuts en un test global. Le filtre d'inutilité du guide est explicitement non exhaustif.
 
 Aucun test moteur, build, benchmark ou validation runtime. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; aucun code/P2 modifié.
+
+
+## 61. Tranche 19 — Substitute, Imprison, Counter/Mirror Coat, confusion, protections et objets/talents
+
+La comparaison guide 1.07 / calculateur communautaire confirme les branches suivantes :
+- **Substitute :** +6, sommeil +2, Leech Seed +2 si IA plus rapide, moves sonores -8, variation -1 à 50 % ; refus documenté si IA ≤50 % ou cible Infiltrator. Le calculateur ajoute Substitute déjà présent et utilise -40, écart secondaire non validé runtime.
+- **Imprison :** +9 si au moins un move est commun, sinon -20 ; le code ajoute un garde-fou si la cible est déjà emprisonnée.
+- **Counter/Mirror Coat :** base +6 ; pénalité -20 si la cible met K.-O. l’IA sans Sturdy/Sash actif ; bonus +2 selon split correspondant et condition de K.-O./survie ; pénalités -1 probabilistes si IA plus rapide ou cible avec moves de statut. Divergence majeure : le calculateur exige Sturdy/Sash à 100 % PV pour ne pas refuser le move, même si la cible ne peut pas K.-O. l’IA ; le guide ne pose pas cette exigence générale.
+- **Confusion :** facteur d’incitation de la cible pour la paralysie (+8 au lieu de +7 dans les conditions indiquées), pas de score générique de move de confusion établi.
+- **Protections :** Protect/King’s Shield +6 avec modificateurs de statuts/dégâts secondaires et répétition ; code regroupe aussi Spiky Shield, Baneful Bunker et Detect sans handler secondaire propre. TODO doubles explicitement signalé.
+- **Objets/talents :** groupes Rest (Lum/Chesto, Sleep Talk/Snore, Shed Skin/Early Bird/Hydration), Trick/Switcheroo (Orbs/Black Sludge, Iron Ball/Lagging Tail/Sticky Barb), Sturdy/Sash, Infiltrator et moves sonores ; inventaire non exhaustif.
+
+Conclusion d’architecture : ne pas fusionner légalité, filtre d’utilité, score probabiliste et sélection. Guide = SOURCE_DOCUMENTED non exhaustif ; calculateur = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucune validation runtime, aucun test/build/benchmark, aucun code/P2 modifié. P1.11 et B5-DEC-01..09 restent ouverts.
