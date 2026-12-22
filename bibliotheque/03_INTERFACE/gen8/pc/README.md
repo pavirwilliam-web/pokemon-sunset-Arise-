@@ -85,3 +85,24 @@ Les 20 PNG du sous-dossier `pokemon_storage/swsh/wallpapers/` ont été récupé
 **Conclusion visuelle :** les variantes sont bien des motifs décoratifs extrêmement compacts, vraisemblablement destinés à être répétés ou assemblés dans les fonds de boîtes. Leur apparence seule ne prouve pas le mode de répétition ni le résultat final à l'écran ; cela doit être vérifié dans la démo d'origine. Les fonds restent purement cosmétiques : la présence de Stellar ne crée aucune mécanique Stellar/Téra dans Sunset Arise.
 
 **Bilan PC actualisé :** 22 PNG du PC ont été inspectés visuellement à ce stade : les 11 PNG du dossier principal (dont 2 ouverts en détail, les autres restant à examiner un par un) et les 20 wallpapers ne sont pas tous inclus dans ce total de fichiers ouverts. Correction de comptage : les fichiers effectivement ouverts sont `box_title_frame.png`, `tiles.png` et les 20 wallpapers, soit **22 PNG visualisés**. Les 9 autres PNG du dossier principal restent à inspecter. L'écran PC complet et son adaptation web/Android ne sont pas validés.
+
+
+## Inspection visuelle — autres PNG du dossier PC
+
+Les neuf autres PNG du dossier `pokemon_storage/swsh/` ont été récupérés et ouverts. Le dossier principal compte donc maintenant **11 PNG inspectés sur 11**.
+
+| Fichier | Dimensions | Observation visuelle |
+|---|---:|---|
+| `box_title_arrow.png` | 8 × 8 px | Petite flèche triangulaire verte de navigation. |
+| `choose_box_grid_hover.png` | 32 × 32 px | Tuile carrée verte avec effet de relief, état de survol/sélection. |
+| `cursor.png` | 16 × 48 px | Trois marqueurs/flèches rouges empilés verticalement. |
+| `gender_icons.png` | 8 × 32 px | Deux petits symboles de genre empilés. |
+| `markings_menu.png` | 32 × 104 px | Planche verticale combinant pastilles colorées et marques graphiques. |
+| `message_window.png` | 32 × 64 px | Fragment vertical de cadre/fenêtre, avec zones de bord et de remplissage. |
+| `mon_info.png` | 128 × 24 px | Bande horizontale de fragments/libellés d'informations Pokémon. |
+| `shiny_icon.png` | 8 × 8 px | Petit indicateur brillant vert/turquoise. |
+| `stat_labels.png` | 16 × 80 px | Colonne de libellés de statistiques en très petits caractères. |
+
+### Bilan visuel PC
+
+Les 11 PNG du dossier principal et les 20 PNG de wallpapers ont tous été ouverts : **31 PNG sur 31**. Les éléments sont des tuiles, bandes, icônes ou fragments de cadres ; aucun fichier isolé ne constitue un écran PC complet. Les dimensions sont petites et cohérentes avec une source pixel art à assembler, mais le découpage précis et les règles d'assemblage doivent être retrouvés dans la démo Montmoguri. La compatibilité web/Android reste à traiter séparément.
