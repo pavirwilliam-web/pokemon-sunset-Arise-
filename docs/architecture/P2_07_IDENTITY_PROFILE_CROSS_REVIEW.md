@@ -51,3 +51,33 @@ No material normative contradiction was found in the reviewed identity, recovery
 ## 5. Status
 
 **Documentary cross-review completed with open decisions and one remaining specification task (idempotency/status/retention consolidation). P2.07 is not closed.** No provider, protocol, database, token format, numeric threshold or retention duration was selected. No code, configuration, POC or practical test was performed.
+
+
+## 6. Follow-up review after operation-matrix consolidation — 22 December 2026
+
+The previously identified specification task is now complete in identity contract §5.2. This follow-up rechecked that matrix against the current client/service contract and recovery flow.
+
+| Operation family | Identity contract §5.2 | Cross-contract evidence | Remaining limitation |
+|---|---|---|---|
+| Profile create / rename / delete | Stable operation key, canonical target/payload, ownership or state precondition, durable status, replay/conflict rule | Client/service §§15.2, 26.1–26.3 and 27; deletion status in §27.3 | Exact public status representation and retention remain open |
+| Identity link / unlink and installation | Stable key, target identity/installation, recent proof, confirmation and expected state | Client/service §§15.1 and 26.2–26.3; recovery/linking flow §§3–6 | Owner-selected proof classes, channels and session policy remain open |
+| Session renewal / revocation | Stable operation identity, current credential/epoch precondition, replay rejection | Client/service §§15.1 and 26.1–26.3 | Credential lifecycle and physical propagation remain architecture decisions |
+| Save promotion / restoration | Stable key, profile/lineage/revision identity, expected parent and durable result | Client/service §§15.3–15.4, 26.1–26.3 and cloud-sync/persistence contracts | DEC-46 retention and physical status-query design remain open |
+| Account recovery | Stable recovery operation and challenge binding; terminal status and replay rejection | Recovery flow §§2–4 and 7–9 | Approved factors, expiry, notification and retention remain owner decisions |
+
+### Reconciliation result
+
+1. The operation matrix now covers the previously missing fields: stable idempotency key, canonical payload identity, authorization/state or version precondition, durable status, same-payload replay, conflicting-payload rejection and retention category.
+2. Client/service contracts independently support the core semantics: operation identity remains stable during retries; a timeout does not prove success or failure; the client consults the existing status rather than creating a second operation.
+3. Recovery uses a single-purpose, single-use challenge bound to the account and operation; a reused or mismatched challenge is rejected.
+4. Deletion has a dedicated durable status contract and keeps profile lifecycle states distinct from public operation statuses.
+5. No conflicting normative rule was found in this focused documentary recheck.
+
+### Residual gaps — not silently resolved
+
+- Exact response/status payload schemas and the common status-query interface are not specified; no API shape is invented here.
+- DEC-32–DEC-39 remain owner decisions. DEC-46 must be reconciled with DEC-39 for save-operation retention.
+- Physical revocation fencing/propagation, credential rotation, transaction boundaries and storage behavior remain later architecture work.
+- SEC-ID-01–SEC-ID-20 and ID-DEL-01–ID-DEL-09 remain future validation cases; none was executed.
+
+**P2.07 milestone:** the operation-matrix consolidation and this documentary recheck are complete. P2.07 remains open pending owner decisions, physical architecture design where applicable, and future validation under a separate GO. This is not implementation or runtime security proof.
