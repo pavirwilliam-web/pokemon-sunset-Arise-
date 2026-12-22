@@ -134,3 +134,62 @@ Poursuivre les cartes Boss dans l'ordre du classeur : Roxanne, Chelle, Wattson, 
 - Nuzlocke Atlas, [Run & Bun trainer list and boss battles](https://nuzlockeatlas.com/run-and-bun/boss-battles/), sections Team Aqua Grunt Petalburg Woods, Team Aqua Grunt Museum #1/#2 et Leader Brawly ; dernière vérification affichée sur la page : 12 décembre 2026.
 - Nuzlocke Atlas, [Run & Bun overview and documentation index](https://nuzlockeatlas.com/run-and-bun/), pour la portée des feuilles Trainer Battles et AI Document 1.07.
 - Matrice interne : `docs/battle/B5_RUN_AND_BUN_FUNCTIONAL_COVERAGE_MATRIX.md`.
+
+
+## 7. Fiches de rencontre — deuxième tranche
+
+### RB-ENC-005 — Leader Roxanne
+
+- **Lieu / split :** Rustboro Gym / Roxanne Split ; étiquette Boss.
+- **Format :** non explicitement indiqué sur la carte consultée.
+- **Équipe publiée :**
+  1. Bisharp Lv 23 — Defiant ; Focus Sash ; Naive ; Iron Head, Knock Off, Brick Break, Grass Knot.
+  2. Zygarde-10% Lv 23 — Aura Break ; Soft Sand ; Jolly ; Thousand Arrows, Dragon Claw, Extreme Speed, Skitter Smack.
+  3. Aurorus Lv 24 — Refrigerate ; Lum Berry ; Hasty ; Body Slam, Power Gem, Discharge, Earth Power.
+  4. Carracosta Lv 24 — Solid Rock ; Rindo Berry ; Quiet ; Razor Shell, Ancient Power, Aqua Jet, Zen Headbutt.
+  5. Lunatone Lv 25 — Levitate ; Weakness Policy ; Timid ; Stored Power, Ancient Power, Icy Wind, Hypnosis.
+  6. Solrock Lv 25 — Levitate ; Lum Berry ; Jolly ; Rock Slide, Psycho Cut, Stomping Tantrum, Morning Sun.
+- **Branches potentiellement pertinentes :** priorités (Extreme Speed, Aqua Jet), contrôle de vitesse (Icy Wind), sommeil (Hypnosis), setup/boost conditionnel (Stored Power après boosts éventuels), soin (Morning Sun), Focus Sash, Weakness Policy, attaques de zone possibles (Discharge/Rock Slide) sans inférer le format.
+- **Inconnus :** format ; déclenchement et exploitation de Weakness Policy ; ordre de calcul des dégâts de zone et du partenaire ; effets précis du terrain et de la météo si présents.
+- **Statut :** équipe SOURCE_VERIFIED ; mapping PARTIAL ; format et runtime UNKNOWN.
+
+### RB-ENC-006 — Trainer Chelle Daycare
+
+- **Lieu / split :** Route 117 / Wattson Split ; étiquette Boss.
+- **Format :** non explicitement indiqué sur la carte consultée.
+- **Équipe publiée :**
+  1. Lapras Lv 30 — Water Absorb ; Sitrus Berry ; Relaxed ; Frost Breath, Thunderbolt, Body Press, Sing.
+  2. Rhydon Lv 32 — Rock Head ; Eviolite ; Careful ; Drill Run, Rock Slide, Double-Edge, Stealth Rock.
+  3. Togekiss Lv 30 — Super Luck ; Scope Lens ; Timid ; Air Cutter, Draining Kiss, Mystical Fire, Grass Knot.
+  4. Vespiquen Lv 31 — Pressure ; Lum Berry ; Brave ; Attack Order, Dual Wingbeat, Power Gem, Hidden Power Grass.
+  5. Slowbro-Galar Lv 31 — Quick Draw ; Quick Claw ; Careful ; Poison Jab, Zen Headbutt, Whirlpool, Slack Off.
+  6. Delcatty Lv 32 — Normalize ; Silk Scarf ; Jolly ; Last Resort, Fake Out.
+- **Branches potentiellement pertinentes :** high-crit (Frost Breath, Air Cutter, Attack Order) et synergie Super Luck/Scope Lens ; multi-coups (Dual Wingbeat) ; Fake Out/Last Resort ; hazards (Stealth Rock) ; soin (Draining Kiss, Slack Off) ; contrôle/trapping potentiel (Whirlpool) ; effets d'ordre/initiative (Quick Draw, Quick Claw).
+- **Point de vigilance :** les moves à taux critique élevé et les objets/capacités augmentant les critiques peuvent satisfaire plusieurs critères du guide, mais le cumul exact ne doit pas être extrapolé au-delà de la branche documentée. Pressure et les effets d'objet peuvent influencer les ressources/états sans être des bonus de score automatiques.
+- **Inconnus :** format ; règles de calcul/ordre des critiques ; éventuelle interaction entre Quick Draw et Quick Claw ; objet de sac du dresseur.
+- **Statut :** équipe SOURCE_VERIFIED ; branches critiques et multi-coups PARTIAL ; format et cumul UNKNOWN.
+
+### RB-ENC-007 — Leader Wattson
+
+- **Lieu / split :** Mauville Gym / Wattson Split ; étiquette Boss.
+- **Format :** non explicitement indiqué sur la carte consultée.
+- **Équipe publiée :**
+  1. Magnezone Lv 34 — Sturdy ; Custap Berry ; Quiet ; Discharge, Flash Cannon, Explosion, Hidden Power Grass.
+  2. Lanturn Lv 35 — Volt Absorb ; Leftovers ; Bold ; Discharge, Scald, Ice Beam, Thunder Wave.
+  3. Rotom-Fan Lv 35 — Levitate ; Lum Berry ; Timid ; Discharge, Air Slash, Hex, Will-O-Wisp.
+  4. Zeraora Lv 35 — Volt Absorb ; Shuca Berry ; Naughty ; Plasma Fists, Close Combat, Knock Off, Grass Knot.
+  5. Eelektross Lv 34 — Levitate ; Leftovers ; Careful ; Thunder Punch, Aqua Tail, Drain Punch, Coil.
+  6. Ampharos-Mega Lv 35 — Mold Breaker ; Ampharosite ; Modest ; Discharge, Dragon Breath, Rest, Sleep Talk.
+- **Branches potentiellement pertinentes :** Explosion/sacrifice ; Sturdy + Custap Berry et risque de K.-O. ; attaques de zone potentielles (Discharge) sans conclure au format ; paralysie (Thunder Wave) ; synergie Will-O-Wisp/Hex ; setup (Coil) ; soin et sommeil (Rest/Sleep Talk) ; immunités électriques (Volt Absorb) et immunités/effets de type (Levitate) ; Méga-Évolution selon B7.
+- **Points de vigilance :** la présence d'Ampharos-Mega dans la carte prouve la forme de l'équipe publiée, pas à elle seule le mécanisme d'activation en combat ni le moment de transformation. Explosion est une branche sacrificielle dont les scores complets restent partiellement documentés. Discharge et l'équipe de six ne permettent pas d'inférer un combat double.
+- **Inconnus :** format ; activation/ordre de la Méga-Évolution ; interaction exacte Sturdy/Custap/Explosion ; règles de ciblage spread ; statut de Rest/Sleep Talk au regard des conditions de sommeil.
+- **Statut :** équipe SOURCE_VERIFIED ; mapping PARTIAL ; format, scheduler et interactions runtime UNKNOWN.
+
+## 8. Résultat comparatif de la deuxième tranche
+
+- Roxanne ajoute une combinaison visible de priorités, vitesse, sommeil, soin, Focus Sash et Weakness Policy.
+- Chelle réunit plusieurs déclencheurs de critiques et une attaque multi-coups ; elle constitue un bon cas de contrôle de non-double-comptage entre move high-crit, capacité et objet.
+- Wattson rassemble plusieurs couches qui doivent rester séparées : sacrifice/Explosion, prévention de K.-O. (Sturdy), priorité/initiative d'objet, statuts et Hex, soin, setup et transformation B7.
+- Les trois cartes restent sans format explicite dans la transcription consultée ; le format demeure UNKNOWN.
+
+La deuxième tranche porte le total du registre à sept cartes Boss détaillées. Elle ne couvre toujours pas l'ensemble des 436 noms annoncés dans l'index Atlas. Aucune règle de scoring n'est déduite de la seule composition des équipes.
