@@ -741,3 +741,20 @@ La lecture complète du guide Run & Bun 1.07 précise le calcul standard :
 **Conséquence :** les exceptions ne sont pas un groupe uniforme. Explosion, Final Gambit et Rollout ne reçoivent pas les bonus KO standard ; Relic Song, Meteor Beam, trapping et Future Sight les conservent. Le moteur doit exprimer explicitement l'éligibilité et l'addition des bonus, sans double-compter.
 
 Ces données restent source-documented Run & Bun, non approuvées pour Sunset Arise. La source indique elle-même que le guide n'est pas exhaustif. B5-DEC-01..09 restent ouverts ; aucun code/test moteur exécuté.
+
+
+## 54. Capacités non offensives : filtres et sous-systèmes documentés (22 décembre 2026)
+
+Le guide 1.07 confirme +6 comme score de base général des capacités non offensives, mais ce score est soumis à un filtre d'inutilité séparé et à des handlers propres. Les familles examinées sont détaillées dans la matrice §11.44.
+
+**Découvertes structurantes :**
+- Hazards : scores dépendants du premier tour de présence et des couches déjà posées ; Sticky Web peut atteindre +12.
+- Protect : base +6, pénalités liées aux statuts/dégâts résiduels, à l'entrée en jeu et à la répétition ; blocage après deux protections consécutives.
+- Écrans : +6, avec bonus conditionnel lié au moveset adverse et à Light Clay.
+- Tailwind / Trick Room : +9/+10 si l'un des membres IA est plus lent qu'un adversaire ; sinon +5 ; Trick Room actif interdit un nouvel usage.
+- Follow Me / Helping Hand : +6, avec coordination de partenaire et interdiction si partenaire utilise une capacité de statut.
+- Paralysie, sommeil, poison, brûlure et échange d'objet ont des règles distinctes, certaines probabilistes.
+- Setup : filtre -20 contre menace de KO ou Unaware, mais exceptions par move ; classification offensive/défensive de Coil, Bulk Up, No Retreat, Calm Mind et Quiver Dance dépend des attaques connues de la cible.
+- Soin : fonction « should recover » séparée du score +7/+5 ; seuils PV, vitesse, dégâts attendus, Toxic et rendement de récupération entrent dans la décision.
+
+**Décision d'architecture recommandée pour étude, non encore arbitrée :** implémenter des handlers par famille et un filtre d'utilité préalable ; ne pas assimiler le score de base +6 à une décision d'utiliser le move. La source se déclare non exhaustive et signale des bugs ; ces règles restent source-documented Run & Bun, non approuvées pour Sunset Arise. B5-DEC-01..09 restent ouverts. Aucun code/test moteur exécuté.
