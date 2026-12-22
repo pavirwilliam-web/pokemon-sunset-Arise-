@@ -1725,3 +1725,15 @@ La sixième tranche ajoute cinq fiches (RB-ENC-020 à RB-ENC-024) :
 - **Trainer Chelle, Mt. Pyre :** marqueur [Tag Partner] explicite ; ligne partenaire suivant Archie, même cap ; Delcatty, Rhyperior et Venusaur-Mega.
 
 **Contrôle de cohérence :** le format de combat des trois variantes Lilycove reste UNKNOWN. Pour Mt. Pyre, la donnée vérifiée est le type d'événement Tag Battle et la relation Tag Partner, pas un mapping des côtés ni un ordre d'actions reconstruit. La source précise que les colonnes de l'équipe ne sont pas ventilées par côté. Archie et Chelle doivent rester deux lignes/fiches liées, et non une équipe de neuf Pokémon fusionnée. Les interactions de partenaire, le scheduler, le ciblage, le cumul et le runtime restent UNKNOWN.
+
+
+## 11.38 — Registre des rencontres : Maxie, Matt, Tate/Liza et tag Mossdeep (22 décembre 2026)
+
+La septième tranche ajoute six fiches (RB-ENC-025 à RB-ENC-030) :
+- **Maxie, Magma Hideout :** Groudon/Drought, Tangrowth/Chlorophyll, Solar Beam, Weather Ball, Sleep Powder, hazards, Choice Scarf, U-turn, setup, soin, Destiny Bond et Houndoom-Mega. Format UNKNOWN.
+- **Matt, Aqua Hideout :** Ice Shard, Stealth Rock, Choice Scarf + Fishious Rend/Strong Jaw, Dragon Darts, Gemmes, Calm Mind, Dragon Dance et Gyarados-Mega. Format UNKNOWN.
+- **Tate et Liza :** deux cartes Boss individuelles ; Tate apporte Future Sight, Explosion, Illusion, Pursuit, Substitute et Latios-Mega ; Liza apporte Psychic Surge, Expanding Force, Assault Vest, Calm Mind, Magician, Focus Sash et Metagross-Mega. Format UNKNOWN pour chaque carte.
+- **Maxie & Tabitha, Mossdeep Space Center :** [Tag Battle] + [Boss] explicites ; Landorus, Heatran, Garchomp-Mega, Tyranitar-Mega, Ferrothorn et Moltres.
+- **Steven :** [Tag Partner] explicite, ligne partenaire de la même rencontre ; Dialga, Metagross et Steelix-Mega, avec Trick Room sur Dialga et Metagross.
+
+**Contrôle de cohérence :** ne pas fusionner Tate et Liza en une seule équipe ni conclure Double depuis leur split commun. Pour Mossdeep Space Center, conserver Maxie/Tabitha et Steven en lignes liées mais distinctes. La source confirme Tag Battle/Tag Partner mais ne ventile pas les Pokémon par côté ; la coordination, le scheduler, le rôle runtime du partenaire, les cibles et la gestion de Trick Room restent UNKNOWN. La double présence de deux formes Méga sur la ligne Maxie/Tabitha est un élément source à investiguer, pas une règle d'exécution établie.
