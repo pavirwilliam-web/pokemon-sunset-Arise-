@@ -522,3 +522,9 @@ Comparaison guide Croven ↔ reconstruction : la fonction de récupération repr
 ### 35. Ciblage, immunités et Counter/Mirror Coat (22 décembre 2026)
 
 Le guide confirme l'évaluation des couples move-cible en doubles mais ne décrit pas l'algorithme complet de génération/revalidation des cibles. Écart significatif dans la reconstruction : Counter/Mirror Coat sont forcés à -20 dès que l'IA ne possède pas Sturdy/Focus Sash à 100 %, alors que le guide ne prévoit ce -20 que si le joueur peut mettre K.-O. l'IA sans Sturdy/Sash actif. Le code reconnaît Ghost/Dark comme immunités respectives, mais impose une définition stricte « tous les moves sont du split et BP>0 » dont l'équivalence avec le texte guide reste incertaine en présence de moves de statut. Le scoring phazing/retargeting reste UNKNOWN : aucune règle runtime n'est inférée de l'absence de branche dans ai.ts. Détail matrice §11.24.
+
+
+
+### 36. Immunités, objets, statuts et dégâts résiduels (22 décembre 2026)
+
+La reconstruction ai.ts contient un helper de létalité résiduelle pour Burn/Poison/Toxic et Sand/Hail, avec immunités météo ciblées ; Protect est refusé -20 si ce helper indique un K.-O. ou si Protect a été utilisé deux tours de suite. Ce helper n'inclut pas explicitement Leech Seed/Curse/Perish/Yawn, mais des booléens protectIncentive/protectDisincentive arrivent d'ailleurs : ne pas conclure à leur absence runtime. Le module applique aussi -50 Powder contre Grass/Overcoat/Safety Goggles, -40 aux status moves si cible déjà statusée, -20 Leech Seed contre Grass et -50 First Impression hors premier tour. Ce sont des filtres de reconstruction, pas des règles Type 2 confirmées. Priorité +11 et filtre Psychic Terrain -40 sont codés, avec différence de traitement pour Grassy Glide. Voir matrice §11.25 ; aucun test exécuté.
