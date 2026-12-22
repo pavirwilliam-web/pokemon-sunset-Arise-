@@ -241,3 +241,80 @@ La relecture ciblée de `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md` permet d'extr
 | Doubles et synergies de partenaire | Le format double existe comme possibilité déclarée par rencontre, mais aucune composition double concrète n'a été identifiée dans les sources examinées. Ne pas classer les branches doubles comme absentes. |
 
 **Conclusion de la passe complémentaire :** la bible fournit un petit ensemble d'espèces et de rencontres scénarisées identifiables, mais pas le roster complet, les équipes ni les sets. Elle permet donc d'affiner le registre des mentions et de distinguer les combats attestés des simples mentions de lore ; elle ne permet toujours pas de convertir une branche Run & Bun en règle applicable ou non applicable. Les statuts CONTENT_PENDING sont maintenus. Aucun score, talent, objet, move, forme ou comportement IA n'est adopté par inférence.
+
+
+## 11. Parcours de décision fonctionnel reconstitué — guide publié 1.07
+
+Cette section expose le **parcours observable décrit par le guide de Croven**, en séparant les couches. Elle ne prétend pas reconstituer le code source original, l'ordre exact de tous les appels RNG, ni les choix propriétaires Sunset Arise. Elle complète les tableaux des §§3–5 sans les remplacer.
+
+### 11.1 Pipeline de décision à reproduire ou arbitrer
+
+| Étape | Opération décrite / requise | Preuve et limite |
+|---|---|---|
+| 0 — instantané d'information | Lire l'état du combat et les informations accessibles au profil. Dans Run & Bun, le guide rapporte que l'IA connaît au début l'équipe complète du joueur, ses statistiques, attaques et talents. | Guide 1.07, introduction. Pour Sunset Arise, cette connaissance est accordée uniquement au profil fidèle documentaire par P1-11-A ; elle ne révèle ni commandes futures ni RNG caché. |
+| 1 — énumération | Recenser les actions disponibles pour le Pokémon actif ; en double, associer les actions à chaque cible possible. | Guide 1.07, résumé introductif. Les cibles illégales restent exclues par les règles de combat. |
+| 2 — légalité et inutilité | Exclure/neutraliser les actions indisponibles ou manifestement inutiles avant de comparer leurs scores : PP, blocages, immunités, effet déjà présent, cible invalide, conditions du move, etc. | Le guide confirme l'existence d'un filtre de moves inutiles, mais précise qu'il n'est pas exhaustif et n'énumère pas toutes ses conditions. Le moteur Gen 9 reste l'autorité pour la légalité. |
+| 3 — évaluation offensive | Pour les attaques ordinaires, effectuer les estimations de dégâts prévues par la source, déterminer le meilleur dégât candidat et les possibilités de K.-O., puis appliquer les scores génériques et modificateurs. | Guide 1.07, « All damaging moves » et branches particulières. Les attaques exclues du jet de dégâts standard doivent rester dans leur branche dédiée. |
+| 4 — branches spéciales | Appliquer, selon le move, soit un bonus additif, soit un score total spécial, soit une exclusion du calcul générique. | Les trois catégories sont explicitement nécessaires pour éviter les doubles additions ; voir §3. Les branches exactes restent conditionnelles à la présence du move et à B5-DEC-02. |
+| 5 — actions non offensives | Évaluer les actions de statut, setup, soin, protection, hazards, contrôle de vitesse et soutien selon leurs conditions propres, leurs filtres d'inutilité et leurs tirages éventuels. | Guide 1.07 et §4. Le score générique +6 rapporté pour les actions non offensives n'est pas une autorisation de leur appliquer +6 sans la branche spécifique. |
+| 6 — sélection | Comparer les scores finaux des actions admissibles et choisir un score maximal ; si plusieurs actions ont le même maximum, le guide rapporte un tirage aléatoire entre elles. | Guide 1.07, résumé introductif. L'ordre et l'indépendance des tirages intermédiaires ne sont pas publiés. |
+| 7 — changement volontaire | Évaluer séparément la possibilité d'un switch volontaire selon le filtre décrit ; ne pas le mélanger au score d'une attaque ni au remplacement après K.-O. | Guide 1.07, « Switch AI ». Les transcriptions ne décrivent pas le périmètre double de façon parfaitement identique ; voir §4, RB-COV-NO-18. |
+| 8 — remplacement après K.-O. | Lorsqu'un remplacement est requis, classer les réserves légales par score Post-KO et appliquer le départage publié. | Guide/ressource Post-KO dédiée. Ce sous-système est distinct de la sélection d'action normale et du switch volontaire. |
+
+**Limite importante sur le double :** Run & Bun décrit le calcul d'un score pour chaque couple move-cible. B5 Sunset Arise prévoit en outre une coordination des deux alliés et l'évaluation conjointe de leurs actions (B5 §§7.1–7.2). Cette exigence de conception Sunset Arise ne doit pas être présentée comme une preuve que l'algorithme original Run & Bun optimise globalement les deux actions alliées ensemble.
+
+### 11.2 Exemples de calcul vérifiables à partir des valeurs publiées
+
+Les exemples ci-dessous illustrent le calcul documenté, pas des paramètres adoptés pour Sunset Arise.
+
+| Situation décrite | Calcul de score | Résultat publié | Précaution |
+|---|---|---|---|
+| Attaque ordinaire = meilleur dégât, sans K.-O. | Score meilleur dégât tiré dans la distribution publiée. | +6 (environ 80 %) ou +8 (environ 20 %). | Ne pas remplacer la distribution par sa moyenne. |
+| Attaque ordinaire = meilleur dégât et K.-O. lent | +6/+8 meilleur dégât, puis +3 K.-O. lent. | +9 (environ 80 %) ou +11 (environ 20 %). | « Lent » dépend de la comparaison de vitesse publiée ; priorité peut changer la branche. |
+| Attaque ordinaire = meilleur dégât et K.-O. rapide | +6/+8 meilleur dégât, puis +6 K.-O. rapide. | +12 (environ 80 %) ou +14 (environ 20 %). | Le guide traite une égalité de vitesse comme favorable à l'IA dans cette règle. |
+| Relic Song de Meloetta forme de base, K.-O. lent | +10 spécial additif +3 K.-O. lent. | +13 avant tout autre modificateur applicable. | Relic Song est exclu du jet de dégâts standard ; le guide indique néanmoins le contrôle K.-O. et donne cet exemple de cumul. |
+| Rollout | Score fixe propre. | +7. | Pas de bonus générique de meilleur dégât/K.-O. dans l'exception décrite. |
+| Fell Stinger, Attaque non maximale, K.-O. | Total spécial selon vitesse. | +21/+23 si rapide ; +15/+17 si lent. | Total spécial : ne pas additionner une seconde fois les bonus génériques. |
+| Post-KO : remplaçant plus rapide qui met K.-O. la cible | Score de remplacement de la table Post-KO. | +5. | Ce n'est pas le score d'une attaque pendant un tour normal. |
+
+### 11.3 Pourquoi la moyenne des scores ne reproduit pas la décision
+
+Le guide décrit des tirages discrets (par exemple +6/+8) puis un choix parmi les actions de score maximal. La décision dépend donc de la distribution des scores et de la comparaison entre candidats, pas seulement de leur espérance arithmétique.
+
+Exemple : si deux actions ont chacune une distribution de score, remplacer chaque distribution par sa moyenne peut changer la probabilité qu'une action soit le maximum, et donc changer le choix. Les distributions et les conditions qui les déclenchent doivent être conservées dans les futures fixtures ; aucune moyenne unique ne peut être considérée comme équivalente sans démonstration.
+
+Le guide ne spécifie pas suffisamment l'ordre de tous les tirages, leur éventuelle indépendance ni la graine utilisée. Ces éléments restent SOURCE_PARTIAL / OWNER_PENDING et ne doivent pas être inventés.
+
+### 11.4 Post-KO — recoupement externe et limites
+
+Le barème Post-KO publié est également retranscrit dans une ressource communautaire distincte : vitesse + capacité de K.-O. + capacité de survie + comparaison des dégâts en pourcentage ; bonus Ditto +2 ; Wynaut/Wobbuffet +2 sous conditions ; égalité départagée par le premier Pokémon dans l'ordre d'équipe. Cette ressource concorde avec les valeurs de la table Post-KO déjà intégrée à RB-COV-POSTKO-01.
+
+Sources de recoupement :
+- [Guide Run & Bun 1.07 attribué à Croven — copie 904097426](https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07).
+- [Index Nuzlocke Atlas — Run & Bun 1.07, sources IA et Post-KO](https://nuzlockeatlas.com/run-and-bun/), vérifié le 4 décembre 2026.
+- [Transcription communautaire du Post-KO Switch-in AI](https://github.com/pranavmenonx/PokemonRunAndBunHelper/blob/main/Post-KO%20Switch-in%20AI.txt).
+- [Transcription du barème Post-KO publiée par Seatgem](https://seatgem.com/2023/03/pokemon-run-bun-post-ko-switch-in-ai.html).
+
+**Réserve de provenance :** ces recoupements corroborent la diffusion et la cohérence du barème documenté ; ils ne sont pas le code source original de Run & Bun et ne démontrent pas à eux seuls son comportement runtime.
+
+### 11.5 Conséquences pour les deux profils demandés
+
+- Le profil **Run&Bun-1.07-Documented-Fidelity** peut viser la reproduction des branches publiées, de leurs conditions et distributions, mais seulement dans le périmètre retenu par le propriétaire, pour les mécaniques réellement présentes et compatibles avec Gen 9.
+- Le profil **Run&Bun-Inspired** n'a pas encore de définition numérique ou de sous-ensemble arrêté. Il serait prématuré de décider qu'il conserve un nombre réduit de critères, une échelle simplifiée ou un taux de hasard particulier.
+- P1-11-A reste approuvée avec portée : seule la connaissance complète de l'équipe du joueur est accordée au profil fidèle. P1-11-B (scouting additionnel) reste ouverte.
+- B5-DEC-01 à B5-DEC-09 restent à arbitrer. Les exemples de calcul de ce §11 sont des preuves de compréhension du guide, pas des décisions d'adoption.
+
+### 11.6 État de preuve après cette passe
+
+| Sujet | État |
+|---|---|
+| Pipeline score maximal / égalité aléatoire / couples move-cible en double | SOURCE_VERIFIED pour ce que dit le guide ; détails d'ordre RNG SOURCE_PARTIAL. |
+| Scores génériques dégâts / K.-O. lent et rapide | SOURCE_VERIFIED ; opérateurs de vitesse et interactions exactes à valider Gen 9. |
+| Cumul additif Relic Song et total spécial Fell Stinger | SOURCE_VERIFIED dans le guide ; applicabilité Sunset Arise CONTENT_PENDING. |
+| Rollout score fixe et exception au calcul générique | SOURCE_VERIFIED ; applicabilité Sunset Arise CONTENT_PENDING. |
+| Barème Post-KO +5 à -1, bonus espèce et ordre d'équipe | SOURCE_VERIFIED comme documentation publiée, recoupée par transcriptions secondaires ; détails de calcul de dégâts et applicabilité Sunset Arise CONTENT_PENDING. |
+| Ordre des tirages, indépendance RNG, runtime original | SOURCE_PARTIAL / NOT_PROVEN. |
+| Deux profils Sunset Arise et leurs coefficients | OWNER_PENDING (B5-DEC-01 à 09). |
+| Movesets, talents, objets, espèces et rencontres applicables | CONTENT_PENDING tant que les fiches de contenu ne sont pas livrées. |
+
+**Conclusion :** la passe rend le parcours de décision et plusieurs calculs vérifiables plus lisibles sans dupliquer la trace technique P2. Elle n'autorise aucune affirmation de reproduction exacte du runtime Run & Bun, aucun coefficient Sunset Arise et aucune classification NOT_APPLICABLE_CONTENT sans preuve de contenu.
