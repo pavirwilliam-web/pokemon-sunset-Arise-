@@ -101,4 +101,7 @@ lines += ["## Ressources reclassées hors de l’interface","",
 out=ROOT/"bibliotheque/03_INTERFACE/COMPLEMENTS_POKEMON_Z_CATALOGUE.md"
 out.parent.mkdir(parents=True,exist_ok=True)
 out.write_text("\n".join(lines)+"\n",encoding="utf-8")
-print(f"Reclassified {moved} files; UI catalog generated.")
+audit_doc = ROOT/"bibliotheque/03_INTERFACE/ANALYSE_EXHAUSTIVE_RESSOURCES_POKEMON_Z.md"
+if not audit_doc.is_file():
+    raise FileNotFoundError(f"Exhaustive UI resource audit missing: {audit_doc}")
+print(f"Reclassified {moved} files; UI catalog generated; exhaustive audit verified.")
