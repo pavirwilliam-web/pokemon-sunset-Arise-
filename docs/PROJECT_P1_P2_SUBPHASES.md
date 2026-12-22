@@ -305,3 +305,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P2.10 / B5 :** matrice de conformité ajoutée à `B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md` §8.5. Les paramètres RB107-* sont reliés aux scénarios CMP, aux preuves attendues séparément pour le profil inspiré et la cible fidèle documentaire, ainsi qu'aux dépendances P1, contenu Gen 9 et moteur. Paquet de preuve et critères communs (légalité, confidentialité, traçabilité, non-double-comptage, reproductibilité et séparation des routines) explicités sans seuil inventé. Matrice non exécutée ; aucun profil validé. P2.10 reste engagée et BA-06 partiel.
+
+
+- **2026-12-22 — P2.10 / B5 :** protocole de génération des fixtures numériques ajouté à `B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md` §8.6. Séparation vecteurs arithmétiques documentaires / fixtures de combat exécutables, statuts de preuve et gates, schéma de fixture, typage anti-double-comptage, gestion des frontières non résolues, RNG de test isolé et classement des 13 scénarios CMP. Seuls les calculs algébriques déjà publiés sont présentés comme vecteurs ; aucun état de combat ni oracle n'est inventé. Aucun script, test, benchmark ou runtime exécuté ; P1, contenu Gen 9 et banc moteur restent requis. P2.10 reste engagée et BA-06 partiel.
