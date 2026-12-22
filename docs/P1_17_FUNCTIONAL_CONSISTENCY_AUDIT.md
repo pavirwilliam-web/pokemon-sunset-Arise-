@@ -372,3 +372,8 @@ L'inspection du snapshot communautaire épinglé `830b4c1f807299f25f7d8d88ed6f39
 ### Addendum P1.11 — graphe d'appels et preuve d'intégration du planner
 
 Le snapshot communautaire définit/exporte `applyEndOfTurnEffects` et expose un wrapper dans `battle_planner_ui.js`, mais aucune invocation de ce wrapper n'a été trouvée dans le fichier UI au-delà de sa définition, et `battle_planner.js` ne contient pas d'appel correspondant. Les tests dédiés invoquent directement la fonction isolée. Le LCOV livré indique zéro appel pour la fonction et zéro fonction couverte dans le module, en conflit avec les appels visibles dans les tests ; l'artefact n'a pas de provenance suffisamment établie pour trancher. Statut : code présent, tests écrits, intégration du parcours normal non démontrée, couverture ambiguë. Aucun test exécuté. Cette logique ne prouve pas que le moteur IA la consomme. Voir matrice §11.28.
+
+
+### Addendum P1.11 — différentiel scoring objet/capacité
+
+Comparaison statique guide Croven 1.07 / `calc/src/ai.ts` / `battle_planner_logic.js` : Trick/Switcheroo, Belly Drum-Sitrus, Focus Energy/Laser Focus et Rest révèlent que le scorer `ai.ts` reproduit mieux plusieurs conditions/probabilités du guide, alors que le scorer du Battle Planner simplifie ou diverge (Trick fixe +7 pour six objets ; Belly Drum sans Sitrus ; Focus Energy avec Razor Claw et sans les deux refus additionnels ; Rest booléen au lieu de distributions). Le contrôle anti-K.-O. Focus Energy présent dans `ai.ts` est explicitement commenté comme non mentionné dans le guide et reste non confirmé. Ne pas assimiler une reconstruction à la source runtime. Voir matrice §11.29. Lecture statique, aucun test exécuté.
