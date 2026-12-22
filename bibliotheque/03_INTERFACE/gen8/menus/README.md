@@ -84,3 +84,17 @@ Ressource : `assets/ui/galar/montmoguri/graphics/map_popup/swsh.png`.
 - Pour le navigateur et Android, conserver les pixels nets, définir une zone d'affichage responsive et prévoir une zone tactile uniquement si la fonction confirmée implique une interaction.
 
 **Statut :** fichier et dimensions consignés ; rôle fonctionnel et assemblage encore à confirmer. Aucune fonction n'est décidée sur la seule apparence du PNG.
+
+## Inspection visuelle complémentaire — curseur, quantité et flèche
+
+Trois PNG du dossier `assets/ui/galar/montmoguri/graphics/interface/swsh/` ont été récupérés et ouverts individuellement pendant cette passe :
+
+| Fichier | Dimensions de l'inventaire | Observation visuelle |
+|---|---:|---|
+| `cursor.png` | 16 × 16 px | Petit chevron/pointeur vert orienté vers la droite, sur fond transparent. |
+| `quantity_frame.png` | 64 × 64 px | Tuile carrée orange uniforme dans l'aperçu ; son rendu en cadre dépend de l'assemblage et de la transparence/découpe exacte. |
+| `spinner_arrow.png` | 16 × 8 px | Petit chevron jaune orienté vers le haut. |
+
+Ces observations précisent l'apparence des composants, mais ne prouvent pas à elles seules les états d'usage ni les règles d'assemblage. Le curseur doit être complété par un focus accessible au clavier/manette et un retour tactile ; la flèche ne doit pas être le seul moyen de modifier une quantité. Le cadre doit être testé avec plusieurs valeurs et tailles d'écran avant validation.
+
+**Statut actualisé :** les cinq PNG du dossier interface/swsh ont maintenant tous été ouverts individuellement (category_icons, cursor, quantity_frame, spinner_arrow, status_icons). Écran complet et intégration web/Android non validés.
