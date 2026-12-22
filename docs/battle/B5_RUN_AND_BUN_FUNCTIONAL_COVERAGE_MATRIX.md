@@ -1563,3 +1563,37 @@ Guide 1.07 : Rest vaut +5 si la fonction de récupération retourne False ; si e
 - Type 2 : implémenter/documenter seulement les barèmes, conditions et probabilités explicitement confirmés par le guide. Pour Focus Energy, distinguer les règles documentées des refus supplémentaires trouvés dans `ai.ts`. Pour Sitrus, modéliser son effet sur le calcul de survie Belly Drum, pas comme bonus score isolé.
 - Type 1 : aucune réduction n'est décidée ici ; attendre la référence Type 2 complète.
 - Aucun test, build, benchmark ou scénario exécuté par IA2. Aucun code de jeu modifié.
+
+
+## 11.30 — Synergies d'objets en doubles, écrans et terrain : compléments différentiels (22 décembre 2026)
+
+### 11.30.1 — Fling, Role Play et Weakness Policy en doubles
+Le guide 1.07 documente des règles ciblées, et non des bonus génériques :
+- Fling : +12 lorsque l'objet lancé augmente la Vitesse de la cible (ex. Salac Berry), que le partenaire IA tient Weakness Policy et que Fling est super efficace ; +9 lorsque l'effet augmente la Vitesse mais que la condition Weakness Policy/super-efficacité n'est pas réunie.
+- Role Play : +9 si le partenaire IA possède Huge Power, Pure Power, Protean ou Tough Claws et que le lanceur ne possède aucune de ces capacités ; sinon -20.
+- Shadow Sneak, Aqua Jet et Ice Shard : cas spécial +12 si le partenaire IA tient Weakness Policy et que le move est super efficace sur ce partenaire.
+- `calc/src/ai.ts` contient un commentaire explicite indiquant que Fling, Role Play, synergie Weakness Policy, Magnitude et Earthquake en doubles sont laissés de côté. Recherche statique : une occurrence du terme Fling, aucun bloc Role Play ou Weakness Policy.
+- `src/js/battle_planner_logic.js` ne contient aucun bloc Fling, Role Play ou Weakness Policy dans le scoring. L'absence dans ces deux composants est une limite de cette reconstruction, pas une preuve d'absence dans le runtime original.
+- Statut : SOURCE_VERIFIED pour les règles guide ; RECONSTRUCTION_GAP pour les deux composants communautaires inspectés. Type 2 doit représenter les couples acteur-cible/partenaire correctement, sans transformer ces synergies en bonus simple-cible.
+
+### 11.30.2 — Light Screen / Reflect et Light Clay
+Guide 1.07 : base +6 ; si l'adversaire possède un move du split correspondant, +1 si Light Clay est tenu, puis un autre +1 à 50%.
+- `calc/src/ai.ts` reprend cette distribution : +6 de base, +1 garanti avec Light Clay si le split correspondant existe, et +1 additionnel avec probabilité 50% dans cette même condition.
+- `battle_planner_logic.js` ajoute +1 dès qu'un move du split correspondant est présent, puis +1 supplémentaire avec Light Clay, les deux de façon déterministe. Sans Light Clay, il retourne +7 fixe au lieu de +6/+7 ; avec Light Clay, +8 fixe au lieu de +7/+8.
+- Statut : SOURCE_VERIFIED pour le barème guide ; RECONSTRUCTION_DIVERGENCE pour la simplification probabiliste du planner. Type 2 conserve les deux incréments et le tirage 50%, sans moyenne.
+
+### 11.30.3 — Terrain Extender et terrain déjà actif
+- Guide : un move de terrain vaut +9 avec Terrain Extender, +8 sans ; le move n'est pas utilisé si un terrain est déjà actif (règle d'inutilité décrite dans le bloc terrain du guide).
+- `calc/src/ai.ts` applique +9/+8 et -40 si un terrain existe déjà.
+- `battle_planner_logic.js` applique +9/+8 selon l'objet dans son bloc de scoring ; aucune vérification du terrain déjà actif n'apparaît dans ce bloc. L'existence d'un filtre global équivalent n'a pas été démontrée.
+- Statut : SOURCE_VERIFIED pour la règle ; RECONSTRUCTION_PARTIAL pour le planner. Le -40 de `ai.ts` est une valeur de reconstruction, tandis que le guide décrit un filtre d'inutilité : ne pas convertir automatiquement ce score en valeur normative Type 2.
+
+### 11.30.4 — Meteor Beam comme contrôle concordant
+- Guide : +9 si Power Herb, -20 sinon.
+- `calc/src/ai.ts` et `battle_planner_logic.js` reproduisent tous deux cette branche objet-score. C'est un cas de concordance des reconstructions avec le guide, mais pas une validation runtime.
+
+### 11.30.5 — Conséquences de conception
+- Les synergies doubles sont des règles de ciblage partenaire spécifiques ; elles exigent de préserver l'identité du partenaire allié, la cible de Fling et la relation de super-efficacité.
+- Les probabilités de Light Clay doivent rester discrètes (50%), pas être converties en score moyen.
+- Distinguer filtre d'inutilité « terrain déjà actif » du score +8/+9, comme pour les autres filtres du §11.13.
+- Aucun test, build, benchmark ou scénario exécuté ; aucun code de jeu modifié. Type 1 non conçu.
