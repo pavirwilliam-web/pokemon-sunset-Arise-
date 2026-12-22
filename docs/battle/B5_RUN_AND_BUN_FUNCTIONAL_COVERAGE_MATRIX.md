@@ -1269,3 +1269,52 @@ G. Mettre à jour la matrice, le brief, l'audit P1.17 et le suivi immédiatement
 - Type 1 : aucune atténuation décidée. Il sera dérivé après stabilisation de la référence Type 2.
 - Lecture statique uniquement ; aucun code exécuté, test moteur, fixture ou benchmark.
 
+
+
+
+## 11.23 — Récupération, switch volontaire et moves de contrôle (22 décembre 2026)
+
+**Périmètre.** Comparaison statique du guide Croven 1.07 avec SynchEleven/rnb-calc-ultimate/calc/src/ai.ts (SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28). Le guide Croven est la référence Type 2 lorsqu'il est explicite ; la reconstruction reste une source secondaire non-runtime.
+
+### 11.23.1 — shouldAIRecover : seuils et probabilités de décision
+- Guide : si l'IA est empoisonnée gravement (Toxic), la fonction retourne False ; si les dégâts max du joueur sont au moins égaux aux PV récupérés, False. Si l'IA est plus rapide : si le joueur tue avant soin mais pas après, True ; sinon, si le joueur ne peut pas tuer, entre 40 % et 66 % PV : 50/50 ; sous 40 % : True. Si l'IA est plus lente : sous 70 % PV, 75/25 ; sous 50 %, True. Sinon False.
+- Code : shouldAIRecover reproduit cette structure, avec HP% tronqué à l'entier, récupération HP tronquée à l'entier, seuils <66 et >40, <=40, <70, <50, et test des dégâts du joueur contre le montant récupéré.
+- Classement : SOURCE_PARTIAL à SOURCE_VERIFIED pour les seuils/probabilités. L'usage de troncatures entières est une décision d'implémentation du calculateur ; le guide ne documente pas la précision numérique ni les règles d'arrondi. Ne pas importer cette troncature comme fait runtime.
+
+### 11.23.2 — Recovery Moves : score et refus
+- Guide : Recover, Slack Off, Heal Order, Soft-Boiled, Roost, Strength Sap : +7 si la fonction décide de récupérer, +5 sinon ; full HP = -20 ; 85 % ou plus = -6.
+- Code : reproduit ces scores et filtres. Il représente la décision de soin sous forme d'une distribution de taux, puis ajoute +2 à la branche True au socle +5.
+- Rest : guide +5 si la fonction dit non ; si elle dit oui, +7, ou +8 avec une condition de soutien (objet de réveil, Sleep Talk/Snore, Shed Skin/Early Bird, Hydration sous pluie). Le code compose +5, +2 conditionnel à shouldAIRecover, puis +1 supplémentaire si restIncentive ; correspondance de structure constatée.
+- Classement : SOURCE_VERIFIED pour la règle de score documentée ; précision de la distribution interne du calculateur = RECONSTRUCTION_DETAIL, non preuve de la distribution exacte du runtime.
+
+### 11.23.3 — Soin solaire : divergence claire
+- Guide : sous soleil, Morning Sun/Synthesis/Moonlight utilisent la fonction de soin avec récupération 67 %. Si soleil absent, ou décision de soin initiale négative, recalcul comme une récupération standard de 50 %.
+- Code : le commentaire TODO précise que la partie solaire est provisoire ; le code appelle shouldAIRecover(..., 1, ...), donc 100 % de récupération, au lieu de 0,67. Si cette vérification ne renvoie pas True, le move est redirigé vers la branche de soin standard à 50 %.
+- Classement : SOURCE_VERIFIED pour 67 % puis fallback 50 % dans le guide ; RECONSTRUCTION_DIVERGENCE explicite pour le paramètre 1.0 du code. Le Type 2 doit utiliser 67 %, jamais le TODO du calculateur.
+
+### 11.23.4 — Switch volontaire : restriction Singles et divergence entre copies
+- Guide 904097426 : hard switch normalement évité ; seulement si tous les moves utilisables sont inefficaces (score <= -5), si un remplaçant est plus rapide et survit à un OHKO adverse ou plus lent et ne subit pas de 2HKO, et si l'actif n'est pas sous 50 % PV ; chance de 50 %. Le remplaçant vient du Post-KO switch AI, sous réserve du même filtre de survie/vitesse. En doubles, pas de switch sauf situations niche comme Perish Song.
+- Copie 704690038 : présente les conditions mais ne reproduit pas explicitement la restriction Singles only / l'exception doubles Perish Song. La divergence de portée entre copies demeure SOURCE_CONFLICT ; le Type 2 doit la garder visible plutôt que trancher arbitrairement.
+- Le code ai.ts examiné ne fournit pas de sélecteur général de hard switch : ses références à switch sont principalement Switcheroo/Trick ou effets de moves. Cela ne prouve pas l'absence de switching dans d'autres modules de la reconstruction.
+- Le Post-KO Switch-in AI est une règle distincte de sélection du remplaçant, déjà décrite en §11.15 ; ne pas confondre choix du switch et choix d'un move pendant un tour normal.
+
+### 11.23.5 — Memento et Destiny Bond
+- Memento guide : moins de 10 % PV +16 ; moins de 33 % +14 (70 %)/+6 (30 %) ; moins de 66 % +13 (50 %)/+6 (50 %) ; sinon +13 (5 %)/+6 (95 %) ; jamais si dernier Pokémon IA.
+- Code : mêmes seuils et distributions (scores représentés comme socle +6 et bonus additionnels), refus -40 lorsque dernier Pokémon. Concordance de la distribution et du filtre, avec réserve que le guide formule des scores totaux.
+- Destiny Bond guide : si l'IA est plus rapide et meurt de l'attaque adverse, +7 (~81 %)/+6 (~19 %) ; si plus lente +5/+6 (50/50). La branche code correspondante est une comparaison de score conditionnelle ; aucune conclusion supplémentaire sur les mécanismes d'exécution/résolution ne peut être déduite.
+- Classement : SOURCE_VERIFIED pour le barème Memento et ses seuils ; SOURCE_PARTIAL pour Destiny Bond tant que les interactions avec l'ordre de résolution et les actions simultanées ne sont pas spécifiées.
+
+### 11.23.6 — Taunt et Encore : ce qui est défini et ce qui reste ouvert
+- Taunt : guide 904097426 inclut +9 si le joueur a Trick Room et que TR n'est pas actif ; +9 si le joueur a Defog, Aurora Veil est actif et l'IA est plus rapide ; +5 sinon. Guide 704690038 reprend les deux conditions. Code : reproduit ces deux prédicats et +9/+5 ; ajoute -40 si le joueur est déjà sous Taunt. Concordance des règles positives ; filtre déjà Taunted = détail de reconstruction/filtre d'utilité.
+- Encore : guide +7 si IA plus rapide et Encore encouragé ; si IA plus lente, +6/+5 (50/50) ; refus si cible déjà Encored ou à son premier tour de présence. Le guide ne donne pas de score pour IA plus rapide sans incitation. Code commente explicitement cette lacune et suppose implicitement le score par défaut (pas de bonus spécifique) ; il n'ajoute pas de branche score pour ce cas. Ne pas traiter cette hypothèse de code comme une règle confirmée.
+- Le guide ne donne pas la liste exhaustive des moves encouragés par Encore ; l'algorithme complet de qualification demeure SOURCE_PARTIAL/UNKNOWN.
+
+### 11.23.7 — Filtres, ordre et limites
+- La comparaison renforce la nécessité de distinguer filtre d'inutilité, score de move, probabilité et contexte cible. Par exemple, -20 pour soin à PV max, -6 à partir de 85 %, refus de switch si tous les moves sont inefficaces et score de Memento dernier Pokémon ne sont pas une même mécanique.
+- Le guide ne définit pas le scheduler de tour, le moment de revalidation des choix, la résolution des K.-O. simultanés, ni les effets d'un switch ou d'un changement de cible sur une action déjà sélectionnée.
+- Aucun code exécuté ; aucun test moteur, fixture, benchmark ou test de comportement effectué. Lecture statique uniquement.
+
+### 11.23.8 — Conséquence profils
+- Type 2 : suivre les valeurs explicites du guide (dont soin solaire 67 %, conditions de soin, Memento, Taunt/Encore) et conserver SOURCE_CONFLICT sur la portée du switch en doubles.
+- Type 1 : aucune simplification choisie ; la dérivation reste postérieure à la stabilisation Type 2.
+- Les données d'équipes, sets, movesets et roster Sunset Arise manquent toujours ; aucune transposition automatique des données Run & Bun.
