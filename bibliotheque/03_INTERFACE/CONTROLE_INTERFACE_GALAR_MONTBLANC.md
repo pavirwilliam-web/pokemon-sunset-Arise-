@@ -399,3 +399,27 @@ Le fichier `text_window/name_box.png` a été récupéré, mais n'a pas pu être
 - Aucun élément n'a été supprimé, remplacé ou retouché. Les ressources restent dans leur emplacement d'origine.
 
 **Statut actualisé :** quelques composants supplémentaires ont été inspectés visuellement ; le contrôle global de l'interface reste en cours et aucune famille complète n'est encore déclarée prête pour le moteur web/Android.
+
+
+## Inspection visuelle — planches principales, cartouche de nom et wallpapers PC
+
+Nouvelle passe effectuée directement sur les fichiers du dépôt :
+
+| Famille | Fichier | Dimensions | Résultat du contrôle |
+|---|---|---:|---|
+| PC | `pokemon_storage/swsh/tiles.png` | 128 × 48 px | Planche horizontale de fragments/tuiles, pas un écran PC complet. |
+| Résumé | `summary_screen/swsh/tiles.png` | 128 × 192 px | Planche verticale de fragments graphiques et indicateurs, pas une page complète. |
+| Dialogue | `text_window/name_box.png` | 40 × 24 px | Petit cartouche arrondi à bordure verte et intérieur sombre ; fragment seulement. |
+| PC | 20 fichiers `pokemon_storage/swsh/wallpapers/*.png` | Base : 128 × 24 px ; variantes typées : hauteur 8 px, largeurs variables de 24 à 112 px | Tous les motifs ont été ouverts ; bandes pixelisées décoratives, à répéter/assembler selon le rendu original. |
+
+Les 20 wallpapers sont : base, Bug, Dark, Dragon, Electric, Fairy, Fighting, Fire, Flying, Ghost, Grass, Ground, Ice, Normal, Poison, Psychic, Rock, Steel, Stellar et Water. Leur inspection confirme une variété de motifs et de couleurs, mais pas encore leur répétition ni leur rendu final sur une boîte complète. Ils restent décoratifs ; les noms de types ne valident aucune mécanique associée.
+
+### Bilan de progression de cette passe
+
+- Les planches principales du PC et du résumé sont désormais ouvertes ; leur assemblage doit encore être compris avec la démonstration Montmoguri.
+- Les trois PNG de dialogue recensés ont été ouverts, dont `name_box.png` qui était auparavant illisible.
+- Les 20 wallpapers PC ont tous été ouverts et leurs dimensions contrôlées.
+- Les ressources originales n'ont pas été modifiées, remplacées ou supprimées.
+- Les écrans PC, résumé et dialogue ne sont toujours pas validés comme écrans complets ; aucune compatibilité navigateur/Android n'est certifiée.
+
+**Prochaine étape de contrôle :** inspecter les PNG restants du dossier PC individuellement, puis poursuivre sur les autres familles en s'appuyant sur les captures de démonstration Montmoguri et les captures officielles Sword/Shield. La base Montmoguri reste conservée ; les captures officielles servent uniquement à guider les améliorations.
