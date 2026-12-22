@@ -492,3 +492,18 @@ Ces captures sont des références visuelles de jeux Pokémon protégés ; elles
 5. Les démonstrations Montmoguri de la page Team Aqua sont des références de rendu par famille. Il reste à rapprocher chaque capture de démo du PNG exact correspondant, sans attribuer de fonction non démontrée à un fragment.
 
 **Statut de cette passe :** références officielles identifiées et comparaison fonctionnelle des menus principal, équipe, PC et résumé documentée. La revue visuelle détaillée des captures Montmoguri elles-mêmes doit encore être faite capture par capture ; aucun nouvel asset n'a été importé et aucune ressource originale n'a été modifiée.
+
+
+## Rectification du niveau de preuve — captures de démonstration Montblanc
+
+La page GitHub originale Feature Branches a été ouverte directement après la version miroir. Elle confirme les sections Montblanc suivantes : SwSh Summary Screen, SwSh Party Menu, SwSh Message Box et Party Menu PC Access, avec des images de démonstration nommées dans le contenu de la page. La version miroir et l'extraction textuelle de GitHub affichent toutefois uniquement les noms/alt-text des images (par exemple `swsh_summary_screen_demo_1`, `swsh_party_screen_demo_1`) sans rendre les captures elles-mêmes consultables dans ce flux. Le stockage PC et le sac sont bien répertoriés dans la version miroir de la page, mais leurs images ne sont pas non plus rendues par l'extraction consultée.
+
+**Rectification importante :** la comparaison décrite plus haut des compositions PC/équipe/résumé doit être considérée comme une analyse de structure fonctionnelle des captures officielles et des descriptions de démonstration, et non comme une comparaison visuelle pixel par pixel des captures Montblanc. Les captures Montblanc n'ont pas encore été examinées visuellement une par une dans cette passe. Ne pas en déduire des détails de couleurs, de proportions ou de placement qui ne sont pas visibles dans les fichiers inspectés.
+
+### Référence de démonstration à ouvrir manuellement si l'extraction d'images reste indisponible
+
+Page originale GitHub (avec les images intégrées dans l'interface GitHub) : https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches
+
+La page décrit explicitement les réalisations Montblanc comme des « demakes » des interfaces Pokémon Sword/Shield. Les images sont nommées pour le résumé (3), le menu équipe (3), le dialogue (1), l'accès PC depuis l'équipe (1) ; la version miroir répertorie également le stockage PC (3) et le sac (3). Les noms d'images identifient les captures à retrouver, mais ne constituent pas eux-mêmes une preuve visuelle de leur contenu.
+
+**Statut :** comparaison visuelle directe Montblanc ↔ captures officielles en attente d'accès effectif aux images. Aucune nouvelle décision esthétique ni modification d'assets n'est prise sur la base de captures non vues.
