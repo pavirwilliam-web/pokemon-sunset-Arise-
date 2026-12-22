@@ -964,3 +964,35 @@ La portée en doubles n'est pas suffisamment détaillée par cette formulation a
 10. Répéter les cas avec changement forcé, redirection multiple et effets de terrain, une fois les règles de scheduler B2 disponibles.
 
 **Statut :** SOURCE_VERIFIED au niveau de la feuille Post-KO pour le scoring d'entrée et le départage par ordre d'équipe ; SOURCE_VERIFIED au niveau du guide pour l'évaluation initiale des couples move-cible en double ; UNKNOWN pour le verrouillage, l'annulation, le retargeting, le recalcul après K.-O./redirection et la coordination multi-slots. Les sources consultées sont une transcription non exhaustive du scoring et une feuille de switch-in séparée, pas le code source runtime. Probes proposées, non exécutées ; aucun code, fixture, benchmark ou test moteur créé/exécuté.
+
+
+#### 11.16 — Coordination des deux acteurs alliés en combat double
+
+**Question auditée :** le guide Run & Bun 1.07 décrit-il une allocation conjointe des actions des deux Pokémon alliés, notamment pour éviter que les deux attaquent la même cible alors qu'une répartition serait préférable ?
+
+**Conclusion documentaire : UNKNOWN / NOT ESTABLISHED.** Le guide indique qu'en double l'IA calcule le score de chaque move sur chaque cible possible et choisit le couple move-cible ayant le meilleur score. Cela établit une sélection par couple move-cible. Le texte ne précise pas si ce calcul est exécuté séparément pour chaque acteur allié, si le premier choix est réservé avant le calcul du second, ni si une fonction compare conjointement les deux plans d'action.
+
+| Élément observé | Preuve 1.07 | Ce que cela permet de conclure | Ce que cela ne prouve pas |
+|---|---|---|---|
+| Sélection move-cible | Chaque move est évalué contre chaque cible possible ; le couple de score maximal est choisi. | La cible fait partie de l'évaluation tactique en double. | Une optimisation conjointe des deux acteurs alliés ou une pénalité de double ciblage. |
+| Helping Hand / Follow Me | Score de base +6 ; le guide dit que l'IA n'utilise pas ces moves si son partenaire utilise aussi « this move » ou utilise un move de statut. | Il existe au moins un filtre de compatibilité qui consulte l'action du partenaire. | La portée exacte de « this move », la coordination générale des attaques, ou le mécanisme de réservation/synchronisation des choix. |
+| Coaching | Le score dépend des stages d'Attaque et de Défense du partenaire ; la branche double tient compte de Contrary. | L'état du partenaire peut modifier le score d'une action de soutien. | Un calcul de la meilleure paire d'actions des deux alliés. |
+| Tailwind / Trick Room | La condition de score examine si l'IA ou son partenaire est plus lent qu'un Pokémon joueur actif. | Une utilité collective liée à la vitesse de l'équipe est prise en compte. | Une allocation coordonnée des attaques ou un ordre de décision entre partenaires. |
+| Earthquake / Magnitude | Des modificateurs dépendent de l'exposition du partenaire allié ; réduction selon certains types si le partenaire est touché. | Le risque de dégâts alliés intervient dans une branche spécifique. | Un filtre universel de sécurité alliée ou une recherche globale de la meilleure combinaison d'actions. |
+| Shadow Sneak / Aqua Jet / Ice Shard ; Fling ; Role Play | Des bonus dépendent de Weakness Policy ou de la capacité du partenaire. | Des synergies inter-Pokémon spécifiques sont codées dans le scoring. | Une stratégie générique d'enchaînement ou d'allocation des cibles. |
+| Attaques de zone / baisses de stats | Le guide ajoute certains bonus en double à des familles déterminées (par exemple Icy Wind/Electroweb ou certaines baisses). | Les effets de zone bénéficient de branches ciblées, move par move. | Un bonus spread universel ni une comparaison complète entre attaque de zone et deux attaques ciblées. |
+
+**Point central :** les vérifications « partenaire utilisé / partenaire affecté / partenaire bénéficiaire » sont des dépendances locales de certaines branches. Elles ne suffisent pas à inférer que l'IA évite le surciblage, qu'elle distribue les attaques selon les K.-O. attendus, ou qu'elle choisit simultanément les deux commandes en maximisant leur résultat combiné.
+
+**Sources et niveau de preuve :** les deux copies Scribd consultées sont des transcriptions du même guide Croven 1.07, non deux implémentations indépendantes. Le guide se déclare non exhaustif et ne constitue pas le code source du runtime. L'article communautaire Rebit sur les doubles conseille aux joueurs de comparer concentration et répartition des attaques ; il s'agit d'un conseil tactique destiné au joueur, pas d'une preuve du comportement interne de l'IA. Aucun résultat expérimental n'est utilisé ici.
+
+**Probes documentaires / runtime à réserver à une validation autorisée :**
+1. Deux acteurs IA disposent chacun d'une attaque pouvant mettre la cible A K.-O. ; vérifier si les deux sélectionnent A ou si le second tient compte de la première sélection.
+2. Refaire le cas avec A survivant à une attaque, puis comparer à une cible B qui serait mise K.-O. par le second acteur.
+3. Comparer les scores individuels des couples move-cible à une éventuelle décision conjointe ; rechercher une pénalité de surciblage ou un bonus de répartition.
+4. Faire varier la première action alliée entre attaque, statut, Helping Hand et Follow Me ; vérifier exactement le filtre de compatibilité du partenaire.
+5. Comparer une attaque ciblée et une attaque de zone en présence de deux adversaires, puis en présence d'un partenaire exposé aux dégâts alliés.
+6. Tester une redirection, une cible mise K.-O. avant résolution et une action du partenaire qui modifie le terrain ; distinguer sélection initiale, réservation et résolution.
+7. Répéter avec deux slots IA simultanément actifs et avec remplacement après K.-O. ; le scheduler et l'ordre de décision doivent être identifiés séparément.
+
+**Statut :** SOURCE_VERIFIED pour l'évaluation initiale des couples move-cible et pour les branches particulières sensibles au partenaire ; UNKNOWN pour l'optimisation conjointe, l'évitement du double ciblage, la réservation de l'action du premier partenaire, l'ordre de calcul des deux acteurs et la replanification. SOURCE_PARTIAL pour Helping Hand / Follow Me, dont le filtre est publié mais la portée exacte reste ambiguë. Probes non exécutées. Aucun comportement de coordination générale n'est adopté pour Sunset Arise sur la seule base de ce guide.
