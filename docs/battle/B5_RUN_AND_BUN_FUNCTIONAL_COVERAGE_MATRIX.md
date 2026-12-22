@@ -318,3 +318,28 @@ Sources de recoupement :
 | Movesets, talents, objets, espèces et rencontres applicables | CONTENT_PENDING tant que les fiches de contenu ne sont pas livrées. |
 
 **Conclusion :** la passe rend le parcours de décision et plusieurs calculs vérifiables plus lisibles sans dupliquer la trace technique P2. Elle n'autorise aucune affirmation de reproduction exacte du runtime Run & Bun, aucun coefficient Sunset Arise et aucune classification NOT_APPLICABLE_CONTENT sans preuve de contenu.
+
+
+### 11.7 Divergences identifiées entre les deux transcriptions du guide
+
+Les copies Scribd consultées sous les identifiants 704690038 et 904097426 portent le même titre, la même attribution à Croven et le même texte introductif. Elles ne constituent donc pas deux implémentations indépendantes ; elles permettent toutefois de repérer des divergences de transcription/contenu qu'il serait incorrect de fusionner silencieusement.
+
+| Sujet | Copie 704690038 | Copie 904097426 | Traitement documentaire |
+|---|---|---|---|
+| Switch volontaire / doubles | Énonce les conditions du switch volontaire sans limiter explicitement le passage aux combats simples ; ne précise pas dans ce passage l'exception Perish Song. | Précise « Single Battles only » et indique qu'en double l'IA ne switch pas sauf cas rares tels que Perish Song ; signale aussi un bug dans l'évaluation du deuxième critère de remplaçant. | SOURCE_CONFLICT sur le périmètre du format et le bug décrit. Ne pas importer le bug comme comportement souhaité ni généraliser la règle au double sans arbitrage B5-DEC-07/08. |
+| Memento | Regroupe Memento avec Explosion, Self-Destruct et Misty Explosion ; applique le barème sacrificiel lié aux PV de l'IA : +10 sous 10 %, +8/+0 sous 33 %, +7/+0 sous 66 %, puis +7/+0 avec faible probabilité ; les conditions « Boom move » sont communes. | Donne à Memento une section séparée : +16 sous 10 %, +14/+6 sous 33 %, +13/+6 sous 66 %, puis +13/+6 avec faible probabilité ; ajoute explicitement l'interdiction si l'IA est à son dernier Pokémon. | SOURCE_CONFLICT majeur. Les deux barèmes ne doivent pas être additionnés ni fusionnés. La branche Memento fidèle est NEEDS_SOURCE / OWNER_PENDING tant que le propriétaire n'a pas choisi la transcription de référence ou demandé une autre preuve. |
+| Moves de poison | Dans la branche conditionnelle (~38 %, sans K.-O.), le bonus +2 dépend de la cible empoisonnable au-dessus de 20 % PV, de l'absence d'attaques offensives chez le joueur et de la présence chez l'IA de Hex, Venom Drench, Venoshock ou Merciless. | Même branche de base (~38 %, sans K.-O.), mais décrit +1 si la cible n'a pas d'attaque offensive, puis +2 si l'IA possède Hex, Venom Drench ou Merciless ; sinon +1. Venoshock n'est pas cité dans cette liste de synergie. | SOURCE_CONFLICT sur le seuil de score, la condition et la liste de synergies. Garder deux lectures distinctes ; ne pas supposer que Venoshock est un oubli ou une suppression volontaire. |
+| Paralysie / Zap Cannon | La liste regroupe Thunder Wave, Stun Spore, Glare, Nuzzle et Zap Cannon dans la même famille de score +8/+7. | La liste regroupe Thunder Wave, Stun Spore, Glare et Nuzzle, sans Zap Cannon dans cet en-tête. | SOURCE_CONFLICT / CONTENT_PENDING pour Zap Cannon. La présence de Zap Cannon dans un en-tête de guide ne prouve pas son existence dans le roster Sunset Arise. |
+
+**Décision de méthode :**
+1. Conserver la copie 704690038 et la copie 904097426 comme deux transcriptions du même document attribué à Croven, sans leur attribuer un statut d'implémentations indépendantes.
+2. Ne choisir aucune variante par simple préférence ou par ordre de publication Scribd.
+3. Marquer les branches Memento, Poison, Zap Cannon et switch double comme SOURCE_CONFLICT ou NEEDS_SOURCE jusqu'à preuve/arbritrage.
+4. Pour le profil fidèle documentaire, définir explicitement la transcription retenue et ses exceptions avant de créer des fixtures ; ne pas présenter une fusion des deux copies comme la fidélité à une version unique.
+5. Pour le profil inspiré, ces divergences ne sont pas résolues par défaut : le propriétaire doit décider si ces branches sont exclues, simplifiées ou reprises après clarification.
+
+**Références de comparaison :**
+- [Copie 704690038 — sections Memento, paralysie et Poison](https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07).
+- [Copie 904097426 — sections Switch AI, Memento, paralysie et Poison](https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07).
+
+Ces différences renforcent le statut non exhaustif et non-runtime du guide. Aucune branche conflictuelle n'est déclarée applicable à Sunset Arise et aucune valeur n'est adoptée.
