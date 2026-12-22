@@ -104,6 +104,25 @@ Total vérifié : 11 PNG + 11 BIN + 1 PAL = 23 fichiers.
 
 **Limite importante :** les PNG du résumé n'ont pas été visualisés. Il s'agit d'un inventaire de présence et de noms de fichiers, pas d'une validation graphique. Dimensions, transparences, qualité pixel art, lisibilité et correspondance exacte avec chaque écran restent à vérifier.
 
+
+## Contrôle des fenêtres de dialogue — inventaire du dépôt
+
+Cinquième lot : `assets/ui/galar/montmoguri/graphics/text_window/`.
+
+Le dépôt contient 4 fichiers dans cette famille :
+- `message_box.png` : candidat de cadre de dialogue principal ;
+- `name_box.png` : candidat de cartouche de nom/intervenant ;
+- `swsh/1.png` : ressource graphique complémentaire de la variante Sword/Shield ;
+- `message_box.bin` : données graphiques du moteur GBA source, à ne pas charger directement dans la version web/Android.
+
+**Décision provisoire :**
+- Garder `message_box.png`, `name_box.png` et `swsh/1.png` comme candidats à examiner et adapter.
+- Prévoir une fenêtre de dialogue redimensionnable, le nom du personnage si nécessaire, le texte français, les choix de réponse, l'indicateur de suite, et les états de progression/attente.
+- Vérifier la lisibilité sur téléphone, le contraste, les marges, la vitesse d'affichage du texte et la zone tactile.
+- Ne pas considérer ces images comme un système de dialogue complet : elles ne fournissent ni texte, ni logique de conversation, ni navigation entre choix.
+
+**Limite importante :** les trois PNG n'ont pas été visualisés pendant ce contrôle. Le classement repose uniquement sur la présence, les noms et les chemins des fichiers. Les dimensions, transparences, qualité, apparence et assemblage restent à vérifier.
+
 ## Compatibilité technique
 
 | Format / famille | Résultat | Suite nécessaire |
