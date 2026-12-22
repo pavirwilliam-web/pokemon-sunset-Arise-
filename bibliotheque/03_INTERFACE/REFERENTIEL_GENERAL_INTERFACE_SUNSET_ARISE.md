@@ -1,0 +1,118 @@
+# Référentiel général de l’interface — Pokémon Sunset Arise
+
+Date du contrôle : 22 décembre 2026  
+Branche contrôlée : `main`  
+Référence visuelle principale : interface Galar / Sword & Shield reproduite par Montmoguri (Montblanc).  
+Complément de ressources : Pokémon Z v2.19.
+
+## Décision de référence
+
+L’interface Galar/Montmoguri reste la base visuelle principale de Sunset Arise. Pokémon Z n’est pas un remplacement : il sert à compléter les familles d’écrans et les composants absents de la reproduction Galar. Les deux inventaires sont réunis dans ce référentiel pour guider la future interface du jeu.
+
+Les ressources binaires restent dans leurs dossiers `assets/` respectifs afin d’éviter les duplications. Ce document est le point d’entrée de la bibliothèque Interface.
+
+## 1. Audit Galar/Montmoguri : présence confirmée
+
+Le contrôle du dépôt confirme que `assets/ui/galar/montmoguri/` est toujours présent avec **122 fichiers** :
+- 71 PNG ;
+- 48 BIN ;
+- 3 PAL.
+
+L’inventaire de référence est `bibliotheque/03_INTERFACE/INVENTAIRE_INTERFACE_GALAR.md`. Le contrôle détaillé est `CONTROLE_INTERFACE_GALAR_MONTBLANC.md`.
+
+| Famille Galar | Ressources repérées | État / limite |
+|---|---:|---|
+| Sac | 13 | Composants présents ; écran et interactions à reconstruire |
+| Chiffres et flèches | 5 | Présents ; couverture typographique complète à vérifier |
+| Interface commune | 6 | Curseur, catégories, statuts, quantité |
+| Popup de carte | 1 | Présente ; composition complète non fournie |
+| Équipe | 13 | Composants présents ; écran complet à reconstruire |
+| PC / stockage | 56 | Composants et fonds présents ; écran complet à reconstruire |
+| Résumé Pokémon | 23 | Composants présents ; éléments Dynamax/Téra/concours écartés selon les décisions du projet |
+| Fenêtres de texte | 4 | Cadres présents ; logique de dialogue à construire |
+| Types | 1 | Icônes de types présentes |
+| **Total** | **122** | |
+
+### Absences ou limites Galar déjà relevées
+
+- Aucun HUD d’exploration dédié et complet n’a été identifié.
+- Aucun écran de combat Galar complet n’est confirmé dans le pack importé.
+- Aucun écran complet de Pokédex n’est confirmé.
+- Les écrans titre, sauvegarde/chargement, paramètres, multijoueur et échanges ne sont pas couverts par l’inventaire Galar identifié.
+- Les ressources sont surtout des fragments, planches, tuiles et composants ; elles ne constituent pas des écrans web prêts à l’emploi.
+- Les fichiers BIN/PAL proviennent du moteur GBA et ne doivent pas être chargés directement dans le client web/Android.
+- Les éléments liés à la Téracristallisation sont exclus. La présence de ressources Dynamax/Gigamax ou concours ne vaut pas adoption de ces mécaniques.
+
+## 2. Audit Pokémon Z : ressources déjà présentes dans le dépôt
+
+Le manifeste `assets/pokemon-z/IMPORT_MANIFEST.json` contient **10 120 entrées** :
+- 6 282 classées historiquement dans le compartiment `interface` ;
+- 3 628 dans `items` ;
+- 210 dans `world`.
+
+Attention : le compartiment historique `interface` contient aussi des ressources qui ne sont pas des composants d’interface utilisateur. Le détail des 6 282 entrées est :
+
+| Famille source Pokémon Z | Fichiers | Classement fonctionnel |
+|---|---:|---|
+| Battlers | 5 659 | Sprites Pokémon de combat ; à classer dans les ressources Pokémon/combat, pas dans l’interface UI |
+| Battlebacks | 149 | Fonds et bases de combat ; ressources de présentation du combat |
+| Pictures | 322 | Composants d’écrans et images UI ; à examiner et sélectionner par écran |
+| Windowskins | 118 | Cadres de fenêtres, dialogues et variantes |
+| Animations | 12 | Animations/effets ; ressources de combat, pas des composants UI génériques |
+| Characters | 16 | Sprites de personnages ; à classer dans personnages/overworld |
+| Transitions | 6 | Transitions visuelles d’écran/combat |
+| **Total compartiment historique** | **6 282** | Classification à affiner ; ne pas assimiler ce total à 6 282 composants UI |
+
+Les ressources Pokémon Z sont présentes sous `assets/pokemon-z/interface/`, les objets sous `assets/pokemon-z/items/` et les éléments de monde sous `assets/pokemon-z/world/`. Le manifeste conserve les chemins source et les dimensions.
+
+## 3. Complément des manques Galar avec Pokémon Z
+
+Le dépôt contient déjà des familles Pokémon Z utiles pour compléter les absences repérées dans Galar :
+
+| Besoin identifié dans l’audit Galar | Ressources Pokémon Z disponibles | Décision de couverture |
+|---|---|---|
+| HUD / indicateurs et composants d’exploration | Images de `Pictures/` à examiner ; aucune couverture HUD complète ne peut être affirmée par le seul nom des fichiers | Complément candidat ; valider visuellement les éléments de HUD et leurs états |
+| Interface de combat | `Pictures/` contient notamment des éléments de commandes, boutons, panneaux et messages de combat ; `Battlebacks/` contient fonds et bases | Complément graphique important ; assembler et contrôler les écrans et variantes |
+| Pokédex | Ressources de menu Pokédex présentes dans `Pictures/` | Candidat présent ; vérifier les pages, listes, détails, formes et navigation |
+| Écran titre / menus | Menus, curseurs, images et transitions dans `Pictures/`, `Windowskins/` et `Transitions/` | Candidats présents ; inventorier les écrans complets et adapter |
+| Sac | Série de ressources `bag`, fonds, sélections et curseurs dans `Pictures/` | Complément candidat au sac Galar ; ne remplacer aucun composant Galar sans comparaison |
+| Équipe / sélection Pokémon | Fonds, panneaux, barres PV et états de sélection dans `Pictures/` | Complément candidat à l’équipe Galar |
+| PC / stockage | Ressources de boîtes et de sélection dans `Pictures/` | Complément candidat ; comparer avec le PC Galar déjà richement doté |
+| Dialogues / fenêtres | `Windowskins/` fournit plusieurs cadres et variantes | Complément de cadres ; choisir une famille cohérente et éviter le mélange arbitraire |
+| Sauvegarde, paramètres, multijoueur, échanges | Des images génériques peuvent exister, mais aucun écran fonctionnel complet n’est certifié par le manifeste seul | À confirmer par inspection visuelle des images ; ne pas déclarer ces écrans couverts sans preuve |
+| Fonds et transitions de combat | `Battlebacks/` et `Transitions/` | Ressources présentes ; sélection esthétique et compatibilité à faire |
+
+### Règles de sélection
+
+1. Galar/Montmoguri conserve la priorité visuelle pour le sac, l’équipe, le PC, le résumé, les fenêtres et les éléments communs déjà validés.
+2. Pokémon Z complète les familles absentes et fournit des composants supplémentaires lorsque Galar est incomplet.
+3. Ne pas remplacer un écran Galar complet ou un composant validé par un élément Pokémon Z sans comparaison visuelle.
+4. Ne pas importer les 5 659 battlers, les 16 sprites Characters ou les 12 animations comme éléments d’interface : leur catégorie fonctionnelle est différente.
+5. Ne pas adopter la Téracristallisation. Ne pas activer Dynamax/Gigamax par simple présence de fichiers.
+6. Conserver les crédits et les conditions de chaque source.
+7. Les images restent des ressources sources ; la composition, la navigation, les interactions, les données dynamiques, les états tactiles et le responsive seront implémentés séparément.
+
+## 4. Répartition de la bibliothèque et chemins de référence
+
+- Galar/Montmoguri : `assets/ui/galar/montmoguri/`
+- Pokémon Z — images historiquement classées interface : `assets/pokemon-z/interface/`
+- Pokémon Z — objets : `assets/pokemon-z/items/`
+- Pokémon Z — monde : `assets/pokemon-z/world/`
+- Inventaire Galar : `bibliotheque/03_INTERFACE/INVENTAIRE_INTERFACE_GALAR.md`
+- Contrôle Galar : `bibliotheque/03_INTERFACE/CONTROLE_INTERFACE_GALAR_MONTBLANC.md`
+- Manifeste Pokémon Z : `assets/pokemon-z/IMPORT_MANIFEST.json`
+- Documentation Pokémon Z : `bibliotheque/03_INTERFACE/pokemon-z/README.md`
+
+Aucun fichier binaire n’est dupliqué dans la bibliothèque documentaire. Ce référentiel rassemble les deux audits et indique les chemins canoniques des ressources.
+
+## 5. Statut réel
+
+- Audit Galar existant : **retrouvé et toujours présent** ; ses 122 fichiers sont encore dans le dépôt.
+- Import Pokémon Z : **10 120 ressources répertoriées** dans son manifeste, dont 6 282 dans le compartiment historique interface.
+- Complément graphique : **ressources candidates présentes**, particulièrement pour le combat, les fenêtres, les menus, les transitions, le sac, l’équipe et le Pokédex.
+- Audit visuel exhaustif de chaque composant Pokémon Z : **pas encore certifié**. Le manifeste prouve la présence des fichiers et leurs chemins, pas leur rôle exact ni leur qualité.
+- Interface finale Sunset Arise : **pas encore assemblée ni raccordée au moteur**. Ce document fixe la référence et le plan de sélection ; il ne prétend pas que les écrans fonctionnels sont terminés.
+
+## 6. Prochaine étape technique
+
+Effectuer l’inspection visuelle systématique des 322 images `Pictures/`, des 118 `Windowskins/`, des 6 transitions et des 149 fonds de combat. Produire une liste fichier par fichier des composants réellement utiles, puis corriger le classement des catégories mal étiquetées dans l’import Pokémon Z. Ensuite, sélectionner les compléments manquants et préparer les compositions d’écran de Sunset Arise sans dupliquer les binaires sources.
