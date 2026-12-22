@@ -1,0 +1,55 @@
+name: BUILD_POKEMON_INDIVIDUAL_RESOURCE_LIBRARY
+
+on:
+  push:
+    paths:
+      - "scripts/pokemon/build_individual_resource_library.py"
+      - ".github/workflows/build-pokemon-individual-resource-library.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pokemon-individual-resource-library
+  cancel-in-progress: false
+
+jobs:
+  build-individual-manifests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate 1,025 individual resource manifests
+        run: python scripts/pokemon/build_individual_resource_library.py
+      - name: Commit manifests without force push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/01_POKEMON/INDIVIDUELS/
+          if git diff --cached --quiet; then
+            echo "No manifest changes."
+            exit 0
+          fi
+          git commit -m "Create individual resource manifests for National Dex 001-1025"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Individual Pokémon resource manifests published."
+              exit 0
+            fi
+            echo "Push race on attempt ${attempt}; retrying safely."
+          done
+          echo "Could not publish after three safe attempts."
+          exit 1
