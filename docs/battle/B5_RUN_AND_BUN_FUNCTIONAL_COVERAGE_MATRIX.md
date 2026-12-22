@@ -2703,3 +2703,128 @@ En doubles, Haze touche les quatre Pokémon actifs, y compris le partenaire du l
 **Conclusion IA2 :** les boosts affichés, les boosts utilisés pour un calcul particulier et les boosts qui subsisteront après l'action sont trois états conceptuellement distincts. Le moteur Gen 9 les traite par des événements différents. Tant que le runtime Run & Bun n'est pas observé, ces mécanismes restent des références de comparaison, pas des règles à attribuer à son IA.
 
 **Statuts :** code Gen 9 lu, non exécuté ; Run & Bun = SOURCE SILENT / runtime UNKNOWN ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code du jeu, asset, fixture ou fichier P2 modifié.
+
+
+
+## 11.60. Tranche 28 — pipeline de calcul des dégâts : statistiques, puissance, multiplicateurs et immunités
+
+**Question :** quelles étapes produisent le dégât final, dans quel ordre, et à quels endroits les capacités, objets, statuts, météo, STAB et types interviennent-ils ? Cette tranche établit une référence mécanique Gen 9 et la confronte aux éléments documentés de Run & Bun ; elle ne transforme pas cette référence en preuve du runtime Run & Bun.
+
+### A. Sources et périmètre
+
+Lecture statique de `smogon/pokemon-showdown`, révision épinglée `afbe26a9c78cc285ce394a07bd4b69607ef8b91b` :
+- `sim/battle-actions.ts`, blob `beb3911089a6936465f7180f47d0f12f1283c4b3`, méthode `getDamage` / `modifyDamage`, notamment lignes 1643–1898 ;
+- `sim/battle.ts`, blob `84f14a50c71cb2ded7e26fc62da597e8e9210da5`, événements, calcul et modification des statistiques ;
+- `data/abilities.ts`, blob `49bb1d4d99f58fe8a90788d9c9d7c561aca66b9e` ;
+- `data/items.ts`, blob `1d916a98c255ec498cbd723b377e1043e4e3b6c2` ;
+- `data/conditions.ts`, blob `c72966a4110abfda861a2867de2e36dfd77e9bbd` ;
+- `data/moves.ts`, blob `dbcab2f1ef6d02bee371d669c858410693e734dd`.
+
+Lecture statique uniquement ; aucun test moteur ni benchmark n'a été exécuté. Les règles ci-dessous sont celles du code de référence épinglé, pas une assertion que toutes ces mécaniques sont présentes dans Sunset Arise.
+
+### B. Préconditions et exceptions au calcul standard
+
+Avant la formule ordinaire, `getDamage` :
+1. résout l'objet mouvement et ses variantes ;
+2. vérifie `target.runImmunity(move)` ; un échec arrête le calcul avec un échec de mouvement ;
+3. traite à part les OHKO, les dégâts calculés par callback, les dégâts fixes et les dégâts égaux au niveau ;
+4. obtient la catégorie effective du mouvement et sa puissance de base, éventuellement calculée par `basePowerCallback`.
+
+Ces voies spéciales ne doivent pas être forcées dans la formule standard. Une immunité n'est pas une résistance : l'immunité interrompt le chemin de dégâts, tandis qu'une résistance est un modificateur appliqué après le calcul de base et le STAB. Des capacités telles que Water Absorb ou Flash Fire peuvent aussi annuler/absorber une attaque via leurs événements d'immunité ou de hit ; ce traitement est distinct d'un multiplicateur de résistance.
+
+### C. Puissance effective et coup critique
+
+Après la puissance issue du mouvement/callback :
+- le moteur détermine le ratio de critique et effectue le tirage éventuel ; le critique est donc établi avant l'événement `BasePower` ;
+- l'événement `BasePower` applique les modificateurs de puissance provenant du mouvement, des capacités, objets et conditions ; la puissance est ensuite bornée à au moins 1 dans le chemin ordinaire ;
+- des règles de puissance particulières peuvent intervenir, notamment le plancher Tera à 60 dans les conditions précises codées pour les mouvements de faible puissance.
+
+Exemples de handlers observés :
+- **Technician** : +50 % si la puissance après le multiplicateur courant est au plus 60 ; priorité d'événement 30.
+- **Sheer Force** : +30 % (facteur codé 5325/4096) lorsque le mouvement est marqué comme renforcé par Sheer Force ; la capacité supprime également certains effets secondaires, ce qui constitue un effet distinct du bonus de puissance.
+- **Muscle Band / Wise Glasses** : +10 % de puissance pour la catégorie correspondante.
+- **Choice Band / Choice Specs** : +50 % à la statistique offensive correspondante, et non au champ de puissance du mouvement.
+- **Helping Hand**, certains terrains et les effets propres aux mouvements peuvent également modifier `BasePower`.
+
+Les événements de puissance ont des priorités et des règles d'empilement internes. Il ne faut donc pas additionner naïvement les pourcentages comme s'ils étaient tous appliqués dans un ordre arbitraire, ni déplacer un modificateur de statistique vers la puissance de base.
+
+### D. Statistiques offensives et défensives
+
+Le moteur choisit la statistique offensive et défensive à partir de la catégorie effective du mouvement, sauf surcharge explicite :
+- Physique : Attaque contre Défense ;
+- Spécial : Attaque Spéciale contre Défense Spéciale.
+
+Il lit les boosts de la statistique concernée. Sur critique, il ignore les baisses offensives de l'attaquant et les hausses défensives de la cible selon les drapeaux du moteur. Il calcule ensuite les statistiques avec les boosts retenus, puis déclenche les événements `ModifyAtk/ModifySpA` et `ModifyDef/ModifySpD`. Les capacités qui modifient directement les statistiques appartiennent à cette étape.
+
+Exemples :
+- Huge Power double l'Attaque ; Guts augmente l'Attaque de 50 % si le porteur a un statut ;
+- Blaze renforce l'Attaque ou l'Attaque Spéciale des mouvements Feu sous le seuil de PV défini ;
+- Thick Fat réduit de moitié la statistique offensive effective des mouvements Feu/Glace contre son porteur ;
+- Fur Coat double la Défense ;
+- Choice Band et Choice Specs agissent ici, sur la statistique offensive ;
+- Unaware et les règles d'ignorance de boosts doivent être traités dans le contexte de l'attaque, conformément à la tranche §11.59.
+
+La formule de base lue dans le code est, avec troncatures entières intermédiaires :
+`tr(tr(tr(tr(2 × niveau / 5 + 2) × puissance × Attaque) / Défense) / 50)`.
+Le moteur applique ensuite ses modificateurs de dégâts ; ce n'est pas encore le dégât final.
+
+### E. Ordre des modificateurs de dégâts observé en Gen 9
+
+Dans le chemin Gen 9 examiné, `modifyDamage` suit cet ordre général :
+1. ajoute 2 au dégât de base ;
+2. applique le modificateur de cible multiple (0,75 en double ordinaire ; 0,5 en free-for-all) ou, dans le cas distinct de Parental Bond, son modificateur propre ;
+3. déclenche `WeatherModifyDamage` ;
+4. applique le multiplicateur de critique (1,5 en Gen 6+ dans ce chemin) ;
+5. applique le facteur aléatoire ;
+6. applique le STAB, avec traitement spécial de Tera Stellar et l'événement `ModifySTAB` ;
+7. applique l'efficacité des types : chaque niveau positif double, chaque niveau négatif divise par deux avec troncature ; le résultat est borné dans la plage de typeMod prévue ;
+8. applique la réduction de brûlure aux dégâts physiques, sauf exceptions (Guts et règles propres à Facade) ;
+9. déclenche l'événement final `ModifyDamage` ;
+10. traite le contournement partiel de protection et les règles de dégâts minimum/troncature finale propres à la génération.
+
+L'ordre est un constat du code Gen 9. Il ne doit pas être transposé tel quel à d'autres générations ni résumé par un produit mathématique sans tenir compte des troncatures et des événements.
+
+### F. STAB, efficacité des types et modificateurs défensifs
+
+- STAB ordinaire : ×1,5 si le type du mouvement correspond à un type du lanceur ; Adaptability porte le STAB ordinaire à ×2 (ou modifie le cas STAB déjà à ×2 selon son handler).
+- Le STAB est calculé avant l'efficacité des types dans le chemin consulté.
+- L'efficacité est traitée par niveaux de typeMod, et non comme un unique booléen super efficace/résisté. Les doubles types et les effets de mouvements/capacités peuvent changer ce typeMod.
+- Delta Stream peut neutraliser une faiblesse Vol dans son contexte ; Tar Shot peut augmenter l'efficacité du Feu sur la cible. Les capacités d'immunité et les capacités qui modifient l'efficacité interviennent dans la résolution de type, pas comme une pénalité générique.
+- Solid Rock / Filter / Prism Armor (selon handlers disponibles) réduisent les dégâts super efficaces ; Multiscale réduit les dégâts lorsque le porteur est à ses PV maximum ; Ice Scales réduit les dégâts spéciaux ; Friend Guard protège un allié ; Tinted Lens double les dégâts résistés.
+- Thick Fat, Water Bubble et d'autres capacités modifient plutôt la statistique offensive dans l'étape précédente. Ne pas les confondre avec Solid Rock/Multiscale, qui modifient les dégâts plus tard.
+
+### G. Météo, brûlure et objets : étapes distinctes
+
+- Pluie : ×1,5 Eau et ×0,5 Feu ; soleil : ×1,5 Feu et ×0,5 Eau ; Hydro Steam bénéficie d'une règle spécifique sous soleil. Les climats primordiaux peuvent aussi bloquer certains mouvements avant le calcul de dégâts.
+- Brûlure : réduction ×0,5 dans l'étape de dégâts physiques observée, avec exceptions codées.
+- Life Orb : ×1,3 dans l'événement final `ModifyDamage`, après la vérification de dégâts minimum prévue par le pipeline ; le recul est un effet séparé après le mouvement.
+- Expert Belt : ×1,2 dans `ModifyDamage` si l'attaque est super efficace.
+- Choice Band/Specs : ×1,5 sur la statistique offensive, donc avant la formule de base.
+- Les objets Baies de réduction de type et capacités défensives ont leurs propres handlers de réduction et conditions (efficacité, Substitute, consommabilité, etc.). Leur présence dans le code ne garantit pas leur activation dans chaque situation.
+
+### H. Implications pour le prédicteur et l'IA
+
+Un calculateur fiable doit conserver au minimum :
+1. la voie de dégâts (standard, fixe, niveau, callback, OHKO) ;
+2. la catégorie, puissance initiale et puissance effective après callbacks/événements ;
+3. les statistiques de base, boosts stockés, boosts ignorés, puis statistiques modifiées ;
+4. le critique et son éventuel tirage ;
+5. le modificateur multi-cible ;
+6. la météo, le STAB, le typeMod détaillé et les immunités ;
+7. la brûlure et les modificateurs finaux ;
+8. les troncatures intermédiaires et les distributions aléatoires ;
+9. les effets post-dégâts (recul Life Orb, effets secondaires, déclenchements défensifs), séparés du montant infligé.
+
+Il faut calculer par cible en doubles : une même attaque de zone peut subir un modificateur multi-cible, mais chaque cible conserve ses propres statistiques, typeMod, immunités, capacités défensives et PV. Un seul « multiplicateur global » appliqué à toutes les cibles serait incorrect.
+
+### I. Confrontation à Run & Bun 1.07 et au calculateur secondaire
+
+- Le guide Run & Bun 1.07 décrit des décisions de scoring qui dépendent des dégâts estimés, des K.-O., de la vitesse et des ratios de dégâts. Les éléments déjà transcrits ne suffisent pas à établir l'ordre exact de toutes les opérations ci-dessus, les arrondis, les jets aléatoires, ni la couverture exhaustive des capacités/objets.
+- La documentation Post-KO exploite des dégâts/ratios, mais ne constitue pas à elle seule une spécification complète du moteur de dégâts.
+- Le Battle Planner communautaire et `rnb-calc-ultimate` restent des implémentations secondaires. Leur code peut aider à localiser les approximations, mais ne prouve ni la formule runtime de Run & Bun ni sa politique de scoring.
+- **Run & Bun : SOURCE PARTIAL pour l'usage de dégâts dans les décisions ; formule exacte, ordre interne, RNG, arrondis et couverture réelle des modificateurs : UNKNOWN.**
+- Le code Pokémon Showdown est une référence mécanique Gen 9 épinglée, pas une preuve que Run & Bun utilise le même moteur, ni une adoption automatique de ces règles pour Sunset Arise.
+
+**Conclusion IA2 :** séparer strictement puissance, statistiques, modificateurs de dégâts, type/effectiveness, immunité, RNG et effets post-hit. La formule de base seule ne suffit pas ; l'ordre et les troncatures font partie de la règle. Aucune formule ou capacité n'est adoptée pour Sunset Arise par cette comparaison.
+
+**Statuts :** Gen 9 = référence code lue statiquement ; Run & Bun = SOURCE PARTIAL / runtime UNKNOWN ; calculateur communautaire = SECONDARY_IMPLEMENTATION ; tests moteur et benchmark non exécutés. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code du jeu, asset, fixture ou fichier P2 modifié.
