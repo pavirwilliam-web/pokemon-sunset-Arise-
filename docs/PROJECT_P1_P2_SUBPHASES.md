@@ -308,3 +308,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P2.10 / B5 :** protocole de génération des fixtures numériques ajouté à `B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md` §8.6. Séparation vecteurs arithmétiques documentaires / fixtures de combat exécutables, statuts de preuve et gates, schéma de fixture, typage anti-double-comptage, gestion des frontières non résolues, RNG de test isolé et classement des 13 scénarios CMP. Seuls les calculs algébriques déjà publiés sont présentés comme vecteurs ; aucun état de combat ni oracle n'est inventé. Aucun script, test, benchmark ou runtime exécuté ; P1, contenu Gen 9 et banc moteur restent requis. P2.10 reste engagée et BA-06 partiel.
+
+
+- **2026-12-22 — P2.10 / B5 :** registre initial V0 des vecteurs numériques ajouté à `B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md` §15. Dix vecteurs arithmétiques offensifs isolent les issues +6/+8, K.-O. lent/rapide et talent conditionnel ; sept fiches spéciales préservent TOTAL_OVERRIDE, EXCLUSION ou cumul inconnu. Les seuils ambigus restent des probes sans oracle ; le paquet n'a ni état de combat, ni profil approuvé, ni exécution. Les références sources internes sont identifiées, mais l'attachement d'extraits externes exacts reste requis avant SOURCE_VERIFIED. P2.10 reste engagée, BA-06 partiel ; aucun test/benchmark/runtime.
