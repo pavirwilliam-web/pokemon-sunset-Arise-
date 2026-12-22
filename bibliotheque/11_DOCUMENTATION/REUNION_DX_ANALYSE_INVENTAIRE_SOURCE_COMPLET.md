@@ -144,3 +144,52 @@ Artifact : `reunion-dx-resource-reports`, run `50891967812`.
 Fichiers : `REUNION_DX_FULL_INVENTORY.csv`, `REUNION_DX_RESOURCE_REPORT.md`, `REUNION_DX_COMPATIBILITY.json`, `MEGA_DOWNLOAD_MANIFEST.json`.
 
 Les artifacts Actions expirent. Ce document conserve les constats et chiffres principaux dans la bibliothèque permanente.
+
+
+## 9. Audit Pokémon — correction de classement du staging (22 décembre 2026)
+
+La lecture directe du manifeste `assets/reunion-dx/staging/IMPORT_MANIFEST.json` corrige un point majeur : les catégories automatiques ne suivent pas les familles réelles des ressources.
+
+### Répartition réelle des 4 122 fichiers rangés dans `01_POKEMON`
+
+| Chemin source | Fichiers | Interprétation |
+|---|---:|---|
+| `Graphics/Pokemon/Icons/` | 1 547 | Icônes Pokémon standard |
+| `Graphics/Pokemon/Icons shiny/` | 1 459 | Icônes shiny |
+| `Graphics/Pokemon/Footprints/` | 1 030 | Empreintes |
+| `Graphics/EBDX/Transitions/` | 61 | Transitions d'apparition/espèce, pas sprites de combat |
+| Autres chemins (Pokédex, œufs, ombres, overlays, etc.) | 25 | Éléments annexes à reclasser par usage |
+| **Total** | **4 122** | |
+
+### Les sprites de combat sont rangés ailleurs
+
+Le manifeste contient **7 224 fichiers** sous `Graphics/EBDX/Battlers/`, tous classés `07_COMBATS_EFFETS`. Ils comprennent notamment des sous-dossiers `Back/` et des variantes de noms (formes, variantes et fichiers suffixés). Ils doivent être extraits de la catégorie « combats/effets » et audités comme ressources Pokémon de combat avant toute conclusion de couverture.
+
+Le compte de 7 224 fichiers n'est pas un compte d'espèces ni de formes : il peut inclure avant/arrière, variantes, doublons et ressources incomplètes. Il ne prouve donc pas une couverture complète.
+
+### Doublons internes détectés par SHA-256
+
+- Dans les 4 122 candidats de la catégorie Pokémon : **104 groupes** de hash identiques, totalisant **629 fichiers**.
+- Dans l'ensemble du staging raster : **896 groupes**, totalisant **2 536 fichiers** appartenant à un groupe de doublons exacts.
+- Exemple notable : plusieurs empreintes de Pokémon différents partagent exactement la même image. Il ne faut donc pas assimiler la présence d'un fichier par nom à une empreinte visuellement spécifique à l'espèce.
+- Les doublons entre chemins de familles différentes sont également possibles (ex. un même décor rangé dans Autotiles et Characters) : la catégorie source doit être corrigée sans supprimer l'original de provenance.
+
+### Décision provisoire par sous-famille
+
+| Sous-famille | Bibliothèque | Usage dans le jeu | Exclusion / réserve |
+|---|---|---|---|
+| Icônes standard | Conserver comme candidats | À comparer au fonds Gen 9 déjà présent et aux conventions PC/équipe | Ne pas remplacer automatiquement les icônes existantes |
+| Icônes shiny | Conserver comme candidats | À utiliser uniquement si la correspondance espèce/forme et la cohérence graphique sont vérifiées | Doublons et formes manquantes à auditer |
+| Empreintes | Conserver comme références | Usage secondaire éventuel ; pas une ressource de combat ni de Pokédex obligatoire | Les fichiers identiques entre espèces ne sont pas une preuve d'empreinte correcte |
+| Battlers EBDX avant/arrière | Reclasser dans la famille Pokémon de combat | Candidats prioritaires après contrôle des dimensions, animation, formes et compatibilité navigateur | Ne pas intégrer le moteur EBDX ni ses scripts/dépendances |
+| Transitions / images de Pokédex | Conserver séparément | Réutilisation possible comme effets ou références UI après comparaison de style | Ne pas les compter comme sprites d'espèces |
+
+### Contrôles encore nécessaires avant toute promotion
+
+1. Comparer les SHA-256 et noms normalisés avec **tout `assets/` et `bibliotheque/`**, en excluant le staging Re:Union lui-même de la cible, pour éviter l'auto-correspondance.
+2. Construire un index des Battlers par espèce, forme, avant/arrière, shiny, sexe et variantes ; distinguer le nombre de fichiers du nombre de paires réellement complètes.
+3. Contrôler les dimensions, transparences, grilles d'animation et nombre de frames par famille.
+4. Vérifier les formes officielles obligatoires ; selon la règle du projet, une espèce reste incomplète si une forme requise ou un élément obligatoire manque.
+5. Produire des planches de contact et une validation visuelle avant décision « usage jeu ».
+
+**Conclusion provisoire :** Re:Union apporte un volume conséquent d'icônes, d'empreintes et de Battlers EBDX, mais la classification actuelle masque la vraie répartition. Aucun des 7 224 Battlers n'est encore validé individuellement et aucun fichier n'est promu dans les assets de production à ce stade.
