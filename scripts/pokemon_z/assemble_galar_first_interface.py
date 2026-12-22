@@ -59,6 +59,16 @@ for family, paths in selected_by_family.items():
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         copied.append((family, src.as_posix(), dst.as_posix()))
+# Guard against a silent partial copy or accidental scope expansion.
+expected_count = sum(len(paths) for paths in selected_by_family.values())
+if len(copied) != expected_count or expected_count != 45:
+    raise RuntimeError(f"Unexpected UI complement count: {len(copied)} copied; expected exactly 45")
+missing_destinations = [dst for _, _, dst in copied if not (ROOT/dst).is_file()]
+if missing_destinations:
+    raise RuntimeError("UI complement copy incomplete: " + ", ".join(missing_destinations))
+forbidden_terms = ("tera", "terastal", "dynamax", "gigantamax")
+if any(any(term in src.lower() for term in forbidden_terms) for _, src, _ in copied):
+    raise RuntimeError("An excluded battle mechanic asset entered the selected UI complement set")
 doc = ["# Assemblage des compléments Pokémon Z", "", "Galar/Montmoguri reste la base principale. Les fichiers ci-dessous sont copiés en couche complémentaire ; aucun fichier Galar ni aucune source Z n’est remplacé ou supprimé.", "", f"**Total copié : {len(copied)} fichiers**", "", "| Famille | Fichiers |", "|---|---:|"]
 for family, paths in selected_by_family.items(): doc.append(f"| {family} | {len(paths)} |")
 doc += ["", "## Sources et destinations", ""]
