@@ -406,3 +406,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / effets de fin de tour, capacités et objets :** audit statique du Battle Planner communautaire épinglé, de son ordre d'effets de fin de tour, des statuts/météo/capacités, objets passifs/baies/orbes, hazards d'entrée et helpers HP Focus Sash/Focus Band. Découverte d'une divergence README ↔ code dans le même snapshot ; distinction renforcée entre simulation d'état et scoring IA. Snow Gen 9 incomplet dans le helper, Wish non trouvé, Solar Power seulement commenté ; Focus Band approximé en worst-case. Détail matrice §11.27, brief §38, audit P1.17. Aucun test/code exécuté.
+
+
+- **2026-12-22 — P1.11 / intégration du planner et portée des tests :** vérification des références à `applyEndOfTurnEffects` dans logic/UI/planner, tests unitaires dédiés et rapport LCOV. La fonction est exportée et directement appelée par des tests, mais aucun appel au wrapper depuis le parcours UI normal n'a été trouvé ; le LCOV fourni affiche zéro invocation et entre en tension avec les tests. Intégration non démontrée, artifact coverage ambigu ; aucun test exécuté. Détail matrice §11.28, brief §39, audit P1.17.
