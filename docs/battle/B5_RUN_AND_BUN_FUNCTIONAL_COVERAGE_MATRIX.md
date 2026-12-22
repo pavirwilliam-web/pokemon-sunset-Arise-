@@ -139,3 +139,42 @@ Cette table décrit le travail d'arbitrage à faire, pas une sélection automati
 - Aucune reproduction exacte du runtime original n'est revendiquée.
 
 **Disposition V1 :** matrice de couverture fonctionnelle créée à partir de la trace documentaire P2 et de la spécification B5. Elle rend explicites les conditions, filtres, couches de score, dépendances, décisions et preuves manquantes. Elle ne choisit aucun score Sunset Arise et ne clôt pas P1.11.
+
+
+## 10. Contrôle d'applicabilité au contenu Sunset Arise — 22 décembre 2026
+
+### 10.1 Sources de contenu effectivement présentes
+
+Le contrôle du dépôt `main` confirme que la bible propriétaire du scénario est maintenant archivée dans `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md`. Elle identifie les huit champions et les villes/arènes, mais ne fournit pas leurs compositions Pokémon. La page 60 liste explicitement les « équipes des champions » et les « équipes de chaque combat » parmi les données à produire ultérieurement ; elle précise également que les noms des dresseurs secondaires sont encore à compléter après le Pokédex.
+
+Le document B1 `docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` définit néanmoins des contraintes fonctionnelles déjà utilisables pour l'applicabilité :
+- format simple par défaut ; double uniquement lorsqu'une rencontre le déclare explicitement ;
+- équipes de dresseurs jusqu'à six Pokémon ;
+- chacun des huit champions de Primal Arena possède six Pokémon ;
+- niveaux adaptatifs des champions : cinq premiers à `min(100, N + 2)`, sixième à `min(100, N + 3)`, avec `N` égal au plus haut niveau de l'équipe du joueur au début du combat ;
+- les rencontres de Dominants peuvent inclure un Pokémon sauvage allié ; son espèce, son niveau et ses paramètres restent propres à la rencontre et ne sont pas encore renseignés.
+
+### 10.2 Résultat de vérification — ce qui peut et ne peut pas être conclu
+
+| Domaine | Preuve trouvée dans le contenu Sunset Arise | Conséquence pour la matrice |
+|---|---|---|
+| Champions | Huit identités et ordre des arènes identifiés dans la bible ; équipes explicitement reportées à une étape ultérieure. | Les branches liées aux espèces, formes, talents, objets et moves restent CONTENT_PENDING. |
+| Dresseurs secondaires / Team Plasma | Catégories de personnages et combats mentionnées ; listes et équipes détaillées encore à produire. | Aucune branche ne peut être déclarée NOT_APPLICABLE_CONTENT. |
+| Pokémon Dominants | Règles générales de combat et de renforcement présentes ; espèces, capacités, alliés et paramètres individuels non fournis. | Les branches de statut, setup, dégâts, synergies et switch restent CONTENT_PENDING, sous réserve des immunités Dominant déjà établies dans B1. |
+| Formats | Simple par défaut ; double seulement sur déclaration de rencontre. | Les branches doubles sont conditionnelles au format, pas absentes du jeu. |
+| Taille d'équipe | Six Pokémon obligatoires pour chaque champion de Primal Arena ; équipes de dresseurs jusqu'à six. | Les filtres de remplacement et de switch doivent tenir compte des équipes réelles lorsqu'elles seront livrées. |
+| Niveau | Niveaux adaptatifs des champions et Dominants plafonnés à 100. | Le profil IA ne doit pas modifier ces règles ; les calculs de dégâts devront recevoir les niveaux issus des règles B1. |
+
+**Conclusion probante :** l'arborescence actuelle ne contient pas encore le Pokédex régional ni les fiches structurées des équipes de champions et de dresseurs. Le scénario ne permet donc pas de confirmer ou d'exclure la présence de Pursuit, Sucker Punch, Fell Stinger, Future Sight, Relic Song, Rollout, des moves de statut/soutien, des talents ou des objets mentionnés dans le guide Run & Bun. Tous ces cas restent à l'état CONTENT_PENDING, éventuellement combiné à SOURCE_PARTIAL, SOURCE_CONFLICT ou GEN9_REVIEW selon les sections précédentes. L'absence de fiche d'équipe dans le dépôt n'est pas une preuve que le move ou l'espèce est absent du jeu.
+
+### 10.3 Dépendances précises à recevoir pour fermer l'applicabilité
+
+1. Pokédex principal régional et Pokédex post-game, avec espèces et formes autorisées.
+2. Équipes des huit champions : espèce/forme, niveau ou règle de niveau, attaques, talent, objet tenu, ordre et éventuelles particularités.
+3. Équipes de chaque combat de dresseur, y compris Team Plasma, personnages nommés, combats scénarisés et tournoi.
+4. Fiches de rencontre des Dominants : espèce, forme, moves, talent, objet, allié éventuel, format, renforcement et immunités propres.
+5. Liste des rencontres explicitement doubles et paramètres de ciblage/partenaires associés.
+
+Ces éléments sont des dépendances de contenu P1.16/P3, et non des décisions à inventer par IA2. À leur réception, reprendre la matrice move par move et attribuer NOT_APPLICABLE_CONTENT uniquement avec une preuve positive d'exclusion dans le contenu approuvé.
+
+**Statut de cette vérification :** revue documentaire du contenu disponible effectuée ; applicabilité exhaustive non déterminable à ce stade. Aucun arbitrage B5-DEC-01 à B5-DEC-09 n'est pris par cette section.
