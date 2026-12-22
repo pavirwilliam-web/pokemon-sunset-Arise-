@@ -25,7 +25,7 @@ Dépôt cible : `pavirwilliam-web/pokemon-sunset-Arise-`.
 | Combats / effets | 8 439 |
 | **Total** | **19 171** |
 
-Ces nombres décrivent les fichiers classés automatiquement, pas les ressources approuvées pour le jeu. Les catégories peuvent contenir des éléments mal classés ou des doublons.
+Ces nombres décrivent les fichiers classés automatiquement, pas les ressources approuvées pour le jeu. Les catégories contiennent déjà des erreurs concrètes : le dossier d'interface contient des fichiers BAGON, des empreintes et des suiveurs Pokémon ; le dossier combat contient aussi des autotiles, des tilesets et des images Pokémon ; le dossier objets contient des images de personnages. Il faudra donc corriger la catégorie de chaque fichier à partir du chemin source et de son contenu réel avant la promotion.
 
 ## 2. Autorisation et périmètre de réutilisation
 
