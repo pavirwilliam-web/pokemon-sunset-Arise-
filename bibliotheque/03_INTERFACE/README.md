@@ -67,3 +67,7 @@ Cette validation ne signifie pas que tous les écrans et toutes les ressources o
 Pour chaque famille, comparer la capture de référence avec les ressources Montmoguri correspondantes dans `assets/ui/galar/montmoguri/`. Consigner les écarts, les éléments déjà satisfaisants, les améliorations possibles et les ressources manquantes. Ne modifier ni remplacer un élément du pack sans contrôle préalable.
 
 **Droits et usage :** les captures d'écran du jeu officiel sont des références visuelles. Les pages Bulbagarden indiquent une revendication de fair use pour leurs captures ; cela ne constitue pas une autorisation générale de republier ces images ou d'en extraire des ressources dans le dépôt. La galerie de presse officielle est une source de consultation, pas une licence automatique pour tout usage. Conserver les liens comme références documentaires et vérifier les conditions avant toute redistribution d'images.
+
+## Spécification de conversion
+
+- [Spécification de conversion des ressources Galar Montmoguri](SPECIFICATION_CONVERSION_ASSETS_GALAR.md) — classification des 48 BIN en 38 tilemaps SmolTM et 10 blocs bruts U8, traitement des palettes et pipeline de validation prévu.
