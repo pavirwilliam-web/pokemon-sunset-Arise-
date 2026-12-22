@@ -2,7 +2,8 @@
 
 **Version :** 1.0  
 **Date de référence :** 21 décembre 2026
-**Dernière réconciliation des statuts :** 22 décembre 2026, après relecture des livrables et contrôle de l'applicabilité B5 au contenu disponible.  
+**Dernière réconciliation des statuts :** 22 décembre 2026, après extraction des interactions P1.04 et mise à jour de l'audit fonctionnel.
+  
 **Document maître global :** [PROJECT_MASTER_ROADMAP_AND_STATUS.md](../PROJECT_MASTER_ROADMAP_AND_STATUS.md)  
 **Règle :** ce document détaille P1 et P2 sans modifier les phases globales P0–P12. Les identifiants P1.01, P2.01, etc. sont stables.
 
@@ -18,7 +19,8 @@
 
 # 2. P1 — Documentation fonctionnelle du jeu
 
-**Nombre officiel de sous-étapes : 17 — 9 terminées, 8 ouvertes ou dépendantes.**  
+**Avancement documentaire : 17/17 sous-étapes engagées — 9 terminées, 8 ouvertes ou dépendantes, 0 non engagée.**  
+**Lecture du compteur :** « engagée » signifie qu'un travail ou un livrable identifiable existe ; les 8 sous-étapes ouvertes ne sont ni clôturées ni validées par ce compteur. Les arbitrages propriétaire, sources manquantes et validations ultérieures restent visibles dans leurs lignes respectives.  
 **Objectif de sortie :** les règles fonctionnelles du périmètre jouable sont décrites, cohérentes entre elles et traçables. Les éléments qui dépendent du scénario/Pokédex sont identifiés sans être inventés.
 
 | ID | Sous-étape | Périmètre / livrable attendu | État au 21-12-2026 |
