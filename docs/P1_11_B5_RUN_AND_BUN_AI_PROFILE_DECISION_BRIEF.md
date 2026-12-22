@@ -872,3 +872,12 @@ Le document Post-KO donne les scores : +5 rapide + OHKO ; +4 lent + OHKO sans ê
 Le Battle Planner communautaire implémente cette hiérarchie dans `scoreAISwitchIn/predictAISwitchIn`, avec égalité générique de vitesse traitée comme non plus rapide (strict `>`), mais Wynaut/Wobbuffet utilisent `>=`. Le calculateur documente encore l’affichage du pourcentage de switch volontaire comme fonctionnalité manquante ; aucun handler de switch volontaire n’a été trouvé dans `calc/src/ai.ts`. La logique Post-KO reste secondaire et déterministe, pas une validation du runtime.
 
 Architecture à conserver : déclencheur de switch volontaire, test d’éligibilité des réserves, seuil PV, probabilité 50 %, sélection Post-KO et filtre supplémentaire d’éligibilité sont des étapes distinctes. SOURCE_DOCUMENTED pour guide/Post-KO ; SECONDARY_IMPLEMENTATION pour Battle Planner ; runtime UNKNOWN. Aucune validation runtime, aucun test/build/benchmark, aucun code/P2 modifié. P1.11 et B5-DEC-01..09 restent ouverts.
+
+
+## 63. Tranche 21 — Hazards et survie à l'entrée des remplaçants
+
+Question : les hazards sont-ils intégrés au score Post-KO ? Le document Run & Bun Post-KO décrit vitesse, OHKO et ratio de dégâts en %, mais ne mentionne pas explicitement une simulation préalable des hazards. Le filtre de switch volontaire (plus rapide/non OHKO ou plus lent/non 2HKO) ne précise pas si les PV sont ajustés après hazards : UNKNOWN.
+
+Confrontation au Battle Planner communautaire : `predictAISwitchIn` évalue les Pokémon vivants avec leurs PV actuels, vitesse et dégâts max dans les deux sens ; il n'appelle pas `applyEntryHazards` avant `scoreAISwitchIn`. En revanche, `performSwitch` applique les hazards après le choix. Ce simulateur classe donc avant hazards, puis applique Stealth Rock, Spikes (1/8, 1/6, 1/4), Toxic Spikes et Sticky Web à l'entrée. Magic Guard annule les hazards dans son handler ; les autres immunités sont simplifiées. Focus Sash est simulé dans une fonction distincte non appelée par le score Post-KO examiné ; Sturdy est utilisé ailleurs, mais non dans ce classement.
+
+Conséquence : ne pas attribuer ce comportement au runtime Run & Bun. Architecture IA2 : garder score/viabilité de sélection et effets d'entrée en deux étapes ; ne pas ajouter de pénalité hazards au score Post-KO sans preuve primaire. Guide/Post-KO = SOURCE_DOCUMENTED mais silencieux sur hazards ; Battle Planner = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucun test/build/benchmark ni code/P2 modifié. P1.11 et B5-DEC-01..09 restent ouverts.
