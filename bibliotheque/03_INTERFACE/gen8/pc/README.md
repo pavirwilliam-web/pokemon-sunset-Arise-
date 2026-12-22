@@ -117,3 +117,48 @@ La documentation de la branche PC confirme qu'il s'agit d'une reproduction de l'
 La documentation source indique une compatibilité avec la branche master de pokeemerald-expansion, à jour vers 1.15.2. C'est une information sur la dépendance du projet GBA d'origine, pas une preuve de compatibilité navigateur/Android.
 
 Référence : https://github-wiki-see.page/m/montmoguri/pokeemerald-expansion/wiki/Sword-%26-Shield-Storage-System
+
+
+## Adaptation tactile — spécification PC navigateur / Android
+
+Cette spécification décrit les interactions à réaliser dans Sunset Arise. Elle ne signifie pas que les comportements sont déjà programmés.
+
+### Navigation dans les boîtes
+
+- Afficher clairement le nom de la boîte active et deux commandes tactiles distinctes pour passer à la boîte précédente ou suivante.
+- La grille doit rester la zone principale ; chaque case possède une zone tactile régulière, même lorsque le sprite occupe peu de pixels.
+- La sélection courante doit être visible sans dépendre d'un curseur GBA ou d'un état de survol souris.
+- Prévoir un accès explicite à la liste des boîtes et à leurs noms, sans imposer un geste de glissement horizontal non signalé.
+
+### Déplacement des Pokémon
+
+- Le glisser-déposer peut être proposé sur les appareils tactiles, mais ne doit jamais être l'unique méthode.
+- Prévoir un mode « sélectionner puis déposer » : toucher un Pokémon, toucher une case de destination, puis confirmer si l'action remplace ou échange un Pokémon.
+- Distinguer visuellement les actions déplacer, échanger, retirer et déposer ; afficher un aperçu de la destination avant une opération ambiguë.
+- Une opération annulable doit disposer d'une commande Annuler/Retour visible.
+- Ne jamais supprimer ou écraser silencieusement un Pokémon à la suite d'un toucher imprécis.
+
+### Modes et panneaux
+
+- Le panneau d'informations du Pokémon sélectionné doit rester consultable sans masquer durablement la grille.
+- Les actions de marquage doivent s'ouvrir dans un panneau dédié, avec les marques déjà actives clairement indiquées.
+- Les messages de confirmation/erreur doivent être lisibles et ne pas masquer les commandes de sortie.
+- Le parcours ouvert depuis le menu équipe conserve un retour explicite vers l'équipe ; le parcours ouvert depuis un PC du monde retourne à son contexte d'origine.
+
+### Ergonomie téléphone
+
+- Prévoir une grille adaptative : conserver autant que possible le nombre de colonnes de la composition source, mais réduire l'échelle ou utiliser un panneau de détail séparé si la largeur manque.
+- Les boutons de navigation, de fermeture et de confirmation doivent avoir une zone tactile confortable.
+- Ne pas utiliser le survol, les raccourcis R/L ou un glissement précis comme seules méthodes d'accès.
+- Tester en portrait et paysage ; en portrait, privilégier une grille lisible et un panneau de détail repliable plutôt que des textes minuscules.
+- Le zoom système ne doit pas rendre la grille inutilisable ; le rendu pixel art doit rester net.
+
+### Points à trancher lors du prototype
+
+- Taille de grille et nombre de colonnes sur mobile.
+- Présentation du détail : panneau fixe, tiroir repliable ou vue dédiée.
+- Gestes retenus en plus du mode sélectionner-déposer.
+- Confirmation exacte lors d'un échange entre deux cases occupées.
+- Règles d'accès à distance au PC selon le contexte de jeu.
+
+**Statut :** spécification tactile rédigée ; aucune interaction PC n'est encore implémentée ni testée dans un navigateur ou sur Android.
