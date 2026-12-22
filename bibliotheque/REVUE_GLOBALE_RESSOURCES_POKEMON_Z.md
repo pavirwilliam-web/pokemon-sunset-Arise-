@@ -41,11 +41,11 @@ Comparaison avec les ressources déjà présentes hors Pokémon Z :
 - Monde : les autotiles, tilesets, panoramas, brouillards et ressources de personnages du monde sont copiés.
 - Interface : les images de crafting sont présentes dans le sous-dossier `Pictures/Crafting/`, avec le reste des ressources d'interface.
 - Objets : les 3 628 fichiers sont copiés, mais leur contenu doit encore être relié aux véritables entrées d'objets du jeu. Les icônes numérotées ne sont pas toutes identifiées.
-- Animations de combat : 12 images sont copiées dans la rubrique des effets visuels.
+- Animations de combat : 12 images sont copiées dans la rubrique des effets visuels. Leur contrôle SHA-256 donne 12 empreintes uniques, aucun doublon exact interne et aucun doublon exact avec les 13 autres fichiers d'animations/combats comparés. Les deux fichiers Shadow Ball aux noms proches sont distincts et conservés. Voir [REVUE_ANIMATIONS_COMBAT_POKEMON_Z.md](08_EFFETS_VISUELS/REVUE_ANIMATIONS_COMBAT_POKEMON_Z.md).
 
 ## Lacunes de données à ne pas confondre avec des fichiers graphiques
 
-Le manifeste extrait ne contient que six familles de ressources graphiques listées ci-dessus. Il ne contient pas de fichiers de données ou de scripts décrivant :
+Le manifeste extrait ne contient que six familles de ressources graphiques listées ci-dessus. Le contrôle des animations porte sur les 12 PNG importés ; il ne certifie pas les séquences, timings, sons ni références de mouvements, qui dépendent encore des données/scripts source. Il ne contient pas de fichiers de données ou de scripts décrivant :
 
 - le système de fabrication complet, les recettes, ingrédients, quantités, conditions et stations ;
 - la base structurée des objets, leurs noms, descriptions, catégories, effets et prix ;
