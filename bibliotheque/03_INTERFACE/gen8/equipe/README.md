@@ -127,3 +127,8 @@ Constats visibles sur cette capture :
 **À comparer avec Montmoguri :** conserver la hiérarchie liste / sélection / zone de présentation / barre de commandes comme repère fonctionnel, puis vérifier dans la démo pixel art la traduction graphique exacte. La capture officielle ne prouve pas que Montmoguri reproduit chaque détail à l'identique et ne remplace pas ses trois images de démonstration, qui restent inaccessibles.
 
 La barre de commandes officielle devra être adaptée à un écran tactile : actions visibles, zones de contact suffisantes et aucune dépendance obligatoire aux touches A/X/Y/B ou R.
+
+
+## Registre complet des fichiers et compléments Pokémon Z
+
+La liste exhaustive des fichiers Galar de cette rubrique et les ressources Pokémon Z correspondantes sont centralisées dans [INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md](../../INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md). Les fichiers Z restent dans `assets/pokemon-z/interface/` ; ils sont référencés comme compléments de cette rubrique, sans déplacer ni dupliquer les sources. Les remarques de compatibilité présentes dans cette fiche sont conservées pour la phase ultérieure de conception des écrans et ne retirent aucun fichier du registre.
