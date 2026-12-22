@@ -324,3 +324,5 @@ L'index Atlas 1.07 énumère Trainer Battles, Pokémon Locations, Item Locations
 Contrôle d'un set : `src/js/data/sets/gen8.js` de rnb-calc-ultimate (SHA `4f0a949a7784d4c1fdf28fa8092acfb17542d906`) comprend 1 626 fiches (occurrences `level`). Les espèces/niveaux/moves de Youngster Calvin concordent avec Trainer Battles. Écart : Rookidee niveau 6, Wing Attack / Sand Attack / Swagger : Unnerve dans le calculateur contre Keen Eye dans la feuille. Classé DATA_CONFLICT, non résolu. Concordance de contenu Move Changes / dex : Absorb 20 > 40 BP, valeur 40 dans rbdex.
 
 Les feuilles d'équipes et de modifications sont des sources de contenu, pas des preuves du moteur IA. L'indexation et les contrôles sont partiels ; Champion Hall of Fame non extrait, aucun audit exhaustif de tous les sets, aucun test moteur. P1.11 reste ouverte.
+
+**Complément — Champion Hall of Fame :** feuille ouverte, dernière mise à jour affichée 8 décembre 2026. Elle collecte runs gagnants, équipes, VOD E4, formats Singles/Doubles, statistiques de runs et faits marquants. Utilisable comme contexte de parcours communautaires ; exclue comme preuve de l'algorithme IA ou benchmark contrôlé.
