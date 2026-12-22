@@ -7,6 +7,7 @@ on:
         description: "Official Pokémon Z v2.19.0 MEGA file URL (include the key after #)"
         required: true
         type: string
+        default: "https://mega.nz/file/ujohEbRa#MNoI6dItfRTcbP71sEaL4DI13dqSXKg8nPK6UpbTyEo"
       max_download_gb:
         description: "Maximum archive size in GB"
         required: true
@@ -44,8 +45,8 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow==11.1.0
       - name: Download official Pokémon Z archive
         env:
-          MEGA_FILE_URL: \${{ inputs.mega_file_url }}
-          MAX_DOWNLOAD_GB: \${{ inputs.max_download_gb }}
+          MEGA_FILE_URL: ${{ inputs.mega_file_url }}
+          MAX_DOWNLOAD_GB: ${{ inputs.max_download_gb }}
         run: node scripts/pokemon_z/download_mega_file.mjs
       - name: Extract and integrate selected visual resources
         run: python scripts/pokemon_z/extract_selected_assets.py
