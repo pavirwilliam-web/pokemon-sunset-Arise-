@@ -2549,3 +2549,90 @@ Ce raisonnement est une conséquence de la référence Gen 9, pas une formule d�
 **Conclusion IA2 :** l'évaluation du switch-in doit distinguer le déclencheur initial, les filtres, les renvois et les réactions secondaires. Ne pas intégrer ces effets au score de sélection Run & Bun tant qu'une preuve directe ne l'établit pas. Les cas doubles et les capacités inconnues nécessitent une politique d'information explicite.
 
 **Statuts :** source Gen 9 = code lu, non exécuté ; Run & Bun = SOURCE SILENT / runtime UNKNOWN ; Battle Planner = implémentation secondaire partielle. Aucun test moteur, build ou benchmark exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.58. Tranche 26 — copie, inversion et amplification des boosts (Contrary, Simple, Opportunist, Mirror Herb, Costar)
+
+**Question :** comment le moteur traite-t-il un changement de statistique lorsqu'une capacité l'inverse, l'amplifie ou le copie chez un autre combattant ? Ces interactions sont pertinentes pour les prévisions de dégâts et les évaluations de tour, mais la référence moteur ne prouve pas leur présence dans Run & Bun.
+
+### A. Sources et périmètre
+
+Lecture statique de `smogon/pokemon-showdown`, révision épinglée `afbe26a9c78cc285ce394a07bd4b69607ef8b91b` :
+- `data/abilities.ts`, blob `49bb1d4d99f58fe8a90788d9c9d7c561aca66b9e` ;
+- `data/items.ts`, blob relevé pendant la tranche (handler Mirror Herb) ;
+- `sim/battle.ts`, blob `84f14a50c71cb2ded7e26fc62da597e8e9210da5`, méthode `boost`.
+
+Lecture statique seulement ; aucun test n'a été exécuté.
+
+### B. Ordre général d'application d'un boost
+
+Dans `Battle.boost`, le moteur :
+1. déclenche `ChangeBoost` ;
+2. plafonne les valeurs via `getCappedBoost` ;
+3. déclenche `TryBoost` (filtres/refus/renvois) ;
+4. applique chaque statistique individuellement avec `boostBy` ;
+5. déclenche `AfterEachBoost` pour chaque statistique effectivement modifiée ;
+6. déclenche ensuite `AfterBoost` une fois pour le tableau de boost traité.
+
+Ce séquencement est essentiel : les transformations de Contrary/Simple sont en amont des filtres et de l'application ; les capacités réactives d'après-boost ne doivent pas être évaluées comme si le boost initial avait été appliqué sans modification. La fonction peut aussi recevoir des paramètres `isSecondary` et `isSelf`, ce qui affecte notamment la journalisation et certains cas de traitement.
+
+### C. Inversion et amplification
+
+| Capacité | Événement | Effet constaté |
+|---|---|---|
+| Contrary | `onChangeBoost` | Multiplie chaque variation par -1 ; exception explicite pour l'effet Z-Power |
+| Simple | `onChangeBoost` | Multiplie chaque variation par 2 ; même exception Z-Power |
+
+Exemples de transformation conceptuelle :
+- une baisse de -1 devient +1 avec Contrary ;
+- une hausse de +1 devient +2 avec Simple ;
+- une baisse de -1 devient -2 avec Simple ;
+- une baisse de -1 devient +1 avec Contrary, puis le plafond et les filtres restent à traiter dans la séquence générale.
+
+Il ne faut pas supposer que les multiplicateurs contournent les limites de boosts : le moteur plafonne ensuite les valeurs avant le filtre `TryBoost` et l'application.
+
+### D. Copie différée d'une hausse adverse
+
+**Opportunist (capacité)** et **Mirror Herb (objet)** utilisent tous deux `onFoeAfterBoost` dans le code examiné :
+- ils ne réagissent qu'aux composantes positives du tableau de boosts adverse ;
+- ils accumulent les valeurs positives par statistique ;
+- ils ignorent explicitement les boosts dont l'effet est déjà Opportunist ou Mirror Herb, pour éviter une propagation récursive ;
+- ils ne copient pas les baisses.
+
+Différence d'exécution :
+- Opportunist mémorise les hausses observées, puis les applique à son porteur lors de certains points de synchronisation : entrée sur le terrain, après Méga-Évolution, après Téracristallisation, après un mouvement et en fin de tour (résiduel).
+- Mirror Herb accumule également les hausses, puis déclenche l'utilisation de l'objet à certains points : après un mouvement, lors d'une entrée, après Méga-Évolution/Téracristallisation ou au résiduel. Son handler `onUse` applique le tableau accumulé ; l'objet est consommé par le mécanisme normal d'utilisation.
+
+La copie n'est donc pas nécessairement une modification simultanée au moment exact où l'adversaire reçoit son boost. Le moment de synchronisation et l'état de combat entre-temps comptent.
+
+### E. Copie d'un partenaire à l'entrée : Costar
+
+Costar est distinct des deux mécanismes précédents :
+- son `onSwitchInPriority` est explicitement fixé à -2 ;
+- il choisit le premier allié retourné par `allies()` ;
+- il copie directement les niveaux de boosts de cet allié ;
+- il copie aussi certains effets critiques temporaires (`dragoncheer`, `focusenergy`, `gmaxchistrike`, `laserfocus`) avec traitement spécifique des données associées.
+
+Costar ne copie donc pas une hausse adverse événement par événement : il reproduit l'état de boosts courant d'un partenaire à son entrée. La sélection de l'allié et le moment de l'entrée sont déterminants.
+
+### F. Conséquences pour les calculs et la décision
+
+Pour un évaluateur tactique, une hausse adverse ne peut pas être considérée comme isolée :
+- elle peut être inversée ou amplifiée chez son bénéficiaire ;
+- elle peut être copiée par un ou plusieurs adversaires équipés d'Opportunist/Mirror Herb ;
+- les boosts d'un partenaire peuvent être reproduits par Costar lors d'une entrée ;
+- l'application différée peut faire apparaître le boost copié après une action ou à un point de synchronisation, et donc modifier les dégâts disponibles pour les décisions suivantes plutôt que nécessairement pour l'action déjà résolue.
+
+La projection de dégâts doit utiliser les niveaux de boosts effectifs au moment du calcul, pas uniquement les boosts annoncés par le mouvement initial. En doubles, il faut examiner chaque adversaire et chaque partenaire séparément ; plusieurs copies peuvent être déclenchées, et leurs moments d'application peuvent différer.
+
+### G. Statut de preuve et inconnues Run & Bun
+
+- Référence Gen 9 : handlers et ordre général observés dans le code épinglé. **GEN9_REFERENCE_IMPLEMENTATION**.
+- Guide Run & Bun 1.07 / documentation Post-KO : aucune formule examinée ne démontre que le score anticipe ces copies, inversions, amplifications ou applications différées. **SOURCE SILENT ; runtime UNKNOWN.**
+- Battle Planner communautaire : les limites déjà relevées sur son cycle switch-in ne permettent pas d'en faire une preuve de couverture complète de ces effets.
+- IA Run & Bun : détection des objets/capacités, anticipation des copies, connaissance des boosts futurs et intégration au score restent inconnues.
+- Tests : aucun test moteur exécuté dans cette tranche.
+
+**Conclusion IA2 :** la représentation d'un boost doit conserver sa source, sa cible, son tableau par statistique, sa transformation, ses filtres et son moment d'application. Ne pas réduire Opportunist, Mirror Herb et Costar à une fonction générique de « copie de boosts » ; leurs déclencheurs et temporalités sont distincts. Ne pas attribuer ces capacités au score Run & Bun sans preuve directe.
+
+**Statuts :** code Gen 9 lu, non exécuté ; Run & Bun = SOURCE SILENT / runtime UNKNOWN ; aucune clôture de P1.11. P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code du jeu, asset, fixture ou fichier P2 modifié.
