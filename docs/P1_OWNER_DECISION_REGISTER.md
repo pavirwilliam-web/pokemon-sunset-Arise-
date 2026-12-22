@@ -17,7 +17,7 @@ Ce registre rassemble les décisions qui ne peuvent pas être prises par IA2 san
 
 ## 2. Décisions P1.04 — interactions du monde
 
-**Détail de l'analyse et cas d'acceptation :** voir `P1_04_INTERACTION_RULES_DECISION_BRIEF.md`. Cette note explicite les options, impacts et critères de clôture sans approuver de règle à la place du propriétaire.
+**Détail de l'analyse et cas d'acceptation :** voir `P1_04_INTERACTION_RULES_DECISION_BRIEF.md`. Cette note explicite les options, impacts et critères de clôture sans approuver de règle à la place du propriétaire. L'extraction initiale des interactions explicitement décrites dans la bible est consignée dans `P1_04_SCENARIO_INTERACTION_EXTRACTION.md` ; elle ne tranche pas les décisions A–H.
 
 
 
@@ -34,7 +34,7 @@ La spécification distingue dialogue/PNJ, service, objet/décor, passage, obstac
 | P1-04-G | Conflit entre interaction et transition | Interaction prioritaire ; transition prioritaire ; choix explicite du joueur ; priorité par famille. | Aucun ordre générique inventé. |
 | P1-04-H | Hiérarchie entre niveaux de règles | Confirmer ou remplacer la hiérarchie candidate : invariant approuvé non dérogeable (dont B2 §1.4) ; exception explicite d'interaction/scénario ; règle de famille ; règle globale par défaut. | Proposition non approuvée ; aucune dérogation implicite ni priorité par ordre de déclaration. |
 
-**Impact :** ces réponses déterminent le contrat général des interactions. Elles ne remplacent pas les dialogues, personnages, objets ou conditions qui devront être extraits du scénario.
+**Impact :** ces réponses déterminent le contrat général des interactions. La bible du scénario est désormais intégrée et une première extraction sourcée des interactions concrètes est disponible ; elle ne remplace pas les détails absents ni les arbitrages généraux. Voir `P1_04_SCENARIO_INTERACTION_EXTRACTION.md`.
 
 ## 3. Décisions P1.10 — Multi Exp (B4)
 
