@@ -624,3 +624,16 @@ Le fichier `assets/ui/galar/montmoguri/graphics/types/swsh/move_types.png` a ét
 Cette inspection confirme la présence d'un atlas graphique dédié, mais ne valide pas encore son découpage technique ni son intégration. Il ne faut pas le confondre avec les icônes de types Pokémon du résumé ou les éléments Téra exclus.
 
 **État :** 1 atlas de types supplémentaire ouvert et documenté ; fichiers sources inchangés ; aucune intégration moteur/prototype effectuée.
+
+## Mise à jour — inspection complémentaire des planches d'icônes
+
+Cinq PNG supplémentaires ont été récupérés et ouverts individuellement :
+- `interface/swsh/category_icons.png` : trois pictogrammes colorés en planche verticale ;
+- `interface/swsh/status_icons.png` : bande verticale de petits indicateurs colorés et abréviations ;
+- `party_menu/swsh/hold_icons.png` : deux pictogrammes superposés, dont le sens précis reste à confirmer ;
+- `pokemon_storage/swsh/gender_icons.png` : deux symboles de genre rouge et bleu ;
+- `pokemon_storage/swsh/shiny_icon.png` : petit indicateur étoilé turquoise/vert.
+
+La fiche `gen8/icones/README.md` contient maintenant ces observations et leurs limites. Aucune fonction précise n'est déduite d'une icône seule lorsque son contexte d'affichage n'a pas été vérifié. Les zones tactiles et explications accessibles devront être plus grandes que les pixels natifs.
+
+**État de cette passe :** 5 PNG d'icônes supplémentaires inspectés et documentés. Les correspondances/indexations exactes restent à confirmer ; aucun asset source modifié et aucun moteur/prototype commencé.
