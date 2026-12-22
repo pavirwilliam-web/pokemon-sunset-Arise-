@@ -397,3 +397,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / ciblage, immunités et Counter/Mirror Coat :** le guide confirme le maximum par couple move-cible en doubles, sans décrire génération/revalidation des cibles. Divergence reconstruction : filtre -20 Counter/Mirror Coat trop large par rapport au guide ; immunités Ghost/Dark reconnues ; ambiguïté sur moves de statut dans le split conservée ; scoring phazing/retargeting UNKNOWN. Détail matrice §11.24, brief §35, audit P1.17. Aucun code exécuté/test/benchmark.
+
+
+- **2026-12-22 — P1.11 / immunités, objets, statuts et dégâts résiduels :** audit statique du helper de létalité résiduelle, des filtres Powder/status/Leech Seed/First Impression, des immunités météo, des items/capacités référencés et de la priorité/Psychic Terrain. Séparation renforcée entre légalité, applicabilité, score et risque de fin de tour. Limites upstream explicitement conservées. Détail matrice §11.25, brief §36, audit P1.17. Aucun code exécuté/test/benchmark.
