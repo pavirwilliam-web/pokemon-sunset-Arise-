@@ -10,28 +10,24 @@ Ce dossier est réservé aux documents graphiques de conception de Pokémon Suns
 - Les croquis de conception ne sont pas des tilesets, des cartes finales ni des données moteur.
 - Les documents sources sont référencés depuis `docs/world-design/`.
 
-## Sources graphiques et Pokédex à intégrer
+## Sources originales intégrées
 
-Les destinations prévues sont :
+Les cinq documents originaux ci-dessous sont maintenant présents dans le dépôt GitHub, branche `main`.
 
-| Source originale | Destination dans le dépôt |
-|---|---|
-| Sunset Arise — Croquis des zones.pdf | `bibliotheque/13_CROQUIS_ET_PLANS/01_CROQUIS_REGIONAUX/` et sous-dossiers par type de plan, si le découpage du PDF est un jour demandé |
-| Pokédex régional — Sunset Arise.pdf | `bibliotheque/01_POKEMON/POKEDEX_REGIONAL/` |
-| Sunset Arise — Zones et Pokédex.pdf | `bibliotheque/01_POKEMON/REPARTITION_PAR_ZONES/` |
-| Sunset Arise carte des zones | `bibliotheque/13_CROQUIS_ET_PLANS/01_CROQUIS_REGIONAUX/` |
-| Sunset Arise carte des embranchements | `bibliotheque/13_CROQUIS_ET_PLANS/01_CROQUIS_REGIONAUX/` |
+| Source originale | Emplacement réel dans le dépôt | État |
+|---|---|---|
+| Sunset Arise — Croquis des zones.pdf | `bibliotheque/13_CROQUIS_ET_PLANS/01_CROQUIS_REGIONAUX/` | Présent |
+| Sunset Arise carte des zones.png | `bibliotheque/13_CROQUIS_ET_PLANS/01_CROQUIS_REGIONAUX/` | Présent |
+| Sunset Arise carte des embranchements.png | `bibliotheque/13_CROQUIS_ET_PLANS/01_CROQUIS_REGIONAUX/` | Présent |
+| Pokédex régional — Sunset Arise.pdf | `bibliotheque/01_POKEMON/POKEDEX_REGIONAL/` | Présent |
+| Sunset Arise — Zones et Pokédex.pdf | `bibliotheque/01_POKEMON/REPARTITION_PAR_ZONES/` | Présent |
 
-### État du transfert binaire
-
-- **Croquis des zones** : original disponible dans le contexte Library et matérialisé dans l'espace de travail pour contrôle (5 855 883 octets ; SHA-256 `d65657813f622a8c639f3ac9c6687b410eac91400a194b70e1718da8e0638411`). Pas encore commité dans le dépôt GitHub.
-- **Pokédex régional** et **Zones et Pokédex** : fichiers visibles comme sources Project/Library indexées, mais le service Files refuse l'export des octets bruts ("no authorized raw-byte materialization path").
-- **Les deux cartes** : fichiers de projet visibles et consultables comme images, mais leur source ne dispose pas d'un chemin autorisé de matérialisation binaire.
-- Le connecteur GitHub utilisé dans cette session sait créer des fichiers texte et des objets Git, mais aucun transfert direct du chemin local binaire n'est exposé. Ne pas créer de faux PDF/image, de placeholder portant l'extension d'origine, ni prétendre que les originaux ont été importés.
-
-### Règle de clôture
-
-Le travail documentaire est enregistré dans `docs/world-design/`. Le transfert ne sera considéré comme terminé qu'après présence et vérification de chacun des cinq fichiers originaux dans le dépôt, avec leur extension et leur contenu intacts.
+### Contrôle GitHub
+- Les trois dossiers de destination ont été consultés sur la branche `main`.
+- Les cinq entrées de fichiers ont été retrouvées avec leur taille et leur identifiant Git blob.
+- Le PDF des croquis est de 5 855 883 octets, ce qui correspond à la taille de l'original contrôlé avant import.
+- Les cartes sont présentes sous l'extension `.png` dans GitHub. La source de référence consultée auparavant était une image de carte ; vérifier ultérieurement le format exact avec le fichier source si une comparaison binaire est nécessaire.
+- Cette vérification confirme la présence des cinq fichiers et leurs emplacements ; elle ne constitue pas une comparaison SHA-256 des cinq originaux.
 
 ## Sous-classement futur
 - `01_CROQUIS_REGIONAUX/` — plans globaux et cartes de secteurs.
