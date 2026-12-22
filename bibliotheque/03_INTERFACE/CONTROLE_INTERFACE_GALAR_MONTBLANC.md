@@ -370,3 +370,32 @@ Le contrôle antérieur n'a trouvé aucun dossier HUD dédié dans le pack. Le H
 | HUD exploration | Popup de carte distincte ; pas de dossier HUD dédié | HUD complet absent de l'inventaire actuel | À concevoir séparément |
 
 Aucune ressource n'a été remplacée, supprimée ou modifiée. Ce lot est un contrôle de couverture et une comparaison documentaire, pas une validation graphique pixel par pixel. Les captures officielles restent des références documentaires soumises à leurs propres conditions de droits.
+
+
+## Inspection visuelle supplémentaire — éléments PC, résumé et menus communs
+
+Cette passe a ouvert les fichiers PNG suivants directement depuis les octets récupérés du dépôt :
+
+| Famille | Fichier | Dimensions | Observation / limite |
+|---|---|---:|---|
+| PC | `pokemon_storage/swsh/box_title_frame.png` | 32 × 80 px | Fragment étroit de cadre avec liseré vert ; pas un écran complet ni un bandeau complet à lui seul. |
+| Résumé | `summary_screen/swsh/move_slot.png` | 32 × 80 px | Élément vertical de case/cadre de capacité ; ne constitue pas la page des capacités complète. |
+| Menu commun | `interface/swsh/category_icons.png` | 16 × 48 px | Bande d'icônes compacte. |
+| Menu commun | `interface/swsh/cursor.png` | 16 × 16 px | Curseur directionnel compact. |
+| Menu commun | `interface/swsh/quantity_frame.png` | 64 × 64 px | Tuile carrée orange ; rendu final à confirmer en assemblage. |
+| Menu commun | `interface/swsh/spinner_arrow.png` | 16 × 8 px | Petite flèche de réglage. |
+| Menu commun | `interface/swsh/status_icons.png` | 32 × 72 px | Bande verticale d'indicateurs de statut. |
+| Dialogue | `text_window/message_box.png` | 40 × 40 px | Petite ressource en tuiles/couleurs, pas une fenêtre complète. |
+| Dialogue | `text_window/swsh/1.png` | 24 × 24 px | Petite ressource carrée ; rôle précis à confirmer dans son assemblage. |
+
+Le fichier `text_window/name_box.png` a été récupéré, mais n'a pas pu être décodé correctement lors de cette inspection ; il reste à vérifier.
+
+### Conclusion de cette passe
+
+- L'inspection visuelle a avancé sur des composants du PC, du résumé, des menus communs et des dialogues.
+- Les fichiers inspectés sont principalement des fragments/tuiles de très petite taille, pas des captures ni des écrans complets.
+- Les planches principales du PC et du résumé, les autres PNG de ces familles et les wallpapers doivent encore être examinés.
+- La démo Montmoguri reste nécessaire pour comprendre comment les fragments sont assemblés et pour comparer l'écran entier.
+- Aucun élément n'a été supprimé, remplacé ou retouché. Les ressources restent dans leur emplacement d'origine.
+
+**Statut actualisé :** quelques composants supplémentaires ont été inspectés visuellement ; le contrôle global de l'interface reste en cours et aucune famille complète n'est encore déclarée prête pour le moteur web/Android.
