@@ -1,0 +1,40 @@
+name: Auditer les talents et apprentissages Pokémon Z
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: audit-apprentissages-pokemon-z
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier les catalogues prérequis
+        run: |
+          test -f bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/TALENTS.json
+          test -f bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/CAPACITES.json
+          test -f bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/APPRENTISSAGES_POKEMON.json
+          test -f bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/CT_COMPATIBILITE.json
+      - name: Auditer les références et apprentissages
+        run: python scripts/pokemon_z/audit_learnsets.py
+      - name: Commit des rapports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/
+          if git diff --cached --quiet; then
+            echo "No audit changes."
+          else
+            git commit -m "docs(pokemon-z): audit abilities and learnsets"
+            git pull --rebase origin main
+            git push
+          fi
