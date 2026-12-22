@@ -509,3 +509,57 @@ Les familles nouvellement explicitées à couvrir sont :
 10. Imprison, Baton Pass, Substitute, Destiny Bond, Meteor Beam et Focus Energy.
 
 **Statut :** extraction documentaire complémentaire du guide primaire effectuée ; les règles et valeurs restent des observations de la source Run & Bun, non approuvées pour Sunset Arise ; aucune fixture n'a été exécutée et aucun runtime n'a été testé.
+
+
+## 12. Recoupement indépendant par un calculateur communautaire — limites et écarts
+
+Une troisième source technique a été inspectée : [SynchEleven/rnb-calc-ultimate](https://github.com/SynchEleven/rnb-calc-ultimate), notamment `calc/src/ai.ts`, `src/js/battle_planner_logic.js` et son README. Il s'agit d'un calculateur communautaire/reconstruction, pas du code source du jeu Run & Bun ni d'une preuve de l'implémentation originale. Cette source est utile pour vérifier qu'une interprétation du guide est techniquement plausible et pour repérer les zones fragiles ; elle ne doit pas remplacer le guide primaire.
+
+### 12.1 Pipeline offensif et probabilités
+
+Le code `calc/src/ai.ts` matérialise les branches « meilleur dégât » en deux valeurs : +6 avec une probabilité de 0,8 et +8 avec une probabilité de 0,2. Il combine ensuite les distributions des jets de dégâts des moves afin de déterminer quel move obtient la valeur maximale. Les égalités de dégâts maximaux peuvent donner le statut de meilleur dégât à plusieurs moves ; un move qui met K.-O. reçoit aussi le bonus générique correspondant à l'ordre de vitesse/priorité. Cette structure recoupe le guide sur les valeurs +6/+8, le meilleur dégât et les bonus de K.-O.
+
+Point de prudence : le code utilise des distributions et des combinaisons de probabilités, pas un simple score moyen. Une adaptation qui remplacerait les branches par une espérance unique effacerait la distribution des choix et pourrait modifier les égalités. La source n'établit toutefois pas que le runtime original suit exactement cette implémentation.
+
+### 12.2 Exceptions de K.-O. et limites reconnues par le calculateur
+
+Le code distingue des scores de K.-O. ordinaires et des scores d'exception pour Relic Song, Meteor Beam, Future Sight et les moves de trapping. Il contient aussi un TODO explicite indiquant que le contrôle K.-O. doit être retravaillé pour Explosion, Final Gambit et Rollout. Cela recoupe notre séparation documentaire entre dégâts ordinaires et moves spéciaux, mais révèle une limite importante : le calculateur lui-même ne prétend pas couvrir parfaitement toutes les branches de sacrifice/attaque spéciale.
+
+Le README énumère également comme limites connues : multi-coups incomplets, gestion K.-O. d'Explosion/Final Gambit/Rollout à retravailler, critiques à revoir, Tail Glow à tester, Flame Charge sans consensus, Sleep Talk/Shore Up non implémentés, ainsi que de nombreux TODO en double (Icy Wind/Electroweb, spread, Protect, Tailwind, Helping Hand, Trick Room, Coaching et sélection générale). Ces lacunes interdisent d'utiliser le calculateur comme oracle complet pour le profil fidèle.
+
+### 12.3 Récupération : confirmation utile des frontières
+
+La fonction `shouldAIRecover` du calculateur confirme plusieurs frontières visibles dans le guide : toxicité bloque la récupération dans la branche examinée ; les PV sont convertis en pourcentage entier ; les cas rapides utilisent les bornes <66 % et ≤40 % ; les cas lents utilisent <50 % et <70 %, avec une probabilité intermédiaire de 0,75 dans cette reconstruction. Le code compare aussi les dégâts maximums du joueur au soin projeté.
+
+Cela renforce la transcription des branches, mais fait apparaître une différence de granularité : le calculateur retourne une probabilité de vérité (0, 0,5, 0,75, 1), utilisée ensuite pour pondérer la distribution des scores de récupération. Cette représentation est compatible avec le guide sans démontrer que le moteur original exécute les mêmes étapes, ni que les bornes ont été testées sur le jeu.
+
+### 12.4 Post-KO : recoupement et différences de départage
+
+Le fichier `battle_planner_logic.js` expose un calcul `scoreAISwitchIn` reprenant les catégories +5 à -1 et les cas Ditto/Wynaut/Wobbuffet. Il classe les candidats par score décroissant et conserve le premier candidat lorsqu'un score est strictement supérieur au meilleur courant : les égalités restent donc dans l'ordre initial du tableau, ce qui est cohérent avec le départage par ordre d'équipe décrit par la transcription secondaire.
+
+Écarts à ne pas masquer :
+- Ditto reçoit directement +2 dans cette reconstruction.
+- Wynaut/Wobbuffet obtiennent +2 sauf s'ils sont plus lents et mis K.-O. en un coup, cas où le code retourne 0 ; cela correspond à la formulation du calculateur, mais pas exactement à une preuve de la feuille Post-KO d'origine.
+- La comparaison de vitesse du chemin ordinaire utilise `>` pour « plus rapide », alors que le cas Wynaut/Wobbuffet utilise `>=`. Cette asymétrie de frontière doit être gardée comme détail d'implémentation du calculateur, pas normalisée en règle Run & Bun sans preuve.
+
+### 12.5 Tableau de confiance actualisé
+
+| Sujet | Guide primaire | Calculateur communautaire | Conclusion P2 |
+|---|---|---|---|
+| Meilleur dégât +6/+8 à 80/20 | Documenté | Reproduit explicitement | Confiance de transcription renforcée ; runtime original non prouvé |
+| Bonus de K.-O. selon vitesse/priorité | Documenté | Reproduit | Recoupement technique, non preuve du jeu |
+| Distribution des scores | Pas tous les détails d'ordre | Distributions combinées explicitement | Ne pas réduire à une espérance unique |
+| Moves spéciaux de K.-O. | Branches spécifiques documentées | TODO/limites reconnues | Couverture incomplète du calculateur |
+| Récupération | Branches et seuils publiés | Fonction et probabilités codées | Recoupement utile, bornes/runtime non prouvés |
+| Post-KO | Transcription secondaire | Calcul de score codé | Cohérence partielle ; source originale non vérifiée |
+| Doubles | Guide décrit plusieurs interactions | README liste de nombreux TODO | Ne pas traiter le calculateur comme validation du double |
+| Multi-coups / critiques | Guide incomplet sur certains détails | Limites explicitement reconnues | Non vérifié pour une fidélité stricte |
+
+### 12.6 Conséquences pour les deux profils
+
+1. **Profil inspiré :** le calculateur peut servir de référence secondaire pour la structure de distribution, le pipeline meilleur dégât/K.-O. et les cas de récupération, mais P1 doit toujours choisir les paramètres et le périmètre.
+2. **Profil fidèle documenté :** seules les branches recoupées et applicables peuvent être candidates ; les TODO, divergences et approximations du calculateur restent des exclusions ou des points non vérifiés.
+3. **Aucun transfert automatique :** le calculateur est basé sur l'écosystème Run & Bun/Emerald et ne démontre pas la compatibilité avec les mécaniques Gen 9 de Sunset Arise.
+4. **Pas d'autorité fonctionnelle déplacée :** ce recoupement n'approuve aucun coefficient, seuil, connaissance de l'équipe adverse, comportement de switch ou politique RNG pour Sunset Arise. P1 garde ces arbitrages.
+
+**Statut :** inspection statique de code et documentation communautaires ; aucun exécutable du calculateur n'a été lancé ; aucune comparaison runtime Run & Bun n'a été effectuée ; aucune fixture Sunset Arise n'a été exécutée.
