@@ -35,6 +35,7 @@ La bibliothèque ne doit contenir à terme que les ressources validées. Les REA
 - `10_TEXTES_ET_POLICES/` — Textes, dialogues, descriptions, polices et ressources de localisation. Éviter de recopier ici les textes déjà intégrés dans les données Pokémon ou objets.
 - `11_DOCUMENTATION/` — Provenance, crédits, permissions rapportées, licences, compatibilité, formats et historique de validation de chaque famille de ressources.
 - `12_CONFIGURATION/` — Valeurs et paramètres du jeu, séparés des documents explicatifs et des ressources graphiques/audio.
+- `13_CROQUIS_ET_PLANS/` — Documents graphiques de conception : croquis régionaux, plans de villes et villages, routes, zones sauvages, grottes, donjons, temples, repaires et chenaux. Les originaux y sont conservés sans retouche ; les transcriptions et analyses restent dans `docs/world-design/`.
 
 ## À ne pas confondre
 - Ce dossier n'est pas l'inventaire de tous les téléchargements.
@@ -54,3 +55,9 @@ La bibliothèque ne doit contenir à terme que les ressources validées. Les REA
 ## Personnages et PNJ Pokémon Z
 
 - [Revue des sprites de personnages, PNJ et ressources de monde](02_PERSONNAGES/REVUE_PERSONNAGES_PNJS_POKEMON_Z.md)
+
+
+## Croquis et plans de conception
+
+- [Dossier 13 — Croquis et plans](13_CROQUIS_ET_PLANS/README.md)
+- [Index de conception du monde](../docs/world-design/README.md)
