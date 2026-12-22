@@ -77,3 +77,21 @@ Les originaux restent dans `assets/pokemon-z/interface/`. La copie de travail es
 Le fichier source `Transitions/vsBall.png` a été ouvert : il représente un portrait de personnage et non un masque de transition. Il a donc été retiré de l'overlay. Le script sélectionne maintenant `Transitions/battle1.png` à sa place, en complément de `Transitions/Battle.png`, et supprime les fichiers obsolètes de l'overlay avant de recopier la sélection.
 
 Les sources originales sont conservées. La sélection attendue reste de 45 ressources, mais le dossier contient temporairement 44 fichiers après le retrait manuel de `vsBall.png`. Le workflow corrigé doit être exécuté pour ajouter `battle1.png` et certifier de nouveau les 45 fichiers.
+
+## Exécution de la sélection corrigée — vérifiée
+
+Le workflow `ASSEMBLE_GALAR_FIRST_INTERFACE` a été exécuté sur le commit du script corrigé `ae0b91d642421b2b0a9c4e6b7b5ba4bba16396ee`.
+
+- Run : [51167348979](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/51167348979)
+- Résultat : `completed / success`
+- Job `assemble` : `success`
+- Étape de reclassement et génération du catalogue : `success`
+- Étape de commit de l'assemblage : `success`
+
+Contrôle de l'arborescence GitHub après exécution :
+- Pictures : 23 fichiers à la racine + 19 dans `DP Pause Menu` = 42
+- Windowskins : 1 fichier (`BW2.png`)
+- Transitions : 2 fichiers (`Battle.png` et `battle1.png`)
+- **Total vérifié : 45 fichiers.**
+
+Le portrait `vsBall.png` ne figure plus dans l'overlay ; l'original reste dans les sources. Le dossier d'assemblage est donc de nouveau synchronisé avec la sélection du script. La mention précédente indiquant 44 fichiers était l'état temporaire avant cette exécution ; elle est désormais dépassée.
