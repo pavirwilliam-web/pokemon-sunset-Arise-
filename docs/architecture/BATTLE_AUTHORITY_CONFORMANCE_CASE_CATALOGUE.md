@@ -339,3 +339,25 @@ Le crosswalk [B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md](B5_RUN_AND_BUN_FIXTURE_CROSSW
 **Ces identifiants ne sont pas encore des cas CR-10 normatifs.** Ils restent conditionnés aux arbitrages P1.11, aux données approuvées de roster/rencontre et à une source exploitable pour chaque attente. Ils ne changent pas le périmètre BA-GAME-13 et ne prétendent pas que les fixtures tactiques sont exécutées.
 
 La validation future devra distinguer les deux profils demandés (profil inspiré et profil de fidélité Run & Bun 1.07), versionner séparément leurs paramètres, et documenter les branches non applicables ou non vérifiables. Aucun coefficient, seuil, score ou taux n'est approuvé par cette extension.
+
+
+## 13. Protocol addendum crosswalk — non-duplication and conditional cases (22 December 2026)
+
+This section reconciles the BA-PROT-05–08 findings in the IA2 follow-up review with the existing CR-10 catalogue and the recovery decision table. It is a traceability update only. It does not approve §26, create normative fixtures, or authorize execution.
+
+| New review point | Existing catalogue coverage | Exact uncovered boundary | Candidate case after owner decision | Gate / status |
+|---|---|---|---|---|
+| BA-PROT-05 — first-use command reservation | BA-CR04-01/02 cover retry/conflicting payload after a command identity is already recorded; BA-CR04-03 covers reconnect and competing next sequence; BA-CR10-03 covers participant sequence progression. | No existing case starts with an absent command claim and two simultaneous first submissions. The catalogue does not yet prove convergence on one durable claim before either request can resolve or consume RNG. | `BA-CR04-FIRST-CLAIM-RACE-01` — same key/hash concurrent convergence plus same key/different hash conflict, with no duplicate acceptance, sequence advancement or RNG draw. | Conditional on owner decision BA-PROT-01 and later physical proof. Not a normative case today. |
+| BA-PROT-06 — effect/inbox/cursor boundary | BA-CR08-03 covers redelivery after effect and inbox/cursor are already durable; BA-CR08-02 covers publisher crash before send. | No case covers crash after domain effect but before inbox/cursor durability, or an external effect with an unknown outcome and subsequent reconciliation. | `BA-CR08-CONSUMER-EFFECT-WINDOW-01` — pre-effect, unknown external outcome, effect-before-inbox, commit-before-ACK branches; assert one observable effect after recovery. | Conditional on owner decision BA-PROT-02 and domain-specific idempotency evidence. Not a normative case today. |
+| BA-PROT-07 — ordered-stream gap and poison isolation | BA-CR08-01 covers ordered replay/redelivery of already durable events; BA-CR08-02 covers publisher crash recovery. | No consumer-side N, N+2, N+1 gap case proves hold-and-drain. Poison-event quarantine/cursor blocking is also absent and remains a separate owner policy. | `BA-CR08-CONSUMER-GAP-REPAIR-01` — receive N then N+2, hold N+2, recover N+1 and drain in order. A separate `BA-CR08-POISON-CURSOR-BLOCK-01` is conditional only if poison quarantine/block semantics are approved. | Gap case conditional on BA-PROT-03; poison case separately conditional. Restrict to streams declared contiguous/ordered; exclude coalescible presence. |
+| BA-PROT-08 — differentiated retention | Existing cases exercise deduplication/recovery semantics but no catalogue case establishes a retention duration. | No retention duration or deletion behavior can be asserted while DEC-39/DEC-46 and operational obligations remain open. | No fixture ID reserved. Add retention cases only after an approved class-specific schedule and deletion/hold policy exist. | Owner decision required; no TTL or deletion expectation inferred. |
+
+### 13.1 Required separation of evidence
+
+- A documentary fixture can express an expected state transition; it cannot prove transaction atomicity, concurrent uniqueness, broker delivery, downstream exactly-once effect, snapshot restoration or physical fencing.
+- BA-CR04-01/02 must not be described as proof of first-use concurrency. BA-CR08-03 must not be described as proof of the effect-before-inbox crash window. BA-CR08-01/02 must not be described as proof of consumer gap repair.
+- Candidate cases above are deliberately not inserted into the normative case table until their owner gates are satisfied. Their candidate IDs are traceability labels only.
+- The authoritative event sequence, participant command sequence and consumer contiguous cursor remain separate. A gap-repair case must declare its stream class and cursor scope; it cannot generalize to notifications that allow reordering.
+- Retention must remain class-specific. No duration, TTL, archival tier or deletion exception is specified in this catalogue.
+
+**Result:** the catalogue now distinguishes existing adjacent coverage from the precise unproven protocol boundaries. BA-06 is improved at traceability precision only; P2.10 remains open. No fixture was executed and no implementation or practical validation is claimed.
