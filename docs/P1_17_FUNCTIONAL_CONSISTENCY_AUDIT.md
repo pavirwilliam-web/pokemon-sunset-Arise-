@@ -456,3 +456,12 @@ Le registre passe à trente fiches Boss/partenaire détaillées (RB-ENC-025 à R
 Maxie & Tabitha porte [Tag Battle] + [Boss], et Steven [Tag Partner]. Les deux lignes sont liées mais non fusionnées ; la source ne distribue pas les colonnes par côté. La présence simultanée de Garchomp-Mega et Tyranitar-Mega sur la ligne tag est relevée comme donnée à investiguer, sans inventer une règle de double Méga. Trick Room apparaît sur Dialga et Metagross de la ligne partenaire Steven ; le fonctionnement de cette coordination reste inconnu.
 
 Les nouveaux cas de couverture comprennent météo, vitesse, hazards, priorité, Future Sight, Explosion, Illusion, Pursuit, Psychic Terrain, Trick Room, protections, Taunt, Tailwind, soin, capacités réactives et Méga. Mapping PARTIAL ; côtés, scheduler, rôle partenaire, ciblage, cumul et runtime UNKNOWN. Trente fiches sur 436 noms indexés annoncés ; extraction non exhaustive. Aucun code/test/benchmark exécuté.
+
+
+### Addendum P1.11 — Archie Seafloor, Juan et Vito Victory Road (huitième tranche)
+
+Le registre passe à trente-trois fiches détaillées (RB-ENC-031 à RB-ENC-033). Juan porte explicitement [Double] + [Boss] : Double SOURCE_VERIFIED. Archie Seafloor et Vito Victory Road restent format UNKNOWN.
+
+Contrôle des caps : les niveaux individuels restent distincts des caps publiés. Juan est cap 91 avec Glalie-Mega niveau 93 ; Vito cap 95 avec Alakazam-Mega niveau 97. Il s'agit de données de source, pas d'erreurs à normaliser. Les fiches transcrivent également les capacités, objets, natures et attaques, sans inférer de choix runtime.
+
+Couverture nouvelle : météo/pluie, Swift Swim, attaques de zone, Contrary, King's Shield, Weakness Policy, Fake Out, Icy Wind, Tailwind, Coaching, Protect, Intimidate, Aqua Jet, Psychic Terrain/Expanding Force, Future Sight, Sturdy/Custap/Metal Burst, Explosion, Shell Smash, Unburden/Psychic Seed et Méga-Évolution. Les cibles, l'ordre, le scheduler, le RNG, le cumul et le runtime restent UNKNOWN. Trente-trois fiches sur 436 noms indexés annoncés ; extraction partielle. Aucun code/test/benchmark exécuté.
