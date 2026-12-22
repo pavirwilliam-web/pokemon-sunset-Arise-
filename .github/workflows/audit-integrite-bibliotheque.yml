@@ -1,0 +1,34 @@
+name: Auditer l’intégrité de la bibliothèque
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: audit-integrite-bibliotheque
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier les sources, copies et SHA-256
+        run: python scripts/library/audit_library_integrity.py
+      - name: Commit du rapport
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/AUDIT_INTEGRITE_BIBLIOTHEQUE.md bibliotheque/AUDIT_INTEGRITE_BIBLIOTHEQUE.json
+          if git diff --cached --quiet; then
+            echo "No audit changes."
+          else
+            git commit -m "docs(library): add physical copy integrity audit"
+            git pull --rebase origin main
+            git push
+          fi
