@@ -2398,3 +2398,77 @@ Le README signale séparément des lacunes du Battle Planner concernant des effe
 **Conséquence IA2 :** conserver la séparation en quatre opérations : (1) classer le candidat ; (2) charger le remplaçant et résoudre les effets d'entrée selon les règles de combat Gen 9 autoritatives ; (3) recalculer l'état effectif (PV, statut, boosts, météo, terrain, vitesses et immunités) ; (4) reprendre le tour selon l'ordre autoritatif. Ne pas ajouter ces effets au score Post-KO et ne pas déclarer leur absence dans Run & Bun sur la seule base du calculateur.
 
 **Statuts :** guide/Post-KO = SOURCE_DOCUMENTED pour le barème, SILENT sur la séquence des capacités ; Battle Planner = SECONDARY_IMPLEMENTATION ; couverture tests = SOURCE_CODE_REVIEWED, NOT_EXECUTED ; runtime Run & Bun = UNKNOWN. Aucun test, build, benchmark ou test moteur exécuté. Aucun code du jeu, asset ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.56. Tranche 24 — ordre de résolution des capacités switch-in et effets de terrain/météo (référence moteur Gen 9)
+
+**Question :** comment un moteur Gen 9 autoritatif organise-t-il l'entrée simultanée de plusieurs Pokémon, l'ordre des handlers switch-in et les capacités qui modifient l'état global ou les statistiques avant la reprise des actions ? Cette tranche établit une référence de mécanique moteur ; elle ne prouve pas que Run & Bun reproduit Pokémon Showdown.
+
+### A. Sources et épinglage
+
+Lecture statique du dépôt public `smogon/pokemon-showdown`, révision Git `afbe26a9c78cc285ce394a07bd4b69607ef8b91b` :
+- `sim/battle-actions.ts`, blob `beb3911089a6936465f7180f47d0f12f1283c4b3` ;
+- `sim/battle.ts`, blob `84f14a50c71cb2ded7e26fc62da597e8e9210da5` ;
+- `data/abilities.ts`, blob `49bb1d4d99f58fe8a90788d9c9d7c561aca66b9e` ;
+- `data/conditions.ts`, blob `c72966a4110abfda861a2867de2e36dfd77e9bbd`.
+
+Référence utilisée pour comprendre une implémentation Gen 9 de moteur de combat open source. Ce n'est ni une source Run & Bun, ni une preuve de la ROM, ni une décision d'architecture approuvée pour Sunset Arise. Lecture statique seulement ; aucune suite de tests ni simulation exécutée pendant cette tranche.
+
+### B. Séquence switch-in dans le moteur de référence
+
+Dans `BattleActions.switchIn`, le moteur :
+1. résout la sortie de l'actif, les effets de fin de capacité/objet et les volatiles ;
+2. active le nouveau Pokémon, initialise ses compteurs d'activité et ses états de capacité/objet ;
+3. exécute `BeforeSwitchIn` ;
+4. inscrit une action `runSwitch` dans la file.
+
+Dans `runSwitch`, le moteur regroupe les actions `runSwitch` consécutives, trie les Pokémon actifs par vitesse et construit `speedOrder`, puis déclenche un événement de terrain `SwitchIn` pour le groupe. Le groupement signifie que les entrants du même lot sont présents au moment où les handlers sont évalués ; on ne doit pas modéliser chaque entrée comme un tour indépendant par défaut.
+
+Pour les générations modernes, `getCallback` transforme le callback `onStart` des capacités et objets en callback `onSwitchIn` pendant cet événement, lorsqu'aucun `onSwitchIn` spécialisé n'existe. Cela permet aux effets codés en `onStart` (par ex. météo, terrain, Intimidate, Download) de participer au traitement de l'entrée.
+
+### C. Ordre des handlers : priorité, vitesse et ordre secondaire
+
+`resolvePriority` construit notamment :
+- `order` depuis `onSwitchInOrder` ;
+- `priority` depuis `onSwitchInPriority` ;
+- `subOrder` depuis `onSwitchInSubOrder`, ou une valeur par défaut dépendant du type d'effet ;
+- la vitesse du détenteur de l'effet.
+
+Pour les événements SwitchIn, la vitesse des Pokémon est résolue avant les handlers et les égalités sont départagées de manière stable à partir de `speedOrder` ; le code soustrait une petite fraction liée à la position dans l'ordre de vitesse. Les handlers ne sont pas re-triés entre les activations. Les effets peuvent aussi définir une priorité explicite : il n'existe donc pas une règle universelle « capacité A toujours avant capacité B » indépendante des priorités, vitesses et exceptions de chaque handler.
+
+Conséquence : la modélisation Sunset Arise devra préserver l'ordre et les conditions de résolution, pas simplement appliquer une liste fixe Intimidate → météo → terrain → Download. L'ordre exact doit être repris des règles Gen 9 pertinentes et testé sur les cas d'égalité et d'entrées multiples.
+
+### D. Effets concrets observés dans la source Gen 9
+
+| Capacité | Handler observé | Conséquence / dépendance |
+|---|---|---|
+| Intimidate | `onStart` ; baisse l'Attaque des adversaires adjacents de 1 cran, sauf Substitute | Cible les foes adjacents ; Guard Dog et autres effets de modification peuvent interagir avec la baisse |
+| Download | `onStart` ; additionne Défense et Défense Spéciale des adversaires adjacents ; si Défense totale ≥ Déf. Spé. totale, +1 Attaque Spéciale, sinon +1 Attaque | En double, l'évaluation agrège les adversaires adjacents ; ce n'est pas un simple choix fondé sur un seul adversaire |
+| Trace | `onStart` puis `onUpdate` ; cherche les capacités copiables des foes adjacents et en choisit une via l'échantillonnage du moteur | Dépend des cibles adjacentes, capacités non copiables et RNG ; ne peut pas être projetée comme une copie déterministe sans modèle d'information |
+| Drizzle / Drought | `onStart` ; pose pluie / soleil | Pose l'état météo via le champ ; cas particuliers de Kyogre/Groudon avec orbes primordiales dans le code |
+| Sand Stream / Snow Warning | `onStart` ; pose tempête de sable / neige | Même famille d'effet global, avec durée et interactions gouvernées par le moteur |
+| Electric / Grassy / Misty / Psychic Surge | `onStart` ; pose le terrain correspondant | Modifie l'état global ; les conséquences sur les actions et Pokémon actifs sont ensuite traitées par les handlers concernés |
+
+Les effets d'entrée ne sont donc pas tous de simples bonus propres au Pokémon entrant : certains modifient les statistiques d'adversaires, d'autres choisissent une capacité adverse, d'autres changent le champ de bataille. En doubles, les cibles adjacentes et les deux adversaires peuvent modifier le résultat.
+
+### E. Conséquences pour la prédiction IA et séparation des couches
+
+Pour une prédiction prospective du switch-in, quatre objets doivent être séparés :
+1. **Classement du candidat** : barème Post-KO et filtres de viabilité publiés, sans ajouter de bonus non documenté.
+2. **État d'entrée projeté** : entrants simultanés, positions, adversaires adjacents, capacités et objets réellement connus, RNG/choix aléatoires et ordre de handlers.
+3. **Résolution effective** : application des changements de stages, capacité copiée, météo/terrain et hazards conformément à l'autorité de combat.
+4. **Reprise de décision** : recalcul des dégâts, vitesses, immunités, cibles et actions légales à partir du nouvel état.
+
+Une capacité qui modifie l'Attaque adverse peut changer les dégâts et la viabilité après l'entrée ; une capacité météo/terrain peut modifier les dégâts, la vitesse, les immunités ou les priorités ; Trace peut créer une dépendance RNG. Mais ces effets ne doivent pas être rétroactivement intégrés au score Post-KO Run & Bun sans preuve qu'il les anticipe. Le moteur de référence ne démontre pas non plus que Run & Bun projette ces effets avant de choisir son remplaçant.
+
+### F. Écarts et questions non résolues
+
+- Guide Run & Bun 1.07 et document Post-KO : aucune formule ou séquence contrôlée ne démontre l'intégration d'Intimidate, Trace, Download, météo ou terrain dans le score Post-KO. **SOURCE SILENT ; runtime UNKNOWN.**
+- Battle Planner communautaire : le chemin `performSwitch` / `applyEntryHazards` précédemment audité n'expose pas le dispatcher général SwitchIn du moteur Showdown. **SECONDARY_IMPLEMENTATION partielle**, sans équivalence démontrée.
+- Pokémon Showdown : ordre et handlers documentés par le code épinglé. **GEN9_REFERENCE_IMPLEMENTATION**, pas preuve de fidélité Run & Bun.
+- RNG Trace : sélection via `sample` visible dans le code ; la politique de prédiction Run & Bun et la connaissance que l'IA possède des capacités adverses restent inconnues.
+- Ordre en entrée multiple, cas d'égalité de vitesse, priorité de capacité, effets de terrain/météo déjà actifs et interactions entre plusieurs capacités : à couvrir par tests de conformité si une implémentation est autorisée.
+
+**Conclusion IA2 :** ne pas réduire le switch-in à « charger un Pokémon puis appliquer les hazards ». Une référence Gen 9 complète comporte un lot d'entrées, un événement SwitchIn trié, des handlers d'aptitudes et d'objets, des changements d'état globaux et des dépendances RNG. Conserver cette complexité dans la couche de résolution Gen 9, distincte du score de sélection. Aucun arbitrage propriétaire n'est pris.
+
+**Statuts :** guide Run & Bun = SOURCE SILENT sur l'ordre exact et l'intégration au score ; Battle Planner = SECONDARY_IMPLEMENTATION partielle ; Pokémon Showdown = GEN9_REFERENCE_IMPLEMENTATION (code lu, non exécuté) ; runtime Run & Bun = UNKNOWN. Aucun test moteur/build/benchmark exécuté ; aucun code du jeu, fixture, asset ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
