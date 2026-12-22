@@ -42,7 +42,7 @@ Les ressources connues couvrent plusieurs composants nécessaires, mais la liste
 
 ## Inspection directe des démonstrations Montmoguri
 
-La page [Feature Branches — Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches) répertorie trois GIF de démonstration pour le sac Sword/Shield de Montblanc. Deux des trois GIF ont pu être récupérés et ouverts directement.
+La page [Feature Branches — Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches) répertorie trois GIF de démonstration pour le sac Sword/Shield de Montblanc. Les trois GIF ont pu être récupérés et ouverts directement.
 
 ### Éléments réellement visibles dans les deux démonstrations
 
@@ -53,7 +53,7 @@ La page [Feature Branches — Team Aqua's Asset Repo](https://github.com/TeamAqu
 - La navigation entre les poches change le contenu de la liste et la description associée.
 - Le fond et les cadres jaunes/orangés, la colonne d'icônes et le panneau de description forment ensemble l'écran ; les PNG isolés du dépôt ne suffisent pas à le reconstituer.
 
-Les deux captures ouvertes montrent notamment une sélection d'objet dans la poche Items, puis une sélection dans la poche Poké Balls. Le troisième GIF est bien répertorié sur la page source, mais n'a pas été ouvert pendant ce contrôle.
+Les deux captures ouvertes montrent notamment une sélection d'objet dans la poche Items, puis une sélection dans la poche Poké Balls. Le troisième GIF confirme un autre état de la poche Items, avec des objets et quantités différents ; il complète les deux premiers exemples.
 
 ### Conséquences pour l'adaptation Sunset Arise
 
@@ -63,4 +63,4 @@ Les deux captures ouvertes montrent notamment une sélection d'objet dans la poc
 - Prévoir un défilement vertical de la liste, une sélection persistante et un panneau de description qui reste lisible sans masquer les objets.
 - Les commandes de validation et les actions contextuelles doivent être explicites au toucher ; ne pas dépendre uniquement des boutons de manette ou d'un survol souris.
 
-**Statut de cette comparaison :** deux GIF de démonstration Montmoguri ouverts et observés ; composition générale du sac et informations affichées confirmées. Le troisième GIF, les autres états d'interaction, l'assemblage pixel-perfect et le portage web/Android restent à contrôler.
+**Statut de cette comparaison :** les trois GIF de démonstration Montmoguri ont été ouverts et observés ; composition générale du sac, changement de poche, liste, quantités et description sont confirmés visuellement. Les autres états d'interaction, l'assemblage pixel-perfect et le portage web/Android restent à contrôler.
