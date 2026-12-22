@@ -193,3 +193,70 @@ Poursuivre les cartes Boss dans l'ordre du classeur : Roxanne, Chelle, Wattson, 
 - Les trois cartes restent sans format explicite dans la transcription consultée ; le format demeure UNKNOWN.
 
 La deuxième tranche porte le total du registre à sept cartes Boss détaillées. Elle ne couvre toujours pas l'ensemble des 436 noms annoncés dans l'index Atlas. Aucune règle de scoring n'est déduite de la seule composition des équipes.
+
+
+## 9. Fiches de rencontre — troisième tranche
+
+### RB-ENC-008 — Rival Cycling Road (branche Sceptile)
+
+- **Lieu / split :** Route 110 / Norman Split ; étiquette Boss.
+- **Format :** non explicitement indiqué.
+- **Équipe publiée :**
+  1. Indeedee Lv 37 — Psychic Surge ; Light Clay ; Timid ; Hyper Voice, Expanding Force, Light Screen, Reflect.
+  2. Sceptile Lv 38 — Unburden ; White Herb ; Mild ; Leaf Storm, Leaf Blade, Acrobatics, Nature Power.
+  3. Houndoom Lv 36 — Unnerve ; Power Herb ; Hasty ; Flamethrower, Dark Pulse, Pursuit, Solar Beam.
+  4. Kingdra Lv 36 — Sniper ; Lum Berry ; Careful ; Liquidation, Breaking Swipe, Iron Head, Dragon Dance.
+  5. Hawlucha Lv 36 — Unburden ; Psychic Seed ; Adamant ; Drain Punch, Acrobatics, Bulk Up, Roost.
+  6. Granbull Lv 36 — Intimidate ; Assault Vest ; Careful ; Play Rough, Earthquake, Payback, Counter.
+- **Branches potentielles :** Psychic Terrain/Expanding Force ; Light Clay + écrans ; White Herb et Leaf Storm ; Pursuit ; Power Herb/Solar Beam ; Dragon Dance/Bulk Up ; Roost ; Earthquake/Counter ; synergie Psychic Seed/Unburden à traiter seulement selon règles de combat, sans inventer un score IA.
+- **Inconnus :** branche de rival effectivement rencontrée ; format ; interaction terrain/Expanding Force et synergies objets ; cibles et coordination.
+
+### RB-ENC-009 — Rival Cycling Road (branche Blaziken)
+
+- **Lieu / split :** Route 110 / Norman Split ; étiquette Boss.
+- **Format :** non explicitement indiqué.
+- **Équipe publiée :**
+  1. Indeedee Lv 37 — Psychic Surge ; Light Clay ; Timid ; Hyper Voice, Expanding Force, Light Screen, Reflect.
+  2. Blaziken Lv 38 — Speed Boost ; White Herb ; Lonely ; Overheat, Close Combat, Blaze Kick, Stone Edge.
+  3. Kingdra Lv 36 — Sniper ; Leftovers ; Adamant ; Liquidation, Scale Shot, Iron Head, Dragon Dance.
+  4. Tsareena Lv 36 — Sweet Veil ; Assault Vest ; Jolly ; Trop Kick, Knock Off, Triple Axel, Low Kick.
+  5. Weavile Lv 36 — Inner Focus ; Focus Sash ; Jolly ; Night Slash, Pursuit, Icicle Spear, Low Kick.
+  6. Alcremie Lv 36 — Sweet Veil ; Psychic Seed ; Bold ; Dazzling Gleam, Stored Power, Acid Armor, Recover.
+- **Branches potentielles :** Psychic Terrain/Expanding Force/écrans ; Speed Boost + Overheat/White Herb ; Dragon Dance ; Scale Shot/Triple Axel/Icicle Spear (multi-coups) ; Pursuit ; Acid Armor/Stored Power/Recover ; Focus Sash.
+- **Inconnus :** branche réellement rencontrée ; format ; nombre de coups/variance des multi-coups ; coordination du terrain et des attaques.
+
+### RB-ENC-010 — Rival Cycling Road (branche Swampert)
+
+- **Lieu / split :** Route 110 / Norman Split ; étiquette Boss.
+- **Format :** non explicitement indiqué.
+- **Équipe publiée :**
+  1. Indeedee Lv 37 — Psychic Surge ; Light Clay ; Timid ; Hyper Voice, Expanding Force, Light Screen, Reflect.
+  2. Swampert Lv 38 — Torrent ; Rindo Berry ; Careful ; Earthquake, Liquidation, Avalanche, Curse.
+  3. Tsareena Lv 36 — Sweet Veil ; Assault Vest ; Jolly ; Trop Kick, Knock Off, Triple Axel, Low Kick.
+  4. Houndoom Lv 36 — Unnerve ; Power Herb ; Hasty ; Flamethrower, Dark Pulse, Pursuit, Solar Beam.
+  5. Hawlucha Lv 36 — Unburden ; Psychic Seed ; Adamant ; Close Combat, Acrobatics, Zen Headbutt, Swords Dance.
+  6. Gardevoir Lv 36 — Synchronize ; Focus Sash ; Timid ; Moonblast, Psyshock, Icy Wind, Destiny Bond.
+- **Branches potentielles :** Earthquake et exposition du partenaire ; Curse/Swords Dance ; Psychic Terrain/écrans ; multi-coups Triple Axel ; Pursuit ; Destiny Bond ; Focus Sash ; Power Herb/Solar Beam.
+- **Inconnus :** branche réellement rencontrée ; format ; calcul des dégâts alliés d'Earthquake ; ordre et coordination des choix.
+
+### RB-ENC-011 — Leader Norman
+
+- **Lieu / split :** Petalburg Gym / Norman Split ; étiquette Boss.
+- **Format :** non explicitement indiqué.
+- **Équipe publiée :**
+  1. Porygon2 Lv 41 — Download ; Eviolite ; Modest ; Tri Attack, Ice Beam, Recover, Thunder Wave.
+  2. Azumarill Lv 40 — Huge Power ; Sitrus Berry ; Jolly ; Play Rough, Waterfall, Aqua Jet, Body Slam.
+  3. Diggersby Lv 40 — Huge Power ; Focus Sash ; Jolly ; Earthquake, Body Slam, Quick Attack, Foul Play.
+  4. Meloetta Lv 41 — Serene Grace ; Lum Berry ; Jolly ; Close Combat, Body Slam, Zen Headbutt, Relic Song.
+  5. Cinccino Lv 42 — Skill Link ; King's Rock ; Jolly ; Tail Slap, Bullet Seed, Rock Blast, Triple Axel.
+  6. Pidgeot-Mega Lv 42 — No Guard ; Pidgeotite ; Timid ; Hurricane, Hyper Voice, Heat Wave, Hidden Power Grass.
+- **Branches potentielles :** soin/statut (Recover, Thunder Wave) ; priorité (Aqua Jet, Quick Attack) ; multi-coups et Skill Link (Tail Slap, Bullet Seed, Rock Blast, Triple Axel) ; Relic Song et bonus spécial ; objets de survie/soin (Sitrus, Focus Sash) ; Méga-Évolution B7 ; attaque de zone potentielle Hyper Voice/Heat Wave selon règles et format.
+- **Inconnus :** format ; ordre et traitement des multi-coups/critiques ; moment de Méga-Évolution ; cumul des bonus Relic Song/K.-O. ; règles de cible et scheduler.
+
+## 10. Résultat comparatif de la troisième tranche
+
+- Les trois branches de rival sont des variantes de contenu explicitement séparées par le classeur ; l'Atlas précise que la source ne permet pas de déterminer quelle ligne est rencontrée dans une partie donnée. Elles ne doivent donc pas être fusionnées en une équipe hybride.
+- Les trois variantes partagent Indeedee avec Psychic Surge, Light Clay, Expanding Force et écrans : c'est une répétition de contenu, pas la preuve d'une politique IA ou d'un format double.
+- Les branches starter modifient fortement les interactions à couvrir : Unburden/White Herb et Solar Beam ; Speed Boost/Overheat et plusieurs multi-coups ; Earthquake/Curse et Destiny Bond.
+- Norman concentre Huge Power, priorité, Sitrus/Focus Sash, Relic Song, Skill Link et une forme Méga. Ces données donnent des cas de couverture supplémentaires, sans révéler l'ordre du scoring.
+- Quatre nouvelles cartes portent le registre à onze cartes détaillées. Les formats de ces cartes ne sont pas explicitement indiqués ; ils restent UNKNOWN.
