@@ -82,14 +82,36 @@ Le sous-dossier `wallpapers/` contient 20 PNG : un fond `base` et des fonds asso
 
 Le PC final devra gérer les boîtes, le déplacement et l'échange Pokémon, la sélection multiple si retenue, les marquages, le tri/recherche et les actions tactiles. Les comportements ne sont pas fournis par ces images et devront être conçus dans notre propre interface.
 
+
+## Contrôle du résumé Pokémon — inventaire du dépôt
+
+Quatrième lot : `assets/ui/galar/montmoguri/graphics/summary_screen/swsh/`.
+
+Le dossier contient 23 fichiers :
+- **11 PNG** : `contest_hearts.png`, `dynamax_levels.png`, `gender_icons.png`, `gigantamax.png`, `heart.png`, `move_slot.png`, `page_arrows.png`, `pokerus_cured_icon.png`, `shiny_icon.png`, `tera_types.png`, `tiles.png`.
+- **10 BIN** : `bg2.bin`, `bg3.bin`, `box_ability.bin`, `box_dynamax.bin`, `box_held_item.bin`, `page_battle_moves.bin`, `page_conditions.bin`, `page_contest_moves.bin`, `page_info.bin`, `page_memo.bin`, `page_skills.bin`.
+- **1 PAL** : `markings.pal`.
+
+Correction de comptage : la liste ci-dessus comprend en réalité **11 BIN** (et non 10) ; total vérifié : 11 PNG + 11 BIN + 1 PAL = 23 fichiers.
+
+**Décision provisoire fondée sur les noms et chemins uniquement :**
+- Candidats à étudier : `tiles.png`, `move_slot.png`, `page_arrows.png`, `gender_icons.png`, `shiny_icon.png`, `pokerus_cured_icon.png` et `heart.png`. Leur rendu et leur utilité réelle restent à vérifier visuellement.
+- `contest_hearts.png` et les éléments associés aux concours ne sont pas prioritaires tant que le système de concours n'est pas retenu.
+- `tera_types.png` est exclu : la Téracristallisation n'existe pas dans Sunset Arise.
+- `dynamax_levels.png`, `gigantamax.png` et `box_dynamax.bin` sont mis de côté ; leur présence dans le pack Galar ne valide pas les mécaniques Dynamax/Gigamax dans notre jeu.
+- Les pages de résumé (informations, statistiques/compétences, capacités, conditions et mémo) sont des indices de structure, pas des écrans web prêts à l'emploi. Le contenu doit être alimenté par nos données et les pages réassemblées.
+- Les BIN et PAL ne doivent pas être chargés directement dans la version navigateur/Android ; ils nécessitent conversion ou reconstruction documentée.
+
+**Limite importante :** les PNG du résumé n'ont pas été visualisés. Il s'agit d'un inventaire de présence et de noms de fichiers, pas d'une validation graphique. Dimensions, transparences, qualité pixel art, lisibilité et correspondance exacte avec chaque écran restent à vérifier.
+
 ## Compatibilité technique
 
 | Format / famille | Résultat | Suite nécessaire |
 |---|---|---|
-| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC inventorié sans inspection visuelle. | Examiner les autres PNG : dimensions, transparence, découpage, qualité et cohérence. |
+| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC et résumé inventoriés sans inspection visuelle. | Examiner visuellement les PNG du PC, des wallpapers et du résumé : dimensions, transparence, découpage, qualité et cohérence. |
 | BIN | Données graphiques du moteur GBA source. | Ne pas charger directement dans navigateur/Android ; reconstruire ou convertir avec procédure documentée. |
 | PAL | Palettes de couleurs du moteur GBA source. | Extraire/reconstruire les couleurs dans le format de rendu du jeu. |
-| Sac / équipe / PC / résumé | Familles présentes. | Refaire logique et interactions dans notre interface. |
+| Sac / équipe / PC / résumé | Familles présentes ; sac et équipe inspectés visuellement, PC et résumé inventoriés par noms/chemins seulement. | Refaire logique et interactions dans notre interface ; terminer l'inspection visuelle. |
 | Polices | Chiffres et flèches présents. | Ce n'est pas une police complète ; contrôler les caractères français et choisir une police complète. |
 
 Conclusion technique : ressources graphiques utilisables comme références et sources à adapter ; pack non compatible « prêt à lancer » avec une application web/Android. Aucun script, plugin ou moteur de Montblanc n'est importé dans ce dossier de ressources.
@@ -114,6 +136,6 @@ Conclusion technique : ressources graphiques utilisables comme références et s
 
 ## Statut
 
-**RÉFÉRENCE GALAR RETENUE — SAC ET MENU ÉQUIPE INSPECTÉS VISUELLEMENT — PC INVENTORIÉ MAIS PAS ENCORE INSPECTÉ VISUELLEMENT — VALIDATION FINALE ET ADAPTATION WEB/MOBILE EN ATTENTE.**
+**RÉFÉRENCE GALAR RETENUE — SAC ET MENU ÉQUIPE INSPECTÉS VISUELLEMENT — PC ET RÉSUMÉ INVENTORIÉS MAIS PAS ENCORE INSPECTÉS VISUELLEMENT — VALIDATION FINALE ET ADAPTATION WEB/MOBILE EN ATTENTE.**
 
 Ce rapport ne certifie pas que chaque élément graphique est validé pour le jeu final.
