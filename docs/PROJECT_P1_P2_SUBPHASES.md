@@ -394,3 +394,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / récupération, switching et contrôle :** comparaison de shouldAIRecover, Recovery Moves, Rest, soin solaire, switch volontaire, Memento, Destiny Bond, Taunt et Encore. Divergence code solaire 100 % vs guide 67 % ; logique récupération standard/Rest globalement concordante ; Memento concordant ; Taunt concordant sur +9 ; Encore cas rapide sans incitation non spécifié ; switching singles/doubles conflict entre copies. Détail matrice §11.23, brief §34, audit P1.17. Type 2 suit guide ; Type 1 toujours en attente. Aucun test exécuté.
+
+
+- **2026-12-22 — P1.11 / ciblage, immunités et Counter/Mirror Coat :** le guide confirme le maximum par couple move-cible en doubles, sans décrire génération/revalidation des cibles. Divergence reconstruction : filtre -20 Counter/Mirror Coat trop large par rapport au guide ; immunités Ghost/Dark reconnues ; ambiguïté sur moves de statut dans le split conservée ; scoring phazing/retargeting UNKNOWN. Détail matrice §11.24, brief §35, audit P1.17. Aucun code exécuté/test/benchmark.
