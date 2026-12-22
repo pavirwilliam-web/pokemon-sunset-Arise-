@@ -326,3 +326,9 @@ Contrôle d'un set : `src/js/data/sets/gen8.js` de rnb-calc-ultimate (SHA `4f0a9
 Les feuilles d'équipes et de modifications sont des sources de contenu, pas des preuves du moteur IA. L'indexation et les contrôles sont partiels ; Champion Hall of Fame non extrait, aucun audit exhaustif de tous les sets, aucun test moteur. P1.11 reste ouverte.
 
 **Complément — Champion Hall of Fame :** feuille ouverte, dernière mise à jour affichée 8 décembre 2026. Elle collecte runs gagnants, équipes, VOD E4, formats Singles/Doubles, statistiques de runs et faits marquants. Utilisable comme contexte de parcours communautaires ; exclue comme preuve de l'algorithme IA ou benchmark contrôlé.
+
+
+
+### Addendum P1.11 — comparaison conditionnelle Croven 1.07 / reconstruction (22 décembre 2026)
+
+Contrôle statique de calc/src/ai.ts (SynchEleven/rnb-calc-ultimate, SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28) contre le guide Croven : la reconstruction applique -40 au refus de setup général alors que le guide donne -20 ; Will-O-Wisp et sommeil ne recherchent Hex que chez l'IA courante dans les branches examinées alors que le guide inclut le partenaire ; poison ne reproduit pas l'ensemble des cas +1/+2 du guide ; Protect ne couvre qu'un sous-ensemble des états mentionnés et conserve un TODO doubles ; soin solaire provisoire à 100 %. Ces constats ne sont pas des preuves sur le runtime original. Le guide Croven est la référence de Type 2 lorsqu'il est explicite ; la reconstruction sert de comparaison secondaire uniquement. Aucun test ni benchmark exécuté. Voir matrice §11.21.
