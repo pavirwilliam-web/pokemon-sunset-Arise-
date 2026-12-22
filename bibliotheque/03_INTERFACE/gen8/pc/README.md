@@ -53,3 +53,35 @@ PNG récupéré depuis le dépôt et ouvert : `box_title_frame.png` (**32 × 80 
 PNG récupéré depuis le dépôt et ouvert : `pokemon_storage/swsh/tiles.png` (**128 × 48 px**). La planche contient une bande horizontale de fragments graphiques/tuiles de l'interface Galar. Elle ne montre pas une boîte PC complète et ne permet pas, seule, de confirmer l'assemblage de la grille, du titre et du panneau d'informations.
 
 **Bilan PC actualisé :** deux PNG ont maintenant été ouverts directement depuis le dépôt (`box_title_frame.png` et `tiles.png)). La planche principale est visuellement inspectée, mais son découpage et son rôle détaillé restent à établir à partir de la démonstration Montmoguri. Les autres PNG et les 20 wallpapers restent à inspecter individuellement. Aucune validation de l'écran PC complet ni de sa compatibilité web/Android n'est prononcée.
+
+
+## Inspection visuelle complète des wallpapers PC
+
+Les 20 PNG du sous-dossier `pokemon_storage/swsh/wallpapers/` ont été récupérés depuis le dépôt, ouverts et contrôlés. Ils sont tous de très petites bandes pixelisées : le fond `base.png` mesure **128 × 24 px** ; les 19 variantes typées mesurent **8 px de haut**, avec une largeur variable selon le motif.
+
+| Fichier | Dimensions | Observation visuelle |
+|---|---:|---|
+| `base.png` | 128 × 24 px | Motif géométrique clair/lavande, répétitif. |
+| `bug.png` | 40 × 8 px | Motif jaune-vert en blocs. |
+| `dark.png` | 40 × 8 px | Motif sombre rose/noir. |
+| `dragon.png` | 64 × 8 px | Motif bleu et rouge. |
+| `electric.png` | 32 × 8 px | Bande jaune pâle. |
+| `fairy.png` | 48 × 8 px | Motif rose et cyan. |
+| `fighting.png` | 64 × 8 px | Motif orange. |
+| `fire.png` | 72 × 8 px | Motif rouge/orangé. |
+| `flying.png` | 56 × 8 px | Motif bleu. |
+| `ghost.png` | 56 × 8 px | Motif violet/gris. |
+| `grass.png` | 24 × 8 px | Motif vert. |
+| `ground.png` | 64 × 8 px | Motif ocre/brun. |
+| `ice.png` | 64 × 8 px | Motif cyan très clair. |
+| `normal.png` | 24 × 8 px | Motif gris. |
+| `poison.png` | 64 × 8 px | Motif violet. |
+| `psychic.png` | 56 × 8 px | Motif rose/corail. |
+| `rock.png` | 72 × 8 px | Motif gris/brun. |
+| `steel.png` | 112 × 8 px | Motif vert canard et gris. |
+| `stellar.png` | 112 × 8 px | Motif vert/turquoise clair. |
+| `water.png` | 48 × 8 px | Motif bleu. |
+
+**Conclusion visuelle :** les variantes sont bien des motifs décoratifs extrêmement compacts, vraisemblablement destinés à être répétés ou assemblés dans les fonds de boîtes. Leur apparence seule ne prouve pas le mode de répétition ni le résultat final à l'écran ; cela doit être vérifié dans la démo d'origine. Les fonds restent purement cosmétiques : la présence de Stellar ne crée aucune mécanique Stellar/Téra dans Sunset Arise.
+
+**Bilan PC actualisé :** 22 PNG du PC ont été inspectés visuellement à ce stade : les 11 PNG du dossier principal (dont 2 ouverts en détail, les autres restant à examiner un par un) et les 20 wallpapers ne sont pas tous inclus dans ce total de fichiers ouverts. Correction de comptage : les fichiers effectivement ouverts sont `box_title_frame.png`, `tiles.png` et les 20 wallpapers, soit **22 PNG visualisés**. Les 9 autres PNG du dossier principal restent à inspecter. L'écran PC complet et son adaptation web/Android ne sont pas validés.
