@@ -98,3 +98,8 @@ Trois PNG du dossier `assets/ui/galar/montmoguri/graphics/interface/swsh/` ont �
 Ces observations précisent l'apparence des composants, mais ne prouvent pas à elles seules les états d'usage ni les règles d'assemblage. Le curseur doit être complété par un focus accessible au clavier/manette et un retour tactile ; la flèche ne doit pas être le seul moyen de modifier une quantité. Le cadre doit être testé avec plusieurs valeurs et tailles d'écran avant validation.
 
 **Statut actualisé :** les cinq PNG du dossier interface/swsh ont maintenant tous été ouverts individuellement (category_icons, cursor, quantity_frame, spinner_arrow, status_icons). Écran complet et intégration web/Android non validés.
+
+
+## Registre complet des fichiers et compléments Pokémon Z
+
+La liste exhaustive des fichiers Galar de cette rubrique et les ressources Pokémon Z correspondantes sont centralisées dans [INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md](../../INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md). Les fichiers Z restent dans `assets/pokemon-z/interface/` ; ils sont référencés comme compléments de cette rubrique, sans déplacer ni dupliquer les sources. Les remarques de compatibilité présentes dans cette fiche sont conservées pour la phase ultérieure de conception des écrans et ne retirent aucun fichier du registre.
