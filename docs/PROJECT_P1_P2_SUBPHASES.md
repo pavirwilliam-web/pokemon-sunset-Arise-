@@ -462,3 +462,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / tranche 13, doubles et coordination :** ajout matrice §11.45, brief §55 et addendum P1.17. Documentation du scoring action-cible, interactions partenaire (Séisme/Magnitude, priorités + Weakness Policy, Fling, Role Play, Coaching, Follow Me/Helping Hand), contrôle de vitesse et moves spread. Confrontation aux cartes Juan, Phoebe, Glacia et Drake Double. Divergence documentaire switch en double enregistrée SOURCE_CONFLICT / UNKNOWN. B5-DEC-01..09 restent ouvertes ; aucun code/test/benchmark exécuté ; aucun fichier P2 modifié.
+
+
+- **2026-12-22 — P1.11 / tranche 14, ciblage, spread et priorité :** ajout matrice §11.46, brief §56 et addendum P1.17. Clarification des deux bonus priorité (+6 K.-O. via priorité lorsque l'IA est plus lente ; +11 défensif sur tous les moves offensifs prioritaires lorsque l'IA est plus lente et menacée de K.-O.), avec cas conditionnel combiné +23/+25 si également meilleur dégât. Restriction du +1 spread aux handlers explicitement cités ; documentation Earthquake/Magnitude, cibles alliées + Weakness Policy, synergie Fling et sécurité Protect. Dragon Darts / agrégation multi-cible / génération générique des cibles restent UNKNOWN. B5-DEC-01..09 restent ouvertes ; aucun code/test/benchmark exécuté ; aucun fichier P2 modifié.
