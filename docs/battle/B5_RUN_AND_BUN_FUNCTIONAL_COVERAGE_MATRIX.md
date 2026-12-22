@@ -1521,3 +1521,45 @@ Dans `applyEndOfTurnEffects`, l'ordre statique observé est :
 - Le fait que des tests invoquent la fonction directement confirme une intention de tester la logique isolée ; il ne confirme ni l'exécution du planificateur complet, ni la fidélité au guide 1.07.
 - Type 2 doit donc rester fondé sur les règles explicitement documentées par Croven ; l'impact des résiduels/objets sur la prédiction doit être spécifié seulement lorsqu'une règle de score ou un prédicat est effectivement documenté. Ne pas importer un effet simulé en bonus IA.
 - Aucun test, benchmark, build ou scénario n'a été exécuté par IA2. Statuts : SOURCE_CODE_PRESENT, TESTS_WRITTEN, NOT_DEMONSTRATED pour l'intégration, UNKNOWN pour l'usage par l'IA.
+
+
+## 11.29 — Audit différentiel des interactions objet/capacité dans le scoring (22 décembre 2026)
+
+### 11.29.1 — Périmètre et sources
+- Guide Croven Run & Bun 1.07 : copie Scribd 704690038, croisée avec l'index Nuzlocke Atlas ; guide non exhaustif, source descriptive des règles IA, non code runtime.
+- Reconstruction communautaire épinglée `SynchEleven/rnb-calc-ultimate`, commit `830b4c1f807299f25f7d8d88ed6f393e099e236e` : `calc/src/ai.ts` (scoring), `src/js/battle_planner_logic.js` (planner), tests du planner. Lecture statique, pas d'exécution.
+- Le comparatif porte sur le score de move, pas sur la simple existence de l'effet de l'objet en mécanique Gen 9. Les règles du guide restent la référence Type 2 ; le calculateur n'est qu'une reconstruction.
+
+### 11.29.2 — Trick / Switcheroo : scoring fidèle dans ai.ts, simplifié dans le planner
+Guide 1.07 :
+- Toxic Orb, Flame Orb ou Black Sludge : score +6 de base, +1 additionnel avec 50% (donc +6/+7).
+- Iron Ball, Lagging Tail ou Sticky Barb : +7.
+- Tout autre objet : +5.
+Code `calc/src/ai.ts` reproduit ces trois branches, dont le +1 à 50% pour le premier groupe.
+Code `battle_planner_logic.js` regroupe les six objets dans une même table et renvoie score fixe +7 pour chacun ; il perd la distinction +6/+7 probabiliste du premier groupe.
+- Statut : SOURCE_VERIFIED pour le barème guide ; RECONSTRUCTION_DIVERGENCE entre les deux composants communautaires. Type 2 doit conserver les familles et probabilités du guide, sans copier la simplification du planner.
+
+### 11.29.3 — Belly Drum / Sitrus Berry
+Guide 1.07 : incapacitation adverse => +9 ; sinon, si le joueur ne peut pas mettre l'IA K.-O. après Belly Drum => +8 ; sinon => +4. Le guide précise explicitement que l'IA tient compte de Sitrus Berry.
+- `calc/src/ai.ts` estime le HP après Belly Drum en soustrayant la moitié des PV max et en ajoutant le quart des PV max si Sitrus Berry est tenue ; il compare ensuite le jet de dégâts adverse à ce résultat. Le refus de move inutile est traité séparément.
+- La branche Belly Drum de `battle_planner_logic.js` utilise seulement incapacité, `pa.canKO` et scores +9/+8/+4 ; elle ne lit pas l'objet Sitrus dans cette branche.
+- Statut : SOURCE_VERIFIED pour l'exception Sitrus ; RECONSTRUCTION_DIVERGENCE. Type 2 doit inclure la récupération Sitrus dans le prédicat de survie propre à Belly Drum, sans en faire un bonus additif autonome.
+
+### 11.29.4 — Focus Energy / Laser Focus
+Guide 1.07 : +7 si Super Luck/Sniper, Scope Lens ou move à taux de critique élevé ; sinon +6. Refus si la cible a Shell Armor ou Battle Armor.
+- `calc/src/ai.ts` reprend le barème et les capacités/Scope Lens/move high-crit ; il ajoute des refus si Focus Energy est déjà actif (pour Focus Energy) ou si l'IA est menacée de K.-O. par le joueur. Le code lui-même commente que le contrôle `aiDeadToPlayer` n'était pas mentionné dans la documentation.
+- `battle_planner_logic.js` ajoute Razor Claw comme objet critique, alors que le guide et `ai.ts` ne citent que Scope Lens ; il n'intègre pas dans la branche visible les refus Focus Energy déjà actif et menace de K.-O.
+- Statut : SOURCE_VERIFIED pour le barème guide ; SOURCE_UNDOCUMENTED / RECONSTRUCTION_DIVERGENCE pour le refus anti-K.-O. ajouté par `ai.ts` ; RECONSTRUCTION_DIVERGENCE pour Razor Claw ajouté par le planner. Type 2 suit le guide ; les contrôles supplémentaires de `ai.ts` restent hypothèses de reconstruction tant qu'ils ne sont pas confirmés par une source guide/runtime.
+
+### 11.29.5 — Rest et probabilités de récupération
+Guide 1.07 : Rest vaut +5 si la fonction de récupération retourne False ; si elle retourne True, +7, puis +1 supplémentaire lorsque l'IA possède Lum/Chesto Berry, Sleep Talk/Snore, Shed Skin/Early Bird, ou Hydration sous pluie. Le calcul de récupération pour Rest utilise 100% de soin. La fonction documentée distingue les branches rapides/lentes et les probabilités 50%, 75% ou 100% selon HP et dégâts.
+- `calc/src/ai.ts` appelle `shouldAIRecover(..., 1, ...)`, puis représente les branches +2 et +1 via des taux de probabilité. La fonction partagée calcule le pourcentage HP tronqué et distingue 50%, 75% et 100% selon les seuils.
+- `battle_planner_logic.js` helper `shouldAIRecover` retourne un booléen : il ne restitue pas les probabilités 50% pour le rapide dans la tranche intermédiaire, ni 75% pour le lent dans la tranche correspondante ; il traite la tranche lente sous 70% comme True. Il applique en outre un refus générique à partir de 85% HP dans ce helper, point non décrit pour Rest comme tel dans la branche Rest du guide.
+- Statut : SOURCE_VERIFIED pour la structure et les probabilités du guide ; RECONSTRUCTION_DIVERGENCE pour l'approximation binaire du planner. Type 2 conserve la distribution discrète, ne la réduit pas à une moyenne ou un booléen.
+
+### 11.29.6 — Hiérarchie de preuve et règle de conception
+- Le scoring `ai.ts` suit mieux ces quatre règles documentées que le scorer du Battle Planner, mais cela ne fait pas de `ai.ts` un oracle du runtime original : le dépôt lui-même se présente comme reconstruction et signale des limites.
+- Le Battle Planner est un autre composant et sa fonction `scoreAIMoves` simplifie certaines branches. Ne pas fusionner les deux moteurs ni transférer automatiquement les règles de l'un à l'autre.
+- Type 2 : implémenter/documenter seulement les barèmes, conditions et probabilités explicitement confirmés par le guide. Pour Focus Energy, distinguer les règles documentées des refus supplémentaires trouvés dans `ai.ts`. Pour Sitrus, modéliser son effet sur le calcul de survie Belly Drum, pas comme bonus score isolé.
+- Type 1 : aucune réduction n'est décidée ici ; attendre la référence Type 2 complète.
+- Aucun test, build, benchmark ou scénario exécuté par IA2. Aucun code de jeu modifié.
