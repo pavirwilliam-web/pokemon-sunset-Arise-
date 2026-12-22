@@ -1357,3 +1357,48 @@ G. Mettre à jour la matrice, le brief, l'audit P1.17 et le suivi immédiatement
 - Type 1 : aucune simplification choisie avant stabilisation Type 2.
 - Les données Sunset Arise (roster, movesets, talents, objets, formes) restent nécessaires pour instancier les profils sans hypothèses.
 - Lecture statique uniquement : aucun code exécuté, test moteur, fixture ou benchmark.
+
+
+
+## 11.25 — Immunités, objets, statuts persistants, dégâts résiduels et priorité (22 décembre 2026)
+
+**Périmètre.** Lecture statique de SynchEleven/rnb-calc-ultimate, calc/src/ai.ts, blob SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28, croisée avec le guide Croven 1.07. La reconstruction communautaire n'est pas le runtime original. Les scores/branches observés dans son code ne deviennent donc pas automatiquement des règles Type 2.
+
+### 11.25.1 — Dégâts résiduels et refus de Protect
+- La fonction communautaire getAiDeadToSecondaryDamage calcule les dégâts de statut Burn (floor(maxHP/16)), Poison (floor(maxHP/8)) et Toxic (floor(maxHP/16) multiplié par toxicCounter), puis ajoute Sand/Hail à floor(maxHP/16) si l'acteur n'est pas immunisé.
+- Immunités météo codées : Sand par types Rock/Steel/Ground, Sand Force/Rush/Veil, Magic Guard, Overcoat ou Safety Goggles ; Hail par type Ice, Ice Body, Snow Cloak, Magic Guard, Overcoat ou Safety Goggles.
+- Le helper retourne vrai si les dégâts ainsi additionnés atteignent les PV courants. La branche Protect/King's Shield/Spiky Shield/Baneful Bunker/Detect applique alors -20, ou -20 également si Protect a déjà été utilisé pendant les deux tours précédents.
+- Limite : ce helper ne calcule pas explicitement Leech Seed, Curse, Perish Song, Yawn, infatuation, dégâts d'objets ou autres effets résiduels. Il ne faut pas en conclure que le runtime les ignore : le guide mentionne d'autres états dans les incitations/désincitations Protect, et une partie du signal arrive au code via protectIncentive/protectDisincentive calculés ailleurs.
+- Le guide distingue la décision de ne pas protéger parce que des dégâts secondaires vont mettre l'IA K.-O. des modificateurs de score selon les états. La reconstruction ne prouve pas que tous ces prédicats sont équivalents.
+
+### 11.25.2 — Filtres d'applicabilité statut / poudre / Leech Seed
+- Le module communautaire ajoute -50 aux moves Powder contre type Grass, Overcoat ou Safety Goggles ; -40 aux moves de la liste statusApplyingMoves si la cible a déjà un statut ; -20 à Leech Seed contre type Grass ; -50 à First Impression hors premier tour de présence.
+- Ces règles sont des filtres d'applicabilité/efficacité dans cette reconstruction, pas des scores tactiques positifs. Le guide explique qu'un filtre général de move inutile existe, mais précise qu'il n'énumère pas tous les cas intuitifs.
+- Le code vérifié ne démontre pas l'exhaustivité des listes powderMoves/statusApplyingMoves ni la prise en charge de toutes les immunités de statut (type, capacité, terrain, objet). Ces listes sont des dépendances amont à auditer avant toute comparaison complète.
+- Le code ajoute aussi +6 à Smack Down/Thousand Arrows lorsque la cible est Flying ou possède Levitate. Cette branche ne suffit pas à décrire tous les cas de grounding (Air Balloon, Magnet Rise, Telekinesis, effets de terrain, etc.).
+
+### 11.25.3 — Priorité et Psychic Terrain
+- Le guide décrit +11 additif pour les attaques prioritaires lorsque l'IA est plus lente et menacée de K.-O. par le Pokémon joueur.
+- La reconstruction ajoute +11 sous ce prédicat et -40 aux moves de priorité positive lorsque Psychic Terrain est actif. Elle traite aussi Grassy Glide comme prioritaire sous Grassy Terrain pour le bonus +11, mais le filtre -40 observé teste move.priority > 0 et non ce prédicat effectif spécifique.
+- Le décalage montre que le code sépare la priorité native du move et l'exception contextuelle Grassy Glide. Il ne prouve pas que le jeu original utilise le même ordre de filtres.
+- Queenly Majesty, Dazzling et Armor Tail ne sont pas visibles dans les branches recherchées de ce module. Leur absence ici n'établit ni oubli du jeu original ni absence d'un filtre dans les calculs de légalité amont.
+- Le guide et le code ne suffisent pas à établir les interactions complètes avec priorité négative, Prankster, statut, terrains, protection, capacités d'annulation de priorité ou ciblage doubles.
+
+### 11.25.4 — Objets et capacités défensives : preuves circonscrites
+- Objets/capacités explicitement observés dans les branches de ce module : Safety Goggles (météo et poudre), Focus Sash/Sturdy (survie, Counter/Mirror Coat et setup), Terrain Extender (score de pose terrain), Black Sludge/Toxic Orb/Flame Orb/Iron Ball/Lagging Tail/Sticky Barb (Trick/Switcheroo), Light Clay (écrans), items de soin du sommeil pour Rest.
+- Capacités explicitement observées dans les filtres ciblés : Magic Guard/Overcoat (dégâts météo), Ice Body/Snow Cloak, Sand Force/Sand Rush/Sand Veil, Sturdy, Unaware, Contrary/Clear Body/White Smoke, Shell Armor/Battle Armor, Merciless, Shed Skin/Early Bird/Hydration.
+- Cette liste est seulement l'inventaire des références relevées dans les blocs inspectés ; elle ne constitue pas une liste exhaustive des capacités/objets qui affectent les calculs de dégâts ou la légalité. Les interactions via moteur de dégâts peuvent être en dehors de ai.ts.
+
+### 11.25.5 — Taxonomie des filtres à préserver
+Pour la future spécification, conserver des couches distinctes :
+1. **Légalité/ciblage** : une action ou une cible est-elle permise (immunité, cible valide, priorité neutralisée) ?
+2. **Applicabilité/utilité** : le move peut-il avoir son effet dans l'état courant (statut déjà présent, Powder immunisé, First Impression hors fenêtre) ?
+3. **Score tactique** : score de base, bonus conditionnel et tirage probabiliste.
+4. **Risque de fin de tour** : dégâts résiduels et survie, notamment pour Protect.
+Un -50, -40, -20 ou un rejet upstream ne doit pas être fusionné arbitrairement dans un score Type 2 si le guide ne le justifie pas.
+
+### 11.25.6 — Conséquence profils et limites
+- Type 2 : garder les règles explicites du guide ; documenter les filtres d'immunité comme conditions de légalité/applicabilité, sans importer les valeurs -50/-40/-20 de la reconstruction comme barème runtime.
+- Type 2 : pour Protect, garder les états explicitement listés par le guide et séparer le test « dégâts secondaires létaux » des modificateurs de score. Les cas non explicités restent UNKNOWN.
+- Type 1 : aucune atténuation choisie à ce stade.
+- Aucun code exécuté, fixture, test moteur ou benchmark. Les listes complètes d'immunités et de capacités restent à vérifier dans les données de combat / calculateur de dégâts et les sources originales.
