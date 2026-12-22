@@ -1,0 +1,40 @@
+{
+  "source": "Pokémon Z v2.19.0 PBS",
+  "scope": "Internal PBS inventory and referential checks only; no official-game comparison and no runtime interpretation.",
+  "counts": {
+    "tm_items": 108,
+    "unique_tm_numbers": 108,
+    "move_definitions": 730,
+    "compatibility_sections_raw": 26811,
+    "unique_moves_with_compatibility": 114,
+    "pokemon_sections": 1018,
+    "unique_pokemon_keys": 1018,
+    "total_tm_compatibility_pairs": 26802
+  },
+  "checks": {
+    "duplicate_tm_numbers": [],
+    "duplicate_move_ids": [],
+    "duplicate_pokemon_keys": [],
+    "duplicate_compatibility_sections": [],
+    "tm_items_with_unknown_move": [],
+    "compatibility_moves_without_tm_item": [
+      "ATTRACT",
+      "BRINE",
+      "CHARGEBEAM",
+      "ECHOEDVOICE",
+      "FURYCUTTER",
+      "MIST"
+    ],
+    "tm_items_without_compatibility_section": [],
+    "compatibility_unknown_move_keys": [],
+    "compatibility_unknown_pokemon_keys": []
+  },
+  "limitations": [
+    "This report describes the internal Pokémon Z PBS dataset only; it does not assert that its TM list matches any official game.",
+    "TM numbers are read from PBS/items.txt item keys (TM01, TM02, etc.); tm.txt compatibility sections are keyed by move and do not themselves provide TM numbers.",
+    "PBS compatibility is compared against PBS species keys, not against official compatibility for Scarlet/Violet or another game.",
+    "Move descriptions are copied from PBS and are not treated as proof of actual move behavior.",
+    "FunctionCode values are identifiers only; runtime scripts/plugins are not included in the imported source-data scope and no actual effects are inferred here.",
+    "No source file under assets/pokemon-z/source-data/PBS/ is modified."
+  ]
+}
