@@ -1402,3 +1402,49 @@ Un -50, -40, -20 ou un rejet upstream ne doit pas être fusionné arbitrairement
 - Type 2 : pour Protect, garder les états explicitement listés par le guide et séparer le test « dégâts secondaires létaux » des modificateurs de score. Les cas non explicités restent UNKNOWN.
 - Type 1 : aucune atténuation choisie à ce stade.
 - Aucun code exécuté, fixture, test moteur ou benchmark. Les listes complètes d'immunités et de capacités restent à vérifier dans les données de combat / calculateur de dégâts et les sources originales.
+
+
+
+## 11.26 — Distribution des dégâts, critiques, multi-coups et fiabilité du prédicat K.-O. (22 décembre 2026)
+
+**Sources inspectées.** SynchEleven/rnb-calc-ultimate, README.md (SHA c036233261015eb63c5aa77731063f26f11551e7), calc/src/ai.ts (lecture statique), calc/src/test/ai.test.ts (SHA f6fe69bbdb0b684e56a29c8d59f748604165480f), calc/src/mechanics/gen789.ts (SHA e0476490dbed77f8fe7c370bf988f0d2c9304713). Cette reconstruction est un outil communautaire, non le code runtime Run & Bun. Les tests cités sont des tests écrits dans le dépôt, non exécutés dans cette mission.
+
+### 11.26.1 — Construction de la distribution de dégâts et choix du maximum
+- calculateHighestDamage construit une distribution pour chaque move à partir de damageRolls(), tronque chaque jet aux PV courants de la cible, puis forme les combinaisons cartésiennes des distributions candidates.
+- Le module identifie le jet maximum entre les moves offensifs admissibles. Si plusieurs moves atteignent ce maximum, il répartit la masse de probabilité entre eux dans cette reconstruction.
+- Le score du meilleur dégât est transformé en +6 dans 80 % des cas et +8 dans 20 % des cas, via une expansion explicite de la masse probabiliste. Les bonus K.-O. et autres branches sont ensuite combinés avec ces scores.
+- La distribution résultante est une distribution de probabilités de sélection de move de la reconstruction, pas une preuve que le runtime utilise un RNG uniforme, les mêmes corrélations, ou la même séquence d'appels aléatoires.
+- Le guide 1.07 décrit le +6/+8 et la sélection du meilleur score, mais ne documente pas l'algorithme de distribution complète, les corrélations des jets, ni la distribution exacte du tirage final ex æquo.
+
+### 11.26.2 — Critiques : traitement explicitement non résolu
+- Le code ajoute +1 à 50 % aux moves d'un ensemble hardcodé de moves à haut taux de critique lorsqu'ils sont super efficaces. Cette liste comprend notamment Aeroblast, Air Cutter, Blaze Kick, Crabhammer, Cross Chop, Leaf Blade, Night Slash, Psycho Cut, Shadow Claw, Slash, Spacial Rend et Stone Edge.
+- Ce bonus de score ne constitue pas un calcul de probabilité de critique dans le modèle de dégâts. Le README indique explicitement que la gestion des critiques par l'IA reste à résoudre et suggère de désactiver les critiques sauf cas où elles sont garanties.
+- calculateHighestDamage contient un commentaire proposant de désactiver les critiques sauf cas garantis. Le calcul du plus haut jet du joueur tente aussi de ramener un jet critique à une valeur non critique en divisant par 1,5 (et une seconde fois pour Sniper), avec un TODO explicite pour ne pas appliquer ce correctif si le critique est garanti.
+- Ne pas assimiler la branche +1/50 % du guide à une distribution complète de dégâts critiques. Les critiques garantis, les talents/objets, les dégâts critiques dans les tests K.-O. et leur interaction avec Sturdy/Sash restent insuffisamment prouvés.
+- Statut Type 2 : conserver uniquement le bonus tactique high-crit explicitement décrit par le guide ; ne pas inventer une politique globale de critique.
+
+### 11.26.3 — Multi-coups : multiplication fixe et approximation
+- Le module classe explicitement une liste de moves à deux coups et une liste de moves à trois coups. Pour les moves de la seconde liste, Skill Link force 5 coups ; sinon le code multiplie par 3.
+- Triple Axel suit une voie spéciale : le code recalcule successivement des dommages à 20, 40 et 60 de puissance puis additionne les jets correspondants.
+- La multiplication fixe ne modélise pas la distribution de nombre de coups variable pour les moves ordinaires à 2–5 coups ; le nombre de coups retenu n'est pas tiré dans cette fonction.
+- Le README identifie explicitement Pin Missile et les moves multi-coups similaires comme nécessitant une mise à jour des calculs pour le scoring IA ; Triple Axel/Triple Kick sont signalés comme fragiles/buggés dans le projet.
+- Le code applique également une multiplication simplifiée aux jets du joueur lorsqu'il calcule le maximum de dégâts reçu par l'IA. Cela propage l'approximation dans les prédicats de K.-O. et de setup.
+- Le guide 1.07 ne fournit pas une formule multi-coups complète (distribution du nombre de coups, précision par coup, critique par coup, effets interrompant la séquence, arrondis). Type 2 : ne pas extrapoler un multiplicateur fixe à tous les moves multi-coups.
+
+### 11.26.4 — Couche de calcul des dégâts : périmètre Gen 8 de la reconstruction
+- Le fichier de tests IA instancie explicitement GenerationNum = 8 ; la routine de dégâts importée dans le module AI est calculateSMSSSV avec Generations.get(8).
+- La routine de dégâts traite de nombreux modificateurs (capacités neutralisées, Mold Breaker/Teravolt/Turboblaze, Merciless, types de moves selon météo/objets, protection, etc.). Cela relève du calculateur de dégâts utilisé par la reconstruction, pas de règles de scoring IA.
+- Le README revendique des données Run & Bun personnalisées mais liste des bugs et écarts connus du calculateur (notamment Collision Drive/Electro Drift type check, Triage, statuts et multi-coups). L'existence d'une formule de dégâts riche ne garantit donc pas l'exactitude de tous les cas.
+- Aucune preuve dans ces fichiers que le runtime du jeu emploie le même moteur de calcul, la même génération API ou les mêmes arrondis. Garder le moteur de dégâts et la politique de sélection IA comme deux sous-systèmes distincts.
+
+### 11.26.5 — Tests existants : portée de la preuve
+- calc/src/test/ai.test.ts contient des tests unitaires qui vérifient notamment que les distributions totalisent environ 1, restent non négatives, favorisent certains moves de dégâts, ajoutent le bonus de priorité, pénalisent certains moves de statut, et donnent une probabilité non nulle à certains moves multi-coups.
+- Plusieurs assertions sont qualitatives (probabilité > 0, distribution valide, un move favorisé) et ne comparent pas les décisions à des observations runtime Run & Bun ou à des sorties de référence du jeu.
+- Le README reconnaît encore des défauts et TODO majeurs sur critiques, multi-coups, K.-O. d'Explosion/Final Gambit/Rollout, statuts, doubles et effets de fin de tour.
+- Statut : preuve que les auteurs ont écrit des tests de cohérence interne ; pas une validation de fidélité au runtime. Aucun de ces tests n'a été exécuté dans la mission IA2.
+
+### 11.26.6 — Conséquence pour Type 2 et Type 1
+- Type 2 : séparer (a) calcul de dégâts, (b) extraction des prédicats K.-O./survie, (c) score tactique, (d) tirage/égalité de sélection. Documenter les règles du guide sans importer les approximations de la reconstruction.
+- Type 2 : multi-coups et critiques restent PARTIAL/UNKNOWN lorsque le guide ne donne pas la mécanique exacte. Aucune simplification arbitraire.
+- Type 1 : les éventuelles réductions de précision/anticipation seront décidées seulement après la référence Type 2 documentée.
+- Aucun code exécuté, aucun test exécuté, aucun benchmark ni fixture runtime.
