@@ -505,3 +505,18 @@ La liste des attaques hors jet de dégâts standard est explicite : Explosion, F
 Acid Spray reçoit +6 additionnel ; Pursuit, Fell Stinger, Sucker Punch, Counter/Mirror Coat et Destiny Bond ont également des handlers spéciaux.
 
 **Risque de cohérence identifié :** un moteur qui applique systématiquement le pipeline standard à chaque attaque compterait à tort les bonus KO pour trois attaques, ou manquerait les bonus dédiés des autres. Le modèle doit utiliser des familles d'éligibilité/handlers explicites et une agrégation déclarative. Les nombres et probabilités sont propres à la source Run & Bun ; aucune adoption Sunset Arise ni validation runtime. Source déclarée non exhaustive. B5-DEC-01..09 restent ouverts.
+
+
+### Addendum — filtres des capacités non offensives et fonctions dédiées
+
+Le guide Run & Bun 1.07 établit que +6 est seulement le score de base usuel des capacités non offensives. Le moteur décrit aussi un filtre d'inutilité distinct (effet déjà présent, statut non applicable, etc.), des pénalités -20, des règles de répétition et des handlers spécifiques par move.
+
+L'audit identifie plusieurs risques de confusion :
+- hazards : score selon tour de présence / couches existantes ;
+- Protect : statut/dégâts résiduels, first-turn-out, répétition et blocage après deux usages ;
+- status moves : probabilités propres à paralysie, sommeil, poison, brûlure, et checks omis pour cause de bug ;
+- setup : distinction offensive/défensive conditionnée par le moveset adverse, avec interdictions et exceptions par move ;
+- recovery : fonction booléenne « should recover » distincte du score de move, tenant compte de la vitesse, du rendement de soin, des dégâts adverses et de Toxic ;
+- doubles : soutien, Tailwind, Trick Room et Coaching dépendent de l'état du partenaire.
+
+**Risque d'implémentation :** un moteur qui classe toutes ces capacités à +6 et applique ensuite une heuristique générique perdrait les conditions d'utilité, les probabilités, les blocages et les interactions partenaire. À l'inverse, appliquer un filtre générique de setup à tous les boosts serait faux (exceptions listées par le guide). Aucun de ces détails n'est encore une décision Sunset Arise. Source non exhaustive / bugs signalés ; B5-DEC-01..09 restent OPEN ; pas de validation runtime.
