@@ -356,3 +356,9 @@ La reconstruction communautaire applique un refus -20 à Counter/Mirror Coat dan
 ### Addendum P1.11 — immunités, statuts et dégâts résiduels
 
 L'audit statique de ai.ts identifie des filtres spécifiques Powder/status/Leech Seed/First Impression, un helper de dégâts résiduels limité aux statuts Burn/Poison/Toxic et à Sand/Hail, ainsi que le refus Protect associé. Les entrées protectIncentive/protectDisincentive étant calculées ailleurs, l'absence d'un effet dans ce helper ne prouve pas son absence globale. Le module ajoute +11 aux attaques prioritaires sous menace de K.-O. et -40 sous Psychic Terrain pour priorité native, mais traite Grassy Glide séparément. Ces comportements décrivent la reconstruction et doivent être comparés au guide, non copiés tels quels dans Type 2. Voir matrice §11.25. Aucun test/benchmark.
+
+
+
+### Addendum P1.11 — distribution dégâts, critiques et multi-coups
+
+L'audit confirme que la reconstruction utilise une distribution cartésienne de jets, un meilleur dégât +6/+8 à 80/20, une répartition interne des égalités, une liste hardcodée de moves high-crit (+1/50 % super efficace), et des approximations multi-coups à multiplicateur fixe. Le README reconnaît critiques non résolues, Pin Missile/multi-coups à corriger, Triple Axel/Triple Kick fragiles, ainsi que des K.-O. d'Explosion/Final Gambit/Rollout à retravailler. Les tests existants vérifient principalement la cohérence de la distribution, pas la conformité au runtime. Le harness damage est Gen 8. Type 2 doit conserver des sous-couches distinctes dégâts/prédicats K.-O./score/tirage ; critiques et multi-coups restent partiels. Voir matrice §11.26. Aucun test exécuté.
