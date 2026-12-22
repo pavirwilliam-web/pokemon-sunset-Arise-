@@ -467,3 +467,90 @@ La deuxième tranche porte le total du registre à sept cartes Boss détaillées
 2. Archie porte explicitement [Tag Battle] et Chelle [Tag Partner] sur la ligne qui suit. Le registre distingue la rencontre principale de la ligne partenaire ; il ne fusionne pas leurs équipes et n'invente pas la distribution des colonnes par côté.
 3. Le groupe apporte des cas de couverture pour multi-coups, priorité, hazards, setup, protection, écrans, soin, statut sommeil, capacités réactives et Méga-Évolution.
 4. Le registre atteint vingt-quatre cartes Boss/partenaire détaillées ; il reste très partiel face aux 436 noms indexés annoncés par l'Atlas.
+
+
+## 17. Fiches de rencontre — septième tranche
+
+### RB-ENC-025 — Magma Leader Maxie (Magma Hideout)
+
+- **Lieu / split / cap :** Magma Hideout / Tate & Liza Split ; cap publié 79 ; étiquette Boss.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Groudon Lv 80 — Drought ; Iapapa Berry ; Adamant ; Precipice Blades, Stone Edge, Heat Crash, Rock Polish.
+  2. Tangrowth Lv 78 — Chlorophyll ; Life Orb ; Timid ; Solar Beam, Hidden Power Ice, Weather Ball, Sleep Powder.
+  3. Garchomp Lv 78 — Rough Skin ; Rocky Helmet ; Jolly ; Earthquake, Scale Shot, Stone Edge, Swords Dance.
+  4. Naganadel Lv 79 — Beast Boost ; Choice Scarf ; Modest ; Sludge Wave, Dragon Pulse, Flamethrower, U-turn.
+  5. Mew Lv 79 — Synchronize ; Lum Berry ; Jolly ; Psychic Fangs, Flare Blitz, Dragon Dance, Soft-Boiled.
+  6. Houndoom-Mega Lv 80 — Solar Power ; Houndoominite ; Timid ; Flamethrower, Dark Pulse, Solar Beam, Destiny Bond.
+- **Branches potentielles :** Drought/Chlorophyll/Solar Beam/Weather Ball ; Precipice Blades et Earthquake ; Sleep Powder ; Choice Scarf et U-turn ; Scale Shot ; setup Rock Polish/Swords Dance/Dragon Dance ; soin Soft-Boiled ; Destiny Bond ; Méga-Évolution.
+- **Inconnus :** format ; priorisation météo ; ordre et cumul des boosts ; déclenchement Méga ; choix de cible pour les attaques potentiellement multi-cibles.
+
+### RB-ENC-026 — Aqua Admin Matt (Aqua Hideout)
+
+- **Lieu / split / cap :** Aqua Hideout / Tate & Liza Split ; cap publié 81 ; étiquette Boss.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Mamoswine Lv 80 — Oblivious ; Focus Sash ; Jolly ; Earthquake, Icicle Crash, Ice Shard, Stealth Rock.
+  2. Dracovish Lv 80 — Strong Jaw ; Choice Scarf ; Jolly ; Fishious Rend.
+  3. Dragapult Lv 81 — Clear Body ; Dragon Gem ; Naive ; Shadow Ball, Dragon Darts, Fire Blast, Hydro Pump.
+  4. Kartana Lv 81 — Beast Boost ; Life Orb ; Jolly ; Leaf Blade, Smart Strike, Sacred Sword, Night Slash.
+  5. Raikou Lv 82 — Inner Focus ; Water Gem ; Timid ; Thunderbolt, Scald, Signal Beam, Calm Mind.
+  6. Gyarados-Mega Lv 82 — Mold Breaker ; Gyaradosite ; Jolly ; Crunch, Waterfall, Earthquake, Dragon Dance.
+- **Branches potentielles :** priorité Ice Shard ; hazards ; Choice Scarf/Strong Jaw/Fishious Rend ; multi-coups Dragon Darts ; Dragon Gem et Water Gem ; setup Calm Mind/Dragon Dance ; Méga-Évolution ; interactions Choice lock et sélection d'attaque.
+- **Inconnus :** format ; calcul de Fishious Rend selon état de cible ; priorité relative entre objet, vitesse et scheduler ; déclenchement Méga.
+
+### RB-ENC-027 — Leader Tate
+
+- **Lieu / split / cap :** Mossdeep Gym / Tate & Liza Split ; cap publié 85 ; étiquette Boss.
+- **Format :** non explicitement indiqué sur la carte individuelle ; UNKNOWN.
+- **Équipe publiée :**
+  1. Azelf Lv 84 — Levitate ; Focus Sash ; Naive ; Future Sight, Explosion, Knock Off, Stealth Rock.
+  2. Latios-Mega Lv 85 — Levitate ; Latiosite ; Hasty ; Draco Meteor, Zen Headbutt, Earthquake, Dragon Dance.
+  3. Zoroark Lv 86 — Illusion ; Dark Gem ; Hasty ; Night Daze, Pursuit, Sludge Bomb, Aura Sphere.
+  4. Hoopa Lv 86 — Magician ; Leftovers ; Timid ; Hyperspace Hole, Shadow Ball, Aura Sphere, Substitute.
+- **Branches potentielles :** Future Sight différé ; Explosion/sacrifice ; Focus Sash ; hazards ; Illusion ; Pursuit ; Substitute ; setup Dragon Dance ; Méga-Évolution.
+- **Inconnus :** format de cette carte ; interaction entre Future Sight et le scheduler ; ordre des effets d'Explosion ; conditions de révélation Illusion.
+
+### RB-ENC-028 — Leader Liza
+
+- **Lieu / split / cap :** Mossdeep Gym / Tate & Liza Split ; cap publié 85 ; étiquette Boss.
+- **Format :** non explicitement indiqué sur la carte individuelle ; UNKNOWN.
+- **Équipe publiée :**
+  1. Tapu Lele Lv 85 — Psychic Surge ; Assault Vest ; Timid ; Moonblast, Psychic, Draining Kiss, Nature's Madness.
+  2. Latias Lv 85 — Levitate ; Soul Dew ; Timid ; Dragon Pulse, Aura Sphere, Mystical Fire, Calm Mind.
+  3. Metagross-Mega Lv 85 — Tough Claws ; Metagrossite ; Jolly ; Meteor Mash, Zen Headbutt, Earthquake, Pursuit.
+  4. Hoopa-Unbound Lv 86 — Magician ; Focus Sash ; Hasty ; Hyperspace Fury, Zen Headbutt, Expanding Force, Aura Sphere.
+- **Branches potentielles :** Psychic Surge/Expanding Force ; Draining Kiss ; Nature's Madness ; Assault Vest ; Soul Dew ; Calm Mind ; Pursuit ; Méga-Évolution ; Focus Sash ; Magician.
+- **Inconnus :** format ; coexistence des champs Psychic Terrain et Expanding Force ; règles de changement de forme de Hoopa si applicables ; ordre de sélection et cibles.
+
+### RB-ENC-029 — Magma Leader Maxie & Magma Admin Tabitha (Mossdeep Space Center)
+
+- **Lieu / split / cap :** Mossdeep Space Center / Juan Split ; cap publié 89 ; marqueurs **Tag Battle** et **Boss** explicites.
+- **Format :** Tag Battle — SOURCE_VERIFIED comme étiquette de rencontre. La source précise que cette rencontre ne constitue pas une ligne de cap distincte et que la prochaine ligne de cap après Tate/Liza est Archie Seafloor Cavern.
+- **Équipe publiée sur la ligne Boss :**
+  1. Landorus Lv 88 — Sheer Force ; Life Orb ; Timid ; Earth Power, Psychic, Weather Ball, Protect.
+  2. Heatran Lv 88 — Flash Fire ; Air Balloon ; Timid ; Magma Storm, Heat Wave, Flash Cannon, Earth Power.
+  3. Garchomp-Mega Lv 89 — Sand Force ; Garchompite ; Jolly ; High Horsepower, Scale Shot, Stone Edge, Protect.
+  4. Tyranitar-Mega Lv 89 — Sand Stream ; Tyranitarite ; Adamant ; Crunch, Low Kick, Heavy Slam, Taunt.
+  5. Ferrothorn Lv 88 — Iron Barbs ; Rocky Helmet ; Impish ; Power Whip, Body Press, Knock Off, Leech Seed.
+  6. Moltres Lv 88 — Flame Body ; Fire Gem ; Timid ; Burn Up, Hurricane, Detect, Tailwind.
+- **Branches potentielles :** Protect/Detect ; Heat Wave ; météo et Sand Stream/Sand Force ; Air Balloon ; Scale Shot ; Taunt ; Leech Seed ; Tailwind ; Gemmes ; deux Méga-Évolutions listées sur la même ligne ; coordination tag.
+- **Inconnus :** répartition des Pokémon entre Maxie et Tabitha ; rôle runtime de chaque côté ; scheduler ; règles de double Méga affichée dans la même ligne ; cibles alliées et adverses.
+
+### RB-ENC-030 — Trainer Steven (partenaire tag, Mossdeep Space Center)
+
+- **Lieu / split / cap :** Mossdeep Space Center / Juan Split ; cap publié 89 ; étiquette Tag Partner explicite.
+- **Rôle :** ligne partenaire tag associée à la rencontre Maxie & Tabitha, même cap. Fiche distincte.
+- **Équipe publiée :**
+  1. Dialga Lv 90 — Telepathy ; Dragon Gem ; Quiet ; Dragon Pulse, Flamethrower, Aura Sphere, Trick Room.
+  2. Metagross Lv 89 — Clear Body ; Life Orb ; Brave ; Meteor Mash, Hammer Arm, Ice Punch, Trick Room.
+  3. Steelix-Mega Lv 90 — Sand Force ; Steelixite ; Brave ; High Horsepower, Heavy Slam, Body Press, Rock Slide.
+- **Branches potentielles :** Telepathy et coordination partenaire ; Trick Room ; Dragon Gem ; Life Orb ; Hammer Arm ; Rock Slide ; Méga-Évolution ; interactions de vitesse inversée.
+- **Inconnus :** mapping des côtés ; si et comment Steven est contrôlé par l'IA ou par script ; priorité d'activation de Trick Room ; séquencement partenaire ; cibles et coordination.
+
+## 18. Résultat comparatif de la septième tranche
+
+1. Maxie Magma Hideout et Matt Aqua Hideout ajoutent météo, vitesse, hazards, priorités, attaques à condition de dégâts, choix d'attaque et Méga-Évolution.
+2. Tate et Liza sont deux cartes individuelles Boss distinctes. Le split partagé ne prouve pas leur format individuel ; chacun reste UNKNOWN.
+3. Maxie & Tabitha est explicitement Tag Battle ; Steven est explicitement Tag Partner. Comme à Mt. Pyre, la relation tag ne révèle pas la répartition des Pokémon entre côtés ni l'orchestration.
+4. Le registre atteint trente fiches Boss/partenaire détaillées sur 436 noms indexés annoncés ; l'extraction reste partielle.
