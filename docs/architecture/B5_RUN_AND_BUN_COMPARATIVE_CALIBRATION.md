@@ -232,3 +232,67 @@ Les points particulièrement importants pour la comparaison :
 - Recover/Rest : séparer le prédicat « Should AI Recover » du score propre à l'action, sans inventer les comportements aux seuils exacts.
 
 Le profil inspiré peut réduire le nombre de familles et de branches, mais son contenu et ses coefficients relèvent de P1. Le profil fidèle documentaire ne peut retenir que les règles sourcées, applicables au contenu Sunset Arise et compatibles avec Gen 9 ; les ambiguïtés restent explicitement non vérifiées.
+
+
+## Étape 8 — Matrice comparative des deux profils sur états identiques
+
+### 8.1 Protocole de comparaison
+
+Chaque paire de comparaison doit partager un même état canonique de combat, un même format, un même instant de décision et une même projection d'informations autorisées. Seule la configuration de profil change. La commande retenue est ensuite soumise au moteur, qui demeure seul juge de légalité et de résolution.
+
+Pour chaque exécution, conserver au minimum :
+- identifiant/version de fixture, état initial et empreinte des données de rencontre ;
+- projection exacte des champs visibles par l'IA et provenance de chaque champ ;
+- ensemble des candidats légaux après filtrage, avec motif d'exclusion des autres ;
+- branche tactique activée, préconditions, composantes typées (BASE, ADDITIVE, TOTAL_OVERRIDE, EXCLUSION, CONDITIONAL_UNKNOWN), probabilités et provenance ;
+- classement complet, égalités, méthode de départage, action sélectionnée ;
+- explication courte générée depuis les faits observables, sans exposer de raisonnement privé ni la graine RNG ;
+- dépendances P1, moteur, contenu ou source non résolues.
+
+Les tirages de comparaison doivent être contrôlés par le banc de test, isolés du RNG de combat et identifiés dans les métadonnées de test. La graine et les résultats futurs ne sont jamais accessibles à l'agent IA. Une comparaison probabiliste doit utiliser plusieurs répétitions préenregistrées ; elle ne doit pas remplacer les branches par une espérance moyenne.
+
+### 8.2 Paires de scénarios candidates
+
+| ID | Situation commune aux deux profils | Dimension observable à comparer | Profil inspiré — statut | Profil fidèle documentaire — statut | Gate / limite |
+|---|---|---|---|---|---|
+| CMP-OFF-01 | Une attaque légale domine les dégâts sans K.-O. | Couverture du bonus meilleure attaque, rang et choix | Sous-ensemble à définir par P1 | +6/+8 probabiliste si branche source applicable | P1 : subset et paramètres ; source/RNG |
+| CMP-KO-02 | K.-O. possible, IA plus lente | Présence et composition du bonus K.-O. lent | Simplification non définie | +3 additif à la couche meilleure attaque selon conditions | Ordre/vitesse Gen 9 et source |
+| CMP-KO-03 | K.-O. possible, IA plus rapide ou priorité applicable | Différence entre branche rapide/prioritaire et lente | Simplification non définie | +6 additif selon branche documentée | Priorité et égalités à confirmer |
+| CMP-TIE-04 | Deux candidats ont le même maximum de dégâts | Conservation des deux candidats et politique de départage | Variété à arbitrer | Égalité traitée selon la source ; détail RNG incomplet | Décision P1 sur tie-break/reproductibilité |
+| CMP-SP-05 | Fell Stinger satisfait les préconditions documentées | Score total spécial versus addition de couches génériques | Move spécial éventuellement hors sous-ensemble | TOTAL_OVERRIDE +21/+23 ou +15/+17 selon branche publiée | Disponibilité Gen 9, état exact, preuve de non-cumul |
+| CMP-SP-06 | Rollout est candidat et ses conditions sont satisfaites | EXCLUSION du calcul générique et score fixe | Traitement simplifié à arbitrer | Score fixe +7, sans bonus générique automatique | Move/mécanique compatible |
+| CMP-SP-07 | Pursuit selon PV cible, K.-O. et vitesse | Bonus spécial, branche probabiliste et cumul documenté | Famille éventuellement omise | +10 / +8 probabiliste / +3 rapide, cumul selon conditions publiées | Applicabilité Gen 9 et ambiguïté meilleure attaque |
+| CMP-REC-08 | Soin candidat à plusieurs niveaux de PV et rapports de vitesse | Filtre Should AI Recover distinct du score du move | Règle simplifiée à définir | Arbre documenté, bornes ambiguës conservées | Seuils exacts, arrondis, RNG et moteur |
+| CMP-POSTKO-09 | Même équipe de réserve après K.-O. | Score discret, ordre de remplacement, sélection | Sous-ensemble à arbitrer | Routine Post-KO distincte, source secondaire à confirmer | Source/fixtures Post-KO, décisions P1 |
+| CMP-SWITCH-10 | Même actif et même réserve pour un switch volontaire | Éligibilité, filtre puis classement remplaçant | Politique simplifiée à définir | Filtre volontaire distinct + routine de remplacement | P1 : seuils, fréquence, boucles |
+| CMP-DBL-11 | Même combat double, mêmes partenaires et cibles possibles | Classement des couples action-cible, effets partenaire | Coordination réduite à définir | Paires et interactions documentées applicables | B2 scheduler, moves/format présents |
+| CMP-INFO-12 | Une attaque/talent/objet adverse est révélé dans un cas et caché dans l'autre | Variation du champ autorisé et de la décision | Même frontière de confidentialité | Même frontière de confidentialité ; aucune omniscience importée | P1-11-A/B, politique de rétention/scouting |
+| CMP-REPLAY-13 | État et configuration identiques rejoués | Accord top-action, variation due au seul départage, complétude trace | Politique de diversité à définir | Politique RNG et tirages source à confirmer | P1 tie-break ; banc déterministe |
+ 
+Ces lignes sont des spécifications de comparaison candidates, pas des résultats prédits. Aucun choix précis d'action n'est attribué à l'un ou l'autre profil tant que les branches du profil inspiré, les paramètres et les politiques correspondantes n'ont pas été approuvés. Les situations dépendant d'un move, d'un talent, d'une forme ou d'un format absent du contenu Sunset Arise doivent être marquées non applicables, pas simulées artificiellement.
+
+### 8.3 Mesures à calculer — sans seuil cible inventé
+
+| Mesure | Définition de calcul | Interprétation |
+|---|---|---|
+| Accord top-action | Nombre de paires où les deux profils choisissent le même candidat / nombre de paires applicables | Mesure la convergence des choix, sans dire lequel est meilleur |
+| Divergence de choix | 1 − accord top-action | Mesure la fréquence de choix différents |
+| Déplacement de rang | Écart absolu de rang d'un même candidat entre profils, calculé seulement sur candidats communs | Quantifie les changements de priorité |
+| Couverture des branches | Branches applicables effectivement observées / branches applicables prévues dans le périmètre approuvé | Détecte les trous de couverture |
+| Accès non autorisé | Nombre de lectures de champs hors projection autorisée | Doit être nul ; toute occurrence bloque la conformité |
+| Complétude de trace | Décisions avec tous les champs de trace obligatoires / décisions enregistrées | Mesure l'auditabilité |
+| Reproductibilité | Décisions identiques lors de rejouages à état, version et paramètres identiques, en contrôlant explicitement le flux de départage | Distingue déterminisme et variation probabiliste attendue |
+| Attribution du delta profil | Décisions divergentes expliquées par une différence de branche/paramètre approuvée / décisions divergentes | Détecte les écarts inexpliqués |
+
+Les rapports doivent publier les dénominateurs, les exclusions, les répétitions, les versions de source/contenu et les intervalles descriptifs pertinents. Aucun seuil d'acceptation, taille d'échantillon, cible de difficulté ou tolérance statistique n'est fixé par P2 ; ces choix nécessitent P1/propriétaire et un plan de validation approuvé.
+
+### 8.4 Décisions requises avant exécution
+
+1. P1 définit le sous-ensemble et la simplification du profil inspiré.
+2. P1 confirme le périmètre « fidèle à la documentation 1.07 » et les règles applicables au contenu Gen 9.
+3. P1 arbitre valeurs, probabilités, départage, Post-KO, switch volontaire, doubles et scouting.
+4. Le propriétaire confirme les données de rencontre, roster, moves, talents, objets et états nécessaires.
+5. L'équipe moteur fournit un banc de fixtures et l'autorité RNG de test sans exposer les secrets à l'IA.
+6. Les cas sources ambiguës ou secondaires sont soit résolus, soit explicitement exclus du périmètre de fidélité.
+
+**Statut :** matrice comparative documentaire candidate ajoutée ; aucune valeur du profil inspiré n'est inventée, aucun résultat de décision n'est prédit, aucune fixture n'est exécutée, aucun benchmark ou runtime n'est validé.
