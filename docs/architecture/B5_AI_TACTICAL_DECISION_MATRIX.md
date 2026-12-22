@@ -382,3 +382,14 @@ Les familles à distinguer dans toute implémentation ou fixture sont :
 **Contrat de traçabilité :** stocker score de base, chaque bonus/pénalité, préconditions, branches probabilistes, état observé, score final et provenance séparément. Ne pas convertir les probabilités en espérance sans décision explicite. Les seuils aux frontières non précisés dans le guide restent indéterminés. Les règles de combat et le RNG de résolution restent sous l'autorité du moteur.
 
 Aucune de ces règles externes n'est une constante B5 approuvée ; les deux profils demeurent à arbitrer par P1.
+
+
+## 14. Matrice comparative des profils B5 — mêmes états, sorties mesurables
+
+Le protocole complet et les 13 paires candidates CMP-OFF-01 à CMP-REPLAY-13 sont consignés dans [B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md](B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md), §8. Cette matrice établit un principe expérimental : état initial, format, données de rencontre et projection d'informations identiques ; seule la configuration de profil varie.
+
+Les sorties comparées sont l'ensemble des candidats légaux, les branches et composantes typées, le classement, les égalités/départages, l'action retenue et la trace explicable. Les dimensions couvrent attaque simple, K.-O. lent/rapide, égalités, Fell Stinger, Rollout, Pursuit, récupération, Post-KO, switch volontaire, doubles, information révélée/cachée et rejeu.
+
+Les mesures définies sans seuil arbitraire sont : accord top-action, divergence, déplacement de rang, couverture des branches, accès non autorisé, complétude de trace, reproductibilité et attribution des écarts au paramètre de profil. L'accès non autorisé doit rester nul. Les dénominateurs, exclusions, versions et répétitions doivent accompagner tout futur rapport.
+
+**Gates :** P1 doit approuver le sous-ensemble du profil inspiré, le périmètre fidèle, les valeurs, probabilités, tie-break, Post-KO, switch, doubles et scouting ; le contenu Gen 9 doit confirmer les préconditions ; le moteur doit fournir un banc de test. Les lignes CMP sont candidates et non exécutées. Aucun choix d'action, résultat comparatif, benchmark ou fidélité runtime n'est revendiqué.
