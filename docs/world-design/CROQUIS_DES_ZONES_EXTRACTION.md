@@ -154,7 +154,10 @@ Les cartes emploient les marqueurs suivants : dresseur, objet, rare/légendaire,
 - Échelles A, B et C ; culs-de-sac.
 
 ### G4 — Grotte des falaises (p. 23)
-- Une page dédiée est présente dans le document. Le détail de son plan doit être relu sur l'image originale avant de transcrire ses connexions et repères fins ; ne pas extrapoler à partir du seul titre.
+- Trois étages : entrée falaises, étage 2, étage 3.
+- Parois à escalader et blocs de glace ; entrée depuis les falaises.
+- Galerie de liaison vers G3 ; échelles A et B.
+- Un Pokémon rare est signalé dans le troisième étage (le libellé du marqueur est « Masque caché » sur le plan, à ne pas interpréter comme une espèce). Les impasses imposent le retour.
 
 ### Falaises d'Ogerpon (p. 24)
 - Parcours en corniches et passages étroits ; masques 1, 2 et 3 dispersés.
@@ -349,8 +352,10 @@ Tous les plans de temples sont des labyrinthes à plusieurs étages, avec repèr
 - Objet rare au niveau -2 ; échelles A/B.
 
 ### G9 et G10 — Grottes des lacs (p. 54)
-- Une planche finale regroupe les deux grottes des lacs.
-- Les connexions et détails fins doivent être lus sur l'image originale avant transcription ; le titre seul ne suffit pas à attribuer les salles, objets ou sorties.
+- Plan commun intitulé G9 · G10, sur trois niveaux : entrée, niveau -1, niveau -2.
+- Entrée par Plongée depuis le lac ; eaux profondes dans les trois niveaux.
+- Le niveau -1 indique une liaison « vers G9 / base » ; le niveau -2 indique un passage vers l'épave et la base.
+- Créfollet est étiqueté dans le niveau -2. Le plan commun ne permet pas de répartir proprement toutes les salles entre G9 et G10 ; conserver cette ambiguïté.
 
 ## 9. Correspondances et écarts à conserver visibles
 
