@@ -1,0 +1,4 @@
+Upstream repository: https://github.com/PokeAPI/cries
+Pinned commit: b3a9044bb839b5e3152aaa536c7b463a0fcf0140
+Imported from upstream: cries/pokemon/latest and cries/pokemon/legacy
+Owner-reported authorization: project owner confirms permission has been received; see project owner for the authorization record and scope.
