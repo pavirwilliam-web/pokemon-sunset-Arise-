@@ -1948,3 +1948,40 @@ Une copie Scribd expose les conditions génériques de switch sans restriction e
 Le candidat doit être modélisé comme (acteur, capacité, cible, contexte partenaire, contexte terrain), puis filtré et scoré. Séparer cibles alliées/adverses, dégâts au partenaire et immunités, moves spread, synergies d'objet/capacité, coordination de soutien, contrôle de vitesse global, tie-break action-cible et switch double encore indéterminé.
 
 **Limites :** source descriptive, non exhaustive et non équivalente au code runtime. Scores propres à Run & Bun 1.07, non transposés automatiquement à Sunset Arise. B5-DEC-01..09 restent OPEN ; aucun code/test moteur exécuté.
+
+
+## 11.46 — Ciblage, attaques de zone et priorité : portée réelle des règles documentées (22 décembre 2026)
+
+### A. Candidat de décision et cible
+Le guide 1.07 affirme que l'IA calcule un score pour chaque move sur chaque cible possible en double et choisit le couple move+cible au score maximal ; les égalités sont aléatoires. Il ne détaille cependant pas l'algorithme générique de génération des cibles légales, la façon dont un move spread est représenté en interne, ni une somme de valeur sur toutes les cibles touchées. Ne pas inventer de « score total de zone » en additionnant les adversaires affectés.
+
+### B. Priorité : deux bonus distincts
+- Règle de K.-O. : si un move inflige le K.-O. et que l'IA est plus lente, le bonus de K.-O. passe de +3 à +6 lorsque le move a priorité.
+- Règle de survie : si l'IA est plus lente et serait mise K.-O. par le Pokémon adverse, tous ses moves offensifs prioritaires reçoivent +11 additionnels.
+- Ces règles sont formulées séparément dans le guide. Un move prioritaire létal peut donc être concerné par les deux conditions ; si en plus il est le meilleur dégât, la base +6/+8 s'ajoute aussi. Cas maximal documenté par combinaison : +6/+8 (meilleur dégât) +6 (K.-O. via priorité) +11 (priorité défensive) = +23/+25, avant d'autres modificateurs, si toutes les conditions sont simultanément vraies. Ne pas généraliser ce total à un move qui ne remplit pas chacune des conditions.
+- Le guide traite les égalités de vitesse comme une situation où l'IA est plus rapide pour la règle de K.-O. La règle +11 est conditionnée par l'IA plus lente et menacée de K.-O.
+
+### C. Attaques de zone : bonus documentés limités
+- Icy Wind / Electroweb : si le move n'est pas déjà le meilleur dégât, score de handler +6 si la cible n'a ni Contrary, Clear Body ni White Smoke et que l'IA est plus lente, sinon +5 ; en double, +1 additionnel. Si le move est meilleur dégât, le handler spécial n'est pas ajouté.
+- Moves à réduction garantie Atk/SpA (ex. Trop Kick, Skitter Smack) : si pas meilleur dégât, +6 si la cible n'a pas Contrary/Clear Body/White Smoke et possède une attaque du split correspondant, sinon +5 ; +1 si le move est spread en double.
+- Aucun bonus +1 générique pour toutes les attaques spread n'est documenté. Les attaques spread de Juan, Glacia et Drake confirment les cas d'essai à couvrir, mais ne prouvent pas un bonus de score runtime.
+- Le guide ne donne pas de règle spécifique Dragon Darts ; sa présence dans RB-ENC-041 ne permet pas d'inférer son ciblage IA.
+
+### D. Attaques pouvant toucher le partenaire
+- Earthquake / Magnitude : +2 si partenaire non-grounded ou sous Magnet Rise avant l'utilisateur ; si partenaire touché et Feu/Poison/Électrik/Roche : -10 ; autre type touché : -3. La réduction n'est pas appliquée si partenaire immunisé à Earthquake.
+- Shadow Sneak / Aqua Jet / Ice Shard : +12 total si le partenaire porte Weakness Policy et que le move est super efficace sur ce partenaire. Cette règle montre qu'une cible alliée peut être intentionnelle dans certains couples move-cible.
+- Fling : +12 si l'effet augmente la vitesse du partenaire, que celui-ci porte Weakness Policy et que Fling est super efficace ; +9 si l'effet augmente sa vitesse sans la combinaison complète.
+- Ces cas ne suffisent pas à établir une politique générique pour toutes les attaques alliées ou spread. Les protections, immunités et autres effets de ciblage doivent être documentés move par move.
+
+### E. Protection et sécurité
+Protect / King's Shield : score de base +6 ; pas d'utilisation si dégâts secondaires après action mettent l'utilisateur K.-O. ; pénalité probabiliste -20 après une protection au tour précédent, interdiction après deux tours consécutifs. Une note d'exemple décrit un bonus de +8 à Detect chez Passimian (partner Huge Power + Receiver), mais l'auteur le présente comme une observation « appears » : ne pas en faire une règle générale sans code.
+
+### F. Couverture encounter et lacunes
+- Juan Double RB-ENC-032 : Muddy Water / Blizzard / Glacial Lance, Fake Out, Icy Wind, Coaching et Tailwind.
+- Glacia Double RB-ENC-039 : Blizzard, Dazzling Gleam, Glacial Lance, Trick Room et Room Service.
+- Drake Double RB-ENC-041 : Dragon Darts, Heat Wave, Hyper Voice, Snarl, Breaking Swipe, Tailwind et Protect.
+Ces équipes confirment l'intérêt de couvrir des attaques spread, de la priorité et des attaques multi-cibles. Elles ne documentent pas à elles seules leur scoring ou leur distribution de cibles.
+
+**Inconnues explicites :** règles génériques de sélection de cible ; traitement interne des moves spread (une entrée ou plusieurs cibles) ; agrégation de dégâts/valeur multi-cible ; traitement exact de Dragon Darts ; politique globale de friendly fire ; interaction complète entre ordre de priorité, ordre d'action et prédiction du KO. Ces éléments restent UNKNOWN.
+
+**Limites :** guide non exhaustif, descriptif et non assimilable au code runtime. Scores Run & Bun uniquement, non adoptés pour Sunset Arise. B5-DEC-01..09 restent OPEN ; aucun code/test moteur exécuté.
