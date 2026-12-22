@@ -403,3 +403,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / dégâts, critiques, multi-coups et tests :** audit du pipeline cartésien des jets, conversion du maximum +6/+8 (80/20), égalités de maximum dans la reconstruction, politique critique incomplète, multiplicateurs multi-coups fixes, Triple Axel spécial, portée des tests existants et calculateur dégâts Gen 8. Séparation formalisée entre moteur dégâts, prédicats K.-O., score et tirage. Détail matrice §11.26, brief §37, audit P1.17. Aucun test exécuté.
+
+
+- **2026-12-22 — P1.11 / effets de fin de tour, capacités et objets :** audit statique du Battle Planner communautaire épinglé, de son ordre d'effets de fin de tour, des statuts/météo/capacités, objets passifs/baies/orbes, hazards d'entrée et helpers HP Focus Sash/Focus Band. Découverte d'une divergence README ↔ code dans le même snapshot ; distinction renforcée entre simulation d'état et scoring IA. Snow Gen 9 incomplet dans le helper, Wish non trouvé, Solar Power seulement commenté ; Focus Band approximé en worst-case. Détail matrice §11.27, brief §38, audit P1.17. Aucun test/code exécuté.
