@@ -388,3 +388,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / comparaison conditionnelle guide Croven ↔ reconstruction :** lecture statique de calc/src/ai.ts (SynchEleven/rnb-calc-ultimate, SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28) et comparaison des branches de scoring probabiliste, Will-O-Wisp, sommeil, poison, setup, Protect et soin. Écarts reconstruction identifiés : setup -40 vs guide -20 ; Hex partenaire absent dans Will-O-Wisp/sommeil ; branche poison +1/+2 incomplète ; liste d'états Protect réduite et doubles TODO ; soin solaire provisoire. Détail matrice §11.21, brief §32, audit P1.17. Guide = référence Type 2 quand explicite ; reconstruction secondaire non-runtime. Type 1 non défini. Aucun test/benchmark ni fichier P2 modifié.
+
+
+- **2026-12-22 — P1.11 / hazards et soutien doubles :** comparaison des distributions hazards et des branches Tailwind, Trick Room, Coaching, Helping Hand, Follow Me, Fling, Role Play, Weakness Policy, Earthquake/Magnitude, Imprison, Baton Pass, Fake Out, écrans, Substitute et paralysie. Base hazards globalement concordante ; reconstruction doubles fortement incomplète (support neutralisé, partenaire ignoré, synergies absentes). Détail matrice §11.22, brief §33, audit P1.17. Guide conservé comme référence Type 2 ; aucune simplification Type 1 ; aucun test exécuté.
