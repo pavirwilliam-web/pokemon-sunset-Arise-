@@ -784,3 +784,18 @@ Le guide 1.07 confirme le scoring de chaque couple move + cible possible en doub
 **Ciblage allié / friendly fire :** Earthquake/Magnitude ont +2 si partenaire épargné, -10 ou -3 si touché selon type, sans pénalité si immunisé. Shadow Sneak/Aqua Jet/Ice Shard peuvent recevoir +12 total lorsqu'ils touchent super efficacement le partenaire Weakness Policy. Fling a des bonus de synergie partenaire (+9/+12). Protect tient compte des dégâts secondaires létaux et de répétition.
 
 **Lacunes :** aucune règle spécifique Dragon Darts ; aucune méthode documentée d'agrégation spread ; aucune politique générique friendly fire ou de calcul des cibles légales. Les cartes Boss (Juan, Glacia, Drake Double) servent de cas de couverture, pas de preuve runtime. Ces règles restent source-documented Run & Bun, non approuvées pour Sunset Arise. B5-DEC-01..09 ouverts ; aucun code/test moteur exécuté.
+
+
+## 57. Connaissance de l'équipe adverse et prédiction des dégâts / K.-O. (tranche 15, 22 décembre 2026)
+
+Le guide Croven 1.07 affirme explicitement que l'IA connaît l'équipe complète du joueur dès le début du combat : **stats, moves et Abilities**. Cette connaissance dépasse donc l'observation du seul Pokémon actif. Le guide exploite notamment les moves adverses connus pour classer certains boosts comme setup offensif ou défensif (Coil/Bulk Up/No Retreat, Calm Mind/Quiver Dance), et les talents/immunités connus pour filtrer des moves de statut/setup. Il faut séparer ce savoir initial de l'état observé (PV, statuts, stages, dernier move joué, météo/terrain, partenaire).
+
+**Prédiction offensive documentée :** jet de dégâts aléatoire pour chaque attaque éligible ; meilleure attaque +6 (~80 %)/+8 (~20 %) ; toutes les attaques létales sont ex aequo meilleures attaques ; bonus K.-O. additif +6 si l'IA agit avant la cible ou bénéficie de priorité, +3 si elle est plus lente ; autres bonus conditionnels (snowball, critique élevé + super efficace) distincts. Les attaques hors jet standard gardent leurs handlers propres et certaines conservent le check de K.-O. Le score final n'est donc ni un simple calcul de dégâts ni un classement brut des dégâts.
+
+**Calculateur communautaire :** une extension du calculateur Run & Bun affiche les scores de priorité IA en préfixe des dégâts calculés. Cela montre un usage communautaire conjoint des deux estimations, mais ne prouve pas le fonctionnement du runtime et ne valide pas les chiffres.
+
+**Inconnues à préserver :** sens exact de « stats » (valeurs finales vs bases), accès explicite aux natures/EV/IV, connaissance des objets tenus adverses dès le début, formule exacte et bornes RNG des dégâts, ordre des modificateurs, mécanisme de stockage/mise à jour, sets cachés/évolutifs, agrégation des dégâts multi-cibles. Ne pas supposer que la connaissance initiale inclut les objets : le guide ne les nomme pas dans sa phrase de connaissance complète.
+
+**Conséquence d'architecture pour l'étude Sunset Arise :** séparer (1) données d'équipe connues, (2) état de combat observé, (3) estimation de dégâts et RNG, (4) détection du K.-O. et ordre d'action, (5) score de capacité et bonus, (6) décision de cible / partenaire et (7) Post-KO/switch. La matrice B5 §11.47 porte le détail et les exigences de tests futures.
+
+**Statut :** SOURCE_DOCUMENTED pour Run & Bun uniquement ; aucune décision Sunset Arise approuvée, aucune B5-DEC clôturée. P1.11 reste ouverte ; aucun code/test/fixture/benchmark exécuté.
