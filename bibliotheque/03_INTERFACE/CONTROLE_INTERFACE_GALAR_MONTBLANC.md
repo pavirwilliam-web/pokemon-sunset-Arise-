@@ -562,3 +562,34 @@ La capture officielle [SwSh Party — Bulbagarden Archives](https://archives.bul
 - HUD : aucun dossier HUD dédié n'a été trouvé dans le pack ; il reste à concevoir séparément, en cohérence avec la base Galar.
 
 Les fiches PC et résumé ont été corrigées pour retirer leurs anciens paragraphes intermédiaires qui indiquaient à tort que les PNG n'avaient pas encore été inspectés ou donnaient un comptage incomplet.
+
+
+## Mise à jour — spécifications tactiles PC et résumé
+
+Les fiches PC et résumé ont été complétées par des spécifications tactiles pour navigateur et Android.
+
+### PC
+- Navigation tactile entre boîtes et sélection de cases sans dépendre du curseur GBA ou du survol souris.
+- Déplacement par glisser-déposer facultatif, doublé d'un mode fiable « sélectionner puis déposer ».
+- Confirmation avant échange/remplacement ambigu, annulation visible et aucune suppression silencieuse.
+- Panneau d'informations consultable, marquages séparés, retour au contexte précédent.
+- Adaptation portrait/paysage et zones tactiles agrandies.
+
+### Résumé
+- Pages accessibles par onglets tactiles, flèches et balayage horizontal facultatif.
+- Organisation générale, mémo, statistiques, capacités et informations d'œuf.
+- Retour au même écran et au même Pokémon après fermeture.
+- Descriptions longues, IV/EV et valeurs doivent rester lisibles sur téléphone.
+- Animation de fond à réduire/désactiver si elle gêne la lisibilité ou le confort.
+- Téra exclu ; Dynamax/Gigamax et concours non retenus ; amitié et PSS encore à décider.
+
+### Comparaison directe des images de démonstration
+
+Les pages Montmoguri du résumé répertorient trois images de démonstration. Les liens ont été extraits et testés, mais les pièces jointes GitHub n'ont pas pu être téléchargées par l'intégration pendant cette passe. Elles ne sont donc pas déclarées vues. La page PC répertorie également trois démonstrations ; même limite d'accès direct. Les captures officielles Sword/Shield restent disponibles comme références distinctes :
+- [Capture officielle équipe](https://archives.bulbagarden.net/wiki/File:SwSh_Party.png)
+- [Capture officielle résumé](https://archives.bulbagarden.net/wiki/File:SS_summary_1.jpg)
+- [Capture officielle PC](https://archives.bulbagarden.net/wiki/File:Boxes_SwSh.png)
+
+Ces captures officielles ne remplacent pas l'inspection des démonstrations Montmoguri et ne prouvent pas que leur rendu pixel art ou leur assemblage sont identiques.
+
+**État :** les spécifications tactiles PC et résumé sont documentées ; la comparaison des GIF Montmoguri PC/résumé reste en attente de récupération effective des images. Aucun moteur ni prototype web/Android n'a été commencé.
