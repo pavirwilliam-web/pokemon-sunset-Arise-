@@ -3025,3 +3025,87 @@ Pour les doubles, l'unité de comparaison doit pouvoir être le couple **action 
 **Conclusion IA2 :** le choix d'une attaque ne peut pas être réduit à « prendre le plus gros dégât ». Les éléments du guide distinguent meilleure attaque, K.-O. et ordre d'action, avec des handlers particuliers. Le code communautaire confirme une implémentation possible de ces familles, mais révèle aussi une approximation importante : dans le scorer observé, le K.-O. est fondé sur le dégât maximal et le ciblage reste limité à un adversaire fourni en entrée. Il ne prouve ni le calcul probabiliste ni le choix multi-cible du runtime Run & Bun.
 
 **Statuts :** guide Run & Bun 1.07 = SOURCE_DOCUMENTED sur les familles déjà transcrites, mais non exhaustif ; Battle Planner / calc/src/ai.ts = SECONDARY_IMPLEMENTATION ; conception Sunset Arise = contrat d'architecture, non preuve runtime ; Run & Bun runtime = UNKNOWN sur l'agrégation exacte, les tie-breaks et la sélection générale des cibles en doubles. Aucun test, build, benchmark ou exécution runtime effectué. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.63. Tranche 31 — génération des cibles, redirection et coordination des actions en doubles
+
+**Question :** comment distinguer le choix tactique de la cible par l'IA, la légalité mécanique de cette cible, la redirection pendant la résolution et la coordination des deux partenaires ?
+
+### A. Règle Run & Bun déjà documentée : le couple attaque-cible
+
+La transcription du guide Croven 1.07 en §11.45–§11.46 indique que l'IA calcule un score pour chaque mouvement sur chaque cible possible en double, puis sélectionne le couple mouvement + cible ayant le score maximal ; les égalités sont départagées aléatoirement. Cette règle établit le modèle décisionnel **action-cible**. Elle ne décrit pas :
+- l'algorithme exhaustif qui génère les cibles légales pour chaque catégorie de mouvement ;
+- si une attaque de zone est représentée comme un seul candidat ou comme plusieurs évaluations de cible ;
+- si sa valeur est une somme, un maximum, une moyenne ou une évaluation distincte par cible touchée ;
+- si la cible choisie par l'IA peut ensuite être redirigée par Follow Me / Rage Powder ou une autre mécanique ;
+- comment l'IA anticipe une cible qui sera mise K.-O. par l'action du partenaire avant que son propre mouvement se résolve.
+
+Ces questions restent distinctes de la règle documentée « meilleur couple action-cible ».
+
+### B. Règles doubles documentées par handlers : effets sur le partenaire
+
+Les cas déjà transcrits en §11.45–§11.46 montrent que l'IA peut choisir une action en fonction de l'état de son partenaire, et pas seulement du Pokémon adverse ciblé :
+- Earthquake / Magnitude : le score dépend de l'immunité ou de l'exposition du partenaire, de son type et de son état de lévitation / Magnet Rise ; les pénalités documentées diffèrent selon le risque de dégâts alliés.
+- Shadow Sneak / Aqua Jet / Ice Shard : le mouvement peut recevoir un score élevé lorsqu'il frappe volontairement le partenaire porteur de Weakness Policy et lui est super efficace.
+- Fling : l'effet appliqué au partenaire et la combinaison Weakness Policy / efficacité super efficace déterminent le score documenté.
+- Helping Hand / Follow Me : leurs scores et filtres dépendent de l'action ou du choix de mouvement du partenaire.
+- Coaching : la valeur dépend des boosts déjà présents sur le partenaire et de Contrary.
+- Tailwind / Trick Room : le guide évalue le besoin de contrôle de vitesse de l'équipe, pas uniquement la vitesse du lanceur face à une cible isolée.
+- Icy Wind / Electroweb et autres attaques spread citées : bonus spécifiques, non universels.
+
+**Conséquence :** le contexte partenaire est une entrée du scoring de certains handlers. Cela ne prouve pas que Run & Bun simule systématiquement toutes les combinaisons d'actions alliées avant de choisir ; la règle générale de planification conjointe reste UNKNOWN.
+
+### C. Audit de l'implémentation communautaire : lacunes doubles explicites
+
+Dépôt secondaire `SynchEleven/rnb-calc-ultimate`, commit `830b4c1f807299f25f7d8d88ed6f393e099e236e` :
+- `src/js/battle_planner_logic.js`, blob `361ed8e731740f5dd9326b1355fb62efd3069aff` : `scoreAIMoves(aiMon, playerMon, state, calcDamage)` reçoit un unique défenseur `playerMon`. Le calcul de dégâts et le classement « highest damage » portent sur ce défenseur ; la fonction n'itère pas sur les positions/cibles doubles et ne construit pas de matrice mouvement × cible. Elle utilise `dmg.max >= playerHP` pour le prédicat K.-O. dans le chemin standard.
+- `src/js/battle_planner_ui.js`, blob `5489098487426325f69a62dbdfcf5ab60f0d2760` : les appels observés transmettent le Pokémon actif de chaque côté comme couple attaquant/défenseur ; l'interface recherche les meilleurs scores et crée des branches en cas d'égalité de score. Cela ne constitue pas un moteur de choix des cibles en double.
+- `calc/src/ai.ts`, blob `f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28` : plusieurs TODO doubles sont explicites : bonus Icy Wind / Electroweb, bonus des attaques spread, mise à jour de Protect, Helping Hand / Follow Me traités comme -6 « since no doubles », ainsi que des TODO doubles sur d'autres familles. Le commentaire laisse Fling, Role Play, Weakness Policy doubles, Magnitude et Earthquake de côté comme cas doubles. Le calculateur est donc incomplet pour ce périmètre.
+
+**Conclusion sur l'outil :** le Battle Planner audité n'est pas une implémentation de la règle générale Run & Bun de choix action-cible en double. Les handlers doubles visibles dans le guide et les approximations/TODO du calculateur ne doivent pas être fusionnés. SECONDARY_IMPLEMENTATION, couverture doubles partielle et explicitement incomplète.
+
+### D. Référence mécanique indépendante : validation et résolution des cibles en Gen 9
+
+Lecture statique de Pokémon Showdown, révision `afbe26a9c78cc285ce394a07bd4b69607ef8b91b` :
+- `sim/battle.ts`, blob `84f14a50c71cb2ded7e26fc62da597e8e9210da5`, méthodes `validTargetLoc`, `getTarget` et `getRandomTarget` :
+  - vérification de la position, de l'adjacence, du côté allié/adverse et de la catégorie de cible (`normal`, `adjacentAlly`, `adjacentAllyOrSelf`, `adjacentFoe`, `any`) ;
+  - une cible choisie invalide ou absente peut conduire à une sélection aléatoire parmi les cibles permises ;
+  - la sélection automatique d'un mouvement pouvant viser alliés ou adversaires privilégie les adversaires, plutôt qu'un allié par défaut ;
+  - le traitement d'une cible alliée déjà K.-O. et d'une cible adverse K.-O. n'est pas identique.
+- `sim/battle-actions.ts`, blob `beb3911089a6936465f7180f47d0f12f1283c4b3`, `trySpreadMoveHit` et pipeline de hit :
+  - le moteur prépare une liste de cibles, puis applique les étapes de protection, immunité, précision et résolution à chaque cible encore valide ;
+  - une action peut ainsi toucher plusieurs cibles, dont les résultats individuels peuvent diverger ;
+  - le modificateur de dégâts multi-cible est appliqué lorsque `spreadHit` est actif et que plusieurs cibles sont effectivement concernées ; en double ordinaire, la référence consultée utilise 0,75.
+- `data/moves.ts`, blob `dbcab2f1ef6d02bee371d669c858410693e734dd`, handler Follow Me : priorité de redirection documentée ; le handler redirige un mouvement adverse vers son porteur si la cible reste valide.
+
+Cette référence démontre que **cible tactique choisie**, **cible mécanique valide**, **cible redirigée** et **ensemble des cibles effectivement touchées** sont quatre états distincts. Elle ne prouve pas que Run & Bun utilise le même moteur, ni que son IA anticipe ou score la redirection.
+
+### E. Modèle de données et pipeline à préserver pour Sunset Arise
+
+Pour éviter de confondre ces couches, un candidat double doit au minimum conserver :
+1. **Acteur** : partenaire IA qui choisit et son emplacement.
+2. **Action** : mouvement, catégorie de cible, priorité, propriétés mono-cible / spread / allié / soi-même.
+3. **Cible tactique** : emplacement proposé par l'IA et raison du choix.
+4. **Contexte partenaire** : PV, immunités, type, talent, objet, boosts, mouvement choisi / action en attente et risque de friendly fire.
+5. **Projection d'équipe** : effets attendus de la combinaison des deux actions, y compris une cible qui peut tomber K.-O. avant la seconde action.
+6. **Résolution autoritative** : revalidation de la cible, redirection, ordre de priorité/vitesse, immunités, protections, précision, dégâts par cible et effets secondaires.
+
+La sélection et le scoring peuvent produire un couple action-cible ; le moteur reste responsable de valider et résoudre la cible réelle. Une cible tactique devenue invalide après l'action du partenaire ne doit pas être traitée comme si l'attaque avait automatiquement touché une autre cible : la règle de retarget doit venir du moteur cible.
+
+### F. Matrice de preuve
+
+| Élément | État | Conclusion |
+|---|---|---|
+| Score par mouvement et par cible possible en double | SOURCE_DOCUMENTED, guide 1.07 (§11.45–§11.46) | Le couple action-cible est l'unité de décision documentée |
+| Égalité de scores action-cible | SOURCE_DOCUMENTED | Départage aléatoire décrit par le guide |
+| Handlers partenaires Earthquake, Fling, Weakness Policy, Coaching, Follow Me / Helping Hand | SOURCE_DOCUMENTED, couverture ciblée | Contexte partenaire réellement utilisé dans certains handlers |
+| Recherche conjointe exhaustive des deux actions alliées | UNKNOWN pour Run & Bun | Pas de preuve d'une planification exhaustive ou d'un ordre de résolution simulé |
+| Agrégation générique de valeur des attaques spread | UNKNOWN | Ne pas inventer somme, moyenne ou score universel |
+| Battle Planner : sélection générale de cibles doubles | NON IMPLÉMENTÉE dans le chemin audité | Fonction scorer mono-défenseur |
+| Calculateur communautaire : couverture doubles | SECONDARY_IMPLEMENTATION partielle / TODO explicites | Ne peut pas servir d'oracle |
+| Légalité, redirection, retarget et résolution multi-cible Gen 9 | GEN9_REFERENCE_IMPLEMENTATION | Règles moteur indépendantes du choix IA |
+| Anticipation Run & Bun de Follow Me / Rage Powder et des cibles déjà K.-O. par le partenaire | UNKNOWN | À vérifier par preuve primaire ou runtime |
+
+**Conclusion IA2 :** Run & Bun documente le choix du meilleur couple mouvement-cible et des handlers qui tiennent compte du partenaire. Il ne documente pas suffisamment une optimisation conjointe exhaustive des deux actions, l'agrégation des attaques spread ou la prédiction générale des redirections. Le calculateur communautaire confirme surtout la limite de couverture : son scorer principal est mono-défenseur et plusieurs règles doubles sont des TODO. La référence Gen 9 montre pourquoi le moteur doit rester distinct du choix tactique : une cible choisie peut être invalidée, redirigée ou faire partie d'une résolution spread multi-cible.
+
+**Statuts :** guide Run & Bun 1.07 = SOURCE_DOCUMENTED sur couple action-cible et handlers doubles ciblés ; Battle Planner / calc AI = SECONDARY_IMPLEMENTATION partielle ; Pokémon Showdown = GEN9_REFERENCE_IMPLEMENTATION, code lu statiquement et non exécuté ; runtime Run & Bun = UNKNOWN sur la recherche conjointe, l'agrégation spread, les redirections anticipées et le tie-break complet. Aucun test/build/benchmark ou exécution runtime effectué. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
