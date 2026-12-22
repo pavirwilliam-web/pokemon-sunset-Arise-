@@ -366,3 +366,21 @@ En double, la cible adverse et le partenaire allié sont deux dimensions indépe
 4. P1-11-A reste limitée à la connaissance de l'équipe complète au début pour le profil fidèle ; elle ne donne pas connaissance des choix futurs. Le profil inspiré n'obtient pas cette connaissance complète.
 
 **Statut :** matrice §11.13 et brief §23 documentés ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; contenu Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
+
+
+
+## 24. Complément IA2 — égalités de score et frontières de sélection (22 décembre 2026)
+
+La matrice B5 §11.14 formalise la règle explicite du guide 1.07 : l'IA compare les scores, retient le maximum et choisit aléatoirement parmi les candidats ex æquo au maximum. En double, elle évalue les couples move-cible possibles et retient le couple au score maximal. Cette formulation ne donne ni la distribution du tirage, ni l'uniformité, ni le générateur/graine RNG, ni l'effet de l'ordre d'énumération.
+
+La portée double doit rester limitée à ce qui est attesté : l'évaluation des couples move-cible. Le guide ne démontre pas une optimisation conjointe des actions de deux Pokémon alliés, leur ordre de réservation, la simultanéité des choix, ni la replanification après K.-O. ou redirection. Le choix du move et l'ordre d'exécution du tour sont deux opérations distinctes ; le texte ne documente pas le scheduler qui résout les actions.
+
+Le départage Post-KO par ordre d'équipe appartient à la sélection d'un remplaçant et ne doit pas être réutilisé pour départager les moves. De même, aucune politique de départage déterministe n'est proposée pour Sunset Arise au titre de la fidélité documentaire sans preuve supplémentaire et arbitrage propriétaire.
+
+**Conséquences pour l'arbitrage :**
+1. B5-DEC-03 doit distinguer égalité entre moves, égalité entre cibles d'un même move et égalité entre couples move-cible.
+2. B5-DEC-08 doit garder séparés le choix de chaque acteur allié, la coordination éventuelle et l'ordre d'exécution.
+3. Ne pas présumer une distribution uniforme, un RNG partagé ou indépendant, un ordre de parcours, ni une replanification.
+4. Les deux profils conservent leurs frontières d'information approuvées ; la connaissance de l'équipe complète par le profil fidèle ne donne accès ni aux commandes futures ni aux tirages cachés.
+
+**Statut :** matrice §11.14 et brief §24 documentés ; principe de départage aléatoire SOURCE_VERIFIED au niveau de la transcription, détails RNG/scheduler UNKNOWN. P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Contenu Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
