@@ -1083,3 +1083,47 @@ F. Produire le différentiel Type 1 vs Type 2 seulement après stabilisation du 
 G. Mettre à jour la matrice, le brief, l'audit P1.17 et le suivi immédiatement après chaque domaine traité.
 
 **Règle de prudence :** « toutes les situations » est l'objectif de recherche, non une promesse de complétude absolue. Tout cas non décrit par les sources reste explicitement UNKNOWN. Ne pas compléter les trous avec des règles Pokémon génériques, ni assimiler un code communautaire à l'original. Aucune implémentation ou exécution de test moteur n'est autorisée par cette orientation documentaire seule.
+
+#### 11.19 — Audit de la reconstruction communautaire rnb-calc-ultimate : première passe du code IA
+
+**Source inspectée :** dépôt public `SynchEleven/rnb-calc-ultimate`, README version affichée 2.4.3, fichier `calc/src/ai.ts`, blob SHA `f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28`, 2 621 lignes. Le README crédite Croven pour la documentation IA Run & Bun 1.07 et présente le moteur comme une reconstruction communautaire. Ce code n'est pas identifié comme le runtime original du jeu. Audit statique de la source ; aucun programme exécuté, aucun test ni benchmark effectué.
+
+**11.19.1 — Pipeline de décision observé dans le code**
+- `generateMoveDist` reçoit deux listes de résultats de dégâts (joueur et IA), identifie un seul Pokémon joueur via `moves[0].defender`, calcule d'abord une distribution de scoring offensif, puis ajoute les branches contextuelles et calcule une distribution finale.
+- `calculateHighestDamage` forme des combinaisons cartésiennes des distributions de dégâts des moves candidats, repère le maximum de dégâts et code les meilleurs dégâts sous la forme `HD`. Le traitement transforme ensuite `HD` en deux issues de score : +6 à 80 % et +8 à 20 %.
+- Les bonus de branches sont ajoutés via `updateMoveKVPWithMoveStrings`. Une règle de taux 1 ajoute le score à chaque occurrence correspondante ; un taux inférieur à 1 sépare la masse de probabilité entre l'issue avec bonus et l'issue sans bonus.
+- À la fin, le code retient le score maximal et répartit la probabilité également entre les moves ex æquo. C'est un mécanisme de distribution explicite dans cette reconstruction ; il ne prouve pas le générateur aléatoire, la graine ou la méthode exacte du runtime original.
+- Le code distingue certaines attaques exclues du calcul standard (moves statut, Explosion, Final Gambit, Rollout, Misty Explosion, Self-Destruct, Relic Song, Meteor Beam, Future Sight, Counter, Mirror Coat et trapping moves), mais conserve selon les branches des contrôles K.-O. ou bonus propres.
+
+**11.19.2 — Branches concrètes retrouvées**
+- **K.-O. et priorité :** score K.-O. lent/rapide codé +3/+6, avec +1 pour Moxie, Beast Boost, Chilling Neigh et Grim Neigh. Une branche séparée ajoute +11 aux attaques prioritaires si l'IA est plus lente et menacée de K.-O. ; priorité en Psychic Terrain reçoit -40.
+- **Trapping :** branche de dégâts piégeants avec +6 puis +2 à 20 % (donc issues +6 à 80 %, +8 à 20 %), sous condition de dégâts valides.
+- **Baisse de vitesse :** Icy Wind, Electroweb, Rock Tomb, Mud Shot, Low Sweep, Bulldoze et Scary Face ont une branche si le score move est nul ; +6 si l'IA est plus lente et la cible n'a pas Contrary/Clear Body/White Smoke, sinon +5. Le TODO doubles +1 Icy Wind/Electroweb est explicitement présent.
+- **Baisse offensive :** Skitter Smack, Trop Kick, Snarl, Mystical Fire et Breaking Swipe ont +6 si la baisse peut agir sur un split offensif présent et que les talents ne l'empêchent pas, sinon +5 ; le code marque explicitement le bonus spread doubles comme TODO.
+- **Moves spéciaux :** Future Sight, Relic Song, Sucker Punch, Pursuit, Fell Stinger, Rollout, Acid Spray et Meteor Beam disposent de branches nommées. Les scores et probabilités ne doivent pas être substitués au guide sans comparaison de chaque condition.
+- **Hazards :** Stealth Rock, Spikes, Toxic Spikes et Sticky Web ont des branches séparées qui examinent présence préalable, couches, premier tour de présence et certaines conditions d'état.
+- **Protection :** Protect, King's Shield, Spiky Shield, Baneful Bunker et Detect sont découragés après deux tours successifs ou si les dégâts secondaires tuent l'IA ; score de base 6 ajusté selon statuts et options de contexte ; un TODO indique que la logique doit être adaptée aux doubles.
+- **Soutien/terrain :** Imprison, Baton Pass, Tailwind, Trick Room, Fake Out, Helping Hand, Follow Me, terrains, Reflect/Light Screen, Substitute, Coaching, Fling/Role Play et interactions doubles apparaissent à des degrés divers. Tailwind, Trick Room, Helping Hand/Follow Me et Coaching ont des TODO doubles ou sont explicitement pénalisés dans un modèle sans doubles.
+- **Statuts :** branches distinctes pour paralysie, Will-O-Wisp, Trick/Switcheroo, sommeil, poison/toxicité et Yawn ; les conditions consultent notamment statut déjà présent, immunités/types, talents, terrain, moves connus, Hex, Dream Eater/Nightmare et la menace de K.-O.
+- **Setup :** classification offensive/défensive selon moves et split connu, conditions de survie et d'incapacitation, branches dédiées Agility/Rock Polish/Autotomize, Tail Glow/Nasty Plot/Work Up, Shell Smash, Belly Drum, Focus Energy/Laser Focus, Coaching et Meteor Beam.
+- **Soin :** Recover et plusieurs moves de récupération consultent pourcentage de PV, vitesse, dégâts adverses, toxicité et probabilité d'une récupération utile. Morning Sun/Synthesis/Moonlight utilisent encore un taux de récupération solaire codé à 100 % avec TODO explicite.
+- **Remplacement :** le README classe le Post-KO switch-in AI comme fonctionnalité manquante dans le calculateur ; il ne faut donc pas considérer ce dépôt comme une implémentation complète de la feuille Post-KO séparée.
+
+**11.19.3 — Écarts et limites explicitement reconnus par le dépôt**
+- README : calcul des multi-coups à mettre à jour pour Pin Missile et moves similaires ; vérification de K.-O. Explosion/Final Gambit/Rollout à retravailler ; Tail Glow à tester ; Flame Charge et Sleep Talk sans consensus/documentation suffisante ; Shore Up non implémenté ; traitement des critiques IA non résolu ; thaw moves et Truant non traités.
+- README : environ quinze TODO doubles, dont Icy Wind/Electroweb spread, réduction spread, Protect, Tailwind, Helping Hand, Trick Room, sommeil + Hex, Coaching et sélection générale des moves en double.
+- Code : le multi-hit est actuellement approximé par multiplication fixe (2 hits pour la liste dédiée, 3 hits ou 5 avec Skill Link pour l'autre liste), avec traitement séparé de Triple Axel. Ce n'est pas une modélisation générale des distributions variables de nombre de coups ; le README reconnaît la lacune.
+- Code : la branche critique ne modélise pas une distribution générale de coups critiques dans le calcul de dégâts. Elle ajoute +1 avec une probabilité de 50 % à certains moves high-crit super efficaces ; un TODO signale la gestion des critiques garantis. Le README confirme que le traitement des critiques IA reste non résolu.
+- Code : la signature et les variables de `generateMoveDist` sont structurées autour d'un défenseur joueur unique. Les TODO doubles montrent que les couples de cibles, les deux slots IA, la réduction spread et la coordination d'acteurs ne sont pas couverts de manière complète par cette reconstruction. Cela ne réfute pas les règles du guide ; cela borne ce que ce code peut corroborer.
+- README : signale aussi un bug de score pour certains moves de statut lorsque la cible a déjà un statut, et un bug où des moves de dégâts/réduction de stats à score nul peuvent recevoir des bonus K.-O. Ces points doivent être considérés comme défauts déclarés du calculateur, pas comme règles Run & Bun.
+
+**11.19.4 — Comparaison avec la documentation Croven 1.07**
+- Concordance de haut niveau : maximum de score, issues de meilleur dégât 80/20, bonus K.-O. et Moxie-like, bonus de priorité, branches de statut/setup/soin/hazards, ainsi que plusieurs moves spéciaux.
+- La concordance de noms ou de scores ne suffit pas à valider chaque branche. Pour chaque règle, la comparaison suivante doit porter sur les préconditions exactes, la portée du bonus (additif/override/remplacement), les probabilités, l'ordre des filtres et les cas exclus.
+- Les TODO du dépôt sont des preuves de limites de cette reconstruction, pas une preuve que le runtime Run & Bun ignore ces mécanismes. Inversement, les branches supplémentaires du dépôt ne deviennent pas des faits 1.07 sans corroboration.
+- Le fichier est donc classé SOURCE_SECONDAIRE_AUDITÉE, avec statut de corroboration règle par règle à établir ; il ne peut pas être utilisé comme oracle pour le profil fidèle.
+
+**11.19.5 — Conséquence pour les deux profils Sunset Arise**
+- Type 2 : appliquer les règles Croven 1.07 documentées et les autres sources primaires communautaires corroborées ; ne pas importer les bugs/TODO de rnb-calc-ultimate.
+- Type 1 : les simplifications restent différées jusqu'à ce que les règles de référence soient cataloguées. Le code communautaire peut aider à prioriser les zones de difficulté, mais ne choisit pas les retraits.
+- Les doubles, les multi-coups, les critiques, le Post-KO et les interactions temporelles demeurent des domaines à approfondir. P1.11 reste ouverte.
