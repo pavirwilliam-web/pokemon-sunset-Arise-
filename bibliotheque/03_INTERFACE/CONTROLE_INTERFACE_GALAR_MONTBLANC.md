@@ -89,10 +89,10 @@ Quatrième lot : `assets/ui/galar/montmoguri/graphics/summary_screen/swsh/`.
 
 Le dossier contient 23 fichiers :
 - **11 PNG** : `contest_hearts.png`, `dynamax_levels.png`, `gender_icons.png`, `gigantamax.png`, `heart.png`, `move_slot.png`, `page_arrows.png`, `pokerus_cured_icon.png`, `shiny_icon.png`, `tera_types.png`, `tiles.png`.
-- **10 BIN** : `bg2.bin`, `bg3.bin`, `box_ability.bin`, `box_dynamax.bin`, `box_held_item.bin`, `page_battle_moves.bin`, `page_conditions.bin`, `page_contest_moves.bin`, `page_info.bin`, `page_memo.bin`, `page_skills.bin`.
+- **11 BIN** : `bg2.bin`, `bg3.bin`, `box_ability.bin`, `box_dynamax.bin`, `box_held_item.bin`, `page_battle_moves.bin`, `page_conditions.bin`, `page_contest_moves.bin`, `page_info.bin`, `page_memo.bin`, `page_skills.bin`.
 - **1 PAL** : `markings.pal`.
 
-Correction de comptage : la liste ci-dessus comprend en réalité **11 BIN** (et non 10) ; total vérifié : 11 PNG + 11 BIN + 1 PAL = 23 fichiers.
+Total vérifié : 11 PNG + 11 BIN + 1 PAL = 23 fichiers.
 
 **Décision provisoire fondée sur les noms et chemins uniquement :**
 - Candidats à étudier : `tiles.png`, `move_slot.png`, `page_arrows.png`, `gender_icons.png`, `shiny_icon.png`, `pokerus_cured_icon.png` et `heart.png`. Leur rendu et leur utilité réelle restent à vérifier visuellement.
