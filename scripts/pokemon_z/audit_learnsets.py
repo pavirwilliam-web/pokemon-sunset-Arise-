@@ -58,6 +58,8 @@ for p in pokemon:
         "egg_moves": p.get("egg_moves", []),
         "tutor_moves": p.get("tutor_moves", []),
         "machine_moves": p.get("machine_moves", []),
+        "tm_moves": [],
+        "all_learnable_moves": [],
     })
 
 # Merge repeated TM sections by move; retain all unique Pokémon associations.
@@ -67,8 +69,21 @@ for section in tm_sections:
     tm_map.setdefault(move, set()).update(section.get("pokemon", []))
 tm_unknown_moves = sorted(m for m in tm_map if m not in move_keys)
 tm_unknown_species = sorted({s for species in tm_map.values() for s in species if s not in species_set})
+tm_by_species = {key: [] for key in species_set}
 for move, species in tm_map.items():
     method_counts["tm"] += len(species)
+    for species_key in species:
+        if species_key in tm_by_species:
+            tm_by_species[species_key].append(move)
+for record in records:
+    record["tm_moves"] = sorted(tm_by_species.get(record["pokemon"], []))
+    record["all_learnable_moves"] = sorted(
+        {e.get("move", "") for e in record["level_up"] if isinstance(e, dict)}
+        | set(record["egg_moves"])
+        | set(record["tutor_moves"])
+        | set(record["machine_moves"])
+        | set(record["tm_moves"])
+    )
 
 duplicate_species_keys = sorted(k for k in species_set if k and species_keys.count(k) > 1)
 missing_species_keys = sum(1 for k in species_keys if not k)
