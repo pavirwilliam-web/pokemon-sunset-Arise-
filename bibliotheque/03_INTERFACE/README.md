@@ -32,3 +32,12 @@ Conformément à l'organisation du projet, les binaires ne sont pas dupliqués d
 **Sélection de référence enregistrée — adaptation technique et contrôle visuel écran par écran encore nécessaires.**
 
 Le fait qu'un fichier soit importé ne signifie pas qu'il est déjà intégré au moteur navigateur ou Android. Les éléments GBA `.bin` et palettes `.pal` sont des données spécifiques à leur moteur d'origine et ne doivent pas être chargés directement comme des images web. Les PNG sont des sources graphiques à examiner et adapter avant intégration.
+
+## Validation visuelle du propriétaire du projet
+
+Le propriétaire de Pokémon Sunset Arise a consulté la page de démonstration des branches d'interface Sword/Shield de la reproduction Montmoguri et a confirmé que cette interface lui convient pour son jeu. Cette validation porte sur **la direction visuelle générale de la reproduction Galar** : elle est retenue comme interface de référence à reprendre dans Sunset Arise, et non comme une simple collection de petits éléments décoratifs.
+
+- [Voir les démonstrations d'interface de la reproduction Montmoguri](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches)
+- [Dépôt source Montmoguri](https://github.com/montmoguri/pokeemerald-expansion)
+
+Cette validation ne signifie pas que tous les écrans et toutes les ressources ont déjà été inspectés individuellement, ni que le portage web/Android est terminé. Les ressources originales restent dans `assets/ui/galar/montmoguri/`; la bibliothèque conserve leur classement, leur provenance et cette décision. Les adaptations techniques devront préserver autant que possible l'apparence et la composition de l'interface de démonstration. Toute limitation ou absence de ressource sera signalée, sans redéfinir arbitrairement le rôle d'un écran.
