@@ -27,3 +27,19 @@ L'image est une bande horizontale très compacte composée de pastilles/libellé
 - prévoir un libellé accessible en complément de la couleur.
 
 **Statut :** atlas ouvert et nature générale confirmée ; découpage technique, correspondance exhaustive et rendu responsive encore à valider.
+
+## Inspection visuelle complémentaire — planches d'icônes
+
+Cinq PNG ont été récupérés depuis le dépôt et ouverts individuellement pendant cette passe :
+
+| Fichier | Observation visuelle confirmée | Limite |
+|---|---|---|
+| `interface/swsh/category_icons.png` | Petite planche verticale de trois pictogrammes colorés. | Leur association exacte aux catégories/écrans doit être confirmée par le contexte d'affichage. |
+| `interface/swsh/status_icons.png` | Bande verticale de petites icônes colorées avec abréviations. | Les abréviations et états doivent être associés à la nomenclature du jeu avant usage. |
+| `party_menu/swsh/hold_icons.png` | Deux petits pictogrammes superposés, dont un élément de type objet/case et un symbole inférieur. | Ne pas attribuer de sens précis sans la démo ou le code de rendu source. |
+| `pokemon_storage/swsh/gender_icons.png` | Deux symboles de genre, rouge et bleu. | Vérifier l'ordre d'indexation et les règles d'affichage des espèces sans genre. |
+| `pokemon_storage/swsh/shiny_icon.png` | Petit symbole étoilé turquoise/vert. | Confirmer son placement et son état d'affichage dans la démo PC. |
+
+Ces images sont des ressources d'interface minuscules : leur rendu final doit conserver le pixel art net, mais leurs zones d'interaction ne doivent pas se limiter à leurs dimensions natives. Pour l'accessibilité, chaque icône porteuse d'information devra avoir un libellé ou une explication accessible, et la couleur ne doit pas être le seul moyen de distinguer un état.
+
+**Statut :** cinq PNG supplémentaires inspectés ; leur apparence générale est documentée ; les correspondances fonctionnelles précises, indexations et règles d'affichage restent à confirmer.
