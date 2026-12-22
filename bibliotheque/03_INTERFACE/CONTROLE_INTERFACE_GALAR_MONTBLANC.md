@@ -539,3 +539,26 @@ Les deux démonstrations confirment visuellement la composition suivante : colon
 **Conséquence :** la fiche gen8/sac/README.md a été complétée avec les observations directes et les adaptations tactiles à prévoir. Le nombre et le classement définitifs des poches restent à décider selon les objets/mécaniques de Sunset Arise ; l'exemple Sword/Shield n'est pas une décision automatique.
 
 **Limite :** les trois GIF observés ne valident pas tous les états, l'assemblage pixel-perfect, ni la compatibilité web/Android. La comparaison de composition est maintenant engagée, mais le contrôle complet de la démonstration reste en cours.
+
+
+## Mise à jour — menu équipe et cohérence équipe / résumé / PC
+
+La fiche `gen8/equipe/README.md` a été complétée avec une spécification tactile pour navigateur et Android. Elle précise les interactions attendues : sélection d'un membre, affichage des détails, menu d'actions contextuel, accès au résumé, accès PC en mode déplacement, retour à l'équipe et confirmations explicites.
+
+La documentation Montmoguri du [SwSh Party Menu](https://github-wiki-see.page/m/montmoguri/pokeemerald-expansion/wiki/Sword-%26-Shield-Party-Menu) confirme qu'il s'agit d'un demake de l'écran d'équipe Sword/Shield, répertorie trois images de démonstration et documente les relations avec les branches résumé et PC. Les branches équipe et résumé sont annoncées comme combinables depuis le 29 mai 2026 ; le parcours PC peut revenir à l'équipe lorsqu'il a été ouvert depuis celle-ci.
+
+La capture officielle [SwSh Party — Bulbagarden Archives](https://archives.bulbagarden.net/wiki/File:SwSh_Party.png) et la documentation de l'écran d'équipe de génération VIII servent de références structurelles : liste en colonne, Pokémon sélectionné et zone de présentation/détails. Elles ne doivent pas être confondues avec les images de démonstration Montmoguri.
+
+**Limite d'accès aux images :** les trois images de démonstration du menu équipe sont répertoriées par les pages Montmoguri et Team Aqua, mais leur récupération directe a échoué pendant cette passe. Elles ne sont donc pas déclarées inspectées visuellement. Les six PNG locaux du menu équipe, eux, avaient déjà été ouverts.
+
+### État documentaire corrigé
+
+- Sac : les trois GIF Montmoguri ont été ouverts ; composition générale, poches, liste, quantités et panneau de description observés.
+- Équipe : les six PNG locaux ont été ouverts ; parcours fonctionnel et adaptations tactiles documentés ; trois GIF de démonstration répertoriés mais non ouverts.
+- PC : les 31 PNG (11 principaux et 20 wallpapers) ont été ouverts ; écran complet et assemblage non validés.
+- Résumé : les 11 PNG ont été ouverts ; pages complètes et assemblage non validés.
+- Dialogues : trois PNG ouverts ; assemblage complet non validé.
+- Menu commun : cinq PNG ouverts ; écran complet non validé.
+- HUD : aucun dossier HUD dédié n'a été trouvé dans le pack ; il reste à concevoir séparément, en cohérence avec la base Galar.
+
+Les fiches PC et résumé ont été corrigées pour retirer leurs anciens paragraphes intermédiaires qui indiquaient à tort que les PNG n'avaient pas encore été inspectés ou donnaient un comptage incomplet.
