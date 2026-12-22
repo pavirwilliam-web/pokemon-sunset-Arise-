@@ -599,3 +599,16 @@ La comparaison statique des branches statut et contrôle adverse confirme une co
 - Immunités : les contrôles visibles sont spécifiques aux moves et ne constituent pas une matrice exhaustive. Magic Bounce, Safeguard et autres interactions ne peuvent être déclarés absents du runtime sur la seule base de cette lecture.
 
 Le guide reste SOURCE_DOCUMENTED et non exhaustif ; calculateur SECONDARY_IMPLEMENTATION ; runtime UNKNOWN. Séparer légalité, filtre d'utilité, score/bonus et filtre final. Aucun test/build/benchmark, aucune validation runtime, aucune modification du code ou de P2 ; P1.11 et B5-DEC-01..09 ouverts.
+
+
+## Addendum — Tranche 19 : protections, contre-attaques et interactions
+
+La confrontation guide 1.07 / calculateur communautaire met en évidence une divergence importante sur Counter/Mirror Coat : le guide ne pénalise -20 que si l’IA serait mise K.-O. sans Sturdy/Focus Sash actif, tandis que le calculateur secondaire exige Sturdy ou Focus Sash à 100 % PV comme condition générale pour éviter -20. Cette divergence ne permet pas de conclure au comportement runtime.
+
+Substitute et Imprison présentent une correspondance générale des scores documentés, avec des garde-fous supplémentaires dans le calculateur (Substitute déjà actif, cible déjà emprisonnée) et des valeurs de refus différentes (-40 secondaire contre -20 guide pour Substitute). La confusion est documentée comme facteur d’incitation pour la paralysie, sans score universel identifié pour les moves qui infligent confusion.
+
+Les protections sont regroupées dans le calculateur (Protect, King’s Shield, Spiky Shield, Baneful Bunker, Detect), mais les effets secondaires propres à chaque move ne sont pas modélisés séparément dans ce handler ; le guide assimile explicitement King’s Shield à Protect et décrit les statuts/dégâts résiduels, les répétitions et le cas du premier tour. Le code signale un TODO doubles.
+
+Les objets/talents visibles sont des conditions contextuelles, non une matrice complète : Rest (Lum/Chesto et talents/synergies), Trick/Switcheroo (Toxic Orb, Flame Orb, Black Sludge, Iron Ball, Lagging Tail, Sticky Barb), Sturdy/Focus Sash pour Counter, Infiltrator et moves sonores pour Substitute, ainsi que plusieurs talents anti-baisse/setup. Les absences du calculateur ne prouvent pas une absence dans le runtime.
+
+Statut probatoire : guide = SOURCE_DOCUMENTED non exhaustif ; calculateur = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucune exécution de tests, build, benchmark ou validation runtime ; aucun code du jeu ni fichier P2 modifié. P1.11 reste ouverte.
