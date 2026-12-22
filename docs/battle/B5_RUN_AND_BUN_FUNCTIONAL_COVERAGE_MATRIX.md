@@ -1027,3 +1027,59 @@ Le §11.16 constate que le guide ne décrit pas explicitement une optimisation c
 **Conséquence profils Sunset Arise :** pour Run&Bun-1.07-Documented-Fidelity, conserver le comportement de sélection move-cible documenté sans inventer une règle de coordination. Pour Run&Bun-Inspired, une coordination séquentielle ou conjointe peut être étudiée comme amélioration propre au jeu, mais ne doit pas être décrite comme une fidélité Run & Bun. Aucun des trois modèles n'est choisi pour Sunset Arise dans ce complément.
 
 **Statut :** SOURCE_VERIFIED pour le classement des couples move-cible ; UNKNOWN pour l'indépendance des acteurs, l'ordre séquentiel, la réservation, l'optimisation conjointe et la replanification ; INFERENCE_LIMIT pour toute conclusion anti-double-ciblage tirée du seul maximum local. Scénarios et métriques proposés, non exécutés. Aucun test moteur, benchmark ou implémentation effectué.
+
+#### 11.18 — Programme de reconstruction exhaustive de l'IA Run & Bun 1.07
+
+**Orientation propriétaire intégrée (22 décembre 2026) :** avant de simplifier le profil moins difficile, reconstruire aussi complètement que les sources le permettent le comportement Run & Bun 1.07 dans toutes les situations. Le profil 1 doit ensuite être obtenu par atténuation/retrait explicite de certaines informations, règles, bonus ou branches du profil de référence. Le profil 2 doit conserver la fidélité maximale aux comportements documentés. Cette orientation ne transforme pas le guide communautaire en spécification exhaustive : ses propres auteurs indiquent qu'il manque des moves et des cas.
+
+**Architecture des deux profils :**
+- Run&Bun-1.07-Documented-Fidelity : référence documentaire complète. Appliquer toutes les règles confirmées et leurs probabilités telles que décrites ; conserver les conflits et inconnues au lieu de les combler par invention.
+- Run&Bun-Inspired : dérivé du profil de référence par un différentiel explicite, contrôlé et approuvé. Chaque retrait/atténuation doit pointer vers une règle du profil de référence, préciser le changement et son effet attendu. Ne pas inventer un troisième niveau.
+- La connaissance initiale complète de l'équipe adverse reste limitée au profil fidèle selon P1-11-A APPROVED_WITH_SCOPE ; le profil inspiré n'en hérite pas automatiquement.
+
+**Inventaire de couverture à traiter systématiquement, domaine par domaine :**
+1. **Architecture de décision générale :** génération des candidats, filtres de légalité, filtres d'inutilité, calcul des scores, additions/remplacements de score, sélection du maximum, égalités, RNG et limites d'information.
+2. **Attaques offensives :** meilleur dégât, K.-O. rapide/lent, priorité, vitesse/égalité de vitesse, coups critiques, dégâts variables, multi-coups, attaques à dégâts différés, attaques sacrificielles, trapping, attaques de recul, attaques à recharge, moves à score spécial.
+3. **Ciblage et immunités :** cibles légales, type/immunité, talents, objets de survie, PV/seuils, dernier move, historique, redirection, cible devenue indisponible, choix de secours.
+4. **Statuts et contrôle :** paralysie, brûlure, poison/toxique, sommeil, gel, confusion, attraction, flinch, Encore, Taunt, Imprison, Yawn, Destiny Bond, Counter/Mirror Coat, effets de statut déjà présents et immunités.
+5. **Setup et boosts :** boosts offensifs/défensifs, vitesse, setup conditionné par le split connu, incapacitation adverse, menace de K.-O., Unaware, Sturdy/Focus Sash, Contrary et capacités empêchant les changements de stats.
+6. **Soin et survie :** seuils de récupération, dégâts reçus/soin attendu, Rest, météo/terrain, statuts, objets et talents qui réveillent/soignent, Substitute, Protect/King's Shield, effets résiduels et risques de K.-O.
+7. **Hazards et contrôle du terrain :** Stealth Rock, Spikes, Toxic Spikes, Sticky Web, couches déjà présentes, écrans, terrains, météo, Trick Room, Tailwind, effets persistants et règles de renouvellement.
+8. **Soutien et synergies :** Helping Hand, Follow Me, Coaching, moves de zone, boosts/baisses, synergies partenaire, Weakness Policy, Fling, Role Play, attaques touchant les alliés et protection alliée.
+9. **Doubles et multi-cibles :** couples move-cible, spread, redirection, dégâts alliés, choix des deux acteurs, surciblage, réservation, ordre de décision, actions simultanées, K.-O. avant résolution et replanification.
+10. **Switch et remplacements :** switch volontaire, conditions d'éligibilité, probabilité, choix du remplaçant, Post-KO, égalités d'entrée, Perish Song, doubles et remplacements forcés.
+11. **RNG et ordre temporel :** probabilités discrètes, appels RNG, dépendances/corrélations, ordre de calcul, score calculé une fois ou recalculé, choix d'action vs résolution de tour.
+12. **Contexte d'équipe et combat :** connaissance initiale du roster, moves/stats/talents connus, informations révélées en cours de combat, équipe restante, dernier Pokémon, format et règles propres à chaque situation.
+
+**Fiche obligatoire pour chaque règle extraite :**
+- identifiant stable et domaine ;
+- move/famille/condition précise ;
+- préconditions, exclusions et filtres de légalité/applicabilité ;
+- score de base, bonus additifs, remplacement total, remplacement du jet standard ou interdiction ;
+- probabilités exactes et ce qui est tiré au sort ;
+- variables consultées (cible, partenaire, historique, roster, terrain, PV, vitesse, talents, objets) ;
+- portée simple/double et nombre d'acteurs ;
+- source exacte, version, extrait/section et degré d'indépendance de la source ;
+- statut SOURCE_VERIFIED, SOURCE_PARTIAL, SOURCE_CONFLICT, INFERENCE_ONLY, UNKNOWN ou NOT_APPLICABLE ;
+- exemples chiffrés, cas limites, interactions/cumul et probe nécessaire ;
+- traduction fidèle dans le profil 2 et différentiel proposé pour le profil 1, séparés de la règle source.
+
+**Hiérarchie des preuves :**
+1. Guide Croven 1.07 : source primaire communautaire pour les règles explicitement transcrites, mais auto-déclarée non exhaustive.
+2. Documents Post-KO et feuilles Run & Bun référencés par l'index : preuves complémentaires, avec périmètre propre à chaque ressource.
+3. Code communautaire/reconstructions/calculatrices : source secondaire à auditer, utile pour retrouver des branches et générer des hypothèses ; jamais équivalente au code original sans preuve de provenance/équivalence.
+4. Guides tactiques de joueurs : contexte stratégique uniquement, pas preuve d'un comportement interne.
+5. Déduction de l'IA2 : INFERENCE_ONLY, jamais élevée au rang de fait source.
+
+**Pistes documentaires nouvellement identifiées :** l'index Nuzlocke Atlas répertorie guide IA, Post-KO, feuilles de combats, localisations, objets, modifications de moves et Hall of Fame. Le dépôt public SynchEleven/rnb-calc-ultimate annonce une reconstruction de l'IA dans calc/src/ai.ts d'environ 2 600 lignes et crédite le document Croven comme documentation du comportement. Il faut auditer ce code branche par branche, identifier sa provenance, ses divergences et ses TODO avant de l'utiliser. Ce dépôt n'est pas le runtime original certifié. Les copies Scribd du même guide ne comptent pas comme sources indépendantes.
+
+**Ordre de travail :**
+A. Relever et indexer tous les documents et feuilles référencés par l'index Atlas ; vérifier leur version et leur date.
+B. Reprendre le guide 1.07 ligne par ligne et convertir chaque branche en fiche atomique selon le schéma ci-dessus.
+C. Auditer la reconstruction rnb-calc-ultimate branche par branche, comparer aux fiches et enregistrer les écarts sans remplacer les sources.
+D. Rechercher les branches non couvertes dans les autres ressources Run & Bun et classer les lacunes.
+E. Construire un catalogue de cas limites et d'interactions/cumul, sans exécuter de test moteur non autorisé.
+F. Produire le différentiel Type 1 vs Type 2 seulement après stabilisation du catalogue de référence et arbitrage du propriétaire.
+G. Mettre à jour la matrice, le brief, l'audit P1.17 et le suivi immédiatement après chaque domaine traité.
+
+**Règle de prudence :** « toutes les situations » est l'objectif de recherche, non une promesse de complétude absolue. Tout cas non décrit par les sources reste explicitement UNKNOWN. Ne pas compléter les trous avec des règles Pokémon génériques, ni assimiler un code communautaire à l'original. Aucune implémentation ou exécution de test moteur n'est autorisée par cette orientation documentaire seule.
