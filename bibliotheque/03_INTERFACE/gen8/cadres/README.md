@@ -1,3 +1,9 @@
-# Dossier de bibliothèque
+# Cadres et fenêtres — Interface Galar
 
-Emplacement réservé aux ressources de cette catégorie. Déposer uniquement les fichiers validés, avec provenance, crédits, dimensions, format et compatibilité documentés. Les animations restent intégrées au dossier de la ressource à laquelle elles appartiennent. Ne pas dupliquer les fichiers entre catégories.
+Ressources sources :
+- `assets/ui/galar/montmoguri/graphics/text_window/`
+- cadres et éléments de panneaux dans `assets/ui/galar/montmoguri/graphics/bag/swsh/`, `party_menu/swsh/` et `pokemon_storage/swsh/`.
+
+Éléments repérés : fenêtres de message, cadres de nom, panneaux d'information, cadres de quantité et cadres de sélection.
+
+**À contrôler :** marges, coins, étirement sans déformation, lisibilité du texte et adaptation aux différentes résolutions. Les fichiers BIN associés aux fenêtres doivent être reconstruits ou remplacés par des composants compatibles web.
