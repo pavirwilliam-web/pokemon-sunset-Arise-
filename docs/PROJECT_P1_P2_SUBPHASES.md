@@ -299,3 +299,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P2.10 / B5 :** contrat neutre de configuration versionnée ajouté à `GEN9_ADVENTURE_OPPONENT_AI.md` §8.3. Schéma des champs requis, provenance, statuts de décision, séparation scoring/Post-KO/switch, différentiel autorisé entre profils et gate d'activation documentés sans valeur numérique ni comportement fonctionnel inventé. Le profil ne peut être activé avant approbations P1, applicabilité du contenu et dépendances moteur. P2.10 reste engagée ; aucun test/runtime.
+
+
+- **2026-12-22 — P2.10 / B5 :** registre des paramètres et branches Run & Bun ajouté à la trace de calcul §14. Identifiants candidats, valeurs documentaires, types BASE/ADDITIVE/TOTAL_OVERRIDE/EXCLUSION/CONDITIONAL_UNKNOWN, statut d'adoption, arbitrages et affectation aux deux profils sont consignés. Les nombres externes restent non adoptés ; seuils, probabilités et cumuls ambigus restent non résolus. Aucun paramètre runtime ni fixture artificielle créée ; aucune exécution ou calibration. P2.10 reste engagée et BA-06 partiel.
