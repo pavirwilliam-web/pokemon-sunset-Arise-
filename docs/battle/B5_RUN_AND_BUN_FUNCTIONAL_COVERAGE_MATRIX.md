@@ -587,3 +587,96 @@ Disposition IA2 :
 | Switch volontaire | Une transcription limite aux combats simples ; l'autre n'a pas la même restriction. | Portée exacte dans le runtime original et exceptions doubles exhaustives. |
 
 **Statut :** §11.10 documente les règles de doubles effectivement présentes dans les transcriptions consultées et leurs lacunes. Les deux profils restent les seuls profils envisagés ; aucune règle n'est adoptée, aucun troisième niveau n'est créé. Contenu Sunset Arise, roster/movesets/objets/talents, décisions B5 et preuve runtime restent en attente. Aucun test, fixture exécutable, benchmark ou code moteur effectué.
+
+
+### 11.11 Dégâts, critiques et attaques multi-coups — séparation du calcul et du score IA
+
+Cette section approfondit les lacunes laissées ouvertes en §11.9.2 et §11.10.7. Elle distingue : (A) le calcul de dégâts d'un move, (B) le test de K.-O. utilisé par le scoring, (C) le classement du meilleur dégât, et (D) les bonus probabilistes de score. Le guide 1.07 ne décrit pas le code de calcul complet ; les règles ci-dessous sont limitées à ce que la transcription et les sources secondaires permettent réellement d'affirmer.
+
+#### 11.11.1 Pipeline documenté pour les attaques génériques
+
+Le guide indique que l'IA tire un résultat aléatoire de dégâts pour chacune de ses attaques, puis attribue au move ayant le dégât le plus élevé le score +6 (~80 %) ou +8 (~20 %). Si plusieurs attaques mettent la cible K.-O., elles sont toutes considérées comme meilleures attaques et reçoivent cette branche. Le guide décrit ensuite les bonus K.-O. comme une couche distincte : +6 si l'IA agit avant la cible (ou si le move prioritaire compense une vitesse inférieure), +3 si l'IA est plus lente.
+
+Ce passage autorise le modèle documentaire suivant, sans prétendre décrire les fonctions internes :
+1. Construire un résultat de dégâts candidat pour chaque move attaquant admissible.
+2. Comparer les résultats afin de déterminer le ou les meilleurs dégâts.
+3. Déterminer séparément si le move peut mettre la cible K.-O. et appliquer la branche de K.-O. lorsque la famille de move l'autorise.
+4. Appliquer les couches spéciales selon leur sémantique §11.9 : additive, remplacement standard, total spécial ou exclusion du jet standard.
+5. Comparer les scores finaux, en conservant les distributions et égalités décrites.
+
+Le guide ne précise pas si le « random damage roll » est un seul tirage uniforme parmi les rolls possibles, un tirage par move réutilisé pour plusieurs contrôles, ou une séquence de tirages distincts. Il ne spécifie pas non plus l'ordre RNG, la corrélation entre moves, la manière dont les égalités de dégâts sont comparées ni si le K.-O. est testé sur le même tirage que le classement du meilleur dégât. Ne pas transformer ces inconnues en règles d'implémentation.
+
+**SOURCE_VERIFIED (transcription) / ALGORITHM_DETAIL_UNKNOWN / RUNTIME_UNPROVEN.**
+
+#### 11.11.2 Critiques : deux branches documentées, calcul de dégâts non décrit
+
+Le guide 1.07 fournit deux observations différentes :
+- Attaque à fort taux de critique et super efficace contre la cible : bonus de score +1 dans 50 % des cas, aucun bonus dans les 50 % restants. Cette branche est un bonus de scoring probabiliste ; la transcription ne dit pas si le tirage critique est aussi inclus dans le dégât utilisé pour le meilleur move ou le test de K.-O.
+- Focus Energy / Laser Focus : score +7 lorsque le lanceur possède Super Luck ou Sniper, tient Scope Lens, ou connaît une attaque à taux de critique élevé ; sinon +6. La branche est refusée (-20) si la cible a Shell Armor ou Battle Armor.
+
+Ne pas déduire de ces passages :
+- que le calcul du meilleur dégât inclut toujours les critiques ;
+- que les dégâts critiques sont inclus ou exclus du test de K.-O. ;
+- que le bonus +1 et le score Focus Energy sont cumulés dans tous les cas ;
+- que les probabilités critiques standards d'une génération donnée correspondent au tirage de score de l'IA ;
+- que le guide définit toutes les familles de moves à critique élevé, tous les talents/objets ou toutes les interactions anti-critique.
+
+Le calculateur communautaire rnb-calc-ultimate signale lui-même, dans sa feuille de route publique, que le traitement des critiques dans l'IA reste à préciser (« consider turning off crits except where crit should be guaranteed »). Cela corrobore l'existence d'une lacune de reconstruction, pas une règle du runtime original.
+
+**SOURCE_VERIFIED pour les deux branches du guide / SECONDARY_IMPLEMENTATION_GAP pour le calculateur / RUNTIME_UNPROVEN.**
+
+#### 11.11.3 Attaques multi-coups : aucune règle de roll agrégé démontrée
+
+La transcription Run & Bun 1.07 ne donne pas de procédure explicite pour :
+- calculer les dégâts d'une attaque multi-coups à partir du nombre de coups ;
+- choisir ou simuler le nombre de coups ;
+- appliquer les dégâts de chaque coup et les arrondis successifs ;
+- gérer un K.-O. avant la fin de la séquence ;
+- appliquer les critiques par coup ou à la séquence ;
+- tenir compte d'effets qui changent entre les coups (talent, objet, protection, baisse de statistiques ou seuil de PV).
+
+La feuille de route publique de rnb-calc-ultimate nomme explicitement « Multi-hit moves — Pin Missile and similar need damage calculation updates for AI scoring ». Le même README signale Triple Axel / Triple Kick comme ayant un calcul de puissance multi-coups fragile/bugué dans ce calculateur. Ces déclarations montrent que cette reconstruction communautaire n'est pas un oracle fiable pour résoudre la lacune.
+
+**Disposition IA2 :**
+- Ne pas traiter une attaque multi-coups comme un seul hit sans preuve.
+- Ne pas multiplier simplement la puissance par le nombre moyen de coups.
+- Ne pas supposer que la distribution du nombre de coups, les critiques et les arrondis sont indépendants.
+- Ne pas extrapoler la règle d'un move à toutes les familles multi-coups.
+- Laisser le calcul exact et le test K.-O. en UNKNOWN / NEEDS_RUNTIME_OR_SOURCE.
+
+#### 11.11.4 Exceptions au meilleur dégât et contrôles K.-O.
+
+La liste des moves qui ne reçoivent pas le tirage de meilleur dégât standard comprend Explosion, Final Gambit, Relic Song, Rollout, Meteor Beam, attaques de piégeage et Future Sight. Le guide précise que, sauf Explosion, Final Gambit et Rollout, ces moves conservent un contrôle K.-O. et peuvent recevoir les bonus K.-O. génériques. Leurs branches spéciales sont distinctes et leur cumul doit respecter la taxonomie §11.9.
+
+Cela implique une distinction impérative :
+- **Exclusion du meilleur-dégât standard** ne signifie pas automatiquement **absence de test K.-O.**.
+- **Absence de test K.-O. générique** pour Explosion / Final Gambit / Rollout ne signifie pas que ces moves n'ont aucun score propre.
+- Un score spécial total ou un barème spécifique (ex. Fell Stinger) ne doit pas recevoir une seconde fois les couches déjà comprises dans ce total.
+
+Le calculateur communautaire signale également un besoin de retravailler les tests K.-O. pour Explosion, Final Gambit et Rollout. Cette remarque secondaire renforce la prudence ; elle ne remplace pas les distinctions explicitement publiées dans le guide.
+
+#### 11.11.5 Contrôle des sources et portée des inférences
+
+| Élément | Preuve disponible | Ce qui reste non démontré |
+|---|---|---|
+| Meilleur dégât | Tirage aléatoire par attaque ; +6/~80 % ou +8/~20 % pour le meilleur résultat ; égalité de plusieurs K.-O. traitée comme meilleure attaque. | Formule détaillée, RNG, réutilisation du tirage, corrélation et égalité numérique non-K.-O. |
+| Bonus K.-O. | +6 rapide/priorité compensatrice ; +3 lent, dans la branche générique. | Inclusion des critiques et multi-coups dans la détermination du K.-O. |
+| Critique super efficace | +1 probabiliste à 50 % si attaque high-crit et super efficace. | Critique appliquée au dégât, au K.-O., à la sélection du meilleur move ou tirage indépendant. |
+| Focus Energy / Laser Focus | +7 avec synergie critique citée, sinon +6 ; -20 contre Shell Armor/Battle Armor. | Cumul exact avec bonus critique +1, taux critique et prise en compte des autres protections. |
+| Multi-coups | Aucun algorithme de scoring explicite dans la transcription ; TODO du calculateur pour Pin Missile et moves similaires. | Nombre de coups, dégâts cumulés, arrondis, critique par coup, interruption et test K.-O. |
+| Moves spéciaux exclus | Liste d'exclusions standard et exceptions explicites pour le test K.-O. | Détails complets des calculs spéciaux et de leur implémentation. |
+
+#### 11.11.6 Probes documentaires et critères de preuve futurs
+
+Les probes suivantes sont des questions de validation, pas des fixtures exécutées ni des résultats observés :
+1. Un move high-crit super efficace peut-il recevoir le bonus +1 alors que son tirage normal n'est pas le meilleur dégât ?
+2. Le contrôle K.-O. considère-t-il un critique possible, un critique garanti ou uniquement le dégât non critique ?
+3. Le bonus +1 high-crit et le score Focus Energy sont-ils deux branches simultanées ou des décisions séparées ?
+4. Pour Pin Missile, le test de K.-O. dépend-il du nombre réel de coups, d'une distribution ou d'un calcul agrégé ?
+5. Pour Triple Axel / Triple Kick, les dégâts de chaque coup sont-ils recalculés après les changements de puissance et d'état ?
+6. Si une attaque multi-coups K.-O. sur un coup intermédiaire, les coups restants influencent-ils le score ou les effets ?
+7. Les dégâts de zone en double et la réduction spread sont-ils appliqués avant le tirage comparatif, et la même distribution est-elle utilisée pour chaque cible ?
+
+Preuves nécessaires : passage source précis ou code original identifié, version du moteur et de la ROM, états contrôlés identiques, journal RNG reproductible, comparaison des dégâts et de la décision IA. Le README de la reconstruction communautaire ne remplit pas ces critères.
+
+**Statut :** §11.11 documente le pipeline générique publié, les deux branches critiques connues, l'absence de règle multi-coups explicite et les limites du calculateur communautaire. Aucun calcul de dégâts, taux critique ou nombre de coups n'est inventé. Aucun résultat du calculateur n'est traité comme runtime original. Aucun profil Sunset Arise n'est activé ; les deux profils restent inchangés. Aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
