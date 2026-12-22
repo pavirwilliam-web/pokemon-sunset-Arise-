@@ -43,11 +43,31 @@ Le workflow d'import antérieur est confirmé réussi :
 - Conclusion GitHub : success.
 - Commit de l'exécution : `ac4943be0e229e08e79eb1f321f7f193fd9733b4`.
 
+## Contrôle visuel ciblé — sac Galar
+
+Premier lot ouvert directement depuis le dépôt : `assets/ui/galar/montmoguri/graphics/bag/swsh/`.
+
+Les 8 PNG de ce sous-dossier ont été visualisés :
+| Fichier | Observation visuelle | Décision provisoire |
+|---|---|---|
+| `tiles.png` | Planche de petites tuiles graphiques servant de matière première à la composition du sac. | À conserver comme référence ; découpage et rendu à reconstruire. |
+| `hover_slot.png` | Petit élément d'état de survol/sélection d'une case. | Candidat utile ; adapter l'état au tactile et au focus clavier. |
+| `money.png` | Petit élément graphique lié à l'affichage de la monnaie. | Candidat utile ; vérifier lisibilité et association avec le compteur. |
+| `pocket_arrows.png` | Flèches de navigation entre poches/catégories. | Candidat utile ; prévoir aussi des commandes tactiles explicites. |
+| `scroll_thumb.png` | Curseur/poignée de barre de défilement. | Candidat utile ; agrandir la zone tactile sans flouter le pixel art. |
+| `select_button.png` | Petit bouton portant l'indication « SEL ». | Référence secondaire ; adapter les libellés et commandes à l'interface web/mobile. |
+| `hm.png` | Marqueur « HM ». | Ne pas intégrer automatiquement ; vérifier sa pertinence avec les mécaniques retenues. |
+| `contest_hearts.png` | Petites icônes de cœurs liées aux concours. | Non retenu pour le sac de base à ce stade ; réexaminer seulement si une mécanique correspondante est documentée. |
+
+**Bilan de ce premier lot :** les PNG examinés sont des composants isolés et une planche de tuiles, pas une interface de sac autonome. Ils fournissent une bonne base graphique de référence, mais il faudra reconstruire la disposition, les listes d'objets, les catégories, les états de sélection, les descriptions et les interactions dans notre propre interface. Les fichiers BIN du même sous-dossier ne sont pas validés par cette inspection visuelle.
+
+Contrôle effectué : 8 PNG sur les 71 PNG du pack. Il s'agit d'un premier contrôle visuel ciblé, pas d'une validation complète du sac ni du pack entier.
+
 ## Compatibilité technique
 
 | Format / famille | Résultat du contrôle | Suite nécessaire |
 |---|---|---|
-| PNG | Fichiers graphiques présents | Vérifier visuellement chaque planche, ses dimensions, sa transparence et ses découpes ; adapter l'échelle et les états UI. |
+| PNG | Fichiers graphiques présents ; les 8 PNG du sac ont fait l'objet d'une première inspection visuelle. | Continuer l'examen des 63 autres PNG ; vérifier dimensions, transparence, découpage et cohérence de chaque planche. |
 | BIN | Données graphiques du moteur GBA source | Ne pas les charger directement dans le navigateur ou Android. Reconstruire les éléments visuels à partir des PNG ou convertir avec une procédure documentée. |
 | PAL | Palettes de couleurs du moteur GBA source | Extraire/reconstruire les couleurs nécessaires dans le format de rendu du jeu. |
 | Sac / équipe / PC / résumé | Familles présentes | Refaire la logique et les interactions dans notre propre interface ; les ressources seules ne fournissent pas le comportement. |
@@ -66,14 +86,15 @@ Le workflow d'import antérieur est confirmé réussi :
 
 ## Contrôle restant avant validation finale
 
-1. Ouvrir et examiner visuellement les 71 PNG (dimensions, spritesheets, couleurs, transparence, qualité et cohérence).
-2. Déterminer précisément quelles planches sont conservées, adaptées ou écartées.
-3. Reconstituer les composants nécessaires sans dépendre du moteur GBA.
-4. Vérifier les écrans sac, équipe, PC, résumé, dialogues, menu commun et HUD sur un écran de téléphone.
-5. Enregistrer les crédits et la provenance avec chaque lot conservé.
+1. Examiner visuellement les 63 PNG restants (dimensions, spritesheets, couleurs, transparence, qualité et cohérence).
+2. Continuer les contrôles par écran : sac, équipe, PC, résumé, dialogues, menu commun et HUD.
+3. Déterminer précisément quelles planches sont conservées, adaptées ou écartées.
+4. Reconstituer les composants nécessaires sans dépendre du moteur GBA.
+5. Vérifier les écrans sur téléphone, notamment lisibilité, zones tactiles et pixel-perfect scaling.
+6. Enregistrer les crédits et la provenance avec chaque lot conservé.
 
 ## Statut
 
-**SÉLECTION DE RÉFÉRENCE RETENUE — CONTRÔLE VISUEL DÉTAILLÉ ET ADAPTATION WEB/MOBILE EN ATTENTE.**
+**RÉFÉRENCE GALAR RETENUE — 8 PNG DU SAC EXAMINÉS — VALIDATION FINALE ET ADAPTATION WEB/MOBILE EN ATTENTE.**
 
 Ce rapport ne certifie pas que chaque élément graphique est validé pour le jeu final.
