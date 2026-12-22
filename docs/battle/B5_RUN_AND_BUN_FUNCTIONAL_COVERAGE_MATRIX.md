@@ -2040,3 +2040,48 @@ L'extension « Run and Bun Calculator Extension » annonce afficher les scores d
 6. Construire ultérieurement une grille de cas tests qui varie set connu/inconnu, stats, talents, objets (uniquement si confirmés), vitesse, PV, boosts, immunités, météo/terrain et RNG.
 
 **Limites :** la source décrit Run & Bun 1.07, se déclare non exhaustive et signale des bugs. Elle ne publie ni la formule exacte de dégâts ni le code runtime. Ces règles ne sont pas encore adoptées pour Sunset Arise. B5-DEC-01..09 restent OPEN ; P1.11 reste ouverte ; aucun code, test moteur, fixture ou benchmark exécuté.
+
+
+## 11.48 — Confrontation avec une implémentation communautaire du prédicteur (22 décembre 2026)
+
+### A. Source examinée et statut de provenance
+Dépôt public : `SynchEleven/rnb-calc-ultimate`, version annoncée 2.4.3 dans son README ; fichier `calc/src/ai.ts` (blob SHA consulté : `f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28`, 2 621 lignes) et `README.md`. Le README présente explicitement ce projet comme un calculateur / planner intégrant un moteur de prédiction IA de communauté, cite le guide de Croven comme documentation de comportement et crédite des projets/calculs antérieurs. Ce n'est pas le code ROM original, ni une source de Croven confirmée comme code d'exécution. Classement : **SECONDARY_IMPLEMENTATION / COMMUNITY_TOOL**, pas SOURCE_RUNTIME.
+
+### B. Pipeline réellement implémenté dans le calculateur
+1. Le prédicteur reçoit des résultats de calcul de dégâts déjà préparés (`damageResults`) et un paramètre de vitesse/ordre (`fastestSide`). Il sépare les calculs des attaques du joueur (`damageResults[0]`) et ceux du Pokémon IA.
+2. Pour les attaques IA, `calculateHighestDamage` lit les distributions `damageRolls()`, tronque chaque résultat à la valeur des PV actuels de la cible (`min(PV_cible, dégâts)`), calcule une distribution par move puis énumère les combinaisons cartésiennes de résultats possibles.
+3. Il identifie le maximum parmi les attaques éligibles, conserve les égalités létales comme candidates « highest damage », puis transforme le marqueur de bonus maximal en branches +6 (80 %) / +8 (20 %). Le simulateur répartit ensuite la probabilité entre les branches ex æquo. C'est une modélisation probabiliste de la sélection, pas la preuve que le moteur de jeu énumère les jets de cette manière.
+4. Les attaques spéciales exclues du maximum suivent une liste dédiée (status, Explosion/Final Gambit/Rollout, Relic Song, Meteor Beam, Future Sight, Counter/Mirror Coat et trapping). Le traitement code n'est pas strictement identique à la liste du guide : Self-Destruct et Misty Explosion figurent aussi dans les exclusions du code.
+5. La fonction principale compare le meilleur jet adverse (côté joueur) aux PV courants du Pokémon IA pour construire des booléens de K.-O., 2HKO et 3HKO. Elle tient compte de Sturdy / Focus Sash dans le check de K.-O. immédiat. Ces valeurs alimentent ensuite les règles de setup, soin et autres scores.
+6. Le code utilise également l'état courant (PV, boosts, statut, météo, terrain, écrans, hazards, Tailwind/Trick Room, objets et capacités) et des options UI explicites (premier tour de présence, Encore, Taunt, Imprison, Protect répété, etc.). Ce calculateur ne démontre donc pas que tous ces champs sont automatiquement connus par le runtime original : une partie est fournie comme état/paramètres du calcul.
+
+### C. Confrontation : guide vs calculateur
+| Sujet | Guide Croven 1.07 | Calculateur communautaire | Conclusion IA2 |
+|---|---|---|---|
+| Meilleure attaque | Jet aléatoire par move ; +6 80 % / +8 20 % | Distribution exhaustive des damage rolls puis simulation des branches de score | Concordance de l'intention, méthode interne de simulation différente ; pas de preuve runtime. |
+| Plusieurs K.-O. | Tous les moves létaux considérés comme meilleurs | Les égalités au maximum létal sont préservées dans les clés de score | Concordance documentaire/code communautaire sur le cas de tie létal. |
+| Tie final de moves | Sélection aléatoire parmi les scores max | Répartition uniforme de la probabilité de chaque branche entre les moves ex æquo | Modèle mathématique de fréquence, pas reproduction du RNG du jeu. |
+| Vitesse / K.-O. | Bonus rapides/lents et priorité | Utilise un paramètre `fastestSide` et calcule aussi des checks à partir des jets adverses | L'ordre doit être fourni au prédicteur ; source ne prouve pas sa détermination interne. |
+| Données joueur | Guide : stats, moves, Abilities connues dès le début | Utilise les moves du joueur, son talent, son type, son statut et les résultats de dégâts déjà calculés | L'outil suppose des données déjà présentes dans le calcul ; il ne prouve pas leur mode d'acquisition en jeu. |
+| Doubles | Le guide documente certaines règles move-cible / partenaire | README déclare une quinzaine de TODO doubles, y compris ciblage spread, Protect, Tailwind, Helping Hand, Trick Room, Coaching et sélection générale | Implémentation incomplète ; ne pas s'en servir pour invalider les branches doubles documentées. |
+
+### D. Défauts et limites déclarés par le dépôt
+Le README déclare notamment :
+- défaut de score sur certains moves de statut qui peuvent recevoir +6 alors que la cible est déjà affectée ;
+- bonus de K.-O. erronés possibles pour des moves de baisse vitesse/attaque dont le score est 0 ;
+- traitement des multi-coups à compléter ;
+- vérification de K.-O. à revoir pour Explosion / Final Gambit / Rollout ;
+- tests ou consensus manquants pour Tail Glow, Flame Charge, Sleep Talk et Shore Up ;
+- critique, dégel et Truant non entièrement gérés ;
+- nombreuses lacunes de doubles (voir tableau C).
+
+Ces défauts sont des limites du calculateur communautaire ; ils ne prouvent pas que le jeu original possède les mêmes défauts. Inversement, une branche présente dans ce calculateur ne prouve pas son exécution fidèle au jeu.
+
+### E. Conséquences pour P1.11
+- Conserver deux couches de preuve : guide descriptif Croven (SOURCE_DOCUMENTED) et code du calculateur (SECONDARY_IMPLEMENTATION). Une divergence doit ouvrir une question de provenance, jamais être résolue automatiquement en faveur du code.
+- Le moteur de dégâts doit fournir les distributions et les contextes ; le prédicteur consomme ces résultats et calcule les scores. Ne pas fusionner les deux composants.
+- Distinguer le RNG réel du moteur, la distribution analytique du calculateur et la sélection finale parmi scores ex æquo.
+- Créer ultérieurement des tests ciblés sur : égalité létale, plafond PV, priorité, Sturdy/Sash, multi-coups, coups critiques, exceptions de dégâts, 2HKO/3HKO, doubles et état transmis par UI.
+- P1-11-A reste applicable uniquement au Type 2 fidèle ; ce dépôt communautaire n'étend pas la connaissance initiale du Type 1.
+
+**Statut :** lecture statique de code communautaire effectuée ; aucun test, build, benchmark ni exécution de ce dépôt n'a été lancé. Le code n'est pas le runtime du jeu. B5-DEC-01..09 ouverts ; P1.11 ouverte ; aucune règle Sunset Arise adoptée ; aucun fichier P2 modifié.
