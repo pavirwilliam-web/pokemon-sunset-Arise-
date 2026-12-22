@@ -110,3 +110,20 @@ Cette section traduit le parcours documenté en exigences pour la version naviga
 - La documentation Montmoguri indique que les branches équipe et résumé se combinent proprement depuis le 29 mai 2026 et décrit le retour équipe ↔ PC. Cela documente la compatibilité fonctionnelle de leurs branches sources, pas un portage déjà réalisé dans Sunset Arise.
 
 **Statut :** parcours et exigences tactiles documentés ; six PNG de l'équipe déjà inspectés ; trois images de démo répertoriées mais non inspectées directement ; écran final et adaptation web/Android non validés.
+
+
+## Comparaison visuelle avec la capture officielle Sword/Shield
+
+La capture officielle [SwSh Party — Bulbagarden Archives](https://archives.bulbagarden.net/wiki/File:SwSh_Party.png) a été ouverte en pleine résolution (1 280 × 720) et inspectée directement.
+
+Constats visibles sur cette capture :
+- bande verticale rouge à gauche avec six entrées d'équipe blanches arrondies ;
+- Pokémon sélectionné en noir, avec chevron blanc à gauche ;
+- chaque ligne rassemble sprite, nom, genre, barre de PV, PV actuels/max et niveau ;
+- grande zone claire à droite dédiée à la présentation du Pokémon sélectionné ;
+- commandes de confirmation, échange d'objet, échange de Pokémon et retour alignées dans une barre noire en bas ;
+- raccourci « To Boxes » en bas à droite.
+
+**À comparer avec Montmoguri :** conserver la hiérarchie liste / sélection / zone de présentation / barre de commandes comme repère fonctionnel, puis vérifier dans la démo pixel art la traduction graphique exacte. La capture officielle ne prouve pas que Montmoguri reproduit chaque détail à l'identique et ne remplace pas ses trois images de démonstration, qui restent inaccessibles.
+
+La barre de commandes officielle devra être adaptée à un écran tactile : actions visibles, zones de contact suffisantes et aucune dépendance obligatoire aux touches A/X/Y/B ou R.
