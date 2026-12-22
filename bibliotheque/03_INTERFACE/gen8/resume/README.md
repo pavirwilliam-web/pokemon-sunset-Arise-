@@ -74,3 +74,21 @@ Les neuf autres PNG de `summary_screen/swsh/` ont été récupérés et ouverts.
 ### Bilan visuel du résumé
 
 Les 11 PNG du résumé ont été ouverts individuellement. Les ressources forment des planches verticales, des icônes ou des fragments ; elles ne constituent pas une page complète. Les éléments Dynamax, Gigamax, concours et Téra ne sont pas activés par leur simple présence dans le pack. Les candidats compatibles doivent encore être replacés dans leur contexte grâce à la démo Montmoguri. Aucune page complète ni compatibilité web/Android n'est validée.
+
+
+## Contrôle fonctionnel de la démonstration Montmoguri (documentation source)
+
+La page de documentation dédiée au résumé confirme que cette reproduction est un « demake » du résumé Sword/Shield et qu'elle reprend largement la structure du résumé de RavePossum (BW). Les fonctions explicitement documentées sont :
+
+- coloration de nature pour signaler une nature modifiée par une menthe ;
+- affichage configurable des IV/EV, icônes PSS, niveau d'amitié, Gigamax et type Téra ;
+- icônes de types Sword/Shield, avec option de palette SV ;
+- compteur de pas restant avant l'éclosion d'un œuf ;
+- caractéristique du Pokémon sur la page mémo ;
+- arrière-plan animé avec défilement.
+
+**Transposition Sunset Arise :** conserver comme candidats fonctionnels les pages et informations IV/EV, nature, types, œuf, mémo/caractéristique et fond animé. Ne pas activer les informations Téra ni Gigamax. L'affichage PSS et l'amitié restent à confronter aux besoins du jeu. La source indique une compatibilité avec la branche master de pokeemerald-expansion, mise à jour vers 1.15.0 en mars 2026 ; ce détail décrit la dépendance du projet GBA d'origine, pas une compatibilité web/mobile de Sunset Arise.
+
+La documentation source indique également que la branche Party Menu peut être combinée proprement avec le résumé (note datée du 29 mai 2026). C'est une indication de cohérence entre les deux démos, non une validation de leur portage dans notre projet.
+
+Référence : https://github-wiki-see.page/m/montmoguri/pokeemerald-expansion/wiki/Sword-%26-Shield-Summary-Screen
