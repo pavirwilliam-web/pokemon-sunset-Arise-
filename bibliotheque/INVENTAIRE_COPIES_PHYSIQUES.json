@@ -1,8 +1,11 @@
 {
   "purpose": "Copies physiques des ressources déjà intégrées. Les originaux assets/ restent canoniques.",
-  "mapping_version": 1,
-  "copied_file_count": 18283,
-  "missing_source_roots": [],
+  "mapping_version": 2,
+  "copied_file_count": 18368,
+  "missing_source_roots": [
+    "assets/reunion-dx/staging/02_PERSONNAGES_PNJ",
+    "assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS"
+  ],
   "files": [
     {
       "source": "assets/ui/galar/montmoguri/graphics/bag/swsh/bg2.bin",
@@ -109701,6 +109704,516 @@
       "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/README.md",
       "size_bytes": 2356,
       "sha256": "88195a97d3d1f4adfd7a2ca62780468c6f1734036d67067502794af4118891fc"
+    },
+    {
+      "source": "assets/reunion-dx/staging/01_POKEMON/Graphics/Pictures/VPM/overlay_shiny.png",
+      "library_path": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pictures/VPM/overlay_shiny.png",
+      "size_bytes": 202,
+      "sha256": "57f01d62e172f170cde4d2eb951e06ea343753f58d7c63faedc406307084db4c"
+    },
+    {
+      "source": "assets/reunion-dx/staging/03_OBJETS/Graphics/Pictures/VPM/overlay_item.png",
+      "library_path": "bibliotheque/06_OBJETS/fichiers/reunion-dx/Graphics/Pictures/VPM/overlay_item.png",
+      "size_bytes": 368,
+      "sha256": "ecb2279ea074529d4941ff83abe6ae402b5bd8bfc34fce80fd5f4860448142a9"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/EBDX/Pictures/UI/battleBoxOwned.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Pictures/UI/battleBoxOwned.png",
+      "size_bytes": 49415,
+      "sha256": "adf574505bd3bc5639120d874638c7d16351e00b1eeb1f8f6e43c05427e13d82"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/EBDX/Pictures/UI/megaButton.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Pictures/UI/megaButton.png",
+      "size_bytes": 1863,
+      "sha256": "de1752ffac05a235828299172b2c40d1a8f3c8bb57e6cae1532b00f6e54571e7"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/EBDX/Pictures/UI/megaButton_en.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Pictures/UI/megaButton_en.png",
+      "size_bytes": 66239,
+      "sha256": "d37496729ddef50eeae9c7d1db7dd67ba17970422295eaaafcdcc4247608cc85"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/EBDX/Pictures/UI/status.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Pictures/UI/status.png",
+      "size_bytes": 51528,
+      "sha256": "45e9bb9c905692ba6d1a93f0d9dae61bf6602378695728b3185d1362b6d097e7"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/EBDX/Pictures/UI/symMega.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Pictures/UI/symMega.png",
+      "size_bytes": 50690,
+      "sha256": "d2f9644eb869fd86d55d44a1a8fd382f51d53cb57603d5e1b1377232be727ee6"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/Pictures/VPM/overlay_status.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Pictures/VPM/overlay_status.png",
+      "size_bytes": 368,
+      "sha256": "8ae6c1c953cc07f124fd3643d37fd103246b4f2aaaf9708e222fb5d489fdebde"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/ability_bar.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/ability_bar.png",
+      "size_bytes": 941,
+      "sha256": "98f802fe44fd4d8f604985e2c3e44f49ad35b91acd025c814e8e7b35a75a8747"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/cursor_command.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/cursor_command.png",
+      "size_bytes": 8456,
+      "sha256": "614722591ecfa667be586e0c9df985c5b4bcbac2b8f3c3b2beed1fc4c7094d39"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/cursor_fight.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/cursor_fight.png",
+      "size_bytes": 14496,
+      "sha256": "1968daec5e1814d7c258e9de863d82a15194d8e10fee6366aa2bc8fc1b9e3115"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/cursor_mega.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/cursor_mega.png",
+      "size_bytes": 2131,
+      "sha256": "3ad4ed2f93067f5f1ecd2d877ce75977c214154b7262cd4ac32ddb60475350cb"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/cursor_shift.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/cursor_shift.png",
+      "size_bytes": 608,
+      "sha256": "870ca79b9146c0ffb7d4caecb42fdbbd1ed144abe60e3e99a0c8efcc0ea2b351"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/cursor_target.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/cursor_target.png",
+      "size_bytes": 3859,
+      "sha256": "1f6ab2173522a211bbd872d0d54f00f630c76b587dfc5fc57883f06d61cedf88"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/databox_normal.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/databox_normal.png",
+      "size_bytes": 938,
+      "sha256": "3033b2023c4272ce00ce24372f92d754e2864c05416719a12a18c360c2135685"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/databox_normal_foe.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/databox_normal_foe.png",
+      "size_bytes": 783,
+      "sha256": "4268488b4fc000a0f568f3523ff1c36cc9bbabe562fc1bb2b60767dbb88badd6"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/databox_safari.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/databox_safari.png",
+      "size_bytes": 1102,
+      "sha256": "f695fab0e7336db7235db277f8bb87721f9baa769f318d34dfc9d1ee2fca23aa"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/databox_thin.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/databox_thin.png",
+      "size_bytes": 756,
+      "sha256": "c4dce6635fbf104c0d7dd330226cbee2f4e6a70c7e08f23d198bfc10fe2c5c42"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/databox_thin_foe.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/databox_thin_foe.png",
+      "size_bytes": 783,
+      "sha256": "afe4e1c79cdd266b113e732c0126180c094d6ed169f6f91ffc0db7b9f200f4c2"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_ball.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_ball.png",
+      "size_bytes": 510,
+      "sha256": "59726aee1d57f1cddf08f73e3f131af9bfcc521c8854506e9c4bbec6c602e94e"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_ball_empty.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_ball_empty.png",
+      "size_bytes": 385,
+      "sha256": "6ad685f0170fd1866d65cf0a9ac09df50b8682c14ddc772a897a352d36ef6560"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_ball_faint.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_ball_faint.png",
+      "size_bytes": 502,
+      "sha256": "ac526ffd02d2d119f5001a3dbf56471629a2a1f83919863f8391ee79c3ee14eb"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_ball_status.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_ball_status.png",
+      "size_bytes": 496,
+      "sha256": "cd1c9ab5602cfa6d10119f80bd1ecd7050c6eed2f024017cc204fb85efa8bc11"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_mega.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_mega.png",
+      "size_bytes": 556,
+      "sha256": "fa00e43c6892963595bf4eb7245cdb836054870927a8bd77c3a2228d2017c17b"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_numbers.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_numbers.png",
+      "size_bytes": 639,
+      "sha256": "45cccd94d75259572ec34846bc919332267ee9bd9d0ebe61f2212209b495b412"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_own.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_own.png",
+      "size_bytes": 390,
+      "sha256": "ee030ed5a3f77cf49df9d4aa3f79c331e24051df5f84fd6f6acd64cf4fed32e5"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_primal_Groudon.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_primal_Groudon.png",
+      "size_bytes": 645,
+      "sha256": "60a3267f9b47ceca2fc166e9c4ec82d71df3e179c843b2c6323aa6d6854f1b33"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_primal_Kyogre.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_primal_Kyogre.png",
+      "size_bytes": 650,
+      "sha256": "a5efb522febe93ebbdc28a726bf6df84095757281814fc3ef5b4e6a03829f858"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/icon_statuses.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/icon_statuses.png",
+      "size_bytes": 756,
+      "sha256": "f1220f895c686dc8601916769be7853960a44f0efdccbd4b1ec429906dd33fa0"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/judgment.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/judgment.png",
+      "size_bytes": 681,
+      "sha256": "8e97cfb10fe581d15fc2ed0fa5593196439ab7b3b06585e3abf0ba16248db155"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/overlay_command.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/overlay_command.png",
+      "size_bytes": 956,
+      "sha256": "b67e3ee94067fd4740f7e2589b718525454db57fccc57b24203be784a63b9a71"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/overlay_exp.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/overlay_exp.png",
+      "size_bytes": 92,
+      "sha256": "4c221944c169db078fb547f2ebe15dd48ce48751a13a2765ee72f84c621ba9de"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/overlay_fight.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/overlay_fight.png",
+      "size_bytes": 1602,
+      "sha256": "0a0df11455a9d122b6d892fe9551b73d40aa4dbd3cd8974c2924d5330d7b8276"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/overlay_hp.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/overlay_hp.png",
+      "size_bytes": 120,
+      "sha256": "087d8f80277526e7814a965dfdc27c61312f5e29a1bd5632bfea8e280d2b72b5"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/overlay_lineup.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/overlay_lineup.png",
+      "size_bytes": 328,
+      "sha256": "d59d04fb59984097b0ee8e165d19b54320c6caece0040516182ae05b09beab39"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/overlay_lv.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/overlay_lv.png",
+      "size_bytes": 328,
+      "sha256": "888871cef2ffdb7917f37be40f85835e4da855266b91ef91d4abd17ea3caec2c"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Battle/overlay_message.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Battle/overlay_message.png",
+      "size_bytes": 947,
+      "sha256": "2e1cddb017dbc1a6222aeefd5d86ff9052c2d6789d4b83b8fa77a000ec9fcdbd"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Debug/anim_editor_arrows.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Debug/anim_editor_arrows.png",
+      "size_bytes": 520,
+      "sha256": "16ec232055bbba728912c0cbcbbedcd1568c0a28ff8a0e504a29cde429d3dd6f"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Debug/anim_editor_battle_bg.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Debug/anim_editor_battle_bg.png",
+      "size_bytes": 7172,
+      "sha256": "95023516671a82175d97c31c9e8b6f89b6ed947bfb022b4d8d6840b4004f701f"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Debug/anim_editor_battler_back.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Debug/anim_editor_battler_back.png",
+      "size_bytes": 1172,
+      "sha256": "8faf15f4d1398a41f276b154f43ff893f0fcaf41d256728cf90fd8922ca4c9ee"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Debug/anim_editor_battler_front.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Debug/anim_editor_battler_front.png",
+      "size_bytes": 1919,
+      "sha256": "8ee547246a6044e4596344328a1fb8d7d59c9877436fc942f3e2806fe81c7ae5"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Debug/anim_editor_frame_icons.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Debug/anim_editor_frame_icons.png",
+      "size_bytes": 3425,
+      "sha256": "70c9ead4489468f8ad48ddd0f50b011efbecc489375e6cb1a8f950f4c20a08c0"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Debug/battle_message.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Debug/battle_message.png",
+      "size_bytes": 282,
+      "sha256": "0be91d29355be486e3a89682b8c5d53f2b83a03bc23e664b08c9f7fe5c5c57d8"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/Voltorb Flip/flipAnimation.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/Voltorb Flip/flipAnimation.png",
+      "size_bytes": 1420,
+      "sha256": "48eaac72a0beded6101511e530b6deb27b6e75f6b204e4afc5cf77a1946cd02d"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/evolution_bg.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/evolution_bg.png",
+      "size_bytes": 5232,
+      "sha256": "8a4cdbbb3489c2a988e2e6e9a8f55c6c83d7ace25499c683a34da4ba54299274"
+    },
+    {
+      "source": "assets/reunion-dx/staging/07_COMBATS_EFFETS/Graphics/UI/statuses.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/statuses.png",
+      "size_bytes": 774,
+      "sha256": "3b3763dee76a34819464a8240337e1ebc2c67c04a9e424c27a307107e6e2a578"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/abilities.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/abilities.dat",
+      "size_bytes": 31967,
+      "sha256": "172204d4b69068f8649aa6c07640a06ec38ca2c096ec093fe0b9a4a60af65ac6"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/animationmap.ebdx",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/animationmap.ebdx",
+      "size_bytes": 1544,
+      "sha256": "ba8eff98d09c5feb4490cc443ffbaf0ad4b5c957c96f9cb4d5a7f3bc4018c705"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/berry_plants.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/berry_plants.dat",
+      "size_bytes": 2788,
+      "sha256": "383280968cf40fa62f311b4cd7b408544deb7f9acfd6f1cbc95ba3ccdffa86ef"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/dungeon_parameters.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/dungeon_parameters.dat",
+      "size_bytes": 706,
+      "sha256": "294581e70355d469640bd594042dc6388a426fdb2469e3179a89caf12df4976b"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/dungeon_tilesets.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/dungeon_tilesets.dat",
+      "size_bytes": 1202,
+      "sha256": "fb3d0759bfc123c3820abbf80e2c1aac9ed0f47618856ebe69d7cc1be0359ed8"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/encounters.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/encounters.dat",
+      "size_bytes": 47082,
+      "sha256": "a51f74766c6166453e2cc675a08fe70c470fa8771deb8996e7906675a40c2dbc"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/ilegal_tournament.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/ilegal_tournament.dat",
+      "size_bytes": 15868,
+      "sha256": "ed01132a2cb7f30ea36803d71171e71876b576acac46fad10cfa8f1586f864b6"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/items.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/items.dat",
+      "size_bytes": 261332,
+      "sha256": "380d7499fae0c65c2a098b8e5ca0431130513d89fa6ce84f2a327ee9822f02a1"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/legal_tournament.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/legal_tournament.dat",
+      "size_bytes": 17284,
+      "sha256": "11f3d08302b0b84d890c4d5db4b862df6514387032d41c68715d6e7bcc1fc82f"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/map_connections.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/map_connections.dat",
+      "size_bytes": 2254,
+      "sha256": "ff24b38225bb1dead7f24a08f70558d61b3a30c99fecffb6ac757e790f304700"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/map_metadata.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/map_metadata.dat",
+      "size_bytes": 56703,
+      "sha256": "368d8ca9f6855dafaf01d53ec7c37b40934bfe2911b298191eca231ca5c4f8bb"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/maps.ebdx",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/maps.ebdx",
+      "size_bytes": 2658,
+      "sha256": "7cc8ce8405890868beaab60d3f3f50ec86d0b55467c30deb15488bf591bd1fe0"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/messages_core.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/messages_core.dat",
+      "size_bytes": 1674,
+      "sha256": "ed15f7068e91071a6ec110c97186b8791a46eb647274e4ccab3d598436ad44a5"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/messages_english.dat_game.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/messages_english.dat_game.dat",
+      "size_bytes": 4407923,
+      "sha256": "b3eb492b65aebe378df5da8f0394b2349bbb851604077943604217e37fae7cd0"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/messages_french.dat_game.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/messages_french.dat_game.dat",
+      "size_bytes": 4443754,
+      "sha256": "2585ffbadc72d91ad343e63eacfacde8b42a4f19f9b4cabc7218646cb8200bf6"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/messages_game.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/messages_game.dat",
+      "size_bytes": 4420859,
+      "sha256": "b8250eef9f456ba2fb8475e36773be88e6f641c7e49daab5b7bd57dc3504fca1"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/metadata.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/metadata.dat",
+      "size_bytes": 399,
+      "sha256": "bcea1acb5a2a164c9e7e951fc4ab7cc171540f41f7f1bde30b27cafa8423b4b1"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/metrics.ebdx",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/metrics.ebdx",
+      "size_bytes": 1160,
+      "sha256": "29b726502236cb81590ed1e26beb13e241ecf9199148399fbcd794d448b8e893"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/move2anim.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/move2anim.dat",
+      "size_bytes": 2907,
+      "sha256": "1c5a2b70548eec8a191ccbda8a66ce589e78ab8bce5a09744aacdeadc01c95ed"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/moves.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/moves.dat",
+      "size_bytes": 245236,
+      "sha256": "96d49e0fa8ef09a5e37078fdad5b939be0b56b858c389085c035a4bf56b4859c"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/phone.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/phone.dat",
+      "size_bytes": 4,
+      "sha256": "c5bc4c41ac7b4627483446a853d2bbaa2b33b1cebbb54a56dfa2a0615079b4ea"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/player_metadata.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/player_metadata.dat",
+      "size_bytes": 1243,
+      "sha256": "d332b6e463768d9b10a4a53551076c5c83ff96074b8ca1b6cd714bfc4e879ecb"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/pokedex_1G.list",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/pokedex_1G.list",
+      "size_bytes": 8732,
+      "sha256": "b3e1a382d7f354b18d5ce93aedb6f1c5737dec1dab67367d26cf6dd5518799b3"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/pokemon.ebdx",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/pokemon.ebdx",
+      "size_bytes": 120228,
+      "sha256": "180b9185e469f76dc3c4e9925c0eb47cb23eddfc652c301179753ec374b2f97d"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/regional_dexes.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/regional_dexes.dat",
+      "size_bytes": 2724,
+      "sha256": "becf1e7dae53bc558864df439ff5e79590a35f8a546794b06418147cd4b4883e"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/ribbons.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/ribbons.dat",
+      "size_bytes": 9434,
+      "sha256": "dd4e7de82ac3d6cae0621268aa854889765dbd4f768adff28ebf8d1c10f589f0"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/rules.ebdx",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/rules.ebdx",
+      "size_bytes": 231,
+      "sha256": "3064c22c2c5a74f355d0ffd170a0a21d5aedaa3c57cb8678843752742d49c0c9"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/shadow_pokemon.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/shadow_pokemon.dat",
+      "size_bytes": 4,
+      "sha256": "c5bc4c41ac7b4627483446a853d2bbaa2b33b1cebbb54a56dfa2a0615079b4ea"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/species.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/species.dat",
+      "size_bytes": 1139504,
+      "sha256": "ac0f59acd55ab80a96177085411c39ed62f5f92455faf3e547a32316d4625ee2"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/species_metrics.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/species_metrics.dat",
+      "size_bytes": 129361,
+      "sha256": "68868fab7fa7f197b3df068840e70d0f7f620ec719a9977dc7c04312abb501e2"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/story_tournament.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/story_tournament.dat",
+      "size_bytes": 3276,
+      "sha256": "95f135d0f7f3ff3e49b97700efafb9cbbdc624b6d7d0e6d52a30f54f94f8890b"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/tournament.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/tournament.dat",
+      "size_bytes": 384,
+      "sha256": "215ece1bdb6d9cd281c857fe46949f474f28da580f4000df87540ddd68f58de7"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/town_map.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/town_map.dat",
+      "size_bytes": 2979,
+      "sha256": "ec01b251d890989549e2ea83f4c799d360030aa7f2e71b76bac3eb77bb5ad7fb"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/trainer_lists.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/trainer_lists.dat",
+      "size_bytes": 354104,
+      "sha256": "bfa22da799e4d336ac556f67b575818db4bd9b2a6a1d9a33adf57345ce518453"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/trainer_types.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/trainer_types.dat",
+      "size_bytes": 45851,
+      "sha256": "6d50be8817382d3f5db96d0a0dccde5468b6c1cbe3f2806d51a77cae8caa2b74"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/trainers.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/trainers.dat",
+      "size_bytes": 280852,
+      "sha256": "b12e80b40f8f314600279f7a96f35e5bb1c86ee0d9ed1a62868291b5d5cd9565"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/trainers.ebdx",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/trainers.ebdx",
+      "size_bytes": 32654,
+      "sha256": "ed4a80969c3aac431551747302a06a6207ed3688b9c60f5f42776e75a316c707"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/types.dat",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/types.dat",
+      "size_bytes": 1504,
+      "sha256": "77fb82d73f1f78dbaf78136843de5048c08c56fb7c64aaff3bfed287f2a0b3b9"
+    },
+    {
+      "source": "assets/reunion-dx/data/source/ui.ebdx",
+      "library_path": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source/ui.ebdx",
+      "size_bytes": 1012,
+      "sha256": "61d9264942176c9b53318ce0ade70603bb22edb42559e35d44d2ead292f30af6"
     }
   ]
 }
