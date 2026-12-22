@@ -1127,3 +1127,33 @@ G. Mettre à jour la matrice, le brief, l'audit P1.17 et le suivi immédiatement
 - Type 2 : appliquer les règles Croven 1.07 documentées et les autres sources primaires communautaires corroborées ; ne pas importer les bugs/TODO de rnb-calc-ultimate.
 - Type 1 : les simplifications restent différées jusqu'à ce que les règles de référence soient cataloguées. Le code communautaire peut aider à prioriser les zones de difficulté, mais ne choisit pas les retraits.
 - Les doubles, les multi-coups, les critiques, le Post-KO et les interactions temporelles demeurent des domaines à approfondir. P1.11 reste ouverte.
+
+#### 11.20 — Index des ressources Run & Bun 1.07 et contrôle croisé des données de combat
+
+**Index Atlas / provenance documentaire**
+- La page Nuzlocke Atlas « Pokémon Run & Bun 1.07: rules and docs » indique qu'elle est vérifiée contre la version 1.07 et que sa dernière vérification est le 4 décembre 2026. Elle référence séparément : Trainer Battles, Pokémon Locations, Item Locations, Move Changes, AI document 1.07 (Croven), Post-KO switch-in AI et Champion Hall of Fame.
+- Réserve de version : la page Atlas précise que le titre du thread officiel PokéCommunity est v1.07 alors que son bloc d'information indique encore Current Version 1.06. L'Atlas choisit 1.07 pour sa référence mais ne donne pas une date de sortie unique pour résoudre cette contradiction. Cette divergence de métadonnées est conservée.
+- L'Atlas est un index communautaire non officiel ; les feuilles sont attribuées à la documentation de Dekzeh et le guide IA à Croven. L'Atlas n'est pas l'auteur du runtime IA.
+
+**Feuilles effectivement ouvertes et portée observée**
+- **Trainer Battles** : exemples de données structurées par route/dresseur/Pokémon, avec niveau, objet tenu, talent, nature et attaques. Exemple Youngster Calvin : Poochyena, Lillipup, Rookidee ; les trois sets sont explicités.
+- **Pokémon Locations** : feuille organisée par lieu et type de rencontre (ex. Land/Fishing), avec taux et espèces/niveaux. Elle peut documenter la disponibilité des espèces et éviter de supposer leur présence.
+- **Item Locations** : la vue récupérée expose notamment une table Heart Scale Location avec lieux et indications cachés/visibles. La feuille est une source de localisation d'objets, pas une règle de scoring IA.
+- **Move Changes** : tableau des changements de puissance, PP, précision, chance d'effet, type et règles spéciales. Exemple visible : Absorb 20 > 40 BP ; la colonne des règles spéciales indique aussi des changements tels que Covet ne vole plus les objets, Defend Order fonctionne comme Protect, Explosion/Misty Explosion/Self-Destruct divisent la défense de la cible pour le calcul de dégâts, et Thunder Wave ne rate pas sur les Pokémon Électrik.
+- **Post-KO Switch-in AI** : sélection du Pokémon de remplacement selon le score d'entrée maximal, égalité résolue par ordre d'équipe ; barème documenté séparément en §11.15.
+- **Champion Hall of Fame** : ressource indexée, mais son contenu n'a pas encore été extrait dans cette passe.
+- La page Atlas précise que Temp Encounter Tables est distincte et non fusionnée dans la feuille des rencontres. Ne pas mélanger ces tables.
+
+**Contrôle croisé concret avec rnb-calc-ultimate**
+- Le fichier `src/js/data/sets/gen8.js` (blob SHA `4f0a949a7784d4c1fdf28fa8092acfb17542d906`) contient 1 626 occurrences de champs `level`, en accord avec le volume de 1 626 sets annoncé par le README du dépôt. Il s'agit de données de sets de dresseurs dans une structure nommée gen8 ; ne pas interpréter ce nom de fichier comme une preuve sur la génération du moteur de jeu.
+- Youngster Calvin : le code contient Poochyena niveau 5, talent Rattled, attaques Bite / Quick Attack / Sand Attack ; Lillipup niveau 6, Vital Spirit, Tackle / Bite / Sand Attack ; Rookidee niveau 6, Unnerve, Wing Attack / Sand Attack / Swagger.
+- La feuille Trainer Battles confirme les espèces, niveaux et attaques de ces trois sets ; elle indique toutefois Keen Eye pour Rookidee alors que le fichier communautaire indique Unnerve. Ce désaccord est classé **DATA_CONFLICT** (talent de Rookidee pour Youngster Calvin), sans choisir arbitrairement une valeur. Les deux premières fiches contrôlées concordent.
+- Move Changes indique Absorb 20 > 40 BP ; la base Run & Bun du calculateur (`src/js/data/rbdex/moves.js`, blob SHA `45516606000731ce5f7a58a3e1a149098f87b5b7`) encode Absorb à 40 BP. C'est une concordance de données de move, non une validation de son scoring IA.
+- Le README du calculateur revendique environ 1 626 sets individuels / 672 rencontres uniques, un moteur de dégâts basé sur Smogon avec données Run & Bun personnalisées et une logique IA d'environ 2 600 lignes. Il reconnaît des lacunes de validation globale des données espèces/moves. Ses sets et dex restent une reconstruction communautaire secondaire.
+
+**Conséquence méthodologique**
+- Utiliser les feuilles d'équipes, de lieux et de changements de moves comme références de contenu, distinctes du guide de scoring IA.
+- Quand le roster, les movesets, talents et objets adverses Sunset Arise arriveront dans le dépôt, construire des fixtures de contexte à partir de sources identifiées ; ne pas copier automatiquement les données Run & Bun dans Sunset Arise.
+- Toute divergence feuille ↔ reconstruction doit être consignée comme conflit de données, pas résolue par intuition.
+- Les équipes dresseurs peuvent servir à des scénarios de validation ultérieurs, mais aucun test moteur n'est autorisé/exécuté dans cette passe.
+- L'extraction intégrale de toutes les feuilles et le contrôle de chaque set ne sont pas terminés. La couverture de cette section est une première indexation avec un exemple vérifié, pas une validation exhaustive.
