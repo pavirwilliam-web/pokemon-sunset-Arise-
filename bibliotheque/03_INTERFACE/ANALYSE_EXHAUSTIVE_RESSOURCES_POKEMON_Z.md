@@ -856,3 +856,16 @@ Paires joueur/adversaire inspectées :
 - 0 Battleback importé.
 - 22 plateformes classées « candidates au test », sans validation d'intégration.
 - Les 149 fichiers ne sont pas tous inspectés visuellement : cette passe échantillonne les grandes familles et les environnements représentatifs.
+
+### Fonds de combat — variantes thématiques supplémentaires (6 fichiers)
+
+- `Battlebacks/battlebgArma.png`
+- `Battlebacks/battlebgBlaine.png`
+- `Battlebacks/battlebgFlores1.png`
+- `Battlebacks/battlebgMansionBW.png`
+- `Battlebacks/battlebgVanitas.png`
+- `Battlebacks/battlebgXerneas.png`
+
+**Décision : aucun import.** Ces variantes confirment la même famille de rendus 3D/lissés : sol texturé et éclairé, profondeur de champ, effets lumineux, eau/flammes et arrière-plans perspectifs. Le thème ou le nom d'une arène ne change pas leur incompatibilité avec le rendu pixel-art retenu.
+
+Le total de cette inspection Battlebacks passe à **40 fichiers ouverts** : 18 fonds de décor et 22 plateformes (11 paires). Les 18 fonds examinés sont écartés de l'import ; les 22 plateformes restent candidates à un test technique séparé.
