@@ -2179,3 +2179,49 @@ Garder séparés calcul dégâts, détection K.-O., score, probabilités/tie-bre
 - UNKNOWN : couverture exhaustive immunités, ordre filtre-score, cas Encore rapide non encouragé, tous les moves sommeil/poison, interactions multi-cible et règles non décrites.
 
 **Statut tranche 18 :** comparaison statique des branches statut/contrôle et immunités effectuée. Aucun test moteur, build, benchmark ou validation runtime. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; aucun code du jeu ni fichier P2 modifié.
+
+
+## 11.51 — Tranche 19 : Substitute, Imprison, Counter/Mirror Coat, confusion, protections et objets/talents
+
+**Périmètre et méthode.** Confrontation statique du guide Croven Run & Bun 1.07 avec `calc/src/ai.ts` du dépôt communautaire `SynchEleven/rnb-calc-ultimate` (outil secondaire, non assimilé au moteur ROM). Le guide 1.07 rappelle qu’il est descriptif et non exhaustif. Aucune inférence d’absence runtime n’est tirée d’une omission du calculateur.
+
+### A. Substitute
+- **SOURCE_DOCUMENTED (guide 1.07) :** score de base +6 ; +2 si la cible est endormie ; +2 si elle est Leech Seeded et l’IA est plus rapide ; pénalité aléatoire -1 dans 50 % des cas ; -8 si la cible possède un move sonore ; refus (-20) si l’IA est à 50 % PV ou moins, ou si la cible possède Infiltrator.
+- **SECONDARY_IMPLEMENTATION :** code proche : +6, +2 sommeil, +2 Leech Seed + vitesse, -8 présence d’un move sonore, puis -1 à 50 % ; refus -40 si l’IA ≤50 %, Infiltrator adverse ou Substitute déjà présent.
+- **Écart / UNKNOWN :** le calculateur ajoute un garde-fou « Substitute déjà présent » et encode le refus à -40 plutôt que -20 ; il ne faut pas attribuer cette différence au runtime. La mécanique réelle de Substitute et les interactions exactes des moves sonores/Infiltrator ne sont pas validées ici.
+
+### B. Imprison
+- **SOURCE_DOCUMENTED :** +9 si le Pokémon joueur possède au moins un move en commun avec l’IA ; sinon -20 / non utilisé.
+- **SECONDARY_IMPLEMENTATION :** compare les noms de moves des deux sets ; +9 en présence d’un move commun, -20 sinon ou si une option d’état indique que la cible est déjà emprisonnée.
+- **UNKNOWN :** traitement des cibles multiples, des doubles et l’éventuelle interaction avec plusieurs adversaires non documentés dans cette règle. Le calculateur ne démontre pas le comportement runtime.
+
+### C. Counter / Mirror Coat
+- **SOURCE_DOCUMENTED :** base +6. Si la cible peut mettre K.-O. l’IA et que l’IA ne dispose pas de Sturdy/Focus Sash actif, -20. Si la cible ne peut pas mettre K.-O. l’IA et ne possède que des attaques du split correspondant, +2 dans environ 80 % des cas. Si elle peut mettre K.-O. l’IA, que Sturdy/Focus Sash est actif à 100 % PV et qu’elle n’a que le split correspondant, +2. Deux pénalités probabilistes indépendantes du contexte de base sont décrites : -1 à 25 % si l’IA est plus rapide ; -1 à 25 % si la cible possède des moves de statut.
+- **SECONDARY_IMPLEMENTATION :** le calculateur impose Sturdy ou Focus Sash à 100 % PV comme condition d’entrée pour ne pas appliquer -20 ; contrôle split physique pour Counter / spécial pour Mirror Coat ; pénalité si immunité apparente Ghost/Dark ; ajoute les +2 et les pénalités -1 probabilistes.
+- **DIVERGENCE IMPORTANTE :** le code secondaire refuse (-20) Counter/Mirror Coat dès que Sturdy/Sash n’est pas actif à 100 % PV, même dans le cas où l’IA ne serait pas mise K.-O. Le guide ne pose pas cette condition générale : il réserve le refus à la situation où l’IA serait mise K.-O. sans Sturdy/Sash. C’est une différence de logique à garder ouverte, pas une correction du guide ni une preuve du runtime.
+- **UNKNOWN :** interaction exacte avec Substitute, multi-coups, dégâts de retour, choix du move adverse anticipé et immunités selon génération/format ; la liste Ghost/Dark du calculateur reste une implémentation secondaire.
+
+### D. Confusion
+- **SOURCE_DOCUMENTED :** la confusion de la cible est un facteur d’incitation pour certaines attaques de statut, notamment les moves de paralysie (elle peut faire passer le score de +7 à +8). Le guide n’établit pas ici un score universel pour « infliger confusion ».
+- **SECONDARY_IMPLEMENTATION :** l’option `playerCharmedOrConfusedAiOpt` est lue comme un facteur d’incitation à la paralysie ; aucun handler générique de move infligeant confusion n’a été identifié dans les zones examinées.
+- **UNKNOWN :** score des moves de confusion, cumul avec statut/infatuation, priorité et conditions spécifiques de chaque move non établis. Ne pas confondre « cible déjà confuse » et « move qui inflige confusion ».
+
+### E. Protections
+- **SOURCE_DOCUMENTED :** Protect / King’s Shield base +6 ; -2 si l’IA subit poison, burn, curse, infatuation, Perish Song, Leech Seed ou Yawn ; +1 si la cible subit l’un de ces effets ; -1 au premier tour de présence hors double ; aucun usage si les dégâts secondaires mettent l’IA K.-O. ; si Protect a été utilisé au tour précédent, 50 % de chance de refus (-20) ; après deux tours consécutifs, refus systématique. King’s Shield est décrit comme équivalent à Protect pour l’IA.
+- **SECONDARY_IMPLEMENTATION :** même famille de moves pour Protect, King’s Shield, Spiky Shield, Baneful Bunker et Detect ; base +6, -2 via un indicateur protectDisincentive ou burn/poison/toxic de l’IA, +1 via protectIncentive ou burn/poison/toxic adverse, -1 premier tour ; -20 si deux protections précédentes ou mort par dégâts secondaires ; -20 à 50 % si protection au tour précédent.
+- **Écarts / UNKNOWN :** les effets curse/infatuation/Perish/Leech Seed/Yawn du guide sont représentés dans le code par des options abstraites, sans correspondance démontrée dans cet extrait ; les protections Spiky Shield/Baneful Bunker/Detect sont regroupées sans scoring propre de leurs effets secondaires. Le code signale explicitement un TODO doubles. Ne pas conclure que les protections sont strictement interchangeables en mécanique ou runtime.
+
+### F. Objets et talents observés
+- **Rest (SECONDARY_IMPLEMENTATION) :** Lum Berry / Chesto Berry, Sleep Talk / Snore, Shed Skin, Early Bird ou Hydration sous pluie activent un bonus d’incitation séparé ; ce n’est pas une règle générale d’objet. Le guide décrit le principe d’incitation au soin, mais la liste d’objets/talents doit être considérée dans son contexte Rest.
+- **Trick / Switcheroo (SOURCE_DOCUMENTED + secondaire) :** Toxic Orb, Flame Orb ou Black Sludge conduisent à une branche +6 (50 %) / +7 (50 %) ; Iron Ball, Lagging Tail ou Sticky Barb +7 ; sinon +5. Le code secondaire reflète ces groupes.
+- **Sturdy / Focus Sash :** présents dans les checks de survie et Counter/Mirror Coat du calculateur ; la règle documentée de Counter conditionne explicitement le bonus de survie à leur activation à 100 % PV.
+- **Infiltrator / sound moves :** interaction Substitute explicitement documentée ; le code l’encode par le talent de la cible et par recherche de moves sonores dans son moveset.
+- **Autres talents :** Contrary, Clear Body et White Smoke apparaissent dans des filtres de réduction de stats/setup ; Unaware dans des filtres de setup. Cela ne constitue pas un inventaire exhaustif des interactions objet/talent.
+- **UNKNOWN :** Leftovers, Black Sludge en fin de tour, activation Flame/Toxic Orb, Lum/Chesto hors Rest, Weakness Policy hors cas doubles déjà documentés, effets d’objets défensifs et autres talents ne sont pas couverts de manière générale par cette tranche. Ne pas inférer un scoring IA depuis la seule mécanique Pokémon.
+
+### G. Synthèse probatoire et architecture
+- Guide Croven 1.07 : **SOURCE_DOCUMENTED**, non exhaustif.
+- `SynchEleven/rnb-calc-ultimate` : **SECONDARY_IMPLEMENTATION / COMMUNITY_TOOL**, avec choix d’implémentation et limites reconnues dans son README.
+- Runtime Run & Bun : **UNKNOWN / non inspecté**.
+- Conserver des couches distinctes : (1) légalité mécanique, (2) filtre d’utilité, (3) score et branches probabilistes, (4) sélection / tie-break. Les scores -20/-40 du calculateur ne sont pas automatiquement des règles de légalité.
+- Aucun test moteur, build, benchmark ou validation runtime n’a été exécuté pour cette tranche. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts ; aucun code du jeu ni fichier P2 modifié.
