@@ -609,3 +609,12 @@ Le registre d'encounters a été étendu avec Roxanne, Trainer Chelle Daycare et
 Aucune interaction n'est déclarée activée sur la seule base du set. En particulier, le cumul des sources de critique, l'effet Quick Draw + Quick Claw, les conditions d'Explosion et le déclenchement de la Méga-Évolution restent à traiter selon leurs règles propres. Les trois cartes n'indiquent pas le format de combat ; aucune inférence Singles/Doubles n'est admise.
 
 **Progression :** sept cartes Boss détaillées dans le registre ; l'index Atlas annonce 436 noms. L'extraction est donc encore partielle. P1.11 reste ouverte ; aucun profil Type 1 défini et aucune validation pratique exécutée.
+
+
+## 44. Registre adversaire par adversaire — troisième tranche (22 décembre 2026)
+
+Quatre cartes supplémentaires ont été extraites : Rival Cycling Road Sceptile, Blaziken et Swampert, puis Leader Norman (RB-ENC-008 à RB-ENC-011). Les trois variantes Rival sont maintenues séparées ; Atlas précise que la feuille les publie toutes sans identifier la branche rencontrée dans une partie donnée.
+
+Cette tranche enrichit les cas de couverture : Psychic Surge/Expanding Force/Light Clay/écrans, Unburden/White Herb, Speed Boost/Overheat, Power Herb/Solar Beam, Dragon Dance/Bulk Up/Curse/Swords Dance, Earthquake, multi-coups (Scale Shot, Triple Axel, Icicle Spear), Destiny Bond, Recover/Thunder Wave, Huge Power, Aqua Jet/Quick Attack, Relic Song, Skill Link et Méga-Évolution.
+
+Le registre atteint onze cartes Boss détaillées. Les formats, l'ordre d'activation, les interactions de terrain, le scheduler et les décisions runtime restent inconnus. Les trois branches Rival ne doivent pas être fusionnées en équipe hybride. P1.11 reste ouverte ; aucun profil Type 1 n'est conçu et aucune validation pratique n'a été effectuée.
