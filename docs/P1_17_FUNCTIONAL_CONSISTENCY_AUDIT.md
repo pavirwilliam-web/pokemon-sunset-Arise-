@@ -255,3 +255,12 @@ Contrôle de cohérence : le départage Post-KO par ordre d'équipe est une règ
 Les deux profils gardent leur frontière d'information approuvée : la connaissance de l'équipe complète du joueur au début est limitée au profil fidèle et n'autorise pas l'accès aux commandes futures ou au RNG caché. Aucun arbitrage de départage, modèle de simultanéité ou ordre d'exécution n'est proposé comme règle acquise.
 
 P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Roster/movesets/objets/talents Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
+
+
+### Addendum P1.11 — contrôle croisé B2 / Battle Authority sur les égalités (22 décembre 2026)
+
+La lecture de B2 §9 confirme que l'égalité mentionnée comme défaite du protagoniste est une égalité d'issue du combat, non une égalité de score IA ou de vitesse. Le K.-O. simultané y est admis comme cas possible, sans que le document définisse la séquence d'actions qui le produit.
+
+La lecture seule de P2.10 `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` §§9.2–9.4 confirme que la précédence des catégories d'actions, les fenêtres/choix simultanés, le scheduler doubles, les égalités de priorité/vitesse et les points de consommation RNG sont encore ouverts et qu'un artefact B2 versionné est requis. `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` maintient le séquencement tactique B2 comme non réalisé.
+
+Contrôle de frontière : B5 décrit le classement et la sélection de l'action IA ; B2 définit le cycle de vie fonctionnel du combat ; P2.10 décrit les exigences d'autorité et les lacunes du scheduler. Ces trois niveaux ne doivent pas être fusionnés. Aucun fichier P2 n'a été modifié et aucune règle d'ordre n'est ajoutée par analogie.
