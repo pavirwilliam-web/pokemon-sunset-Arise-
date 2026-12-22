@@ -1801,3 +1801,53 @@ Deux sources complémentaires ont été retrouvées et confrontées aux décisio
 6. Le guide décrit les doubles comme des paires action-cible ; l'égalité se résout par sélection aléatoire parmi les candidats au score maximal.
 
 **Statut :** preuves Run & Bun renforcées, mais aucune décision B5-DEC-01..09 n'est fermée pour Sunset Arise. Les scores ne sont pas encore implémentés ni testés dans le moteur cible. Les limites de la source et les bugs signalés restent visibles.
+
+
+## 11.43 — Exceptions de scoring offensif et bonus additifs (22 décembre 2026)
+
+Lecture détaillée des sections « All damaging moves » et des exceptions spécifiques du guide Croven Run & Bun 1.07 (source non exhaustive, créée par son auteur pour documenter les comportements pertinents).
+
+### A. Pipeline de score offensif standard
+
+- L'IA lance un jet de dégâts aléatoire pour chaque attaque offensive éligible ; l'attaque aux dégâts calculés les plus élevés reçoit +6 (~80 %) ou +8 (~20 %).
+- Si plusieurs attaques peuvent tuer la cible, elles sont toutes considérées comme meilleures attaques et reçoivent ce score.
+- Bonus KO additif : +6 si l'IA agit avant la cible (ou si l'attaque prioritaire passe avant alors que l'IA est plus lente) ; +3 si l'IA est plus lente.
+- Donc, hors autres modificateurs : meilleure attaque + KO rapide = +12 (~80 %)/+14 (~20 %) ; meilleure attaque + KO lent = +9 (~80 %)/+11 (~20 %). Le tie de vitesse est traité comme rapide par l'IA.
+- Moxie, Beast Boost, Chilling Neigh et Grim Neigh ajoutent encore +1 si l'attaque tue.
+- Attaque à taux de critique élevé et super efficace : +1 avec 50 % de probabilité.
+- Une attaque prioritaire reçoit +11 additionnels si l'IA est plus lente et serait mise KO par la cible ; ce bonus n'est pas limité à l'attaque qui fait le plus de dégâts.
+
+### B. Attaques exclues du jet de dégâts standard
+
+Le guide exclut explicitement du jet de dégâts et du statut « meilleure attaque » : Explosion, Final Gambit, Relic Song, Rollout, Meteor Beam, attaques offensives de piégeage (Whirlpool, Fire Spin, Sand Tomb, Magma Storm, Infestation, etc.) et Future Sight.
+
+La conséquence n'est pas identique pour toutes :
+- **Explosion / Self-Destruct / Misty Explosion :** pas de score meilleure attaque et pas de bonus KO standard. Score dédié selon les PV de l'utilisateur : moins de 10 % = +10 ; moins de 33 % = +8 (~70 %)/0 (~30 %) ; moins de 66 % = +7 (50 %)/0 (50 %) ; sinon +7 (~5 %)/0 (~95 %). Interdit si la cible est immunisée ou si l'IA est sur son dernier Pokémon alors que le joueur en a plus d'un ; si les deux côtés sont sur leur dernier Pokémon, -1.
+- **Final Gambit :** score dédié +8 si l'IA est plus rapide et a strictement plus de PV actuels que la cible ; sinon +7 si elle est plus rapide et meurt à la riposte ; sinon +6. Il ne reçoit pas le bonus KO standard.
+- **Rollout :** score fixe +7 ; pas de score de meilleure attaque ni de bonus KO standard.
+- **Relic Song :** +10 en forme Meloetta Aria ; -20 en forme Pirouette. Les bonus KO standards s'ajoutent si le move tue.
+- **Meteor Beam :** +9 si Power Herb est tenu, sinon -20. Les bonus KO standards s'ajoutent si le move tue.
+- **Attaques offensives de piégeage :** +6 (~80 %)/+8 (~20 %) comme score dédié ; elles peuvent aussi recevoir les bonus KO standards si elles tuent.
+- **Future Sight :** +8 si l'IA est plus rapide et sera mise KO par la cible, sinon +6 ; les bonus KO standards s'ajoutent si Future Sight tue. Le déclenchement différé rend le timing de la vérification de KO distinct du dégât immédiat.
+
+### C. Autres interactions spécifiques pertinentes
+
+- **Acid Spray :** bonus additionnel +6 garanti, cumulable avec le score de meilleure attaque et les bonus KO.
+- **Sucker Punch :** si l'IA l'a utilisé au tour précédent, -20 avec 50 % de probabilité, sinon aucun changement ; l'échec précédent n'affecte pas ce calcul.
+- **Pursuit :** +10 si peut tuer ; sinon +10 si la cible est sous 20 % PV ; +8 avec 50 % si elle est sous 40 % PV ; +3 additionnels si l'IA est plus rapide. Les bonus de KO peuvent encore se cumuler.
+- **Fell Stinger :** si l'attaque tue et l'Attaque n'est pas au maximum, score total documenté +21/+23 (rapide) ou +15/+17 (lent), probabilités 80/20 ; sinon attaque standard.
+- **Counter / Mirror Coat :** base +6, -20 si la cible peut mettre l'IA KO sans Sturdy/Sash actif ; +2 conditionnels selon les attaques de la cible et Sturdy/Sash à PV pleins ; petites pénalités probabilistes si l'IA est plus rapide ou si la cible a des attaques de statut.
+- **Destiny Bond :** si l'IA est plus rapide et meurt à la riposte, +7 (~81 %)/+6 (~19 %) ; si elle est plus lente, +5 (50 %)/+6 (50 %).
+
+### D. Conséquence d'architecture pour Sunset Arise
+
+Ne pas réduire ces cas à une unique fonction « damage score ». Il faut au minimum des branches explicites :
+1. éligibilité/légalité et filtre d'utilité ;
+2. estimation de dégâts avec RNG contrôlé pour les attaques standard ;
+3. comparaison du maximum et traitement des ex aequo / plusieurs KO ;
+4. bonus KO et priorité ;
+5. handlers de score dédiés pour Explosion, Final Gambit, Rollout, Relic Song, Meteor Beam, piégeage, Future Sight, Pursuit, Fell Stinger, Acid Spray, Counter/Mirror Coat et Destiny Bond ;
+6. agrégation additive uniquement lorsque la source le dit ;
+7. sélection finale / tie-break.
+
+**Limites :** la source précise ne pas être exhaustive ; probabilités et scores décrivent Run & Bun 1.07, pas une spécification déjà approuvée de Sunset Arise. Les conditions de calcul exactes, ordre de résolution et version des mécaniques doivent être validés avant portage. B5-DEC-01..09 restent OPEN.
