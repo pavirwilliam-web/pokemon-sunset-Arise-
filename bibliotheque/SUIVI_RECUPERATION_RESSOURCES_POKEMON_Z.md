@@ -22,10 +22,12 @@ Le manifeste `assets/pokemon-z/IMPORT_MANIFEST.json` recense 10 120 fichiers. Le
 | Personnages | 16 | `02_PERSONNAGES/fichiers/pokemon-z-characters/` | Acceptés pour clôturer l'étape |
 | Objets / icônes / images | 3 628 | `06_OBJETS/fichiers/pokemon-z-items/` | Copiés ; identification fonctionnelle encore nécessaire |
 | Monde / construction | 210 | `04_TILESETS/fichiers/pokemon-z-world/` | Copiés |
-| Animations de combat | 12 | `08_EFFETS_VISUELS/fichiers/pokemon-z-battle/` | Copiées |
+| Animations de combat | 12 | `08_EFFETS_VISUELS/fichiers/pokemon-z-battle/` | Copiées ; 12 SHA-256 uniques, aucun doublon exact interne ni avec les 13 autres fichiers d'animations/combats comparés |
 | **Total** | **10 120** | | |
 
 Le lot monde comprend notamment 24 autotiles, 49 tilesets, 39 fogs, 32 panoramas et les 66 fichiers de `world/Characters/`. Les originaux sous `assets/pokemon-z/` restent inchangés.
+
+Rapport dédié : [REVUE_ANIMATIONS_COMBAT_POKEMON_Z.md](08_EFFETS_VISUELS/REVUE_ANIMATIONS_COMBAT_POKEMON_Z.md). Les deux fichiers Shadow Ball aux noms proches sont conservés car leurs contenus diffèrent. Le contrôle graphique ne valide pas encore les séquences, timings, sons ni références aux mouvements.
 
 ## 3. Objets et catalogue
 
@@ -56,11 +58,12 @@ Ne pas déclarer ces éléments récupérés à partir de simples icônes, image
 Pour terminer les données structurées, il faut le paquet source complet de Pokémon Z v2.19 ou un export des dossiers de données/scripts/configuration correspondants. Le manifeste actuel est un manifeste de ressources graphiques ; il ne remplace pas les bases de données ni les scripts du jeu source.
 
 À réception de ces données, les extractions à effectuer sont :
-1. base d'objets et correspondance des icônes ;
-2. recettes et système de craft ;
-3. descriptions et paramètres des capacités et talents ;
-4. vérification de l'existence d'un système de montures et extraction de ses données ;
-5. données de cartes/événements si elles sont disponibles et utiles.
+1. retrouver dans le dépôt les données/scripts source des animations de combat, leurs références de mouvements, séquences et timings ;
+2. base d'objets et correspondance des icônes ;
+3. recettes et système de craft ;
+4. descriptions et paramètres des capacités et talents ;
+5. vérification de l'existence d'un système de montures et extraction de ses données ;
+6. données de cartes/événements si elles sont disponibles et utiles.
 
 ## 6. Limites et intégrité
 
