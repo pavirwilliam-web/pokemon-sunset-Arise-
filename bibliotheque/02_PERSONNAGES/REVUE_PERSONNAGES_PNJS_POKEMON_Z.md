@@ -70,7 +70,7 @@ Le dossier extrait `characters/` paraît contenir des personnages spécifiques e
 - Garder les 66 fichiers de `world/Characters/` comme ressources de carte/événements ; ne pas les confondre avec les sprites PNJ humains.
 - Conserver les deux paires de doublons exacts sous leurs chemins originaux ; ne pas faire de suppression.
 - Ne pas marquer les protagonistes comme récupérés : leur présence n'est pas prouvée.
-- Poursuivre la recherche dans les données de cartes, événements, scripts et éventuelles archives non encore extraites pour identifier les protagonistes, les autres PNJ, leurs sprites de combat, portraits, poses, animations et variantes.
+- Le propriétaire accepte de clôturer cette étape avec les personnages déjà récupérés ; l'absence de protagonistes identifiés n'est pas bloquante. Une recherche complémentaire pourra être rouverte seulement si de nouvelles ressources source deviennent disponibles.
 
 ## 6. État de la revue
 
@@ -82,6 +82,10 @@ Le dossier extrait `characters/` paraît contenir des personnages spécifiques e
 | Doublons exacts avec la bibliothèque personnages existante | 0 |
 | Protagonistes confirmés | 0 à ce stade |
 | Toutes les animations et poses décodées | Non |
-| Exhaustivité de tous les PNJ du jeu source | Non démontrée |
+| Exhaustivité de tous les PNJ du jeu source | Non démontrée, mais non bloquante pour clôturer cette étape |
 
 Aucun fichier source ni aucune copie physique n'a été supprimé ou remplacé.
+
+## 7. Clôture de l'étape Personnages
+
+Décision du propriétaire : les personnages déjà trouvés et copiés suffisent pour passer à la suite. La récupération des protagonistes n'est pas une condition de sortie. Les **16 fichiers** de `characters/` sont donc acceptés dans la bibliothèque en l'état ; les **66 ressources** de `world/Characters/` restent dans les ressources de monde. Cette clôture ne prétend pas que tous les personnages du jeu source ont été retrouvés.
