@@ -85,13 +85,83 @@ Les deux palettes de marquages PC et résumé ne doivent pas être fusionnées.
 - Les blocs bruts U8 sont testés indépendamment des blocs SmolTM.
 - Les originaux sont inchangés après le pipeline.
 
+
+## 8. Structure interne SmolTM — analyse du code source
+
+Le code de `tools/compresSmol/` permet maintenant de décrire le format au niveau des champs et de l'algorithme. Cette analyse est statique : aucun fichier BIN du jeu n'a encore été passé dans un décodeur indépendant.
+
+### 8.1 En-tête
+
+Le tilemap compressé commence par deux mots de 32 bits :
+
+| Champ | Bits / emplacement | Signification |
+|---|---|---|
+| Mot 0, bits 0–3 | 4 bits | mode ; la valeur `8` correspond à `IS_TILEMAP` |
+| Mot 0, bits 4–17 | 14 bits | taille du tilemap décompressé, en octets |
+| Mot 0, bits 18–31 | 14 bits | nombre de symboles 16 bits stockés dans le flux |
+| Mot 1 | 32 bits | nombre d'octets du flux d'instructions |
+
+Le tilemap source est lu comme une suite de valeurs `u16`. La taille annoncée dans l'en-tête est donc en octets ; le nombre de cellules attendues est cette taille divisée par deux.
+
+### 8.2 Corps compressé et reconstruction
+
+Après les deux mots d'en-tête :
+1. les symboles `u16` sont écrits en little-endian, deux par mot de 32 bits ;
+2. si leur nombre est impair, l'espace restant du dernier mot est un remplissage d'alignement ;
+3. le flux d'instructions suit, empaqueté par groupes de quatre octets dans des mots de 32 bits.
+
+Le flux d'instructions décrit soit :
+- une séquence littérale : longueur d'instruction égale à zéro, puis nombre de symboles littéraux ;
+- une copie rétrospective : un symbole initial, une longueur de répétition et un décalage vers une séquence déjà reconstruite.
+
+Les champs longueur et décalage sont encodés en octets à 7 bits utiles ; le bit haut indique qu'un octet de continuation suit. Après reconstruction des symboles, le décodeur applique une somme cumulative des deltas de numéros de tuiles (arithmétique sur 16 bits). La séquence obtenue doit retrouver exactement le nombre de cellules annoncé.
+
+**Conséquence :** SmolTM n'est pas simplement du LZ77 standard. Il combine un flux de symboles 16 bits, des instructions de copie/littéraux et un codage delta propre aux numéros de tuiles. Il faut respecter l'ordre des sections, l'alignement et l'arithmétique 16 bits.
+
+### 8.3 Limite de l'outil fourni
+
+Le Makefile compile deux exécutables distincts : `compresSmol` et `compresSmolTilemap`. Le programme `mainTiles.cpp` de `compresSmolTilemap` expose la compression d'un tilemap et vérifie en interne que la reconstruction correspond aux données d'origine. Le mode `-d` visible dans `compresSmol.cpp` appartient à l'autre exécutable ; il ne constitue pas une commande de décompression du format SmolTM tilemap. Il ne faut donc pas le lancer sur nos 38 fichiers en supposant qu'il les décodera correctement.
+
+Le code source contient toutefois la logique de reconstruction et le contrôle de fidélité du tilemap. Une implémentation indépendante reste nécessaire pour notre pipeline web/Android ; elle devra être testée sur des entrées de référence avant toute conversion des ressources du jeu.
+
+## 9. Dimensions et rôle confirmés des blocs U8
+
+Les déclarations `INCBIN_U8` et les fonctions appelantes donnent maintenant les dimensions suivantes pour plusieurs blocs :
+
+| Fichier | Usage et dimensions côté source | État |
+|---|---|---|
+| Sac `frame_money.bin` | cadre de la fenêtre argent ; 12 colonnes × 3 rangées de tuiles, position (0, 0) | dimensions confirmées |
+| Sac `frame_price.bin` | cadre du prix de vente ; 10 colonnes × 5 rangées, position (0, 4) | dimensions confirmées |
+| Sac `party_slots.bin` | panneau de l'équipe dans le sac ; 8 colonnes × 3 rangées par emplacement, jusqu'à six emplacements ; départ colonne 1, rangée 1 | dimensions et répétition confirmées |
+| Équipe `slot.bin` | fond de case Pokémon ; 14 × 3 tuiles | dimensions confirmées |
+| Équipe `slot_empty.bin` | fond de case vide ; 14 × 3 tuiles | dimensions confirmées |
+| Équipe `move.bin` | fond d'une capacité ; 14 × 2 tuiles | dimensions confirmées |
+| Équipe `move_empty.bin` | fond d'une capacité vide ; 14 × 2 tuiles | dimensions confirmées |
+| Équipe `ability_box.bin` | cadre du talent ; 13 × 4 tuiles dans l'affichage standard ; largeur également utilisée par l'affichage en combat | dimensions confirmées pour l'affichage standard |
+| PC `choose_box_menu.bin` | morceau de tilemap du menu de choix de boîte ; 9 colonnes, hauteur calculée par `taille du fichier / 9`, position colonne 14, rangée 7 | largeur/position confirmées ; hauteur à mesurer sur le fichier |
+| Dialogue `message_box.bin` | inclusion brute identifiée dans le paquet importé | usage/dimensions à confirmer dans la fonction consommatrice |
+
+Les blocs de l'équipe sont copiés comme des grilles de numéros de tuiles vers les fenêtres ; ils ne sont pas des images pixel autonomes. Les deux cadres du sac sont transmis à une fonction qui dessine une grille rectangulaire, et le panneau d'équipe réutilise la même petite grille pour chaque membre.
+
+Les données U8 ne doivent donc pas être converties en PNG sans leur planche de tuiles et sans reconstruire les attributs de palette utilisés par le moteur. Le PC conserve une largeur fixe de neuf cases pour ce menu ; la hauteur est volontairement dérivée de la taille du tableau source.
+
+## 10. Décisions de conversion mises à jour
+
+- SmolTM : écrire un décodeur indépendant fondé sur l'en-tête, les flux de symboles/instructions et le delta des numéros de tuiles ; conserver une sortie de tilemap `u16` avant assemblage visuel.
+- Blocs U8 : parser comme données de tilemap/indices, jamais comme pixels. Appliquer les dimensions confirmées ci-dessus et conserver les dimensions non confirmées comme inconnues jusqu'à mesure/inspection.
+- PC : mesurer la taille réelle de `choose_box_menu.bin` pour calculer sa hauteur ; ne pas la supposer.
+- Dialogue : ne pas attribuer arbitrairement une fonction ou une dimension à `message_box.bin` tant que le lien avec son consommateur n'est pas établi.
+- Validation : comparer le tilemap reconstruit à une décompression de référence et vérifier la composition avec la planche PNG et sa palette. Aucun export converti n'est autorisé avant cette validation.
+
+
 ## 7. État et limites actuels
 
 - **38/48 BIN** : type SmolTM identifié par les déclarations source.
 - **10/48 BIN** : blocs inclus bruts U8 identifiés ; leur sémantique fine reste liée au code appelant.
 - **3/3 PAL** : fichiers conservés et classés ; association et conversion colorimétrique à contrôler séparément.
-- Aucun format interne SmolTM n'a été réimplémenté ou décodé ici.
+- La structure interne SmolTM est désormais décrite au niveau du code source (en-tête, flux, delta) ; aucun décodeur indépendant n'a encore été exécuté sur les 38 fichiers.
+- Les dimensions de plusieurs blocs U8 sont confirmées ; la hauteur du menu PC et la sémantique du bloc dialogue restent à établir.
 - Aucun écran complet n'a été reconstruit.
 - Aucun moteur, plugin, script ou exécutable du projet source n'a été importé.
 
-La prochaine étape documentaire est d'examiner le code de l'outil `compresSmolTilemap` et les fonctions qui consomment les blocs U8, afin de spécifier les champs/dimensions sans importer le code moteur du projet source.
+La prochaine étape est de mesurer les fichiers U8 concernés et de préparer un test indépendant de décompression SmolTM sur un échantillon, sans importer le code moteur du projet source ni modifier les originaux.
