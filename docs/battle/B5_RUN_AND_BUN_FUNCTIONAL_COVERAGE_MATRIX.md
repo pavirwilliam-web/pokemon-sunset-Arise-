@@ -1645,3 +1645,29 @@ Cette abstraction ne démontre pas la prise en compte de la précision, des PP, 
 - Type 1 reste en attente de la référence Type 2 suffisamment complète ; aucune atténuation n'est définie ici.
 
 **Statut :** SOURCE_VERIFIED pour le barème tel que publié dans la feuille Post-KO ; SOURCE_CODE_PRESENT pour le helper du planner ; PARTIAL / UNKNOWN pour l'équivalence runtime, les égalités de vitesse, les dégâts d'entrée, les doubles et les remplacements multi-slots. Aucun code, test, benchmark ou scénario n'a été exécuté par IA2.
+
+
+## 11.32 — Registre des rencontres adverses : première extraction des cartes Boss (22 décembre 2026)
+
+Le registre dédié `docs/battle/B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` ouvre le rapprochement adversaire par adversaire entre les équipes publiées Run & Bun 1.07 et les branches de décision documentées. Première tranche extraite de la page Atlas contrôlée contre 1.07 : Team Aqua Grunt Petalburg Woods, Team Aqua Grunt Museum #1, Team Aqua Grunt Museum #2 et Leader Brawly.
+
+### 11.32.1 — Couverture extraite
+
+| Rencontre | Équipe publiée | Branches présentes dans les movesets/sets | Réserves |
+|---|---|---|---|
+| RB-ENC-001 Petalburg Woods | Carvanha 11, Croagunk 12, Exeggcute 11 | Aqua Jet, Fake Out, Leech Seed, Stun Spore, Poison Fang/Poison Touch, Bullet Seed ; Oran/Salac, Harvest, Rough Skin | Format, PP, état de combat et cumul inconnus |
+| RB-ENC-002 Museum #1 | Murkrow 15, Skrelp 16, Tirtouga 16 | Protect, Toxic, Aqua Jet, Brine ; Insomnia, Poison Point, Solid Rock ; Lum/Black Sludge/Rindo | Format, seuil Brine et traitement des objets passifs inconnus |
+| RB-ENC-003 Museum #2 | Mareanie 16, Frillish 15, Whirlipede 16 | Toxic/Venoshock/Merciless, Baneful Bunker, Soak, Hex, Recover, Pin Missile, Rollout, Speed Boost | Séquencement poison/Hex, cumul, état de cible et RNG inconnus |
+| RB-ENC-004 Leader Brawly | Kubfu 20, Lopunny 19, Combusken 20, Hitmontop 20, Poliwhirl 19, Scraggy 21 | Sucker Punch, Mach Punch, Fake Out, Pursuit, Work Up, Power-Up Punch, Speed Boost, Rest, Double Kick ; Eject Button | Format, activation Eject Button et scheduler inconnus |
+
+Les champs détaillés (capacités, objets, natures et attaques) sont recopiés dans le registre avec l'ordre source. Les attaques et capacités sont des indicateurs de couverture potentielle : elles ne prouvent pas que l'IA les sélectionne dans un état donné.
+
+### 11.32.2 — Conclusions fonctionnelles limitées
+
+1. Une équipe riche en branches (ex. Museum #2) permet de vérifier la couverture des synergies conditionnelles, mais ne révèle pas l'ordre d'évaluation, l'additivité ou la distribution RNG.
+2. Les objets tenus listés ne constituent pas une preuve d'un stock d'objets de sac du dresseur.
+3. L'objet Eject Button de Lopunny relève d'abord de son déclenchement de combat ; il ne doit pas être confondu avec une décision de switch volontaire ou un remplacement Post-KO.
+4. La taille d'une équipe, une attaque spread ou un libellé Boss ne suffit pas à déduire Singles/Doubles. Le format doit être une donnée explicitement publiée.
+5. L'index Atlas annonce 436 noms de dresseurs, mais cette première tranche ne couvre que quatre cartes détaillées ; aucune complétude globale n'est revendiquée.
+
+**Statut :** contenu d'équipe SOURCE_VERIFIED via la transcription Atlas de la feuille Trainer Battles ; branches IA potentielles MAPPED_PARTIALLY ; formats, runtime, ordre, cumul et sélection UNKNOWN. Type 2 reste limité aux règles explicites du guide ; Type 1 non abordé. Voir le registre d'encounters pour les champs et les prochaines extractions.
