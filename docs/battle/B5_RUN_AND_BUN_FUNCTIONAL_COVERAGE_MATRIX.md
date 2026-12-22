@@ -1163,3 +1163,59 @@ G. Mettre à jour la matrice, le brief, l'audit P1.17 et le suivi immédiatement
 - La feuille affiche « Last Updated: December 8, 2026 ». Les lignes visibles contiennent des runs de 2023 et des statistiques/notes communautaires.
 - **Usage autorisé pour cette recherche :** contexte empirique de parcours et de contraintes rencontrées par les joueurs, exemples de runs/équipes et éventuels supports de VOD à examiner ultérieurement.
 - **Non preuve :** ce Hall of Fame ne décrit pas l'algorithme interne de scoring, n'est pas une suite de tests contrôlés et ne doit pas servir à inférer la politique IA ou à classer la difficulté de l'IA. Il est communautaire et dépend des runs rapportés.
+
+
+
+## 11.21 — Comparaison conditionnelle guide Croven 1.07 ↔ reconstruction rnb-calc-ultimate (22 décembre 2026)
+
+**Périmètre et prudence.** Comparaison statique du guide Croven 1.07 (copies Scribd 904097426 et 704690038) avec SynchEleven/rnb-calc-ultimate/calc/src/ai.ts, blob SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28 (2 621 lignes, README 2.4.3). Le guide se déclare non exhaustif. Le calculateur est une reconstruction communautaire, non le runtime original. Les écarts ci-dessous décrivent donc guide ↔ reconstruction et ne réécrivent pas les faits confirmés du guide.
+
+### 11.21.1 — Pipeline probabiliste et maximum des dégâts
+- calculateHighestDamage construit des distributions par move, forme les combinaisons cartésiennes des résultats, puis compare les dégâts plafonnés aux PV courants. Il distribue les issues de score HD, puis updateMoveKVPWithMoveStrings ajoute un bonus à toutes les occurrences d'un move et sépare les probabilités quand le taux est inférieur à 1.
+- La reconstruction partage donc l'idée d'une distribution probabiliste de scores et d'un maximum, mais sa mécanique interne (combinaisons de tirages indépendants, partage uniforme des égalités, plafonnement des dégâts) n'est pas décrite par le guide. Ne pas attribuer ces détails au runtime.
+- La reconstruction distribue les égalités finales à parts égales entre les moves au score maximum. Le guide dit seulement « sélection aléatoire » ; uniformité et générateur restent inconnus côté jeu.
+- Le code calcule également des indicateurs de menace du joueur à partir du plus haut jet de dégâts adverse et de la vitesse ; plusieurs branches ultérieures consomment ces indicateurs. Le guide ne fixe pas l'implémentation exacte de ces calculs.
+
+### 11.21.2 — Will-O-Wisp : concordance partielle, périmètre partenaire
+- Guide : base +6 ; environ 37 % des cas vérifient +1 si la cible a une attaque physique et +1 si l'IA ou son partenaire possède Hex ; environ 63 % sans bonus.
+- Code : base +6 et branche probabiliste 37 % ; détecte une attaque physique parmi les attaques du joueur et Hex dans les moves du Pokémon IA courant. Le code ne recherche pas Hex chez le partenaire allié.
+- Classement : SOURCE_PARTIAL pour la structure 37/63 et les deux bonus ; RECONSTRUCTION_DIVERGENCE pour la portée partenaire. La règle du guide « AI mon or its partner » demeure la référence Type 2.
+
+### 11.21.3 — Poison : condition de déclenchement et bonus non concordants
+- Guide 704690038 : base +6 ; environ 38 % de vérification si l'IA ne peut pas mettre K.-O. la cible ; si la cible est empoisonnable et au-dessus de 20 % PV, le bonus dépend notamment de l'absence d'attaques dommageables chez la cible et de Hex/Venom Drench/Merciless chez l'IA ; le texte distingue +2 et +1 selon ces conditions. L'autre branche (~62 %) n'ajoute rien.
+- Code : base +6 ; ajoute une branche de taux 38 % si la cible dépasse 20 % PV et si l'IA ne voit pas de K.-O. ; n'ajoute +2 que si le plus haut dégât joueur vaut zéro et si l'IA a Hex, Venom Drench ou Merciless. Il ne reproduit pas le +1 conditionnel décrit dans le guide pour le cas sans cette synergie.
+- Le code rejette en outre le move à -40 si la cible a déjà un statut ou est Poison/Acier sans Corrosion. Ce filtre est une implémentation concrète du filtre d'inutilité ; le guide avertit qu'il existe des cas de moves inutiles mais ne fournit pas ici une liste exhaustive ni cette valeur universelle.
+- Classement : SOURCE_VERIFIED pour base +6 et branche ~38 % ; RECONSTRUCTION_DIVERGENCE pour la logique du bonus +1/+2 et les prédicats exacts. Ne pas recopier le +1 absent du code comme preuve que le jeu l'omet : le guide l'énonce.
+
+### 11.21.4 — Sommeil : bonus conditionnels partiellement implémentés
+- Guide : base +6 ; 25 % de vérification (si aucun K.-O. vu) ; +1 si la cible peut dormir ; +1 si l'IA possède Dream Eater/Nightmare et que la cible n'a ni Snore ni Sleep Talk ; +1 si l'IA ou son partenaire possède Hex.
+- Code : refuse notamment si capacité anti-sommeil, statut déjà présent ou terrain Electric/Misty ; base +6 ; dans la branche 25 % sans K.-O., ajoute +1, puis +1 pour Dream Eater/Nightmare si absence Snore/Sleep Talk ; Hex est recherché uniquement dans les moves du Pokémon IA courant. Le code commente explicitement l'absence de mise à jour doubles.
+- Classement : SOURCE_PARTIAL pour base, branche 25 % et conditions de synergie ; RECONSTRUCTION_DIVERGENCE pour Hex partenaire ; les règles d'éligibilité détaillées doivent rester dans le filtre de légalité/utilité et ne pas être confondues avec le score.
+
+### 11.21.5 — Setup : pénalité de refus et branches contextuelles
+- Guide : pour le setup général, si le joueur peut mettre K.-O. l'IA et que Sturdy/Focus Sash ne la sauve pas, le setup est refusé à -20 ; Unaware adverse donne également -20, avec exceptions explicites Power-up Punch, Swords Dance et Howl.
+- Code : le refus général correspondant applique -40. Il ne reproduit donc pas la valeur documentée -20. Certaines conditions supplémentaires ou spécifiques au move sont ensuite calculées séparément.
+- Offensive setup : le guide décrit notamment les bonus liés à l'incapacitation, à l'impossibilité de 3HKO et à la vitesse, ainsi que des pénalités liées au 2HKO et aux boosts existants. Dans le code, une partie de ces règles est commentée comme désactivée ; la branche active ajoute +3 si la cible est incapacitated et -5 si l'IA est plus lente et 2HKO, avec variantes/conditions propres à certaines familles.
+- Defensive setup : le code applique un socle +6, -5 si l'IA plus lente et 2HKO, puis une branche à 95 % avec bonus lié à l'incapacitation et à certains boosts défensifs. Ne pas assimiler cette branche à la branche offensive ni généraliser ses taux à tous les setups.
+- Classement : SOURCE_VERIFIED pour les conditions générales du guide ; RECONSTRUCTION_DIVERGENCE pour -40 vs -20 et pour les branches désactivées/commentées. Le Type 2 doit suivre le guide, non les choix de la reconstruction.
+
+### 11.21.6 — Protect : filtre de survie et pénalités d'historique
+- Guide : base +6 ; -2 selon certains statuts/effets de l'IA ; +1 si la cible porte un de ces effets ; -1 au premier tour de présence en simple ; refus si dégâts secondaires attendus mettent l'IA K.-O. ; si Protect au tour précédent, 50 % de refus (-20) ; après deux Protect consécutifs, refus certain. Un -1 additionnel probabiliste (50 %) est aussi documenté indépendamment.
+- Code : applique -20 si Protect a été utilisé les deux tours précédents ou si les dégâts secondaires tuent l'IA ; sinon base +6, -2/+1 via indicateurs de statut, -1 au premier tour, et -20 à 50 % si Protect a été utilisé au tour précédent. Le commentaire signale que le doubles n'est pas mis à jour.
+- La liste des statuts codée est plus étroite (brûlure/poison/toxique) que la liste guide (notamment maudit, infatuation, Perish Song, Leech Seed, Yawn). Le code n'expose pas dans ce bloc le -1 probabiliste global mentionné par le guide ; vérifier si une autre branche l'ajoute avant de conclure à une omission du pipeline entier.
+- Classement : SOURCE_PARTIAL sur base, historique et mort par dégâts secondaires ; RECONSTRUCTION_DIVERGENCE sur l'étendue des statuts, la portée doubles et le bonus probabiliste global non retrouvé dans le bloc inspecté.
+
+### 11.21.7 — Soin : seuils et hypothèses météo de la reconstruction
+- Le code reconnaît Recover, Slack Off, Heal Order, Soft-Boiled, Roost, Strength Sap, Rest et Morning Sun/Synthesis/Moonlight. Les seuils de PV et la fonction shouldAIRecover déterminent les bonus et taux ; Rest tient compte de baies/abilities spécifiques.
+- Morning Sun/Synthesis/Moonlight portent un TODO explicite : récupération solaire traitée provisoirement avec un taux 1 (100 %) et conversion vers une branche de soin standard. Le README confirme que ce taux solaire est un élément incomplet de la reconstruction.
+- Le guide doit rester la source de la politique IA quand une règle chiffrée y est explicitée ; les détails internes de shouldAIRecover et les hypothèses météo du calculateur ne sont pas des règles Runtime vérifiées. À ce stade, ce bloc est classé RECONSTRUCTION_LIMITATION, pas une nouvelle règle Type 2.
+
+### 11.21.8 — Filtres et portée générale
+- Le code applique des refus chiffrés distincts (-20, -40, -50, -100 selon les branches) et ajoute aussi un filtre de statut déjà présent pour une liste limitée de moves. Le guide sépare conceptuellement le score et la fonction d'inutilité, et précise que la liste des cas inutiles n'est pas exhaustive. Ne pas fusionner score négatif et légalité : conserver les catégories FILTER, SCORE, PROBABILITY, TARGET_CONTEXT.
+- Le code contient des TODO explicites pour doubles (Protect, Coaching, sommeil/Hex, spread, etc.), multi-hit et critiques. Il ne constitue donc pas une preuve exhaustive de la couverture Run & Bun.
+- Aucun code exécuté, aucun test moteur, aucune fixture et aucun benchmark dans cette comparaison. Il s'agit d'une lecture statique de la reconstruction et d'une comparaison documentaire.
+
+### 11.21.9 — Conséquence pour les deux profils
+- Run&Bun-1.07-Documented-Fidelity : conserver les valeurs et conditions du guide, même lorsqu'elles divergent de la reconstruction ; enregistrer séparément les zones que le guide ne précise pas.
+- Run&Bun-Inspired : aucune simplification choisie dans cette passe. Le Type 1 ne sera dérivé qu'après complétion de la référence Type 2, conformément à l'arbitrage propriétaire.
+- La prochaine passe doit poursuivre la comparaison des branches de soin, statut/éligibilité, hazards et mouvements de contrôle, en contrôlant chaque prédicat et chaque taux ; ne pas promouvoir un comportement de la reconstruction au rang de fait runtime.
