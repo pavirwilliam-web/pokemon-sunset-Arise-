@@ -120,3 +120,10 @@ Le comparatif détaillé entre les familles Galar/Montmoguri et les ressources P
 ## 6. Prochaine étape technique
 
 Effectuer l’inspection visuelle systématique des 322 images `Pictures/`, des 118 `Windowskins/`, des 6 transitions et des 149 fonds de combat. Produire une liste fichier par fichier des composants réellement utiles, puis corriger le classement des catégories mal étiquetées dans l’import Pokémon Z. Ensuite, sélectionner les compléments manquants et préparer les compositions d’écran de Sunset Arise sans dupliquer les binaires sources.
+
+
+## Analyse exhaustive des ressources Pokémon Z
+
+L'ensemble des 595 ressources classées interface (322 Pictures, 118 Windowskins, 149 Battlebacks et 6 Transitions) a été trié par famille et par rôle présumé dans `ANALYSE_EXHAUSTIVE_RESSOURCES_POKEMON_Z.md`. Ce document recense tous les chemins et distingue la sélection actuelle, les alternatives Galar, les mini-jeux hors périmètre et les fonds de combat. Le tri par nom/dossier n'est pas présenté comme une validation visuelle exhaustive.
+
+Le cahier des écrans à créer ou compléter est dans `CAHIER_ECRANS_MANQUANTS_ET_ASSEMBLAGE.md`.
