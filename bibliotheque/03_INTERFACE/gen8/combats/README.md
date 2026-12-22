@@ -31,3 +31,8 @@ L'interface devra refléter les règles de combat déjà décidées pour le proj
 ## Statut
 
 **Référence visuelle identifiée ; couverture d'un écran de combat complet non confirmée ; comparaison détaillée avec la démo Montmoguri encore nécessaire.** Aucun fichier graphique n'a été modifié ou remplacé dans cette étape.
+
+
+## Registre complet des fichiers et compléments Pokémon Z
+
+La liste exhaustive des fichiers Galar de cette rubrique et les ressources Pokémon Z correspondantes sont centralisées dans [INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md](../../INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md). Les fichiers Z restent dans `assets/pokemon-z/interface/` ; ils sont référencés comme compléments de cette rubrique, sans déplacer ni dupliquer les sources. Les remarques de compatibilité présentes dans cette fiche sont conservées pour la phase ultérieure de conception des écrans et ne retirent aucun fichier du registre.
