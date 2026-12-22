@@ -323,3 +323,50 @@ Références : [Résumé SwSh page 1](https://archives.bulbagarden.net/wiki/File
 | Résumé | 11 PNG, 11 BIN, 1 PAL recensés | Inspection visuelle des PNG, organisation des pages et contrôle de la lisibilité stratégique. | Comparaison structurelle initiale |
 
 Aucune ressource n'a été remplacée, supprimée ou modifiée pendant cette comparaison. Les références de captures sont conservées à des fins documentaires ; leur disponibilité sur des archives tierces ne donne pas automatiquement le droit de les redistribuer.
+
+
+
+## Comparaison initiale — menu principal, dialogues et combat
+
+### Menu principal
+
+Référence de composition : [capture du menu SwSh — Bulbagarden Archives](https://archives.bulbagarden.net/wiki/File:SwSh_Menu.png), à confronter à la [démo Montmoguri](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches).
+
+- Les ressources communes déjà inventoriées comprennent curseur, icônes de catégories, cadre de quantité, flèches et icônes de statut.
+- L'inventaire ne démontre pas qu'un écran complet de menu principal est fourni par le pack.
+- Les entrées et leur ordre devront suivre les fonctionnalités réellement retenues dans Sunset Arise ; la capture officielle sert de référence de hiérarchie et de composition, pas de spécification fonctionnelle à recopier aveuglément.
+- Les PNG du menu commun restent à inspecter visuellement. Aucune comparaison pixel par pixel n'est déclarée.
+
+### Fenêtres de dialogue
+
+Références : [démo Montmoguri](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches) et [guide illustré Sword/Shield](https://pdfteca.com/wp-content/uploads/2024/12/Detonado-Sword-Shield.pdf#page=58).
+
+- Les fichiers repérés sont `message_box.png`, `name_box.png`, `swsh/1.png` et le fichier source `message_box.bin`.
+- Les trois PNG n'ont pas encore été visualisés dans le cadre de cet audit ; leurs dimensions, transparences, marges et assemblage restent à confirmer.
+- Le contrôle de l'écran complet doit couvrir dialogues longs, nom du locuteur, choix, indicateur de suite et lisibilité des textes français.
+- Le fichier BIN est une donnée du moteur source, pas une ressource web/Android directement exploitable.
+
+### Interface de combat
+
+Références : [analyse illustrée de l'interface de combat Sword/Shield — NintendoSoup](https://nintendosoup.com/have-a-closer-look-at-pokemon-sword-and-shields-battle-user-interface/) et [démo Montmoguri](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches).
+
+- Dans l'inventaire des familles importées, aucun dossier de ressources explicitement dédié à un écran de combat Galar complet n'a été identifié.
+- Les éléments communs (cadres, icônes de statut/types, curseur et fenêtres) peuvent être évalués comme composants partagés, mais leur présence ne prouve pas que l'interface de combat est fournie.
+- Le futur écran devra présenter clairement les informations des Pokémon, les commandes de combat, les capacités et leurs types, ainsi que les états de sélection/ciblage. Ces fonctions doivent respecter les règles de combat déjà documentées pour Sunset Arise.
+- Ne pas ajouter Téracristallisation ; ne pas supposer que Dynamax/Gigamax fait partie du système. La référence visuelle Sword/Shield ne vaut pas validation de ces mécaniques.
+- La composition de l'écran de combat Montmoguri doit encore être consultée dans la démo et comparée à la capture de référence avant de décider quels composants manquent.
+
+### HUD d'exploration
+
+Le contrôle antérieur n'a trouvé aucun dossier HUD dédié dans le pack. Le HUD d'exploration reste donc un travail distinct, à concevoir dans le langage visuel Montmoguri/Galar. La popup de carte existante est conservée sans lui imposer une fonction plus étroite que ce que sa source permet d'établir.
+
+### Bilan du troisième lot
+
+| Famille | Couverture identifiée | Limite actuelle | Statut |
+|---|---|---|---|
+| Menu principal | Éléments communs de menu | Écran complet non confirmé ; PNG communs non inspectés visuellement | À comparer |
+| Dialogues | 3 PNG et 1 BIN recensés | PNG non inspectés visuellement ; logique absente des images | À comparer |
+| Combat | Composants partagés potentiellement réutilisables | Aucun dossier de combat complet identifié | Couverture non confirmée |
+| HUD exploration | Popup de carte distincte ; pas de dossier HUD dédié | HUD complet absent de l'inventaire actuel | À concevoir séparément |
+
+Aucune ressource n'a été remplacée, supprimée ou modifiée. Ce lot est un contrôle de couverture et une comparaison documentaire, pas une validation graphique pixel par pixel. Les captures officielles restent des références documentaires soumises à leurs propres conditions de droits.
