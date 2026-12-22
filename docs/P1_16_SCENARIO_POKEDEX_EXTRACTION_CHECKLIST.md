@@ -2,24 +2,26 @@
 
 **Projet :** Pokémon Sunset Arise  
 **Responsable :** IA2 — P1  
-**Statut :** préparation documentaire terminée ; scénario préparé par le propriétaire mais non intégré au dépôt ; extraction bloquée jusqu'à réception de sa copie de référence et du Pokédex régional  
+**Statut :** transcription propriétaire du scénario (60 pages) archivée dans le dépôt ; extraction documentaire possible à partir de cette transcription ; Pokédex régional et catalogues détaillés de contenu encore attendus  
 **Portée :** inventaire, extraction et traçabilité des données de contenu uniquement. Aucun contenu régional ou narratif n'est créé dans ce document.
 
 ## 1. Constat de disponibilité des sources
 
-L'arborescence du dépôt contrôlée le 21 décembre 2026 contient :
+L'arborescence `main` contrôlée le 22 décembre 2026 contient :
 - le snapshot PokéAPI V2 sous `data/pokemon/pokeapi/v2/csv/` (187 tables, commit amont épinglé dans le README du snapshot) ;
 - les audits de données/cartes et les spécifications fonctionnelles P1 ;
 - des ressources d'assets et leurs notes de provenance.
 
-Le scénario principal est déjà préparé par le propriétaire, selon CHARTER.md et GLOBAL_INVENTORY_AND_ROADMAP.md ; il ne doit être ni remplacé ni réécrit. En revanche, sa copie de référence et ses annexes ne sont pas intégrées au dépôt contrôlé. Aucun fichier source identifiable comme scénario, script narratif ou Pokédex régional propriétaire n'a été retrouvé dans l'arborescence GitHub. Le snapshot PokéAPI est une base générique de données Pokémon ; il ne définit pas le Pokédex régional Sunset Arise, les rencontres personnalisées, les personnages, les cartes ou le scénario.
+Le scénario principal préparé par le propriétaire est transcrit dans `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md` (60 pages) et accompagné d'un registre de décisions. Cette transcription est désormais une source documentaire exploitable ; elle ne doit être ni remplacée ni réécrite. Le PDF original et ses éventuelles annexes ne sont pas archivés comme fichiers distincts dans le dépôt : les passages ambigus ou les éléments non repris dans la transcription devront être vérifiés auprès de la source originale. Le Pokédex régional propriétaire n'a pas été retrouvé. Le snapshot PokéAPI est une base générique de données Pokémon ; il ne définit pas le Pokédex régional Sunset Arise, les rencontres personnalisées, les personnages, les cartes ou le scénario.
 
-**Entrées nécessaires du propriétaire avant extraction :**
-1. la copie de référence du scénario déjà préparé par le propriétaire, avec sa version/date et ses annexes ;
-2. le Pokédex régional retenu (liste des espèces et formes autorisées) ;
-3. les éventuels fichiers distincts de cartes, lieux, PNJ, quêtes, équipes, événements et récompenses ;
-4. les décisions complémentaires qui ne sont pas explicitement intégrées au scénario ;
+**Entrées encore nécessaires du propriétaire pour compléter l'extraction :**
+1. le Pokédex régional retenu (liste des espèces et formes autorisées) ;
+2. les éventuels fichiers distincts de cartes, lieux, PNJ, quêtes, équipes, événements et récompenses, en particulier les équipes détaillées des dresseurs, champions et Dominants ;
+3. les décisions complémentaires qui ne sont pas explicitement intégrées à la transcription ;
+4. le PDF original et ses annexes, si une vérification de fidélité ou un passage absent de la transcription l'exige ;
 5. les sources/permissions relatives aux assets personnalisés associés aux personnages, lieux et événements.
+
+L'extraction peut commencer pour les données explicitement présentes dans la transcription, avec références à ses pages/sections. Les champs absents restent « À confirmer par le propriétaire ».
 
 Formats possibles à recevoir : Markdown, PDF, DOCX, XLSX, CSV, JSON, images lisibles ou archives documentées. La réception d'un fichier n'autorise pas à présumer que toutes ses annexes ou références sont incluses.
 
@@ -86,7 +88,7 @@ Formats possibles à recevoir : Markdown, PDF, DOCX, XLSX, CSV, JSON, images lis
 
 | ID | Dépendance | État observé | Impact | Action |
 |---|---|---|---|---|
-| P1.16-SRC-01 | Scénario complet Sunset Arise | Existence confirmée côté propriétaire par CHARTER.md et GLOBAL_INVENTORY_AND_ROADMAP.md ; copie source non intégrée au dépôt contrôlé | Bloque l'extraction des lieux, PNJ, dialogues, quêtes et événements concrets | Recevoir/intégrer la copie de référence et ses annexes sans réécriture |
+| P1.16-SRC-01 | Scénario complet Sunset Arise | Transcription propriétaire de 60 pages archivée dans `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md` ; PDF original et annexes non archivés comme fichiers distincts | Permet l'extraction des éléments transcrits ; les passages ambigus et annexes restent à vérifier | Extraire sans réécriture depuis la transcription ; demander l'original/annexes uniquement pour vérification ou données manquantes |
 | P1.16-SRC-02 | Pokédex régional approuvé | Non retrouvé dans l'arborescence contrôlée | Bloque l'inclusion/exclusion des espèces et formes | Attendre la liste du propriétaire |
 | P1.16-SRC-03 | Catalogues séparés (cartes, équipes, objets, événements) | Non retrouvés comme sources propres au jeu | Peut compléter ou préciser le scénario principal | Inventorier les annexes lors de la réception |
 | P1.16-SRC-04 | Source détaillée du Mew Caf | Non retrouvée dans `docs/` ; seule la vente des objets Pouvoir est mentionnée dans B4 | Empêche de consolider les services spécialisés P1.14 | Demander le document ou la décision détaillée |
@@ -105,9 +107,9 @@ Formats possibles à recevoir : Markdown, PDF, DOCX, XLSX, CSV, JSON, images lis
 - `docs/third-party/pokeapi/FUNCTIONAL_AUDIT.md` et `docs/third-party/pokeapi/README.md` : portée du snapshot générique PokéAPI et limites.
 - `docs/third-party/pokeapi/LICENSE.md` : licence BSD-3-Clause du snapshot logiciel, sans octroi des droits sur les marques ou médias Pokémon.
 
-**Statut final de cette préparation :** checklist et mapping prêts ; le scénario est une ressource existante déclarée par le propriétaire, mais sa copie de référence n'est pas intégrée au dépôt. Le Pokédex régional approuvé reste à fournir/identifier. L'extraction n'a donc pas commencé ; le scénario ne doit jamais être réécrit et cette limite ne doit pas être transformée en données inventées ou en statut de validation.
+**Statut final de cette préparation :** checklist et mapping prêts ; la transcription de la bible propriétaire est intégrée et peut servir à une extraction documentaire traçable. Le Pokédex régional approuvé et les catalogues détaillés (notamment équipes et rencontres) restent à fournir/identifier. Le PDF original et ses annexes ne sont pas archivés comme fichiers distincts. L'extraction doit rester limitée aux éléments explicitement transcrits ; aucune donnée absente ne doit être inventée.
 
 
-## 8. Clarification de provenance — 21 décembre 2026
+## 8. Mise à jour de provenance — 22 décembre 2026
 
-CHARTER.md et GLOBAL_INVENTORY_AND_ROADMAP.md confirment que le scénario principal est déjà préparé par le propriétaire et qu'il doit être intégré/structuré, non réécrit. L'absence relevée par l'audit GitHub concerne uniquement la copie de référence dans le dépôt et ses annexes. Le Pokédex régional reste une entrée distincte à fournir ou à désigner. Cette distinction remplace toute formulation qui pourrait laisser entendre que le scénario n'existe pas côté propriétaire.
+La transcription propriétaire des 60 pages est maintenant archivée dans `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md`. Cette intégration remplace l'ancien constat d'absence de toute copie du scénario. Le PDF original et ses annexes ne sont pas archivés séparément ; ils ne bloquent pas l'extraction des passages transcrits, mais peuvent être nécessaires pour contrôler une ambiguïté ou récupérer une information non transcrite. Le Pokédex régional reste une entrée distincte à fournir ou à désigner. Le scénario doit être structuré, non réécrit. Cette distinction remplace toute formulation qui pourrait laisser entendre que le scénario n'existe pas côté propriétaire.
