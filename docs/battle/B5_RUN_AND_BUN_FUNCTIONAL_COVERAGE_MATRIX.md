@@ -206,7 +206,7 @@ Précisions d'interprétation :
 **Référence exacte :** `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md`, pages 55–59 ; checklist d'extraction `docs/P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md`, sections 1–3.
 
 
-### 10.4 Espèces explicitement nommées dans la bible — niveau de preuve
+### 10.5 Espèces explicitement nommées dans la bible — niveau de preuve
 
 La relecture ciblée de `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md` permet d'extraire les noms ci-dessous. Cette liste est un **index de mentions narratives et fonctionnelles**, pas un Pokédex régional ni un roster de combat.
 
@@ -229,7 +229,7 @@ La relecture ciblée de `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md` permet d'extr
 
 **Règle de classement :** les mentions de départ et les rencontres explicitement combattues peuvent alimenter un registre de contenu candidat, avec leur contexte et leur source. Les mentions de lore ou de progression ne deviennent pas des entrées de roster combattant sans preuve supplémentaire. Même pour une rencontre confirmée, aucun move Run & Bun ne peut être marqué applicable à partir du seul nom de l'espèce : il faut la fiche d'équipe/moveset approuvée ou une règle de génération de set explicitement adoptée.
 
-### 10.5 Conséquences directes pour les familles Run & Bun
+### 10.6 Conséquences directes pour les familles Run & Bun
 
 | Famille de la matrice | État après la relecture de la bible |
 |---|---|
