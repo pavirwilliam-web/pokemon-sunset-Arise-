@@ -73,3 +73,8 @@ Le fichier `assets/ui/galar/montmoguri/graphics/text_window/swsh/1.png` a été 
 Cette apparence seule ne permet pas d'identifier s'il s'agit d'un état, d'un coin, d'un remplissage ou d'un autre élément de composition. Il est conservé comme fragment de la famille SwSh, sans fonction assignée. Il faudra le comparer à la démonstration Message Box et déterminer son rôle dans l'assemblage avant toute intégration.
 
 **Statut actualisé :** les trois PNG du dossier text_window (message_box.png, name_box.png et swsh/1.png) ont été ouverts visuellement. Le fichier BIN reste exclu du chargement direct. La démonstration complète n'a toujours pas été récupérée ; assemblage et comportement restent non validés.
+
+
+## Registre complet des fichiers et compléments Pokémon Z
+
+La liste exhaustive des fichiers Galar de cette rubrique et les ressources Pokémon Z correspondantes sont centralisées dans [INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md](../../INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md). Les fichiers Z restent dans `assets/pokemon-z/interface/` ; ils sont référencés comme compléments de cette rubrique, sans déplacer ni dupliquer les sources. Les remarques de compatibilité présentes dans cette fiche sont conservées pour la phase ultérieure de conception des écrans et ne retirent aucun fichier du registre.
