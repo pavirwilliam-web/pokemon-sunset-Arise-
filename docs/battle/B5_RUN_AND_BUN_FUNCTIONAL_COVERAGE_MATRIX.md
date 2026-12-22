@@ -1219,3 +1219,53 @@ G. Mettre à jour la matrice, le brief, l'audit P1.17 et le suivi immédiatement
 - Run&Bun-1.07-Documented-Fidelity : conserver les valeurs et conditions du guide, même lorsqu'elles divergent de la reconstruction ; enregistrer séparément les zones que le guide ne précise pas.
 - Run&Bun-Inspired : aucune simplification choisie dans cette passe. Le Type 1 ne sera dérivé qu'après complétion de la référence Type 2, conformément à l'arbitrage propriétaire.
 - La prochaine passe doit poursuivre la comparaison des branches de soin, statut/éligibilité, hazards et mouvements de contrôle, en contrôlant chaque prédicat et chaque taux ; ne pas promouvoir un comportement de la reconstruction au rang de fait runtime.
+
+
+
+## 11.22 — Comparaison hazards, contrôle et soutien en doubles (22 décembre 2026)
+
+**Périmètre.** Suite de la comparaison statique guide Croven 1.07 ↔ reconstruction SynchEleven/rnb-calc-ultimate, calc/src/ai.ts (SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28). Le guide est la référence de Type 2 lorsqu'il donne une règle ; les limites de la reconstruction ne sont pas des règles du jeu.
+
+### 11.22.1 — Hazards : bonne concordance des scores, différence de filtre/implémentation
+- Stealth Rock : guide, premier tour +8 (25 %)/+9 (75 %), sinon +6/+7 aux mêmes taux. Code : +8 au premier tour ou +6 sinon, puis +1 avec taux 75 %. Équivalence de distribution constatée pour le socle.
+- Spikes/Toxic Spikes : mêmes distributions de base que Stealth Rock dans le guide et dans le code. Le guide indique -1 si au moins une couche correspondante est déjà posée ; le code ajoute -1 toujours si Spikes/Toxic Spikes est déjà présent, et refuse à -40 si le nombre maximal de couches est atteint. Les deux niveaux (pénalité partielle et filtre au maximum) doivent rester distincts.
+- Sticky Web : guide premier tour +9/+12 (25/75), sinon +6/+9 (25/75). Code : +9 ou +6 puis +3 à 75 %, ce qui reproduit la distribution décrite.
+- Le guide présente le filtre de move inutile de façon générale, mais le bloc code Sticky Web examiné n'ajoute pas de refus explicite lorsque Sticky Web est déjà posé. Ne pas en déduire une règle runtime absente : statut UNKNOWN tant que le filtre global n'est pas complètement traçé.
+- Classement : SOURCE_VERIFIED pour les distributions de base ; SOURCE_PARTIAL pour les filtres de couches et l'état déjà posé ; ne pas confondre score probabiliste et filtre de légalité/utilité.
+
+### 11.22.2 — Tailwind et Trick Room : la reconstruction réduit la portée doubles
+- Guide : Tailwind +9 si l'IA ou son partenaire est plus lent qu'au moins un Pokémon joueur présent, sinon +5. Trick Room +10 selon le même prédicat partenaire/IA, sinon +5 ; -20 si Trick Room est déjà actif.
+- Code : Tailwind regarde uniquement la vitesse relative de l'acteur IA courant et ajoute explicitement un TODO doubles. Trick Room applique la même simplification et un TODO doubles.
+- Classement : SOURCE_VERIFIED pour les scores et le prédicat du guide ; RECONSTRUCTION_DIVERGENCE pour l'omission du partenaire dans le code. Le Type 2 doit évaluer les deux acteurs alliés dans les conditions données par le guide, sans supposer pour autant une optimisation conjointe des choix.
+
+### 11.22.3 — Coaching, Helping Hand et Follow Me : support doubles absent du calculateur
+- Guide : Coaching base +6 ; en doubles et si partenaire sans Contrary, bonus selon les stages Attaque/Défense du partenaire, plus +1 environ 80 % du temps ; refus -20 hors doubles ou si partenaire Contrary. Helping Hand/Follow Me base +6, mais refus si le partenaire utilise le même move ou un move de statut.
+- Code : Coaching reçoit -20 systématiquement et le commentaire indique TODO doubles. Helping Hand/Follow Me reçoivent -6 systématiquement avec commentaire « just make it -6 since no doubles » et TODO doubles.
+- Classement : SOURCE_VERIFIED pour les règles de guide ; RECONSTRUCTION_DIVERGENCE explicite. Ces différences sont majeures : la reconstruction neutralise des options de support au lieu de calculer les synergies décrites. Le Type 2 ne doit pas reproduire cette simplification.
+
+### 11.22.4 — Fling, Role Play, Weakness Policy et attaques de zone
+- Guide : documente des synergies partenaires spécifiques : Fling +9/+12 selon l'effet de l'objet et Weakness Policy ; Role Play +9 si le partenaire a une capacité de la liste et l'acteur n'en a pas une de la liste, sinon -20 ; Shadow Sneak/Aqua Jet/Ice Shard +12 si l'attaque est super efficace sur le partenaire porteur de Weakness Policy ; Earthquake/Magnitude avec modificateurs selon exposition/type du partenaire (+2 si épargné, -10 pour certains types touchés, -3 autres cas touchés, sans pénalité si immunisé).
+- Code : le bloc correspondant indique explicitement « Fling, Role Play, doubles weakness policy, magnitude, eq is just for doubles, so leave it for now » ; aucune branche opérationnelle correspondante n'a été trouvée dans la lecture statique effectuée. Les TODO généraux doubles et les commentaires corroborent que cette reconstruction ne couvre pas ces cas.
+- Classement : SOURCE_VERIFIED pour les règles listées dans le guide ; RECONSTRUCTION_LIMITATION pour l'absence de leur implémentation dans cette reconstruction. Ne pas déduire que le runtime original omet ces synergies.
+
+### 11.22.5 — Baton Pass, Imprison, Fake Out, écrans et Substitute
+- Imprison : guide +9 si au moins un move en commun, sinon -20. Code vérifie l'intersection des moves et le contexte d'Imprison ; scores alignés sur le noyau documenté.
+- Baton Pass : guide +14 si un remplaçant est vivant et l'acteur a Substitute ou un boost ; -20 si dernier Pokémon ; 0 si remplaçant vivant sans Substitute ni boost. Code reproduit ces conditions de score.
+- Fake Out : guide +9 au premier tour de présence, sauf Shield Dust/Inner Focus. Code reproduit le premier tour et les deux capacités, et met sinon -40. Concordance fonctionnelle partielle ; le -40 est un choix interne de reconstruction pour un move non utilisable hors première présence.
+- Light Screen/Reflect : guide +6, si le joueur a une attaque du split correspondant et l'IA a Light Clay +1 ; +1 supplémentaire à 50 %. Code reproduit la base, Light Clay et branche +1 à 50 % lorsque le split correspondant est présent. Il ajoute un refus -40 si l'écran correspondant est déjà actif.
+- Substitute : guide +6, +2 si cible endormie, +2 si cible Leech Seed et IA plus rapide, -1 à 50 % ; refus si l'IA ≤50 % PV ou cible Infiltrator, et -8 si le joueur a un move sonore. Code reproduit ces modificateurs et filtres, mais ajoute aussi un refus si Substitute est déjà actif. Vérifier le traitement global des probabilités avant de prétendre à une identité exacte.
+- Classement : SOURCE_PARTIAL à SOURCE_VERIFIED selon le prédicat ; les différences de valeur de refus (-20/-40) ne modifient pas la règle du guide mais caractérisent le codage secondaire. La liste des moves inutiles n'étant pas exhaustive, ne pas extrapoler au-delà des cas explicitement vérifiés.
+
+### 11.22.6 — Contrôle de statut, priorité et autres filtres
+- Paralysie : guide cite Thunder Wave, Stun Spore, Glare, Nuzzle et Zap Cannon ; +8 si l'un des prédicats (IA plus lente mais reprend l'avantage après division vitesse, Hex ou move flinch, cible infatuée/confuse), sinon +7 ; -1 à 50 %. Le code examiné couvre Thunder Wave, Stun Spore, Nuzzle et Glare, mais pas Zap Cannon dans cette branche. Le code ajoute des filtres statut, type/capacité et -1 à 50 %. Classer Zap Cannon comme divergence de couverture de reconstruction, pas comme omission runtime.
+- Priorité : guide +11 à toutes les attaques prioritaires si l'IA est plus lente et menacée de K.-O. ; code vérifie la priorité, la menace et un dégât valide, puis ajoute +11 ; il ajoute aussi un refus -40 pour les attaques à priorité positive sous Psychic Terrain. Concordance du bonus central ; le prédicat exact de priorité effective et les exceptions demeurent à contrôler.
+- Le code inclut plusieurs filtres ad hoc et TODO de couverture (ex. statut, moves spéciaux, spread, multi-hit). Les valeurs négatives -20/-40/-50 ne doivent pas être traitées comme des scores tactiques équivalents : elles relèvent de filtres/branches différentes.
+- Aucun comportement de la reconstruction n'est promu en règle Type 2 si le guide est silencieux.
+
+### 11.22.7 — Bilan doubles et conséquence profils
+- Le guide fournit des règles de scoring locales et contextuelles pour les partenaires, mais ne définit pas le scheduler ni une optimisation conjointe des deux acteurs IA. Cette distinction reste en vigueur : soutien/effet partenaire documenté ≠ planification conjointe prouvée.
+- La reconstruction est explicitement incomplète en doubles : Coaching, Helping Hand, Follow Me neutralisés ; Tailwind/Trick Room évalués sans partenaire ; Fling/Role Play/Weakness Policy/Earthquake/Magnitude non couverts dans le bloc doubles ; autres TODO spread.
+- Type 2 : implémenter/documenter les règles explicites du guide, avec partenaire comme contexte lorsqu'il est cité ; garder UNKNOWN pour coordination, ordre et résolution.
+- Type 1 : aucune atténuation décidée. Il sera dérivé après stabilisation de la référence Type 2.
+- Lecture statique uniquement ; aucun code exécuté, test moteur, fixture ou benchmark.
+
