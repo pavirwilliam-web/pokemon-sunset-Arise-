@@ -2273,3 +2273,33 @@ Le document « Post-KO Switch-in AI » attribue un score à chaque Pokémon de r
 5. **Dégâts** : la règle Post-KO compare des pourcentages de dégâts reçus/infligés ; conserver dégâts bruts, pourcentages, prédiction OHKO/2HKO et score de switch comme données distinctes.
 
 **Statuts :** guide et document Post-KO = SOURCE_DOCUMENTED ; Battle Planner = SECONDARY_IMPLEMENTATION ; comportement runtime détaillé = UNKNOWN. Les nuances doubles et le bug de condition 2 doivent rester explicitement tracés. Aucun test runtime, build ou benchmark exécuté pour cette tranche ; aucun code du jeu ni fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.53 — Tranche 21 : hazards d'entrée et viabilité des remplaçants
+
+**Question examinée :** le classement Post-KO tient-il compte des hazards, de la perte de PV à l'entrée et des capacités/objets qui modifient la survie ?
+
+### A. Ce que décrit la documentation Run & Bun 1.07
+- Le score Post-KO compare le candidat au Pokémon joueur actif : vitesse, capacité d'OHKO et comparaison des dégâts infligés/reçus en pourcentage. La règle publiée ne mentionne pas explicitement une simulation des dégâts de hazards sur le candidat avant le classement.
+- Le filtre du switch volontaire exige un candidat plus rapide qui ne serait pas OHKO, ou plus lent qui ne serait pas 2HKO. La documentation ne précise pas dans ce passage si les PV utilisés sont ajustés après hazards.
+- La documentation stratégique du jeu décrit les hazards et leur influence sur les entrées, mais cette mécanique générale ne suffit pas à prouver que le calcul Post-KO les incorpore dans son score.
+- La documentation 1.07 cite Sturdy/Focus Sash actifs dans des filtres de setup et de contre-attaque ; elle ne fournit pas une formule générale de score Post-KO tenant compte de Sturdy, Focus Sash, Magic Guard, Boots ou des hazards.
+
+### B. Implémentation secondaire Battle Planner
+Source : `SynchEleven/rnb-calc-ultimate`, `src/js/battle_planner_logic.js`.
+- `predictAISwitchIn` parcourt les candidats vivants (PV > 0), exclut le slot K.-O., calcule vitesse, PV courants et dégâts maximaux dans les deux sens, puis appelle `scoreAISwitchIn`. Le score reprend les catégories +5/+4/+3/+2/+1/0/-1 et les cas Ditto/Wynaut/Wobbuffet.
+- Les dégâts comparés pour le score sont les maxima bruts fournis par `calcBestDamage`, convertis en pourcentage des PV max des cibles. Le prédicteur ne fait pas appel à `applyEntryHazards` avant le calcul du score.
+- Le remplacement effectif est séparé : `performSwitch` clone le candidat, réinitialise ses boosts puis appelle `applyEntryHazards`. Cela confirme dans cet outil que les hazards sont appliqués après la sélection du candidat, pas intégrés à son classement Post-KO.
+- `applyEntryHazards` applique Stealth Rock selon l'efficacité Roche ; Spikes en 1/8, 1/6 ou 1/4 des PV max ; Toxic Spikes poison / grave poison et absorption par type Poison ; Sticky Web baisse la Vitesse d'un cran. Magic Guard annule l'ensemble des effets d'entrée dans ce code.
+- Limites visibles du simulateur : Spikes et Toxic Spikes testent Flying et Levitate ; Sticky Web aussi. Toxic Spikes exclut Steel et applique le statut si la cible est sans statut. Les effets ne traitent pas de manière exhaustive toutes les capacités/objets/générations. Aucun traitement Heavy-Duty Boots n'a été trouvé dans ce handler. Ne pas assimiler cette omission à une absence dans le jeu.
+- Focus Sash est simulé dans une fonction distincte `simulateHPAfterDamage` (survie à 1 PV si plein PV) ; cette fonction n'est pas appelée par le calcul de score Post-KO montré. Sturdy est visible dans d'autres branches de l'outil, mais pas intégré dans le calcul Post-KO décrit ici.
+
+### C. Conséquence fonctionnelle
+- Pour le Battle Planner : **classement Post-KO avant hazards**, puis application des hazards après choix. Il peut donc sélectionner un Pokémon qui perd ensuite des PV, un statut ou de la vitesse à l'entrée, voire qui tombe K.-O. à cause des hazards.
+- Pour Run & Bun runtime : **UNKNOWN**. Le document Post-KO ne dit pas si les dégâts d'entrée sont anticipés ; le calculateur communautaire ne peut pas répondre à la place du jeu.
+- Pour la reconstruction IA2, ne pas ajouter de pénalité hazards au score Post-KO tant qu'une source primaire ne l'établit pas. Conserver deux opérations séparées dans le modèle : (1) évaluation de viabilité / score du candidat ; (2) simulation d'entrée après sélection, avec hazards et effets d'entrée.
+
+### D. Références mécaniques externes et limites
+Les règles générales de hazards (Stealth Rock typé, Spikes selon couches, Toxic Spikes selon immunités/absorption, Sticky Web sur cibles affectées) sont des mécaniques de combat, pas des preuves du calcul décisionnel de l'IA. Les détails varient selon génération et exceptions ; le modèle IA doit suivre les règles de la version cible, non un résumé général.
+
+**Statuts probatoires :** guide/Post-KO Run & Bun = SOURCE_DOCUMENTED pour les scores, mais SILENT sur intégration hazards ; Battle Planner = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucun test runtime, build ou benchmark exécuté. Aucun code du jeu ni fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
