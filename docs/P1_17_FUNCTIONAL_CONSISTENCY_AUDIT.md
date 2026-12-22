@@ -447,3 +447,12 @@ Le registre passe à vingt-quatre fiches détaillées (RB-ENC-020 à RB-ENC-024)
 Aqua Leader Archie est explicitement marqué [Tag Battle] + [Boss], et Trainer Chelle [Tag Partner]. La ligne Chelle suit celle d'Archie au même cap. Contrôle de cohérence : il faut conserver les deux fiches liées sans fusionner les sets ni inventer la répartition des colonnes entre côtés ; l'Atlas indique que la feuille ne nomme pas les côtés. La relation tag est SOURCE_VERIFIED, mais l'orchestration partenaire, le scheduler, les cibles, les priorités d'action et le runtime restent UNKNOWN.
 
 La couverture potentielle inclut multi-coups, priorité, hazards, setup, protection, écrans, soin, statut sommeil, capacités réactives et Méga-Évolution. Vingt-quatre fiches sur 436 noms indexés annoncés ; registre non exhaustif. Aucun code/test/benchmark exécuté.
+
+
+### Addendum P1.11 — Maxie/Matt, Tate/Liza et tag Mossdeep Space Center (septième tranche)
+
+Le registre passe à trente fiches Boss/partenaire détaillées (RB-ENC-025 à RB-ENC-030). Maxie Magma Hideout, Matt Aqua Hideout, Tate et Liza sont ajoutés avec leurs équipes publiées ; leurs formats individuels restent UNKNOWN. Tate et Liza sont deux fiches distinctes, leur split commun ne prouvant pas un combat commun ou Double.
+
+Maxie & Tabitha porte [Tag Battle] + [Boss], et Steven [Tag Partner]. Les deux lignes sont liées mais non fusionnées ; la source ne distribue pas les colonnes par côté. La présence simultanée de Garchomp-Mega et Tyranitar-Mega sur la ligne tag est relevée comme donnée à investiguer, sans inventer une règle de double Méga. Trick Room apparaît sur Dialga et Metagross de la ligne partenaire Steven ; le fonctionnement de cette coordination reste inconnu.
+
+Les nouveaux cas de couverture comprennent météo, vitesse, hazards, priorité, Future Sight, Explosion, Illusion, Pursuit, Psychic Terrain, Trick Room, protections, Taunt, Tailwind, soin, capacités réactives et Méga. Mapping PARTIAL ; côtés, scheduler, rôle partenaire, ciblage, cumul et runtime UNKNOWN. Trente fiches sur 436 noms indexés annoncés ; extraction non exhaustive. Aucun code/test/benchmark exécuté.
