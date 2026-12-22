@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Reclassify Pokémon Z assets and assemble a clean Galar-first UI source catalog.
-Triggered automatically on the script update; all source files are preserved."""
+"""Reclassify Pokémon Z assets and stage selected Galar-first UI complements.
+Original Galar and Pokémon Z sources are preserved."""
 from pathlib import Path
 import json, shutil, hashlib
 ROOT=Path(".")
@@ -41,6 +41,30 @@ for d in [ROOT/"assets/pokemon-z/interface/Battlers",
         try:d.rmdir()
         except OSError:pass
 
+# Stage inspected Pokémon Z UI components that fill identified Galar gaps.
+selected_by_family = {
+    "Combat": ["Pictures/battleCommand.png","Pictures/battleFight.png","Pictures/battleCommandButtons.png","Pictures/battleFightButtons.png","Pictures/battleFoeBoxD.png","Pictures/battleFoeBoxS.png","Pictures/battlePlayerBoxD.png","Pictures/battlePlayerBoxS.png","Pictures/battleLineup.png","Pictures/battleMessage.png","Pictures/battleStatuses.png","Pictures/battleBoxOwned.png","Pictures/battleMegaEvo.png","Pictures/battleMegaEvoBox.png","Pictures/battlePrimalGroudonBox.png","Pictures/battlePrimalKyogreBox.png","Pictures/battleRock.png","Pictures/ballnormal.png","Pictures/ballfainted.png","Pictures/ballempty.png","Pictures/ballstatus.PNG"],
+    "Menu général": ["Pictures/DP Pause Menu/bgTop.png","Pictures/DP Pause Menu/bgMid.png","Pictures/DP Pause Menu/bgBtm.png","Pictures/DP Pause Menu/selector.png","Pictures/DP Pause Menu/pokemonA.png","Pictures/DP Pause Menu/pokemonB.png","Pictures/DP Pause Menu/pokedexA.png","Pictures/DP Pause Menu/pokedexB.png","Pictures/DP Pause Menu/saveA.png","Pictures/DP Pause Menu/saveBf.png","Pictures/DP Pause Menu/saveBm.png","Pictures/DP Pause Menu/optionsA.png","Pictures/DP Pause Menu/optionsB.png","Pictures/DP Pause Menu/trainercardA.png","Pictures/DP Pause Menu/trainercardB.png","Pictures/DP Pause Menu/exitA.png","Pictures/DP Pause Menu/exitB.png","Pictures/DP Pause Menu/controlesA.png","Pictures/DP Pause Menu/controlesB.png"],
+    "Pokédex": ["Pictures/pokedexMenubg.png"],
+    "Dialogue": ["Pictures/windowskin.png","Windowskins/Jess_Letreros/BW2.png"],
+    "Transitions": ["Transitions/Battle.png","Transitions/vsBall.png"],
+}
+overlay = ROOT/"assets/ui/sunset-arise/complements/pokemon-z"
+copied = []
+for family, paths in selected_by_family.items():
+    for rel in paths:
+        src = ROOT/"assets/pokemon-z/interface"/rel
+        if not src.is_file(): raise FileNotFoundError(f"Selected Z UI source missing: {src}")
+        dst = overlay/rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        copied.append((family, src.as_posix(), dst.as_posix()))
+doc = ["# Assemblage des compléments Pokémon Z", "", "Galar/Montmoguri reste la base principale. Les fichiers ci-dessous sont copiés en couche complémentaire ; aucun fichier Galar ni aucune source Z n’est remplacé ou supprimé.", "", f"**Total copié : {len(copied)} fichiers**", "", "| Famille | Fichiers |", "|---|---:|"]
+for family, paths in selected_by_family.items(): doc.append(f"| {family} | {len(paths)} |")
+doc += ["", "## Sources et destinations", ""]
+for family, src, dst in copied: doc.append(f"- **{family}** : `{src}` → `{dst}`")
+doc += ["", "## État de couverture", "", "- **Combat :** composants de commandes, panneaux joueur/adversaire, messages, statuts et marqueurs Mega/Primo ; base graphique à assembler en écran complet.", "- **Menu général :** éléments de menu pause et entrées équipe, Pokédex, sauvegarde, options, profil et navigation ; logique et écrans à reconstruire.", "- **Pokédex :** un fond seulement ; listes, fiches, données et navigation restent à créer.", "- **Dialogue :** skins alternatifs ; Galar reste prioritaire lorsque ses cadres conviennent.", "- **HUD exploration :** aucun HUD complet adapté identifié dans le bucket interface de Z ; il reste à concevoir.", "- **Sac, équipe, PC et résumé :** les composants Galar sont conservés comme base et ne sont pas remplacés par Z.", "- Les ressources Téracristallisation ne sont pas reprises. Les images ne fournissent pas la logique, les données, les interactions ni le responsive.", "", "Les originaux restent dans `assets/pokemon-z/interface/`. La copie de travail est rangée dans `assets/ui/sunset-arise/complements/pokemon-z/`.", ""]
+(ROOT/"bibliotheque/03_INTERFACE/ASSEMBLAGE_COMPLEMENTS_POKEMON_Z.md").write_text("\n".join(doc), encoding="utf-8")
 ui_roots=[("Pictures","assets/pokemon-z/interface/Pictures"),
           ("Windowskins","assets/pokemon-z/interface/Windowskins"),
           ("Battlebacks","assets/pokemon-z/interface/Battlebacks"),
