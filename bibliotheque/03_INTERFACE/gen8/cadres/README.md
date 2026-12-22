@@ -37,3 +37,8 @@ Le fichier `name_box.png` a bien été récupéré depuis le dépôt, mais le d�
 Le fichier `text_window/name_box.png` a été récupéré de nouveau depuis le dépôt et correctement décodé cette fois : **40 × 24 px**. Il montre un petit cartouche rectangulaire arrondi avec bordure verte et intérieur sombre. Il s'agit d'un fragment d'interface, pas d'une fenêtre de dialogue complète.
 
 **Bilan dialogues actualisé :** les trois PNG de la famille (`message_box.png`, `swsh/1.png` et `name_box.png`) ont désormais été ouverts. Leur fonction précise et leur assemblage restent à confronter à la démonstration Montmoguri. Aucun écran complet de dialogue n'est encore validé.
+
+
+## Registre complet des fichiers et compléments Pokémon Z
+
+La liste exhaustive des fichiers Galar de cette rubrique et les ressources Pokémon Z correspondantes sont centralisées dans [INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md](../../INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md). Les fichiers Z restent dans `assets/pokemon-z/interface/` ; ils sont référencés comme compléments de cette rubrique, sans déplacer ni dupliquer les sources. Les remarques de compatibilité présentes dans cette fiche sont conservées pour la phase ultérieure de conception des écrans et ne retirent aucun fichier du registre.
