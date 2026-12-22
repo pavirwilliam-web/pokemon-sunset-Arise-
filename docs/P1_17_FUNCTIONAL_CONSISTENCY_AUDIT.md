@@ -474,3 +474,12 @@ Huit cartes sont ajoutées (RB-ENC-034 à RB-ENC-041) : une carte standard et un
 Le cap de Ligue est 99 ; des membres sont au niveau 100. Les niveaux individuels et le cap restent des champs distincts. Les cas de couverture incluent hazards, neige/météo, Trick Room, Follow Me, Fake Out, Tailwind, écrans, Shadow Tag, Illusion, statuts, multi-coups, priorité, setup, attaques de zone, objets conditionnels et Méga-Évolution.
 
 La source indique que le Conseil 4 n'est pas une ligne indépendante de la liste des caps ; le cap appliqué est celui de Wallace (99). Quarante-et-une fiches sur 436 noms indexés annoncés ; extraction non exhaustive. Wallace reste à enregistrer. Aucun code/test/benchmark exécuté.
+
+
+### Addendum P1.11 — Champion Wallace et périmètre du corpus Boss (clôture de la transcription des cartes)
+
+Ajout de RB-ENC-042, Champion Wallace : cap 99 et six Pokémon niveau 100, format UNKNOWN. Les cas ajoutés concernent Primordial Sea, Swift Swim, Hydration, Choice Band/Flip Turn, Curse/Rest, Scope Lens/Focus Energy, Tail Glow, attaques potentiellement multi-cibles et Méga-Évolution.
+
+**Clarification importante du dénominateur :** l'Atlas annonce 436 noms/fights dans l'index complet des dresseurs. Ce chiffre n'est pas le nombre de cartes Boss. Les 42 fiches de ce registre couvrent les cartes Boss et partenaires présentées dans les pages Atlas, en gardant séparées les variantes Rival, les partenaires tag et les cartes standard/Double du Conseil 4. Les combats ordinaires non-Boss ne sont pas tous transcrits dans ce registre.
+
+La transcription documentaire des cartes Boss consultées est maintenant complétée. Cela ne clôt pas la reconstruction de l'IA : les règles de scoring, formules de dégâts, RNG, scheduler, cibles, priorités, seuils et cumuls restent à vérifier. Aucun test moteur/benchmark exécuté ; P1.11 reste ouverte.
