@@ -586,3 +586,14 @@ La vérification croisée de la matrice B5 avec les sources P1.16 et les répert
 5. L'autorisation P1-11-A (connaissance de la composition complète de l'équipe du joueur au début du combat pour le seul profil fidèle) reste une règle d'information approuvée ; elle ne signifie pas que le roster du joueur est actuellement disponible dans les sources du dépôt.
 
 **État et action suivante :** réconciliation documentaire effectuée ; aucun set de dresseur n'a été inventé et aucun profil de scoring n'a été simplifié. Pour progresser au-delà de la couverture générique, il faut extraire toute donnée de combat effectivement présente dans les 60 pages, puis attendre les fichiers propriétaires de Pokédex régional et d'équipes détaillées pour les champs absents. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent à arbitrer. Aucun code, test, benchmark ou fixture exécuté.
+
+
+## 42. Registre adversaire par adversaire — première tranche des cartes Boss (22 décembre 2026)
+
+IA2 a créé `docs/battle/B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` et rapproché quatre cartes Boss Atlas/Trainer Battles des branches B5 documentées : Team Aqua Grunt Petalburg Woods, Museum #1, Museum #2 et Leader Brawly. L'extraction conserve les espèces, niveaux, capacités, objets tenus, natures, attaques et ordre publiés.
+
+Le résultat est un **mapping de couverture**, pas une observation du runtime : Aqua Jet/Fake Out/Pursuit/Mach Punch signalent des branches priorité ; Toxic/Venoshock/Merciless/Hex des interactions statut ; Protect/Baneful Bunker des protections ; Recover/Rest des soins ; Bullet Seed/Pin Missile/Double Kick des multi-coups ; Work Up/Power-Up Punch du setup ; Speed Boost et les objets tenus des états/effets à considérer. Aucune activation ni sélection n'est déduite du seul moveset.
+
+Les fiches Atlas consultées n'indiquent pas explicitement le format pour ces quatre cartes : Singles/Doubles reste donc UNKNOWN. L'Eject Button de Lopunny est séparé du switch volontaire et du Post-KO ; les objets tenus sont séparés des stocks d'objets de sac. L'index Atlas annonce 436 noms, mais cette première tranche de quatre cartes ne représente pas l'extraction exhaustive.
+
+**Prochaine passe :** poursuivre les cartes Boss dans l'ordre de la feuille, puis indexer les autres dresseurs avec uniquement les champs publiés. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts ; P1-11-A conserve sa portée approuvée. Aucun code, test moteur, fixture ou benchmark exécuté.
