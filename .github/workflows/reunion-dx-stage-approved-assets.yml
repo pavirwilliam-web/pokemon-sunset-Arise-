@@ -2,6 +2,9 @@ name: REUNION_DX_STAGE_APPROVED_ASSETS
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/reunion-dx-stage-approved-assets.yml"
 
 permissions:
   contents: write
