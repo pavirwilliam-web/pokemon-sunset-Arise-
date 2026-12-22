@@ -597,3 +597,15 @@ Le résultat est un **mapping de couverture**, pas une observation du runtime : 
 Les fiches Atlas consultées n'indiquent pas explicitement le format pour ces quatre cartes : Singles/Doubles reste donc UNKNOWN. L'Eject Button de Lopunny est séparé du switch volontaire et du Post-KO ; les objets tenus sont séparés des stocks d'objets de sac. L'index Atlas annonce 436 noms, mais cette première tranche de quatre cartes ne représente pas l'extraction exhaustive.
 
 **Prochaine passe :** poursuivre les cartes Boss dans l'ordre de la feuille, puis indexer les autres dresseurs avec uniquement les champs publiés. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts ; P1-11-A conserve sa portée approuvée. Aucun code, test moteur, fixture ou benchmark exécuté.
+
+
+## 43. Registre adversaire par adversaire — deuxième tranche (22 décembre 2026)
+
+Le registre d'encounters a été étendu avec Roxanne, Trainer Chelle Daycare et Wattson (fiches RB-ENC-005 à RB-ENC-007). Cette tranche confirme l'intérêt de construire une matrice d'applicabilité move/capacité/objet :
+- Roxanne : priorités, Icy Wind, Hypnosis, Morning Sun, Focus Sash et Weakness Policy ;
+- Chelle : plusieurs sources potentielles de critique (Frost Breath, Air Cutter, Attack Order, Super Luck, Scope Lens), Dual Wingbeat, Fake Out, Last Resort, Stealth Rock et Slack Off ;
+- Wattson : Explosion, Sturdy/Custap, Discharge, Thunder Wave, Will-O-Wisp/Hex, Coil, Rest/Sleep Talk et Ampharos-Mega.
+
+Aucune interaction n'est déclarée activée sur la seule base du set. En particulier, le cumul des sources de critique, l'effet Quick Draw + Quick Claw, les conditions d'Explosion et le déclenchement de la Méga-Évolution restent à traiter selon leurs règles propres. Les trois cartes n'indiquent pas le format de combat ; aucune inférence Singles/Doubles n'est admise.
+
+**Progression :** sept cartes Boss détaillées dans le registre ; l'index Atlas annonce 436 noms. L'extraction est donc encore partielle. P1.11 reste ouverte ; aucun profil Type 1 défini et aucune validation pratique exécutée.
