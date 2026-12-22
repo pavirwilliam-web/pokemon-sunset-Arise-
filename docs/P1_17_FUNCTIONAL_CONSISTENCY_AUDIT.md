@@ -492,3 +492,16 @@ Le guide IA Run & Bun 1.07 et la fiche Post-KO Switch-in AI apportent des élém
 Ces éléments sont maintenant SOURCE_DOCUMENTED pour Run & Bun. Ils ne sont pas des paramètres approuvés pour Sunset Arise. Le guide inclut des jets de dégâts aléatoires, des bonus additifs, des cas spéciaux non standards, plusieurs probabilités, et un bug signalé dans le test de vitesse des réserves. L'audit doit donc conserver les couches séparées : légalité, filtre d'utilité, calcul de dégâts, scoring de move, bonus conditionnels, choix de cible, Post-KO, switch volontaire et tie-break.
 
 Aucune B5-DEC n'est fermée par cette seule découverte. Aucun code/test/benchmark exécuté.
+
+
+### Addendum — handlers d'attaques spéciales et cumul des bonus (guide Run & Bun 1.07)
+
+L'examen détaillé du guide corrige et précise le résumé antérieur : +3/+6 sont des bonus KO additifs, pas les scores finaux. Avec le score meilleure attaque +6/+8, le total est +9/+11 pour KO lent et +12/+14 pour KO rapide, avant autres modificateurs. Plusieurs attaques létales sont toutes considérées meilleures attaques. Une attaque prioritaire peut recevoir +11 si l'IA plus lente est menacée de KO.
+
+La liste des attaques hors jet de dégâts standard est explicite : Explosion, Final Gambit, Relic Song, Rollout, Meteor Beam, attaques de piégeage offensives et Future Sight. Leurs traitements divergent :
+- Explosion, Final Gambit et Rollout n'ont pas les bonus KO standard ;
+- Relic Song, Meteor Beam, trapping et Future Sight gardent la vérification de KO et les bonus KO additifs ;
+- chaque move possède un score spécifique, détaillé dans la matrice §11.43.
+Acid Spray reçoit +6 additionnel ; Pursuit, Fell Stinger, Sucker Punch, Counter/Mirror Coat et Destiny Bond ont également des handlers spéciaux.
+
+**Risque de cohérence identifié :** un moteur qui applique systématiquement le pipeline standard à chaque attaque compterait à tort les bonus KO pour trois attaques, ou manquerait les bonus dédiés des autres. Le modèle doit utiliser des familles d'éligibilité/handlers explicites et une agrégation déclarative. Les nombres et probabilités sont propres à la source Run & Bun ; aucune adoption Sunset Arise ni validation runtime. Source déclarée non exhaustive. B5-DEC-01..09 restent ouverts.
