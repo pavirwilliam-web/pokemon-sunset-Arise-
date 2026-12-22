@@ -317,3 +317,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P2.10 / B5 :** audit documentaire des familles non offensives ajouté à B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md §17 et crosswalk §11. Couverture : protection, hazards, météo/terrain, soutien doubles, statut/Toxic, setup, Taunt/Encore, Counter/Mirror Coat, sacrifice, Destiny Bond, récupération et switch volontaire. Les filtres d'éligibilité sont séparés des scores ; les seuils ambigus restent des probes sans oracle. Les copies Scribd sont traitées comme une seule source, guide non exhaustif. Aucun arbitrage P1, test, benchmark ou runtime. P2.10 reste engagée, BA-06 partiel.
+
+
+- **2026-12-22 — P2.10 / B5 :** repères HTML exacts du guide 1.07 ajoutés au §17.5 pour rendre l'audit des familles non offensives reproductible (lignes de transcription, non pages PDF). Le registre conserve les règles de score distinctes des filtres d'éligibilité et les réserves sur les seuils, doubles et contenu Gen 9. Aucun résultat runtime revendiqué.
