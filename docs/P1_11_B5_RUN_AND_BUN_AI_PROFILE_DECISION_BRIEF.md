@@ -296,3 +296,20 @@ Les lacunes restantes sont explicites : définition exhaustive des moves high-cr
 **Conséquence pour les profils :** B5-DEC-03 doit distinguer la règle offensive générique de ces branches spéciales et de leur sémantique. Le profil fidèle documentaire ne pourra viser que les branches publiées, applicables et arbitrées ; le profil inspiré devra choisir explicitement les familles retenues, sans simple multiplicateur global. Aucun troisième profil n'est introduit.
 
 **Statut :** approfondissement documentaire P1 livré ; B5-DEC-01..09 restent ouverts ; P1-11-A garde sa portée approuvée et P1-11-B reste ouvert. Aucun fichier P2 modifié, aucun code/fixture exécutable/benchmark/test moteur.
+
+
+## 20. Complément IA2 — doubles, choix de cible et synergies de partenaire (22 décembre 2026)
+
+La matrice fonctionnelle B5 §11.10 documente les branches doubles qui manquaient encore à la synthèse P1 : évaluation de chaque couple move-cible et sélection du maximum ; bonus de zone limités à certaines familles de baisse de statistiques ; modificateurs d'Earthquake/Magnitude selon l'exposition du partenaire ; synergies Shadow Sneak/Aqua Jet/Ice Shard et Fling avec Weakness Policy ; Role Play et contraintes de compatibilité des choix Helping Hand/Follow Me.
+
+Le point fonctionnel majeur est que l'évaluation double doit conserver séparément la cible adverse et le partenaire allié. Un modificateur lié aux dégâts alliés, à un stage ou au déclenchement d'un objet partenaire ne constitue pas un bonus générique du move et ne doit pas être appliqué à une cible erronée. Le guide ne donne pas la politique complète de résolution simultanée des deux choix ; aucune précédence de scheduler n'est déduite.
+
+La revue a aussi isolé une divergence de portée sur le switch volontaire : la copie 904097426 annonce « Single Battles only » et mentionne une exception rare en double (Perish Song), tandis que la copie 704690038 ne porte pas la même restriction dans le passage correspondant. La branche reste SOURCE_CONFLICT ; le bug documenté dans la première copie n'est pas adopté comme comportement souhaité. Post-KO reste distinct du switch volontaire.
+
+**Conséquences pour l'arbitrage :**
+1. B5-DEC-03 doit préciser le traitement des couples move-cible, les égalités multi-cibles et les bonus propres aux familles de zone.
+2. B5-DEC-04/B5-DEC-08 doivent distinguer l'éligibilité d'une action de soutien, la compatibilité avec le choix du partenaire et l'effet projeté sur l'allié.
+3. Aucune formule générale pour toutes les attaques de zone, aucun scheduler double et aucune politique de switch double ne sont inférés des exemples publiés.
+4. Les profils restent exactement au nombre de deux : Run&Bun-Inspired et Run&Bun-1.07-Documented-Fidelity. Les nouvelles branches sont documentées, pas approuvées ni activées.
+
+**Statut :** §20 et matrice §11.10 documentés ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Roster/movesets/objets/talents Sunset Arise restent CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
