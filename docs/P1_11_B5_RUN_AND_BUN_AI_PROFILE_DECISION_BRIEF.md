@@ -566,3 +566,23 @@ La reconstruction `ai.ts` est ici plus proche du guide que le Battle Planner, ma
 Le guide 1.07 documente Fling (+12 ou +9 selon Salac-like speed boost, Weakness Policy du partenaire et super-efficacité), Role Play (+9 si le partenaire a Huge Power/Pure Power/Protean/Tough Claws et le lanceur aucune de ces capacités, sinon -20), et Shadow Sneak/Aqua Jet/Ice Shard (+12 si le partenaire tient Weakness Policy et est touché super efficacement). Les deux composants de scoring communautaires inspectés ne codent pas ces synergies : `ai.ts` les signale explicitement comme laissées de côté ; le planner n'a pas de blocs Fling/Role Play/Weakness Policy. C'est un gap de reconstruction, pas une preuve sur le runtime.
 
 Light Screen/Reflect : le guide et `ai.ts` préservent +6, +1 Light Clay et +1 à 50% si le joueur possède un move du split correspondant ; le planner rend le bonus déterministe (+7 sans clay, +8 avec clay). Terrain Extender : guide +8/+9 et filtre terrain déjà actif ; `ai.ts` met -40 sur terrain actif, le planner n'a pas de contrôle dans le bloc local. Meteor Beam/Power Herb est un cas concordant +9/-20 dans les deux composants. Voir matrice §11.30. Aucun test exécuté.
+
+
+### 42. Réconciliation de la couverture IA avec les sources de contenu Sunset Arise (22 décembre 2026)
+
+La vérification croisée de la matrice B5 avec les sources P1.16 et les répertoires de données du dépôt confirme une limite importante : **la présence d'un catalogue générique de combat Gen 9 ne constitue pas un roster jouable Sunset Arise**.
+
+**Sources effectivement contrôlées :**
+- `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md` : transcription propriétaire de 60 pages. Le tableau des combats des pages 55–59 identifie des adversaires et des identifiants (H1–H38, H2a, M1–M9, S1–S18, J1–J7), mais ne fournit pas les équipes détaillées, movesets, talents, objets tenus, natures ou EV/IV de chaque combat.
+- `docs/P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md` §§1, 6–8 : confirme que le Pokédex régional propriétaire et les catalogues détaillés, notamment les équipes des dresseurs, champions et Dominants, n'ont pas été retrouvés dans le dépôt et restent des entrées attendues.
+- `data/battle/gen9_battle_database.json` et `docs/battle/GEN9_BATTLE_DATABASE_AUDIT.md` : base statique générique issue du snapshot Showdown épinglé, avec 911 Pokémon/formes, 685 moves, 310 capacités, 249 objets et 50 896 entrées de learnset. Le périmètre déclaré est la référence de mécanique/données Gen 9 ; il ne contient pas le roster régional ni les équipes des dresseurs Sunset Arise.
+- `data/battle/` : les fichiers recensés sont la base de combat, la classification de présentation des moves et la correspondance des hooks de comportement ; aucun catalogue d'équipes de dresseurs n'y est répertorié.
+
+**Conséquence pour la matrice B5 :**
+1. Les 73 identifiants de combats recensés dans la checklist constituent un index de rencontres/scènes, pas 73 équipes complètes ni un inventaire exhaustif de Pokémon utilisables.
+2. Les familles de scoring Run & Bun restent documentées au niveau de la source IA, mais leur applicabilité réelle au contenu Sunset Arise demeure `CONTENT_PENDING` tant que les équipes, espèces autorisées et sets ne sont pas fournis.
+3. Il est impossible de déclarer une branche `NOT_APPLICABLE_CONTENT` sur la seule absence d'une espèce ou d'un move dans le tableau narratif.
+4. La base Gen 9 peut servir à vérifier des propriétés de mécanique ou à préparer des contrôles de compatibilité une fois les équipes connues ; elle ne doit pas servir à inventer ou sélectionner les équipes.
+5. L'autorisation P1-11-A (connaissance de la composition complète de l'équipe du joueur au début du combat pour le seul profil fidèle) reste une règle d'information approuvée ; elle ne signifie pas que le roster du joueur est actuellement disponible dans les sources du dépôt.
+
+**État et action suivante :** réconciliation documentaire effectuée ; aucun set de dresseur n'a été inventé et aucun profil de scoring n'a été simplifié. Pour progresser au-delà de la couverture générique, il faut extraire toute donnée de combat effectivement présente dans les 60 pages, puis attendre les fichiers propriétaires de Pokédex régional et d'équipes détaillées pour les champs absents. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent à arbitrer. Aucun code, test, benchmark ou fixture exécuté.
