@@ -45,3 +45,7 @@ La bibliothèque ne doit contenir à terme que les ressources validées. Les REA
 
 - [Revue globale des 10 120 fichiers, du rangement et des doublons](REVUE_GLOBALE_RESSOURCES_POKEMON_Z.md)
 - [Revue détaillée des doublons et lacunes des objets / du craft](06_OBJETS/REVUE_DOUBLONS_POKEMON_Z.md)
+
+## Personnages et PNJ Pokémon Z
+
+- [Revue des sprites de personnages, PNJ et ressources de monde](02_PERSONNAGES/REVUE_PERSONNAGES_PNJS_POKEMON_Z.md)
