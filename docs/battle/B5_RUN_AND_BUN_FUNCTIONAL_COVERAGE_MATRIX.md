@@ -1695,3 +1695,13 @@ Le registre `B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` couvre désormais onze cartes
 - Norman expose Recover/Thunder Wave, Huge Power, Aqua Jet/Quick Attack, Sitrus Berry/Focus Sash, Relic Song, Skill Link et quatre moves multi-coups, ainsi que Pidgeot-Mega.
 
 **Garde-fous :** ne pas fusionner les trois branches Rival ; ne pas inférer Singles/Doubles depuis le set commun Indeedee ou la présence d'attaques de zone ; ne pas attribuer une coordination double au seul fait que plusieurs attaques touchent plusieurs cibles ; les branches multi-coups, critiques et Méga restent soumises à leurs règles séparées. Voir RB-ENC-008 à RB-ENC-011.
+
+
+## 11.35 — Registre des rencontres : Vito, Maxie et Flannery (22 décembre 2026)
+
+La quatrième tranche du registre (RB-ENC-012 à RB-ENC-014) ajoute deux cartes Boss au format non précisé et une carte double explicite :
+- **Winstrate Vito, Fallarbor :** priorité (Mach Punch/Aqua Jet/Quick Attack), Bullet Seed + Technician, Spore, setup, Gemmes, Focus Sash et Aggron-Mega.
+- **Magma Leader Maxie, Mt. Chimney :** Shadow Tag, Counter/Mirror Coat, Destiny Bond/Encore, Spikes/Stealth Rock, Dragon Tail, U-turn, Red Card, Substitute/Iron Defense, Dual Wingbeat et Camerupt-Mega.
+- **Leader Flannery :** marqueurs [Double] et [Boss] explicites ; Charizard-Mega-Y/Drought, Heat Wave, Solar Beam, Fake Out, Extreme Speed, Intimidate, Tailwind, Gale Wings, Endeavor, Detect et Bonemerang.
+
+**Conclusion de méthode :** Flannery fournit la première preuve explicite de format double dans les cartes détaillées de ce registre. Ce format ne doit pas être propagé aux autres boss du split. Il faut distinguer le champ de format publié, l'évaluation du partenaire/cible, les attaques spread et le scheduler. Les deux autres cartes restent format UNKNOWN. Voir fiches RB-ENC-012 à RB-ENC-014.
