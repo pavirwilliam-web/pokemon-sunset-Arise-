@@ -316,3 +316,11 @@ Le code expose un pipeline de distributions : combinaisons de dégâts, repérag
 Les limites déclarées sont substantielles : multi-coups à corriger ; K.-O. Explosion/Final Gambit/Rollout à retravailler ; critiques non résolues ; plusieurs moves sans consensus ou non implémentés ; nombreux TODO doubles ; Post-KO switch-in AI et affichage de probabilité de switch absents. La signature de génération et les variables consultées sont centrées sur un défenseur joueur unique ; cette reconstruction ne peut donc pas confirmer une politique complète de ciblage/coordination double.
 
 **Contrôle de cohérence :** concordance générale avec le guide Croven sur certaines familles, mais pas de validation de branche sans comparer préconditions, filtres, additivité/override, probabilités et cas limites. Les bugs/TODO du calculateur ne sont pas attribuables au runtime original. Aucun fichier P2 modifié ; aucune exécution, fixture, benchmark ou test moteur.
+
+### Addendum P1.11 — ressources Atlas et contrôle de données (22 décembre 2026)
+
+L'index Atlas 1.07 énumère Trainer Battles, Pokémon Locations, Item Locations, Move Changes, AI document Croven, Post-KO switch-in AI et Champion Hall of Fame. Métadonnées contradictoires conservées : titre du thread officiel v1.07, info block encore 1.06 ; Atlas retient 1.07 et indique dernière vérification 4 décembre 2026.
+
+Contrôle d'un set : `src/js/data/sets/gen8.js` de rnb-calc-ultimate (SHA `4f0a949a7784d4c1fdf28fa8092acfb17542d906`) comprend 1 626 fiches (occurrences `level`). Les espèces/niveaux/moves de Youngster Calvin concordent avec Trainer Battles. Écart : Rookidee niveau 6, Wing Attack / Sand Attack / Swagger : Unnerve dans le calculateur contre Keen Eye dans la feuille. Classé DATA_CONFLICT, non résolu. Concordance de contenu Move Changes / dex : Absorb 20 > 40 BP, valeur 40 dans rbdex.
+
+Les feuilles d'équipes et de modifications sont des sources de contenu, pas des preuves du moteur IA. L'indexation et les contrôles sont partiels ; Champion Hall of Fame non extrait, aucun audit exhaustif de tous les sets, aucun test moteur. P1.11 reste ouverte.
