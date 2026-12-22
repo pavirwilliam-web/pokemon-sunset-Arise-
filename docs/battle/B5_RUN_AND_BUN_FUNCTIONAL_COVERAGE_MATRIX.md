@@ -1737,3 +1737,13 @@ La septième tranche ajoute six fiches (RB-ENC-025 à RB-ENC-030) :
 - **Steven :** [Tag Partner] explicite, ligne partenaire de la même rencontre ; Dialga, Metagross et Steelix-Mega, avec Trick Room sur Dialga et Metagross.
 
 **Contrôle de cohérence :** ne pas fusionner Tate et Liza en une seule équipe ni conclure Double depuis leur split commun. Pour Mossdeep Space Center, conserver Maxie/Tabitha et Steven en lignes liées mais distinctes. La source confirme Tag Battle/Tag Partner mais ne ventile pas les Pokémon par côté ; la coordination, le scheduler, le rôle runtime du partenaire, les cibles et la gestion de Trick Room restent UNKNOWN. La double présence de deux formes Méga sur la ligne Maxie/Tabitha est un élément source à investiguer, pas une règle d'exécution établie.
+
+
+## 11.39 — Registre des rencontres : Archie Seafloor, Juan et Vito Victory Road (22 décembre 2026)
+
+La huitième tranche ajoute trois fiches (RB-ENC-031 à RB-ENC-033) :
+- **Aqua Leader Archie, Seafloor Cavern :** cap 89 ; Kyogre/Drizzle, Overqwil/Swift Swim, Serperior/Contrary, Aegislash/Weakness Policy, Zapdos et Swampert-Mega. Format UNKNOWN.
+- **Leader Juan :** cap 91 ; marqueurs [Double] + [Boss] explicites. Sneasler/Fake Out, Glalie-Mega, Keldeo/Coaching, Salamence/Intimidate/Tailwind, Basculegion/Aqua Jet et Glastrier.
+- **Winstrate Vito, Victory Road :** cap 95 ; Indeedee/Psychic Surge, Future Sight/Expanding Force, Aggron/Sturdy/Custap/Metal Burst, Cloyster/Explosion/Shell Smash, Hawlucha/Unburden/Psychic Seed et Alakazam-Mega. Format UNKNOWN.
+
+**Contrôle de cohérence :** Juan est le seul de ces trois cas dont le format Double est explicitement établi. Les formats d'Archie et de Vito restent UNKNOWN. Les niveaux des Pokémon sont transcrits séparément du cap : Juan a notamment des membres jusqu'au niveau 93 pour un cap 91, et Vito jusqu'au niveau 97 pour un cap 95. Ne pas normaliser ces niveaux au cap ni interpréter le cap comme le niveau maximal de chaque Pokémon. Les attaques de zone, terrain et météo ne remplacent pas une étiquette de format.
