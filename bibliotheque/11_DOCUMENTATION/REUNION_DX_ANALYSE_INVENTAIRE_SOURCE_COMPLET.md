@@ -411,3 +411,34 @@ Un script et un workflow GitHub dédiés ont été ajoutés :
 - `.github/workflows/promote-reunion-dx-approved-assets.yml`
 
 Le workflow déplace les ressources visuelles approuvées du staging vers `assets/reunion-dx/library/Graphics/`, en conservant les chemins source et SHA-256 dans un manifeste d'import. Il exclut les fichiers de l'interface Re:Union, puisque Pokémon Z est la source retenue pour l'interface. Le workflow GitHub Actions doit terminer avant que la promotion soit annoncée comme réussie.
+
+
+## 12. Résultat réel de la promotion visuelle dans le jeu (22 décembre 2026)
+
+Workflow GitHub Actions : `PROMOTE_REUNION_DX_APPROVED_ASSETS`, run `51158659924`. Conclusion GitHub : **success**.
+
+Le manifeste permanent `assets/reunion-dx/library/IMPORT_MANIFEST.json` confirme :
+- **18 490 ressources visuelles importées** dans `assets/reunion-dx/library/Graphics/` ;
+- **681 ressources d'interface Re:Union laissées hors de la bibliothèque de jeu**, conformément au choix de Pokémon Z pour l'interface ;
+- **0 fichier ignoré** parmi les ressources destinées à l'import.
+
+Répartition issue des chemins source du manifeste :
+| Famille importée | Fichiers |
+|---|---:|
+| Sprites de combat Pokémon EBDX | 7 224 |
+| Pokémon suiveurs (standard + shiny) | 2 759 |
+| Icônes, empreintes et autres visuels Pokémon | 4 072 |
+| Personnages et autres sprites d'overworld | 1 471 |
+| Objets | 813 |
+| Animations et effets | 721 |
+| Tilesets et autotiles | 380 |
+| Fonds de combat | 200 |
+| Autres ressources graphiques | 849 |
+| Autres | 1 |
+| **Total** | **18 490** |
+
+Les originaux sont désormais dans la bibliothèque d'assets du jeu sous `assets/reunion-dx/library/`, avec leurs chemins `Graphics/...` préservés. Le manifeste conserve les SHA-256 et les chemins source. Le staging conserve les 681 éléments d'interface exclus et ses fichiers de suivi.
+
+### Import des données Pokémon et combat
+
+Le workflow `IMPORT_REUNION_DX_COMBAT_DATA`, run `51158867308`, a été créé et lancé. Au moment de cette mise à jour, il est encore en cours de préparation/téléchargement ; les données `.dat` et `.ebdx` ne sont donc pas encore déclarées importées. Les fichiers ciblés comprennent notamment objets, capacités, talents, espèces/formes, métriques de sprites, types, textes français et associations capacité-animation. Ne pas annoncer leur import avant la conclusion GitHub réussie.
