@@ -314,3 +314,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P2.10 / B5 :** contrôle externe du guide *Run and Bun AI Guide 1.07* ajouté à B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md §16. Les passages meilleur dégât, K.-O., exclusions, branches spéciales et récupération ont été confrontés au texte consultable. Réconciliation Pursuit : seul l'exemple K.-O. lent +13 est explicite ; les cumuls rapides/vitesse/meilleur dégât restent non résolus et aucun total n'est extrapolé. SOURCE_VERIFIED signifie transcription de la source, pas adoption Sunset Arise ni preuve runtime. P2.10 reste engagée, BA-06 partiel ; aucun test/benchmark/runtime exécuté.
+
+
+- **2026-12-22 — P2.10 / B5 :** audit documentaire des familles non offensives ajouté à B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md §17 et crosswalk §11. Couverture : protection, hazards, météo/terrain, soutien doubles, statut/Toxic, setup, Taunt/Encore, Counter/Mirror Coat, sacrifice, Destiny Bond, récupération et switch volontaire. Les filtres d'éligibilité sont séparés des scores ; les seuils ambigus restent des probes sans oracle. Les copies Scribd sont traitées comme une seule source, guide non exhaustif. Aucun arbitrage P1, test, benchmark ou runtime. P2.10 reste engagée, BA-06 partiel.
