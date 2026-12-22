@@ -619,3 +619,50 @@ Chaque composante future doit être étiquetée comme BASE (score de base), ADDI
 Une fixture future doit conserver l'état complet (move, cible, partenaire, forme, talent, objet, statuts, stages, météo/terrain, vitesses effectives, priorité et historique), le calcul de dégâts, l'admissibilité des branches, chaque tirage RNG avec provenance, les composantes étiquetées, le score final, les concurrents et le départage. La seed de résolution ne doit jamais être visible par l'IA.
 
 Conclusion : les additions ci-dessus sont cohérentes avec les composantes textuelles explicites. Cela ne démontre ni l'exhaustivité du guide, ni l'identité du calcul runtime, ni la compatibilité Gen 9. Vecteurs documentaires candidats uniquement ; aucune fixture exécutée ou approuvée par P1.
+
+## 14. Registre des paramètres et branches — provenance et adoption
+
+Ce registre convertit les constats des §§13.1–13.5 en unités de configuration traçables. Les valeurs Run & Bun ci-dessous sont des références documentaires externes, jamais des paramètres Sunset Arise adoptés. Les identifiants RB107-* sont des clés de traçabilité candidates, non des noms runtime réservés.
+
+### 14.1 Catalogue des branches
+
+| ID candidat | Famille | Référence documentaire 1.07 | Type | Statut Sunset Arise | Gate requis |
+|---|---|---|---|---|---|
+| RB107-OFF-BEST-DAMAGE | Meilleur dégât | +6 (~80 %) ou +8 (~20 %) | BASE / distribution | PENDING_OWNER | B5-DEC-03 ; confirmer conditions et distribution, ne pas remplacer par la moyenne +6,4. |
+| RB107-OFF-SLOW-KO | K.-O. cible plus lente | +3 additionnel ; totaux simples +9/+11 | ADDITIVE | PENDING_OWNER | B5-DEC-03 ; priorité, vitesse et cumul. |
+| RB107-OFF-FAST-KO | K.-O. cible plus rapide | +6 additionnel ; totaux simples +12/+14 | ADDITIVE | PENDING_OWNER | B5-DEC-03 ; exception priorité et prédicat vitesse. |
+| RB107-OFF-KO-ABILITY | Talent conditionnel K.-O. | +1 dans les cas documentés | ADDITIVE conditionnel | PENDING_OWNER | B5-DEC-03 ; talent, déclencheur et non-cumul. |
+| RB107-SP-PURSUIT-KO | Poursuite, K.-O. | +10 dans le vecteur K.-O. lent avant cumul conditionnel | CONDITIONAL_UNKNOWN | SOURCE_UNRESOLVED | B5-DEC-02/03 ; relation avec meilleur dégât à clarifier. |
+| RB107-SP-PURSUIT-NONKO | Poursuite, non-K.-O. | Cible sous 40 % PV : +8 avec 50 %, sinon 0 | Distribution conditionnelle | PENDING_OWNER | B5-DEC-02/03 ; opérateur, RNG, Gen 9. |
+| RB107-SP-FELL-STINGER | Dard-Nuée | Total spécial +21/+23 (rapide), +15/+17 (lente) | TOTAL_OVERRIDE | SOURCE_UNRESOLVED | B5-DEC-02/03 ; ne pas ajouter automatiquement le score générique. |
+| RB107-SP-ROLLOUT | Roulade | +7 fixe ; contrôles génériques exclus selon la source | TOTAL_OVERRIDE / EXCLUSION | SOURCE_UNRESOLVED | B5-DEC-02 ; portée exacte de l'exclusion. |
+| RB107-SP-RELIC-SONG | Chant Antique | +10 spécial avant éventuelle couche K.-O. | CONDITIONAL_UNKNOWN | SOURCE_UNRESOLVED | B5-DEC-02/03 ; règle de cumul à sourcer. |
+| RB107-SP-FUTURE-SIGHT | Prescience | +8/+6 spécial avant éventuelle couche K.-O. | CONDITIONAL_UNKNOWN | SOURCE_UNRESOLVED | B5-DEC-02/03 ; conditions et cumul à confirmer. |
+| RB107-RECOVERY-THRESHOLDS | Soin | Seuils rapportés sous 40/50/66/70/85 % et PV max | Prédicats | SOURCE_UNRESOLVED | B5-DEC-04 ; opérateurs, arrondis, vitesse. |
+| RB107-POSTKO-RANK | Remplacement Post-KO | Barème discret -1 à +5 rapporté dans le brief | Sous-système distinct | PENDING_OWNER | B5-DEC-05/06 ; divergence de source, bonus espèce et roster. |
+| RB107-VOLUNTARY-SWITCH | Switch volontaire | Actions ≤ -5, actif ≥50 % PV, chance 50 % selon le guide | Filtre probabiliste | PENDING_OWNER | B5-DEC-07/08 ; frontières, exclusions et doubles. |
+| RB107-TIEBREAK | Égalités | Aléatoire parmi scores égaux selon documentation consultée | Politique RNG | PENDING_OWNER | B5-DEC-09 ; source RNG et reproductibilité. |
+
+### 14.2 Affectation aux deux profils
+
+| Famille | Profil inspiré | Cible fidèle documentaire | Dépendance |
+|---|---|---|---|
+| Pipeline candidats/légalité | Obligatoire | Obligatoire | Même autorité moteur et mêmes règles de légalité. |
+| Scoring offensif générique | Sous-ensemble choisi par P1 | Branches documentées applicables et sourcées | B5-DEC-01/02/03. |
+| Branches spéciales | Inclusion décidée par P1 | Seulement si préconditions et cumul établis | B5-DEC-01/02 ; anti-double comptage. |
+| Soin/non offensif | Familles choisies par P1 | Règles publiées applicables | B5-DEC-04 ; admissibilité distincte du score. |
+| Post-KO | Politique distincte à arbitrer | Politique distincte à arbitrer | B5-DEC-05/06. |
+| Switch volontaire | Politique distincte à arbitrer | Politique distincte à arbitrer | B5-DEC-07/08. |
+| Doubles | Évaluation conjointe ; switch ouvert | Évaluation conjointe ; switch ouvert | B5-DEC-08 et contenu Gen 9. |
+| Information/scouting | Frontière conservatoire | Frontière conservatoire | P1-11-A/B ; aucune omniscience implicite. |
+| Égalités/RNG | À approuver | À approuver | B5-DEC-09 ; seed non exposée à l'agent. |
+
+### 14.3 Métadonnées obligatoires d'un paramètre activable
+
+Chaque valeur adoptée doit enregistrer : parameter_id, profile_id, profile_version, valeur ou distribution, unité/domaine, opérateur de frontière, type de cumul, conditions d'éligibilité, exclusions, génération/format, source et passage exact, confiance, décision P1/propriétaire, date et fixture(s) de conformité. Les distributions conservent chaque issue et sa probabilité ; aucune espérance ne remplace le résultat discret.
+
+Les champs incomplets restent SOURCE_UNRESOLVED, PENDING_OWNER, CONTENT_UNCONFIRMED ou ENGINE_DEPENDENT. Une valeur sans provenance, approbation et fixture de conformité reste non activable.
+
+### 14.4 Limites
+
+Ce registre ne crée aucun paramètre runtime, aucune fixture avec état inventé et aucun résultat attendu supplémentaire. Il prépare le transfert des arbitrages vers les configurations et CMP-OFF-01 à CMP-REPLAY-13. Les décisions B5 et P1-11-A/B restent ouvertes dans P1_11_B5_RUN_AND_BUN_AI_PROFILE_DECISION_BRIEF.md §13. Aucune fixture exécutée, calibration ou fidélité runtime démontrée.
