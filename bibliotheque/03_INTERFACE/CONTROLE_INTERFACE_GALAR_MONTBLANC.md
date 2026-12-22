@@ -218,3 +218,40 @@ Après consultation de la page de démonstration de la reproduction Montmoguri, 
 Référence consultée : [démonstrations des branches d'interface Montmoguri](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches).
 
 Cette décision valide la direction visuelle générale, pas encore chaque fichier individuellement ni la compatibilité technique finale. Les mentions précédentes « inventorié » ou « non inspecté visuellement » restent exactes pour les ressources concernées. Elles indiquent le travail technique restant, et ne remettent pas en cause le choix du propriétaire. Le HUD absent du pack devra être traité séparément, en cohérence avec cette interface, sans prétendre qu'il est fourni par Montmoguri.
+
+
+## Nouvelle décision — conserver Montmoguri et l'améliorer avec des captures de référence
+
+**Décision du propriétaire — 22 décembre 2026 :** le pack d'interface Montmoguri / Montblanc déjà importé reste la base de l'interface de Pokémon Sunset Arise. Il ne sera pas remplacé par une interface reconstruite intégralement depuis des captures officielles. Les captures de Pokémon Épée / Bouclier servent à examiner les écrans d'origine, comparer les compositions et guider des améliorations ciblées du pack existant.
+
+Cette décision remplace toute interprétation selon laquelle il faudrait abandonner Montmoguri au profit d'une reproduction indépendante basée uniquement sur des captures. Les éléments existants restent conservés ; les améliorations devront être justifiées par une comparaison écran par écran.
+
+### Références visuelles collectées
+
+| Écran / famille | Page de référence | Points à comparer |
+|---|---|---|
+| Menu principal | [Bulbagarden Archives — SwSh Menu](https://archives.bulbagarden.net/wiki/File:SwSh_Menu.png) | Disposition, grille, icônes, hiérarchie et barre d'aide. |
+| Équipe | [Bulbagarden Archives — SwSh Party](https://archives.bulbagarden.net/wiki/File:SwSh_Party.png) | Liste de l'équipe, sélection, informations du Pokémon et zone de détails. |
+| PC / stockage | [Bulbagarden Archives — Boxes SwSh](https://archives.bulbagarden.net/wiki/File:Boxes_SwSh.png) | Grille des boîtes, curseur, cadres, nom de boîte et organisation du stockage. |
+| Résumé Pokémon | [Bulbagarden Archives — SS summary 1](https://archives.bulbagarden.net/wiki/File:SS_summary_1.jpg) ; [Battle-ready summary](https://archives.bulbagarden.net/wiki/File:Battle-ready_symbol_summary_screen_SwSh.png) | Pages, informations, statistiques, navigation et repères visuels. |
+| Sac | [PokéKalos — Sac et interface](https://www.pokekalos.fr/jeux/switch/pokemonepeepokemonbouclier/articles-sac-et-interface-1520.html) | Catégories, onglets, inventaire et présentation des objets. |
+| Combat | [NintendoSoup — Battle UI](https://nintendosoup.com/have-a-closer-look-at-pokemon-sword-and-shields-battle-user-interface/) | Position des informations alliées/adverses et commandes Fight / Pokémon / Bag / Run. |
+| Dialogues | [Guide illustré Sword/Shield — page 58](https://pdfteca.com/wp-content/uploads/2024/12/Detonado-Sword-Shield.pdf#page=58) | Fenêtres de dialogue, cartouches de nom et fenêtres de choix. |
+| Galerie officielle | [The Pokémon Company International — Sword / Shield screenshots](https://pokemon.gamespress.com/Pokemon-Sword-and-Pokemon-Shield/Focus/VG-Screenshots) | Captures de presse officielles pour compléter les références visuelles. |
+
+### Ordre de comparaison recommandé
+
+1. Sac et équipe : les ressources Montmoguri de ces deux familles ont déjà été inspectées visuellement ; les comparer aux captures de référence et noter les améliorations possibles.
+2. PC et résumé : confronter les captures aux inventaires déjà établis, puis terminer l'inspection visuelle des PNG correspondants.
+3. Menu principal, fenêtres de dialogue et combat : repérer les composants existants réutilisables et les écarts à combler.
+4. HUD : le pack importé ne comporte pas de dossier HUD dédié identifié ; concevoir ce qui manque en cohérence avec Montmoguri et les références Galar, sans prétendre que ces éléments sont fournis par le pack.
+
+### Règles de conservation
+
+- Ne pas supprimer, remplacer ou déclasser une ressource Montmoguri uniquement parce qu'une capture officielle présente une variante différente.
+- Ne pas réduire arbitrairement la fonction d'un écran ou d'un composant.
+- Les captures servent de références de composition et de comportement ; elles ne fournissent pas le code interactif.
+- Conserver les crédits et la provenance déjà documentés pour Montmoguri.
+- Les captures du jeu officiel sont réservées à la documentation comparative tant que les droits de réutilisation/redistribution ne sont pas établis. Une mention « fair use » sur une page tierce n'est pas une autorisation de réutilisation pour le projet.
+
+**Statut de cette étape :** références de menu, équipe, PC, résumé, sac, combat et dialogues identifiées en ligne et consignées. Cela ne signifie pas que chaque capture a déjà été comparée pixel par pixel aux fichiers du dépôt ; cette comparaison reste le travail de contrôle suivant.
