@@ -30,3 +30,10 @@ Deux PNG ont été récupérés et ouverts :
 Le fichier `name_box.png` a bien été récupéré depuis le dépôt, mais le décodage local a échoué ; son apparence et ses dimensions ne sont donc pas validées ici. Il faut le re-télécharger ou l'inspecter via la démo avant de statuer.
 
 **Bilan :** deux ressources visualisées, une ressource non décodable. Aucun écran complet de dialogue n'est validé par cette inspection.
+
+
+## Inspection visuelle complémentaire — cartouche de nom
+
+Le fichier `text_window/name_box.png` a été récupéré de nouveau depuis le dépôt et correctement décodé cette fois : **40 × 24 px**. Il montre un petit cartouche rectangulaire arrondi avec bordure verte et intérieur sombre. Il s'agit d'un fragment d'interface, pas d'une fenêtre de dialogue complète.
+
+**Bilan dialogues actualisé :** les trois PNG de la famille (`message_box.png`, `swsh/1.png` et `name_box.png`) ont désormais été ouverts. Leur fonction précise et leur assemblage restent à confronter à la démonstration Montmoguri. Aucun écran complet de dialogue n'est encore validé.
