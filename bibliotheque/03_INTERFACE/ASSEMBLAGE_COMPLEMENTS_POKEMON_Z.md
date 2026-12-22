@@ -1,0 +1,73 @@
+# Assemblage des compléments Pokémon Z
+
+Galar/Montmoguri reste la base principale. Les fichiers ci-dessous sont copiés en couche complémentaire ; aucun fichier Galar ni aucune source Z n’est remplacé ou supprimé.
+
+**Total copié : 45 fichiers**
+
+| Famille | Fichiers |
+|---|---:|
+| Combat | 21 |
+| Menu général | 19 |
+| Pokédex | 1 |
+| Dialogue | 2 |
+| Transitions | 2 |
+
+## Sources et destinations
+
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleCommand.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleCommand.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleFight.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleFight.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleCommandButtons.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleCommandButtons.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleFightButtons.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleFightButtons.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleFoeBoxD.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleFoeBoxD.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleFoeBoxS.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleFoeBoxS.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battlePlayerBoxD.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battlePlayerBoxD.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battlePlayerBoxS.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battlePlayerBoxS.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleLineup.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleLineup.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleMessage.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleMessage.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleStatuses.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleStatuses.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleBoxOwned.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleBoxOwned.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleMegaEvo.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleMegaEvo.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleMegaEvoBox.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleMegaEvoBox.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battlePrimalGroudonBox.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battlePrimalGroudonBox.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battlePrimalKyogreBox.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battlePrimalKyogreBox.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/battleRock.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/battleRock.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/ballnormal.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/ballnormal.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/ballfainted.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/ballfainted.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/ballempty.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/ballempty.png`
+- **Combat** : `assets/pokemon-z/interface/Pictures/ballstatus.PNG` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/ballstatus.PNG`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/bgTop.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/bgTop.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/bgMid.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/bgMid.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/bgBtm.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/bgBtm.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/selector.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/selector.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/pokemonA.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/pokemonA.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/pokemonB.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/pokemonB.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/pokedexA.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/pokedexA.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/pokedexB.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/pokedexB.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/saveA.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/saveA.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/saveBf.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/saveBf.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/saveBm.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/saveBm.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/optionsA.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/optionsA.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/optionsB.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/optionsB.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/trainercardA.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/trainercardA.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/trainercardB.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/trainercardB.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/exitA.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/exitA.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/exitB.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/exitB.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/controlesA.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/controlesA.png`
+- **Menu général** : `assets/pokemon-z/interface/Pictures/DP Pause Menu/controlesB.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/DP Pause Menu/controlesB.png`
+- **Pokédex** : `assets/pokemon-z/interface/Pictures/pokedexMenubg.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/pokedexMenubg.png`
+- **Dialogue** : `assets/pokemon-z/interface/Pictures/windowskin.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/windowskin.png`
+- **Dialogue** : `assets/pokemon-z/interface/Windowskins/Jess_Letreros/BW2.png` → `assets/ui/sunset-arise/complements/pokemon-z/Windowskins/Jess_Letreros/BW2.png`
+- **Transitions** : `assets/pokemon-z/interface/Transitions/Battle.png` → `assets/ui/sunset-arise/complements/pokemon-z/Transitions/Battle.png`
+- **Transitions** : `assets/pokemon-z/interface/Transitions/vsBall.png` → `assets/ui/sunset-arise/complements/pokemon-z/Transitions/vsBall.png`
+
+## État de couverture
+
+- **Combat :** composants de commandes, panneaux joueur/adversaire, messages, statuts et marqueurs Mega/Primo ; base graphique à assembler en écran complet.
+- **Menu général :** éléments de menu pause et entrées équipe, Pokédex, sauvegarde, options, profil et navigation ; logique et écrans à reconstruire.
+- **Pokédex :** un fond seulement ; listes, fiches, données et navigation restent à créer.
+- **Dialogue :** skins alternatifs ; Galar reste prioritaire lorsque ses cadres conviennent.
+- **HUD exploration :** aucun HUD complet adapté identifié dans le bucket interface de Z ; il reste à concevoir.
+- **Sac, équipe, PC et résumé :** les composants Galar sont conservés comme base et ne sont pas remplacés par Z.
+- Les ressources Téracristallisation ne sont pas reprises. Les images ne fournissent pas la logique, les données, les interactions ni le responsive.
+
+Les originaux restent dans `assets/pokemon-z/interface/`. La copie de travail est rangée dans `assets/ui/sunset-arise/complements/pokemon-z/`.
