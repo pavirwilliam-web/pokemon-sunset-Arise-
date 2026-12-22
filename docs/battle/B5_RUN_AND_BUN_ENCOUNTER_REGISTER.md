@@ -606,3 +606,120 @@ La deuxième tranche porte le total du registre à sept cartes Boss détaillées
 2. Juan est explicitement [Double] + [Boss] : format Double SOURCE_VERIFIED. Son équipe apporte Fake Out, Icy Wind, Tailwind, Coaching, Protect, Intimidate, Aqua Jet, attaques de zone et contrôle de vitesse.
 3. Vito Victory Road apporte Psychic Terrain/Expanding Force, Future Sight, Sturdy/Custap/Metal Burst, Explosion, Shell Smash, Unburden/Psychic Seed et Méga-Évolution ; format UNKNOWN.
 4. Le registre atteint trente-trois fiches Boss/partenaire détaillées. L'extraction reste partielle face aux 436 noms indexés annoncés ; les niveaux individuels peuvent dépasser le cap de la rencontre, et les deux colonnes doivent rester distinctes.
+
+
+## 21. Fiches de rencontre — neuvième tranche : Ligue Pokémon (Elite Four)
+
+La source présente deux cartes distinctes par membre (une carte standard et une carte explicitement Double). Les cartes standard sans marqueur de format restent UNKNOWN ; les secondes sont Double SOURCE_VERIFIED. Le cap en vigueur est 99, hérité du Champion Wallace : les membres du Conseil ne constituent pas de lignes séparées dans la liste des caps.
+
+### RB-ENC-034 — Elite Four Sidney (carte standard)
+
+- **Lieu / cap :** Pokémon League ; cap 99 ; marqueur Elite Four, sans marqueur de format.
+- **Format :** UNKNOWN.
+- **Équipe :**
+  1. Greninja Lv99 — Protean ; Focus Sash ; Timid ; Dark Pulse, Scald, Spikes, Toxic Spikes.
+  2. Necrozma Lv99 — Prism Armor ; Leftovers ; Naive ; Photon Geyser, Heat Wave, Knock Off, Stealth Rock.
+  3. Nidoking Lv99 — Sheer Force ; Life Orb ; Timid ; Sludge Wave, Earth Power, Ice Beam, Dark Pulse.
+  4. Urshifu Lv100 — Unseen Fist ; Roseli Berry ; Jolly ; Close Combat, Wicked Blow, Sucker Punch, Swords Dance.
+  5. Yveltal Lv100 — Dark Aura ; Dread Plate ; Timid ; Dark Pulse, Oblivion Wing, Heat Wave, Roost.
+  6. Gyarados-Mega Lv100 — Mold Breaker ; Gyaradosite ; Jolly ; Waterfall, Crunch, Earthquake, Dragon Dance.
+- **Couverture :** hazards (Spikes, Toxic Spikes, Stealth Rock), priorité Sucker Punch, setup Swords Dance/Dragon Dance, soin Roost, attaques potentiellement multi-cibles Heat Wave/Sludge Wave, Méga-Évolution.
+
+### RB-ENC-035 — Elite Four Sidney (Double)
+
+- **Lieu / cap :** Pokémon League ; cap 99 ; marqueur Double explicite.
+- **Format :** Double — SOURCE_VERIFIED.
+- **Équipe :**
+  1. Incineroar Lv99 — Intimidate ; Iapapa Berry ; Jolly ; Flare Blitz, Knock Off, Fire Spin, Fake Out.
+  2. Articuno-Galar Lv99 — Competitive ; Lum Berry ; Timid ; Hurricane, Freezing Glare, Hypnosis, Tailwind.
+  3. Overqwil Lv99 — Intimidate ; Assault Vest ; Jolly ; Gunk Shot, Crunch, Fell Stinger, Icy Wind.
+  4. Urshifu Lv100 — Unseen Fist ; Focus Sash ; Jolly ; Close Combat, Wicked Blow, Reversal, Detect.
+  5. Darkrai Lv100 — Bad Dreams ; Life Orb ; Timid ; Dark Pulse, Sludge Bomb, Aura Sphere, Dark Void.
+  6. Gyarados-Mega Lv100 — Mold Breaker ; Gyaradosite ; Jolly ; Waterfall, Power Whip, Lash Out, Icy Wind.
+- **Couverture :** Intimidate, Fake Out, Hypnosis/Dark Void, Tailwind/Icy Wind, Competitive, Fell Stinger, Detect, Reversal, Méga-Évolution et synergies de vitesse/soutien.
+
+### RB-ENC-036 — Elite Four Phoebe (carte standard)
+
+- **Lieu / cap :** Pokémon League ; cap 99 ; marqueur Elite Four, sans marqueur de format.
+- **Format :** UNKNOWN.
+- **Équipe :**
+  1. Crobat Lv99 — Inner Focus ; Flying Gem ; Jolly ; Acrobatics, Super Fang, Hypnosis, Roost.
+  2. Zoroark-Hisui Lv100 — Illusion ; Life Orb ; Hasty ; Shadow Ball, Flamethrower, U-turn, Grass Knot.
+  3. Gothitelle Lv99 — Shadow Tag ; Assault Vest ; Timid ; Psychic, Thunderbolt, Dazzling Gleam, Shadow Ball.
+  4. Lunala Lv100 — Shadow Shield ; Power Herb ; Timid ; Moongeist Beam, Meteor Beam, Moonblast, Roost.
+  5. Marshadow Lv100 — Technician ; Lum Berry ; Jolly ; Close Combat, Shadow Sneak, Knock Off, Bulk Up.
+  6. Gengar-Mega Lv100 — Shadow Tag ; Gengarite ; Timid ; Sludge Wave, Shadow Ball, Focus Blast, Destiny Bond.
+- **Couverture :** Illusion, Shadow Tag, Flying Gem/Acrobatics, Super Fang, Hypnosis, U-turn, Power Herb/Meteor Beam, priorité Shadow Sneak, setup Bulk Up, Destiny Bond et Méga-Évolution.
+
+### RB-ENC-037 — Elite Four Phoebe (Double)
+
+- **Lieu / cap :** Pokémon League ; cap 99 ; marqueur Double explicite.
+- **Format :** Double — SOURCE_VERIFIED.
+- **Équipe :**
+  1. Decidueye-Hisui Lv99 — Scrappy ; Focus Sash ; Jolly ; Close Combat, Leaf Blade, Knock Off, Tailwind.
+  2. Chandelure Lv100 — Shadow Tag ; Kasib Berry ; Timid ; Fire Blast, Heat Wave, Shadow Ball, Protect.
+  3. Blastoise Lv99 — Torrent ; Iapapa Berry ; Timid ; Muddy Water, Focus Blast, Follow Me, Fake Out.
+  4. Lunala Lv100 — Shadow Shield ; Power Herb ; Timid ; Moongeist Beam, Meteor Beam, Dazzling Gleam, Tailwind.
+  5. Giratina-Origin Lv100 — Levitate ; Griseous Orb ; Naive ; Poltergeist, Dragon Pulse, Shadow Sneak, Flamethrower.
+  6. Gengar-Mega Lv100 — Shadow Tag ; Gengarite ; Timid ; Sludge Wave, Shadow Ball, Focus Blast, Protect.
+- **Couverture :** Follow Me, Fake Out, Protect, Tailwind, attaques de zone, Shadow Tag, Power Herb/Meteor Beam, priorité Shadow Sneak et Méga-Évolution.
+
+### RB-ENC-038 — Elite Four Glacia (carte standard)
+
+- **Lieu / cap :** Pokémon League ; cap 99 ; marqueur Elite Four, sans marqueur de format.
+- **Format :** UNKNOWN.
+- **Équipe :**
+  1. Mamoswine Lv100 — Oblivious ; Focus Sash ; Jolly ; Earthquake, Icicle Crash, Stone Edge, Stealth Rock.
+  2. Abomasnow-Mega Lv100 — Snow Warning ; Abomasite ; Modest ; Blizzard, Giga Drain, Focus Blast, Aurora Veil.
+  3. Arctovish Lv100 — Slush Rush ; Ice Gem ; Naive ; Fishious Rend, Blizzard, Icicle Crash, Whirlpool.
+  4. Enamorus-T Lv99 — Overcoat ; Leftovers ; Bold ; Moonblast, Mystical Fire, Calm Mind, Rest.
+  5. Kyurem-White Lv100 — Turboblaze ; Assault Vest ; Timid ; Dragon Pulse, Ice Beam, Fusion Flare, Earth Power.
+  6. Calyrex-Ice Lv100 — As One (Glastrier) ; Custap Berry ; Jolly ; Glacial Lance, High Horsepower, Substitute, Swords Dance.
+- **Couverture :** Snow Warning/Slush Rush/Blizzard, Aurora Veil, Fishious Rend, Whirlpool, setup Calm Mind/Swords Dance, Rest, Substitute, Custap Berry et Méga-Évolution.
+
+### RB-ENC-039 — Elite Four Glacia (Double)
+
+- **Lieu / cap :** Pokémon League ; cap 99 ; marqueur Double explicite.
+- **Format :** Double — SOURCE_VERIFIED.
+- **Équipe :**
+  1. Magearna Lv100 — Soul-Heart ; Occa Berry ; Quiet ; Flash Cannon, Dazzling Gleam, Encore, Trick Room.
+  2. Crabominable Lv100 — Hyper Cutter ; Focus Sash ; Brave ; Close Combat, Ice Hammer, Reversal, Crabhammer.
+  3. Abomasnow-Mega Lv100 — Snow Warning ; Abomasite ; Quiet ; Blizzard, Giga Drain, Earth Power, Aurora Veil.
+  4. Porygon2 Lv99 — Download ; Eviolite ; Quiet ; Tri Attack, Blizzard, Psychic, Trick Room.
+  5. Calyrex-Ice Lv100 — As One (Glastrier) ; Ice Gem ; Brave ; Glacial Lance, Zen Headbutt, Close Combat, Trick Room.
+  6. Kyurem-Black Lv100 — Teravolt ; Room Service ; Brave ; Draco Meteor, Icicle Spear, Fusion Bolt, Stone Edge.
+- **Couverture :** Trick Room sur trois membres, Room Service, Encore, attaques spread Blizzard/Dazzling Gleam/Glacial Lance, Reversal, Aurora Veil et Méga-Évolution.
+
+### RB-ENC-040 — Elite Four Drake (carte standard)
+
+- **Lieu / cap :** Pokémon League ; cap 99 ; marqueur Elite Four, sans marqueur de format.
+- **Format :** UNKNOWN.
+- **Équipe :**
+  1. Dragapult Lv100 — Clear Body ; Life Orb ; Naive ; Dragon Darts, Shadow Ball, Fire Blast, Steel Wing.
+  2. Crawdaunt Lv100 — Adaptability ; Focus Sash ; Jolly ; Crabhammer, Lash Out, Close Combat, Dragon Dance.
+  3. Zygarde Lv100 — Power Construct ; Haban Berry ; Jolly ; Thousand Arrows, Dragon Claw, Coil, Glare.
+  4. Suicune Lv100 — Pressure ; Leftovers ; Timid ; Scald, Ice Beam, Calm Mind, Substitute.
+  5. Reshiram Lv100 — Turboblaze ; Lum Berry ; Timid ; Blue Flare, Dragon Pulse, Earth Power, Roost.
+  6. Salamence-Mega Lv100 — Aerilate ; Salamencite ; Jolly ; Return, Earthquake, Dragon Dance, Roost.
+- **Couverture :** Dragon Darts, setup Dragon Dance/Coil/Calm Mind, Glare, Substitute, soin Roost, Power Construct, attaques potentiellement multi-cibles Thousand Arrows/Earthquake et Méga-Évolution.
+
+### RB-ENC-041 — Elite Four Drake (Double)
+
+- **Lieu / cap :** Pokémon League ; cap 99 ; marqueur Double explicite.
+- **Format :** Double — SOURCE_VERIFIED.
+- **Équipe :**
+  1. Dragapult Lv100 — Clear Body ; Focus Sash ; Naive ; Dragon Darts, Shadow Ball, Light Screen, Reflect.
+  2. Suicune Lv100 — Inner Focus ; Leftovers ; Bold ; Scald, Snarl, Calm Mind, Tailwind.
+  3. Zygarde Lv100 — Power Construct ; Leftovers ; Careful ; Thousand Waves, Breaking Swipe, Extreme Speed, Coil.
+  4. Charizard Lv100 — Blaze ; Life Orb ; Timid ; Heat Wave, Hurricane, Aura Sphere, Tailwind.
+  5. Zekrom Lv100 — Teravolt ; White Herb ; Hasty ; Draco Meteor, Bolt Strike, Scale Shot, Protect.
+  6. Salamence-Mega Lv100 — Aerilate ; Salamencite ; Timid ; Dragon Pulse, Hyper Voice, Flamethrower, Tailwind.
+- **Couverture :** écrans, Tailwind, Snarl, Calm Mind, Thousand Waves, Breaking Swipe, Extreme Speed, Heat Wave/Hyper Voice, Protect, White Herb/Draco Meteor et Méga-Évolution.
+
+## 22. Résultat comparatif de la neuvième tranche
+
+1. Huit fiches Ligue ajoutées : quatre cartes standard et quatre cartes Double, pour Sidney, Phoebe, Glacia et Drake.
+2. Les quatre cartes standard restent UNKNOWN ; les quatre cartes explicitement Double sont SOURCE_VERIFIED. Il ne faut pas généraliser le format Double à la carte standard du même membre.
+3. Les équipes de Ligue sont toutes cap 99, mais plusieurs membres atteignent le niveau 100. Le cap reste une valeur distincte des niveaux individuels.
+4. Couverture importante ajoutée : hazards, weather/snow, Trick Room, Follow Me, Fake Out, Tailwind, écrans, contrôle de vitesse, Shadow Tag, Illusion, statuts, multi-coups, priorités, setup, objets conditionnels, attaques de zone et Méga-Évolution.
+5. Le registre atteint quarante-et-une fiches Boss/partenaire détaillées. Champion Wallace reste à enregistrer.
