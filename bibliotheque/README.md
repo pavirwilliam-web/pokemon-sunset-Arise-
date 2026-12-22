@@ -2,6 +2,10 @@
 
 Cette arborescence est le répertoire de destination des ressources retenues pour le jeu. Elle est créée comme **squelette vide** : aucun fichier candidat ou archive n'est automatiquement validé par sa présence ici.
 
+## Périmètre Pokémon Z
+
+- Sélection globale demandée et règles de classement : [PERIMETRE_RECUPERATION_POKEMON_Z.md](11_DOCUMENTATION/PERIMETRE_RECUPERATION_POKEMON_Z.md). Ce document couvre les Pokémon exclusifs, tous les personnages/PNJ, les objets, le craft, le monde, les montures éventuelles et les données de combat.
+
 ## Règles d'organisation
 - Pokémon : catégories de ressources, puis identification de chaque espèce par son numéro National Dex.
 - Animations : intégrées au dossier de la ressource concernée (Pokémon, personnage, interface, effet, etc.).
