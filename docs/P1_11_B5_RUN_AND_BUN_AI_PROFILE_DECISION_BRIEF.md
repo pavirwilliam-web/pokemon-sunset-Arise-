@@ -123,3 +123,34 @@ Points à soumettre à P1, sans arbitrage implicite :
 - décider du périmètre double, car le calculateur communautaire signale de nombreux TODO sur les interactions doubles.
 
 **Limite de preuve :** le calculateur est une reconstruction communautaire, pas le runtime original. Il comporte des TODO et des bugs connus déclarés dans son README. Son code ne valide donc pas une reproduction parfaite de Run & Bun 1.07 et ne prouve pas la compatibilité Gen 9. Aucun coefficient ni seuil Sunset Arise n'est approuvé par ce complément ; les deux profils restent sous arbitrage P1.
+
+
+## 13. Feuille d'arbitrage opérationnelle — scénarios CMP-01 à CMP-13
+
+Cette feuille relie chaque décision propriétaire aux comparaisons documentaires du §8 de B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md. Elle rend les arbitrages actionnables sans préremplir les réponses. Une réponse « à définir » laisse le point ouvert ; une option choisie peut être accompagnée d'une exception ou d'une source.
+
+| Décision | Scénarios concernés | Réponse précise attendue du propriétaire | Conséquence si non tranchée |
+|---|---|---|---|
+| B5-DEC-01 — profil inspiré | CMP-OFF-01, CMP-KO-02/03, CMP-SP-05/07, CMP-REC-08, CMP-POSTKO-09, CMP-SWITCH-10, CMP-DBL-11 | Choisir A (architecture similaire, moins de critères), B (mêmes familles, barème simplifié) ou C (décrire la définition). Préciser les familles conservées et omises. | Profil accessible non spécifiable ; aucun poids ne peut être proposé comme approuvé. |
+| B5-DEC-02 — périmètre fidèle | Tous, surtout CMP-SP-05/07, CMP-REC-08 et CMP-DBL-11 | Choisir reproduction des règles publiées applicables, limitation stricte aux mécaniques présentes, ou adaptation Gen 9 documentée. Lister exclusions acceptées. | Employer uniquement « cible fidèle à la documentation publiée pour branches applicables », jamais « copie exacte du runtime ». |
+| B5-DEC-03 — scoring offensif | CMP-OFF-01, CMP-KO-02/03, CMP-TIE-04 | Confirmer +6/+8, +9/+11, +12/+14 ; demander adaptation chiffrée ; ou définir une échelle différente. Confirmer traitement des égalités vitesse/priorité. | Valeurs externes restent références, pas paramètres Sunset Arise. |
+| B5-DEC-04 — non offensif | CMP-REC-08 et branches support/hazards du catalogue | Confirmer base +6 et exceptions publiées, choisir barème propre, ou retenir des familles sans reprendre les scores. Nommer les familles retenues. | Aucun score non offensif adopté ; soins/hazards/contrôle vitesse restent non calibrés. |
+| B5-DEC-05 — Post-KO | CMP-POSTKO-09 | Confirmer la routine documentée -1 à +5 et départage associé, demander adaptation ou définir une autre routine. Confirmer la source secondaire à retenir. | Post-KO reste un sous-système distinct non arbitré. |
+| B5-DEC-06 — bonus espèces | CMP-POSTKO-09 | Confirmer bonus d'espèces documentés si espèces présentes, fournir liste approuvée, ou confirmer aucun bonus spécial. | Aucun bonus espèce présumé ; roster requis. |
+| B5-DEC-07 — switch volontaire | CMP-SWITCH-10 | Confirmer les conditions Run & Bun publiées, demander adaptation, ou choisir une politique distincte ; préciser seuils, fréquence et cas d'exclusion. | Aucun seuil de switch n'est codifiable. |
+| B5-DEC-08 — doubles | CMP-DBL-11 | Choisir politique de switch volontaire en double ; confirmer l'évaluation conjointe des couples d'actions et les exceptions. | Évaluation tactique conjointe requise par architecture, mais politique de switch reste ouverte. |
+| B5-DEC-09 — égalités/rejeu | CMP-TIE-04, CMP-REPLAY-13 | Choisir aléatoire, ordre stable ou règle différenciée par profil ; préciser reproductibilité attendue en test et comportement en production. | Pas de politique de départage finale ; RNG autoritatif reste obligatoire. |
+| P1-11-A — connaissance équipe | CMP-INFO-12 | Choisir interdiction, autorisation par profil, autorisation conditionnée à un événement, ou autre règle explicite. | Frontière conservatoire : aucune connaissance préalable de l'équipe complète. |
+| P1-11-B — scouting | CMP-INFO-12 | Définir champs exacts, source/événement déclencheur, durée de validité, portée de rencontre et révocation ; ou confirmer aucun scouting. | Aucun scouting implicite ; informations visibles/révélées seulement. |
+
+### 13.1 Dépendances de contenu à fournir ou confirmer
+
+Avant de rendre les lignes applicables, P1/P3 doit confirmer le roster, les formes, talents, attaques, objets et effets réellement présents ; les formats simples/doubles des rencontres ; la disponibilité des moves spéciaux ; les règles Gen 9 et exceptions Sunset Arise ; les équipes de dresseurs de fixtures ; et la provenance/version de chaque source. Un scénario sans préconditions dans le contenu du jeu est marqué NOT_APPLICABLE_CONTENT, jamais transformé en rencontre artificielle pour forcer un résultat.
+
+### 13.2 États de réponse et règle de traçabilité
+
+Pour chaque décision, enregistrer l'un des états : APPROVED, APPROVED_WITH_SCOPE, REJECTED, DEFERRED, NEEDS_SOURCE. Une décision APPROVED_WITH_SCOPE doit préciser son périmètre et ses exclusions. La réponse propriétaire doit être recopiée sans interprétation dans le registre P1, puis P1 met à jour la spécification fonctionnelle ; P2 ne traduit en paramètres/fixtures qu'après cette mise à jour.
+
+Format de réponse textuelle possible : B5-DEC-03 = A ; B5-DEC-07 = B (conditions à préciser) ; P1-11-A = interdit ; P1-11-B = aucun scouting. Ce format est une aide à la saisie, pas une présélection ni une approbation par défaut.
+
+**Statut :** feuille de décision publiée pour faciliter l'arbitrage ; aucune option n'est cochée, aucune décision propriétaire n'est présumée. Le brief demeure en attente d'arbitrage.
