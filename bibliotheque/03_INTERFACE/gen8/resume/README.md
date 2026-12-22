@@ -53,3 +53,24 @@ PNG récupéré depuis le dépôt et ouvert : `move_slot.png` (**32 × 80 px**, 
 PNG récupéré depuis le dépôt et ouvert : `summary_screen/swsh/tiles.png` (**128 × 192 px**). Cette planche verticale regroupe plusieurs fragments graphiques : motifs/cadres, petits indicateurs et éléments de présentation. Elle n'est pas une capture d'écran ni une page de résumé assemblée. Son découpage et l'affectation exacte des fragments aux différentes pages doivent être confirmés avec la démonstration Montmoguri.
 
 **Bilan résumé actualisé :** deux PNG ont maintenant été ouverts directement depuis le dépôt (`move_slot.png` et `tiles.png`). La planche principale est inspectée visuellement, mais les autres PNG restent à contrôler. Les ressources Tera restent exclues ; les éléments Dynamax/Gigamax et concours restent en attente/hors sélection active. Aucune page complète ni compatibilité web/Android n'est validée.
+
+
+## Inspection visuelle — autres PNG du résumé
+
+Les neuf autres PNG de `summary_screen/swsh/` ont été récupérés et ouverts. Avec `tiles.png` et `move_slot.png` déjà inspectés, les **11 PNG du résumé sont maintenant tous visualisés**.
+
+| Fichier | Dimensions | Observation visuelle | Décision pour Sunset Arise |
+|---|---:|---|---|
+| `contest_hearts.png` | 32 × 64 px | Planche verticale de petits cœurs colorés. | Hors sélection active tant que les concours ne sont pas retenus. |
+| `dynamax_levels.png` | 16 × 176 px | Colonne de segments/repères colorés. | Mis de côté avec Dynamax. |
+| `gender_icons.png` | 16 × 32 px | Deux symboles de genre empilés. | Candidat à conserver ; comparer au doublon PC et choisir une source commune si approprié. |
+| `gigantamax.png` | 16 × 16 px | Petit symbole rose/vert. | Mis de côté avec Gigamax. |
+| `heart.png` | 8 × 56 px | Colonne de petits cœurs rouges/verts. | Fonction exacte à confirmer dans la démo avant sélection. |
+| `page_arrows.png` | 32 × 8 px | Bande de petites flèches de navigation. | Candidat à conserver et adapter au tactile. |
+| `pokerus_cured_icon.png` | 8 × 8 px | Petit indicateur carré coloré. | Candidat ; signification et affichage à confirmer. |
+| `shiny_icon.png` | 8 × 8 px | Petit indicateur shiny. | Candidat à conserver ; harmoniser avec la source PC. |
+| `tera_types.png` | 16 × 336 px | Colonne de plusieurs icônes de types Téra. | Exclu : la Téracristallisation n'existe pas dans Sunset Arise. |
+
+### Bilan visuel du résumé
+
+Les 11 PNG du résumé ont été ouverts individuellement. Les ressources forment des planches verticales, des icônes ou des fragments ; elles ne constituent pas une page complète. Les éléments Dynamax, Gigamax, concours et Téra ne sont pas activés par leur simple présence dans le pack. Les candidats compatibles doivent encore être replacés dans leur contexte grâce à la démo Montmoguri. Aucune page complète ni compatibilité web/Android n'est validée.
