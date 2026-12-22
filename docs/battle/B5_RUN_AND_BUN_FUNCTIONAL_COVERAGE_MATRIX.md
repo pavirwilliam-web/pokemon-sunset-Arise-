@@ -2303,3 +2303,32 @@ Source : `SynchEleven/rnb-calc-ultimate`, `src/js/battle_planner_logic.js`.
 Les règles générales de hazards (Stealth Rock typé, Spikes selon couches, Toxic Spikes selon immunités/absorption, Sticky Web sur cibles affectées) sont des mécaniques de combat, pas des preuves du calcul décisionnel de l'IA. Les détails varient selon génération et exceptions ; le modèle IA doit suivre les règles de la version cible, non un résumé général.
 
 **Statuts probatoires :** guide/Post-KO Run & Bun = SOURCE_DOCUMENTED pour les scores, mais SILENT sur intégration hazards ; Battle Planner = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucun test runtime, build ou benchmark exécuté. Aucun code du jeu ni fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+## 11.54. Tranche 22 — Capacités et effets déclenchés à l'entrée (switch-in)
+
+**Question :** les capacités d'entrée interviennent-elles dans le classement Post-KO, la prédiction des dégâts/viabilité, ou seulement après le choix du remplaçant ?
+
+### Sources Run & Bun 1.07
+Le guide IA 1.07 et le document Post-KO décrivent le classement des réserves (vitesse, OHKO, ratio de dégâts, exceptions d'espèces), mais ne spécifient pas de branche de score pour Intimidate, Trace, Download, Drizzle, Drought, Sand Stream, Snow Warning ou les capacités de terrain. Ils sont **SILENT** sur leur intégration au classement et sur l'ordre de résolution entre choix, entrée, capacité et effets météo/terrain. Runtime **UNKNOWN**. L'absence de mention dans une source descriptive non exhaustive ne prouve pas l'absence d'un comportement runtime.
+
+### Battle Planner communautaire
+- `predictAISwitchIn` construit les candidats vivants puis compare vitesse, PV courants et dégâts maximaux dans les deux sens. `scoreAISwitchIn` reçoit vitesse, PV et dégâts/ratios ; aucun paramètre ne représente une capacité d'entrée, météo/terrain projeté, baisse de stats à l'entrée ou copie de talent.
+- `scoreAISwitchIn` classe Ditto (+2), Wynaut/Wobbuffet (branche spéciale), puis les candidats selon vitesse, OHKO et meilleur ratio. Les valeurs sont celles des snapshots ; aucun ajustement explicite Intimidate, Trace, Download, météo ou terrain n'apparaît dans ce chemin.
+- `performSwitch` synchronise l'actif sortant, charge le candidat, remet ses boosts à zéro, initialise `turnsOnField` puis appelle `applyEntryHazards`. Aucun appel à un handler de capacités d'entrée n'est visible dans cette séquence.
+- `applyEntryHazards` gère hazards et quelques immunités spécifiques ; ce n'est pas un gestionnaire général de capacités switch-in.
+- La recherche de `calc/src/ai.ts` ne fait pas ressortir de handlers dédiés à ces capacités. La présence de Drizzle/Drought dans les données d'espèces ou de calcul ne prouve ni leur exécution à l'entrée ni leur prise en compte dans le choix.
+- Aucun traitement de Heavy-Duty Boots ou Air Balloon n'a été trouvé dans le handler hazards étudié ; cette absence est limitée au code lu et ne permet aucune conclusion sur Run & Bun.
+
+| Famille | Intégration au score Post-KO Run & Bun | Battle Planner secondaire | Runtime |
+|---|---|---|---|
+| Intimidate / anti-baisse (Clear Body, White Smoke, Contrary, Defiant, Competitive, Hyper Cutter, Inner Focus selon génération) | Non documentée | Pas d'effet d'entrée/projection visible dans le chemin de sélection | UNKNOWN |
+| Trace | Non documentée | Aucun handler switch-in visible | UNKNOWN |
+| Download | Non documentée | Aucun calcul projeté visible | UNKNOWN |
+| Drizzle / Drought / Sand Stream / Snow Warning | Non documentée | Pas de météo projetée dans `scoreAISwitchIn` | UNKNOWN |
+| Electric / Grassy / Misty / Psychic Surge | Non documentée | Pas de terrain projeté dans `scoreAISwitchIn` | UNKNOWN |
+| Autres capacités / objets (Air Balloon, Heavy-Duty Boots) | Non documentée | Pas d'intégration visible dans le chemin étudié ; hazards simplifiés | UNKNOWN |
+
+### Conséquence IA2
+Conserver trois opérations : (1) classement du candidat avec les variables attestées ; (2) résolution des capacités/effets d'entrée selon les règles de combat de la génération cible ; (3) recalcul de l'état réel après entrée. Ne pas introduire de bonus/malus Intimidate, météo, terrain ou objet dans le score Post-KO sans preuve primaire. Une prédiction prospective de ces effets serait une décision d'architecture distincte, pas une règle démontrée du guide.
+
+**Statuts :** guide/Post-KO = SOURCE_DOCUMENTED pour le barème, SILENT sur ces effets ; Battle Planner = SECONDARY_IMPLEMENTATION, absence de handler observée dans le chemin examiné ; runtime = UNKNOWN. Aucun test moteur, build ou benchmark exécuté. Aucun code du jeu ni fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
