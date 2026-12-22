@@ -39,3 +39,10 @@ Les sprites PC normaux et shiny des Pokémon restent dans `assets/pokemon/box/` 
 - Le modèle officiel est une référence de composition, pas une obligation de reproduire exactement toutes ses commandes. L'interface doit rester cohérente avec Montmoguri et utilisable au tactile.
 
 **Limite de ce contrôle :** comparaison structurelle à partir des noms et chemins déjà inventoriés et des pages de référence. Les PNG du PC et des wallpapers n'ont toujours pas été ouverts visuellement dans cette étape. Aucun pixel, dimension, transparence ou découpage n'est déclaré validé.
+
+
+## Inspection visuelle ciblée — PC
+
+PNG récupéré depuis le dépôt et ouvert : `box_title_frame.png` (**32 × 80 px**, palette indexée). L'image montre un fragment de cadre très étroit avec un liseré vert et une zone claire ; ce n'est pas, à lui seul, un bandeau de titre complet ni un écran de boîte. Il faut l'assembler avec les autres éléments de la planche et vérifier son rôle dans la démo Montmoguri.
+
+**Limite :** cette inspection porte sur un seul composant du PC. La planche `tiles.png`, les autres cadres, curseurs, icônes et wallpapers restent à inspecter visuellement. Le PC complet n'est donc pas validé.
