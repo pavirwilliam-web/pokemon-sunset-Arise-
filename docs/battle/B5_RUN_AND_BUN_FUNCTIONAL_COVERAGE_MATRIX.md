@@ -2134,3 +2134,48 @@ Ces défauts sont des limites du calculateur communautaire ; ils ne prouvent pas
 Garder séparés calcul dégâts, détection K.-O., score, probabilités/tie-break, handlers statut/soin, ciblage/doubles et switch/Post-KO. Tests futurs distincts : Dragon Darts/coups variables, critiques, priorités, soins météo, Protect répété, doubles et transitions Post-KO. Aucun test exécuté dans cette tranche.
 
 **Statut tranche 17 :** confrontation statique multi-familles effectuée ; écarts et limites documentés. Aucun build/test/benchmark du dépôt tiers, aucun test moteur Run & Bun, aucune règle Sunset Arise adoptée ; P1.11 et B5-DEC-01..09 restent ouverts ; aucun fichier P2 modifié.
+
+## 11.50 — Statuts, contrôle adverse, immunités et filtres d'utilité : confrontation du guide au calculateur (tranche 18, 22 décembre 2026)
+
+**Provenance :** lecture statique de SynchEleven/rnb-calc-ultimate/calc/src/ai.ts (blob SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28) et README 2.4.3 (blob SHA c036233261015eb63c5aa77731063f26f11551e7). Le dépôt communautaire est SECONDARY_IMPLEMENTATION, jamais une preuve runtime. Le guide Croven 1.07 rappelle lui-même que son filtre d'inutilité n'est pas exhaustif ; les absences dans le guide ou le calculateur ne prouvent donc pas l'absence de règle dans le jeu.
+
+### A. Paralysie
+- Guide : Thunder Wave / Stun Spore / Glare / Nuzzle ont une base +7, portée à +8 lorsque la paralysie aide l'ordre de vitesse ou que Hex / flinch / confusion ou infatuation créent une synergie ; bonus probabilistes séparés.
+- Calculateur : handler dédié ; +8 si l'IA est plus lente mais passerait devant après paralysie, ou si elle a Hex, ou si cible charmée/confuse ; sinon +7. Refus à -40 si cible déjà affectée, Limber, ou type Ground/Electric pour les capacités électriques. Un -1 supplémentaire à 50 % est ensuite ajouté.
+- Limites : le code regroupe Nuzzle et Thunder Wave/Stun Spore/Glare ; il n'expose pas un contrôle exhaustif de toutes les immunités et effets de terrain dans ce handler. L'algorithme de vitesse simplifié n'est pas preuve du runtime.
+
+### B. Brûlure
+- Guide : Will-O-Wisp base +6 ; ~37 % du temps, +1 si la cible possède une attaque physique, +1 si l'IA ou son partenaire a Hex ; autres tirages sans bonus.
+- Calculateur : +6, puis bonus calculé d'après présence de Hex chez l'IA et présence d'une attaque physique dans les dégâts joueur, pondéré à 37 %. Refus -20 si cible déjà affectée ou de type Feu.
+- Observation : la condition « possède un move physique » est approximée par damageResults[0] et BP > 0 ; le code ne prouve pas la même portée que le moveset brut. Le filtre de statut générique -40 intervient aussi en fin de pipeline pour les moves répertoriés.
+
+### C. Sommeil
+- Guide : sommeil base +6 ; 25 % de tirages de bonus, si aucune menace de K.-O. et cible endormissable ; synergies Dream Eater/Nightmare, absence de Snore/Sleep Talk et Hex. Filtre de légalité/utilité indépendant.
+- Calculateur : handlers Yawn, Dark Void, Grass Whistle, Sing, Hypnosis ; refus -20 si Insomnia/Vital Spirit/Sweet Veil, statut préexistant, Electric Terrain ou Misty Terrain. Si pas de K.-O. vu, construit un bonus probabiliste pour Dream Eater/Nightmare, absence de Snore/Sleep Talk côté joueur, et Hex côté IA. TODO explicite pour mise à jour doubles.
+- Limites : la liste statusApplyingMoves comprend Dark Void/Hypnosis/Lovely Kiss/Sing/Grass Whistle/Sleep Powder/Spore/Yawn, mais pas toutes les capacités de sommeil possibles ; l'absence de Lovely Kiss dans le handler sommeil dédié et les chemins de classification distincts doivent être traités comme couverture de l'outil, pas comme règle runtime. Le README marque statusApplyingMoves comme incomplet.
+
+### D. Poison et filtre générique des statuts
+- Guide : Toxic et autres moves de poison base +6 ; ~38 % des tirages ajoutent des conditions lorsque la cible peut être empoisonnée, est au-dessus de 20 % PV et que l'IA ne voit pas de K.-O. ; bonus liés à Hex/Venoshock/Venom Drench/Merciless selon la variante du guide. Le document note des checks omis à cause d'un bug.
+- Calculateur : Toxic/Poison Gas/Poison Powder refus -40 si cible déjà affectée ou Poison/Steel sans Corrosion ; sinon +6 et un bonus 0 ou +2 à 38 % sous conditions de PV, pas de K.-O. et synergie Hex/Venom Drench/Merciless. README reconnaît que certains statuts obtiennent encore +6 sur cible déjà affectée.
+- Le tableau statusApplyingMoves est explicitement incomplet ; le filtre final -40 n'est appliqué qu'aux noms présents dans cette liste. Les powder moves ont un filtre distinct pour Grass, Overcoat et Safety Goggles. Le filtre générique ne couvre donc pas uniformément tous les effets de statut.
+- L'usage de Corrosion est codé dans le handler poison ; les capacités d'immunité comme Magic Bounce, Safeguard, terrains et autres immunités ne sont pas exhaustivement visibles dans les handlers inspectés. Ne pas conclure qu'elles sont absentes du runtime.
+
+### E. Taunt et Encore
+- Guide Taunt : +9 contre Trick Room adverse non actif ; +9 si Defog adverse, Aurora Veil actif et IA plus rapide ; +5 sinon.
+- Calculateur Taunt : mêmes deux motifs +9 et +5 par défaut ; -40 si option playerTaunted déjà active. Correspondance de logique visible, mais pas preuve de couverture de tous les cas de Taunt/anti-statut.
+- Guide Encore : IA plus rapide et move encourageable +7 ; IA plus lente +6/+5 à 50/50 ; refus si cible déjà Encore ou premier tour de présence (aucun move précédent exploitable).
+- Calculateur Encore : -40 si playerFirstTurnOut ; +7 si aiFaster et encoreIncentive ; si !aiFaster, +5 avec +1 à 50 %. Le commentaire source reconnaît explicitement une zone non documentée : cas IA plus rapide mais Encore non encouragé ; l'auteur suppose +6. Le code laisse alors le score par défaut +6. L'égalité de vitesse suit aiFaster (>=) dans l'outil. Les variables d'options UI ne prouvent pas la représentation runtime du dernier move.
+- Conclusion : les scores de base et cas explicites concordent largement ; le cas « rapide sans encouragement », l'encodage de l'état Encore et les règles de légalité non exhaustives restent des incertitudes.
+
+### F. Immunités, filtres et architecture
+- Capacités / états effectivement codés dans les familles inspectées : Limber et types Ground/Electric pour paralysie ; type Feu et statut préexistant pour brûlure ; Insomnia/Vital Spirit/Sweet Veil, statut préexistant et Electric/Misty Terrain pour sommeil ; Poison/Steel et Corrosion pour poison ; Grass/Overcoat/Safety Goggles pour powder ; Infiltrator pour Substitute ; Unaware/Contrary/Clear Body/White Smoke dans des branches setup/réductions de stats.
+- La présence de ces contrôles n'implique pas une matrice complète d'immunités. Magic Bounce, Safeguard, Misty Terrain sur toutes les familles, abilities de protection statut, statut secondaire, capacités particulières et différences de générations doivent être évalués par move/effet, pas par un booléen global « immunisé ».
+- Le guide indique que le filtre d'inutilité existe et n'est pas exhaustif dans le document. Il faut donc séparer : (1) légalité mécanique, (2) filtre d'utilité documenté, (3) score et bonus, (4) filtre final/override de l'outil. Un score de -40/-20 du calculateur ne doit pas être confondu avec la mécanique légale.
+
+### G. Statut des preuves
+- Guide 1.07 : SOURCE_DOCUMENTED, descriptif et explicitement non exhaustif.
+- Calculateur communautaire : SECONDARY_IMPLEMENTATION ; certains bugs et omissions reconnus par README.
+- Runtime Run & Bun : non inspecté/validé.
+- UNKNOWN : couverture exhaustive immunités, ordre filtre-score, cas Encore rapide non encouragé, tous les moves sommeil/poison, interactions multi-cible et règles non décrites.
+
+**Statut tranche 18 :** comparaison statique des branches statut/contrôle et immunités effectuée. Aucun test moteur, build, benchmark ou validation runtime. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; aucun code du jeu ni fichier P2 modifié.
