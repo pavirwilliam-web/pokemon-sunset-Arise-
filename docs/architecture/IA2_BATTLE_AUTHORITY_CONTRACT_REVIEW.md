@@ -119,3 +119,72 @@ Sources externes : aucune source externe utilisée ; la revue s'appuie sur les d
 - Les références de lignes ne sont pas citées car les constats sont ancrés aux sections nommées et aux blob SHAs ci-dessus ; les versions examinées sont ainsi identifiables.
 
 **Conclusion :** le contrat est cohérent avec réserves importantes. BA-01 doit être corrigé avant validation de la fidélité aux règles. Les réserves BA-02 à BA-07 doivent être résolues ou explicitement acceptées comme portes ouvertes avant revue d'implémentation. Le rapport ne vaut ni approbation de l'architecture ni autorisation de POC/développement.
+
+
+## 9. Addendum de réévaluation — version actuelle du contrat (22 décembre 2026)
+
+**Motif :** le rapport initial (§7) épinglait le contrat au blob `1d342252b85a9c4b73a60f10812dadc899d512ad`. Le contrat actuellement présent sur `main` est au blob `b33540b8b77ba1728c71ededf94793f689c0f8a8`. Le présent addendum actualise les constats affectés par cette évolution. Il ne supprime pas l'historique de la revue initiale et ne prétend pas qu'une preuve d'exécution a été produite.
+
+### 9.1 Réévaluation des constats BA-01 à BA-08
+
+| ID initial | État après réexamen | Preuve actuelle | Conclusion actualisée |
+|---|---|---|---|
+| BA-01 — Multi Exp | **Résolu au niveau documentaire** | Contrat §8 : chaque participant admissible reçoit 100 % de son EXP individuelle, même après remplacement ; les réserves se partagent une enveloppe unique de 60 % calculée sur l'EXP du participant ayant porté le K.-O. ; un Pokémon K.-O. ne reçoit pas l'EXP de ce K.-O. | L'écart majeur du rapport initial n'est plus présent dans le contrat actuel. Les arrondis/reliquats de l'enveloppe réserve restent explicitement à préciser selon B4 ; les fixtures conditionnelles du pack ne valent pas approbation de cette politique d'arrondi. |
+| BA-02 — expiration / résultat | **Résolu au niveau contractuel** | Contrat §3 : `RESULT_PENDING` est un résultat terminal scellé, non remplaçable par `EXPIRED`. Le paragraphe « Arbitrage atomique expiration/finalisation » impose une transition conditionnelle sérialisée et définit les deux gagnants possibles de la course. | La contradiction documentaire relevée initialement est corrigée. L'atomicité réelle et la reprise restent à prouver en implémentation. |
+| BA-03 — fencing | **Résolu au niveau contractuel ; preuve pratique ouverte** | Contrat §6.3 : chaque mutation durable, avancement de séquence, entrée journal/outbox et demande de commit porte l'époque ; le point de persistance/destinataire la compare atomiquement et rejette une époque périmée. | Le mécanisme d'application est désormais décrit. Le fencing physique et l'absence d'effet obsolète nécessitent toujours une preuve de concurrence et de panne. |
+| BA-04 — publication/rejeu | **Résolu au niveau contractuel ; preuve pratique ouverte** | Contrat §11 : événements durables liés à la progression, identifiants stables, livraison au moins une fois, curseur/accusé par consommateur, reprise depuis dernier accusé durable et déduplication durable côté consommateur. | Le manque de protocole relevé initialement est comblé dans la spécification. Le choix du broker et la preuve outbox/inbox restent ouverts. |
+| BA-05 — séquences | **Résolu au niveau contractuel** | Contrat §5 : portée `battle_id + participant_id`, règles de répétition, conflit, séquence périmée, trous autorisés, sérialisation des requêtes concurrentes et reprise après reconnexion. | La sémantique des séquences est désormais explicite. Les tests de concurrence/reconnexion restent non exécutés. |
+| BA-06 — corpus CR-10 | **Partiellement amélioré ; reste ouvert** | Contrat §14 et catalogue/pack actuels : cas protocolaires supplémentaires pour expiration/finalisation, fencing, crash publication, perte d'accusé, reconnexion, retry de commit ; couverture B2/B3/B7/B8 étendue et fixtures B4 rétablies. | La couverture documentaire est plus substantielle, mais le contrat lui-même déclare incomplètes la séquence tactique B2, l'inventaire final B3 et les matrices B7/B8. Les dépendances du propriétaire restent ouvertes. BA-06 demeure partiel. |
+| BA-07 — niveaux Primas | **Résolu au niveau de la règle documentaire** | Contrat §8 et B1 §§5.1, 5.3, 9 : formule approuvée par le propriétaire le 20 décembre 2026 ; cinq premiers à `min(100, N + 2)`, sixième à `min(100, N + 3)`. Pack fixtures §3 : N=97 à 100. | La réserve du rapport initial est obsolète : la formule est présentée comme approuvée et couverte par des fixtures documentaires. La validation du comportement runtime reste future. |
+| BA-08 — attestation / clés | **Résolu au niveau des exigences documentaires ; choix technique ouvert** | Contrat §12.2 : identité et autorisation de l'émetteur, battle/result IDs, empreinte, séquence terminale, époque et versions ; cycle de vie des clés défini si signature retenue. | Le manque d'exigences relevé initialement est corrigé. Le mécanisme cryptographique et le fournisseur de clés restent à choisir en P4/P5 ; aucune clé réelle n'est définie. |
+
+### 9.2 Matrice CR-01 à CR-10 — statut révisé
+
+| Critère | Statut révisé | Motif / preuve |
+|---|---|---|
+| CR-01 — autorité unique | **Partiel** | Contrat §§1–3 et 6.3 : autorité et fencing contractuellement détaillés ; choix physique et preuve de concurrence manquants. |
+| CR-02 — sérialisation/reprise | **Partiel** | Contrat §6 et fixtures de reprise : stratégie documentaire définie ; sérialisation/restauration réelle du simulateur et durabilité non prouvées. |
+| CR-03 — RNG | **Partiel** | Contrat §7 : état RNG et ordre requis ; contrôle/restauration du RNG du simulateur non démontrés. |
+| CR-04 — idempotence | **Couvert au niveau documentaire** | Contrat §§5–6, 12–13 ; réservation/déduplication et fixtures de retry/reconnexion décrites. Les tests restent à faire. |
+| CR-05 — validation serveur/règles | **Partiel** | Contrat §§5 et 8, Multi Exp aligné sur B4 ; arrondis B4 et autres arbitrages/données de règles encore ouverts. |
+| CR-06 — résultat/commit | **Couvert au niveau documentaire** | Contrat §§3, 12 et 12.1–12.2 : scellement, attestation, idempotence et reprise ; transaction et sécurité effectives non prouvées. |
+| CR-07 — versions | **Couvert au niveau documentaire** | Contrat §§4 et 10 : versions/empreintes épinglées ; politique de migration/conservation et preuve opérationnelle restent ouvertes. |
+| CR-08 — transport/ordre | **Partiel** | Contrat §§5, 6.3, 11 et 13 : outbox/cursor, livraison au moins une fois et déduplication définis ; choix technique et mesures restent à faire. |
+| CR-09 — confidentialité/IA | **Couvert au niveau documentaire** | Contrat §9 : projections séparées et filtrées ; tests de non-divulgation non exécutés. |
+| CR-10 — corpus de conformité | **Partiel** | Catalogue et pack V1.18 plus détaillés, mais les lacunes B2/B3/B5/B7/B8 et dépendances propriétaire empêchent de déclarer la couverture exhaustive. |
+
+**Interprétation :** « résolu au niveau contractuel/documentaire » signifie que la lacune textuelle initiale a été traitée dans les documents consultés. Cela ne signifie ni implémentation, ni test réussi, ni validation de sécurité ou de performance.
+
+### 9.3 Points de règles et décisions toujours ouvertes
+
+- B4 : arrondis et reliquats de l'enveloppe de réserve ; cas d'attribution résiduelle, K.-O. simultané, niveau 100 et interprétation `s=1` selon les décisions identifiées dans le pack §4.4.
+- B5 : arbitrages P1 sur les profils, paramètres/calibration et frontière d'information/scouting ; aucune valeur ou politique ne doit être déduite par IA2.
+- B7/B8 : scénario/Pokédex régional et complétude des matrices/catalogues par forme ; les données manquantes ne sont pas inventées.
+- P4/P5 : choix du simulateur, stockage, transport, mécanisme d'attestation et preuves pratiques.
+
+### 9.4 Manifest des versions effectivement reconsultées
+
+| Fichier | Blob SHA |
+|---|---|
+| `AI_2_DEVELOPER_INSTRUCTIONS.md` | `2d088e0da72803646e2ef69fbd4406d0cfdb5457` |
+| `docs/coordination/AI_WORK_SPLIT.md` | `953c5393b7922ca766d323320296d30e42150ab5` |
+| `docs/coordination/DUAL_AI_WORKING_AGREEMENT.md` | `e91786bb536d57d35a1b342c1aa4e3e706c3b1c9` |
+| `docs/PROJECT_MASTER_ROADMAP_AND_STATUS.md` | `7bfd267619876c4da928ae46ff10982afa91be66` |
+| `docs/PROJECT_P1_P2_SUBPHASES.md` | `a2bb768f4f22447565f0fb10ab1ee0954890e4bd` |
+| `docs/architecture/BATTLE_AUTHORITY_DETAILED_CONTRACT.md` | `b33540b8b77ba1728c71ededf94793f689c0f8a8` |
+| `docs/architecture/BATTLE_SERVICE_INTERSERVICE_CONTRACT.md` | `7a04a2af8c2f471678787c8a4365a73dcd01c2d9` |
+| `docs/architecture/BATTLE_AUTHORITY_MODEL_AND_RESULT_COMMIT.md` | `6b96e762cc2c0fe95e947f7fe2e5bf96fa1bbbb3` |
+| `docs/architecture/SHOWDOWN_CONTRACT_CROSS_REVIEW.md` | `2d9ded944092bda8ffbc8aa7e9d131f79bd3f68b` |
+| `docs/architecture/DOMAIN_RESPONSIBILITY_AND_BOUNDARY_MATRIX.md` | `231b015cde96c0d5720858a796582775e3af507d` |
+| `docs/architecture/PERSISTENCE_DATA_LIFECYCLE_AND_CONSISTENCY.md` | `cf27d77c323c058a1dccf347e892e859acab5216` |
+| `docs/architecture/NAKAMA_VALIDATION_MATRIX.md` | `e7334529f6df140a42736ff717d2c985fa4261c5` |
+| `docs/architecture/TECHNICAL_REQUIREMENTS_MATRIX.md` | `bed03d2bda7f250011e69c17b5ad0be5cbb51e23` |
+| `docs/battle/SHOWDOWN_B1_B8_COMPATIBILITY_MATRIX.md` | `d5a9ea4a89971052f35e7d7610bd4f5ac98b729d` |
+| `docs/architecture/BATTLE_AUTHORITY_CONFORMANCE_CASE_CATALOGUE.md` | `cdbe00f0a00d737b36a837cf653c40c522311ce2` |
+| `docs/architecture/BATTLE_AUTHORITY_FIXTURE_PACK_V1.md` | `d15e1206f911a951085bb31860ed02e723231997` |
+| `docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md` (B4) | `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c` |
+| `docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PROPOSAL.md` (B1) | `f9d3536d9bffff53faf430e62a279f0658bfb5d9` |
+
+### 9.5 Déclaration de portée
+
+Cette réévaluation est documentaire. Aucun code, service, asset, donnée de jeu ou document source n'a été modifié. Aucun test automatisé ou manuel, POC, benchmark, test de charge, intégration, déploiement, test de concurrence, test de reprise, validation RNG ou audit de sécurité n'a été exécuté. Le rapport initial est conservé et complété par cet addendum afin de préserver la traçabilité ; les statuts des constats initiaux doivent désormais être lus avec le présent §9.
