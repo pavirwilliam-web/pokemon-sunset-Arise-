@@ -548,3 +548,14 @@ Le +1 en double pour attaque spread n'est pas générique : il est décrit pour 
 Le guide ne précise pas Dragon Darts, l'agrégation de valeur multi-cible, la représentation interne des moves spread ni la génération des cibles légales. Ne pas supposer qu'un move spread reçoit un score additionné sur les cibles touchées. Maintenir ces points UNKNOWN.
 
 **Risque de cohérence :** un moteur qui fusionne les deux bonus priorité/K.-O. ou généralise le bonus spread à toutes les attaques produirait des écarts ; un moteur qui ne distingue pas cible alliée et cible adverse manquerait les synergies Weakness Policy et les pénalités Earthquake. Pas de validation runtime ; B5-DEC-01..09 restent ouverts.
+
+
+### Addendum — connaissance initiale de l'équipe adverse et prédiction dégâts / K.-O. (P1.11 tranche 15)
+
+Le guide Run & Bun 1.07 déclare que l'IA connaît dès le début du combat l'équipe complète du joueur, avec ses stats, moves et Abilities. C'est une preuve de connaissance initiale du set, pas la preuve d'une connaissance universelle des objets adverses ou de toutes les données cachées. Le guide montre une exploitation effective du moveset adverse pour classifier des boosts (physique/spécial) et des talents pour les filtres d'utilité/immunité. Il distingue aussi le moveset connu de l'historique d'action (ex. dernière capacité utilisée pour Encore) et de l'état de combat courant.
+
+La prédiction offensive repose sur des jets de dégâts aléatoires par attaque éligible ; la meilleure attaque reçoit +6/+8 (80/20), toutes les attaques létales sont ex aequo, puis les bonus de K.-O. (+6 si action avant la cible / priorité, +3 si plus lent) et autres bonus conditionnels sont ajoutés. Les attaques exclues du jet standard utilisent leurs handlers ; certaines conservent néanmoins le check de K.-O. Il est donc incohérent de réduire la décision à « choisir le move qui fait le plus de dégâts ».
+
+La documentation ne révèle pas la formule du jet, ses bornes RNG, l'ordre complet des modificateurs, la nature exacte des statistiques connues, l'accès initial aux objets adverses, ni la mise à jour des informations cachées. L'extension communautaire du calculateur juxtapose dégâts et scores IA, mais ne valide pas le runtime. Ces lacunes sont inscrites UNKNOWN dans la matrice §11.47.
+
+**Risque de cohérence :** mélanger données connues et état courant, considérer les objets adverses comme connus sans preuve, ou fusionner dégâts / KO / score final fausserait les décisions. Prévoir ces couches distinctes pour l'étude Sunset Arise ; aucune validation runtime, aucune B5-DEC clôturée, aucun code ou test moteur exécuté.
