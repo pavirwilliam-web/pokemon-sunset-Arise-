@@ -417,3 +417,20 @@ Ce départage par ordre d'équipe est une règle Post-KO de sélection du rempla
 5. Les doubles multi-slots restent à clarifier dans le cadre B2 ; aucun document P2 modifié.
 
 **Statut :** matrice B5 §11.15 documentée ; brief §26 documenté. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Aucune implémentation ni test moteur exécuté.
+
+
+## 27. Complément IA2 — coordination des deux acteurs alliés en double (22 décembre 2026)
+
+La relecture du guide Run & Bun 1.07 confirme la sélection du couple move-cible au score maximal en combat double. Elle ne démontre pas que les deux acteurs alliés sont évalués conjointement, ni que le second choix tient compte du premier pour éviter de concentrer inutilement les attaques sur une même cible. Aucun mécanisme de pénalité de double ciblage, d'allocation des K.-O. ou de maximisation conjointe n'est décrit.
+
+Le guide documente toutefois plusieurs dépendances locales au partenaire : Helping Hand / Follow Me (+6, avec refus dans certaines configurations d'action du partenaire), Coaching selon les stages du partenaire, Tailwind / Trick Room selon les vitesses des deux alliés, modificateurs Earthquake / Magnitude liés à l'exposition alliée, et synergies Weakness Policy / Fling / Role Play. Ces branches prouvent que certains scores consultent l'état ou l'action du partenaire ; elles ne prouvent pas une coordination globale des deux décisions.
+
+L'article Rebit consulté recommande aux joueurs de comparer concentration et répartition des attaques. Il ne décrit pas l'algorithme interne de l'IA et n'est donc pas retenu comme preuve de coordination Run & Bun.
+
+**Conséquences pour les deux profils :**
+1. Le profil fidèle ne doit pas recevoir une capacité d'optimisation conjointe ou d'évitement du double ciblage en l'absence de preuve supplémentaire ; « fidèle au guide documenté » signifie ici reproduire ce qui est documenté et laisser les inconnus explicitement ouverts.
+2. Le profil inspiré peut faire l'objet d'une proposition de coordination plus stratégique, mais celle-ci doit être identifiée comme une différence de conception Sunset Arise et soumise à arbitrage propriétaire, pas présentée comme une caractéristique de Run & Bun.
+3. Les filtres locaux de compatibilité et synergies partenaire doivent rester distincts d'un scheduler double et de la résolution effective des actions.
+4. Les probes sur deux acteurs, deux cibles, K.-O., redirection, attaques de zone et ordre de réservation restent à définir/autoriser avant tout test moteur.
+
+**Statut :** matrice B5 §11.16 documentée. Coordination conjointe / anti-double-ciblage UNKNOWN ; dépendances locales au partenaire SOURCE_VERIFIED dans la transcription 1.07 ; portée exacte du filtre Helping Hand / Follow Me SOURCE_PARTIAL. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Aucun fichier P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
