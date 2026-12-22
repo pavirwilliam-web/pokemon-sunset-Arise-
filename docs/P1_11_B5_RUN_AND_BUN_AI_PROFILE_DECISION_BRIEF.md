@@ -154,3 +154,50 @@ Pour chaque décision, enregistrer l'un des états : APPROVED, APPROVED_WITH_SCO
 Format de réponse textuelle possible : B5-DEC-03 = A ; B5-DEC-07 = B (conditions à préciser) ; P1-11-A = interdit ; P1-11-B = aucun scouting. Ce format est une aide à la saisie, pas une présélection ni une approbation par défaut.
 
 **Statut :** feuille de décision publiée pour faciliter l'arbitrage ; aucune option n'est cochée, aucune décision propriétaire n'est présumée. Le brief demeure en attente d'arbitrage.
+
+## 14. Revue IA2 des preuves publiques et définition opérationnelle proposée — 22 décembre 2026
+
+### 14.1 Portée réelle de la preuve
+
+IA2 a relu les deux publications Scribd du guide attribué à Croven, *Pokémon Run and Bun (1.07) AI document* : la copie consultable sous l'identifiant 704690038 et la copie de recoupement sous 904097426. Les deux pages reproduisent le même guide attribué au même auteur ; elles ne sont pas deux implémentations indépendantes. Le guide indique lui-même qu'il n'est pas exhaustif. Il décrit une méthode de scoring, des conditions et des valeurs publiées, mais ne fournit ni code source du runtime, ni ordre complet de tous les tirages, ni garantie d'exhaustivité.
+
+**Conséquence de vocabulaire :** Sunset Arise peut viser une « fidélité à la documentation publiée de Run & Bun 1.07 » pour les branches confirmées et applicables. Il ne faut pas promettre une « reproduction exacte du runtime Run & Bun » tant que le code original et une méthode de comparaison d'exécution ne sont pas disponibles. Cette réserve n'affaiblit pas l'objectif du propriétaire ; elle délimite ce qui peut être prouvé.
+
+### 14.2 Faits directement observables dans le guide
+
+- Le guide décrit un classement des actions candidates par score, le choix d'un score maximal et un tirage aléatoire entre actions à score égal ; en double, les couples action-cible sont évalués.
+- Le guide rapporte la connaissance préalable de l'équipe complète du joueur dans Run & Bun. Cette règle externe ne lève pas P1-11-A/B pour Sunset Arise : la politique d'information conservatoire du projet demeure applicable jusqu'à décision explicite.
+- Les scores offensifs génériques rapportés sont +6 (80 %)/+8 (20 %) pour le meilleur dégât, +9/+11 pour un K.-O. lent et +12/+14 pour un K.-O. rapide. Le guide traite une égalité de vitesse comme favorable à l'IA dans cette règle. Ces distributions ne doivent pas être remplacées par leur espérance moyenne dans la décision d'une action.
+- Les moves spéciaux peuvent ajouter des composantes au score générique, mais certaines branches ont un score total propre ou sont exclues du classement générique. La distinction entre cumul additif, remplacement du total et exclusion est donc nécessaire.
+- Les actions non offensives ont des scores et filtres conditionnels ; un score observé ne signifie pas que le move est légal, disponible ou utile dans un état donné.
+
+### 14.3 Divergences entre transcriptions à conserver séparément
+
+| Sujet | Copie 704690038 | Copie 904097426 | Disposition P1 |
+|---|---|---|---|
+| Switch volontaire | Conditions générales, sans précision équivalente sur le format ni le bug | Précise « combats simples seulement », exceptions de niche en double et bug signalé dans le filtre des réserves | Source conditionnelle ; ne jamais reproduire le bug. L'applicabilité double reste à arbitrer. |
+| Memento | Regroupé avec les attaques de sacrifice dans la table de seuils commune | Branche distincte avec scores propres plus élevés selon les seuils de PV | Ne pas fusionner les deux descriptions ; branche non fidèle tant que la source primaire n'est pas départagée. |
+| Poison/Toxic | Toxic : bonus conditionnels mentionnant Hex, Venom Drench, Merciless et l'absence d'attaques offensives du joueur selon la formulation du guide | « Poisoning Moves » : condition différente, mention de Venoshock, absence d'attaques offensives et avertissement de checks omis à cause d'un bug | Divergence explicite ; aucun profil ne doit inventer une synthèse ou une version corrigée. Marquer SOURCE_UNRESOLVED. |
+| Setup | Présente une catégorie générale et des règles de scoring | Décompose davantage les catégories offensives/défensives et mentionne des checks omis à cause de bugs | Couverture détaillée conditionnelle ; ne pas considérer les absences de la copie courte comme des zéros. |
+| Non-offensif par défaut | Ne formule pas aussi explicitement une base universelle | Indique une base générale +6 pour les moves non offensifs | La base +6 ne doit pas être promue en règle universelle sans arbitrage de portée. |
+| Moves additionnels | Couverture publiée mais non exhaustive | Ajoute des cas distincts (dont Acid Spray, Zap Cannon et des détails Memento/setup) | Applicabilité à vérifier ; la copie secondaire ne devient pas automatiquement normative. |
+
+Les deux pages étant des transcriptions d'un même guide, l'accord entre elles augmente la confiance dans certains passages mais ne constitue pas une corroboration indépendante du runtime. Le tableur Post-KO cité par le projet n'a pas pu être lu dans ce contrôle externe ; les scores Post-KO restent une preuve indirecte et doivent conserver cette réserve.
+
+### 14.4 Définition de travail proposée pour les deux profils — NON APPROUVÉE
+
+**Profil 1 — Run&Bun-Inspired (moins difficile).** Proposition : conserver le même pipeline fondamental (information autorisée → candidats légaux → filtre d'inutilité → évaluation tactique → classement → départage), mais retenir un sous-ensemble explicitement choisi des familles tactiques et/ou des branches conditionnelles. Ne pas réduire arbitrairement tous les scores par un multiplicateur. Les familles incluses et exclues devront être nommées ; le profil ne doit pas obtenir de bonus caché ni d'informations supplémentaires. Cette proposition correspond le mieux à la demande d'un profil moins difficile mais calqué sur les raisonnements et calculs de Run & Bun.
+
+**Profil 2 — Run&Bun-1.07-Documented-Fidelity.** Proposition : reproduire les règles, valeurs, probabilités, conditions et branches effectivement publiées pour les mécaniques présentes et compatibles avec Sunset Arise, sans extrapoler les éléments absents. Les divergences de transcription, branches inconnues et dépendances de contenu restent explicitement non résolues ou non applicables. Les bugs rapportés sont exclus. Ce profil peut être qualifié de fidèle au guide publié dans son périmètre prouvé, pas de copie exacte du runtime original.
+
+Les deux profils partagent les règles de combat Gen 9 retenues par Sunset Arise, le filtre de légalité, l'autorité du moteur et la frontière d'information approuvée. Les deux restent distincts des règles de combat elles-mêmes. Aucun profil n'est activé par cette proposition.
+
+### 14.5 Décisions et preuves encore nécessaires
+
+1. Le propriétaire doit confirmer le périmètre du profil inspiré : familles conservées, familles omises et éventuel niveau de simplification des branches.
+2. Le propriétaire doit confirmer si « fidèle » signifie fidélité au guide publié pour les branches applicables, ou s'il attend une preuve de fidélité au runtime original — cette seconde exigence nécessite un accès source/runtime actuellement absent.
+3. Le propriétaire doit arbitrer les neuf décisions B5-DEC-01 à 09 et P1-11-A/B ; aucune n'est considérée approuvée par cette revue.
+4. P3 doit confirmer les espèces, formes, moves, talents, objets et formats réellement présents avant de classer une branche comme applicable au contenu.
+5. Les seuils exacts, opérateurs aux frontières, ordre/corrélation RNG, cas Post-KO et branches divergentes doivent rester sans oracle tant que la preuve requise manque.
+
+**Statut IA2 :** revue de provenance et de cohérence des deux transcriptions effectuée ; définition de travail proposée, non approuvée. P1.11 reste ouverte et en attente des arbitrages du propriétaire. Aucun changement de B5, aucun coefficient adopté, aucun code, fixture de combat, benchmark ou test runtime créé/exécuté dans cette revue.
