@@ -83,3 +83,20 @@ Le brief groupé `IDENTITY_PROFILE_OWNER_DECISION_BRIEF.md` présente DEC-32 à 
 
 **État actualisé :** la tâche documentaire de consolidation de la matrice est réalisée. P2.07 reste ouverte en attente des arbitrages DEC-32 à DEC-39, de la conception physique de propagation/fencing de révocation et d'une nouvelle revue croisée après décisions. SEC-ID-01 à SEC-ID-10 et ID-DEL-01 à ID-DEL-09 restent des vérifications futures non exécutées. Aucun code, configuration, POC ou test pratique n'a été effectué.
 
+
+
+## 8. Relecture ciblée après consolidation de la matrice — 22 décembre 2026
+
+La matrice du contrat identité/profils §5.2 a été relue contre les contrats client/services §§15.1–15.4, 26.1–26.6 et 27, ainsi que le flux de récupération/liaison §§2–9.
+
+**Avancée vérifiée :** la tâche de consolidation signalée comme restante dans la revue croisée est désormais réalisée et réexaminée. Les familles création/renommage/suppression de profil, liaison/déliaison, installation, session, promotion/restauration de sauvegarde et récupération disposent chacune d'une clé stable, d'une identité canonique de charge, de préconditions, d'un statut durable conceptuel, d'une règle de répétition/conflit et d'une catégorie de rétention.
+
+**Résultat de la relecture :** aucune contradiction normative matérielle n'a été relevée avec les contrats client/services. Le principe de reprise avec le même identifiant, l'absence de conclusion à partir d'un simple timeout, le refus d'une charge différente sous la même clé et le caractère à usage unique/lié à l'opération du challenge de récupération sont cohérents.
+
+**Réserves restantes :**
+- les schémas exacts de réponse et l'interface commune de consultation de statut ne sont pas définis ;
+- DEC-32 à DEC-39 restent des décisions propriétaire ; DEC-46 doit être coordonnée avec DEC-39 ;
+- la propagation/fencing physique des révocations et le modèle concret de credentials restent à concevoir ;
+- SEC-ID-01 à SEC-ID-20 et ID-DEL-01 à ID-DEL-09 ne sont pas exécutés.
+
+**État P2.07 :** jalon documentaire supplémentaire réalisé ; sous-étape toujours ouverte. Aucun fournisseur, facteur, seuil, délai, schéma API, stockage, protocole ou mécanisme physique n'a été choisi. Aucun code, test, POC ou validation pratique n'a été effectué.
