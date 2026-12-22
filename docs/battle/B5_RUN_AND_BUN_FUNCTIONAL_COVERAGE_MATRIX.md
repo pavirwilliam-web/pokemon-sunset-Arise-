@@ -1597,3 +1597,51 @@ Guide 1.07 : base +6 ; si l'adversaire possède un move du split correspondant, 
 - Les probabilités de Light Clay doivent rester discrètes (50%), pas être converties en score moyen.
 - Distinguer filtre d'inutilité « terrain déjà actif » du score +8/+9, comme pour les autres filtres du §11.13.
 - Aucun test, build, benchmark ou scénario exécuté ; aucun code de jeu modifié. Type 1 non conçu.
+
+## 11.31 — Audit du code Post-KO switch-in du Battle Planner communautaire (22 décembre 2026)
+
+### 11.31.1 — Périmètre et provenance
+- Snapshot inspecté : `SynchEleven/rnb-calc-ultimate`, commit `830b4c1f807299f25f7d8d88ed6f393e099e236e`.
+- Fichiers : `src/js/battle_planner_logic.js`, fonctions `scoreAISwitchIn` (lignes 683–738) et `predictAISwitchIn` (741–809) ; `src/js/battle_planner_ui.js`, fonction `calcBestDamageForAI` (5280–5309) et appel `tryPredictP2SwitchIn` (5316–5323).
+- Lecture statique uniquement. Ce composant appartient au Battle Planner communautaire ; il n'est ni `calc/src/ai.ts` ni le runtime original Run & Bun. Le README du même dépôt continue d'indiquer le Post-KO switch-in AI comme fonctionnalité manquante dans le calculateur de prédiction de moves. La présence d'un helper séparé dans le planner n'annule pas cette distinction de périmètre.
+
+### 11.31.2 — Barème de remplacement réellement codé
+Le helper applique les règles suivantes, dans cet ordre :
+1. Ditto reçoit directement 2.
+2. Wynaut/Wobbuffet : si le candidat est plus lent (ou à vitesse égale, car le test utilise `>=`) et peut être mis K.-O. par le meilleur dégât du joueur, score 0 ; sinon score 2.
+3. Autres espèces :
+   - +5 si le candidat est plus rapide et met K.-O. le Pokémon joueur ;
+   - +4 s'il est plus lent, met K.-O. le joueur et ne se fait pas mettre K.-O. ;
+   - +3 s'il est plus rapide et son meilleur dégât représente un pourcentage de PV supérieur au meilleur dégât du joueur sur lui ;
+   - +2 si plus lent et meilleur pourcentage de dégâts ;
+   - +1 s'il est plus rapide sans les conditions précédentes ;
+   - -1 s'il est plus lent et se fait mettre K.-O. ;
+   - 0 par défaut.
+4. La liste des candidats exclut le slot K.-O. et les Pokémon à 0 PV. Aucun candidat donne `null` ; un seul candidat est retourné directement avec score 0.
+5. Les candidats sont parcourus dans l'ordre d'équipe. Le meilleur n'est remplacé que si le score suivant est strictement supérieur (`>`, pas `>=`) : une égalité conserve donc le premier candidat rencontré. La liste de scores affichée est ensuite triée par score décroissant.
+
+### 11.31.3 — Comment les dégâts sont estimés
+`calcBestDamageForAI` parcourt les attaques de l'acteur, ignore les entrées vides, les moves de statut et ceux sans puissance de base, calcule chaque attaque avec le calculateur embarqué et conserve uniquement le jet maximal (`range.max`). Les erreurs de calcul d'un move sont silencieusement ignorées. Le pourcentage comparé est ce maximum divisé par les PV max du défenseur.
+
+Cette abstraction ne démontre pas la prise en compte de la précision, des PP, de la légalité tactique, des dégâts d'entrée, des statuts, des effets résiduels, de la consommation d'objets, des variations de dégâts, de la distribution multi-coups ou de la probabilité de survie. Elle n'est donc pas équivalente à une simulation complète du combat.
+
+### 11.31.4 — Comparaison avec la feuille Post-KO publiée
+| Point | Feuille / transcription Post-KO | Helper du planner inspecté | Qualification |
+|---|---|---|---|
+| Barème générique | +5, +4, +3, +2, +1, 0, -1 selon vitesse, K.-O. et dégâts relatifs | Même structure de scores et mêmes grandes conditions | Concordance de transcription, pas preuve runtime |
+| Égalité | Premier Pokémon dans l'ordre d'équipe | Premier candidat conservé si score égal | Concordance |
+| Ditto | +2 | +2 inconditionnel | Concordance du score ; portée « inconditionnel » à ne pas étendre au runtime |
+| Wynaut/Wobbuffet | +2 sous condition | +2 sauf candidat plus lent/à égalité et OHKO par le joueur | Concordance partielle ; le traitement exact de l'égalité de vitesse diffère du test générique |
+| Vitesse égale | Le guide général dit que les égalités favorisent l'IA pour les scores rapides ; la feuille Post-KO ne clarifie pas explicitement l'opérateur dans tous les cas | Le test générique utilise strictement `>` ; l'égalité tombe donc dans la branche « non plus rapide » | UNKNOWN pour la règle Post-KO originale ; ne pas importer l'opérateur du helper |
+| Dégâts | Pourcentages et capacité de K.-O. | Maximum de dégâts calculé par move, rapporté aux PV max | Méthode communautaire simplifiée ; détails runtime inconnus |
+| Entrée sur le terrain | Score d'entrée et ordre d'équipe documentés | Le helper n'expose pas de calcul de hazards ou d'effets d'entrée dans son score | Couverture du planner non exhaustive |
+
+### 11.31.5 — Portée et limites de la preuve
+- Ce code confirme qu'une reconstruction communautaire a implémenté un prédicteur Post-KO distinct du moteur de scoring des moves.
+- Il ne permet pas d'affirmer que le runtime Run & Bun utilise exactement ce code, ni que le helper couvre les doubles, les entrées avec hazards ou les effets de terrain.
+- Il ne résout pas le conflit déjà enregistré sur le switch volontaire en doubles, ni les règles de choix conjoint de plusieurs remplaçants.
+- Il ne valide pas l'égalité de vitesse Post-KO : le helper générique utilise `>`, tandis que la règle de vitesse tie du guide de scoring ne peut pas être automatiquement transférée au barème Post-KO.
+- Pour Type 2, conserver le barème publié comme règle documentée, mais garder UNKNOWN les opérateurs non explicités, les détails de calcul des dégâts et les interactions d'entrée. Ne pas copier le helper communautaire comme oracle.
+- Type 1 reste en attente de la référence Type 2 suffisamment complète ; aucune atténuation n'est définie ici.
+
+**Statut :** SOURCE_VERIFIED pour le barème tel que publié dans la feuille Post-KO ; SOURCE_CODE_PRESENT pour le helper du planner ; PARTIAL / UNKNOWN pour l'équivalence runtime, les égalités de vitesse, les dégâts d'entrée, les doubles et les remplacements multi-slots. Aucun code, test, benchmark ou scénario n'a été exécuté par IA2.
