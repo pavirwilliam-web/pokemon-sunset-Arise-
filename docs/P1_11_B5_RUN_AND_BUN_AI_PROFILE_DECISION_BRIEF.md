@@ -453,3 +453,18 @@ Le choix de la même cible n'est pas nécessairement une erreur : la concentrati
 4. Les scénarios discriminants et métriques du §11.17 restent des propositions non exécutées. Toute expérience moteur requiert l'autorisation correspondante et un scheduler déterminé.
 
 **Statut :** brief §28 et matrice §11.17 documentés. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Aucun fichier P2 modifié, aucun code, fixture, benchmark ou test moteur exécuté.
+
+## 29. Orientation propriétaire — reconstruction complète avant différenciation (22 décembre 2026)
+
+Le propriétaire demande que la recherche IA2 couvre aussi largement que possible les descriptions Run & Bun 1.07, dans toutes les situations, avant de réduire la difficulté du profil 1. La méthode est donc inversée par rapport à une conception séparée : reconstruire d'abord la référence complète, puis définir le profil plus accessible comme un différentiel explicite.
+
+- **Type 2 — Run&Bun-1.07-Documented-Fidelity :** appliquer aussi fidèlement que possible chaque règle, condition, probabilité et connaissance confirmée dans les sources documentées. Ne jamais transformer une lacune en comportement supposé.
+- **Type 1 — Run&Bun-Inspired :** dériver du Type 2 en retirant ou atténuant certaines branches, informations, bonus ou exigences tactiques. Chaque simplification doit être listée et approuvée ; elle ne doit pas être choisie arbitrairement avant que la référence soit reconstruite.
+- Aucun troisième niveau n'est prévu.
+- La connaissance complète du roster du joueur au départ demeure propre au Type 2 selon P1-11-A APPROVED_WITH_SCOPE.
+
+Le guide Croven 1.07 est très détaillé mais déclare explicitement ne pas être exhaustif. L'index Nuzlocke Atlas référence d'autres ressources (notamment Post-KO et feuilles de contenu). Le dépôt communautaire rnb-calc-ultimate annonce une reconstruction de l'IA dans ai.ts (~2 600 lignes) ; il constitue une piste d'audit secondaire, non une preuve du runtime original.
+
+La matrice B5 §11.18 définit l'inventaire de couverture, la fiche atomique de chaque règle, la hiérarchie des sources et l'ordre de recherche. La complétude sera évaluée par domaines et par preuves, pas par impression générale. Les règles resteront SOURCE_VERIFIED, SOURCE_PARTIAL, SOURCE_CONFLICT, INFERENCE_ONLY, UNKNOWN ou NOT_APPLICABLE. Les probabilités discrètes, filtres, additions, overrides, exclusions, cibles, partenaires et formats doivent être conservés séparément.
+
+**Engagement de méthode :** documenter chaque domaine immédiatement dans la matrice, le brief, l'audit P1.17 et le suivi de sous-phases. Le différentiel Type 1/Type 2 ne sera construit qu'après stabilisation suffisante de la référence et arbitrage du propriétaire. Recherche documentaire seulement à ce stade : aucun code, test moteur, benchmark ou fixture n'est autorisé par cette orientation.
