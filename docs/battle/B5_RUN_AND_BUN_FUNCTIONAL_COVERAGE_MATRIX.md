@@ -2828,3 +2828,115 @@ Il faut calculer par cible en doubles : une même attaque de zone peut subir un 
 **Conclusion IA2 :** séparer strictement puissance, statistiques, modificateurs de dégâts, type/effectiveness, immunité, RNG et effets post-hit. La formule de base seule ne suffit pas ; l'ordre et les troncatures font partie de la règle. Aucune formule ou capacité n'est adoptée pour Sunset Arise par cette comparaison.
 
 **Statuts :** Gen 9 = référence code lue statiquement ; Run & Bun = SOURCE PARTIAL / runtime UNKNOWN ; calculateur communautaire = SECONDARY_IMPLEMENTATION ; tests moteur et benchmark non exécutés. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code du jeu, asset, fixture ou fichier P2 modifié.
+
+
+
+## 11.61. Tranche 29 — distribution des dégâts, critiques, précision et probabilité de K.-O.
+
+**Question :** comment les jets aléatoires deviennent-ils une probabilité de K.-O., et quelles approximations apparaissent lorsqu'une IA ne conserve que les dégâts minimum/maximum ?
+
+### A. Références et méthode
+
+Lecture statique de Pokémon Showdown, révision `afbe26a9c78cc285ce394a07bd4b69607ef8b91b` :
+- `sim/battle-actions.ts`, blob `beb3911089a6936465f7180f47d0f12f1283c4b3` : `getDamage`, tirage critique, pipeline de dégâts et étape de précision ;
+- `sim/battle.ts`, blob `84f14a50c71cb2ded7e26fc62da597e8e9210da5` : `randomizer`, `randomChance`, PRNG ;
+et lecture comparative du calculateur communautaire `SynchEleven/rnb-calc-ultimate`, commit `830b4c1f807299f25f7d8d88ed6f393e099e236e` :
+- `src/js/battle_planner_logic.js`, blob `361ed8e731740f5dd9326b1355fb62efd3069aff` ;
+- `src/js/calc_integration.js`, blob `2f5221585f4da2263ab638caa1cffac66d17e81a` ;
+- `src/js/range_compare.js`, blob `1931258535cd8c9d2476f21052aeb0118c3c27f9` ;
+- `calc/src/ai.ts`, blob `f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28` ;
+- `src/js/battle_planner_ui.js`, blob `5489098487426325f69a62dbdfcf5ab60f0d2760`.
+
+Analyse statique ; les tests du calculateur et du moteur n'ont pas été exécutés. Le calculateur est une implémentation communautaire secondaire, pas le runtime Run & Bun.
+
+### B. Jet aléatoire de dégâts dans la référence Gen 9
+
+Le code de `Battle.randomizer` applique :
+`tr(tr(baseDamage × (100 - random(16))) / 100)`.
+Le tirage produit 16 facteurs entiers équiprobables de 100 % à 85 % inclus. Le calcul comporte des troncatures entières ; les dégâts entiers finaux ne sont donc pas nécessairement 16 nombres distincts. Plusieurs facteurs peuvent produire le même montant après troncature : pour une probabilité, il faut compter les occurrences, pas seulement les valeurs uniques.
+
+Pour un calcul donné et en l'absence d'autres aléas, la probabilité d'un montant (d) est :
+`nombre de tirages produisant d / 16`.
+Le minimum et le maximum décrivent les bornes, pas la distribution. La moyenne arithmétique des bornes n'est pas nécessairement l'espérance exacte des dégâts lorsque les valeurs intermédiaires/troncatures ne sont pas uniformément réparties.
+
+### C. Critique : tirage séparé du facteur de dégâts
+
+Dans `getDamage`, le moteur :
+1. déclenche `ModifyCritRatio` ;
+2. borne le niveau de critique ;
+3. tire le critique via `randomChance` (sauf critique forcé ou interdit) ;
+4. déclenche `CriticalHit` ;
+5. calcule ensuite `BasePower`, statistiques et dégâts ;
+6. applique le multiplicateur critique dans `modifyDamage`, avant le facteur aléatoire.
+
+En Gen 9, la table de dénominateurs de critique observée est `[0, 24, 8, 2, 1]` pour les niveaux de ratio 0 à 4 : niveau 0 = aucun tirage critique, niveau 1 = 1/24, niveau 2 = 1/8, niveau 3 = 1/2, niveau 4 = critique garanti. D'autres générations utilisent des tables différentes. Des capacités défensives peuvent annuler le critique après le tirage.
+
+Un modèle de probabilité complet doit donc distinguer au moins la branche critique et la branche non critique, chacune avec sa propre distribution de dégâts. Il ne faut pas appliquer un simple « bonus moyen de critique » à tous les dégâts si le K.-O. dépend du seuil.
+
+### D. Précision : événement indépendant du montant des dégâts
+
+L'étape de précision est exécutée dans le pipeline de résolution du mouvement, séparément du calcul de dégâts. Elle tient compte notamment de la précision du mouvement, des événements `ModifyAccuracy`, des boosts de précision et d'esquive, des règles d'ignorance, et du tirage de toucher. Un mouvement qui rate inflige zéro dégât, mais cela ne transforme pas les 16 jets de dégâts en jets de précision.
+
+Pour estimer la probabilité qu'une attaque mette K.-O. :
+- (P(	ext{K.-O.}) = P(	ext{touche}) × P(	ext{K.-O.} mid 	ext{touche})) ;
+- si critique possible, la probabilité conditionnelle se décompose en branches critique/non critique ;
+- les immunités, protections et échecs doivent être traités comme des branches nulles/échec avant de sommer les dégâts.
+
+Cette factorisation suppose que les événements sont traités selon les règles du moteur et que les probabilités conditionnelles sont correctement paramétrées ; elle ne dispense pas de gérer les exceptions et les mouvements multi-coups.
+
+### E. Calcul exact d'une probabilité de K.-O.
+
+Pour une cible à (H) PV actuels, une liste de jets ([d_1,ldots,d_n]) équiprobables donne :
+`P(KO | hit) = count(d_i >= H) / n`.
+Si les jets ont des poids différents, utiliser la somme de leurs probabilités, pas le nombre de valeurs distinctes.
+
+Pour critique et non-critique :
+`P(KO | hit) = (1 - pCrit) × P(KO | nonCrit) + pCrit × P(KO | crit)`.
+Puis intégrer la précision et les branches d'immunité/protection au niveau approprié.
+
+Pour plusieurs attaques successives, les distributions doivent être convoluées ou propagées sur les états de PV. Chaque étape doit appliquer les objets et soins déclenchés au seuil (Baies, Ceinture Force, etc.), les effets de dégâts résiduels et les changements d'état pertinents. Additionner uniquement les dégâts minimums entre eux et les maximums entre eux ne donne pas la distribution de PV finale.
+
+### F. Constat sur le calculateur communautaire
+
+**Range Compare** :
+- extrait séparément les jets normaux et critiques du calculateur de dégâts ;
+- construit une distribution avec `(1 - critRate) / nombreDeJets` pour les jets normaux et `critRate / nombreDeJetsCrit` pour les jets critiques ;
+- combine deux distributions par produit des probabilités, puis propage une distribution de PV et les déclenchements d'objets.
+- Limite observée : `prefillEntryFromCalc` inscrit explicitement `critRate = 1/16` et le code local contient sa propre table de critique ; cette valeur fixe ne reflète pas la table Gen 9 épinglée (où le ratio standard niveau 1 est 1/24) et ne couvre pas universellement les ratios de critique. Il faut donc considérer cette partie comme une approximation/version-dépendante, pas comme un oracle.
+
+**Battle Planner** :
+- affiche les 16 jets, leurs valeurs et un compteur de K.-O. ;
+- `detectMeaningfulVariance` calcule une probabilité à partir de la fréquence des jets, puis ne crée une bifurcation principale que si min et max diffèrent sur le K.-O., un déclenchement d'objet, ou si l'écart de PV dépasse 15 % ;
+- si aucun tableau de jets n'est fourni, la fonction commence par défaut à 50/50 ;
+- `checkAccumulatedVariance` additionne les bornes min/max de dégâts entre les tours et détecte si les bornes cumulées encadrent un K.-O. Cette approche ne conserve pas la distribution complète ni les dépendances d'état entre tours : elle sert à décider quand une divergence mérite une branche, pas à calculer une probabilité exacte de K.-O. multi-tour.
+
+**Moteur de scoring communautaire `calc/src/ai.ts`** :
+- appelle `damageRolls()` pour les coups possibles, transforme chaque liste en distribution de fréquences, puis énumère les combinaisons de dégâts pour estimer la distribution des choix associés au maximum de dégâts et aux bonus de K.-O. ;
+- prend en compte la vitesse et certaines catégories/attaques spéciales dans le traitement du maximum ;
+- comporte un traitement particulier des coups critiques élevés, mais son commentaire TODO indique que la neutralisation/activation des critiques reste un point de travail dans ce calcul ;
+- cette logique est un modèle secondaire d'aide à la prédiction/scoring, pas la preuve que Run & Bun suit la même distribution ou le même parcours de décision.
+
+### G. Exemple numérique minimal
+
+Si une attaque a 16 jets équiprobables et que 5 jets atteignent les PV restants de la cible, alors :
+`P(KO | hit, branche non critique) = 5/16 = 31,25 %`.
+Si sa probabilité de toucher est 90 % et qu'aucune branche critique n'est considérée :
+`P(KO) = 0,90 × 5/16 = 28,125 %`.
+Ce calcul n'est valable que pour cette branche conditionnelle : il faut ajouter séparément la branche critique, les immunités, les protections et les effets qui changent les PV.
+
+### H. Conséquences pour le modèle IA
+
+- **Ne pas confondre** dégâts min/max, dégâts moyens, espérance, probabilité de K.-O. et probabilité de toucher.
+- Pour les choix tactiques, la métrique utile peut être la probabilité de K.-O. avant que la cible agisse, et non simplement la probabilité de K.-O. tout court : il faut intégrer l'ordre de vitesse, la priorité, les éventuels changements de vitesse et les effets de flinch.
+- En doubles, calculer la distribution par cible ; les jets et effets de zone ne dispensent pas d'évaluer séparément PV, capacités, objets et ordre d'action de chaque cible.
+- Pour plusieurs coups, plusieurs attaques ou plusieurs tours, propager les distributions d'état (PV, objets consommés, statut, boosts, KO) au lieu de sommer des bornes indépendantes.
+- Les branches peuvent être fusionnées si elles conduisent au même état tactique ; cette compression doit préserver la probabilité totale.
+- Une IA peut utiliser une approximation si le coût de calcul l'exige, mais elle doit signaler si elle utilise max, moyenne, seuil de K.-O. ou probabilité exacte.
+
+### I. Confrontation à Run & Bun 1.07
+
+Le guide Run & Bun déjà transcrit permet de constater que les dégâts estimés et les K.-O. participent aux décisions/scorings. Les éléments disponibles ne prouvent pas que l'IA interne énumère 16 jets, calcule une distribution, intègre le critique à la même granularité, ou multiplie la probabilité de toucher par la probabilité conditionnelle de K.-O. Aucun élément ne permet de conclure qu'elle choisit sur une espérance, un maximum, ou une probabilité exacte.
+
+**Run & Bun : SOURCE PARTIAL pour l'utilisation des dégâts et des K.-O. dans le scoring ; granularité RNG, distribution, intégration critique/précision et calcul exact de probabilité : UNKNOWN.** Le calculateur communautaire ne lève pas ces inconnues.
+
+**Statuts :** Showdown Gen 9 = référence code ; Battle Planner / Range Compare / calc AI = SECONDARY_IMPLEMENTATION avec limites identifiées ; Run & Bun runtime = UNKNOWN sur les probabilités. Aucun test n'a été exécuté. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code du jeu, asset, fixture ou fichier P2 modifié.
