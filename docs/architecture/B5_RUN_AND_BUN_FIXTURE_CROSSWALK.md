@@ -190,3 +190,12 @@ Le §12 de [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_
 **Conséquence pour les fixtures :** ajouter, après arbitrage P1, des cas qui vérifient la conservation des distributions de scores (pas seulement leur moyenne), la séparation entre K.-O. générique et moves spéciaux, les bornes du prédicat de récupération, et les égalités Post-KO. Le calculateur reste une reconstruction communautaire : il ne constitue ni un oracle runtime Run & Bun, ni une validation Gen 9, ni une source d'autorité pour les paramètres Sunset Arise.
 
 Aucun résultat attendu chiffré n'est ajouté ici. Les fixtures restent candidates et non exécutées.
+
+
+## Étape 11 — Recoupement documentaire des branches non offensives
+
+Le registre de preuve et les familles de règles non offensives sont détaillés dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md §17](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md). Les familles couvertes comprennent protection, hazards, Sticky Web, Tailwind/Trick Room, Helping Hand/Follow Me, Coaching, statuts, Toxic, setup, Taunt, Encore, Counter/Mirror Coat, sacrifice, Destiny Bond, récupération et switch volontaire.
+
+**Règle de construction des fixtures :** chaque cas devra séparer éligibilité/exclusion, branche, score de base, modificateurs conditionnels, distribution, classement et choix final. Les probes de seuil (40/50/66/70/85 %, 10/33/66 %, 20 %) restent sans oracle aux frontières tant que les opérateurs et arrondis ne sont pas confirmés. Les cas doubles attendent l'état partenaire/cible et le scheduler B2. Les moves/talents/objets doivent être confirmés dans le contenu Sunset Arise avant CONTENT_VERIFIED.
+
+Le guide 1.07 est explicitement non exhaustif ; les deux pages Scribd consultées sont des copies du même document et ne constituent pas deux sources indépendantes. SOURCE_VERIFIED décrit uniquement la transcription documentaire. Aucun arbitrage P1, fixture exécutable, test, benchmark ou validation runtime n'est revendiqué.
