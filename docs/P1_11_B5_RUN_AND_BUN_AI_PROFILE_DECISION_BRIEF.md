@@ -814,3 +814,21 @@ Le code consomme l'état de combat (PV, boosts, statuts, météo, terrain, écra
 **Limites déclarées par ses auteurs :** moves multi-coups à compléter ; K.-O. à revoir pour Explosion/Final Gambit/Rollout ; certains moves de statut peuvent être mal scorés ; des baisses de stats/vitesse peuvent recevoir à tort des bonus K.-O. ; Tail Glow, Flame Charge, Sleep Talk, Shore Up, critiques, dégel et Truant incomplets ; environ quinze TODO doubles (spread, ciblage, Protect, Tailwind, Helping Hand, Trick Room, Coaching, sélection générale). Ce sont des défauts du calculateur, pas une preuve des défauts du jeu.
 
 **Conclusion de preuve :** concordance partielle entre guide et code communautaire sur l'architecture « dégâts -> comparaison/KO -> scores -> distribution de choix », mais l'outil est explicitement incomplet et n'est pas le runtime. Le guide reste la source documentaire principale ; le code sert de contre-vérification et de générateur de cas limites. Aucune exécution/build/test du dépôt communautaire, aucun test moteur Run & Bun, aucune règle Sunset Arise adoptée. P1-11-A Type 2 seulement ; Type 1 conserve la frontière normale/scouting. B5-DEC-01..09 ouverts ; P1.11 reste ouverte.
+
+## 59. Confrontation détaillée des handlers communautaires au guide 1.07 (tranche 17, 22 décembre 2026)
+
+La tranche 17 approfondit plusieurs familles de calc/src/ai.ts. Le dépôt SynchEleven/rnb-calc-ultimate reste une implémentation secondaire communautaire, créditant Croven mais ne constituant ni le code ROM ni une validation runtime.
+
+**Offensif / K.-O. / priorité.** Le prédicteur construit des distributions de dégâts, plafonne les jets aux PV actuels, exclut plusieurs exceptions du classement standard, puis ajoute les bonus K.-O. +6/+3 et des bonus conditionnels. Le +11 défensif des attaques prioritaires est un handler distinct. Le code traite l'égalité de vitesse avec >= comme « plus rapide », hypothèse qui ne remplace pas la règle descriptive du guide. Critiques et cas particuliers restent incomplets.
+
+**Multi-coups / exceptions.** Dragon Darts est listé comme attaque à deux coups, et les familles deux/trois coups sont représentées par des listes fixes. Mais calculateHighestDamage reconnaît explicitement que le calcul des dégâts multi-coups doit être actualisé ; le README confirme cette lacune. Les checks K.-O. Explosion/Final Gambit/Rollout sont aussi déclarés à revoir. Un handler visible n'est pas une validation d'exactitude.
+
+**Setup / statuts.** Le code classe certains boosts selon le moveset adverse et utilise des seuils K.-O. pour moduler les scores. Tail Glow porte un TODO de test malgré un handler ; Sleep Talk est hypothétique/incomplet ; Flame Charge est fondé sur une supposition ; le README signale un bug de statut et des bonus K.-O. erronés possibles sur certaines baisses de stats. Les règles exactes du guide priment sur les valeurs communautaires.
+
+**Soin / météo / protection.** La fonction de récupération dépend des PV, du meilleur jet adverse, de la vitesse et du statut ; les handlers de soin ajoutent des scores probabilistes. Morning Sun/Synthesis/Moonlight utilisent encore une approximation de soin à 100 % sous soleil, reconnue erronée par le README. Protect possède des pénalités de répétition et de dégâts résiduels, mais le code laisse un TODO doubles. Tailwind, Trick Room, Helping Hand, Follow Me et Coaching sont simplifiés ou incomplets en doubles.
+
+**Doubles / Post-KO.** Le README déclare environ quinze TODO doubles. Le prédicteur ne valide pas les règles génériques de ciblage, l'agrégation multi-cible, la coordination partenaire ni le scoring Post-KO / switch volontaire du guide. L'affichage de switch-in du Battle Planner ne prouve pas la reconstruction de la sélection Post-KO.
+
+**Décision méthodologique.** Le guide demeure SOURCE_DOCUMENTED, le dépôt communautaire SECONDARY_IMPLEMENTATION, et les mécanismes non spécifiés UNKNOWN. Ne pas importer les défauts de l'outil dans le runtime, ni traiter ses handlers comme oracle. Architecture à maintenir séparée : dégâts, K.-O., score, probabilité/tie-break, statut/soin, ciblage/doubles, Post-KO/switch.
+
+Aucun build/test/benchmark du calculateur, aucun test moteur Run & Bun, aucune règle Sunset Arise adoptée. P1.11 reste ouverte ; B5-DEC-01..09 restent ouverts ; aucun fichier P2 modifié.
