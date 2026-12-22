@@ -1448,3 +1448,52 @@ Un -50, -40, -20 ou un rejet upstream ne doit pas être fusionné arbitrairement
 - Type 2 : multi-coups et critiques restent PARTIAL/UNKNOWN lorsque le guide ne donne pas la mécanique exacte. Aucune simplification arbitraire.
 - Type 1 : les éventuelles réductions de précision/anticipation seront décidées seulement après la référence Type 2 documentée.
 - Aucun code exécuté, aucun test exécuté, aucun benchmark ni fixture runtime.
+
+
+## 11.27 — Effets de fin de tour, objets/capacités et fiabilité du Battle Planner communautaire (22 décembre 2026)
+
+### 11.27.1 — Nouvelle portée inspectée
+- Révision statique épinglée du dépôt communautaire `SynchEleven/rnb-calc-ultimate`, commit `830b4c1f807299f25f7d8d88ed6f393e099e236e` : `README.md`, `src/js/battle_planner_logic.js`, `src/js/battle_planner.js` et `calc/src/ai.ts`.
+- Cette passe porte sur le simulateur d'état multi-tour, ses effets de fin de tour et son simulateur HP/objets, en plus du moteur de prédiction de move déjà étudié. Lecture du code uniquement : aucune exécution, aucun test.
+- Frontière impérative : le Battle Planner simule des conséquences d'état pour explorer des branches de combat ; cela ne démontre pas que l'IA originale choisit ses moves avec ces mêmes routines, ni que le runtime Run & Bun suit exactement ce modèle.
+
+### 11.27.2 — Divergence README ↔ code dans le même snapshot
+- Le README du dépôt énumère comme manquants Leech Seed, Curse, Grassy Terrain, Rain Dish, Ice Body, Dry Skin, Poison Heal, Aqua Ring, Ingrain, Flame Orb, Toxic Orb et les baies Figy/Wiki/Mago/Aguav/Iapapa. Pourtant `battle_planner_logic.js`, dans le snapshot inspecté, contient explicitement des traitements pour ces effets.
+- Le README affirme aussi que seuls Leftovers, Black Sludge, Sitrus Berry et Oran Berry ont des effets de fin de tour ; le code traite en plus les pinch berries et l'activation Flame Orb/Toxic Orb. Il s'agit d'une divergence documentaire interne au dépôt, pas d'une preuve que les effets sont complets, exacts ou validés.
+- Le README présente Focus Band comme non fonctionnel ; le helper `simulateHPAfterDamage` le modélise toutefois comme une survie garantie à 1 PV dès qu'un coup serait fatal, explicitement « worst-case », sans probabilité 10 %. Cette approximation n'est pas un modèle probabiliste fidèle.
+- Conclusion : README, simulateur de dégâts, planner d'état et moteur de scoring doivent être audités séparément ; un TODO du README ne suffit pas à prouver l'absence de code, et une branche de code ne suffit pas à prouver sa validité.
+
+### 11.27.3 — Ordre et familles d'effets codés par le planner
+Dans `applyEndOfTurnEffects`, l'ordre statique observé est :
+1. statuts poison/toxic/brûlure, avec Poison Heal et Magic Guard pour les dégâts indirects de statut ;
+2. dégâts météo Sand/Hail, avec immunités de types/capacités codées ;
+3. capacités météo Rain Dish, Dry Skin et Ice Body ;
+4. Leftovers et Black Sludge ;
+5. Sitrus/Oran et pinch berries ;
+6. activation Flame Orb/Toxic Orb si le statut est absent ;
+7. Leech Seed, Curse, Aqua Ring et Ingrain ;
+8. soin du Grassy Terrain ;
+9. décrément des compteurs météo, écrans, Tailwind, Trick Room et terrain, puis mise à jour HP%/état K.-O./tours sur le terrain.
+- Le code applique notamment Poison Heal à 1/8 max PV, Rain Dish à 1/16 sous pluie, Dry Skin à 1/8 sous pluie ou dégâts 1/8 sous soleil, Ice Body à 1/16 sous Hail/Snow, Leftovers à 1/16, Black Sludge à 1/16 pour Poison et dégâts 1/8 sinon, Leech Seed à 1/8, Curse à 1/4, Aqua Ring/Ingrain/Grassy Terrain à 1/16.
+- La branche météo inflige des dégâts de grêle (Hail), mais pas de dégâts de neige (Snow) ; Ice Body peut néanmoins soigner sous Hail ou Snow. Aucun bonus de Défense de type Glace sous Snow n'est appliqué dans cette fonction. Le modèle de météo n'est donc pas une implémentation Gen 9 complète.
+- La fonction contient un commentaire mentionnant Solar Power, mais le corps inspecté ne comporte pas de traitement Solar Power. Le commentaire ne doit pas être pris pour une fonctionnalité.
+- Wish n'a pas été trouvé dans cette fonction ni dans le helper inspecté : le retard de soin reste non couvert par cette passe.
+- L'ordre observé est celui du code communautaire, pas une affirmation sur l'ordre exact du runtime Run & Bun ou sur la séquence officielle Gen 9.
+
+### 11.27.4 — Objets, dégâts et entrée sur le terrain
+- `simulateHPAfterDamage` traite Focus Sash à PV max comme survie à 1 PV et consommation de l'objet ; Focus Band comme survie systématique à 1 PV dans le scénario de calcul, sans consommation ; Sitrus/Oran et les pinch berries comme soins déclenchés après dégâts selon les seuils codés.
+- Cette simulation est un helper de résolution HP, pas une branche de choix tactique. Elle ne prouve pas que l'IA Run & Bun anticipe tous ces déclenchements, ni que le scoring emploie les mêmes probabilités.
+- `applyEntryHazards` contient Stealth Rock, Spikes, Toxic Spikes et Sticky Web, avec immunités simplifiées (Magic Guard, Flying/Levitate, types Poison/Steel) et un tableau d'efficacité Rock limité. Il s'agit d'un sous-ensemble, non d'une implémentation exhaustive de toutes les interactions d'entrée Gen 9.
+- Le Post-KO switch-in du planner réutilise le barème déjà étudié, compare les scores des remplaçants et conserve le premier en cas d'égalité dans l'ordre d'équipe ; cela reste une reconstruction communautaire et non une preuve runtime indépendante.
+
+### 11.27.5 — Ce qui relève réellement du scoring IA
+- Le guide Croven 1.07 décrit des règles de score directement liées aux objets/capacités : Trick/Switcheroo selon l'objet tenu (Toxic Orb, Flame Orb, Black Sludge, Iron Ball, Lagging Tail, Sticky Barb), Rest selon baies/capacités/synergies, Belly Drum tenant compte de Sitrus Berry, Focus Energy/Laser Focus selon Super Luck/Sniper/Scope Lens/high-crit, et plusieurs filtres d'immunité/état.
+- Ces branches doivent rester dans la matrice de scoring par move et être extraites à partir du guide, pas déduites des routines du Battle Planner.
+- Les effets de fin de tour peuvent influencer les prédicats de survie/récupération, mais le guide ne donne pas une formule générale de valorisation de chaque effet résiduel. Ne pas inventer de bonus de score pour Poison Heal, Leftovers, Aqua Ring, Grassy Terrain, etc.
+
+### 11.27.6 — Gaps et conséquences pour les deux profils
+- La reconstruction communautaire présente des incohérences documentaires et des approximations ; elle ne peut servir d'oracle pour Type 2.
+- Type 2 : documenter les interactions d'objets/capacités explicitement mentionnées par le guide, avec leurs conditions et leur place dans le score ; maintenir séparément la simulation Gen 9 des effets de fin de tour, les prédicats K.-O./survie et la décision IA. Les interactions non décrites restent UNKNOWN ou GEN9_REVIEW.
+- Type 1 : aucune réduction décidée dans cette passe ; attendre que la référence Type 2 soit suffisamment complète.
+- Statut : SOURCE_PARTIAL pour les familles guide/objet ; RECONSTRUCTION_DIVERGENCE pour README/code ; GEN9_REVIEW pour ordre, Snow et interactions résiduelles ; aucun comportement runtime validé.
+- Aucun code, test, benchmark ou fixture exécuté.
