@@ -757,3 +757,62 @@ Ne pas conclure que le bonus de vitesse +3 s'ajoute automatiquement au K.-O. rap
 - Les références URL et repères de section ci-dessus sont enregistrés ; l'archivage d'une copie stable/empreinte du document source reste souhaitable pour la reproductibilité documentaire.
 
 **Disposition V1 :** meilleur dégât, bonus génériques de K.-O., liste des exceptions, valeurs explicites Relic Song/Future Sight, exemple Pursuit lent, Fell Stinger, Rollout et branches Recovery sont confirmés comme transcriptions du guide 1.07 consulté. Les cas de cumul non résolus, les seuils aux frontières, les données Sunset Arise, les choix P1 et le runtime demeurent non validés.
+
+
+## 17. Audit des branches non offensives — preuves documentaires V1
+
+**Source consultée :** guide public *Pokémon Run and Bun (1.07) AI document*, attribution Croven, [copie Scribd](https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07) et copie indexée sous le titre *Run and Bun AI Strategy Guide* ([Scribd](https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07)). Les deux pages exposent du texte concordant sur plusieurs familles. Elles ne constituent pas deux sources indépendantes : elles semblent être des copies/présentations du même guide. Les statuts ci-dessous portent sur la transcription publique, pas sur le runtime ni sur Sunset Arise.
+
+### 17.1 Registre des familles et des règles observables
+
+| Famille | Règle / score rapporté dans le guide | Filtre / dépendance rapporté | État documentaire et réserve |
+|---|---|---|---|
+| Protection (Protect / King's Shield) | Base +6 ; -2 si l'IA subit certains dégâts/statuts persistants ; +1 si la cible en subit ; -1 au premier tour de sortie hors doubles | Refus si dégâts secondaires mettent K.-O. ; après Protect au tour précédent, 50 % de refus ; après deux tours consécutifs, refus | SOURCE_VERIFIED pour transcription ; frontières et interactions de format non testées |
+| Pièges d'entrée (Stealth Rock, Spikes, Toxic Spikes) | Premier tour de sortie : +8 (25 %)/+9 (75 %) ; sinon +6 (25 %)/+7 (75 %) | -1 si le piège correspondant est déjà présent | SOURCE_VERIFIED ; conditions d'entrée et disponibilité de move à vérifier dans contenu Gen 9 |
+| Sticky Web | Premier tour : +9 (25 %)/+12 (75 %) ; sinon +6 (25 %)/+9 (75 %) | Le guide présente ce score comme branche dédiée | SOURCE_VERIFIED ; applicability/content non prouvée |
+| Tailwind | +9 si l'IA ou son partenaire est plus lent qu'un Pokémon joueur sur le terrain ; sinon +5 | Dépend du champ en doubles | SOURCE_VERIFIED ; portée exacte du test et durée non vérifiées |
+| Trick Room | +10 si l'IA ou son partenaire est plus lent qu'un Pokémon joueur ; sinon +5 ; -20 si déjà active | État de terrain et partenaires | SOURCE_VERIFIED ; ordre des conditions à préserver |
+| Helping Hand / Follow Me | +6 | Refus si le partenaire utilise aussi cette action ou une attaque de statut | SOURCE_VERIFIED ; interaction exacte des cibles et priorité moteur inconnues |
+| Coaching | +6, augmentations basées sur les stages Attaque/Défense du partenaire ; +1 aléatoire rapporté ~80 % | Doubles uniquement ; partenaire sans Contrary ; sinon -20 | SOURCE_VERIFIED ; arrondis, plafonds et compatibilité de capacités non validés |
+| Statuts paralysants (Thunder Wave, Stun Spore, Glare, Nuzzle) | +8 si une condition tactique (seuil de vitesse après paralysie, Hex/flinch, cible infatuée/confuse) est vraie ; sinon +7 | Immunités, statut existant et effets de terrain relèvent aussi du filtre d'inutilité général | SOURCE_VERIFIED pour liste/score ; conditions exactes de statut à valider |
+| Toxic | Base +6 ; dans ~38 % des cas sans K.-O., branche conditionnelle au poison et PV cible >20 %, puis +1 ou +2 selon moves/talent IA ; ~62 % sans bonus | Cible empoisonnable ; bonus lié à Hex, Venom Drench ou Merciless | SOURCE_VERIFIED pour valeurs transcrites ; opérateur du seuil, tirage et indépendance RNG à vérifier |
+| Setup général | -20 si la cible peut K.-O. l'IA (sauf Sturdy/Sash actif) ; -20 contre Unaware, avec exceptions explicites | Dépend de l'ensemble des attaques visibles et du calcul K.-O. | SOURCE_VERIFIED pour la règle publiée ; les exceptions exactes et le calcul Gen 9 restent à confirmer |
+| Setup offensif / défensif spécialisé | Plusieurs moves ont des scores dédiés et des modificateurs selon incapacité, survie, menace 2HKO/K.-O., stages et nature des attaques adverses | La classification dépend du movepool adverse et de la catégorie de move | SOURCE_VERIFIED au niveau transcription partielle ; ne pas réduire ces branches à « setup général » |
+| Taunt | +9 dans des cas précis (notamment Trick Room adverse inactive ; autre cas lié à Defog/Aurora Veil/vitesse dans le guide) ; sinon +5 | Cible et états du terrain | SOURCE_VERIFIED ; la seconde condition est à contrôler sur passage complet avant implémentation |
+| Encore | +7 si l'IA est plus rapide et le move adverse est « encouragé » ; si plus lente +6 (50 %)/+5 (50 %) | Refus si cible déjà sous Encore ou premier tour de sortie ; dépend du dernier move adverse | SOURCE_VERIFIED ; liste de moves encouragés non exhaustive |
+| Counter / Mirror Coat | Base +6 ; bonus conditionnels +2 ; pénalités probabilistes -1 dans certains cas | Dépend du type de dégâts adverses, Sturdy/Sash, PV et vitesse | SOURCE_VERIFIED ; matrice de types et calcul de K.-O. non exhaustifs |
+| Explosion / Self-Destruct / Misty Explosion / Memento | Branches probabilistes dépendant des seuils PV IA (<10, <33, <66 %) ; Memento a des scores propres | Refus si immunité ou certaines configurations de dernier Pokémon ; Memento ne s'utilise pas si dernier Pokémon | SOURCE_VERIFIED ; opérateurs de seuil, exclusions et cas simultanés à confirmer |
+| Destiny Bond | +7 (~81 %)/+6 (~19 %) si rapide et menacé ; +5/+6 à 50/50 si lent | Dépend du calcul de vitesse et de la menace K.-O. | SOURCE_VERIFIED ; seed/corrélation RNG inconnues |
+| Switch volontaire | filtre de moves inutiles, condition de remplaçant survivant, actif non sous 50 %, puis 50 % de switch | Le guide 1.07 indique single battles only ; doubles sans switch sauf cas niche | SOURCE_VERIFIED pour la description de ce guide ; un autre texte indexé rapporte un bug de sélection du remplaçant. Ne pas fusionner les variantes sans versionnement. |
+
+### 17.2 Récupération — transcription affinée et probes conservées
+
+Le guide indique les pourcentages de soin utilisés par la routine de décision : récupération standard 50 %, météo 67 %, Rest 100 %. La routine renvoie False si l'IA est Toxic ou si l'adversaire inflige au moins autant de dégâts que le soin prévu. Ensuite :
+- si l'IA est plus rapide : si l'adversaire peut la mettre K.-O. avant le soin mais plus après, True ; sinon, sous 66 % et au-dessus de 40 %, True/False à 50/50 ; sous 40 %, True ;
+- si l'IA est plus lente : sous 70 %, True à 75 %/False à 25 % ; sous 50 %, True ;
+- sinon False par défaut.
+Le move de récupération reçoit +7 si la routine renvoie True, +5 sinon ; refus à PV max (-20) ou à 85 % et plus (-6). Les soins solaires recalculent avec 50 % si le soleil n'est pas actif ou si la première routine échoue. Rest a des bonus conditionnels liés aux moyens de se réveiller.
+
+**Probes sans oracle :** valeurs exactement égales à 40/50/66/70/85 %, PV entiers/arrondis, Toxic et dégâts égaux au soin, priorité/égalité de vitesse, soin météo sans soleil, interactions Rest/objets/talents. Le texte « below/above » ne justifie pas d'inventer le résultat à la frontière.
+
+### 17.3 Distinguer score, éligibilité et sélection
+
+Le guide décrit explicitement un score pour les actions, mais aussi des refus catégoriques (-20 ou « never used ») et des filtres généraux de moves inutiles. Le modèle de données B5 doit donc conserver au minimum :
+1. action candidate et cible(s) possibles ;
+2. éligibilité et raison d'exclusion ;
+3. branche tactique identifiée ;
+4. score de base et composantes conditionnelles/probabilistes typées ;
+5. classement et départage.
+Un score +6 observé dans une famille ne signifie pas que l'action est nécessairement disponible ou choisie. En doubles, le score peut dépendre du partenaire, de chaque cible et de la projection d'état du terrain.
+
+### 17.4 Gaps et décisions
+
+- Le guide est explicitement non exhaustif ; ses « bad move cases » ne sont pas tous listés.
+- Les deux pages Scribd sont des copies du même document, pas des corroborations indépendantes.
+- Les seuils et probabilités sont des transcriptions ; leur RNG, leur ordre d'évaluation et leurs corrélations ne sont pas établis.
+- Plusieurs règles mentionnent des moves, talents, objets ou mécaniques dont la disponibilité dans Sunset Arise Gen 9 n'est pas confirmée.
+- Les règles doubles nécessitent le scheduler B2, l'état conjoint partenaire/cible et la validation des interactions de terrain.
+- P1 doit décider quelles familles entrent dans le profil inspiré et définir le périmètre du profil fidèle documentaire. P2 ne choisit pas ces politiques.
+- Le statut SOURCE_VERIFIED signifie uniquement que la règle est visible dans le guide consulté ; il ne signifie ni OWNER_APPROVED, ni CONTENT_VERIFIED, ni ENGINE_READY.
+
+**Disposition :** registre documentaire non offensif V1 ajouté. Aucun poids, seuil ou comportement nouveau n'est proposé pour Sunset Arise ; aucun scénario de combat artificiel, test, benchmark ou exécution runtime n'a été créé.
