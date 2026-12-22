@@ -528,3 +528,9 @@ Le guide confirme l'évaluation des couples move-cible en doubles mais ne décri
 ### 36. Immunités, objets, statuts et dégâts résiduels (22 décembre 2026)
 
 La reconstruction ai.ts contient un helper de létalité résiduelle pour Burn/Poison/Toxic et Sand/Hail, avec immunités météo ciblées ; Protect est refusé -20 si ce helper indique un K.-O. ou si Protect a été utilisé deux tours de suite. Ce helper n'inclut pas explicitement Leech Seed/Curse/Perish/Yawn, mais des booléens protectIncentive/protectDisincentive arrivent d'ailleurs : ne pas conclure à leur absence runtime. Le module applique aussi -50 Powder contre Grass/Overcoat/Safety Goggles, -40 aux status moves si cible déjà statusée, -20 Leech Seed contre Grass et -50 First Impression hors premier tour. Ce sont des filtres de reconstruction, pas des règles Type 2 confirmées. Priorité +11 et filtre Psychic Terrain -40 sont codés, avec différence de traitement pour Grassy Glide. Voir matrice §11.25 ; aucun test exécuté.
+
+
+
+### 37. Dégâts, critiques, multi-coups et validation des tests (22 décembre 2026)
+
+Le calculateur communautaire forme des combinaisons cartésiennes de jets de dégâts, tronque les dégâts aux PV cibles, puis transforme le meilleur jet en +6/+8 selon 80/20 ; les égalités de maximum sont réparties dans sa propre distribution. Les critiques restent explicitement unresolved dans le README : le code ajoute seulement +1/50 % aux moves high-crit super efficaces et contient un correctif approximatif des jets critiques entrants. Les multi-coups ordinaires sont multipliés par un nombre fixe (2 ou 3/5 Skill Link), tandis que Triple Axel est spécial ; le README reconnaît Pin Missile/multi-hit à corriger et Triple Axel/Triple Kick fragiles. Les tests unitaires existants contrôlent surtout la cohérence interne des distributions, pas la fidélité au jeu. Le harness utilise Generation 8 pour les dégâts ; cela ne prouve pas la génération du runtime. Voir matrice §11.26. Aucun test exécuté.
