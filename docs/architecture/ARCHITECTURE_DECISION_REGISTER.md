@@ -143,7 +143,7 @@ L'ordre ci-dessous évite de choisir un outil avant de connaître les contrainte
 2. **Consolider les audits IA2 reçus** : moteur/workflow et faisabilité multijoueur ; exploiter la vérification croisée sans confondre preuve documentaire et test pratique.
 3. **Comparer les contraintes éliminatoires** : workflow iPhone, Web mobile, APK, systèmes de jeu, réseau, licence, coûts et maintenance.
 4. **Définir une architecture de référence indépendante des fournisseurs** : responsabilités client, noyau de règles, stockage local, services en ligne et flux de données.
-5. **Prendre DEC-24 comme référence de travail provisoire** : GDevelop côté client, Nakama côté services en ligne, Showdown comme candidat à adaptation du simulateur de combat.
+5. **Prendre l'orientation Phaser comme référence actuelle du moteur client** : Phaser + TypeScript, avec séparation des systèmes métier. Le backend (dont Nakama) et le moteur de combat (dont l'étude Showdown) restent des décisions séparées et non validées.
 6. **Faire arbitrer les compromis encore ouverts** : joueurs/session, hors ligne, versions minimales, budget et Bluetooth.
 7. **Préparer les preuves ciblées** avec critères d'acceptation mesurables ; ne pas les exécuter avant autorisation spécifique.
 8. **Présenter les résultats et risques au propriétaire** pour validation technique finale.
