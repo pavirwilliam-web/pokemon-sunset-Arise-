@@ -459,3 +459,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / tranche 12, capacités non offensives :** ajout matrice §11.44, brief §54, addendum P1.17. Analyse du score par défaut +6 et distinction filtre d'utilité / score / interdiction / sélection. Documentation des hazards, Protect, écrans, Tailwind/Trick Room, Follow Me/Helping Hand/Coaching, Fake Out, Taunt/Encore, statuts et RNG, setup par famille, Contrary, et recovery avec fonction « should recover » indépendante. Guide Run & Bun 1.07 explicitement non exhaustif et bogué sur certains checks ; règles non approuvées pour Sunset Arise. B5-DEC-01..09 restent ouvertes ; aucun code/test/benchmark exécuté ; aucun fichier P2 modifié.
+
+
+- **2026-12-22 — P1.11 / tranche 13, doubles et coordination :** ajout matrice §11.45, brief §55 et addendum P1.17. Documentation du scoring action-cible, interactions partenaire (Séisme/Magnitude, priorités + Weakness Policy, Fling, Role Play, Coaching, Follow Me/Helping Hand), contrôle de vitesse et moves spread. Confrontation aux cartes Juan, Phoebe, Glacia et Drake Double. Divergence documentaire switch en double enregistrée SOURCE_CONFLICT / UNKNOWN. B5-DEC-01..09 restent ouvertes ; aucun code/test/benchmark exécuté ; aucun fichier P2 modifié.
