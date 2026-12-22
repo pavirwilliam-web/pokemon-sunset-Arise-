@@ -384,3 +384,18 @@ Le départage Post-KO par ordre d'équipe appartient à la sélection d'un rempl
 4. Les deux profils conservent leurs frontières d'information approuvées ; la connaissance de l'équipe complète par le profil fidèle ne donne accès ni aux commandes futures ni aux tirages cachés.
 
 **Statut :** matrice §11.14 et brief §24 documentés ; principe de départage aléatoire SOURCE_VERIFIED au niveau de la transcription, détails RNG/scheduler UNKNOWN. P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Contenu Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
+
+
+## 25. Complément IA2 — contrôle croisé B2 et scheduler P2.10 (22 décembre 2026)
+
+Le contrôle du document B2 `GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md` §9 confirme que « en cas d'égalité, le protagoniste est considéré comme perdant » concerne l'égalité de l'issue du combat. Le même paragraphe indique qu'un K.-O. simultané est possible. Aucun des deux énoncés ne définit une égalité de score IA, une égalité de vitesse ou l'ordre d'exécution des actions.
+
+La revue en lecture seule de `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` §§9.2–9.4 et de `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` confirme que le scheduler tactique B2 n'est pas spécifié en totalité. L'artefact B2 attendu doit couvrir les catégories d'actions, leurs précédences, les fenêtres et le verrouillage des choix par acteur/côté, la résolution simultanée, priorité/vitesse/égalité, consommation RNG, doubles, switch/entrée, réactions et précédence terminale.
+
+**Conséquences pour l'arbitrage :**
+1. Ne pas confondre égalité de résultat de combat, égalité de vitesse et égalité de score IA.
+2. Ne pas déduire l'ordre d'action du cas de K.-O. simultané.
+3. Garder la sélection IA B5 et le scheduler B2 comme deux responsabilités distinctes ; aucune règle standard de simulateur n'est importée.
+4. Le contrôle P2 est strictement documentaire et en lecture seule ; aucun document P2 n'a été modifié.
+
+**Statut :** matrice §11.14.6 et brief §25 documentés ; la cohérence B2/P2.10 confirme les limites de preuve déjà consignées. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code, fixture, benchmark ou test moteur exécuté.
