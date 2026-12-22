@@ -296,3 +296,13 @@ La matrice B5 §11.17 précise qu'un maximum de score par couple move-cible ne s
 Un double ciblage peut être rationnel pour sécuriser un K.-O. sous dégâts variables, effets de survie ou incertitude d'ordre. Il ne devient redondant qu'au regard d'un état précis où le premier coup garantit l'élimination et où une cible alternative pertinente existe. Aucun mécanisme du guide ne compare explicitement ces résultats combinés.
 
 **Statuts :** SOURCE_VERIFIED pour la sélection du meilleur couple move-cible ; UNKNOWN pour l'indépendance, la séquentialité, la réservation, l'optimisation conjointe et la replanification ; INFERENCE_LIMIT pour toute attribution d'une politique anti-double-ciblage au seul scoring local. Aucun profil Sunset Arise n'est arbitré par cet addendum. Aucun fichier P2 modifié ; aucun test ou benchmark exécuté.
+
+### Addendum P1.11 — reconstruction exhaustive avant différenciation (22 décembre 2026)
+
+L'orientation du propriétaire établit un ordre de conception : reconstruire d'abord la référence Run & Bun 1.07, puis dériver le profil moins difficile par retraits/atténuations explicites. Le Type 2 vise la fidélité documentaire maximale ; le Type 1 est un différentiel contrôlé ; aucun troisième profil.
+
+Le guide Croven 1.07 avertit qu'il n'est pas exhaustif. L'index Atlas répertorie d'autres ressources, dont le Post-KO. Le dépôt communautaire rnb-calc-ultimate expose une reconstruction ai.ts (~2 600 lignes), utile comme source secondaire à comparer, mais non certifiée comme runtime original. Les sources doivent être hiérarchisées et les copies du même guide ne doivent pas être comptées comme corroborations indépendantes.
+
+La matrice B5 §11.18 fixe les domaines à couvrir, le schéma de fiche atomique et les statuts de preuve. Toute lacune reste UNKNOWN ; toute déduction reste INFERENCE_ONLY ; les probabilités, filtres, additions, overrides, exclusions et portées simple/double doivent être distingués.
+
+**Contrôle de cohérence :** aucune simplification Type 1 ne doit être choisie avant que la règle de référence correspondante soit documentée ; aucune règle non documentée ne doit être inventée pour le Type 2. Aucun fichier P2 modifié, aucune implémentation, fixture, benchmark ou test moteur effectué.
