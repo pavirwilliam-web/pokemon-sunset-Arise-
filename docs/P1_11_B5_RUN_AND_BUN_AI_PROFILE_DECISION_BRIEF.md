@@ -697,3 +697,23 @@ Couverture ajoutée : Primordial Sea, Swift Swim, Hydration, attaques potentiell
 **Bilan de registre :** quarante-deux fiches Boss/partenaire couvrent désormais les cartes Boss publiées dans l'Atlas, y compris les variantes Rival, les lignes Tag Partner, les cartes standard/Double du Conseil 4 et Wallace. Les 436 noms désignent l'index de tous les dresseurs/fights, pas 436 Boss. La couverture des cartes Boss est documentaire ; elle ne signifie pas que les formules, le scheduler, le RNG, les cibles, les priorités, les seuils ou le runtime sont reconstruits ou validés.
 
 P1.11 reste ouverte : la phase d'analyse documentaire des cartes Boss est substantiellement complétée, mais P1-11-B et B5-DEC-01 à 09 ne sont pas clôturés. Aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
+
+
+## 52. Nouvelle réconciliation des sources IA Run & Bun — implications B5-DEC-01 à 09 (22 décembre 2026)
+
+Deux sources complémentaires ont été retrouvées :
+- Guide IA Run & Bun 1.07 : https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07
+- Post-KO Switch-in AI : https://github.com/pranavmenonx/PokemonRunAndBunHelper/blob/main/Post-KO%20Switch-in%20AI.txt
+
+**Résultats les plus importants :**
+- B5-DEC-03 : +6 (80 %)/+8 (20 %) pour la meilleure attaque ; bonus KO lent +3, KO rapide +6 ; tie de vitesse considéré comme plus rapide ; capacités de snowball +1 ; critique à fort taux et super efficace +1 avec 50 % de probabilité.
+- B5-DEC-04 : base +6 pour les capacités non offensives, avant exceptions et filtres d'inutilité.
+- B5-DEC-05 : barème Post-KO discret +5/+4/+3/+2/+1/0/-1, plus bonus Ditto/Wynaut/Wobbuffet ; tie-break par ordre d'équipe.
+- B5-DEC-06 : Ditto +2 ; Wynaut/Wobbuffet +2 sous condition de vitesse/survie.
+- B5-DEC-07 : switch volontaire en simple sous conditions score ≤ -5, réserve répondant au test vitesse/survie, actif ≥50 % PV ; probabilité 50 %. Le guide signale un bug dans le test des réserves.
+- B5-DEC-08 : le guide détaillé décrit l'absence de switch volontaire en double, sauf cas rares/particuliers (ex. Perish Song).
+- B5-DEC-09 : égalités de score départagées aléatoirement.
+
+**Important :** ces règles sont documentées pour Run & Bun, pas validées dans Sunset Arise. Elles renforcent les options de référence, mais ne ferment aucun arbitrage. Il faut séparer jets de dégâts, bonus de KO, score de capacité, filtre d'utilité, Post-KO et switch volontaire. Les exceptions d'attaques (Explosion, Final Gambit, Relic Song, Rollout, Meteor Beam, Future Sight, moves de piégeage) doivent être traitées à part ; les probabilités doivent rester explicites. Le bug de switch ne doit pas être reproduit par défaut.
+
+**Bilan :** quarante-deux fiches Boss/partenaire transcrites ; couverture documentaire des cartes Boss consultées complétée. B5-DEC-01..09 restent ouverts pour Sunset Arise. P1.11 reste ouverte jusqu'à décision, mapping complet des exceptions, et validation des exigences de test. Aucun code ou test moteur exécuté.
