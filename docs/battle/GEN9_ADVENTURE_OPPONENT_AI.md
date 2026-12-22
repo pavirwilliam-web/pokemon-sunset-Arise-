@@ -313,3 +313,46 @@ Ces points relèvent de la configuration de contenu et de la validation techniqu
 - Présentation et version du fangame Pokémon Run & Bun : https://nuzlockeatlas.com/run-and-bun/
 
 Les sources de décompilation décrivent l'organisation et le comportement du code étudié ; elles ne constituent pas une autorisation de recopier leur code dans Sunset Arise ni une certification de conformité à toutes les versions commerciales.
+
+
+### 8.3 Contrat neutre de configuration des deux profils B5
+
+Les deux profils demandés (inspiré Run & Bun et cible fidèle à la documentation Run & Bun 1.07) doivent être représentés par des configurations explicites, versionnées et auditables. Cette section définit les dimensions de configuration, pas leurs valeurs. Elle ne valide aucun coefficient ni aucun comportement encore soumis à arbitrage dans le brief P1.11.
+
+Chaque configuration doit porter les champs suivants :
+
+| Champ | Contenu requis | Règle de validation |
+|---|---|---|
+| `profile_id` | Identifiant stable du profil | Unique dans le catalogue ; ne pas utiliser un simple libellé de difficulté. |
+| `profile_version` | Version immuable de configuration | Toute modification fonctionnelle crée une nouvelle version. |
+| `profile_intent` | `INSPIRED_SUBSET` ou `DOCUMENTED_FIDELITY_TARGET` | Décrit l'intention, sans affirmer une fidélité runtime. |
+| `source_manifest` | Références, versions, dates, sections et niveau de confiance des sources | Toute règle importée doit être traçable ; les sources secondaires restent identifiées comme telles. |
+| `applicability_scope` | Génération, format, mécaniques et contenu supportés | Une branche hors périmètre est explicitement non applicable, pas approximée silencieusement. |
+| `candidate_policy` | Filtres de légalité, d'utilité et motifs d'exclusion | Le filtre précède toujours le scoring ; l'autorité de combat revalide. |
+| `offensive_scoring` | Familles de bonus, opérateurs, valeurs, probabilités et règles de cumul | Chaque composante porte un type (`BASE`, `ADDITIVE`, `TOTAL_OVERRIDE`, `EXCLUSION` ou `CONDITIONAL_UNKNOWN`) et une provenance. Valeur non approuvée = absente/non résolue, jamais zéro implicite. |
+| `non_offensive_scoring` | Familles support, statut, soin, setup, hazards, protection et contrôle vitesse | Séparé du prédicat d'admissibilité et du filtre de soin. Les seuils inconnus restent non résolus. |
+| `post_ko_policy` | Routine de remplacement, critères et départage | Sous-système distinct du scoring d'action et du switch volontaire. |
+| `voluntary_switch_policy` | Filtre préalable, conditions, limites et exclusions | Ne pas confondre avec le choix Post-KO. |
+| `double_battle_policy` | Évaluation conjointe des couples action-cible, partenaire et synergies | Applicabilité déclarée par format et contenu. |
+| `information_policy_ref` | Référence vers la projection d'informations autorisées et les permissions de scouting | Par défaut, mêmes restrictions de confidentialité pour les deux profils ; aucune omniscience implicite. |
+| `tie_break_policy` | Politique d'égalité et domaine RNG autoritatif | Le flux RNG de test est contrôlable par le banc, jamais exposé à l'agent. |
+| `explanation_schema_version` | Version du format de trace explicable | La trace restitue faits, branches, composantes et provenance, jamais une chaîne de pensée privée. |
+| `approval_record` | Décisions P1/propriétaire applicables, périmètre et date | Un champ sans décision explicite reste `PENDING_OWNER`; l'absence d'approbation bloque son activation. |
+
+#### 8.3.1 Séparation des couches
+
+Le traitement doit rester ordonné et observable : (1) projection de l'information autorisée ; (2) génération des actions candidates ; (3) filtrage de légalité et d'inutilité ; (4) calcul des dégâts et couples action-cible si applicable ; (5) évaluation des branches et composantes ; (6) classement et départage ; (7) soumission au moteur autoritatif ; (8) trace d'audit. Les routines Post-KO et switch volontaire sont appelées par leurs propres points d'entrée et ne sont pas absorbées dans le score d'action.
+
+#### 8.3.2 États des paramètres
+
+Chaque paramètre ou branche doit porter un statut parmi `APPROVED`, `APPROVED_WITH_SCOPE`, `PENDING_OWNER`, `SOURCE_UNRESOLVED`, `CONTENT_UNCONFIRMED`, `ENGINE_DEPENDENT` ou `NOT_APPLICABLE`. Une valeur numérique ne peut être activée que si son approbation et son domaine d'applicabilité sont traçables. Une valeur absente ne signifie ni zéro, ni désactivation : son comportement de repli doit être défini par une règle approuvée avant activation.
+
+#### 8.3.3 Différentiel entre profils
+
+Les deux profils partagent le même pipeline de légalité, la même autorité moteur, la même frontière de confidentialité et le même schéma de trace. Les différences autorisées sont exclusivement celles déclarées dans leurs configurations approuvées : familles de branches retenues, paramètres de scoring, politiques Post-KO/switch/doubles et départage. Le profil inspiré ne doit pas être défini par une simple réduction arbitraire des scores ; le profil fidèle ne doit pas être déclaré exact au runtime sans preuve d'exécution comparative.
+
+#### 8.3.4 Gate d'activation
+
+Une configuration ne peut être activée pour une rencontre que si sa version est publiée, toutes les décisions nécessaires sont approuvées, le contenu satisfait les préconditions, la projection d'informations est autorisée et les contrats moteur requis sont disponibles. À défaut, la rencontre conserve le comportement général déjà approuvé ; elle ne bascule pas silencieusement vers un profil incomplet.
+
+**Statut :** contrat de configuration neutre/documentaire. Les champs sont définis, mais aucune valeur de profil, aucun coefficient, seuil, probabilité, politique de scouting ou résultat attendu n'est décidé par P2. Les arbitrages restent ceux du brief `P1_11_B5_RUN_AND_BUN_AI_PROFILE_DECISION_BRIEF.md`.
