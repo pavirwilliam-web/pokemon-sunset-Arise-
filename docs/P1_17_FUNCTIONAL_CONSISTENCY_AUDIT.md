@@ -338,3 +338,9 @@ Contrôle statique de calc/src/ai.ts (SynchEleven/rnb-calc-ultimate, SHA f60db12
 ### Addendum P1.11 — hazards et soutien doubles
 
 La comparaison guide Croven / reconstruction confirme une bonne correspondance des distributions de base des hazards, mais révèle une couverture doubles faible dans le calculateur communautaire : Coaching, Helping Hand et Follow Me y sont neutralisés ; Tailwind/Trick Room ignorent le partenaire ; les synergies Fling, Role Play, Weakness Policy et Earthquake/Magnitude ne sont pas opérationnelles dans les blocs examinés. Ce constat décrit la reconstruction, pas le runtime. Les règles doubles explicitement écrites dans le guide restent la référence Type 2 ; coordination/scheduler demeure UNKNOWN. Voir matrice §11.22. Aucun test/benchmark.
+
+
+
+### Addendum P1.11 — récupération et switching
+
+La comparaison statique de ai.ts identifie une divergence solaire : code provisoire à 100 % contre 67 % dans le guide. La logique standard de récupération et Rest concordent globalement avec les seuils/probabilités du guide ; les arrondis entiers du code ne sont pas documentés comme comportement runtime. Memento concorde sur seuils et probabilités. Taunt est concordant sur ses deux conditions +9 ; Encore garde un cas non défini (IA plus rapide sans incitation). La restriction du switch volontaire aux Singles diverge entre copies du guide et reste SOURCE_CONFLICT. Voir matrice §11.23. Aucun test/benchmark.
