@@ -537,3 +537,14 @@ Points de vigilance :
 La règle de switch double est en conflit entre deux copies : l'une expose les conditions génériques, l'autre limite le switch normal aux simples, sauf rares exceptions. Maintenir SOURCE_CONFLICT / UNKNOWN plutôt que d'arbitrer sans code.
 
 **Risque d'architecture :** choisir d'abord un move puis une cible ne reproduit pas nécessairement le scoring de tous les couples move-cible. Les synergies partenaire et immunités changent le classement. Aucun test runtime ni validation Sunset Arise ; B5-DEC-01..09 restent ouverts.
+
+
+### Addendum — séparation priorité / K.-O., ciblage allié et spread
+
+Le guide 1.07 formule deux règles prioritaires distinctes : +6 de bonus de K.-O. si l'attaque prioritaire tue alors que l'IA est plus lente ; +11 additionnels sur tous les moves offensifs prioritaires si l'IA est plus lente et menacée de K.-O. par la cible. Un score calculé doit donc conserver les deux motifs séparément, sans les fusionner ni les oublier. Si le move est aussi le meilleur dégât, la base +6/+8 peut s'ajouter ; le maximum conditionnel des trois couches est +23/+25 avant autres bonus.
+
+Le +1 en double pour attaque spread n'est pas générique : il est décrit pour Icy Wind/Electroweb et certaines réductions garanties Atk/SpA, seulement hors branche meilleure attaque. Earthquake/Magnitude et les priorités + Weakness Policy montrent des cas de ciblage/impact partenaire, mais ne constituent pas une politique globale de friendly fire.
+
+Le guide ne précise pas Dragon Darts, l'agrégation de valeur multi-cible, la représentation interne des moves spread ni la génération des cibles légales. Ne pas supposer qu'un move spread reçoit un score additionné sur les cibles touchées. Maintenir ces points UNKNOWN.
+
+**Risque de cohérence :** un moteur qui fusionne les deux bonus priorité/K.-O. ou généralise le bonus spread à toutes les attaques produirait des écarts ; un moteur qui ne distingue pas cible alliée et cible adverse manquerait les synergies Weakness Policy et les pénalités Earthquake. Pas de validation runtime ; B5-DEC-01..09 restent ouverts.
