@@ -72,3 +72,15 @@ Constats visibles :
 **Conséquence pour Sunset Arise :** comparer cette hiérarchie (fond, grille, sélection, aide contextuelle, commandes) à la composition de la reproduction Montmoguri avant de conclure sur les composants manquants. Les cinq PNG communs inspectés ne constituent pas, à eux seuls, cette grille complète ; il faut retrouver les ressources et la composition propres à la démo de menu si elles existent dans le pack.
 
 La capture officielle est une référence de comparaison uniquement, pas une ressource autorisée à importer. La galerie Montmoguri accessible répertorie les composants communs et la démo Message Box, mais aucune démo complète du menu principal n'a encore été identifiée dans la liste consultée.
+
+## Contrôle ciblé — popup de carte
+
+Ressource : `assets/ui/galar/montmoguri/graphics/map_popup/swsh.png`.
+
+- Fichier PNG présent dans le pack ; dimensions relevées lors de l'inspection précédente : **112 × 32 px**.
+- Il s'agit d'un élément graphique horizontal pixelisé, avec une zone rouge/rose et un motif diagonal sur sa partie gauche.
+- La ressource est conservée dans la famille Galar. **Sa fonction exacte dans l'interface n'est pas encore confirmée par une démonstration consultée** : ne pas la réduire arbitrairement à un simple bandeau, ni lui attribuer un rôle d'écran ou de notification sans preuve.
+- Avant intégration, il faudra retrouver son contexte d'affichage, déterminer si le graphisme se répète ou s'étire, identifier les états éventuels et vérifier son association aux transitions de carte.
+- Pour le navigateur et Android, conserver les pixels nets, définir une zone d'affichage responsive et prévoir une zone tactile uniquement si la fonction confirmée implique une interaction.
+
+**Statut :** fichier et dimensions consignés ; rôle fonctionnel et assemblage encore à confirmer. Aucune fonction n'est décidée sur la seule apparence du PNG.
