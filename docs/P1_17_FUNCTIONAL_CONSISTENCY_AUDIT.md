@@ -570,3 +570,18 @@ Le code consomme des résultats de calcul de dégâts et leur `damageRolls()`, c
 Le README reconnaît des limites : défauts sur certains statuts et bonus K.-O. de moves de baisse, multi-coups à compléter, checks Explosion/Final Gambit/Rollout à revoir, plusieurs moves incomplets, et couverture doubles largement TODO. Ces défauts ne doivent pas être attribués au runtime original. Une implémentation secondaire n'est ni une preuve d'exécution ni un oracle fiable sur les branches non finies.
 
 **Risque de cohérence évité :** confondre le modèle probabiliste d'un calculateur avec le comportement RNG du jeu ; considérer les résultats de dégâts pré-calculés comme une preuve de la formule runtime ; ou généraliser ses bugs à Run & Bun. Matrice B5 §11.48 et brief §58 séparent désormais preuve descriptive, implémentation secondaire et runtime inconnu. Aucun test/build/benchmark de ce dépôt ni test moteur exécuté ; P1.11 et les neuf décisions B5 restent ouvertes ; aucun code ou fichier P2 modifié.
+
+### Addendum — confrontation détaillée des handlers IA communautaires (P1.11 tranche 17)
+
+La lecture statique de calc/src/ai.ts approfondit le constat de la tranche 16. Le prédicteur communautaire construit des distributions de dégâts et applique des handlers de K.-O., priorité, setup, statut, soin et protection, mais plusieurs branches sont explicitement incomplètes ou hypothétiques.
+
+Points de cohérence :
+- **K.-O. / priorité :** les bonus +6/+3 et le +11 défensif sont codés dans des chemins séparés ; le code assimile toutefois une égalité de vitesse à « IA plus rapide » (>=). Ne pas substituer cette hypothèse à la règle du guide.
+- **Multi-coups :** Dragon Darts est répertorié comme deux coups, mais le calculateur signale lui-même que les dégâts multi-coups nécessitent une mise à jour. Les listes fixes ne démontrent pas la distribution runtime.
+- **Exceptions :** les K.-O. Explosion/Final Gambit/Rollout sont explicitement déclarés à revoir. Un handler Final Gambit ne résout pas le problème général.
+- **Setup / statut :** Tail Glow porte un TODO de test ; Sleep Talk est supposé/incomplet ; Flame Charge est une hypothèse ; le README déclare un défaut de scoring des statuts et des bonus K.-O. erronés possibles sur certaines baisses de stats.
+- **Soin / météo :** Morning Sun/Synthesis/Moonlight utilisent encore une approximation 100 % en soleil ; README confirme que la fraction est erronée.
+- **Protection / doubles :** Protect porte un TODO doubles ; Tailwind, Trick Room, Helping Hand, Follow Me et Coaching sont simplifiés, pénalisés ou non implémentés en double. Le README compte environ quinze TODO doubles.
+- **Post-KO :** le prédicteur n'établit pas la logique Post-KO/switch volontaire documentée ; l'affichage déterministe du Battle Planner ne doit pas être confondu avec le score de switch.
+
+Le guide 1.07 demeure la source descriptive de premier rang. Le dépôt communautaire est une implémentation secondaire utile pour produire des cas limites, non un oracle. Les divergences de copies du guide et les zones sans règle explicite restent ouvertes. Aucun test/build/benchmark ni test moteur n'a été exécuté ; aucune règle Sunset Arise adoptée ; P1.11 et B5-DEC-01..09 restent ouverts ; aucun code/P2 modifié.
