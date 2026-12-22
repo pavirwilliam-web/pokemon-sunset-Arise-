@@ -520,3 +520,20 @@ L'audit identifie plusieurs risques de confusion :
 - doubles : soutien, Tailwind, Trick Room et Coaching dépendent de l'état du partenaire.
 
 **Risque d'implémentation :** un moteur qui classe toutes ces capacités à +6 et applique ensuite une heuristique générique perdrait les conditions d'utilité, les probabilités, les blocages et les interactions partenaire. À l'inverse, appliquer un filtre générique de setup à tous les boosts serait faux (exceptions listées par le guide). Aucun de ces détails n'est encore une décision Sunset Arise. Source non exhaustive / bugs signalés ; B5-DEC-01..09 restent OPEN ; pas de validation runtime.
+
+
+### Addendum — cohérence des branches doubles et choix action-cible
+
+Le guide 1.07 et sa synthèse Atlas établissent une évaluation par couple capacité + cible possible. Un état de score cohérent doit inclure acteur, cible, partenaire, adversaires, immunités, objets et effets de terrain.
+
+Points de vigilance :
+- les attaques de zone ne reçoivent pas toutes un bonus générique ; le +1 vise certains handlers précis (Icy Wind/Electroweb et attaques spread de réduction Atk/SpA) ;
+- Séisme/Magnitude ont des ajustements selon l'effet sur le partenaire, avec exclusion si celui-ci est immunisé ;
+- Fling et certaines priorités peuvent être évalués selon une synergie avec l'objet du partenaire ;
+- Follow Me/Helping Hand et Coaching intègrent une coordination partenaire ;
+- Tailwind/Trick Room évaluent les vitesses sur le terrain entier ;
+- les égalités entre couples action-cible sont aléatoires selon le guide.
+
+La règle de switch double est en conflit entre deux copies : l'une expose les conditions génériques, l'autre limite le switch normal aux simples, sauf rares exceptions. Maintenir SOURCE_CONFLICT / UNKNOWN plutôt que d'arbitrer sans code.
+
+**Risque d'architecture :** choisir d'abord un move puis une cible ne reproduit pas nécessairement le scoring de tous les couples move-cible. Les synergies partenaire et immunités changent le classement. Aucun test runtime ni validation Sunset Arise ; B5-DEC-01..09 restent ouverts.
