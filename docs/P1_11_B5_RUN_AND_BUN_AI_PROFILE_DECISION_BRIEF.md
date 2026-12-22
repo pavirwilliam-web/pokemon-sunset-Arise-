@@ -196,7 +196,7 @@ Les deux profils partagent les règles de combat Gen 9 retenues par Sunset Arise
 
 1. Le propriétaire doit confirmer le périmètre du profil inspiré : familles conservées, familles omises et éventuel niveau de simplification des branches.
 2. Le propriétaire doit confirmer si « fidèle » signifie fidélité au guide publié pour les branches applicables, ou s'il attend une preuve de fidélité au runtime original — cette seconde exigence nécessite un accès source/runtime actuellement absent.
-3. Le propriétaire doit arbitrer les neuf décisions B5-DEC-01 à 09 et P1-11-A/B ; aucune n'est considérée approuvée par cette revue.
+3. Le propriétaire doit arbitrer les neuf décisions B5-DEC-01 à 09 et P1-11-B. P1-11-A a depuis été approuvée avec portée limitée au profil Run&Bun-1.07-Documented-Fidelity (voir §15) ; elle n'est donc plus en attente.
 4. P3 doit confirmer les espèces, formes, moves, talents, objets et formats réellement présents avant de classer une branche comme applicable au contenu.
 5. Les seuils exacts, opérateurs aux frontières, ordre/corrélation RNG, cas Post-KO et branches divergentes doivent rester sans oracle tant que la preuve requise manque.
 
@@ -232,3 +232,10 @@ Cas spéciaux publiés : Ditto reçoit +2 ; Wynaut et Wobbuffet reçoivent +2 s'
 **Portée de fidélité :** la décision rapproche le profil fidèle de la règle d'information publiée dans le guide Run & Bun ; elle ne transforme pas le guide en preuve du runtime original et ne permet toujours pas de revendiquer une reproduction exacte de celui-ci.
 
 P1.11 reste ouverte : les neuf arbitrages B5-DEC-01..09 et P1-11-B ne sont pas résolus par cette réponse. Aucun code, fixture de combat, benchmark ou test runtime n'est autorisé ou déclaré réalisé par cet enregistrement.
+
+
+## 16. Matrice fonctionnelle P1 — couverture move par move (22 décembre 2026)
+
+IA2 a créé `docs/battle/B5_RUN_AND_BUN_FUNCTIONAL_COVERAGE_MATRIX.md` comme livrable fonctionnel P1 complémentaire aux artefacts P2. La matrice relie les branches offensives et non offensives du guide 1.07 à leurs filtres d'éligibilité, scores, cumuls, interactions simples/doubles, dépendances de contenu et preuves manquantes. Elle couvre également Post-KO, départage et la frontière d'information désormais décidée pour P1-11-A.
+
+La matrice ne duplique pas la trace de calcul ni le crosswalk P2 ; elle en consomme les résultats documentaires. Elle ne transforme aucune valeur en règle Sunset Arise. Les décisions B5-DEC-01..09 restent ouvertes ; P1-11-A est APPROVED_WITH_SCOPE pour le seul profil fidèle documentaire ; P1-11-B reste ouverte. Le roster/moves/talents/objets/formats de Sunset Arise n'étant pas confirmés par les sources de contenu, les branches restent CONTENT_PENDING jusqu'à preuve. Aucun code, fixture exécutable, benchmark ou test runtime n'a été créé/exécuté.
