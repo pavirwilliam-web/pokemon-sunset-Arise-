@@ -585,3 +585,17 @@ Points de cohérence :
 - **Post-KO :** le prédicteur n'établit pas la logique Post-KO/switch volontaire documentée ; l'affichage déterministe du Battle Planner ne doit pas être confondu avec le score de switch.
 
 Le guide 1.07 demeure la source descriptive de premier rang. Le dépôt communautaire est une implémentation secondaire utile pour produire des cas limites, non un oracle. Les divergences de copies du guide et les zones sans règle explicite restent ouvertes. Aucun test/build/benchmark ni test moteur n'a été exécuté ; aucune règle Sunset Arise adoptée ; P1.11 et B5-DEC-01..09 restent ouverts ; aucun code/P2 modifié.
+
+### Addendum — statuts, contrôle adverse et immunités (P1.11 tranche 18)
+
+La comparaison statique des branches statut et contrôle adverse confirme une concordance partielle entre le guide 1.07 et le calculateur, mais révèle des limites propres à l'outil secondaire.
+
+- Paralysie : handler +7/+8 et pénalité probabiliste -1 à 50 % ; filtres codés pour statut déjà présent, Limber et types Ground/Electric selon le move.
+- Brûlure : base +6, bonus à 37 % selon move physique côté joueur et Hex ; le code utilise les dégâts calculés comme proxy du moveset.
+- Sommeil : base +6, bonus probabiliste 25 %, refus pour certaines capacités d'immunité, statut existant et terrains Electric/Misty ; TODO doubles et liste de statusApplyingMoves incomplète.
+- Poison : base +6 et branche à 38 % ; Corrosion et types Poison/Steel codés. Le README reconnaît un bug de scoring sur cible déjà affectée.
+- Taunt : conditions +9 et score par défaut +5 concordent avec le guide ; le calculateur ajoute -40 si l'option cible déjà Taunted est active.
+- Encore : +7 rapide/encouragé ; +5 avec bonus +1 à 50 % si plus lent ; refus premier tour. Le code suppose +6 par défaut lorsque l'IA est rapide sans encouragement, cas que le guide ne détaille pas.
+- Immunités : les contrôles visibles sont spécifiques aux moves et ne constituent pas une matrice exhaustive. Magic Bounce, Safeguard et autres interactions ne peuvent être déclarés absents du runtime sur la seule base de cette lecture.
+
+Le guide reste SOURCE_DOCUMENTED et non exhaustif ; calculateur SECONDARY_IMPLEMENTATION ; runtime UNKNOWN. Séparer légalité, filtre d'utilité, score/bonus et filtre final. Aucun test/build/benchmark, aucune validation runtime, aucune modification du code ou de P2 ; P1.11 et B5-DEC-01..09 ouverts.
