@@ -105,3 +105,28 @@ Elles doivent faire l'objet d'un inventaire séparé et d'une lecture statique c
 - Les fichiers temporaires d'audit et les rapports d'Actions doivent être conservés avant leur expiration lorsqu'ils sont encore disponibles.
 
 **Conclusion :** l'objectif n'est pas de tout copier de Re:Union DX. Il est de produire une bibliothèque exhaustive et traçable de ce qui mérite d'être conservé, puis une sélection technique distincte de ce qui sera réellement utilisé dans Pokémon Sunset Arise.
+
+
+## 9. Résultat du premier audit Pokémon — 22 décembre 2026
+
+Le manifeste de staging a été relu directement. La catégorie automatique `01_POKEMON` contient 4 122 fichiers, mais elle n'est pas un inventaire des sprites de combat :
+
+- 1 547 icônes standard ;
+- 1 459 icônes shiny ;
+- 1 030 empreintes ;
+- 61 transitions EBDX ;
+- 25 éléments annexes (Pokédex, œufs, ombres, overlays et autres).
+
+**Correction essentielle :** les 7 224 fichiers du chemin source `Graphics/EBDX/Battlers/` sont classés à tort dans `07_COMBATS_EFFETS`. Ils doivent être audités dans la famille Pokémon, en séparant avant/arrière et variantes. Ce nombre ne correspond pas à 7 224 espèces ou formes complètes.
+
+Le manifeste révèle aussi 104 groupes de SHA-256 identiques dans la catégorie Pokémon (629 fichiers) et 896 groupes sur tout le staging (2 536 fichiers). Les doublons exacts doivent être signalés, pas supprimés automatiquement : certains noms peuvent désigner des variantes, tandis que plusieurs empreintes distinctes peuvent partager une même image.
+
+### État de décision
+
+- **Bibliothèque :** conserver les icônes, shiny, empreintes, transitions et Battlers comme candidats avec leur chemin source et leur hash.
+- **Usage jeu :** aucune promotion à ce stade. Les icônes seront comparées aux ressources Gen 9 déjà présentes ; les Battlers seront évalués après indexation des espèces/formes, des vues avant/arrière et des animations.
+- **Exclusion :** aucun fichier n'est exclu uniquement sur son nom ou sur un doublon ; les dépendances EBDX (scripts/plugins) restent hors import.
+
+Le contrôle de doublons avec le projet n'est pas encore terminé : il doit inclure tout `assets/` et `bibliotheque/`, en excluant `assets/reunion-dx/staging/` de la cible. La validation visuelle, dimensionnelle et la couverture officielle des formes restent ouvertes.
+
+Rapport détaillé : [REUNION_DX_ANALYSE_INVENTAIRE_SOURCE_COMPLET.md](REUNION_DX_ANALYSE_INVENTAIRE_SOURCE_COMPLET.md), section 9.
