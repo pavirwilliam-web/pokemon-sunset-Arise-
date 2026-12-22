@@ -411,3 +411,12 @@ Le registre `B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` a été étendu de quatre à 
 Le contrôle de cohérence interdit de fusionner ces éléments en une règle unique : la présence simultanée d'un move high-crit, d'une capacité et d'un objet critique ne prouve pas leur cumul ; Quick Draw + Quick Claw et Sturdy + Custap + Explosion demandent leurs propres conditions ; Ampharos-Mega ne révèle pas le déclencheur/ordre d'activation. Les formats des trois cartes restent UNKNOWN.
 
 **Statuts :** données des équipes SOURCE_VERIFIED via Atlas ; mapping des branches PARTIAL ; cumul, format, scheduler, RNG et runtime UNKNOWN. Sept cartes détaillées sur un index de 436 noms annoncé ; aucune complétude revendiquée. Aucun code/test/benchmark exécuté.
+
+
+### Addendum P1.11 — variantes Rival et Norman, troisième tranche du registre (22 décembre 2026)
+
+Le registre `B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` atteint onze cartes Boss détaillées avec trois variantes Rival Cycling Road (Sceptile/Blaziken/Swampert) et Leader Norman. Les variantes sont distinctes et ne sont pas fusionnées : la source Atlas indique qu'elle affiche les trois branches sans déterminer celle rencontrée dans une partie.
+
+Contrôle de cohérence : le set commun Indeedee (Psychic Surge, Light Clay, Expanding Force, écrans) n'établit pas à lui seul un format double ; les attaques de zone ne suffisent pas non plus à l'inférer. Norman fournit des cas de couverture pour Skill Link et les multi-coups, Relic Song, priorités, Huge Power, objets de survie/soin et Pidgeot-Mega. Les interactions restent séparées : terrain/écrans, dégâts de zone, multi-coups, critiques, K.-O., sélection et transformation.
+
+**Statuts :** données de sets SOURCE_VERIFIED via Atlas ; mapping PARTIAL ; branche Rival réellement rencontrée, format, cumul, ordre, scheduler et runtime UNKNOWN. Onze cartes détaillées sur 436 noms indexés annoncés ; extraction non exhaustive. Aucun code/test/benchmark exécuté.
