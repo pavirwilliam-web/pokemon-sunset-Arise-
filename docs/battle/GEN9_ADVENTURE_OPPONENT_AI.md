@@ -13,7 +13,7 @@
 1. En l'absence d'une règle personnalisée, l'IA suit le comportement d'aventure des jeux Pokémon de référence.
 2. L'IA doit choisir uniquement des actions réellement disponibles : attaque avec PP, changement légal, objet autorisé et disponible, ou autre action permise par la rencontre.
 3. L'IA ne reçoit aucun avantage artificiel : pas de PP supplémentaires, d'objets illimités, de statistiques modifiées sans règle de rencontre, ni d'informations auxquelles l'adversaire ne devrait pas avoir accès.
-4. Les décisions sont prises à partir de l'état réel du combat et des informations accessibles au profil d'IA. Une connaissance préalable de l'équipe complète du joueur (Pokémon, statistiques, attaques et talents), inspirée du modèle documenté dans Run & Bun, est une **option de profil avancé proposée**, et non une connaissance accordée par défaut à Sunset Arise. Elle reste désactivée tant que le propriétaire n'a pas confirmé si et comment un profil peut obtenir ces informations (par exemple par scénario ou scouting). En attendant cette décision, chaque profil ne peut exploiter que l'état courant du combat et les informations effectivement révélées ou explicitement accessibles selon les règles. Cette option, si elle est ultérieurement autorisée, ne modifie jamais les règles de combat.
+4. Les décisions sont prises à partir de l'état réel du combat et des informations accessibles au profil d'IA. La connaissance préalable de la composition complète de l'équipe du joueur (Pokémon, statistiques, attaques et talents), inspirée du modèle documenté dans Run & Bun, est autorisée par décision propriétaire du 22 décembre 2026 pour le seul profil « Run&Bun-1.07-Documented-Fidelity » dès le début du combat. Elle n'est pas accordée au profil « Run&Bun-Inspired », qui reste limité à l'état courant et aux informations révélées ou explicitement accessibles. Cette autorisation ne comprend ni les commandes futures/non résolues, ni la graine ou les tirages RNG cachés, ni les résultats futurs, ni les données privées sans rapport avec la composition de l'équipe. P1-11-B (scouting supplémentaire) reste à arbitrer. Cette différence d'information ne modifie jamais les règles de combat.
 5. Le niveau tactique varie selon le dresseur et la rencontre. Les profils les plus avancés doivent pouvoir exploiter l'ensemble des mécanismes tactiques documentés dans Run & Bun, sans être limités artificiellement aux décisions élémentaires.
 6. Les profils d'IA sont des paramètres de données de rencontre, séparés des données intrinsèques des Pokémon et de leurs attaques.
 7. Les combats simples restent le format normal. Les décisions propres aux combats doubles ne s'activent que pour les rencontres déclarées doubles dans B1.
@@ -232,17 +232,15 @@ L'IA ne doit jamais :
 
 Les seuils de décision et les pondérations restent des paramètres de profil à calibrer. Cette section relie le comportement fonctionnel de B5 à la règle déjà approuvée de B7 ; elle ne crée pas une nouvelle mécanique de transformation.
 
-### 8.2 Informations connues par l'IA — réserve à arbitrer
+### 8.2 Informations connues par l'IA — P1-11-A décidée, P1-11-B ouverte
 
-Le §1.4 présente la connaissance préalable de l'équipe complète du joueur (Pokémon, statistiques, attaques et talents) comme une option avancée proposée, inactive par défaut et soumise à décision du propriétaire. Le §10 interdit l'accès aux informations cachées ou non révélées. Il n'existe donc pas de droit d'accès général à l'équipe complète : seule une autorisation de scouting explicitement approuvée et déclarée dans les données de rencontre pourrait étendre les informations accessibles au profil concerné.
+Par décision explicite du propriétaire du 22 décembre 2026, le profil « Run&Bun-1.07-Documented-Fidelity » connaît la composition complète de l'équipe du joueur dès le début du combat (espèces/Pokémon, statistiques, attaques et talents), même si ces éléments n'ont pas encore été révélés en combat. Cette autorisation est limitée à ce profil.
 
-En attendant un arbitrage du propriétaire :
-- l'IA peut utiliser l'état courant du combat et les informations effectivement révélées ou visibles selon les règles de combat ;
-- aucune information future, commande non révélée, tirage aléatoire, contenu de sac non déclaré ou donnée cachée ne peut être déduite ;
-- l'utilisation d'un relevé complet de l'équipe du joueur (espèces, statistiques, attaques et talents, y compris non révélés) reste une option de profil avancé non activée par défaut ;
-- chaque rencontre devra préciser si un renseignement préalable/scouting donne accès à des informations supplémentaires, et lesquelles.
+Le profil « Run&Bun-Inspired » ne bénéficie pas de cette connaissance préalable : il utilise uniquement l'état courant du combat et les informations effectivement révélées ou explicitement accessibles.
 
-**Décision propriétaire requise :** confirmer si les profils tactiques avancés peuvent connaître l'équipe complète du joueur avant qu'elle soit révélée en combat, ou s'ils doivent rester limités aux informations déjà observées et aux données explicitement obtenues par scénario. Ce choix affecte l'équité et le niveau tactique, pas les règles de calcul du combat.
+Pour les deux profils, restent interdits : commandes futures ou non résolues, graine RNG, tirages cachés, résultats futurs et données privées sans rapport avec la composition de l'équipe. La connaissance de l'équipe n'accorde aucun pouvoir sur le moteur et ne modifie ni dégâts, précision, PP, statistiques, priorités ou règles de combat.
+
+**P1-11-B reste à arbitrer :** aucun scouting additionnel n'est implicite. Tout renseignement au-delà de la composition autorisée ci-dessus devra définir les champs précis, la source, le déclencheur, la portée et la durée de validité.
 
 ## 9. Hasard, reproductibilité et équité
 
@@ -356,3 +354,8 @@ Les deux profils partagent le même pipeline de légalité, la même autorité m
 Une configuration ne peut être activée pour une rencontre que si sa version est publiée, toutes les décisions nécessaires sont approuvées, le contenu satisfait les préconditions, la projection d'informations est autorisée et les contrats moteur requis sont disponibles. À défaut, la rencontre conserve le comportement général déjà approuvé ; elle ne bascule pas silencieusement vers un profil incomplet.
 
 **Statut :** contrat de configuration neutre/documentaire. Les champs sont définis, mais aucune valeur de profil, aucun coefficient, seuil, probabilité, politique de scouting ou résultat attendu n'est décidé par P2. Les arbitrages restent ceux du brief `P1_11_B5_RUN_AND_BUN_AI_PROFILE_DECISION_BRIEF.md`.
+
+
+## 14. Matrice fonctionnelle Run & Bun 1.07 — P1
+
+La couverture fonctionnelle move par move, les filtres d'éligibilité, les branches de score, les interactions simples/doubles, les ambiguïtés et les dépendances de contenu sont centralisés dans [B5_RUN_AND_BUN_FUNCTIONAL_COVERAGE_MATRIX.md](B5_RUN_AND_BUN_FUNCTIONAL_COVERAGE_MATRIX.md). Cette matrice P1 consomme les preuves et traces préparées par P2 sans modifier ses contrats ni ses fixtures. Les valeurs du guide restent documentaires jusqu'aux arbitrages B5-DEC-01..09 ; P1-11-A est décidé avec portée limitée au profil fidèle, P1-11-B reste ouvert.
