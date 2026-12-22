@@ -29,6 +29,14 @@ MAPPINGS = [
     ("assets/pokemon-z/pokemon", "bibliotheque/01_POKEMON/fichiers/pokemon-z"),
     ("assets/pokemon-z/battle", "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-z-battle"),
     ("assets/pokemon/battle", "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle"),
+    # Re:Union DX: selected original visual resources; its interface is intentionally excluded.
+    ("assets/reunion-dx/staging/01_POKEMON", "bibliotheque/01_POKEMON/fichiers/reunion-dx"),
+    ("assets/reunion-dx/staging/02_PERSONNAGES_PNJ", "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx"),
+    ("assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS", "bibliotheque/04_TILESETS/fichiers/reunion-dx"),
+    ("assets/reunion-dx/staging/03_OBJETS", "bibliotheque/06_OBJETS/fichiers/reunion-dx"),
+    ("assets/reunion-dx/staging/07_COMBATS_EFFETS", "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx"),
+    # Original structured source data is preserved separately from graphics.
+    ("assets/reunion-dx/data/source", "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source"),
 ]
 
 def sha256(path: Path) -> str:
@@ -63,7 +71,7 @@ def main() -> None:
     manifest_path = ROOT / "bibliotheque/INVENTAIRE_COPIES_PHYSIQUES.json"
     manifest_path.write_text(json.dumps({
         "purpose": "Copies physiques des ressources déjà intégrées. Les originaux assets/ restent canoniques.",
-        "mapping_version": 1,
+        "mapping_version": 2,
         "copied_file_count": len(records),
         "missing_source_roots": missing_roots,
         "files": records,
