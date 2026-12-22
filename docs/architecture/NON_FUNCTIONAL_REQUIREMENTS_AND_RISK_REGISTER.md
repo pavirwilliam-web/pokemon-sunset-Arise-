@@ -259,3 +259,54 @@ Le document `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md` distingue les décisio
 Les valeurs doivent être mesurées dans des scénarios et sur des appareils identifiés, puis proposées au propriétaire. Une valeur mesurée n'est pas automatiquement une cible approuvée.
 
 **Statut :** aucune cible chiffrée n'est approuvée, aucun benchmark ou test de charge n'a été exécuté. Cette clarification ne modifie ni la référence technique provisoire ni les autorisations : aucun POC, test pratique ou développement n'est lancé.
+
+
+## 15. Cadre de mesure opérationnel des exigences non fonctionnelles — P2.13
+
+**Statut :** définitions de mesures et protocole proposés ; aucune cible chiffrée produit n'est approuvée et aucune mesure n'a été exécutée.  
+**Lien d'arbitrage :** `TECHNICAL_TARGETS_AND_OWNER_ARBITRATIONS.md` (OWNER-TGT-01 à OWNER-TGT-10).
+
+Cette section rend les exigences mesurables sans inventer de seuil. Pour chaque indicateur, le rapport futur doit publier la valeur brute, l'unité, le scénario, l'appareil/OS/navigateur, la version du build, le réseau, le nombre de répétitions, la médiane, le percentile 95 lorsque pertinent, le pire cas observé et les erreurs. Un résultat sans ces métadonnées n'est pas une preuve comparable.
+
+### 15.1 Indicateurs, méthode et conditions de mesure
+
+| ID | Domaine | Indicateur opérationnel | Méthode minimale | Décision propriétaire associée |
+|---|---|---|---|---|
+| NFR-M01 | Rendu | Temps d'image (ms), FPS médian et bas percentile | Capturer une séquence reproductible pour exploration calme, zone dense, météo/effets, menus et combat ; distinguer chargement initial et régime stable | OWNER-TGT-03 |
+| NFR-M02 | Mémoire | Mémoire résidente et pic (MiB), évolution dans le temps | Mesurer après démarrage, transitions répétées, session prolongée et retour au menu ; relever les fuites/croissances persistantes | OWNER-TGT-01/03 |
+| NFR-M03 | Chargement | Temps de démarrage, chargement de carte, entrée/sortie de combat (s) | Distinguer cache froid/chaud, réseau lent/indisponible et ressources déjà en cache ; horodatages monotones | OWNER-TGT-03 |
+| NFR-M04 | Distribution | Taille transférée initiale, mise à jour et APK (MiB) | Rapporter taille compressée et décompressée, contenu inclus, cache et delta de mise à jour | OWNER-TGT-04 |
+| NFR-M05 | Sauvegarde | Durée d'écriture locale, promotion cloud et restauration (s) | Volumes de données documentés ; inclure réponse perdue, interruption, reprise et contrôle d'intégrité | OWNER-TGT-09 |
+| NFR-M06 | Synchronisation | Délai de convergence, détection de conflit, temps de reprise (s) | Deux appareils au minimum, horloges non utilisées comme autorité, opérations concurrentes et reconnexion ; vérifier absence de perte/écrasement silencieux | OWNER-TGT-07/09 |
+| NFR-M07 | Réseau temps réel | RTT, jitter, pertes, désordre, duplication et reconnexion | Scénarios présence, échange et combat séparés ; consigner région, réseau d'accès, transport et nombre de participants | OWNER-TGT-05 |
+| NFR-M08 | Capacité | Sessions et participants simultanés, CPU, RAM, débit et taux d'erreur | Charge progressive, profil de trafic explicite, durée d'observation et point de saturation ; ne pas extrapoler linéairement | OWNER-TGT-05/06 |
+| NFR-M09 | Disponibilité | Taux de succès des opérations, indisponibilité et délai de rétablissement | Définir fenêtre d'observation, classes d'erreur, exclusions et dépendances externes ; distinguer disponibilité du jeu et des fonctions réseau | OWNER-TGT-06 |
+| NFR-M10 | Récupération | RPO/RTO observés (perte de données et temps de reprise) | Scénarios d'interruption et restauration autorisés, avec révision durable identifiée avant incident et contrôle après reprise | OWNER-TGT-09 |
+| NFR-M11 | Session locale Android | Découverte, admission, latence de présence, portée/stabilité, batterie et reprise | Matrice d'appareils/versions, Wi-Fi existant, Wi-Fi Direct et Bluetooth séparés ; veille, changement réseau et refus permission | OWNER-TGT-01/08 |
+| NFR-M12 | Accessibilité | Parcours réalisables, commandes, focus, lisibilité et annonces | Revue structurée clavier/tactile, zoom, contraste, lecteurs d'écran et erreurs de formulaire sur écrans représentatifs | OWNER-TGT-01/02 |
+| NFR-M13 | Maintenance | Temps/complexité de mise à jour, compatibilité de schéma et reproductibilité du build | Revue de versionnement, migration, dépendances, provenance, rollback et documentation d'exploitation | OWNER-TGT-02/06 |
+| NFR-M14 | Confidentialité | Champs exposés, durée de conservation, accès et suppression | Inventaire des flux/logs, vérification liste blanche, contrôle des droits et preuves de purge selon politique approuvée | OWNER-TGT-09/10 |
+
+### 15.2 Règles de protocole et de restitution
+
+1. **Scénario contrôlé :** décrire les préconditions, étapes, données, durée, critères d'arrêt et résultat attendu avant toute mesure.
+2. **Appareil identifié :** relever modèle, mémoire disponible si pertinente, version OS, navigateur/WebView, target SDK et état des radios.
+3. **Build traçable :** consigner commit, version de l'application, moteur, dépendances, contenu, schéma et règles.
+4. **Réseau décrit :** préciser Wi-Fi/mobile, débit mesuré, RTT de base, pertes, région et éventuels relais ; ne pas qualifier un réseau de « bon » sans mesure.
+5. **Répétitions :** publier nombre d'essais, médiane et dispersion ; utiliser P95/P99 uniquement si le volume permet une interprétation honnête.
+6. **Échecs inclus :** rapporter refus, timeout, crash, reprise, données perdues et valeurs aberrantes ; ne pas supprimer les essais défavorables sans justification.
+7. **Séparation mesure/cible :** résultat observé, limite externe, proposition P2 et cible approuvée par le propriétaire sont quatre catégories distinctes.
+8. **Reproductibilité :** fournir les scripts/outils et données non sensibles nécessaires à la répétition, ou décrire précisément les étapes manuelles.
+9. **Sécurité d'abord :** ne jamais désactiver un contrôle de sécurité pour améliorer artificiellement la performance ; toute dérogation est un test négatif isolé.
+10. **Pas de seuil rétroactif :** une mesure ne devient pas une exigence approuvée sans décision explicite du propriétaire.
+
+### 15.3 Dépendances et critères de maturité
+
+- NFR-M01 à M04 dépendent du moteur, des ressources, des appareils et des navigateurs retenus.
+- NFR-M05, M06, M08, M09 et M10 dépendent de la topologie backend, du stockage et des contrats de persistance/synchronisation.
+- NFR-M07 dépend des transports, de l'autorité de combat et des régions de service.
+- NFR-M11 dépend des choix de session locale Android décrits dans `LOCAL_ANDROID_SESSION_CONTRACT.md`.
+- NFR-M12 et M13 nécessitent une définition des parcours et de la chaîne de livraison.
+- NFR-M14 dépend des décisions de confidentialité/rétention, notamment DEC-39 et OWNER-TGT-10.
+
+P2.13 ne peut pas être clôturée sur la seule présence de ce tableau : il faut que les exigences soient reliées aux sources, que les arbitrages propriétaires soient clairement enregistrés, que les risques aient un propriétaire logique et que les futures preuves soient définies. Les mesures réelles et l'approbation des seuils restent hors de cette étape documentaire.
