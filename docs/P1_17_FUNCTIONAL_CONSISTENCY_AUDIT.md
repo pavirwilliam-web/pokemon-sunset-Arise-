@@ -465,3 +465,12 @@ Le registre passe à trente-trois fiches détaillées (RB-ENC-031 à RB-ENC-033)
 Contrôle des caps : les niveaux individuels restent distincts des caps publiés. Juan est cap 91 avec Glalie-Mega niveau 93 ; Vito cap 95 avec Alakazam-Mega niveau 97. Il s'agit de données de source, pas d'erreurs à normaliser. Les fiches transcrivent également les capacités, objets, natures et attaques, sans inférer de choix runtime.
 
 Couverture nouvelle : météo/pluie, Swift Swim, attaques de zone, Contrary, King's Shield, Weakness Policy, Fake Out, Icy Wind, Tailwind, Coaching, Protect, Intimidate, Aqua Jet, Psychic Terrain/Expanding Force, Future Sight, Sturdy/Custap/Metal Burst, Explosion, Shell Smash, Unburden/Psychic Seed et Méga-Évolution. Les cibles, l'ordre, le scheduler, le RNG, le cumul et le runtime restent UNKNOWN. Trente-trois fiches sur 436 noms indexés annoncés ; extraction partielle. Aucun code/test/benchmark exécuté.
+
+
+### Addendum P1.11 — Elite Four Sidney, Phoebe, Glacia et Drake (neuvième tranche)
+
+Huit cartes sont ajoutées (RB-ENC-034 à RB-ENC-041) : une carte standard et une carte Double pour chacun des quatre membres du Conseil 4. Les quatre marqueurs [Double] sont SOURCE_VERIFIED ; les quatre cartes standard restent UNKNOWN. Les paires ne sont ni fusionnées ni utilisées pour propager le format.
+
+Le cap de Ligue est 99 ; des membres sont au niveau 100. Les niveaux individuels et le cap restent des champs distincts. Les cas de couverture incluent hazards, neige/météo, Trick Room, Follow Me, Fake Out, Tailwind, écrans, Shadow Tag, Illusion, statuts, multi-coups, priorité, setup, attaques de zone, objets conditionnels et Méga-Évolution.
+
+La source indique que le Conseil 4 n'est pas une ligne indépendante de la liste des caps ; le cap appliqué est celui de Wallace (99). Quarante-et-une fiches sur 436 noms indexés annoncés ; extraction non exhaustive. Wallace reste à enregistrer. Aucun code/test/benchmark exécuté.
