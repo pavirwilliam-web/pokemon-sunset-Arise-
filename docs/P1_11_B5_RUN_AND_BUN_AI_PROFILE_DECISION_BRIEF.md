@@ -349,3 +349,20 @@ Protect / King's Shield conserve sa base +6, ses modificateurs d'état/historiqu
 4. Les deux profils restent inchangés ; aucune règle n'est activée ou approuvée par cette extraction.
 
 **Statut :** matrice §11.12 et brief §22 documentés ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Contenu Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
+
+
+## 23. Complément IA2 — dépendance cible par cible (22 décembre 2026)
+
+La matrice B5 §11.13 consolide les branches du guide 1.07 où l'applicabilité ou le score dépend de la cible : Fake Out (capacités défensives et premier tour de présence), Encore (dernier move réellement utilisé et vitesse), Taunt (moves connus et état du terrain), Imprison (move partagé), Counter/Mirror Coat (split du set, menace K.-O., Sturdy/Sash), statuts (éligibilité) et moves sacrificiels (immunité/dernier Pokémon).
+
+La distinction essentielle est désormais explicite : (1) sélection légale d'une cible, (2) filtre d'utilité/applicabilité, (3) score tactique du couple move-cible. Un refus (« will not use »), un score -20 et un filtre d'inutilité ne sont pas interchangeables. Le guide ne publie pas l'algorithme complet de génération des cibles ni le départage d'un même move ayant un score égal contre plusieurs adversaires.
+
+En double, la cible adverse et le partenaire allié sont deux dimensions indépendantes : Coaching, Helping Hand/Follow Me, Weakness Policy via attaque alliée/Fling et Earthquake/Magnitude illustrent des dépendances partenaires différentes. Le scheduler, les changements de cible après K.-O./redirection et les égalités multi-cibles restent inconnus.
+
+**Conséquences pour l'arbitrage :**
+1. B5-DEC-03 doit garder distinctes connaissance du set, historique de la cible et prédiction d'une commande future.
+2. B5-DEC-08 doit préciser la portée de l'information disponible par profil et les dépendances alliées en double.
+3. Ne pas inférer un algorithme de ciblage complet à partir du seul principe « chaque move sur chaque cible ».
+4. P1-11-A reste limitée à la connaissance de l'équipe complète au début pour le profil fidèle ; elle ne donne pas connaissance des choix futurs. Le profil inspiré n'obtient pas cette connaissance complète.
+
+**Statut :** matrice §11.13 et brief §23 documentés ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; contenu Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
