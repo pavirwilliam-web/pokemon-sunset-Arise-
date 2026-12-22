@@ -1,5 +1,9 @@
 # Bibliothèque — Interface
 
+## Registre complet des fichiers de la bibliothèque
+
+- [Inventaire complet de la bibliothèque Interface — 717 fichiers Galar + Pokémon Z](INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md) — liste fichier par fichier, classement par famille et correspondance avec les sous-rubriques. Les binaires restent dans leurs dossiers sources canoniques.
+
 ## Référentiel général consolidé
 
 - [Référentiel général de l’interface Sunset Arise](REFERENTIEL_GENERAL_INTERFACE_SUNSET_ARISE.md) — audit Galar/Montmoguri, complément Pokémon Z, couverture et manques identifiés.
