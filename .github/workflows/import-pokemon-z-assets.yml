@@ -1,0 +1,74 @@
+name: POKEMON_Z_ASSET_IMPORT
+
+on:
+  workflow_dispatch:
+    inputs:
+      mega_file_url:
+        description: "Official Pokémon Z v2.19.0 MEGA file URL (include the key after #)"
+        required: true
+        type: string
+      max_download_gb:
+        description: "Maximum archive size in GB"
+        required: true
+        type: choice
+        options: ["1", "2", "3"]
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pokemon-z-asset-import
+  cancel-in-progress: false
+
+jobs:
+  download-extract-integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MEGA downloader and image validation
+        run: |
+          npm install --no-save --no-package-lock megajs@1.3.10
+          python -m pip install --disable-pip-version-check Pillow==11.1.0
+      - name: Download official Pokémon Z archive
+        env:
+          MEGA_FILE_URL: \${{ inputs.mega_file_url }}
+          MAX_DOWNLOAD_GB: \${{ inputs.max_download_gb }}
+        run: node scripts/pokemon_z/download_mega_file.mjs
+      - name: Extract and integrate selected visual resources
+        run: python scripts/pokemon_z/extract_selected_assets.py
+      - name: Commit selected assets and audit manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pokemon-z/ bibliotheque/03_INTERFACE/pokemon-z/ bibliotheque/04_TILESETS/pokemon-z/ bibliotheque/06_OBJETS/pokemon-z/
+          if git diff --cached --quiet; then
+            echo "No eligible visual resources were found."
+            exit 1
+          fi
+          git commit -m "Import selected Pokémon Z visual assets and manifests"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Pokémon Z assets integrated into main."
+              exit 0
+            fi
+            echo "Push race on attempt \${attempt}; retrying safely."
+          done
+          echo "Could not push after three safe fetch/rebase attempts."
+          exit 1
