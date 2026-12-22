@@ -770,3 +770,42 @@ Les six images du dossier ont été ouvertes :
 - La sélection logique du script reste de 45 fichiers : 42 Pictures, 1 Windowskin et 2 masques de transition.
 - Le dossier de compléments a été corrigé manuellement pour retirer le faux fichier de transition ; il contient donc temporairement 44 fichiers tant que le workflow corrigé n'a pas été exécuté.
 - Le workflow doit être relancé pour recopier `battle1.png`, nettoyer les anciens fichiers et confirmer le compte final de 45.
+
+## 7. Inspection visuelle ciblée — composants de combat et fond Pokédex
+
+### Composants de combat (17 fichiers)
+
+Fichiers ouverts :
+- `Pictures/battleBoxOwned.png`
+- `Pictures/battleCommand.png`
+- `Pictures/battleCommandButtons.png`
+- `Pictures/battleFight.png`
+- `Pictures/battleFightButtons.png`
+- `Pictures/battleFoeBoxD.png`
+- `Pictures/battleFoeBoxS.png`
+- `Pictures/battleLineup.png`
+- `Pictures/battleMegaEvo.png`
+- `Pictures/battleMegaEvoBox.png`
+- `Pictures/battleMessage.png`
+- `Pictures/battlePlayerBoxD.png`
+- `Pictures/battlePlayerBoxS.png`
+- `Pictures/battlePrimalGroudonBox.png`
+- `Pictures/battlePrimalKyogreBox.png`
+- `Pictures/battleRock.png`
+- `Pictures/battleStatuses.png`
+
+**Décisions :**
+- Les boutons de commande sont libellés en espagnol/portugais (notamment LUCHAR, POKÉMON, MOCHILA, HUIR) et utilisent un style de boutons très spécifique : rejetés.
+- Les cadres de Pokémon, barres PV/PS et messages sont des éléments de combat cohérents entre eux, mais leur style sombre/violet et leur construction ne sont pas suffisamment proches de l'interface Galar sélectionnée. Ils restent des références techniques, pas des imports.
+- Les éléments Mega et Primo sont de petits marqueurs isolés ; le lot initial contient déjà les marqueurs Mega/Primo sélectionnés. Aucun doublon supplémentaire.
+- Les icônes de statut sont des libellés bitmap isolés, pas un ensemble d'états de statut prêt à brancher. Non sélectionnées.
+
+### Pokédex — fond de menu
+
+- `Pictures/pokedexMenubg.png`
+
+**Décision : non sélectionné.** Le fichier est un fond rouge avec un titre POKéDEX, sans liste, fiche, filtres, navigation ni données. Il ne complète pas réellement l'écran manquant et ne justifie pas de remplacer l'identité visuelle à construire pour Sunset Arise.
+
+### Bilan de cette passe
+
+17 composants de combat et 1 fond Pokédex ont été inspectés visuellement. Aucun n'est ajouté au lot. Le total des ressources inspectées visuellement au fil des passes documentées atteint maintenant 69 fichiers (35 + 10 + 6 transitions + 18 dans cette passe). Le lot cible demeure 45, avec Galar comme base.
