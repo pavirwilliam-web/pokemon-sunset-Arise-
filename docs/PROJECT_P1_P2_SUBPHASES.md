@@ -391,3 +391,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / hazards et soutien doubles :** comparaison des distributions hazards et des branches Tailwind, Trick Room, Coaching, Helping Hand, Follow Me, Fling, Role Play, Weakness Policy, Earthquake/Magnitude, Imprison, Baton Pass, Fake Out, écrans, Substitute et paralysie. Base hazards globalement concordante ; reconstruction doubles fortement incomplète (support neutralisé, partenaire ignoré, synergies absentes). Détail matrice §11.22, brief §33, audit P1.17. Guide conservé comme référence Type 2 ; aucune simplification Type 1 ; aucun test exécuté.
+
+
+- **2026-12-22 — P1.11 / récupération, switching et contrôle :** comparaison de shouldAIRecover, Recovery Moves, Rest, soin solaire, switch volontaire, Memento, Destiny Bond, Taunt et Encore. Divergence code solaire 100 % vs guide 67 % ; logique récupération standard/Rest globalement concordante ; Memento concordant ; Taunt concordant sur +9 ; Encore cas rapide sans incitation non spécifié ; switching singles/doubles conflict entre copies. Détail matrice §11.23, brief §34, audit P1.17. Type 2 suit guide ; Type 1 toujours en attente. Aucun test exécuté.
