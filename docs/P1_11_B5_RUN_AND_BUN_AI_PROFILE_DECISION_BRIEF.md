@@ -109,3 +109,17 @@ P1 doit notamment décider :
 - si la récupération, les hazards et le contrôle de vitesse font partie du périmètre des deux profils.
 
 Aucun score, seuil ou comportement n'est approuvé par ce complément P2. La frontière d'information P1-11-A/B reste inchangée ; aucun accès à des informations cachées n'est autorisé par cette analyse.
+
+
+## 12. Complément P2 — recoupement par calculateur communautaire
+
+P2 a inspecté statiquement `SynchEleven/rnb-calc-ultimate` (code AI TypeScript, logique Post-KO et README). Le détail, les extraits et les limites sont consignés dans [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](architecture/B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md), §12.
+
+Points à soumettre à P1, sans arbitrage implicite :
+- conserver ou non une distribution probabiliste de scores plutôt qu'une espérance moyenne ;
+- séparer strictement les bonus K.-O. génériques des branches spéciales et des moves exclus du calcul standard ;
+- vérifier les bornes du prédicat de récupération et le traitement des probabilités intermédiaires ;
+- confirmer la politique de départage Post-KO et les cas spéciaux d'espèces ;
+- décider du périmètre double, car le calculateur communautaire signale de nombreux TODO sur les interactions doubles.
+
+**Limite de preuve :** le calculateur est une reconstruction communautaire, pas le runtime original. Il comporte des TODO et des bugs connus déclarés dans son README. Son code ne valide donc pas une reproduction parfaite de Run & Bun 1.07 et ne prouve pas la compatibilité Gen 9. Aucun coefficient ni seuil Sunset Arise n'est approuvé par ce complément ; les deux profils restent sous arbitrage P1.
