@@ -27,7 +27,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1.07 | Terminé au niveau documentaire général | Corpus Gen 9 et audit de complétude B1–B8 ; conformité d'exécution réservée aux validations ultérieures. |
 | P1.08 | Terminé pour le flux fonctionnel général | B2 décrit les cycles et issues de combat ; données et tests restent P3/P5/P9. |
 | P1.09 | Terminé pour les règles d'utilisation | B3 décrit les actions d'objet, restrictions et consommations ; sélection finale du catalogue/prix en P3/P1.14. |
-| P1.10 | En cours | B4 §§2.2.1–2.2.2 : principe de distribution établi ; matrice de cas limites et vecteurs arithmétiques ajoutés. `floor`/reliquat, `s = 1`, niveau 100 et K.-O. sans auteur identifiable restent soumis à quatre arbitrages propriétaire ; P2.10 reste cohérent sur le principe et garde les arrondis ouverts. |
+| P1.10 | En cours | B4 §§2.2.1–2.2.3 : principe de distribution établi ; matrice de cas limites, vecteurs arithmétiques et séquence multi-K.-O. présents. La distinction P1-10-E entre absence de participation rétroactive et part de réserve éventuellement due à un Pokémon déjà membre/admissible au moment du K.-O. est explicitée comme proposition non approuvée. Quatre arbitrages numériques (arrondi/reliquat, s = 1, cas K.-O. sans auteur ou simultané, niveau 100) et P1-10-E restent ouverts ; P2.10 demeure cohérent sur le principe, sans modification de contrat. |
 | P1.11 | Documenté, non clôturé — arbitrage partiel | B5 §1.4, brief §15, registre propriétaire et matrice fonctionnelle : P1-11-A est APPROVED_WITH_SCOPE ; seul `Run&Bun-1.07-Documented-Fidelity` connaît l'équipe complète du joueur dès le début. Le profil inspiré n'a pas cet accès ; commandes futures, RNG et résultats futurs restent interdits. P1-11-B et B5-DEC-01..09 restent ouverts ; aucun benchmark/test moteur. |
 | P1.12 | Inventaire assets enrichi, non clôturé | B7 §9.1, catalogue objets §6.1 et audit sprites §11 : 93 entrées Z-A / 87 espèces vs 97 lignes techniques ; 57 × 4 GIF Showdown présents, 40 × 4 PNG EBDX externes contrôlés, 4 GIF pour chacune des 2 formes Primo. Icônes Méga : 47/92 historiques présentes, 45 Z-A absentes en normal/contour ; icônes des deux Orbes présentes. Aucun import EBDX ni cinématique dédiée. Droits/crédits, roster propriétaire, audit visuel/technique Primo, icônes manquantes et intégration restent ouverts. |
 | P1.13 | Terminé au niveau des règles générales | B8 et matrice de compatibilité ; contenu final du Pokédex, assets et tests restent P3/P5/P9. |
@@ -49,7 +49,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 - Réserve : règles génériques d'interaction PNJ/objets et contenus régionaux encore manquants.
 
 ### 3.2 Combat, objets et progression — P1.06 à P1.10
-- P1.10 distingue le principe Multi Exp établi des détails arithmétiques proposés : enveloppe `floor(0,60 × X)`, division entière et reliquat non distribué ne sont pas approuvés avant arbitrage propriétaire.
+- P1.10 distingue le principe Multi Exp établi des détails arithmétiques proposés : enveloppe `floor(0,60 × X)`, division entière et reliquat non distribué ne sont pas approuvés avant arbitrage propriétaire. B4 clarifie aussi P1-10-E : la participation et l'admissibilité à la réserve sont évaluées séparément au moment du K.-O. ; cette règle temporelle reste une proposition à confirmer.
 - Les cas participants remplacés, participants K.-O., réservistes, niveau 100 et K.-O. sans auteur identifiable sont explicitement recensés dans B4 §§2.2.1–2.2.2 ; le contrat P2.10 ne fixe pas de politique de reliquat et reste aligné sur cette réserve.
 - B1 fixe les formats et restrictions de rencontre.
 - B2 fixe le flux, les issues, les récompenses personnalisées et la persistance.
@@ -90,7 +90,7 @@ Les décisions en attente sont détaillées dans P1_OWNER_DECISION_REGISTER.md :
 
 ## 4.2 Revue croisée P1.10 / P2.10 — Multi Exp
 
-La revue P1_10_MULTI_EXP_P2_10_CROSS_REVIEW.md confirme l'alignement documentaire des invariants B4 avec le contrat P2.10, sans modification P2. Elle isole une clarification temporelle supplémentaire P1-10-E : l'absence de participation rétroactive après un K.-O. doit être distinguée d'une part de réserve déjà due au membre d'équipe admissible à cet instant. Cette proposition attend l'approbation du propriétaire. P1.10 reste ouverte.
+La revue P1_10_MULTI_EXP_P2_10_CROSS_REVIEW.md confirme l'alignement documentaire des invariants B4 avec le contrat P2.10, sans modification P2. B4 §2.2.1 explicite maintenant P1-10-E comme proposition : l'absence d'EXP individuelle rétroactive après un K.-O. est distincte d'une part de réserve possible pour un membre de l'équipe déjà admissible à cet instant ; un membre ajouté après le K.-O. est exclu du calcul correspondant. Cette proposition attend l'approbation du propriétaire. P1.10 reste ouverte.
 
 ## 5. Dépendances et règles de non-régression
 
@@ -170,3 +170,8 @@ Le brief `P1_14_ECONOMY_AND_COMMERCE_DECISION_BRIEF.md` a été publié. Il sép
 ### Mise à jour P1.04 / P1.11 / P1.16 — disponibilité des sources et décisions — 22 décembre 2026
 
 La bible propriétaire de 60 pages est désormais intégrée au dépôt. P1.04 dispose d'une extraction initiale de huit interactions concrètes dans `P1_04_SCENARIO_INTERACTION_EXTRACTION.md` ; les arbitrages généraux A–H restent ouverts et une séquence du Coliseum doit être clarifiée. Pour P1.11, P1-11-A est APPROVED_WITH_SCOPE pour le seul profil fidèle documentaire ; P1-11-B et B5-DEC-01..09 restent ouverts. Pour P1.16, l'extraction des passages transcrits peut commencer, mais le Pokédex régional et les catalogues détaillés restent à fournir. Aucun test moteur, benchmark ou validation pratique n'est revendiqué.
+
+
+### Mise à jour P1.10 — clarification de la chronologie Multi Exp — 22 décembre 2026
+
+B4 §2.2.1 et le registre propriétaire rendent désormais explicite la distinction P1-10-E entre (a) l'absence de participation rétroactive à un K.-O. et (b) l'éventuelle part de réserve due à un Pokémon qui était déjà membre de l'équipe et admissible à l'instant de ce K.-O. Un Pokémon ajouté après le K.-O. est exclu du calcul de réserve correspondant. Cette règle reste une proposition non approuvée. Les quatre arbitrages numériques et P1-10-E restent ouverts ; aucun contrat P2 n'a été modifié et aucun test moteur n'a été exécuté.
