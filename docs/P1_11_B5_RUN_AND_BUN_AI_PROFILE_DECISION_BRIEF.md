@@ -239,3 +239,14 @@ P1.11 reste ouverte : les neuf arbitrages B5-DEC-01..09 et P1-11-B ne sont pas r
 IA2 a créé `docs/battle/B5_RUN_AND_BUN_FUNCTIONAL_COVERAGE_MATRIX.md` comme livrable fonctionnel P1 complémentaire aux artefacts P2. La matrice relie les branches offensives et non offensives du guide 1.07 à leurs filtres d'éligibilité, scores, cumuls, interactions simples/doubles, dépendances de contenu et preuves manquantes. Elle couvre également Post-KO, départage et la frontière d'information désormais décidée pour P1-11-A.
 
 La matrice ne duplique pas la trace de calcul ni le crosswalk P2 ; elle en consomme les résultats documentaires. Elle ne transforme aucune valeur en règle Sunset Arise. Les décisions B5-DEC-01..09 restent ouvertes ; P1-11-A est APPROVED_WITH_SCOPE pour le seul profil fidèle documentaire ; P1-11-B reste ouverte. Le roster/moves/talents/objets/formats de Sunset Arise n'étant pas confirmés par les sources de contenu, les branches restent CONTENT_PENDING jusqu'à preuve. Aucun code, fixture exécutable, benchmark ou test runtime n'a été créé/exécuté.
+
+
+## 17. Complément IA2 — parcours de décision et calculs contrôlables (22 décembre 2026)
+
+La matrice fonctionnelle P1 a été approfondie dans `docs/battle/B5_RUN_AND_BUN_FUNCTIONAL_COVERAGE_MATRIX.md` §§11.1–11.6. Le complément formalise le parcours observable du guide 1.07 : instantané d'information, énumération des actions et cibles, filtre de légalité/inutilité, calcul des branches offensives et non offensives, classement des scores, départage, switch volontaire et remplacement Post-KO.
+
+Des exemples numériques permettent de contrôler la compréhension des cumuls publiés : meilleur dégât + K.-O. lent (+9/+11), meilleur dégât + K.-O. rapide (+12/+14), Relic Song + K.-O. lent (+13), Rollout (+7) et Fell Stinger (score total spécial +21/+23 ou +15/+17 selon vitesse). Le barème Post-KO est recoupé avec des transcriptions communautaires supplémentaires ; cela renforce la traçabilité de la documentation diffusée, mais ne constitue pas une preuve du code source original.
+
+**Limites :** le guide se déclare non exhaustif ; l'ordre et l'indépendance des tirages RNG ne sont pas démontrés ; la moyenne des distributions ne remplace pas les tirages décrits ; l'applicabilité aux équipes Sunset Arise reste bloquée par l'absence des fiches d'équipes et movesets. Le périmètre du double décrit par le guide ne doit pas être confondu avec l'exigence Sunset Arise de coordination conjointe des alliés.
+
+Ce complément ne tranche aucun des arbitrages B5-DEC-01 à B5-DEC-09 ni P1-11-B, et ne définit pas encore les coefficients du profil inspiré. P1-11-A demeure APPROVED_WITH_SCOPE pour le seul profil fidèle documentaire. Aucun code, benchmark, test runtime ou contrat P2 n'a été modifié.
