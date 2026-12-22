@@ -255,3 +255,36 @@ Cette décision remplace toute interprétation selon laquelle il faudrait abando
 - Les captures du jeu officiel sont réservées à la documentation comparative tant que les droits de réutilisation/redistribution ne sont pas établis. Une mention « fair use » sur une page tierce n'est pas une autorisation de réutilisation pour le projet.
 
 **Statut de cette étape :** références de menu, équipe, PC, résumé, sac, combat et dialogues identifiées en ligne et consignées. Cela ne signifie pas que chaque capture a déjà été comparée pixel par pixel aux fichiers du dépôt ; cette comparaison reste le travail de contrôle suivant.
+
+
+## Comparaison initiale des écrans — sac et équipe
+
+
+Cette étape commence la comparaison des ressources Montmoguri existantes avec les références visuelles de Sword/Shield. Elle ne remplace pas les ressources et ne constitue pas encore une validation finale de l'interface reconstruite.
+
+### Sac
+
+Références : [démo Montmoguri du sac](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches), [article illustré PokéKalos](https://www.pokekalos.fr/jeux/switch/pokemonepeepokemonbouclier/articles-sac-et-interface-1520.html), [documentation des neuf poches Sword/Shield](https://bulbapedia.bulbagarden.net/wiki/List_of_items_by_pocket_in_Pok%C3%A9mon_Sword_and_Shield).
+
+- Les huit PNG du sac déjà visualisés fournissent des composants utiles : tuiles, état de sélection, argent, flèches de poches, poignée de défilement et bouton de sélection.
+- L'écran complet doit encore être reconstitué : disposition des poches, liste d'objets, panneau de description, compteur et indications de commandes.
+- Les neuf poches du jeu officiel sont un repère de comparaison uniquement ; la structure finale dépendra des objets et systèmes réellement présents dans Sunset Arise.
+- Amélioration transversale : zones tactiles suffisamment grandes, sélection visible sans survol souris, navigation cohérente et rendu pixel art sans flou.
+
+### Équipe Pokémon
+
+Références : [démo Montmoguri du menu d'équipe](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches), [capture officielle de l'écran d'équipe](https://archives.bulbagarden.net/wiki/File:SwSh_Party.png), [description de l'écran de génération VIII](https://bulbapedia.bulbagarden.net/wiki/Party).
+
+- Les six PNG déjà visualisés fournissent les tuiles, cadres de sélection, icônes de types, informations d'objet tenu et fenêtre de message.
+- Sword/Shield présente l'équipe en une seule colonne et réserve le reste de l'écran au Pokémon sélectionné ou à ses capacités selon le contexte. Cette organisation est une référence à confronter à la démo Montmoguri, pas une raison de remplacer son apparence.
+- Les données des six Pokémon doivent rester dynamiques ; leurs sprites viennent de la bibliothèque Pokémon centrale.
+- Amélioration transversale : différencier clairement sélection et focus, rendre les commandes utilisables au tactile et maintenir la lisibilité des PV/statuts sur petit écran.
+
+### Résultat de cette première comparaison
+
+| Famille | Ressources existantes | Amélioration prioritaire | Statut |
+|---|---|---|---|
+| Sac | 8 PNG inspectés visuellement | Reconstituer et contrôler l'écran complet, puis ajuster navigation et lisibilité mobile. | Comparaison structurelle initiale |
+| Équipe | 6 PNG inspectés visuellement | Vérifier la composition complète, les informations dynamiques et les états de sélection. | Comparaison structurelle initiale |
+
+**Important :** aucune ressource n'a été remplacée, supprimée ou modifiée. Cette comparaison s'appuie sur les inventaires et contrôles visuels déjà consignés ainsi que sur les descriptions et captures accessibles depuis les références liées. Aucune comparaison pixel par pixel automatisée n'a été effectuée. Les captures officielles restent des références documentaires ; leur présence dans une archive ou sur un site tiers n'autorise pas automatiquement leur redistribution.
