@@ -832,3 +832,19 @@ La tranche 17 approfondit plusieurs familles de calc/src/ai.ts. Le dépôt Synch
 **Décision méthodologique.** Le guide demeure SOURCE_DOCUMENTED, le dépôt communautaire SECONDARY_IMPLEMENTATION, et les mécanismes non spécifiés UNKNOWN. Ne pas importer les défauts de l'outil dans le runtime, ni traiter ses handlers comme oracle. Architecture à maintenir séparée : dégâts, K.-O., score, probabilité/tie-break, statut/soin, ciblage/doubles, Post-KO/switch.
 
 Aucun build/test/benchmark du calculateur, aucun test moteur Run & Bun, aucune règle Sunset Arise adoptée. P1.11 reste ouverte ; B5-DEC-01..09 restent ouverts ; aucun fichier P2 modifié.
+
+## 60. Statuts, contrôle adverse et immunités : tranche 18
+
+La tranche 18 confronte les handlers paralysie, brûlure, sommeil, poison, Taunt et Encore du calculateur communautaire au guide Croven 1.07. Le guide est SOURCE_DOCUMENTED mais explicitement non exhaustif ; le calculateur reste SECONDARY_IMPLEMENTATION et son README reconnaît des défauts.
+
+- **Paralysie :** le guide décrit +7, +8 selon vitesse/synergie et tirages probabilistes. Le code reproduit un handler +7/+8 et un -1 à 50 %, avec refus -40 pour statut existant, Limber ou immunités électriques codées.
+- **Brûlure :** +6, bonus probabilistes 37 % liés à cible physique et Hex ; code similaire, mais son test d'attaque physique s'appuie sur les dégâts calculés, pas simplement le moveset.
+- **Sommeil :** base +6 et bonus probabilistes 25 % selon menace de K.-O., synergies, immunités de sommeil et terrains Electric/Misty. Le code a un TODO doubles et une liste de statuts incomplète.
+- **Poison :** base +6 et branche 38 % conditionnelle ; Corrosion et types Poison/Steel sont codés. Le README reconnaît un défaut de score de statut sur cible déjà affectée ; la liste statusApplyingMoves est incomplète.
+- **Taunt :** concordance visible des conditions +9 (Trick Room / Defog-Aurora Veil-vitesse) et +5 par défaut, avec -40 si cible déjà Taunted dans l'outil.
+- **Encore :** +7 si IA plus rapide et move encouragé ; +5/+6 à 50/50 si plus lente ; refus au premier tour. Le code laisse explicitement une hypothèse pour le cas rapide non encouragé : score par défaut +6.
+- **Immunités :** plusieurs cas sont codés (Limber, types, Insomnia, Vital Spirit, Sweet Veil, Corrosion, terrains, Overcoat, Safety Goggles, Infiltrator, etc.), mais aucune matrice exhaustive n'est démontrée. L'absence de handler visible n'est pas preuve d'absence runtime.
+
+Décision d'architecture : séparer légalité mécanique, filtre d'utilité, score et bonus, puis override/filtre final. Ne pas fusionner toutes les immunités ou tous les statuts en un test global. Le filtre d'inutilité du guide est explicitement non exhaustif.
+
+Aucun test moteur, build, benchmark ou validation runtime. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; aucun code/P2 modifié.
