@@ -306,3 +306,13 @@ Le guide Croven 1.07 avertit qu'il n'est pas exhaustif. L'index Atlas répertori
 La matrice B5 §11.18 fixe les domaines à couvrir, le schéma de fiche atomique et les statuts de preuve. Toute lacune reste UNKNOWN ; toute déduction reste INFERENCE_ONLY ; les probabilités, filtres, additions, overrides, exclusions et portées simple/double doivent être distingués.
 
 **Contrôle de cohérence :** aucune simplification Type 1 ne doit être choisie avant que la règle de référence correspondante soit documentée ; aucune règle non documentée ne doit être inventée pour le Type 2. Aucun fichier P2 modifié, aucune implémentation, fixture, benchmark ou test moteur effectué.
+
+### Addendum P1.11 — audit statique de rnb-calc-ultimate (22 décembre 2026)
+
+Inspection du fichier public `calc/src/ai.ts` (blob SHA `f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28`, 2 621 lignes) et du README de `SynchEleven/rnb-calc-ultimate` (version affichée 2.4.3). Le README crédite Croven comme auteur de la documentation IA 1.07 et présente le moteur comme une reconstruction communautaire. Ce n'est pas le runtime original certifié.
+
+Le code expose un pipeline de distributions : combinaisons de dégâts, repérage du meilleur dégât, issues +6/+8 (80/20), bonus contextuels probabilisés, puis sélection du maximum et partage égal des égalités. Des branches existent pour K.-O./priorité, trapping, baisse de stats, hazards, Protect, terrain/écrans, statut, setup, soin et moves spéciaux.
+
+Les limites déclarées sont substantielles : multi-coups à corriger ; K.-O. Explosion/Final Gambit/Rollout à retravailler ; critiques non résolues ; plusieurs moves sans consensus ou non implémentés ; nombreux TODO doubles ; Post-KO switch-in AI et affichage de probabilité de switch absents. La signature de génération et les variables consultées sont centrées sur un défenseur joueur unique ; cette reconstruction ne peut donc pas confirmer une politique complète de ciblage/coordination double.
+
+**Contrôle de cohérence :** concordance générale avec le guide Croven sur certaines familles, mais pas de validation de branche sans comparer préconditions, filtres, additivité/override, probabilités et cas limites. Les bugs/TODO du calculateur ne sont pas attribuables au runtime original. Aucun fichier P2 modifié ; aucune exécution, fixture, benchmark ou test moteur.
