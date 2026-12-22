@@ -209,3 +209,40 @@ Lecture des arbres Git suivis sur `main` (inventaire des chemins, sans télécha
 Ces nombres sont des comptes de chemins Git, pas une mesure de couverture par espèce ou forme. Les 7 224 Battlers EBDX de Re:Union constituent donc une famille candidate à comparer avec les ressources déjà présentes, mais ils ne sont pas encore déclarés nouveaux : la comparaison SHA-256, nom normalisé et visuelle doit être exécutée contre tous les assets hors staging et la bibliothèque.
 
 Conséquence pour l'audit : ne pas fusionner les Battlers EBDX avec les GIF Showdown ni les sprites d'overworld. Ils répondent à des usages distincts (combat avant/arrière, animation de combat, présence sur carte) et devront avoir des validations et conventions de nommage propres.
+
+
+## 11. Comparaison des Battlers EBDX avec les assets déjà suivis dans le dépôt
+
+Audit réalisé sur l'arbre Git complet de `main` (50 801 entrées, arbre non tronqué), en comparant les noms de fichiers normalisés des 7 224 candidats `Graphics/EBDX/Battlers/` aux fichiers suivis sous `assets/`, en excluant le staging Re:Union de la cible.
+
+### Composition exacte des Battlers
+
+| Dossier source | Fichiers |
+|---|---:|
+| `Front/` | 2 057 |
+| `Back/` | 1 736 |
+| `FrontShiny/` | 1 721 |
+| `BackShiny/` | 1 701 |
+| `Eggs/` | 3 |
+| Fichiers racine / substitute | 6 |
+| **Total** | **7 224** |
+
+Après dédoublonnage des noms à l'intérieur de chaque dossier (sans supprimer les suffixes de variantes) : 1 924 noms Front, 1 642 Back, 1 622 FrontShiny et 1 604 BackShiny. Les intersections de noms exacts sont de 1 639 entre Front et Back et de 1 603 entre FrontShiny et BackShiny. Cela ne certifie pas que les images correspondent à la même forme ni que les animations sont compatibles : ce sont uniquement des paires nominales candidates.
+
+### Comparaison des noms avec les assets du projet
+
+- 4 148 des 7 224 fichiers ont au moins une correspondance de nom de base dans les assets déjà suivis.
+- **Ce chiffre n'est pas un taux de doublons.** La quasi-totalité de ces correspondances provient de `assets/pokemon/box/` : ce dossier contient des icônes PokéSprite, pas des Battlers avant/arrière. Le même nom d'espèce est attendu entre une icône et un sprite de combat.
+- 8 420 correspondances fichier-à-chemin sont comptées dans `assets/pokemon/box/` à cause des variantes regular/shiny et des formes ; elles ne prouvent aucune identité visuelle.
+- 12 correspondances nominales apparaissent sous `assets/pokemon-z/interface/` (dont les placeholders numérotés et substitute). Les noms seuls ne permettent pas de conclure à l'identité des images.
+- Quelques collisions parasites de nom touchent des cris audio et des icônes d'objets. Le rapprochement doit tenir compte du type, de la dimension, du contexte et du hash du contenu.
+
+**Limite de cette passe :** aucune comparaison SHA-256 des octets de ces 7 224 images avec l'ensemble des images de production n'a encore été faite. L'arbre Git donne les SHA-1 Git des blobs, tandis que le manifeste Re:Union fournit des SHA-256 de fichiers ; les deux empreintes ne sont pas directement comparables. Les tailles ne sont pas une preuve d'identité. Il faut récupérer les octets des candidats et calculer le même SHA-256 côté projet, ou comparer les SHA-1 Git après calcul de l'enveloppe Git correspondante.
+
+### Anomalies de contenu à examiner
+
+Les dossiers Battlers contiennent des noms qui ne sont pas manifestement des espèces Pokémon (par exemple `AGATHION`, `MEGAMAN`, `ARSENE`, `BLUEYES`, `BASS`, ainsi que des noms français de créatures ou personnages). Ces éléments doivent être isolés dans une file de revue : ils peuvent provenir de contenus spéciaux, de crossovers ou de personnages, et ne doivent pas être versés automatiquement dans le catalogue Pokémon.
+
+### Décision mise à jour
+
+Les Battlers EBDX sont un apport potentiellement important : la source présente des volumes conséquents de sprites avant/arrière et de variantes shiny, tandis que le dossier de production `assets/pokemon/battle/` ne contient actuellement qu'un README et une structure Mega/animated. Toutefois, les paires nominales, les formes et les contenus hors-Pokémon restent à valider visuellement et techniquement. Aucun import de production n'est autorisé par ce seul audit.
