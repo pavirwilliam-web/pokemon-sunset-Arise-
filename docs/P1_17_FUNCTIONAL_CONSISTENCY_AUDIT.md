@@ -612,3 +612,14 @@ Les protections sont regroupées dans le calculateur (Protect, King’s Shield, 
 Les objets/talents visibles sont des conditions contextuelles, non une matrice complète : Rest (Lum/Chesto et talents/synergies), Trick/Switcheroo (Toxic Orb, Flame Orb, Black Sludge, Iron Ball, Lagging Tail, Sticky Barb), Sturdy/Focus Sash pour Counter, Infiltrator et moves sonores pour Substitute, ainsi que plusieurs talents anti-baisse/setup. Les absences du calculateur ne prouvent pas une absence dans le runtime.
 
 Statut probatoire : guide = SOURCE_DOCUMENTED non exhaustif ; calculateur = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucune exécution de tests, build, benchmark ou validation runtime ; aucun code du jeu ni fichier P2 modifié. P1.11 reste ouverte.
+
+
+## Addendum — Tranche 20 : séparation switch volontaire / Post-KO
+
+Le switch volontaire est une branche rare et probabiliste documentée séparément du remplacement après K.-O. Déclenchement documenté : tous les moves disponibles sont inefficaces (score ≤ -5), au moins un Pokémon de réserve satisfait la condition de vitesse/survie (plus rapide et non OHKO, ou plus lent et non 2HKO), et l’actif IA n’est pas sous 50 % PV ; switch à 50 %. La sélection du candidat suit le classement Post-KO, avec un filtre d’éligibilité additionnel. Une copie de la documentation limite le switch normal aux combats simples, sauf exceptions rares en doubles.
+
+Le classement Post-KO est documenté par scores +5/+4/+3/+2/+1/0/-1, avec Ditto +2 et Wynaut/Wobbuffet +2 sous condition, et tie-break au premier de l’ordre d’équipe. Le Battle Planner secondaire reproduit ces scores et la règle d’ordre, mais son égalité de vitesse générique utilise strictement `>`, contrairement au traitement Wynaut/Wobbuffet en `>=`. Le README du calculateur déclare le pourcentage de switch comme encore manquant ; `calc/src/ai.ts` ne fournit pas de handler de switch volontaire identifié.
+
+Une autre transcription signale un bug possible dans le test de viabilité des réserves (un candidat rapide ferait considérer à tort les suivants comme rapides). Ce point est conservé comme anomalie documentaire à vérifier, non comme vérité runtime.
+
+Conclusion : modéliser en étapes distinctes le déclencheur volontaire, la viabilité des réserves, le seuil PV, la probabilité, le classement Post-KO et le filtre final. Guide et document Post-KO = SOURCE_DOCUMENTED ; Battle Planner = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucun test moteur/build/benchmark ou validation runtime ; aucun code du jeu ni P2 modifié. P1.11 reste ouverte.
