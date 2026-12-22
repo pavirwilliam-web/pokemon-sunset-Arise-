@@ -332,3 +332,9 @@ Les feuilles d'équipes et de modifications sont des sources de contenu, pas des
 ### Addendum P1.11 — comparaison conditionnelle Croven 1.07 / reconstruction (22 décembre 2026)
 
 Contrôle statique de calc/src/ai.ts (SynchEleven/rnb-calc-ultimate, SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28) contre le guide Croven : la reconstruction applique -40 au refus de setup général alors que le guide donne -20 ; Will-O-Wisp et sommeil ne recherchent Hex que chez l'IA courante dans les branches examinées alors que le guide inclut le partenaire ; poison ne reproduit pas l'ensemble des cas +1/+2 du guide ; Protect ne couvre qu'un sous-ensemble des états mentionnés et conserve un TODO doubles ; soin solaire provisoire à 100 %. Ces constats ne sont pas des preuves sur le runtime original. Le guide Croven est la référence de Type 2 lorsqu'il est explicite ; la reconstruction sert de comparaison secondaire uniquement. Aucun test ni benchmark exécuté. Voir matrice §11.21.
+
+
+
+### Addendum P1.11 — hazards et soutien doubles
+
+La comparaison guide Croven / reconstruction confirme une bonne correspondance des distributions de base des hazards, mais révèle une couverture doubles faible dans le calculateur communautaire : Coaching, Helping Hand et Follow Me y sont neutralisés ; Tailwind/Trick Room ignorent le partenaire ; les synergies Fling, Role Play, Weakness Policy et Earthquake/Magnitude ne sont pas opérationnelles dans les blocs examinés. Ce constat décrit la reconstruction, pas le runtime. Les règles doubles explicitement écrites dans le guide restent la référence Type 2 ; coordination/scheduler demeure UNKNOWN. Voir matrice §11.22. Aucun test/benchmark.
