@@ -288,3 +288,38 @@ Références : [démo Montmoguri du menu d'équipe](https://github-wiki-see.page
 | Équipe | 6 PNG inspectés visuellement | Vérifier la composition complète, les informations dynamiques et les états de sélection. | Comparaison structurelle initiale |
 
 **Important :** aucune ressource n'a été remplacée, supprimée ou modifiée. Cette comparaison s'appuie sur les inventaires et contrôles visuels déjà consignés ainsi que sur les descriptions et captures accessibles depuis les références liées. Aucune comparaison pixel par pixel automatisée n'a été effectuée. Les captures officielles restent des références documentaires ; leur présence dans une archive ou sur un site tiers n'autorise pas automatiquement leur redistribution.
+
+
+## Comparaison initiale des écrans — PC et résumé Pokémon
+
+### PC / stockage
+
+Références : [capture officielle Boxes SwSh](https://archives.bulbagarden.net/wiki/File:Boxes_SwSh.png), [galerie de captures Sword/Shield](https://archives.bulbagarden.net/wiki/Category:Pok%C3%A9mon_Sword_and_Shield_screenshots), [analyse illustrée des boîtes Galar](https://www.noseclub.bluwiikoon.art/swshboxes.shtml).
+
+- Les ressources recensées couvrent les tuiles, le titre et les flèches de boîte, le curseur, les informations Pokémon, les marquages, les indicateurs et les fonds.
+- La comparaison met en évidence les contrôles à terminer : composition de la grille, lisibilité des cases, contraste des fonds, panneau d'information, sélection et commandes tactiles.
+- Les fonds thématiques du pack sont des options visuelles seulement. Ils ne doivent pas être associés automatiquement à une règle de combat.
+- Le PC doit utiliser les sprites de la bibliothèque Pokémon centrale et les données réelles, sans dupliquer les images des espèces dans l'interface.
+
+**Limite :** les PNG du PC et ses wallpapers n'ont pas été inspectés visuellement dans cette étape. Les observations sont fondées sur l'inventaire antérieur et les références externes.
+
+### Résumé Pokémon
+
+Références : [Résumé SwSh page 1](https://archives.bulbagarden.net/wiki/File:SS_summary_1.jpg), [Résumé SwSh page 2](https://bulbapedia.bulbagarden.net/wiki/File:SS_summary_2.jpg), [Résumé page de description](https://archives.bulbagarden.net/wiki/File:SS_summary_2_desc.png), [documentation de l'écran de résumé](https://bulbapedia.bulbagarden.net/wiki/Summary_screen).
+
+- Les ressources Montmoguri recensées incluent tuiles, emplacements de capacités, flèches de pages et indicateurs de genre/shiny.
+- Le résumé doit être organisé en pages distinctes pour les informations générales, statistiques, capacités et autres données retenues, avec navigation simple.
+- Les informations doivent être dynamiques : nom, niveau, types, talent, objet tenu, statistiques et capacités.
+- Les informations stratégiques (IV/EV) devront être intégrées selon les règles du jeu, sans surcharger la présentation.
+- Les ressources Tera sont exclues. Les éléments Dynamax/Gigamax et concours restent hors sélection active tant que ces systèmes ne sont pas retenus.
+
+**Limite :** les PNG du résumé n'ont pas été inspectés visuellement dans cette étape. La comparaison porte sur la structure et les fonctions visibles dans les références, pas sur une validation pixel par pixel.
+
+### Résultat de cette deuxième comparaison
+
+| Famille | Ressources Montmoguri | Amélioration prioritaire | Statut |
+|---|---|---|---|
+| PC | 31 PNG, 24 BIN, 1 PAL recensés dans la famille | Inspection visuelle des PNG, contrôle des fonds, puis comparaison de la composition complète. | Comparaison structurelle initiale |
+| Résumé | 11 PNG, 11 BIN, 1 PAL recensés | Inspection visuelle des PNG, organisation des pages et contrôle de la lisibilité stratégique. | Comparaison structurelle initiale |
+
+Aucune ressource n'a été remplacée, supprimée ou modifiée pendant cette comparaison. Les références de captures sont conservées à des fins documentaires ; leur disponibilité sur des archives tierces ne donne pas automatiquement le droit de les redistribuer.
