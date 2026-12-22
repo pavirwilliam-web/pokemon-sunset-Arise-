@@ -2636,3 +2636,70 @@ La projection de dégâts doit utiliser les niveaux de boosts effectifs au momen
 **Conclusion IA2 :** la représentation d'un boost doit conserver sa source, sa cible, son tableau par statistique, sa transformation, ses filtres et son moment d'application. Ne pas réduire Opportunist, Mirror Herb et Costar à une fonction générique de « copie de boosts » ; leurs déclencheurs et temporalités sont distincts. Ne pas attribuer ces capacités au score Run & Bun sans preuve directe.
 
 **Statuts :** code Gen 9 lu, non exécuté ; Run & Bun = SOURCE SILENT / runtime UNKNOWN ; aucune clôture de P1.11. P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code du jeu, asset, fixture ou fichier P2 modifié.
+
+
+## 11.59. Tranche 27 — boosts ignorés, neutralisés, volés ou réinitialisés (Unaware, Mold Breaker, Haze et mouvements associés)
+
+**Question :** les boosts visibles sur le terrain correspondent-ils toujours aux statistiques prises en compte pour les dégâts ? Et quelles actions peuvent supprimer, inverser ou voler ces boosts ? Cette tranche documente la référence moteur Gen 9, sans présumer de la présence de ces règles dans Run & Bun.
+
+### A. Sources et périmètre
+
+Lecture statique de `smogon/pokemon-showdown`, révision épinglée `afbe26a9c78cc285ce394a07bd4b69607ef8b91b` :
+- `data/abilities.ts`, blob `49bb1d4d99f58fe8a90788d9c9d7c561aca66b9e` ;
+- `data/moves.ts`, source des handlers Haze, Clear Smog, Psych Up, Spectral Thief et Topsy-Turvy ;
+- `sim/battle.ts`, source du filtrage des événements Mold Breaker et du pipeline de boosts.
+
+Lecture statique uniquement ; aucun test ou benchmark exécuté.
+
+### B. Unaware : ignorer certains boosts pour le calcul, sans les effacer
+
+Le handler `Unaware.onAnyModifyBoost` modifie les boosts pris en compte dans le contexte d'une attaque :
+- quand le porteur d'Unaware est l'attaquant actif et que la cible est l'adversaire, il neutralise les boosts de Défense, Défense Spéciale et Esquive de la cible ;
+- quand le porteur d'Unaware est la cible active et que l'attaquant est l'adversaire, il neutralise les boosts d'Attaque, Défense, Attaque Spéciale et Précision de l'attaquant.
+
+Point important : le handler ajuste le tableau de boosts utilisé par l'événement de calcul ; il ne remet pas à zéro les boosts stockés sur le Pokémon. Les boosts restent donc présents et peuvent redevenir pertinents contre un autre adversaire ou lorsque le contexte d'attaque change. Il ne faut pas décrire Unaware comme Haze ni comme une suppression permanente des hausses.
+
+### C. Mold Breaker, Teravolt et Turboblaze : suppression contextuelle des capacités adverses
+
+Mold Breaker, Teravolt et Turboblaze définissent `onModifyMove` pour positionner `move.ignoreAbility = true`. Le moteur utilise ensuite ce marqueur pour supprimer certains handlers de capacités défensives pendant les événements associés à ce mouvement.
+
+La logique de `Battle` consultée montre que la suppression est limitée aux événements considérés comme liés à l'action offensive (par exemple BasePower, Immunity, ModifyAtk/Def/SpA/SpD, ModifyBoost, ModifyDamage, TryHit et certains autres). Ce n'est pas une désactivation générale et permanente de la capacité adverse. Le code prévoit aussi l'exception de l'objet Ability Shield sur la cible.
+
+Conséquence : il faut évaluer la capacité ignorée dans le contexte du mouvement précis, et non retirer globalement la capacité de l'état du combat. Ne pas extrapoler cette règle aux capacités d'entrée, aux effets résiduels ou à tous les événements sans examiner leur type.
+
+### D. Réinitialisation et transformation des boosts par les mouvements
+
+| Mouvement | Traitement observé | Portée |
+|---|---|---|
+| Haze | Parcourt tous les Pokémon actifs et appelle `clearBoosts()` | Réinitialise les boosts de tous les actifs, alliés et adversaires |
+| Clear Smog | Appelle `target.clearBoosts()` sur la cible touchée | Réinitialise les boosts de la cible après le hit |
+| Topsy-Turvy | Inverse le signe de chaque boost non nul de la cible | Convertit les hausses en baisses et les baisses en hausses |
+| Psych Up | Copie tous les niveaux de boosts de la cible vers l'utilisateur | Copie l'état de boosts, plus certains effets temporaires liés aux coups critiques |
+| Spectral Thief | Déclare `stealsBoosts: true` ; vol implémenté dans les scripts du moteur | Vole les boosts de la cible ; détails d'exécution non audités dans cette tranche |
+
+Haze est global aux combattants présents, alors que Clear Smog est ciblé. Clear Smog exige d'abord que le mouvement atteigne sa cible : son handler `onHit` effectue ensuite la réinitialisation. Psych Up copie au lieu de supprimer la source. Topsy-Turvy inverse les valeurs stockées, et n'est pas un simple nettoyage.
+
+### E. Conséquences pour l'évaluation des dégâts et la décision
+
+Un calcul de dégâts robuste doit séparer :
+1. les boosts réellement stockés sur chaque combattant ;
+2. les boosts pris en compte pour l'attaque considérée (notamment Unaware) ;
+3. les capacités défensives éventuellement ignorées par le mouvement (Mold Breaker et apparentés) ;
+4. les changements d'état provoqués par l'action (Haze, Clear Smog, Topsy-Turvy, Psych Up, Spectral Thief) ;
+5. le nouvel état à utiliser pour les actions suivantes.
+
+Unaware est directionnel et dépend du couple attaquant/cible. Mold Breaker dépend du mouvement source et du type d'événement. Haze et Clear Smog modifient durablement les boosts présents ; Psych Up et Spectral Thief transfèrent de l'avantage ; Topsy-Turvy peut retourner complètement le rapport de force.
+
+En doubles, Haze touche les quatre Pokémon actifs, y compris le partenaire du lanceur ; les mouvements ciblés ne concernent que leur cible. Une évaluation ne doit donc pas supposer qu'un nettoyage global est toujours favorable à l'équipe qui le lance.
+
+### F. Statut Run & Bun
+
+- Référence Gen 9 : handlers et logique de pipeline observés dans le code épinglé. **GEN9_REFERENCE_IMPLEMENTATION**.
+- Run & Bun 1.07 / documentation Post-KO : aucune preuve examinée que le calculateur de dégâts ou l'IA applique ces mêmes règles, ni que le score anticipe les réinitialisations/vols de boosts. **SOURCE SILENT ; runtime UNKNOWN.**
+- Battle Planner communautaire : ne constitue pas une preuve d'implémentation complète de ces effets.
+- Limite de cette tranche : le détail interne de l'implémentation Spectral Thief dans `scripts.ts` n'a pas été poursuivi ; cette ligne est établie au niveau de la déclaration du mouvement seulement.
+- Tests : non exécutés.
+
+**Conclusion IA2 :** les boosts affichés, les boosts utilisés pour un calcul particulier et les boosts qui subsisteront après l'action sont trois états conceptuellement distincts. Le moteur Gen 9 les traite par des événements différents. Tant que le runtime Run & Bun n'est pas observé, ces mécanismes restent des références de comparaison, pas des règles à attribuer à son IA.
+
+**Statuts :** code Gen 9 lu, non exécuté ; Run & Bun = SOURCE SILENT / runtime UNKNOWN ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code du jeu, asset, fixture ou fichier P2 modifié.
