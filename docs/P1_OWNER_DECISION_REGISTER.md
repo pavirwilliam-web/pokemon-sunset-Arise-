@@ -154,3 +154,16 @@ La proposition B4 §2.2.1 sur l'absence de participation rétroactive doit disti
 ### Complément P1.11 — profils IA Run & Bun (21 décembre 2026)
 
 Le brief d'arbitrage propriétaire `P1_11_B5_RUN_AND_BUN_AI_PROFILE_DECISION_BRIEF.md` rassemble neuf décisions fonctionnelles sur les deux profils demandés : définition du profil inspiré, périmètre de fidélité, scoring offensif, actions non offensives, remplacement Post-KO, bonus d'espèces, switch volontaire, doubles et départage. Ces questions ne remplacent pas P1-11-A/B, qui restent consacrées à la connaissance préalable de l'équipe et à l'étendue du scouting. Aucune option n'est approuvée par la création du brief ; le comportement conservatoire de la matrice d'accès reste applicable jusqu'à arbitrage explicite.
+
+
+### Décision propriétaire — P1-11-A (22 décembre 2026)
+
+**Réponse explicite : OUI.** Le deuxième profil (« Run&Bun-1.07-Documented-Fidelity ») connaît l'équipe complète du joueur dès le début du combat, comme Run & Bun.
+
+- **État :** APPROVED_WITH_SCOPE.
+- **Portée :** profil fidèle documentaire uniquement ; connaissance de la composition complète de l'équipe du joueur à l'initialisation du combat.
+- **Exclusion :** le profil inspiré conserve la frontière d'information courante, révélée ou explicitement accessible. Aucun accès aux commandes futures/non résolues, à la graine RNG, aux tirages cachés ou aux résultats futurs n'est accordé.
+- **P1-11-B :** scouting additionnel distinct, toujours ouvert.
+- **Limite de preuve :** cette décision approuve une règle de conception Sunset Arise ; elle ne prouve pas l'accès au runtime Run & Bun original ni sa reproduction exacte.
+
+Cette entrée précise et remplace l'état conservatoire antérieur de P1-11-A pour le seul profil fidèle documentaire. Les autres arbitrages B5 restent ouverts.
