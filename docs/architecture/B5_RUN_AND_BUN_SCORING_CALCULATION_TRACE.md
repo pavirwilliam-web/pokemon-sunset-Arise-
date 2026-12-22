@@ -666,3 +666,55 @@ Les champs incomplets restent SOURCE_UNRESOLVED, PENDING_OWNER, CONTENT_UNCONFIR
 ### 14.4 Limites
 
 Ce registre ne crée aucun paramètre runtime, aucune fixture avec état inventé et aucun résultat attendu supplémentaire. Il prépare le transfert des arbitrages vers les configurations et CMP-OFF-01 à CMP-REPLAY-13. Les décisions B5 et P1-11-A/B restent ouvertes dans P1_11_B5_RUN_AND_BUN_AI_PROFILE_DECISION_BRIEF.md §13. Aucune fixture exécutée, calibration ou fidélité runtime démontrée.
+
+
+## 15. Registre initial des vecteurs numériques — paquet documentaire V0
+
+**Statut du paquet :** vecteurs arithmétiques documentaires candidats ; aucun n'est une fixture de combat exécutable. Ce registre instancie uniquement les opérations déjà décrites au §13. Les références internes §13.1–13.4 sont la base de calcul ; la provenance externe demeure le guide Croven Run & Bun 1.07 (source primaire déclarée au début du document), avec les réserves de confiance du §12.5. Les nombres sont des valeurs rapportées par la source, non des paramètres Sunset Arise approuvés.
+
+### 15.1 Vecteurs arithmétiques avec oracle limité
+
+| Vector ID | Entrées / prédicat documentaire | Composantes typées | Sortie attendue limitée | Statut |
+|---|---|---|---|---|
+| `RB107-VEC-OFF-01` | Branche meilleur dégât, issue basse | BASE +6 | +6 | CANDIDATE / arithmétique seulement |
+| `RB107-VEC-OFF-02` | Branche meilleur dégât, issue haute | BASE +8 | +8 | CANDIDATE / arithmétique seulement |
+| `RB107-VEC-OFF-03A` | Meilleur dégât issue basse + K.-O. lent | BASE +6 ; ADDITIVE +3 | +9 | CANDIDATE / arithmétique seulement |
+| `RB107-VEC-OFF-03B` | Meilleur dégât issue haute + K.-O. lent | BASE +8 ; ADDITIVE +3 | +11 | CANDIDATE / arithmétique seulement |
+| `RB107-VEC-OFF-04A` | Meilleur dégât issue basse + K.-O. rapide | BASE +6 ; ADDITIVE +6 | +12 | CANDIDATE / arithmétique seulement |
+| `RB107-VEC-OFF-04B` | Meilleur dégât issue haute + K.-O. rapide | BASE +8 ; ADDITIVE +6 | +14 | CANDIDATE / arithmétique seulement |
+| `RB107-VEC-OFF-05A` | K.-O. lent + talent admissible | BASE +6 ; ADDITIVE +3 ; ADDITIVE conditionnel +1 | +10 si prédicat talent vrai | CANDIDATE / prédicat non testé |
+| `RB107-VEC-OFF-05B` | K.-O. lent + talent admissible, issue haute | BASE +8 ; ADDITIVE +3 ; ADDITIVE conditionnel +1 | +12 si prédicat talent vrai | CANDIDATE / prédicat non testé |
+| `RB107-VEC-OFF-06A` | K.-O. rapide + talent admissible | BASE +6 ; ADDITIVE +6 ; ADDITIVE conditionnel +1 | +13 si prédicat talent vrai | CANDIDATE / prédicat non testé |
+| `RB107-VEC-OFF-06B` | K.-O. rapide + talent admissible, issue haute | BASE +8 ; ADDITIVE +6 ; ADDITIVE conditionnel +1 | +15 si prédicat talent vrai | CANDIDATE / prédicat non testé |
+
+Pour les deux premières lignes, la distribution rapportée est 80 % / 20 %. Ce registre ne prescrit aucun tirage, ne crée pas de seed et ne démontre pas l'indépendance entre plusieurs décisions. Les lignes talent ne prouvent que l'addition conditionnelle si l'éligibilité est déjà établie.
+
+### 15.2 Vecteurs spéciaux à oracle conditionnel ou incomplet
+
+| Vector ID | Branche source rapportée | Sémantique conservée | Ce qui peut être affirmé | Ce qui reste sans oracle |
+|---|---|---|---|---|
+| `RB107-VEC-SP-01` | Pursuit K.-O. lent : +10 spécial puis +3 K.-O. lent | CONDITIONAL_UNKNOWN sur la relation au meilleur dégât | +13 avant une éventuelle couche meilleur dégât | Cumul exact, vitesse, priorité et disponibilité du move |
+| `RB107-VEC-SP-02` | Pursuit non-K.-O., cible sous 40 % : +8 dans 50 %, sinon 0 | Distribution conditionnelle | Issues +8 / 0, chacune rapportée à 50 % | Opérateur « sous », arrondi PV, éligibilité, corrélation RNG |
+| `RB107-VEC-SP-03` | Fell Stinger, K.-O., Attaque non max, rapide | TOTAL_OVERRIDE | +21 (80 %) / +23 (20 %) | Disponibilité, préconditions Gen 9, source complète du total |
+| `RB107-VEC-SP-04` | Fell Stinger, K.-O., Attaque non max, lente | TOTAL_OVERRIDE | +15 (80 %) / +17 (20 %) | Disponibilité, préconditions Gen 9, source complète du total |
+| `RB107-VEC-SP-05` | Relic Song, forme Meloetta de base | CONDITIONAL_UNKNOWN | +10 spécial avant éventuelle couche K.-O. | Forme/présence dans contenu, relation de cumul |
+| `RB107-VEC-SP-06` | Rollout | TOTAL_OVERRIDE / EXCLUSION | +7 fixe ; contrôles génériques exclus dans la branche décrite | Portée exhaustive des exclusions et applicabilité |
+| `RB107-VEC-SP-07` | Future Sight | CONDITIONAL_UNKNOWN | +8 ou +6 spécial avant éventuelle couche K.-O. | Prédicat de sélection, état différé, relation de cumul |
+
+Ces lignes sont des fiches de transcription de branches, pas des additions universelles. Aucun score final ne doit être calculé lorsqu'une relation de cumul est marquée inconnue.
+
+### 15.3 Non-vecteurs : probes qui ne doivent pas recevoir de résultat attendu
+
+Les seuils de récupération (40/50/66/70/85 % et PV max), sacrifice (10/33/66 %), Toxic (20 %), égalités de vitesse, priorité, tirages multiples et branches Post-KO restent des probes. Leur transformation en vecteur avec oracle est interdite tant que les opérateurs, arrondis, règles de comparaison, sources contradictoires et dépendances RNG ne sont pas établis. Le calculateur communautaire ne peut pas, à lui seul, faire passer une probe à SOURCE_VERIFIED.
+
+### 15.4 Métadonnées et classement de preuve du paquet V0
+
+- `source_manifest` : guide Croven 1.07, URL et version citées en tête du document ; référence interne précise §13.1–13.4. L'extrait source exact doit être attaché au dossier de preuve avant le statut SOURCE_VERIFIED.
+- `content_manifest` : absent ; les vecteurs arithmétiques ne nécessitent pas de données de combat, mais toute conversion en fixture exige un manifeste Sunset Arise.
+- `profile_id/profile_version` : non assignés ; aucun profil P1 n'est approuvé.
+- `canonical_state_ref`, `info_projection_ref`, `damage_rolls`, `rng_scenario` : non applicables aux seuls calculs algébriques ; obligatoires pour une fixture de combat.
+- `expected_ranking/expected_action` : null pour toutes les lignes ; aucun choix d'action ne peut être déduit d'un seul score sans candidats concurrents complets.
+- `oracle_class` : ARITHMETIC_ONLY pour §15.1 ; SOURCE_CONDITIONAL pour §15.2 ; NONE / PROBE_ONLY pour §15.3.
+- `execution_record` : absent ; aucune exécution n'a eu lieu.
+
+**Disposition :** V0 peut servir à une revue arithmétique documentaire. Le passage à SOURCE_VERIFIED exige l'attachement des passages sources exacts et leur contrôle ; OWNER_APPROVED exige les décisions P1 ; CONTENT_VERIFIED et ENGINE_READY exigent les dépendances du jeu et du banc. Aucun des vecteurs n'est déclaré PASSED/FAILED.
