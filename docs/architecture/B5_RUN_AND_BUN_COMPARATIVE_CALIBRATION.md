@@ -296,3 +296,42 @@ Les rapports doivent publier les dénominateurs, les exclusions, les répétitio
 6. Les cas sources ambiguës ou secondaires sont soit résolus, soit explicitement exclus du périmètre de fidélité.
 
 **Statut :** matrice comparative documentaire candidate ajoutée ; aucune valeur du profil inspiré n'est inventée, aucun résultat de décision n'est prédit, aucune fixture n'est exécutée, aucun benchmark ou runtime n'est validé.
+
+
+### 8.5 Matrice de conformité paramètre → profil → scénario → preuve
+
+Cette matrice transforme le catalogue RB107-* de `B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md` §14 en exigences de preuve. « Inspiré » désigne un sous-ensemble que P1 doit sélectionner ; « fidèle documentaire » désigne les branches publiées applicables, après résolution des sources et validation du contenu Gen 9. Aucun scénario ci-dessous n'est exécuté et aucune sortie attendue n'est déclarée oracle tant que les décisions et données requises ne sont pas approuvées.
+
+| Paramètre / branche | Scénario CMP | Profil inspiré — preuve minimale | Cible fidèle documentaire — preuve minimale | Dépendances / blocage |
+|---|---|---|---|---|
+| RB107-OFF-BEST-DAMAGE | CMP-OFF-01 | Inclusion/exclusion du critère ; distribution simplifiée approuvée ; classement candidat | Conservation des issues +6/+8 et de leurs probabilités si branche adoptée ; trace de tirage | B5-DEC-01/02/03 ; source et RNG. |
+| RB107-OFF-SLOW-KO | CMP-KO-02 | Règle K.-O. simplifiée explicitement définie, ou branche omise | +3 additif seulement si vitesse/conditions confirmées ; totaux et composantes traçables | B5-DEC-03 ; priorité, égalités, ordre de cumul. |
+| RB107-OFF-FAST-KO | CMP-KO-03 | Différentiel rapide/lent inclus ou exclu selon décision | +6 additif selon prédicat source confirmé ; priorité traitée sans généralisation | B5-DEC-03 ; règle Gen 9 et source. |
+| RB107-TIEBREAK | CMP-TIE-04, CMP-REPLAY-13 | Politique stable ou aléatoire explicitement choisie ; trace de départage | Règle publiée reproduite si adoptée ; distribution/seed de test et répétabilité séparées | B5-DEC-09 ; RNG autoritatif, banc déterministe. |
+| RB107-SP-FELL-STINGER | CMP-SP-05 | Inclusion seulement si P1 retient la famille ; preuve de non-cumul | Branche spéciale total-override + préconditions et exclusion des additions indues | B5-DEC-01/02/03 ; présence move/effets Gen 9. |
+| RB107-SP-ROLLOUT | CMP-SP-06 | Inclusion/exclusion documentée ; pas de score inventé | Score fixe +7 et exclusion générique seulement après confirmation source/contenu | B5-DEC-01/02 ; compatibilité move/mécanique. |
+| RB107-SP-PURSUIT-KO / NONKO | CMP-SP-07 | Famille incluse ou omise selon périmètre ; branche identifiée | Séparation K.-O./non-K.-O., probabilités discrètes et cumul confirmé | B5-DEC-01/02/03 ; seuil 40 %, vitesse et meilleur dégât à résoudre. |
+| RB107-RECOVERY-THRESHOLDS | CMP-REC-08 | Prédicat simplifié explicitement approuvé, sans emprunter des seuils non validés | Arbre de récupération publié, opérateurs/arrondis/RNG établis ; filtre séparé du score | B5-DEC-04 ; source, vitesse, arrondis et moteur. |
+| RB107-POSTKO-RANK | CMP-POSTKO-09 | Sous-ensemble Post-KO défini séparément ; ordre/bonus explicités | Barème et départage source-confirmés ; score de chaque candidat explicable | B5-DEC-05/06 ; divergence source secondaire, roster et données de contenu. |
+| RB107-VOLUNTARY-SWITCH | CMP-SWITCH-10 | Politique distincte approuvée, filtre puis choix | Conditions publiées et probabilités conservées si applicables | B5-DEC-07 ; seuils, exclusions, fréquence et boucle. |
+| Politique double / couples action-cible | CMP-DBL-11 | Ensemble de synergies choisi par P1 ; preuve de valeur nette partenaire/cible | Branches applicables et interactions de partenaire couvertes ; même ordre de résolution moteur | B5-DEC-08 ; B2 scheduler, moves, format et données de combat. |
+| Politique d'information / scouting | CMP-INFO-12 | Même projection autorisée ; preuve d'absence d'accès caché | Même projection autorisée ; chaque fait révélé porte provenance et portée | P1-11-A/B ; politique de rétention et autorisation. |
+| RB107-OFF-KO-ABILITY / branches spéciales conditionnelles | CMP-KO-02/03, CMP-SP-05/07 | Condition incluse/exclue dans le sous-ensemble et trace de la condition | Talent, capacité et branche prouvés ; composante conditionnelle sans double ajout | B5-DEC-03 ; données espèces/talents et preuve de cumul. |
+
+#### 8.5.1 Contenu minimal du paquet de preuve par scénario
+
+Chaque exécution future doit joindre : (1) identifiant et version du profil ; (2) snapshot canonique d'état et format ; (3) projection d'information réellement remise à l'agent ; (4) manifeste de contenu/moves/talents/objets avec provenance ; (5) candidats légaux et motifs d'exclusion ; (6) dégâts et préconditions ; (7) branches évaluées et non évaluées ; (8) composantes typées BASE/ADDITIVE/TOTAL_OVERRIDE/EXCLUSION/CONDITIONAL_UNKNOWN ; (9) distributions et tirages RNG avec seed conservée par le banc et inaccessible à l'agent ; (10) scores, classement, égalités et action sélectionnée ; (11) décision P1 et version de paramètres ; (12) résultat de conformité et écarts ouverts. Toute donnée inconnue doit être marquée, jamais fabriquée.
+
+#### 8.5.2 Critères d'acceptation communs aux deux profils
+
+- **Légalité :** aucun candidat illégal n'est sélectionné ; la validation finale reste celle du moteur.
+- **Confidentialité :** zéro lecture d'information non autorisée ; les scénarios révélé/caché ne diffèrent que par les faits effectivement autorisés.
+- **Traçabilité :** chaque composante de score et chaque branche possède une provenance ou un statut non résolu explicite.
+- **Non-double-comptage :** TOTAL_OVERRIDE et EXCLUSION empêchent l'addition automatique des couches génériques.
+- **Reproductibilité :** le banc peut rejouer la même configuration et le même flux de test ; la seed n'est jamais visible par l'agent.
+- **Séparation des routines :** Post-KO, switch volontaire et choix d'action produisent des traces distinctes.
+- **Comparabilité :** même état, même format et même projection d'information pour les deux profils ; seuls les paramètres approuvés varient.
+
+Aucun seuil quantitatif d'accord ou de performance n'est imposé ici. Les seuils seront définis par le propriétaire et l'équipe moteur après établissement du banc, des répétitions et des dénominateurs. Les critères communs ne remplacent pas les résultats attendus spécifiques que P1 doit approuver.
+
+**Statut :** matrice documentaire de preuve ajoutée. Elle ne constitue pas une exécution, une validation de conformité ou une calibration. Les décisions P1, les données de contenu Gen 9 et le banc moteur restent des prérequis.
