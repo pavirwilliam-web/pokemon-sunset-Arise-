@@ -47,9 +47,15 @@ selected_by_family = {
     "Menu général": ["Pictures/DP Pause Menu/bgTop.png","Pictures/DP Pause Menu/bgMid.png","Pictures/DP Pause Menu/bgBtm.png","Pictures/DP Pause Menu/selector.png","Pictures/DP Pause Menu/pokemonA.png","Pictures/DP Pause Menu/pokemonB.png","Pictures/DP Pause Menu/pokedexA.png","Pictures/DP Pause Menu/pokedexB.png","Pictures/DP Pause Menu/saveA.png","Pictures/DP Pause Menu/saveBf.png","Pictures/DP Pause Menu/saveBm.png","Pictures/DP Pause Menu/optionsA.png","Pictures/DP Pause Menu/optionsB.png","Pictures/DP Pause Menu/trainercardA.png","Pictures/DP Pause Menu/trainercardB.png","Pictures/DP Pause Menu/exitA.png","Pictures/DP Pause Menu/exitB.png","Pictures/DP Pause Menu/controlesA.png","Pictures/DP Pause Menu/controlesB.png"],
     "Pokédex": ["Pictures/pokedexMenubg.png"],
     "Dialogue": ["Pictures/windowskin.png","Windowskins/Jess_Letreros/BW2.png"],
-    "Transitions": ["Transitions/Battle.png","Transitions/vsBall.png"],
+    "Transitions": ["Transitions/Battle.png","Transitions/battle1.png"],
 }
 overlay = ROOT/"assets/ui/sunset-arise/complements/pokemon-z"
+expected_overlay_paths = {(overlay/rel).as_posix() for paths in selected_by_family.values() for rel in paths}
+# Remove stale files left by an earlier selection so the overlay matches the manifest exactly.
+if overlay.exists():
+    for stale in sorted((p for p in overlay.rglob("*") if p.is_file()), reverse=True):
+        if stale.as_posix() not in expected_overlay_paths:
+            stale.unlink()
 copied = []
 for family, paths in selected_by_family.items():
     for rel in paths:
