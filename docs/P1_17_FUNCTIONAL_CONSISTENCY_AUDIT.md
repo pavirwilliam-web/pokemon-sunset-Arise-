@@ -393,3 +393,12 @@ Le snapshot `SynchEleven/rnb-calc-ultimate` épinglé au commit `830b4c1f807299f
 La confrontation de la matrice B5 aux sources du dépôt confirme que le contenu de combat propre à Sunset Arise n'est pas suffisamment détaillé pour valider l'applicabilité des branches par espèce/move/set. La bible propriétaire de 60 pages indexe les rencontres par identifiants et adversaires, mais ne fournit pas les équipes détaillées. La checklist P1.16 confirme que le Pokédex régional et les catalogues d'équipes/rencontres restent attendus. La base `data/battle/gen9_battle_database.json` est un référentiel générique de mécanique/données Gen9, pas un roster de jeu.
 
 En conséquence, les lignes B5 concernées restent `CONTENT_PENDING`. L'absence d'un move ou d'une espèce dans la bible narrative ne suffit pas à classer une branche `NOT_APPLICABLE_CONTENT`. Les 73 identifiants recensés sont un index de rencontres/scènes et non 73 équipes complètes. Aucun set n'a été inventé ; aucune simplification Type 1, fixture, exécution ou clôture P1.11 n'est autorisée par ce constat. Voir brief P1.11 §42 et checklist P1.16 §§1, 6–8.
+
+
+### Addendum P1.11 — registre de rencontres Run & Bun, première tranche (22 décembre 2026)
+
+Le registre `docs/battle/B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` relie quatre cartes Boss Atlas/Trainer Battles (Petalburg Woods, Museum #1, Museum #2, Brawly) aux familles de scoring B5 potentiellement applicables. Les équipes publiées sont transcrites avec espèces, niveaux, capacités, objets tenus, natures, attaques et ordre. Les movesets identifient des cas de couverture (priorité, statut, protection, soin, setup, multi-coups, effets d'objets/capacités), mais ne prouvent pas la décision prise par le runtime.
+
+Les formats n'étant pas explicitement indiqués sur les quatre cartes, ils restent UNKNOWN ; la taille d'équipe ou la présence d'une attaque de zone ne suffit pas à les inférer. Eject Button est distingué du switch volontaire et du Post-KO ; les objets tenus ne sont pas assimilés à un stock d'objets de sac. L'Atlas annonce 436 noms de dresseurs, mais quatre cartes détaillées seulement ont été extraites dans cette tranche.
+
+**Statuts :** contenu d'équipe SOURCE_VERIFIED via Atlas/feuille Trainer Battles ; mapping des branches PARTIAL ; format, cumul, ordre, RNG et comportement runtime UNKNOWN. P1.11 reste ouverte ; aucun arbitrage Type 1 ni validation pratique revendiqué. Aucun fichier P2 modifié, aucun code, test, fixture ou benchmark exécuté.
