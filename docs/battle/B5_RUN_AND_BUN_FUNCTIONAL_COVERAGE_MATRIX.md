@@ -1497,3 +1497,27 @@ Dans `applyEndOfTurnEffects`, l'ordre statique observé est :
 - Type 1 : aucune réduction décidée dans cette passe ; attendre que la référence Type 2 soit suffisamment complète.
 - Statut : SOURCE_PARTIAL pour les familles guide/objet ; RECONSTRUCTION_DIVERGENCE pour README/code ; GEN9_REVIEW pour ordre, Snow et interactions résiduelles ; aucun comportement runtime validé.
 - Aucun code, test, benchmark ou fixture exécuté.
+
+
+## 11.28 — Graphe d'appels, intégration du planner et portée des tests d'effets (22 décembre 2026)
+
+### 11.28.1 — Code présent vs chemin d'exécution
+- Dans le snapshot communautaire épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e`, `battle_planner_logic.js` définit `applyEndOfTurnEffects` et l'exporte sur `window.BattlePlannerLogic`.
+- `battle_planner_ui.js` définit un relais `applyEndOfTurnEffects(state, gen)` qui appelle l'export si `BattlePlannerLogic` existe. La recherche des occurrences dans ce fichier ne révèle toutefois aucune invocation de ce relais depuis le parcours normal ; `battle_planner.js` ne contient pas d'appel correspondant.
+- Des tests dédiés dans `src/js/__tests__/battle_planner_logic.test.js` et `battle_scenarios.test.js` appellent directement `Logic.applyEndOfTurnEffects`. Ils démontrent l'existence de scénarios de test écrits, pas leur exécution dans la mission, ni l'intégration au déroulement UI.
+- `coverage-planner/lcov.info` de ce snapshot indique `FNDA:0,applyEndOfTurnEffects` et `FNH:0` pour le fichier logique inspecté. Cet artefact entre en tension avec les appels explicites dans les fichiers de tests ; il peut être ancien, provenir d'une autre commande/suite ou ne pas inclure ces tests. Sans métadonnées de génération et sans exécuter le pipeline, ne pas le présenter comme preuve décisive.
+
+### 11.28.2 — Qualification de preuve
+| Élément | État constaté | Ce que cela ne prouve pas |
+|---|---|---|
+| Fonction `applyEndOfTurnEffects` | SOURCE_CODE_PRESENT / exportée | Pas intégration au tour ni exactitude Gen 9 |
+| Relais dans `battle_planner_ui.js` | SOURCE_CODE_PRESENT | Pas d'appel observé au cours normal d'un tour |
+| Tests unitaires dédiés | TESTS_WRITTEN | Pas exécutés dans cette mission ; pas validation runtime Run & Bun |
+| Couverture LCOV | ARTIFACT_PRESENT, compteurs nuls | Provenance/actualité non établies ; conflit avec les tests visibles |
+| Appel depuis l'interface / orchestration | NOT_DEMONSTRATED | Ne pas affirmer que les effets sont effectivement appliqués en simulation normale |
+
+### 11.28.3 — Conséquence pour l'analyse IA
+- Les effets d'état de §11.27 ne peuvent être utilisés comme preuve que l'IA sélectionne un move en les anticipant : aucun lien d'appel entre cette fonction de simulation et le moteur de scoring `calc/src/ai.ts` n'a été établi dans cette passe.
+- Le fait que des tests invoquent la fonction directement confirme une intention de tester la logique isolée ; il ne confirme ni l'exécution du planificateur complet, ni la fidélité au guide 1.07.
+- Type 2 doit donc rester fondé sur les règles explicitement documentées par Croven ; l'impact des résiduels/objets sur la prédiction doit être spécifié seulement lorsqu'une règle de score ou un prédicat est effectivement documenté. Ne pas importer un effet simulé en bonus IA.
+- Aucun test, benchmark, build ou scénario n'a été exécuté par IA2. Statuts : SOURCE_CODE_PRESENT, TESTS_WRITTEN, NOT_DEMONSTRATED pour l'intégration, UNKNOWN pour l'usage par l'IA.
