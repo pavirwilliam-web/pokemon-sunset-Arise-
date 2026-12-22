@@ -593,3 +593,16 @@ Les pages Montmoguri du résumé répertorient trois images de démonstration. L
 Ces captures officielles ne remplacent pas l'inspection des démonstrations Montmoguri et ne prouvent pas que leur rendu pixel art ou leur assemblage sont identiques.
 
 **État :** les spécifications tactiles PC et résumé sont documentées ; la comparaison des GIF Montmoguri PC/résumé reste en attente de récupération effective des images. Aucun moteur ni prototype web/Android n'a été commencé.
+
+## Mise à jour — contrôle ciblé de la popup de carte
+
+La fiche `gen8/menus/README.md` consigne maintenant le contrôle de `assets/ui/galar/montmoguri/graphics/map_popup/swsh.png` : PNG de 112 × 32 px, élément horizontal pixelisé à motif rouge/rose et diagonales sur la gauche.
+
+**Précaution de conception :** son rôle exact n'est pas encore confirmé par une démonstration visuelle consultée. La ressource est conservée dans la famille Galar sans la qualifier arbitrairement de bandeau, de notification ou d'écran. Le contexte d'affichage, les états, la répétition éventuelle et l'interactivité restent à établir à partir d'une preuve de démonstration.
+
+### État de cette passe
+
+- Fiche des menus communs : contrôle tactile déjà documenté ; la popup de carte est désormais décrite séparément avec sa fonction laissée ouverte.
+- Fiche dialogues : fragments PNG et adaptation tactile documentés ; la démonstration Message Box reste identifiée mais non inspectée visuellement.
+- Les captures de démonstration Montmoguri non accessibles ne sont toujours pas considérées comme vues.
+- Aucun asset source n'a été modifié ; aucun moteur ni prototype navigateur/Android n'a été commencé.
