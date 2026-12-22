@@ -72,13 +72,13 @@ Le dépôt contient dans le dossier principal les PNG suivants :
 
 Le sous-dossier `wallpapers/` contient 20 PNG : un fond `base` et des fonds associés aux types Bug, Dark, Dragon, Electric, Fairy, Fighting, Fire, Flying, Ghost, Grass, Ground, Ice, Normal, Poison, Psychic, Rock, Steel, Stellar et Water. Chaque PNG est accompagné d'un fichier BIN de données source.
 
-**Décision de sélection provisoire (inventaire des noms et chemins, pas validation visuelle)** :
+**Inspection visuelle terminée pour les 31 PNG du PC (11 PNG principaux et 20 wallpapers)** :
 - À garder comme candidats : cadres/titre de boîte, curseur, états de sélection, fenêtre de message, informations Pokémon, icônes de genre et shiny, marquages, libellés de stats et planches de fonds.
 - Les wallpapers typés peuvent servir de variantes décoratives de boîtes, sous réserve d'une vérification visuelle, de cohérence avec les types du jeu et d'une adaptation indépendante des données BIN.
 - Les fonds Stellar et les autres références de type ne valent pas activation de mécaniques particulières ; ils sont uniquement décoratifs tant qu'ils sont retenus.
 - Les fichiers BIN/PAL restent des données du moteur GBA source : ne pas les charger directement dans la version web/Android.
 
-**Limite importante :** la récupération distante des PNG pour inspection visuelle n'a pas abouti lors de cette étape. Aucun des éléments du PC n'est donc déclaré visuellement validé. Les observations ci-dessus sont uniquement déduites des noms de fichiers, chemins et présence dans le dépôt. Les dimensions, transparences, pixels, composition et rendu restent à contrôler.
+**Contrôle visuel actualisé :** les 11 PNG du dossier principal et les 20 wallpapers ont été récupérés et ouverts, soit 31 PNG inspectés. Les dimensions et observations détaillées sont consignées dans `gen8/pc/README.md`. Les ressources sont des tuiles, bandes, icônes et fragments ; aucun fichier isolé ne constitue l'écran PC complet. L'assemblage et la compatibilité web/Android restent à valider.
 
 Le PC final devra gérer les boîtes, le déplacement et l'échange Pokémon, la sélection multiple si retenue, les marquages, le tri/recherche et les actions tactiles. Les comportements ne sont pas fournis par ces images et devront être conçus dans notre propre interface.
 
@@ -94,15 +94,14 @@ Le dossier contient 23 fichiers :
 
 Total vérifié : 11 PNG + 11 BIN + 1 PAL = 23 fichiers.
 
-**Décision provisoire fondée sur les noms et chemins uniquement :**
-- Candidats à étudier : `tiles.png`, `move_slot.png`, `page_arrows.png`, `gender_icons.png`, `shiny_icon.png`, `pokerus_cured_icon.png` et `heart.png`. Leur rendu et leur utilité réelle restent à vérifier visuellement.
+**Contrôle visuel terminé :** les 11 PNG du résumé ont été ouverts individuellement. Les dimensions et observations sont consignées dans `gen8/resume/README.md`. Les fichiers sont des planches, bandes, icônes ou fragments, pas une page complète.
 - `contest_hearts.png` et les éléments associés aux concours ne sont pas prioritaires tant que le système de concours n'est pas retenu.
 - `tera_types.png` est exclu : la Téracristallisation n'existe pas dans Sunset Arise.
 - `dynamax_levels.png`, `gigantamax.png` et `box_dynamax.bin` sont mis de côté ; leur présence dans le pack Galar ne valide pas les mécaniques Dynamax/Gigamax dans notre jeu.
 - Les pages de résumé (informations, statistiques/compétences, capacités, conditions et mémo) sont des indices de structure, pas des écrans web prêts à l'emploi. Le contenu doit être alimenté par nos données et les pages réassemblées.
 - Les BIN et PAL ne doivent pas être chargés directement dans la version navigateur/Android ; ils nécessitent conversion ou reconstruction documentée.
 
-**Limite importante :** les PNG du résumé n'ont pas été visualisés. Il s'agit d'un inventaire de présence et de noms de fichiers, pas d'une validation graphique. Dimensions, transparences, qualité pixel art, lisibilité et correspondance exacte avec chaque écran restent à vérifier.
+**Limite du contrôle :** les 11 PNG sont inspectés visuellement, mais la correspondance précise de chaque fragment avec les pages de la démonstration, l'assemblage des écrans et le rendu mobile restent à valider.
 
 
 ## Contrôle des fenêtres de dialogue — inventaire du dépôt
@@ -121,7 +120,7 @@ Le dépôt contient 4 fichiers dans cette famille :
 - Vérifier la lisibilité sur téléphone, le contraste, les marges, la vitesse d'affichage du texte et la zone tactile.
 - Ne pas considérer ces images comme un système de dialogue complet : elles ne fournissent ni texte, ni logique de conversation, ni navigation entre choix.
 
-**Limite importante :** les trois PNG n'ont pas été visualisés pendant ce contrôle. Le classement repose uniquement sur la présence, les noms et les chemins des fichiers. Les dimensions, transparences, qualité, apparence et assemblage restent à vérifier.
+**Contrôle visuel effectué :** les trois PNG ont été ouverts. `message_box.png` mesure 40 × 40 px, `name_box.png` 40 × 24 px et `swsh/1.png` 24 × 24 px. Le cartouche de nom présente une bordure verte et un intérieur sombre. Ces fichiers restent des fragments à assembler, pas un système de dialogue complet. Le BIN n'est pas directement exploitable sur navigateur/Android.
 
 
 ## Contrôle du menu commun — inventaire du dépôt
@@ -142,7 +141,7 @@ Le sous-dossier `swsh/` contient 5 PNG :
 
 La palette `std_menu.pal` est une donnée de couleur issue du format source. Ne pas la charger directement comme ressource web/Android ; extraire ou reconstruire les couleurs dans notre propre pipeline graphique.
 
-**Limite importante :** les cinq PNG n'ont pas été visualisés pendant ce contrôle. Il s'agit d'un inventaire de présence et de noms de fichiers, pas d'une validation graphique.
+**Contrôle visuel effectué :** les cinq PNG ont été récupérés, décodés et ouverts. Leurs dimensions et observations sont consignées dans `gen8/menus/README.md`. Ce sont de petites ressources communes, pas un écran de menu complet.
 
 Pour Sunset Arise, le menu commun devra être reconstruit avec navigation clavier/manette et tactile, états de focus/sélection cohérents, textes français et zones tactiles adaptées au téléphone. Ces images ne constituent pas à elles seules un système de menus complet.
 
@@ -179,7 +178,7 @@ Le nom du dossier indique une association avec les popups de carte, mais le seul
 
 | Format / famille | Résultat | Suite nécessaire |
 |---|---|---|
-| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC, résumé, dialogues et menu commun inventoriés sans inspection visuelle ; aucun dossier HUD dédié trouvé. | Examiner visuellement les PNG du PC, des wallpapers, du résumé, des dialogues et du menu commun : dimensions, transparence, découpage, qualité et cohérence. Concevoir séparément le HUD absent du pack. |
+| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC (31 PNG), résumé (11 PNG), dialogues (3 PNG) et menu commun (5 PNG) inspectés visuellement ; HUD dédié absent ; aucun dossier HUD dédié trouvé. | Examiner visuellement les PNG du PC, des wallpapers, du résumé, des dialogues et du menu commun : dimensions, transparence, découpage, qualité et cohérence. Concevoir séparément le HUD absent du pack. |
 | BIN | Données graphiques du moteur GBA source. | Ne pas charger directement dans navigateur/Android ; reconstruire ou convertir avec procédure documentée. |
 | PAL | Palettes de couleurs du moteur GBA source. | Extraire/reconstruire les couleurs dans le format de rendu du jeu. |
 | Sac / équipe / PC / résumé / dialogues / menu commun | Familles présentes ; sac et équipe inspectés visuellement, PC, résumé, dialogues et menu commun inventoriés par noms/chemins seulement. | Refaire logique et interactions dans notre interface ; terminer l'inspection visuelle. |
@@ -198,8 +197,9 @@ Conclusion technique : ressources graphiques utilisables comme références et s
 
 ## Contrôle restant avant validation finale
 
-1. Examiner visuellement les PNG restants, en commençant par le PC et ses wallpapers.
-2. Continuer les contrôles par écran : terminer l'inspection visuelle du PC, du résumé, des dialogues et du menu commun ; définir le HUD séparément, car aucun dossier dédié n'a été trouvé.
+1. Terminer la comparaison fonctionnelle du sac avec les trois images de démonstration Montmoguri répertoriées ; les captures elles-mêmes ne sont pas encore inspectées directement.
+2. Comparer les compositions PC, résumé, équipe et dialogues avec leurs démonstrations, sans prétendre à une validation pixel par pixel lorsque les images ne sont pas accessibles.
+3. Spécifier les interactions tactiles et les adaptations responsive écran par écran ; définir le HUD séparément, car aucun dossier dédié n'a été trouvé.
 3. Déterminer précisément quelles planches sont conservées, adaptées ou écartées.
 4. Reconstituer les composants nécessaires sans dépendre du moteur GBA.
 5. Vérifier les écrans sur téléphone : lisibilité, zones tactiles et pixel-perfect scaling.
@@ -207,7 +207,7 @@ Conclusion technique : ressources graphiques utilisables comme références et s
 
 ## Statut
 
-**RÉFÉRENCE GALAR RETENUE — SAC ET MENU ÉQUIPE INSPECTÉS VISUELLEMENT — PC, RÉSUMÉ, DIALOGUES, MENU COMMUN ET POPUP DE CARTE INVENTORIÉS SANS VALIDATION VISUELLE — AUCUN HUD DÉDIÉ TROUVÉ DANS LE PACK — HUD À CONCEVOIR SÉPARÉMENT.**
+**RÉFÉRENCE GALAR RETENUE — SAC, ÉQUIPE, PC (31 PNG), RÉSUMÉ (11 PNG), DIALOGUES (3 PNG), MENU COMMUN (5 PNG) ET POPUP DE CARTE INSPECTÉS VISUELLEMENT — ÉCRANS COMPLETS ET PORTAGE WEB/ANDROID NON VALIDÉS — AUCUN HUD DÉDIÉ TROUVÉ DANS LE PACK — HUD À CONCEVOIR SÉPARÉMENT.**
 
 Ce rapport ne certifie pas que chaque élément graphique est validé pour le jeu final.
 
