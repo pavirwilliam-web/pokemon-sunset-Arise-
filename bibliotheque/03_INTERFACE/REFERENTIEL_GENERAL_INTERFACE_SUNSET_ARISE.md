@@ -113,6 +113,10 @@ Aucun fichier binaire n’est dupliqué dans la bibliothèque documentaire. Ce r
 - Audit visuel exhaustif de chaque composant Pokémon Z : **pas encore certifié**. Le manifeste prouve la présence des fichiers et leurs chemins, pas leur rôle exact ni leur qualité.
 - Interface finale Sunset Arise : **pas encore assemblée ni raccordée au moteur**. Ce document fixe la référence et le plan de sélection ; il ne prétend pas que les écrans fonctionnels sont terminés.
 
+## Audit fonctionnel écran par écran
+
+Le comparatif détaillé entre les familles Galar/Montmoguri et les ressources Pokémon Z est désormais consigné dans `AUDIT_FONCTIONNEL_GALAR_VS_POKEMON_Z.md`. Il distingue les composants réellement présents, les candidats Z, les écrans encore incomplets et les fonctions qui devront être conçues. Les 45 fichiers copiés restent un premier lot de compléments, pas une couverture complète.
+
 ## 6. Prochaine étape technique
 
 Effectuer l’inspection visuelle systématique des 322 images `Pictures/`, des 118 `Windowskins/`, des 6 transitions et des 149 fonds de combat. Produire une liste fichier par fichier des composants réellement utiles, puis corriger le classement des catégories mal étiquetées dans l’import Pokémon Z. Ensuite, sélectionner les compléments manquants et préparer les compositions d’écran de Sunset Arise sans dupliquer les binaires sources.
