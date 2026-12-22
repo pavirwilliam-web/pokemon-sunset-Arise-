@@ -2029,6 +2029,8 @@ Le guide expose aussi des checks sur l'état observé au moment du choix : PV co
 ### E. Calculateur communautaire : corroboration limitée
 L'extension « Run and Bun Calculator Extension » annonce afficher les scores de priorité IA à côté des dégâts calculés par le calculateur, en utilisant les informations déjà disponibles dans la page. C'est un indice utile qu'un outil communautaire juxtapose prédiction de dégâts et score IA ; ce n'est **pas** une preuve du code runtime du jeu, ni une validation indépendante de la formule interne. Garder le calculateur comme outil d'analyse / comparaison, jamais comme autorité runtime.
 
+**Décision propriétaire déjà approuvée — portée de l'information par profil :** la connaissance complète de l'équipe adverse dès le début est autorisée uniquement pour `Run&Bun-1.07-Documented-Fidelity` (Type 2). Le profil inspiré (Type 1) conserve la frontière d'information normale / scouting ; il ne reçoit pas la connaissance complète initiale. Cette décision n'autorise jamais les commandes futures, switches non résolus, résultats RNG cachés ou événements futurs. Elle est cohérente avec P1-11-A ; P1-11-B (scouting additionnel) reste ouverte.
+
 ### F. Exigences pour la reconstruction Sunset Arise
 1. Prévoir une représentation séparée de l'équipe adverse connue (sets/statistiques/talents explicitement accessibles) et de l'état de combat observé (PV, statuts, stages, dernier move, terrain, météo, partenaires).
 2. Ne pas inférer la connaissance des objets adverses, des EV/IV/natures, ou de données cachées au-delà des informations explicitement établies.
