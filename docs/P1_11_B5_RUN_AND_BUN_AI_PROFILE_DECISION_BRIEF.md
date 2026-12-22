@@ -330,3 +330,22 @@ Le calculateur communautaire rnb-calc-ultimate constitue une piste de recherche 
 4. Les deux profils restent inchangés ; aucune règle numérique n'est approuvée ou activée par cette extraction.
 
 **Statut :** matrice §11.11 et brief §21 documentés ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Contenu Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
+
+
+## 22. Complément IA2 — priorité, menace de K.-O. et protection (22 décembre 2026)
+
+La matrice B5 §11.12 sépare deux branches de priorité du guide 1.07 : (a) le bonus K.-O. générique +6 lorsque le move prioritaire compense une IA plus lente ; (b) le bonus additionnel +11 à toutes les attaques offensives prioritaires lorsque l'IA, plus lente, est menacée de K.-O. par le Pokémon joueur. Les prédicats sont distincts : le premier porte sur le K.-O. que le candidat inflige à sa cible, le second sur la menace subie par l'IA.
+
+Le guide emploie « additional » pour le +11, mais ne donne pas d'exemple de cumul chiffré avec le +6 de K.-O., le +6/+8 de meilleur dégât, un bonus de talent ou un score spécial. Le cumul exact reste donc CUMUL_UNPROVEN ; aucun total combiné n'est adopté.
+
+La portée en doubles reste partielle : l'évaluation se fait par couple move-cible, mais la source ne définit pas quel adversaire fonde la menace « AI is dead to player mon » lorsque deux adversaires sont présents. Les exemples d'immunité sont circonscrits (Boom contre cible immunisée ; Earthquake/Magnitude et exposition du partenaire) et ne justifient pas un filtre ou score universel. Les bonus spread restent limités aux familles précises déjà décrites en §11.10.
+
+Protect / King's Shield conserve sa base +6, ses modificateurs d'état/historique et son refus lorsque les dégâts secondaires attendus mettent l'IA K.-O. Les interactions détaillées avec priorité adverse, attaques spread et protection du partenaire ne sont pas établies.
+
+**Conséquences pour l'arbitrage :**
+1. B5-DEC-03 doit distinguer la priorité du move candidat, la vitesse relative, le K.-O. infligé et la menace reçue.
+2. B5-DEC-08 doit garder ouverts la menace multi-adversaire, le cumul zone/priorité et les effets sur le partenaire.
+3. Ne pas imposer un bonus spread universel ni un -20 universel contre immunité.
+4. Les deux profils restent inchangés ; aucune règle n'est activée ou approuvée par cette extraction.
+
+**Statut :** matrice §11.12 et brief §22 documentés ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Contenu Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
