@@ -881,3 +881,13 @@ Question : les hazards sont-ils intégrés au score Post-KO ? Le document Run & 
 Confrontation au Battle Planner communautaire : `predictAISwitchIn` évalue les Pokémon vivants avec leurs PV actuels, vitesse et dégâts max dans les deux sens ; il n'appelle pas `applyEntryHazards` avant `scoreAISwitchIn`. En revanche, `performSwitch` applique les hazards après le choix. Ce simulateur classe donc avant hazards, puis applique Stealth Rock, Spikes (1/8, 1/6, 1/4), Toxic Spikes et Sticky Web à l'entrée. Magic Guard annule les hazards dans son handler ; les autres immunités sont simplifiées. Focus Sash est simulé dans une fonction distincte non appelée par le score Post-KO examiné ; Sturdy est utilisé ailleurs, mais non dans ce classement.
 
 Conséquence : ne pas attribuer ce comportement au runtime Run & Bun. Architecture IA2 : garder score/viabilité de sélection et effets d'entrée en deux étapes ; ne pas ajouter de pénalité hazards au score Post-KO sans preuve primaire. Guide/Post-KO = SOURCE_DOCUMENTED mais silencieux sur hazards ; Battle Planner = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucun test/build/benchmark ni code/P2 modifié. P1.11 et B5-DEC-01..09 restent ouverts.
+
+## 64. Tranche 22 — Capacités déclenchées à l'entrée et classement des remplaçants
+
+Le guide Run & Bun 1.07 et le document Post-KO restent silencieux sur Intimidate, Trace, Download, capacités météo et capacités de terrain : leur intégration au score est UNKNOWN, sans conclure qu'elles sont absentes du runtime.
+
+Dans le Battle Planner communautaire, `predictAISwitchIn` et `scoreAISwitchIn` classent les candidats selon vitesse, PV, OHKO et ratios de dégâts ; aucun champ ne projette les effets de capacités d'entrée, de météo ou de terrain. `performSwitch` charge le candidat, réinitialise ses boosts, puis applique `applyEntryHazards`. Cette séquence ne montre pas de handler Intimidate/Trace/Download ou météo/terrain. `applyEntryHazards` est un handler de hazards, pas un moteur générique de switch-in. La présence de noms de capacités dans les données d'espèces/calcul ne prouve pas leur exécution.
+
+Décision de reconstruction : séparer classement du candidat, résolution mécanique des effets d'entrée, puis état après entrée. Ne pas ajouter de bonus/malus prédictif au score Post-KO sans source primaire. Heavy-Duty Boots et Air Balloon ne sont pas traités dans le handler hazards examiné, mais cette observation reste limitée au code secondaire.
+
+Statuts : guide/Post-KO SOURCE_DOCUMENTED mais SILENT sur intégration switch-in ; Battle Planner SECONDARY_IMPLEMENTATION ; runtime UNKNOWN. Aucun test moteur/build/benchmark, aucun code/P2 modifié. P1.11 reste ouverte.
