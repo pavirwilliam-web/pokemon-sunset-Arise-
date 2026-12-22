@@ -718,3 +718,25 @@ Les fichiers suivants ont été ouverts individuellement pour contrôler leur ap
 - **0 nouveau fichier ajouté** : aucun candidat ne démontre à la fois une lacune de Galar et une compatibilité visuelle suffisante.
 - Le lot complémentaire reste à 45 fichiers ; Galar demeure la base.
 - Cette passe ne couvre pas visuellement chaque fichier des 322 Pictures, 118 Windowskins et 149 Battlebacks. Les fonds de combat restent à examiner séparément par ensembles cohérents, et les autres Pictures encore pertinentes devront être traitées par priorité d'écran.
+
+### Autres composants — menus de modes, équipe et éléments de combat (15 fichiers)
+
+- `Pictures/MenuNormalClaro.png`
+- `Pictures/MenuNormalOsc.png`
+- `Pictures/MenuClas.png`
+- `Pictures/MenuComp.png`
+- `Pictures/MenuRand.png`
+- `Pictures/partyBall.PNG`
+- `Pictures/partyCancel.png`
+- `Pictures/partyCancelSel.png`
+- `Pictures/expicon.png`
+- `Pictures/battleAnger.png`
+- `Pictures/battleBait.png`
+- `Pictures/battlePlayerSafari.png`
+- `Pictures/battleShadow.PNG`
+- `Pictures/shortBall.png`
+- `Pictures/animFrameIcon.png`
+
+**Décision : non sélectionnés.** Les cinq panneaux de modes sont en espagnol et présentent des modes de difficulté/jeu spécifiques qui ne sont pas définis dans Sunset Arise. Les éléments d'équipe sont de petits composants bleus/rouges isolés et ne comblent pas une lacune démontrée de Galar. Les autres images concernent des indicateurs ou contextes de combat particuliers (colère, appât, safari, ombre, repères d'animation) qui ne sont pas requis dans le périmètre actuel. Aucun n'est copié.
+
+**Résultat cumulé de l'inspection visuelle ciblée : 35 fichiers ouverts** sur les familles EBS, équipe/résumé, Windowskins, menus de modes et éléments de combat. Aucun ajout : le lot reste strictement à 45 ressources, sans remplacement de Galar ni activation de modes annexes.
