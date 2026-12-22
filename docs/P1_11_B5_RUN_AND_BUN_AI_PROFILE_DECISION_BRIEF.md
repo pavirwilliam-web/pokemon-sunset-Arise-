@@ -664,3 +664,16 @@ Maxie & Tabitha porte [Tag Battle] + [Boss] ; Steven porte [Tag Partner]. Les fi
 Couverture potentielle : Drought/Chlorophyll/Solar Beam/Weather Ball, hazards, priorité, Choice Scarf/Fishious Rend, Future Sight, Explosion, Illusion, Pursuit, Psychic Terrain/Expanding Force, Trick Room, Protect/Detect, Taunt, Tailwind, Leech Seed, capacités réactives, Gemmes et Méga-Évolution.
 
 **Progression :** trente fiches Boss/partenaire détaillées sur 436 noms indexés annoncés ; extraction partielle. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Les données Tag Battle/Tag Partner sont vérifiées mais les côtés, le scheduler, le rôle runtime du partenaire et le ciblage restent inconnus. Aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
+
+
+## 49. Registre adversaire par adversaire — huitième tranche (22 décembre 2026)
+
+Trois fiches ajoutées (RB-ENC-031 à RB-ENC-033) : Aqua Leader Archie Seafloor Cavern, Leader Juan et Winstrate Vito Victory Road.
+
+**Format :** Juan porte explicitement [Double] + [Boss], donc Double SOURCE_VERIFIED. Archie Seafloor et Vito Victory Road restent UNKNOWN, faute de marqueur explicite sur leurs cartes.
+
+**Couverture ajoutée :** Drizzle/Swift Swim/Weather Ball/Thunder, Origin Pulse, Contrary/Leaf Storm, King's Shield/Weakness Policy, Fake Out, Icy Wind, Tailwind, Coaching, Protect, Intimidate, Aqua Jet, Psychic Surge/Expanding Force, Future Sight, Sturdy/Custap/Metal Burst, Explosion, Shell Smash, Unburden/Psychic Seed, Beast Boost et Méga-Évolution.
+
+**Niveaux et cap :** les niveaux de chaque Pokémon sont enregistrés tels que publiés, distinctement du cap de la rencontre. Juan est cap 91 avec un membre niveau 93 ; Vito est cap 95 avec un membre niveau 97. Ces écarts sont source-verified et ne doivent pas être corrigés ni masqués.
+
+**Progression :** trente-trois fiches Boss/partenaire détaillées sur 436 noms indexés annoncés ; extraction partielle. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Aucune conclusion runtime tirée des sets ; aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
