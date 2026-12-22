@@ -313,3 +313,20 @@ La revue a aussi isolé une divergence de portée sur le switch volontaire : la 
 4. Les profils restent exactement au nombre de deux : Run&Bun-Inspired et Run&Bun-1.07-Documented-Fidelity. Les nouvelles branches sont documentées, pas approuvées ni activées.
 
 **Statut :** §20 et matrice §11.10 documentés ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Roster/movesets/objets/talents Sunset Arise restent CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
+
+
+## 21. Complément IA2 — calcul des dégâts, critiques et multi-coups (22 décembre 2026)
+
+La matrice B5 §11.11 sépare maintenant le calcul de dégâts candidat, le test de K.-O., le classement du meilleur dégât et les couches de score. Le guide 1.07 documente un tirage de dégâts par attaque et le score du meilleur dégât (+6/~80 %, +8/~20 %), avec bonus K.-O. séparé (+6 rapide/priorité compensatrice, +3 lent). Il ne précise pas le détail du calcul, la réutilisation des tirages, leur corrélation ou le fait que le test K.-O. utilise le même tirage que le classement.
+
+Deux branches critiques sont documentées : +1 probabiliste à 50 % pour une attaque high-crit super efficace, et Focus Energy/Laser Focus (+7 avec les synergies critiques citées, sinon +6 ; refus contre Shell Armor/Battle Armor). Le guide ne démontre pas si les critiques sont intégrés au calcul du meilleur dégât ou du K.-O., ni comment le +1 et la branche Focus Energy se cumulent.
+
+Le calculateur communautaire rnb-calc-ultimate constitue une piste de recherche secondaire, non un oracle : son README public liste explicitement le traitement des multi-coups (Pin Missile et similaires) comme lacune du scoring IA, le traitement des critiques IA comme question ouverte, et Triple Axel/Triple Kick parmi les calculs multi-coups fragiles. Il signale aussi des besoins de reprise pour les contrôles K.-O. d'Explosion, Final Gambit et Rollout. Ces TODO ne prouvent pas le comportement du runtime original ; ils confirment seulement que la reconstruction n'est pas complète.
+
+**Conséquences pour l'arbitrage :**
+1. B5-DEC-03 doit séparer le modèle de dégâts, le test K.-O. et le score de sélection.
+2. Aucun nombre moyen de coups, taux critique, ordre RNG ou calcul de dégâts n'est déduit sans preuve.
+3. Les multi-coups, les critiques inclus dans le K.-O. et les cumuls probabilistes restent des probes sans oracle.
+4. Les deux profils restent inchangés ; aucune règle numérique n'est approuvée ou activée par cette extraction.
+
+**Statut :** matrice §11.11 et brief §21 documentés ; P1.11 reste ouverte. P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Contenu Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié, aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
