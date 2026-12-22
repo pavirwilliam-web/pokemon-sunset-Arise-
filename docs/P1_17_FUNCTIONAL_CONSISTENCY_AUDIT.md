@@ -350,3 +350,9 @@ La comparaison statique de ai.ts identifie une divergence solaire : code proviso
 ### Addendum P1.11 — ciblage et Counter/Mirror Coat
 
 La reconstruction communautaire applique un refus -20 à Counter/Mirror Coat dans davantage de cas que le guide Croven : elle exige Sturdy/Focus Sash à 100 % même lorsque le joueur ne peut pas mettre K.-O. l'IA, tandis que le guide donne alors le socle +6 et des bonus conditionnels. Le guide ne précise pas complètement le traitement des moves de statut dans le prédicat « only physical/special moves ». Le couple move-cible en doubles est documenté, mais l'algorithme de ciblage, phazing, retargeting et revalidation demeure inconnu. Voir matrice §11.24. Aucun test exécuté.
+
+
+
+### Addendum P1.11 — immunités, statuts et dégâts résiduels
+
+L'audit statique de ai.ts identifie des filtres spécifiques Powder/status/Leech Seed/First Impression, un helper de dégâts résiduels limité aux statuts Burn/Poison/Toxic et à Sand/Hail, ainsi que le refus Protect associé. Les entrées protectIncentive/protectDisincentive étant calculées ailleurs, l'absence d'un effet dans ce helper ne prouve pas son absence globale. Le module ajoute +11 aux attaques prioritaires sous menace de K.-O. et -40 sous Psychic Terrain pour priorité native, mais traite Grassy Glide séparément. Ces comportements décrivent la reconstruction et doivent être comparés au guide, non copiés tels quels dans Type 2. Voir matrice §11.25. Aucun test/benchmark.
