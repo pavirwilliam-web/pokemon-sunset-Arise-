@@ -1671,3 +1671,15 @@ Les champs détaillés (capacités, objets, natures et attaques) sont recopiés 
 5. L'index Atlas annonce 436 noms de dresseurs, mais cette première tranche ne couvre que quatre cartes détaillées ; aucune complétude globale n'est revendiquée.
 
 **Statut :** contenu d'équipe SOURCE_VERIFIED via la transcription Atlas de la feuille Trainer Battles ; branches IA potentielles MAPPED_PARTIALLY ; formats, runtime, ordre, cumul et sélection UNKNOWN. Type 2 reste limité aux règles explicites du guide ; Type 1 non abordé. Voir le registre d'encounters pour les champs et les prochaines extractions.
+
+
+## 11.33 — Registre des rencontres : Roxanne, Chelle et Wattson (22 décembre 2026)
+
+Le registre `B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` couvre désormais sept cartes Boss. La deuxième tranche ajoute :
+- **Roxanne :** Bisharp (Focus Sash), Zygarde-10% (Extreme Speed), Aurorus, Carracosta (Aqua Jet), Lunatone (Weakness Policy, Icy Wind, Hypnosis) et Solrock (Morning Sun).
+- **Chelle Daycare :** Lapras (Frost Breath, Sing), Rhydon (Stealth Rock/Rock Slide), Togekiss (Super Luck + Scope Lens + Air Cutter), Vespiquen (Attack Order, Dual Wingbeat), Slowbro-Galar (Quick Draw + Quick Claw, Slack Off) et Delcatty (Fake Out/Last Resort).
+- **Wattson :** Magnezone (Sturdy, Custap Berry, Explosion), Lanturn (Thunder Wave), Rotom-Fan (Will-O-Wisp/Hex), Zeraora, Eelektross (Coil) et Ampharos-Mega (Rest/Sleep Talk).
+
+**Enseignements de couverture :** Chelle est un cas utile pour distinguer les déclencheurs de critique (move high-crit, Super Luck, Scope Lens) et éviter un cumul non démontré ; Wattson juxtapose sacrifice, Sturdy, Custap, statut/Hex, setup, soin et Méga-Évolution B7 ; Roxanne réunit priorités, contrôle de vitesse, sommeil, soin et Weakness Policy. Ce sont des familles à couvrir, pas des décisions observées.
+
+Les trois cartes ne déclarent pas explicitement Singles/Doubles. La présence de Discharge, Rock Slide ou d'une équipe de six ne permet pas d'inférer le format. Le registre contient désormais sept cartes détaillées, contre 436 noms indexés au total ; l'extraction reste partielle. Voir fiches RB-ENC-005 à RB-ENC-007.
