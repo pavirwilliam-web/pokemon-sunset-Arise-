@@ -429,3 +429,12 @@ Le registre d'encounters passe à quatorze cartes Boss détaillées (RB-ENC-012 
 **Correction méthodologique importante :** la carte Leader Flannery porte explicitement les marqueurs [Double] et [Boss] ; son format Double est donc SOURCE_VERIFIED. Elle devient un cas de référence pour l'analyse du choix de partenaire/cible, des attaques spread, de Fake Out, Tailwind, Drought/Solar Beam, des priorités et de la coordination. Vito et Maxie ne portent pas de marqueur de format dans les cartes consultées ; leur format reste UNKNOWN. Aucune propagation du format Double à d'autres combats du split.
 
 **Statuts :** équipes SOURCE_VERIFIED via Atlas ; format Flannery SOURCE_VERIFIED ; mapping branches PARTIAL ; politique de coordination, scheduler, RNG et runtime UNKNOWN. Quatorze cartes détaillées sur 436 noms indexés annoncés ; registre non exhaustif. Aucun code/test/benchmark exécuté.
+
+
+### Addendum P1.11 — Shelly, trois variantes Rival Route 119 et Winona (cinquième tranche)
+
+Le registre d'encounters passe à dix-neuf cartes Boss détaillées (RB-ENC-015 à RB-ENC-019). Shelly (Weather Institute) ajoute Fake Out, Reversal/Focus Sash, Meteor Beam/Power Herb, hazards, Volt Switch, attaques potentiellement multi-cibles et Blastoise-Mega. Winona ajoute Choice Scarf, U-turn, Unburden/Flying Gem, setup, Aromatherapy, soins et Altaria-Mega.
+
+**Confirmation documentaire du format :** les trois cartes Rival Bridge Route 119 (Sceptile, Blaziken, Swampert) portent chacune explicitement [Double] et [Boss]. Leur format Double est SOURCE_VERIFIED, séparément pour chaque variante. Cette preuve ne s'applique pas à Shelly ou Winona, qui ne portent pas de marqueur de format. Les trois variantes ne sont pas fusionnées ; les équipes publiées sont alternatives starter, et non une équipe combinée.
+
+Le mapping des branches reste PARTIAL : Helping Hand, Fake Out, Protect, priorités, météo/terrain, attaques potentiellement multi-cibles et objets/capacités conditionnels sont des cas de couverture, pas des observations runtime. Les cibles, le scheduler, les synergies, les cumuls, le RNG et la politique IA restent UNKNOWN. Dix-neuf cartes sur 436 noms indexés annoncés ; extraction non exhaustive. Aucun code/test/benchmark exécuté.
