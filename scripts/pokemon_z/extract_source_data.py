@@ -34,9 +34,16 @@ for path in EXTRACT_ROOT.rglob("*"):
     parts = rel.parts
     if not parts:
         continue
-    top = parts[0].lower()
-    # Do not import the monolithic Scripts.rxdata or executable/plugin code.
-    if top not in ALLOWED_TOP_LEVEL:
+    # The archive nests the game under a folder such as "Pokemon Z v2.19".
+    # Locate only Data/ or PBS/ folders; ignore anything inside Plugins/.
+    lower_parts = [part.lower() for part in parts]
+    if any(part in {"plugin", "plugins"} for part in lower_parts[:-1]):
+        continue
+    data_index = next(
+        (i for i, part in enumerate(lower_parts[:-1]) if part in ALLOWED_TOP_LEVEL),
+        None
+    )
+    if data_index is None:
         continue
     if path.name.lower() == "scripts.rxdata":
         continue
@@ -45,7 +52,8 @@ for path in EXTRACT_ROOT.rglob("*"):
     size = path.stat().st_size
     if size == 0 or size > MAX_FILE_BYTES:
         continue
-    candidates.append((path, rel, size))
+    source_rel = Path(*parts[data_index:])
+    candidates.append((path, source_rel, size))
 
 candidates.sort(key=lambda item: str(item[1]).lower())
 if len(candidates) > MAX_FILES:
