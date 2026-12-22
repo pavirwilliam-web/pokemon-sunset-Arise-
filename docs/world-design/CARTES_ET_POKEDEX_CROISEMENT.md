@@ -80,3 +80,17 @@ Le PDF « Zones et Pokédex » ne fournit pas de liste propre aux grottes G1–G
 - Déterminer les points d'entrée, les liaisons exactes et les capacités requises par liaison.
 - Traduire les croquis en cartes jouables et données de collision seulement au moment de la conception des zones.
 - Réconcilier les variantes de noms et les divergences d'arènes sans modifier la bible narrative à la place de Lia numéro deux.
+
+
+## Suivi — contrôle croisé après import des originaux
+
+**Statut : à faire.** Les cinq originaux ont été importés dans la bibliothèque GitHub. Cette tâche est volontairement séparée de l'import et ne doit pas modifier les fichiers sources.
+
+1. Comparer la carte des zones et la carte des embranchements avec les plans locaux du PDF « Croquis des zones ».
+2. Comparer le PDF « Pokédex régional » avec « Zones et Pokédex » : relever ajouts, retraits, changements de zone, doublons et différences de nomenclature.
+3. Vérifier que l'extraction structurée des 54 pages (docs/world-design/CROQUIS_DES_ZONES_EXTRACTION.md) reflète correctement le PDF original, sans se substituer à lui.
+4. Tenir une liste des divergences et questions ouvertes ; ne pas trancher les incohérences de scénario réservées à Lia numéro deux.
+5. Ne pas modifier les dessins, cartes, PDFs ou tilesets pendant ce contrôle.
+6. À la fin, mettre à jour ce document avec les constats, les références de pages/sections et le statut de chaque point ; ne déclarer aucun total Pokédex définitif sans décision explicite.
+
+Ce contrôle est reporté pendant que la priorité revient à l'enrichissement de la bibliothèque et à la récupération des ressources sélectionnées de Pokémon Z.
