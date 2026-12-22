@@ -903,3 +903,64 @@ Le contrôle du document fonctionnel B2 `docs/battle/GEN9_ADVENTURE_BATTLE_FLOW_
 Le contrôle en lecture seule de `docs/architecture/BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` (SHA `e1b8c1f45007d78d3135fe594a36ed4b2ae54387`), §§9.2–9.4, confirme explicitement que les dimensions du scheduler restent ouvertes et demande un artefact B2 versionné couvrant catégories d'actions, précédence, verrouillage des choix par acteur/côté, frontière de résolution simultanée, priorité/vitesse/égalité et points exacts de consommation RNG, switch/entrée, doubles, réactions K.-O. et précédence terminale. Le contrat `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` maintient lui aussi le séquencement tactique B2 comme non réalisé.
 
 **Conséquence :** aucune règle d'ordre d'action n'est ajoutée à B5 à partir de la règle d'égalité de résultat du §9 B2, du cas de K.-O. simultané ou d'une hypothèse standard de simulateur Pokémon. La sélection IA documentée en §11.14 reste strictement distincte de la résolution du tour. Contrôle documentaire seulement ; aucun fichier P2 modifié.
+
+
+### 11.15 Conservation du choix, K.-O., redirection et remplacement
+
+#### 11.15.1 Ce que le guide IA 1.07 permet d'affirmer
+
+Le guide décrit une sélection d'action à partir des scores : un score est calculé pour chaque move ; en double, chaque move est évalué contre chaque cible possible et le couple move + cible au score maximal est retenu. Il ne décrit pas le cycle de vie de ce choix après sa sélection.
+
+En particulier, le guide ne précise pas si le couple choisi est :
+- verrouillé jusqu'à la résolution de l'action ;
+- revalidé immédiatement avant exécution ;
+- recalculé si la cible est mise K.-O. par une action antérieure ;
+- redirigé vers un autre Pokémon par Follow Me, Rage Powder ou un effet analogue ;
+- remplacé par une cible de secours si le slot ciblé devient vide ;
+- recalculé après une entrée de remplaçant, un changement forcé ou une modification de l'état du terrain.
+
+Le guide ne documente pas non plus l'ordre de priorité entre résolution de la redirection et validation de la cible choisie. Aucune de ces politiques ne doit être attribuée à Run & Bun sur la seule base du tableau de scoring.
+
+#### 11.15.2 La feuille Post-KO documente une autre décision
+
+La feuille distincte « Post-KO Switch-in AI » indique que lorsqu'un Pokémon de l'IA doit entrer après un K.-O. ou situation similaire, le score d'entrée de chacun des Pokémon de l'équipe IA est calculé contre le Pokémon du joueur présent sur le terrain à ce moment. Le Pokémon au score le plus élevé entre ; en cas d'égalité, le premier Pokémon dans l'ordre de l'équipe est choisi.
+
+Barème transcrit :
+- +5 : plus rapide et met K.-O. ;
+- +4 : plus lent, met K.-O. et ne se fait pas mettre K.-O. ;
+- +3 : plus rapide et inflige plus de dégâts qu'il n'en reçoit, en pourcentage ;
+- +2 : plus lent et inflige plus de dégâts qu'il n'en reçoit, en pourcentage ;
+- +1 : plus rapide ;
+- 0 : défaut ;
+- -1 : plus lent et se fait mettre K.-O. ;
+- cas spéciaux : Ditto +2 ; Wynaut/Wobbuffet +2 sous condition.
+
+Cette feuille documente le choix du Pokémon remplaçant de l'IA. Elle ne documente pas le maintien, l'annulation ou le recalcul de l'action déjà choisie par un autre acteur, ni le changement de cible de cette action. La mention « Pokémon du joueur présent sur le terrain à ce moment » concerne le calcul du score d'entrée du remplaçant, et ne constitue pas une règle de retargeting d'un move.
+
+La portée en doubles n'est pas suffisamment détaillée par cette formulation au singulier : ne pas extrapoler comment les deux Pokémon du joueur présents seraient pris en compte, ni comment le remplacement est choisi lorsque plusieurs slots deviennent vacants.
+
+#### 11.15.3 Distinctions fonctionnelles à préserver
+
+| Événement | Mécanisme attesté | Ce qui reste inconnu |
+|---|---|---|
+| Sélection initiale en double | Évaluation des couples move-cible possibles ; choix du couple au score maximal. | Verrouillage du couple après sélection. |
+| Cible mise K.-O. avant l'action | Aucun mécanisme décrit par le guide IA. | Annulation, cible de secours, retargeting ou recalcul complet. |
+| Redirection | Aucun traitement documenté dans le guide IA. | Ordre de redirection, validation de cible et éventuel nouveau scoring. |
+| Pokémon IA mis K.-O. et remplaçant requis | Calcul d'un score Post-KO contre le Pokémon du joueur alors présent ; maximum retenu. | Gestion multi-slots/doubles et synchronisation avec les commandes alliées. |
+| Égalité de score Post-KO | Premier Pokémon dans l'ordre de l'équipe. | Cette règle ne s'applique pas aux égalités de score des moves. |
+| Switch volontaire IA | Préconditions de switch et choix du remplaçant fondé sur Post-KO, selon le guide. | Réévaluation de l'action adverse/alliée déjà sélectionnée et effets d'un changement de cible. |
+
+#### 11.15.4 Probes documentaires et critères de validation futurs
+
+1. En double, l'IA choisit une cible A ; un autre acteur met A K.-O. avant la résolution : observer si l'action échoue, change de cible ou est recalculée.
+2. Même situation avec une cible B encore valide : distinguer repli vers une cible disponible et nouveau calcul des scores.
+3. L'IA choisit un move redirigeable ; un effet de redirection est actif avant résolution : déterminer si la cible finale suit la règle de combat ou une nouvelle décision IA.
+4. Comparer redirection présente avant la sélection et redirection apparue après la sélection.
+5. Faire entrer un remplaçant sur le slot de la cible K.-O. : vérifier si une action visant le slot atteint le remplaçant ou devient sans cible, sans présumer le résultat.
+6. Deux cibles adverses et deux acteurs IA : vérifier si la disparition d'une cible modifie la commande du partenaire allié.
+7. Deux slots IA vacants : établir si le choix Post-KO est séquentiel, conjoint ou ordonné par slot.
+8. Égalité Post-KO : vérifier le premier Pokémon selon l'ordre d'équipe, indépendamment du départage aléatoire des moves.
+9. Contrôler séparément le choix de remplacement et le choix d'action, afin de ne pas attribuer au Post-KO switch-in AI une fonction de retargeting.
+10. Répéter les cas avec changement forcé, redirection multiple et effets de terrain, une fois les règles de scheduler B2 disponibles.
+
+**Statut :** SOURCE_VERIFIED au niveau de la feuille Post-KO pour le scoring d'entrée et le départage par ordre d'équipe ; SOURCE_VERIFIED au niveau du guide pour l'évaluation initiale des couples move-cible en double ; UNKNOWN pour le verrouillage, l'annulation, le retargeting, le recalcul après K.-O./redirection et la coordination multi-slots. Les sources consultées sont une transcription non exhaustive du scoring et une feuille de switch-in séparée, pas le code source runtime. Probes proposées, non exécutées ; aucun code, fixture, benchmark ou test moteur créé/exécuté.
