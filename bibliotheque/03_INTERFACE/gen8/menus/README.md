@@ -55,3 +55,20 @@ La galerie [Feature Branches — Team Aqua's Asset Repo](https://github-wiki-see
 La même page référence les trois images de démonstration de chaque famille Résumé, Équipe et PC, ainsi qu'une démonstration Sac et une démonstration Message Box. Les liens directs Résumé/Équipe/PC testés lors des passes précédentes, et le lien Message Box testé ici, restent inaccessibles au lecteur/récupérateur. Les captures officielles de Sword/Shield restent des références séparées ; elles ne remplacent pas ces démonstrations.
 
 **Statut :** cinq PNG communs inspectés ; spécification tactile des composants communs ajoutée ; écran complet et démo Montmoguri non inspectés visuellement.
+
+
+## Comparaison visuelle avec le menu officiel Sword/Shield
+
+La capture officielle [SwSh Menu — Bulbagarden Archives](https://archives.bulbagarden.net/wiki/File:SwSh_Menu.png) a été ouverte en pleine résolution (1 919 × 1 079) et inspectée directement.
+
+Constats visibles :
+- fond rouge composé de grandes bandes diagonales ;
+- grille de dix entrées circulaires réparties sur deux rangées ;
+- icône active dans un cercle noir avec un chevron de sélection à gauche ;
+- pictogrammes colorés et libellés blancs sous chaque entrée ;
+- panneau d'information contextuelle centré en bas, au-dessus de la barre de commandes ;
+- barre noire inférieure indiquant les commandes de confirmation, échange, sauvegarde et sortie.
+
+**Conséquence pour Sunset Arise :** comparer cette hiérarchie (fond, grille, sélection, aide contextuelle, commandes) à la composition de la reproduction Montmoguri avant de conclure sur les composants manquants. Les cinq PNG communs inspectés ne constituent pas, à eux seuls, cette grille complète ; il faut retrouver les ressources et la composition propres à la démo de menu si elles existent dans le pack.
+
+La capture officielle est une référence de comparaison uniquement, pas une ressource autorisée à importer. La galerie Montmoguri accessible répertorie les composants communs et la démo Message Box, mais aucune démo complète du menu principal n'a encore été identifiée dans la liste consultée.
