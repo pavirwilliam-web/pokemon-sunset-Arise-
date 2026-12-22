@@ -12,30 +12,9 @@ Cela ne signifie pas que l'interface du jeu est terminée, ni que les fichiers d
 
 ## Contrôle du dépôt
 
-Le dépôt contient bien le dossier source :
+Le dépôt contient bien le dossier source : `assets/ui/galar/montmoguri/`
 
-`assets/ui/galar/montmoguri/`
-
-Inventaire du dossier au moment du contrôle :
-- 122 fichiers au total ;
-- 71 PNG ;
-- 48 BIN ;
-- 3 PAL ;
-- 112 362 octets au total dans le dossier d'interface Galar.
-
-Répartition :
-| Famille | Fichiers |
-|---|---:|
-| Sac | 13 |
-| Polices / chiffres / flèches | 5 |
-| Interface commune | 6 |
-| Popup de carte | 1 |
-| Menu équipe | 13 |
-| Stockage PC | 56 |
-| Résumé Pokémon | 23 |
-| Fenêtres de texte | 4 |
-| Types | 1 |
-| **Total** | **122** |
+Inventaire antérieur : 122 fichiers au total (71 PNG, 48 BIN, 3 PAL), pour 112 362 octets.
 
 Le workflow d'import antérieur est confirmé réussi :
 - Workflow : `.github/workflows/import-galar-ui-and-pokesprite.yml`
@@ -45,75 +24,96 @@ Le workflow d'import antérieur est confirmé réussi :
 
 ## Contrôle visuel ciblé — sac Galar
 
-Premier lot ouvert directement depuis le dépôt : `assets/ui/galar/montmoguri/graphics/bag/swsh/`.
+Premier lot : `assets/ui/galar/montmoguri/graphics/bag/swsh/`. Les 8 PNG de ce sous-dossier ont été visualisés.
 
-Les 8 PNG de ce sous-dossier ont été visualisés :
-| Fichier | Observation visuelle | Décision provisoire |
+| Fichier | Observation | Décision provisoire |
 |---|---|---|
-| `tiles.png` | Planche de petites tuiles graphiques servant de matière première à la composition du sac. | À conserver comme référence ; découpage et rendu à reconstruire. |
-| `hover_slot.png` | Petit élément d'état de survol/sélection d'une case. | Candidat utile ; adapter l'état au tactile et au focus clavier. |
-| `money.png` | Petit élément graphique lié à l'affichage de la monnaie. | Candidat utile ; vérifier lisibilité et association avec le compteur. |
-| `pocket_arrows.png` | Flèches de navigation entre poches/catégories. | Candidat utile ; prévoir aussi des commandes tactiles explicites. |
-| `scroll_thumb.png` | Curseur/poignée de barre de défilement. | Candidat utile ; agrandir la zone tactile sans flouter le pixel art. |
-| `select_button.png` | Petit bouton portant l'indication « SEL ». | Référence secondaire ; adapter les libellés et commandes à l'interface web/mobile. |
-| `hm.png` | Marqueur « HM ». | Ne pas intégrer automatiquement ; vérifier sa pertinence avec les mécaniques retenues. |
-| `contest_hearts.png` | Petites icônes de cœurs liées aux concours. | Non retenu pour le sac de base à ce stade ; réexaminer seulement si une mécanique correspondante est documentée. |
+| `tiles.png` | Planche de petites tuiles graphiques. | Référence ; découpage et rendu à reconstruire. |
+| `hover_slot.png` | Élément d'état de survol/sélection d'une case. | Candidat ; adapter au tactile et au focus clavier. |
+| `money.png` | Élément graphique lié à l'affichage de la monnaie. | Candidat ; vérifier lisibilité avec le compteur. |
+| `pocket_arrows.png` | Flèches de navigation entre poches/catégories. | Candidat ; prévoir aussi des commandes tactiles. |
+| `scroll_thumb.png` | Curseur/poignée de barre de défilement. | Candidat ; agrandir la zone tactile sans flouter le pixel art. |
+| `select_button.png` | Petit bouton « SEL ». | Référence secondaire ; adapter libellés et commandes. |
+| `hm.png` | Marqueur « HM ». | Ne pas intégrer automatiquement ; vérifier la pertinence mécanique. |
+| `contest_hearts.png` | Cœurs liés aux concours. | Écarté du sac de base à ce stade. |
 
-**Bilan de ce premier lot :** les PNG examinés sont des composants isolés et une planche de tuiles, pas une interface de sac autonome. Ils fournissent une bonne base graphique de référence, mais il faudra reconstruire la disposition, les listes d'objets, les catégories, les états de sélection, les descriptions et les interactions dans notre propre interface. Les fichiers BIN du même sous-dossier ne sont pas validés par cette inspection visuelle.
-
-Contrôle effectué : 8 PNG sur les 71 PNG du pack. Il s'agit d'un premier contrôle visuel ciblé, pas d'une validation complète du sac ni du pack entier.
-
+Bilan : composants isolés et planche de tuiles, pas un sac autonome. La disposition, les listes, catégories, états, descriptions et interactions seront reconstruits. Contrôle visuel : 8 PNG.
 
 ## Contrôle visuel ciblé — menu de l'équipe
 
-Deuxième lot ouvert directement depuis le dépôt : `assets/ui/galar/montmoguri/graphics/party_menu/swsh/`.
+Deuxième lot : `assets/ui/galar/montmoguri/graphics/party_menu/swsh/`. Les 6 PNG de ce sous-dossier ont été visualisés.
 
-Les 6 PNG de ce sous-dossier ont été visualisés :
-| Fichier | Observation visuelle | Décision provisoire |
+| Fichier | Observation | Décision provisoire |
 |---|---|---|
-| `held_item_info.png` | Petit bandeau graphique d'information sur l'objet tenu. | Candidat utile ; le texte et les données seront rendus par l'interface du jeu. |
-| `hold_icons.png` | Petite planche d'icônes associées aux objets tenus/états. | Candidat à conserver ; vérifier chaque symbole et sa lisibilité à l'échelle téléphone. |
-| `message_window.png` | Élément de cadre/fenêtre de message. | Candidat utile comme référence de cadre ; reconstruire le panneau et son texte dans notre UI. |
-| `move_types.png` | Planche verticale d'icônes de types associées aux capacités. | Candidat utile ; vérifier la correspondance complète avec les types retenus et la lisibilité en petit format. |
-| `select_frame.png` | Éléments de cadre/état de sélection des cases. | Candidat utile ; adapter les états sélectionné, focus et tactile. |
-| `tiles.png` | Planche de tuiles avec fragments de cadres et éléments d'interface. | À conserver comme matière première ; découpage et assemblage à reconstruire. |
+| `held_item_info.png` | Bandeau d'information sur l'objet tenu. | Candidat ; texte et données rendus par le jeu. |
+| `hold_icons.png` | Planche d'icônes associées aux objets tenus/états. | Candidat ; vérifier symboles et lisibilité téléphone. |
+| `message_window.png` | Élément de cadre/fenêtre de message. | Candidat comme référence de cadre. |
+| `move_types.png` | Planche d'icônes de types de capacités. | Candidat ; vérifier correspondance et lisibilité. |
+| `select_frame.png` | Cadre/état de sélection des cases. | Candidat ; adapter sélection, focus et tactile. |
+| `tiles.png` | Planche de tuiles et fragments de cadres. | Matière première ; découpage et assemblage à reconstruire. |
 
-**Bilan de ce lot :** les PNG donnent des composants visuels pour les cases, la sélection, les objets tenus, les types de capacités et les fenêtres. Ils ne constituent pas à eux seuls un écran d'équipe complet affichant six Pokémon. Les sprites, noms, niveaux, PV, statuts et interactions devront être alimentés et rendus par le jeu à partir des données Pokémon déjà centralisées. Les 7 fichiers BIN du dossier ne sont pas validés par cette inspection visuelle et ne doivent pas être chargés directement dans la version web/Android.
+Bilan : composants pour cases, sélection, objets tenus, types et fenêtres ; pas un écran d'équipe complet. Les sprites, noms, niveaux, PV, statuts et interactions viendront des données du jeu. Les BIN ne sont pas validés visuellement. Contrôle visuel : 6 PNG.
 
-Contrôle effectué : 6 PNG sur les 6 PNG du dossier équipe. Ce contrôle est visuel et ciblé ; il ne certifie pas encore la composition finale de l'écran ni les dimensions tactiles.
+## Contrôle du PC Pokémon — inventaire du dépôt
+
+Troisième lot : `assets/ui/galar/montmoguri/graphics/pokemon_storage/swsh/` et son sous-dossier `wallpapers/`.
+
+Le dépôt contient dans le dossier principal les PNG suivants :
+- `box_title_arrow.png`, `box_title_frame.png` : éléments du titre/navigation des boîtes ;
+- `choose_box_grid_hover.png` : état de survol/sélection dans le choix des boîtes ;
+- `cursor.png` : curseur ;
+- `gender_icons.png` : icônes de genre ;
+- `markings_menu.png` : menu de marquages ;
+- `message_window.png` : fenêtre de message ;
+- `mon_info.png` : élément d'information Pokémon ;
+- `shiny_icon.png` : indicateur shiny ;
+- `stat_labels.png` : libellés de statistiques ;
+- `tiles.png` : planche de tuiles graphiques.
+
+Le sous-dossier `wallpapers/` contient 20 PNG : un fond `base` et des fonds associés aux types Bug, Dark, Dragon, Electric, Fairy, Fighting, Fire, Flying, Ghost, Grass, Ground, Ice, Normal, Poison, Psychic, Rock, Steel, Stellar et Water. Chaque PNG est accompagné d'un fichier BIN de données source.
+
+**Décision de sélection provisoire (inventaire des noms et chemins, pas validation visuelle)** :
+- À garder comme candidats : cadres/titre de boîte, curseur, états de sélection, fenêtre de message, informations Pokémon, icônes de genre et shiny, marquages, libellés de stats et planches de fonds.
+- Les wallpapers typés peuvent servir de variantes décoratives de boîtes, sous réserve d'une vérification visuelle, de cohérence avec les types du jeu et d'une adaptation indépendante des données BIN.
+- Les fonds Stellar et les autres références de type ne valent pas activation de mécaniques particulières ; ils sont uniquement décoratifs tant qu'ils sont retenus.
+- Les fichiers BIN/PAL restent des données du moteur GBA source : ne pas les charger directement dans la version web/Android.
+
+**Limite importante :** la récupération distante des PNG pour inspection visuelle n'a pas abouti lors de cette étape. Aucun des éléments du PC n'est donc déclaré visuellement validé. Les observations ci-dessus sont uniquement déduites des noms de fichiers, chemins et présence dans le dépôt. Les dimensions, transparences, pixels, composition et rendu restent à contrôler.
+
+Le PC final devra gérer les boîtes, le déplacement et l'échange Pokémon, la sélection multiple si retenue, les marquages, le tri/recherche et les actions tactiles. Les comportements ne sont pas fournis par ces images et devront être conçus dans notre propre interface.
 
 ## Compatibilité technique
 
-| Format / famille | Résultat du contrôle | Suite nécessaire |
+| Format / famille | Résultat | Suite nécessaire |
 |---|---|---|
-| PNG | Fichiers graphiques présents ; les 8 PNG du sac ont fait l'objet d'une première inspection visuelle. | Continuer l'examen des 63 autres PNG ; vérifier dimensions, transparence, découpage et cohérence de chaque planche. |
-| BIN | Données graphiques du moteur GBA source | Ne pas les charger directement dans le navigateur ou Android. Reconstruire les éléments visuels à partir des PNG ou convertir avec une procédure documentée. |
-| PAL | Palettes de couleurs du moteur GBA source | Extraire/reconstruire les couleurs nécessaires dans le format de rendu du jeu. |
-| Sac / équipe / PC / résumé | Familles présentes | Refaire la logique et les interactions dans notre propre interface ; les ressources seules ne fournissent pas le comportement. |
-| Polices | Chiffres et flèches présents | Ce n'est pas une police complète ; contrôler les caractères français et choisir une police de texte complète. |
+| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC inventorié sans inspection visuelle. | Examiner les autres PNG : dimensions, transparence, découpage, qualité et cohérence. |
+| BIN | Données graphiques du moteur GBA source. | Ne pas charger directement dans navigateur/Android ; reconstruire ou convertir avec procédure documentée. |
+| PAL | Palettes de couleurs du moteur GBA source. | Extraire/reconstruire les couleurs dans le format de rendu du jeu. |
+| Sac / équipe / PC / résumé | Familles présentes. | Refaire logique et interactions dans notre interface. |
+| Polices | Chiffres et flèches présents. | Ce n'est pas une police complète ; contrôler les caractères français et choisir une police complète. |
 
-**Conclusion technique :** ressources graphiques utilisables comme références et sources à adapter ; pack non compatible « prêt à lancer » avec une application web/Android. Aucun script, plugin ou moteur de Montblanc n'est importé dans ce dossier de ressources.
+Conclusion technique : ressources graphiques utilisables comme références et sources à adapter ; pack non compatible « prêt à lancer » avec une application web/Android. Aucun script, plugin ou moteur de Montblanc n'est importé dans ce dossier de ressources.
 
 ## Points de vigilance propres à Pokémon Sunset Arise
 
-- L'interface doit rester lisible sur téléphone et être utilisable au tactile.
-- Le projet est en pixel art ; il faut conserver des pixels nets, sans flou de redimensionnement.
-- La Téracristallisation est exclue du projet : `tera_types.png` est donc exclu de la sélection active, même s'il reste dans l'archive source importée.
-- Les éléments Dynamax/Gigamax visibles dans le pack doivent être examinés selon les mécaniques effectivement retenues ; leur présence dans la source ne vaut pas validation automatique.
-- Les icônes d'objets PokéSprite sont conservées dans `assets/items/pokesprite/`, sans duplication dans l'interface.
+- Interface lisible sur téléphone et utilisable au tactile.
+- Pixel art net, sans flou de redimensionnement.
+- La Téracristallisation est exclue : `tera_types.png` est exclu de la sélection active.
+- Les éléments Dynamax/Gigamax du pack ne sont pas automatiquement approuvés.
+- Les icônes d'objets PokéSprite restent dans `assets/items/pokesprite/`, sans duplication.
 - Les sprites PC Pokémon restent dans `assets/pokemon/box/`, sans duplication.
 
 ## Contrôle restant avant validation finale
 
-1. Examiner visuellement les 57 PNG restants (dimensions, spritesheets, couleurs, transparence, qualité et cohérence).
-2. Continuer les contrôles par écran : sac, équipe, PC, résumé, dialogues, menu commun et HUD.
+1. Examiner visuellement les PNG restants, en commençant par le PC et ses wallpapers.
+2. Continuer les contrôles par écran : résumé, dialogues, menu commun et HUD.
 3. Déterminer précisément quelles planches sont conservées, adaptées ou écartées.
 4. Reconstituer les composants nécessaires sans dépendre du moteur GBA.
-5. Vérifier les écrans sur téléphone, notamment lisibilité, zones tactiles et pixel-perfect scaling.
+5. Vérifier les écrans sur téléphone : lisibilité, zones tactiles et pixel-perfect scaling.
 6. Enregistrer les crédits et la provenance avec chaque lot conservé.
 
 ## Statut
 
-**RÉFÉRENCE GALAR RETENUE — 8 PNG DU SAC ET 6 PNG DU MENU ÉQUIPE EXAMINÉS — VALIDATION FINALE ET ADAPTATION WEB/MOBILE EN ATTENTE.**
+**RÉFÉRENCE GALAR RETENUE — SAC ET MENU ÉQUIPE INSPECTÉS VISUELLEMENT — PC INVENTORIÉ MAIS PAS ENCORE INSPECTÉ VISUELLEMENT — VALIDATION FINALE ET ADAPTATION WEB/MOBILE EN ATTENTE.**
 
 Ce rapport ne certifie pas que chaque élément graphique est validé pour le jeu final.
