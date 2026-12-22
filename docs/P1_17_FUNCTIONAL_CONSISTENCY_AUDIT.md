@@ -264,3 +264,15 @@ La lecture de B2 §9 confirme que l'égalité mentionnée comme défaite du prot
 La lecture seule de P2.10 `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` §§9.2–9.4 confirme que la précédence des catégories d'actions, les fenêtres/choix simultanés, le scheduler doubles, les égalités de priorité/vitesse et les points de consommation RNG sont encore ouverts et qu'un artefact B2 versionné est requis. `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` maintient le séquencement tactique B2 comme non réalisé.
 
 Contrôle de frontière : B5 décrit le classement et la sélection de l'action IA ; B2 définit le cycle de vie fonctionnel du combat ; P2.10 décrit les exigences d'autorité et les lacunes du scheduler. Ces trois niveaux ne doivent pas être fusionnés. Aucun fichier P2 n'a été modifié et aucune règle d'ordre n'est ajoutée par analogie.
+
+
+### Addendum P1.11 — conservation de cible et sélection Post-KO (22 décembre 2026)
+
+La matrice B5 §11.15 sépare trois mécanismes que les sources ne permettent pas de fusionner :
+1. sélection initiale du couple move-cible (guide IA 1.07 : score des moves et, en double, score des couples move-cible) ;
+2. validité et résolution de la cible après K.-O., redirection ou entrée d'un remplaçant (non décrites par le guide) ;
+3. sélection du remplaçant IA (feuille Post-KO : score contre le Pokémon du joueur présent à ce moment ; meilleur score ; premier Pokémon dans l'ordre d'équipe en cas d'égalité).
+
+Le départage Post-KO par ordre d'équipe ne constitue pas une règle de retargeting et ne doit pas être transposé aux égalités de moves. La feuille Post-KO ne précise pas le cas de deux slots ou le scheduler double. Verrouillage de cible, annulation, retargeting, redirection, recalcul et coordination multi-slots restent UNKNOWN. Les sources sont des documents communautaires transcrits, non le runtime original.
+
+Aucun arbitrage de comportement en cas de cible devenue indisponible n'est proposé comme règle Run & Bun acquise. Aucun document P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
