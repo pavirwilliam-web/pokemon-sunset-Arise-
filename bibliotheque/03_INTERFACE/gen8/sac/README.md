@@ -38,3 +38,29 @@ Les ressources connues couvrent plusieurs composants nécessaires, mais la liste
 **À ne pas importer automatiquement :** les catégories ou éléments officiels qui ne correspondent pas aux objets et mécaniques effectivement retenus pour Sunset Arise. Les neuf poches de Sword/Shield constituent une référence d'organisation, pas une décision de conception déjà adoptée pour notre jeu.
 
 **Statut de comparaison :** références documentaires identifiées ; comparaison structurelle effectuée à partir de l'inventaire existant ; superposition pixel par pixel et validation de l'écran final non effectuées.
+
+
+## Inspection directe des démonstrations Montmoguri
+
+La page [Feature Branches — Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches) répertorie trois GIF de démonstration pour le sac Sword/Shield de Montblanc. Deux des trois GIF ont pu être récupérés et ouverts directement.
+
+### Éléments réellement visibles dans les deux démonstrations
+
+- L'écran de démonstration est composé d'une colonne verticale d'icônes de poches à gauche.
+- La poche active est nommée dans un bandeau supérieur ; les deux exemples ouverts montrent « Items » et « Poké Balls ».
+- La liste des objets occupe la partie droite, avec une ligne sélectionnée et une quantité affichée à droite.
+- Une zone de description apparaît en bas et présente le texte de l'objet sélectionné.
+- La navigation entre les poches change le contenu de la liste et la description associée.
+- Le fond et les cadres jaunes/orangés, la colonne d'icônes et le panneau de description forment ensemble l'écran ; les PNG isolés du dépôt ne suffisent pas à le reconstituer.
+
+Les deux captures ouvertes montrent notamment une sélection d'objet dans la poche Items, puis une sélection dans la poche Poké Balls. Le troisième GIF est bien répertorié sur la page source, mais n'a pas été ouvert pendant ce contrôle.
+
+### Conséquences pour l'adaptation Sunset Arise
+
+- Préserver cette composition générale Montmoguri : poches latérales, titre de poche, liste d'objets avec quantités et description de l'objet sélectionné.
+- Ne pas décider automatiquement de reprendre à l'identique le nombre ou le classement des poches Sword/Shield ; les catégories définitives doivent correspondre aux objets et mécaniques retenus dans Sunset Arise.
+- Sur téléphone, rendre chaque icône de poche et chaque ligne d'objet sélectionnable au toucher, avec une zone interactive plus grande que le dessin pixelisé.
+- Prévoir un défilement vertical de la liste, une sélection persistante et un panneau de description qui reste lisible sans masquer les objets.
+- Les commandes de validation et les actions contextuelles doivent être explicites au toucher ; ne pas dépendre uniquement des boutons de manette ou d'un survol souris.
+
+**Statut de cette comparaison :** deux GIF de démonstration Montmoguri ouverts et observés ; composition générale du sac et informations affichées confirmées. Le troisième GIF, les autres états d'interaction, l'assemblage pixel-perfect et le portage web/Android restent à contrôler.
