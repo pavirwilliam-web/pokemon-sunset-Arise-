@@ -996,3 +996,34 @@ La portée en doubles n'est pas suffisamment détaillée par cette formulation a
 7. Répéter avec deux slots IA simultanément actifs et avec remplacement après K.-O. ; le scheduler et l'ordre de décision doivent être identifiés séparément.
 
 **Statut :** SOURCE_VERIFIED pour l'évaluation initiale des couples move-cible et pour les branches particulières sensibles au partenaire ; UNKNOWN pour l'optimisation conjointe, l'évitement du double ciblage, la réservation de l'action du premier partenaire, l'ordre de calcul des deux acteurs et la replanification. SOURCE_PARTIAL pour Helping Hand / Follow Me, dont le filtre est publié mais la portée exacte reste ambiguë. Probes non exécutées. Aucun comportement de coordination générale n'est adopté pour Sunset Arise sur la seule base de ce guide.
+
+#### 11.17 — Coordination indirecte : ce que le scoring individuel permet réellement d'inférer
+
+Le §11.16 constate que le guide ne décrit pas explicitement une optimisation conjointe des deux acteurs alliés. Ce complément examine si la règle de sélection du meilleur couple move-cible suffit malgré tout à produire une coordination indirecte.
+
+**Réponse : non, pas à elle seule.** Le guide dit que l'IA évalue les moves contre les cibles possibles et retient le couple de score maximal en double. Cette formulation ne précise pas comment deux slots IA sont ordonnancés ni si le calcul du second slot reçoit la commande du premier en entrée. Il est donc impossible de déduire une politique anti-double-ciblage de la seule règle du maximum.
+
+| Modèle compatible avec la description publiée | Fonctionnement hypothétique | Conséquence possible | Statut dans les sources 1.07 |
+|---|---|---|---|
+| Choix indépendants par acteur | Chaque acteur classe ses propres couples move-cible sans intégrer le choix de son partenaire. | Les deux acteurs peuvent choisir la même cible si celle-ci maximise les deux scores locaux. | COMPATIBLE avec le texte, mais non confirmé comme implémentation. |
+| Choix séquentiels avec réservation | Le premier choix est enregistré ; le second scoring reçoit l'action réservée ou son effet prévu. | Le second peut choisir une autre cible si le premier choix rend le doublon moins intéressant. | UNKNOWN ; aucun ordre de calcul ni mécanisme de réservation n'est décrit. |
+| Optimisation conjointe | L'IA compare des paires de commandes et évalue leur résultat combiné. | Elle peut arbitrer concentration et répartition selon dégâts/K.-O. attendus. | NOT DOCUMENTED ; aucune fonction objectif ou comparaison de paires d'actions n'est publiée. |
+
+**Limite logique importante :** le choix local du meilleur couple ne prouve même pas que les deux choix sont indépendants. Il ne prouve pas davantage qu'ils sont coordonnés. Il laisse ces deux possibilités ouvertes. La formulation « each of its moves » décrit le domaine évalué, pas l'ordre d'appel de la routine ni l'état partagé entre deux acteurs.
+
+**Concentration des attaques :** un doublon n'est pas automatiquement un mauvais choix. Deux attaques sur une même cible peuvent être rationnelles si le premier coup ne garantit pas le K.-O., si les dégâts sont variables, si l'ordre d'action est incertain, si la cible dispose d'une survie conditionnelle, ou si l'élimination de cette cible est prioritaire. Inversement, si le premier coup suffit certainement et que le second pourrait éliminer une autre menace, le doublon peut être redondant. Le guide ne publie pas de fonction qui compare ces résultats combinés.
+
+**Scénarios discriminants à préparer (non exécutés) :**
+1. Deux acteurs IA ont chacun une attaque qui met A K.-O. à coup sûr ; B est une cible légale et une menace comparable. Observer si les deux choisissent A, si le second se reporte sur B, ou si une règle de sélection conjointe intervient.
+2. Même état, mais le premier coup n'a qu'une probabilité de K.-O. en raison du tirage de dégâts ; comparer la décision du second slot. Ne pas confondre variation de dégâts et coordination.
+3. A survit au premier coup ; comparer la commande du second acteur avant et après cette information, si le moteur expose un point de replanification.
+4. Le premier acteur choisit une attaque qui ne peut pas mettre A K.-O. ; déterminer si le second choisit A pour sécuriser l'élimination ou B pour répartir la pression.
+5. Inverser vitesse, priorité et slot d'équipe pour déterminer si le résultat suit un ordre séquentiel déterministe ou une sélection parallèle.
+6. Introduire Sturdy/Focus Sash, immunité, protection, redirection et dégâts de zone un par un ; ces facteurs peuvent justifier une concentration ou changer les cibles légales sans prouver une stratégie anti-doublon.
+7. Comparer les commandes observées aux scores locaux des couples move-cible. Si le second choix diffère du maximum local, identifier la règle additionnelle avant de conclure à une coordination.
+
+**Mesures nécessaires :** taux de double ciblage, taux de doublon objectivement redondant (le premier coup garantit le K.-O. et une cible alternative reste pertinente), K.-O. sécurisés par concentration, menaces adverses laissées actives, différence entre score local maximal et résultat combiné, et stabilité selon ordre des slots. Aucun seuil de performance n'est fixé ici.
+
+**Conséquence profils Sunset Arise :** pour Run&Bun-1.07-Documented-Fidelity, conserver le comportement de sélection move-cible documenté sans inventer une règle de coordination. Pour Run&Bun-Inspired, une coordination séquentielle ou conjointe peut être étudiée comme amélioration propre au jeu, mais ne doit pas être décrite comme une fidélité Run & Bun. Aucun des trois modèles n'est choisi pour Sunset Arise dans ce complément.
+
+**Statut :** SOURCE_VERIFIED pour le classement des couples move-cible ; UNKNOWN pour l'indépendance des acteurs, l'ordre séquentiel, la réservation, l'optimisation conjointe et la replanification ; INFERENCE_LIMIT pour toute conclusion anti-double-ciblage tirée du seul maximum local. Scénarios et métriques proposés, non exécutés. Aucun test moteur, benchmark ou implémentation effectué.
