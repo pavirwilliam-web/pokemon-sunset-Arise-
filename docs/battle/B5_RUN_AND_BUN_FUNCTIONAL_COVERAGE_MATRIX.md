@@ -1318,3 +1318,42 @@ G. Mettre à jour la matrice, le brief, l'audit P1.17 et le suivi immédiatement
 - Type 2 : suivre les valeurs explicites du guide (dont soin solaire 67 %, conditions de soin, Memento, Taunt/Encore) et conserver SOURCE_CONFLICT sur la portée du switch en doubles.
 - Type 1 : aucune simplification choisie ; la dérivation reste postérieure à la stabilisation Type 2.
 - Les données d'équipes, sets, movesets et roster Sunset Arise manquent toujours ; aucune transposition automatique des données Run & Bun.
+
+
+
+## 11.24 — Ciblage, immunités, Counter/Mirror Coat et changements forcés (22 décembre 2026)
+
+**Périmètre.** Comparaison documentaire du guide Croven 1.07 et lecture statique de SynchEleven/rnb-calc-ultimate, calc/src/ai.ts (blob SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28). Le guide avertit qu'il n'est pas exhaustif. Le code communautaire n'est pas le runtime original.
+
+### 11.24.1 — Modèle de ciblage : preuve limitée au couple move-cible
+- Le guide affirme qu'en doubles chaque move est évalué contre chaque cible possible et que le couple move + cible au score maximal est choisi. Il ne publie pas l'algorithme complet de génération des cibles légales, la priorité entre cibles, ni les règles de revalidation.
+- La reconstruction ai.ts consomme des résultats de dégâts déjà construits et utilise un défenseur joueur de référence (moves[0].defender dans plusieurs calculs communs). Cela prouve une dépendance à un objet défenseur dans ce module, pas la complétude du moteur de ciblage en amont.
+- Il reste impossible de déduire de ce fichier seul le traitement runtime de cibles alliées/adverses, slots vacants, redirection, immunités de terrain, cibles devenues invalides, ou re-ciblage après K.-O. : UNKNOWN / frontière hors module.
+
+### 11.24.2 — Counter et Mirror Coat : divergence substantielle de filtre
+- Guide : base +6. Si le joueur peut mettre K.-O. l'IA et que l'IA ne possède pas Sturdy/Focus Sash actif, appliquer -20. Si l'IA possède Sturdy/Sash, est à 100 % PV, et que le joueur n'a que des attaques du split correspondant, +2. Si le joueur ne peut pas mettre K.-O. et n'a que le split correspondant, +2 avec ~80 % de probabilité. Indépendamment : -1 à 25 % si l'IA est plus rapide et -1 à 25 % si le joueur possède des moves de statut.
+- Code : ajoute -20 dès que Sturdy/Sash à 100 % n'est pas présent, ou en cas de K.-O. joueur, immunité, ou absence de move du split correspondant. Cela signifie que la reconstruction refuse aussi Counter/Mirror Coat à -20 dans des situations où le guide décrit seulement le score de base +6 (par exemple, cible ne pouvant pas mettre K.-O. l'IA mais IA sans Sturdy/Sash).
+- Code : reconnaît Ghost immunisant Counter et Dark immunisant Mirror Coat ; ces immunités correspondent à la légalité de ces moves. Il exige également que tous les moves adverses soient du split correspondant ET aient une puissance positive pour qualifier playerOnlyHasMovesOfCorrespondingSplit; le guide dit « only has moves of the corresponding split » sans préciser explicitement la façon de traiter les moves de statut. C'est donc une divergence d'interprétation possible, pas une preuve définitive.
+- Classement : SOURCE_VERIFIED pour le barème guide ; RECONSTRUCTION_DIVERGENCE pour le filtre -20 plus large ; SOURCE_PARTIAL pour la définition exacte d'une équipe « only [physical/special] moves » lorsque des moves de statut sont présents.
+
+### 11.24.3 — Prédicats de K.-O. et de survie : limites de l'abstraction
+- Le code calcule aiDeadToPlayer à partir du plus haut jet de dégâts observé et des PV courants, avec exception Sturdy/Sash seulement si PV courants = PV max. Il calcule aussi des indicateurs 2HKO/3HKO par multiplication du plus haut jet.
+- Ces indicateurs alimentent setup, Counter/Mirror Coat et d'autres branches. Le guide décrit des résultats tactiques (peut mettre K.-O., 2HKO, 3HKO) mais ne spécifie pas que le runtime emploie ce calcul simplifié ou ces comparaisons exactes.
+- Ne pas confondre « K.-O. possible par une attaque donnée », « maximum des jets calculés », « capacité de survie avec Sturdy/Sash », et « prédicat de filtre move-cible ». Les interactions multi-coups, dégâts résiduels, priorités, protection, redirection et actions simultanées demeurent séparément incomplètes.
+
+### 11.24.4 — Encore et cible déjà engagée
+- Guide : Encore n'est pas utilisé si la cible est déjà Encored ou si elle est à son premier tour de présence ; la liste des moves encouragés est très longue et non publiée, essentiellement des moves non offensifs.
+- Code : playerFirstTurnOut est utilisé comme filtre -40 avec commentaire indiquant qu'il inclut aussi le cas déjà Encored ; encoreIncentive est un booléen fourni en amont. La génération de la liste de moves encouragés n'est pas dans le bloc de scoring observé.
+- Classement : SOURCE_VERIFIED pour les deux refus et la nature générale de la liste ; UNKNOWN pour l'inventaire complet des moves encouragés et le calcul amont du booléen.
+
+### 11.24.5 — Changements forcés et moves qui déplacent une cible
+- Le guide Croven 1.07 consulté ne fournit pas de barème dédié exhaustif pour Roar, Whirlwind, Dragon Tail, Circle Throw, phazing, Eject Button, Red Card ou effets similaires. Il ne documente pas non plus la manière dont une cible déplacée affecte une action déjà choisie.
+- La lecture statique du module ai.ts ne révèle pas de branche générique de sélection de cible pour les changements forcés. L'absence d'une branche dans ce fichier ne prouve pas l'absence de logique dans le reste du calculateur, et encore moins dans le jeu original.
+- Statut : UNKNOWN pour scoring propre aux phazing moves, sélection de la cible entrante, priorités/échecs, et invalidation/recalcul des actions concurrentes. Ne pas inventer de bonus ou pénalité Type 2.
+
+### 11.24.6 — Conséquence profils et questions ouvertes
+- Type 2 : appliquer le barème Counter/Mirror Coat du guide, sans reproduire le filtre trop large de la reconstruction ; conserver les immunités de type comme contrainte de légalité ; garder l'ambiguïté moves de statut dans le split en SOURCE_PARTIAL.
+- Type 2 : conserver le ciblage doubles par couple move-cible, mais ne pas inventer scheduler, retargeting, sélection de cibles forcées, ou revalidation.
+- Type 1 : aucune simplification choisie avant stabilisation Type 2.
+- Les données Sunset Arise (roster, movesets, talents, objets, formes) restent nécessaires pour instancier les profils sans hypothèses.
+- Lecture statique uniquement : aucun code exécuté, test moteur, fixture ou benchmark.
