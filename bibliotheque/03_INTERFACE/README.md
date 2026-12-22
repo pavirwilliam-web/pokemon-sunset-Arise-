@@ -1,5 +1,9 @@
 # Bibliothèque — Interface
 
+## Référentiel général consolidé
+
+- [Référentiel général de l’interface Sunset Arise](REFERENTIEL_GENERAL_INTERFACE_SUNSET_ARISE.md) — audit Galar/Montmoguri, complément Pokémon Z, couverture et manques identifiés.
+
 ## Référence graphique retenue
 
 La direction graphique de l'interface est **inspirée de Pokémon Épée / Bouclier (Galar), en pixel art**. Le pack Montblanc / montmoguri déjà importé sert de base de référence pour les écrans et éléments visuels ci-dessous.
