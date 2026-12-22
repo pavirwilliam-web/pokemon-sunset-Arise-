@@ -296,3 +296,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / P2.10 B5 :** feuille d'arbitrage opérationnelle ajoutée au brief P1.11 §13. Les neuf décisions B5-DEC-01..09 et P1-11-A/B sont reliées aux 13 scénarios CMP ; réponses attendues, conséquences des points non tranchés, dépendances de contenu et états de décision sont explicités. Aucun choix n'a été prérempli ; la frontière conservatoire d'information reste en vigueur. Brief toujours en attente du propriétaire ; aucun test/fixture/benchmark exécuté.
+
+
+- **2026-12-22 — P2.10 / B5 :** contrat neutre de configuration versionnée ajouté à `GEN9_ADVENTURE_OPPONENT_AI.md` §8.3. Schéma des champs requis, provenance, statuts de décision, séparation scoring/Post-KO/switch, différentiel autorisé entre profils et gate d'activation documentés sans valeur numérique ni comportement fonctionnel inventé. Le profil ne peut être activé avant approbations P1, applicabilité du contenu et dépendances moteur. P2.10 reste engagée ; aucun test/runtime.
