@@ -443,3 +443,52 @@ Les 11 PNG du dossier `summary_screen/swsh/` ont maintenant tous été récupér
 Les éléments de navigation, genre et shiny sont des candidats visuels ; l'indicateur Pokerus et les cœurs demandent une confirmation de fonction dans la démo. Les éléments concours, Dynamax et Gigamax restent hors sélection active ; les icônes Téra sont exclues, conformément aux décisions du projet.
 
 **Conclusion résumé :** inventaire et inspection individuelle des 11 PNG terminés. Le découpage, l'assemblage des pages et la hiérarchie des informations doivent encore être confrontés à la démonstration Montmoguri. Les fichiers BIN/PAL ne sont pas validés pour chargement direct web/Android. Aucune page complète n'est déclarée prête.
+
+
+## Comparaison des démonstrations Montmoguri et des captures officielles Sword/Shield
+
+### Sources visuelles consultées
+
+- Démonstrations Montblanc/Montmoguri regroupées sur la page de démonstration Team Aqua's Asset Repo : https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches — la section Montblanc présente des démonstrations distinctes du résumé, du menu équipe, du stockage PC, du sac et de la fenêtre de dialogue. La page décrit explicitement ces éléments comme des « demakes » des interfaces Sword/Shield.
+- Capture officielle de menu : https://archives.bulbagarden.net/wiki/File:SwSh_Menu.png (1 919 × 1 079 px).
+- Capture officielle du PC : https://archives.bulbagarden.net/wiki/File:Boxes_SwSh.png (1 280 × 720 px).
+- Capture officielle du menu équipe : https://archives.bulbagarden.net/wiki/File:SwSh_Party.png (1 280 × 720 px).
+- Capture officielle du résumé : https://archives.bulbagarden.net/wiki/File:SS_summary_1.jpg (1 280 × 720 px).
+
+Ces captures sont des références visuelles de jeux Pokémon protégés ; elles ne sont pas importées dans le dépôt comme ressources réutilisables. Elles servent uniquement à guider l'analyse de composition et d'ergonomie.
+
+### Observations comparatives confirmées
+
+**Menu principal Sword/Shield**
+- Organisation en grille de grandes icônes rondes, avec libellés sous chaque icône.
+- Fond rouge à grands pans diagonaux ; élément sélectionné mis en avant par un contraste fort.
+- Message contextuel en bas, commandes de validation/retour sur une barre noire inférieure.
+- Pour Sunset Arise : conserver l'identité graphique Galar de Montmoguri, mais vérifier que la navigation et les libellés restent lisibles sur petit écran. Ne pas recopier les logos/marques du jeu officiel.
+
+**Menu équipe**
+- Liste verticale de six Pokémon à gauche, avec nom, sexe, PV et niveau visibles.
+- Grande représentation du Pokémon sélectionné sur la partie droite.
+- Les actions principales sont rappelées sur la bande inférieure ; l'accès aux boîtes est indiqué séparément.
+- Pour Sunset Arise : vérifier la hiérarchie des informations et la taille des zones tactiles. Les données utiles (PV, niveau, état, objet tenu) doivent rester immédiatement lisibles ; la présentation doit fonctionner au tactile sans dépendre de boutons physiques Switch.
+
+**Stockage PC**
+- Trois zones fonctionnelles : équipe à gauche, grille de boîte au centre, fiche détaillée du Pokémon sélectionné à droite.
+- Barre supérieure pour les modes/commandes de boîte et barre inférieure pour les actions contextuelles.
+- La sélection est visible dans la grille ; le panneau latéral détaille espèce, niveau, types, PV, statistiques, talent, objet et capacités.
+- Pour Sunset Arise : cette organisation est une référence de hiérarchie, pas une obligation de conserver trois colonnes fixes. Prévoir une disposition responsive sur téléphone, avec accès au détail du Pokémon sélectionné sans rendre la grille inutilisable.
+
+**Résumé Pokémon**
+- Navigation par onglets/icônes en haut de la zone gauche.
+- Tableau d'informations en lignes sur la gauche (identité, type, Dresseur d'origine, ID, expérience, objet tenu et description).
+- Grand visuel du Pokémon sur la droite, avec bandeau supérieur d'identité/niveau et commandes de page en bas.
+- Pour Sunset Arise : garder les onglets et la séparation informations/illustration comme référence ; adapter les pages et les champs à nos mécaniques (pas de Téra, pas d'informations Dynamax/Gigamax actives).
+
+### Décisions et limites
+
+1. La reproduction Montmoguri reste la base visuelle retenue ; les captures officielles ne la remplacent pas.
+2. Les captures servent à vérifier la composition, la hiérarchie, les informations affichées et les commandes, pas à justifier une copie pixel par pixel.
+3. Les adaptations prioritaires à examiner sont la lisibilité mobile, les zones tactiles, les transitions entre vues, l'affichage responsive et la suppression des commandes propres à la manette Switch.
+4. Les petits PNG inspectés précédemment sont des éléments à assembler ; cette comparaison n'établit pas à elle seule leur découpage technique ni leur compatibilité web/Android.
+5. Les démonstrations Montmoguri de la page Team Aqua sont des références de rendu par famille. Il reste à rapprocher chaque capture de démo du PNG exact correspondant, sans attribuer de fonction non démontrée à un fragment.
+
+**Statut de cette passe :** références officielles identifiées et comparaison fonctionnelle des menus principal, équipe, PC et résumé documentée. La revue visuelle détaillée des captures Montmoguri elles-mêmes doit encore être faite capture par capture ; aucun nouvel asset n'a été importé et aucune ressource originale n'a été modifiée.
