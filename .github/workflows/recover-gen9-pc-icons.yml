@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Download, validate and import authorized Gen 9 PC icons
-        run: python scripts/pokemon/audit_gen9_pc_icon_source.py
+        run: python scripts/pokemon/recover_gen9_pc_icons.py
       - name: Commit imported icons and provenance reports
         if: always()
         shell: bash
