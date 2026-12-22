@@ -616,3 +616,11 @@ Les atlas montrent des lettres, chiffres, ponctuation, symboles et plusieurs car
 La fiche `gen8/polices/README.md` a été complétée avec les observations, les exigences françaises et les contrôles de compatibilité navigateur/Android.
 
 **État de cette passe :** popup de carte documentée sans lui imposer de fonction non prouvée ; 5 PNG typographiques inspectés et documentés ; les ressources sources restent inchangées. Aucun moteur ni prototype web/Android commencé.
+
+## Mise à jour — atlas des types de capacités
+
+Le fichier `assets/ui/galar/montmoguri/graphics/types/swsh/move_types.png` a été récupéré depuis le dépôt et ouvert. Il s'agit d'une bande horizontale compacte de pastilles/libellés colorés représentant les types de capacités Pokémon. La fiche `gen8/icones/README.md` documente maintenant cette observation et les contrôles requis : ordre/indexation des types, découpage des cellules, correspondance avec les identifiants internes, lisibilité mobile et libellés accessibles.
+
+Cette inspection confirme la présence d'un atlas graphique dédié, mais ne valide pas encore son découpage technique ni son intégration. Il ne faut pas le confondre avec les icônes de types Pokémon du résumé ou les éléments Téra exclus.
+
+**État :** 1 atlas de types supplémentaire ouvert et documenté ; fichiers sources inchangés ; aucune intégration moteur/prototype effectuée.
