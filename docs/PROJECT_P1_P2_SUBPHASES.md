@@ -409,3 +409,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / intégration du planner et portée des tests :** vérification des références à `applyEndOfTurnEffects` dans logic/UI/planner, tests unitaires dédiés et rapport LCOV. La fonction est exportée et directement appelée par des tests, mais aucun appel au wrapper depuis le parcours UI normal n'a été trouvé ; le LCOV fourni affiche zéro invocation et entre en tension avec les tests. Intégration non démontrée, artifact coverage ambigu ; aucun test exécuté. Détail matrice §11.28, brief §39, audit P1.17.
+
+
+- **2026-12-22 — P1.11 / différentiel scoring objets-capacités :** comparaison ciblée guide 1.07 ↔ `calc/src/ai.ts` ↔ scorer Battle Planner pour Trick/Switcheroo, Belly Drum-Sitrus Berry, Focus Energy/Laser Focus et Rest. Quatre divergences/écarts de fidélité consignés ; les distributions probabilistes du guide sont conservées comme référence Type 2 ; refus Focus Energy additionnels de la reconstruction restent non confirmés. Détail matrice §11.29, brief §40, audit P1.17. Aucun test/code exécuté.
