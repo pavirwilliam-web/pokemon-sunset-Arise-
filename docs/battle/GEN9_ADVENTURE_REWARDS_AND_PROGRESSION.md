@@ -72,8 +72,9 @@ Soit :
 **Participation et admissibilité proposées, évaluées pour chaque K.-O. :**
 - Un participant est un Pokémon déjà envoyé sur le terrain au moins une fois avant le K.-O. concerné ; il reste participant après avoir été remplacé.
 - Un Pokémon K.-O. au moment de l'attribution ne reçoit pas l'EXP de ce K.-O. S'il avait déjà participé, il ne devient pas pour autant un réserviste.
-- Un Pokémon envoyé sur le terrain après un K.-O. ne reçoit pas rétroactivement l'EXP de ce K.-O.
-- Un réserviste est un membre de l'équipe actuelle qui n'a jamais été envoyé sur le terrain avant ce K.-O. ; les Pokémon du PC ne sont pas concernés.
+- Un Pokémon envoyé sur le terrain après un K.-O. ne reçoit pas rétroactivement l'EXP individuelle réservée aux participants pour ce K.-O.
+- **Clarification temporelle proposée (P1-10-E, non approuvée) :** le statut de réserviste est évalué à l'instant du K.-O. Un Pokémon qui faisait déjà partie de l'équipe à cet instant, n'avait pas encore participé et était admissible peut recevoir sa part de l'enveloppe de réserve même s'il entre sur le terrain plus tard ; cette entrée ultérieure ne lui donne pas rétroactivement le statut de participant pour ce K.-O. Un Pokémon ajouté à l'équipe après le K.-O. n'entre pas dans le calcul de réserve de ce K.-O.
+- Un réserviste est un membre de l'équipe au moment du K.-O. qui n'a jamais été envoyé sur le terrain avant ce K.-O. ; les Pokémon du PC ne sont pas concernés.
 - Un Pokémon de niveau 100 est exclu des bénéficiaires admissibles, conformément à §2.4.
 - Chaque K.-O. est traité séparément et dans l'ordre de résolution. Une montée de niveau acquise sur un K.-O. est prise en compte pour le calcul du K.-O. suivant.
 
@@ -102,6 +103,7 @@ Pour le vecteur Gen V de §2.5 (Zekrom niveau 62, bénéficiaire niveau 55, 4 33
 2. Valider l'interprétation `s = 1` par participant lorsque le Multi Exp personnalisé est actif, et la suppression de toute distribution Exp. Share Gen V parallèle.
 3. Arbitrer les K.-O. sans participant identifiable comme auteur (dégâts résiduels, environnement, auto-K.-O.) et les K.-O. simultanés du Pokémon qui a porté le K.-O.
 4. Confirmer que les Pokémon de niveau 100 sont exclus du dénominateur des réservistes, plutôt que comptés puis privés de leur part.
+5. Confirmer la règle temporelle P1-10-E : le statut participant et l'admissibilité à la réserve sont évalués séparément au moment de chaque K.-O. ; une entrée ultérieure ne crée pas de participation rétroactive, mais ne supprime pas une part de réserve déjà due à un membre admissible de l'équipe à cet instant ; un membre ajouté après le K.-O. est exclu.
 
 ### 2.2.2 Matrice de cas limites et vecteurs de décision
 
@@ -115,7 +117,7 @@ Cette matrice sépare les invariants déjà écrits dans B4 des interprétations
 | Participant K.-O. au moment de l'attribution | Il ne reçoit pas l'EXP du K.-O. concerné. S'il avait déjà été envoyé au combat, il ne devient pas un réserviste. | Règle B4 |
 | Pokémon jamais envoyé au combat, présent dans l'équipe | Il peut être réserviste si admissible ; il partage l'enveloppe unique de 60 % et ne reçoit aucun EV du combat. | Principe B4 |
 | Pokémon du PC | Il n'appartient pas à l'équipe bénéficiaire et ne participe pas au partage de réserve. | Interprétation explicitée en §2.2.1 |
-| Pokémon envoyé après le K.-O. | Aucun gain rétroactif pour ce K.-O. | Proposition §2.2.1 |
+| Pokémon envoyé sur le terrain après le K.-O. | Pas d'EXP individuelle rétroactive de participant ; une part de réserve reste possible si le Pokémon appartenait déjà à l'équipe et était admissible au moment du K.-O. ; un Pokémon ajouté après le K.-O. est exclu de ce calcul. | Proposition P1-10-E, à confirmer |
 | Six Pokémon tous envoyés au combat | Aucun réserviste ; aucune enveloppe n'est distribuée. | Règle B4 |
 | Réserviste niveau 100 | Exclusion du nombre de réservistes admissibles n. | Proposition §2.2.1, arbitrage propriétaire requis |
 | Enveloppe non divisible par n | Avec la proposition actuelle, chaque part vaut floor(E/n) et le reliquat E mod n reste non distribué. | Proposition §2.2.1, arbitrage propriétaire requis |
@@ -143,7 +145,7 @@ Les lignes X = 1, X = 0 et n = 0 vérifient les frontières arithmétiques de la
 4. Les réservistes ne reçoivent pas d'EV.
 5. Le Multi Exp désactivé ne crée aucune enveloppe de réserve.
 6. Un K.-O. ne doit pas produire un gain rétroactif pour un Pokémon entré après sa résolution.
-7. La politique exacte de s = 1 en Multi Exp actif et celle du reliquat restent des propositions tant que le propriétaire ne les a pas approuvées.
+7. La politique exacte de s = 1 en Multi Exp actif, celle du reliquat et la portée temporelle participation/réserve (P1-10-E) restent des propositions tant que le propriétaire ne les a pas approuvées.
 
 #### 2.2.3 Table complète de partage et séquence multi-K.-O. — calcul conditionnel
 
