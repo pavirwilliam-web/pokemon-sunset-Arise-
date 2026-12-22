@@ -809,3 +809,50 @@ Fichiers ouverts :
 ### Bilan de cette passe
 
 17 composants de combat et 1 fond Pokédex ont été inspectés visuellement. Aucun n'est ajouté au lot. Le total des ressources inspectées visuellement au fil des passes documentées atteint maintenant 69 fichiers (35 + 10 + 6 transitions + 18 dans cette passe). Le lot cible demeure 45, avec Galar comme base.
+
+## 8. Inspection visuelle ciblée — Battlebacks et plateformes
+
+### Fonds de combat (12 fichiers ouverts)
+
+- `Battlebacks/battlebgG5.png`
+- `Battlebacks/battlebgG8.png`
+- `Battlebacks/battlebgBosque.png`
+- `Battlebacks/battlebgCueva.png`
+- `Battlebacks/battlebgPlaya.png`
+- `Battlebacks/battlebgPradera.png`
+- `Battlebacks/battlebgAM1.png`
+- `Battlebacks/battlebgAgua.png`
+- `Battlebacks/battlebgAtardecer.png`
+- `Battlebacks/battlebgDesierto.png`
+- `Battlebacks/battlebgHelado.png`
+- `Battlebacks/battlebgInterior.png`
+
+**Constat :** ces fonds sont des scènes 3D/rendus lissés (perspective, textures, éclairage et flou), et non des décors pixel-art. Même les fichiers nommés G5/G8 montrent des arènes rendues en 3D.
+
+**Décision : aucun fond importé.** Ils restent des références d'ambiance et de composition, mais ne correspondent pas à la direction pixel-art top-down/DS de Sunset Arise.
+
+### Plateformes de combat — 11 paires ouvertes (22 fichiers)
+
+Paires joueur/adversaire inspectées :
+- `playerbaseBosque.png` / `enemybaseBosque.png`
+- `playerbaseG5.png` / `enemybaseG5.png`
+- `playerbaseG8.png` / `enemybaseG8.png`
+- `playerbasePlaya.png` / `enemybasePlaya.png`
+- `playerbaseCueva.png` / `enemybaseCueva.png`
+- `playerbaseDesierto.png` / `enemybaseDesierto.png`
+- `playerbaseInterior.png` / `enemybaseInterior.png`
+- `playerbaseSnow.png` / `enemybaseSnow.png`
+- `playerbasePantano.png` / `enemybasePantano.png`
+- `playerbasePradera.png` / `enemybasePradera.png`
+- `playerbaseMonte.png` / `enemybaseMonte.png`
+
+**Constat :** contrairement aux fonds, ces plateformes sont bien en pixel-art, avec contours pixellisés et transparence. Les variantes sont différenciées par environnement et les versions joueur/adversaire ont des dimensions/proportions adaptées à leurs plans respectifs.
+
+**Décision : candidates à conserver pour un test d'intégration, mais pas encore importées dans l'overlay.** Elles peuvent apporter des socles de terrain pixel-art à l'écran de combat, sous réserve de vérifier leur échelle, leur ancrage, leur compatibilité avec les sprites de combat retenus et leur rendu sur mobile. La présence de plateformes compatibles ne rend pas les fonds 3D compatibles.
+
+### Bilan de cette passe
+
+- 12 fonds de combat et 22 plateformes (11 paires) ouverts individuellement : 34 fichiers inspectés.
+- 0 Battleback importé.
+- 22 plateformes classées « candidates au test », sans validation d'intégration.
+- Les 149 fichiers ne sont pas tous inspectés visuellement : cette passe échantillonne les grandes familles et les environnements représentatifs.
