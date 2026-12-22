@@ -507,3 +507,24 @@ Page originale GitHub (avec les images intégrées dans l'interface GitHub) : ht
 La page décrit explicitement les réalisations Montblanc comme des « demakes » des interfaces Pokémon Sword/Shield. Les images sont nommées pour le résumé (3), le menu équipe (3), le dialogue (1), l'accès PC depuis l'équipe (1) ; la version miroir répertorie également le stockage PC (3) et le sac (3). Les noms d'images identifient les captures à retrouver, mais ne constituent pas eux-mêmes une preuve visuelle de leur contenu.
 
 **Statut :** comparaison visuelle directe Montblanc ↔ captures officielles en attente d'accès effectif aux images. Aucune nouvelle décision esthétique ni modification d'assets n'est prise sur la base de captures non vues.
+
+
+## Avancement du workflow — documentation fonctionnelle Montmoguri
+
+Les pages propres aux branches Montmoguri ont été consultées en complément de la page d'index. Elles apportent des informations fonctionnelles vérifiables, même lorsque les pièces jointes d'images ne sont pas rendues par le lecteur.
+
+### Résumé Pokémon
+Fonctions annoncées : couleurs de nature, affichage configurable IV/EV, icônes PSS, amitié, Gigamax et Téra, icônes de types SwSh, compteur d'éclosion, caractéristique sur la page mémo et fond animé défilant. Pour Sunset Arise, conserver comme pistes les informations de nature, IV/EV, types, œufs, mémo et fond animé ; exclure les affichages Téra/Gigamax. La source annonce une compatibilité avec la branche master de pokeemerald-expansion, version 1.15.0 (mise à jour du 8 mars 2026).
+
+### Menu équipe et PC
+La documentation confirme la possibilité de combiner le menu équipe avec le résumé, puis d'ouvrir le PC directement en mode déplacement depuis le menu équipe et de revenir à l'équipe en quittant le PC. Le raccourci de démonstration est associé à la touche R ; Sunset Arise devra proposer une commande tactile explicite. La documentation PC annonce une mise à jour vers Expansion 1.15.2 ; le menu équipe vers 1.15.0. Ces numéros décrivent les dépendances de la reproduction GBA, pas notre cible web/mobile.
+
+### Captures de démonstration — état d'accès
+Les pages dédiées exposent des pièces jointes GitHub nommées pour les trois captures du résumé, les trois du menu équipe et les trois du stockage PC. Un lien direct vers une pièce jointe a été identifié, mais le lecteur web et le téléchargement via la connexion GitHub ont renvoyé une erreur d'accès. Les captures elles-mêmes ne sont donc pas encore inspectées visuellement. Les observations précédentes ne doivent pas être présentées comme une comparaison pixel par pixel des démos Montmoguri.
+
+### Décisions de conception conservées
+- Montmoguri reste l'interface de base retenue.
+- Les fonctions et parcours confirmés par la documentation peuvent guider les spécifications.
+- Les captures officielles Sword/Shield sont des références de conception, pas des assets à importer.
+- Aucun code moteur, plugin GBA, exécutable ou fichier non autorisé n'est importé.
+- Prochaine étape : poursuivre l'inventaire des comportements documentés du sac et des dialogues, puis reprendre l'accès aux captures réelles lorsque les pièces jointes seront accessibles.
