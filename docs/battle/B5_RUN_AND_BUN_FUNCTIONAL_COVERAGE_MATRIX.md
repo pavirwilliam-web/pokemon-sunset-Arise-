@@ -1747,3 +1747,15 @@ La huitième tranche ajoute trois fiches (RB-ENC-031 à RB-ENC-033) :
 - **Winstrate Vito, Victory Road :** cap 95 ; Indeedee/Psychic Surge, Future Sight/Expanding Force, Aggron/Sturdy/Custap/Metal Burst, Cloyster/Explosion/Shell Smash, Hawlucha/Unburden/Psychic Seed et Alakazam-Mega. Format UNKNOWN.
 
 **Contrôle de cohérence :** Juan est le seul de ces trois cas dont le format Double est explicitement établi. Les formats d'Archie et de Vito restent UNKNOWN. Les niveaux des Pokémon sont transcrits séparément du cap : Juan a notamment des membres jusqu'au niveau 93 pour un cap 91, et Vito jusqu'au niveau 97 pour un cap 95. Ne pas normaliser ces niveaux au cap ni interpréter le cap comme le niveau maximal de chaque Pokémon. Les attaques de zone, terrain et météo ne remplacent pas une étiquette de format.
+
+
+## 11.40 — Elite Four : cartes standard et doubles (22 décembre 2026)
+
+Huit fiches sont ajoutées (RB-ENC-034 à RB-ENC-041) : Sidney, Phoebe, Glacia et Drake, chacun avec une carte standard et une carte [Double].
+- Les cartes standard restent format UNKNOWN faute d'étiquette.
+- Les quatre cartes [Double] sont Double SOURCE_VERIFIED.
+- Cap Ligue 99 ; plusieurs Pokémon sont niveau 100, sans que leur niveau soit ramené au cap.
+
+**Couverture structurante :** hazards, météo neige, Aurora Veil, Trick Room, Follow Me, Fake Out, Tailwind, écrans, contrôle de vitesse, Shadow Tag, Illusion, statuts, multi-coups (Dragon Darts), priorités (Sucker Punch, Shadow Sneak, Extreme Speed), setup, attaques de zone, objets conditionnels (Power Herb, Custap, Room Service, Focus Sash) et Méga-Évolution.
+
+**Contrôle de cohérence :** les cartes standard et Double d'un même membre sont deux rencontres distinctes ; ne pas fusionner leurs sets ni déduire que le format de la carte standard est Double. Le cap 99 et les niveaux individuels 99/100 restent deux champs distincts. Les équipes et attaques sont des entrées de couverture, pas des décisions runtime.
