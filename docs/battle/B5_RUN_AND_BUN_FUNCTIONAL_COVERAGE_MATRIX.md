@@ -1770,3 +1770,34 @@ Ajout de RB-ENC-042, Champion Wallace : cap 99, six Pokémon niveau 100. Équipe
 **Format :** UNKNOWN ; aucun marqueur Double explicite sur la carte. **Cap/niveaux :** cap 99 distinct des niveaux 100 de toute l'équipe.
 
 **Périmètre du corpus :** le chiffre 436 décrit l'index complet des noms/fights de dresseurs, pas 436 cartes Boss. Les 42 fiches du registre couvrent les cartes Boss/partenaires publiées et les variantes de format/starter pertinentes ; elles ne constituent pas une transcription de tous les combats ordinaires. La couverture documentaire des Boss est désormais complète au regard de la liste Atlas consultée, mais la reconstruction runtime reste PARTIAL/OPEN : formule, scheduler, RNG, cibles, priorités, seuils et cumul non validés.
+
+
+## 11.42 — Réconciliation des preuves de scoring Run & Bun 1.07 avec B5-DEC-01 à 09 (22 décembre 2026)
+
+Deux sources complémentaires ont été retrouvées et confrontées aux décisions encore ouvertes :
+- Guide IA Run & Bun 1.07 (copie hébergée sur Scribd) : https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07
+- Référence Post-KO Switch-in AI (dépôt public PokemonRunAndBunHelper) : https://github.com/pranavmenonx/PokemonRunAndBunHelper/blob/main/Post-KO%20Switch-in%20AI.txt
+
+**Éléments de preuve documentaires :**
+
+| Décision | Élément documenté dans Run & Bun | Conséquence pour Sunset Arise |
+|---|---|---|
+| B5-DEC-01 | Le guide expose une architecture de scores par action, cible et contexte, mais ne définit pas le sens du profil simplifié Sunset Arise. | Toujours OPEN ; le profil inspiré doit être conçu séparément. |
+| B5-DEC-02 | Le guide décrit le comportement documenté Run & Bun, y compris les limites et certains bugs ; il ne donne pas le code/runtime de Sunset Arise. | Fidélité fonctionnelle au guide possible seulement dans les limites des mécaniques réellement implémentées et légalement disponibles. |
+| B5-DEC-03 | Meilleure attaque : +6 (80 %) ou +8 (20 %). KO lent : bonus +3 ; KO rapide : +6. Tie de vitesse traité comme plus rapide par l'IA. Moxie/Beast Boost/Chilling Neigh/Grim Neigh : +1 ; critique haut taux et super efficace : +1 avec 50 % de probabilité. | Les nombres sont SOURCE_DOCUMENTED pour Run & Bun, pas encore adoptés comme paramètres Sunset Arise. Le score dépend de jets de dégâts et de RNG. |
+| B5-DEC-04 | Score par défaut des capacités non offensives : +6, égal au meilleur score offensif de base ; nombreuses exceptions et filtres d'inutilité. | Base +6 documentée pour Run & Bun ; aucune approbation Sunset Arise. Le filtre d'utilité doit être séparé du score. |
+| B5-DEC-05 | Switch-in Post-KO : +5 faster + OHKO ; +4 slower + OHKO sans être OHKO ; +3 faster et inflige plus de dégâts qu'il n'en reçoit (en %) ; +2 même avantage de dégâts mais plus lent ; +1 faster ; 0 par défaut ; -1 slower et OHKO. Ditto +2 ; Wynaut/Wobbuffet +2 sous condition de vitesse/survie. Égalités : premier Pokémon dans l'ordre d'équipe. | Barème et départage documentés ; vérifier les calculs de dégâts en % et les conditions spéciales avant adoption. |
+| B5-DEC-06 | Ditto reçoit +2 ; Wynaut/Wobbuffet +2 si pas plus lents que le joueur et non OHKO. | Cas spéciaux source-documented ; leur présence et pertinence dans les équipes Sunset Arise restent à vérifier. |
+| B5-DEC-07 | En simple : switch volontaire seulement si tous les moves sont inefficaces (score ≤ -5), un Pokémon en réserve satisfait le critère vitesse/survie, et l'actif n'est pas sous 50 % PV ; probabilité de switch 50 %. Le guide signale un bug dans l'évaluation vitesse des Pokémon en réserve. | Règle documentée mais bug inclus dans la description. Ne pas répliquer le bug sans décision explicite. Seuils et RNG restent à arbitrer pour Sunset Arise. |
+| B5-DEC-08 | En double : pas de switch volontaire, sauf cas rares/particuliers (ex. Perish Song) selon la version détaillée du guide. | Preuve en faveur de l'option A comme comportement Run & Bun ; exceptions exactes à inventorier. Pas d'adoption automatique Sunset Arise. |
+| B5-DEC-09 | Égalité de score : sélection aléatoire entre les actions ex aequo. | Tie-break RNG source-documented ; Sunset Arise doit utiliser un flux RNG contrôlé/testable, sans exposer la graine au décideur. |
+
+**Détails techniques à préserver :**
+1. Le guide dit que chaque attaque offensive reçoit un jet de dégâts aléatoire ; l'attaque qui maximise les dégâts reçoit +6/+8. Plusieurs attaques létales peuvent toutes être considérées comme meilleures attaques.
+2. Le bonus KO s'ajoute au score de meilleure attaque ; ce n'est pas une catégorie de score exclusive. Le KO lent et le KO rapide doivent être distingués par la vitesse/priority.
+3. Des moves spécifiques (Explosion, Final Gambit, Relic Song, Rollout, Meteor Beam, attaques de piégeage et Future Sight) ne suivent pas tous le calcul standard de meilleure attaque ; leurs IA spéciales peuvent s'ajouter aux bonus KO lorsqu'ils sont applicables.
+4. Les scores d'attaque, le filtre d'utilité, le classement Post-KO et la politique de switch volontaire sont quatre couches distinctes.
+5. Le guide contient des probabilités internes (80/20, 50 %, etc.) ; il ne faut ni les moyenner ni les transformer en bonus déterministes.
+6. Le guide décrit les doubles comme des paires action-cible ; l'égalité se résout par sélection aléatoire parmi les candidats au score maximal.
+
+**Statut :** preuves Run & Bun renforcées, mais aucune décision B5-DEC-01..09 n'est fermée pour Sunset Arise. Les scores ne sont pas encore implémentés ni testés dans le moteur cible. Les limites de la source et les bugs signalés restent visibles.
