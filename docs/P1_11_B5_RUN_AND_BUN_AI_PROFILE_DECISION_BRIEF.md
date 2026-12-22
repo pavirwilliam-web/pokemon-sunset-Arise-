@@ -618,3 +618,14 @@ Quatre cartes supplémentaires ont été extraites : Rival Cycling Road Sceptile
 Cette tranche enrichit les cas de couverture : Psychic Surge/Expanding Force/Light Clay/écrans, Unburden/White Herb, Speed Boost/Overheat, Power Herb/Solar Beam, Dragon Dance/Bulk Up/Curse/Swords Dance, Earthquake, multi-coups (Scale Shot, Triple Axel, Icicle Spear), Destiny Bond, Recover/Thunder Wave, Huge Power, Aqua Jet/Quick Attack, Relic Song, Skill Link et Méga-Évolution.
 
 Le registre atteint onze cartes Boss détaillées. Les formats, l'ordre d'activation, les interactions de terrain, le scheduler et les décisions runtime restent inconnus. Les trois branches Rival ne doivent pas être fusionnées en équipe hybride. P1.11 reste ouverte ; aucun profil Type 1 n'est conçu et aucune validation pratique n'a été effectuée.
+
+
+## 45. Registre adversaire par adversaire — quatrième tranche (22 décembre 2026)
+
+Trois cartes ajoutées au registre : Winstrate Vito (Fallarbor), Magma Leader Maxie (Mt. Chimney) et Leader Flannery (RB-ENC-012 à RB-ENC-014).
+
+Vito ajoute priorité, Spore, setup, Technician/Bullet Seed, Gemmes et Aggron-Mega. Maxie ajoute Shadow Tag, Counter/Mirror Coat, Destiny Bond, Encore, hazards, Dragon Tail, U-turn, Red Card et Camerupt-Mega. Flannery porte les marqueurs explicites [Double] et [Boss] : elle est donc la première rencontre de ce registre dont le format Double est SOURCE_VERIFIED. Ses six sets permettent de couvrir Drought/Solar Beam, Heat Wave, Fake Out, Extreme Speed, Intimidate, Tailwind, Gale Wings, Endeavor, Detect et Bonemerang.
+
+Le format des deux cartes Vito et Maxie n'est pas explicitement renseigné. Il est interdit d'inférer le format à partir des attaques spread, du split ou du nombre de Pokémon. Flannery ne permet pas non plus de généraliser Double à tous les combats du split. La coordination partenaire/cible, le scheduler et le runtime restent à reconstruire.
+
+**Progression :** quatorze cartes Boss détaillées sur 436 noms de dresseurs indexés par Atlas ; extraction encore partielle. P1.11 reste ouverte ; aucun Type 1 ni validation pratique ; aucun code ou benchmark exécuté.
