@@ -139,3 +139,20 @@ Cette spécification décrit le comportement attendu dans Sunset Arise ; elle ne
 - Priorité portrait/paysage sur téléphone.
 
 **Statut :** spécification tactile rédigée ; aucune page complète n'est assemblée et aucune interaction n'est testée sur navigateur/Android.
+
+
+## Comparaison visuelle avec la capture officielle Sword/Shield
+
+La capture officielle [SS Summary 1 — Bulbagarden Archives](https://archives.bulbagarden.net/wiki/File:SS_summary_1.jpg) a été ouverte en pleine résolution (1 280 × 720) et inspectée directement.
+
+Constats visibles :
+- bande supérieure rouge avec icônes de navigation entre les pages ;
+- colonne d'informations à gauche : nom, type, dresseur d'origine, ID, expérience et progression vers le niveau suivant ;
+- zone inférieure gauche dédiée à l'objet tenu et à sa description ;
+- grande zone de présentation du Pokémon à droite sur un fond clair ;
+- nom du Pokémon résumé, niveau et indicateurs dans une barre supérieure noire ;
+- commandes de changement de marques et retour en bas.
+
+**Pistes à confronter à Montmoguri :** vérifier la hiérarchie entre onglets, données d'identité, informations complémentaires, description d'objet et grande zone de présentation. Pour Sunset Arise, les valeurs doivent rester dynamiques et les onglets tactiles doivent être plus faciles à toucher que les petites icônes visibles sur la capture.
+
+La capture officielle est une référence de composition, pas la démo pixel art Montmoguri. Les trois images de démonstration du résumé restent non récupérées et non inspectées.
