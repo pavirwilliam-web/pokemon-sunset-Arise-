@@ -717,3 +717,27 @@ Deux sources complémentaires ont été retrouvées :
 **Important :** ces règles sont documentées pour Run & Bun, pas validées dans Sunset Arise. Elles renforcent les options de référence, mais ne ferment aucun arbitrage. Il faut séparer jets de dégâts, bonus de KO, score de capacité, filtre d'utilité, Post-KO et switch volontaire. Les exceptions d'attaques (Explosion, Final Gambit, Relic Song, Rollout, Meteor Beam, Future Sight, moves de piégeage) doivent être traitées à part ; les probabilités doivent rester explicites. Le bug de switch ne doit pas être reproduit par défaut.
 
 **Bilan :** quarante-deux fiches Boss/partenaire transcrites ; couverture documentaire des cartes Boss consultées complétée. B5-DEC-01..09 restent ouverts pour Sunset Arise. P1.11 reste ouverte jusqu'à décision, mapping complet des exceptions, et validation des exigences de test. Aucun code ou test moteur exécuté.
+
+
+## 53. Exceptions offensives : distinction entre score de base, bonus KO et handlers dédiés (22 décembre 2026)
+
+La lecture complète du guide Run & Bun 1.07 précise le calcul standard :
+- jet de dégâts aléatoire par attaque éligible ;
+- meilleure attaque +6 (~80 %) / +8 (~20 %), et toutes les attaques létales sont ex aequo « meilleure attaque » ;
+- bonus KO additif +6 si l'IA est plus rapide (ou priorité qui passe avant), +3 si plus lente ;
+- total meilleure attaque + KO : +12/+14 rapide ou +9/+11 lent, avant autres bonus ;
+- snowball +1 ; critique élevé + super efficace +1 avec 50 % ; priorité +11 dans la situation où l'IA plus lente est menacée de KO.
+
+**Exceptions vérifiées dans le guide :**
+- Explosion/Self-Destruct/Misty Explosion : handler dédié dépendant des PV ; aucun jet de dégâts standard, aucun bonus KO standard ; restrictions d'immunité et de dernier Pokémon.
+- Final Gambit : +8/+7/+6 selon vitesse et comparaison des PV ; aucun bonus KO standard.
+- Rollout : score fixe +7, sans bonus standard.
+- Relic Song : +10 en forme Aria / -20 en forme Pirouette ; bonus KO standard cumulable.
+- Meteor Beam : +9 avec Power Herb, sinon -20 ; bonus KO standard cumulable.
+- Piégeage offensif : +6/+8 dédié ; bonus KO standard cumulable.
+- Future Sight : +8 ou +6 selon vitesse/menace de KO, plus bonus KO standard s'il tue.
+- Acid Spray : +6 additionnel ; Pursuit, Fell Stinger, Sucker Punch, Counter/Mirror Coat et Destiny Bond ont également des règles spécifiques.
+
+**Conséquence :** les exceptions ne sont pas un groupe uniforme. Explosion, Final Gambit et Rollout ne reçoivent pas les bonus KO standard ; Relic Song, Meteor Beam, trapping et Future Sight les conservent. Le moteur doit exprimer explicitement l'éligibilité et l'addition des bonus, sans double-compter.
+
+Ces données restent source-documented Run & Bun, non approuvées pour Sunset Arise. La source indique elle-même que le guide n'est pas exhaustif. B5-DEC-01..09 restent ouverts ; aucun code/test moteur exécuté.
