@@ -1157,3 +1157,9 @@ G. Mettre à jour la matrice, le brief, l'audit P1.17 et le suivi immédiatement
 - Toute divergence feuille ↔ reconstruction doit être consignée comme conflit de données, pas résolue par intuition.
 - Les équipes dresseurs peuvent servir à des scénarios de validation ultérieurs, mais aucun test moteur n'est autorisé/exécuté dans cette passe.
 - L'extraction intégrale de toutes les feuilles et le contrôle de chaque set ne sont pas terminés. La couverture de cette section est une première indexation avec un exemple vérifié, pas une validation exhaustive.
+
+**Complément 11.20 — Champion Hall of Fame (extraction faite après la première publication)**
+- La feuille « Run&Bun Champion Hall of Fame » est désormais ouverte. Elle se présente comme un registre de runs/Nuzlocke et de victoires, avec gagnants, dates, équipes, VOD Elite Four, Pokémon Méga, objets scanner, statistiques de runs/morts, formats Singles/Doubles par membre du Conseil 4, rencontres de roamer et faits marquants.
+- La feuille affiche « Last Updated: December 8, 2026 ». Les lignes visibles contiennent des runs de 2023 et des statistiques/notes communautaires.
+- **Usage autorisé pour cette recherche :** contexte empirique de parcours et de contraintes rencontrées par les joueurs, exemples de runs/équipes et éventuels supports de VOD à examiner ultérieurement.
+- **Non preuve :** ce Hall of Fame ne décrit pas l'algorithme interne de scoring, n'est pas une suite de tests contrôlés et ne doit pas servir à inférer la politique IA ou à classer la difficulté de l'IA. Il est communautaire et dépend des runs rapportés.
