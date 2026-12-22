@@ -402,3 +402,12 @@ Le registre `docs/battle/B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` relie quatre cart
 Les formats n'étant pas explicitement indiqués sur les quatre cartes, ils restent UNKNOWN ; la taille d'équipe ou la présence d'une attaque de zone ne suffit pas à les inférer. Eject Button est distingué du switch volontaire et du Post-KO ; les objets tenus ne sont pas assimilés à un stock d'objets de sac. L'Atlas annonce 436 noms de dresseurs, mais quatre cartes détaillées seulement ont été extraites dans cette tranche.
 
 **Statuts :** contenu d'équipe SOURCE_VERIFIED via Atlas/feuille Trainer Battles ; mapping des branches PARTIAL ; format, cumul, ordre, RNG et comportement runtime UNKNOWN. P1.11 reste ouverte ; aucun arbitrage Type 1 ni validation pratique revendiqué. Aucun fichier P2 modifié, aucun code, test, fixture ou benchmark exécuté.
+
+
+### Addendum P1.11 — registre d'encounters, deuxième tranche (22 décembre 2026)
+
+Le registre `B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` a été étendu de quatre à sept cartes Boss avec Roxanne, Chelle Daycare et Wattson. Les sets exposent des combinaisons utiles à la couverture : déclencheurs de critique (Frost Breath/Air Cutter/Attack Order, Super Luck, Scope Lens), multi-coups (Dual Wingbeat), statut et Hex (Will-O-Wisp/Hex), soin (Morning Sun/Slack Off/Rest), sacrifice (Explosion), survie (Sturdy/Focus Sash), setup (Coil), objets d'initiative (Custap Berry, Quick Claw) et Méga-Évolution.
+
+Le contrôle de cohérence interdit de fusionner ces éléments en une règle unique : la présence simultanée d'un move high-crit, d'une capacité et d'un objet critique ne prouve pas leur cumul ; Quick Draw + Quick Claw et Sturdy + Custap + Explosion demandent leurs propres conditions ; Ampharos-Mega ne révèle pas le déclencheur/ordre d'activation. Les formats des trois cartes restent UNKNOWN.
+
+**Statuts :** données des équipes SOURCE_VERIFIED via Atlas ; mapping des branches PARTIAL ; cumul, format, scheduler, RNG et runtime UNKNOWN. Sept cartes détaillées sur un index de 436 noms annoncé ; aucune complétude revendiquée. Aucun code/test/benchmark exécuté.
