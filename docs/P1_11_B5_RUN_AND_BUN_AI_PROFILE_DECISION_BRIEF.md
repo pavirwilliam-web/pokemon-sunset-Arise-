@@ -559,3 +559,10 @@ Le comparatif guide Croven 1.07 ↔ snapshot communautaire `830b4c1f807299f25f7d
 4. Rest : guide +5 si pas de récupération, +7 si récupération, +1 si synergie objet/capacité/move ; le test de récupération Rest emploie 100% de soin et des probabilités 50/75/100 selon les conditions. `ai.ts` représente ces taux ; le helper du planner les réduit à booléen et perd des branches probabilistes.
 
 La reconstruction `ai.ts` est ici plus proche du guide que le Battle Planner, mais reste une reconstruction non runtime. Type 2 doit suivre le guide, conserver les distributions discrètes et séparer effet d'objet, prédicat de survie et score. Les refus Focus Energy additionnels de `ai.ts` ne sont pas promus en règle Type 2 sans source. Type 1 reste en attente. Voir matrice §11.29. Aucun test exécuté.
+
+
+### 41. Synergies doubles et objets de soutien (22 décembre 2026)
+
+Le guide 1.07 documente Fling (+12 ou +9 selon Salac-like speed boost, Weakness Policy du partenaire et super-efficacité), Role Play (+9 si le partenaire a Huge Power/Pure Power/Protean/Tough Claws et le lanceur aucune de ces capacités, sinon -20), et Shadow Sneak/Aqua Jet/Ice Shard (+12 si le partenaire tient Weakness Policy et est touché super efficacement). Les deux composants de scoring communautaires inspectés ne codent pas ces synergies : `ai.ts` les signale explicitement comme laissées de côté ; le planner n'a pas de blocs Fling/Role Play/Weakness Policy. C'est un gap de reconstruction, pas une preuve sur le runtime.
+
+Light Screen/Reflect : le guide et `ai.ts` préservent +6, +1 Light Clay et +1 à 50% si le joueur possède un move du split correspondant ; le planner rend le bonus déterministe (+7 sans clay, +8 avec clay). Terrain Extender : guide +8/+9 et filtre terrain déjà actif ; `ai.ts` met -40 sur terrain actif, le planner n'a pas de contrôle dans le bloc local. Meteor Beam/Power Herb est un cas concordant +9/-20 dans les deux composants. Voir matrice §11.30. Aucun test exécuté.
