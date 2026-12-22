@@ -494,3 +494,7 @@ Feuilles ouvertes : Trainer Battles contient espèces, niveaux, objets, talents,
 Contrôle d'un exemple : le calculateur communautaire `src/js/data/sets/gen8.js` contient 1 626 fiches niveau (README : 1 626 sets individuels / environ 672 rencontres). Youngster Calvin : espèces, niveaux et attaques concordent avec Trainer Battles, mais Rookidee a Unnerve dans le code et Keen Eye dans la feuille. **DATA_CONFLICT** à résoudre, pas de choix arbitraire. Absorb : Move Changes indique 20 > 40 BP et le dex communautaire encode 40 BP.
 
 Ces ressources sont des données de contenu, pas des preuves de scoring IA. L'indexation est partielle ; pas de validation exhaustive de toutes les équipes ni de tests moteur. Détail dans matrice §11.20. P1.11 reste ouverte.
+
+### 31.1. Hall of Fame désormais consulté
+
+La feuille Champion Hall of Fame a été ouverte après la première publication. Elle contient des runs/Nuzlocke, équipes gagnantes, dates, VOD E4, formats Singles/Doubles des membres du Conseil, statistiques et faits marquants ; mise à jour affichée : 8 décembre 2026. C'est du contexte empirique communautaire, pas une preuve de scoring IA ni un benchmark contrôlé.
