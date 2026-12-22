@@ -58,7 +58,7 @@ Galar/Montmoguri reste la base principale. Les fichiers ci-dessous sont copiés 
 - **Dialogue** : `assets/pokemon-z/interface/Pictures/windowskin.png` → `assets/ui/sunset-arise/complements/pokemon-z/Pictures/windowskin.png`
 - **Dialogue** : `assets/pokemon-z/interface/Windowskins/Jess_Letreros/BW2.png` → `assets/ui/sunset-arise/complements/pokemon-z/Windowskins/Jess_Letreros/BW2.png`
 - **Transitions** : `assets/pokemon-z/interface/Transitions/Battle.png` → `assets/ui/sunset-arise/complements/pokemon-z/Transitions/Battle.png`
-- **Transitions** : `assets/pokemon-z/interface/Transitions/vsBall.png` → `assets/ui/sunset-arise/complements/pokemon-z/Transitions/vsBall.png`
+- **Transitions** : `assets/pokemon-z/interface/Transitions/battle1.png` → `assets/ui/sunset-arise/complements/pokemon-z/Transitions/battle1.png`
 
 ## État de couverture
 
