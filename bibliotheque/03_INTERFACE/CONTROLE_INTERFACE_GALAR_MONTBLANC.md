@@ -162,11 +162,26 @@ Le HUD de Sunset Arise devra être conçu séparément pour l'écran de jeu, en 
 
 **Limite du contrôle :** recherche effectuée par inventaire des dossiers et fichiers du dépôt. Aucun élément de HUD n'a été visualisé, car aucune famille dédiée n'a été trouvée.
 
+
+## Contrôle visuel — popup de carte
+
+Huitième lot : `assets/ui/galar/montmoguri/graphics/map_popup/swsh.png`.
+
+Le PNG a été récupéré et ouvert. Ses dimensions sont de **112 × 32 pixels**. Visuellement, il s'agit d'un petit bandeau horizontal rouge/rose, avec plusieurs bandes diagonales plus claires sur sa partie gauche et une zone unie sur la droite. Aucun texte ni pictogramme autonome n'est visible dans cette image.
+
+**Décision :**
+- Conserver comme candidat de bandeau décoratif pour une popup contextuelle liée à la carte.
+- Ne pas le considérer comme une fenêtre de carte complète : il ne fournit ni cadre complet, ni texte, ni icône, ni logique d'ouverture/fermeture.
+- Vérifier son rendu à l'échelle réelle et son adéquation aux couleurs de Sunset Arise avant intégration.
+- Le conserver en pixel art net ; éviter tout redimensionnement interpolé qui flouterait les pixels.
+
+**Contrôle visuel effectué :** 1 PNG, 112 × 32 pixels. Cette validation porte uniquement sur l'apparence du fichier, pas sur son comportement dans le jeu.
+
 ## Compatibilité technique
 
 | Format / famille | Résultat | Suite nécessaire |
 |---|---|---|
-| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC, résumé, dialogues et menu commun inventoriés sans inspection visuelle ; aucun dossier HUD dédié trouvé. | Examiner visuellement les PNG du PC, des wallpapers, du résumé, des dialogues, du menu commun et de la popup de carte : dimensions, transparence, découpage, qualité et cohérence. Concevoir séparément le HUD absent du pack. |
+| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC, résumé, dialogues et menu commun inventoriés sans inspection visuelle ; aucun dossier HUD dédié trouvé. | Examiner visuellement les PNG du PC, des wallpapers, du résumé, des dialogues et du menu commun : dimensions, transparence, découpage, qualité et cohérence. Concevoir séparément le HUD absent du pack. |
 | BIN | Données graphiques du moteur GBA source. | Ne pas charger directement dans navigateur/Android ; reconstruire ou convertir avec procédure documentée. |
 | PAL | Palettes de couleurs du moteur GBA source. | Extraire/reconstruire les couleurs dans le format de rendu du jeu. |
 | Sac / équipe / PC / résumé / dialogues / menu commun | Familles présentes ; sac et équipe inspectés visuellement, PC, résumé, dialogues et menu commun inventoriés par noms/chemins seulement. | Refaire logique et interactions dans notre interface ; terminer l'inspection visuelle. |
@@ -186,7 +201,7 @@ Conclusion technique : ressources graphiques utilisables comme références et s
 ## Contrôle restant avant validation finale
 
 1. Examiner visuellement les PNG restants, en commençant par le PC et ses wallpapers.
-2. Continuer les contrôles par écran : terminer l'inspection visuelle du PC, du résumé, des dialogues, du menu commun et de la popup de carte ; définir le HUD séparément, car aucun dossier dédié n'a été trouvé.
+2. Continuer les contrôles par écran : terminer l'inspection visuelle du PC, du résumé, des dialogues et du menu commun ; définir le HUD séparément, car aucun dossier dédié n'a été trouvé.
 3. Déterminer précisément quelles planches sont conservées, adaptées ou écartées.
 4. Reconstituer les composants nécessaires sans dépendre du moteur GBA.
 5. Vérifier les écrans sur téléphone : lisibilité, zones tactiles et pixel-perfect scaling.
