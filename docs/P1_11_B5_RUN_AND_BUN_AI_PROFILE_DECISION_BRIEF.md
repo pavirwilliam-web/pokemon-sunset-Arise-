@@ -434,3 +434,22 @@ L'article Rebit consulté recommande aux joueurs de comparer concentration et r�
 4. Les probes sur deux acteurs, deux cibles, K.-O., redirection, attaques de zone et ordre de réservation restent à définir/autoriser avant tout test moteur.
 
 **Statut :** matrice B5 §11.16 documentée. Coordination conjointe / anti-double-ciblage UNKNOWN ; dépendances locales au partenaire SOURCE_VERIFIED dans la transcription 1.07 ; portée exacte du filtre Helping Hand / Follow Me SOURCE_PARTIAL. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Aucun fichier P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
+
+## 28. Complément IA2 — portée du maximum local en double (22 décembre 2026)
+
+Le §11.17 de la matrice B5 examine si la règle Run & Bun « choisir le meilleur couple move-cible » implique une coordination indirecte. Conclusion : non. Elle établit un maximum dans l'espace des couples move-cible, mais ne dit pas si les choix des deux slots IA sont indépendants, séquentiels avec réservation, ou optimisés conjointement.
+
+Trois modèles restent compatibles ou non réfutés par la documentation :
+- **Choix indépendants :** les deux alliés peuvent converger sur la même cible si elle maximise leurs scores locaux.
+- **Choix séquentiels :** le second choix peut tenir compte de la commande réservée par le premier ; aucun ordre ni mécanisme de réservation n'est décrit.
+- **Optimisation conjointe :** les paires de commandes sont comparées selon un résultat combiné ; aucune fonction objectif de ce type n'est publiée.
+
+Le choix de la même cible n'est pas nécessairement une erreur : la concentration peut sécuriser un K.-O. malgré les dégâts variables, les effets de survie ou l'incertitude sur l'ordre. Le vrai défaut éventuel est le doublon objectivement redondant lorsque le premier coup garantit déjà l'élimination et qu'une autre cible pertinente reste disponible. Le guide ne décrit pas de calcul comparant ces résultats combinés.
+
+**Décision de prudence pour les profils :**
+1. Run&Bun-1.07-Documented-Fidelity ne reçoit aucune règle anti-double-ciblage ou optimisation conjointe non prouvée.
+2. Run&Bun-Inspired peut recevoir une coordination plus évoluée, mais seulement comme différentiel Sunset Arise soumis à arbitrage propriétaire.
+3. Ne pas décider entre choix indépendants, séquentiels ou conjoints sans preuve supplémentaire ; ces trois modèles restent des hypothèses de travail, pas des comportements Run & Bun établis.
+4. Les scénarios discriminants et métriques du §11.17 restent des propositions non exécutées. Toute expérience moteur requiert l'autorisation correspondante et un scheduler déterminé.
+
+**Statut :** brief §28 et matrice §11.17 documentés. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Aucun fichier P2 modifié, aucun code, fixture, benchmark ou test moteur exécuté.
