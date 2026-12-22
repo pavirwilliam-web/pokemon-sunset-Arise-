@@ -1,0 +1,39 @@
+name: Build Gen 9 battle GIF visual audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gen9-visual-audit
+  cancel-in-progress: false
+
+jobs:
+  visual-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Generate contact sheets and technical metadata
+        run: python scripts/pokemon/build_gen9_visual_audit.py
+
+      - name: Upload visual audit package
+        uses: actions/upload-artifact@v4
+        with:
+          name: gen9-battle-gif-visual-audit
+          path: artifacts/gen9-visual-audit/
+          if-no-files-found: error
+          retention-days: 30
