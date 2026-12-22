@@ -38,4 +38,6 @@ jobs:
             exit 0
           fi
           git commit -m "Reclassify Pokémon Z assets and assemble Galar-first UI catalog"
+          # Incorporate commits pushed while this workflow was running.
+          git pull --rebase origin main
           git push origin HEAD:main
