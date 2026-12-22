@@ -38,21 +38,21 @@ Ressources sources : `assets/ui/galar/montmoguri/graphics/summary_screen/swsh/` 
 
 ## Statut
 
-**Références de pages Sword/Shield identifiées ; ressources Montmoguri inventoriées ; comparaison structurelle documentée.** Les PNG du résumé n'ont pas encore été inspectés visuellement dans le dépôt. Dimensions, transparences, pixels, découpage et rendu restent à contrôler. L'écran final n'est ni assemblé ni validé sur téléphone.
+**Historique :** au premier relevé, les PNG n'avaient pas encore été ouverts. Le contrôle a depuis été achevé pour les 11 PNG du résumé ; voir le bilan visuel complet plus bas. L'écran final n'est ni assemblé ni validé sur téléphone.
 
 
 ## Inspection visuelle ciblée — résumé Pokémon
 
 PNG récupéré depuis le dépôt et ouvert : `move_slot.png` (**32 × 80 px**, palette indexée). Il s'agit d'un élément vertical étroit de case/cadre de capacité, avec un bord coloré et une zone intérieure sombre. Il ne représente pas à lui seul une liste de capacités complète ni une page de résumé.
 
-**Limite :** inspection d'un seul composant. La planche `tiles.png`, les flèches de pages, icônes de genre/shiny et les autres PNG restent à examiner. Les pages complètes et leur assemblage ne sont donc pas encore validés.
+**Historique :** cette première inspection portait sur un seul composant. Les inspections ultérieures ont couvert les 11 PNG ; voir le bilan complet plus bas. Les pages complètes et leur assemblage ne sont pas encore validés.
 
 
 ## Inspection visuelle supplémentaire — planche du résumé
 
 PNG récupéré depuis le dépôt et ouvert : `summary_screen/swsh/tiles.png` (**128 × 192 px**). Cette planche verticale regroupe plusieurs fragments graphiques : motifs/cadres, petits indicateurs et éléments de présentation. Elle n'est pas une capture d'écran ni une page de résumé assemblée. Son découpage et l'affectation exacte des fragments aux différentes pages doivent être confirmés avec la démonstration Montmoguri.
 
-**Bilan résumé actualisé :** deux PNG ont maintenant été ouverts directement depuis le dépôt (`move_slot.png` et `tiles.png`). La planche principale est inspectée visuellement, mais les autres PNG restent à contrôler. Les ressources Tera restent exclues ; les éléments Dynamax/Gigamax et concours restent en attente/hors sélection active. Aucune page complète ni compatibilité web/Android n'est validée.
+**Historique :** à cette étape intermédiaire, seuls `move_slot.png` et `tiles.png` avaient été ouverts. Le contrôle visuel a depuis été complété pour les 11 PNG. Les ressources Tera restent exclues ; les éléments Dynamax/Gigamax et concours restent en attente/hors sélection active. Aucune page complète ni compatibilité web/Android n'est validée.
 
 
 ## Inspection visuelle — autres PNG du résumé
