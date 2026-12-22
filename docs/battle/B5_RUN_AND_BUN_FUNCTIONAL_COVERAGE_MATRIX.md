@@ -2085,3 +2085,52 @@ Ces défauts sont des limites du calculateur communautaire ; ils ne prouvent pas
 - P1-11-A reste applicable uniquement au Type 2 fidèle ; ce dépôt communautaire n'étend pas la connaissance initiale du Type 1.
 
 **Statut :** lecture statique de code communautaire effectuée ; aucun test, build, benchmark ni exécution de ce dépôt n'a été lancé. Le code n'est pas le runtime du jeu. B5-DEC-01..09 ouverts ; P1.11 ouverte ; aucune règle Sunset Arise adoptée ; aucun fichier P2 modifié.
+
+## 11.49 — Confrontation approfondie des handlers IA du calculateur communautaire (tranche 17, 22 décembre 2026)
+
+**Provenance.** Lecture statique de SynchEleven/rnb-calc-ultimate/calc/src/ai.ts (2 621 lignes ; blob SHA f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28) et README (version 2.4.3 ; blob SHA c036233261015eb63c5aa77731063f26f11551e7). Classification : SECONDARY_IMPLEMENTATION / COMMUNITY_TOOL. Le dépôt crédite Croven pour le guide, mais ne constitue ni le code ROM ni une preuve runtime. Tous les écarts ci-dessous concernent le calculateur, pas le jeu.
+
+### A. K.-O., priorité et dégâts
+- calculateHighestDamage plafonne chaque jet aux PV actuels de la cible, construit les distributions par capacité et énumère les combinaisons cartésiennes. Statuts et plusieurs exceptions (Explosion, Final Gambit, Rollout, Misty Explosion, Self-Destruct, Relic Song, Meteor Beam, Future Sight, Counter/Mirror Coat et trapping) sont exclus du classement standard.
+- Le bonus K.-O. est +6 si l'IA est considérée plus rapide ou si la capacité a une priorité positive, +3 sinon ; Moxie/Beast Boost/Chilling Neigh/Grim Neigh peuvent ajouter +1. Les exceptions gardent des chemins distincts.
+- Le +11 défensif est un handler séparé : capacités offensives prioritaires, IA plus lente et menacée de K.-O. Ne pas fusionner ce bonus avec le bonus K.-O. offensif.
+- Le code assimile une égalité de vitesse à « plus rapide » avec >=. Cette hypothèse de l'outil ne remplace pas la règle descriptive du guide. Le calcul K.-O. s'appuie sur le meilleur jet et un traitement Sturdy/Focus Sash ; il ne valide ni formule RNG ni ordre runtime.
+- Les critiques ont un traitement probabiliste conditionnel, mais le code contient un TODO sur la désactivation des critiques dans les branches où ils ne devraient pas être considérés ; le README confirme que les critiques restent incomplets.
+- Conclusion : concordance partielle d'architecture (dégâts, K.-O., priorité, score), mais formule runtime, RNG et ordre exhaustif des modificateurs restent UNKNOWN.
+
+### B. Multi-coups et exceptions offensives
+- Listes fixes de capacités à deux coups et trois coups ; Skill Link fait passer la famille trois coups à cinq. Dragon Darts est dans la liste deux coups.
+- calculateHighestDamage porte néanmoins un TODO explicite : actualiser le calcul des dégâts multi-coups (exemple Pin Missile). Le code multiplie certains dégâts de la menace joueur par un nombre fixe, puis divise les dégâts pour l'affichage ; Triple Axel a un calcul dédié avec puissances successives.
+- Une liste fixe ne prouve pas une distribution fidèle aux coups variables, aux effets particuliers ou à Dragon Darts. La présence du nom dans une liste n'est pas une validation du calcul.
+- Explosion / Final Gambit / Rollout sont exclus du chemin standard ; le README signale que leurs checks K.-O. sont à revoir. Un handler spécifique Final Gambit ne résout pas le TODO général.
+- Conclusion : conserver les exceptions du guide comme SOURCE_DOCUMENTED et les listes/calculs de l'outil comme SECONDARY_IMPLEMENTATION avec limites explicites.
+
+### C. Setup et statuts
+- Le calculateur regroupe des boosts dans une branche générale, puis classe Coil, Bulk Up, Quiver Dance, No Retreat, Calm Mind et Curse selon les catégories de capacités observées dans le moveset joueur. Cela rejoint l'idée générale du guide d'utiliser le profil adverse, mais les scores et conditions exacts ne sont pas une preuve de fidélité.
+- Des sous-branches traitent Tail Glow/Nasty Plot/Work Up, Shell Smash, Belly Drum, Focus Energy/Laser Focus et Agility/Rock Polish/Autotomize. Tail Glow porte un TODO de test malgré son handler.
+- Le README signale un défaut de scoring des capacités de statut (un +6 possible lorsque la cible est déjà affectée) et des bonus K.-O. erronés sur certaines baisses de vitesse/attaque dont le score est zéro. La liste statusApplyingMoves est explicitement incomplète.
+- Sleep Talk reste une hypothèse/non implémentation complète ; Flame Charge repose sur une supposition de l'auteur ; Tail Glow et Shore Up sont déclarés à tester ou incomplets. Ces éléments ne constituent pas des règles établies.
+- Conclusion : handlers distincts par famille ; ne pas importer les seuils ou hypothèses communautaires sans preuve du guide.
+
+### D. Soin, météo et protection
+- shouldAIRecover renvoie une pondération selon PV, meilleur jet adverse, vitesse et poison grave. Les soins directs passent ensuite par des scores/taux ; Rest a des incitations spécifiques (baies, Sleep Talk/Snore, Shed Skin, Early Bird, Hydration sous pluie).
+- Morning Sun / Synthesis / Moonlight portent un TODO : fraction de soin temporairement traitée comme 100 % en soleil. Le README confirme que la récupération météo est erronée dans le calculateur. Cela ne remet pas en cause les seuils du guide.
+- Protect / King's Shield / Spiky Shield / Baneful Bunker / Detect ont pénalités de répétition et de dégâts résiduels ; le code porte un TODO doubles. Les incitations/désincitations incluent des options UI.
+- Tailwind et Trick Room sont surtout scorés selon l'état et la vitesse du seul adversaire représenté ; Helping Hand et Follow Me sont pénalisés « car pas de doubles », Coaching reçoit -20 et porte un TODO doubles. Ce sont des simplifications du calculateur, non des règles du jeu.
+- Conclusion : ne pas utiliser l'outil comme arbitre pour les soins météo ou le support/protect en double.
+
+### E. Ciblage, doubles, switch et Post-KO
+- Le README recense environ quinze TODO doubles : ciblage/réduction spread, Protect, Tailwind, Helping Hand, Trick Room, Coaching, sommeil/Hex et sélection générale. Plusieurs handlers sont désactivés, simplifiés ou explicitement renvoyés à une mise à jour doubles.
+- Le prédicteur modélise surtout un combat joueur/IA via tableaux de résultats et options UI ; il ne prouve pas la génération des cibles légales, l'évaluation des couples action-cible, l'agrégation multi-cible ou la coordination partenaire.
+- Le prédicteur ne reconstruit pas le système Post-KO / switch-in documenté dans la fiche dédiée du guide. L'affichage de switch-in du Battle Planner ne prouve pas le scoring Post-KO ou la probabilité de switch volontaire.
+- Conclusion : règles doubles et Post-KO du guide restent indépendantes de ce calculateur. Une absence/simplification de handler communautaire n'est pas une absence de comportement dans Run & Bun.
+
+### F. Hiérarchie des preuves et conception
+1. SOURCE_DOCUMENTED : guide Croven 1.07 et fiche Post-KO ; preuve descriptive, divergences de copies et caractère non exhaustif conservés.
+2. SECONDARY_IMPLEMENTATION : calculateur communautaire ; utile pour les branches, hypothèses et cas limites, non canonique et incomplet.
+3. SOURCE_RUNTIME : indisponible dans cette tranche.
+4. UNKNOWN : formule exacte, RNG, ordre des filtres/modificateurs, ciblage générique, doubles, multi-coups et Post-KO non spécifiés.
+
+Garder séparés calcul dégâts, détection K.-O., score, probabilités/tie-break, handlers statut/soin, ciblage/doubles et switch/Post-KO. Tests futurs distincts : Dragon Darts/coups variables, critiques, priorités, soins météo, Protect répété, doubles et transitions Post-KO. Aucun test exécuté dans cette tranche.
+
+**Statut tranche 17 :** confrontation statique multi-familles effectuée ; écarts et limites documentés. Aucun build/test/benchmark du dépôt tiers, aucun test moteur Run & Bun, aucune règle Sunset Arise adoptée ; P1.11 et B5-DEC-01..09 restent ouverts ; aucun fichier P2 modifié.
