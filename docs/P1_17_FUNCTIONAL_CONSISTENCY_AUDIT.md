@@ -21,26 +21,26 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 | P1.01 | Terminé | Inventaire initial et index fonctionnel existants ; mises à jour ultérieures sans remise à zéro. |
 | P1.02 | Terminé | `EXPLORATION_AND_OVERWORLD_SYSTEMS_SPECIFICATION.md` ; détails dépendants du moteur reportés à P2/P4/P5. |
 | P1.03 | Terminé au niveau des règles générales | Audit de complétude §11.1 ; fréquences, zones et affectations par espèce restent des données P3. |
-| P1.04 | Revue documentaire approfondie, non clôturé | Audit §11.2 et spécification §§5.1–5.3 : six familles d'interaction et fiche de traçabilité ajoutées ; priorité/sélection, distance/orientation, activation, répétition, annulation et persistance d'état restent à arbitrer. Scénario requis pour le contenu concret. |
+| P1.04 | Revue documentaire approfondie + extraction initiale, non clôturé | Spécification §§5.1–5.3, brief et `P1_04_SCENARIO_INTERACTION_EXTRACTION.md` : six familles, huit arbitrages A–H, neuf cas d'acceptation et huit interactions concrètes sourcées depuis la bible intégrée (Watson, échoppes, Cynthia, soigneur, Dominants, Mewcaf, Coliseum). Les règles générales restent à arbitrer ; la séquence retour/parler à Watson vs lettre à Mewcaf est à réconcilier. |
 | P1.05 | Terminé au niveau des règles générales | B2/B6 réconciliés ; audit §11.3. Données régionales et tests restent P3/P5/P9. |
 | P1.06 | Terminé pour les règles générales | B1 couvre les formats et règles de rencontre ; équipes et configurations concrètes restent P3. |
 | P1.07 | Terminé au niveau documentaire général | Corpus Gen 9 et audit de complétude B1–B8 ; conformité d'exécution réservée aux validations ultérieures. |
 | P1.08 | Terminé pour le flux fonctionnel général | B2 décrit les cycles et issues de combat ; données et tests restent P3/P5/P9. |
 | P1.09 | Terminé pour les règles d'utilisation | B3 décrit les actions d'objet, restrictions et consommations ; sélection finale du catalogue/prix en P3/P1.14. |
 | P1.10 | En cours | B4 §§2.2.1–2.2.2 : principe de distribution établi ; matrice de cas limites et vecteurs arithmétiques ajoutés. `floor`/reliquat, `s = 1`, niveau 100 et K.-O. sans auteur identifiable restent soumis à quatre arbitrages propriétaire ; P2.10 reste cohérent sur le principe et garde les arrondis ouverts. |
-| P1.11 | Documenté, non clôturé | B5 §1.4 harmonisé avec §§8.2/10 : connaissance complète préalable = option proposée, désactivée par défaut ; seules les informations révélées sont utilisées en attendant l'arbitrage. Politique d'information, profils/poids/seuils et benchmarks restent ouverts. Voir revue croisée P1.11–P1.12 et audit de complétude §§17–19/§24. |
+| P1.11 | Documenté, non clôturé — arbitrage partiel | B5 §1.4, brief §15, registre propriétaire et matrice fonctionnelle : P1-11-A est APPROVED_WITH_SCOPE ; seul `Run&Bun-1.07-Documented-Fidelity` connaît l'équipe complète du joueur dès le début. Le profil inspiré n'a pas cet accès ; commandes futures, RNG et résultats futurs restent interdits. P1-11-B et B5-DEC-01..09 restent ouverts ; aucun benchmark/test moteur. |
 | P1.12 | Inventaire assets enrichi, non clôturé | B7 §9.1, catalogue objets §6.1 et audit sprites §11 : 93 entrées Z-A / 87 espèces vs 97 lignes techniques ; 57 × 4 GIF Showdown présents, 40 × 4 PNG EBDX externes contrôlés, 4 GIF pour chacune des 2 formes Primo. Icônes Méga : 47/92 historiques présentes, 45 Z-A absentes en normal/contour ; icônes des deux Orbes présentes. Aucun import EBDX ni cinématique dédiée. Droits/crédits, roster propriétaire, audit visuel/technique Primo, icônes manquantes et intégration restent ouverts. |
 | P1.13 | Terminé au niveau des règles générales | B8 et matrice de compatibilité ; contenu final du Pokédex, assets et tests restent P3/P5/P9. |
 | P1.14 | Documenté en principes, non clôturé | Marché, bazar et économie réconciliés B2/B3/B4 ; seule la vente des six objets Pouvoir est précisément attestée pour le Mew Caf ; catalogue/prix/stock, vente, fabrication et autres services Mew Caf restent sans source. |
 | P1.15 | Partiellement documenté | Journal, objectifs, validation, récompenses et persistance réconciliés ; B4 fixe le niveau de Dresseur 1–5, mais ses seuils/récompenses/déblocages, le cycle de vie complet des quêtes et les données scénario restent ouverts. |
-| P1.16 | En attente du propriétaire — préparation terminée | Checklist d'extraction publiée ; scénario confirmé comme déjà préparé par le propriétaire mais sa copie de référence n'est pas intégrée au dépôt ; Pokédex régional distinct toujours absent du corpus contrôlé. |
+| P1.16 | Extraction documentaire partiellement possible — contenu incomplet | La bible propriétaire de 60 pages est désormais intégrée dans `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md` et peut être extraite sans réécriture ; checklist mise à jour. Le Pokédex régional et les catalogues détaillés (équipes, rencontres, cartes, objets, etc.) restent absents. |
 | P1.17 | En cours | Le présent audit constitue le premier snapshot consolidé ; les écarts doivent être résolus ou attribués avant clôture. |
 
 ## 3. Contrôles de cohérence inter-systèmes
 
 ### 3.1 Exploration, rencontres et capture — P1.02 à P1.05
-- P1.04 : une note de décision détaille désormais les options et impacts pour les sept arbitrages, une matrice par famille, huit cas d'acceptation fonctionnels et les critères de clôture ; aucun comportement n'est approuvé implicitement. Voir `P1_04_INTERACTION_RULES_DECISION_BRIEF.md`.
-- P1.04 distingue maintenant dialogue, service, objet/décor, passage, obstacle/capacité et rencontre spéciale ; chaque interaction de contenu doit être sourcée et préciser disponibilité, déclencheur, résultat, effets et état après interaction.
+- P1.04 : la note de décision détaille les huit arbitrages A–H, les options et impacts, une matrice par famille, neuf cas d'acceptation et les critères de clôture ; l'extraction initiale des interactions concrètes de la bible est dans `P1_04_SCENARIO_INTERACTION_EXTRACTION.md`. Aucun comportement général n'est approuvé implicitement.
+- P1.04 distingue dialogue, service, objet/décor, passage, obstacle/capacité et rencontre spéciale ; huit interactions de contenu sont désormais extraites avec leurs preuves et champs manquants. La disponibilité, le déclencheur, les effets, la répétition et la persistance restent à compléter selon les sources et arbitrages.
 - Les règles générales de priorité, sélection, activation, répétition, annulation et persistance restent explicitement ouvertes ; aucune règle n'est déduite de la seule référence Gen V.
 - Les interactions concrètes avec les Pokémon visibles sont distinguées des rencontres en hautes herbes.
 - B2 décrit les déclencheurs et restrictions ; B6 porte les formules de capture.
@@ -58,7 +58,7 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 - Réserve critique : la règle Multi Exp personnalisée est partiellement spécifiée ; les arrondis, reliquats et cas limites sont une proposition en attente d'approbation. P2.10 renvoie à B4 : toute décision propriétaire doit être répercutée de manière coordonnée.
 
 ### 3.3 IA adverse et transformations — P1.11 à P1.13
-- P1.11 : B5 §1.4 ne présente plus la connaissance complète préalable de l'équipe du joueur comme une règle déjà adoptée ; elle reste une option de profil avancé inactive par défaut, cohérente avec §§8.2/10. L'arbitrage du propriétaire reste nécessaire.
+- P1.11 : P1-11-A est maintenant APPROVED_WITH_SCOPE pour le seul profil fidèle documentaire, conformément à B5 §1.4, au brief §15 et au registre propriétaire. P1-11-B et les neuf arbitrages de scoring restent ouverts.
 - B5 exige des actions légales et une IA qui ne reçoit pas de bonus cachés.
 - B5 renvoie désormais à B7 pour la décision Méga adverse, sans consommer l'attaque du tour.
 - B7, la Primo-Résurgence et B8 distinguent les limites d'activation et la persistance après K.-O. ; aucune contradiction bloquante n'a été identifiée dans le périmètre relu.
@@ -77,11 +77,11 @@ Le décompte officiel reste **9/17 sous-étapes clôturées au niveau documentai
 |---|---|---|---|---|
 | P1-INT-01 | Interactions génériques P1.04 | Les interactions PNJ/objets ne sont pas assez déterministes | IA2 + propriétaire pour les règles non présentes dans le scénario | Définir le contrat d'interaction général et sa hiérarchie de priorité (global/famille/scénario/invariants) à partir des règles approuvées ; ne pas inventer dialogues/PNJ |
 | P1-INT-02 | Multi Exp P1.10 / P2.10 | Risque de divergence entre règle de récompense et contrat d'autorité de combat | Propriétaire pour les arbitrages B4 ; ChatGPT/P2 pour réconciliation contractuelle | Approuver ou remplacer la proposition B4 et reporter le résultat en P2.10 |
-| P1-INT-03 | Connaissance de l'équipe du joueur par l'IA P1.11 | Risque d'avantage informationnel caché | Propriétaire | Définir si l'IA voit uniquement les données révélées ou bénéficie d'un scouting déclaré |
+| P1-INT-03 | Scouting additionnel P1.11 | Étendue des données supplémentaires accessible à chaque profil non encore définie | Propriétaire | P1-11-A est résolue avec portée ; arbitrer P1-11-B (champs, source/événement, durée et portée) sans étendre l'accès du profil inspiré par défaut |
 | P1-INT-04 | Roster Méga/Primo P1.12 | Impossible de déterminer les formes jouables sans Pokédex final | Propriétaire | Fournir le Pokédex régional et décider les formes retenues ; P1.13 (compatibilité générale des transformations/formes) est clôturée au niveau documentaire et ne doit pas être rouverte pour ce seul manque de données de roster. |
 | P1-INT-05 | Économie, commerces et inventaire P1.14 | Catalogue/prix/stocks, ventes, règles du bazar, fabrication, détails Mew Caf et inventaire hors combat incomplets | Propriétaire | Répondre aux arbitrages A–F du brief P1.14 ou fournir les sources ; conserver les invariants monnaie unique et soins après défaite B2 |
 | P1-INT-06 | Cycle de vie et sémantique des quêtes P1.15 | Agrégation des objectifs, états d'échec/abandon, répétition/expiration, prérequis, simultanéité et progression du protagoniste incomplets | Propriétaire/scénario | Répondre aux arbitrages A–G du brief P1.15 ou fournir les sources ; extraire les quêtes réelles sans réécrire le scénario |
-| P1-INT-07 | Scénario/Pokédex régional P1.16 | L'extraction du contenu concret est bloquée | Propriétaire | Transmettre les sources ; suivre `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md` |
+| P1-INT-07 | Pokédex régional et catalogues détaillés P1.16 | L'extraction des données absentes reste bloquée, mais la bible narrative est disponible | Propriétaire | Exploiter la transcription intégrée pour les éléments explicites ; fournir le Pokédex régional, les équipes, rencontres et autres catalogues ; suivre `P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md` |
 | P1-INT-08 | Provenance/licences des assets Méga et contenu P3 | L'existence d'un asset ne prouve pas le droit de redistribution | Propriétaire / responsables de provenance P3 | Joindre preuves d'autorisation/licence et crédits à chaque lot ; distinguer les lots Showdown, EBDX, effets/sons et cinématique |
 
 ## 4.1 Registre consolidé des arbitrages propriétaire
@@ -165,3 +165,8 @@ Le brief `P1_15_QUEST_LIFECYCLE_DECISION_BRIEF.md` a été publié. Il sépare l
 ### Mise à jour P1.14 — brief économie et commerces
 
 Le brief `P1_14_ECONOMY_AND_COMMERCE_DECISION_BRIEF.md` a été publié. Il sépare les invariants déjà établis (Poképièces uniques, revenus, soins après défaite, marché central par ville, bazar aléatoire distinct, Mew Caf et six objets Pouvoir) des lacunes sur catalogues, prix, stocks, crafting et inventaire hors combat. Six arbitrages A–F et neuf cas fonctionnels futurs sont documentés. P1.14 reste ouverte.
+
+
+### Mise à jour P1.04 / P1.11 / P1.16 — disponibilité des sources et décisions — 22 décembre 2026
+
+La bible propriétaire de 60 pages est désormais intégrée au dépôt. P1.04 dispose d'une extraction initiale de huit interactions concrètes dans `P1_04_SCENARIO_INTERACTION_EXTRACTION.md` ; les arbitrages généraux A–H restent ouverts et une séquence du Coliseum doit être clarifiée. Pour P1.11, P1-11-A est APPROVED_WITH_SCOPE pour le seul profil fidèle documentaire ; P1-11-B et B5-DEC-01..09 restent ouverts. Pour P1.16, l'extraction des passages transcrits peut commencer, mais le Pokédex régional et les catalogues détaillés restent à fournir. Aucun test moteur, benchmark ou validation pratique n'est revendiqué.
