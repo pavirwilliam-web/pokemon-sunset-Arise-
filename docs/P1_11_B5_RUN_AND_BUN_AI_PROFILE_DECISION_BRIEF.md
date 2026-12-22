@@ -182,7 +182,7 @@ IA2 a relu les deux publications Scribd du guide attribué à Croven, *Pokémon 
 | Non-offensif par défaut | Ne formule pas aussi explicitement une base universelle | Indique une base générale +6 pour les moves non offensifs | La base +6 ne doit pas être promue en règle universelle sans arbitrage de portée. |
 | Moves additionnels | Couverture publiée mais non exhaustive | Ajoute des cas distincts (dont Acid Spray, Zap Cannon et des détails Memento/setup) | Applicabilité à vérifier ; la copie secondaire ne devient pas automatiquement normative. |
 
-Les deux pages étant des transcriptions d'un même guide, l'accord entre elles augmente la confiance dans certains passages mais ne constitue pas une corroboration indépendante du runtime. Le tableur Post-KO cité par le projet n'a pas pu être lu dans ce contrôle externe ; les scores Post-KO restent une preuve indirecte et doivent conserver cette réserve.
+Les deux pages étant des transcriptions d'un même guide, l'accord entre elles augmente la confiance dans certains passages mais ne constitue pas une corroboration indépendante du runtime. La feuille Post-KO liée depuis l'index documentaire Run & Bun 1.07 a ensuite été ouverte en lecture et son tableau est visible dans le rendu texte de Google Sheets. Le lien est référencé par l'index Nuzlocke Atlas qui identifie cette feuille comme une source du jeu de documents Run & Bun de Dekzeh ; l'historique propriétaire de la feuille n'a pas été inspecté. Les valeurs du barème sont donc vérifiées au niveau de la transcription de la feuille liée, sans preuve d'exécution runtime.
 
 ### 14.4 Définition de travail proposée pour les deux profils — NON APPROUVÉE
 
@@ -201,3 +201,21 @@ Les deux profils partagent les règles de combat Gen 9 retenues par Sunset Arise
 5. Les seuils exacts, opérateurs aux frontières, ordre/corrélation RNG, cas Post-KO et branches divergentes doivent rester sans oracle tant que la preuve requise manque.
 
 **Statut IA2 :** revue de provenance et de cohérence des deux transcriptions effectuée ; définition de travail proposée, non approuvée. P1.11 reste ouverte et en attente des arbitrages du propriétaire. Aucun changement de B5, aucun coefficient adopté, aucun code, fixture de combat, benchmark ou test runtime créé/exécuté dans cette revue.
+
+### 14.6 Barème Post-KO — feuille liée du jeu de documents 1.07
+
+La feuille Google Sheets intitulée *Post-KO Switch-in AI* est accessible en lecture et affiche le tableau suivant :
+
+| Score | Condition publiée |
+|---:|---|
+| +5 | Le Pokémon IA est plus rapide et met K.-O. le Pokémon joueur. |
+| +4 | Il est plus lent, met K.-O. le Pokémon joueur et ne se fait pas mettre K.-O. |
+| +3 | Il est plus rapide et inflige davantage de dégâts qu'il n'en reçoit, en pourcentage des PV et non en valeurs brutes. |
+| +2 | Il est plus lent et inflige davantage de dégâts qu'il n'en reçoit, en pourcentage des PV. |
+| +1 | Il est plus rapide. |
+| 0 | Valeur par défaut. |
+| -1 | Il est plus lent et se fait mettre K.-O. |
+
+Cas spéciaux publiés : Ditto reçoit +2 ; Wynaut et Wobbuffet reçoivent +2 s'ils ne sont ni plus lents que le Pokémon joueur ni mis K.-O. Le meilleur score est retenu ; en cas d'égalité, le premier Pokémon dans l'ordre de l'équipe est choisi.
+
+**Limites conservées :** cette feuille concerne le choix du remplaçant après K.-O. et ne définit pas à elle seule le filtre préalable de switch volontaire. Les seuils de dégâts en pourcentage, la méthode de calcul des dégâts entrants/sortants, les effets des doubles et les cas de roster non disponibles dans Sunset Arise ne sont pas suffisamment définis ici. Le barème est SOURCE_VERIFIED au niveau de la transcription de la feuille liée, mais reste à arbitrer pour son adoption dans les profils Sunset Arise.
