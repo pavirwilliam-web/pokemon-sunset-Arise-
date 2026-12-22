@@ -46,3 +46,10 @@ Les sprites PC normaux et shiny des Pokémon restent dans `assets/pokemon/box/` 
 PNG récupéré depuis le dépôt et ouvert : `box_title_frame.png` (**32 × 80 px**, palette indexée). L'image montre un fragment de cadre très étroit avec un liseré vert et une zone claire ; ce n'est pas, à lui seul, un bandeau de titre complet ni un écran de boîte. Il faut l'assembler avec les autres éléments de la planche et vérifier son rôle dans la démo Montmoguri.
 
 **Limite :** cette inspection porte sur un seul composant du PC. La planche `tiles.png`, les autres cadres, curseurs, icônes et wallpapers restent à inspecter visuellement. Le PC complet n'est donc pas validé.
+
+
+## Inspection visuelle supplémentaire — planche PC
+
+PNG récupéré depuis le dépôt et ouvert : `pokemon_storage/swsh/tiles.png` (**128 × 48 px**). La planche contient une bande horizontale de fragments graphiques/tuiles de l'interface Galar. Elle ne montre pas une boîte PC complète et ne permet pas, seule, de confirmer l'assemblage de la grille, du titre et du panneau d'informations.
+
+**Bilan PC actualisé :** deux PNG ont maintenant été ouverts directement depuis le dépôt (`box_title_frame.png` et `tiles.png)). La planche principale est visuellement inspectée, mais son découpage et son rôle détaillé restent à établir à partir de la démonstration Montmoguri. Les autres PNG et les 20 wallpapers restent à inspecter individuellement. Aucune validation de l'écran PC complet ni de sa compatibilité web/Android n'est prononcée.
