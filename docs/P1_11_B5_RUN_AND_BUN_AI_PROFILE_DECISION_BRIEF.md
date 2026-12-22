@@ -510,3 +510,9 @@ Lecture statique de SynchEleven/rnb-calc-ultimate/calc/src/ai.ts (blob f60db1264
 ### 33. Comparaison hazards et soutien doubles (22 décembre 2026)
 
 Les scores de base hazards sont globalement concordants dans la reconstruction (Stealth Rock, Spikes/Toxic Spikes, Sticky Web) avec les taux 25/75 du guide, mais les filtres de couches et l'état déjà posé doivent être tracés séparément. Divergences doubles importantes : le code neutralise Coaching (-20), Helping Hand/Follow Me (-6), et calcule Tailwind/Trick Room sans examiner le partenaire ; le guide décrit des synergies partenaires pour ces moves, Fling, Role Play, Weakness Policy et Earthquake/Magnitude. Imprison, Baton Pass, Fake Out, écrans et Substitute présentent une concordance partielle à bonne, sous réserve de leurs filtres. Détail matrice §11.22. Reconstruction secondaire non-runtime ; aucun test exécuté.
+
+
+
+### 34. Récupération, switching et contrôle (22 décembre 2026)
+
+Comparaison guide Croven ↔ reconstruction : la fonction de récupération reproduit globalement les seuils de décision (Toxic, dégâts ≥ soin, branches vitesse, 40/50/66/70 % et probabilités), mais la troncature HP est propre au code et non spécifiée par le guide. Recovery standard et Rest concordent. Divergence solaire explicite : le guide utilise 67 % de récupération sous soleil, tandis que le code appelle provisoirement la fonction avec 100 % (TODO). Memento correspond aux seuils/distributions du guide. Taunt reproduit les deux incitations +9 ; Encore laisse non défini le cas IA rapide sans incitation, et le code reconnaît cette lacune. Le switch volontaire a un conflit de portée entre copies du guide concernant Singles/doubles ; le sélecteur hard-switch n'a pas été retrouvé dans ai.ts, sans conclure à son absence ailleurs. Détail matrice §11.23. Aucun test exécuté.
