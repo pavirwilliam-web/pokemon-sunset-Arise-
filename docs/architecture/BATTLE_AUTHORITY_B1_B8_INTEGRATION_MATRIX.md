@@ -421,3 +421,7 @@ Existing IDs and fixtures remain authoritative for their current assertions; thi
 **Still data/engine-dependent:** approved move/ability/item/form roster; Gen 9 damage calculator adapter; authoritative RNG and replay contract; B2 scheduler; reveal-event history and retention; executable fixtures and benchmark methodology.
 
 **Disposition:** B5 is documentarily decomposed but not calibrated or validated. P2.10 remains engaged; BA-06 remains partial. No weights, thresholds or behaviors were approved by IA2. No code, test execution, POC, benchmark, simulator integration or runtime fidelity claim was made.
+
+## 13. B5 — audit arithmétique et reproductibilité des traces (22 décembre 2026)
+
+Le document [trace de calcul B5 §§13.1–13.5](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md) ajoute des vecteurs offensifs/spéciaux et une taxonomie anti-double-addition : BASE, ADDITIVE, TOTAL_OVERRIDE, EXCLUSION et CONDITIONAL_UNKNOWN. Les additions publiées sont recalculées pour les couches +6/+8, K.-O. +3/+6, bonus conditionnel +1, Pursuit, Fell Stinger, Relic Song, Rollout et Future Sight. Il est explicitement démontré que l'espérance 6,4 d'une branche 80/20 n'est pas le score documenté et ne doit pas remplacer la distribution. Les frontières PV, vitesse, Post-KO et RNG restent non résolues. Vecteurs documentaires candidats, non exécutés ; aucune calibration ou approbation P1 n'en découle.
