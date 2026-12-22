@@ -19,7 +19,7 @@ Le classement ci-dessous porte sur **tous les chemins présents dans le catalogu
 | Sac — variantes/alternatives, Galar prioritaire | 79 | Ne pas remplacer Galar sans lacune démontrée |
 | Mini-jeux / artisanat — hors périmètre retenu | 13 | Exclus du périmètre actuel |
 | Menu Pause — variantes/éléments non retenus | 10 | À examiner selon le besoin d'écran |
-| Déjà copiés (45) | 42 | Conservés dans la couche actuelle |
+| Déjà copiés — sous-ensemble Pictures (42 des 45) | 42 | Conservés dans la couche actuelle |
 | Combat — choix d'objets et confirmations | 5 | À examiner selon le besoin d'écran |
 | Hall of Fame — écran non retenu à ce stade | 1 | À examiner selon le besoin d'écran |
 | Autres éléments UI — rôle à confirmer visuellement | 134 | À examiner selon le besoin d'écran |
