@@ -1715,3 +1715,13 @@ La cinquième tranche ajoute cinq cartes au registre (RB-ENC-015 à RB-ENC-019) 
 - **Leader Winona :** Choice Scarf, U-turn, Unburden/Flying Gem/Acrobatics, setup, Aromatherapy, soins, Earthquake/Rock Slide/Hyper Voice et Altaria-Mega. Format UNKNOWN.
 
 **Contrôle de cohérence :** les trois variantes Rival sont bien des preuves de format Double grâce à leurs marqueurs source explicites ; cette confirmation ne s'étend ni à Shelly ni à Winona, ni à tout le split. Les attaques potentiellement multi-cibles sont à traiter avec les règles de ciblage et de réduction correspondantes, sans les assimiler à une preuve de format. Les synergies capacité/objet (Unburden + Flying Gem, Power Herb + Meteor Beam, Swift Swim/Dry Skin/Rain Dish) sont des cas à examiner séparément ; aucune politique de déclenchement ou de cumul n'est déduite du moveset.
+
+
+## 11.37 — Registre des rencontres : Rival Lilycove et tag Mt. Pyre (22 décembre 2026)
+
+La sixième tranche ajoute cinq fiches (RB-ENC-020 à RB-ENC-024) :
+- **Rival Lilycove Sceptile / Blaziken / Swampert :** trois variantes séparées, sans marqueur explicite de format. Couverture : hazards, multi-coups (Dual Chop, Double Iron Bash, Triple Axel), priorité Ice Shard, setup, protection, soin, capacités réactives et Méga-Évolution.
+- **Aqua Leader Archie, Mt. Pyre :** marqueurs [Tag Battle] + [Boss] explicites ; cap 76 ; Urshifu-Rapid-Strike, Hydreigon, Rotom-Frost, Dragalge, Stakataka et Sharpedo-Mega.
+- **Trainer Chelle, Mt. Pyre :** marqueur [Tag Partner] explicite ; ligne partenaire suivant Archie, même cap ; Delcatty, Rhyperior et Venusaur-Mega.
+
+**Contrôle de cohérence :** le format de combat des trois variantes Lilycove reste UNKNOWN. Pour Mt. Pyre, la donnée vérifiée est le type d'événement Tag Battle et la relation Tag Partner, pas un mapping des côtés ni un ordre d'actions reconstruit. La source précise que les colonnes de l'équipe ne sont pas ventilées par côté. Archie et Chelle doivent rester deux lignes/fiches liées, et non une équipe de neuf Pokémon fusionnée. Les interactions de partenaire, le scheduler, le ciblage, le cumul et le runtime restent UNKNOWN.
