@@ -302,3 +302,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P2.10 / B5 :** registre des paramètres et branches Run & Bun ajouté à la trace de calcul §14. Identifiants candidats, valeurs documentaires, types BASE/ADDITIVE/TOTAL_OVERRIDE/EXCLUSION/CONDITIONAL_UNKNOWN, statut d'adoption, arbitrages et affectation aux deux profils sont consignés. Les nombres externes restent non adoptés ; seuils, probabilités et cumuls ambigus restent non résolus. Aucun paramètre runtime ni fixture artificielle créée ; aucune exécution ou calibration. P2.10 reste engagée et BA-06 partiel.
+
+
+- **2026-12-22 — P2.10 / B5 :** matrice de conformité ajoutée à `B5_RUN_AND_BUN_COMPARATIVE_CALIBRATION.md` §8.5. Les paramètres RB107-* sont reliés aux scénarios CMP, aux preuves attendues séparément pour le profil inspiré et la cible fidèle documentaire, ainsi qu'aux dépendances P1, contenu Gen 9 et moteur. Paquet de preuve et critères communs (légalité, confidentialité, traçabilité, non-double-comptage, reproductibilité et séparation des routines) explicités sans seuil inventé. Matrice non exécutée ; aucun profil validé. P2.10 reste engagée et BA-06 partiel.
