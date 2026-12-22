@@ -232,3 +232,14 @@ La matrice B5 §11.12 et le brief §22 séparent deux prédicats de priorité : 
 La portée en double reste indéterminée lorsque deux adversaires peuvent menacer l'IA : la source ne dit pas quel adversaire fonde le prédicat de menace. Les exemples d'immunité (Boom contre cible immunisée ; partenaire immunisé à Earthquake) restent circonscrits et ne créent pas de filtre universel. Les bonus spread demeurent limités aux familles expressément citées. Protect / King's Shield conserve les conditions documentées de score et de survie aux dégâts secondaires, mais ses interactions avec priorité adverse, spread et protection du partenaire restent inconnues.
 
 Contrôle de cohérence : ces inconnues n'altèrent pas les décisions déjà enregistrées sur les deux profils. P1-11-A conserve sa portée approuvée ; P1-11-B et B5-DEC-01..09 restent ouverts. Aucun roster/moveset Sunset Arise n'est inféré. Aucun document P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
+
+
+### Addendum P1.11 — scoring conditionné par la cible (22 décembre 2026)
+
+La matrice B5 §11.13 et le brief §23 distinguent maintenant la sélection légale de cible, le filtre d'utilité/applicabilité et le score tactique du couple move-cible. Cette séparation est nécessaire : le guide rapporte des refus « will not use », des scores -20 et des filtres de moves inutiles, qui ne représentent pas une seule opération.
+
+Les branches cibles explicitement transcrites incluent Fake Out (Shield Dust/Inner Focus et premier tour de présence), Encore (dernier move observé et vitesse), Taunt (moves connus et terrain), Imprison (move partagé), Counter/Mirror Coat (split du set, menace K.-O. et Sturdy/Sash), statuts et moves sacrificiels. Elles ne justifient pas un filtre universel d'immunité ou de capacité.
+
+En double, le contexte du partenaire allié reste distinct de la cible adverse. La transcription ne décrit ni le générateur complet de cibles, ni les égalités d'un même move contre plusieurs cibles, ni le scheduler allié, ni les changements de cible après K.-O./redirection. P1-11-A ne donne connaissance que de l'équipe complète au début pour le profil fidèle, pas des choix futurs ; le profil inspiré ne reçoit pas cette connaissance complète.
+
+Contrôle de cohérence : aucun conflit avec la décision P1-11-A ni avec les règles déjà documentées en §11.10–11.12. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Roster/movesets/objets/talents Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
