@@ -316,3 +316,80 @@ La deuxième tranche porte le total du registre à sept cartes Boss détaillées
 2. Maxie Mt. Chimney apporte des branches tactiques distinctes de l'offensive brute : piège, riposte, Destiny Bond, Encore, hazards, phazing, U-turn et Red Card. Il faudra auditer leur légalité et leur score sans supposer qu'un move de statut est choisi uniquement parce qu'il figure dans le set.
 3. Flannery est le premier combat double explicitement confirmé de ce registre. Il constitue un cas de référence pour vérifier l'évaluation des couples acteur/partenaire/cible, les attaques spread, Fake Out, Tailwind, météo et priorité.
 4. Le total est désormais de quatorze cartes Boss détaillées. Les formats restent UNKNOWN pour les autres cartes qui ne portent pas de marqueur explicite ; aucun format ne doit être propagé d'un combat à l'autre.
+
+
+## 13. Fiches de rencontre — cinquième tranche
+
+### RB-ENC-015 — Aqua Admin Shelly (Weather Institute)
+
+- **Lieu / split / cap :** Weather Institute / Winona Split ; cap publié 65 ; étiquette Boss.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Mienshao Lv 65 — Inner Focus ; Focus Sash ; Jolly ; Close Combat, Reversal, Knock Off, Fake Out.
+  2. Nihilego Lv 64 — Beast Boost ; Power Herb ; Timid ; Meteor Beam, Sludge Wave, Power Gem, Stealth Rock.
+  3. Dragonite Lv 64 — Multiscale ; Choice Band ; Jolly ; Outrage, Dual Wingbeat, Aqua Tail, Fire Punch.
+  4. Tornadus Lv 64 — Defiant ; Flying Gem ; Hasty ; Acrobatics, Knock Off, Heat Wave, Grass Knot.
+  5. Lanturn Lv 64 — Volt Absorb ; Assault Vest ; Relaxed ; Thunderbolt, Scald, Volt Switch, Ice Beam.
+  6. Blastoise-Mega Lv 65 — Mega Launcher ; Blastoisinite ; Modest ; Surf, Dragon Pulse, Dark Pulse, Shell Smash.
+- **Branches potentiellement pertinentes :** Fake Out ; Reversal et Focus Sash ; Knock Off ; Meteor Beam + Power Herb ; Sludge Wave/Heat Wave/Surf comme attaques potentiellement multi-cibles ; Stealth Rock ; Choice Band ; Dual Wingbeat ; Acrobatics + Flying Gem ; Defiant ; Volt Switch ; Méga-Évolution ; setup Shell Smash.
+- **Inconnus :** format ; éventuelles cibles alliées des attaques de zone ; déclenchement et moment de Méga-Évolution ; ordre d'application des objets et capacités ; politique de switch après Volt Switch.
+
+### RB-ENC-016 — Trainer Rival Bridge (variante Sceptile)
+
+- **Lieu / split / cap :** Route 119 / Winona Split ; cap publié 66 ; marqueurs **Double** et **Boss** explicites.
+- **Format :** Double — SOURCE_VERIFIED.
+- **Équipe publiée :**
+  1. Sceptile-Mega Lv 66 — Lightning Rod ; Sceptilite ; Naive ; Energy Ball, Dragon Pulse, Earthquake, Aura Sphere.
+  2. Mantine Lv 65 — Swift Swim ; Life Orb ; Modest ; Hydro Pump, Hurricane, Surf, Helping Hand.
+  3. Goodra Lv 65 — Hydration ; Leftovers ; Modest ; Dragon Pulse, Thunder, Muddy Water, Rest.
+  4. Raichu-Alola Lv 65 — Surge Surfer ; Focus Sash ; Modest ; Thunder, Psychic, Endeavor, Fake Out.
+  5. Lucario Lv 65 — Inner Focus ; Fighting Gem ; Hasty ; Close Combat, Flash Cannon, Vacuum Wave, Terrain Pulse.
+  6. Gastrodon Lv 66 — Storm Drain ; Rindo Berry ; Bold ; Earth Power, Muddy Water, Icy Wind, Recover.
+- **Branches potentiellement pertinentes :** évaluation acteur/partenaire/cibles en double ; Earthquake, Surf et Muddy Water ; Helping Hand ; Fake Out ; priorité Vacuum Wave ; terrain et Terrain Pulse ; météo/Swift Swim/Hydration ; Storm Drain ; Endeavor/Focus Sash ; Icy Wind ; soins ; Méga-Évolution.
+
+### RB-ENC-017 — Trainer Rival Bridge (variante Blaziken)
+
+- **Lieu / split / cap :** Route 119 / Winona Split ; cap publié 66 ; marqueurs **Double** et **Boss** explicites.
+- **Format :** Double — SOURCE_VERIFIED.
+- **Équipe publiée :**
+  1. Blaziken-Mega Lv 66 — Speed Boost ; Blazikenite ; Jolly ; Close Combat, Brave Bird, Thunder Punch, Swords Dance.
+  2. Ludicolo Lv 65 — Swift Swim ; Life Orb ; Rash ; Energy Ball, Zen Headbutt, Weather Ball, Fake Out.
+  3. Salamence Lv 65 — Intimidate ; Flying Gem ; Timid ; Hurricane, Dragon Pulse, Hydro Pump, Roost.
+  4. Heliolisk Lv 65 — Dry Skin ; Focus Sash ; Timid ; Thunder, Hyper Voice, Weather Ball, Grass Knot.
+  5. Metagross Lv 65 — Clear Body ; Assault Vest ; Careful ; Meteor Mash, Zen Headbutt, Bullet Punch, Thunder Punch.
+  6. Blastoise Lv 66 — Rain Dish ; Leftovers ; Timid ; Muddy Water, Terrain Pulse, Fake Out, Protect.
+- **Branches potentiellement pertinentes :** évaluation partenaire/cibles ; Fake Out et Protect ; Bullet Punch ; Intimidate ; Swift Swim/Dry Skin/Rain Dish et météo ; Weather Ball ; attaques potentiellement multi-cibles (Muddy Water, Hyper Voice) ; Flying Gem ; setup Swords Dance ; Méga-Évolution.
+
+### RB-ENC-018 — Trainer Rival Bridge (variante Swampert)
+
+- **Lieu / split / cap :** Route 119 / Winona Split ; cap publié 66 ; marqueurs **Double** et **Boss** explicites.
+- **Format :** Double — SOURCE_VERIFIED.
+- **Équipe publiée :**
+  1. Swampert-Mega Lv 66 — Swift Swim ; Swampertite ; Adamant ; Earthquake, High Horsepower, Liquidation, Stone Edge.
+  2. Gyarados Lv 65 — Intimidate ; Life Orb ; Naive ; Hurricane, Muddy Water, Waterfall, Thunder.
+  3. Dragapult Lv 65 — Clear Body ; Dragon Gem ; Naive ; Shadow Ball, Breaking Swipe, Hydro Pump, Thunder.
+  4. Magnezone Lv 65 — Sturdy ; Custap Berry ; Modest ; Thunder, Flash Cannon, Electroweb, Body Press.
+  5. Toxicroak Lv 65 — Dry Skin ; Focus Sash ; Hasty ; Gunk Shot, Cross Chop, Vacuum Wave, Fake Out.
+  6. Exeggutor-Alola Lv 66 — Harvest ; Iapapa Berry ; Brave ; Wood Hammer, Dragon Hammer, Low Kick, Terrain Pulse.
+- **Branches potentiellement pertinentes :** évaluation partenaire/cibles ; Earthquake et Muddy Water ; Breaking Swipe et Electroweb ; Fake Out et Vacuum Wave ; Intimidate ; Sturdy/Custap ; météo/Dry Skin/Swift Swim ; Méga-Évolution ; Terrain Pulse ; interactions de ciblage et de dégâts de zone.
+
+### RB-ENC-019 — Leader Winona
+
+- **Lieu / split / cap :** Fortree Gym / Winona Split ; cap publié 69 ; étiquette Boss.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Staraptor Lv 70 — Reckless ; Choice Scarf ; Adamant ; Brave Bird, Double-Edge, Close Combat, U-turn.
+  2. Volcarona Lv 69 — Swarm ; Focus Sash ; Timid ; Bug Buzz, Fiery Dance, Psychic, Quiver Dance.
+  3. Hawlucha Lv 68 — Unburden ; Flying Gem ; Jolly ; Close Combat, Acrobatics, Stone Edge, Swords Dance.
+  4. Celesteela Lv 69 — Beast Boost ; Assault Vest ; Brave ; Heavy Slam, Earthquake, Flamethrower, Rock Slide.
+  5. Shaymin-Sky Lv 68 — Serene Grace ; Leftovers ; Timid ; Seed Flare, Air Slash, Earth Power, Aromatherapy.
+  6. Altaria-Mega Lv 70 — Pixilate ; Altarianite ; Naive ; Earthquake, Hyper Voice, Flamethrower, Roost.
+- **Branches potentiellement pertinentes :** Choice Scarf et ordre de vitesse ; Reckless ; U-turn ; setup Quiver Dance/Swords Dance ; Focus Sash ; Unburden + Flying Gem/Acrobatics ; attaques potentiellement multi-cibles Earthquake/Rock Slide/Hyper Voice ; Aromatherapy ; soins Roost ; Méga-Évolution.
+- **Inconnus :** format ; déclencheurs d'Unburden et de Méga-Évolution ; arbitrage entre setup et attaque ; cibles et pénalités des attaques multi-cibles.
+
+## 14. Résultat comparatif de la cinquième tranche
+
+1. Shelly enrichit les cas de couverture par Fake Out, Reversal, Power Herb/Meteor Beam, Defiant, Volt Switch, hazards, attaques potentiellement multi-cibles et Méga-Évolution, sans que son format soit publié.
+2. Les trois branches Rival Route 119 portent chacune [Double] + [Boss] : ce sont trois confirmations explicites du format Double, à conserver séparément comme variantes starter. Les attaques de zone, Helping Hand, Fake Out, Protect, priorité, terrain et météo offrent des cas utiles pour la coordination double, mais ne décrivent pas à elles seules la politique runtime.
+3. Winona apporte Choice Scarf, Unburden/Flying Gem, setup, U-turn, Aromatherapy, soins, attaques potentiellement multi-cibles et Méga-Évolution. Son format reste UNKNOWN.
+4. Le registre atteint dix-neuf cartes Boss détaillées. Il demeure très partiel face aux 436 noms indexés dans l'Atlas ; les équipes ne doivent pas être extrapolées à d'autres rencontres.
