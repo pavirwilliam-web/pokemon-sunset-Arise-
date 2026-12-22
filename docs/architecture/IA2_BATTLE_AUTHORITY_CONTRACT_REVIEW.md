@@ -188,3 +188,40 @@ Sources externes : aucune source externe utilisée ; la revue s'appuie sur les d
 ### 9.5 Déclaration de portée
 
 Cette réévaluation est documentaire. Aucun code, service, asset, donnée de jeu ou document source n'a été modifié. Aucun test automatisé ou manuel, POC, benchmark, test de charge, intégration, déploiement, test de concurrence, test de reprise, validation RNG ou audit de sécurité n'a été exécuté. Le rapport initial est conservé et complété par cet addendum afin de préserver la traçabilité ; les statuts des constats initiaux doivent désormais être lus avec le présent §9.
+
+
+## 10. Follow-up documentary review — protocol addendum §§26.1–26.4 (22 December 2026)
+
+**Scope.** Re-read the current Battle Authority detailed contract §§26.1–26.4 against the battle interservice contract, persistence lifecycle contract, protocol recovery decision table, CR-10 catalogue and fixture pack. This is a documentary cross-check; it does not approve the proposed rules or select a physical mechanism.
+
+### 10.1 Findings
+
+| ID | Severity | Evidence | Finding and consequence | Required next step |
+|---|---|---|---|---|
+| BA-PROT-05 | Major / owner decision | Detailed contract §26.1; interservice §§4–5 and 7; persistence §§7–7.1 | The proposal correctly joins first-use reservation, participant binding, canonical payload hash, participant sequence and durable acceptance. The interservice contract supports stable operation identity and same-identity retry; persistence distinguishes UNKNOWN_OPERATION from proven non-acceptance. However, §26.1 still leaves the uniqueness scope (battle_id + command_id or wider) to the owner. A reservation cannot be treated as accepted or consume sequence/RNG before the recoverable acceptance boundary. | Owner must approve the uniqueness scope and collision/identity authority. Later design must prove the reservation/acceptance boundary is recoverable. |
+| BA-PROT-06 | Major / owner decision | Detailed contract §26.2; interservice §§6.3 and 7; persistence §§6–7 and 22–23 | The same-domain effect + inbox + contiguous cursor atomicity is compatible with the baseline. Cross-domain effects require stable downstream idempotency and domain-owner evidence. Delivery or acknowledgement alone is not proof of application. The proposal is semantic, not a demonstrated transaction. | Keep the distinction between same-domain atomicity and cross-domain reconciliation; specify physical boundaries only after architecture decisions. |
+| BA-PROT-07 | Major / owner decision | Detailed contract §26.3; client/service event contract §6; persistence §§22–23 | Hold/replay/snapshot/poison isolation is compatible for explicitly ordered streams. It must not be generalized to coalescible or reorder-tolerant notifications. Snapshot installation and cursor advancement require a recoverable boundary and owner evidence after restoration. | Approve the stream classes and ordering scope; define producer replay/snapshot capabilities and the audited poison-event procedure. |
+| BA-PROT-08 | Observation / owner decision | Detailed contract §26.4; persistence §§7–8 and 22–23; decision register DEC-39/DEC-46 | No contradiction was found, but command dedupe, terminal status, result/evidence, event replay and diagnostic logs have different purposes and deletion constraints. One generic TTL would not be justified. | Reconcile BA-PROT-04 with DEC-39 and DEC-46 using separate retention classes; do not invent durations. |
+
+### 10.2 Cross-contract conclusions
+
+1. Command sequence, authoritative battle sequence, event sequence and consumer contiguous cursor are distinct concepts. They must not be collapsed into one counter without a later approved proof.
+2. A reservation is not a durable accepted command. Acceptance must be recoverable before RNG consumption or gameplay effects begin.
+3. A restored cursor, coordinator record or delivery acknowledgement is not by itself evidence that a domain side effect occurred. The owning domain must supply the relevant durable evidence.
+4. Event ordering rules apply only to streams whose contracts require contiguous ordering. Presence and other coalescible notifications are outside this rule unless their own contracts say otherwise.
+5. The contract's §§26.1–26.3 remain proposals awaiting owner approval; §26.4 remains open. No physical transaction, broker, database, snapshot format, key, TTL or hosting choice is approved by this review.
+
+### 10.3 CR-10 impact
+
+The new clauses expose four protocol case families that should be added to the documentary catalogue/fixture pack only after the owner approves the semantics:
+
+- first-use command reservation: concurrent same-key/same-hash and same-key/different-hash;
+- crash boundary between reservation, acceptance, sequence advancement and RNG;
+- consumer effect/inbox/cursor crash matrix, including same-domain and cross-domain recovery;
+- ordered-stream gap, replay/snapshot repair and poison-event quarantine without cursor advancement.
+
+These are candidate documentary cases, not executable tests. Existing CR-10 cases should not be duplicated; each new case must be cross-referenced to the relevant existing command/replay/recovery family. The exact payloads and expected physical behavior remain conditional on owner decisions and architecture choices.
+
+### 10.4 Status
+
+The follow-up review found no material documentary contradiction between §§26.1–26.4 and the current interservice/persistence baselines. It did identify four explicit owner-decision/precision points (BA-PROT-05–08) and a bounded set of candidate CR-10 additions. **P2.10 remains open; BA-06 remains partial.** No owner approval, code, POC, executable test, benchmark, database/broker configuration, integration or runtime validation is claimed.
