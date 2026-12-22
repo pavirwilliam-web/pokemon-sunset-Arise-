@@ -637,3 +637,18 @@ Cinq PNG supplémentaires ont été récupérés et ouverts individuellement :
 La fiche `gen8/icones/README.md` contient maintenant ces observations et leurs limites. Aucune fonction précise n'est déduite d'une icône seule lorsque son contexte d'affichage n'a pas été vérifié. Les zones tactiles et explications accessibles devront être plus grandes que les pixels natifs.
 
 **État de cette passe :** 5 PNG d'icônes supplémentaires inspectés et documentés. Les correspondances/indexations exactes restent à confirmer ; aucun asset source modifié et aucun moteur/prototype commencé.
+
+## Mise à jour — contrôle des fragments de dialogue et composants communs
+
+Deux contrôles visuels complémentaires ont été réalisés depuis les PNG du dépôt :
+
+- `text_window/swsh/1.png` a été ouvert : petit fragment carré clair à coins arrondis, 24 × 24 px selon l'inventaire. Son rôle exact n'est pas déduit de son apparence ; la fiche dialogues le conserve comme fragment à identifier par comparaison avec la démonstration.
+- `interface/swsh/cursor.png` : chevron/pointeur vert vers la droite, 16 × 16 px.
+- `interface/swsh/quantity_frame.png` : tuile carrée orange, 64 × 64 px ; son assemblage en cadre doit encore être testé.
+- `interface/swsh/spinner_arrow.png` : chevron jaune vers le haut, 16 × 8 px.
+
+Les deux autres PNG communs (category_icons.png et status_icons.png) avaient déjà été ouverts lors du contrôle précédent. Les cinq PNG de `interface/swsh/` sont donc maintenant inspectés individuellement. Les trois PNG de `text_window/` (dont `swsh/1.png`) sont également inspectés.
+
+Les fiches `gen8/dialogues/README.md` et `gen8/menus/README.md` ont été mises à jour et relues après enregistrement. Les observations ne valident ni l'assemblage complet, ni les comportements, ni le portage navigateur/Android. La démonstration Message Box reste non accessible et n'est pas déclarée vue.
+
+**État de cette passe :** 4 composants PNG supplémentaires ouverts (1 fragment de dialogue et 3 composants communs) ; aucune ressource source modifiée ; aucun moteur ni prototype commencé.
