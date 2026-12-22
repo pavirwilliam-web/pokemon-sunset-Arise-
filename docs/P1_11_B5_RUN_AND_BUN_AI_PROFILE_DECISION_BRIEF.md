@@ -252,3 +252,27 @@ Des exemples numériques permettent de contrôler la compréhension des cumuls p
 Une comparaison ciblée des copies Scribd 704690038 et 904097426 met en évidence quatre divergences qui ne doivent pas être fusionnées : switch volontaire (restriction simple/double et bug signalé), barème Memento, conditions/bonus Poison et présence de Zap Cannon dans la famille paralysie. Ces copies sont deux transcriptions du même guide attribué à Croven, pas deux implémentations indépendantes. La matrice §11.7 conserve les variantes, les sources et le statut SOURCE_CONFLICT.
 
 Ce complément ne tranche aucun des arbitrages B5-DEC-01 à B5-DEC-09 ni P1-11-B, et ne définit pas encore les coefficients du profil inspiré. P1-11-A demeure APPROVED_WITH_SCOPE pour le seul profil fidèle documentaire. Aucun code, benchmark, test runtime ou contrat P2 n'a été modifié.
+
+
+## 18. Complément IA2 — branches non offensives et conditions probabilistes détaillées (22 décembre 2026)
+
+La matrice fonctionnelle P1 a été approfondie dans docs/battle/B5_RUN_AND_BUN_FUNCTIONAL_COVERAGE_MATRIX.md §11.8. Cette extraction couvre les hazards, Protect/King's Shield, le contrôle de vitesse, les soutiens doubles, les interactions avec le partenaire, terrains/écrans/Substitute, les statuts, le contrôle, les moves de contre/sacrifice, les branches de setup et le prédicat complet de récupération.
+
+Les principales précisions désormais traçables sont :
+- Hazards : distinguer premier tour de présence et tours ultérieurs ; Sticky Web conserve un barème propre ; la réduction de couche décrite vise les Spikes/Toxic Spikes correspondantes et ne doit pas être étendue automatiquement à Stealth Rock.
+- Protect : base +6, modificateurs d'état, premier tour de présence hors double, dégâts résiduels, pénalité probabiliste après une utilisation et refus après deux tours consécutifs ; King's Shield est traité comme Protect dans la transcription, sous réserve des règles Gen 9 du moteur.
+- Doubles : Helping Hand/Follow Me dépendent du choix du partenaire ; Coaching dépend de ses stages et de Contrary ; Fling, Role Play, attaques sur le partenaire et Earthquake/Magnitude ont des conditions ciblées et ne sont pas des bonus de soutien génériques.
+- Statuts/contrôle : les branches paralysie, sommeil, brûlure, poison, Taunt et Encore ont des préconditions propres. Le détail de la branche Will-O-Wisp relu ne confirme pas la pénalité -1 à 50 % présente dans une synthèse antérieure ; elle reste non vérifiée.
+- Setup : séparer setup offensif, défensif, boosts spéciaux, Shell Smash, Belly Drum et attaques Contrary ; le guide ne donne pas une formule unique applicable à tous les boosts.
+- Récupération : le prédicat « Should AI Recover » est un arbre distinct du score de Recover/Rest, avec rendements projetés 50 %, ~67 % et 100 %, branches dépendant de vitesse, PV, dégâts reçus, Toxic et probabilités.
+
+La relecture a également étendu le registre de différences entre les copies : branche dédiée de setup défensif et score de Final Gambit dans la copie 904097426 sans transcription équivalente dans la copie 704690038 ; différence de granularité sur les moves utilitaires ; précisions sur Protect en double. Ces écarts sont classés comme lacunes de couverture ou divergences de source selon leur nature, sans supposer une contradiction numérique lorsqu'il s'agit seulement d'une omission.
+
+**Conséquences pour l'arbitrage :**
+1. B5-DEC-04 (actions non offensives) ne peut pas être arbitré comme un unique « bonus +6 » : il doit choisir les familles et les sous-branches réellement retenues dans chacun des deux profils.
+2. Le profil fidèle documentaire doit déclarer la transcription retenue et les exclusions de source ; les bugs et branches absentes ne sont pas comblés par intuition.
+3. Le profil inspiré reste à définir par un sous-ensemble explicite ; aucun niveau de difficulté supplémentaire n'est introduit.
+4. Les probabilités ne sont pas remplacées par leurs espérances ; l'ordre, l'indépendance et la corrélation des tirages RNG restent non prouvés.
+5. Le roster/movesets/talents/objets/formes et les rencontres Sunset Arise ne permettent toujours pas de vérifier l'applicabilité move par move : CONTENT_PENDING demeure.
+
+**Statut :** approfondissement documentaire P1 livré ; aucun B5-DEC-01..09 ni P1-11-B n'est résolu par cette passe ; P1-11-A demeure APPROVED_WITH_SCOPE pour le seul profil fidèle. Aucun fichier P2 n'a été modifié ; aucun code, fixture exécutable, benchmark ou test moteur n'a été créé/exécuté.
