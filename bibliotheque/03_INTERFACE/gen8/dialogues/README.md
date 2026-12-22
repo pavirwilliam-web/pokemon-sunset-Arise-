@@ -46,3 +46,22 @@ Ces comportements sont des exigences de conception pour le jeu, pas des fonction
 ## Statut
 
 **3 PNG inspectés visuellement ; 1 BIN recensé et exclu du chargement direct ; démonstration Montmoguri et tutoriel de namebox identifiés.** Les dimensions et apparences des fragments sont relevées, mais l'assemblage complet, les états interactifs et la compatibilité web/Android ne sont pas validés.
+
+## Mise à jour — vérification de la démonstration Montmoguri
+
+La page de démonstration Team Aqua / Montblanc répertorie une image nommée « SwSh Message Box » :
+- [Galerie des branches Montmoguri — démonstration Message Box](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches)
+
+Le lien direct de la pièce jointe a été identifié, mais le lecteur et la récupération de la pièce jointe ont renvoyé une erreur d'accès pendant le contrôle. **La capture n'est donc pas déclarée inspectée visuellement.** Les observations de cette fiche restent limitées aux trois PNG locaux déjà ouverts et à la documentation textuelle du namebox.
+
+### Adaptation tactile et responsive à prévoir
+
+- La zone de dialogue doit rester lisible sur toute la largeur utile, sans étirer directement le fragment PNG.
+- Le toucher sur la fenêtre peut faire avancer le texte ou terminer son affichage ; une commande explicite doit rester disponible pour éviter les validations accidentelles.
+- Les choix de réponse doivent être présentés comme des lignes/boutons suffisamment hauts pour le doigt, avec une option clairement sélectionnée.
+- Le cartouche du nom doit s'adapter à la longueur du nom sans recouvrir le texte ni déformer les pixels.
+- Les textes français doivent gérer accents, apostrophes, ponctuation, retours à la ligne et noms longs.
+- Prévoir une zone sûre au-dessus des commandes système et des bords de l'écran ; le dialogue ne doit pas masquer les informations essentielles du jeu.
+- Les interactions doivent fonctionner au tactile, au clavier et à la manette, avec des états de focus et de validation cohérents.
+
+**Statut actualisé :** 3 PNG locaux inspectés ; 1 BIN exclu du chargement direct ; démonstration identifiée mais capture inaccessible pendant ce contrôle ; spécification tactile ajoutée. L'assemblage complet et le portage web/Android restent non validés.
