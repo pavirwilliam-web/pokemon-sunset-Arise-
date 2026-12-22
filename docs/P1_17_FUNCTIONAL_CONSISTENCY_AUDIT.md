@@ -634,3 +634,11 @@ Dans le Battle Planner communautaire, `predictAISwitchIn` calcule les scores ava
 Ce constat décrit uniquement l'outil secondaire. Il ne permet pas de conclure que Run & Bun sélectionne ses remplaçants sans anticiper les hazards. Recommandation de modélisation : séparer sélection/score du candidat et simulation des effets d'entrée, en laissant l'intégration prédictive des hazards en attente de preuve primaire.
 
 SOURCE_DOCUMENTED pour les scores ; documentation silencieuse sur l'intégration hazards ; SECONDARY_IMPLEMENTATION pour le Battle Planner ; runtime UNKNOWN. Aucun test runtime/build/benchmark ; aucun code du jeu ni P2 modifié.
+
+## Addendum — Tranche 22 : capacités switch-in et prédiction Post-KO
+
+Le guide 1.07 et le document Post-KO ne donnent pas de règle reliant Intimidate, Trace, Download, météo ou terrains d'entrée au score du remplaçant. La bonne qualification est SILENT / UNKNOWN, et non « non utilisé ».
+
+Le Battle Planner secondaire calcule les scores à partir des vitesses, PV et dégâts du snapshot. Le chemin `predictAISwitchIn` → `scoreAISwitchIn` n'expose pas de projection des capacités d'entrée, de météo ou de terrain. Le chemin `performSwitch` charge le candidat, réinitialise ses boosts et appelle `applyEntryHazards`; ce dernier ne gère que les hazards et quelques exceptions, pas un ensemble complet d'effets switch-in. Les données d'espèces/capacités ne prouvent pas le déclenchement de ces effets dans le simulateur.
+
+Pour l'architecture, conserver classement, effets d'entrée et état post-entrée comme couches distinctes. Aucune conclusion runtime ne peut être tirée de l'absence de handler dans l'outil communautaire. Heavy-Duty Boots et Air Balloon ne figurent pas dans le handler hazards inspecté ; portée limitée à ce fichier. Aucun test moteur/build/benchmark, aucun code du jeu ni P2 modifié.
