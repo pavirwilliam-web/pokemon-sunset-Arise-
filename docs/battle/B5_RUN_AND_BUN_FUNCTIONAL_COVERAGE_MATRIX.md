@@ -1759,3 +1759,14 @@ Huit fiches sont ajoutées (RB-ENC-034 à RB-ENC-041) : Sidney, Phoebe, Glacia e
 **Couverture structurante :** hazards, météo neige, Aurora Veil, Trick Room, Follow Me, Fake Out, Tailwind, écrans, contrôle de vitesse, Shadow Tag, Illusion, statuts, multi-coups (Dragon Darts), priorités (Sucker Punch, Shadow Sneak, Extreme Speed), setup, attaques de zone, objets conditionnels (Power Herb, Custap, Room Service, Focus Sash) et Méga-Évolution.
 
 **Contrôle de cohérence :** les cartes standard et Double d'un même membre sont deux rencontres distinctes ; ne pas fusionner leurs sets ni déduire que le format de la carte standard est Double. Le cap 99 et les niveaux individuels 99/100 restent deux champs distincts. Les équipes et attaques sont des entrées de couverture, pas des décisions runtime.
+
+
+## 11.41 — Champion Wallace et état de couverture du corpus Boss (22 décembre 2026)
+
+Ajout de RB-ENC-042, Champion Wallace : cap 99, six Pokémon niveau 100. Équipe : Kyogre-Primal/Primordial Sea/Blue Orb, Barraskewda/Swift Swim/Choice Band, Goodra-Hisui, Palkia/Scope Lens/Focus Energy, Manaphy/Hydration/Tail Glow et Swampert-Mega/Swift Swim.
+
+**Couverture :** Primordial Sea, Swift Swim, Hydration, attaques potentiellement multi-cibles, Choice Band/Flip Turn, Curse/Rest, Focus Energy/Scope Lens, Tail Glow, Méga-Évolution et arbitrage météo/vitesse.
+
+**Format :** UNKNOWN ; aucun marqueur Double explicite sur la carte. **Cap/niveaux :** cap 99 distinct des niveaux 100 de toute l'équipe.
+
+**Périmètre du corpus :** le chiffre 436 décrit l'index complet des noms/fights de dresseurs, pas 436 cartes Boss. Les 42 fiches du registre couvrent les cartes Boss/partenaires publiées et les variantes de format/starter pertinentes ; elles ne constituent pas une transcription de tous les combats ordinaires. La couverture documentaire des Boss est désormais complète au regard de la liste Atlas consultée, mais la reconstruction runtime reste PARTIAL/OPEN : formule, scheduler, RNG, cibles, priorités, seuils et cumul non validés.
