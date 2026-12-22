@@ -34,3 +34,24 @@ Les cinq PNG suivants ont été récupérés depuis le dépôt, décodés et ouv
 | `status_icons.png` | 32 × 72 px | Bande verticale d'indicateurs de statut compacts. |
 
 Ces dimensions et apparences confirment qu'il s'agit de petites ressources graphiques à assembler. Elles ne suffisent pas à reconstituer le menu principal complet. La planche et les autres éléments du pack doivent être confrontés à la démo avant de décider des améliorations.
+
+
+## Adaptation tactile et cohérence des menus
+
+Les cinq PNG communs inspectés restent des composants isolés, pas un menu complet. Pour leur adaptation dans Sunset Arise :
+
+- Le curseur graphique doit être accompagné d'un état de focus visible qui ne dépend pas du survol souris.
+- Les lignes et icônes de catégorie doivent disposer de zones tactiles plus grandes que leur empreinte pixelisée.
+- Les commandes d'incrémentation utilisant `spinner_arrow.png` doivent aussi accepter une sélection directe ou une commande tactile compréhensible.
+- Les cadres de quantité doivent afficher les nombres sans rognage et rester lisibles en portrait comme en paysage.
+- Les icônes de statut doivent être accompagnées d'une explication accessible au toucher ou par sélection ; leur couleur seule ne doit pas porter toute l'information.
+- Les menus doivent conserver une navigation clavier/manette équivalente, avec retour et annulation explicites.
+- Les composants doivent partager les mêmes états visuels (normal, sélectionné, désactivé, focus, confirmation) sans inventer une fonction pour une icône dont le rôle n'est pas confirmé.
+
+## Mise à jour — démonstration Message Box et limites des captures
+
+La galerie [Feature Branches — Team Aqua's Asset Repo](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches) répertorie également la démonstration « SwSh Message Box ». La pièce jointe a été identifiée, mais son URL directe n'a pas pu être ouverte ni récupérée lors de cette passe. Elle ne doit donc pas être décrite comme visuellement inspectée.
+
+La même page référence les trois images de démonstration de chaque famille Résumé, Équipe et PC, ainsi qu'une démonstration Sac et une démonstration Message Box. Les liens directs Résumé/Équipe/PC testés lors des passes précédentes, et le lien Message Box testé ici, restent inaccessibles au lecteur/récupérateur. Les captures officielles de Sword/Shield restent des références séparées ; elles ne remplacent pas ces démonstrations.
+
+**Statut :** cinq PNG communs inspectés ; spécification tactile des composants communs ajoutée ; écran complet et démo Montmoguri non inspectés visuellement.
