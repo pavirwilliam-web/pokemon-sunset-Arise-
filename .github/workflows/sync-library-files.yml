@@ -1,0 +1,42 @@
+name: Synchroniser les fichiers physiques de la bibliothèque
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "assets/**"
+      - "scripts/library/sync_library_files.py"
+      - ".github/workflows/sync-library-files.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-library-files
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Copy resources into library sections
+        run: python scripts/library/sync_library_files.py
+      - name: Commit synchronized library copies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/
+          if git diff --cached --quiet; then
+            echo "No library changes to commit."
+          else
+            git commit -m "chore(library): mirror imported resource files"
+            git push
+          fi
