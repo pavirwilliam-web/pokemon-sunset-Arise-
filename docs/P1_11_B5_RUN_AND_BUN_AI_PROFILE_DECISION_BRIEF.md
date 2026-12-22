@@ -219,3 +219,16 @@ La feuille Google Sheets intitulée *Post-KO Switch-in AI* est accessible en lec
 Cas spéciaux publiés : Ditto reçoit +2 ; Wynaut et Wobbuffet reçoivent +2 s'ils ne sont ni plus lents que le Pokémon joueur ni mis K.-O. Le meilleur score est retenu ; en cas d'égalité, le premier Pokémon dans l'ordre de l'équipe est choisi.
 
 **Limites conservées :** cette feuille concerne le choix du remplaçant après K.-O. et ne définit pas à elle seule le filtre préalable de switch volontaire. Les seuils de dégâts en pourcentage, la méthode de calcul des dégâts entrants/sortants, les effets des doubles et les cas de roster non disponibles dans Sunset Arise ne sont pas suffisamment définis ici. Le barème est SOURCE_VERIFIED au niveau de la transcription de la feuille liée, mais reste à arbitrer pour son adoption dans les profils Sunset Arise.
+
+
+## 15. Décision propriétaire — P1-11-A (22 décembre 2026)
+
+**Réponse explicite du propriétaire : OUI.** Le deuxième profil, celui qui vise la fidélité à Run & Bun 1.07, doit connaître l'équipe complète du joueur dès le début du combat, comme Run & Bun.
+
+**Décision enregistrée :** P1-11-A = APPROVED_WITH_SCOPE pour le profil « Run&Bun-1.07-Documented-Fidelity » uniquement. L'information complète de l'équipe du joueur est accessible à ce profil dès l'initialisation du combat. Cette autorisation ne s'étend pas au profil inspiré, qui conserve la frontière d'information courante/révélée/explicitement accessible tant qu'une décision distincte ne l'autorise pas.
+
+**Limites inchangées :** cette décision porte sur la composition complète de l'équipe du joueur, pas sur les commandes futures, les choix non résolus, les tirages ou graines RNG, les résultats futurs, ni sur des données privées sans lien avec la composition de l'équipe. Elle ne modifie aucune règle de combat. P1-11-B (scouting additionnel/champs et événements) reste une décision distincte et ouverte. La règle doit être implémentée comme capacité d'information explicitement limitée au profil fidèle documentaire, avec traçabilité et tests d'absence de fuite vers le profil inspiré.
+
+**Portée de fidélité :** la décision rapproche le profil fidèle de la règle d'information publiée dans le guide Run & Bun ; elle ne transforme pas le guide en preuve du runtime original et ne permet toujours pas de revendiquer une reproduction exacte de celui-ci.
+
+P1.11 reste ouverte : les neuf arbitrages B5-DEC-01..09 et P1-11-B ne sont pas résolus par cette réponse. Aucun code, fixture de combat, benchmark ou test runtime n'est autorisé ou déclaré réalisé par cet enregistrement.
