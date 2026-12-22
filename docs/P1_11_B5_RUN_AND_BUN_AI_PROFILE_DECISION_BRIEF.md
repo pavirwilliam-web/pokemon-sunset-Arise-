@@ -640,3 +640,14 @@ Cinq cartes ajoutées : Aqua Admin Shelly Weather Institute, les trois variantes
 La couverture potentielle s'étend à Fake Out, Reversal/Focus Sash, Power Herb/Meteor Beam, hazards, Volt Switch, Helping Hand, Protect, attaques spread, priorité, météo/terrain, Storm Drain/Dry Skin/Swift Swim, Choice Scarf, Unburden/Flying Gem, U-turn, setup, Aromatherapy, soins et Méga-Évolution. Ces éléments indiquent des branches à auditer, pas les décisions effectivement prises par l'IA.
 
 **Progression :** dix-neuf cartes Boss détaillées sur 436 noms indexés annoncés ; extraction partielle. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Format, coordination double, scheduler, RNG et runtime demeurent inconnus hors marqueurs explicites. Aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
+
+
+## 47. Registre adversaire par adversaire — sixième tranche (22 décembre 2026)
+
+Cinq fiches ajoutées (RB-ENC-020 à RB-ENC-024) : les trois variantes Rival Lilycove, Aqua Leader Archie Mt. Pyre et Trainer Chelle partenaire tag. Les variantes Rival restent distinctes et leurs formats sont UNKNOWN, faute de marqueur explicite.
+
+La source étiquette Archie [Tag Battle] + [Boss] et Chelle [Tag Partner]. Le registre conserve la relation entre les deux lignes et les équipes distinctes. La source avertit que les colonnes ne sont pas ventilées par côté ; aucune distribution des Pokémon entre partenaires, aucune séquence d'actions et aucune politique de coordination ne sont inférées.
+
+Nouveaux cas de couverture : Dual Chop/Double Iron Bash/Triple Axel/Surging Strikes, Ice Shard, hazards, setup, soin, écrans, Protect/Detect, Sleep Powder, capacités réactives et Méga-Évolution. Ces données étendent le mapping de couverture, sans révéler les décisions runtime.
+
+**Progression :** vingt-quatre cartes Boss/partenaire détaillées sur 436 noms indexés annoncés ; extraction toujours partielle. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Tag Battle et Tag Partner sont des étiquettes source vérifiées, mais scheduler, répartition des côtés, ciblage et runtime restent UNKNOWN. Aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
