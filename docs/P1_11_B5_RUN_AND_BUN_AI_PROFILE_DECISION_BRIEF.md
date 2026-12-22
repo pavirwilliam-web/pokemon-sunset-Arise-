@@ -686,3 +686,14 @@ Huit cartes ajoutées (RB-ENC-034 à RB-ENC-041) : Sidney, Phoebe, Glacia et Dra
 La Ligue utilise le cap 99 hérité de Wallace ; plusieurs Pokémon sont niveau 100. Ces valeurs sont conservées séparément. Couverture élargie : hazards, météo neige, Aurora Veil, Trick Room, Follow Me, Fake Out, Tailwind, écrans, Shadow Tag, Illusion, statuts, Dragon Darts, priorités, setup, attaques de zone, objets conditionnels et Méga-Évolution.
 
 **Progression :** quarante-et-une fiches Boss/partenaire détaillées sur 436 noms indexés annoncés ; extraction partielle. Wallace reste à enregistrer. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Aucun comportement runtime n'est inféré des sets ; aucun Type 1, code, test moteur, fixture ou benchmark exécuté.
+
+
+## 51. Champion Wallace — dernière carte Boss de l'Atlas (22 décembre 2026)
+
+Ajout de RB-ENC-042, Champion Wallace. Cap 99, six Pokémon niveau 100 : Kyogre-Primal, Barraskewda, Goodra-Hisui, Palkia, Manaphy et Swampert-Mega. Le format reste UNKNOWN ; aucun marqueur Double n'est indiqué.
+
+Couverture ajoutée : Primordial Sea, Swift Swim, Hydration, attaques potentiellement multi-cibles, Choice Band/Flip Turn, Curse/Rest, Scope Lens/Focus Energy, Tail Glow, Méga-Évolution et interactions météo/vitesse.
+
+**Bilan de registre :** quarante-deux fiches Boss/partenaire couvrent désormais les cartes Boss publiées dans l'Atlas, y compris les variantes Rival, les lignes Tag Partner, les cartes standard/Double du Conseil 4 et Wallace. Les 436 noms désignent l'index de tous les dresseurs/fights, pas 436 Boss. La couverture des cartes Boss est documentaire ; elle ne signifie pas que les formules, le scheduler, le RNG, les cibles, les priorités, les seuils ou le runtime sont reconstruits ou validés.
+
+P1.11 reste ouverte : la phase d'analyse documentaire des cartes Boss est substantiellement complétée, mais P1-11-B et B5-DEC-01 à 09 ne sont pas clôturés. Aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
