@@ -106,3 +106,14 @@ Les neuf autres PNG du dossier `pokemon_storage/swsh/` ont été récupérés et
 ### Bilan visuel PC
 
 Les 11 PNG du dossier principal et les 20 PNG de wallpapers ont tous été ouverts : **31 PNG sur 31**. Les éléments sont des tuiles, bandes, icônes ou fragments de cadres ; aucun fichier isolé ne constitue un écran PC complet. Les dimensions sont petites et cohérentes avec une source pixel art à assembler, mais le découpage précis et les règles d'assemblage doivent être retrouvés dans la démo Montmoguri. La compatibilité web/Android reste à traiter séparément.
+
+
+## Contrôle fonctionnel de la démonstration Montmoguri (documentation source)
+
+La documentation de la branche PC confirme qu'il s'agit d'une reproduction de l'interface de stockage Sword/Shield. Elle précise que le stockage PC et le menu équipe sont prévus pour fonctionner ensemble, avec une fonction d'accès au mode « déplacer les Pokémon » depuis le menu équipe et un retour vers le menu équipe à la fermeture du PC lorsque cette option est activée.
+
+**Conséquence pour Sunset Arise :** retenir le parcours équipe → PC → retour équipe comme référence de navigation à évaluer. Sur téléphone, l'accès ne doit pas dépendre de la touche physique R utilisée par la configuration d'origine ; il faudra une commande tactile explicite. Le comportement précis des modes de déplacement et des boîtes devra être vérifié dans les captures de démonstration et ne doit pas être extrapolé des seuls PNG.
+
+La documentation source indique une compatibilité avec la branche master de pokeemerald-expansion, à jour vers 1.15.2. C'est une information sur la dépendance du projet GBA d'origine, pas une preuve de compatibilité navigateur/Android.
+
+Référence : https://github-wiki-see.page/m/montmoguri/pokeemerald-expansion/wiki/Sword-%26-Shield-Storage-System
