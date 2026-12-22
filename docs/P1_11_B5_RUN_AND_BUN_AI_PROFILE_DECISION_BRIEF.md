@@ -468,3 +468,19 @@ Le guide Croven 1.07 est très détaillé mais déclare explicitement ne pas êt
 La matrice B5 §11.18 définit l'inventaire de couverture, la fiche atomique de chaque règle, la hiérarchie des sources et l'ordre de recherche. La complétude sera évaluée par domaines et par preuves, pas par impression générale. Les règles resteront SOURCE_VERIFIED, SOURCE_PARTIAL, SOURCE_CONFLICT, INFERENCE_ONLY, UNKNOWN ou NOT_APPLICABLE. Les probabilités discrètes, filtres, additions, overrides, exclusions, cibles, partenaires et formats doivent être conservés séparément.
 
 **Engagement de méthode :** documenter chaque domaine immédiatement dans la matrice, le brief, l'audit P1.17 et le suivi de sous-phases. Le différentiel Type 1/Type 2 ne sera construit qu'après stabilisation suffisante de la référence et arbitrage du propriétaire. Recherche documentaire seulement à ce stade : aucun code, test moteur, benchmark ou fixture n'est autorisé par cette orientation.
+
+## 30. Première passe d'audit du code rnb-calc-ultimate (22 décembre 2026)
+
+IA2 a inspecté statiquement `SynchEleven/rnb-calc-ultimate/calc/src/ai.ts`, blob SHA `f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28`, 2 621 lignes. Le README affiche la version 2.4.3, crédite Croven pour la documentation IA 1.07 et décrit ce moteur comme une reconstruction communautaire. Il ne s'agit pas du runtime original certifié ; aucune exécution ni aucun test n'a été réalisé.
+
+**Constats de structure :**
+- Le moteur calcule une distribution de scores par combinaison cartésienne des dégâts, marque le meilleur dégât puis convertit cette branche en +6 (80 %) ou +8 (20 %).
+- Les bonus contextuels sont injectés dans la distribution selon leur taux ; le choix final porte sur le score maximal, avec partage égal entre moves ex æquo.
+- Branches retrouvées : K.-O., priorité, trapping, réduction de vitesse/attaques, hazards, protection, Imprison, Tailwind/Trick Room, Fake Out, soutien, terrains/écrans, Substitute, statut, setup, soin et moves spéciaux.
+- Le code est construit autour d'un défenseur joueur unique dans `generateMoveDist`; les TODO doubles sont nombreux.
+
+**Limites majeures explicitement reconnues :** multi-hit à mettre à jour ; K.-O. Explosion/Final Gambit/Rollout à retravailler ; critiques non résolues ; Tail Glow à tester ; Flame Charge/Sleep Talk sans consensus ; Shore Up non implémenté ; thaw/Truant non traités ; environ quinze TODO doubles (spread, réduction spread, Protect, Tailwind, Helping Hand, Trick Room, Hex/sommeil, Coaching, sélection générale) ; Post-KO switch-in AI et switch percentage absents du calculateur.
+
+**Comparaison au guide :** concordance de haut niveau sur plusieurs familles, mais aucune branche ne sera acceptée comme preuve du runtime par simple ressemblance. Le code communautaire sert à repérer les écarts et les cas limites. Ses bugs déclarés et TODO ne sont pas des règles de l'IA originale. Voir matrice B5 §11.19 pour le détail des branches, conditions et implications.
+
+**Décision :** aucune simplification du Type 1 n'est choisie sur cette seule base. Type 2 reste lié aux règles documentées et corroborées ; Type 1 sera un différentiel ultérieur. P1.11 reste ouverte.
