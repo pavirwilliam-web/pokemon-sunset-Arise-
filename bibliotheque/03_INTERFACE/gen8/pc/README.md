@@ -179,3 +179,8 @@ Constats visibles :
 **Pistes d'amélioration à confronter à Montmoguri :** vérifier si la démo reprend cette séparation en trois zones et si les composants importés permettent de préserver la lisibilité du panneau latéral. Sur téléphone, cette composition devra probablement devenir adaptative : grille prioritaire, panneau de détails repliable ou vue séparée, sans perdre le contexte de sélection.
 
 Cette capture officielle n'est pas la démo Montmoguri. Les trois images PC répertoriées dans la galerie restent non récupérées et non inspectées.
+
+
+## Registre complet des fichiers et compléments Pokémon Z
+
+La liste exhaustive des fichiers Galar de cette rubrique et les ressources Pokémon Z correspondantes sont centralisées dans [INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md](../../INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md). Les fichiers Z restent dans `assets/pokemon-z/interface/` ; ils sont référencés comme compléments de cette rubrique, sans déplacer ni dupliquer les sources. Les remarques de compatibilité présentes dans cette fiche sont conservées pour la phase ultérieure de conception des écrans et ne retirent aucun fichier du registre.
