@@ -503,3 +503,87 @@ Le guide annonce lui-même ne pas être exhaustif. Même après ce complément, 
 La reconstruction communautaire rnb-calc-ultimate ne ferme pas ces lacunes : son README et son code signalent eux-mêmes des TODO sur multi-coups, critiques, moves sacrificiels, Tail Glow, Flame Charge et de nombreuses branches doubles. Elle reste un recoupement secondaire, pas un oracle runtime.
 
 **Statut :** extraction documentaire offensive complémentaire ; aucune branche n'est adoptée pour Sunset Arise ; contenu des équipes/moves/talents/objets toujours CONTENT_PENDING ; règles Gen 9 et ordre RNG toujours à vérifier ; aucun test ou benchmark exécuté.
+
+
+### 11.10 Doubles — évaluation par cible, attaques de zone et synergies entre partenaires
+
+Cette passe complète les lignes RB-COV-DOUBLE-01 et RB-COV-NO-04..07. Elle sépare quatre objets : (1) le candidat move, (2) la cible possible, (3) les effets projetés sur le partenaire allié, et (4) la sélection finale parmi les couples move-cible. Les scores restent des observations de la transcription Run & Bun 1.07, pas des règles adoptées pour Sunset Arise.
+
+#### 11.10.1 Génération des couples move-cible
+
+Le résumé du guide indique qu'en double l'IA évalue chaque move sur chaque cible possible, puis choisit le couple move + cible au score maximal. L'évaluation n'est donc pas un score unique par move avec une cible choisie après coup.
+
+Conséquences fonctionnelles :
+- Chaque candidat est évalué contre chaque cible effectivement sélectionnable dans le format courant.
+- Les conditions propres à la cible (immunité, type, statut, capacité, PV, vitesse, historique et menace de K.-O.) sont évaluées dans le contexte de ce couple.
+- Les modificateurs liés au partenaire allié sont des entrées de contexte supplémentaires ; ils ne transforment pas la cible adverse en partenaire et ne doivent pas être appliqués à une cible incorrecte.
+- La sélection porte sur le score des couples admissibles. La règle documente le maximum, mais pas l'ordre d'énumération, le départage lorsqu'un même move atteint le maximum contre plusieurs cibles, ni la stabilité/reproductibilité des égalités.
+
+**SOURCE_VERIFIED (transcription) / OWNER_PENDING / GEN9_REVIEW.** La phrase de synthèse est présente dans les deux transcriptions ; elle ne prouve pas le code runtime.
+
+#### 11.10.2 Attaques de zone et modificateurs de réduction de statistiques
+
+Les deux transcriptions relient certains bonus doubles à des moves de zone :
+- Icy Wind et Electroweb : +1 additionnel en double dans leur branche de réduction de Vitesse, lorsque la branche spécialisée est applicable.
+- Les moves garantissant une baisse d'Attaque ou d'Attaque Spéciale (ex. Trop Kick / Skitter Smack) : +1 additionnel en double lorsque le move est spread.
+- Si le move est lui-même le meilleur dégât, les branches spécialisées de baisse décrites au §11.9 sont remplacées par le score meilleur dégât standard ; le bonus double doit suivre la condition de la branche, sans compter deux fois le score +6/+8.
+
+La documentation ne fournit pas une formule générale de « valeur de zone » applicable à toutes les attaques spread. Le +1 est lié aux familles citées et ne doit pas être propagé à Earthquake, Surf, Dazzling Gleam ou toute autre attaque de zone sans preuve move par move.
+
+#### 11.10.3 Effets de zone sur le partenaire — Earthquake / Magnitude
+
+La copie 904097426 décrit un modificateur propre à Earthquake/Magnitude selon l'exposition projetée du partenaire IA :
+- +2 si le partenaire ne sera pas touché, notamment parce qu'il n'est pas au sol ou utilise Magnet Rise et agit plus vite que l'utilisateur d'Earthquake ;
+- -10 si le partenaire sera touché et est de type Feu, Poison, Électrik ou Roche ;
+- -3 si le partenaire sera touché et n'appartient pas à ces types ;
+- pas de réduction dans le cas où le partenaire est immunisé à Earthquake (exemple explicite : Crobat).
+
+Ce passage évalue le coût allié de l'attaque de zone. Il ne remplace ni le calcul de dégâts contre les adversaires, ni la légalité Gen 9, ni les modificateurs propres à la cible. Le texte ne permet pas de généraliser les quatre types à toute attaque alliée, ni de déduire le traitement de toutes les immunités/capacités/objets. Le cas Magnet Rise dépend en outre de l'ordre effectif du tour et doit être vérifié par le moteur.
+
+**SOURCE_PARTIAL / GEN9_REVIEW / CONTENT_PENDING.** Cette branche n'est pas transcrite sous cette forme dans la copie 704690038 consultée ; absence de transcription ≠ contradiction numérique.
+
+#### 11.10.4 Synergies offensives dirigées vers le partenaire
+
+La copie 904097426 rapporte plusieurs interactions spéciales :
+- **Shadow Sneak / Aqua Jet / Ice Shard :** score total +12 si le partenaire de l'IA tient Weakness Policy et que le move est super efficace sur ce partenaire. Il s'agit d'une interaction volontaire de déclenchement d'objet allié, pas d'un ciblage adverse ordinaire.
+- **Fling :** si l'effet de l'objet lancé augmente la Vitesse de la cible et que le partenaire IA tient Weakness Policy, avec super efficacité sur le partenaire, score +12 ; si l'effet augmente la Vitesse mais que la condition Weakness Policy / super efficacité n'est pas remplie, score +9. Les détails du lancer, de la cible effective et du cumul avec d'autres scores ne sont pas entièrement précisés.
+- **Role Play :** +9 si le partenaire possède une capacité de la liste citée (Huge Power, Pure Power, Protean, Tough Claws) et que le lanceur n'en possède aucune ; sinon -20 / non utilisé.
+- **Coaching :** branche déjà recensée au §11.8 : base +6, augmentations selon les stages Attaque/Défense du partenaire sous +2, partenaire sans Contrary, et variation probabiliste d'environ +1 rapportée dans la transcription. Le score dépend donc de l'état du partenaire, pas uniquement du lanceur.
+
+Ces branches montrent que les doubles nécessitent une évaluation relationnelle entre deux Pokémon alliés. Elles ne permettent pas d'inférer une règle générique d'auto-ciblage ou d'activation d'objet pour tous les moves et talents.
+
+**SOURCE_PARTIAL / CONTENT_PENDING / GEN9_REVIEW.** Les interactions Shadow Sneak/Aqua Jet/Ice Shard, Fling et Role Play sont détaillées dans la copie 904097426 ; elles ne sont pas toutes présentes dans la transcription 704690038. Conserver cette différence comme couverture de source, sans fusion silencieuse.
+
+#### 11.10.5 Actions de soutien et compatibilité des choix alliés
+
+Helping Hand et Follow Me ont une base +6 dans les deux transcriptions. Le guide indique que l'IA ne les utilise pas si son partenaire choisit lui aussi ce move, ou s'il choisit un move de statut. Le filtre est une contrainte de compatibilité entre deux choix alliés ; il doit être évalué avant de classer le candidat de soutien. Il ne s'agit pas d'une simple pénalité numérique universelle.
+
+Coaching, Helping Hand et Follow Me ne partagent donc pas une même règle de coordination :
+- Coaching dépend des stages et de la capacité du partenaire ;
+- Helping Hand / Follow Me sont conditionnés par le type d'action choisi par le partenaire ;
+- le guide ne précise pas complètement si les choix sont évalués simultanément, séquentiellement ou via une réservation provisoire d'action.
+
+Le scheduler, la résolution des actions simultanées, l'ordre de priorité, les annulations et les changements d'état en cours de tour restent des dépendances moteur distinctes. Aucune précédence n'est inventée ici.
+
+#### 11.10.6 Switch volontaire en double — divergence explicite des transcriptions
+
+La copie 904097426 indique « Single Battles only » pour le switch volontaire et décrit un bug dans l'évaluation du second critère. La copie 704690038 ne porte pas la même restriction dans le passage correspondant. La copie 904097426 ajoute que les doubles ne switchent pas, sauf situations rares telles que Perish Song.
+
+Disposition IA2 :
+- Ne pas présenter le switch volontaire double comme une règle fiable ou générique.
+- Ne pas importer le bug décrit comme comportement à reproduire.
+- Garder la divergence de portée en SOURCE_CONFLICT jusqu'à arbitrage de la transcription/version retenue.
+- La décision ne modifie pas le Post-KO : le remplacement après K.-O. et le switch volontaire en cours de tour restent deux systèmes distincts.
+
+#### 11.10.7 Matrice des dépendances et probes sans oracle
+
+| Sujet | Ce que la source permet d'affirmer | Ce qui reste sans preuve |
+|---|---|---|
+| Cible | Évaluation par couple move-cible et sélection du score maximal. | Ordre d'énumération, égalités multi-cibles, départage et RNG. |
+| Zone | +1 sur des branches précises Icy Wind/Electroweb et baisses garanties spread. | Bonus universel spread ou valeur globale multi-cible. |
+| Earthquake/Magnitude | Modificateur selon l'exposition et le profil du partenaire. | Tous les types, immunités, capacités, objets, arrondis et timing Magnet Rise. |
+| Auto-déclenchement Weakness Policy | Interactions citées pour Shadow Sneak/Aqua Jet/Ice Shard et Fling. | Règle générique de déclenchement, séquence de résolution et cumul avec K.-O./meilleur dégât. |
+| Soutien | Helping Hand/Follow Me incompatibles avec certaines actions du partenaire ; Coaching dépend de ses stages. | Scheduler de choix, annulation, simultanéité et conflit entre deux supports. |
+| Switch volontaire | Une transcription limite aux combats simples ; l'autre n'a pas la même restriction. | Portée exacte dans le runtime original et exceptions doubles exhaustives. |
+
+**Statut :** §11.10 documente les règles de doubles effectivement présentes dans les transcriptions consultées et leurs lacunes. Les deux profils restent les seuls profils envisagés ; aucune règle n'est adoptée, aucun troisième niveau n'est créé. Contenu Sunset Arise, roster/movesets/objets/talents, décisions B5 et preuve runtime restent en attente. Aucun test, fixture exécutable, benchmark ou code moteur effectué.
