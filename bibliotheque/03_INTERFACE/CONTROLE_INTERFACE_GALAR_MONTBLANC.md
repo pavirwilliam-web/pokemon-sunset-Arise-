@@ -123,14 +123,37 @@ Le dépôt contient 4 fichiers dans cette famille :
 
 **Limite importante :** les trois PNG n'ont pas été visualisés pendant ce contrôle. Le classement repose uniquement sur la présence, les noms et les chemins des fichiers. Les dimensions, transparences, qualité, apparence et assemblage restent à vérifier.
 
+
+## Contrôle du menu commun — inventaire du dépôt
+
+Sixième lot : `assets/ui/galar/montmoguri/graphics/interface/` et son sous-dossier `swsh/`.
+
+Le dossier principal contient :
+- `std_menu.pal` : palette de couleurs au format source.
+
+Le sous-dossier `swsh/` contient 5 PNG :
+- `category_icons.png` : candidat pour les icônes de catégories ;
+- `cursor.png` : candidat pour le curseur de navigation ;
+- `quantity_frame.png` : candidat pour le cadre d'affichage des quantités ;
+- `spinner_arrow.png` : candidat pour les flèches d'un réglage à incrémentation ;
+- `status_icons.png` : candidat pour les icônes d'état.
+
+**Décision provisoire fondée sur les noms et chemins uniquement :** conserver ces cinq images comme candidates à l'examen. Elles pourraient servir à plusieurs menus communs (catégories, sélection, quantité, réglages et états), mais leur apparence, leur contenu exact, leurs dimensions et leur découpage n'ont pas encore été vérifiés. Ne pas présumer que les icônes couvrent tous les états ou toutes les catégories nécessaires au jeu.
+
+La palette `std_menu.pal` est une donnée de couleur issue du format source. Ne pas la charger directement comme ressource web/Android ; extraire ou reconstruire les couleurs dans notre propre pipeline graphique.
+
+**Limite importante :** les cinq PNG n'ont pas été visualisés pendant ce contrôle. Il s'agit d'un inventaire de présence et de noms de fichiers, pas d'une validation graphique.
+
+Pour Sunset Arise, le menu commun devra être reconstruit avec navigation clavier/manette et tactile, états de focus/sélection cohérents, textes français et zones tactiles adaptées au téléphone. Ces images ne constituent pas à elles seules un système de menus complet.
+
 ## Compatibilité technique
 
 | Format / famille | Résultat | Suite nécessaire |
 |---|---|---|
-| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC et résumé inventoriés sans inspection visuelle. | Examiner visuellement les PNG du PC, des wallpapers et du résumé : dimensions, transparence, découpage, qualité et cohérence. |
+| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC, résumé, dialogues et menu commun inventoriés sans inspection visuelle. | Examiner visuellement les PNG du PC, des wallpapers, du résumé, des dialogues et du menu commun : dimensions, transparence, découpage, qualité et cohérence. |
 | BIN | Données graphiques du moteur GBA source. | Ne pas charger directement dans navigateur/Android ; reconstruire ou convertir avec procédure documentée. |
 | PAL | Palettes de couleurs du moteur GBA source. | Extraire/reconstruire les couleurs dans le format de rendu du jeu. |
-| Sac / équipe / PC / résumé | Familles présentes ; sac et équipe inspectés visuellement, PC et résumé inventoriés par noms/chemins seulement. | Refaire logique et interactions dans notre interface ; terminer l'inspection visuelle. |
+| Sac / équipe / PC / résumé / dialogues / menu commun | Familles présentes ; sac et équipe inspectés visuellement, PC, résumé, dialogues et menu commun inventoriés par noms/chemins seulement. | Refaire logique et interactions dans notre interface ; terminer l'inspection visuelle. |
 | Polices | Chiffres et flèches présents. | Ce n'est pas une police complète ; contrôler les caractères français et choisir une police complète. |
 
 Conclusion technique : ressources graphiques utilisables comme références et sources à adapter ; pack non compatible « prêt à lancer » avec une application web/Android. Aucun script, plugin ou moteur de Montblanc n'est importé dans ce dossier de ressources.
@@ -147,7 +170,7 @@ Conclusion technique : ressources graphiques utilisables comme références et s
 ## Contrôle restant avant validation finale
 
 1. Examiner visuellement les PNG restants, en commençant par le PC et ses wallpapers.
-2. Continuer les contrôles par écran : résumé, dialogues, menu commun et HUD.
+2. Continuer les contrôles par écran : terminer l'inspection visuelle du PC, du résumé, des dialogues et du menu commun, puis contrôler le HUD.
 3. Déterminer précisément quelles planches sont conservées, adaptées ou écartées.
 4. Reconstituer les composants nécessaires sans dépendre du moteur GBA.
 5. Vérifier les écrans sur téléphone : lisibilité, zones tactiles et pixel-perfect scaling.
@@ -155,6 +178,6 @@ Conclusion technique : ressources graphiques utilisables comme références et s
 
 ## Statut
 
-**RÉFÉRENCE GALAR RETENUE — SAC ET MENU ÉQUIPE INSPECTÉS VISUELLEMENT — PC ET RÉSUMÉ INVENTORIÉS MAIS PAS ENCORE INSPECTÉS VISUELLEMENT — VALIDATION FINALE ET ADAPTATION WEB/MOBILE EN ATTENTE.**
+**RÉFÉRENCE GALAR RETENUE — SAC ET MENU ÉQUIPE INSPECTÉS VISUELLEMENT — PC, RÉSUMÉ, DIALOGUES ET MENU COMMUN INVENTORIÉS MAIS PAS ENCORE INSPECTÉS VISUELLEMENT — HUD ET VALIDATION FINALE EN ATTENTE.**
 
 Ce rapport ne certifie pas que chaque élément graphique est validé pour le jeu final.
