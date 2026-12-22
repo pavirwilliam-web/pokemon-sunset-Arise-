@@ -532,10 +532,10 @@ Les pages dédiées exposent des pièces jointes GitHub nommées pour les trois 
 
 ## Mise à jour — inspection directe des démonstrations du sac
 
-La page [Feature Branches — Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches) répertorie trois GIF de démonstration du sac Sword/Shield de Montblanc. Deux GIF ont été récupérés et ouverts directement pendant le contrôle du 22 décembre 2026.
+La page [Feature Branches — Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches) répertorie trois GIF de démonstration du sac Sword/Shield de Montblanc. Les trois GIF ont été récupérés et ouverts directement pendant le contrôle du 22 décembre 2026.
 
-Les deux démonstrations confirment visuellement la composition suivante : colonne verticale d'icônes de poches à gauche, nom de la poche active en haut, liste d'objets et quantités à droite, objet sélectionné et description dans un panneau inférieur. Les deux états ouverts montrent les poches « Items » et « Poké Balls ». Le troisième GIF est répertorié par la source, mais n'a pas été ouvert.
+Les deux démonstrations confirment visuellement la composition suivante : colonne verticale d'icônes de poches à gauche, nom de la poche active en haut, liste d'objets et quantités à droite, objet sélectionné et description dans un panneau inférieur. Les démonstrations montrent les poches « Items » et « Poké Balls », plusieurs sélections d'objets, les quantités et les descriptions correspondantes.
 
 **Conséquence :** la fiche gen8/sac/README.md a été complétée avec les observations directes et les adaptations tactiles à prévoir. Le nombre et le classement définitifs des poches restent à décider selon les objets/mécaniques de Sunset Arise ; l'exemple Sword/Shield n'est pas une décision automatique.
 
-**Limite :** deux GIF observés ne valident pas tous les états, l'assemblage pixel-perfect, ni la compatibilité web/Android. La comparaison de composition est maintenant engagée, mais le contrôle complet de la démonstration reste en cours.
+**Limite :** les trois GIF observés ne valident pas tous les états, l'assemblage pixel-perfect, ni la compatibilité web/Android. La comparaison de composition est maintenant engagée, mais le contrôle complet de la démonstration reste en cours.
