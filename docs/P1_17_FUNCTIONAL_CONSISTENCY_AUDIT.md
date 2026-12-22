@@ -559,3 +559,14 @@ La prédiction offensive repose sur des jets de dégâts aléatoires par attaque
 La documentation ne révèle pas la formule du jet, ses bornes RNG, l'ordre complet des modificateurs, la nature exacte des statistiques connues, l'accès initial aux objets adverses, ni la mise à jour des informations cachées. L'extension communautaire du calculateur juxtapose dégâts et scores IA, mais ne valide pas le runtime. Ces lacunes sont inscrites UNKNOWN dans la matrice §11.47.
 
 **Risque de cohérence :** mélanger données connues et état courant, considérer les objets adverses comme connus sans preuve, ou fusionner dégâts / KO / score final fausserait les décisions. Prévoir ces couches distinctes pour l'étude Sunset Arise ; aucune validation runtime, aucune B5-DEC clôturée, aucun code ou test moteur exécuté.
+
+
+### Addendum — code communautaire de prédiction IA : confrontation et limites (P1.11 tranche 16)
+
+Le dépôt `SynchEleven/rnb-calc-ultimate` contient un prédicteur communautaire `calc/src/ai.ts` (2 621 lignes, blob consulté `f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28`). Son README le présente comme calculateur / battle planner qui crédite le guide Croven ; ce n'est pas le code source du jeu. Le classer SECONDARY_IMPLEMENTATION, jamais SOURCE_RUNTIME.
+
+Le code consomme des résultats de calcul de dégâts et leur `damageRolls()`, construit des distributions, plafonne les dégâts aux PV courants de la cible, énumère les combinaisons de jets et détermine les meilleurs dégâts / égalités létales. Il ajoute ensuite des bonus probabilistes et déduit des checks K.-O./2HKO/3HKO depuis les meilleurs jets adverses. Il utilise aussi l'état courant et des options de contexte. Il représente les égalités finales par distribution de probabilité, ce qui modélise le tirage aléatoire décrit par le guide sans reproduire le générateur RNG du jeu.
+
+Le README reconnaît des limites : défauts sur certains statuts et bonus K.-O. de moves de baisse, multi-coups à compléter, checks Explosion/Final Gambit/Rollout à revoir, plusieurs moves incomplets, et couverture doubles largement TODO. Ces défauts ne doivent pas être attribués au runtime original. Une implémentation secondaire n'est ni une preuve d'exécution ni un oracle fiable sur les branches non finies.
+
+**Risque de cohérence évité :** confondre le modèle probabiliste d'un calculateur avec le comportement RNG du jeu ; considérer les résultats de dégâts pré-calculés comme une preuve de la formule runtime ; ou généraliser ses bugs à Run & Bun. Matrice B5 §11.48 et brief §58 séparent désormais preuve descriptive, implémentation secondaire et runtime inconnu. Aucun test/build/benchmark de ce dépôt ni test moteur exécuté ; P1.11 et les neuf décisions B5 restent ouvertes ; aucun code ou fichier P2 modifié.
