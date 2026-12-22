@@ -162,3 +162,20 @@ Cette spécification décrit les interactions à réaliser dans Sunset Arise. El
 - Règles d'accès à distance au PC selon le contexte de jeu.
 
 **Statut :** spécification tactile rédigée ; aucune interaction PC n'est encore implémentée ni testée dans un navigateur ou sur Android.
+
+
+## Comparaison visuelle avec la capture officielle Sword/Shield
+
+La capture officielle [Boxes SwSh — Bulbagarden Archives](https://archives.bulbagarden.net/wiki/File:Boxes_SwSh.png) a été ouverte en pleine résolution (1 280 × 720) et inspectée directement.
+
+Constats visibles :
+- colonne d'équipe à gauche, grille de stockage au centre et panneau d'informations détaillées à droite ;
+- nom de la boîte et flèches de navigation dans la partie supérieure ;
+- commandes de tri, modes de sélection et de jugement en haut ;
+- Pokémon sélectionné identifiable dans la grille par un repère visuel net ;
+- panneau latéral montrant nom, niveau, types, PV, statistiques, talent, objet tenu, capacités et marques ;
+- commandes contextuelles regroupées dans une barre noire en bas.
+
+**Pistes d'amélioration à confronter à Montmoguri :** vérifier si la démo reprend cette séparation en trois zones et si les composants importés permettent de préserver la lisibilité du panneau latéral. Sur téléphone, cette composition devra probablement devenir adaptative : grille prioritaire, panneau de détails repliable ou vue séparée, sans perdre le contexte de sélection.
+
+Cette capture officielle n'est pas la démo Montmoguri. Les trois images PC répertoriées dans la galerie restent non récupérées et non inspectées.
