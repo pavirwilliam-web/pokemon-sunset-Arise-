@@ -629,3 +629,14 @@ Vito ajoute priorité, Spore, setup, Technician/Bullet Seed, Gemmes et Aggron-Me
 Le format des deux cartes Vito et Maxie n'est pas explicitement renseigné. Il est interdit d'inférer le format à partir des attaques spread, du split ou du nombre de Pokémon. Flannery ne permet pas non plus de généraliser Double à tous les combats du split. La coordination partenaire/cible, le scheduler et le runtime restent à reconstruire.
 
 **Progression :** quatorze cartes Boss détaillées sur 436 noms de dresseurs indexés par Atlas ; extraction encore partielle. P1.11 reste ouverte ; aucun Type 1 ni validation pratique ; aucun code ou benchmark exécuté.
+
+
+## 46. Registre adversaire par adversaire — cinquième tranche (22 décembre 2026)
+
+Cinq cartes ajoutées : Aqua Admin Shelly Weather Institute, les trois variantes Rival Bridge Route 119 (Sceptile/Blaziken/Swampert) et Leader Winona (RB-ENC-015 à RB-ENC-019). Les équipes sont transcrites dans le registre avec leurs niveaux, capacités, objets, natures et attaques.
+
+**Résultat vérifié sur les marqueurs source :** les trois variantes Rival Route 119 sont explicitement [Double] + [Boss], donc Double SOURCE_VERIFIED pour chacune. Shelly et Winona ne portent pas de marqueur de format et restent UNKNOWN. Les variantes starter restent des alternatives séparées, sans fusion en roster composite.
+
+La couverture potentielle s'étend à Fake Out, Reversal/Focus Sash, Power Herb/Meteor Beam, hazards, Volt Switch, Helping Hand, Protect, attaques spread, priorité, météo/terrain, Storm Drain/Dry Skin/Swift Swim, Choice Scarf, Unburden/Flying Gem, U-turn, setup, Aromatherapy, soins et Méga-Évolution. Ces éléments indiquent des branches à auditer, pas les décisions effectivement prises par l'IA.
+
+**Progression :** dix-neuf cartes Boss détaillées sur 436 noms indexés annoncés ; extraction partielle. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Format, coordination double, scheduler, RNG et runtime demeurent inconnus hors marqueurs explicites. Aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
