@@ -1,0 +1,34 @@
+name: Générer les catalogues de données Pokémon Z
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: catalogues-pokemon-z
+  cancel-in-progress: false
+jobs:
+  catalogs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Générer les catalogues et contrôles PBS
+        run: python scripts/pokemon_z/build_data_catalogs.py
+      - name: Commit des catalogues
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/
+          if git diff --cached --quiet; then
+            echo "No catalog changes."
+          else
+            git commit -m "docs(pokemon-z): generate data catalogs and cross-checks"
+            git pull --rebase origin main
+            git push
+          fi
