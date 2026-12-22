@@ -163,6 +163,12 @@ Une fiche d'interaction est **documentée** lorsque les éléments applicables s
 
 **Important :** une fiche complète sur le plan documentaire ne signifie pas que le comportement est approuvé, équilibré, implémenté ou testé. Les champs non décidés au niveau global restent soumis aux arbitrages du §5.3 ; les détails de détection, de collision, d'interface et de persistance technique restent du ressort P2/P4/P5.
 
+### 5.2.3 Extraction des interactions concrètes depuis le scénario
+
+La bible propriétaire est intégrée dans `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md`. Une première extraction sourcée des interactions explicitement décrites est publiée dans `docs/P1_04_SCENARIO_INTERACTION_EXTRACTION.md`. Elle couvre notamment les audiences de Watson, les échoppes, les transferts définitifs de Pokémon à Cynthia, les soins au marché, les séquences de Dominants et les services de Mewcaf.
+
+Cette extraction est une cartographie de contenu, pas une nouvelle règle générale. Les interactions non exhaustivement décrites gardent leurs champs inconnus. En particulier, l'extraction signale une séquence du Coliseum à clarifier (retour/parler à Watson dans la décision canonique et lettre remise à Mewcaf dans le déroulé). Elle ne tranche aucun des arbitrages P1-04-A à H et ne modifie pas l'invariant B2 §1.4.
+
 ### 5.3 Décisions générales encore requises
 
 Aucune règle générale approuvée dans les sources contrôlées ne fixe actuellement :
