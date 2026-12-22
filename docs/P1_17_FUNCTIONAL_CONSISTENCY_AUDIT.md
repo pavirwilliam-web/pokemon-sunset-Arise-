@@ -623,3 +623,14 @@ Le classement Post-KO est documenté par scores +5/+4/+3/+2/+1/0/-1, avec Ditto 
 Une autre transcription signale un bug possible dans le test de viabilité des réserves (un candidat rapide ferait considérer à tort les suivants comme rapides). Ce point est conservé comme anomalie documentaire à vérifier, non comme vérité runtime.
 
 Conclusion : modéliser en étapes distinctes le déclencheur volontaire, la viabilité des réserves, le seuil PV, la probabilité, le classement Post-KO et le filtre final. Guide et document Post-KO = SOURCE_DOCUMENTED ; Battle Planner = SECONDARY_IMPLEMENTATION ; runtime = UNKNOWN. Aucun test moteur/build/benchmark ou validation runtime ; aucun code du jeu ni P2 modifié. P1.11 reste ouverte.
+
+
+## Addendum — Tranche 21 : sélection Post-KO vs effets d'entrée
+
+Le document Post-KO Run & Bun donne un score fondé sur vitesse, OHKO et comparaison des dégâts en pourcentage, sans indiquer explicitement que les hazards d'entrée sont simulés dans le classement. Le filtre de switch volontaire ne précise pas non plus si sa vérification OHKO/2HKO utilise les PV après hazards : ce point reste UNKNOWN.
+
+Dans le Battle Planner communautaire, `predictAISwitchIn` calcule les scores avant hazards. `performSwitch` applique ensuite `applyEntryHazards` au Pokémon choisi. Le simulateur implémente Stealth Rock, Spikes, Toxic Spikes et Sticky Web, avec Magic Guard comme immunité globale dans ce handler ; les autres conditions sont simplifiées. Focus Sash est géré dans une fonction de simulation de dégâts distincte, non appelée par le score Post-KO observé. Sturdy n'est pas intégré à ce score.
+
+Ce constat décrit uniquement l'outil secondaire. Il ne permet pas de conclure que Run & Bun sélectionne ses remplaçants sans anticiper les hazards. Recommandation de modélisation : séparer sélection/score du candidat et simulation des effets d'entrée, en laissant l'intégration prédictive des hazards en attente de preuve primaire.
+
+SOURCE_DOCUMENTED pour les scores ; documentation silencieuse sur l'intégration hazards ; SECONDARY_IMPLEMENTATION pour le Battle Planner ; runtime UNKNOWN. Aucun test runtime/build/benchmark ; aucun code du jeu ni P2 modifié.
