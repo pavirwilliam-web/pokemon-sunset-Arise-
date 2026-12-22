@@ -243,3 +243,15 @@ Les branches cibles explicitement transcrites incluent Fake Out (Shield Dust/Inn
 En double, le contexte du partenaire allié reste distinct de la cible adverse. La transcription ne décrit ni le générateur complet de cibles, ni les égalités d'un même move contre plusieurs cibles, ni le scheduler allié, ni les changements de cible après K.-O./redirection. P1-11-A ne donne connaissance que de l'équipe complète au début pour le profil fidèle, pas des choix futurs ; le profil inspiré ne reçoit pas cette connaissance complète.
 
 Contrôle de cohérence : aucun conflit avec la décision P1-11-A ni avec les règles déjà documentées en §11.10–11.12. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Roster/movesets/objets/talents Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
+
+
+
+### Addendum P1.11 — égalités de score et frontière sélection/exécution (22 décembre 2026)
+
+La matrice B5 §11.14 et le brief P1.11 §24 consignent la règle publiée : retenir le score maximal et choisir aléatoirement parmi les candidats ex æquo au maximum ; en double, comparer les couples move-cible possibles. La preuve s'arrête à cette formulation. Elle ne démontre ni tirage uniforme, ni algorithme RNG, ni indépendance/corrélation avec les tirages de scoring, ni neutralité de l'ordre d'énumération.
+
+Contrôle de cohérence : le départage Post-KO par ordre d'équipe est une règle distincte de sélection du remplaçant et ne doit pas être appliqué aux égalités de moves. L'évaluation de couples move-cible ne prouve pas une optimisation conjointe des choix de deux acteurs alliés. Le guide ne donne ni ordre de réservation des commandes, ni simultanéité, ni scheduler d'exécution, ni politique de recalcul après K.-O./redirection.
+
+Les deux profils gardent leur frontière d'information approuvée : la connaissance de l'équipe complète du joueur au début est limitée au profil fidèle et n'autorise pas l'accès aux commandes futures ou au RNG caché. Aucun arbitrage de départage, modèle de simultanéité ou ordre d'exécution n'est proposé comme règle acquise.
+
+P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Roster/movesets/objets/talents Sunset Arise toujours CONTENT_PENDING. Aucun fichier P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
