@@ -3,7 +3,7 @@
 **Projet :** Pokémon Sunset Arise  
 **Responsable de préparation :** IA2 — P1  
 **Date de consolidation :** 21 décembre 2026  
-**Statut :** demandes préparées ; aucune option ci-dessous n'est approuvée par ce document.
+**Statut :** registre consolidé ; les décisions explicitement approuvées sont signalées comme telles et les autres demandes restent ouvertes.
 
 ## 1. Objet et règles de lecture
 
@@ -52,12 +52,12 @@ La spécification distingue dialogue/PNJ, service, objet/décor, passage, obstac
 
 ## 4. Décision P1.11 — informations accessibles à l'IA adverse
 
-B5 §1.4 est harmonisé avec §§8.2 et 10 : la connaissance complète préalable de l'équipe du joueur est une option avancée proposée, inactive par défaut.
+B5 §1.4 est harmonisé avec §§8.2 et 10. La décision P1-11-A du 22 décembre 2026 remplace l'état conservatoire antérieur pour le seul profil fidèle documentaire.
 
-| ID | Décision attendue | Choix à confirmer | État en attendant |
+| ID | Décision | Choix / portée | État |
 |---|---|---|---|
-| P1-11-A | Connaissance préalable de l'équipe complète | Interdite ; autorisée à certains profils ; autorisée seulement après scouting/événement explicite ; autre politique. | L'IA utilise uniquement les informations courantes, révélées ou explicitement accessibles. |
-| P1-11-B | Étendue du scouting | Aucune donnée supplémentaire ; espèces seulement ; équipe complète ; champs précis définis par scénario. | Aucun scouting n'est supposé. |
+| P1-11-A | Connaissance préalable de l'équipe complète | Le profil `Run&Bun-1.07-Documented-Fidelity` connaît la composition complète de l'équipe du joueur dès le début du combat ; le profil `Run&Bun-Inspired` ne reçoit pas cet accès par cette décision. | **APPROVED_WITH_SCOPE** — décision propriétaire du 22-12-2026. |
+| P1-11-B | Étendue du scouting additionnel | Aucune donnée supplémentaire ; espèces seulement ; équipe complète ; champs précis définis par scénario/événement. | **À arbitrer** — aucun scouting additionnel n'est supposé. |
 
 **Impact :** équité et difficulté tactique. Cela ne modifie pas les règles de combat ni ne permet d'accéder aux commandes futures ou aux tirages cachés.
 
