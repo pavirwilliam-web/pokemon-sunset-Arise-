@@ -1,0 +1,141 @@
+# Matrice fonctionnelle de couverture Run & Bun 1.07 — B5 / P1.11
+
+**Projet :** Pokémon Sunset Arise  
+**Responsable :** IA2 — P1 (règles et comportements fonctionnels)  
+**Date :** 22 décembre 2026  
+**Statut :** audit fonctionnel documentaire V1 ; aucune branche ni valeur n'est adoptée par simple présence dans le guide.  
+**Sources principales :**
+- `docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md` — spécification fonctionnelle B5.
+- `docs/architecture/B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md` §§8–9 et 17 — transcription et analyse technique P2.
+- `docs/architecture/B5_RUN_AND_BUN_FIXTURE_CROSSWALK.md` §§8–11 — couverture candidate des fixtures P2.
+- Guide public *Pokémon Run and Bun (1.07) AI document*, attribution Croven ; deux transcriptions Scribd traitées comme une seule source non exhaustive.
+
+## 1. Objet et règle de lecture
+
+Cette matrice fait le lien entre les branches documentées du guide 1.07, les règles fonctionnelles B5 et les vérifications à préparer pour Sunset Arise. Elle sert à décider **quoi couvrir**, **sous quelles conditions**, et **ce qui reste inconnu**. Elle ne remplace ni la trace de calcul P2, ni le crosswalk des fixtures, ni les règles Gen 9 du moteur.
+
+Les trois couches doivent toujours rester distinctes :
+
+1. **Éligibilité / légalité :** l'action est-elle disponible, autorisée par les PP, le statut, les effets, la cible, le format et les règles de combat ?
+2. **Utilité / évaluation :** si elle est légale, quelle branche tactique s'applique, avec quel score de base, modificateurs, probabilités et éventuelles exclusions ?
+3. **Classement / sélection :** comment comparer les actions légales, gérer les égalités et soumettre le choix à l'autorité de combat ?
+
+Un score élevé ne rend jamais une action légale. Un score de base n'annule pas un filtre d'inutilité. Une branche à -20 ou « never used » doit être identifiée comme exclusion/score dissuasif selon le sens exact du passage, sans supposer que tous les -20 sont juridiquement identiques à un filtre de légalité.
+
+## 2. Statuts utilisés
+
+| Statut | Signification |
+|---|---|
+| SOURCE_VERIFIED | La règle/valeur est visible dans la transcription publique consultée ; cela ne prouve pas le runtime. |
+| SOURCE_PARTIAL | La famille est documentée, mais une ou plusieurs conditions, exceptions ou interactions restent incomplètes. |
+| SOURCE_CONFLICT | Les transcriptions divergent ; ne pas fusionner les versions. |
+| CONTENT_PENDING | Présence dans le roster, les équipes, les moves, talents, objets ou rencontres Sunset Arise non vérifiée. |
+| OWNER_PENDING | Choix fonctionnel réservé au propriétaire ; aucune adoption. |
+| GEN9_REVIEW | La règle de combat Gen 9 ou son interaction doit être validée par la spécification/moteur faisant autorité. |
+| NOT_APPLICABLE_CONTENT | À attribuer seulement après preuve que la mécanique est absente du contenu retenu. |
+
+Les statuts peuvent se cumuler. SOURCE_VERIFIED ne signifie ni OWNER_APPROVED, ni CONTENT_VERIFIED, ni ENGINE_READY.
+
+## 3. Matrice des branches offensives et moves spéciaux
+
+| ID | Move / famille | Branche publiée dans le guide 1.07 | Éligibilité / filtre à garder séparé | Cumul et sélection | Gaps / vérification Sunset Arise |
+|---|---|---|---|---|---|
+| RB-COV-ATK-01 | Attaques génériques | Meilleur dégât +6 (80 %)/+8 (20 %) ; K.-O. lent +9/+11 ; K.-O. rapide +12/+14 selon les règles publiées. | PP, blocage, cible/format, immunité, statut empêchant d'agir et autres règles du moteur avant scoring ; filtre de move inutile distinct. | Distribution conservée, pas remplacée par son espérance ; exceptions de moves hors jet standard à isoler. | Opérateurs exacts vitesse/priorité, ordre de cumul et présence des attaques à confirmer. SOURCE_VERIFIED / CONTENT_PENDING / OWNER_PENDING (B5-DEC-03). |
+| RB-COV-SP-01 | Pursuit | +10 si K.-O. ; sans K.-O., +10 sous 20 % PV ; +8 à 50 % sous 40 % ; +3 additionnel si IA plus rapide. | Move disponible, cible valide, état de la cible et conditions propres au move. | Exemple lent +13 (bonus spécial +10 et K.-O. lent +3) attesté ; meilleure attaque et cumul rapide non résolus. | Ne pas inventer de total rapide ni double-compter +3 vitesse. Vérifier compatibilité Gen 9 et disponibilité. SOURCE_PARTIAL / CONTENT_PENDING. |
+| RB-COV-SP-02 | Sucker Punch | -20 avec 50 % si Sucker Punch a été utilisé au tour précédent, que l'essai précédent ait réussi ou échoué. | La légalité/condition normale du move reste au moteur ; historique d'utilisation est un critère d'évaluation distinct. | Tirage conditionnel distinct ; ne pas conditionner à la réussite passée. | Définition de l'historique conservé et portée du tirage à clarifier. SOURCE_VERIFIED / GEN9_REVIEW. |
+| RB-COV-SP-03 | Fell Stinger | Si Attaque non maximale et K.-O. : total spécial +21/+23 (rapide) ou +15/+17 (lent). Sinon attaque ordinaire. | Vérifier le K.-O. et le stage d'Attaque avant d'entrer dans la branche spéciale. | TOTAL_SPECIAL : ne pas ajouter automatiquement meilleur dégât ou bonus générique de K.-O. | Disponibilité du move/roster et interaction exacte des stages Gen 9. SOURCE_VERIFIED / CONTENT_PENDING. |
+| RB-COV-SP-04 | Future Sight | Score spécial +8 si IA plus rapide que la cible et elle-même mise K.-O. par la cible ; +6 autrement. | Cible différée, état du tour, et légalité du move gérés par moteur. | Bonus spécial explicitement additif aux bonus génériques K.-O. ; ne pas confondre K.-O. différé et immédiat. | Simulation différée, switch de cible et état futur non entièrement décrits. SOURCE_PARTIAL / GEN9_REVIEW. |
+| RB-COV-SP-05 | Relic Song | Meloetta forme de base : +10 ; forme Pirouette : -20 / non sélectionnée. | Forme exacte et conditions normales d'utilisation. | Bonus spécial additif au K.-O. générique selon guide. | Espèce/forme/move dans roster Sunset Arise à confirmer. SOURCE_VERIFIED / CONTENT_PENDING. |
+| RB-COV-SP-06 | Rollout | +7 fixe. | Légalité normale du move ; branche spéciale de score indépendante. | EXCLUSION du jet meilleur dégât et des vérifications génériques K.-O. citées ; pas de +6/+8 ni bonus K.-O. automatique. | Vérifier disponibilité et interactions de verrouillage Gen 9. SOURCE_VERIFIED / CONTENT_PENDING. |
+| RB-COV-SP-07 | Explosion / Self-Destruct / Misty Explosion / Final Gambit | Certaines branches sacrificielles sont décrites ; la trace précise que les scores complets d'Explosion/Final Gambit ne sont pas spécifiés dans les passages contrôlés. | Immunités, dernier Pokémon, cible, effets de zone et règles de sacrifice avant score. | Ne pas déduire le score d'Explosion/Final Gambit de Rollout ou d'une autre branche. | Seuils PV et variantes de Memento divergent entre transcriptions ; SOURCE_CONFLICT pour détails concernés. SOURCE_PARTIAL / SOURCE_CONFLICT. |
+| RB-COV-SP-08 | Counter / Mirror Coat | Base +6 ; bonus +2 dans certaines conditions de survie / sets adverses purs ; pénalité -20 si menace K.-O. sans Sturdy/Sash ; pénalités -1 à 25 % pour vitesse et présence d'attaques de statut dans les branches décrites. | Type de dégâts entrant, set physique/spécial pur, PV, Sturdy/Sash actif, menace et cible. | Branches probabilistes potentiellement cumulatives, mais ordre et indépendance inconnus. | Set mixte ne doit pas être traité comme pur ; calcul entrant et RNG à vérifier. SOURCE_PARTIAL / CONTENT_PENDING. |
+| RB-COV-SP-09 | Shell Smash | Base +6 ; cible incapacitated +3 ; survie après baisse +2 ou -2 ; -20 si stages offensifs déjà trop élevés selon les conditions décrites. | Vérifier capacité d'agir de la cible, stages actuels, menaces après baisse et White Herb. | Évaluer l'état projeté après les baisses, et l'objet si activable. | Interaction exacte de l'ordre Gen 9 et cas limites de stages. SOURCE_PARTIAL / GEN9_REVIEW. |
+| RB-COV-SP-10 | Belly Drum | Cible incapacitated +9 ; sinon +8 si l'IA survit, +4 sinon. | Vérifier coût en PV et condition de réussite du move avant le score. | Inclure Sitrus Berry uniquement si réellement détenue et déclenchable ; état projeté après soin. | Interaction objets/anti-soin et survie exacte à vérifier. SOURCE_PARTIAL / GEN9_REVIEW. |
+| RB-COV-SP-11 | Agility / Rock Polish / Autotomize | +7 si IA plus lente ; -20 sinon. | Vérifier stages, plafonds et possibilité de tirer profit de l'accélération. | Le score ne remplace pas la règle de vitesse Gen 9. | Opérateur de vitesse et utilité réelle en double à confirmer. SOURCE_VERIFIED / GEN9_REVIEW. |
+| RB-COV-SP-12 | Memento | Scores spéciaux distincts dans une transcription ; autre copie le regroupe avec les moves sacrificiels. | Cible affectable, état du dernier Pokémon, effet réel de baisse et légalité. | Ne pas choisir une valeur fusionnée : divergence de source non résolue. | SOURCE_CONFLICT ; décision de fidélité exige une source/version clarifiée. |
+| RB-COV-SP-13 | Moves prioritaires / attaques à conditions (ex. Fake Out) | Des branches sont mentionnées dans les repères du guide, mais leur barème complet n'est pas reconstitué dans la synthèse contrôlée. | Priorité, tour d'entrée, cible, immunités et conditions du move relèvent du moteur. | Ne pas inventer de score ou de bonus depuis la seule présence dans la liste. | Relecture source move par move et validation contenu requises. SOURCE_PARTIAL / CONTENT_PENDING. |
+
+## 4. Matrice des actions non offensives
+
+| ID | Famille / actions | Score ou règle publiée | Éligibilité / filtre préalable | Interactions et couches à conserver | Gaps / vérification |
+|---|---|---|---|---|---|
+| RB-COV-NO-01 | Protect / King's Shield | Base +6 ; pénalités d'état/historique ; répétition décrite avec refus probabiliste 50 % après usage précédent et refus après deux tours consécutifs dans le passage résumé. | Effet activable, menace réellement bloquée, dégâts résiduels ; exclusion si dégâts secondaires entraînent K.-O. dans les conditions décrites. | Historique de protection, présence/statut, menaces, effet spécifique de King's Shield séparés. | Conditions complètes et distinction Protect/King's Shield à relire ; SOURCE_PARTIAL / GEN9_REVIEW. |
+| RB-COV-NO-02 | Stealth Rock / Spikes / Toxic Spikes | Premier tour : +8 (25 %)/+9 (75 %) ; tours ultérieurs +6/+7 ; réduction rapportée de 1 si couche pertinente déjà présente. | Effet pas déjà posé à saturation ; cible et équipe adverse pertinentes ; possibilité de pose. | Valeur marginale, premier tour, couches et utilité des remplaçants adverses distincts. | Nombre de couches et réduction exacte à confirmer ; roster et hazards Gen 9. SOURCE_VERIFIED / CONTENT_PENDING. |
+| RB-COV-NO-03 | Sticky Web | Premier tour +9 (25 %)/+12 (75 %) ; ensuite +6/+9. | Terrain et cibles de réserve pertinentes ; immunités/effets d'entrée. | Barème distinct, ne pas réutiliser celui des autres hazards. | Disponibilité du move et pertinence du roster. SOURCE_VERIFIED / CONTENT_PENDING. |
+| RB-COV-NO-04 | Tailwind | +9 si IA ou partenaire plus lent qu'un Pokémon joueur actif ; sinon +5. | Combat double et effet non déjà actif/utile. | Vitesses effectives et deux actifs ; partenaire intégré à l'évaluation. | Portée exacte du test et durée restante à valider. SOURCE_VERIFIED / GEN9_REVIEW. |
+| RB-COV-NO-05 | Trick Room | +10 si IA ou partenaire plus lent qu'un joueur actif ; sinon +5 ; -20 si déjà actif. | Format, état du terrain, durée et utilité pour les deux équipes. | Vérifier ordre réel, priorité, vitesses effectives et redondance. | Ordre de conditions et cas d'égalité non établis. SOURCE_VERIFIED / GEN9_REVIEW. |
+| RB-COV-NO-06 | Helping Hand / Follow Me | Base +6. | Double uniquement ; refuser si partenaire choisit aussi l'action incompatible ou si la combinaison n'a pas de sens selon le filtre publié. | Évaluer la paire d'actions, la cible, la redirection et l'ordre de résolution. | Interaction précise du scheduler et des cibles. SOURCE_PARTIAL / CONTENT_PENDING. |
+| RB-COV-NO-07 | Coaching | Base +6 ; ajustements selon stages Attaque/Défense du partenaire sous +2 ; +1 aléatoire rapporté ~80 %. -20 hors double ou partenaire Contrary. | Double, partenaire présent, capacité compatible, move légal. | Score du partenaire et état des stages ; pas d'évaluation isolée du lanceur. | Arrondis, plafonds et interactions de capacités. SOURCE_VERIFIED / GEN9_REVIEW. |
+| RB-COV-NO-08 | Paralysie (Thunder Wave, Stun Spore, Glare, Nuzzle) | +8 si la paralysie modifie l'ordre de vitesse ou active une synergie décrite ; sinon +7 ; pénalité probabiliste mentionnée. | Immunité, statut existant, terrain/talent et effet applicable. | Distinguer le statut applicable du bonus tactique et du tirage. | Détails de probabilité/conditions selon moves ; SOURCE_PARTIAL. |
+| RB-COV-NO-09 | Toxic | Base +6 ; branche conditionnelle rapportée ~38 % sans K.-O. avec cible empoisonnable au-dessus de 20 % PV ; bonus +1/+2 selon synergie ; ~62 % sans bonus correspondant. | Cible empoisonnable, statut absent, effet non bloqué. | Filtre d'éligibilité avant le tirage ; ne pas additionner une synergie si poison impossible. | Seuil strict, divergence Venoshock/Venom Drench/Hex/Merciless entre copies ; SOURCE_CONFLICT / CONTENT_PENDING. |
+| RB-COV-NO-10 | Will-O-Wisp / brûlure | Base +6 ; ~37 % des évaluations avec conditions d'attaques physiques adverses et/ou Hex, bonus jusqu'à +1 par condition ; pénalité -1 à 50 % décrite. | Cible brûlable, statut absent, immunités et protections. | Bonus et pénalité probabilistes séparés ; pas de double comptage. | Conditions détaillées et ordre RNG. SOURCE_PARTIAL / GEN9_REVIEW. |
+| RB-COV-NO-11 | Sommeil non offensif | Base +6 ; branche 25 % pouvant ajouter jusqu'à +3 selon conditions/synergies. | Cible pouvant être endormie ; statut/terrain/talent applicables. | Éligibilité, synergie, tirage et score final séparés. | Conditions complètes de la branche à confirmer. SOURCE_PARTIAL. |
+| RB-COV-NO-12 | Setup général / boosts | Règle dissuasive -20 si cible peut mettre l'IA K.-O. (exceptions Sturdy/Sash selon source), et -20 contre Unaware avec exceptions explicites. | Move disponible, stages non plafonnés, capacité d'exploiter le boost et survie. | État projeté après boost, menaces, catégorie de move et exceptions propres. | Ne pas fusionner les branches offensives/défensives spécialisées ; SOURCE_PARTIAL. |
+| RB-COV-NO-13 | Taunt | +9 dans des cas décrits (notamment empêcher Trick Room, Aurora Veil ou Defog) ; +5 sinon. | Cible capable d'être affectée et effet adverse effectivement pertinent. | Identifier la menace précise que Taunt neutralise. | Deuxième condition et liste des moves cibles à contrôler sur passage complet. SOURCE_PARTIAL. |
+| RB-COV-NO-14 | Encore | +7 si IA plus rapide et move adverse encouragé ; si plus lente +6 (50 %)/+5 (50 %). | Dernier move connu, cible non déjà sous Encore et conditions de sortie. | Dépend de l'historique révélé, jamais de la commande future non résolue. | Liste des moves encouragés non exhaustive ; SOURCE_PARTIAL. |
+| RB-COV-NO-15 | Destiny Bond | +7 (~81 %)/+6 (~19 %) si rapide et menacé ; +5/+6 à 50/50 si lent. | Move utilisable, menace K.-O., historique/état Destiny Bond. | Vitesse, menace et tirage distincts. | Corrélation RNG et conditions exactes à clarifier. SOURCE_PARTIAL. |
+| RB-COV-NO-16 | Sacrifice / Final Gambit / Explosion / Memento | Seuils PV rapportés (<10, <33, <66 %) ; Memento a des scores distincts divergents ; les scores complets de certains moves ne sont pas disponibles. | Cible, immunité, dernier Pokémon, survie et effet réel. | Filtre de sécurité séparé des scores ; ne pas inférer un score universel. | Opérateurs de seuil et divergences source. SOURCE_CONFLICT / SOURCE_PARTIAL. |
+| RB-COV-NO-17 | Récupération / Recover / Rest / soins météo | Prédicat « Should AI Recover » distinct du score : Recover +7 si utile, +5 sinon ; PV max -20, à partir de 85 % -6 ; Rest +8/+7/+5 selon utilité et conditions. Rendements projetés 50 %, météo ~67 %, Rest 100 %. | Soin possible, pas Toxic dans la condition décrite, comparaison dégâts entrants/soin et survie avant effet. | Prédicat, score d'action, statut, météo, vitesse et effets d'objet séparés. | Frontières 40/50/66/70/85 %, arrondis et branches de soin solaire sans oracle. SOURCE_PARTIAL. |
+| RB-COV-NO-18 | Switch volontaire | Filtre décrit : moves inutiles, remplaçant survivant, actif non sous 50 % PV, puis chance de switch 50 %. Le guide précise « single battles only » dans une transcription. | Action de switch légale, remplaçant valide, entrée sûre et règles du format. | Ce filtre n'est ni le score d'attaque ni le Post-KO ; les trois mécanismes restent distincts. | Détails/bugs et variantes de copie ; pas de switch volontaire générique en double. SOURCE_PARTIAL / SOURCE_CONFLICT. |
+| RB-COV-NO-19 | Imprison / Baton Pass / Substitute / écrans / terrains / autres soutiens | Présence et exemples dans les repères du guide ; la couverture de certaines branches n'est pas entièrement transcrite dans les résumés vérifiés. | Conditions propres à chaque move, cible, terrain, état et format. | Fiche dédiée par move si présent ; ne pas hériter automatiquement du +6 générique. | Extraction source complète et roster à confirmer. SOURCE_PARTIAL / CONTENT_PENDING. |
+
+## 5. Remplacement après K.-O. et sélection
+
+| ID | Système | Règle publiée | Filtre distinct | Gaps |
+|---|---|---|---|---|
+| RB-COV-POSTKO-01 | Choix du remplaçant | Barème Post-KO publié : +5/+4/+3/+2/+1/0/-1 selon vitesse, K.-O., survie et comparaison des dégâts en pourcentage ; Ditto +2 ; Wynaut/Wobbuffet +2 sous conditions ; égalité par ordre d'équipe. | Remplaçants K.-O., déjà actifs ou interdits exclus avant classement ; autorité de combat décide du remplacement légal. | Seuils dégâts %, calcul dégâts entrants/sortants, roster et format double à arbitrer. OWNER_PENDING (B5-DEC-05/06). |
+| RB-COV-TIE-01 | Égalité des scores d'action | Guide décrit un tirage aléatoire parmi les actions au score maximal. | Seules les actions déjà légales et maximales sont départagées. | Ordre exact des tirages, indépendance et politique de reproductibilité Sunset Arise à arbitrer. OWNER_PENDING (B5-DEC-09). |
+| RB-COV-DOUBLE-01 | Couples d'action-cible en double | Le guide décrit l'évaluation des actions sur les cibles possibles ; B5 Sunset Arise exige l'évaluation conjointe des actions des deux alliés. | Format double déclaré ; légalité de chaque cible/action et dommages alliés gérés par moteur. | Politique de switch double, redirection, cibles de zone et scheduler à valider. OWNER_PENDING (B5-DEC-08) / GEN9_REVIEW. |
+
+## 6. Couverture de la frontière d'information
+
+Décision propriétaire P1-11-A enregistrée le 22 décembre 2026 : le profil **Run&Bun-1.07-Documented-Fidelity** connaît la composition complète de l'équipe du joueur dès le début du combat. Cette autorisation est limitée à ce profil. Le profil inspiré conserve les informations courantes, révélées ou explicitement accessibles.
+
+Cette autorisation ne comprend pas les commandes futures/non résolues, la graine RNG, les tirages cachés, les résultats futurs ou des données privées sans lien avec la composition de l'équipe. P1-11-B (scouting additionnel, champs, déclencheur et durée) reste ouvert. Les données de l'équipe complète ne doivent pas être confondues avec une permission générale de lire toutes les données privées de la sauvegarde.
+
+| ID | Contrôle | Profil inspiré | Profil fidèle documentaire |
+|---|---|---|---|
+| RB-COV-INFO-01 | Composition complète connue avant révélation | Non autorisée par P1-11-A | Autorisée dès le début du combat |
+| RB-COV-INFO-02 | Commandes futures/non résolues | Interdites | Interdites |
+| RB-COV-INFO-03 | Graine RNG et tirages futurs | Interdits | Interdits |
+| RB-COV-INFO-04 | Données privées sans rapport avec la composition d'équipe | Interdites | Interdites |
+| RB-COV-INFO-05 | Scouting supplémentaire défini par événement/champs | Aucun droit implicite ; P1-11-B ouvert | Aucun droit implicite supplémentaire ; P1-11-B ouvert |
+
+## 7. Matrice d'applicabilité aux deux profils — NON APPROUVÉE
+
+Cette table décrit le travail d'arbitrage à faire, pas une sélection automatique de familles.
+
+| Famille | Profil inspiré | Profil fidèle documentaire | Décision propriétaire |
+|---|---|---|---|
+| Pipeline éligibilité → utilité → score → sélection | Doit conserver la séparation des couches. | Doit conserver la séparation des couches. | Invariant de conception, aucun bonus de difficulté. |
+| Attaques génériques / K.-O. | Sous-ensemble ou simplification à définir. | Valeurs et branches publiées applicables, si B5-DEC-02 est confirmé. | B5-DEC-01/02/03. |
+| Moves spéciaux | Sous-ensemble à nommer ; aucune branche implicite. | Branches documentées et compatibles seulement ; conflits explicitement exclus/à résoudre. | B5-DEC-01/02. |
+| Actions non offensives | Familles et/ou branches réduites à choisir. | Branches publiées applicables sous réserve des limites de source. | B5-DEC-04. |
+| Post-KO | Politique simplifiée éventuelle à définir. | Barème publié à confirmer/adopter dans son périmètre. | B5-DEC-05. |
+| Bonus d'espèces | Aucun bonus implicite. | Bonus publiés seulement si espèce présente et après décision. | B5-DEC-06. |
+| Switch volontaire | Seuil/fréquence à définir. | Conditions documentées à confirmer et adapter aux formats réellement présents. | B5-DEC-07/08. |
+| Doubles | Coordination selon B5/B2, sans décision de switch inventée. | Couples action-cible et branches doubles documentées si applicables. | B5-DEC-08. |
+| Départage | Mécanisme reproductible à décider. | Fidélité à la règle publiée à arbitrer et rendre testable. | B5-DEC-09. |
+| Information de l'équipe | Composition complète non autorisée. | Composition complète autorisée dès le départ (P1-11-A). | P1-11-A résolu avec portée ; P1-11-B ouvert. |
+
+## 8. Décisions et preuves nécessaires pour avancer
+
+1. **P1 / propriétaire :** arbitrer B5-DEC-01 à 09 ; aucune valeur des tableaux ne vaut approbation automatique.
+2. **P3 / contenu :** fournir ou confirmer le roster Sunset Arise, formes, moves, talents, objets, formats et rencontres réellement présents. Sans preuve, conserver CONTENT_PENDING ; après preuve d'absence, marquer NOT_APPLICABLE_CONTENT.
+3. **Règles Gen 9 :** vérifier l'éligibilité et les interactions avec les règles de combat déjà approuvées ; B5 ne remplace pas le moteur.
+4. **Sources :** résoudre les divergences Toxic, Memento, setup et switch ; conserver le guide non exhaustif et l'absence de preuve du runtime original.
+5. **P2 :** après arbitrage P1 et preuve de contenu, traduire les cas retenus en paramètres versionnés et fixtures ; les fichiers P2 restent sous responsabilité de P2.
+6. **Validation :** ne pas déclarer une branche ENGINE_READY sans fixture exécutée et résultat vérifiable.
+
+## 9. Garde-fous non négociables
+
+- Filtre de légalité avant scoring ; autorité de combat revalide toute commande.
+- Score d'action, filtre de switch volontaire et sélection Post-KO sont trois mécanismes distincts.
+- Aucun profil ne modifie dégâts, précision, PP, stats, priorité ou règles de combat.
+- Aucune valeur externe n'est adoptée sans arbitrage propriétaire explicite.
+- Aucune branche ne devient applicable à Sunset Arise sans preuve de contenu et compatibilité Gen 9.
+- Les bugs et défauts signalés dans Run & Bun ne sont pas reproduits.
+- Les probabilités ne sont pas transformées en espérance moyenne ; les frontières non documentées restent sans oracle.
+- Aucune reproduction exacte du runtime original n'est revendiquée.
+
+**Disposition V1 :** matrice de couverture fonctionnelle créée à partir de la trace documentaire P2 et de la spécification B5. Elle rend explicites les conditions, filtres, couches de score, dépendances, décisions et preuves manquantes. Elle ne choisit aucun score Sunset Arise et ne clôt pas P1.11.
