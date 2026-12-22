@@ -1,3 +1,11 @@
-# Dossier de bibliothèque
+# Écran titre — bibliothèque de ressources
 
-Emplacement réservé aux ressources de cette catégorie. Déposer uniquement les fichiers validés, avec provenance, crédits, dimensions, format et compatibilité documentés. Les animations restent intégrées au dossier de la ressource à laquelle elles appartiennent. Ne pas dupliquer les fichiers entre catégories.
+## État des sources Galar et Pokémon Z
+Aucun fichier dédié à un écran titre complet n'est identifié dans les 122 ressources Galar/Montmoguri ni dans les familles d'interface Pokémon Z actuellement importées.
+
+Ressources générales disponibles, sans les reclasser comme écran titre :
+- `assets/pokemon-z/interface/Transitions/` — six transitions visuelles.
+- `assets/pokemon-z/interface/Pictures/NamingCursor1.png`, `NamingCursor2.png`, `NamingCursor3.png` — curseurs de saisie de nom.
+- Les fenêtres, cadres et composants communs sont référencés dans `gen8/dialogues/` et `gen8/cadres/`.
+
+La rubrique est donc renseignée : **aucun fichier d'écran titre dédié trouvé dans les sources actuelles**. Le registre complet est ici : [Inventaire complet](../INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md).
