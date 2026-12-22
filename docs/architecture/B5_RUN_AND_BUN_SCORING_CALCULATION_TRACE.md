@@ -816,3 +816,22 @@ Un score +6 observé dans une famille ne signifie pas que l'action est nécessai
 - Le statut SOURCE_VERIFIED signifie uniquement que la règle est visible dans le guide consulté ; il ne signifie ni OWNER_APPROVED, ni CONTENT_VERIFIED, ni ENGINE_READY.
 
 **Disposition :** registre documentaire non offensif V1 ajouté. Aucun poids, seuil ou comportement nouveau n'est proposé pour Sunset Arise ; aucun scénario de combat artificiel, test, benchmark ou exécution runtime n'a été créé.
+
+
+### 17.5 Repères de vérification dans la copie publique consultée
+
+Les repères ci-dessous permettent de retrouver les passages dans la page Scribd ouverte pendant cet audit ([guide 1.07](https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07)) ; les numéros sont les lignes de la transcription HTML consultée, pas des numéros de page du PDF.
+
+| Repères | Passages |
+|---|---|
+| L62–88 | Auteur, caractère non exhaustif, choix du meilleur score, doubles, connaissance de l'équipe et filtre de move inutile |
+| L89–139 | Scores communs, tirage du meilleur dégât, K.-O., exceptions aux dégâts roulés et cumul des boosts |
+| L190–205 | Pursuit : bonus K.-O., seuils PV, bonus de vitesse et exemple +13 |
+| L207–235 | Fell Stinger, Rollout, Stealth Rock, Spikes, Toxic Spikes, Sticky Web |
+| L237–258 | Protect / King's Shield et restrictions de répétition |
+| L260–309 | Fling, Role Play, interactions doubles, Imprison, Baton Pass |
+| L311–339 | Tailwind, Trick Room, Fake Out, Helping Hand, Follow Me, Final Gambit |
+| L341 et suivantes | Terrains, écrans, Substitute, statut, setup, soutien et récupération ; voir les repères de la page source pour chaque sous-section |
+
+**Précision sur la portée :** la copie HTML consultée confirme également que Relic Song et Future Sight conservent les bonus K.-O. (L130–139, L173–184), tandis que Pursuit reçoit son bonus de vitesse +3 indépendamment de ses conditions précédentes (L190–205). L'exemple +13 est celui d'un K.-O. lent ; il ne fixe pas tous les cas de cumul rapide ni l'interaction avec la distribution du meilleur dégât. Les fiches de score doivent conserver ces couches séparées jusqu'à ce qu'un cas complet soit établi.
+
