@@ -723,3 +723,28 @@ La source présente deux cartes distinctes par membre (une carte standard et une
 3. Les équipes de Ligue sont toutes cap 99, mais plusieurs membres atteignent le niveau 100. Le cap reste une valeur distincte des niveaux individuels.
 4. Couverture importante ajoutée : hazards, weather/snow, Trick Room, Follow Me, Fake Out, Tailwind, écrans, contrôle de vitesse, Shadow Tag, Illusion, statuts, multi-coups, priorités, setup, objets conditionnels, attaques de zone et Méga-Évolution.
 5. Le registre atteint quarante-et-une fiches Boss/partenaire détaillées. Champion Wallace reste à enregistrer.
+
+
+## 23. Fiche de rencontre — Champion Wallace
+
+### RB-ENC-042 — Champion Wallace
+
+- **Lieu / cap :** Pokémon League ; cap 99 ; étiquette Champion.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Kyogre-Primal Lv100 — Primordial Sea ; Blue Orb ; Hasty ; Origin Pulse, Liquidation, Thunder, Ice Beam.
+  2. Barraskewda Lv100 — Swift Swim ; Choice Band ; Adamant ; Liquidation, Flip Turn.
+  3. Goodra-Hisui Lv100 — Shell Armor ; Leftovers ; Relaxed ; Heavy Slam, Aqua Tail, Curse, Rest.
+  4. Palkia Lv100 — Pressure ; Scope Lens ; Timid ; Draco Meteor, Hydro Pump, Earth Power, Focus Energy.
+  5. Manaphy Lv100 — Hydration ; Leftovers ; Timid ; Scald, Energy Ball, Ice Beam, Tail Glow.
+  6. Swampert-Mega Lv100 — Swift Swim ; Swampertite ; Jolly ; Earthquake, Liquidation, Stone Edge, Ice Punch.
+- **Branches potentiellement pertinentes :** Primordial Sea/Swift Swim/Hydration ; Origin Pulse et Earthquake potentiellement multi-cibles ; Choice Band/Flip Turn ; Curse/Rest ; Scope Lens/Focus Energy ; Tail Glow ; Méga-Évolution ; interactions entre météo primordiale, pluie, vitesse et attaques Eau.
+- **Inconnus :** format ; ordre de priorité entre météo primordiale et météo secondaire ; calculs et choix de cibles des attaques multi-cibles ; stratégie de setup/soin ; activation Méga et politique de switch.
+
+## 24. Résultat comparatif — clôture de l'index des cartes Boss
+
+1. Le registre atteint quarante-deux fiches Boss/partenaire, couvrant les cartes publiées dans l'Atlas : combats Boss initiaux, variantes Rival, partenaires Tag et cartes Elite Four standard/Double, jusqu'au Champion Wallace.
+2. Le nombre de 436 correspond à l'index global des noms de dresseurs/fights, pas au nombre de cartes Boss détaillées. Le registre Boss n'a pas vocation à transcrire les 436 combats ordinaires.
+3. Wallace est cap 99, mais ses six Pokémon sont niveau 100 ; cette différence est explicitement confirmée par la source et conservée.
+4. Le format de Wallace reste UNKNOWN, sans marqueur Double explicite.
+5. La couverture des cartes Boss est désormais transcrite, mais le profil runtime de l'IA n'est pas validé : les formules, le scheduler, le RNG, les priorités, les cibles, les seuils et les règles de cumul demeurent des questions distinctes à résoudre.
