@@ -1,36 +1,57 @@
-# Récupération des données source Pokémon Z v2.19.0
+# Données source Pokémon Z v2.19.0 — état et exploitation
 
-## Source retrouvée dans le dépôt
+## Import et copie dans la bibliothèque
 
-Le workflow `.github/workflows/import-pokemon-z-assets.yml` contient déjà l'URL MEGA complète de Pokémon Z v2.19.0 comme valeur par défaut du paramètre `mega_file_url`. Il télécharge l'archive dans `work/pokemon-z/source.zip`, puis l'extrait dans `work/pokemon-z/extracted/`. Le propriétaire n'a donc pas besoin de téléverser l'archive depuis son téléphone.
+L'import des ressources Pokémon Z a bien été exécuté. Les données sources sont présentes sous :
+- Originaux : `assets/pokemon-z/source-data/`
+- Copies bibliothèque : `bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/`
 
-Workflow : [Importer les ressources Pokémon Z](../../.github/workflows/import-pokemon-z-assets.yml).
+Le manifeste source recense **581 fichiers** pour **39 082 521 octets** : 554 fichiers sous Data et 27 sous PBS. Les fichiers PBS lisibles comprennent notamment :
+- `PBS/abilities.txt` : talents et descriptions ;
+- `PBS/moves.txt` : capacités, paramètres et descriptions ;
+- `PBS/pokemon.txt` : fiches Pokémon, talents et apprentissages par niveau ;
+- `PBS/items.txt` : objets et champs descriptifs/techniques ;
+- `PBS/tm.txt` : compatibilité des CT/capacités avec les Pokémon ;
+- `Data/moves_en.txt` et `Data/items_en.txt` : tables de noms anglaises.
 
-## Changements préparés dans le dépôt
+Les données originales sont conservées sans modification. Les fichiers binaires RXDATA/DAT restent des données brutes : ils ne sont pas exécutés ni désérialisés par les outils de catalogue.
 
-Le workflow appelle maintenant `scripts/pokemon_z/extract_source_data.py` après l'extraction graphique.
+## Outils ajoutés
 
-Le nouveau script :
-- récupère les fichiers de données des dossiers source `PBS/` et `Data/` ;
-- conserve les fichiers de données bruts (.rxdata, .dat, .txt, .json, .csv, .ini, .yaml, .xml, .list, .ebdx) sans les modifier ;
-- exclut `Scripts.rxdata`, les plugins, les exécutables et les fichiers audio ;
-- applique des limites de taille et de nombre de fichiers ;
-- produit un manifeste avec chemin d'origine, destination, taille et SHA-256 ;
-- copie les fichiers dans `assets/pokemon-z/source-data/` et dans la bibliothèque `09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/`.
+### Génération des catalogues PBS
+Workflow manuel : [Générer les catalogues de données Pokémon Z](../../.github/workflows/catalogues-donnees-pokemon-z.yml).
 
-## Ce qui reste à vérifier après exécution
+Script : [build_data_catalogs.py](../../../scripts/pokemon_z/build_data_catalogs.py).
 
-Les données brutes ne sont pas encore analysées. Après le lancement réussi du workflow, il faudra examiner les fichiers récupérés pour établir :
-1. le catalogue d'objets et la correspondance entre IDs et icônes ;
-2. les recettes, matériaux, quantités, stations et conditions du crafting ;
-3. les descriptions, paramètres et liens entre capacités, talents et animations de combat ;
-4. l'existence ou non d'un système de montures, ses déclencheurs et restrictions ;
-5. les données de cartes, événements et associations utiles.
+Il génère sous `catalogues-pokemon-z/` :
+- catalogue des talents ;
+- catalogue des capacités avec paramètres techniques et descriptions sources ;
+- fiches d’apprentissage par niveau et champs d’apprentissage complémentaires présents ;
+- catalogue des objets ;
+- matrice CT/capacités et Pokémon compatibles ;
+- rapport de cohérence des identifiants et références croisées.
 
-Le lot de données PBS/Data ne suffit pas nécessairement à lui seul : les scripts de jeu peuvent contenir des règles de craft ou de monture. `Scripts.rxdata` est volontairement exclu de l'import public actuel et n'est pas exécuté ni désérialisé. Le système de monture ne doit donc pas être déclaré absent tant que ses références n'ont pas été contrôlées dans une source de scripts consultable.
+Le workflow n'a pas été lancé depuis sa création. Le lancer manuellement depuis GitHub Actions pour produire et committer les catalogues.
 
-## État d'exécution
+### Audit d’intégrité de la bibliothèque
+Workflow manuel : [Auditer l’intégrité de la bibliothèque](../../.github/workflows/audit-integrite-bibliotheque.yml).
 
-Les modifications du script et du workflow sont enregistrées dans `main`, mais le workflow n'a pas encore été exécuté après cette modification. Il faut le lancer depuis l'onglet Actions de GitHub, sélectionner `POKEMON_Z_ASSET_IMPORT`, conserver l'URL MEGA par défaut et démarrer le workflow. Le résultat attendu est un commit contenant les fichiers de données et leurs manifestes, en plus des ressources graphiques déjà prévues.
+Script : [audit_library_integrity.py](../../../scripts/library/audit_library_integrity.py).
 
-Aucun fichier source existant n'est supprimé ou remplacé intentionnellement par ce script. Les ressources binaires sont copiées en conservant leurs chemins relatifs.
+Il compare les fichiers sources et leurs copies physiques à partir de l'inventaire, recalcule les SHA-256 et signale les fichiers absents ou divergents. Il ne valide pas la qualité artistique ni la compatibilité avec le moteur.
+
+## Travaux restant après génération
+
+1. Examiner les rapports et résoudre les identifiants non reconnus ou les incohérences.
+2. Vérifier les talents déclarés dans chaque fiche Pokémon et les talents non attribués.
+3. Compléter les apprentissages par niveau, œuf, CT et autres méthodes réellement présentes dans les sources.
+4. Documenter les effets réels des capacités et objets en reliant les codes de fonction PBS aux implémentations du moteur source. Les descriptions seules ne suffisent pas à prouver le comportement exact.
+5. Examiner les données supplémentaires et les scripts source autorisés/consultables pour les mécaniques non décrites dans PBS, notamment craft et montures. Ne pas conclure à leur absence sur la seule base des fichiers PBS.
+6. Comparer les objets aux icônes et aux ressources visuelles déjà copiées, sans fusionner des variantes distinctes.
+
+## Limites connues
+
+- Le nombre de talents/capacités/objets extrait décrit le contenu de l'archive Pokémon Z v2.19.0, pas l'ensemble universel des contenus Pokémon.
+- Les références croisées PBS vérifient la cohérence interne des fichiers fournis ; elles ne prouvent pas que le jeu n'utilise aucune donnée additionnelle dans des scripts ou fichiers binaires.
+- Les colonnes techniques des objets sont conservées brutes tant que leur schéma exact n'est pas confirmé.
+- Les effets exacts nécessitent l'analyse des codes de fonction et de leur implémentation ; ne pas inventer une explication à partir du seul nom ou de la description.
