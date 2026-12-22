@@ -2332,3 +2332,69 @@ Le guide IA 1.07 et le document Post-KO décrivent le classement des réserves (
 Conserver trois opérations : (1) classement du candidat avec les variables attestées ; (2) résolution des capacités/effets d'entrée selon les règles de combat de la génération cible ; (3) recalcul de l'état réel après entrée. Ne pas introduire de bonus/malus Intimidate, météo, terrain ou objet dans le score Post-KO sans preuve primaire. Une prédiction prospective de ces effets serait une décision d'architecture distincte, pas une règle démontrée du guide.
 
 **Statuts :** guide/Post-KO = SOURCE_DOCUMENTED pour le barème, SILENT sur ces effets ; Battle Planner = SECONDARY_IMPLEMENTATION, absence de handler observée dans le chemin examiné ; runtime = UNKNOWN. Aucun test moteur, build ou benchmark exécuté. Aucun code du jeu ni fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.55. Tranche 23 — cycle réel de switch-in du Battle Planner : capacités d'entrée, hazards et couverture des tests
+
+**Question :** après la sélection d'un remplaçant, le simulateur secondaire résout-il les capacités déclenchées à l'entrée et dans quel ordre par rapport aux hazards, au prochain choix et à la progression du tour ? Cette analyse prolonge §11.53–11.54 ; elle ne constitue pas une preuve du runtime Run & Bun.
+
+### A. Sources et périmètre contrôlé
+
+Lecture statique du dépôt public `SynchEleven/rnb-calc-ultimate`, branche `main`, fichiers récupérés pendant cette passe :
+- `src/js/battle_planner_logic.js`, blob SHA `361ed8e731740f5dd9326b1355fb62efd3069aff` ;
+- `src/js/battle_planner_ui.js`, blob SHA `5489098487426325f69a62dbdfcf5ab60f0d2760` ;
+- `src/js/__tests__/battle_planner_logic.test.js`, blob SHA `0b1ffb0bb5cff91155fa018c0a07527e9c38b1bd` ;
+- `README.md`, blob SHA `c036233261015eb63c5aa77731063f26f11551e7`.
+
+Il s'agit d'une lecture de code et de tests existants, pas d'une exécution du projet. Les blobs sont ceux servis par `main` au moment de la consultation ; aucun commit Git immuable du dépôt tiers n'a été épinglé pendant cette passe. Le README présente explicitement le Battle Planner comme simulateur de combat et répertorie des fonctionnalités manquantes ; il ne le présente pas comme le runtime original du jeu.
+
+### B. Séquence effectivement codée dans `performSwitch`
+
+Le chemin observé effectue les opérations suivantes :
+1. synchronise les PV et le statut du Pokémon sortant dans l'équipe ;
+2. remet ses boosts enregistrés à zéro ;
+3. charge le clone du Pokémon entrant et met son slot actif à jour ;
+4. remet les boosts du Pokémon entrant à zéro ;
+5. initialise `turnsOnField = -1` ;
+6. appelle `applyEntryHazards` et renvoie les descriptions des effets de hazards.
+
+Aucun appel à un dispatcher général de capacités déclenchées à l'entrée n'apparaît dans cette fonction. La recherche ciblée dans le fichier logique n'a trouvé aucune référence à Intimidate, Trace, Download, Drizzle, Drought, Sand Stream, Snow Warning ou aux capacités Surge. Les seules capacités explicitement lues dans le handler hazards sont Magic Guard et Levitate.
+
+### C. Effets d'entrée effectivement présents et limites du handler hazards
+
+- Stealth Rock : dégâts calculés depuis un tableau de type Roche simplifié.
+- Spikes : dégâts selon le nombre de couches, avec exclusions Flying et Levitate.
+- Toxic Spikes : absorption par type Poison ; sinon poison / grave poison selon les couches, sous les conditions de statut codées.
+- Sticky Web : baisse de Vitesse d'un cran, sauf Flying / Levitate.
+- Magic Guard : retour anticipé avant le traitement de tous ces effets dans ce handler, y compris Toxic Spikes et Sticky Web ; ce n'est donc pas seulement une immunité aux dégâts de hazards dans cette implémentation.
+- Heavy-Duty Boots et Air Balloon ne sont pas traités dans le handler étudié. Cette absence est limitée à ce code et ne prouve rien sur le runtime Run & Bun.
+
+Le tableau de type Roche contient une liste codée de types ; le traitement est explicitement simplifié et ne doit pas être réutilisé comme autorité Gen 9 exhaustive sans audit distinct.
+
+### D. Appels UI et moments de résolution
+
+Les appels UI repérés à `performSwitch` couvrent les switches ordinaires, le remplacement après K.-O., les remplacements U-turn / Volt Switch, les remplacements forcés et la sélection manuelle d'un membre d'équipe. Dans le chemin de fin de tour examiné, `completeTurn` appelle `performSwitch` pour les remplaçants, puis ajoute le nouvel état à l'arbre et navigue vers le nouveau nœud. Aucun traitement de capacité d'entrée n'est intercalé entre ces opérations dans le bloc lu.
+
+Pour un switch exécuté comme première action du tour, l'UI appelle aussi `performSwitch` avant l'action du second combattant. Le code ne montre pas de dispatcher de capacité d'entrée à cet endroit. Il ne faut toutefois pas généraliser cette observation à toutes les routes du programme sans test d'intégration ou audit complet de chaque branche.
+
+### E. Couverture des tests présents — et ce qu'elle ne valide pas
+
+Le fichier de tests contient des cas pour : reset des boosts, synchronisation des PV du sortant, application de Stealth Rock et Spikes, reset de `turnsOnField`, puis interaction Fake Out après le cycle `-1 → fin de tour → 0`. Les tests de hazards couvrent également certaines exceptions, dont Magic Guard et Levitate.
+
+Aucun cas de test trouvé dans les sections `performSwitch` / `applyEntryHazards` ne vérifie l'activation d'Intimidate, Trace, Download, des capacités météo ou des capacités de terrain à l'entrée. Des tests distincts couvrent des capacités de soin de fin de tour (par ex. Rain Dish, Dry Skin, Ice Body, Poison Heal) ; ils ne prouvent pas un déclenchement switch-in.
+
+Le README signale séparément des lacunes du Battle Planner concernant des effets de fin de tour (Wish, Aqua Ring, Ingrain, etc.) et des effets d'objets. Ces déclarations sont des limites annoncées par l'auteur du calculateur, non des preuves sur le jeu original.
+
+### F. Conclusion fonctionnelle et frontières de preuve
+
+| Couche | Constat sur le Battle Planner | Statut Run & Bun |
+|---|---|---|
+| Sélection du remplaçant | Barème Post-KO documenté aux §11.52–11.54 ; aucune projection d'aptitudes d'entrée visible dans le scorer | SOURCE_DOCUMENTED pour le barème ; SILENT sur les aptitudes ; runtime UNKNOWN |
+| Chargement du remplaçant | Clone, reset des boosts, `turnsOnField=-1` | SECONDARY_IMPLEMENTATION ; runtime UNKNOWN |
+| Hazards d'entrée | Handler partiel Stealth Rock / Spikes / Toxic Spikes / Sticky Web | SECONDARY_IMPLEMENTATION ; ne pas extrapoler au jeu |
+| Capacités switch-in | Aucun dispatcher ni appel visible dans le chemin examiné | SOURCE SILENT / runtime UNKNOWN |
+| Tests | Tests unitaires existants sur hazards et état d'entrée, pas sur les capacités switch-in ciblées | Existence des tests vérifiée par lecture ; tests non exécutés pendant cette tranche |
+
+**Conséquence IA2 :** conserver la séparation en quatre opérations : (1) classer le candidat ; (2) charger le remplaçant et résoudre les effets d'entrée selon les règles de combat Gen 9 autoritatives ; (3) recalculer l'état effectif (PV, statut, boosts, météo, terrain, vitesses et immunités) ; (4) reprendre le tour selon l'ordre autoritatif. Ne pas ajouter ces effets au score Post-KO et ne pas déclarer leur absence dans Run & Bun sur la seule base du calculateur.
+
+**Statuts :** guide/Post-KO = SOURCE_DOCUMENTED pour le barème, SILENT sur la séquence des capacités ; Battle Planner = SECONDARY_IMPLEMENTATION ; couverture tests = SOURCE_CODE_REVIEWED, NOT_EXECUTED ; runtime Run & Bun = UNKNOWN. Aucun test, build, benchmark ou test moteur exécuté. Aucun code du jeu, asset ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
