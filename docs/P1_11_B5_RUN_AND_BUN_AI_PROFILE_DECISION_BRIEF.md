@@ -276,3 +276,23 @@ La relecture a également étendu le registre de différences entre les copies :
 5. Le roster/movesets/talents/objets/formes et les rencontres Sunset Arise ne permettent toujours pas de vérifier l'applicabilité move par move : CONTENT_PENDING demeure.
 
 **Statut :** approfondissement documentaire P1 livré ; aucun B5-DEC-01..09 ni P1-11-B n'est résolu par cette passe ; P1-11-A demeure APPROVED_WITH_SCOPE pour le seul profil fidèle. Aucun fichier P2 n'a été modifié ; aucun code, fixture exécutable, benchmark ou test moteur n'a été créé/exécuté.
+
+
+## 19. Complément IA2 — branches offensives et sémantique des couches (22 décembre 2026)
+
+La matrice B5 §11.9 complète la couverture offensive avec les branches encore trop peu explicites dans le tableau initial : bonus de talents après K.-O. (Moxie/Beast Boost/Chilling Neigh/Grim Neigh), bonus probabiliste de critique super efficace, attaques prioritaires sous menace de K.-O., trapping moves, réductions de Vitesse et d'Attaque/Attaque Spéciale, Acid Spray, Meteor Beam, Fake Out, Focus Energy/Laser Focus, Sucker Punch et rappel des conditions Pursuit.
+
+Le point méthodologique majeur est la sémantique des couches :
+- ADDITIVE : bonus qui s'ajoute lorsqu'une règle le dit ;
+- TOTAL_OVERRIDE : total spécial qui ne reçoit pas automatiquement les couches génériques ;
+- STANDARD_REPLACEMENT : branche spécialisée qui remplace le meilleur dégât dans les conditions décrites ;
+- EXCLUDED_FROM_STANDARD_ROLL : move hors jet standard mais doté d'une branche propre ;
+- DISCOURAGED_OR_NOT_USED : score -20 / « never used », qui ne doit pas être assimilé automatiquement à une illégalité moteur.
+
+Exemples importants : Acid Spray est documenté comme +6 additionnel ; les attaques de piégeage reçoivent leur propre distribution +6/+8 sans double comptage ; les baisses de stats spécialisées ont un barème conditionnel lorsque le move n'est pas le meilleur dégât ; Fell Stinger conserve un total spécial. Le bonus +11 des attaques prioritaires n'est décrit que sous menace précise de K.-O., et le +1 de talent après K.-O. ne concerne que les quatre talents nommés dans le guide.
+
+Les lacunes restantes sont explicites : définition exhaustive des moves high-crit/trapping/analogues, multi-coups, critiques, priorités effectives, dégâts variables/arrondis, effets différés et ordre/corrélation RNG. Le calculateur communautaire consulté reconnaît lui-même des limites sur plusieurs de ces sujets ; il ne constitue pas un oracle runtime.
+
+**Conséquence pour les profils :** B5-DEC-03 doit distinguer la règle offensive générique de ces branches spéciales et de leur sémantique. Le profil fidèle documentaire ne pourra viser que les branches publiées, applicables et arbitrées ; le profil inspiré devra choisir explicitement les familles retenues, sans simple multiplicateur global. Aucun troisième profil n'est introduit.
+
+**Statut :** approfondissement documentaire P1 livré ; B5-DEC-01..09 restent ouverts ; P1-11-A garde sa portée approuvée et P1-11-B reste ouvert. Aucun fichier P2 modifié, aucun code/fixture exécutable/benchmark/test moteur.
