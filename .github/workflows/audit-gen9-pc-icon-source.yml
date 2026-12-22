@@ -1,0 +1,44 @@
+name: Audit Gen 9 PC icon source (906-1025)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gen9-pc-icon-source-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Audit 120 normal and shiny PC icon candidates
+        run: python scripts/pokemon/audit_gen9_pc_icon_source.py
+
+      - name: Commit source audit (text reports only)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/01_POKEMON/GEN9_PC_ICONS_SOURCE_AUDIT.md bibliotheque/01_POKEMON/GEN9_PC_ICONS_SOURCE_AUDIT_SHA256.txt
+          if git diff --cached --quiet; then
+            echo "No audit report changes."
+            exit 0
+          fi
+          git commit -m "Audit Gen 9 PC icon source coverage"
+          git push origin HEAD:main
