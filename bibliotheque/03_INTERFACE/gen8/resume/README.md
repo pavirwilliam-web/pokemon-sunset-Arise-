@@ -156,3 +156,8 @@ Constats visibles :
 **Pistes à confronter à Montmoguri :** vérifier la hiérarchie entre onglets, données d'identité, informations complémentaires, description d'objet et grande zone de présentation. Pour Sunset Arise, les valeurs doivent rester dynamiques et les onglets tactiles doivent être plus faciles à toucher que les petites icônes visibles sur la capture.
 
 La capture officielle est une référence de composition, pas la démo pixel art Montmoguri. Les trois images de démonstration du résumé restent non récupérées et non inspectées.
+
+
+## Registre complet des fichiers et compléments Pokémon Z
+
+La liste exhaustive des fichiers Galar de cette rubrique et les ressources Pokémon Z correspondantes sont centralisées dans [INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md](../../INVENTAIRE_COMPLET_BIBLIOTHEQUE_INTERFACE.md). Les fichiers Z restent dans `assets/pokemon-z/interface/` ; ils sont référencés comme compléments de cette rubrique, sans déplacer ni dupliquer les sources. Les remarques de compatibilité présentes dans cette fiche sont conservées pour la phase ultérieure de conception des écrans et ne retirent aucun fichier du registre.
