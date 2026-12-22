@@ -130,3 +130,12 @@ Le manifeste révèle aussi 104 groupes de SHA-256 identiques dans la catégorie
 Le contrôle de doublons avec le projet n'est pas encore terminé : il doit inclure tout `assets/` et `bibliotheque/`, en excluant `assets/reunion-dx/staging/` de la cible. La validation visuelle, dimensionnelle et la couverture officielle des formes restent ouvertes.
 
 Rapport détaillé : [REUNION_DX_ANALYSE_INVENTAIRE_SOURCE_COMPLET.md](REUNION_DX_ANALYSE_INVENTAIRE_SOURCE_COMPLET.md), section 9.
+
+
+## 8. Résultat de la première passe — personnages et PNJ (22 décembre 2026)
+
+Les chemins source vérifiés révèlent 1 384 suiveurs Pokémon standards, 1 377 suiveurs shiny, 316 PNG dans `Graphics/Trainers/` et 1 473 PNG dans `Graphics/Characters/` hors dossiers de suiveurs. Ce dernier groupe mélange humains, Pokémon overworld et décorations ; il ne doit pas être importé comme un lot de personnages humains.
+
+Le dépôt possède déjà 1 067 fichiers de personnages DS sous `assets/characters/overworld/ds/source-packs/` : 496 Gen 4 PurpleZaffre, 336 Gen 5 PurpleZaffre et 235 Gen 4 VanillaSunshine. Le corpus Re:Union doit donc être comparé à ces packs avant tout ajout. Les 316 images `Graphics/Trainers/` sont une famille distincte de portraits/planches de dresseurs de combat, et non un remplacement des sprites top-down.
+
+**Décision :** aucun transfert vers les dossiers de production. Les suiveurs, portraits de combat, humains overworld et éléments de décor seront audités séparément. Les chiffres, limites et règles de sélection détaillés sont consignés dans la section 10 de l'analyse de l'inventaire source.
