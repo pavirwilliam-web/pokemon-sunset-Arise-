@@ -434,3 +434,12 @@ Le dossier principal contient de petits éléments réutilisables : flèche de n
 Les 20 wallpapers sont des bandes pixelisées : le fond de base 128 × 24 et les variantes par type de hauteur 8 px (largeurs variables). Ils sont des décors candidats à répéter/assembler, pas des images de fond complètes. Leur rendu réel sur une boîte doit être confirmé avec la démo Montmoguri.
 
 **Conclusion PC :** inventaire PNG et inspection individuelle terminés pour cette famille. Cela ne valide pas l'écran PC complet : la composition, le découpage des tuiles, la navigation et les interactions restent à comprendre dans la démo puis à adapter au tactile et au navigateur/Android. Les BIN/PAL ne sont pas considérés comme directement exploitables dans le moteur web.
+
+
+## Contrôle visuel terminé — PNG du résumé Pokémon
+
+Les 11 PNG du dossier `summary_screen/swsh/` ont maintenant tous été récupérés et ouverts : `tiles.png` (128 × 192), `move_slot.png` (32 × 80), `contest_hearts.png` (32 × 64), `dynamax_levels.png` (16 × 176), `gender_icons.png` (16 × 32), `gigantamax.png` (16 × 16), `heart.png` (8 × 56), `page_arrows.png` (32 × 8), `pokerus_cured_icon.png` (8 × 8), `shiny_icon.png` (8 × 8) et `tera_types.png` (16 × 336).
+
+Les éléments de navigation, genre et shiny sont des candidats visuels ; l'indicateur Pokerus et les cœurs demandent une confirmation de fonction dans la démo. Les éléments concours, Dynamax et Gigamax restent hors sélection active ; les icônes Téra sont exclues, conformément aux décisions du projet.
+
+**Conclusion résumé :** inventaire et inspection individuelle des 11 PNG terminés. Le découpage, l'assemblage des pages et la hiérarchie des informations doivent encore être confrontés à la démonstration Montmoguri. Les fichiers BIN/PAL ne sont pas validés pour chargement direct web/Android. Aucune page complète n'est déclarée prête.
