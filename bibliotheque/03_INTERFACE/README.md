@@ -26,6 +26,8 @@ Conformément à l'organisation du projet, les binaires ne sont pas dupliqués d
 - `gen8/cadres/` : cadres, fenêtres et panneaux.
 - `gen8/icones/` : icônes de statut, catégories et types.
 - `gen8/polices/` : ressources graphiques de chiffres et flèches.
+- `gen8/combats/` : interface de combat et commandes.
+
 
 ## Statut général
 
