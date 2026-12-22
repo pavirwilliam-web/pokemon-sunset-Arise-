@@ -180,3 +180,27 @@ Le document B1 `docs/battle/GEN9_ADVENTURE_BATTLE_FORMATS_AND_ENCOUNTER_RULES_PR
 Ces éléments sont des dépendances de contenu P1.16/P3, et non des décisions à inventer par IA2. À leur réception, reprendre la matrice move par move et attribuer NOT_APPLICABLE_CONTENT uniquement avec une preuve positive d'exclusion dans le contenu approuvé.
 
 **Statut de cette vérification :** revue documentaire du contenu disponible effectuée ; applicabilité exhaustive non déterminable à ce stade. Aucun arbitrage B5-DEC-01 à B5-DEC-09 n'est pris par cette section.
+
+
+### 10.4 Inventaire des combats scénarisés — preuve de périmètre
+
+La bible propriétaire, pages 55–59, énumère un catalogue de **72 identifiants de combat** répartis dans les trois routes et leur jonction :
+
+| Série | Identifiants | Nombre | Ce que la source établit |
+|---|---|---:|---|
+| Monde des hommes | H1–H38 | 38 | Combats obligatoires et facultatifs, dresseurs nommés, sbires/commandos, champions et entraînements ; H2 est explicitement un combat à cinq Pokémon. |
+| Monde des mythes | M1–M9 | 9 | Combats de temples, gardiens, Team Plasma, admins et marchand facultatif. |
+| Monde sauvage | S1–S18 | 18 | Pokémon enragés/marins, chasseurs, combats d'antres, Dominants et combats d'apprentissage des capacités. |
+| Jonction / Coliseum | J1–J7 | 7 | Infiltré, tournoi, combats contre Guajava/Iris/Luc/Ghetsis et séquence Mewtwo/Mew. |
+| **Total** | **H + M + S + J** | **72** | Inventaire des rencontres nommées dans la bible, non 72 équipes complètes validées. |
+
+Précisions d'interprétation :
+- Les numéros de la bible sont des identifiants de catalogue ; ils ne prouvent pas que chaque combat possède déjà une fiche technique complète.
+- Les mentions « deux combats », « trois combats », « quatre combats » ou « neuf combats » décrivent parfois plusieurs affrontements sous un seul identifiant. Le total 72 compte les identifiants H/M/S/J, pas le nombre réel de batailles élémentaires.
+- Plusieurs entrées sont explicitement facultatives ; elles ne doivent pas être converties en combats obligatoires.
+- Les seuls formats/tailles d'équipe explicitement visibles dans les passages contrôlés sont les cas cités en §10.2 et les règles B1. La mention d'un combat contre un adversaire nommé ne fournit pas ses espèces, formes, niveaux, attaques, talents ou objets.
+- La page 59 annonce séparément que les équipes des champions et de chaque combat seront fournies après le Pokédex. La liste des 72 identifiants n'autorise donc aucune classification move par move.
+
+**Conséquence pour B5 :** l'inventaire permet de préparer le futur rattachement de chaque profil IA à une rencontre et d'identifier les combats doubles ou tailles particulières lorsqu'ils sont explicitement indiqués. Il ne permet toujours pas de conclure qu'une branche Run & Bun est présente ou absente du contenu. Les branches dépendant des espèces, movesets, talents, objets ou équipes restent `CONTENT_PENDING` jusqu'à réception des données propriétaires.
+
+**Référence exacte :** `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md`, pages 55–59 ; checklist d'extraction `docs/P1_16_SCENARIO_POKEDEX_EXTRACTION_CHECKLIST.md`, sections 1–3.
