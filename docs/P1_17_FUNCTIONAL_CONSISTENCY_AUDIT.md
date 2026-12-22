@@ -276,3 +276,15 @@ La matrice B5 §11.15 sépare trois mécanismes que les sources ne permettent pa
 Le départage Post-KO par ordre d'équipe ne constitue pas une règle de retargeting et ne doit pas être transposé aux égalités de moves. La feuille Post-KO ne précise pas le cas de deux slots ou le scheduler double. Verrouillage de cible, annulation, retargeting, redirection, recalcul et coordination multi-slots restent UNKNOWN. Les sources sont des documents communautaires transcrits, non le runtime original.
 
 Aucun arbitrage de comportement en cas de cible devenue indisponible n'est proposé comme règle Run & Bun acquise. Aucun document P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
+
+
+### Addendum P1.11 — coordination des deux acteurs alliés en double (22 décembre 2026)
+
+La matrice B5 §11.16 établit une distinction entre :
+1. le scoring d'un couple move-cible, explicitement décrit par le guide 1.07 ;
+2. des branches particulières qui consultent l'état ou l'action du partenaire (Helping Hand / Follow Me, Coaching, Tailwind / Trick Room, Earthquake / Magnitude, Weakness Policy, Fling, Role Play) ;
+3. une éventuelle optimisation conjointe des commandes des deux acteurs alliés, qui n'est pas décrite par la source.
+
+Les dépendances locales au partenaire ne démontrent ni évitement du double ciblage, ni allocation des attaques selon les K.-O. attendus, ni réservation séquentielle des commandes. L'article communautaire Rebit est un conseil destiné aux joueurs et ne constitue pas une preuve du runtime IA. Les deux copies Scribd du guide sont traitées comme une seule source non exhaustive.
+
+**Statuts :** SOURCE_VERIFIED pour le scoring initial move-cible et les branches partenaire explicitement listées ; SOURCE_PARTIAL pour la portée du filtre Helping Hand / Follow Me ; UNKNOWN pour la coordination conjointe, l'anti-double-ciblage, l'ordre de calcul/réservation, le scheduler et la replanification. Aucun choix fonctionnel Sunset Arise n'est adopté par analogie. Aucun fichier P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
