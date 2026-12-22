@@ -223,3 +223,12 @@ Contrôle de cohérence : les modificateurs visant le partenaire allié sont sé
 La matrice B5 §11.11 et le brief §21 distinguent maintenant le tirage de dégâts, le classement du meilleur dégât, le test K.-O. et les couches de score. Le guide 1.07 confirme la distribution +6/~80 % ou +8/~20 % pour le meilleur dégât, les bonus K.-O. séparés, le bonus probabiliste high-crit super efficace (+1 à 50 %) et Focus Energy/Laser Focus (+7 avec synergie, sinon +6). Il ne démontre pas si les critiques interviennent dans le calcul du meilleur dégât ou du K.-O.
 
 Le README de rnb-calc-ultimate reconnaît des lacunes de sa reconstruction sur Pin Missile et autres multi-coups, sur le traitement des critiques dans l'IA et sur Triple Axel/Triple Kick. Ces TODO sont une preuve de limite de l'outil secondaire, non une preuve du runtime original. Aucune règle de nombre de coups, d'arrondi, de critique par coup ou de corrélation RNG n'est inventée. Aucun fichier P2 modifié ; aucun code/fixture/benchmark/test moteur.
+
+
+### Addendum P1.11 — priorité, menace de K.-O. et protection (22 décembre 2026)
+
+La matrice B5 §11.12 et le brief §22 séparent deux prédicats de priorité : le bonus K.-O. générique +6 lorsque la priorité compense une IA plus lente, et le bonus +11 accordé aux attaques offensives prioritaires lorsque l'IA plus lente est menacée de K.-O. par le joueur. Le guide emploie une formulation additive pour le +11, mais ne fournit pas de cas chiffré démontrant son cumul avec le bonus K.-O., le meilleur dégât ou les scores spéciaux ; aucun total composé n'est donc présenté comme vérifié.
+
+La portée en double reste indéterminée lorsque deux adversaires peuvent menacer l'IA : la source ne dit pas quel adversaire fonde le prédicat de menace. Les exemples d'immunité (Boom contre cible immunisée ; partenaire immunisé à Earthquake) restent circonscrits et ne créent pas de filtre universel. Les bonus spread demeurent limités aux familles expressément citées. Protect / King's Shield conserve les conditions documentées de score et de survie aux dégâts secondaires, mais ses interactions avec priorité adverse, spread et protection du partenaire restent inconnues.
+
+Contrôle de cohérence : ces inconnues n'altèrent pas les décisions déjà enregistrées sur les deux profils. P1-11-A conserve sa portée approuvée ; P1-11-B et B5-DEC-01..09 restent ouverts. Aucun roster/moveset Sunset Arise n'est inféré. Aucun document P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
