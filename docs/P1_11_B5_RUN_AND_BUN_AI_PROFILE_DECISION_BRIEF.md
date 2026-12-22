@@ -651,3 +651,16 @@ La source étiquette Archie [Tag Battle] + [Boss] et Chelle [Tag Partner]. Le re
 Nouveaux cas de couverture : Dual Chop/Double Iron Bash/Triple Axel/Surging Strikes, Ice Shard, hazards, setup, soin, écrans, Protect/Detect, Sleep Powder, capacités réactives et Méga-Évolution. Ces données étendent le mapping de couverture, sans révéler les décisions runtime.
 
 **Progression :** vingt-quatre cartes Boss/partenaire détaillées sur 436 noms indexés annoncés ; extraction toujours partielle. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Tag Battle et Tag Partner sont des étiquettes source vérifiées, mais scheduler, répartition des côtés, ciblage et runtime restent UNKNOWN. Aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
+
+
+## 48. Registre adversaire par adversaire — septième tranche (22 décembre 2026)
+
+Six fiches ajoutées (RB-ENC-025 à RB-ENC-030) : Maxie Magma Hideout, Matt Aqua Hideout, Leader Tate, Leader Liza, Maxie & Tabitha Mossdeep Space Center et Steven partenaire tag.
+
+Les formats individuels de Maxie, Matt, Tate et Liza restent UNKNOWN : aucun marqueur de format explicite sur leurs cartes individuelles. Le fait que Tate et Liza partagent le split ne permet pas de conclure qu'ils sont exécutés ensemble ou en Double.
+
+Maxie & Tabitha porte [Tag Battle] + [Boss] ; Steven porte [Tag Partner]. Les fiches restent distinctes et liées. La source ne donne pas la répartition des Pokémon par côté. La ligne Boss liste Garchomp-Mega et Tyranitar-Mega simultanément : cette donnée est transcrite sans en déduire une règle générale de double Méga ni un comportement runtime.
+
+Couverture potentielle : Drought/Chlorophyll/Solar Beam/Weather Ball, hazards, priorité, Choice Scarf/Fishious Rend, Future Sight, Explosion, Illusion, Pursuit, Psychic Terrain/Expanding Force, Trick Room, Protect/Detect, Taunt, Tailwind, Leech Seed, capacités réactives, Gemmes et Méga-Évolution.
+
+**Progression :** trente fiches Boss/partenaire détaillées sur 436 noms indexés annoncés ; extraction partielle. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Les données Tag Battle/Tag Partner sont vérifiées mais les côtés, le scheduler, le rôle runtime du partenaire et le ciblage restent inconnus. Aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
