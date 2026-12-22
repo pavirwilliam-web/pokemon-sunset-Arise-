@@ -121,3 +121,64 @@ This register is a documentary audit of the current BA-GAME-01–14 mapping and 
 6. **Change control:** refresh source blob SHAs and the cross-review after any source/owner decision changes; record which cases were added, changed, blocked or retired.
 
 **Conclusion:** BA-GAME-01–14 provide a useful documentary map, not full B1–B8 closure. The principal remaining blockers are B2 scheduler semantics, B3 final item/data assertions, B4 owner-dependent arithmetic, B5 calibration and Run & Bun fidelity, B6 runtime/content evidence, B7/B8 data/assets/runtime, plus CR-10 protocol decisions and physical proof. BA-06 remains partial and P2.10 remains open. No code, tests, POC, benchmark, simulator integration or practical validation was performed by this addendum.
+
+
+## 9. B2 scheduler audit — partial order, unresolved precedence and fixture gates (22 December 2026)
+
+### 9.1 What the current sources actually establish
+
+The current Battle Authority contract establishes an **authority/lifecycle order**, not a complete Pokémon battle turn scheduler. The following relations are explicit across the detailed contract §§5, 7, 11–12, the interservice contract §§4–6, and this matrix §§3–5:
+
+| Relation | Established constraint | What it does not establish |
+|---|---|---|
+| Admission → observation | The admitted participant/rules/data snapshot is frozen before projections are produced. | Any turn/action priority. |
+| Intent → validation → durable acceptance/order | Actor, phase/window, legality and freshness are checked; accepted order is recorded durably before acceptance is exposed. | Which legal battle action resolves first within a turn. |
+| Accepted command → resolution | A queued/accepted command is resolved by the authoritative engine/adapter; stale or invalid intent cannot mutate battle state. | Priority brackets, speed order, tie resolution, or simultaneous-action semantics. |
+| Resolution → authoritative record | State changes, RNG advancement and emitted events belong to the authoritative sequence. | The internal ordering of every simulator sub-event or animation callback. |
+| KO chronology → B4 reward evaluation | Reward eligibility is evaluated against the relevant KO chronology; terminal reward commit is idempotent. | Unresolved B4 arithmetic, simultaneous-KO attribution or a complete event order not specified by B2/B4. |
+| Terminal outcome → durable result/reward commit → stable return | One terminal outcome and one durable reward path are required before stable return. | The exact precedence of a terminal trigger against every concurrently pending command/event. |
+
+### 9.2 Explicitly unresolved scheduler dimensions
+
+The sources and prior cross-review leave the following dimensions open. These are separate questions; they must not be collapsed into a guessed global sort key:
+
+1. **Action class precedence:** move, switch, item, capture, escape, transformation and other commands — only source-defined ordering may be asserted.
+2. **Within-class order:** priority brackets, effective speed, speed ties, tie RNG and any format-specific exception.
+3. **Simultaneous choices:** collection/lock of each actor's choice, visibility of the opponent's pending choice, and the point at which both choices become resolvable.
+4. **Doubles scheduling:** per-actor action windows, partner independence, replacement/forced-switch windows and joint resolution boundaries.
+5. **Switch and entry chain:** switch execution, outgoing effects, incoming placement, hazards/abilities/form effects and nested reactions. The exact chain must come from the B2/mechanics source.
+6. **Mid-resolution reactions:** KO, recoil, status, weather, form, ability/item reactions, multi-hit and chained effects; event identity and ordering for each applicable mechanic.
+7. **Terminal races:** last action versus capture/escape/defeat, simultaneous terminal triggers, pending commands and result publication.
+8. **Presentation isolation:** animations and UI callbacks must consume authoritative events; they cannot insert, reorder or repeat gameplay mutations.
+
+### 9.3 Candidate fixture plan — no invented expected order
+
+The following are **coverage requests**, not normative fixtures. The expected outcome field intentionally points back to the future approved B2 rule instead of asserting an order that the current source does not define.
+
+| Candidate ID | Scenario / fault boundary | Required assertion once B2 is approved | Gate |
+|---|---|---|---|
+| `BA-FX-B2-SCHED-LOCKED-CHOICES-01` | Two actors submit choices in one declared simultaneous window; retry and delayed delivery are introduced. | Both choices are bound to the same declared window; hidden choice privacy is preserved; resolution order follows the approved B2 scheduler exactly once. | B2 decision on choice-lock boundary and simultaneous semantics. |
+| `BA-FX-B2-SCHED-CLASS-PRECEDENCE-01` | Valid move, switch and item actions compete in one turn. | The engine applies the approved action-class precedence and consumes only resources/actions prescribed by B2/B3. | B2 precedence table plus B3 item interaction rules. |
+| `BA-FX-B2-SCHED-SPEED-TIE-01` | Same-priority actions have equal effective speed; repeat under a controlled RNG state. | Tie behavior matches the approved source rule and consumes only the declared RNG draw(s). | B2 speed/tie rule and RNG draw contract. |
+| `BA-FX-B2-SCHED-DOUBLE-ACTOR-WINDOW-01` | One actor uses an item while its partner submits a move; include a forced replacement branch. | Independent actor windows and replacement semantics match approved B2/B3 rules; no global turn-order assumption leaks in. | B2 doubles/replacement semantics; B3 item action semantics. |
+| `BA-FX-B2-SCHED-SWITCH-ENTRY-CHAIN-01` | A switch causes entry effects and a form/weather/ability reaction. | Every event is emitted once in the exact B2/B8 source-defined order; persistent state remains attached to the correct Pokémon. | B2 entry chain plus B8 event-order references. |
+| `BA-FX-B2-SCHED-KO-REACTION-CHRONOLOGY-01` | A resolution produces KO, recoil/status/ability reactions and a subsequent KO. | Each reaction and KO receives an authoritative sequence; B4 eligibility uses the approved per-KO chronology. | B2 reaction order and B4 owner-dependent KO attribution. |
+| `BA-FX-B2-SCHED-TERMINAL-PENDING-COMMAND-01` | Terminal condition races with a delayed/retried command. | One terminal outcome wins under approved terminal precedence; late command cannot mutate the terminal state or duplicate rewards. | B2 terminal precedence plus Authority lifecycle decision. |
+| `BA-FX-B2-SCHED-ANIMATION-REPLAY-ISOLATION-01` | Duplicate/reordered presentation callbacks follow one authoritative gameplay event. | Presentation may replay visually but cannot repeat state mutation, RNG, item consumption or event publication. | Existing Authority one-mutation invariant; runtime proof later. |
+
+### 9.4 Required B2 owner decision artifact
+
+Before these candidates can become normative, the B2 owner should provide one versioned scheduler artifact with, at minimum:
+
+- the supported action classes and legal windows per battle format;
+- the precedence relation between action classes (a partial order is acceptable where total order is not required);
+- the per-actor/per-side choice-lock and simultaneous-resolution boundary;
+- priority/speed/tie rules and exact RNG consumption points;
+- switch, forced replacement, entry-effect and nested-reaction order;
+- doubles and multi-actor semantics;
+- KO/reaction chronology and terminal-condition precedence;
+- a statement of any deliberately unspecified or simulator-owned behavior, with an explicit compatibility test requirement.
+
+The artifact must cite the functional B2/mechanics source for every rule. If a rule is not present or approved, it remains an owner question; IA2 must not fill it with a conventional Pokémon simulator assumption.
+
+**Conclusion:** the current contract defines a reliable authority lifecycle and several cross-domain invariants, but not a complete tactical scheduler. This audit makes the missing precedence dimensions and the future evidence requests explicit without selecting an action order, priority value, speed rule or RNG behavior. B2 remains open; BA-06 and P2.10 remain partial. No executable fixture, simulator test, code, POC or runtime validation was performed.
