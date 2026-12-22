@@ -305,3 +305,109 @@ Les 316 images de `Graphics/Trainers/` relèvent d'une autre fonction probable �
 - Aucun fichier n'est promu de `assets/reunion-dx/staging/` vers les dossiers de production à cette étape.
 
 Prochaine passe : établir une liste technique des candidats par sous-famille, inspecter dimensions/grilles et planches contact, calculer les empreintes SHA-256 contre `assets/characters/` et les familles Pokémon overworld existantes, puis sélectionner seulement les apports non redondants.
+
+## 11. Nouvelle consigne d'importation du propriétaire et comparaison Pokémon avec le fonds réel (22 décembre 2026)
+
+### 11.1 Décisions d'importation désormais validées
+
+Le propriétaire du projet confirme que les ressources visuelles Re:Union DX suivantes doivent être intégrées au fonds d'assets du jeu sans nouvelle validation visuelle préalable :
+- tous les tilesets, autotiles, maisons, intérieurs/extérieurs, éléments de décor, environnement et ressources de monde ;
+- tous les personnages humains et PNJ ;
+- les sprites Pokémon, formes, icônes, empreintes, œufs, suiveurs, sprites de combat et variantes shiny ;
+- les objets et ressources graphiques d'objets ;
+- les animations de combat, animations d'attaques, effets, transitions et ressources de Méga-Évolution.
+
+L'interface générale Re:Union n'est pas la source retenue : l'interface de Pokémon Z reste la référence d'importation pour Sunset Arise. Les éléments graphiques strictement liés à l'interface Re:Union sont donc exclus de la promotion vers le fonds du jeu.
+
+Cette consigne remplace l'ancienne règle « staging uniquement jusqu'à validation individuelle ». Le staging reste la source traçable ; la promotion conserve les chemins d'origine sous `assets/reunion-dx/library/Graphics/`.
+
+### 11.2 État du fonds Pokémon déjà présent dans Sunset Arise
+
+Arbre Git `main`, avant promotion Re:Union :
+| Famille existante | Fichiers |
+|---|---:|
+| `assets/pokemon/showdown/` | 6 352 GIF |
+| `assets/pokemon/box/` | 2 950 PNG |
+| `assets/pokemon/overworld/` | 2 726 PNG |
+| `assets/pokemon/battle/` | Aucun corpus général (structure/README seulement) |
+| **Total fonds Pokémon** | **12 028 fichiers de ressources** |
+
+Ce total ne signifie pas 12 028 espèces ou formes : il compte des fichiers de rôles différents (GIF Showdown, icônes, overworld). Il ne faut pas comparer un GIF animé Showdown à un sprite EBDX de combat comme s'il s'agissait du même asset.
+
+### 11.3 Ce que Re:Union apporte au corpus Pokémon
+
+| Famille source | Fichiers source |
+|---|---:|
+| Battlers EBDX, tous sous-dossiers | 7 224 PNG |
+| Icônes Pokémon standard | 1 547 PNG |
+| Icônes Pokémon shiny | 1 459 PNG |
+| Empreintes | 1 030 PNG |
+| Pokémon suiveurs standards | 1 384 PNG |
+| Pokémon suiveurs shiny | 1 377 PNG |
+| Œufs et éléments Pokémon annexes | Inclus dans les 4 075 PNG `Graphics/Pokemon` |
+| Transitions de Pokémon | 61 images sous `Graphics/EBDX/Transitions` |
+
+Les 7 224 battlers sont distribués en :
+- Front : 2 057 ;
+- Back : 1 736 ;
+- FrontShiny : 1 721 ;
+- BackShiny : 1 701 ;
+- racine, œufs et éléments auxiliaires : 9.
+
+Les noms de base uniques par dossier sont approximativement 1 922 Front, 1 641 Back, 1 621 FrontShiny et 1 603 BackShiny. Les suffixes numériques, genre, formes et Gigamax peuvent représenter des formes distinctes : ils ne doivent pas être supprimés du catalogue de couverture.
+
+### 11.4 Doublons et lacunes : interprétation correcte
+
+La comparaison par noms normalisés a trouvé 935 noms de base de battlers avec au moins une correspondance dans l'ensemble du fonds Pokémon existant et 342 sans correspondance. C'est un repérage lexical, pas une détection de doublons octet à octet ni une preuve de couverture de forme.
+
+Surtout, le fonds existant ne possède pas encore de corpus général dans `assets/pokemon/battle/`. Ainsi, même lorsqu'une espèce est déjà représentée par une icône, un sprite overworld ou un GIF Showdown, cela ne remplace pas son sprite de combat EBDX. Les battlers Re:Union apportent donc une famille de ressources manquante à intégrer.
+
+La comparaison nominale des suiveurs est également limitée : les fichiers existants de `assets/pokemon/overworld/` utilisent une convention de noms différente. L'absence de correspondance de nom ne signifie pas qu'une espèce manque. Il faut comparer les planches par numéro/espèce/formes et par contenu, et ne pas déclarer les 2 761 suiveurs comme 2 761 espèces nouvelles.
+
+Les 935 correspondances nominales ne doivent pas être supprimées automatiquement : les doublons réels doivent être dédupliqués par SHA-256 dans la même fonction (front avec front, back avec back, shiny avec shiny, icône avec icône, suiveur avec suiveur). Les versions de forme, genre, shiny, Mega et Gigamax restent des entrées distinctes si elles correspondent à des contenus différents.
+
+### 11.5 Données de combat découvertes dans la source complète
+
+L'inventaire source liste les fichiers de données suivants, absents du staging raster :
+| Fichier | Taille source | Contenu présumé d'après le nom |
+|---|---:|---|
+| `Data/items.dat` | 261 332 octets | définitions d'objets |
+| `Data/moves.dat` | 245 236 octets | définitions des capacités |
+| `Data/abilities.dat` | 31 967 octets | définitions des talents |
+| `Data/species.dat` | 1 139 504 octets | données des espèces et formes |
+| `Data/species_metrics.dat` | 129 361 octets | métriques et positionnement des sprites |
+| `Data/move2anim.dat` | 2 907 octets | association capacité-animation |
+| `Data/pokemon.ebdx` | 120 228 octets | données Pokémon EBDX |
+| `Data/animationmap.ebdx` | 1 544 octets | associations d'animations |
+| `Data/types.dat` | 1 504 octets | données de types |
+| `Data/messages_french.dat_game.dat` | 4 443 754 octets | textes français du jeu |
+| `Data/messages_english.dat_game.dat` | 4 407 923 octets | textes anglais du jeu |
+
+Ces chemins et tailles proviennent de l'inventaire complet. Le contenu des fichiers n'a pas encore été extrait ici ; les descriptions et effets ne doivent donc pas être inventés à partir des seuls noms. La prochaine importation de données doit conserver les originaux utiles (formats `.dat`, `.ebdx`, `.list` et textes), puis générer des exports lisibles pour les objets, capacités, talents, espèces/formes, descriptions, effets et liens animation-capacité. Les fichiers `.rxdata` et scripts RGSS ne sont pas à exécuter ni à importer comme moteur.
+
+### 11.6 Systèmes et contenus particuliers à Re:Union à présenter au propriétaire
+
+Les noms de modules et de données dans l'archive font ressortir les systèmes suivants, qui ne sont pas présents sous cette forme dans tous les jeux Pokémon. Ce sont des fonctions repérées dans la source, à présenter séparément comme catalogue de possibilités, pas des fonctionnalités déjà décidées pour Sunset Arise :
+- Pokémon Obscurs et purification / chambre de purification ;
+- donjons aléatoires ;
+- modes de combat alternatifs : Battle Palace, Battle Arena, Battle Frontier et règles/clauses de défis ;
+- Safari et concours Insecte ;
+- mini-jeux Duel, Triple Triad, Voltorb Flip, machine à sous, loterie, minage et puzzles de tuiles ;
+- téléphone/Pokégear et appels ;
+- Pokémon errants/roaming ;
+- plantes à baies et gestion de baies ;
+- élevage / pension et systèmes associés ;
+- concours/tournois avec listes de participants légaux et illégaux ;
+- système de Méga-Évolution et données associées ;
+- animations et effets EBDX, avec association capacité-animation ;
+- rencontres, donjons, métadonnées et règles de zones spécifiques.
+
+La liste est une extraction de thèmes à partir des chemins et noms de modules statiques ; le détail exact des règles sera tiré des fichiers de données lisibles et de la lecture statique des scripts, sans copier ni exécuter le code.
+
+### 11.7 Opération de promotion des ressources visuelles
+
+Un script et un workflow GitHub dédiés ont été ajoutés :
+- `scripts/reunion_dx/promote_approved_assets.py`
+- `.github/workflows/promote-reunion-dx-approved-assets.yml`
+
+Le workflow déplace les ressources visuelles approuvées du staging vers `assets/reunion-dx/library/Graphics/`, en conservant les chemins source et SHA-256 dans un manifeste d'import. Il exclut les fichiers de l'interface Re:Union, puisque Pokémon Z est la source retenue pour l'interface. Le workflow GitHub Actions doit terminer avant que la promotion soit annoncée comme réussie.
