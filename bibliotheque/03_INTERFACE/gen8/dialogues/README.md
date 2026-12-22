@@ -65,3 +65,11 @@ Le lien direct de la pièce jointe a été identifié, mais le lecteur et la ré
 - Les interactions doivent fonctionner au tactile, au clavier et à la manette, avec des états de focus et de validation cohérents.
 
 **Statut actualisé :** 3 PNG locaux inspectés ; 1 BIN exclu du chargement direct ; démonstration identifiée mais capture inaccessible pendant ce contrôle ; spécification tactile ajoutée. L'assemblage complet et le portage web/Android restent non validés.
+
+## Inspection visuelle complémentaire — variante de fenêtre SwSh
+
+Le fichier `assets/ui/galar/montmoguri/graphics/text_window/swsh/1.png` a été récupéré depuis le dépôt et ouvert individuellement. L'aperçu montre un petit fragment carré clair, aux coins arrondis, sur fond transparent (dimension déjà relevée dans l'inventaire : 24 × 24 px).
+
+Cette apparence seule ne permet pas d'identifier s'il s'agit d'un état, d'un coin, d'un remplissage ou d'un autre élément de composition. Il est conservé comme fragment de la famille SwSh, sans fonction assignée. Il faudra le comparer à la démonstration Message Box et déterminer son rôle dans l'assemblage avant toute intégration.
+
+**Statut actualisé :** les trois PNG du dossier text_window (message_box.png, name_box.png et swsh/1.png) ont été ouverts visuellement. Le fichier BIN reste exclu du chargement direct. La démonstration complète n'a toujours pas été récupérée ; assemblage et comportement restent non validés.
