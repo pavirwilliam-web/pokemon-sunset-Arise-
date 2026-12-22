@@ -92,3 +92,50 @@ La page de documentation dédiée au résumé confirme que cette reproduction es
 La documentation source indique également que la branche Party Menu peut être combinée proprement avec le résumé (note datée du 29 mai 2026). C'est une indication de cohérence entre les deux démos, non une validation de leur portage dans notre projet.
 
 Référence : https://github-wiki-see.page/m/montmoguri/pokeemerald-expansion/wiki/Sword-%26-Shield-Summary-Screen
+
+
+## Adaptation tactile — spécification du résumé navigateur / Android
+
+Cette spécification décrit le comportement attendu dans Sunset Arise ; elle ne prétend pas que le résumé est déjà assemblé ou fonctionnel.
+
+### Navigation entre pages
+
+- Présenter les pages comme des onglets ou boutons clairement identifiés, avec la page active visuellement marquée.
+- Autoriser le balayage horizontal entre pages en complément des boutons précédent/suivant ; le balayage ne doit pas être l'unique méthode.
+- Conserver une commande Retour/fermeture toujours visible.
+- Ne pas reprendre les raccourcis physiques de la démo GBA comme seule navigation.
+
+### Présentation des informations
+
+- Page générale : espèce, surnom, niveau, types, talent, objet tenu et informations essentielles.
+- Page mémo : origine, date/lieu si disponibles dans les données, caractère/nature et caractéristique.
+- Page statistiques : six statistiques de base calculées, IV et EV selon les données disponibles et les règles du jeu.
+- Page capacités : quatre emplacements, type, puissance, précision, PP et description ; le détail d'une capacité s'ouvre au toucher.
+- Page œuf : compteur d'éclosion uniquement pour un œuf, avec texte clair sur la progression restante.
+- Les indicateurs de statut, genre et shiny restent cohérents entre équipe, PC et résumé ; une même information ne doit pas changer de signification selon l'écran.
+
+### Ergonomie téléphone et lisibilité
+
+- Éviter de comprimer toutes les statistiques et descriptions sur une seule page étroite ; autoriser un défilement vertical local si nécessaire.
+- Les valeurs IV/EV doivent rester lisibles sans zoom obligatoire. Prévoir des libellés complets ou une aide au toucher pour les abréviations.
+- Les descriptions longues doivent revenir à la ligne sans déformer les cadres pixel art.
+- Les zones tactiles des onglets, flèches et capacités doivent être plus grandes que les éléments pixelisés eux-mêmes.
+- L'arrière-plan animé, s'il est conservé, ne doit pas réduire le contraste ni provoquer de mouvement gênant ; prévoir une option de réduction/désactivation de l'animation.
+- Conserver le style pixel art net ; les textes et valeurs dynamiques doivent être rendus proprement à différentes densités d'écran.
+
+### Règles de cohérence et exclusions
+
+- Les données affichées proviennent du Pokémon réellement sélectionné, quel que soit le point d'entrée (équipe, PC ou autre écran).
+- L'ouverture du résumé depuis l'équipe ou le PC doit permettre un retour au même écran et au même Pokémon sélectionné.
+- Les informations Téra sont exclues. Dynamax/Gigamax et concours restent désactivés tant qu'une décision de conception ne les réintroduit pas explicitement.
+- Les informations d'amitié et PSS ne sont pas encore retenues : leur utilité doit être confirmée avant de leur réserver une place permanente.
+
+### Points à trancher lors du prototype
+
+- Nombre définitif de pages et libellés français.
+- Placement des IV/EV (page dédiée ou sous-vue de la page statistiques).
+- Présentation des descriptions de capacités et des valeurs longues.
+- Animation de fond et option de réduction du mouvement.
+- Priorité portrait/paysage sur téléphone.
+
+**Statut :** spécification tactile rédigée ; aucune page complète n'est assemblée et aucune interaction n'est testée sur navigateur/Android.
