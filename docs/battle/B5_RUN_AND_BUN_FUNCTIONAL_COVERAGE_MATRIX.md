@@ -2940,3 +2940,88 @@ Le guide Run & Bun déjà transcrit permet de constater que les dégâts estimé
 **Run & Bun : SOURCE PARTIAL pour l'utilisation des dégâts et des K.-O. dans le scoring ; granularité RNG, distribution, intégration critique/précision et calcul exact de probabilité : UNKNOWN.** Le calculateur communautaire ne lève pas ces inconnues.
 
 **Statuts :** Showdown Gen 9 = référence code ; Battle Planner / Range Compare / calc AI = SECONDARY_IMPLEMENTATION avec limites identifiées ; Run & Bun runtime = UNKNOWN sur les probabilités. Aucun test n'a été exécuté. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code du jeu, asset, fixture ou fichier P2 modifié.
+
+
+## 11.62. Tranche 30 — comparaison des attaques, bonus de K.-O., vitesse et sélection de cible
+
+**Question :** comment l'IA transforme-t-elle les estimations de dégâts en une préférence entre plusieurs mouvements, et comment cette préférence tient-elle compte de la vitesse, des effets secondaires et des cibles en doubles ?
+
+### A. Sources examinées et statut des preuves
+
+- Guide Run & Bun 1.07 et transcriptions déjà consignées dans les sections offensives/non offensives et doubles, notamment §11.43–§11.50.
+- Profil de conception IA Gen 9 du dépôt : génération des candidats, filtre de légalité/utilité, calcul des dégâts et couples action-cible, évaluation, classement et départage.
+- SynchEleven/rnb-calc-ultimate, commit 830b4c1f807299f25f7d8d88ed6f393e099e236e : src/js/battle_planner_logic.js (blob 361ed8e731740f5dd9326b1355fb62efd3069aff), calc/src/ai.ts (blob f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28) et src/js/battle_planner_ui.js (blob 5489098487426325f69a62dbdfcf5ab60f0d2760).
+- Lecture statique uniquement ; ni tests, ni build, ni benchmark, ni exécution runtime. Le dépôt communautaire reste une implémentation secondaire, non une preuve du runtime Run & Bun.
+
+### B. Ce que le guide Run & Bun permet déjà d'affirmer
+
+Les sections du guide déjà transcrites établissent plusieurs composantes distinctes, et non un simple classement par dégâts bruts :
+
+1. **Meilleure attaque** : bonus de base documenté de +6, avec une branche supérieure à +8 dans le cas probabiliste 80/20 déjà relevé en §11.43 et §11.47. Les égalités entre attaques létales peuvent être conservées ; le guide ne justifie pas de réduire systématiquement le choix à une seule attaque ayant le maximum brut.
+2. **K.-O.** : bonus additif conditionné par l'ordre d'action, typiquement +6 si l'IA peut agir avant la cible (ou par priorité pertinente) et +3 si elle agit après. Ce bonus est distinct du bonus de meilleure attaque.
+3. **Priorité défensive** : cas documenté de +11 lorsque l'IA est plus lente et menacée de K.-O. par l'adversaire ; il ne faut pas le confondre avec le bonus offensif de K.-O. d'un mouvement prioritaire.
+4. **Handlers spécifiques** : plusieurs mouvements ont des règles propres (attaques de piégeage, Future Sight, Pursuit, Fell Stinger, Fake Out, setup ou statut). Les effets secondaires ne forment donc pas nécessairement un bonus générique uniforme.
+5. **Doubles** : le guide comporte des évaluations action-cible, des effets sur partenaires, des attaques de zone et des synergies. Les transcriptions antérieures signalent toutefois des zones encore inconnues, notamment la généralisation du ciblage et certaines interactions multi-cibles.
+
+Ces éléments sont SOURCE_DOCUMENTED pour les comportements explicitement transcrits. Ils ne révèlent pas à eux seuls toutes les opérations internes, leur ordre exhaustif, ni la façon dont chaque candidat est départagé en runtime.
+
+### C. Ce que le Battle Planner communautaire implémente effectivement
+
+Dans scoreAIMoves(aiMon, playerMon, state, calcDamage), la fonction reçoit un seul Pokémon joueur actif comme adversaire et calcule les dégâts de chaque mouvement IA contre cette cible. Le code :
+- estime la vitesse effective des deux combattants et le contexte Distorsion ;
+- analyse les mouvements adverses pour estimer dégâts max, OHKO/2HKO/3HKO, capacités physiques/spéciales, statut et flinch ;
+- calcule les dégâts de chaque mouvement IA ;
+- détermine une famille « highest damage » à partir du maximum, puis ajoute également les mouvements qui peuvent K.-O. selon leur dégât maximal ;
+- attribue ensuite des scores spécifiques à chaque famille.
+
+Pour les mouvements offensifs standards, le code attribue +6 au(x) mouvement(s) identifié(s) comme meilleur(s) dégât(s), puis ajoute +6 pour un K.-O. si l'IA agit avant (ou si la priorité lui permet de passer avant), sinon +3. Des talents de snowball listés (Moxie, Beast Boost, Chilling Neigh, Grim Neigh) ajoutent +1 sur K.-O. Le code possède aussi un bonus distinct de +11 pour un mouvement prioritaire lorsque l'IA est plus lente et que l'analyse des attaques adverses indique qu'elle peut être mise K.-O. Plusieurs mouvements ont cependant des retours anticipés et des scores propres, avant le barème standard.
+
+**Limites importantes observées :**
+- La fonction utilise dmg.max >= playerHP comme prédicat de K.-O. pour les handlers de ce chemin ; ce n'est pas une probabilité de K.-O. exacte. Un seul jet maximal suffisant peut donc déclencher le bonus dans cette implémentation.
+- Le score standard valorise le statut « meilleur dégât » et le K.-O. ; il ne convertit pas uniformément chaque point de dégât en points de score.
+- Les effets secondaires ne sont pas évalués par un moteur universel de valeur attendue dans ce chemin : plusieurs mouvements/effets sont traités par listes et handlers dédiés, tandis que le statut générique retombe sur un score par défaut. L'existence d'effets dans MoveDB ne prouve pas qu'ils sont tous valorisés tactiquement.
+- La comparaison de vitesse utilise notamment >= pour considérer l'IA comme plus rapide ; le départage des égalités de vitesse et le RNG ne doivent pas être extrapolés de ce seul booléen.
+- L'UI peut créer des branches lorsque plusieurs mouvements ont exactement le meilleur score. Cela décrit le comportement du planificateur secondaire, pas nécessairement le tirage ni le tie-break de Run & Bun.
+
+### D. Distributions et comparaison probabiliste dans calc/src/ai.ts
+
+La fonction calculateHighestDamage consomme les damageRolls() de chaque mouvement, plafonne chaque jet aux PV restants de la cible, transforme chaque liste en distribution de fréquences, puis énumère le produit cartésien des résultats possibles pour plusieurs mouvements. Pour chaque combinaison, elle identifie le maximum, marque les mouvements qui atteignent le K.-O. et leur associe un bonus dépendant de la vitesse/priorité ; les probabilités des combinaisons sont ensuite agrégées. Les égalités au maximum sont réparties au sein des clés de résultat.
+
+Cette approche montre comment un outil secondaire peut transformer plusieurs distributions de dégâts en une distribution de préférences entre mouvements. Elle ne constitue toutefois pas une formule de scoring Run & Bun :
+- le code compare les mouvements contre un même défenseur dans la fonction étudiée ; il ne réalise pas une recherche générale des cibles possibles en doubles ;
+- plusieurs mouvements spéciaux sont exclus ou traités séparément ;
+- des TODO explicites subsistent, notamment pour les multi-coups et certains traitements de critiques ;
+- la distribution des choix issue du modèle n'est pas une observation du RNG runtime du jeu.
+
+### E. Cibles multiples et doubles : ce qui est démontré et ce qui ne l'est pas
+
+Le Battle Planner audité expose un score par mouvement pour un couple aiMon/playerMon, pas un tableau de scores indexé par cible. La fonction de scoring observée n'énumère donc pas elle-même les couples mouvement × cible, les partenaires alliés, ni les effets conjoints de deux actions. Les mécanismes de simulation et l'interface savent représenter certains états de combat, mais cela ne démontre pas une politique complète de choix de cible par l'IA.
+
+Le guide Run & Bun et les sections antérieures établissent des règles et interactions spécifiques aux doubles ; ils ne suffisent pas à reconstruire une fonction générale de sélection multi-cible, ses tie-breaks et toutes les dépendances entre actions. La spécification de conception du dépôt prévoit, elle, l'évaluation conjointe des couples action-cible et des deux actions alliées comme objectif d'architecture ; cette prescription est une décision de conception du projet, pas une preuve du code Run & Bun.
+
+### F. Séparation requise pour la suite de P1.11
+
+Conserver quatre étages distincts :
+1. **Génération/filtrage** : mouvements légaux, cibles valides, actions exclues pour inutilité ou règles de rencontre.
+2. **Évaluation par branche** : dégâts et probabilités (si attestées), K.-O. possible/probable/garanti, vitesse/priorité, risques de riposte, effets secondaires et conséquences sur les états.
+3. **Agrégation et classement** : bonus documentés, cumuls, égalités et éventuel tirage ; aucune valeur inconnue ne doit être remplacée implicitement par zéro.
+4. **Résolution moteur** : le moteur revalide le mouvement et la cible, puis résout priorité, vitesse, précision, dégâts et effets. Le score IA ne doit pas se substituer à cette autorité.
+
+Pour les doubles, l'unité de comparaison doit pouvoir être le couple **action × cible**, puis la combinaison des actions des deux partenaires lorsque le format et la politique le requièrent. Cette recommandation suit le contrat de conception existant ; elle n'affirme pas que Run & Bun utilise exactement cet algorithme.
+
+### G. Matrice de preuve et inconnues conservées
+
+| Élément | État de preuve | Conclusion |
+|---|---|---|
+| Bonus meilleure attaque et bonus K.-O. conditionné par vitesse/priorité | SOURCE_DOCUMENTED dans les transcriptions du guide 1.07 | Barème fonctionnel partiellement connu ; pas de formule exhaustive |
+| Bonus défensif de priorité +11 | SOURCE_DOCUMENTED dans les transcriptions du guide 1.07 | Cas distinct du bonus offensif de K.-O. |
+| Handlers spécifiques et score des mouvements non offensifs | SOURCE_DOCUMENTED mais non exhaustif | Ne pas généraliser un bonus d'effet secondaire |
+| Distribution de préférences issue des jets de dégâts | SECONDARY_IMPLEMENTATION (calc/src/ai.ts) | Modèle comparatif, non preuve runtime |
+| Score par mouvement, meilleur dégât, K.-O. max, vitesse et handlers dédiés | SECONDARY_IMPLEMENTATION (scoreAIMoves) | Approximation observable, notamment K.-O. fondé sur le maximum |
+| Choix général de cible en doubles et combinaison des deux actions | SOURCE PARTIAL / UNKNOWN pour Run & Bun | Aucune fonction runtime complète établie |
+| Tie-break exact entre scores égaux, RNG et pondération de tous les effets secondaires | UNKNOWN | À établir par preuve primaire ou validation runtime |
+| Ordre exact de score, filtres, sélection puis résolution | PARTIAL | Garder le pipeline explicite et ne pas fusionner ses couches |
+
+**Conclusion IA2 :** le choix d'une attaque ne peut pas être réduit à « prendre le plus gros dégât ». Les éléments du guide distinguent meilleure attaque, K.-O. et ordre d'action, avec des handlers particuliers. Le code communautaire confirme une implémentation possible de ces familles, mais révèle aussi une approximation importante : dans le scorer observé, le K.-O. est fondé sur le dégât maximal et le ciblage reste limité à un adversaire fourni en entrée. Il ne prouve ni le calcul probabiliste ni le choix multi-cible du runtime Run & Bun.
+
+**Statuts :** guide Run & Bun 1.07 = SOURCE_DOCUMENTED sur les familles déjà transcrites, mais non exhaustif ; Battle Planner / calc/src/ai.ts = SECONDARY_IMPLEMENTATION ; conception Sunset Arise = contrat d'architecture, non preuve runtime ; Run & Bun runtime = UNKNOWN sur l'agrégation exacte, les tie-breaks et la sélection générale des cibles en doubles. Aucun test, build, benchmark ou exécution runtime effectué. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
