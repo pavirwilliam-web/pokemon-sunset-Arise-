@@ -1,0 +1,41 @@
+# Résumé Pokémon — Interface Galar
+
+Ressources sources : `assets/ui/galar/montmoguri/graphics/summary_screen/swsh/` (23 fichiers : 11 PNG, 11 BIN et 1 PAL).
+
+## Références Sword/Shield
+
+- [Résumé Pokémon — page 1, Bulbagarden Archives](https://archives.bulbagarden.net/wiki/File:SS_summary_1.jpg) — capture 1 280 × 720.
+- [Résumé Pokémon — page 2, Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/File:SS_summary_2.jpg) — capture 1 280 × 720.
+- [Résumé Pokémon — page de description](https://archives.bulbagarden.net/wiki/File:SS_summary_2_desc.png) — capture 1 280 × 720.
+- [Documentation générale de l'écran de résumé](https://bulbapedia.bulbagarden.net/wiki/Summary_screen).
+
+## Ressources Montmoguri recensées
+
+**PNG :** `tiles.png`, `move_slot.png`, `page_arrows.png`, `gender_icons.png`, `shiny_icon.png`, `pokerus_cured_icon.png`, `heart.png`, `contest_hearts.png`, `dynamax_levels.png`, `gigantamax.png`, `tera_types.png`.
+
+**BIN / PAL :** 11 BIN et 1 PAL, données du moteur d'origine qui ne doivent pas être chargées directement dans le navigateur ou Android.
+
+## Comparaison structurelle
+
+| Élément du résumé | Ressources Montmoguri | Contrôle / amélioration |
+|---|---|---|
+| Fond, cadres et composition | `tiles.png` | Reconstituer les pages à partir de la démo Montmoguri et des captures ; la planche seule n'est pas un écran. |
+| Navigation | `page_arrows.png` | Contrôler les états actif/inactif et prévoir une commande tactile claire. |
+| Informations générales | `tiles.png` et données dynamiques | Afficher nom, niveau, types, talent, objet tenu et informations pertinentes du Pokémon. |
+| Statistiques | `tiles.png` et données du Pokémon | Présenter les six statistiques ; prévoir IV/EV selon les besoins compétitifs du jeu. |
+| Capacités | `move_slot.png` | Afficher nom, type, puissance, précision et PP à partir des données réelles. |
+| Indicateurs | `gender_icons.png`, `shiny_icon.png`, `pokerus_cured_icon.png` | Contrôler visibilité et usage exact de chaque marqueur. |
+| Concours / Dynamax / Téracristal | `contest_hearts.png`, `dynamax_levels.png`, `gigantamax.png`, `tera_types.png` | Ne pas intégrer automatiquement ; les éléments incompatibles restent exclus ou en attente. |
+
+## Décisions pour Sunset Arise
+
+- Montmoguri reste la base visuelle ; les captures Sword/Shield guident les améliorations.
+- Organiser les informations en pages distinctes, navigables au tactile, clavier et manette.
+- Les valeurs doivent provenir des données réelles du Pokémon et non être dessinées en dur dans les images.
+- Préserver la lisibilité sur téléphone, notamment pour les statistiques et les capacités.
+- La Téracristallisation est exclue ; `tera_types.png` ne fait pas partie de la sélection active.
+- Les éléments Dynamax/Gigamax et concours ne sont pas validés pour le jeu.
+
+## Statut
+
+**Références de pages Sword/Shield identifiées ; ressources Montmoguri inventoriées ; comparaison structurelle documentée.** Les PNG du résumé n'ont pas encore été inspectés visuellement dans le dépôt. Dimensions, transparences, pixels, découpage et rendu restent à contrôler. L'écran final n'est ni assemblé ni validé sur téléphone.
