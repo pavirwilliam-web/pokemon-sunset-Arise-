@@ -38,5 +38,6 @@ jobs:
             echo "No library changes to commit."
           else
             git commit -m "chore(library): mirror imported resource files"
+            git pull --rebase origin main
             git push
           fi
