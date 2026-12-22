@@ -420,3 +420,12 @@ Le registre `B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` atteint onze cartes Boss dét
 Contrôle de cohérence : le set commun Indeedee (Psychic Surge, Light Clay, Expanding Force, écrans) n'établit pas à lui seul un format double ; les attaques de zone ne suffisent pas non plus à l'inférer. Norman fournit des cas de couverture pour Skill Link et les multi-coups, Relic Song, priorités, Huge Power, objets de survie/soin et Pidgeot-Mega. Les interactions restent séparées : terrain/écrans, dégâts de zone, multi-coups, critiques, K.-O., sélection et transformation.
 
 **Statuts :** données de sets SOURCE_VERIFIED via Atlas ; mapping PARTIAL ; branche Rival réellement rencontrée, format, cumul, ordre, scheduler et runtime UNKNOWN. Onze cartes détaillées sur 436 noms indexés annoncés ; extraction non exhaustive. Aucun code/test/benchmark exécuté.
+
+
+### Addendum P1.11 — Vito, Maxie et premier format Double confirmé (quatrième tranche)
+
+Le registre d'encounters passe à quatorze cartes Boss détaillées (RB-ENC-012 à RB-ENC-014). Winstrate Vito (Fallarbor) apporte priorité, Spore, setup, Technician/Bullet Seed, Gemmes et Aggron-Mega. Maxie (Mt. Chimney) apporte Shadow Tag, Counter/Mirror Coat, Destiny Bond/Encore, hazards, Dragon Tail, U-turn, Red Card, Substitute/Iron Defense et Camerupt-Mega.
+
+**Correction méthodologique importante :** la carte Leader Flannery porte explicitement les marqueurs [Double] et [Boss] ; son format Double est donc SOURCE_VERIFIED. Elle devient un cas de référence pour l'analyse du choix de partenaire/cible, des attaques spread, de Fake Out, Tailwind, Drought/Solar Beam, des priorités et de la coordination. Vito et Maxie ne portent pas de marqueur de format dans les cartes consultées ; leur format reste UNKNOWN. Aucune propagation du format Double à d'autres combats du split.
+
+**Statuts :** équipes SOURCE_VERIFIED via Atlas ; format Flannery SOURCE_VERIFIED ; mapping branches PARTIAL ; politique de coordination, scheduler, RNG et runtime UNKNOWN. Quatorze cartes détaillées sur 436 noms indexés annoncés ; registre non exhaustif. Aucun code/test/benchmark exécuté.
