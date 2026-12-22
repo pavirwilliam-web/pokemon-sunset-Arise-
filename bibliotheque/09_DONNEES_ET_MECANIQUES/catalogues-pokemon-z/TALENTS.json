@@ -1,0 +1,1538 @@
+[
+  {
+    "id": 1,
+    "key": "STENCH",
+    "name": "Hedor",
+    "description": "Puede hacer retroceder al enemigo al atacarle. Repele PKMN salvajes, si es el primero del equipo."
+  },
+  {
+    "id": 2,
+    "key": "DRIZZLE",
+    "name": "Llovizna",
+    "description": "Invoca una fuerte lluvia."
+  },
+  {
+    "id": 3,
+    "key": "SPEEDBOOST",
+    "name": "Impulso",
+    "description": "Sube la velocidad al final de cada turno."
+  },
+  {
+    "id": 4,
+    "key": "BATTLEARMOR",
+    "name": "Armadura Batalla",
+    "description": "Evita que le hagan golpes críticos."
+  },
+  {
+    "id": 5,
+    "key": "STURDY",
+    "name": "Robustez",
+    "description": "Este Pokémon no puede ser derrotado de un solo golpe."
+  },
+  {
+    "id": 6,
+    "key": "DAMP",
+    "name": "Humedad",
+    "description": "Evita ataques autodestructivos."
+  },
+  {
+    "id": 7,
+    "key": "LIMBER",
+    "name": "Flexibilidad",
+    "description": "Evita quedar paralizado."
+  },
+  {
+    "id": 8,
+    "key": "SANDVEIL",
+    "name": "Velo arena",
+    "description": "Sube la Evasión durante la tormenta arena."
+  },
+  {
+    "id": 9,
+    "key": "STATIC",
+    "name": "Elec. Estática",
+    "description": "Tiene un 30% de paralizar con el daño de contacto recibido."
+  },
+  {
+    "id": 10,
+    "key": "VOLTABSORB",
+    "name": "Absorbe Elec.",
+    "description": "Restaura PS cuando recibe ataques electricos"
+  },
+  {
+    "id": 11,
+    "key": "WATERABSORB",
+    "name": "Absorbe Agua",
+    "description": "Restaura PS cuando recibe ataques agua."
+  },
+  {
+    "id": 12,
+    "key": "OBLIVIOUS",
+    "name": "Despiste",
+    "description": "Evita el enamoramiento."
+  },
+  {
+    "id": 13,
+    "key": "CLOUDNINE",
+    "name": "Aclimatación",
+    "description": "Anula los efectos del clima, mientras esté en combate."
+  },
+  {
+    "id": 14,
+    "key": "COMPOUNDEYES",
+    "name": "Ojocompuesto",
+    "description": "Sube la precisión un 30%. También aumenta la probabilidad de encontrar objetos en los Pokémon."
+  },
+  {
+    "id": 15,
+    "key": "INSOMNIA",
+    "name": "Insomnio",
+    "description": "Evita quedarse dormido."
+  },
+  {
+    "id": 16,
+    "key": "COLORCHANGE",
+    "name": "Cambio Color",
+    "description": "Cambia su tipo por el del último ataque recibido."
+  },
+  {
+    "id": 17,
+    "key": "IMMUNITY",
+    "name": "Inmunidad",
+    "description": "Evita ser envenenado."
+  },
+  {
+    "id": 18,
+    "key": "FLASHFIRE",
+    "name": "Absorbe Fuego",
+    "description": "Inmune al daño de fuego y aumenta el ataque especial al recibir un ataque de fuego."
+  },
+  {
+    "id": 19,
+    "key": "SHIELDDUST",
+    "name": "Polvo Escudo",
+    "description": "Inmune a efectos secundarios de movimiento."
+  },
+  {
+    "id": 20,
+    "key": "OWNTEMPO",
+    "name": "Ritmo Propio",
+    "description": "Evita la confusión."
+  },
+  {
+    "id": 21,
+    "key": "SUCTIONCUPS",
+    "name": "Ventosas",
+    "description": "Evita que le obliguen huir."
+  },
+  {
+    "id": 22,
+    "key": "INTIMIDATE",
+    "name": "Intimidación",
+    "description": "Baja el ataque al rival."
+  },
+  {
+    "id": 23,
+    "key": "SHADOWTAG",
+    "name": "Sombratrampa",
+    "description": "Impide que el rival escape."
+  },
+  {
+    "id": 24,
+    "key": "ROUGHSKIN",
+    "name": "Piel Tosca",
+    "description": "Inflige daño al enemigo en el contacto."
+  },
+  {
+    "id": 25,
+    "key": "WONDERGUARD",
+    "name": "Superguarda",
+    "description": "Cuesta mucho hacerle daño."
+  },
+  {
+    "id": 26,
+    "key": "LEVITATE",
+    "name": "Levitación",
+    "description": "Inmunidad a los ataques de tipo tierra."
+  },
+  {
+    "id": 27,
+    "key": "EFFECTSPORE",
+    "name": "Efecto Espora",
+    "description": "Tiene un 30% de dejar esporas al recibir daño de contacto."
+  },
+  {
+    "id": 28,
+    "key": "SYNCHRONIZE",
+    "name": "Sincronía",
+    "description": "Comparte cambios de estado al enemigo."
+  },
+  {
+    "id": 29,
+    "key": "CLEARBODY",
+    "name": "Cuerpo Puro",
+    "description": "Evita reducción de estadísticas."
+  },
+  {
+    "id": 30,
+    "key": "NATURALCURE",
+    "name": "Cura Natural",
+    "description": "Al salir del combate, cura los problemas de estado."
+  },
+  {
+    "id": 31,
+    "key": "LIGHTNINGROD",
+    "name": "Pararrayos",
+    "description": "Es inmune a los ataques eléctricos y aumenta su Ataque Especial al recibir uno."
+  },
+  {
+    "id": 32,
+    "key": "SERENEGRACE",
+    "name": "Dicha",
+    "description": "Duplica la probabilidad de efectos secundarios de los movimientos."
+  },
+  {
+    "id": 33,
+    "key": "SWIFTSWIM",
+    "name": "Nado Rápido",
+    "description": "Si hay lluvia, duplicará la velocidad."
+  },
+  {
+    "id": 34,
+    "key": "CHLOROPHYLL",
+    "name": "Clorofila",
+    "description": "Duplica la velocidad mientras haya sol."
+  },
+  {
+    "id": 35,
+    "key": "ILLUMINATE",
+    "name": "Iluminación",
+    "description": "Reduce la precisión del adversario."
+  },
+  {
+    "id": 36,
+    "key": "TRACE",
+    "name": "Rastro",
+    "description": "Copia la habilidad del rival."
+  },
+  {
+    "id": 37,
+    "key": "HUGEPOWER",
+    "name": "Potencia",
+    "description": "Sube el ataque un 200% mientras está en combate."
+  },
+  {
+    "id": 38,
+    "key": "POISONPOINT",
+    "name": "Punto Tóxico",
+    "description": "Tiene un 30% de envenenar cuando recibe daño de contacto."
+  },
+  {
+    "id": 39,
+    "key": "INNERFOCUS",
+    "name": "Foco Interno",
+    "description": "Inmune al retroceso."
+  },
+  {
+    "id": 40,
+    "key": "MAGMAARMOR",
+    "name": "Escudo Magma",
+    "description": "Evita ser congelado."
+  },
+  {
+    "id": 41,
+    "key": "WATERVEIL",
+    "name": "Velo Agua",
+    "description": "No puede ser quemado."
+  },
+  {
+    "id": 42,
+    "key": "MAGNETPULL",
+    "name": "Imán",
+    "description": "Evita la huida de PKMN tipo Acero."
+  },
+  {
+    "id": 43,
+    "key": "SOUNDPROOF",
+    "name": "Insonorizar",
+    "description": "Inmune a los ataques de sonido."
+  },
+  {
+    "id": 44,
+    "key": "RAINDISH",
+    "name": "Cura Lluvia",
+    "description": "Recupera PS en cada turno mientras haya lluvia."
+  },
+  {
+    "id": 45,
+    "key": "SANDSTREAM",
+    "name": "Chorro Arena",
+    "description": "Convoca una tormenta de arena."
+  },
+  {
+    "id": 46,
+    "key": "PRESSURE",
+    "name": "Presión",
+    "description": "Se dobla el uso de PP en el enemigo."
+  },
+  {
+    "id": 47,
+    "key": "THICKFAT",
+    "name": "Sebo",
+    "description": "Reduce el daño recibido de los ataques de tipo fuego y hielo a la mitad."
+  },
+  {
+    "id": 48,
+    "key": "EARLYBIRD",
+    "name": "Madrugar",
+    "description": "Duerme la mitad de turnos."
+  },
+  {
+    "id": 49,
+    "key": "FLAMEBODY",
+    "name": "Cuerpo Llama",
+    "description": "Tiene un 30% de quemar al enemigo al contacto."
+  },
+  {
+    "id": 50,
+    "key": "RUNAWAY",
+    "name": "Fuga",
+    "description": "Permite escapar en un combate contra un PKMN salvaje."
+  },
+  {
+    "id": 51,
+    "key": "KEENEYE",
+    "name": "Vista Lince",
+    "description": "Impide que le bajen la precisión."
+  },
+  {
+    "id": 52,
+    "key": "HYPERCUTTER",
+    "name": "Corte Fuerte",
+    "description": "Impide que le bajen en el ataque."
+  },
+  {
+    "id": 53,
+    "key": "PICKUP",
+    "name": "Recogida",
+    "description": "Puede que recoja objetos."
+  },
+  {
+    "id": 54,
+    "key": "TRUANT",
+    "name": "Pereza",
+    "description": "No puede atacar un turno seguido del otro."
+  },
+  {
+    "id": 55,
+    "key": "HUSTLE",
+    "name": "Entusiasmo",
+    "description": "Sube el ataque un 50% a cambio de bajar la precisión un 20%."
+  },
+  {
+    "id": 56,
+    "key": "CUTECHARM",
+    "name": "Gran Encanto",
+    "description": "Puede enamorar al rival cuando este le golpea."
+  },
+  {
+    "id": 57,
+    "key": "PLUS",
+    "name": "Más",
+    "description": "Sube el ataque especial en conjunción con menos."
+  },
+  {
+    "id": 58,
+    "key": "MINUS",
+    "name": "Menos",
+    "description": "Sube el ataque especial en conjunción con mas"
+  },
+  {
+    "id": 59,
+    "key": "FORECAST",
+    "name": "Predicción",
+    "description": "Cambia su tipo según el clima."
+  },
+  {
+    "id": 60,
+    "key": "STICKYHOLD",
+    "name": "Viscosidad",
+    "description": "No le pueden quitar el objeto equipado."
+  },
+  {
+    "id": 61,
+    "key": "SHEDSKIN",
+    "name": "Mudar",
+    "description": "Tiene un 30% de curarse un estado alterado al final de cada turno."
+  },
+  {
+    "id": 62,
+    "key": "GUTS",
+    "name": "Agallas",
+    "description": "Sube el ataque un 50% si sufre de cambio de estado."
+  },
+  {
+    "id": 63,
+    "key": "MARVELSCALE",
+    "name": "Escama Especial",
+    "description": "Sube la def. si sufre de cambio de estado."
+  },
+  {
+    "id": 64,
+    "key": "LIQUIDOOZE",
+    "name": "Lodo Líquido",
+    "description": "Si le intentan drenar vida, causará daño en su lugar."
+  },
+  {
+    "id": 65,
+    "key": "OVERGROW",
+    "name": "Espesura",
+    "description": "Sube los ataques tipo Planta un 50% si tiene pocos PS."
+  },
+  {
+    "id": 66,
+    "key": "BLAZE",
+    "name": "Mar Llamas",
+    "description": "Sube los ataques tipo Fuego un 50% si tiene pocos PS."
+  },
+  {
+    "id": 67,
+    "key": "TORRENT",
+    "name": "Torrente",
+    "description": "Sube los ataques tipo Agua un 50% si tiene pocos PS."
+  },
+  {
+    "id": 68,
+    "key": "SWARM",
+    "name": "Enjambre",
+    "description": "Sube los ataques tipo Bicho un 50% si tiene pocos PS."
+  },
+  {
+    "id": 69,
+    "key": "ROCKHEAD",
+    "name": "Cabeza Roca",
+    "description": "Evita el daño al atacar con movimientos que dañan al usuario."
+  },
+  {
+    "id": 70,
+    "key": "DROUGHT",
+    "name": "Sequía",
+    "description": "Convoca un día soleado."
+  },
+  {
+    "id": 71,
+    "key": "ARENATRAP",
+    "name": "Trampa Arena",
+    "description": "Evita la huida del enemigo."
+  },
+  {
+    "id": 72,
+    "key": "VITALSPIRIT",
+    "name": "Espíritu Vital",
+    "description": "Evita quedarse dormido."
+  },
+  {
+    "id": 73,
+    "key": "WHITESMOKE",
+    "name": "Humo Blanco",
+    "description": "Evita que le bajen las estadísticas."
+  },
+  {
+    "id": 74,
+    "key": "PUREPOWER",
+    "name": "Energía Pura",
+    "description": "Duplica el ataque físico, durante el combate."
+  },
+  {
+    "id": 75,
+    "key": "SHELLARMOR",
+    "name": "Caparazón",
+    "description": "Evita que le hagan golpes críticos."
+  },
+  {
+    "id": 76,
+    "key": "AIRLOCK",
+    "name": "Bucle Aire",
+    "description": "Anula los efectos del clima."
+  },
+  {
+    "id": 77,
+    "key": "TANGLEDFEET",
+    "name": "Tumbos",
+    "description": "Incrementa la evasión cuando el PKMN está confuso."
+  },
+  {
+    "id": 78,
+    "key": "MOTORDRIVE",
+    "name": "Electromotor",
+    "description": "Sube la velocidad si recibe un ataque eléctrico y es inmune contra este tipo."
+  },
+  {
+    "id": 79,
+    "key": "RIVALRY",
+    "name": "Rivalidad",
+    "description": "Sube el ataque, si el rival es del mismo género."
+  },
+  {
+    "id": 80,
+    "key": "STEADFAST",
+    "name": "Impasible",
+    "description": "Sube la velocidad cuando el PKMN poseedor retrocede."
+  },
+  {
+    "id": 81,
+    "key": "SNOWCLOAK",
+    "name": "Manto Níveo",
+    "description": "Aumenta la evasión si está nevando."
+  },
+  {
+    "id": 82,
+    "key": "GLUTTONY",
+    "name": "Gula",
+    "description": "El PKMN poseedor utiliza la baya equipada antes de lo normal."
+  },
+  {
+    "id": 83,
+    "key": "ANGERPOINT",
+    "name": "Irascible",
+    "description": "Sube el ataque un 300% cuando recibe un golpe crítico."
+  },
+  {
+    "id": 84,
+    "key": "UNBURDEN",
+    "name": "Liviano",
+    "description": "Sube la velocidad cuando pierde un objeto equipado."
+  },
+  {
+    "id": 85,
+    "key": "HEATPROOF",
+    "name": "Ignífugo",
+    "description": "Reduce a la mitad el daño de los ataques de tipo fuego."
+  },
+  {
+    "id": 86,
+    "key": "SIMPLE",
+    "name": "Simple",
+    "description": "Duplica los cambios de estadísitcas."
+  },
+  {
+    "id": 87,
+    "key": "DRYSKIN",
+    "name": "Piel Seca",
+    "description": "Los ataques de Agua le curan, pero recibe más daño de Fuego."
+  },
+  {
+    "id": 88,
+    "key": "DOWNLOAD",
+    "name": "Descarga",
+    "description": "Sube el Ataque o Ataque Especial dependiendo de qué defensa sea la menor en el enemigo."
+  },
+  {
+    "id": 89,
+    "key": "IRONFIST",
+    "name": "Puño Férreo",
+    "description": "Sube el poder de los ataques con puño un 20%."
+  },
+  {
+    "id": 90,
+    "key": "POISONHEAL",
+    "name": "Antídoto",
+    "description": "Restaura PS al final de cada turno si esta envenenado, en lugar de perder salud."
+  },
+  {
+    "id": 91,
+    "key": "ADAPTABILITY",
+    "name": "Adaptable",
+    "description": "Recibe un bonus de daño cuando ataca con movimientos de su mismo tipo."
+  },
+  {
+    "id": 92,
+    "key": "SKILLLINK",
+    "name": "Encadenado",
+    "description": "Los ataques de multi-golpeo siempren golpeen 5 veces."
+  },
+  {
+    "id": 93,
+    "key": "HYDRATION",
+    "name": "Hidratación",
+    "description": "Cura problemas de estado cuando llueve."
+  },
+  {
+    "id": 94,
+    "key": "SOLARPOWER",
+    "name": "Poder Solar",
+    "description": "Durante el clima soleado, sube el atq. esp. del PKMN."
+  },
+  {
+    "id": 95,
+    "key": "QUICKFEET",
+    "name": "Pies Rápidos",
+    "description": "Sube la velocidad un 50% durante un cambio de estado."
+  },
+  {
+    "id": 96,
+    "key": "NORMALIZE",
+    "name": "Normalidad",
+    "description": "Convierte los ataques en tipo Normal y los potencia un 50%."
+  },
+  {
+    "id": 97,
+    "key": "SNIPER",
+    "name": "Francotirador",
+    "description": "Aumenta el daño de los golpes críticos."
+  },
+  {
+    "id": 98,
+    "key": "MAGICGUARD",
+    "name": "Muro Mágico",
+    "description": "Solo recibe daño de ataques directos."
+  },
+  {
+    "id": 99,
+    "key": "NOGUARD",
+    "name": "Indefenso",
+    "description": "Aumenta la precisión al 100%."
+  },
+  {
+    "id": 100,
+    "key": "STALL",
+    "name": "Rezagado",
+    "description": "Baja la velocidad para atacar en segundo lugar."
+  },
+  {
+    "id": 101,
+    "key": "TECHNICIAN",
+    "name": "Experto",
+    "description": "Aumenta un 50% el poder de ataques con 60 de potencia o menos."
+  },
+  {
+    "id": 102,
+    "key": "LEAFGUARD",
+    "name": "Defensa Hoja",
+    "description": "Previene problemas de estado."
+  },
+  {
+    "id": 103,
+    "key": "KLUTZ",
+    "name": "Zoquete",
+    "description": "Impide el uso de objetos equipados."
+  },
+  {
+    "id": 104,
+    "key": "MOLDBREAKER",
+    "name": "Rompemoldes",
+    "description": "Anula la habilidad del rival si es defensiva."
+  },
+  {
+    "id": 105,
+    "key": "SUPERLUCK",
+    "name": "Afortunado",
+    "description": "Sube la posibilidad de producir un golpe crítico."
+  },
+  {
+    "id": 106,
+    "key": "AFTERMATH",
+    "name": "Resquicio",
+    "description": "Daña al rival si se es debilitado con un atq. físico."
+  },
+  {
+    "id": 107,
+    "key": "ANTICIPATION",
+    "name": "Anticipación",
+    "description": "Si el enemigo tiene ataques supereficaces, tu Pokémon se estremecerá."
+  },
+  {
+    "id": 108,
+    "key": "FOREWARN",
+    "name": "Alerta",
+    "description": "Permite conocer el ataque más potente del rival."
+  },
+  {
+    "id": 109,
+    "key": "UNAWARE",
+    "name": "Ignorante",
+    "description": "Ignora los cambios de estadísticas."
+  },
+  {
+    "id": 110,
+    "key": "TINTEDLENS",
+    "name": "Cromolente",
+    "description": "Potencia los movimientos poco eficaces un 50%."
+  },
+  {
+    "id": 111,
+    "key": "FILTER",
+    "name": "Filtro",
+    "description": "Reduce el daño recibido de los ataques súper efectivos."
+  },
+  {
+    "id": 112,
+    "key": "SLOWSTART",
+    "name": "Inicio Lento",
+    "description": "Reduce el atq. y veloc. durante los primeros 5 turnos."
+  },
+  {
+    "id": 113,
+    "key": "SCRAPPY",
+    "name": "Intrépido",
+    "description": "Permite atacar PKMN fantasma con ataques normales y de lucha."
+  },
+  {
+    "id": 114,
+    "key": "STORMDRAIN",
+    "name": "Colector",
+    "description": "El PKMN atrae los ataques de tipo Agua y aumentan su Ataque Especial."
+  },
+  {
+    "id": 115,
+    "key": "ICEBODY",
+    "name": "Gélido",
+    "description": "Restaura PS al final de cada turno si hay nieve."
+  },
+  {
+    "id": 116,
+    "key": "SOLIDROCK",
+    "name": "Roca Solida",
+    "description": "Disminuye el daño recibido de los ataques super efectivos."
+  },
+  {
+    "id": 117,
+    "key": "SNOWWARNING",
+    "name": "Nevada",
+    "description": "Convoca la nieve."
+  },
+  {
+    "id": 118,
+    "key": "HONEYGATHER",
+    "name": "Recogemiel",
+    "description": "Recoge miel después del combate."
+  },
+  {
+    "id": 119,
+    "key": "FRISK",
+    "name": "Cacheo",
+    "description": "Ve el objeto del oponente y aumenta probabilidad de encontrar objetos."
+  },
+  {
+    "id": 120,
+    "key": "RECKLESS",
+    "name": "Audaz",
+    "description": "Sube el poder de los atq. que también dañan al propio usuario."
+  },
+  {
+    "id": 121,
+    "key": "MULTITYPE",
+    "name": "Multitipo",
+    "description": "Cambia el tipo según la tabla."
+  },
+  {
+    "id": 122,
+    "key": "FLOWERGIFT",
+    "name": "Don Floral",
+    "description": "Sube el atq. y def. esp. durante clima soleado"
+  },
+  {
+    "id": 123,
+    "key": "BADDREAMS",
+    "name": "Mal Sueño",
+    "description": "Reduce 1/6 los PS del rival que esté dormido al final de cada turno."
+  },
+  {
+    "id": 124,
+    "key": "PICKPOCKET",
+    "name": "Hurto",
+    "description": "Al minimo contacto con el rival, le quita el objeto."
+  },
+  {
+    "id": 125,
+    "key": "SHEERFORCE",
+    "name": "Potencia Bruta",
+    "description": "Los ataques con efecto secundario hacen un 30% más de daño, pero pierden el efecto."
+  },
+  {
+    "id": 126,
+    "key": "STEELWORKER",
+    "name": "Acero Templado",
+    "description": "Potencia un 50% los ataques de tipo Acero."
+  },
+  {
+    "id": 127,
+    "key": "UNNERVE",
+    "name": "Nerviosismo",
+    "description": "Evita al enemigo comer bayas."
+  },
+  {
+    "id": 128,
+    "key": "DEFIANT",
+    "name": "Competitivo",
+    "description": "Si le reducen una característica, sube el ataque."
+  },
+  {
+    "id": 129,
+    "key": "DEFEATIST",
+    "name": "Flaqueza",
+    "description": "Reduce el Atq. y Atq. Esp. cuando le queda pocos PS."
+  },
+  {
+    "id": 130,
+    "key": "CURSEDBODY",
+    "name": "Cuerpo Maldito",
+    "description": "Cuando recibe un ataque del enemigo, tiene un 30% de anulárselo durante 2-3 turnos."
+  },
+  {
+    "id": 131,
+    "key": "HEALER",
+    "name": "Alma Cura",
+    "description": "Permite eliminar todos los problemas de estado."
+  },
+  {
+    "id": 132,
+    "key": "FRIENDGUARD",
+    "name": "Compiescolta",
+    "description": "Reduce el daño que reciben los PKMN aliados en combates dobles."
+  },
+  {
+    "id": 133,
+    "key": "WEAKARMOR",
+    "name": "Armadura Frágil",
+    "description": "Baja la defensa y aumenta la velocidad al recibir un golpe."
+  },
+  {
+    "id": 134,
+    "key": "HEAVYMETAL",
+    "name": "Metal Pesado",
+    "description": "Duplica el peso."
+  },
+  {
+    "id": 135,
+    "key": "LIGHTMETAL",
+    "name": "Metal Liviano",
+    "description": "Disminuye el peso."
+  },
+  {
+    "id": 136,
+    "key": "MULTISCALE",
+    "name": "Compensación",
+    "description": "Reduce el daño cuando el PS está lleno."
+  },
+  {
+    "id": 137,
+    "key": "TOXICBOOST",
+    "name": "Ímpetu Tóxico",
+    "description": "Sube el Ataque un 50% si esta envenenado."
+  },
+  {
+    "id": 138,
+    "key": "FLAREBOOST",
+    "name": "Ímpetu Ardiente",
+    "description": "Sube el Ataque Especial un 50% si esta quemado."
+  },
+  {
+    "id": 139,
+    "key": "HARVEST",
+    "name": "Cosecha",
+    "description": "Puede usar nuevamente las bayas."
+  },
+  {
+    "id": 140,
+    "key": "TELEPATHY",
+    "name": "Telepatía",
+    "description": "No recibe daño por ataques del aliado en combates dobles."
+  },
+  {
+    "id": 141,
+    "key": "MOODY",
+    "name": "Veleta",
+    "description": "Incrementa y reduce una estadistica."
+  },
+  {
+    "id": 142,
+    "key": "OVERCOAT",
+    "name": "Funda",
+    "description": "Protege del daño de la Tormenta Arena, y de polvos y esporas."
+  },
+  {
+    "id": 143,
+    "key": "POISONTOUCH",
+    "name": "Toque Tóxico",
+    "description": "Puede envenenar al objetivo con solo tocarlo."
+  },
+  {
+    "id": 144,
+    "key": "REGENERATOR",
+    "name": "Regeneración",
+    "description": "Recupera un PS cuando lo regresa a su PokéBall."
+  },
+  {
+    "id": 145,
+    "key": "BIGPECKS",
+    "name": "Sacapecho",
+    "description": "Impide la reducción de defensa."
+  },
+  {
+    "id": 146,
+    "key": "SANDRUSH",
+    "name": "Ímpetu Arena",
+    "description": "Aumenta la velocidad durante un tormenta arena."
+  },
+  {
+    "id": 147,
+    "key": "WONDERSKIN",
+    "name": "Piel Milagro",
+    "description": "Reduce la probabilidad de cambio de estado."
+  },
+  {
+    "id": 148,
+    "key": "ANALYTIC",
+    "name": "Cálculo Final",
+    "description": "Si el enemigo se mueve primero, sube el ataque especial."
+  },
+  {
+    "id": 149,
+    "key": "ILLUSION",
+    "name": "Ilusión",
+    "description": "Permite transformarse en otros PKMN."
+  },
+  {
+    "id": 150,
+    "key": "IMPOSTER",
+    "name": "Impostor",
+    "description": "Se transforma automáticamente en el PKMN rival."
+  },
+  {
+    "id": 151,
+    "key": "INFILTRATOR",
+    "name": "Allanamiento",
+    "description": "No sirven las defensas como protección."
+  },
+  {
+    "id": 152,
+    "key": "MUMMY",
+    "name": "Momia",
+    "description": "Elimina la habilidad del enemigo al recibir un golpe."
+  },
+  {
+    "id": 153,
+    "key": "MOXIE",
+    "name": "Autoestima",
+    "description": "Sube el ataque cuando debilitas al rival."
+  },
+  {
+    "id": 154,
+    "key": "JUSTIFIED",
+    "name": "Justiciero",
+    "description": "Aumenta el ataque al recibir un ataque de tipo Siniestro."
+  },
+  {
+    "id": 155,
+    "key": "RATTLED",
+    "name": "Cobardía",
+    "description": "Incrementa la Velocidad al recibir ataques de Bicho, Fantasma o Siniestro."
+  },
+  {
+    "id": 156,
+    "key": "MAGICBOUNCE",
+    "name": "Espejomágico",
+    "description": "Refleja el efecto de los movimientos modificadores."
+  },
+  {
+    "id": 157,
+    "key": "SAPSIPPER",
+    "name": "Herbívoro",
+    "description": "Inmune a ataques tipo planta y aumenta el ataque al recibir uno."
+  },
+  {
+    "id": 158,
+    "key": "PRANKSTER",
+    "name": "Bromista",
+    "description": "Hace que los ataques de efectos tengan prioridad."
+  },
+  {
+    "id": 159,
+    "key": "SANDFORCE",
+    "name": "Poder Arena",
+    "description": "Sube el poder de ciertos movimientos en una tormenta de arena."
+  },
+  {
+    "id": 160,
+    "key": "IRONBARBS",
+    "name": "Punta Acero",
+    "description": "Provoca daño al rival que haga contacto con este PKMN."
+  },
+  {
+    "id": 161,
+    "key": "ZENMODE",
+    "name": "Modo Daruma",
+    "description": "Cambia la forma del Pokémon cuando quedan pocos HP."
+  },
+  {
+    "id": 162,
+    "key": "VICTORYSTAR",
+    "name": "Tinovictoria",
+    "description": "Aumenta la precisión del PKMN."
+  },
+  {
+    "id": 163,
+    "key": "TURBOBLAZE",
+    "name": "Turbollama",
+    "description": "Anula el efecto de otras habilidades."
+  },
+  {
+    "id": 164,
+    "key": "TERAVOLT",
+    "name": "Terravoltaje",
+    "description": "Anula el efecto de otras habilidades."
+  },
+  {
+    "id": 165,
+    "key": "SLUSHRUSH",
+    "name": "Quitanieves",
+    "description": "Sube la velocidad mientras haya granizo."
+  },
+  {
+    "id": 166,
+    "key": "PIXILATE",
+    "name": "Piel Feérica",
+    "description": "Convierte los movimientos de tipo Normal en Hada y los potencia un 20%."
+  },
+  {
+    "id": 167,
+    "key": "COLEOPTERO",
+    "name": "Coleóptero",
+    "description": "Convierte los movimientos de tipo Normal en Bicho y los potencia un 20%."
+  },
+  {
+    "id": 168,
+    "key": "PIELHELADA",
+    "name": "Piel Helada",
+    "description": "Convierte los movimientos de tipo Normal en Hielo y los potencia un 20%."
+  },
+  {
+    "id": 169,
+    "key": "TOUGHCLAWS",
+    "name": "Garra Dura",
+    "description": "Aumenta la potencia de los mov. de contacto."
+  },
+  {
+    "id": 170,
+    "key": "PODERSABIO",
+    "name": "Poder Sabio",
+    "description": "Aumenta el Atq. Esp. pero solo permite usar un movimiento."
+  },
+  {
+    "id": 171,
+    "key": "PARENTALBOND",
+    "name": "Amor Filial",
+    "description": "Ataca dos veces, siendo el segundo ataque un poco más débil."
+  },
+  {
+    "id": 172,
+    "key": "PIELMALDITA",
+    "name": "Piel Tétrica",
+    "description": "Convierte los movimientos de tipo Normal en Fantasma y los potencia un 20%."
+  },
+  {
+    "id": 173,
+    "key": "PIELELECTRICA",
+    "name": "Piel Eléctrica",
+    "description": "Convierte los movimientos de tipo Normal en Eléctrico y los potencia un 20%."
+  },
+  {
+    "id": 174,
+    "key": "ESPANTO",
+    "name": "Espanto",
+    "description": "Espanta al rival y reduce su Atq.Especial."
+  },
+  {
+    "id": 175,
+    "key": "CABEZAHIELO",
+    "name": "Iceberg",
+    "description": "No recibe daño de retroceso."
+  },
+  {
+    "id": 176,
+    "key": "WATERBUBBLE",
+    "name": "Pompa",
+    "description": "Hace unas cuantas cosas."
+  },
+  {
+    "id": 177,
+    "key": "STAMINA",
+    "name": "Firmeza",
+    "description": "Aumenta la Defensa al recibir daño."
+  },
+  {
+    "id": 178,
+    "key": "INFLAMABLE",
+    "name": "Inflamable",
+    "description": "Aumenta el daño de los ataques de tipo Fuego un 50%."
+  },
+  {
+    "id": 179,
+    "key": "STRONGJAW",
+    "name": "Mandíbula Fuerte",
+    "description": "Potencia los ataques de mordedura un 50%."
+  },
+  {
+    "id": 180,
+    "key": "FURCOAT",
+    "name": "Pelaje Recio",
+    "description": "Aumenta la defensa ante ataques físicos."
+  },
+  {
+    "id": 181,
+    "key": "AERILATE",
+    "name": "Piel Celeste",
+    "description": "Cambia y potencia movs de tipo Normal en Volador."
+  },
+  {
+    "id": 182,
+    "key": "COMPETITIVE",
+    "name": "Tenacidad",
+    "description": "Aumenta el Ataque Especial cuando le bajan una característica."
+  },
+  {
+    "id": 183,
+    "key": "MEGALAUNCHER",
+    "name": "Megadisparador",
+    "description": "Aumenta el daño de los ataques de pulso un 50%."
+  },
+  {
+    "id": 184,
+    "key": "FLUFFY",
+    "name": "Peluche",
+    "description": "Reduce el daño recibido de contacto pero aumenta el daño recibido de Fuego."
+  },
+  {
+    "id": 185,
+    "key": "SOBRECARGA",
+    "name": "Sobrecarga",
+    "description": "Sube el poder Eléctrico si tiene pocos PS."
+  },
+  {
+    "id": 186,
+    "key": "ALBINISMO",
+    "name": "Albino",
+    "description": "Aumenta el daño de los ataques de tipo Hielo un 50%."
+  },
+  {
+    "id": 187,
+    "key": "CONTRARY",
+    "name": "Respondón",
+    "description": "Invierte los cambios en las características."
+  },
+  {
+    "id": 188,
+    "key": "LIQUIDVOICE",
+    "name": "Voz Fluida",
+    "description": "Convierte los movimientos de tipo Normal en Agua y los potencia un 20%."
+  },
+  {
+    "id": 189,
+    "key": "PROTEAN",
+    "name": "Mutatipo",
+    "description": "Se convierte en el tipo del movimiento que utiliza."
+  },
+  {
+    "id": 190,
+    "key": "DISGUISE",
+    "name": "Disfraz",
+    "description": "Evita el primer ataque recibido usando su disfraz."
+  },
+  {
+    "id": 191,
+    "key": "STANCECHANGE",
+    "name": "Cambio Táctico",
+    "description": "Alterna entre forma ofensiva y forma defensiva."
+  },
+  {
+    "id": 192,
+    "key": "PIELHERBACEA",
+    "name": "Piel Herbácea",
+    "description": "Convierte movs. Normal en Planta y los potencia un 20%."
+  },
+  {
+    "id": 193,
+    "key": "FLORACION",
+    "name": "Floración",
+    "description": "Aumenta un 50% el daño de los ataques de tipo Planta."
+  },
+  {
+    "id": 194,
+    "key": "ELECTRICSURGE",
+    "name": "Electrogénesis",
+    "description": "Crea un campo eléctrico al entrar en combate durante 5 turnos."
+  },
+  {
+    "id": 195,
+    "key": "PSYCHICSURGE",
+    "name": "Psicogénesis",
+    "description": "Crea un campo psíquico al entrar en combate durante 5 turnos."
+  },
+  {
+    "id": 196,
+    "key": "GRASSYSURGE",
+    "name": "Herbogénesis",
+    "description": "Crea un campo de hierba al entrar en combate durante 5 turnos."
+  },
+  {
+    "id": 197,
+    "key": "MISTYSURGE",
+    "name": "Nebulogénesis",
+    "description": "Crea un campo de niebla al entrar en combate durante 5 turnos."
+  },
+  {
+    "id": 198,
+    "key": "GOOEY",
+    "name": "Baba",
+    "description": "Baja la Velocidad del rival cuando recibe un golpe."
+  },
+  {
+    "id": 199,
+    "key": "TRIAGE",
+    "name": "Primer Auxilio",
+    "description": "Los movimientos curativos tiene prioridad."
+  },
+  {
+    "id": 200,
+    "key": "NEUROFORCE",
+    "name": "Fuerza Cerebral",
+    "description": "Potencia los ataques supereficaces un 25%."
+  },
+  {
+    "id": 201,
+    "key": "BERSERK",
+    "name": "Cólera",
+    "description": "Al perder la mitad de los PS, aumenta el Ataque Especial."
+  },
+  {
+    "id": 202,
+    "key": "MERCILESS",
+    "name": "Ensañamiento",
+    "description": "Golpes críticos garantizados contra rivales envenenados."
+  },
+  {
+    "id": 203,
+    "key": "STEAMENGINE",
+    "name": "Combustible",
+    "description": "Si recibe daño de Fuego o Agua, sube muchísimo la Velodidad."
+  },
+  {
+    "id": 204,
+    "key": "GALEWINGS",
+    "name": "Alas Vendaval",
+    "description": "Prioridad a los movimientos de tipo Volador si los PS están al máximo."
+  },
+  {
+    "id": 205,
+    "key": "CORTANTE",
+    "name": "Cortante",
+    "description": "Potencia los ataques de corte un 50%."
+  },
+  {
+    "id": 206,
+    "key": "CONTRAGUARDIA",
+    "name": "Contraguardia",
+    "description": "Contrarresta ataques voladores devolviendo el golpe al agresor."
+  },
+  {
+    "id": 207,
+    "key": "PEDANTE",
+    "name": "Pedante",
+    "description": "Aumenta un 50% el daño de los ataques de tipo Psíquico."
+  },
+  {
+    "id": 208,
+    "key": "PENETRANTE",
+    "name": "Penetrante",
+    "description": "Los movs. punzantes de alta probabilidad de crítico tienen un 30% de hacer retroceder."
+  },
+  {
+    "id": 209,
+    "key": "EMERGENCYEXIT",
+    "name": "Retirada",
+    "description": "Cambia a otro Pokémon tras usar un mov. de tipo Bicho."
+  },
+  {
+    "id": 210,
+    "key": "PODERGELIDO",
+    "name": "Poder Gélido",
+    "description": "Aumenta el poder de hielo y la velocidad un 50% en clima nevado."
+  },
+  {
+    "id": 211,
+    "key": "ALQUIMIAVIL",
+    "name": "Alquimia Vil",
+    "description": "El envenenamiento daña el doble al final de cada turno."
+  },
+  {
+    "id": 212,
+    "key": "REALEZA",
+    "name": "Realeza",
+    "description": "Recibe bonus de daño del 50% atacando con todos los tipos y no solo con su tipo original."
+  },
+  {
+    "id": 213,
+    "key": "SILVANO",
+    "name": "Silvano",
+    "description": "Aumenta todo daño y la Velocidad un 30% en Campo de Hierba."
+  },
+  {
+    "id": 214,
+    "key": "DESPIERTALLAMA",
+    "name": "Despiertallama",
+    "description": "Se potencia el Ataque Especial si recibe ataques de Fuego, y es inmune a ellos."
+  },
+  {
+    "id": 215,
+    "key": "EARTHEATER",
+    "name": "Geofagia",
+    "description": "Se cura si recibe ataques de Tierra, y es inmune a ellos."
+  },
+  {
+    "id": 216,
+    "key": "CAMORRISTA",
+    "name": "Camorrista",
+    "description": "Sube el poder de las patadas un 20%."
+  },
+  {
+    "id": 217,
+    "key": "ACOMETIDA",
+    "name": "Acometida",
+    "description": "En el 1ºturno que salga a combatir, tendrá un 50% extra de Velocidad y un 20% extra de Ataque."
+  },
+  {
+    "id": 218,
+    "key": "TINTINEO",
+    "name": "Tintineo",
+    "description": "Repica una campana para curar los estados del equipo cuando sale a combatir. Además, los movs. de sonido pasan a ser psíquicos y aumentan un 20% su potencia."
+  },
+  {
+    "id": 219,
+    "key": "BULLETPROOF",
+    "name": "Antibalas",
+    "description": "No le afectan las bombas ni algunos proyectiles."
+  },
+  {
+    "id": 220,
+    "key": "CHEEKPOUCH",
+    "name": "Carrillo",
+    "description": "Recupera un tercio de PS al comer cualquier baya."
+  },
+  {
+    "id": 221,
+    "key": "WATERCOMPACTION",
+    "name": "Hidrorrefuerzo",
+    "description": "Aumenta mucho la Defensa si le alcanza un movimiento de tipo Agua."
+  },
+  {
+    "id": 222,
+    "key": "TRANSPORTARROCA",
+    "name": "Transportarroca",
+    "description": "Da bonificación de daño a los movimientos de tipo Roca."
+  },
+  {
+    "id": 223,
+    "key": "CAPATOXICA",
+    "name": "Capa Tóxica",
+    "description": "Suelta púas tóxicas al ser golpeado."
+  },
+  {
+    "id": 224,
+    "key": "DINAMO",
+    "name": "Dinamo",
+    "description": "Se carga de energía eléctrica al ser golpeado."
+  },
+  {
+    "id": 225,
+    "key": "CUERPOHORNEADO",
+    "name": "Cuerpo Horneado",
+    "description": "El fuego le sube mucho la Defensa en lugar de hacerle daño."
+  },
+  {
+    "id": 226,
+    "key": "PUNKROCK",
+    "name": "Punk Rock",
+    "description": "Potencia los ataques de sonido y, si el poseedor es atacado por uno, el daño recibido será la mitad."
+  },
+  {
+    "id": 227,
+    "key": "ICESCALES",
+    "name": "Escama de Hielo",
+    "description": "Las gélidas escamas que protegen su cuerpo reducen a la mitad el daño que le infligen los ataques especiales."
+  },
+  {
+    "id": 228,
+    "key": "QUEENLYMAJESTY",
+    "name": "Regia Presencia",
+    "description": "Inmune a los movimientos de prioridad."
+  },
+  {
+    "id": 229,
+    "key": "CORAZAIRA",
+    "name": "Coraza Ira",
+    "description": "Cuando pierde la mitad de salud, reduce sus defensas a cambio de aumentar su ataque y velocidad."
+  },
+  {
+    "id": 230,
+    "key": "CORROSION",
+    "name": "Corrosión",
+    "description": "Permite envenenar incluso a Pokémon de tipo Acero y Veneno."
+  },
+  {
+    "id": 231,
+    "key": "MIRRORARMOR",
+    "name": "Coraza Reflejo",
+    "description": "Rebota los cambios de estadísticas al oponente."
+  },
+  {
+    "id": 232,
+    "key": "TERMOCONVERSION",
+    "name": "Termoconversión",
+    "description": "No puede ser quemado. Si es alcanzado por fuego, se sube el Ataque."
+  },
+  {
+    "id": 233,
+    "key": "RELAMPAGUEO",
+    "name": "Relampagueo",
+    "description": "Tiene un 30% de paralizar al enemigo con ataques de contacto."
+  },
+  {
+    "id": 234,
+    "key": "FORMAILUSORIA",
+    "name": "Forma Ilusoria",
+    "description": "Cuando su salud está por encima del 2/3 adquiere una forma que aumenta su Evasión."
+  },
+  {
+    "id": 235,
+    "key": "OLORPORCINO",
+    "name": "Olor Porcino",
+    "description": "Reduce mucho la Evasión del enemigo si te ataca con movimientos de contacto."
+  },
+  {
+    "id": 236,
+    "key": "PRESENCIARARA",
+    "name": "Presencia Rara",
+    "description": "Aplica Espacio Raro cuando sale a combatir."
+  },
+  {
+    "id": 237,
+    "key": "BRUTALIDAD",
+    "name": "Brutalidad",
+    "description": "Los ataques de contacto pueden aplicar Hemorragia (el objetivo tendrá el doble de prob. de recibir golpes críticos)."
+  },
+  {
+    "id": 238,
+    "key": "VOZVALQUIRIA",
+    "name": "Voz de Valquiria",
+    "description": "Los movs. de sonido pasan a ser de tipo Hielo y tienen un 30% de hacer retroceder."
+  },
+  {
+    "id": 239,
+    "key": "GRANPESADILLA",
+    "name": "Gran Pesadilla",
+    "description": "Reduce 1/4 los PS del rival que esté dormido al final de cada turno."
+  },
+  {
+    "id": 240,
+    "key": "GOODASGOLD",
+    "name": "Cuerpo Áureo",
+    "description": "No es afectado por ataques de estado."
+  },
+  {
+    "id": 241,
+    "key": "PURIFYINGSALT",
+    "name": "Sal Purificadora",
+    "description": "Evita estados alterados y reduce a la mitad el daño del Tipo fantasma."
+  },
+  {
+    "id": 242,
+    "key": "NEUTRALIZINGGAS",
+    "name": "Gas Reactivo",
+    "description": "Anula las habilidades de todos los Pokémon."
+  },
+  {
+    "id": 243,
+    "key": "SURGESURFER",
+    "name": "Cola Surf",
+    "description": "Duplica la Velocidad en terreno eléctrico."
+  },
+  {
+    "id": 244,
+    "key": "INNARDSOUT",
+    "name": "Revés",
+    "description": "Al caer debilitado, inflige al rival un daño equivalente a los PS que le quedaran."
+  },
+  {
+    "id": 245,
+    "key": "WINDRIDER",
+    "name": "Surcavientos",
+    "description": "Si recibe un ataque de viento/tormenta su ataque sube 1 nivel."
+  },
+  {
+    "id": 246,
+    "key": "WINDPOWER",
+    "name": "Energía Eólica",
+    "description": "Si recibe un ataque de viento/tormenta se carga con energía eléctrica."
+  },
+  {
+    "id": 247,
+    "key": "POISONPUPPETEER",
+    "name": "Títere Tóxico",
+    "description": "Si envenena al rival también lo confunde."
+  },
+  {
+    "id": 248,
+    "key": "FAIRYAURA",
+    "name": "Aura Feérica",
+    "description": "Aumenta el daño de tipo Hada un 30%."
+  },
+  {
+    "id": 249,
+    "key": "DARKAURA",
+    "name": "Aura Oscura",
+    "description": "Aumenta el daño de tipo Siniestro un 30%."
+  },
+  {
+    "id": 250,
+    "key": "AURADORADA",
+    "name": "Aura Dorada",
+    "description": "Aumenta el daño de tipo Eléctrico un 30%."
+  },
+  {
+    "id": 251,
+    "key": "AURABREAK",
+    "name": "Rompeaura",
+    "description": "Invierte los efectos de habilidades de aura."
+  },
+  {
+    "id": 252,
+    "key": "DRAGONSMAW",
+    "name": "Fauce Dragón",
+    "description": "Aumenta el daño del tipo Dragón un 50%."
+  },
+  {
+    "id": 253,
+    "key": "BABAMAGICA",
+    "name": "Baba Mágica",
+    "description": "Cuando le golpean por contacto, reduce 1 nivel la Defensa Especial del enemigo."
+  },
+  {
+    "id": 254,
+    "key": "GRIMNEIGH",
+    "name": "Relincho Negro",
+    "description": "Aumenta el Ataque Especial al debilitar a un enemigo."
+  },
+  {
+    "id": 255,
+    "key": "CANASTO",
+    "name": "Canasto",
+    "description": "Reduce el daño recibido de Volador y Roca un 2/3."
+  },
+  {
+    "id": 256,
+    "key": "PIELDRAGONTINA",
+    "name": "Piel Dragontina",
+    "description": "Cambia y potencia movs de tipo Normal en Dragón."
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "source_version": "Pokémon Z v2.19.0",
+  "counts": {
+    "abilities": 256,
+    "moves": 731,
+    "pokemon_sections": 1018,
+    "items": 906,
+    "tm_sections": 119,
+    "level_up_learn_entries": 16201
+  },
+  "checks": {
+    "duplicate_ability_ids": 0,
+    "duplicate_move_ids": 0,
+    "duplicate_item_ids": 1,
+    "unknown_tm_move_keys": [],
+    "unknown_tm_species_keys": [],
+    "unknown_level_up_move_keys": []
+  },
+  "notes": [
+    "PBS sources are preserved unchanged under assets/pokemon-z/source-data/.",
+    "Checks cover cross-references inside the extracted PBS files only.",
+    "This does not prove completeness against every Pokémon franchise release.",
+    "Runtime scripts and binary RXDATA/DAT behavior are not interpreted by this parser."
+  ]
+}
