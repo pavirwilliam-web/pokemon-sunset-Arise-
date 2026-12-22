@@ -718,3 +718,42 @@ Les seuils de récupération (40/50/66/70/85 % et PV max), sacrifice (10/33/66 %
 - `execution_record` : absent ; aucune exécution n'a eu lieu.
 
 **Disposition :** V0 peut servir à une revue arithmétique documentaire. Le passage à SOURCE_VERIFIED exige l'attachement des passages sources exacts et leur contrôle ; OWNER_APPROVED exige les décisions P1 ; CONTENT_VERIFIED et ENGINE_READY exigent les dépendances du jeu et du banc. Aucun des vecteurs n'est déclaré PASSED/FAILED.
+
+
+## 16. Registre de preuves source — contrôle externe V1
+
+**Source primaire consultée :** *Pokémon Run and Bun AI Guide 1.07*, document Scribd, [URL de consultation](https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07), contenu textuel récupéré le 22 décembre 2026. La copie est consultable, mais l'hébergement Scribd et l'absence ici d'un original signé/versionné limitent la chaîne de provenance. Ce contrôle confirme la transcription de passages visibles ; il ne prouve pas le runtime du jeu.
+
+### 16.1 Index de passages contrôlés
+
+| Passage source (repère textuel) | Éléments contrôlés | État de preuve P2 | Limite |
+|---|---|---|---|
+| « Common scores to be aware of » | meilleur dégât +6 (80 %)/+8 (20 %), K.-O. lent +9/+11, rapide +12/+14 | SOURCE_VERIFIED — transcription de ce passage | Le guide indique que les égalités de vitesse sont traitées comme favorables à l'IA dans cette section ; ne pas généraliser aux autres routines. |
+| « All damaging moves » / « If a damaging move kills » | tirage de dégâts par attaque, bonus meilleur dégât, K.-O. lent +3 et rapide/priorité +6 | SOURCE_VERIFIED — transcription de ces passages | Le calcul de dégâts et l'ordre runtime restent non vérifiés. |
+| Note sur les moves sans tirage normal | Explosion, Final Gambit, Relic Song, Rollout, Meteor Beam, attaques de piégeage et Future Sight exclus du classement meilleur dégât ; certaines conservent le test K.-O. et leurs bonus propres | SOURCE_VERIFIED — liste et formulation du passage | La liste ne cite pas Pursuit ; son admissibilité au meilleur dégât ne doit donc pas être exclue par analogie. |
+| « Future Sight » / « Relic Song » | +8/+6 et +10 ; cumul K.-O. explicitement indiqué | SOURCE_VERIFIED — valeurs et phrase de cumul | Les préconditions exactes et l'applicabilité Sunset Arise restent à confirmer. |
+| « Pursuit » | +10 si K.-O. ; non-K.-O. sous 20 % : +10 ; sous 40 % : +8 avec 50 % ; +3 si IA plus rapide ; exemple K.-O. lent +13 = +10 Pursuit +3 K.-O. lent | SOURCE_VERIFIED — transcription ; calcul de branches rapides incomplet | La relation avec le +6/+8 meilleur dégât, la branche K.-O. rapide et le bonus de vitesse séparé ne sont pas explicitement résolus par l'exemple. |
+| « Fell Stinger » | total spécial +21/+23 rapide et +15/+17 lent si Attaque non maximale et K.-O. | SOURCE_VERIFIED — valeurs rapportées | Applicabilité move/formes/contenu Gen 9 non prouvée. |
+| « Rollout » | score +7 fixe | SOURCE_VERIFIED — valeur rapportée | Ne pas inférer d'autres exclusions au-delà de celles explicitement documentées. |
+| « Should AI Recover function » | soin standard 50 %, météo 67 %, Rest 100 % ; poison, comparaison dégâts/soin, branches vitesse et seuils rapportés | SOURCE_VERIFIED — transcription des conditions publiées | Les opérateurs stricts, arrondis et ordre précis ne sont pas tous explicités ; restent des probes de frontière. |
+
+### 16.2 Réconciliation obligatoire — Pursuit
+
+Le §15.2 V0 résume le cas « Pursuit K.-O. lent » à +10 spécial +3 K.-O. lent = +13. Ce total est directement illustré par le guide. Toutefois, le même guide :
+1. décrit séparément le bonus générique de K.-O. (+3 lent ; +6 rapide ou priorité dans la condition décrite) ;
+2. décrit un bonus de vitesse Pursuit de +3 lorsque l'IA est plus rapide ;
+3. ne cite pas Pursuit dans sa liste des attaques exclues du tirage de meilleur dégât ;
+4. donne uniquement l'exemple explicite du K.-O. lent à +13.
+
+En conséquence, **+13 est SOURCE_VERIFIED comme exemple lent**, mais il ne constitue pas un oracle complet pour les cas rapides, les issues +6/+8 de meilleur dégât, ou le cumul simultané du bonus de vitesse Pursuit. Aucun total rapide n'est publié dans ce registre. Le vecteur RB107-VEC-SP-01 conserve donc le statut SOURCE_CONDITIONAL pour sa généralisation ; un sous-cas explicite « slow KO +13 » peut être marqué SOURCE_VERIFIED au seul niveau transcription/arithmetic-only.
+
+Ne pas conclure que le bonus de vitesse +3 s'ajoute automatiquement au K.-O. rapide, ni qu'il est déjà inclus dans le +6 générique : le passage ne tranche pas assez clairement la composition complète. Une clarification source supplémentaire ou un arbitrage documenté est requis.
+
+### 16.3 Distinction des niveaux de preuve
+
+- **SOURCE_VERIFIED** dans ce registre signifie seulement que les valeurs et conditions indiquées sont présentes dans le passage public consulté et que leur transcription a été contrôlée.
+- Cela ne signifie pas **OWNER_APPROVED** pour Sunset Arise, **CONTENT_VERIFIED** pour les données Gen 9, ni **ENGINE_READY**.
+- Le calculateur communautaire du §12 est une corroboration secondaire et ne remplace pas cette source.
+- Les références URL et repères de section ci-dessus sont enregistrés ; l'archivage d'une copie stable/empreinte du document source reste souhaitable pour la reproductibilité documentaire.
+
+**Disposition V1 :** meilleur dégât, bonus génériques de K.-O., liste des exceptions, valeurs explicites Relic Song/Future Sight, exemple Pursuit lent, Fell Stinger, Rollout et branches Recovery sont confirmés comme transcriptions du guide 1.07 consulté. Les cas de cumul non résolus, les seuils aux frontières, les données Sunset Arise, les choix P1 et le runtime demeurent non validés.
