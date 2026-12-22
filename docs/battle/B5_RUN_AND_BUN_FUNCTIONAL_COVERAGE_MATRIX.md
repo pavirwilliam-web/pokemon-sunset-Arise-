@@ -1705,3 +1705,13 @@ La quatrième tranche du registre (RB-ENC-012 à RB-ENC-014) ajoute deux cartes 
 - **Leader Flannery :** marqueurs [Double] et [Boss] explicites ; Charizard-Mega-Y/Drought, Heat Wave, Solar Beam, Fake Out, Extreme Speed, Intimidate, Tailwind, Gale Wings, Endeavor, Detect et Bonemerang.
 
 **Conclusion de méthode :** Flannery fournit la première preuve explicite de format double dans les cartes détaillées de ce registre. Ce format ne doit pas être propagé aux autres boss du split. Il faut distinguer le champ de format publié, l'évaluation du partenaire/cible, les attaques spread et le scheduler. Les deux autres cartes restent format UNKNOWN. Voir fiches RB-ENC-012 à RB-ENC-014.
+
+
+## 11.36 — Registre des rencontres : Shelly, Rival Route 119 et Winona (22 décembre 2026)
+
+La cinquième tranche ajoute cinq cartes au registre (RB-ENC-015 à RB-ENC-019) :
+- **Aqua Admin Shelly, Weather Institute :** Fake Out, Reversal/Focus Sash, Meteor Beam/Power Herb, Stealth Rock, Dual Wingbeat, Acrobatics/Flying Gem, Defiant, Volt Switch, Surf/Sludge Wave/Heat Wave et Blastoise-Mega. Format UNKNOWN.
+- **Rival Route 119 — Sceptile, Blaziken et Swampert :** trois fiches distinctes, chacune explicitement marquée [Double] + [Boss]. Les cas incluent Earthquake, Surf/Muddy Water, Helping Hand, Fake Out, Protect, priorités, terrain, météo, Intimidate, Storm Drain/Dry Skin/Swift Swim et Méga-Évolution. Les trois variantes ne sont pas fusionnées.
+- **Leader Winona :** Choice Scarf, U-turn, Unburden/Flying Gem/Acrobatics, setup, Aromatherapy, soins, Earthquake/Rock Slide/Hyper Voice et Altaria-Mega. Format UNKNOWN.
+
+**Contrôle de cohérence :** les trois variantes Rival sont bien des preuves de format Double grâce à leurs marqueurs source explicites ; cette confirmation ne s'étend ni à Shelly ni à Winona, ni à tout le split. Les attaques potentiellement multi-cibles sont à traiter avec les règles de ciblage et de réduction correspondantes, sans les assimiler à une preuve de format. Les synergies capacité/objet (Unburden + Flying Gem, Power Herb + Meteor Beam, Swift Swim/Dry Skin/Rain Dish) sont des cas à examiner séparément ; aucune politique de déclenchement ou de cumul n'est déduite du moveset.
