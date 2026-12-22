@@ -412,3 +412,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / différentiel scoring objets-capacités :** comparaison ciblée guide 1.07 ↔ `calc/src/ai.ts` ↔ scorer Battle Planner pour Trick/Switcheroo, Belly Drum-Sitrus Berry, Focus Energy/Laser Focus et Rest. Quatre divergences/écarts de fidélité consignés ; les distributions probabilistes du guide sont conservées comme référence Type 2 ; refus Focus Energy additionnels de la reconstruction restent non confirmés. Détail matrice §11.29, brief §40, audit P1.17. Aucun test/code exécuté.
+
+
+- **2026-12-22 — P1.11 / synergies doubles et objets de soutien :** audit Fling/Role Play/Weakness Policy, Light Clay + écrans, Terrain Extender/terrain actif et Meteor Beam/Power Herb. Gaps Fling/Role Play/Weakness Policy dans les deux composants communautaires ; distribution 50% Light Clay perdue dans le scorer planner ; filtre terrain déjà actif non démontré dans ce dernier ; Meteor Beam concordant. Détail matrice §11.30, brief §41, audit P1.17. Aucun test/code exécuté.
