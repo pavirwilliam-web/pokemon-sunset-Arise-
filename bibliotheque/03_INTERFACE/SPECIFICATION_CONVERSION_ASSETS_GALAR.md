@@ -165,3 +165,30 @@ Les tailles ont été mesurées sur les fichiers présents dans le dépôt du je
 - Aucun moteur, plugin, script ou exécutable du projet source n'a été importé.
 
 La prochaine étape est de mesurer les fichiers U8 concernés et de préparer un test indépendant de décompression SmolTM sur un échantillon, sans importer le code moteur du projet source ni modifier les originaux.
+
+## 12. Enquête complémentaire — bloc dialogue `message_box.bin`
+
+L'inspection de la branche source `swsh_message_box` du projet Montmoguri a permis de distinguer le bloc brut `graphics/text_window/message_box.bin` des véritables ressources graphiques de la fenêtre.
+
+### 12.1 Éléments confirmés
+
+- `message_box.bin` existe dans `graphics/text_window/` et mesure 84 octets.
+- Dans `src/text_window.c`, le chargement de la fenêtre de dialogue utilise `gMessageBox_Gfx` et `gMessageBox_Pal` via `LoadMessageBoxGfx()`.
+- Les ressources graphiques et palettes déclarées dans ce fichier sont associées à `graphics/text_window/message_box.png`, et non directement à `message_box.bin`.
+- `src/field_message_box.c` orchestre l'affichage des messages (création du cadre, impression du texte, fermeture), mais ne référence pas directement le chemin `message_box.bin`.
+- Les en-têtes `include/text_window.h` et `include/field_message_box.h` déclarent les interfaces d'affichage, sans donner de sémantique au bloc BIN.
+
+### 12.2 Conclusion prudente
+
+Le rôle exact des 84 octets de `message_box.bin` **n'est pas encore établi**. Les consommateurs principaux de la fenêtre de dialogue inspectés chargent le PNG et sa palette ; ils ne démontrent pas que le BIN est utilisé pour dessiner le cadre.
+
+Il serait prématuré de traiter ce BIN comme une tilemap, une image, un masque ou une configuration. Il peut s'agir d'une donnée consommée par un autre module, d'un vestige de branche ou d'une ressource non utilisée dans le chemin d'affichage étudié. Aucune de ces hypothèses n'est confirmée.
+
+### 12.3 Suite de l'enquête
+
+- Rechercher toutes les références indirectes au symbole généré à partir de `message_box.bin` dans les fichiers source et les macros d'inclusion.
+- Vérifier le manifeste/les règles de génération des ressources de la branche pour savoir si le fichier est effectivement compilé.
+- Si aucun consommateur n'est identifié, classer le fichier comme « présent dans les ressources, usage non démontré » et le conserver intact, sans conversion.
+- Ne pas confondre `message_box.bin` avec `message_box.png`, qui est bien déclaré comme ressource graphique de la fenêtre.
+
+Aucun fichier source Montmoguri, script, outil ou exécutable n'a été importé dans le projet. Cette enquête reste documentaire.
