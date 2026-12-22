@@ -516,3 +516,9 @@ Les scores de base hazards sont globalement concordants dans la reconstruction (
 ### 34. Récupération, switching et contrôle (22 décembre 2026)
 
 Comparaison guide Croven ↔ reconstruction : la fonction de récupération reproduit globalement les seuils de décision (Toxic, dégâts ≥ soin, branches vitesse, 40/50/66/70 % et probabilités), mais la troncature HP est propre au code et non spécifiée par le guide. Recovery standard et Rest concordent. Divergence solaire explicite : le guide utilise 67 % de récupération sous soleil, tandis que le code appelle provisoirement la fonction avec 100 % (TODO). Memento correspond aux seuils/distributions du guide. Taunt reproduit les deux incitations +9 ; Encore laisse non défini le cas IA rapide sans incitation, et le code reconnaît cette lacune. Le switch volontaire a un conflit de portée entre copies du guide concernant Singles/doubles ; le sélecteur hard-switch n'a pas été retrouvé dans ai.ts, sans conclure à son absence ailleurs. Détail matrice §11.23. Aucun test exécuté.
+
+
+
+### 35. Ciblage, immunités et Counter/Mirror Coat (22 décembre 2026)
+
+Le guide confirme l'évaluation des couples move-cible en doubles mais ne décrit pas l'algorithme complet de génération/revalidation des cibles. Écart significatif dans la reconstruction : Counter/Mirror Coat sont forcés à -20 dès que l'IA ne possède pas Sturdy/Focus Sash à 100 %, alors que le guide ne prévoit ce -20 que si le joueur peut mettre K.-O. l'IA sans Sturdy/Sash actif. Le code reconnaît Ghost/Dark comme immunités respectives, mais impose une définition stricte « tous les moves sont du split et BP>0 » dont l'équivalence avec le texte guide reste incertaine en présence de moves de statut. Le scoring phazing/retargeting reste UNKNOWN : aucune règle runtime n'est inférée de l'absence de branche dans ai.ts. Détail matrice §11.24.
