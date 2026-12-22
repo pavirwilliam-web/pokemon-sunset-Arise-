@@ -483,3 +483,12 @@ Ajout de RB-ENC-042, Champion Wallace : cap 99 et six Pokémon niveau 100, forma
 **Clarification importante du dénominateur :** l'Atlas annonce 436 noms/fights dans l'index complet des dresseurs. Ce chiffre n'est pas le nombre de cartes Boss. Les 42 fiches de ce registre couvrent les cartes Boss et partenaires présentées dans les pages Atlas, en gardant séparées les variantes Rival, les partenaires tag et les cartes standard/Double du Conseil 4. Les combats ordinaires non-Boss ne sont pas tous transcrits dans ce registre.
 
 La transcription documentaire des cartes Boss consultées est maintenant complétée. Cela ne clôt pas la reconstruction de l'IA : les règles de scoring, formules de dégâts, RNG, scheduler, cibles, priorités, seuils et cumuls restent à vérifier. Aucun test moteur/benchmark exécuté ; P1.11 reste ouverte.
+
+
+### Addendum — preuves de scoring Run & Bun retrouvées après transcription du corpus Boss
+
+Le guide IA Run & Bun 1.07 et la fiche Post-KO Switch-in AI apportent des éléments explicites aux B5-DEC-03 à 09 : scores +6/+8 pour meilleure attaque (80/20), bonus KO lent/rapide +3/+6, base +6 non offensive, barème Post-KO +5 à -1, bonus Ditto/Wynaut/Wobbuffet, conditions de switch volontaire en simple, absence de switch volontaire en double sauf exceptions et tie-break aléatoire.
+
+Ces éléments sont maintenant SOURCE_DOCUMENTED pour Run & Bun. Ils ne sont pas des paramètres approuvés pour Sunset Arise. Le guide inclut des jets de dégâts aléatoires, des bonus additifs, des cas spéciaux non standards, plusieurs probabilités, et un bug signalé dans le test de vitesse des réserves. L'audit doit donc conserver les couches séparées : légalité, filtre d'utilité, calcul de dégâts, scoring de move, bonus conditionnels, choix de cible, Post-KO, switch volontaire et tie-break.
+
+Aucune B5-DEC n'est fermée par cette seule découverte. Aucun code/test/benchmark exécuté.
