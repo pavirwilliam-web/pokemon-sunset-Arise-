@@ -127,3 +127,7 @@ Effectuer l’inspection visuelle systématique des 322 images `Pictures/`, des 
 L'ensemble des 595 ressources classées interface (322 Pictures, 118 Windowskins, 149 Battlebacks et 6 Transitions) a été trié par famille et par rôle présumé dans `ANALYSE_EXHAUSTIVE_RESSOURCES_POKEMON_Z.md`. Ce document recense tous les chemins et distingue la sélection actuelle, les alternatives Galar, les mini-jeux hors périmètre et les fonds de combat. Le tri par nom/dossier n'est pas présenté comme une validation visuelle exhaustive.
 
 Le cahier des écrans à créer ou compléter est dans `CAHIER_ECRANS_MANQUANTS_ET_ASSEMBLAGE.md`.
+
+## Contrôle visuel ciblé des candidats Pokémon Z
+
+Le contrôle visuel individuel de 17 candidats (éléments EBS, panneaux d'équipe, fenêtres, panneaux de combat et transitions) est consigné dans `CONTROLE_VISUEL_CANDIDATS_POKEMON_Z.md`. Aucun nouvel élément n'a été ajouté : les candidats EBS et équipe observés introduisent une identité graphique distincte de Galar, tandis que les panneaux de combat déjà copiés restent des pièces à assembler et non un écran terminé. Ce contrôle est ciblé et ne vaut pas inspection visuelle des 595 ressources.
