@@ -894,3 +894,12 @@ Ces lacunes concernent les deux profils, mais leurs frontières d'information re
 10. Vérifier la précédence entre sélection IA, scheduler de combat et résolution Gen 9 à partir d'une source/runtime faisant autorité.
 
 **Statut :** SOURCE_VERIFIED pour le principe « score maximal puis choix aléatoire en cas d'égalité » et pour l'évaluation des couples move-cible en double ; SOURCE_PARTIAL pour la portée exacte du tirage ; UNKNOWN pour son uniformité, son RNG, l'ordre d'énumération, la coordination des acteurs alliés et le scheduler d'exécution. Aucun ordre d'action, stratégie de départage déterministe ou modèle de simultanéité n'est inventé. Les probes ci-dessus sont documentaires/propositions de validation, non exécutées. Aucun code, fixture, benchmark ou test moteur créé/exécuté.
+
+
+#### 11.14.6 Contrôle croisé B2 / Battle Authority — éviter les faux rapprochements
+
+Le contrôle du document fonctionnel B2 `docs/battle/GEN9_ADVENTURE_BATTLE_FLOW_AND_SAVE_STATE.md` (SHA source `e73608854120bb250fa1eb7d7e9fafe0c6858382`), §9, établit deux règles de résultat : en cas d'égalité de l'issue du combat, le protagoniste perd ; un K.-O. simultané est un cas possible. Ces règles portent sur l'issue/chronologie terminale du combat. Elles ne définissent ni une égalité de score IA, ni une égalité de vitesse, ni la précédence des actions qui produit un K.-O. simultané.
+
+Le contrôle en lecture seule de `docs/architecture/BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` (SHA `e1b8c1f45007d78d3135fe594a36ed4b2ae54387`), §§9.2–9.4, confirme explicitement que les dimensions du scheduler restent ouvertes et demande un artefact B2 versionné couvrant catégories d'actions, précédence, verrouillage des choix par acteur/côté, frontière de résolution simultanée, priorité/vitesse/égalité et points exacts de consommation RNG, switch/entrée, doubles, réactions K.-O. et précédence terminale. Le contrat `BATTLE_AUTHORITY_DETAILED_CONTRACT.md` maintient lui aussi le séquencement tactique B2 comme non réalisé.
+
+**Conséquence :** aucune règle d'ordre d'action n'est ajoutée à B5 à partir de la règle d'égalité de résultat du §9 B2, du cas de K.-O. simultané ou d'une hypothèse standard de simulateur Pokémon. La sélection IA documentée en §11.14 reste strictement distincte de la résolution du tour. Contrôle documentaire seulement ; aucun fichier P2 modifié.
