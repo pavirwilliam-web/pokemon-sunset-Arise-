@@ -677,3 +677,12 @@ Trois fiches ajoutées (RB-ENC-031 à RB-ENC-033) : Aqua Leader Archie Seafloor 
 **Niveaux et cap :** les niveaux de chaque Pokémon sont enregistrés tels que publiés, distinctement du cap de la rencontre. Juan est cap 91 avec un membre niveau 93 ; Vito est cap 95 avec un membre niveau 97. Ces écarts sont source-verified et ne doivent pas être corrigés ni masqués.
 
 **Progression :** trente-trois fiches Boss/partenaire détaillées sur 436 noms indexés annoncés ; extraction partielle. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Aucune conclusion runtime tirée des sets ; aucun Type 1 défini, aucun code, test moteur, fixture ou benchmark exécuté.
+
+
+## 50. Elite Four — quatre membres, deux formats source (neuvième tranche, 22 décembre 2026)
+
+Huit cartes ajoutées (RB-ENC-034 à RB-ENC-041) : Sidney, Phoebe, Glacia et Drake, chacun avec une carte standard et une carte explicitement [Double]. Les quatre cartes standard restent format UNKNOWN ; les quatre cartes Double sont SOURCE_VERIFIED. Elles ne sont pas fusionnées.
+
+La Ligue utilise le cap 99 hérité de Wallace ; plusieurs Pokémon sont niveau 100. Ces valeurs sont conservées séparément. Couverture élargie : hazards, météo neige, Aurora Veil, Trick Room, Follow Me, Fake Out, Tailwind, écrans, Shadow Tag, Illusion, statuts, Dragon Darts, priorités, setup, attaques de zone, objets conditionnels et Méga-Évolution.
+
+**Progression :** quarante-et-une fiches Boss/partenaire détaillées sur 436 noms indexés annoncés ; extraction partielle. Wallace reste à enregistrer. P1.11 reste ouverte ; P1-11-B et B5-DEC-01 à 09 restent ouverts. Aucun comportement runtime n'est inféré des sets ; aucun Type 1, code, test moteur, fixture ou benchmark exécuté.
