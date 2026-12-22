@@ -456,3 +456,50 @@ La relecture détaillée révèle que les quatre divergences de §11.7 ne suffis
 - [Index Nuzlocke Atlas — Run & Bun 1.07](https://nuzlockeatlas.com/run-and-bun/).
 
 **Statut :** extraction documentaire approfondie ; aucune règle, valeur ou probabilité adoptée pour Sunset Arise ; aucun test, benchmark, POC ou runtime effectué.
+
+
+### 11.9 Complément offensif — branches spéciales, priorités et effets de statistiques
+
+Cette sous-section complète les lignes RB-COV-ATK-01 et RB-COV-SP-01..13 du §3. Elle s'appuie sur la transcription primaire du guide attribué à Croven et sur les repères techniques P2 (§§8 et 11 du registre de calcul). Les scores ci-dessous restent des observations documentaires, non des paramètres Sunset Arise approuvés.
+
+| Famille / moves cités | Conditions rapportées | Score et sémantique | Garde-fous / points non résolus |
+|---|---|---|---|
+| Talent après K.-O. (Moxie, Beast Boost, Chilling Neigh, Grim Neigh) | Le move candidat met K.-O. la cible et le talent du lanceur est dans cette liste. | +1 additionnel au bonus générique de K.-O. | Vérifier le déclenchement réel du talent, les conditions de sélection du boost et les interactions de K.-O. ; ne pas accorder +1 à tout talent augmentant une statistique. |
+| Attaque à haut taux de critique super efficace | Le move a un taux de critique élevé et est super efficace sur la cible. | +1 avec 50 % de probabilité ; aucun bonus dans les autres 50 %. | Cette branche se distingue du bonus de Focus Energy/Laser Focus. Les définitions de « high crit » et l'ordre du tirage ne sont pas exhaustifs. |
+| Priorité sous menace | L'IA est plus lente que le joueur et peut être mise K.-O. par celui-ci ; le candidat est une attaque offensive prioritaire. | +11 additionnel selon le guide. | Ne pas confondre priorité nominale et priorité effective après les règles du moteur ; la branche de menace et le bonus générique de K.-O. doivent rester traçables séparément. |
+| Attaques de piégeage infligeant des dégâts (ex. Whirlpool) | Move de trapping retenu comme candidat offensif. | Exclu du jet « meilleur dégât » standard, mais reçoit sa propre distribution +6 (80 %)/+8 (20 %) ; les contrôles K.-O. usuels sont conservés selon le guide. | Ne pas appliquer deux fois le +6/+8. La liste complète des moves assimilés à trapping n'est pas exhaustive ; vérifier chaque move et les bonus K.-O. séparément. |
+| Icy Wind / Electroweb / Rock Tomb / Mud Shot / Low Sweep | Si meilleur dégât : score standard +6/+8 ; sinon, si la cible n'a ni Contrary, Clear Body ni White Smoke et que l'IA est plus lente : +6 ; autres cas : +5. En double, Icy Wind/Electroweb : +1 additionnel. | Branche spécialisée de réduction de Vitesse, remplacée par la branche meilleur dégât lorsque le move est lui-même meilleur dégât. | Vérifier stages, immunités/annulations de baisse, vitesse effective et format. L'addition double ne doit pas être appliquée aux autres moves sans preuve. |
+| Trop Kick / Skitter Smack et baisses garanties analogues d'Attaque/Attaque Spéciale | Si meilleur dégât : +6/+8 standard ; sinon, si cible sans Contrary/Clear Body/White Smoke et possède une attaque du split correspondant : +6 ; autres cas : +5. En double, move de zone : +1. | Branche de réduction de statistique, avec condition sur les attaques du set adverse du split correspondant. | Distinguer type de dégâts du move et split des attaques possédées par la cible. Vérifier annulation/inversion des stages et effets de zone. |
+| Acid Spray et baisse de Défense Spéciale de deux stages | Move réduit la Défense Spéciale de deux stages. | +6 additionnel, qu'il soit ou non le meilleur dégât ; bonus ADDITIVE, pas total de remplacement. | Le texte ne détaille pas complètement les interactions de talent/immunité ni l'ordre de cumul. Ne pas le convertir en score total. |
+| Meteor Beam | L'IA détient Power Herb. | +9 ; sans Power Herb, -20 / non utilisé. | Vérifier l'objet réellement détenu et activable, le tour de charge et la légalité moteur. |
+| Fake Out | Premier tour de présence du Pokémon IA ; cible sans Shield Dust ni Inner Focus. | +9. | Condition spécifique de capacité et de tour d'entrée ; ne pas généraliser à toutes les attaques prioritaires ni à tous les tours. |
+| Focus Energy / Laser Focus | IA possède Super Luck ou Sniper, tient Scope Lens, ou possède une attaque à haut taux de critique. Refus si la cible possède Shell Armor ou Battle Armor. | +7 si une synergie critique est présente, sinon +6 ; -20 si capacité anti-critique adverse. | Distinguer la présence d'une source de critique de la légalité/efficacité réelle du move ; liste de synergies non exhaustive. |
+| Sucker Punch | Sucker Punch a été utilisé au tour précédent, que l'essai ait réussi ou échoué. | -20 avec 50 % ; aucun changement avec 50 %. | Historique d'utilisation, pas résultat de l'essai ni prédiction de la commande adverse. |
+| Pursuit | Voir RB-COV-SP-01 : K.-O. +10 ; sinon sous 20 % PV +10, sous 40 % +8/0 à 50/50 ; +3 si l'IA est plus rapide. | Bonus spécial ADDITIVE selon le guide ; exemple K.-O. lent +13 avant autre couche éventuellement applicable. | La couche « meilleur dégât » doit être déterminée par la règle de sélection, pas présumée. La compatibilité Gen 9 et disponibilité restent à prouver. |
+
+#### 11.9.1 Sémantique des couches et prévention des doubles additions
+
+Les familles ci-dessus ne partagent pas toutes la même sémantique. Pour les futurs arbitrages et fixtures, chaque composante doit porter une catégorie explicite :
+
+- BASE : score de départ d'une branche.
+- ADDITIVE : bonus/pénalité qui se cumule avec une autre couche lorsque la source l'indique (ex. talent après K.-O., Acid Spray, Pursuit, Future Sight).
+- TOTAL_OVERRIDE : score annoncé comme total spécial (ex. Fell Stinger dans sa condition documentée).
+- STANDARD_REPLACEMENT : branche spécialisée qui remplace le scoring standard meilleur dégât dans les conditions décrites (ex. baisses de Vitesse/Attaque lorsque le move n'est pas meilleur dégât).
+- EXCLUDED_FROM_STANDARD_ROLL : move qui ne participe pas au jet standard mais possède une branche dédiée (ex. trapping, Future Sight, Relic Song, Rollout selon leur règle respective).
+- DISCOURAGED_OR_NOT_USED : -20 ou « never used » ; ne pas assimiler automatiquement cette valeur à une illégalité moteur.
+
+Un move de piégeage n'est donc ni une action sans score offensif, ni une deuxième occurrence automatique du bonus meilleur dégât. Acid Spray est explicitement additif. Fell Stinger conserve un total spécial. Les baisses de statistiques décrites sont conditionnelles et peuvent remplacer la branche standard au lieu de s'y ajouter.
+
+#### 11.9.2 Couverture encore incomplète
+
+Le guide annonce lui-même ne pas être exhaustif. Même après ce complément, les domaines suivants ne peuvent pas être considérés comme entièrement spécifiés :
+- définition exhaustive des attaques « high crit », des moves de piégeage et des moves analogues à Acid Spray ;
+- multi-coups, critiques, dégâts variables, arrondis et interaction de toutes les priorités ;
+- toutes les capacités qui bloquent, inversent ou redirigent une baisse de statistique ;
+- calcul détaillé des dégâts projetés pour les effets différés et les moves qui touchent plusieurs cibles ;
+- ordre et indépendance des tirages lorsqu'une action cumule plusieurs branches probabilistes ;
+- liste complète des exceptions de moves, objets et talents.
+
+La reconstruction communautaire rnb-calc-ultimate ne ferme pas ces lacunes : son README et son code signalent eux-mêmes des TODO sur multi-coups, critiques, moves sacrificiels, Tail Glow, Flame Charge et de nombreuses branches doubles. Elle reste un recoupement secondaire, pas un oracle runtime.
+
+**Statut :** extraction documentaire offensive complémentaire ; aucune branche n'est adoptée pour Sunset Arise ; contenu des équipes/moves/talents/objets toujours CONTENT_PENDING ; règles Gen 9 et ordre RNG toujours à vérifier ; aucun test ou benchmark exécuté.
