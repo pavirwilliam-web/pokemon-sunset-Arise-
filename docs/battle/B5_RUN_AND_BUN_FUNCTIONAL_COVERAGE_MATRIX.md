@@ -2472,3 +2472,80 @@ Une capacité qui modifie l'Attaque adverse peut changer les dégâts et la viab
 **Conclusion IA2 :** ne pas réduire le switch-in à « charger un Pokémon puis appliquer les hazards ». Une référence Gen 9 complète comporte un lot d'entrées, un événement SwitchIn trié, des handlers d'aptitudes et d'objets, des changements d'état globaux et des dépendances RNG. Conserver cette complexité dans la couche de résolution Gen 9, distincte du score de sélection. Aucun arbitrage propriétaire n'est pris.
 
 **Statuts :** guide Run & Bun = SOURCE SILENT sur l'ordre exact et l'intégration au score ; Battle Planner = SECONDARY_IMPLEMENTATION partielle ; Pokémon Showdown = GEN9_REFERENCE_IMPLEMENTATION (code lu, non exécuté) ; runtime Run & Bun = UNKNOWN. Aucun test moteur/build/benchmark exécuté ; aucun code du jeu, fixture, asset ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.57. Tranche 25 — interactions en chaîne autour d'Intimidate : blocage, renvoi et capacités réactives
+
+**Question :** une baisse de statistique provoquée à l'entrée est-elle toujours appliquée, et quelles capacités peuvent l'annuler, la renvoyer ou déclencher un effet secondaire ? Cette tranche étudie le moteur Gen 9 de référence ; elle ne démontre pas que Run & Bun utilise ces règles ou que son IA les anticipe.
+
+### A. Sources et périmètre
+
+Lecture statique du dépôt public `smogon/pokemon-showdown`, révision Git épinglée `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`, fichier `data/abilities.ts`, blob SHA `49bb1d4d99f58fe8a90788d9c9d7c561aca66b9e`. Sections consultées : Clear Body, Competitive, Defiant, Download, Guard Dog, Inner Focus, Intimidate, Mirror Armor, Oblivious, Own Tempo, Rattled, Scrappy et White Smoke. Lecture de code seulement ; tests non exécutés pendant cette tranche.
+
+### B. Événement source : Intimidate
+
+Le handler `Intimidate.onStart` parcourt les adversaires adjacents. Pour chaque cible :
+- si elle possède Substitute, la baisse n'est pas envoyée et le moteur signale l'immunité ;
+- sinon, le moteur tente une baisse d'Attaque d'un cran via le système général de boosts.
+
+Il ne s'agit donc pas d'une simple écriture directe de la statistique : l'événement passe par le système de modification des boosts, qui déclenche les capacités réactives et les filtres `onTryBoost`.
+
+### C. Familles de réponses au boost négatif
+
+| Capacité ciblée | Mécanisme dans le code | Résultat face à Intimidate |
+|---|---|---|
+| Clear Body | `onTryBoost` supprime les boosts négatifs venant d'une autre source | La baisse est bloquée |
+| White Smoke | Même famille de filtre `onTryBoost` | La baisse est bloquée |
+| Inner Focus | Filtre explicitement une baisse d'Attaque dont l'effet est Intimidate | La baisse d'Intimidate est bloquée ; ce n'est pas une immunité générale à tous les boosts négatifs |
+| Own Tempo | Filtre explicitement la baisse d'Attaque provenant d'Intimidate | La baisse d'Intimidate est bloquée |
+| Oblivious | Filtre explicitement la baisse d'Attaque provenant d'Intimidate | La baisse d'Intimidate est bloquée |
+| Scrappy | Filtre explicitement la baisse d'Attaque provenant d'Intimidate | La baisse d'Intimidate est bloquée |
+| Mirror Armor | Supprime le boost négatif reçu puis le renvoie à la source si celle-ci est encore présente | Intimidate peut être renvoyé contre son utilisateur ; le code évite la récursion si l'effet est déjà Mirror Armor |
+| Guard Dog | Supprime la baisse d'Attaque d'Intimidate et applique +1 Attaque à la cible | La baisse devient un bonus d'Attaque |
+| Substitute | Vérifié directement par Intimidate avant l'appel au système de boosts | La cible sous Substitute n'est pas abaissée par ce handler |
+
+Ces comportements sont spécifiques aux handlers observés dans cette révision. Ils ne doivent pas être transformés en une règle simplifiée « toutes les capacités anti-baisse fonctionnent pareil » : certains filtres sont généraux, d'autres testent explicitement l'effet Intimidate.
+
+### D. Capacités réactives après une baisse effective
+
+| Capacité | Handler | Conséquence |
+|---|---|---|
+| Defiant | `onAfterEachBoost` | Si un adversaire a réellement abaissé au moins une statistique, +2 Attaque |
+| Competitive | `onAfterEachBoost` | Si un adversaire a réellement abaissé au moins une statistique, +2 Attaque Spéciale |
+| Rattled | `onAfterBoost` | Si Intimidate a effectivement abaissé l'Attaque, +1 Vitesse |
+
+Defiant et Competitive examinent le tableau des boosts effectivement appliqués et vérifient que la source est un adversaire. Rattled teste spécifiquement l'effet Intimidate et la présence d'une baisse d'Attaque dans l'événement. Un filtre qui supprime la baisse avant application ne doit donc pas être supposé déclencher ces réponses.
+
+### E. Interaction à ne pas confondre : Download
+
+Download n'est pas une réponse à Intimidate. C'est une capacité d'entrée distincte : le handler additionne les valeurs de Défense et de Défense Spéciale des adversaires, puis choisit +1 Attaque Spéciale si le total Défense est supérieur ou égal au total Défense Spéciale ; sinon, si le total Défense Spéciale existe, il choisit +1 Attaque. Cette comparaison est agrégée sur les adversaires dans la source examinée.
+
+Il faut donc séparer :
+- les capacités qui répondent à un boost négatif reçu (Defiant, Competitive, Rattled) ;
+- les capacités qui filtrent ou renvoient ce boost (Clear Body, Mirror Armor, etc.) ;
+- les capacités d'entrée autonomes qui calculent leur propre effet (Download).
+
+### F. Conséquence pour le raisonnement de l'IA
+
+Un évaluateur tactique qui prédit un switch-in ne peut pas conclure « Intimidate = -1 Attaque adverse » sans examiner la capacité, Substitute, la source du boost et les réponses réactives. Dans un double, chaque adversaire adjacent doit être traité individuellement : un Pokémon peut bloquer ou renvoyer la baisse tandis que l'autre la reçoit et déclenche Defiant/Competitive/Rattled.
+
+Pour une IA, la séquence correcte de modélisation est :
+1. identifier les cibles adjacentes et leurs capacités connues ;
+2. vérifier les filtres et protections contre la baisse ;
+3. résoudre la tentative de baisse et ses éventuels renvois ;
+4. appliquer les réponses réactives déclenchées par les boosts effectivement reçus ;
+5. recalculer les statistiques et les dégâts possibles avant le choix d'action suivant.
+
+Ce raisonnement est une conséquence de la référence Gen 9, pas une formule découverte dans le score Post-KO Run & Bun.
+
+### G. Statut de preuve et questions restantes
+
+- Référence moteur Gen 9 : handlers et interactions observés dans le code épinglé. **GEN9_REFERENCE_IMPLEMENTATION**.
+- Guide Run & Bun 1.07 / documentation Post-KO : aucune formule contrôlée ne démontre ces interactions dans le score de remplacement. **SOURCE SILENT ; runtime UNKNOWN.**
+- Battle Planner communautaire : la tranche 23 a établi que le chemin de switch-in examiné n'expose pas un dispatcher complet de ces capacités. **SECONDARY_IMPLEMENTATION partielle.**
+- IA Run & Bun : connaissance des capacités adverses, projection des déclenchements, gestion de l'information cachée et intégration éventuelle au score restent inconnues.
+- Tests : aucun test de conformité n'a été exécuté pour cette tranche.
+
+**Conclusion IA2 :** l'évaluation du switch-in doit distinguer le déclencheur initial, les filtres, les renvois et les réactions secondaires. Ne pas intégrer ces effets au score de sélection Run & Bun tant qu'une preuve directe ne l'établit pas. Les cas doubles et les capacités inconnues nécessitent une politique d'information explicite.
+
+**Statuts :** source Gen 9 = code lu, non exécuté ; Run & Bun = SOURCE SILENT / runtime UNKNOWN ; Battle Planner = implémentation secondaire partielle. Aucun test moteur, build ou benchmark exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
