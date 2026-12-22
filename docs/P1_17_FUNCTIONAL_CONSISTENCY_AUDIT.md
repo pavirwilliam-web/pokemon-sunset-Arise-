@@ -438,3 +438,12 @@ Le registre d'encounters passe à dix-neuf cartes Boss détaillées (RB-ENC-015 
 **Confirmation documentaire du format :** les trois cartes Rival Bridge Route 119 (Sceptile, Blaziken, Swampert) portent chacune explicitement [Double] et [Boss]. Leur format Double est SOURCE_VERIFIED, séparément pour chaque variante. Cette preuve ne s'applique pas à Shelly ou Winona, qui ne portent pas de marqueur de format. Les trois variantes ne sont pas fusionnées ; les équipes publiées sont alternatives starter, et non une équipe combinée.
 
 Le mapping des branches reste PARTIAL : Helping Hand, Fake Out, Protect, priorités, météo/terrain, attaques potentiellement multi-cibles et objets/capacités conditionnels sont des cas de couverture, pas des observations runtime. Les cibles, le scheduler, les synergies, les cumuls, le RNG et la politique IA restent UNKNOWN. Dix-neuf cartes sur 436 noms indexés annoncés ; extraction non exhaustive. Aucun code/test/benchmark exécuté.
+
+
+### Addendum P1.11 — Rival Lilycove et combat tag Mt. Pyre (sixième tranche)
+
+Le registre passe à vingt-quatre fiches détaillées (RB-ENC-020 à RB-ENC-024). Les trois variantes Rival Lilycove sont maintenues séparées ; aucune ne porte un marqueur explicite de format, donc leur format reste UNKNOWN.
+
+Aqua Leader Archie est explicitement marqué [Tag Battle] + [Boss], et Trainer Chelle [Tag Partner]. La ligne Chelle suit celle d'Archie au même cap. Contrôle de cohérence : il faut conserver les deux fiches liées sans fusionner les sets ni inventer la répartition des colonnes entre côtés ; l'Atlas indique que la feuille ne nomme pas les côtés. La relation tag est SOURCE_VERIFIED, mais l'orchestration partenaire, le scheduler, les cibles, les priorités d'action et le runtime restent UNKNOWN.
+
+La couverture potentielle inclut multi-coups, priorité, hazards, setup, protection, écrans, soin, statut sommeil, capacités réactives et Méga-Évolution. Vingt-quatre fiches sur 436 noms indexés annoncés ; registre non exhaustif. Aucun code/test/benchmark exécuté.
