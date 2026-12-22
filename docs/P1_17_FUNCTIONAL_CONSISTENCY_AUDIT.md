@@ -377,3 +377,8 @@ Le snapshot communautaire définit/exporte `applyEndOfTurnEffects` et expose un 
 ### Addendum P1.11 — différentiel scoring objet/capacité
 
 Comparaison statique guide Croven 1.07 / `calc/src/ai.ts` / `battle_planner_logic.js` : Trick/Switcheroo, Belly Drum-Sitrus, Focus Energy/Laser Focus et Rest révèlent que le scorer `ai.ts` reproduit mieux plusieurs conditions/probabilités du guide, alors que le scorer du Battle Planner simplifie ou diverge (Trick fixe +7 pour six objets ; Belly Drum sans Sitrus ; Focus Energy avec Razor Claw et sans les deux refus additionnels ; Rest booléen au lieu de distributions). Le contrôle anti-K.-O. Focus Energy présent dans `ai.ts` est explicitement commenté comme non mentionné dans le guide et reste non confirmé. Ne pas assimiler une reconstruction à la source runtime. Voir matrice §11.29. Lecture statique, aucun test exécuté.
+
+
+### Addendum P1.11 — synergies doubles et objets de soutien
+
+Le guide 1.07 décrit des synergies doubles Fling/Weakness Policy/Salac, Role Play selon capacités du partenaire, et Shadow Sneak/Aqua Jet/Ice Shard selon Weakness Policy et super-efficacité. Les composants `ai.ts` et Battle Planner audités ne les implémentent pas dans leur scoring (le premier les marque explicitement laissées de côté). Light Clay/écrans : le planner supprime le tirage 50% et rend les incréments déterministes, contrairement au guide et à `ai.ts`. Terrain Extender : le planner ne montre pas de contrôle local de terrain déjà actif ; filtre global non démontré. Meteor Beam/Power Herb concorde. Voir matrice §11.30. Lecture statique, aucun test exécuté.
