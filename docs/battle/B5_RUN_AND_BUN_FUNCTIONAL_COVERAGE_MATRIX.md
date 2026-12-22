@@ -2225,3 +2225,51 @@ Garder séparés calcul dégâts, détection K.-O., score, probabilités/tie-bre
 - Runtime Run & Bun : **UNKNOWN / non inspecté**.
 - Conserver des couches distinctes : (1) légalité mécanique, (2) filtre d’utilité, (3) score et branches probabilistes, (4) sélection / tie-break. Les scores -20/-40 du calculateur ne sont pas automatiquement des règles de légalité.
 - Aucun test moteur, build, benchmark ou validation runtime n’a été exécuté pour cette tranche. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts ; aucun code du jeu ni fichier P2 modifié.
+
+
+## 11.52 — Tranche 20 : switch volontaire et remplacement Post-KO
+
+**Périmètre probatoire.** Guide Croven Run & Bun 1.07 et document distinct « Post-KO Switch-in AI » ; confrontation avec le calculateur communautaire `SynchEleven/rnb-calc-ultimate`. Son `calc/src/ai.ts` ne contient pas de moteur de switch volontaire identifiable : les seuls usages « switch » dans le fichier sont des structures de langage / cas de données, tandis que le calcul Post-KO est dans le Battle Planner (`src/js/battle_planner_logic.js`). Ce dernier est une implémentation secondaire, pas une preuve du runtime ROM.
+
+### A. Switch volontaire en combat (guide 1.07)
+- **SOURCE_DOCUMENTED :** l’IA n’aime pas les switches directs, mais peut en effectuer dans des circonstances rares.
+- Condition 1 : l’IA ne doit pouvoir sélectionner que des moves inefficaces, avec score ≤ -5 (exemples donnés : Encore, PP stalling, objet Choice).
+- Condition 2 : au moins un Pokémon de réserve doit satisfaire l’un des deux profils contre le Pokémon joueur actif : (a) être plus rapide et ne pas être OHKO ; ou (b) être plus lent et ne pas être 2HKO.
+- Condition 3 : le Pokémon IA actuellement actif ne doit pas être à moins de 50 % de ses PV (formulation du guide : « must not be below 50% health » ; exactement 50 % reste donc admissible selon cette formulation).
+- Si les conditions sont remplies, probabilité de switch : 50 %.
+- Le candidat entrant est choisi par la logique Post-KO, mais le guide ajoute une exception : ne pas sélectionner un candidat qui échoue à la condition de viabilité de la condition 2.
+- **Doubles :** une copie du guide précise que l’IA ne switch normalement pas en double, sauf situations rares (ex. Perish Song). Il faut conserver cette restriction et ne pas généraliser la règle de simple.
+- **SOURCE_CONFLICT / nuance documentaire :** une autre transcription de la section décrit un bug de la condition 2 : après avoir trouvé un Pokémon plus rapide dans le banc, l’IA traiterait à tort les suivants comme plus rapides. Cette remarque de copie secondaire n’est pas une preuve indépendante du code runtime ; conserver comme anomalie signalée, à vérifier.
+
+### B. Sélection Post-KO (document dédié)
+Le document « Post-KO Switch-in AI » attribue un score à chaque Pokémon de réserve contre le Pokémon joueur encore actif :
+- +5 : le candidat est plus rapide et le met OHKO.
+- +4 : le candidat est plus lent, met OHKO et n’est pas lui-même OHKO.
+- +3 : le candidat est plus rapide et inflige plus de dégâts qu’il n’en reçoit, comparés en pourcentage (pas en dégâts bruts).
+- +2 : le candidat est plus lent et inflige plus de dégâts qu’il n’en reçoit, comparés en pourcentage.
+- +1 : le candidat est plus rapide.
+- 0 : valeur par défaut.
+- -1 : le candidat est plus lent et est OHKO.
+- Cas spéciaux : Ditto +2 ; Wynaut/Wobbuffet +2 tant qu’ils ne sont pas plus lents que le joueur et OHKO.
+- Sélection du score maximal ; en cas d’égalité, premier Pokémon dans l’ordre de l’équipe.
+
+### C. Calculateur communautaire : implémentation Post-KO
+- `scoreAISwitchIn` reprend la hiérarchie +5/+4/+3/+2/+1/0/-1, le calcul de dégâts en pourcentage, Ditto +2 et Wynaut/Wobbuffet +2 avec refus si plus lent et OHKO.
+- **Écart d’égalité de vitesse :** la branche générique utilise `candidateSpeed > playerSpeed` (strictement plus rapide), tandis que la branche Wynaut/Wobbuffet utilise `>=` (plus rapide ou égal). Le score documenté dit « faster » sans expliciter ce cas dans toutes les branches ; égalité de vitesse générique = UNKNOWN / différence d’implémentation.
+- `predictAISwitchIn` écarte le slot K.-O. et les Pokémon à 0 PV ; si un seul candidat est vivant, il est choisi avec score artificiel 0 (« only option »). Plusieurs candidats sont évalués avec les dégâts maximaux calculés dans chaque sens et leurs pourcentages ; le premier candidat rencontré conserve la priorité en cas d’égalité (mise à jour du meilleur seulement si score strictement supérieur), cohérent avec l’ordre de l’équipe.
+- La sélection est déterministe dans cet outil ; ce n’est pas un modèle probabiliste du switch volontaire.
+
+### D. Frontière du Battle Planner / absence de preuve
+- Le Battle Planner appelle `predictAISwitchIn` lorsqu’un Pokémon adverse est mis K.-O., puis propose le résultat dans l’interface ; l’utilisateur peut résoudre manuellement le remplacement si aucune prédiction n’est disponible.
+- Le README du calculateur indique encore « Post-KO switch-in AI — Deterministic switch order display (except for crit variance cases) » et « Switch percentage — Show AI switch probability … » comme éléments manquants. Cela confirme que la probabilité du switch volontaire n’est pas implémentée/affichée dans cet outil.
+- Aucun handler de switch volontaire n’a été trouvé dans `calc/src/ai.ts`. L’absence dans ce calculateur secondaire ne prouve pas une absence du jeu.
+- Le calculateur Post-KO prend un Pokémon joueur actif, la team adverse et une fonction de dégâts max ; ce périmètre ne démontre pas prise en compte de tous les statuts, capacités, objets, hazards, doubles, restrictions d’équipe, règles de format ou choix de switch propres au runtime.
+
+### E. Synthèse / architecture IA2
+1. **Déclencheur volontaire** : vérifier séparément le score maximal disponible des moves (≤ -5), la viabilité d’au moins un candidat de réserve, le seuil PV de l’actif et le contexte simple/double.
+2. **Décision probabiliste** : 50 % uniquement après satisfaction de toutes les conditions documentées ; ne pas transformer ce taux en probabilité universelle de switch.
+3. **Sélection du remplaçant** : appliquer le classement Post-KO, puis filtre d’éligibilité supplémentaire du switch volontaire ; tie-break ordre de l’équipe.
+4. **Post-KO obligatoire** : ne pas confondre remplacement imposé après K.-O. et switch stratégique volontaire.
+5. **Dégâts** : la règle Post-KO compare des pourcentages de dégâts reçus/infligés ; conserver dégâts bruts, pourcentages, prédiction OHKO/2HKO et score de switch comme données distinctes.
+
+**Statuts :** guide et document Post-KO = SOURCE_DOCUMENTED ; Battle Planner = SECONDARY_IMPLEMENTATION ; comportement runtime détaillé = UNKNOWN. Les nuances doubles et le bug de condition 2 doivent rester explicitement tracés. Aucun test runtime, build ou benchmark exécuté pour cette tranche ; aucun code du jeu ni fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
