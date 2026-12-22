@@ -33,26 +33,26 @@ Les sprites PC normaux et shiny des Pokémon restent dans `assets/pokemon/box/` 
 ### Conclusions et décisions provisoires
 
 - La capture officielle confirme la logique d'une boîte organisée en cases, avec le groupe actif et les informations du Pokémon dans l'écran de stockage. Le pack Montmoguri contient plusieurs composants correspondant à ces besoins.
-- Sword/Shield utilise des fonds sobres et des couleurs associées aux types pour les boîtes. Les wallpapers Montmoguri recensés peuvent être comparés à cette approche, mais leur apparence n'a pas encore été vérifiée fichier par fichier.
+- Les 20 wallpapers Montmoguri ont depuis été ouverts individuellement. Leur aspect est décrit dans le relevé visuel plus bas ; leur assemblage en fonds de boîte reste à vérifier.
 - Les fonds Stellar et les fonds associés aux types sont uniquement des candidats décoratifs ; ils ne doivent pas activer une mécanique de combat ou une règle de type.
 - Le déplacement, dépôt, retrait, échange, tri, recherche et marquage sont des fonctions à programmer ; les PNG ne les fournissent pas.
 - Le modèle officiel est une référence de composition, pas une obligation de reproduire exactement toutes ses commandes. L'interface doit rester cohérente avec Montmoguri et utilisable au tactile.
 
-**Limite de ce contrôle :** comparaison structurelle à partir des noms et chemins déjà inventoriés et des pages de référence. Les PNG du PC et des wallpapers n'ont toujours pas été ouverts visuellement dans cette étape. Aucun pixel, dimension, transparence ou découpage n'est déclaré validé.
+**Mise à jour :** ce premier contrôle structurel a été complété par l'ouverture des 31 PNG du PC (11 fichiers principaux et 20 wallpapers). Les dimensions et observations sont détaillées ci-dessous. L'assemblage de l'écran et la compatibilité web/Android restent à valider.
 
 
 ## Inspection visuelle ciblée — PC
 
 PNG récupéré depuis le dépôt et ouvert : `box_title_frame.png` (**32 × 80 px**, palette indexée). L'image montre un fragment de cadre très étroit avec un liseré vert et une zone claire ; ce n'est pas, à lui seul, un bandeau de titre complet ni un écran de boîte. Il faut l'assembler avec les autres éléments de la planche et vérifier son rôle dans la démo Montmoguri.
 
-**Limite :** cette inspection porte sur un seul composant du PC. La planche `tiles.png`, les autres cadres, curseurs, icônes et wallpapers restent à inspecter visuellement. Le PC complet n'est donc pas validé.
+**Historique :** cette première inspection ne portait que sur `box_title_frame.png`. Les inspections ultérieures ont porté sur les 11 PNG principaux et les 20 wallpapers ; voir le bilan complet ci-dessous.
 
 
 ## Inspection visuelle supplémentaire — planche PC
 
 PNG récupéré depuis le dépôt et ouvert : `pokemon_storage/swsh/tiles.png` (**128 × 48 px**). La planche contient une bande horizontale de fragments graphiques/tuiles de l'interface Galar. Elle ne montre pas une boîte PC complète et ne permet pas, seule, de confirmer l'assemblage de la grille, du titre et du panneau d'informations.
 
-**Bilan PC actualisé :** deux PNG ont maintenant été ouverts directement depuis le dépôt (`box_title_frame.png` et `tiles.png)). La planche principale est visuellement inspectée, mais son découpage et son rôle détaillé restent à établir à partir de la démonstration Montmoguri. Les autres PNG et les 20 wallpapers restent à inspecter individuellement. Aucune validation de l'écran PC complet ni de sa compatibilité web/Android n'est prononcée.
+**Historique :** à cette étape intermédiaire, seuls `box_title_frame.png` et `tiles.png` avaient été ouverts. Cette inspection a depuis été complétée par les autres PNG et les 20 wallpapers. Voir le bilan de contrôle visuel complet plus bas.
 
 
 ## Inspection visuelle complète des wallpapers PC
@@ -84,7 +84,7 @@ Les 20 PNG du sous-dossier `pokemon_storage/swsh/wallpapers/` ont été récupé
 
 **Conclusion visuelle :** les variantes sont bien des motifs décoratifs extrêmement compacts, vraisemblablement destinés à être répétés ou assemblés dans les fonds de boîtes. Leur apparence seule ne prouve pas le mode de répétition ni le résultat final à l'écran ; cela doit être vérifié dans la démo d'origine. Les fonds restent purement cosmétiques : la présence de Stellar ne crée aucune mécanique Stellar/Téra dans Sunset Arise.
 
-**Bilan PC actualisé :** 22 PNG du PC ont été inspectés visuellement à ce stade : les 11 PNG du dossier principal (dont 2 ouverts en détail, les autres restant à examiner un par un) et les 20 wallpapers ne sont pas tous inclus dans ce total de fichiers ouverts. Correction de comptage : les fichiers effectivement ouverts sont `box_title_frame.png`, `tiles.png` et les 20 wallpapers, soit **22 PNG visualisés**. Les 9 autres PNG du dossier principal restent à inspecter. L'écran PC complet et son adaptation web/Android ne sont pas validés.
+**Bilan final du contrôle des fichiers graphiques : les 31 PNG du PC ont été ouverts individuellement : 11 PNG principaux et 20 wallpapers.** Les dimensions et observations sont répertoriées dans cette fiche. Il reste à comparer l'assemblage complet à la démonstration Montmoguri, puis à définir et tester les interactions web/Android. Les fichiers BIN/PAL ne sont pas directement utilisables dans le navigateur ou l'application Android.
 
 
 ## Inspection visuelle — autres PNG du dossier PC
