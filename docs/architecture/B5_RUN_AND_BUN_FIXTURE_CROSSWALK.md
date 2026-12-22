@@ -181,3 +181,12 @@ La trace détaillée des règles et de leurs ambiguïtés figure dans [B5_RUN_AN
 | B5-CAND-DOUBLE-SUPPORT-PAIR | partenaire, stages, Contrary, actions combinées, cibles | l'action de soutien doit être évaluée dans le contexte du partenaire et des couples action-cible | sous-ensemble double de chaque profil |
 
 Les fixtures devront inclure les valeurs aux frontières (par exemple 40/50/66/70/85 %) uniquement comme cas d'observation ; les résultats attendus aux égalités ne seront définis qu'après source complémentaire ou décision P1. Aucun score attendu n'est attribué ici.
+
+
+## Étape 10 — Recoupement par calculateur communautaire
+
+Le §12 de [B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md](B5_RUN_AND_BUN_SCORING_CALCULATION_TRACE.md) documente l'inspection statique de `SynchEleven/rnb-calc-ultimate`. Ce calculateur recoupe la distribution +6/+8 (80/20), le calcul du meilleur dégât, les bonus de K.-O., une partie du prédicat de récupération et le classement Post-KO. Il reconnaît cependant des limites explicites sur les moves de sacrifice, les multi-coups, les critiques et de nombreuses branches doubles.
+
+**Conséquence pour les fixtures :** ajouter, après arbitrage P1, des cas qui vérifient la conservation des distributions de scores (pas seulement leur moyenne), la séparation entre K.-O. générique et moves spéciaux, les bornes du prédicat de récupération, et les égalités Post-KO. Le calculateur reste une reconstruction communautaire : il ne constitue ni un oracle runtime Run & Bun, ni une validation Gen 9, ni une source d'autorité pour les paramètres Sunset Arise.
+
+Aucun résultat attendu chiffré n'est ajouté ici. Les fixtures restent candidates et non exécutées.
