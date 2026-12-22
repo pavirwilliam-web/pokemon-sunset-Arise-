@@ -680,3 +680,74 @@ Les probes suivantes sont des questions de validation, pas des fixtures exécut�
 Preuves nécessaires : passage source précis ou code original identifié, version du moteur et de la ROM, états contrôlés identiques, journal RNG reproductible, comparaison des dégâts et de la décision IA. Le README de la reconstruction communautaire ne remplit pas ces critères.
 
 **Statut :** §11.11 documente le pipeline générique publié, les deux branches critiques connues, l'absence de règle multi-coups explicite et les limites du calculateur communautaire. Aucun calcul de dégâts, taux critique ou nombre de coups n'est inventé. Aucun résultat du calculateur n'est traité comme runtime original. Aucun profil Sunset Arise n'est activé ; les deux profils restent inchangés. Aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
+
+
+
+### 11.12 Priorité, menace de K.-O., protection et portée en doubles
+
+Cette passe isole les interactions que le guide 1.07 décrit autour des attaques prioritaires et de Protect. Elle ne complète pas les règles de résolution du tour : l'ordre des actions, les choix simultanés et les cibles doubles restent des sujets distincts.
+
+#### 11.12.1 Deux branches de priorité à ne pas confondre
+
+Le guide décrit deux règles différentes :
+
+1. **Bonus générique de K.-O. :** lorsqu'une attaque candidate met la cible K.-O., le bonus est +6 si l'IA agit avant la cible, ou si l'IA est plus lente mais que le move possède la priorité nécessaire ; il est +3 si l'IA est plus lente sans cette compensation.
+2. **Bonus spécifique des attaques prioritaires :** si le Pokémon IA est menacé de K.-O. par le Pokémon du joueur et que l'IA est plus lente, toutes ses attaques offensives prioritaires reçoivent un bonus additionnel de +11.
+
+Ces règles ne décrivent pas le même prédicat. La première dépend du K.-O. que le move candidat infligerait à la cible ; la seconde dépend de la menace que le Pokémon joueur représente pour le Pokémon IA. Elles doivent donc être évaluées séparément et avec leurs propres références de vitesse/cible.
+
+Le mot « additional » est employé pour le +11, mais le guide ne donne pas d'exemple chiffré combinant explicitement ce bonus avec le bonus de K.-O. +6, le meilleur dégât +6/+8, un bonus de talent ou un autre score spécial. La lecture additive est plausible au regard de la formulation du guide, mais le total combiné n'est pas démontré par un cas source. Ne pas publier de total composé comme règle vérifiée avant preuve.
+
+**SOURCE_VERIFIED pour l'existence des deux branches / CUMUL_UNPROVEN / RUNTIME_UNPROVEN.**
+
+#### 11.12.2 Dépendance à la cible et aux immunités
+
+Le guide annonce une évaluation par couple move-cible en double. Les conditions de K.-O., de vitesse et de priorité doivent donc être rattachées au couple évalué, et non calculées une seule fois pour le move indépendamment de la cible.
+
+Les exemples explicites d'immunité sont limités :
+- les moves sacrificiels de la famille Boom ne sont pas utilisés si la cible est immunisée ;
+- pour Earthquake/Magnitude en double, le partenaire IA immunisé à Earthquake (exemple Crobat) ne déclenche pas la pénalité d'exposition alliée.
+
+Ces exemples ne définissent pas une règle universelle de score pour toute attaque prioritaire face à une immunité. Une attaque qui ne peut pas toucher la cible ne doit pas recevoir un K.-O. hypothétique ; en revanche, la source ne précise pas si le filtre d'inutilité retire le candidat, lui attribue un score dissuasif ou traite chaque cas par une branche dédiée. Cette frontière doit rester séparée de la légalité Gen 9 et du calcul de dégâts.
+
+**SOURCE_PARTIAL / GEN9_REVIEW.** Ne pas inventer un -20 universel pour immunité, ni appliquer le +11 prioritaire à une cible immunisée sans savoir quelle cible fonde la menace.
+
+#### 11.12.3 Attaques de zone : portée du bonus et coût allié
+
+La section §11.10 reste la référence pour les interactions doubles de zone :
+- +1 documenté pour Icy Wind et Electroweb dans leur branche de baisse de Vitesse en double ;
+- +1 pour certaines attaques spread à baisse garantie d'Attaque ou d'Attaque Spéciale ;
+- Earthquake/Magnitude : modificateur selon l'exposition projetée du partenaire (+2 s'il n'est pas touché, -10 ou -3 dans les cas décrits, aucune pénalité si immunisé).
+
+Aucun bonus spread universel n'est documenté. Le guide ne précise pas comment combiner une attaque prioritaire de zone avec le bonus de menace +11, les bonus de K.-O. sur plusieurs cibles, les immunités partielles ou le coût allié. Il ne donne pas non plus de procédure de sélection lorsque plusieurs cibles adverses ont des résultats différents pour le même move spread.
+
+**SOURCE_PARTIAL / CUMUL_UNPROVEN / GEN9_REVIEW.** Garder les scores par cible et les effets alliés distincts ; ne pas transformer les bonus particuliers en formule globale de zone.
+
+#### 11.12.4 Protect / King's Shield : filtre de survie après action
+
+Le guide décrit une base +6 pour Protect et King's Shield, avec modificateurs d'état et d'historique. Il précise que l'IA ne protège pas si les dégâts secondaires attendus après la protection (météo, statut, etc.) la mettent K.-O. La répétition de Protect peut recevoir -20 avec 50 % de probabilité après une utilisation au tour précédent, et le move est refusé après deux tours consécutifs de protection. King's Shield est décrit comme équivalent à Protect pour ce scoring.
+
+Ce filtre de survie après l'action doit être distingué :
+- de la menace de K.-O. causée par une attaque prioritaire adverse ;
+- de la priorité de l'action choisie par l'IA ;
+- du calcul des dégâts d'une attaque de zone ;
+- de la protection d'un partenaire ou d'une cible redirigée.
+
+Le guide ne donne pas de règle détaillée sur le choix Protect face à une attaque prioritaire, sur le cumul Protect avec les actions alliées, ni sur les interactions complètes avec les attaques spread en double. Ne pas déduire que Protect est toujours préféré parce qu'une attaque prioritaire menace l'IA, ni qu'il protège le partenaire.
+
+**SOURCE_VERIFIED pour les conditions Protect transcrites / INTERACTION_PRIORITY_UNKNOWN / DOUBLE_PROTECTION_UNKNOWN.**
+
+#### 11.12.5 Questions non résolues et probes documentaires
+
+| Sujet | Ce que la transcription permet d'affirmer | Ce qui reste à établir |
+|---|---|---|
+| K.-O. par priorité | Une priorité peut faire entrer une attaque K.-O. dans la branche +6 malgré une IA plus lente. | Ordre exact de calcul de priorité et vitesse effective ; égalités et autres modificateurs de priorité. |
+| Menace prioritaire +11 | Toutes les attaques offensives prioritaires reçoivent +11 lorsque l'IA est plus lente et menacée de K.-O. par le joueur. | Cumul explicite avec meilleur dégât, K.-O. +6, bonus de talent et scores spéciaux. |
+| Double cible | Chaque couple move-cible est évalué. | Quel actif adverse fonde « AI is dead to player mon » en double et comment les menaces des deux slots sont combinées. |
+| Immunité | Exemples ciblés pour Boom et l'exposition alliée à Earthquake. | Filtre universel, score dissuasif, prioritaire face à immunité et cible partiellement affectable. |
+| Attaque de zone | Bonus +1 limités à certaines familles ; Earthquake/Magnitude tient compte du partenaire. | Cumul zone/priorité/K.-O., dégâts par cible, redirection et coût allié combiné. |
+| Protect | Base +6, modificateurs d'état/historique et refus si dégâts secondaires mettent K.-O. | Réponse aux attaques prioritaires, protection du partenaire et interactions spread en doubles. |
+
+Probes futures (non exécutées) : (1) move prioritaire K.-O. sur cible plus rapide lorsque l'IA est elle-même menacée ; (2) même situation avec bonus +11 de menace ; (3) deux adversaires dont un seul menace l'IA ; (4) move prioritaire spread avec une cible immunisée ; (5) Earthquake avec partenaire immunisé ou protégé ; (6) Protect face à une attaque prioritaire et face à des dégâts résiduels létaux ; (7) égalité de score entre attaque prioritaire et action de soutien.
+
+**Statut :** §11.12 ajoute les règles de priorité et de protection explicitement transcrites, mais conserve le cumul +11/+6, la portée double, les immunités génériques et les interactions spread/Protect comme inconnus. Aucun score combiné n'est inventé. Aucun profil n'est activé, aucune règle n'est adoptée pour Sunset Arise. Aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
