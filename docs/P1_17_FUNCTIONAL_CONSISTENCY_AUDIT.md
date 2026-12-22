@@ -344,3 +344,9 @@ La comparaison guide Croven / reconstruction confirme une bonne correspondance d
 ### Addendum P1.11 — récupération et switching
 
 La comparaison statique de ai.ts identifie une divergence solaire : code provisoire à 100 % contre 67 % dans le guide. La logique standard de récupération et Rest concordent globalement avec les seuils/probabilités du guide ; les arrondis entiers du code ne sont pas documentés comme comportement runtime. Memento concorde sur seuils et probabilités. Taunt est concordant sur ses deux conditions +9 ; Encore garde un cas non défini (IA plus rapide sans incitation). La restriction du switch volontaire aux Singles diverge entre copies du guide et reste SOURCE_CONFLICT. Voir matrice §11.23. Aucun test/benchmark.
+
+
+
+### Addendum P1.11 — ciblage et Counter/Mirror Coat
+
+La reconstruction communautaire applique un refus -20 à Counter/Mirror Coat dans davantage de cas que le guide Croven : elle exige Sturdy/Focus Sash à 100 % même lorsque le joueur ne peut pas mettre K.-O. l'IA, tandis que le guide donne alors le socle +6 et des bonus conditionnels. Le guide ne précise pas complètement le traitement des moves de statut dans le prédicat « only physical/special moves ». Le couple move-cible en doubles est documenté, mais l'algorithme de ciblage, phazing, retargeting et revalidation demeure inconnu. Voir matrice §11.24. Aucun test exécuté.
