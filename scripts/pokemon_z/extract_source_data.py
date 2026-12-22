@@ -87,7 +87,7 @@ payload = {
 }
 for root in (DEST_ROOT, LIBRARY_ROOT):
     (root / "SOURCE_DATA_MANIFEST.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
     )
     (root / "README.md").write_text(
