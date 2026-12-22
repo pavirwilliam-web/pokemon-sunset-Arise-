@@ -1683,3 +1683,15 @@ Le registre `B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` couvre désormais sept cartes
 **Enseignements de couverture :** Chelle est un cas utile pour distinguer les déclencheurs de critique (move high-crit, Super Luck, Scope Lens) et éviter un cumul non démontré ; Wattson juxtapose sacrifice, Sturdy, Custap, statut/Hex, setup, soin et Méga-Évolution B7 ; Roxanne réunit priorités, contrôle de vitesse, sommeil, soin et Weakness Policy. Ce sont des familles à couvrir, pas des décisions observées.
 
 Les trois cartes ne déclarent pas explicitement Singles/Doubles. La présence de Discharge, Rock Slide ou d'une équipe de six ne permet pas d'inférer le format. Le registre contient désormais sept cartes détaillées, contre 436 noms indexés au total ; l'extraction reste partielle. Voir fiches RB-ENC-005 à RB-ENC-007.
+
+
+## 11.34 — Registre des rencontres : trois branches Rival et Norman (22 décembre 2026)
+
+Le registre `B5_RUN_AND_BUN_ENCOUNTER_REGISTER.md` couvre désormais onze cartes Boss, avec les trois variantes Rival Cycling Road et Leader Norman.
+- Les trois Rival partagent Indeedee (Psychic Surge, Light Clay, Expanding Force, Light Screen, Reflect), mais doivent rester trois branches distinctes : Sceptile, Blaziken ou Swampert. Atlas précise que la source ne dit pas quelle branche un joueur rencontre.
+- La variante Sceptile expose notamment Unburden/White Herb/Leaf Storm, Power Herb/Solar Beam, Dragon Dance, Bulk Up/Roost, Earthquake et Counter.
+- La variante Blaziken expose Speed Boost/White Herb/Overheat, Scale Shot, Triple Axel, Icicle Spear, Pursuit et Acid Armor/Stored Power/Recover.
+- La variante Swampert expose Earthquake, Curse, Swords Dance, Triple Axel, Destiny Bond, Focus Sash et Solar Beam/Power Herb.
+- Norman expose Recover/Thunder Wave, Huge Power, Aqua Jet/Quick Attack, Sitrus Berry/Focus Sash, Relic Song, Skill Link et quatre moves multi-coups, ainsi que Pidgeot-Mega.
+
+**Garde-fous :** ne pas fusionner les trois branches Rival ; ne pas inférer Singles/Doubles depuis le set commun Indeedee ou la présence d'attaques de zone ; ne pas attribuer une coordination double au seul fait que plusieurs attaques touchent plusieurs cibles ; les branches multi-coups, critiques et Méga restent soumises à leurs règles séparées. Voir RB-ENC-008 à RB-ENC-011.
