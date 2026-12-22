@@ -751,3 +751,74 @@ Le guide ne donne pas de règle détaillée sur le choix Protect face à une att
 Probes futures (non exécutées) : (1) move prioritaire K.-O. sur cible plus rapide lorsque l'IA est elle-même menacée ; (2) même situation avec bonus +11 de menace ; (3) deux adversaires dont un seul menace l'IA ; (4) move prioritaire spread avec une cible immunisée ; (5) Earthquake avec partenaire immunisé ou protégé ; (6) Protect face à une attaque prioritaire et face à des dégâts résiduels létaux ; (7) égalité de score entre attaque prioritaire et action de soutien.
 
 **Statut :** §11.12 ajoute les règles de priorité et de protection explicitement transcrites, mais conserve le cumul +11/+6, la portée double, les immunités génériques et les interactions spread/Protect comme inconnus. Aucun score combiné n'est inventé. Aucun profil n'est activé, aucune règle n'est adoptée pour Sunset Arise. Aucun code, fixture exécutable, benchmark ou test moteur créé/exécuté.
+
+
+### 11.13 Scoring conditionné par la cible — filtres, état observé et sélection
+
+Cette section formalise les dépendances cible déjà présentes dans les branches §11.8 à §11.12. Elle ne prétend pas reconstruire la fonction interne qui génère les cibles légales. Le guide 1.07 affirme que chaque couple move-cible est évalué en double ; il ne publie pas la liste complète des règles de génération, de priorité ou d'exclusion des cibles.
+
+#### 11.13.1 Trois niveaux à conserver séparés
+
+Pour analyser un candidat, distinguer :
+
+1. **Sélection légale de cible :** le format et les règles du move déterminent quelles cibles sont sélectionnables. La transcription IA ne fournit pas un algorithme exhaustif de ce niveau.
+2. **Filtre d'utilité / d'applicabilité :** la source signale que l'IA écarte les moves inutiles (ex. statut déjà présent, hazard déjà posé) et donne des refus spécifiques. Un move peut donc ne pas être évalué comme une simple option à faible score.
+3. **Score conditionné par la cible :** pour un couple admissible, le score dépend des caractéristiques de la cible, de l'état du terrain et parfois du partenaire allié.
+
+Ne pas convertir automatiquement un refus en score -20 : le guide emploie selon les cas « will not use », un score -20, un score de base alternatif ou un filtre d'inutilité. Ces états ne sont pas interchangeables.
+
+#### 11.13.2 Variables de cible effectivement utilisées dans les branches documentées
+
+| Variable observée | Branches qui l'utilisent | Portée prouvée / limite |
+|---|---|---|
+| Types, immunités et possibilité d'être affecté | Statuts, Explosion/Boom, Earthquake allié, moves offensifs et K.-O. | La source donne des exemples ciblés ; elle ne fournit pas une table universelle de score d'immunité. |
+| Capacités défensives | Fake Out (Shield Dust / Inner Focus), statuts et Contrary/Clear Body/White Smoke, Focus Energy (Shell Armor/Battle Armor), Counter (Sturdy/Sash) | Conditions move-spécifiques ; ne pas fusionner en un filtre général anti-capacité. |
+| PV et seuils | Pursuit, Explosion/Memento, Counter, setup, Belly Drum, soin, survie après Protect | Les seuils sont propres à chaque branche ; conserver strictement les bornes et les inégalités documentées. |
+| Vitesse relative | Encore, Taunt/Defog/Aurora Veil, K.-O., Pursuit, setup, priorité | La vitesse peut être comparée à la cible adverse ou au partenaire ; identifier le sujet exact de chaque prédicat. |
+| Attaques connues par la cible | Setup défensif/offensif, Counter/Mirror Coat, Taunt, Imprison, synergies de statut | La connaissance de l'équipe complète du joueur est réservée au profil fidèle selon P1-11-A ; elle ne révèle pas les commandes futures. |
+| Dernier move utilisé / historique | Encore, Sucker Punch, répétition Protect | Donnée historique observée, distincte d'une prédiction du prochain move. |
+| Premier tour de présence | Fake Out, Encore, hazards, Protect et autres branches de sortie | « First turn out » est un état d'entrée du Pokémon actif, pas le premier tour global du combat. |
+| Partenaire allié et son état | Coaching, Helping Hand/Follow Me, Fling, Role Play, attaques alliées, Earthquake/Magnitude | Le partenaire est un contexte relationnel séparé de la cible adverse. |
+
+#### 11.13.3 Cas concrets où la cible change l'applicabilité ou le score
+
+- **Fake Out :** +9 au premier tour de présence de l'IA si la cible n'a ni Shield Dust ni Inner Focus. La condition porte sur la cible effectivement visée ; elle ne constitue pas un bonus générique de premier tour.
+- **Encore :** +7 si l'IA est plus rapide et si le dernier move de la cible appartient à la liste des moves encouragés ; si l'IA est plus lente, +6 (50 %) / +5 (50 %). Pas d'Encore si la cible est déjà sous Encore ou à son premier tour de présence. Le guide ne donne pas la liste complète des moves encouragés.
+- **Taunt :** +9 si la cible possède Trick Room et que Trick Room n'est pas actif ; autre branche +9 si la cible possède Defog, qu'Aurora Veil est actif et que l'IA est plus rapide ; +5 sinon. La présence d'un move dans le set ne suffit pas si l'effet ne peut pas s'appliquer.
+- **Imprison :** +9 si la cible partage au moins un move avec le lanceur IA ; -20 sinon. Cela requiert une comparaison de listes de moves connues, pas une prédiction de l'action choisie ce tour.
+- **Counter / Mirror Coat :** le score dépend de la capacité de la cible à mettre l'IA K.-O., de Sturdy/Focus Sash actif à 100 % PV, et du fait que le set de la cible soit strictement limité au split physique ou spécial correspondant. Un set mixte ne remplit pas la condition mono-split.
+- **Statuts :** l'éligibilité de la cible (immunité, statut déjà présent et autres conditions d'effet) précède les bonus de synergie ; les bonus de poison/sommeil ne doivent pas être appliqués à une cible qui ne peut pas être affectée.
+- **Moves sacrificiels :** Explosion/Self-Destruct/Misty Explosion sont refusés dans les cas d'immunité et certaines configurations de dernier Pokémon. Le barème ne doit pas être généralisé à Final Gambit ou Memento.
+- **Setup :** l'IA classe certaines actions en setup défensif ou offensif en observant le split des attaques de la cible. Cela dépend du set connu, pas de l'intention ou du move que la cible va choisir ensuite.
+
+Ces exemples établissent que le score peut être différent pour un même move selon la cible candidate. Ils ne prouvent pas que tous les attributs sont évalués pour tous les moves ni que le profil inspiré possède les mêmes informations que le profil fidèle.
+
+#### 11.13.4 Double : cible adverse et partenaire allié ne sont pas une seule dimension
+
+En double, maintenir au minimum deux références indépendantes :
+- la cible adverse du couple move-cible ;
+- le partenaire allié dont l'état peut modifier l'utilité, le risque ou la synergie du move.
+
+Exemples documentés : Coaching dépend des stages du partenaire ; Helping Hand / Follow Me dépendent du choix d'action du partenaire ; Shadow Sneak/Aqua Jet/Ice Shard et Fling peuvent cibler le partenaire pour activer Weakness Policy ; Earthquake/Magnitude évaluent le risque d'exposition alliée. Ces cas ne permettent pas de déduire une règle universelle d'auto-ciblage, de redirection ou de protection du partenaire.
+
+Le guide ne tranche pas la façon dont les scores de plusieurs couples move-cible sont départagés lorsque le même move obtient des scores égaux contre deux adversaires. Il ne décrit pas non plus l'ordre de réservation des actions alliées, ni la mise à jour des cibles après un K.-O., une redirection ou un changement de terrain en cours de tour.
+
+#### 11.13.5 Limites d'information des deux profils
+
+- Le profil fidèle peut connaître l'équipe complète du joueur dès le début, selon la décision P1-11-A approuvée avec portée.
+- Cette connaissance n'autorise pas à connaître la prochaine commande, le prochain switch ou le résultat RNG du joueur.
+- Le profil inspiré ne reçoit pas la connaissance complète de l'équipe selon cette même décision.
+- Les données de set, d'objet, de capacité, de forme et de move du roster Sunset Arise restent CONTENT_PENDING. Ne pas déduire ces informations de la seule présence narrative d'une espèce.
+
+#### 11.13.6 Probes documentaires non exécutées
+
+1. Même move de contrôle évalué contre deux adversaires, dont un seul satisfait la condition de score élevée.
+2. Encore contre une cible au premier tour de présence, puis après un move réellement enregistré.
+3. Taunt contre une cible possédant Trick Room déjà actif, puis inactif ; autre cas Defog/Aurora Veil.
+4. Imprison avec zéro, un ou plusieurs moves partagés.
+5. Counter/Mirror Coat contre set mono-split puis mixte, avec et sans Sturdy/Sash actif.
+6. Statut contre cible immunisée, déjà affectée ou rendue affectable par un effet de terrain/capacité.
+7. En double, un move dont le score adverse dépend d'une cible et dont l'effet allié dépend séparément du partenaire.
+8. Égalité de score du même move contre deux cibles, pour identifier si le départage est aléatoire ou ordonné.
+
+**Statut :** §11.13 consolide les conditions cible-spécifiques explicitement transcrites et distingue légalité de cible, filtre d'utilité et score. L'algorithme complet de génération des cibles, les égalités multi-cibles, les changements de cible en cours de tour et le scheduler allié restent inconnus. Aucun ordre, filtre universel ou score non publié n'est inventé. Aucun profil activé, aucun roster Sunset Arise inféré, aucun code/fixture/benchmark/test moteur créé ou exécuté.
