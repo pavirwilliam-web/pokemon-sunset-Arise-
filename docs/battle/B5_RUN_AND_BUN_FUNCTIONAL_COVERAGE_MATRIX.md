@@ -343,3 +343,116 @@ Les copies Scribd consultées sous les identifiants 704690038 et 904097426 porte
 - [Copie 904097426 — sections Switch AI, Memento, paralysie et Poison](https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07).
 
 Ces différences renforcent le statut non exhaustif et non-runtime du guide. Aucune branche conflictuelle n'est déclarée applicable à Sunset Arise et aucune valeur n'est adoptée.
+
+
+### 11.8 Extraction approfondie des branches non offensives — conditions et distributions
+
+Cette passe reprend les passages détaillés du guide public, notamment la copie 904097426, et les compare à la transcription 704690038. Elle complète les synthèses de §4 sans les convertir en paramètres Sunset Arise. Les pourcentages sont des branches de décision rapportées par le guide, pas des probabilités de réussite des moves ni des espérances de score.
+
+#### 11.8.1 Hazards, protection et contrôle de vitesse
+
+| Famille | Conditions et score transcrits | Filtres et limites à conserver |
+|---|---|---|
+| Stealth Rock | Premier tour de présence du Pokémon IA : +8 (25 %) / +9 (75 %) ; sinon +6 (25 %) / +7 (75 %). | « First turn out » désigne le premier tour du Pokémon sur le terrain, pas nécessairement le premier tour du combat. Le contrôle de redondance/effet déjà posé reste préalable. |
+| Spikes / Toxic Spikes | Même distribution premier tour (+8/ +9 à 25/75 %) et tours ultérieurs (+6/+7 à 25/75 %). Le guide précise une réduction de 1 si au moins une couche correspondante est déjà posée. | Ne pas extrapoler la réduction de couche à Stealth Rock ou Sticky Web ; le libellé vise les « corresponding spikes ». Le détail par nombre de couches n'est pas fourni. |
+| Sticky Web | Premier tour : +9 (25 %) / +12 (75 %) ; ensuite +6 (25 %) / +9 (75 %). | Barème distinct. La valeur tactique des remplaçants et les immunités/effets d'entrée sont des conditions de contexte, pas des bonus explicitement chiffrés ici. |
+| Protect / King's Shield | Base +6. Si l'IA subit poison, brûlure, malédiction, attraction, Perish Song, Vampigraine ou Yawn : -2. Si le Pokémon joueur subit l'un de ces états : +1. Premier tour de présence de l'IA hors double : -1. Refus si les dégâts secondaires prévus mettent l'IA K.-O. Après Protect au tour précédent : 50 % de chance d'un score -20 ; après deux tours consécutifs : refus (-20). | La copie 904097426 dit que King's Shield n'a pas d'IA spécifique et suit Protect. Elle ne détaille pas toutes les différences mécaniques Gen 9 ; le moteur garde l'autorité. La note d'un combat double particulier (+8 lié à Receiver/Huge Power) est un exemple contextualisé, pas un bonus universel. |
+| Tailwind | +9 si l'IA ou son partenaire est plus lent qu'au moins un Pokémon joueur sur le terrain ; sinon +5. | Vérifier les actifs et la vitesse effective. Le guide ne chiffre pas la durée restante ni toutes les interactions d'ordre. |
+| Trick Room | +10 si l'IA ou son partenaire est plus lent qu'au moins un Pokémon joueur sur le terrain ; sinon +5 ; -20 si Trick Room est déjà actif. | La condition « plus lent » est celle rapportée par le guide ; priorité, égalités, durée et effets Gen 9 restent à calculer par le moteur. |
+
+#### 11.8.2 Soutien, interactions partenaire et terrain
+
+| Move / famille | Conditions et score transcrits | Limites |
+|---|---|---|
+| Fake Out | +9 si c'est le premier tour de présence du Pokémon IA et si la cible n'a ni Shield Dust ni Inner Focus. | Le tour d'entrée et les capacités de la cible doivent être connus et vérifiés avant score ; aucune valeur n'est donnée pour les autres cas. |
+| Helping Hand / Follow Me | Base +6. Le guide dit que l'IA n'utilise ni l'un ni l'autre si son partenaire choisit aussi l'un de ces moves, ou si le partenaire choisit un move de statut. | La restriction porte sur la combinaison d'actions ; elle ne doit pas être approximée par un score indépendant du partenaire. L'ordre/scheduler double n'est pas défini par le guide. |
+| Coaching | Base +6 en double si le partenaire n'a pas Contrary. Si l'Attaque du partenaire est sous +2, ajouter (1 − stage Attaque) ; si sa Défense est sous +2, ajouter (1 − stage Défense). Ajouter +1 avec environ 80 % de probabilité. Hors double ou partenaire Contrary : -20 / non utilisé. | Exemple source : partenaire à +0/+0 donne +8 (20 %) ou +9 (80 %). Ne pas plafonner ni arrondir autrement sans règle. |
+| Fling | +12 si l'effet de l'objet lancé augmente la Vitesse de la cible (ex. Salac Berry), que le partenaire IA possède Weakness Policy et que Fling est super efficace ; +9 si l'effet augmente la Vitesse mais que la condition Weakness Policy/super efficace complète n'est pas satisfaite. | Condition exacte de cumul formulée dans le guide ; objet réellement détenu, cible et partenaire requis. |
+| Role Play | +9 si le partenaire possède Huge Power, Pure Power, Protean ou Tough Claws et que le lanceur ne possède aucune de ces capacités ; sinon -20. | Ne pas réduire cette branche à un bonus de soutien générique ; capacité du partenaire et capacité du lanceur sont toutes deux requises. |
+| Shadow Sneak / Aqua Jet / Ice Shard | En double, score total +12 si le partenaire possède Weakness Policy et que le move est super efficace sur ce partenaire. | Interaction volontaire avec le partenaire, non avec un adversaire. Légalité et dégâts alliés doivent être vérifiés par le moteur. |
+| Magnitude / Earthquake | En double : +2 si le partenaire n'est pas au sol ou utilise Magnet Rise et agit avant l'utilisateur ; -10 si le partenaire sera touché et est Feu/Poison/Électrik/Roche ; -3 s'il sera touché et n'est pas de ces types. La pénalité de type ne s'applique pas si le partenaire est immunisé à Earthquake. | La note de la source distingue explicitement immunité et simple résistance/type. Ne pas appliquer -10 à un partenaire immunisé. |
+| Imprison | +9 si le Pokémon joueur partage au moins un move avec le lanceur IA ; sinon -20 / non utilisé. | Vérifier la liste de moves réellement connue par le profil et l'état d'effet d'Imprison ; aucun score intermédiaire n'est donné. |
+| Baton Pass | +14 si l'IA a un remplaçant vivant et que le lanceur a Substitute et/ou au moins un stage augmenté ; +0 si un remplaçant vivant existe mais sans Substitute ni boost ; -20 si le lanceur est le dernier Pokémon. | Le guide n'énumère pas les autres conditions Gen 9/format ni les interactions d'équipe ; le moteur revalide l'action et la destination. |
+| Terrains | Electric/Psychic/Grassy/Misty Terrain : +9 si l'IA tient Terrain Extender, sinon +8. | Le guide ne détaille pas ici le terrain déjà actif, sa durée ni les terrains concurrents ; filtre d'inutilité préalable. |
+| Light Screen / Reflect | Base +6. Si le joueur a une attaque du split correspondant, +1 si l'IA tient Light Clay, puis un autre +1 avec 50 % de probabilité. | Le +1 conditionné par Light Clay et le +1 aléatoire doivent être tracés séparément ; ne pas appliquer à un écran qui ne protège pas du split disponible. |
+| Substitute | Base +6 ; +2 si le joueur est endormi ; +2 si le joueur est sous Vampigraine et l'IA plus rapide ; -1 avec 50 % de probabilité, sinon aucun changement ; -8 si le joueur possède un move sonore ; -20 si l'IA est à 50 % PV ou moins, ou si le joueur possède Infiltrator. | Les modificateurs peuvent interagir ; l'ordre/corrélation des tirages n'est pas publié. Les seuils et l'effet réel doivent suivre le moteur. |
+
+#### 11.8.3 Statuts, contrôle, contre et sacrifice
+
+| Famille | Conditions et score transcrits | Limites |
+|---|---|---|
+| Paralysie (Thunder Wave, Stun Spore, Glare, Nuzzle ; Zap Cannon dans une copie) | +8 si au moins une condition est vraie : le joueur est plus rapide que l'IA mais deviendrait plus lent après paralysie (vitesse divisée par quatre dans la description du guide) ; l'IA possède Hex ou un move qui fait flinch ; le joueur est attiré ou confus. Sinon +7. Dans tous les cas : -1 avec 50 %, aucun changement avec 50 %. | Zap Cannon est absent de l'en-tête de l'autre copie : SOURCE_CONFLICT. L'éligibilité (immunité, statut déjà présent, terrain/capacité) précède cette branche. |
+| Will-O-Wisp | Base +6. Environ 37 % du temps, +1 si la cible a une attaque physique et +1 si l'IA ou son partenaire a Hex ; environ 63 % du temps, aucun bonus. | La pénalité -1 à 50 % mentionnée dans une synthèse antérieure n'apparaît pas dans les passages complets des deux copies actuellement relus : la retirer comme fait vérifié et la garder NEEDS_SOURCE tant qu'une ligne source n'est pas retrouvée. |
+| Sommeil non offensif (Yawn, Dark Void, GrassWhistle, Sing, etc.) | Base +6. Dans 25 % des évaluations (en supposant qu'aucun K.-O. n'est vu), +1 si la cible peut être endormie ; si cette condition est vraie, +1 si l'IA a Dream Eater ou Nightmare et que le joueur n'a ni Snore ni Sleep Talk ; +1 si l'IA ou son partenaire a Hex. Les autres 75 % restent à +6. | Les bonus de synergie dépendent de l'éligibilité initiale au sommeil ; ils ne sont pas accordés si la cible est immunisée/non affectable. |
+| Toxic / moves de poison | Base +6. Environ 38 % du temps et sans K.-O. prévu, si la cible est empoisonnable et au-dessus de 20 % PV, des bonus conditionnels sont évalués. | SOURCE_CONFLICT : la copie 704690038 décrit +1 si le joueur n'a pas d'attaque dommageable, puis +2 si l'IA a Hex/Venom Drench/Merciless, sinon +1 ; la copie 904097426 décrit une condition conjointe « IA a Hex/Venom Drench/Venoshock/Merciless ET joueur sans attaque dommageable » donnant +2. Environ 62 % : aucun bonus dans les deux textes. Ne pas choisir une variante. |
+| Trick / Switcheroo | Si l'IA tient Toxic Orb, Flame Orb ou Black Sludge : +6 (50 %) / +7 (50 %) ; si elle tient Iron Ball, Lagging Tail ou Sticky Barb : +7 ; sinon +5. | L'objet tenu est une précondition déterminante ; vérifier les règles d'échange/effet et la légalité. |
+| Taunt | +9 si la cible possède Trick Room et que Trick Room n'est pas actif ; sinon +9 si la cible possède Defog, Aurora Veil est actif et l'IA est plus rapide ; +5 dans les autres cas. | La copie documente ces deux cas, sans garantir qu'ils sont exhaustifs. L'action ne doit pas recevoir +9 sur la seule présence abstraite du move si son effet ne peut pas s'appliquer. |
+| Encore | +7 si l'IA est plus rapide et que le dernier move utilisé par la cible est dans la liste des moves encouragés ; si l'IA est plus lente : +6 (50 %) / +5 (50 %). Pas d'Encore si la cible est déjà sous Encore ou si c'est son premier tour de présence (aucun move précédent à verrouiller). | La liste de moves encouragés est explicitement longue et non exhaustive ; ne pas prédire la prochaine commande. |
+| Counter / Mirror Coat | Base +6. -20 si le joueur peut mettre l'IA K.-O. sans Sturdy/Focus Sash actif. +2 si le joueur peut mettre l'IA K.-O. mais que l'IA a Sturdy/Sash actif à 100 % PV et que le joueur n'a que des attaques du split correspondant. Si le joueur ne peut pas mettre l'IA K.-O. et n'a que des attaques du split correspondant : +2 avec environ 80 %, aucun bonus sinon. Indépendamment, -1 avec 25 % si l'IA est plus rapide et -1 avec 25 % si le joueur a des moves de statut. | Set adverse mono-physique ou mono-spécial strictement requis ; un set mixte ne satisfait pas la condition. Les tirages indépendants/cumulatifs ne sont pas prouvés. |
+| Destiny Bond | Si l'IA est plus rapide et meurt du Pokémon joueur : +7 (~81 %) / +6 (~19 %) ; si l'IA est plus lente : +5 (50 %) / +6 (50 %). | Le guide ne précise pas la source exacte des pourcentages ni l'état d'historique/expiration de Destiny Bond ; règles Gen 9 à appliquer. |
+| Explosion / Self-Destruct / Misty Explosion | Si l'IA est sous 10 % PV : +10 ; sous 33 % : +8 (~70 %) / +0 (~30 %) ; sous 66 % : +7 (50 %) / +0 (50 %) ; sinon +7 (~5 %) / +0 (~95 %). Refus si la cible est immunisée ou si l'IA est son dernier Pokémon et le joueur en a plus d'un ; si les deux côtés sont au dernier Pokémon : -1. | Seuils stricts « less than » ; pas d'oracle aux égalités. Ne pas transférer ce barème à Final Gambit ou Memento. |
+| Memento | Copie 904097426 : sous 10 % +16 ; sous 33 % +14 (~70 %) / +6 (~30 %) ; sous 66 % +13 (50 %) / +6 (50 %) ; sinon +13 (~5 %) / +6 (~95 %) ; refus si l'IA est au dernier Pokémon. | SOURCE_CONFLICT avec la copie 704690038 qui regroupe Memento avec les moves Boom et leur barème. Garder les deux lectures séparées. |
+| Final Gambit | Copie 904097426 : +8 si l'IA est plus rapide et son nombre actuel de PV est strictement supérieur à celui du joueur ; sinon +7 si l'IA est plus rapide et meurt du joueur ; sinon +6. | La copie 704690038 ne fournit pas cette branche distincte dans la transcription comparée. Différence de couverture/source à conserver ; ne pas inférer que les règles sont identiques à Explosion. |
+
+#### 11.8.4 Setup, boosts et gestion du risque
+
+| Famille | Conditions et score transcrits | Limites |
+|---|---|---|
+| Setup général | -20 / non utilisé si le joueur peut mettre l'IA K.-O. et que Sturdy/Focus Sash n'est pas actif ; -20 si le joueur a Unaware, sauf Power-up Punch, Swords Dance et Howl. | La liste du guide inclut Power-up Punch, Swords Dance, Howl, Stuff Cheeks, Barrier, Acid Armor, Iron Defense, Cotton Guard, Charge Beam, Tail Glow, Nasty Plot, Cosmic Power, Bulk Up, Calm Mind, Dragon Dance, Coil, Hone Claws, Quiver Dance, Shift Gear, Shell Smash, Growth, Work Up, Curse et No Retreat. Cette liste est documentaire, non une liste de moves Sunset Arise. |
+| Offensive setup — Dragon Dance, Shift Gear, Swords Dance, Howl, Sharpen, Meditate, Hone Claws | Base +6 ; +3 si la cible est incapacitated (gel sans move de dégel, sommeil, recharge, Truant) ; sinon +1 si le joueur ne peut pas mettre l'IA K.-O. en trois coups ; +1 supplémentaire si l'IA est aussi plus rapide ; -5 si l'IA est plus lente et se fait mettre K.-O. en deux coups ; -1 si son Attaque est déjà à +2 ou plus (dans la copie 704690038 ; la copie 904097426 ne décrit pas ce dernier seuil de la même façon). | Les passages diffèrent sur les sous-cas et les moves rattachés : conserver SOURCE_PARTIAL/SOURCE_CONFLICT plutôt que d'appliquer une formule fusionnée. |
+| Defensive setup — Acid Armor, Barrier, Cotton Guard, Harden, Iron Defense, Stockpile, Cosmic Power | Copie 904097426 : base +6 ; -5 si l'IA est plus lente et se fait mettre K.-O. en deux coups ; dans ~95 % des évaluations, +2 si la cible est incapacitated et +2 si le move augmente Défense et Défense Spéciale alors que l'IA est sous +2 dans l'un de ces stages. | Cette branche détaillée n'apparaît pas dans la même forme dans la copie 704690038. SOURCE_PARTIAL / source-coverage discrepancy ; bugs explicitement omis dans le guide. |
+| Coil / Bulk Up / No Retreat / Calm Mind / Quiver Dance | Le guide classe ces moves comme « offensive » ou « defensive setup » selon les moves d'attaque du joueur sur le terrain : par ex. Bulk Up/Coil/No Retreat sont défensifs si le joueur n'a que des attaques physiques ; Calm Mind/Quiver Dance sont défensifs si le joueur n'a que des attaques spéciales. | La classification dépend de l'information réellement accessible au profil ; P1-11-A donne l'équipe complète seulement au profil fidèle, pas les commandes futures. Les deux copies diffèrent dans leurs détails. |
+| Tail Glow / Nasty Plot / Work Up | Base +6 ; +3 si la cible est incapacitated ; sinon +1 si le joueur ne peut pas mettre l'IA K.-O. en trois coups, puis +1 si l'IA est plus rapide ; -5 si l'IA est plus lente et se fait mettre K.-O. en deux coups ; -1 si l'Attaque Spéciale de l'IA est déjà à +2 ou plus. | Les conditions et leur ordre doivent rester distincts ; ne pas réutiliser automatiquement la branche Dragon Dance. |
+| Shell Smash | Base +6 ; +3 si cible incapacitated ; +2 si la cible ne peut pas mettre l'IA K.-O. après le boost ; -2 si elle le peut ; -20 si l'Attaque est déjà au moins +1 ou si l'une des stats offensives est à +6. Le guide précise que les baisses sont projetées et White Herb prise en compte si l'IA est plus rapide. | Évaluer l'état projeté après les baisses et l'objet ; ordre/égalité de vitesse Gen 9 à vérifier. |
+| Belly Drum | +9 si la cible est incapacitated ; sinon +8 si elle ne peut pas mettre l'IA K.-O. après Belly Drum ; sinon +4. Sitrus Berry détenue par l'IA prise en compte. | L'objet doit être détenu et activable ; ne pas supposer un soin si conditions d'activation empêchées. |
+| Agility / Rock Polish / Autotomize | +7 si l'IA est plus lente que le joueur ; sinon -20 / non utilisé. | Score dissuasif, non filtre de légalité ; utilité de la vitesse en double et priorité restent à valider. |
+| Focus Energy / Laser Focus | +7 si l'IA possède Super Luck ou Sniper, tient Scope Lens, ou possède un move à haut taux de critique ; sinon +6. Refus si le joueur a Shell Armor ou Battle Armor. | Le guide ne détaille pas toutes les sources de critiques ni les effets Gen 9 ; éligibilité et synergie doivent être séparées. |
+| Attaques Contrary | Overheat, Leaf Storm et Superpower peuvent être évalués comme setup si le lanceur a Contrary, si le move n'est pas le meilleur dégât et ne met pas K.-O. ; ils reprennent alors la logique de setup correspondante. S'ils sont déjà le meilleur dégât, score offensif normal. La source indique qu'ils peuvent être utilisés malgré Unaware et certaines menaces qui pénalisent les moves de setup classiques. | Branche spéciale et exceptions à ne pas extrapoler à tout move qui baisse une stat. |
+
+#### 11.8.5 Prédicat de soin — arbre de décision complet transcrit
+
+Le score du move de soin est en aval du prédicat « Should AI Recover ». Le prédicat utilise les rendements projetés suivants : Recover/Slack Off/Heal Order/Roost/Strength Sap = 50 % ; Morning Sun/Synthesis/Moonlight = environ 67 % ; Rest = 100 %.
+
+1. Retourne False si l'IA est empoisonnée gravement (Toxic) ou si le joueur inflige au moins autant de dégâts que le soin projeté.
+2. Si l'IA est plus rapide :
+   - si le joueur peut mettre l'IA K.-O. avant le soin, mais ne le peut plus après le soin : True ;
+   - si le joueur ne peut pas mettre l'IA K.-O. : sous 66 % et au-dessus de 40 % PV, True/False à 50/50 ; sous 40 %, True ;
+   - sinon False.
+3. Si l'IA est plus lente :
+   - sous 70 % PV : True à 75 % / False à 25 % ;
+   - sous 50 % PV : True (condition prioritaire selon le texte, sans précision de l'ordre d'évaluation aux frontières) ;
+   - sinon False.
+4. Si aucune condition ne correspond : False.
+
+Scores en aval :
+- Recover et autres soins standards : +7 si True, +5 si False ; -20 à PV max et -6 à 85 % ou plus.
+- Morning Sun/Synthesis/Moonlight : si soleil actif et premier prédicat True, +7 ; sinon recalculer avec un soin de 50 % et appliquer +7/+5 selon le second résultat ; même refus à PV max et -6 à partir de 85 %.
+- Rest : si True, +8 si l'IA peut traiter le sommeil (objet guérissant le sommeil, Sleep Talk/Snore, Shed Skin/Early Bird, ou Hydration sous pluie), sinon +7 ; si False, +5.
+
+**Probes sans oracle :** valeurs exactement 40/50/66/70/85 %, égalité dégâts = soin, arrondis PV, égalité de vitesse, priorité, Toxic, météo et interaction Rest/objet/talent. Le guide utilise « below », « above » et « at full » ; aucune valeur aux frontières ne doit être inventée.
+
+#### 11.8.6 Ce que les branches probabilistes ne permettent pas d'affirmer
+
+- Les probabilités sont des distributions discrètes par branche ; elles ne décrivent pas une moyenne de score à substituer à un tirage.
+- Le guide ne publie ni ordre global des appels RNG, ni indépendance entre tirages, ni corrélation entre évaluations successives.
+- Les branches « environ 37 % », « environ 38 % », « environ 25 % », « environ 80 % » et « environ 95 % » sont des fréquences rapportées, pas une garantie que le runtime effectue un tirage indépendant par move et par tour.
+- Plusieurs conditions utilisent « incapacitated », « first turn out », « faster/slower », « can KO », « can 2HKO/3HKO » sans détailler tous les cas d'égalité, priorités, multi-coups, dommages résiduels ou arrondis.
+- Le guide omet lui-même des checks qu'il qualifie de bugs ou de détails non exhaustifs. Le profil fidèle ne doit pas reproduire les bugs connus comme exigences de conception sans arbitrage explicite.
+- L'applicabilité à Sunset Arise reste CONTENT_PENDING pour chaque move, talent, objet, espèce et forme sans fiche de contenu approuvée. Aucune branche n'est déclarée absente par défaut.
+
+#### 11.8.7 Mise à jour des divergences et des lacunes de couverture
+
+La relecture détaillée révèle que les quatre divergences de §11.7 ne suffisent pas à décrire toutes les différences de couverture entre les deux transcriptions :
+1. **Setup défensif :** la copie 904097426 donne une branche dédiée (base +6, conditions de menace, cible incapacitated, boosts défensifs) qui n'est pas transcrite sous la même forme dans la copie 704690038. Il s'agit au minimum d'une lacune de couverture ; les détails ne doivent pas être amalgamés.
+2. **Final Gambit :** la copie 904097426 donne un score propre (+8/+7/+6 selon vitesse et PV actuels), absent comme branche distincte dans la copie 704690038 consultée. Garder SOURCE_PARTIAL et ne pas le dériver de Boom.
+3. **Branches utilitaires avancées :** Fling, Role Play, Imprison, Baton Pass, attaques de partenaire, terrains, écrans et Substitute sont détaillés dans la copie 904097426 ; leur absence ou leur moindre granularité dans l'autre transcription ne vaut pas contradiction numérique, mais empêche d'affirmer une couverture complète.
+4. **Will-O-Wisp :** les extraits détaillés relus décrivent la branche ~37 % et ses deux bonus conditionnels, sans pénalité -1 à 50 %. La mention de cette pénalité dans le tableau de synthèse précédent n'est donc pas confirmée par les passages relus et doit rester non vérifiée, non normative.
+5. **Protect en double :** la note de Passimian/Receiver/Huge Power est une exception contextuelle liée à un combat cité par le guide, non une règle générique à transférer au profil.
+6. **Spikes :** la réduction de 1 est formulée pour les couches de Spikes/Toxic Spikes correspondantes ; elle ne doit pas être étendue à Stealth Rock ou Sticky Web sans source.
+
+**Références de comparaison :**
+- [Copie 704690038 — guide 1.07](https://www.scribd.com/document/704690038/AI-Document-for-RnB-1-07).
+- [Copie 904097426 — guide 1.07](https://www.scribd.com/document/904097426/AI-Document-for-RnB-1-07).
+- [Index Nuzlocke Atlas — Run & Bun 1.07](https://nuzlockeatlas.com/run-and-bun/).
+
+**Statut :** extraction documentaire approfondie ; aucune règle, valeur ou probabilité adoptée pour Sunset Arise ; aucun test, benchmark, POC ou runtime effectué.
