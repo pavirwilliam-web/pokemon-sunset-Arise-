@@ -399,3 +399,21 @@ La revue en lecture seule de `BATTLE_AUTHORITY_B1_B8_INTEGRATION_MATRIX.md` §§
 4. Le contrôle P2 est strictement documentaire et en lecture seule ; aucun document P2 n'a été modifié.
 
 **Statut :** matrice §11.14.6 et brief §25 documentés ; la cohérence B2/P2.10 confirme les limites de preuve déjà consignées. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts. Aucun code, fixture, benchmark ou test moteur exécuté.
+
+
+## 26. Complément IA2 — conservation de cible et switch-in Post-KO (22 décembre 2026)
+
+Le guide IA 1.07 décrit la sélection initiale d'un move, et en double l'évaluation des couples move-cible possibles. Il ne décrit pas ce qui arrive à la cible sélectionnée si elle est mise K.-O. avant l'exécution, si une redirection intervient, si un remplaçant entre sur le slot, ou si un autre acteur allié modifie l'état du terrain. Le verrouillage, l'annulation, le retargeting et le recalcul restent donc UNKNOWN.
+
+La feuille distincte « Post-KO Switch-in AI » décrit uniquement le choix du Pokémon IA qui entre après un K.-O. ou situation similaire : score de chaque Pokémon de l'équipe contre le Pokémon du joueur présent à ce moment ; meilleur score retenu ; premier Pokémon dans l'ordre de l'équipe en cas d'égalité. Barème : +5 (plus rapide et OHKO), +4 (plus lent, OHKO et survit), +3/+2 selon vitesse et dégâts relatifs en pourcentage, +1 (plus rapide), 0 par défaut, -1 (plus lent et OHKO), avec cas spéciaux Ditto et Wynaut/Wobbuffet.
+
+Ce départage par ordre d'équipe est une règle Post-KO de sélection du remplaçant. Il ne décrit pas le sort d'une action déjà choisie ni une règle de retargeting. La formulation au singulier ne permet pas d'étendre le mécanisme à deux slots ou à un double simultané.
+
+**Conséquences pour l'arbitrage :**
+1. Maintenir trois sous-problèmes séparés : choix initial move-cible, validité/résolution de la cible après changement d'état, sélection du remplaçant Post-KO.
+2. Ne pas attribuer à la feuille Post-KO une fonction de retargeting.
+3. Ne pas importer le départage « premier dans l'ordre d'équipe » dans les égalités de moves.
+4. Garder UNKNOWN la conservation de commande, l'annulation, le retargeting, la redirection et le recalcul jusqu'à preuve runtime/source faisant autorité.
+5. Les doubles multi-slots restent à clarifier dans le cadre B2 ; aucun document P2 modifié.
+
+**Statut :** matrice B5 §11.15 documentée ; brief §26 documenté. P1.11 reste ouverte ; P1-11-B et B5-DEC-01..09 restent ouverts ; P1-11-A conserve sa portée APPROVED_WITH_SCOPE. Aucune implémentation ni test moteur exécuté.
