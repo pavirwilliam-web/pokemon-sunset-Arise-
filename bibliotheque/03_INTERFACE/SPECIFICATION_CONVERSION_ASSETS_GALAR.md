@@ -130,20 +130,20 @@ Les déclarations `INCBIN_U8` et les fonctions appelantes donnent maintenant les
 
 | Fichier | Usage et dimensions côté source | État |
 |---|---|---|
-| Sac `frame_money.bin` | cadre de la fenêtre argent ; 12 colonnes × 3 rangées de tuiles, position (0, 0) | dimensions confirmées |
-| Sac `frame_price.bin` | cadre du prix de vente ; 10 colonnes × 5 rangées, position (0, 4) | dimensions confirmées |
-| Sac `party_slots.bin` | panneau de l'équipe dans le sac ; 8 colonnes × 3 rangées par emplacement, jusqu'à six emplacements ; départ colonne 1, rangée 1 | dimensions et répétition confirmées |
-| Équipe `slot.bin` | fond de case Pokémon ; 14 × 3 tuiles | dimensions confirmées |
-| Équipe `slot_empty.bin` | fond de case vide ; 14 × 3 tuiles | dimensions confirmées |
-| Équipe `move.bin` | fond d'une capacité ; 14 × 2 tuiles | dimensions confirmées |
-| Équipe `move_empty.bin` | fond d'une capacité vide ; 14 × 2 tuiles | dimensions confirmées |
-| Équipe `ability_box.bin` | cadre du talent ; 13 × 4 tuiles dans l'affichage standard ; largeur également utilisée par l'affichage en combat | dimensions confirmées pour l'affichage standard |
-| PC `choose_box_menu.bin` | morceau de tilemap du menu de choix de boîte ; 9 colonnes, hauteur calculée par `taille du fichier / 9`, position colonne 14, rangée 7 | largeur/position confirmées ; hauteur à mesurer sur le fichier |
-| Dialogue `message_box.bin` | inclusion brute identifiée dans le paquet importé | usage/dimensions à confirmer dans la fonction consommatrice |
+| Sac `frame_money.bin` | 54 octets ; la fonction copie une grille de 12 × 3 valeurs (36 premières entrées), position (0, 0) | zone affichée confirmée ; 18 octets supplémentaires non expliqués par cet appel |
+| Sac `frame_price.bin` | 75 octets ; la fonction copie une grille de 10 × 5 valeurs (50 premières entrées), position (0, 4) | zone affichée confirmée ; 25 octets supplémentaires non expliqués par cet appel |
+| Sac `party_slots.bin` | 216 octets ; grille de 8 × 3 valeurs par emplacement, soit une capacité brute de neuf grilles ; départ colonne 1, rangée 1 | dimensions d'une grille et capacité brute confirmées ; limite active à vérifier selon le mode |
+| Équipe `slot.bin` | 42 octets ; fond de case Pokémon de 14 × 3 tuiles | dimensions confirmées |
+| Équipe `slot_empty.bin` | 42 octets ; fond de case vide de 14 × 3 tuiles | dimensions confirmées |
+| Équipe `move.bin` | 28 octets ; fond d'une capacité de 14 × 2 tuiles | dimensions confirmées |
+| Équipe `move_empty.bin` | 28 octets ; fond d'une capacité vide de 14 × 2 tuiles | dimensions confirmées |
+| Équipe `ability_box.bin` | 52 octets ; cadre du talent de 13 × 4 tuiles dans l'affichage standard ; largeur également utilisée par l'affichage en combat | dimensions confirmées pour l'affichage standard |
+| PC `choose_box_menu.bin` | 72 octets ; 9 colonnes × 8 rangées, position colonne 14, rangée 7 | dimensions et position confirmées |
+| Dialogue `message_box.bin` | 84 octets ; inclusion brute identifiée dans le paquet importé | usage/dimensions à confirmer dans la fonction consommatrice |
 
 Les blocs de l'équipe sont copiés comme des grilles de numéros de tuiles vers les fenêtres ; ils ne sont pas des images pixel autonomes. Les deux cadres du sac sont transmis à une fonction qui dessine une grille rectangulaire, et le panneau d'équipe réutilise la même petite grille pour chaque membre.
 
-Les données U8 ne doivent donc pas être converties en PNG sans leur planche de tuiles et sans reconstruire les attributs de palette utilisés par le moteur. Le PC conserve une largeur fixe de neuf cases pour ce menu ; la hauteur est volontairement dérivée de la taille du tableau source.
+Les tailles ont été mesurées sur les fichiers présents dans le dépôt du jeu. Attention : pour les deux cadres du sac, les tableaux font respectivement 54 et 75 octets alors que la fonction de dessin ne lit que 36 et 50 entrées. Les octets excédentaires ne sont pas expliqués par cet appel et doivent être conservés, sans leur attribuer un sens supposé. Le panneau `party_slots.bin` contient 216 octets, soit neuf grilles de 8 × 3 ; le nombre réellement affiché dépend du mode et reste à contrôler. Les données U8 ne doivent donc pas être converties en PNG sans leur planche de tuiles et sans reconstruire les attributs de palette utilisés par le moteur. Le PC conserve une largeur fixe de neuf cases pour ce menu ; avec le fichier actuel de 72 octets, la hauteur calculée est de huit rangées.
 
 ## 10. Décisions de conversion mises à jour
 
@@ -154,13 +154,13 @@ Les données U8 ne doivent donc pas être converties en PNG sans leur planche de
 - Validation : comparer le tilemap reconstruit à une décompression de référence et vérifier la composition avec la planche PNG et sa palette. Aucun export converti n'est autorisé avant cette validation.
 
 
-## 7. État et limites actuels
+## 11. État et limites actuels
 
 - **38/48 BIN** : type SmolTM identifié par les déclarations source.
 - **10/48 BIN** : blocs inclus bruts U8 identifiés ; leur sémantique fine reste liée au code appelant.
 - **3/3 PAL** : fichiers conservés et classés ; association et conversion colorimétrique à contrôler séparément.
 - La structure interne SmolTM est désormais décrite au niveau du code source (en-tête, flux, delta) ; aucun décodeur indépendant n'a encore été exécuté sur les 38 fichiers.
-- Les dimensions de plusieurs blocs U8 sont confirmées ; la hauteur du menu PC et la sémantique du bloc dialogue restent à établir.
+- Les dimensions de plusieurs blocs U8 sont confirmées ; la sémantique du bloc dialogue reste à établir ; les longueurs des blocs U8 sont désormais mesurées.
 - Aucun écran complet n'a été reconstruit.
 - Aucun moteur, plugin, script ou exécutable du projet source n'a été importé.
 
