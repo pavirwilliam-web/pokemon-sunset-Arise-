@@ -393,3 +393,77 @@ La deuxième tranche porte le total du registre à sept cartes Boss détaillées
 2. Les trois branches Rival Route 119 portent chacune [Double] + [Boss] : ce sont trois confirmations explicites du format Double, à conserver séparément comme variantes starter. Les attaques de zone, Helping Hand, Fake Out, Protect, priorité, terrain et météo offrent des cas utiles pour la coordination double, mais ne décrivent pas à elles seules la politique runtime.
 3. Winona apporte Choice Scarf, Unburden/Flying Gem, setup, U-turn, Aromatherapy, soins, attaques potentiellement multi-cibles et Méga-Évolution. Son format reste UNKNOWN.
 4. Le registre atteint dix-neuf cartes Boss détaillées. Il demeure très partiel face aux 436 noms indexés dans l'Atlas ; les équipes ne doivent pas être extrapolées à d'autres rencontres.
+
+
+## 15. Fiches de rencontre — sixième tranche
+
+### RB-ENC-020 — Trainer Rival Lilycove (variante Sceptile)
+
+- **Lieu / split / cap :** Lilycove / Tate & Liza Split ; cap publié 73 ; étiquette Boss.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Garchomp Lv 72 — Rough Skin ; Yache Berry ; Naive ; Earthquake, Dual Chop, Fire Blast, Stealth Rock.
+  2. Machamp Lv 72 — No Guard ; Leftovers ; Jolly ; Dynamic Punch, Stone Edge, Knock Off, Substitute.
+  3. Alakazam Lv 72 — Inner Focus ; Focus Sash ; Timid ; Psychic, Dazzling Gleam, Shadow Ball, Nasty Plot.
+  4. Melmetal Lv 72 — Iron Fist ; Assault Vest ; Careful ; Double Iron Bash, Body Press, Ice Punch, Thunder Punch.
+  5. Moltres-Galar Lv 73 — Berserk ; Iapapa Berry ; Timid ; Hurricane, Fiery Wrath, Heat Wave, Agility.
+  6. Sceptile-Mega Lv 73 — Lightning Rod ; Sceptilite ; Jolly ; Leaf Blade, Dragon Claw, Earthquake, Swords Dance.
+- **Branches potentielles :** hazards ; attaques multi-coups (Dual Chop, Double Iron Bash) ; No Guard/Dynamic Punch ; Substitute ; Focus Sash ; setup Nasty Plot/Agility/Swords Dance ; attaques potentiellement multi-cibles (Dazzling Gleam, Heat Wave, Earthquake) ; Méga-Évolution.
+
+### RB-ENC-021 — Trainer Rival Lilycove (variante Blaziken)
+
+- **Lieu / split / cap :** Lilycove / Tate & Liza Split ; cap publié 73 ; étiquette Boss.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Garchomp Lv 72 — Rough Skin ; Yache Berry ; Naive ; Earthquake, Dual Chop, Fire Blast, Stealth Rock.
+  2. Machamp Lv 72 — No Guard ; Leftovers ; Jolly ; Dynamic Punch, Stone Edge, Knock Off, Substitute.
+  3. Weavile Lv 72 — Inner Focus ; Life Orb ; Jolly ; Knock Off, Ice Shard, Pursuit, Triple Axel.
+  4. Melmetal Lv 72 — Iron Fist ; Assault Vest ; Careful ; Double Iron Bash, Body Press, Ice Punch, Thunder Punch.
+  5. Articuno-Galar Lv 73 — Competitive ; Lum Berry ; Timid ; Hurricane, Freezing Glare, Calm Mind, Recover.
+  6. Blaziken-Mega Lv 73 — Speed Boost ; Blazikenite ; Jolly ; Close Combat, Flare Blitz, Knock Off, Swords Dance.
+- **Branches potentielles :** hazards ; priorités (Ice Shard) ; multi-coups (Dual Chop, Triple Axel, Double Iron Bash) ; No Guard/Dynamic Punch ; Pursuit ; setup Calm Mind/Swords Dance ; Recover ; Competitive ; Méga-Évolution.
+
+### RB-ENC-022 — Trainer Rival Lilycove (variante Swampert)
+
+- **Lieu / split / cap :** Lilycove / Tate & Liza Split ; cap publié 73 ; étiquette Boss.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Garchomp Lv 72 — Rough Skin ; Yache Berry ; Naive ; Earthquake, Dual Chop, Fire Blast, Stealth Rock.
+  2. Alakazam Lv 72 — Inner Focus ; Focus Sash ; Timid ; Psychic, Dazzling Gleam, Shadow Ball, Nasty Plot.
+  3. Weavile Lv 72 — Inner Focus ; Life Orb ; Jolly ; Knock Off, Ice Shard, Pursuit, Triple Axel.
+  4. Melmetal Lv 72 — Iron Fist ; Assault Vest ; Careful ; Double Iron Bash, Body Press, Ice Punch, Thunder Punch.
+  5. Zapdos-Galar Lv 73 — Defiant ; Iapapa Berry ; Jolly ; Brave Bird, Thunderous Kick, Throat Chop, Bulk Up.
+  6. Swampert-Mega Lv 73 — Swift Swim ; Swampertite ; Jolly ; Earthquake, Liquidation, Ice Punch, Power-Up Punch.
+- **Branches potentielles :** hazards ; priorités (Ice Shard) ; multi-coups (Dual Chop, Triple Axel, Double Iron Bash) ; setup Nasty Plot/Bulk Up/Power-Up Punch ; Defiant ; Méga-Évolution ; répétition de noyau d'équipe à comparer sans fusionner les branches.
+
+### RB-ENC-023 — Aqua Leader Archie (Mt. Pyre)
+
+- **Lieu / split / cap :** Mt. Pyre / Tate & Liza Split ; cap publié 76 ; marqueurs Tag Battle et Boss explicites.
+- **Format :** Tag Battle — SOURCE_VERIFIED comme étiquette de rencontre. La source ne décrit pas la répartition des colonnes entre côtés ni le détail du runtime partenaire ; ne pas remplacer cette donnée par une hypothèse sur le scheduler.
+- **Équipe publiée sur la ligne Archie :**
+  1. Urshifu-Rapid-Strike Lv 76 — Unseen Fist ; Lum Berry ; Adamant ; Close Combat, Surging Strikes, Poison Jab, Detect.
+  2. Hydreigon Lv 76 — Levitate ; Dragon Gem ; Modest ; Dragon Pulse, Dark Pulse, Aura Sphere, Roost.
+  3. Rotom-Frost Lv 75 — Levitate ; Leftovers ; Modest ; Blizzard, Thunderbolt, Light Screen, Reflect.
+  4. Dragalge Lv 75 — Adaptability ; Black Sludge ; Timid ; Dragon Pulse, Sludge Bomb, Focus Blast, Protect.
+  5. Stakataka Lv 76 — Beast Boost ; Assault Vest ; Careful ; Heavy Slam, Stone Edge, High Horsepower, Body Press.
+  6. Sharpedo-Mega Lv 77 — Strong Jaw ; Sharpedonite ; Adamant ; Waterfall, Crunch, Close Combat, Ice Fang.
+- **Branches potentielles :** multi-coups Surging Strikes ; Detect/Protect ; écrans ; Dragon Gem ; soin Roost ; Assault Vest ; Méga-Évolution ; interactions du combat tag et du partenaire.
+- **Limite de la source :** la fiche partenaire Chelle suit immédiatement la ligne Archie ; Atlas précise que les colonnes ne sont pas ventilées par côté.
+
+### RB-ENC-024 — Trainer Chelle (partenaire tag, Mt. Pyre)
+
+- **Lieu / split / cap :** Mt. Pyre / Tate & Liza Split ; cap publié 76 ; étiquette Tag Partner explicite.
+- **Rôle :** ligne partenaire tag associée à Archie, même cap. À conserver comme fiche partenaire distincte, non fusionnée à l'équipe Archie.
+- **Équipe publiée :**
+  1. Delcatty Lv 75 — Normalize ; Silk Scarf ; Jolly ; Last Resort, Fake Out.
+  2. Rhyperior Lv 76 — Solid Rock ; Iapapa Berry ; Careful ; Stone Edge, High Horsepower, Avalanche, Protect.
+  3. Venusaur-Mega Lv 77 — Thick Fat ; Venusaurite ; Relaxed ; Sludge Bomb, Giga Drain, Stomping Tantrum, Sleep Powder.
+- **Branches potentielles :** Fake Out ; Last Resort ; Protect ; attaque potentiellement multi-cibles (Avalanche selon la mécanique applicable) ; sommeil ; soin par Giga Drain ; Méga-Évolution.
+- **Inconnus :** actions conjointes, répartition des Pokémon entre côtés, ordre d'activation, ciblage allié/adverse et comportement du partenaire contrôlé par l'IA.
+
+## 16. Résultat comparatif de la sixième tranche
+
+1. Les trois variantes Rival Lilycove sont des cartes séparées, sans marqueur [Double] ni [Tag Battle] ; leur format reste UNKNOWN malgré certains moves potentiellement multi-cibles.
+2. Archie porte explicitement [Tag Battle] et Chelle [Tag Partner] sur la ligne qui suit. Le registre distingue la rencontre principale de la ligne partenaire ; il ne fusionne pas leurs équipes et n'invente pas la distribution des colonnes par côté.
+3. Le groupe apporte des cas de couverture pour multi-coups, priorité, hazards, setup, protection, écrans, soin, statut sommeil, capacités réactives et Méga-Évolution.
+4. Le registre atteint vingt-quatre cartes Boss/partenaire détaillées ; il reste très partiel face aux 436 noms indexés annoncés par l'Atlas.
