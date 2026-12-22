@@ -1985,3 +1985,56 @@ Ces équipes confirment l'intérêt de couvrir des attaques spread, de la priori
 **Inconnues explicites :** règles génériques de sélection de cible ; traitement interne des moves spread (une entrée ou plusieurs cibles) ; agrégation de dégâts/valeur multi-cible ; traitement exact de Dragon Darts ; politique globale de friendly fire ; interaction complète entre ordre de priorité, ordre d'action et prédiction du KO. Ces éléments restent UNKNOWN.
 
 **Limites :** guide non exhaustif, descriptif et non assimilable au code runtime. Scores Run & Bun uniquement, non adoptés pour Sunset Arise. B5-DEC-01..09 restent OPEN ; aucun code/test moteur exécuté.
+
+
+## 11.47 — Connaissance de l'équipe adverse et prédiction des dégâts / K.-O. (22 décembre 2026)
+
+### A. Niveau de connaissance explicitement annoncé
+Le guide Croven Run & Bun 1.07 affirme que l'IA connaît dès le début du combat l'équipe complète du joueur, avec ses **stats, ses capacités et ses talents**. Cette phrase décrit une connaissance précoce de l'équipe, et non une simple mémoire construite au fil des tours. Elle ne précise toutefois pas séparément si « stats » désigne les valeurs finales calculées en combat, les bases statistiques, ou les deux.
+
+Conséquences documentées dans les règles du guide :
+- L'IA peut raisonner sur les attaques physiques/spéciales présentes dans le moveset adverse : Coil/Bulk Up/No Retreat et Calm Mind/Quiver Dance changent de famille offensive/défensive selon le split des attaques connues sur le Pokémon adverse actif.
+- Les checks de statut/setup peuvent vérifier talent et immunités (ex. Contrary, Clear Body, White Smoke, Unaware, Shell Armor/Battle Armor, Shield Dust, Inner Focus), sans attendre que le joueur révèle ces informations par une action.
+- Le scoring d'Encore examine la dernière capacité utilisée ; la connaissance du moveset complet et l'observation du dernier move sont donc deux sources d'information distinctes.
+- Les évaluations de vitesse et de K.-O. comparent l'IA au Pokémon adverse actif ; les décisions de switch examinent également des réserves et leur capacité à dépasser / survivre / éviter un 2HKO, même si le guide signale un bug dans ce test de réserves.
+
+### B. Prédiction offensive documentée
+- Pour chaque attaque éligible, l'IA effectue un jet de dégâts aléatoire ; l'attaque infligeant le plus de dégâts obtient +6 (~80 %) ou +8 (~20 %).
+- Si plusieurs attaques peuvent mettre K.-O. la cible, elles sont toutes considérées comme meilleures attaques et reçoivent ce score. Le choix n'est donc pas nécessairement limité à une unique attaque maximale.
+- Une attaque qui met K.-O. reçoit en plus +6 si l'IA agit avant la cible (ou si sa priorité lui permet de passer avant malgré une vitesse inférieure), +3 si l'IA est plus lente. Les capacités snowball listées donnent +1 additionnel.
+- Les attaques à haut taux de critique et super efficaces peuvent recevoir +1 avec une probabilité de 50 %.
+- Les attaques hors jet de dégâts standard (Explosion, Final Gambit, Relic Song, Rollout, Meteor Beam, trapping offensif, Future Sight) ne sont pas classées comme « meilleure attaque » par ce jet ; certaines gardent néanmoins un check de K.-O. et leurs handlers dédiés peuvent se cumuler avec les bonus de K.-O. Les exceptions et leurs différences sont consignées en §11.43.
+
+### C. Informations d'état utilisées au-delà du set
+Le guide expose aussi des checks sur l'état observé au moment du choix : PV courants et seuils, statut, incapacité à agir, vitesse relative, boosts de stats, dernier move joué, effets de terrain/météo, protections, hazards, objets et talents pertinents, présence/état du partenaire en double. Exemples :
+- Setup : menace de K.-O. / 2HKO, Sturdy ou Focus Sash actif, Unaware, boosts déjà présents ; Shell Smash tient compte de ses baisses et de White Herb si l'IA est plus rapide.
+- Soin : fonction distincte « should recover » basée sur PV, vitesse, dégâts reçus/soin attendu, Toxic et rendement de récupération.
+- Double : score move-cible et contexte partenaire, notamment immunité à Earthquake, Weakness Policy, stages, vitesse, capacités et coordination.
+- Switch : test de vitesse et de survie sur les réserves, mais bug déclaré ; ne pas reprendre le bug comme règle voulue.
+
+### D. Frontière entre connaissance confirmée et inconnues
+| Élément | Statut | Portée retenue |
+|---|---|---|
+| Équipe adverse complète connue dès le début | SOURCE_DOCUMENTED | Le guide nomme stats, moves et Abilities. |
+| Moveset adverse actif utilisé pour classifier le setup | SOURCE_DOCUMENTED | Exemples explicites Coil/Bulk Up/No Retreat et Calm Mind/Quiver Dance. |
+| Talents adverses et immunités utilisés dans les filtres | SOURCE_DOCUMENTED | Plusieurs checks nommés dans les handlers. |
+| Dernière capacité utilisée / état actif | SOURCE_DOCUMENTED | Utilisé notamment pour Encore et les checks de situation. |
+| Stats finales exactes, nature, EV/IV et leur disponibilité explicite | UNKNOWN | La formule de calcul et le sens exact de « stats » ne sont pas détaillés. |
+| Objets tenus de toute l'équipe adverse connus dès le début | UNKNOWN | Le guide ne l'affirme pas dans sa phrase sur l'équipe complète ; ne pas l'étendre aux objets. |
+| Mécanisme précis de découverte / stockage / mise à jour des informations | UNKNOWN | Aucun détail d'implémentation fourni. |
+| Jet de dégâts exact, nombre de tirages, bornes RNG, formule et ordre des modificateurs | UNKNOWN | Seul le caractère aléatoire du jet et son usage comparatif sont explicités. |
+| Connaissance des sets cachés, changements en cours de combat et informations futures | UNKNOWN | Aucune preuve documentaire. |
+| Exactitude de la prédiction contre chaque cible en doubles / multi-cible | UNKNOWN | L'évaluation move-cible est attestée, pas l'algorithme de dégâts agrégé. |
+
+### E. Calculateur communautaire : corroboration limitée
+L'extension « Run and Bun Calculator Extension » annonce afficher les scores de priorité IA à côté des dégâts calculés par le calculateur, en utilisant les informations déjà disponibles dans la page. C'est un indice utile qu'un outil communautaire juxtapose prédiction de dégâts et score IA ; ce n'est **pas** une preuve du code runtime du jeu, ni une validation indépendante de la formule interne. Garder le calculateur comme outil d'analyse / comparaison, jamais comme autorité runtime.
+
+### F. Exigences pour la reconstruction Sunset Arise
+1. Prévoir une représentation séparée de l'équipe adverse connue (sets/statistiques/talents explicitement accessibles) et de l'état de combat observé (PV, statuts, stages, dernier move, terrain, météo, partenaires).
+2. Ne pas inférer la connaissance des objets adverses, des EV/IV/natures, ou de données cachées au-delà des informations explicitement établies.
+3. Séparer le calcul de dégâts et ses jets RNG du classement « meilleure attaque », du check de K.-O. et des bonus de score ; une prédiction de dégâts n'est pas le score final.
+4. Pour chaque cible, documenter le seuil KO et la vitesse/ordre d'action utilisés ; traiter les attaques prioritaires et les exceptions hors jet standard selon leurs handlers.
+5. Maintenir les réserves / Post-KO distinctes de l'actif, et ne pas reproduire le bug de test vitesse du switch volontaire.
+6. Construire ultérieurement une grille de cas tests qui varie set connu/inconnu, stats, talents, objets (uniquement si confirmés), vitesse, PV, boosts, immunités, météo/terrain et RNG.
+
+**Limites :** la source décrit Run & Bun 1.07, se déclare non exhaustive et signale des bugs. Elle ne publie ni la formule exacte de dégâts ni le code runtime. Ces règles ne sont pas encore adoptées pour Sunset Arise. B5-DEC-01..09 restent OPEN ; P1.11 reste ouverte ; aucun code, test moteur, fixture ou benchmark exécuté.
