@@ -484,3 +484,13 @@ IA2 a inspecté statiquement `SynchEleven/rnb-calc-ultimate/calc/src/ai.ts`, blo
 **Comparaison au guide :** concordance de haut niveau sur plusieurs familles, mais aucune branche ne sera acceptée comme preuve du runtime par simple ressemblance. Le code communautaire sert à repérer les écarts et les cas limites. Ses bugs déclarés et TODO ne sont pas des règles de l'IA originale. Voir matrice B5 §11.19 pour le détail des branches, conditions et implications.
 
 **Décision :** aucune simplification du Type 1 n'est choisie sur cette seule base. Type 2 reste lié aux règles documentées et corroborées ; Type 1 sera un différentiel ultérieur. P1.11 reste ouverte.
+
+## 31. Index des sources de contenu et contrôle croisé des sets (22 décembre 2026)
+
+La page Nuzlocke Atlas vérifiée contre Run & Bun 1.07 référence sept ressources : Trainer Battles, Pokémon Locations, Item Locations, Move Changes, guide IA Croven 1.07, Post-KO switch-in AI et Champion Hall of Fame. Elle signale une contradiction de version : titre du thread officiel v1.07, bloc d'information encore Current Version 1.06 ; Atlas retient 1.07 sans date de sortie unique.
+
+Feuilles ouvertes : Trainer Battles contient espèces, niveaux, objets, talents, natures et attaques ; Pokémon Locations décrit lieux, taux et rencontres ; Item Locations expose notamment Heart Scale locations ; Move Changes consigne les modifications de moves ; Post-KO confirme la sélection par score maximal et le départage par ordre d'équipe. Hall of Fame indexé mais pas encore extrait.
+
+Contrôle d'un exemple : le calculateur communautaire `src/js/data/sets/gen8.js` contient 1 626 fiches niveau (README : 1 626 sets individuels / environ 672 rencontres). Youngster Calvin : espèces, niveaux et attaques concordent avec Trainer Battles, mais Rookidee a Unnerve dans le code et Keen Eye dans la feuille. **DATA_CONFLICT** à résoudre, pas de choix arbitraire. Absorb : Move Changes indique 20 > 40 BP et le dex communautaire encode 40 BP.
+
+Ces ressources sont des données de contenu, pas des preuves de scoring IA. L'indexation est partielle ; pas de validation exhaustive de toutes les équipes ni de tests moteur. Détail dans matrice §11.20. P1.11 reste ouverte.
