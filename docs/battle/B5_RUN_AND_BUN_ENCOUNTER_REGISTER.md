@@ -554,3 +554,55 @@ La deuxième tranche porte le total du registre à sept cartes Boss détaillées
 2. Tate et Liza sont deux cartes individuelles Boss distinctes. Le split partagé ne prouve pas leur format individuel ; chacun reste UNKNOWN.
 3. Maxie & Tabitha est explicitement Tag Battle ; Steven est explicitement Tag Partner. Comme à Mt. Pyre, la relation tag ne révèle pas la répartition des Pokémon entre côtés ni l'orchestration.
 4. Le registre atteint trente fiches Boss/partenaire détaillées sur 436 noms indexés annoncés ; l'extraction reste partielle.
+
+
+## 19. Fiches de rencontre — huitième tranche
+
+### RB-ENC-031 — Aqua Leader Archie (Seafloor Cavern)
+
+- **Lieu / split / cap :** Seafloor Cavern / Juan Split ; cap publié 89 ; étiquette Boss.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Kyogre Lv 90 — Drizzle ; Custap Berry ; Hasty ; Origin Pulse, Liquidation, Thunder, Ice Beam.
+  2. Overqwil Lv 89 — Swift Swim ; Life Orb ; Adamant ; Gunk Shot, Throat Chop, Waterfall, Swords Dance.
+  3. Serperior Lv 89 — Contrary ; Leftovers ; Timid ; Leaf Storm, Glare, Leech Seed, Substitute.
+  4. Aegislash Lv 89 — Stance Change ; Weakness Policy ; Timid ; Flash Cannon, Shadow Ball, Autotomize, King's Shield.
+  5. Zapdos Lv 90 — Static ; Iapapa Berry ; Timid ; Hurricane, Thunder, Weather Ball, Roost.
+  6. Swampert-Mega Lv 90 — Swift Swim ; Swampertite ; Jolly ; Earthquake, Liquidation, Ice Punch, Power-Up Punch.
+- **Branches potentielles :** Drizzle/Swift Swim/Weather Ball/Thunder/Hurricane ; Origin Pulse potentiellement multi-cible ; setup Swords Dance/Autotomize/Power-Up Punch ; Glare/Leech Seed/Substitute ; King's Shield ; Weakness Policy ; Roost ; Méga-Évolution.
+- **Inconnus :** format ; priorisation météo ; décisions de setup ; ciblage des attaques de zone ; déclenchement Méga.
+
+### RB-ENC-032 — Leader Juan
+
+- **Lieu / split / cap :** Sootopolis Gym / Juan Split ; cap publié 91 ; marqueurs **Double** et **Boss** explicites.
+- **Format :** Double — SOURCE_VERIFIED.
+- **Équipe publiée :**
+  1. Sneasler Lv 91 — Poison Touch ; Focus Sash ; Jolly ; Close Combat, Poison Jab, Icy Wind, Fake Out.
+  2. Glalie-Mega Lv 93 — Refrigerate ; Glalitite ; Hasty ; Blizzard, Freeze-Dry, Return, Protect.
+  3. Keldeo Lv 92 — Justified ; Lum Berry ; Timid ; Hydro Pump, Secret Sword, Muddy Water, Coaching.
+  4. Salamence Lv 91 — Intimidate ; Yache Berry ; Hasty ; Dragon Rush, Dual Wingbeat, Fire Blast, Tailwind.
+  5. Basculegion Lv 92 — Adaptability ; Water Gem ; Jolly ; Aqua Tail, Spirit Shackle, Aqua Jet, Protect.
+  6. Glastrier Lv 92 — Chilling Neigh ; Assault Vest ; Jolly ; Glacial Lance, High Horsepower, Body Press, Facade.
+- **Branches potentiellement pertinentes :** coordination double ; Fake Out ; Icy Wind et Tailwind ; Coaching ; Protect ; Muddy Water/Blizzard/Glacial Lance ; Intimidate ; Aqua Jet ; Focus Sash ; Water Gem ; Méga-Évolution ; arbitrage entre soutien, contrôle de vitesse et dégâts.
+- **Inconnus :** choix de partenaire et de cible ; règles de spread et de réduction ; ordre d'activation des effets ; politique runtime de Coaching.
+
+### RB-ENC-033 — Winstrate Vito (Victory Road)
+
+- **Lieu / split / cap :** Victory Road / Victory Road Split ; cap publié 95 ; étiquette Boss.
+- **Format :** non explicitement indiqué ; UNKNOWN.
+- **Équipe publiée :**
+  1. Indeedee Lv 96 — Psychic Surge ; Focus Sash ; Timid ; Future Sight, Expanding Force, Dazzling Gleam, Mystical Fire.
+  2. Aggron Lv 95 — Sturdy ; Custap Berry ; Brave ; Stone Edge, Heavy Slam, Metal Burst, Stealth Rock.
+  3. Pheromosa Lv 96 — Beast Boost ; Life Orb ; Naive ; Close Combat, Bug Buzz, Ice Beam, Throat Chop.
+  4. Cloyster Lv 95 — Overcoat ; Focus Sash ; Naive ; Hydro Pump, Freeze-Dry, Explosion, Shell Smash.
+  5. Hawlucha Lv 95 — Unburden ; Psychic Seed ; Adamant ; Close Combat, Acrobatics, Stone Edge, Swords Dance.
+  6. Alakazam-Mega Lv 97 — Trace ; Alakazite ; Timid ; Expanding Force, Dazzling Gleam, Shadow Ball, Substitute.
+- **Branches potentiellement pertinentes :** Psychic Surge/Expanding Force ; Future Sight différé ; Dazzling Gleam ; Focus Sash ; Sturdy/Custap/Metal Burst ; Explosion ; Shell Smash ; Unburden/Psychic Seed/Acrobatics ; setup Swords Dance ; Beast Boost ; Méga-Évolution.
+- **Inconnus :** format ; priorisation Psychic Terrain et Future Sight ; conditions d'activation Unburden ; ordre de résolution Explosion/Metal Burst ; choix setup/attaque.
+
+## 20. Résultat comparatif de la huitième tranche
+
+1. Archie Seafloor Cavern ajoute météo/pluie, Swift Swim, attaques de zone, statut, hazards de tempo, setup, King's Shield, Weakness Policy et Méga-Évolution ; format UNKNOWN.
+2. Juan est explicitement [Double] + [Boss] : format Double SOURCE_VERIFIED. Son équipe apporte Fake Out, Icy Wind, Tailwind, Coaching, Protect, Intimidate, Aqua Jet, attaques de zone et contrôle de vitesse.
+3. Vito Victory Road apporte Psychic Terrain/Expanding Force, Future Sight, Sturdy/Custap/Metal Burst, Explosion, Shell Smash, Unburden/Psychic Seed et Méga-Évolution ; format UNKNOWN.
+4. Le registre atteint trente-trois fiches Boss/partenaire détaillées. L'extraction reste partielle face aux 436 noms indexés annoncés ; les niveaux individuels peuvent dépasser le cap de la rencontre, et les deux colonnes doivent rester distinctes.
