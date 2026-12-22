@@ -335,3 +335,102 @@ Chaque exécution future doit joindre : (1) identifiant et version du profil ; (
 Aucun seuil quantitatif d'accord ou de performance n'est imposé ici. Les seuils seront définis par le propriétaire et l'équipe moteur après établissement du banc, des répétitions et des dénominateurs. Les critères communs ne remplacent pas les résultats attendus spécifiques que P1 doit approuver.
 
 **Statut :** matrice documentaire de preuve ajoutée. Elle ne constitue pas une exécution, une validation de conformité ou une calibration. Les décisions P1, les données de contenu Gen 9 et le banc moteur restent des prérequis.
+
+
+### 8.6 Protocole de génération des fixtures numériques — sans état de combat fictif
+
+Cette section définit comment transformer les vecteurs documentaires en fixtures vérifiables. Elle n'autorise pas à inventer des combats, des données de contenu ou des sorties attendues.
+
+#### 8.6.1 Deux classes d'artefacts à ne pas confondre
+
+| Classe | Contenu recevable | Usage | Oracle |
+|---|---|---|---|
+| Vecteur arithmétique documentaire | Calcul algébrique direct à partir d'une règle explicitement transcrite au §13/§14 de la trace de calcul | Vérifier la cohérence d'une addition ou d'un type de composante | Résultat arithmétique uniquement ; ne prouve ni l'éligibilité en combat ni le choix d'action |
+| Fixture de combat exécutable | État canonique complet, contenu versionné, candidats réellement légaux, préconditions, projection d'information, ordre/RNG et résultat attendu approuvés | Vérifier le comportement d'une implémentation dans le banc moteur | Oracle validé par source, P1, contenu et moteur selon le cas |
+
+Un vecteur arithmétique ne doit jamais être présenté comme une fixture de combat. Aucun Pokémon, move, niveau, statistique, PV, dégât, talent, objet, format ou état de terrain ne peut être fabriqué pour compléter un scénario incomplet.
+
+#### 8.6.2 Niveaux de preuve et statuts
+
+Chaque artefact porte un statut explicite et monotone, avec lien vers les pièces justificatives :
+
+- `CANDIDATE` : scénario proposé, données ou décisions encore manquantes.
+- `SOURCE_VERIFIED` : passage source exact, version, provenance et interprétation vérifiés ; ne valide pas l'applicabilité au jeu.
+- `OWNER_APPROVED` : règle, profil, seuil, cumul ou comportement approuvé par P1/propriétaire.
+- `CONTENT_VERIFIED` : toutes les espèces, formes, moves, talents, objets, règles et valeurs du scénario sont présentes dans un manifeste de contenu identifié.
+- `ENGINE_READY` : le banc peut charger l'état canonique et isoler le RNG de test du RNG de combat.
+- `EXECUTED` : exécution réelle enregistrée avec version du code, du profil, du contenu et du banc.
+- `PASSED` / `FAILED` : résultat attribué seulement après comparaison de l'exécution avec un oracle approuvé.
+
+Un statut ne peut être sauté sur la seule base d'une hypothèse. `SOURCE_VERIFIED` ne signifie pas `OWNER_APPROVED`; `ENGINE_READY` ne signifie pas `EXECUTED`. Les cas dont une condition, un opérateur de frontière ou un résultat attendu reste inconnu demeurent candidats/probes sans oracle.
+
+#### 8.6.3 Vecteurs arithmétiques déjà calculables
+
+Les exemples suivants sont des vérifications de calcul, pas des scénarios de combat ni des valeurs adoptées par Sunset Arise :
+
+| ID arithmétique | Entrée documentaire | Calcul autorisé | Sortie arithmétique |
+|---|---|---|---|
+| `RB-ARITH-BEST-01` | Meilleur dégât : issues discrètes +6 (≈80 %) ou +8 (≈20 %) | Conserver les deux issues et leurs probabilités rapportées | +6 ou +8 ; ne pas substituer la moyenne 6,4 au score tiré |
+| `RB-ARITH-SLOW-KO-01` | Meilleur dégât + slow-KO additif +3 | +6/+8 puis +3 | +9 ou +11 |
+| `RB-ARITH-FAST-KO-01` | Meilleur dégât + fast-KO additif +6 | +6/+8 puis +6 | +12 ou +14 |
+| `RB-ARITH-KO-ABILITY-01` | Bonus talent conditionnel +1, si éligible | Ajouter +1 aux totaux KO concernés seulement lorsque le prédicat est prouvé | +10/+12 (slow) ou +13/+15 (fast) |
+| `RB-ARITH-SPECIAL-TAG-01` | Branches spéciales typées TOTAL_OVERRIDE / EXCLUSION / CONDITIONAL_UNKNOWN | Ne pas ajouter automatiquement la base générique ; appliquer uniquement les relations explicitement établies | Pas de total universel : oracle conditionnel à la branche et à la source |
+
+La distribution 80/20 doit rester discrète dans les données et les traces. L'espérance mathématique 6,4 est un résumé statistique éventuel, pas une sortie de décision documentée. Les calculs ci-dessus sont des vecteurs de contrôle manuel/documentaire ; ils n'ont pas été exécutés dans un programme ou un moteur.
+
+#### 8.6.4 Schéma minimal d'une future fixture
+
+Chaque fixture exécutable devra fournir, sans champ implicite :
+
+| Champ | Exigence |
+|---|---|
+| `fixture_id` | Identifiant stable et unique |
+| `profile_id`, `profile_version` | Profil et version exacts ; « inspiré » reste en attente du choix P1 |
+| `source_manifest` | Sources, versions, passages exacts, URL/empreinte et niveau de confiance |
+| `content_manifest` | Version/empreinte des données de jeu nécessaires |
+| `canonical_state_ref` | Référence à un état canonique complet, pas un résumé inventé |
+| `info_projection_ref` | Projection effectivement accessible à l'agent et preuve des champs exclus |
+| `candidates` | Actions proposées, légalité, disponibilité et raisons d'exclusion |
+| `branch_eligibility` | Prédicats, opérateurs, conditions et état connu/inconnu |
+| `damage_rolls` | Résultats et provenance du calcul de dégâts, ou mention explicite non applicable |
+| `tagged_components` | Valeur, type BASE/ADDITIVE/TOTAL_OVERRIDE/EXCLUSION/CONDITIONAL_UNKNOWN, ordre et provenance |
+| `distribution` | Issues probabilistes distinctes, probabilité, dépendances/corrélations connues ou inconnues |
+| `expected_ranking`, `expected_action` | Valeurs nulles tant que l'oracle n'est pas approuvé |
+| `rng_scenario` | Flux de test contrôlé par le banc ; seed inaccessible à l'agent et RNG de combat non consommé |
+| `oracle_class` | ARITHMETIC_ONLY, SOURCE_CONDITIONAL, OWNER_APPROVED ou ENGINE_ORACLE |
+| `owner_decision_refs` | Références aux décisions P1/propriétaire applicables |
+| `blockers` | Liste explicite des inconnues et dépendances |
+| `evidence_artifact` | Trace, capture ou rapport lié à la version exécutée |
+| `execution_record` | Absent avant exécution ; après exécution, code/profil/contenu/banc, entrée, sortie et résultat |
+
+Les fixtures comparatives doivent référencer le même état canonique, le même format, le même manifeste de contenu et la même projection d'information pour les deux profils. Les différences ne peuvent venir que des paramètres/procédures approuvés. Le profil inspiré ne reçoit aucun score ou sous-ensemble supposé avant décision P1.
+
+#### 8.6.5 Branches, frontières et RNG
+
+- Chaque composante conserve son type, son ordre, son prédicat d'éligibilité, sa portée et sa source. `TOTAL_OVERRIDE` et `EXCLUSION` interdisent une addition générique implicite.
+- Une condition inconnue reste `CONDITIONAL_UNKNOWN`, sans valeur par défaut.
+- Les probes de seuils (HP, dégâts, vitesse, égalité, priorité, statut, probabilité) ne reçoivent pas de résultat attendu tant que l'opérateur strict/inclusif, l'arrondi entier, l'ordre d'évaluation, la corrélation des tirages et la règle d'égalité ne sont pas confirmés par une source recevable et arbitrés si nécessaire.
+- Le RNG de test est injecté/contrôlé par le banc. Il ne révèle aucune seed à l'agent et ne consomme ni ne décale le RNG autoritatif du combat. Toute corrélation ou indépendance entre tirages non documentée est marquée inconnue, jamais supposée.
+- Les routines choix d'action, Post-KO et switch volontaire restent des oracles distincts.
+
+#### 8.6.6 Classement des scénarios CMP existants
+
+| Scénario | Classe actuelle de génération | Conditions avant oracle exécutable |
+|---|---|---|
+| `CMP-OFF-01` | Arithmétique + combat | État/dégâts/moves réels, statut « meilleur dégât », choix P1 du profil |
+| `CMP-KO-02`, `CMP-KO-03` | Arithmétique + combat | Ordre, priorité, prédicat KO, talent/contenu et règles de cumul confirmés |
+| `CMP-TIE-04`, `CMP-REPLAY-13` | Probe | Règle de tie-break et flux RNG de banc approuvés |
+| `CMP-SP-05` à `CMP-SP-07` | Source-conditionnel + combat | Move/forme/talent disponibles, préconditions exactes, tags de cumul et exclusions confirmés |
+| `CMP-REC-08` | Probe | Seuils, opérateurs, arrondis, vitesse et dépendances RNG résolus |
+| `CMP-POSTKO-09` | Source-conditionnel + combat | Source secondaire réconciliée, roster/contenu et ordre de départage approuvés |
+| `CMP-SWITCH-10` | Source-conditionnel + combat | Filtre, seuils, probabilités, viabilité et politique de format approuvés |
+| `CMP-DBL-11` | Combat | État double canonique, interactions partenaires/cibles et scheduler B2 disponibles |
+| `CMP-INFO-12` | Contrôle de confidentialité | Projection canonique, faits révélés/provenance/rétention et décision P1-11-A/B |
+ 
+**État actuel :** seuls les vecteurs arithmétiques de ce §8.6.3 sont calculables à partir des valeurs déjà documentées. Tous les CMP restent des scénarios candidats documentaires ; aucun état de combat complet, oracle de combat ou résultat d'exécution n'est créé ici.
+
+#### 8.6.7 Gate de génération et publication
+
+Ordre obligatoire : `CANDIDATE → SOURCE_VERIFIED → OWNER_APPROVED → CONTENT_VERIFIED → ENGINE_READY → EXECUTED → PASSED/FAILED`. Une étape peut être déclarée non applicable uniquement avec justification. Toute révision de source, contenu, profil, moteur ou banc crée une nouvelle version/empreinte de preuve ; elle ne réécrit pas silencieusement un résultat antérieur.
+
+**Statut :** protocole documentaire de génération ajouté. Aucun combat fictif, fixture exécutable, oracle non approuvé, script, test, benchmark ou validation runtime n'a été créé ou exécuté.
