@@ -504,3 +504,9 @@ La feuille Champion Hall of Fame a été ouverte après la première publication
 ### 32. Comparaison ciblée guide ↔ reconstruction (22 décembre 2026)
 
 Lecture statique de SynchEleven/rnb-calc-ultimate/calc/src/ai.ts (blob f60db1264b0a53b10f7e5c9ebec224ffc4bc5c28) contre le guide Croven 1.07. Écarts confirmés dans la reconstruction : pénalité setup général -40 au lieu de -20 du guide ; branche Will-O-Wisp recherche Hex sur l'IA courante et non son partenaire ; branches sommeil/Hex ont la même limitation doubles ; branche poison ne reproduit pas l'ensemble des cas +1/+2 du guide ; Protect implémente un sous-ensemble des statuts et signale TODO doubles. La logique de soin solaire est explicitement provisoire (taux 100 % dans le code). Ces écarts caractérisent le calculateur communautaire, non le runtime Run & Bun. Le Type 2 suit le guide là où il est explicite ; les inconnues restent marquées. Aucune simplification Type 1 décidée. Détail et classification dans matrice §11.21. Aucun code exécuté, aucun test moteur ou benchmark.
+
+
+
+### 33. Comparaison hazards et soutien doubles (22 décembre 2026)
+
+Les scores de base hazards sont globalement concordants dans la reconstruction (Stealth Rock, Spikes/Toxic Spikes, Sticky Web) avec les taux 25/75 du guide, mais les filtres de couches et l'état déjà posé doivent être tracés séparément. Divergences doubles importantes : le code neutralise Coaching (-20), Helping Hand/Follow Me (-6), et calcule Tailwind/Trick Room sans examiner le partenaire ; le guide décrit des synergies partenaires pour ces moves, Fling, Role Play, Weakness Policy et Earthquake/Magnitude. Imprison, Baton Pass, Fake Out, écrans et Substitute présentent une concordance partielle à bonne, sous réserve de leurs filtres. Détail matrice §11.22. Reconstruction secondaire non-runtime ; aucun test exécuté.
