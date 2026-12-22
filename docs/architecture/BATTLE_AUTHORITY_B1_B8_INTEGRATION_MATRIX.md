@@ -246,3 +246,80 @@ The following IDs are proposed to make the missing assertions traceable. They ar
 **Owner decisions / source gates:** approve final item catalogue and stable IDs; decide friendship-system adoption/penalties; decide any custom values or exceptions; supply item availability/quantity/pricing through content/economy; confirm simulator support and B2 action-window ordering. IA2 does not select any of these.
 
 **Conclusion:** B3's reference rules are sufficiently explicit to expand documentary assertions, but the current fixtures are representative rather than exhaustive. BA-06 remains partial and P2.10 remains open. No code, executable fixture, test, POC, benchmark, simulator integration or practical validation was performed by this audit.
+
+
+## 11. B4 reward and progression audit — EXP arithmetic, Multi Exp, EV and KO attribution (22 December 2026)
+
+### 11.1 Source pin and existing coverage
+
+Functional source: `docs/battle/GEN9_ADVENTURE_REWARDS_AND_PROGRESSION.md`, blob `cbf189e05fca095cbce7ca4c7dbe570b1b4f7e8c`. The fixture pack source manifest pins the same B4 blob. B4 explicitly adopts a Gen V / Black 2–White 2 reference for Pokémon EXP, while Sunset Arise's custom Multi Exp distribution and reward rules take precedence. This is a documentary source, not an executable specification.
+
+Existing CR-10 mapping already covers:
+- **BA-GAME-05:** participation chronology, switched-out participant, fainted participant, all-six participation, late entry and switched-out KO author.
+- **BA-GAME-06:** the explicit 1,000 EXP / 600 EXP envelope examples with five or two reserves.
+- **BA-GAME-07:** the 4,339 EXP / 2,603 envelope example, floor/remainder vectors, Multi Exp off/on reference, and sequential KO/level-up case.
+- Fixture pack B4 cases include the source-derived Zekrom level-62 / beneficiary level-55 vector (4,339 EXP), Gen V participant divisions, trainer bonus, Lucky Egg, traded Pokémon, language-traded Pokémon, and conditional Multi Exp variants.
+
+This is useful representative coverage, but it does not establish owner approval of every proposed arithmetic/admissibility rule or prove engine conformance.
+
+### 11.2 Rule ledger: established principles versus conditional interpretations
+
+| Topic | What B4 says | Status / gap |
+|---|---|---|
+| Attribution cadence | EXP is awarded per opposing KO, not only at battle end; multiple KOs from one action are processed successively; a level gained on one KO affects the next KO calculation. | Source rule. Exact simulator event integration remains unproven. |
+| Participant eligibility | A participant need only have entered the field; it need not deal damage or land the final hit. A switched-out participant remains eligible. A Pokémon fainted at the relevant KO receives no EXP for that KO. | Source rule; the precise frozen roster/party snapshot and simultaneous faint boundary require owner/source reconciliation. |
+| Multi Exp off | Only eligible participants receive EXP, using the Gen V participant-sharing calculation. No reserve envelope. | Source rule. |
+| Multi Exp on | Each eligible participant receives 100% of its individual normal EXP; never-participating team members share one additional 60% envelope based on the KO-author's awarded EXP; reserves receive no EVs. | 60% single-envelope and participant/reserve distinction are source principles. |
+| Reserve arithmetic | `floor(0.60 × X)`, then `floor(E / n)`, with `E mod n` discarded. | Explicit proposal only; owner must approve/revise both floors and remainder policy. |
+| Multi Exp individual divisor | `s = 1` per participant, with no parallel Gen V Exp. Share distribution. | Explicit interpretation proposal; owner approval required. |
+| Reserve eligibility | Current team only; never-entered Pokémon; level-100 Pokémon excluded from admissible count; no retroactive EXP for late entrants. | Some are clarified proposals in B4 §2.2.1, not all are established principles; owner gate remains. |
+| KO author / reserve base | Reserve envelope is based on the participant who delivered the KO and that participant's final EXP after personal multipliers and B2W2 cap. | Ordinary identified-author case is documented; residual/environmental/self-KO and simultaneous KO cases remain owner-gated. |
+| EXP formula | Gen V scaled formula, trainer bonus, provenance, Lucky Egg and EXP-power factors where those systems are present; 100,000 EXP cap per KO. | Reference formula documented; exact per-stage integer/precision parity must be proved against the chosen implementation. |
+| EV | Participants receive species EV yields even if later switched out; never-participants receive none; level 100 can still receive EV; per-stat 252 and total 510 caps. | Source rules; complete yield/held-item/Pokérus content data and engine proof remain separate. |
+| Trainer progression / other rewards | Protagonist EXP and trainer level are separate from Pokémon EXP; battle money and other reward categories are governed by B2/B4 and content. | Must not conflate protagonist EXP, Pokémon EXP, EV, currency or item grants into one EXP fixture. Exact content amounts and grant integration remain separate dependencies. |
+
+### 11.3 Arithmetic cross-check and boundary interpretation
+
+The B4 examples are internally consistent for the reserve proposal:
+- `X=1,000`: `E=floor(600)=600`; for `n=5`, share 120 and remainder 0; for `n=2`, share 300 and remainder 0.
+- `X=1,003`: `E=floor(601.8)=601`; for `n=4`, share 150 and remainder 1.
+- `X=4,339`: `E=floor(2,603.4)=2,603`; for `n=2,3,4,5`, proposed shares are respectively 1,301 / 867 / 650 / 520, with remainders 1 / 2 / 3 / 3.
+- `n=0` means no reserve distribution; it does not authorize division by zero or redistribution to participants.
+- `X=0` yields a zero envelope under the proposal.
+
+The Gen V reference vector in B4 §2.5 is also arithmetically recorded as 4,339 EXP for the Zekrom level-62 / beneficiary level-55 one-participant case. The three-participant reference case is 1,446 each. These are source vectors, not evidence that an engine's floating-point/integer pipeline matches Gen V at all boundaries.
+
+Important distinction: the reserve envelope uses the KO-author's final awarded EXP as its base, not the raw species base yield, not the total party EXP, and not 60% per reserve. Personal multipliers are not reapplied to each reserve share under the current proposal. That ordering is owner-gated together with the proposed reserve formula.
+
+### 11.4 Non-normative fixture candidates for remaining gaps
+
+These identifiers are candidates for future CR-10/BA-GAME expansion. Existing IDs remain authoritative for their current coverage; these candidates are not yet normative and no fixture has been executed.
+
+| Candidate ID | Target | Assertion / required evidence | Gate |
+|---|---|---|---|
+| `BA-FX-B4-EXP-GENV-ROUNDING-BOUNDARIES-01` | Gen V intermediate precision and rounding | Exercise values immediately below/at/above integer and half boundaries for the documented formula, including square-root precision, integer divisions and multiplier rounding. | Pin an independently verified Gen V oracle/source vectors; simulator adapter proof. |
+| `BA-FX-B4-EXP-TRAINER-MULTIPLIER-ORDER-01` | Trainer bonus order | Verify the 1.5 trainer factor at the exact documented formula stage, separately from provenance and Lucky Egg. | Confirm formula order and exact rounding at each stage; no inferred regrouping. |
+| `BA-FX-B4-EXP-PERSONAL-MULTIPLIER-COMPOSITION-01` | Provenance / Lucky Egg / EXP power | Test each multiplier alone and permitted combinations, including the language-trade replacement of the ordinary trade factor. | Confirm which systems/items/powers exist in Sunset Arise content. |
+| `BA-FX-B4-EXP-PER-KO-CAP-100000-01` | Per-KO cap | Confirm final individual EXP never exceeds 100,000 after applicable multipliers and that the reserve base uses the documented capped award. | Exact cap stage and arithmetic oracle. |
+| `BA-FX-B4-RESERVE-LEVEL100-ELIGIBILITY-01` | Level-100 reserve | Compare reserve count and distribution when one or more never-participating members are level 100. | Owner decision: exclude from n or count then award zero. |
+| `BA-FX-B4-RESERVE-REMAINDER-POLICY-01` | Non-divisible envelope | For `E mod n != 0`, assert the owner's selected policy; current floor/discard proposal must not be treated as approved. | Owner approval of floor and remainder handling. |
+| `BA-FX-B4-MULTIEXP-ON-S1-01` | Individual participant divisor | Compare each participant's individual EXP with `s=1`; assert no simultaneous Gen V Exp. Share split if owner confirms replacement. | Owner approval; existing case remains conditional. |
+| `BA-FX-B4-RESERVE-MULTI-KO-STATE-01` | Participation snapshot per KO | Sequence KOs with a new entrant, switched-out participant, fainted member and reserve pool; verify only source-approved chronology applies to each KO. | B2 event order and owner approval of late-entry/faint timing. |
+| `BA-FX-B4-RESERVE-KO-AUTHOR-RESIDUAL-01` | Residual/environment/self-KO | Resolve a KO without a direct identifiable participant author; assert only after an owner-defined reserve-base rule exists. | Owner decision; currently unresolved. |
+| `BA-FX-B4-RESERVE-AUTHOR-SIMULTANEOUS-FAINT-01` | KO author faints simultaneously | Resolve the KO and author faint boundary; avoid inventing an EXP base or reserve envelope. | Owner decision plus B2 event chronology. |
+| `BA-FX-B4-EXP-LEVEL-UP-CHAIN-01` | Sequential KOs and level-up | A level gained on KO-A changes beneficiary level input for KO-B; verify KO order and recalculation. | Source-derived expected vector for a pinned species/level scenario; current fixture remains representative. |
+| `BA-FX-B4-EV-PARTICIPATION-LEVEL100-01` | EV independent of EXP eligibility | Verify level-100 participant can gain EV, while never-participants gain none; apply 252/stat and 510/total caps independently. | Approved species yield, held-item/Pokérus content and exact cap vectors. |
+| `BA-FX-B4-EV-OVERFLOW-NO-REDISTRIBUTION-01` | EV cap overflow | Confirm excess is truncated at each cap and not transferred to another stat. | Exact yield vector and engine proof. |
+| `BA-FX-B4-REWARD-DOMAIN-SEPARATION-01` | Reward domain isolation | Verify Pokémon EXP, EV, trainer EXP/level, currency and item/resource grants remain distinct fields/operations and are not double-applied on result retry. | B2 reward catalogue, P2 reward ownership/idempotency and content amounts. |
+
+### 11.5 Exit gates and IA2 disposition
+
+**Documented sufficiently for traceability:** per-KO cadence; participant versus reserve concept; switched-out participation; no EXP for a fainted participant on that KO; one 60% reserve envelope; no reserve EV; Gen V formula/reference vectors; trainer/provenance/Lucky Egg factors; per-KO 100,000 cap; EV participation and caps.
+
+**Owner decisions still required:** reserve floor and remainder; `s=1` while Multi Exp is active; level-100 reserve eligibility; residual/environment/self-KO attribution; simultaneous KO/author faint; exact interpretation of participation snapshots at edge boundaries.
+
+**Data/content still required:** final species base EXP and EV yields; level/party scenario inputs; adoption of provenance, Lucky Egg, EXP powers, Pokérus and held power items; protagonist reward amounts, currency and item grant tables.
+
+**Runtime/implementation still unproven:** Gen V intermediate precision/rounding parity; formula order; per-KO cap placement; KO chronology integration; atomic/idempotent application of EXP/EV/currency/items; level-up side effects and result retry; no simulator or persistence execution has been performed by IA2.
+
+**Conclusion:** B4 is more complete arithmetically than a simple placeholder, but its reserve policy still contains explicit owner proposals. BA-GAME-05–07 are representative documentary coverage, not exhaustive conformance. BA-06 remains partial and P2.10 remains open. No code, executable test, POC, benchmark, simulator integration or practical validation was performed.
