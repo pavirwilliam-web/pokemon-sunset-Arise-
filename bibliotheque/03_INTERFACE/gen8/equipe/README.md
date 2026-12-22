@@ -73,3 +73,40 @@ La documentation Montmoguri confirme que le menu équipe est une reproduction de
 La source indique que la branche du menu équipe est à jour vers pokeemerald-expansion 1.15.0. Cela ne garantit pas la compatibilité de son code ou de ses graphismes avec notre application web/Android.
 
 Référence : https://github-wiki-see.page/m/montmoguri/pokeemerald-expansion/wiki/Sword-%26-Shield-Party-Menu
+
+
+## Adaptation tactile — spécification de conception
+
+Cette section traduit le parcours documenté en exigences pour la version navigateur et Android. Elle ne prétend pas décrire des contrôles déjà programmés.
+
+### Organisation et sélection
+
+- Conserver une liste verticale de six emplacements maximum, cohérente avec la composition Sword/Shield décrite dans la référence officielle.
+- La sélection d'un Pokémon doit être immédiatement visible ; toucher une ligne sélectionne ce Pokémon et actualise sa zone de détails.
+- Les informations de base visibles dans la liste restent nom, niveau, PV et état de statut. Les données doivent provenir de l'objet Pokémon, pas d'une image précomposée.
+- La zone de détails peut afficher le sprite pixel art et les informations contextuelles du Pokémon sélectionné. En contexte de combat, prévoir l'accès rapide aux capacités et aux informations utiles sans confondre cette vue avec le résumé complet.
+
+### Actions contextuelles
+
+- Un bouton d'action clairement identifié ouvre les actions disponibles pour le Pokémon sélectionné.
+- Les actions possibles doivent dépendre du contexte : hors combat, accès au résumé, déplacement dans l'équipe, objet tenu et accès PC si débloqué ; en combat, seules les actions autorisées dans ce contexte sont proposées.
+- Les actions destructrices ou ayant un effet durable demandent une confirmation explicite.
+- Les actions ne doivent pas dépendre d'un survol souris ni d'un bouton physique R. Le raccourci PC de la branche GBA est remplacé par une commande visible et tactile.
+- Depuis l'équipe, l'accès PC ouvre directement le mode de déplacement ; quitter ce mode ramène à l'équipe si l'accès a été initié depuis celle-ci. Ce parcours est décrit dans les notes d'intégration des branches Montmoguri.
+
+### Ergonomie téléphone
+
+- Toute ligne et tout bouton doivent avoir une zone tactile confortable, plus grande que le dessin pixelisé lui-même.
+- La liste doit rester utilisable avec défilement si l'écran est trop étroit ; les actions ne doivent pas être accessibles uniquement par glisser-déposer.
+- Prévoir une commande Retour visible et un moyen clair de fermer le sous-menu courant.
+- Éviter qu'un panneau d'actions masque le Pokémon sélectionné ou les informations essentielles.
+- Garder les commandes clavier/manette comme alternatives, sans les rendre obligatoires.
+
+### Références et niveau de preuve
+
+- La page Montmoguri [Sword & Shield Party Menu](https://github-wiki-see.page/m/montmoguri/pokeemerald-expansion/wiki/Sword-%26-Shield-Party-Menu) décrit le menu comme un demake de l'écran d'équipe Sword/Shield, répertorie trois images de démonstration et documente la compatibilité avec le résumé et le PC.
+- La page de démonstration répertorie les images `swsh_party_screen_demo_1`, `_2` et `_3`. Leur présence est confirmée, mais les fichiers image n'ont pas pu être récupérés et ouverts dans cette passe. Aucune observation pixel par pixel de ces trois images n'est donc ajoutée.
+- La capture officielle [SwSh Party — Bulbagarden Archives](https://archives.bulbagarden.net/wiki/File:SwSh_Party.png) et la description de l'écran d'équipe de génération VIII indiquent une liste en colonne et une zone de présentation/détails à côté. Cette capture est une référence officielle, pas une capture de la démo Montmoguri.
+- La documentation Montmoguri indique que les branches équipe et résumé se combinent proprement depuis le 29 mai 2026 et décrit le retour équipe ↔ PC. Cela documente la compatibilité fonctionnelle de leurs branches sources, pas un portage déjà réalisé dans Sunset Arise.
+
+**Statut :** parcours et exigences tactiles documentés ; six PNG de l'équipe déjà inspectés ; trois images de démo répertoriées mais non inspectées directement ; écran final et adaptation web/Android non validés.
