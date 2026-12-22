@@ -39,3 +39,10 @@ Ressources sources : `assets/ui/galar/montmoguri/graphics/summary_screen/swsh/` 
 ## Statut
 
 **Références de pages Sword/Shield identifiées ; ressources Montmoguri inventoriées ; comparaison structurelle documentée.** Les PNG du résumé n'ont pas encore été inspectés visuellement dans le dépôt. Dimensions, transparences, pixels, découpage et rendu restent à contrôler. L'écran final n'est ni assemblé ni validé sur téléphone.
+
+
+## Inspection visuelle ciblée — résumé Pokémon
+
+PNG récupéré depuis le dépôt et ouvert : `move_slot.png` (**32 × 80 px**, palette indexée). Il s'agit d'un élément vertical étroit de case/cadre de capacité, avec un bord coloré et une zone intérieure sombre. Il ne représente pas à lui seul une liste de capacités complète ni une page de résumé.
+
+**Limite :** inspection d'un seul composant. La planche `tiles.png`, les flèches de pages, icônes de genre/shiny et les autres PNG restent à examiner. Les pages complètes et leur assemblage ne sont donc pas encore validés.
