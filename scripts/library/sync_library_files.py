@@ -26,6 +26,7 @@ MAPPINGS = [
     ("assets/pokemon-z/items", "bibliotheque/06_OBJETS/fichiers/pokemon-z-items"),
     ("assets/audio/pokemon-cries", "bibliotheque/07_AUDIO/fichiers/pokemon-cries"),
     ("assets/audio/sfx", "bibliotheque/07_AUDIO/fichiers/sfx"),
+    ("assets/pokemon-z/pokemon", "bibliotheque/01_POKEMON/fichiers/pokemon-z"),
     ("assets/pokemon-z/battle", "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-z-battle"),
     ("assets/pokemon/battle", "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle"),
 ]
