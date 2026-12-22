@@ -22,6 +22,9 @@ with ZipFile(archive) as zf:
 image_exts = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp"}
 ui_terms = ("ui", "menu", "bag", "craft", "battle", "command", "ball", "shortcut",
             "cursor", "item", "icon", "pocket", "party", "hud", "window", "frame")
+world_terms = ("house", "building", "interior", "exterior", "furniture", "decoration",
+               "decor", "tree", "rock", "flower", "sign", "bridge", "fence", "cave",
+               "dungeon", "world", "map", "environment", "object")
 graphics_roots = [p for p in extract_root.rglob("*") if p.is_dir() and p.name.lower() == "graphics"]
 if not graphics_roots:
     raise SystemExit("No Graphics directory found in archive.")
@@ -31,6 +34,7 @@ dest_roots = {
     "interface": Path("assets/pokemon-z/interface"),
     "items": Path("assets/pokemon-z/items"),
     "battle": Path("assets/pokemon-z/battle"),
+    "world": Path("assets/pokemon-z/world"),
 }
 for p in dest_roots.values():
     p.mkdir(parents=True, exist_ok=True)
@@ -44,8 +48,10 @@ for graphics in graphics_roots:
         lowparts = [part.lower() for part in rel.parts]
         lowpath = "/".join(lowparts)
         bucket = None
-        if "tilesets" in lowparts or "autotiles" in lowparts:
-            bucket = "tilesets"
+        if any(part in ("tilesets", "autotiles", "panoramas", "fogs") for part in lowparts):
+            bucket = "world"
+        elif "characters" in lowparts and any(term in lowpath for term in world_terms):
+            bucket = "world"
         elif any(part in ("items", "item", "icons", "icon") for part in lowparts) or (
             "item" in file.stem.lower() and "battle" not in lowpath
         ):
@@ -87,6 +93,7 @@ out_dirs = {
     "interface": Path("bibliotheque/03_INTERFACE/pokemon-z"),
     "tilesets": Path("bibliotheque/04_TILESETS/pokemon-z"),
     "items": Path("bibliotheque/06_OBJETS/pokemon-z"),
+    "world": Path("bibliotheque/04_TILESETS/pokemon-z/world"),
 }
 for bucket, folder in out_dirs.items():
     folder.mkdir(parents=True, exist_ok=True)
