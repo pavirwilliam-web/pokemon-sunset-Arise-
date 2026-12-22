@@ -288,3 +288,11 @@ La matrice B5 §11.16 établit une distinction entre :
 Les dépendances locales au partenaire ne démontrent ni évitement du double ciblage, ni allocation des attaques selon les K.-O. attendus, ni réservation séquentielle des commandes. L'article communautaire Rebit est un conseil destiné aux joueurs et ne constitue pas une preuve du runtime IA. Les deux copies Scribd du guide sont traitées comme une seule source non exhaustive.
 
 **Statuts :** SOURCE_VERIFIED pour le scoring initial move-cible et les branches partenaire explicitement listées ; SOURCE_PARTIAL pour la portée du filtre Helping Hand / Follow Me ; UNKNOWN pour la coordination conjointe, l'anti-double-ciblage, l'ordre de calcul/réservation, le scheduler et la replanification. Aucun choix fonctionnel Sunset Arise n'est adopté par analogie. Aucun fichier P2 modifié ; aucun code, fixture, benchmark ou test moteur exécuté.
+
+### Addendum P1.11 — portée du maximum local en double (22 décembre 2026)
+
+La matrice B5 §11.17 précise qu'un maximum de score par couple move-cible ne suffit pas à déduire une coordination entre deux acteurs. Trois architectures restent ouvertes : choix indépendants, choix séquentiels avec réservation, optimisation conjointe. La source ne précise ni l'ordre de calcul des slots, ni le partage de l'action sélectionnée, ni une fonction d'évaluation du résultat combiné.
+
+Un double ciblage peut être rationnel pour sécuriser un K.-O. sous dégâts variables, effets de survie ou incertitude d'ordre. Il ne devient redondant qu'au regard d'un état précis où le premier coup garantit l'élimination et où une cible alternative pertinente existe. Aucun mécanisme du guide ne compare explicitement ces résultats combinés.
+
+**Statuts :** SOURCE_VERIFIED pour la sélection du meilleur couple move-cible ; UNKNOWN pour l'indépendance, la séquentialité, la réservation, l'optimisation conjointe et la replanification ; INFERENCE_LIMIT pour toute attribution d'une politique anti-double-ciblage au seul scoring local. Aucun profil Sunset Arise n'est arbitré par cet addendum. Aucun fichier P2 modifié ; aucun test ou benchmark exécuté.
