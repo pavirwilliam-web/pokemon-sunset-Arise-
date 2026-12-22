@@ -1,0 +1,69 @@
+name: IMPORT_REUNION_DX_COMBAT_DATA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/reunion_dx/import_combat_data.py"
+      - ".github/workflows/import-reunion-dx-combat-data.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reunion-dx-combat-data-import
+  cancel-in-progress: false
+
+jobs:
+  import-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download original Re:Union source archive
+        env:
+          MEGA_FOLDER_URL: https://mega.nz/folder/GFphEZhC#M3beSqdU3In_IPgZjegsAg
+          MAX_DOWNLOAD_GB: "8"
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock megajs@1.3.10
+          node scripts/reunion_dx/download_mega_folder.mjs
+      - name: Safely inspect and extract archive contents
+        run: python scripts/reunion_dx/analyze_resources.py
+      - name: Import source combat and Pokémon data
+        run: python scripts/reunion_dx/import_combat_data.py
+      - name: Commit source data
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/reunion-dx/data/
+          if git diff --cached --quiet; then
+            echo "No new source data."
+            exit 0
+          fi
+          git commit -m "Import Re:Union Pokémon and battle source data"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Re:Union source data imported."
+              exit 0
+            fi
+            echo "Push race on attempt ${attempt}; retrying."
+          done
+          echo "Could not push after three safe attempts."
+          exit 1
