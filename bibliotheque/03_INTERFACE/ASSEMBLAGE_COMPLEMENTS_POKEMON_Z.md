@@ -71,3 +71,9 @@ Galar/Montmoguri reste la base principale. Les fichiers ci-dessous sont copiés 
 - Les ressources Téracristallisation ne sont pas reprises. Les images ne fournissent pas la logique, les données, les interactions ni le responsive.
 
 Les originaux restent dans `assets/pokemon-z/interface/`. La copie de travail est rangée dans `assets/ui/sunset-arise/complements/pokemon-z/`.
+
+## Correction de sélection après contrôle visuel
+
+Le fichier source `Transitions/vsBall.png` a été ouvert : il représente un portrait de personnage et non un masque de transition. Il a donc été retiré de l'overlay. Le script sélectionne maintenant `Transitions/battle1.png` à sa place, en complément de `Transitions/Battle.png`, et supprime les fichiers obsolètes de l'overlay avant de recopier la sélection.
+
+Les sources originales sont conservées. La sélection attendue reste de 45 ressources, mais le dossier contient temporairement 44 fichiers après le retrait manuel de `vsBall.png`. Le workflow corrigé doit être exécuté pour ajouter `battle1.png` et certifier de nouveau les 45 fichiers.
