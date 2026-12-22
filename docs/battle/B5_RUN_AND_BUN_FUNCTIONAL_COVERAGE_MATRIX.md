@@ -184,19 +184,19 @@ Ces éléments sont des dépendances de contenu P1.16/P3, et non des décisions 
 
 ### 10.4 Inventaire des combats scénarisés — preuve de périmètre
 
-La bible propriétaire, pages 55–59, énumère un catalogue de **72 identifiants de combat** répartis dans les trois routes et leur jonction :
+La bible propriétaire, pages 55–59, énumère un catalogue de **73 identifiants de combat** répartis dans les trois routes et leur jonction :
 
 | Série | Identifiants | Nombre | Ce que la source établit |
 |---|---|---:|---|
-| Monde des hommes | H1–H38 | 38 | Combats obligatoires et facultatifs, dresseurs nommés, sbires/commandos, champions et entraînements ; H2 est explicitement un combat à cinq Pokémon. |
+| Monde des hommes | H1–H38 + H2a | 39 | Combats obligatoires et facultatifs, dresseurs nommés, sbires/commandos, champions et entraînements ; H2 est explicitement un combat à cinq Pokémon. |
 | Monde des mythes | M1–M9 | 9 | Combats de temples, gardiens, Team Plasma, admins et marchand facultatif. |
 | Monde sauvage | S1–S18 | 18 | Pokémon enragés/marins, chasseurs, combats d'antres, Dominants et combats d'apprentissage des capacités. |
 | Jonction / Coliseum | J1–J7 | 7 | Infiltré, tournoi, combats contre Guajava/Iris/Luc/Ghetsis et séquence Mewtwo/Mew. |
-| **Total** | **H + M + S + J** | **72** | Inventaire des rencontres nommées dans la bible, non 72 équipes complètes validées. |
+| **Total** | **H + M + S + J** | **73** | Inventaire des rencontres nommées dans la bible, non 72 équipes complètes validées. |
 
 Précisions d'interprétation :
 - Les numéros de la bible sont des identifiants de catalogue ; ils ne prouvent pas que chaque combat possède déjà une fiche technique complète.
-- Les mentions « deux combats », « trois combats », « quatre combats » ou « neuf combats » décrivent parfois plusieurs affrontements sous un seul identifiant. Le total 72 compte les identifiants H/M/S/J, pas le nombre réel de batailles élémentaires.
+- Les mentions « deux combats », « trois combats », « quatre combats » ou « neuf combats » décrivent parfois plusieurs affrontements sous un seul identifiant. Le total 73 compte les identifiants H/M/S/J, y compris l'identifiant alphanumérique H2a, pas le nombre réel de batailles élémentaires.
 - Plusieurs entrées sont explicitement facultatives ; elles ne doivent pas être converties en combats obligatoires.
 - Les seuls formats/tailles d'équipe explicitement visibles dans les passages contrôlés sont les cas cités en §10.2 et les règles B1. La mention d'un combat contre un adversaire nommé ne fournit pas ses espèces, formes, niveaux, attaques, talents ou objets.
 - La page 59 annonce séparément que les équipes des champions et de chaque combat seront fournies après le Pokédex. La liste des 72 identifiants n'autorise donc aucune classification move par move.
