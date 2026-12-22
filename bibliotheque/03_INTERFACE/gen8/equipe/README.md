@@ -59,3 +59,17 @@ Les 7 fichiers BIN restent des données propres au moteur GBA source : ils ne so
 Les six PNG sont des composants, pas un écran complet. Les données de niveau, PV, statut, surnom, objet tenu, capacités et actions doivent être rendues dynamiquement. Les sept BIN ne sont pas des ressources directement utilisables dans le navigateur/Android.
 
 **Statut de comparaison :** les ressources PNG de Montmoguri ont été inspectées visuellement ; références officielles et démo identifiées ; recommandations structurelles consignées. L'écran final n'est pas encore assemblé ni testé sur téléphone.
+
+
+## Contrôle fonctionnel de la démonstration Montmoguri (documentation source)
+
+La documentation Montmoguri confirme que le menu équipe est une reproduction de celui de Sword/Shield. Elle précise deux relations importantes :
+
+- le menu équipe peut être combiné avec le résumé Sword/Shield ; la documentation indique que les deux branches se combinent proprement depuis le 29 mai 2026 ;
+- le menu équipe peut ouvrir directement le mode déplacement du PC avec la branche de stockage PC, puis revenir au menu équipe à la fermeture du PC.
+
+**Conséquence pour Sunset Arise :** concevoir l'équipe, le résumé et le PC comme trois vues liées d'un même parcours, sans imposer le bouton R de la configuration GBA. Prévoir des commandes tactiles visibles pour ouvrir le résumé, gérer un Pokémon et accéder au PC. Cette note décrit le parcours fonctionnel annoncé par la documentation source ; les captures d'écran Montmoguri doivent encore être examinées visuellement pour valider les détails de présentation.
+
+La source indique que la branche du menu équipe est à jour vers pokeemerald-expansion 1.15.0. Cela ne garantit pas la compatibilité de son code ou de ses graphismes avec notre application web/Android.
+
+Référence : https://github-wiki-see.page/m/montmoguri/pokeemerald-expansion/wiki/Sword-%26-Shield-Party-Menu
