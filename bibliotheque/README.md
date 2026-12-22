@@ -40,3 +40,8 @@ La bibliothèque ne doit contenir à terme que les ressources validées. Les REA
 - Ce dossier n'est pas l'inventaire de tous les téléchargements.
 - La présence d'un dossier ne signifie pas que la famille est complète.
 - Une permission rapportée par le propriétaire doit être consignée avec sa portée et ses conditions ; elle ne vaut pas automatiquement pour d'autres sources.
+
+## Contrôle des ressources extraites de Pokémon Z
+
+- [Revue globale des 10 120 fichiers, du rangement et des doublons](REVUE_GLOBALE_RESSOURCES_POKEMON_Z.md)
+- [Revue détaillée des doublons et lacunes des objets / du craft](06_OBJETS/REVUE_DOUBLONS_POKEMON_Z.md)
