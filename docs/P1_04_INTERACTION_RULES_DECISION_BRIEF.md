@@ -139,8 +139,8 @@ La validation moteur, contrôles, collisions, interfaces et tests pratiques rest
 - critères de clôture documentaire explicités.
 
 **Ce qui ne peut pas être clôturé par IA2 seul :**
-- arbitrages A–G non encore approuvés par le propriétaire ou sourcés dans une règle Sunset Arise existante ;
-- extraction des interactions concrètes en attente de la copie de référence du scénario déjà préparé par le propriétaire ;
+- arbitrages A–H non encore approuvés par le propriétaire ou sourcés dans une règle Sunset Arise existante ;
+- extraction initiale de huit interactions concrètes réalisée depuis la bible intégrée ; les détails manquants, les données de contenu reportées et la séquence du Coliseum restent à compléter ou clarifier ;
 - coordonnées, collisions, détection, hitboxes, contrôles et interface technique réservés aux phases P2/P4/P5.
 
 Aucun test d'exécution n'est revendiqué. Le fait que les cas d'acceptation soient rédigés signifie qu'ils sont prêts à être vérifiés après arbitrage ; cela ne signifie pas qu'ils ont été exécutés ni validés.
@@ -149,5 +149,12 @@ Aucun test d'exécution n'est revendiqué. Le fait que les cas d'acceptation soi
 
 1. Le propriétaire répond aux identifiants P1-04-A à P1-04-H dans `P1_OWNER_DECISION_REGISTER.md`, ou fournit une source existante qui tranche les points.
 2. IA2 reporte uniquement les décisions explicitement approuvées dans la spécification hors combat.
-3. Après intégration de la copie de référence du scénario, IA2 extrait les interactions concrètes sans réécrire le scénario.
+3. Compléter l'extraction des interactions concrètes depuis la bible et résoudre les séquences contradictoires avec le propriétaire, sans réécrire le scénario.
 4. IA2 réconcilie ensuite P1.04 et l'audit consolidé P1.17. Aucun statut de clôture n'est anticipé.
+
+
+## 7. Extraction initiale depuis la bible du scénario — 22 décembre 2026
+
+La copie de référence de la bible étant désormais intégrée dans `docs/scenario/FAN_GAME_SCENARIO_BIBLE.md`, IA2 a publié `docs/P1_04_SCENARIO_INTERACTION_EXTRACTION.md`. Cette extraction recense huit interactions concrètes : audiences de Watson, échoppes, transferts de Pokémon à Cynthia, soins au marché, séquences de Dominants, remise/recrutement Mewcaf, services ouverts par les recrues et déclenchement de la jonction/Coliseum. Chaque entrée distingue décision canonique, séquence explicitement racontée, champs absents et dépendances d'arbitrage.
+
+Un point de séquence reste à clarifier : la décision canonique indique un retour/parler à Watson lorsque les trois barres atteignent 70 %, tandis que le déroulé de la jonction mentionne une lettre de Watson remise à Mewcaf. Les deux événements peuvent être successifs, mais l'ordre n'est pas établi par le passage contrôlé. Aucun choix n'a été inventé. Les arbitrages P1-04-A à H restent ouverts ; P1.04 n'est pas clôturée.
