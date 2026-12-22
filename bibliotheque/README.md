@@ -49,6 +49,7 @@ La bibliothèque ne doit contenir à terme que les ressources validées. Les REA
 ## Suivi de récupération Pokémon Z
 
 - [État de récupération des personnages, objets, craft, monde et données de jeu](SUIVI_RECUPERATION_RESSOURCES_POKEMON_Z.md)
+- [Plan de récupération des données source Pokémon Z v2.19.0](09_DONNEES_ET_MECANIQUES/PLAN_RECUPERATION_DONNEES_SOURCE_POKEMON_Z.md)
 
 ## Personnages et PNJ Pokémon Z
 
