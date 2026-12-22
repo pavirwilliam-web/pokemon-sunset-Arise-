@@ -41,7 +41,7 @@ Cela ne constitue pas encore un catalogue complet d'objets : les icônes numéro
 
 Rapport : [REVUE_DOUBLONS_POKEMON_Z.md](06_OBJETS/REVUE_DOUBLONS_POKEMON_Z.md).
 
-## 4. Craft, données de combat et montures : données structurées non récupérées à ce stade
+## 4. Données source : workflow d'extraction préparé, analyse encore en attente
 
 Les images d'interface de crafting sont présentes dans le lot graphique, mais les éléments suivants ne figurent pas dans le manifeste graphique actuellement contrôlé :
 - système de craft, recettes, ingrédients, quantités, stations, conditions et résultats ;
@@ -53,17 +53,21 @@ Les images d'interface de crafting sont présentes dans le lot graphique, mais l
 
 Ne pas déclarer ces éléments récupérés à partir de simples icônes, images d'interface ou noms de fichiers.
 
-## 5. Prochaine récupération nécessaire
+Le workflow `.github/workflows/import-pokemon-z-assets.yml` contient déjà l'URL MEGA complète de Pokémon Z v2.19.0. Il télécharge l'archive depuis GitHub Actions ; le propriétaire n'a donc pas à téléverser le ZIP depuis son téléphone. Le workflow a été étendu avec `scripts/pokemon_z/extract_source_data.py` pour copier les fichiers de données des dossiers `PBS/` et `Data/`, sans les exécuter ni les modifier.
 
-Pour terminer les données structurées, il faut le paquet source complet de Pokémon Z v2.19 ou un export des dossiers de données/scripts/configuration correspondants. Le manifeste actuel est un manifeste de ressources graphiques ; il ne remplace pas les bases de données ni les scripts du jeu source.
+Les destinations prévues sont `assets/pokemon-z/source-data/` et `bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/`. Un manifeste avec provenance, tailles et SHA-256 sera généré. Les limites de taille et de nombre de fichiers sont appliquées.
 
-À réception de ces données, les extractions à effectuer sont :
-1. retrouver dans le dépôt les données/scripts source des animations de combat, leurs références de mouvements, séquences et timings ;
-2. base d'objets et correspondance des icônes ;
-3. recettes et système de craft ;
-4. descriptions et paramètres des capacités et talents ;
-5. vérification de l'existence d'un système de montures et extraction de ses données ;
-6. données de cartes/événements si elles sont disponibles et utiles.
+**Le workflow modifié n'a pas encore été exécuté.** Les fichiers de données ne sont donc pas encore présents et analysés. `Scripts.rxdata`, plugins, exécutables et audio sont exclus de l'import public actuel. Les règles éventuellement codées dans les scripts, notamment pour les montures ou le crafting, restent à vérifier dans une source consultable.
+
+Rapport : [PLAN_RECUPERATION_DONNEES_SOURCE_POKEMON_Z.md](09_DONNEES_ET_MECANIQUES/PLAN_RECUPERATION_DONNEES_SOURCE_POKEMON_Z.md).
+
+Après exécution, il faudra analyser les fichiers récupérés pour établir :
+1. le catalogue d'objets et la correspondance entre IDs et icônes ;
+2. les recettes, matériaux, quantités, stations et conditions du crafting ;
+3. les descriptions et paramètres des capacités et talents ;
+4. les liens entre attaques et animations de combat, séquences et timings ;
+5. l'existence ou non d'un système de montures et ses règles ;
+6. les données de cartes/événements si elles sont disponibles et utiles.
 
 ## 6. Limites et intégrité
 
