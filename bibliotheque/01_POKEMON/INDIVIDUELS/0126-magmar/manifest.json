@@ -1,0 +1,39 @@
+{
+  "national_dex": 126,
+  "slug": "magmar",
+  "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE",
+  "certified_available": false,
+  "resource_path_inventory": {
+    "battle_gif_candidates": [
+      "assets/pokemon/showdown/126.gif",
+      "assets/pokemon/showdown/back/126.gif",
+      "assets/pokemon/showdown/back/shiny/126.gif",
+      "assets/pokemon/showdown/shiny/126.gif"
+    ],
+    "overworld_png_candidates": [
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0126.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0126s.png"
+    ],
+    "pc_sprite_candidates": [
+      "assets/pokemon/box/pokesprite/gen8/regular/magmar.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/magmar.png"
+    ],
+    "cry_candidates": [
+      "assets/audio/pokemon-cries/pokeapi/pokemon/latest/126.ogg"
+    ]
+  },
+  "path_presence_only": {
+    "GIF combat avant/arrière normal + shiny": true,
+    "Overworld normal + shiny": true,
+    "Sprite PC/équipe normal": true,
+    "Cri": true
+  },
+  "required_manual_checks": [
+    "Vérifier chaque forme officielle séparément (formes régionales, Méga, Primo-Résurgence, Gigamax, Paradoxe, sexe, motifs et autres formes pertinentes).",
+    "Vérifier les 4 variantes GIF : face avant normal, face arrière normal, face avant shiny, face arrière shiny.",
+    "Confirmer visuellement le style pixel art 5G pour les GIF de combat.",
+    "Vérifier les overworlds normal et shiny, toutes les directions et les formes requises.",
+    "Vérifier le sprite PC/équipe normal et le cri correspondant."
+  ],
+  "notes": "Les chemins listés sont des candidats repérés dans assets/. Leur présence ne prouve ni leur conformité, ni leur intégrité, ni la couverture complète des formes."
+}

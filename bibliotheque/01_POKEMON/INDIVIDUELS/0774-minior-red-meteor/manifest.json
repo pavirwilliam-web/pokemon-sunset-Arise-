@@ -1,0 +1,50 @@
+{
+  "national_dex": 774,
+  "slug": "minior-red-meteor",
+  "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE",
+  "certified_available": false,
+  "resource_path_inventory": {
+    "battle_gif_candidates": [
+      "assets/pokemon/showdown/774.gif",
+      "assets/pokemon/showdown/back/774.gif",
+      "assets/pokemon/showdown/back/shiny/774.gif",
+      "assets/pokemon/showdown/shiny/774.gif"
+    ],
+    "overworld_png_candidates": [
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774_01.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774_02.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774_03.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774_04.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774_05.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774_06.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774_07.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774s.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774s_01.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774s_02.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774s_03.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774s_04.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774s_05.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774s_06.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0774s_07.png"
+    ],
+    "pc_sprite_candidates": [],
+    "cry_candidates": [
+      "assets/audio/pokemon-cries/pokeapi/pokemon/latest/774.ogg"
+    ]
+  },
+  "path_presence_only": {
+    "GIF combat avant/arrière normal + shiny": true,
+    "Overworld normal + shiny": true,
+    "Sprite PC/équipe normal": false,
+    "Cri": true
+  },
+  "required_manual_checks": [
+    "Vérifier chaque forme officielle séparément (formes régionales, Méga, Primo-Résurgence, Gigamax, Paradoxe, sexe, motifs et autres formes pertinentes).",
+    "Vérifier les 4 variantes GIF : face avant normal, face arrière normal, face avant shiny, face arrière shiny.",
+    "Confirmer visuellement le style pixel art 5G pour les GIF de combat.",
+    "Vérifier les overworlds normal et shiny, toutes les directions et les formes requises.",
+    "Vérifier le sprite PC/équipe normal et le cri correspondant."
+  ],
+  "notes": "Les chemins listés sont des candidats repérés dans assets/. Leur présence ne prouve ni leur conformité, ni leur intégrité, ni la couverture complète des formes."
+}

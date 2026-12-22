@@ -1,0 +1,75 @@
+{
+  "national_dex": 670,
+  "slug": "floette",
+  "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE",
+  "certified_available": false,
+  "resource_path_inventory": {
+    "battle_gif_candidates": [
+      "assets/pokemon/showdown/670-blue.gif",
+      "assets/pokemon/showdown/670-orange.gif",
+      "assets/pokemon/showdown/670-white.gif",
+      "assets/pokemon/showdown/670-yellow.gif",
+      "assets/pokemon/showdown/670.gif",
+      "assets/pokemon/showdown/back/670-blue.gif",
+      "assets/pokemon/showdown/back/670-orange.gif",
+      "assets/pokemon/showdown/back/670-white.gif",
+      "assets/pokemon/showdown/back/670-yellow.gif",
+      "assets/pokemon/showdown/back/670.gif",
+      "assets/pokemon/showdown/back/shiny/670-blue.gif",
+      "assets/pokemon/showdown/back/shiny/670-orange.gif",
+      "assets/pokemon/showdown/back/shiny/670-white.gif",
+      "assets/pokemon/showdown/back/shiny/670-yellow.gif",
+      "assets/pokemon/showdown/back/shiny/670.gif",
+      "assets/pokemon/showdown/shiny/670-blue.gif",
+      "assets/pokemon/showdown/shiny/670-orange.gif",
+      "assets/pokemon/showdown/shiny/670-white.gif",
+      "assets/pokemon/showdown/shiny/670-yellow.gif",
+      "assets/pokemon/showdown/shiny/670.gif"
+    ],
+    "overworld_png_candidates": [
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670_01.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670_02.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670_03.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670_04.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670_05.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670s.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670s_01.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670s_02.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670s_03.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670s_04.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0670s_05.png"
+    ],
+    "pc_sprite_candidates": [
+      "assets/pokemon/box/pokesprite/gen8/regular/floette-blue.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/floette-eternal.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/floette-orange.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/floette-white.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/floette-yellow.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/floette.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/floette-blue.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/floette-eternal.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/floette-orange.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/floette-white.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/floette-yellow.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/floette.png"
+    ],
+    "cry_candidates": [
+      "assets/audio/pokemon-cries/pokeapi/pokemon/latest/670.ogg"
+    ]
+  },
+  "path_presence_only": {
+    "GIF combat avant/arrière normal + shiny": true,
+    "Overworld normal + shiny": true,
+    "Sprite PC/équipe normal": true,
+    "Cri": true
+  },
+  "required_manual_checks": [
+    "Vérifier chaque forme officielle séparément (formes régionales, Méga, Primo-Résurgence, Gigamax, Paradoxe, sexe, motifs et autres formes pertinentes).",
+    "Vérifier les 4 variantes GIF : face avant normal, face arrière normal, face avant shiny, face arrière shiny.",
+    "Confirmer visuellement le style pixel art 5G pour les GIF de combat.",
+    "Vérifier les overworlds normal et shiny, toutes les directions et les formes requises.",
+    "Vérifier le sprite PC/équipe normal et le cri correspondant."
+  ],
+  "notes": "Les chemins listés sont des candidats repérés dans assets/. Leur présence ne prouve ni leur conformité, ni leur intégrité, ni la couverture complète des formes."
+}

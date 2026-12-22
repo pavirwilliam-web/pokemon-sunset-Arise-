@@ -1,0 +1,71 @@
+{
+  "national_dex": 669,
+  "slug": "flabebe",
+  "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE",
+  "certified_available": false,
+  "resource_path_inventory": {
+    "battle_gif_candidates": [
+      "assets/pokemon/showdown/669-blue.gif",
+      "assets/pokemon/showdown/669-orange.gif",
+      "assets/pokemon/showdown/669-white.gif",
+      "assets/pokemon/showdown/669-yellow.gif",
+      "assets/pokemon/showdown/669.gif",
+      "assets/pokemon/showdown/back/669-blue.gif",
+      "assets/pokemon/showdown/back/669-orange.gif",
+      "assets/pokemon/showdown/back/669-white.gif",
+      "assets/pokemon/showdown/back/669-yellow.gif",
+      "assets/pokemon/showdown/back/669.gif",
+      "assets/pokemon/showdown/back/shiny/669-blue.gif",
+      "assets/pokemon/showdown/back/shiny/669-orange.gif",
+      "assets/pokemon/showdown/back/shiny/669-white.gif",
+      "assets/pokemon/showdown/back/shiny/669-yellow.gif",
+      "assets/pokemon/showdown/back/shiny/669.gif",
+      "assets/pokemon/showdown/shiny/669-blue.gif",
+      "assets/pokemon/showdown/shiny/669-orange.gif",
+      "assets/pokemon/showdown/shiny/669-white.gif",
+      "assets/pokemon/showdown/shiny/669-yellow.gif",
+      "assets/pokemon/showdown/shiny/669.gif"
+    ],
+    "overworld_png_candidates": [
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669_01.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669_02.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669_03.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669_04.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669s.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669s_01.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669s_02.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669s_03.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0669s_04.png"
+    ],
+    "pc_sprite_candidates": [
+      "assets/pokemon/box/pokesprite/gen8/regular/flabebe-blue.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/flabebe-orange.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/flabebe-white.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/flabebe-yellow.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/flabebe.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/flabebe-blue.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/flabebe-orange.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/flabebe-white.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/flabebe-yellow.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/flabebe.png"
+    ],
+    "cry_candidates": [
+      "assets/audio/pokemon-cries/pokeapi/pokemon/latest/669.ogg"
+    ]
+  },
+  "path_presence_only": {
+    "GIF combat avant/arrière normal + shiny": true,
+    "Overworld normal + shiny": true,
+    "Sprite PC/équipe normal": true,
+    "Cri": true
+  },
+  "required_manual_checks": [
+    "Vérifier chaque forme officielle séparément (formes régionales, Méga, Primo-Résurgence, Gigamax, Paradoxe, sexe, motifs et autres formes pertinentes).",
+    "Vérifier les 4 variantes GIF : face avant normal, face arrière normal, face avant shiny, face arrière shiny.",
+    "Confirmer visuellement le style pixel art 5G pour les GIF de combat.",
+    "Vérifier les overworlds normal et shiny, toutes les directions et les formes requises.",
+    "Vérifier le sprite PC/équipe normal et le cri correspondant."
+  ],
+  "notes": "Les chemins listés sont des candidats repérés dans assets/. Leur présence ne prouve ni leur conformité, ni leur intégrité, ni la couverture complète des formes."
+}

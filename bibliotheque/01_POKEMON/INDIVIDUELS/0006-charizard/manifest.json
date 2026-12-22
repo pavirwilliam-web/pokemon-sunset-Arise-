@@ -1,0 +1,45 @@
+{
+  "national_dex": 6,
+  "slug": "charizard",
+  "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE",
+  "certified_available": false,
+  "resource_path_inventory": {
+    "battle_gif_candidates": [
+      "assets/pokemon/showdown/6.gif",
+      "assets/pokemon/showdown/back/6.gif",
+      "assets/pokemon/showdown/back/shiny/6.gif",
+      "assets/pokemon/showdown/shiny/6.gif"
+    ],
+    "overworld_png_candidates": [
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0006.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0006s.png"
+    ],
+    "pc_sprite_candidates": [
+      "assets/pokemon/box/pokesprite/gen8/regular/charizard-gmax.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/charizard-mega-x.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/charizard-mega-y.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/charizard.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/charizard-gmax.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/charizard-mega-x.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/charizard-mega-y.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/charizard.png"
+    ],
+    "cry_candidates": [
+      "assets/audio/pokemon-cries/pokeapi/pokemon/latest/6.ogg"
+    ]
+  },
+  "path_presence_only": {
+    "GIF combat avant/arrière normal + shiny": true,
+    "Overworld normal + shiny": true,
+    "Sprite PC/équipe normal": true,
+    "Cri": true
+  },
+  "required_manual_checks": [
+    "Vérifier chaque forme officielle séparément (formes régionales, Méga, Primo-Résurgence, Gigamax, Paradoxe, sexe, motifs et autres formes pertinentes).",
+    "Vérifier les 4 variantes GIF : face avant normal, face arrière normal, face avant shiny, face arrière shiny.",
+    "Confirmer visuellement le style pixel art 5G pour les GIF de combat.",
+    "Vérifier les overworlds normal et shiny, toutes les directions et les formes requises.",
+    "Vérifier le sprite PC/équipe normal et le cri correspondant."
+  ],
+  "notes": "Les chemins listés sont des candidats repérés dans assets/. Leur présence ne prouve ni leur conformité, ni leur intégrité, ni la couverture complète des formes."
+}

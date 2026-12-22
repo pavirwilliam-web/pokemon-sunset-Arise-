@@ -1,0 +1,72 @@
+{
+  "national_dex": 649,
+  "slug": "genesect",
+  "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE",
+  "certified_available": false,
+  "resource_path_inventory": {
+    "battle_gif_candidates": [
+      "assets/pokemon/showdown/649-burn.gif",
+      "assets/pokemon/showdown/649-chill.gif",
+      "assets/pokemon/showdown/649-douse.gif",
+      "assets/pokemon/showdown/649-shock.gif",
+      "assets/pokemon/showdown/649.gif",
+      "assets/pokemon/showdown/back/649-burn.gif",
+      "assets/pokemon/showdown/back/649-chill.gif",
+      "assets/pokemon/showdown/back/649-douse.gif",
+      "assets/pokemon/showdown/back/649-shock.gif",
+      "assets/pokemon/showdown/back/649.gif",
+      "assets/pokemon/showdown/back/shiny/649-burn.gif",
+      "assets/pokemon/showdown/back/shiny/649-chill.gif",
+      "assets/pokemon/showdown/back/shiny/649-douse.gif",
+      "assets/pokemon/showdown/back/shiny/649-shock.gif",
+      "assets/pokemon/showdown/back/shiny/649.gif",
+      "assets/pokemon/showdown/shiny/649-burn.gif",
+      "assets/pokemon/showdown/shiny/649-chill.gif",
+      "assets/pokemon/showdown/shiny/649-douse.gif",
+      "assets/pokemon/showdown/shiny/649-shock.gif",
+      "assets/pokemon/showdown/shiny/649.gif"
+    ],
+    "overworld_png_candidates": [
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649_01.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649_02.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649_03.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649_04.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649s.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649s_01.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649s_02.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649s_03.png",
+      "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0649s_04.png"
+    ],
+    "pc_sprite_candidates": [
+      "assets/pokemon/box/pokesprite/gen8/regular/genesect-burn.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/genesect-chill.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/genesect-douse.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/genesect-shock.png",
+      "assets/pokemon/box/pokesprite/gen8/regular/genesect.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/genesect-burn.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/genesect-chill.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/genesect-douse.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/genesect-shock.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/genesect-standard.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/genesect.png"
+    ],
+    "cry_candidates": [
+      "assets/audio/pokemon-cries/pokeapi/pokemon/latest/649.ogg"
+    ]
+  },
+  "path_presence_only": {
+    "GIF combat avant/arrière normal + shiny": true,
+    "Overworld normal + shiny": true,
+    "Sprite PC/équipe normal": true,
+    "Cri": true
+  },
+  "required_manual_checks": [
+    "Vérifier chaque forme officielle séparément (formes régionales, Méga, Primo-Résurgence, Gigamax, Paradoxe, sexe, motifs et autres formes pertinentes).",
+    "Vérifier les 4 variantes GIF : face avant normal, face arrière normal, face avant shiny, face arrière shiny.",
+    "Confirmer visuellement le style pixel art 5G pour les GIF de combat.",
+    "Vérifier les overworlds normal et shiny, toutes les directions et les formes requises.",
+    "Vérifier le sprite PC/équipe normal et le cri correspondant."
+  ],
+  "notes": "Les chemins listés sont des candidats repérés dans assets/. Leur présence ne prouve ni leur conformité, ni leur intégrité, ni la couverture complète des formes."
+}
