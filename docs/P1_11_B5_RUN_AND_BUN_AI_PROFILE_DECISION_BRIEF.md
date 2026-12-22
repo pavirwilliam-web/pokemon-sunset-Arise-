@@ -771,3 +771,16 @@ Confrontation des fiches : Juan Double (Fake Out, Icy Wind, Coaching, Tailwind, 
 **Divergence switch :** une copie du guide présente les conditions génériques, une autre limite le switch normal aux simples, sauf exceptions rares en double. Statut SOURCE_CONFLICT ; ne pas figer une règle runtime sans clarification.
 
 Conséquence : scorer les couples (acteur, move, cible) avec partenaire, immunités, effets spread, synergies et tie-break. Règles Run & Bun non approuvées pour Sunset Arise. B5-DEC-01..09 restent ouverts. Aucun code/test moteur exécuté.
+
+
+## 56. Ciblage, spread et priorité : règles précises et inconnues (22 décembre 2026)
+
+Le guide 1.07 confirme le scoring de chaque couple move + cible possible en double, avec choix du score maximal et égalités aléatoires. Il ne décrit pas l'algorithme général de génération des cibles, ni une addition de valeur pour toutes les cibles d'un move spread.
+
+**Priorité :** deux bonus distincts doivent rester séparés. Si le move prioritaire met K.-O. une cible alors que l'IA est plus lente, le bonus de K.-O. est +6 au lieu de +3. Si l'IA est plus lente et serait elle-même mise K.-O., tous ses moves offensifs prioritaires reçoivent +11 additionnels. Un move prioritaire qui remplit les deux conditions et est également meilleur dégât pourrait donc atteindre +23/+25 avec la base meilleure attaque +6/+8, avant autres bonus. Ce total est un cas conditionnel, pas une valeur universelle.
+
+**Zone / spread :** le +1 en double n'est explicite que pour certains handlers (Icy Wind/Electroweb et réductions garanties Atk/SpA), hors cas où le move est déjà meilleur dégât. Aucun bonus universel pour toutes les attaques spread n'est documenté.
+
+**Ciblage allié / friendly fire :** Earthquake/Magnitude ont +2 si partenaire épargné, -10 ou -3 si touché selon type, sans pénalité si immunisé. Shadow Sneak/Aqua Jet/Ice Shard peuvent recevoir +12 total lorsqu'ils touchent super efficacement le partenaire Weakness Policy. Fling a des bonus de synergie partenaire (+9/+12). Protect tient compte des dégâts secondaires létaux et de répétition.
+
+**Lacunes :** aucune règle spécifique Dragon Darts ; aucune méthode documentée d'agrégation spread ; aucune politique générique friendly fire ou de calcul des cibles légales. Les cartes Boss (Juan, Glacia, Drake Double) servent de cas de couverture, pas de preuve runtime. Ces règles restent source-documented Run & Bun, non approuvées pour Sunset Arise. B5-DEC-01..09 ouverts ; aucun code/test moteur exécuté.
