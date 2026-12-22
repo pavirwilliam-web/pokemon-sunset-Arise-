@@ -400,3 +400,6 @@ P1 et P2 peuvent avancer en parallèle. Une règle P1 peut entraîner une exigen
 
 
 - **2026-12-22 — P1.11 / immunités, objets, statuts et dégâts résiduels :** audit statique du helper de létalité résiduelle, des filtres Powder/status/Leech Seed/First Impression, des immunités météo, des items/capacités référencés et de la priorité/Psychic Terrain. Séparation renforcée entre légalité, applicabilité, score et risque de fin de tour. Limites upstream explicitement conservées. Détail matrice §11.25, brief §36, audit P1.17. Aucun code exécuté/test/benchmark.
+
+
+- **2026-12-22 — P1.11 / dégâts, critiques, multi-coups et tests :** audit du pipeline cartésien des jets, conversion du maximum +6/+8 (80/20), égalités de maximum dans la reconstruction, politique critique incomplète, multiplicateurs multi-coups fixes, Triple Axel spécial, portée des tests existants et calculateur dégâts Gen 8. Séparation formalisée entre moteur dégâts, prédicats K.-O., score et tirage. Détail matrice §11.26, brief §37, audit P1.17. Aucun test exécuté.
