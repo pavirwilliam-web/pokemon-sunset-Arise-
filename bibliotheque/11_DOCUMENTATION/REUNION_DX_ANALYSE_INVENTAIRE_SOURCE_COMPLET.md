@@ -193,3 +193,19 @@ Le compte de 7 224 fichiers n'est pas un compte d'espèces ni de formes : il peu
 5. Produire des planches de contact et une validation visuelle avant décision « usage jeu ».
 
 **Conclusion provisoire :** Re:Union apporte un volume conséquent d'icônes, d'empreintes et de Battlers EBDX, mais la classification actuelle masque la vraie répartition. Aucun des 7 224 Battlers n'est encore validé individuellement et aucun fichier n'est promu dans les assets de production à ce stade.
+
+
+## 10. État des ressources Pokémon déjà présentes dans Sunset Arise
+
+Lecture des arbres Git suivis sur `main` (inventaire des chemins, sans télécharger ni décoder les images) :
+
+| Dossier existant | Entrées suivies | Fichiers image | Usage révélé par les chemins |
+|---|---:|---:|---|
+| `assets/pokemon/box/` | 2 961 | 2 950 PNG | Pack GameDataPacks Gen 9, sous-dossiers `regular` et variantes à confirmer |
+| `assets/pokemon/overworld/` | 2 730 | 2 726 PNG | GameDataPacks Gen 9 Scarlet/Violet, personnages Pokémon de terrain |
+| `assets/pokemon/showdown/` | 6 359 | 6 352 GIF | Sprites animés Showdown |
+| `assets/pokemon/battle/` | 3 | 0 | Dossier actuellement limité à une arborescence Mega/animated et un README ; pas de corpus de Battlers général visible |
+
+Ces nombres sont des comptes de chemins Git, pas une mesure de couverture par espèce ou forme. Les 7 224 Battlers EBDX de Re:Union constituent donc une famille candidate à comparer avec les ressources déjà présentes, mais ils ne sont pas encore déclarés nouveaux : la comparaison SHA-256, nom normalisé et visuelle doit être exécutée contre tous les assets hors staging et la bibliothèque.
+
+Conséquence pour l'audit : ne pas fusionner les Battlers EBDX avec les GIF Showdown ni les sprites d'overworld. Ils répondent à des usages distincts (combat avant/arrière, animation de combat, présence sur carte) et devront avoir des validations et conventions de nommage propres.
