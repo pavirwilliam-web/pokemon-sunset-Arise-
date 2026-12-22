@@ -423,3 +423,14 @@ Les 20 wallpapers sont : base, Bug, Dark, Dragon, Electric, Fairy, Fighting, Fir
 - Les écrans PC, résumé et dialogue ne sont toujours pas validés comme écrans complets ; aucune compatibilité navigateur/Android n'est certifiée.
 
 **Prochaine étape de contrôle :** inspecter les PNG restants du dossier PC individuellement, puis poursuivre sur les autres familles en s'appuyant sur les captures de démonstration Montmoguri et les captures officielles Sword/Shield. La base Montmoguri reste conservée ; les captures officielles servent uniquement à guider les améliorations.
+
+
+## Contrôle visuel terminé — PNG du PC Galar
+
+Les 11 PNG du dossier `pokemon_storage/swsh/` et les 20 PNG de `pokemon_storage/swsh/wallpapers/` ont maintenant tous été récupérés et ouverts : **31 PNG sur 31 inspectés visuellement**.
+
+Le dossier principal contient de petits éléments réutilisables : flèche de navigation 8 × 8, curseur 16 × 48, icônes de genre 8 × 32, indicateur shiny 8 × 8, tuile de sélection 32 × 32, planche de marquages 32 × 104, fragment de fenêtre 32 × 64, bande d'informations 128 × 24, libellés de statistiques 16 × 80 et planche de tuiles 128 × 48. Le cadre de titre 32 × 80 a également été inspecté dans la passe précédente.
+
+Les 20 wallpapers sont des bandes pixelisées : le fond de base 128 × 24 et les variantes par type de hauteur 8 px (largeurs variables). Ils sont des décors candidats à répéter/assembler, pas des images de fond complètes. Leur rendu réel sur une boîte doit être confirmé avec la démo Montmoguri.
+
+**Conclusion PC :** inventaire PNG et inspection individuelle terminés pour cette famille. Cela ne valide pas l'écran PC complet : la composition, le découpage des tuiles, la navigation et les interactions restent à comprendre dans la démo puis à adapter au tactile et au navigateur/Android. Les BIN/PAL ne sont pas considérés comme directement exploitables dans le moteur web.
