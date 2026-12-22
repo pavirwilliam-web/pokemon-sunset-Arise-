@@ -210,3 +210,11 @@ Conclusion technique : ressources graphiques utilisables comme références et s
 **RÉFÉRENCE GALAR RETENUE — SAC ET MENU ÉQUIPE INSPECTÉS VISUELLEMENT — PC, RÉSUMÉ, DIALOGUES, MENU COMMUN ET POPUP DE CARTE INVENTORIÉS SANS VALIDATION VISUELLE — AUCUN HUD DÉDIÉ TROUVÉ DANS LE PACK — HUD À CONCEVOIR SÉPARÉMENT.**
 
 Ce rapport ne certifie pas que chaque élément graphique est validé pour le jeu final.
+
+## Validation de la direction visuelle par le propriétaire
+
+Après consultation de la page de démonstration de la reproduction Montmoguri, le propriétaire de Pokémon Sunset Arise a confirmé que cette interface lui convient. **La reproduction Galar Sword/Shield est donc validée comme direction d'interface à reprendre dans le jeu.** Il ne s'agit pas de limiter la sélection à quelques composants isolés : l'objectif est de retrouver les écrans et leur présentation d'ensemble, dans la mesure permise par les ressources disponibles.
+
+Référence consultée : [démonstrations des branches d'interface Montmoguri](https://github-wiki-see.page/m/TeamAquasHideout/Team-Aquas-Asset-Repo/wiki/Feature-Branches).
+
+Cette décision valide la direction visuelle générale, pas encore chaque fichier individuellement ni la compatibilité technique finale. Les mentions précédentes « inventorié » ou « non inspecté visuellement » restent exactes pour les ressources concernées. Elles indiquent le travail technique restant, et ne remettent pas en cause le choix du propriétaire. Le HUD absent du pack devra être traité séparément, en cohérence avec cette interface, sans prétendre qu'il est fourni par Montmoguri.
