@@ -260,3 +260,59 @@ La deuxième tranche porte le total du registre à sept cartes Boss détaillées
 - Les branches starter modifient fortement les interactions à couvrir : Unburden/White Herb et Solar Beam ; Speed Boost/Overheat et plusieurs multi-coups ; Earthquake/Curse et Destiny Bond.
 - Norman concentre Huge Power, priorité, Sitrus/Focus Sash, Relic Song, Skill Link et une forme Méga. Ces données donnent des cas de couverture supplémentaires, sans révéler l'ordre du scoring.
 - Quatre nouvelles cartes portent le registre à onze cartes détaillées. Les formats de ces cartes ne sont pas explicitement indiqués ; ils restent UNKNOWN.
+
+
+## 11. Fiches de rencontre — quatrième tranche
+
+### RB-ENC-012 — Winstrate Vito (Fallarbor)
+
+- **Lieu / split :** Fallarbor / Flannery Split ; étiquette Boss.
+- **Format :** non explicitement indiqué sur la carte source.
+- **Équipe publiée :**
+  1. Alakazam Lv 48 — Inner Focus ; Focus Sash ; Timid ; Psychic, Aura Sphere, Shadow Ball, Charge Beam.
+  2. Crobat Lv 47 — Inner Focus ; Lum Berry ; Timid ; Sludge Bomb, Heat Wave, Giga Drain, Nasty Plot.
+  3. Breloom Lv 47 — Technician ; Fighting Gem ; Jolly ; Sky Uppercut, Mach Punch, Bullet Seed, Spore.
+  4. Crawdaunt Lv 47 — Adaptability ; Water Gem ; Jolly ; Crabhammer, Knock Off, Aqua Jet, Close Combat.
+  5. Swellow Lv 47 — Scrappy ; Life Orb ; Hasty ; Boomburst, Brave Bird, Heat Wave, Quick Attack.
+  6. Aggron-Mega Lv 48 — Filter ; Aggronite ; Jolly ; Iron Head, Earthquake, Body Press, Autotomize.
+- **Branches potentiellement pertinentes :** priorité (Mach Punch, Aqua Jet, Quick Attack) ; multi-coups (Bullet Seed) ; sommeil (Spore) ; setup (Nasty Plot, Charge Beam, Autotomize) ; objets de survie/boost (Focus Sash, Gemmes, Life Orb) ; attaque de zone potentielle (Heat Wave, Boomburst) sans inférer le format ; Méga-Évolution (Aggron-Mega).
+- **Inconnus :** format ; traitement du bonus Technician sur Bullet Seed et des Gemmes dans le scoring ; moment/conditions de Méga-Évolution ; choix et cible de Spore.
+- **Statut :** équipe SOURCE_VERIFIED via Atlas ; mapping PARTIAL ; format et runtime UNKNOWN.
+
+### RB-ENC-013 — Magma Leader Maxie (Mt. Chimney)
+
+- **Lieu / split :** Mt. Chimney / Flannery Split ; étiquette Boss.
+- **Format :** non explicitement indiqué sur la carte source.
+- **Équipe publiée :**
+  1. Crustle Lv 53 — Sturdy ; Red Card ; Jolly ; Stone Edge, Earthquake, Spikes, Stealth Rock.
+  2. Wobbuffet Lv 53 — Shadow Tag ; Iapapa Berry ; Timid ; Counter, Mirror Coat, Destiny Bond, Encore.
+  3. Aerodactyl Lv 53 — Unnerve ; Dark Gem ; Jolly ; Stone Edge, Dual Wingbeat, Aqua Tail, Pursuit.
+  4. Kommo-o Lv 54 — Overcoat ; Leftovers ; Jolly ; Body Press, Dragon Tail, Poison Jab, Iron Defense.
+  5. Zarude Lv 54 — Leaf Guard ; Assault Vest ; Jolly ; Power Whip, Darkest Lariat, U-turn, Low Kick.
+  6. Camerupt-Mega Lv 54 — Sheer Force ; Cameruptite ; Quiet ; Earth Power, Flamethrower, Rock Slide, Substitute.
+- **Branches potentiellement pertinentes :** pièges et anti-switch (Shadow Tag) ; riposte conditionnelle (Counter, Mirror Coat) ; Destiny Bond/Encore ; hazard setup (Spikes, Stealth Rock) ; phazing (Dragon Tail) ; switch offensif (U-turn) ; setup/défense (Iron Defense, Substitute) ; multi-coups (Dual Wingbeat) ; objet de redirection (Red Card) ; Méga-Évolution et attaques de zone potentielles (Rock Slide) sans déduire le format.
+- **Inconnus :** format ; critères IA pour Counter/Mirror Coat/Destiny Bond ; interaction Red Card/Shadow Tag et ordre d'effets ; stratégie de hazards et switch ; activation de Camerupt-Mega.
+- **Statut :** équipe SOURCE_VERIFIED ; mapping PARTIAL ; format, scheduler et runtime UNKNOWN.
+
+### RB-ENC-014 — Leader Flannery
+
+- **Lieu / split :** Lavaridge Gym / Flannery Split ; étiquettes **Double** et **Boss** explicites.
+- **Format :** Double — SOURCE_VERIFIED.
+- **Équipe publiée :**
+  1. Charizard-Mega-Y Lv 58 — Drought ; Charizardite Y ; Timid ; Fire Blast, Heat Wave, Air Slash, Solar Beam.
+  2. Salazzle Lv 57 — Corrosion ; Focus Sash ; Timid ; Heat Wave, Sludge Bomb, Fake Out, Endeavor.
+  3. Entei Lv 58 — Inner Focus ; Lum Berry ; Naive ; Sacred Fire, Solar Beam, Stone Edge, Extreme Speed.
+  4. Incineroar Lv 57 — Intimidate ; Assault Vest ; Sassy ; Overheat, Blaze Kick, Darkest Lariat, Fake Out.
+  5. Talonflame Lv 57 — Gale Wings ; Life Orb ; Naive ; Brave Bird, Flare Blitz, Solar Beam, Tailwind.
+  6. Marowak-Alola Lv 58 — Rock Head ; Thick Club ; Jolly ; Flare Blitz, Poltergeist, Bonemerang, Detect.
+- **Branches potentiellement pertinentes :** sélection en double et évaluation des partenaires/cibles ; Fake Out ; priorité conditionnelle Gale Wings et Extreme Speed ; Tailwind ; Drought et interactions météo/Solar Beam ; Heat Wave en spread ; Endeavor et Focus Sash ; Intimidate ; Detect ; multi-coups Bonemerang ; objets et formes Méga.
+- **Point de vigilance :** cette carte est une preuve directe que le format doit être un champ de données par rencontre. Les attaques Heat Wave/Solar Beam ne suffisaient pas à conclure au double ; le marqueur [Double] le confirme ici. Ne pas extrapoler ce format à tous les boss du même split.
+- **Inconnus :** algorithme de choix de partenaire/cible, gestion des actions simultanées, ordre de priorité, score des attaques spread, moment de Méga-Évolution, et traitement des synergies Drought/Solar Beam.
+- **Statut :** équipe et format SOURCE_VERIFIED ; mapping des branches PARTIAL ; politique de coordination double et runtime UNKNOWN.
+
+## 12. Résultat comparatif de la quatrième tranche
+
+1. Winstrate Vito ajoute un cas combinant priorité, statut sommeil, setup, Gemmes, multi-coups et Méga-Évolution.
+2. Maxie Mt. Chimney apporte des branches tactiques distinctes de l'offensive brute : piège, riposte, Destiny Bond, Encore, hazards, phazing, U-turn et Red Card. Il faudra auditer leur légalité et leur score sans supposer qu'un move de statut est choisi uniquement parce qu'il figure dans le set.
+3. Flannery est le premier combat double explicitement confirmé de ce registre. Il constitue un cas de référence pour vérifier l'évaluation des couples acteur/partenaire/cible, les attaques spread, Fake Out, Tailwind, météo et priorité.
+4. Le total est désormais de quatorze cartes Boss détaillées. Les formats restent UNKNOWN pour les autres cartes qui ne portent pas de marqueur explicite ; aucun format ne doit être propagé d'un combat à l'autre.
