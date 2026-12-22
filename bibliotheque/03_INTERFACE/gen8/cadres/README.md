@@ -18,3 +18,15 @@ Les ressources sources déjà recensées sont `message_box.png`, `name_box.png` 
 **Éléments à vérifier sur l'écran complet :** cadre de texte, cartouche de nom si présent, indicateur de progression, choix multiples, mise en évidence du choix actif, et comportement des dialogues longs. L'adaptation doit préserver la présentation Montmoguri tout en rendant les zones tactiles accessibles et le texte français lisible.
 
 **Statut :** ressources repérées par inventaire ; référence de dialogue identifiée ; comparaison visuelle des PNG et validation de l'écran complet en attente.
+
+
+## Inspection visuelle effective — fenêtres de dialogue
+
+Deux PNG ont été récupérés et ouverts :
+
+- `message_box.png` (**40 × 40 px**) : petite ressource en tuiles/couleurs, pas une fenêtre de dialogue complète.
+- `swsh/1.png` (**24 × 24 px**) : petite ressource carrée arrondie, dont le rôle précis doit être confirmé dans l'assemblage d'origine.
+
+Le fichier `name_box.png` a bien été récupéré depuis le dépôt, mais le décodage local a échoué ; son apparence et ses dimensions ne sont donc pas validées ici. Il faut le re-télécharger ou l'inspecter via la démo avant de statuer.
+
+**Bilan :** deux ressources visualisées, une ressource non décodable. Aucun écran complet de dialogue n'est validé par cette inspection.
