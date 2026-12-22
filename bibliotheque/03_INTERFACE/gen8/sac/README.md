@@ -1,3 +1,11 @@
-# Dossier de bibliothèque
+# Sac — Interface Galar
 
-Emplacement réservé aux ressources de cette catégorie. Déposer uniquement les fichiers validés, avec provenance, crédits, dimensions, format et compatibilité documentés. Les animations restent intégrées au dossier de la ressource à laquelle elles appartiennent. Ne pas dupliquer les fichiers entre catégories.
+**Référence retenue :** sac de Pokémon Épée / Bouclier, interprété en pixel art.
+
+Ressources sources : `assets/ui/galar/montmoguri/graphics/bag/swsh/` (13 fichiers : 8 PNG et 5 BIN).
+
+Éléments repérés : planches de fond et de tuiles, sélection de poche, défilement, bouton de sélection, argent, prix et emplacements d'équipe.
+
+Les icônes d'objets affichées dans le sac restent dans `assets/items/pokesprite/` ; elles ne sont pas recopiées dans ce dossier.
+
+**À contrôler avant intégration :** rendu visuel, découpage des spritesheets, dimensions, palette, lisibilité sur petit écran, navigation tactile et adaptation navigateur/Android. Les fichiers BIN sont spécifiques à la structure graphique GBA d'origine.
