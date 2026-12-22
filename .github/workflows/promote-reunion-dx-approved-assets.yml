@@ -1,0 +1,55 @@
+name: PROMOTE_REUNION_DX_APPROVED_ASSETS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/reunion_dx/promote_approved_assets.py"
+      - ".github/workflows/promote-reunion-dx-approved-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reunion-dx-approved-assets-promotion
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Promote approved resources from staging
+        run: python scripts/reunion_dx/promote_approved_assets.py
+      - name: Commit imported assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/reunion-dx/
+          if git diff --cached --quiet; then
+            echo "No promotion changes."
+            exit 0
+          fi
+          git commit -m "Import approved Re:Union DX visual assets into game library"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Re:Union DX assets promoted successfully."
+              exit 0
+            fi
+            echo "Push race on attempt ${attempt}; retrying."
+          done
+          echo "Could not push after three safe attempts."
+          exit 1
