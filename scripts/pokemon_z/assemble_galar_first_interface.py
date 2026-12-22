@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Reclassify Pokémon Z assets and assemble a clean Galar-first UI source catalog."""
+"""Reclassify Pokémon Z assets and assemble a clean Galar-first UI source catalog.
+Triggered automatically on the script update; all source files are preserved."""
 from pathlib import Path
 import json, shutil, hashlib
 ROOT=Path(".")
