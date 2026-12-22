@@ -869,3 +869,57 @@ Paires joueur/adversaire inspectées :
 **Décision : aucun import.** Ces variantes confirment la même famille de rendus 3D/lissés : sol texturé et éclairé, profondeur de champ, effets lumineux, eau/flammes et arrière-plans perspectifs. Le thème ou le nom d'une arène ne change pas leur incompatibilité avec le rendu pixel-art retenu.
 
 Le total de cette inspection Battlebacks passe à **40 fichiers ouverts** : 18 fonds de décor et 22 plateformes (11 paires). Les 18 fonds examinés sont écartés de l'import ; les 22 plateformes restent candidates à un test technique séparé.
+
+
+## 9. Inventaire des paires et contrôle des dimensions des plateformes
+
+### Vérification de l'arborescence complète
+
+L'arborescence réelle de `assets/pokemon-z/interface/Battlebacks/` a été relue directement dans GitHub :
+
+- 149 fichiers présents.
+- 50 fonds `battlebg*.png`.
+- 50 plateformes joueur `playerbase*.png`.
+- 49 plateformes adversaire `enemybase*.png`.
+- 49 ensembles complets portant le même suffixe (fond + plateforme joueur + plateforme adverse).
+- Une exception : `Molino` possède `battlebgMolino.png` et `playerbaseMolino.png`, mais aucun `enemybaseMolino.png`. Cet ensemble est incomplet pour un combat standard à deux côtés.
+- Aucun fichier `enemybase` orphelin ni fond sans plateforme joueur n'a été détecté.
+
+Les 11 paires déjà ouvertes visuellement restent les seules plateformes inspectées visuellement à ce stade ; l'inventaire des 49 ensembles ne signifie pas que les 98 plateformes ont toutes été ouvertes.
+
+### Mesures PNG vérifiées sur une sélection de six paires
+
+Les dimensions ont été lues dans l'en-tête PNG des 12 fichiers (6 plateformes joueur et 6 plateformes adversaire) :
+
+| Environnement | Plateforme joueur | Plateforme adverse |
+|---|---:|---:|
+| Bosque | 426 × 192 px | 272 × 128 px |
+| Playa | 426 × 192 px | 272 × 128 px |
+| Cueva | 426 × 192 px | 272 × 128 px |
+| Desierto | 426 × 192 px | 272 × 128 px |
+| Snow | 426 × 192 px | 272 × 128 px |
+| Interior | 426 × 192 px | 272 × 128 px |
+
+**Constat technique :** les six paires utilisent exactement deux gabarits dimensionnels récurrents : 426 × 192 px côté joueur et 272 × 128 px côté adversaire. Ces dimensions différentes sont cohérentes avec deux plans de perspective distincts ; elles ne doivent pas être redimensionnées arbitrairement pour les rendre identiques. Le moteur devra conserver le ratio, gérer l'ancrage séparément et contrôler le rendu à la résolution cible.
+
+### Présélection pour le futur test technique
+
+Présélection de six ensembles couvrant des contextes variés :
+
+- Bosque — végétation/forêt.
+- Playa — littoral.
+- Cueva — grotte.
+- Desierto — terrain aride.
+- Snow — neige.
+- Interior — intérieur.
+
+**Statut : présélection documentaire uniquement.** Aucun fichier n'a été copié dans l'overlay, aucun écran de combat n'a été assemblé et aucune compatibilité avec les sprites de Pokémon n'est encore certifiée. Avant toute intégration, il faudra tester l'ancrage réel des Pokémon avant/arrière, l'alignement des deux côtés, le cadrage mobile et la superposition avec les fenêtres de combat retenues.
+
+### Décision de cette passe
+
+- Inventaire des 149 chemins Battlebacks : vérifié.
+- 49 ensembles complets et 1 ensemble incomplet (Molino) : vérifiés par noms et présence des fichiers.
+- Dimensions binaires de 12 plateformes : vérifiées.
+- 6 ensembles présélectionnés pour test : oui.
+- Import dans les ressources actives : aucun.
+- Validation fonctionnelle : aucune à ce stade.
