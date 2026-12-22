@@ -163,19 +163,17 @@ Le HUD de Sunset Arise devra être conçu séparément pour l'écran de jeu, en 
 **Limite du contrôle :** recherche effectuée par inventaire des dossiers et fichiers du dépôt. Aucun élément de HUD n'a été visualisé, car aucune famille dédiée n'a été trouvée.
 
 
-## Contrôle visuel — popup de carte
+## Contrôle visuel — ressource de popup de carte
 
 Huitième lot : `assets/ui/galar/montmoguri/graphics/map_popup/swsh.png`.
 
-Le PNG a été récupéré et ouvert. Ses dimensions sont de **112 × 32 pixels**. Visuellement, il s'agit d'un petit bandeau horizontal rouge/rose, avec plusieurs bandes diagonales plus claires sur sa partie gauche et une zone unie sur la droite. Aucun texte ni pictogramme autonome n'est visible dans cette image.
+Le dossier `map_popup/` contient un seul fichier : `swsh.png`. Le PNG a été ouvert et observé. Ses dimensions sont de **112 × 32 pixels**. Il présente un élément horizontal rouge/rose avec des bandes diagonales plus claires sur la gauche et une zone unie sur la droite.
 
-**Décision :**
-- Conserver comme candidat de bandeau décoratif pour une popup contextuelle liée à la carte.
-- Ne pas le considérer comme une fenêtre de carte complète : il ne fournit ni cadre complet, ni texte, ni icône, ni logique d'ouverture/fermeture.
-- Vérifier son rendu à l'échelle réelle et son adéquation aux couleurs de Sunset Arise avant intégration.
-- Le conserver en pixel art net ; éviter tout redimensionnement interpolé qui flouterait les pixels.
+**Décision de projet :** cette ressource appartient à la famille d'interface Galar que le propriétaire du projet souhaite reprendre dans Pokémon Sunset Arise. Elle est conservée comme ressource de cette interface, sans réduire ni imposer son rôle à un simple bandeau décoratif ou contextuel.
 
-**Contrôle visuel effectué :** 1 PNG, 112 × 32 pixels. Cette validation porte uniquement sur l'apparence du fichier, pas sur son comportement dans le jeu.
+Le nom du dossier indique une association avec les popups de carte, mais le seul PNG ne permet pas de reconstituer à lui seul l'écran, le comportement, les éléments voisins ou le contexte d'affichage de l'interface d'origine. Il faut retrouver et examiner la composition d'origine avant de conclure sur son usage précis. L'objectif est de reprendre l'interface correspondante, puis de l'adapter techniquement au jeu et aux écrans web/mobile sans en changer arbitrairement le rôle visuel.
+
+**Contrôle visuel effectué :** 1 PNG, 112 × 32 pixels. Apparence vérifiée ; fonction et composition complète de l'écran non encore établies.
 
 ## Compatibilité technique
 
