@@ -822,3 +822,75 @@ Le guide ne tranche pas la façon dont les scores de plusieurs couples move-cibl
 8. Égalité de score du même move contre deux cibles, pour identifier si le départage est aléatoire ou ordonné.
 
 **Statut :** §11.13 consolide les conditions cible-spécifiques explicitement transcrites et distingue légalité de cible, filtre d'utilité et score. L'algorithme complet de génération des cibles, les égalités multi-cibles, les changements de cible en cours de tour et le scheduler allié restent inconnus. Aucun ordre, filtre universel ou score non publié n'est inventé. Aucun profil activé, aucun roster Sunset Arise inféré, aucun code/fixture/benchmark/test moteur créé ou exécuté.
+
+
+
+### 11.14 Égalités de score, tirage de sélection et ordre des décisions
+
+#### 11.14.1 Règles explicitement attestées par le guide 1.07
+
+Le résumé du guide attribué à Croven décrit le mécanisme suivant :
+
+1. L'IA calcule un score pour chaque move candidat.
+2. Elle retient le ou les candidats ayant le score maximal.
+3. Si plusieurs moves ont le même score maximal, elle en sélectionne un au hasard.
+4. En double, elle calcule le score de chaque move sur chaque cible possible, puis retient le couple move + cible ayant le score maximal.
+
+La règle de départage aléatoire porte donc explicitement sur une égalité au maximum, et non sur toutes les égalités intermédiaires entre candidats moins bien classés. Le texte ne précise toutefois ni la distribution du tirage, ni son générateur, ni sa graine, ni sa reproductibilité.
+
+Le guide ne précise pas si le tirage parmi les ex æquo est uniforme, pondéré, effectué une seule fois sur une liste matérialisée, ou obtenu par une procédure de parcours avec remplacement. « Randomly selects » suffit à établir un départage aléatoire, pas à choisir l'une de ces implémentations.
+
+#### 11.14.2 Portée exacte en combat double
+
+La formulation « chaque move sur chaque cible possible » établit une comparaison de couples move-cible. Elle ne prouve pas :
+
+- qu'un même move ayant le même score contre deux cibles est départagé uniformément ;
+- que l'ordre des cibles dans une liste n'influence pas le tirage ;
+- que les deux Pokémon alliés sont optimisés conjointement comme une paire d'actions ;
+- que le choix du premier allié est réservé avant le calcul du second ;
+- que les choix alliés sont simultanés, séquentiels, indépendants ou coordonnés par un scheduler ;
+- que le choix ou la réservation d'une cible est recalculé après K.-O., redirection ou changement d'état.
+
+Ne pas confondre le classement des couples move-cible pour un acteur IA avec une optimisation combinatoire des actions de deux acteurs alliés. Le guide ne décrit que le premier niveau.
+
+#### 11.14.3 Ordre de sélection versus ordre d'exécution
+
+Le guide expose un résultat de sélection (« choisir le move » / « choisir le couple move + cible »), mais ne décrit pas le pipeline complet d'exécution du tour. Aucun ordre ne peut être déduit pour :
+
+- l'évaluation des Pokémon IA dans un combat double ;
+- la réservation des commandes des acteurs IA ;
+- la révélation ou le verrouillage des commandes ;
+- le classement des actions selon priorité, vitesse, vitesse effective ou égalité ;
+- la réévaluation après changement d'état en cours de tour ;
+- les réactions aux K.-O., changements forcés, redirections ou effets de terrain ;
+- le moment où un tirage de départage est consommé par rapport aux autres tirages probabilistes du scoring.
+
+Le départage Post-KO par ordre d'équipe, documenté séparément dans la feuille Post-KO, est une règle de sélection de remplaçant et ne doit pas être transposé au départage des moves. De même, le tirage aléatoire des égalités de score n'est pas une règle d'ordre d'exécution.
+
+#### 11.14.4 Modèle de preuve et conséquences pour les deux profils
+
+| Élément | Conclusion permise | Conclusion non permise |
+|---|---|---|
+| Score maximal | Un candidat au score maximal est choisi. | Priorité automatique au premier move de la liste. |
+| Plusieurs moves ex æquo au maximum | Le guide indique un choix aléatoire entre eux. | Tirage uniforme, pondération ou graine déterministe. |
+| Plusieurs cibles pour un move en double | Les couples move-cible sont comparés. | Ordre de cibles ou départage uniforme connu. |
+| Deux acteurs alliés en double | La source traite les moves et cibles possibles. | Optimisation conjointe ou scheduler allié établi. |
+| Après sélection | Le guide dit quel move/couple est retenu. | Ordre de résolution du tour ou replanification en cours de tour. |
+| Remplacement Post-KO | Une feuille distincte documente son propre barème et son départage par ordre d'équipe. | Réutilisation de cet ordre pour les égalités de moves. |
+
+Ces lacunes concernent les deux profils, mais leurs frontières d'information restent distinctes : le profil fidèle conserve uniquement l'accès approuvé à la composition complète de l'équipe du joueur dès le début ; le profil inspiré ne reçoit pas cette connaissance complète. Aucun des deux ne peut connaître les commandes futures ou les tirages cachés.
+
+#### 11.14.5 Probes documentaires et critères de validation futurs
+
+1. Deux moves légaux d'un même acteur avec le même score maximal : confirmer qu'un choix aléatoire est bien effectué.
+2. Trois moves ex æquo au maximum : déterminer si les fréquences observées sont compatibles avec un tirage uniforme, sans présumer ce résultat.
+3. Même move et deux cibles ayant un score égal : isoler le départage intra-move.
+4. Deux moves différents et deux cibles, avec égalité croisée de couples : distinguer le classement des couples du classement des moves seuls.
+5. Modifier uniquement l'ordre de présentation des moves/cibles : vérifier un éventuel biais d'énumération.
+6. Deux acteurs IA alliés disposant chacun de plusieurs options : déterminer si les sélections sont indépendantes ou coordonnées.
+7. Premier acteur mettant K.-O. une cible choisie par le second : observer si le second choix est conservé, annulé ou recalculé.
+8. Redirection ou changement d'état après sélection : établir si la cible est verrouillée ou réévaluée.
+9. Contrôler séparément le RNG des scores probabilistes et celui des égalités, sans supposer qu'ils partagent un flux.
+10. Vérifier la précédence entre sélection IA, scheduler de combat et résolution Gen 9 à partir d'une source/runtime faisant autorité.
+
+**Statut :** SOURCE_VERIFIED pour le principe « score maximal puis choix aléatoire en cas d'égalité » et pour l'évaluation des couples move-cible en double ; SOURCE_PARTIAL pour la portée exacte du tirage ; UNKNOWN pour son uniformité, son RNG, l'ordre d'énumération, la coordination des acteurs alliés et le scheduler d'exécution. Aucun ordre d'action, stratégie de départage déterministe ou modèle de simultanéité n'est inventé. Les probes ci-dessus sont documentaires/propositions de validation, non exécutées. Aucun code, fixture, benchmark ou test moteur créé/exécuté.
