@@ -1913,3 +1913,38 @@ Le moteur ne doit pas implémenter une seule famille « statut/setup/support ».
 7. agrégation avec score offensif et sélection cible/action.
 
 **Limites :** chiffres Run & Bun 1.07 uniquement ; guide non exhaustif et explicitement bogué sur certains checks ; aucune validation runtime ou transposition Sunset Arise. B5-DEC-01..09 restent OPEN.
+
+
+## 11.45 — Doubles : évaluation action-cible, coordination partenaire et divergence switch (22 décembre 2026)
+
+### A. Modèle d'évaluation
+Le guide Croven 1.07 et sa reprise Nuzlocke Atlas indiquent que l'IA calcule un score pour chaque capacité sur chaque cible possible, puis sélectionne le couple action + cible au score maximal. Les égalités sont départagées aléatoirement. Ce modèle ne donne pas une priorité universelle aux attaques de zone ou au soutien.
+
+### B. Interactions documentées
+- **Icy Wind / Electroweb :** en double, +1 supplémentaire dans le handler de réduction de vitesse ; si le move est déjà le meilleur dégât, il conserve le score standard de meilleure attaque au lieu de cumuler ce handler.
+- **Trop Kick / Skitter Smack et réductions garanties Atk/SpA :** si meilleur dégât, score standard ; sinon +6 si la cible n'a ni Contrary, Clear Body ni White Smoke et possède une attaque de la catégorie correspondante, sinon +5 ; +1 si le move est spread en double.
+- **Séisme / Magnitude :** +2 si partenaire épargné (non-grounded ou Magnet Rise plus rapide) ; -10 si partenaire touché et de type Feu/Poison/Électrik/Roche ; -3 si touché et autre type. Pas de pénalité si le partenaire est immunisé à Séisme.
+- **Shadow Sneak / Aqua Jet / Ice Shard :** score total +12 si super efficace sur le partenaire qui porte Weakness Policy.
+- **Fling :** +12 si l'effet augmente la vitesse du partenaire, qu'il porte Weakness Policy et que Fling est super efficace ; +9 si l'effet augmente sa vitesse sans la combinaison Weakness Policy + super efficace.
+- **Role Play :** +9 si le partenaire a Huge Power, Pure Power, Protean ou Tough Claws et que l'utilisateur n'en possède aucune ; sinon -20.
+- **Helping Hand / Follow Me :** base +6 ; inutilisables si le partenaire choisit aussi l'un de ces moves ou une capacité de statut.
+- **Coaching :** base +6 ; en double et partenaire sans Contrary, bonus selon les stages Atk et Def du partenaire jusqu'à +2 par stat, plus +1 avec probabilité ~80 % ; hors double ou partenaire Contrary : -20.
+- **Tailwind / Trick Room :** +9/+10 si l'utilisateur ou partenaire est plus lent qu'au moins un adversaire ; sinon +5. Trick Room déjà actif : -20.
+- **Fake Out :** +9 au premier tour de présence, si cible sans Shield Dust ni Inner Focus.
+- **Imprison :** +9 si l'adversaire partage au moins une capacité avec l'utilisateur ; sinon -20.
+- **Baton Pass :** +14 si un partenaire vivant peut recevoir le relais et si l'utilisateur est sous Substitute ou a un stage augmenté ; -20 si dernier Pokémon ; score 0 si aucun boost/Substitute mais receveur disponible.
+
+### C. Confrontation aux équipes Boss déjà transcrites
+- **RB-ENC-032 Juan Double :** Sneasler (Fake Out/Icy Wind), Keldeo (Coaching), Salamence (Tailwind), Glalie-Mega/Basculegion (Protect), Muddy Water/Blizzard. Couverture de vitesse, soutien, protection et spread.
+- **RB-ENC-039 Glacia Double :** trois porteurs de Trick Room, Blizzard, Dazzling Gleam, Glacial Lance et Room Service.
+- **RB-ENC-041 Drake Double :** Tailwind sur Suicune, Charizard et Salamence-Mega ; Heat Wave, Hyper Voice, Snarl, Breaking Swipe et écrans.
+- **RB-ENC-035 Phoebe Double :** Follow Me, Fake Out, Protect et Shadow Tag.
+Ces movesets établissent les branches à couvrir, pas leur exécution runtime.
+
+### D. Divergence documentaire sur le switch en double
+Une copie Scribd expose les conditions génériques de switch sans restriction explicite ; une autre précise que le switch normal ne s'applique qu'en simple, avec exceptions rares en double (ex. Perish Song). Statut **SOURCE_CONFLICT / runtime UNKNOWN** : ne pas implémenter de switch double standard sans clarification.
+
+### E. Exigences de reconstruction
+Le candidat doit être modélisé comme (acteur, capacité, cible, contexte partenaire, contexte terrain), puis filtré et scoré. Séparer cibles alliées/adverses, dégâts au partenaire et immunités, moves spread, synergies d'objet/capacité, coordination de soutien, contrôle de vitesse global, tie-break action-cible et switch double encore indéterminé.
+
+**Limites :** source descriptive, non exhaustive et non équivalente au code runtime. Scores propres à Run & Bun 1.07, non transposés automatiquement à Sunset Arise. B5-DEC-01..09 restent OPEN ; aucun code/test moteur exécuté.
