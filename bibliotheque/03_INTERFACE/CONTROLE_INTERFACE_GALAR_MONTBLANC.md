@@ -146,11 +146,27 @@ La palette `std_menu.pal` est une donnée de couleur issue du format source. Ne 
 
 Pour Sunset Arise, le menu commun devra être reconstruit avec navigation clavier/manette et tactile, états de focus/sélection cohérents, textes français et zones tactiles adaptées au téléphone. Ces images ne constituent pas à elles seules un système de menus complet.
 
+
+## Contrôle du HUD — présence des ressources dans le dépôt
+
+Septième lot : recherche d'une famille dédiée au HUD dans `assets/ui/galar/montmoguri/graphics/`.
+
+**Résultat du contrôle : aucun dossier HUD dédié n'est présent** parmi les familles graphiques importées (`bag`, `fonts`, `interface`, `map_popup`, `party_menu`, `pokemon_storage`, `summary_screen`, `text_window`, `types`). Le dossier `assets/ui/` ne contient actuellement que la branche `galar/` pour cette interface.
+
+Une ressource voisine existe dans `assets/ui/galar/montmoguri/graphics/map_popup/swsh.png` :
+- `swsh.png` : image de popup de carte, identifiée par son chemin et son nom. Elle peut être examinée pour un éventuel affichage contextuel de carte, mais ne doit pas être considérée comme un HUD d'exploration complet.
+
+**Décision :** ne pas déclarer le HUD Galar disponible ni validé. Il manque, dans l'inventaire actuel, des éléments identifiés pour l'affichage permanent en exploration : panneaux/indicateurs de zone, objectifs ou notifications, raccourcis d'actions, états contextuels et autres informations de jeu. Cette liste décrit les besoins à concevoir, pas des fichiers constatés dans le pack.
+
+Le HUD de Sunset Arise devra être conçu séparément pour l'écran de jeu, en tenant compte de la lisibilité mobile, du tactile, de la possibilité de masquer/réduire certains éléments et de la cohérence avec le pixel art retenu. La popup de carte reste un composant distinct.
+
+**Limite du contrôle :** recherche effectuée par inventaire des dossiers et fichiers du dépôt. Aucun élément de HUD n'a été visualisé, car aucune famille dédiée n'a été trouvée.
+
 ## Compatibilité technique
 
 | Format / famille | Résultat | Suite nécessaire |
 |---|---|---|
-| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC, résumé, dialogues et menu commun inventoriés sans inspection visuelle. | Examiner visuellement les PNG du PC, des wallpapers, du résumé, des dialogues et du menu commun : dimensions, transparence, découpage, qualité et cohérence. |
+| PNG | Ressources présentes ; 8 PNG du sac et 6 PNG de l'équipe inspectés visuellement. PC, résumé, dialogues et menu commun inventoriés sans inspection visuelle ; aucun dossier HUD dédié trouvé. | Examiner visuellement les PNG du PC, des wallpapers, du résumé, des dialogues, du menu commun et de la popup de carte : dimensions, transparence, découpage, qualité et cohérence. Concevoir séparément le HUD absent du pack. |
 | BIN | Données graphiques du moteur GBA source. | Ne pas charger directement dans navigateur/Android ; reconstruire ou convertir avec procédure documentée. |
 | PAL | Palettes de couleurs du moteur GBA source. | Extraire/reconstruire les couleurs dans le format de rendu du jeu. |
 | Sac / équipe / PC / résumé / dialogues / menu commun | Familles présentes ; sac et équipe inspectés visuellement, PC, résumé, dialogues et menu commun inventoriés par noms/chemins seulement. | Refaire logique et interactions dans notre interface ; terminer l'inspection visuelle. |
@@ -170,7 +186,7 @@ Conclusion technique : ressources graphiques utilisables comme références et s
 ## Contrôle restant avant validation finale
 
 1. Examiner visuellement les PNG restants, en commençant par le PC et ses wallpapers.
-2. Continuer les contrôles par écran : terminer l'inspection visuelle du PC, du résumé, des dialogues et du menu commun, puis contrôler le HUD.
+2. Continuer les contrôles par écran : terminer l'inspection visuelle du PC, du résumé, des dialogues, du menu commun et de la popup de carte ; définir le HUD séparément, car aucun dossier dédié n'a été trouvé.
 3. Déterminer précisément quelles planches sont conservées, adaptées ou écartées.
 4. Reconstituer les composants nécessaires sans dépendre du moteur GBA.
 5. Vérifier les écrans sur téléphone : lisibilité, zones tactiles et pixel-perfect scaling.
@@ -178,6 +194,6 @@ Conclusion technique : ressources graphiques utilisables comme références et s
 
 ## Statut
 
-**RÉFÉRENCE GALAR RETENUE — SAC ET MENU ÉQUIPE INSPECTÉS VISUELLEMENT — PC, RÉSUMÉ, DIALOGUES ET MENU COMMUN INVENTORIÉS MAIS PAS ENCORE INSPECTÉS VISUELLEMENT — HUD ET VALIDATION FINALE EN ATTENTE.**
+**RÉFÉRENCE GALAR RETENUE — SAC ET MENU ÉQUIPE INSPECTÉS VISUELLEMENT — PC, RÉSUMÉ, DIALOGUES, MENU COMMUN ET POPUP DE CARTE INVENTORIÉS SANS VALIDATION VISUELLE — AUCUN HUD DÉDIÉ TROUVÉ DANS LE PACK — HUD À CONCEVOIR SÉPARÉMENT.**
 
 Ce rapport ne certifie pas que chaque élément graphique est validé pour le jeu final.
