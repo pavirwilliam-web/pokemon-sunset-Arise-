@@ -63,6 +63,25 @@ Les 8 PNG de ce sous-dossier ont été visualisés :
 
 Contrôle effectué : 8 PNG sur les 71 PNG du pack. Il s'agit d'un premier contrôle visuel ciblé, pas d'une validation complète du sac ni du pack entier.
 
+
+## Contrôle visuel ciblé — menu de l'équipe
+
+Deuxième lot ouvert directement depuis le dépôt : `assets/ui/galar/montmoguri/graphics/party_menu/swsh/`.
+
+Les 6 PNG de ce sous-dossier ont été visualisés :
+| Fichier | Observation visuelle | Décision provisoire |
+|---|---|---|
+| `held_item_info.png` | Petit bandeau graphique d'information sur l'objet tenu. | Candidat utile ; le texte et les données seront rendus par l'interface du jeu. |
+| `hold_icons.png` | Petite planche d'icônes associées aux objets tenus/états. | Candidat à conserver ; vérifier chaque symbole et sa lisibilité à l'échelle téléphone. |
+| `message_window.png` | Élément de cadre/fenêtre de message. | Candidat utile comme référence de cadre ; reconstruire le panneau et son texte dans notre UI. |
+| `move_types.png` | Planche verticale d'icônes de types associées aux capacités. | Candidat utile ; vérifier la correspondance complète avec les types retenus et la lisibilité en petit format. |
+| `select_frame.png` | Éléments de cadre/état de sélection des cases. | Candidat utile ; adapter les états sélectionné, focus et tactile. |
+| `tiles.png` | Planche de tuiles avec fragments de cadres et éléments d'interface. | À conserver comme matière première ; découpage et assemblage à reconstruire. |
+
+**Bilan de ce lot :** les PNG donnent des composants visuels pour les cases, la sélection, les objets tenus, les types de capacités et les fenêtres. Ils ne constituent pas à eux seuls un écran d'équipe complet affichant six Pokémon. Les sprites, noms, niveaux, PV, statuts et interactions devront être alimentés et rendus par le jeu à partir des données Pokémon déjà centralisées. Les 7 fichiers BIN du dossier ne sont pas validés par cette inspection visuelle et ne doivent pas être chargés directement dans la version web/Android.
+
+Contrôle effectué : 6 PNG sur les 6 PNG du dossier équipe. Ce contrôle est visuel et ciblé ; il ne certifie pas encore la composition finale de l'écran ni les dimensions tactiles.
+
 ## Compatibilité technique
 
 | Format / famille | Résultat du contrôle | Suite nécessaire |
@@ -86,7 +105,7 @@ Contrôle effectué : 8 PNG sur les 71 PNG du pack. Il s'agit d'un premier contr
 
 ## Contrôle restant avant validation finale
 
-1. Examiner visuellement les 63 PNG restants (dimensions, spritesheets, couleurs, transparence, qualité et cohérence).
+1. Examiner visuellement les 57 PNG restants (dimensions, spritesheets, couleurs, transparence, qualité et cohérence).
 2. Continuer les contrôles par écran : sac, équipe, PC, résumé, dialogues, menu commun et HUD.
 3. Déterminer précisément quelles planches sont conservées, adaptées ou écartées.
 4. Reconstituer les composants nécessaires sans dépendre du moteur GBA.
@@ -95,6 +114,6 @@ Contrôle effectué : 8 PNG sur les 71 PNG du pack. Il s'agit d'un premier contr
 
 ## Statut
 
-**RÉFÉRENCE GALAR RETENUE — 8 PNG DU SAC EXAMINÉS — VALIDATION FINALE ET ADAPTATION WEB/MOBILE EN ATTENTE.**
+**RÉFÉRENCE GALAR RETENUE — 8 PNG DU SAC ET 6 PNG DU MENU ÉQUIPE EXAMINÉS — VALIDATION FINALE ET ADAPTATION WEB/MOBILE EN ATTENTE.**
 
 Ce rapport ne certifie pas que chaque élément graphique est validé pour le jeu final.
