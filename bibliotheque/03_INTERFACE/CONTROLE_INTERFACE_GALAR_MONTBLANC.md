@@ -652,3 +652,38 @@ Les deux autres PNG communs (category_icons.png et status_icons.png) avaient dé
 Les fiches `gen8/dialogues/README.md` et `gen8/menus/README.md` ont été mises à jour et relues après enregistrement. Les observations ne valident ni l'assemblage complet, ni les comportements, ni le portage navigateur/Android. La démonstration Message Box reste non accessible et n'est pas déclarée vue.
 
 **État de cette passe :** 4 composants PNG supplémentaires ouverts (1 fragment de dialogue et 3 composants communs) ; aucune ressource source modifiée ; aucun moteur ni prototype commencé.
+
+## Audit technique complémentaire — fichiers BIN et palettes PAL
+
+L'arborescence réelle de `assets/ui/galar/montmoguri/graphics/` a été relue via l'API GitHub, sous-dossier par sous-dossier. L'inventaire historique de 122 fichiers se répartit en **71 PNG, 48 BIN et 3 PAL** (112 362 octets au total).
+
+### Répartition des données non-PNG
+
+Les 48 BIN se répartissent ainsi :
+- sac : 5 BIN (`bg2`, `bg3`, `frame_money`, `frame_price`, `party_slots`) ;
+- équipe : 7 BIN (`ability_box`, `bg_main`, `bg_scroll`, `move`, `move_empty`, `slot`, `slot_empty`) ;
+- PC : 4 BIN (`bg1`, `bg2`, `choose_box_menu`, `mon_info`) ;
+- wallpapers PC : 20 BIN associés aux 20 PNG de fonds ;
+- résumé : 11 BIN (`bg2`, `bg3`, `box_ability`, `box_dynamax`, `box_held_item` et six données de pages) ;
+- fenêtre de texte : 1 BIN (`message_box.bin`).
+
+Total : 28 BIN de données d'interface + 20 BIN de wallpapers = 48 BIN. Ces fichiers sont conservés comme sources et ne sont pas considérés comme des images autonomes. Leur interprétation dépend des formats, indexations, tiles, tilemaps et conventions du moteur source. Leur contenu ne doit pas être injecté directement dans le navigateur ou Android.
+
+### Palettes PAL ouvertes et contrôlées
+
+Les trois fichiers PAL ont été lus :
+- `interface/std_menu.pal` ;
+- `pokemon_storage/swsh/markings.pal` ;
+- `summary_screen/swsh/markings.pal`.
+
+Chacun utilise le format texte **JASC-PAL**, version `0100`, avec 16 entrées RGB. Les deux palettes de marquages PC/résumé sont proches mais pas identiques : leurs premières entrées et certaines valeurs diffèrent. Il faut donc conserver leur association au module source au lieu de les fusionner arbitrairement. Les palettes peuvent être converties en données RGB/JSON/CSS de façon contrôlée, mais seulement après confirmation de leur indexation et de la manière dont les pixels PNG/BIN les référencent.
+
+### Conséquences pour le portage web / Android
+
+1. Les PNG autonomes restent les sources graphiques les plus directement réutilisables, sous réserve de découpage et d'assemblage.
+2. Les 48 BIN nécessitent une analyse de format et une conversion explicite ; aucune compatibilité directe n'est validée.
+3. Les 3 PAL sont lisibles comme palettes JASC à 16 couleurs, mais leur liaison aux ressources et leurs index doivent être conservés.
+4. Ne pas convertir ou supprimer les originaux ; générer plus tard des sorties dérivées versionnées, avec script reproductible et rapport de validation.
+5. Les tests devront comparer le rendu converti au rendu de référence, vérifier transparence, index couleur, dimensions, répétition des tuiles et netteté pixel art sur mobile.
+
+**Statut :** inventaire des 122 fichiers recoupé par familles ; les 3 PAL ont été lus et identifiés ; les 48 BIN sont classés par module. Aucun convertisseur, aucune intégration et aucun prototype n'ont été lancés pendant cet audit.
