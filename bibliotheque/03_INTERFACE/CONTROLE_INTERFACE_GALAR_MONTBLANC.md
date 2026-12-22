@@ -687,3 +687,49 @@ Chacun utilise le format texte **JASC-PAL**, version `0100`, avec 16 entrées RG
 5. Les tests devront comparer le rendu converti au rendu de référence, vérifier transparence, index couleur, dimensions, répétition des tuiles et netteté pixel art sur mobile.
 
 **Statut :** inventaire des 122 fichiers recoupé par familles ; les 3 PAL ont été lus et identifiés ; les 48 BIN sont classés par module. Aucun convertisseur, aucune intégration et aucun prototype n'ont été lancés pendant cet audit.
+
+## Mesure des tailles des BIN/PAL — contrôle de structure
+
+Les tailles octet par octet ont été recoupées depuis les métadonnées GitHub pour les **48 BIN et 3 PAL**. Cette passe affine le classement sans prétendre décoder les formats binaires.
+
+### BIN de 2 048 octets
+
+Les fichiers de 2 048 octets sont :
+- Sac : `bg2.bin`, `bg3.bin` ;
+- Équipe : `bg_main.bin`, `bg_scroll.bin` ;
+- PC : `bg1.bin`, `bg2.bin` ;
+- Wallpapers PC : les 20 fichiers BIN, de `base.bin` à `water.bin` ;
+- Résumé : `bg2.bin`, `bg3.bin`, `page_battle_moves.bin`, `page_conditions.bin`, `page_contest_moves.bin`, `page_info.bin`, `page_memo.bin`, `page_skills.bin`.
+
+Ces tailles régulières suggèrent des blocs de données graphiques structurés, mais la taille seule ne permet pas d'affirmer s'il s'agit de tilemaps, de données compressées ou d'une autre structure. Il faudra examiner le format source et les fonctions de chargement avant de définir un convertisseur.
+
+### BIN de tailles particulières
+
+| Famille | Fichier | Taille |
+|---|---|---:|
+| Sac | `frame_money.bin` | 36 octets |
+| Sac | `frame_price.bin` | 50 octets |
+| Sac | `party_slots.bin` | 144 octets |
+| Équipe | `ability_box.bin` | 52 octets |
+| Équipe | `move.bin`, `move_empty.bin` | 28 octets chacun |
+| Équipe | `slot.bin`, `slot_empty.bin` | 42 octets chacun |
+| PC | `choose_box_menu.bin` | 72 octets |
+| PC | `mon_info.bin` | 4 096 octets |
+| Résumé | `box_ability.bin` | 200 octets |
+| Résumé | `box_dynamax.bin` | 80 octets |
+| Résumé | `box_held_item.bin` | 280 octets |
+| Dialogue | `message_box.bin` | 84 octets |
+
+Les petits fichiers peuvent représenter des métadonnées ou des arrangements de tuiles, mais cela reste une hypothèse jusqu'à lecture du code de chargement d'origine. `mon_info.bin` fait 4 096 octets ; il ne doit pas être assimilé à une image autonome sur la seule base de sa taille.
+
+### Palettes
+
+| Fichier | Taille |
+|---|---:|
+| `interface/std_menu.pal` | 180 octets |
+| `pokemon_storage/swsh/markings.pal` | 161 octets |
+| `summary_screen/swsh/markings.pal` | 154 octets |
+
+Les tailles des fichiers PAL diffèrent, même si les palettes de marquages ont le même nombre d'entrées déclaré dans leur format texte. Conserver leurs octets originaux et leur association aux modules ; ne pas normaliser ni fusionner avant vérification des valeurs et de leur utilisation.
+
+**Conclusion technique :** inventaire et tailles des 51 fichiers non-PNG (48 BIN + 3 PAL) mesurés. Les familles de 2 048 octets sont identifiées comme candidats à analyse de structures graphiques, mais aucun format interne n'est déclaré décodé. Le prochain vrai prérequis est de consulter le chargeur et les définitions de données de la source Montmoguri/pokeemerald-expansion pour établir les formats, puis d'écrire des tests de conversion sur des échantillons. Aucune conversion n'est lancée à ce stade.
