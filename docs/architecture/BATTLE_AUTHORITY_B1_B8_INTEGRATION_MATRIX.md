@@ -323,3 +323,101 @@ These identifiers are candidates for future CR-10/BA-GAME expansion. Existing ID
 **Runtime/implementation still unproven:** Gen V intermediate precision/rounding parity; formula order; per-KO cap placement; KO chronology integration; atomic/idempotent application of EXP/EV/currency/items; level-up side effects and result retry; no simulator or persistence execution has been performed by IA2.
 
 **Conclusion:** B4 is more complete arithmetically than a simple placeholder, but its reserve policy still contains explicit owner proposals. BA-GAME-05–07 are representative documentary coverage, not exhaustive conformance. BA-06 remains partial and P2.10 remains open. No code, executable test, POC, benchmark, simulator integration or practical validation was performed.
+
+
+## 12. B5 adversary AI audit — Run & Bun 1.07, calculation trace and profile separation (22 December 2026)
+
+### 12.1 Source baseline and scope
+
+B5 source pinned for this audit: `docs/battle/GEN9_ADVENTURE_OPPONENT_AI.md`, blob `9a4405f87b0b355f175fcf847d5c68b57ac16870`. Supporting P2 documents reviewed: tactical decision matrix, Run & Bun comparative calibration, fixture crosswalk, information-access matrix, scoring/calculation trace and the P1.11 owner decision brief.
+
+The Run & Bun guide is explicitly non-exhaustive and may contain errors or omissions. It is documentary evidence of published behavior, not source code, runtime observation or a benchmark. Its documented knowledge of the player's complete team is not transferable to Sunset Arise by default. Sunset Arise remains Gen 9 and must only reproduce branches whose move, ability, item, form and battle conditions actually exist in its approved content.
+
+### 12.2 Reconstructed decision pipeline and score arithmetic
+
+The source documents a layered evaluator, not one universal weight:
+1. construct legal/usable action candidates and remove inapplicable actions;
+2. calculate damage rolls for ordinary offensive candidates and evaluate each move-target pair in doubles;
+3. identify the maximum-damage move(s);
+4. apply the reported best-damage branch (+6 at about 80% / +8 at about 20%);
+5. evaluate KO separately and add the reported KO layer (+3 for a slower KO; +6 for a faster KO, including the guide's priority exception);
+6. apply eligible move-, ability-, item-, target- and format-specific modifiers/penalties;
+7. select a maximum-scoring candidate; documented action-score ties are randomized.
+
+The resulting generic arithmetic is:
+| Case | Layer composition reported | Total |
+|---|---:|---:|
+| Best damage, no KO | +6 / +8 | +6 / +8 |
+| Slower KO | (+6 / +8) + 3 | +9 / +11 |
+| Faster KO | (+6 / +8) + 6 | +12 / +14 |
+| Eligible KO-triggered ability | prior total +1 | conditional |
+
+These totals must not be re-added as if the KO component were still separate. The guide also reports special branches that bypass the ordinary damage roll or add their own score, and probabilistic non-offensive branches. A faithful documentary trace must therefore retain branch identity, conditions, probability, order and additive-versus-total semantics; replacing these with expected-value averages would erase behavior the guide describes.
+
+The recovery routine is a distinct decision sub-algorithm, not merely a heal score: the published guide reports poison-toxic rejection, projected damage-versus-heal checks, speed-dependent HP bands and probabilistic outcomes, followed by separate action scoring. Exact boundary inclusivity, rounding, RNG independence/reuse and some evaluation order are not established by the guide and must remain explicitly unknown.
+
+### 12.3 Three distinct decision mechanisms
+
+The comparative documents establish that these must not be collapsed:
+- **Action scoring:** rank legal move/action-target candidates using layered tactical scores.
+- **Post-KO replacement:** separate discrete switch-in ranking (documented range -1 to +5) with its own tie/order behavior.
+- **Voluntary switch:** a separate pre-filter/eligibility policy followed by replacement evaluation; the guide reports thresholds/probabilities, but these are not approved Sunset Arise rules.
+
+Doubles additionally require joint consideration of actor/target combinations and partner effects. The battle engine remains authoritative for legality, action order, damage and resolution; AI scoring cannot override it.
+
+### 12.4 Two requested profiles — separation contract
+
+| Dimension | Less difficult, Run & Bun-inspired | Run & Bun 1.07 faithful target |
+|---|---|---|
+| Shared foundation | Same legal-candidate pipeline, information boundary and battle authority. | Same legal-candidate pipeline, information boundary and battle authority. |
+| Tactical breadth | A deliberately reduced set of documented decision families; exact subset is a P1 choice. | All documented and applicable branches that can be supported by Sunset Arise's approved Gen 9 content. |
+| Scoring | Simplified scoring policy; no numerical weights selected by IA2. | Reproduce published score layers, conditions and probabilities where evidence is sufficient; no unsupported branch is guessed. |
+| Post-KO / voluntary switch | May be simplified only by explicit P1 decision. | Separate Run & Bun-style routines, if approved and applicable; not merged into action score. |
+| Information | Visible/revealed/explicitly authorized data only. | Same default privacy boundary; full-team knowledge requires explicit owner-approved scouting authorization and scoped fields. |
+| Fidelity claim | “Inspired” only; not a runtime clone. | “Faithful to the published 1.07 documentation for supported branches” until runtime evidence exists; never claim exact runtime equivalence from the guide alone. |
+
+The existing P1.11 brief's nine B5 decisions remain open: inspired-profile definition; fidelity scope; offensive values; non-offensive values; Post-KO routine; species bonuses; voluntary switch policy; doubles switch policy; tie-breaking/reproducibility. P1-11-A/B (team knowledge and scouting scope) remain separate owner gates. IA2 does not choose weights, thresholds, probabilities, species bonuses, branch subsets or scouting policy.
+
+### 12.5 Information boundary and privacy audit
+
+The current allow-list design is coherent with the intended two-profile split:
+- own encounter data and currently visible/revealed battle state may be used;
+- player moves, abilities and held items may be remembered only after actual reveal;
+- exact hidden stats, EV/IV/nature, unseen bench, bag inventory, unrevealed moves/abilities/items, unresolved player commands, RNG seed and future events remain unavailable by default;
+- historical revealed facts may be reused only when present in an authorized event history; retention duration and scope are not yet decided;
+- scouting requires encounter-scoped authorization with field list, provenance, activation time, validity and target profile.
+
+**Audit finding:** the more faithful profile cannot silently inherit Run & Bun's omniscience. Fidelity is subordinate to Sunset Arise's approved information policy and game rules. A profile that uses only authorized information must be described as adapted where the external guide assumes hidden information.
+
+### 12.6 Coverage gaps and candidate conformance cases
+
+The reviewed crosswalk and fixture pack already identify representative B5 coverage, but do not yet provide an executable or complete branch-by-branch oracle. The following candidate families should remain non-normative until P1 approves their expected behavior and the source/content gates are met:
+
+| Candidate family | Minimum assertion | Blocking evidence / decision |
+|---|---|---|
+| Offensive layer composition | Distinguish best-damage +6/+8, slower/faster KO layers, eligible ability bonus and avoid double addition. | P1-11 scoring approval; exact RNG trace. |
+| Multiple max-damage moves | All qualifying tied maximum-damage moves receive only the source-defined treatment. | Source wording and reproducible random branch. |
+| Damage-roll / KO boundary | Preserve the selected damage roll, target HP, speed and priority conditions. | Gen 9 calculator/runtime adapter and source-derived vectors. |
+| Special-move branches | Distinguish fixed score, total special score, additive modifier and exclusion from ordinary damage scoring. | Approved move/ability/form roster and source branch mapping. |
+| Probabilistic status / support | Record branch probability and each condition without averaging away outcomes. | P1 branch subset and deterministic test RNG contract. |
+| Recovery decision tree | Exercise toxic, projected heal, speed, HP boundaries and subsequent score separately. | Exact boundary interpretation, rounding and RNG sequence. |
+| Post-KO replacement | Validate each legal reserve against the separate discrete score and tie behavior. | P1-11-DEC-05 and complete post-KO source/crosswalk. |
+| Voluntary switch | Validate eligibility pre-filter independently from replacement ranking. | P1-11-DEC-07; thresholds/probabilities not approved. |
+| Doubles joint action | Evaluate legal action-target pairs and partner interactions without reading hidden commands. | B2 scheduler and P1-11-DEC-08. |
+| Revealed-information retention | Previously revealed move/ability/item remains usable only within approved history scope. | P1-11-A/B and retention policy. |
+| Profile differential | Same input and information projection, distinct versioned profile parameters, explainable choice delta. | P1 definition of “inspired” and approved faithful scope. |
+| Replay / tie reproducibility | Reproduce score components and selected tie branch without exposing seed to AI. | Authoritative RNG ownership and trace schema. |
+
+Existing IDs and fixtures remain authoritative for their current assertions; this table does not silently promote candidate IDs or create normative expected results.
+
+### 12.7 Exit assessment
+
+**Documentary baseline present:** legal-action pipeline; broad tactical families; layered offensive scoring trace; representative special-move and non-offensive branches; separate recovery, Post-KO and voluntary-switch treatments; doubles action-target evaluation; conservative information allow-list; two-profile owner brief.
+
+**Still owner-dependent:** all nine B5 profile/scoring/switch decisions and P1-11-A/B scouting decisions; exact inspired subset; faithful scope; branch applicability to final roster/content; tie policy.
+
+**Still source-dependent:** ambiguities in the non-exhaustive guide, secondary-copy divergences, exact probability/RNG order, boundary inclusivity, rounding and any undocumented runtime branches.
+
+**Still data/engine-dependent:** approved move/ability/item/form roster; Gen 9 damage calculator adapter; authoritative RNG and replay contract; B2 scheduler; reveal-event history and retention; executable fixtures and benchmark methodology.
+
+**Disposition:** B5 is documentarily decomposed but not calibrated or validated. P2.10 remains engaged; BA-06 remains partial. No weights, thresholds or behaviors were approved by IA2. No code, test execution, POC, benchmark, simulator integration or runtime fidelity claim was made.
