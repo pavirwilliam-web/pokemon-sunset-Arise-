@@ -606,3 +606,13 @@ La fiche `gen8/menus/README.md` consigne maintenant le contrôle de `assets/ui/g
 - Fiche dialogues : fragments PNG et adaptation tactile documentés ; la démonstration Message Box reste identifiée mais non inspectée visuellement.
 - Les captures de démonstration Montmoguri non accessibles ne sont toujours pas considérées comme vues.
 - Aucun asset source n'a été modifié ; aucun moteur ni prototype navigateur/Android n'a été commencé.
+
+## Mise à jour — inspection visuelle des ressources typographiques
+
+Les cinq PNG de `assets/ui/galar/montmoguri/graphics/fonts/` ont été récupérés depuis le dépôt et ouverts individuellement : deux petites planches de flèches descendantes et trois atlas de glyphes latins/chiffres de largeurs différentes.
+
+Les atlas montrent des lettres, chiffres, ponctuation, symboles et plusieurs caractères accentués. Les variantes `narrow` et `narrower` sont visiblement plus condensées. Cette inspection confirme l'existence de ressources typographiques pixelisées, mais pas une police complète prête à l'emploi : la table de glyphes, les métriques, l'espacement et la couverture exhaustive du français restent à relever. Les deux planches de flèches ne sont pas déclarées animées ; leur fonction exacte reste à confirmer.
+
+La fiche `gen8/polices/README.md` a été complétée avec les observations, les exigences françaises et les contrôles de compatibilité navigateur/Android.
+
+**État de cette passe :** popup de carte documentée sans lui imposer de fonction non prouvée ; 5 PNG typographiques inspectés et documentés ; les ressources sources restent inchangées. Aucun moteur ni prototype web/Android commencé.
