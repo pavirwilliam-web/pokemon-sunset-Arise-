@@ -563,3 +563,59 @@ Le fichier `battle_planner_logic.js` expose un calcul `scoreAISwitchIn` reprenan
 4. **Pas d'autorité fonctionnelle déplacée :** ce recoupement n'approuve aucun coefficient, seuil, connaissance de l'équipe adverse, comportement de switch ou politique RNG pour Sunset Arise. P1 garde ces arbitrages.
 
 **Statut :** inspection statique de code et documentation communautaires ; aucun exécutable du calculateur n'a été lancé ; aucune comparaison runtime Run & Bun n'a été effectuée ; aucune fixture Sunset Arise n'a été exécutée.
+
+## 13. Audit arithmétique des couches et trace de branches — 22 décembre 2026
+
+Cette section transforme les valeurs déjà transcrites en vecteurs de vérification lisibles. Elle vérifie les additions et les sémantiques « additif » versus « total spécial » ; elle ne résout pas les ambiguïtés de la source.
+
+### 13.1 Vecteurs arithmétiques vérifiables
+
+| ID documentaire | Préconditions strictes | Composantes rapportées | Total à vérifier |
+|---|---|---:|---:|
+| CALC-OFF-01 | Move ordinaire meilleur dégât, sans K.-O. | +6 (80 %) ou +8 (20 %) | +6 / +8 |
+| CALC-OFF-02 | Même branche, K.-O. lent | +6/+8 puis +3 | +9 / +11 |
+| CALC-OFF-03 | Même branche, K.-O. rapide ou égalité vitesse selon le guide | +6/+8 puis +6 | +12 / +14 |
+| CALC-OFF-04 | K.-O. lent avec talent de boost admissible | +6/+8 +3 +1 | +10 / +12 |
+| CALC-OFF-05 | K.-O. rapide avec talent de boost admissible | +6/+8 +6 +1 | +13 / +15 |
+| CALC-SP-01 | Pursuit K.-O., IA plus lente | +10 Pursuit +3 K.-O. lent | +13 avant couche meilleur dégât éventuelle |
+| CALC-SP-02 | Pursuit non-K.-O., cible sous 40 %, branche probabiliste | +8 dans 50 % des évaluations, sinon 0 | +8 / 0 spécial |
+| CALC-SP-03 | Fell Stinger K.-O., Attaque non max, IA rapide | total spécial +21 (80 %) / +23 (20 %) | +21 / +23, sans addition générique automatique |
+| CALC-SP-04 | Fell Stinger K.-O., Attaque non max, IA lente | total spécial +15 (80 %) / +17 (20 %) | +15 / +17, sans addition générique automatique |
+| CALC-SP-05 | Relic Song, Meloetta forme de base | +10 spécial, K.-O. générique potentiellement séparé | +10 avant K.-O. |
+| CALC-SP-06 | Rollout | score fixe +7 ; exclusions génériques documentées | +7 |
+| CALC-SP-07 | Future Sight | +8 ou +6 spécial, K.-O. générique potentiellement séparé | +8 / +6 avant K.-O. |
+
+Les totaux +10/+12 et +13/+15 sont de simples additions des composantes explicitement décrites. Ils ne démontrent pas la fréquence d'application du talent ni l'ordre runtime des tirages.
+
+### 13.2 Distribution probabiliste : conserver les issues, pas seulement la moyenne
+
+Pour le seul choix documenté +6 à 80 % / +8 à 20 %, l'espérance arithmétique serait 6 × 0,8 + 8 × 0,2 = 6,4. 6,4 n'est pas un score documenté par Run & Bun. La trace doit conserver les deux issues et leurs probabilités ; la moyenne ne peut remplacer la distribution, notamment lorsque plusieurs actions sont comparées ou que les tirages sont corrélés/réutilisés.
+
+Même principe pour les branches +8/0 à 50/50, +7/0, soins 50/50 ou 75/25 : ne pas convertir en score fractionnaire ni supposer l'indépendance entre évaluations.
+
+### 13.3 Sémantique des scores : contrôle anti-double-addition
+
+Chaque composante future doit être étiquetée comme BASE (score de base), ADDITIVE (bonus/pénalité cumulable), TOTAL_OVERRIDE (total spécial), EXCLUSION (bloque une couche générique) ou CONDITIONAL_UNKNOWN (source insuffisante).
+
+- Pursuit +10 et Future Sight +6/+8 sont décrits comme spéciaux additifs dans leurs branches.
+- Fell Stinger +21/+23 ou +15/+17 est libellé « score total » ; ne pas ajouter automatiquement meilleur dégât et K.-O.
+- Rollout +7 exclut les vérifications génériques indiquées.
+- Explosion et Final Gambit : barème spécial complet non établi par la source consultée ; valeur inconnue, et non zéro.
+- Les attaques de piégeage ont leur propre traitement de meilleur dégât +6/+8 ; éviter le doublon avec le bonus standard.
+
+### 13.4 Frontières numériques non résolues
+
+| Sujet | Frontière ou ambiguïté | À conserver |
+|---|---|---|
+| PV / soin | sous 40 %, 50 %, 66 %, 70 %, 85 % et PV max | opérateur strict/inclusif et arrondi des PV non uniformément démontrés |
+| Sacrifice | sous 10 %, 33 %, 66 % PV | égalités exactes non définies |
+| Toxic | cible au-dessus de 20 % PV | valeur exacte 20 % et arrondi non prouvés |
+| Vitesse | égalité favorable à l'IA pour le K.-O. selon le guide | ne pas généraliser aux autres routines |
+| Post-KO | plus rapide / plus lent | transcription secondaire et calculateur divergent sur certains opérateurs |
+| RNG | probabilités multiples dans un même move | ordre, indépendance, portée et réutilisation inconnus |
+
+### 13.5 Conditions minimales d'une trace numérique exploitable
+
+Une fixture future doit conserver l'état complet (move, cible, partenaire, forme, talent, objet, statuts, stages, météo/terrain, vitesses effectives, priorité et historique), le calcul de dégâts, l'admissibilité des branches, chaque tirage RNG avec provenance, les composantes étiquetées, le score final, les concurrents et le départage. La seed de résolution ne doit jamais être visible par l'IA.
+
+Conclusion : les additions ci-dessus sont cohérentes avec les composantes textuelles explicites. Cela ne démontre ni l'exhaustivité du guide, ni l'identité du calcul runtime, ni la compatibilité Gen 9. Vecteurs documentaires candidats uniquement ; aucune fixture exécutée ou approuvée par P1.
