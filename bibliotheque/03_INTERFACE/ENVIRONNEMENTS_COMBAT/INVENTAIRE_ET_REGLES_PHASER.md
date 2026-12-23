@@ -34,7 +34,7 @@ Les totaux sont des fichiers directement présents dans chacun des dossiers list
 
 ## Recherche du cristal d'overworld pour les antres de Méga Férox
 
-Le fichier `Teracristal.png` du dossier EBDX `Battlebacks/battlebg/` a été supprimé du dépôt et retiré de la sélection : son emplacement indiquait un usage de décor de combat, pas un objet de carte. La recherche continue dans les ressources d'overworld de Re:Union DX. Première piste repérée : `assets/reunion-dx/library/Graphics/Characters/Terapagos_Stone.png`, dans le dossier des sprites d'événements/personnages. Son nom en fait un candidat pertinent à examiner visuellement, mais son identité exacte et son adéquation avec le cristal/point d'accès recherché ne sont pas encore confirmées. Voir `../OVERWORLD/RECHERCHE_CRISTAL_MEGA_FEROX.md`. Aucun système de Teracristallisation ne sera ajouté au jeu.
+Le fichier `Teracristal.png` du dossier EBDX `Battlebacks/battlebg/` a été supprimé du dépôt et retiré de la sélection : son emplacement indiquait un usage de décor de combat, pas un objet de carte. La recherche continue dans les ressources d'overworld de Re:Union DX. Première piste examinée : `assets/reunion-dx/library/Graphics/Characters/Terapagos_Stone.png`. L'inspection montre une petite icône de pierre, pas une structure d'overworld adaptée au point d'accès. Elle n'est donc pas retenue pour les antres. Voir `../OVERWORLD/RECHERCHE_CRISTAL_MEGA_FEROX.md` pour la suite de la recherche. Aucun système de Teracristallisation ne sera ajouté au jeu.
 
 ## Contrat d'adaptation Phaser
 
