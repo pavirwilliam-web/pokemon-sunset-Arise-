@@ -57,7 +57,15 @@ def main() -> int:
         if not root.exists():
             continue
         for source in root.rglob("*"):
-            if not source.is_file() or any(part.lower() in SKIP_DIRS for part in source.parts):
+            if not source.is_file():
+                continue
+            # Check only paths relative to the scanned root. Absolute runner paths
+            # commonly contain /tmp/, which must not suppress every source file.
+            try:
+                relative_parts = source.relative_to(root).parts
+            except ValueError:
+                relative_parts = source.parts
+            if any(part.lower() in SKIP_DIRS for part in relative_parts):
                 continue
             if source.suffix.lower() not in TEXT_EXTENSIONS:
                 continue
