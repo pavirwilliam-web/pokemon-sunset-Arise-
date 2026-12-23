@@ -282,7 +282,7 @@
     {
       "source_path": "Graphics/Transitions/League_Ground_Bg.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/League_Ground_Bg.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/League_Ground_Bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/League_Ground_Bg.png",
       "family": "Graphics/Transitions",
       "size": 10061,
       "sha256": "2d9f33e69f676967012d3fc77da3fa9c6b782da1adbf382f4b911e5e4f974cd9"
@@ -290,7 +290,7 @@
     {
       "source_path": "Graphics/Transitions/League_Ground_Logo.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/League_Ground_Logo.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/League_Ground_Logo.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/League_Ground_Logo.png",
       "family": "Graphics/Transitions",
       "size": 4977,
       "sha256": "2e5747476f70a48d57494be95e74d1aac6c790c52341e6e9ab5d3b14729ff1fc"
@@ -690,7 +690,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_ENTRENADOR_Berto.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_ENTRENADOR_Berto.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_ENTRENADOR_Berto.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_ENTRENADOR_Berto.png",
       "family": "Graphics/Transitions",
       "size": 106935,
       "sha256": "89d75fd655c3912abdacba57450eede89a1f8bcacdc3e49eabdd3657a8b00904"
@@ -698,7 +698,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_ENTRENADOR_Paul.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_ENTRENADOR_Paul.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_ENTRENADOR_Paul.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_ENTRENADOR_Paul.png",
       "family": "Graphics/Transitions",
       "size": 106935,
       "sha256": "b292c2566c03ec0a033622d654b3c741b1b9f31a0cd80fa13458afd006f574bb"
@@ -706,7 +706,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_ENTRENADOR_Roxy.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_ENTRENADOR_Roxy.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_ENTRENADOR_Roxy.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_ENTRENADOR_Roxy.png",
       "family": "Graphics/Transitions",
       "size": 106935,
       "sha256": "75750f35e1f4d0f956dc75b5e3d9acec7f3ee46d8d264cff51684b126624ebf0"
@@ -714,7 +714,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_ALISTAIR.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_ALISTAIR.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_ALISTAIR.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_ALISTAIR.png",
       "family": "Graphics/Transitions",
       "size": 26398,
       "sha256": "0b0e694f94efede7a8fd01b5c5e726a0bf45c862969a115ebf4f778284ee46d5"
@@ -722,7 +722,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_BASILIO.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_BASILIO.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_BASILIO.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_BASILIO.png",
       "family": "Graphics/Transitions",
       "size": 22373,
       "sha256": "e87c94aa2a6362171a5d7799cae6367ac1e29715c41af1aee6e39425fafb89da"
@@ -730,7 +730,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_BEA.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_BEA.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_BEA.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_BEA.png",
       "family": "Graphics/Transitions",
       "size": 18134,
       "sha256": "1e10a6c7aeec5ec4f643c3d2df76fbb0c35f3ec5eb36adcd6b428a708c975a30"
@@ -738,7 +738,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_CATHY.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_CATHY.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_CATHY.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_CATHY.png",
       "family": "Graphics/Transitions",
       "size": 19931,
       "sha256": "11229a2c0cd2a399bf47f25856e847b41bc65b39038b2ab9c741699c45c0e814"
@@ -746,7 +746,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_DREO.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_DREO.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_DREO.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_DREO.png",
       "family": "Graphics/Transitions",
       "size": 34173,
       "sha256": "c94b21c6f2d7a144d92f5ad342963534ed655fd849f1eee38169e55df0e00da7"
@@ -754,7 +754,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_LANDA.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_LANDA.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_LANDA.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_LANDA.png",
       "family": "Graphics/Transitions",
       "size": 29398,
       "sha256": "884cada607e1a605cb6ba460e2c77c101cd4f94dd789c492ed0d2d4da0a06546"
@@ -762,7 +762,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_MEL.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_MEL.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_MEL.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_MEL.png",
       "family": "Graphics/Transitions",
       "size": 25850,
       "sha256": "ba6e70d7b3defcd32348ed7350ba90a991a1de15eb4e5f1a53580ce18fc3d152"
@@ -770,7 +770,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_MORRIS.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_MORRIS.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_MORRIS.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_MORRIS.png",
       "family": "Graphics/Transitions",
       "size": 18260,
       "sha256": "5ec5a38ed081989428d3266c133dea6719579d4116f23100e2294db0baefda4b"
@@ -778,7 +778,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_NABORU.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_NABORU.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_NABORU.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_NABORU.png",
       "family": "Graphics/Transitions",
       "size": 34110,
       "sha256": "53b6fb88b3bfe01e0769c03db875cae0a0d1c8f1a0420b6d16f4e5075d7704b9"
@@ -786,7 +786,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_NELUS.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_NELUS.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_NELUS.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_NELUS.png",
       "family": "Graphics/Transitions",
       "size": 22419,
       "sha256": "7b660a7cddf7251299f049253d2df40f250543ed05b42ab9c98f9ea4179975d0"
@@ -794,7 +794,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_NERIO.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_NERIO.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_NERIO.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_NERIO.png",
       "family": "Graphics/Transitions",
       "size": 24106,
       "sha256": "e8bc631ecf26916e388d00fd61d356e13cf4b2c748dfc0cfbe7e2f610d3ad8cf"
@@ -802,7 +802,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_PERCY.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_PERCY.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_PERCY.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_PERCY.png",
       "family": "Graphics/Transitions",
       "size": 31578,
       "sha256": "d85769b964934df5a9e6c33456ccf188fc85b534831632858986a62294b80ebd"
@@ -810,7 +810,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_ROY.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_ROY.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_ROY.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_ROY.png",
       "family": "Graphics/Transitions",
       "size": 27528,
       "sha256": "795465e3d8dcb6f09db7ed03ed5da65fd2ba2edcc9f8f23504108ab8ed0bc96f"
@@ -818,7 +818,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_SALLY.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_SALLY.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_SALLY.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_SALLY.png",
       "family": "Graphics/Transitions",
       "size": 20493,
       "sha256": "503502851a13d560511035fb8f6b7cf980eb5e1ee1eaad9e75ab785f92835c1a"
@@ -826,7 +826,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_SANDY.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_SANDY.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_SANDY.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_SANDY.png",
       "family": "Graphics/Transitions",
       "size": 17295,
       "sha256": "e1e4067fe96500eb4979850d224d819f05309fe8ea116a56a2f6c41c87c0fa9e"
@@ -834,7 +834,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_SERO.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_SERO.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_SERO.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_SERO.png",
       "family": "Graphics/Transitions",
       "size": 25964,
       "sha256": "f63228120b9eb6ac4b8002b316acda51aa0db3b59c41857c475aa486a0f21d5b"
@@ -842,7 +842,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_SOFORA.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_SOFORA.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_SOFORA.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_SOFORA.png",
       "family": "Graphics/Transitions",
       "size": 32335,
       "sha256": "219ad5212fafc61a85376916eef01d22e29f06ff3e6d40104dfb4b7caf68e346"
@@ -850,7 +850,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_LIDER_THIAGO.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_THIAGO.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_LIDER_THIAGO.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_LIDER_THIAGO.png",
       "family": "Graphics/Transitions",
       "size": 19742,
       "sha256": "90cb0a88c72587fc0c9997831c38fb4fae45eac9a545b520b80de34cc8340b45"
@@ -858,7 +858,7 @@
     {
       "source_path": "Graphics/Transitions/custom_background_TEAMYELL_HAZEL.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_TEAMYELL_HAZEL.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Transitions/custom_background_TEAMYELL_HAZEL.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Transitions/custom_background_TEAMYELL_HAZEL.png",
       "family": "Graphics/Transitions",
       "size": 24106,
       "sha256": "e8bc631ecf26916e388d00fd61d356e13cf4b2c748dfc0cfbe7e2f610d3ad8cf"
@@ -1890,7 +1890,7 @@
     {
       "source_path": "Graphics/Animations/Electric Terrainenemybase.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Electric Terrainenemybase.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Electric Terrainenemybase.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Animations/Electric Terrainenemybase.png",
       "family": "Graphics/Animations",
       "size": 1063,
       "sha256": "e58655a7097881254f29cebde6ff9c253891786868d4ac0e715ee51126fa9723"
@@ -1898,7 +1898,7 @@
     {
       "source_path": "Graphics/Animations/Electric Terrainplayerbase.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Electric Terrainplayerbase.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Electric Terrainplayerbase.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Animations/Electric Terrainplayerbase.png",
       "family": "Graphics/Animations",
       "size": 825,
       "sha256": "aed294ad3dd802d3e8e9d1bc1940c8371988c8ee5e33615517c11eeda71cb6b5"
@@ -2698,7 +2698,7 @@
     {
       "source_path": "Graphics/Animations/Grassy Terrainenemybase.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Grassy Terrainenemybase.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Grassy Terrainenemybase.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Animations/Grassy Terrainenemybase.png",
       "family": "Graphics/Animations",
       "size": 958,
       "sha256": "f97060803ac84383d0f37cb5eaed41b53303ffd7873719c2131ed6044f60fc01"
@@ -2706,7 +2706,7 @@
     {
       "source_path": "Graphics/Animations/Grassy Terrainplayerbase.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Grassy Terrainplayerbase.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Grassy Terrainplayerbase.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Animations/Grassy Terrainplayerbase.png",
       "family": "Graphics/Animations",
       "size": 958,
       "sha256": "a6cecb92646884409301da737b928e4706925030ba9703a71a9ce9f35d82b46d"
@@ -2786,7 +2786,7 @@
     {
       "source_path": "Graphics/Animations/Misty Terrainenemybase.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Misty Terrainenemybase.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Misty Terrainenemybase.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Animations/Misty Terrainenemybase.png",
       "family": "Graphics/Animations",
       "size": 1092,
       "sha256": "ae7f175dc94b45cdb588734276129113cdcfd4597a692d1721ac9eaab66f9067"
@@ -2794,7 +2794,7 @@
     {
       "source_path": "Graphics/Animations/Misty Terrainplayerbase.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Misty Terrainplayerbase.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Misty Terrainplayerbase.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Animations/Misty Terrainplayerbase.png",
       "family": "Graphics/Animations",
       "size": 863,
       "sha256": "2c7417e04f86e412897adc4bbe30906beeabaaf4f2e6395899b9d0bacb1384e4"
@@ -6642,7 +6642,7 @@
     {
       "source_path": "Graphics/Animations/Psychic Terrainenemybase.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Psychic Terrainenemybase.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Psychic Terrainenemybase.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Animations/Psychic Terrainenemybase.png",
       "family": "Graphics/Animations",
       "size": 1649,
       "sha256": "52b8de0e9eea30372eb930db14bd75566c32868ca9c8256b153cfb6000b885e6"
@@ -6650,7 +6650,7 @@
     {
       "source_path": "Graphics/Animations/Psychic Terrainplayerbase.png",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Psychic Terrainplayerbase.png",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Animations/Psychic Terrainplayerbase.png",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/Graphics/Animations/Psychic Terrainplayerbase.png",
       "family": "Graphics/Animations",
       "size": 1441,
       "sha256": "b2a9624e5c85586381dfb98be035ea9df3445a0bf1a429d550951464625d8dc8"
@@ -7866,7 +7866,7 @@
     {
       "source_path": "Graphics/Pictures/InicioVideo.PNG",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Pictures/InicioVideo.PNG",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Pictures/InicioVideo.PNG",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-titre/extracted-staging/Graphics/Pictures/InicioVideo.PNG",
       "family": "Graphics/Pictures",
       "size": 104811,
       "sha256": "968a911a862fb65c731358d0d43985dad422297ab1a6192adc9a2cd5dd3a4e14"
@@ -8066,7 +8066,7 @@
     {
       "source_path": "Graphics/Pictures/Titulo.PNG",
       "staged_path": "assets/ui/pokemon-royal/extracted-staging-rgssad/Graphics/Pictures/Titulo.PNG",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Graphics/Pictures/Titulo.PNG",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-titre/extracted-staging/Graphics/Pictures/Titulo.PNG",
       "family": "Graphics/Pictures",
       "size": 105502,
       "sha256": "086ef6a83874abdc4670c0a2d04483fcfe346ced76f6b6c0ce05082e14f71e97"
