@@ -71,6 +71,7 @@ jobs:
           set -euo pipefail
           python - <<'PY'
           import hashlib, json, os, shutil, zipfile
+          from urllib.parse import urlsplit, urlunsplit
           from pathlib import Path, PurePosixPath
 
           archive = Path("/tmp/pokemon-royal/source.zip")
@@ -141,10 +142,10 @@ jobs:
           manifest = {
               "source_project": "Pokémon Royal",
               "creator": "Skyflyer / Sky Fangames",
-              "source_url": os.environ["SOURCE_URL"],
+              "source_url": urlunsplit((*urlsplit(os.environ["SOURCE_URL"])[:3], "", "")),
               "source_archive_sha256": os.environ["SOURCE_SHA256"].lower(),
-              "permission_confirmed_by_repository_owner": True,
-              "permission_evidence_reference": os.environ["PERMISSION_EVIDENCE"],
+              "permission_attested_by_import_requester": True,
+              "permission_evidence_supplied": True,
               "scope": ["Graphics/Pictures", "Graphics/Windowskins", "Graphics/Transitions", "Graphics/Icons", "Graphics/Animations", "Fonts"],
               "mode": "staging_only_no_replacement",
               "files": allowed,
@@ -157,7 +158,7 @@ jobs:
               "Fichiers extraits de l'archive fournie, limités aux dossiers Pictures, Windowskins, Transitions, Icons et Fonts. "
               "Ils sont conservés en staging et ne remplacent aucune interface existante.\\n\\n"
               f"- Créateur : Skyflyer / Sky Fangames\\n- Archive SHA-256 : {manifest['source_archive_sha256']}\\n"
-              f"- Fichiers copiés : {len(allowed)}\\n- Preuve d'autorisation déclarée : {manifest['permission_evidence_reference']}\\n",
+              f"- Fichiers copiés : {len(allowed)}\\n- Preuve d'autorisation fournie au lancement : oui (référence non publiée)\\n",
               encoding="utf-8"
           )
           print(f"Fichiers d'interface candidats : {len(allowed)}")
