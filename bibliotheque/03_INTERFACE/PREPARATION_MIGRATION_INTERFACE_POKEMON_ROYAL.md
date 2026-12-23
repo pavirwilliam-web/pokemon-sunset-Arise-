@@ -76,20 +76,21 @@ Cette liste est une grille de couverture, pas l'affirmation que chaque écran ex
 Fichier :
 `.github/workflows/stage-pokemon-royal-interface.yml`
 
-Déclenchement manuel (Actions > Stage Pokemon Royal interface resources). Entrées obligatoires :
-- URL HTTPS directe vers l'archive ZIP ;
-- SHA-256 exact de l'archive ;
-- 
+Déclenchement manuel (Actions > Stage Pokemon Royal interface resources). Une seule entrée obligatoire :
+- le lien HTTPS de la page MediaFire fournie ou un lien direct vers l'archive ZIP.
+
+Le workflow récupère le lien direct depuis la page MediaFire lorsque nécessaire. Il télécharge ensuite l'archive sur le serveur GitHub Actions, vérifie que le ZIP est valide et calcule automatiquement son SHA-256.
 
 Le workflow :
-1. télécharge l'archive ZIP et vérifie son SHA-256 ;
-2. n'extrait que les répertoires graphiques listés ci-dessus ;
-3. bloque les chemins ZIP dangereux et les doublons, et exclut l’écran titre/démarrage ;
-4. conserve l'arborescence d'origine ;
-5. crée un manifeste avec provenance, tailles et SHA-256 de chaque fichier ;
-6. crée une copie miroir dans la bibliothèque ;
-7. vérifie l'identité SHA-256 entre les deux copies ;
-8. commit uniquement les nouveaux fichiers de staging.
+1. résout le lien de téléchargement MediaFire si une page est fournie, puis télécharge l'archive ZIP sur le serveur GitHub Actions ;
+2. vérifie l'intégrité structurelle du ZIP et calcule automatiquement son SHA-256 ;
+3. n'extrait que les répertoires graphiques listés ci-dessus ;
+4. bloque les chemins ZIP dangereux et les doublons, et exclut l’écran titre/démarrage ;
+5. conserve l'arborescence d'origine ;
+6. crée un manifeste avec provenance, tailles et SHA-256 de chaque fichier, ainsi que l'empreinte de l'archive ;
+7. crée une copie miroir dans la bibliothèque ;
+8. vérifie l'identité SHA-256 entre les deux copies ;
+9. commit uniquement les nouveaux fichiers de staging.
 
 Dossiers de staging :
 - `assets/ui/pokemon-royal/staging/`
@@ -97,13 +98,9 @@ Dossiers de staging :
 
 Le workflow refuse d'écraser un staging déjà existant. Il ne modifie et ne supprime aucun fichier de `assets/ui/galar/montmoguri/`, `assets/ui/sunset-arise/complements/pokemon-z/` ou `assets/pokemon-z/interface/`.
 
-## 5. Conditions préalables non remplies
+## 5. Conditions préalables
 
-**Ne pas lancer le workflow avant d’avoir renseigné l’URL directe et le SHA-256 de l’archive.**
-
-Il manque encore :
-1. l’URL directe et exploitable de l’archive ZIP ;
-2. le SHA-256 de cette archive.
+Le lien MediaFire fourni par l’utilisateur suffit désormais comme unique entrée. Le SHA-256 est calculé automatiquement après téléchargement sur le serveur GitHub Actions ; l'utilisateur n'a pas besoin de posséder le ZIP ni de le télécharger sur son téléphone.
 
 L’autorisation d’utilisation a été confirmée par l’utilisateur ; aucune vérification supplémentaire de droits n’est demandée dans le workflow.
 
@@ -122,5 +119,6 @@ La promotion éventuelle se fera dans une étape séparée, avec conservation de
 ## 7. Historique
 
 - Workflow préparé : `.github/workflows/stage-pokemon-royal-interface.yml`
-- Premier staging : en attente de l’URL directe et du SHA-256 de l’archive.
+- Workflow mis à jour : une seule entrée (lien MediaFire ou URL directe ZIP), SHA-256 calculé automatiquement.
+- Premier staging : en attente du lancement manuel par l'utilisateur.
 - Remplacement de l'interface existante : non commencé.
