@@ -2,14 +2,17 @@
 
 **Biome retenu pour Pokémon Sunset Arise.** Les binaires restent dans leurs bibliothèques sources ; ce dossier les référence sans duplication.
 
-## Candidats visuellement inspectés
-- `assets/reunion-dx/library/Graphics/Autotiles/Sand.png` — autotile de sable clair, confirmé.
-- `assets/reunion-dx/library/Graphics/Autotiles/Brown cave sand.png` — sable brun de grotte, à classer en sous-environnement souterrain plutôt qu'en désert extérieur.
-- `assets/reunion-dx/library/Graphics/Autotiles/Sand shore.png` — transition sable/eau ; à référencer d'abord dans le biome côtier candidat.
+## Candidat inspecté visuellement
+- `assets/reunion-dx/library/Graphics/Tilesets/Pokemon-Tilesets-Egypt001.png` — éléments de pierre et d'architecture antique, statues, palmiers et végétation. Candidat adapté à une zone désertique/antique, mais ne constitue pas à lui seul un désert naturel complet.
+- `assets/reunion-dx/library/Graphics/Tilesets/Pokemon-Tilesets-Egypt001 (1).png` — variante à comparer pour doublons et différences.
 
-## Tilesets candidats
-- `Pokemon-Tilesets-Egypt001.png` et `Pokemon-Tilesets-Egypt001 (1).png` : ambiance égyptienne/antique, à inspecter avant de confirmer le désert naturel.
-- Rechercher dunes, cactus, oasis, rochers secs, ruines ensablées et végétation xérophyte.
+## Autotiles inspectés
+- `assets/reunion-dx/library/Graphics/Autotiles/Sand.png` — sol de sable clair confirmé.
+- `Brown cave sand.png` — sable brun de grotte, sous-environnement souterrain.
+- `Sand shore.png` — transition sable/eau, à référencer côté côtier.
+
+## Éléments manquants à rechercher
+Dunes, cactus, oasis, rochers secs, sols craquelés, végétation xérophyte et effets de chaleur. Les palmiers du tileset égyptien sont des éléments arides/tropicaux, mais ne suffisent pas à confirmer une oasis.
 
 ## Statut
-Le sable est confirmé, mais aucun ensemble complet de désert naturel n'est encore confirmé visuellement. Aucun cactus ni arbre de désert n'a été identifié dans le premier lot.
+Le thème désertique/antique est représenté par un candidat visuel et du sable. Un ensemble de désert naturel complet reste à trouver.
