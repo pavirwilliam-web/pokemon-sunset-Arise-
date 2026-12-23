@@ -1,0 +1,43 @@
+name: AUDIT_CRAFT_POKEMON_Z_EVENTS
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-craft-pokemon-z-events.yml"
+      - "scripts/pokemon_z/audit_craft_events.rb"
+      - "assets/pokemon-z/source-data/Data/Map*.rxdata"
+      - "assets/pokemon-z/source-data/Data/CommonEvents.rxdata"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pokemon-z-craft-event-audit
+  cancel-in-progress: false
+jobs:
+  audit-craft-events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+      - name: Extract Craft event references from existing map data
+        run: ruby scripts/pokemon_z/audit_craft_events.rb
+      - name: Publish reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_CRAFT_EVENTS_POKEMON_Z.*
+          git diff --cached --quiet && { echo "No report changes"; exit 0; }
+          git commit -m "Add Pokémon Z craft event audit reports"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
