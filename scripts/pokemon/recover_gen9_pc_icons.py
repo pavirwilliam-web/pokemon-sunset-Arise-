@@ -57,6 +57,30 @@ def main():
             checksums.append(f"{digest}  {variant}/{filename}")
             rows.append((dex, variant, filename, status))
 
+    # Mirror validated files into the central library without overwriting conflicts.
+    lib_dest = Path("bibliotheque/01_PERSONNAGES/fichiers/gamedatapacks/gen9")
+    lib_counts = {"regular": 0, "shiny": 0}
+    lib_identical = {"regular": 0, "shiny": 0}
+    for variant in ("regular", "shiny"):
+        for dex in IDS:
+            suffix = "s" if variant == "shiny" else ""
+            filename = f"{dex:04d}{suffix}.png"
+            source_file = DEST / variant / filename
+            target_file = lib_dest / variant / filename
+            if not source_file.exists():
+                errors.append(str(source_file) + ": source file missing for library copy")
+                continue
+            data = source_file.read_bytes()
+            target_file.parent.mkdir(parents=True, exist_ok=True)
+            if target_file.exists():
+                if hashlib.sha256(target_file.read_bytes()).hexdigest() != hashlib.sha256(data).hexdigest():
+                    errors.append(str(target_file) + ": conflict; not overwritten")
+                    continue
+                lib_identical[variant] += 1
+            else:
+                target_file.write_bytes(data)
+                lib_counts[variant] += 1
+    print("Library copies:", lib_counts, "already identical:", lib_identical)
     CREDITS.write_text(
         "# Credits — Gen 9 PC/party icons\n\n"
         f"Source: https://github.com/{OWNER_REPO}\n"
