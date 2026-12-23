@@ -44,8 +44,14 @@ jobs:
           git commit -m "Add Mega Evolution resource coverage report"
           for attempt in 1 2 3; do
             git fetch origin main
-            git rebase origin/main
-            if git push origin HEAD:main; then exit 0; fi
+            if git rebase origin/main; then
+              if git push origin HEAD:main; then exit 0; fi
+            else
+              git checkout --theirs -- bibliotheque/01_POKEMON/MEGA_COUVERTURE/
+              git add bibliotheque/01_POKEMON/MEGA_COUVERTURE/
+              GIT_EDITOR=true git rebase --continue
+              if git push origin HEAD:main; then exit 0; fi
+            fi
           done
           exit 1
       - name: Upload report
