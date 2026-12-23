@@ -3,6 +3,7 @@ require "fileutils"
 DATA_DIR = "assets/pokemon-z/source-data/Data"
 REPORT_DIR = "bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z"
 module RPG
+  class MapInfo; end
   class Map; end
   class Event; end
   class Event::Page; end
@@ -21,7 +22,18 @@ module RPG
   class SE; end
   class Table; end
 end
-class Table; end
+
+# RGSS primitive classes referenced by Marshal data. They are inert audit stubs:
+# event extraction only reads map/event/page/command fields.
+class Tone; end
+class Color; end
+class Table
+  def self._load(data)
+    table = allocate
+    table.instance_variable_set(:@marshal_data, data)
+    table
+  end
+end
 FileUtils.mkdir_p(REPORT_DIR)
 CRAFT_TERMS = /RECETAS_CRAFTEO|pbItemCrafter|pbCraftItem|canCraft\?|craft|crafte|receta|fabric|ingredien|material|Pok[eé]toxina|Guijarro|Pelaje|Madera|Pluma|Polvo|Brasa|Roc[ií]o|Ectoplasma|Escama|Embri[oó]n|Baya/i
 SCRIPT_TERMS = /RECETAS_CRAFTEO|pbItemCrafter|pbCraftItem|canCraft\?|pbReceiveItem|pbStoreItem|pbHasItem|pbQuantity|pbDeleteItem/i
