@@ -1,4 +1,10 @@
-# Bibliothèque complète des ressources d'interface — Pokémon Sunset Arise
+# Inventaire historique — anciennes ressources Galar/Montblanc et Pokémon Z
+
+> **Ce document n'est plus l'inventaire de la sélection d'interface active.** Depuis le 24 décembre 2026, Pokémon Royal est la source principale de l'interface utilisateur. Ce fichier conserve le relevé détaillé des 122 ressources Galar/Montblanc et des 595 ressources Pokémon Z recensées avant la migration. Ces ressources restent dans leurs dossiers et ne servent que de compléments éventuels si un élément UI est absent de Royal.
+>
+> L'inventaire courant de Royal se trouve dans [INVENTAIRE_POKEMON_ROYAL.md](INVENTAIRE_POKEMON_ROYAL.md). Le point d'entrée à jour est [README.md](README.md).
+
+# Relevé historique des ressources d'interface — Pokémon Sunset Arise
 
 Date : 22 décembre 2026
 
