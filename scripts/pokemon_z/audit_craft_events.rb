@@ -76,7 +76,15 @@ def safe_value(value, depth = 0)
     {"_class" => value.class.name.to_s}
   end
 end
-def command_records(list, context, records, related_pages)
+def instance_data(object)
+  return {} unless object && object.respond_to?(:instance_variables)
+  object.instance_variables.each_with_object({}) do |name, out|
+    out[name.to_s.delete_prefix("@")] = safe_value(object.instance_variable_get(name))
+  end
+rescue StandardError
+  {}
+end
+def command_records(list, context, records, related_pages, progression_commands)
   return unless list.is_a?(Array)
   page_commands = []
   matched = []
@@ -86,8 +94,15 @@ def command_records(list, context, records, related_pages)
     strings = []
     collect_strings(ivar(command, "parameters"), strings)
     joined = strings.join(" | ")
-    entry = {"command_index" => index, "command_code" => code, "text" => joined[0, 3000], "parameters" => safe_value(ivar(command, "parameters"))}
+    params = safe_value(ivar(command, "parameters"))
+    entry = {"command_index" => index, "command_code" => code, "text" => joined[0, 3000], "parameters" => params}
     page_commands << entry
+    variable_926 = (code == 122 && params.is_a?(Array) && params[0].is_a?(Numeric) && params[1].is_a?(Numeric) && params[0] <= 926 && params[1] >= 926) ||
+      (code == 111 && params.is_a?(Array) && params[0] == 1 && params[1] == 926) ||
+      joined.match?(/\\$game_variables\\[926\\]|\\bv\\[926\\]/i)
+    if variable_926
+      progression_commands << context.merge(entry)
+    end
     if joined.match?(CRAFT_TERMS)
       matched << context.merge(entry.merge("script_related" => joined.match?(SCRIPT_TERMS)))
     end
@@ -99,6 +114,7 @@ def command_records(list, context, records, related_pages)
 end
 records = []
 related_pages = []
+progression_commands = []
 parse_errors = []
 map_files = Dir.glob(File.join(DATA_DIR, "Map*.rxdata")).sort
 map_files.each do |path|
@@ -111,10 +127,11 @@ map_files.each do |path|
       pages = ivar(event, "pages")
       next unless pages.is_a?(Array)
       pages.each_with_index do |page, page_index|
+        condition = instance_data(ivar(page, "condition"))
         context = {"source_type" => "map_event", "source_file" => File.basename(path),
           "map_id" => map_id, "event_id" => event_id, "event_name" => ivar(event, "name").to_s,
-          "page_index" => page_index + 1}
-        command_records(ivar(page, "list"), context, records, related_pages)
+          "page_index" => page_index + 1, "page_condition" => condition}
+        command_records(ivar(page, "list"), context, records, related_pages, progression_commands)
       end
     end
   rescue StandardError => e
@@ -132,7 +149,7 @@ if File.file?(common_path)
         next unless event
         context = {"source_type" => "common_event", "source_file" => "CommonEvents.rxdata",
           "common_event_id" => ivar(event, "id"), "event_name" => ivar(event, "name").to_s}
-        command_records(ivar(event, "list"), context, records, related_pages)
+        command_records(ivar(event, "list"), context, records, related_pages, progression_commands)
       end
     end
   rescue StandardError => e
@@ -145,9 +162,9 @@ payload = {"source" => "Existing Pokémon Z v2.19.0 RPG Maker event data in repo
   "map_files_found" => map_files.length, "common_events_found" => File.file?(common_path),
   "common_event_count" => common_count, "matching_event_commands" => records.length,
   "script_related_commands" => script_records.length, "records" => records,
-  "craft_related_pages" => related_pages,
+  "craft_related_pages" => related_pages, "recipe_progression_commands" => progression_commands,
   "parse_errors" => parse_errors,
-  "limitations" => ["Static extraction only; game events are not executed.", "Event command parameters are serialized in a JSON-safe form to expose variable, switch, and conditional operands.",
+  "limitations" => ["Static extraction only; game events are not executed.", "Event command parameters and page conditions are serialized in a JSON-safe form to expose variable, switch, and conditional operands.",
     "Unlock conditions may depend on variables, switches, quests, or scripts outside matched event text.",
     "Item effects require tracing runtime handlers and PBS data separately."]}
 json_path = File.join(REPORT_DIR, "RAPPORT_AUDIT_CRAFT_EVENTS_POKEMON_Z.json")
