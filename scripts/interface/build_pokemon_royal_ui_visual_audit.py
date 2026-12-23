@@ -31,7 +31,12 @@ data = json.loads(MANIFEST.read_text(encoding="utf-8"))
 OUT.mkdir(parents=True, exist_ok=True)
 rows = []
 summary = {"source_manifest": str(MANIFEST), "families": {}}
-for family, slug in [("Graphics/Windowskins","windowskins"),("Graphics/Transitions","transitions")]:
+for family, slug in [
+    ("Graphics/Windowskins","windowskins"),
+    ("Graphics/Transitions","transitions"),
+    ("Graphics/Pictures","pictures"),
+    ("Graphics/Icons","icons"),
+]:
     entries = [f for f in data["files"] if f["family"] == family]
     summary["families"][family] = {"count": len(entries), "sheets": []}
     for page in range(math.ceil(len(entries)/PER_SHEET)):
