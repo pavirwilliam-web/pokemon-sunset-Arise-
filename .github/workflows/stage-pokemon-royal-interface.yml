@@ -139,6 +139,31 @@ jobs:
           print("Restricted Marshal reader self-test passed: 2 synthetic script entries.")
           PY
 
+      - name: Test animation analyzer with temporary absolute paths
+        run: |
+          set -euo pipefail
+          root=/tmp/pokemon-royal/analyzer-regression
+          mkdir -p "$root/project/Graphics/Animations" "$root/external-scripts"
+          printf 'probe' > "$root/project/Graphics/Animations/Probe.png"
+          printf 'pbAnimation("Probe.png")\n' > "$root/external-scripts/test.rb"
+          python scripts/interface/analyze_pokemon_royal_animation_references.py \
+            --project-root "$root/project" \
+            --script-root "$root/external-scripts" \
+            --output "$root/report"
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          root=Path("/tmp/pokemon-royal/analyzer-regression/report")
+          summary=json.loads((root/"summary.json").read_text())
+          with (root/"animation-reference-hits.csv").open(newline="") as f:
+              hits=list(csv.DictReader(f))
+          if summary["text_source_files_scanned"] != 1 or summary["reference_rows"] != 1:
+              raise SystemExit(f"Animation analyzer path regression failed: {summary}")
+          if hits[0]["asset"] != "Graphics/Animations/Probe.png":
+              raise SystemExit(f"Animation analyzer missed the probe asset: {hits}")
+          print("Animation analyzer regression passed: external script scanned and asset hit found.")
+          PY
+
       - name: Analyze animation consumers without publishing Royal source
         run: |
           set -euo pipefail
