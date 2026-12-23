@@ -23,7 +23,7 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Download and import the two pinned Kenney CC0 packs
+      - name: Download pinned CC0 source repositories
         shell: bash
         run: |
           set -euo pipefail
@@ -32,23 +32,28 @@ jobs:
             local pack_id="$1"
             local title="$2"
             local page_url="$3"
-            local zip_url="$4"
-            local expected="$5"
-            local asset_dir="$6"
-            local library_dir="$7"
+            local source_repo="$4"
+            local source_commit="$5"
+            local source_subdir="$6"
+            local expected="$7"
+            local asset_dir="$8"
+            local library_dir="$9"
             local temp_dir="/tmp/kenney-${pack_id}"
 
             mkdir -p "${temp_dir}"
-            curl --fail --location --retry 3 "${zip_url}" -o "${temp_dir}/pack.zip"
-            mkdir -p "${temp_dir}/extract"
-            unzip -q "${temp_dir}/pack.zip" -d "${temp_dir}/extract"
+            curl --fail --location --retry 3 \
+              "https://github.com/${source_repo}/archive/${source_commit}.tar.gz" \
+              -o "${temp_dir}/source.tar.gz"
+            tar -xzf "${temp_dir}/source.tar.gz" -C "${temp_dir}"
+            local source_root
+            source_root="$(find "${temp_dir}" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+            local audio_dir="${source_root}/${source_subdir}"
+            local license_file="${audio_dir}/LICENSE.txt"
+            test -d "${audio_dir}"
+            test -f "${license_file}"
 
-            mapfile -d '' oggs < <(find "${temp_dir}/extract" -type f -iname '*.ogg' ! -iname 'Preview.ogg' -print0 | sort -z)
-            test "${#oggs[@]}" -eq "${expected}"
-
-            local license_file
-            license_file="$(find "${temp_dir}/extract" -type f -iname 'License.txt' | head -n 1)"
-            test -n "${license_file}"
+            mapfile -d '' sounds < <(find "${audio_dir}" -maxdepth 1 -type f -iname '*.wav' -print0 | sort -z)
+            test "${#sounds[@]}" -eq "${expected}"
 
             for target in "${asset_dir}" "${library_dir}"; do
               if [ -e "${target}" ]; then
@@ -57,8 +62,7 @@ jobs:
               fi
             done
             mkdir -p "${asset_dir}" "${library_dir}"
-
-            for file in "${oggs[@]}"; do
+            for file in "${sounds[@]}"; do
               cp "${file}" "${asset_dir}/"
               cp "${file}" "${library_dir}/"
             done
@@ -70,17 +74,19 @@ jobs:
 
           - Original pack : ${page_url}
           - Creator : Kenney (Kenney Vleugels)
-          - License : Creative Commons CC0 1.0 Universal; the original pack License.txt is preserved.
-          - Original archive : ${zip_url}
-          - Imported : ${expected} OGG sound files. Preview and non-audio files are excluded.
+          - License : CC0 1.0 Universal; original LICENSE.txt preserved.
+          - Source repository : https://github.com/${source_repo}
+          - Pinned source commit : ${source_commit}
+          - Format : WAV, losslessly converted from the original OGG files by the source repository.
+          - Imported files : ${expected} WAV files.
           EOF
             cp "${asset_dir}/PROVENANCE.md" "${library_dir}/PROVENANCE.md"
 
-            local count_assets count_library
-            count_assets="$(find "${asset_dir}" -maxdepth 1 -type f -iname '*.ogg' | wc -l)"
-            count_library="$(find "${library_dir}" -maxdepth 1 -type f -iname '*.ogg' | wc -l)"
-            test "${count_assets}" -eq "${expected}"
-            test "${count_library}" -eq "${expected}"
+            local asset_count library_count
+            asset_count="$(find "${asset_dir}" -maxdepth 1 -type f -iname '*.wav' | wc -l)"
+            library_count="$(find "${library_dir}" -maxdepth 1 -type f -iname '*.wav' | wc -l)"
+            test "${asset_count}" -eq "${expected}"
+            test "${library_count}" -eq "${expected}"
             diff -qr "${asset_dir}" "${library_dir}"
           }
 
@@ -88,8 +94,10 @@ jobs:
             "ui-audio" \
             "Kenney UI Audio" \
             "https://kenney.nl/assets/ui-audio" \
-            "https://kenney.nl/media/pages/assets/ui-audio/490d233f68-1677590494/kenney_ui-audio.zip" \
-            50 \
+            "Calinou/kenney-ui-audio" \
+            "8c3d81b9159d058c444f89d12d518276b0b09345" \
+            "addons/kenney_ui_audio" \
+            51 \
             "assets/audio/sfx/kenney-ui-audio" \
             "bibliotheque/07_AUDIO/fichiers/sfx/kenney-ui-audio"
 
@@ -97,7 +105,9 @@ jobs:
             "interface-sounds" \
             "Kenney Interface Sounds" \
             "https://kenney.nl/assets/interface-sounds" \
-            "https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip" \
+            "Calinou/kenney-interface-sounds" \
+            "4596a49eaf5a533948d49a47467f606bcdea70ff" \
+            "addons/kenney_interface_sounds" \
             100 \
             "assets/audio/sfx/kenney-interface-sounds" \
             "bibliotheque/07_AUDIO/fichiers/sfx/kenney-interface-sounds"
@@ -112,16 +122,16 @@ jobs:
           path = Path("bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md")
           text = path.read_text(encoding="utf-8")
           replacements = [
-              ("35 734", "35 888"),
+              ("35 734", "35 889"),
               ("| 07 — Audio | **2 232** | Cris, bruitages, sept boucles d’ambiance, 51 effets Kenney RPG et 130 effets Kenney Impact CC0 présents |",
-               "| 07 — Audio | **2 386** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact et 150 effets Kenney UI CC0 présents |"),
-              ("**2 232 fichiers** dans la rubrique.", "**2 386 fichiers** dans la rubrique."),
+               "| 07 — Audio | **2 387** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact et 151 effets Kenney UI CC0 présents |"),
+              ("**2 232 fichiers** dans la rubrique.", "**2 387 fichiers** dans la rubrique."),
               ("Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0.",
-               "Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 50 effets Kenney UI Audio et 100 effets Kenney Interface Sounds CC0."),
+               "Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 51 effets Kenney UI Audio et 100 effets Kenney Interface Sounds CC0."),
               ("Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 sont désormais intégrés.",
-               "Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 150 effets Kenney UI CC0 sont désormais intégrés."),
-              ("Sept boucles d’ambiance, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 intégrés ; autres besoins à compléter",
-               "Sept boucles d’ambiance, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 150 effets Kenney UI CC0 intégrés ; autres besoins à compléter"),
+               "Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 151 effets Kenney UI CC0 sont désormais intégrés."),
+              ("Sept boucles d’ambiance, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds CC0 intégrés ; autres besoins à compléter",
+               "Sept boucles d’ambiance, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 151 effets Kenney UI CC0 intégrés ; autres besoins à compléter"),
           ]
           for old, new in replacements:
               if old not in text:
