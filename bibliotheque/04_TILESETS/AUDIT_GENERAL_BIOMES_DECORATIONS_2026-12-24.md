@@ -194,3 +194,41 @@ Les fichiers restent dans leur dossier source. Seuls les index documentaires ont
 - `Object_prism.png` : prismes verts/bleus ; objet ou effet spécial, pas décoration naturelle.
 
 Ces éléments ont été inspectés et ne doivent pas être comptés comme végétation ou décorations de biome. Leur classement est conservé dans `objets_decoratifs/README.md`, avec distinction entre décor, objet interactif et icône/effet.
+
+
+## Inspection visuelle d'un premier lot d'autotiles — 24/12/2026
+
+Les fichiers ci-dessous ont été ouverts et inspectés :
+
+| Autotile | Apparence constatée | Classement |
+|---|---|---|
+| `snow grass.png` | Herbe couverte de neige | Biome enneigé |
+| `Snow cave floor.png` / `Snow cave highlight.png` | Sol et transition de grotte glacée | Sous-environnement grotte glacée |
+| `Sand.png` | Sol de sable clair | Biome désertique (sol confirmé) |
+| `Sand shore.png` | Transition sable/eau | Biome côtier candidat |
+| `Sea deep.png` | Eau profonde avec motifs de vagues | Biome aquatique candidat |
+| `Seaweed dark.png` / `Seaweed light.png` | Algues sous-marines | Biome aquatique / sous-marin candidat |
+| `Underwater dark.png` | Fond sous-marin sombre | Biome aquatique / sous-marin candidat |
+| `underwater_seaweed_1.png` | Algues sous-marines | Biome aquatique / sous-marin candidat |
+| `GSC_lava_1a.png` | Autotile de lave | Thème volcanique candidat |
+| `lava_autotile_by_dormdude.png` | Grande surface de lave animable | Thème volcanique candidat |
+| `Flower1.png` / `Flowers1.png` | Petites fleurs roses | Décoration florale polyvalente |
+| `Pokemon Autotile Clouds.png` | Nuages stylisés | Thème céleste/nuageux candidat |
+| `Beach_tile.png` | Eau peu profonde/transition littorale | Biome côtier candidat |
+| `Water rock.png` | Rochers dans l'eau | Berge, rivière ou cascade |
+| `Gravel.png` | Sol gravillonné | Terrain rocailleux, montagne/grotte |
+| `grass.png` / `herbes.png` | Herbe dense et touffes de végétation | Végétation générique, non spécifique à la jungle |
+
+### Biomes et thèmes supplémentaires confirmés par les images
+
+Le lot d'autotiles confirme des ressources pour plusieurs environnements non retenus dans la liste actuelle :
+- aquatique / sous-marin : mer profonde, algues, fonds sous-marins ;
+- côtier / plage : transitions sable-eau et rivage ;
+- volcanique / lave ;
+- céleste / nuageux ;
+- souterrain / grotte glacée.
+
+Le thème cristallin a déjà été confirmé dans le lot précédent par `crystalsbig.png` et `crystalslittle.png`.
+
+### Limites
+Ce lot est un échantillon ciblé de l'arborescence Autotiles (213 entrées visibles dans le sous-arbre GitHub à cette date). Il ne constitue pas encore une validation complète des 195 entrées de l'index Re:Union DX : les différences de comptage doivent être réconciliées avant de déclarer l'audit exhaustif. Les autotiles floraux et herbeux sont génériques et ne prouvent pas un biome jungle.
