@@ -150,7 +150,7 @@ Les ancres, échelles, profondeurs et positions doivent être stockées dans le 
 2. Vérifier si les fonds de variantes (`city_eve`, `city_night`, `forest_eve`, `forest_night`) réutilisent les bases de leur famille principale.
 3. Vérifier comment les couches `*_ice` et `*_water` de grottes s'associent aux fonds cave1/cave2/cave3.
 4. Résoudre l'unique clé Pokémon Z incomplète `Molino` sans créer de ressource artificielle.
-5. Évaluer séparément les 4 textures EBDX `base/`, les 24 fonds PNG EBDX, et les 69 éléments EBDX avant d'établir des compositions actives.
+5. Évaluer séparément les 4 textures EBDX `base/`, les 25 fonds PNG EBDX, et les 69 éléments EBDX avant d'établir des compositions actives.
 
 Cette matrice ne constitue pas encore une sélection finale de fonds : elle décrit les correspondances de fichiers réellement présentes et les vérifications restantes.
 
