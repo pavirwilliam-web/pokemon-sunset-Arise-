@@ -8,7 +8,7 @@
 
 ## 1. Synthèse
 
-La bibliothèque contient actuellement **36 094 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
+La bibliothèque contient actuellement **36 141 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
 
 | Rubrique | Fichiers dans `bibliotheque/*/fichiers/` | État général |
 |---|---:|---|
@@ -17,16 +17,16 @@ La bibliothèque contient actuellement **36 094 fichiers** sous les dossiers `fi
 | 03 — Interface | **6 449** | Montmoguri/Galar et Pokémon Z présents ; composants, pas écrans web finalisés |
 | 04 — Tilesets | **280** | Ressources Pokémon Z, Re:Union DX et 66 fichiers Analog Studios Fantasy V2 CC0 (six biomes 16×16) |
 | 06 — Objets | **5 788** | PokéSprite et icônes Pokémon Z présents |
-| 07 — Audio | **2 526** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact, 151 effets Kenney UI, 62 effets Kenney Digital et 73 effets Kenney Sci-Fi CC0 présents |
+| 07 — Audio | **2 573** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact, 151 effets Kenney UI, 62 effets Kenney Digital, 73 effets Kenney Sci-Fi et 44 fichiers Tyrbo mouvement CC0 présents |
 | 08 — Effets visuels | **442** | Effets Pokémon Z, Re:Union et ressources Méga |
 | 09 — Données et mécaniques | **622** | Données source et fichiers Re:Union présents |
-| **Total** | **36 094** | Comptage de chemins, pas de ressources uniques |
+| **Total** | **36 141** | Comptage de chemins, pas de ressources uniques |
 
 Les rubriques 05, 10, 11, 12 et 13 disposent de structures de classement/documentation ; leur présence ne prouve pas que les cartes, textes, polices, configurations et plans nécessaires au jeu sont complets.
 
 ### Avertissement sur les anciens rapports
 
-Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 36 094 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
+Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 36 141 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
 
 ## 2. Pokémon — rubrique 01 et ressources techniques
 
@@ -109,10 +109,10 @@ Les lacunes connues comprennent notamment des écrans complets de combat, Pokéd
 - La présence d'une image ne signifie pas que l'objet est identifié, configuré ou utilisable dans le jeu.
 
 ### 07 — Audio
-- **2 526 fichiers** dans la rubrique.
-- Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 51 effets Kenney UI Audio, 100 effets Kenney Interface Sounds, 62 effets Kenney Digital Audio et 73 effets Kenney Sci-Fi Sounds CC0.
+- **2 573 fichiers** dans la rubrique.
+- Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 51 effets Kenney UI Audio, 100 effets Kenney Interface Sounds, 62 effets Kenney Digital Audio, 73 effets Kenney Sci-Fi Sounds et 22 effets Tyrbo Retro Jump and Movement en WAV + 22 en OGG CC0.
 - Les 2 024 cris Pokémon sont rangés dans la rubrique Pokémon, pas ici.
-- Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 151 effets Kenney UI, 62 effets Kenney Digital Audio et 73 effets Kenney Sci-Fi Sounds CC0 sont désormais intégrés.
+- Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 151 effets Kenney UI, 62 effets Kenney Digital Audio, 73 effets Kenney Sci-Fi Sounds et 22 effets Tyrbo en WAV + 22 en OGG CC0 sont désormais intégrés.
 
 ### 08 — Effets visuels
 - **442 fichiers** physiques.
