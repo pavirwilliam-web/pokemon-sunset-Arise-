@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "incoming/mega-gifs/**"
+      - "incoming/mega-gifs/**"\n      - "scripts/pokemon/import_owner_mega_gifs.py"
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/pokemon/battle/mega/animated/ bibliotheque/01_POKEMON/MEGA_COUVERTURE/IMPORT_GIFS_MEGA_MANIFEST.json bibliotheque/01_POKEMON/MEGA_COUVERTURE/IMPORT_GIFS_MEGA_REPORT.md incoming/mega-gifs/
+          git add -A
           if git diff --cached --quiet; then
             echo "No new owner-provided Mega GIFs to import."
             exit 0
