@@ -2,31 +2,11 @@
 
 - Fichiers de cartes trouvés : 508
 - Événements communs : 101
-- Commandes d'événement correspondant aux termes Craft : 1371
-- Commandes liées aux appels/scripts de Craft : 205
-- Erreurs de désérialisation : 0
+- Commandes d'événement correspondant aux termes Craft : 1351
+- Commandes liées aux appels/scripts de Craft : 195
+- Erreurs de désérialisation : 1
 
 ## Occurrences relevées
-- **Événement commun 62 (LibroAlquimia)**, commande 0 / code 101 : Manual para obtener ingredientes alquímicos, ¿quieres leerlo?
-- **Événement commun 59 (TenerCorte)**, commande 1 / code 111 : $PokemonBag.pbQuantity(PBItems::MADERA)>0
-- **Événement commun 61 (TenerMercurica)**, commande 1 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVODEHUESO)>0
-- **Événement commun 58 (TenerGolpeRoca)**, commande 2 / code 111 : $PokemonBag.pbQuantity(PBItems::BRASACANDENTE)>0
-- **Événement commun 58 (TenerGolpeRoca)**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOBRILLANTE)>0
-- **Événement commun 61 (TenerMercurica)**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::ECTOPLASMA)>0
-- **Événement commun 58 (TenerGolpeRoca)**, commande 4 / code 101 : ¿Crear <b>Polvo Explosivo</b> para romper esta roca?
-- **Événement commun 59 (TenerCorte)**, commande 6 / code 355 : $PokemonBag.pbDeleteItem(:MADERA,1)
-- **Événement commun 58 (TenerGolpeRoca)**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:BRASACANDENTE,1)
-- **Événement commun 61 (TenerMercurica)**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVODEHUESO,1)
-- **Événement commun 58 (TenerGolpeRoca)**, commande 8 / code 355 : $PokemonBag.pbDeleteItem(:POLVOBRILLANTE,1)
-- **Événement commun 58 (TenerGolpeRoca)**, commande 9 / code 355 : Kernel.pbItemBall(PBItems::POLVOEXPLOSIVO)
-- **Événement commun 61 (TenerMercurica)**, commande 9 / code 355 : $PokemonBag.pbDeleteItem(:ECTOPLASMA,1)
-- **Événement commun 51 (Tablon Misiones)**, commande 59 / code 101 : Una bruja del <b>Pantano Profano</b> te ha pedido 3 Pokétoxinas.
-- **Événement commun 51 (Tablon Misiones)**, commande 142 / code 101 : Hay un Pokémon ladrón en el <b>Huerto Vánitas</b>. Tal vez puedas atraerlo con las bayas apropiadas.
-- **Événement commun 51 (Tablon Misiones)**, commande 148 / code 101 : Un veterano agricultor del <b>Huerto Vánitas</b> quiere que demuestres tu valía cultivando bayas.
-- **Événement commun 60 (Torre Batalla)**, commande 340 / code 655 : p2 = createPokemon("SCRAFTY", 100)
-- **Événement commun 60 (Torre Batalla)**, commande 616 / code 655 : p2 = createPokemon("SCRAFTY", 100)
-- **Événement commun 60 (Torre Batalla)**, commande 2715 / code 655 : p1 = createPokemon("SCRAFTY", 100)
-- **Événement commun 60 (Torre Batalla)**, commande 4300 / code 655 : p2 = createPokemon("SCRAFTY", 100)
 - **Carte 3, événement 14 (EV014), page 1**, commande 1 / code 101 : Ahora estamos un poco mejor, ¿quieres probar una de las bayas que he recogido esta mañana?
 - **Carte 4, événement 18 (EV018), page 2**, commande 0 / code 101 : Las Pokéball están un poco caras ya que su coste de fabricación es alto, ¡así que aprovecha bien las que te encuentres por ahí!
 - **Carte 4, événement 18 (EV018), page 2**, commande 1 / code 101 : También puedes intentar fabricarlas por tu cuenta si tienes los materiales necesarios.
@@ -1380,9 +1360,11 @@
 - **Carte 504, événement 14 (EV014), page 1**, commande 1 / code 101 : Ahora estamos un poco mejor, ¿quieres probar una de las bayas que he recogido esta mañana?
 
 ## Erreurs de désérialisation
+- CommonEvents.rxdata : ArgumentError: wrong number of arguments (given 5, expected 6)
 
 ## Limites
 - Static extraction only; game events are not executed.
+- Every event page that changes or checks variable 926 is exported in full as recipe_progression_pages.
 - Event command parameters and page conditions are serialized in a JSON-safe form to expose variable, switch, and conditional operands.
 - Unlock conditions may depend on variables, switches, quests, or scripts outside matched event text.
 - Item effects require tracing runtime handlers and PBS data separately.
