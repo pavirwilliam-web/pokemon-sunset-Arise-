@@ -181,3 +181,16 @@ Décision provisoire : garder cette famille comme **végétation cultivable poly
 - Les rochers peuvent être référencés depuis plusieurs biomes, sans copier le binaire.
 
 Les fichiers restent dans leur dossier source. Seuls les index documentaires ont été enrichis.
+
+
+## Inspection visuelle complémentaire des objets de carte
+
+- `Object raid den.png` : structure circulaire de pierres avec une colonne d'énergie animée ; classée comme objet spécial/antre, pas comme décoration naturelle.
+- `Object ball.png` : Poké Balls au sol en plusieurs frames ; objet ramassable.
+- `Object_chest.png` : coffre rouge avec états fermé/ouvert ; objet interactif. Attention au nom exact avec underscore et « chest » en minuscules.
+- `Object_NinjaHide.png` : petits éléments de cachette/effet ; fonction précise à documenter.
+- `Object_Strength.png` : rocher gris en plusieurs frames ; obstacle interactif de type Force.
+- `Object_heart.png` : cœurs rouges ; icône/effet, pas décor de biome.
+- `Object_prism.png` : prismes verts/bleus ; objet ou effet spécial, pas décoration naturelle.
+
+Ces éléments ont été inspectés et ne doivent pas être comptés comme végétation ou décorations de biome. Leur classement est conservé dans `objets_decoratifs/README.md`, avec distinction entre décor, objet interactif et icône/effet.
