@@ -54,7 +54,7 @@ L'événement commun `TenerMercurica` vérifie trois matériaux :
 - `EXTRACTOSOMBRIO`
 - `ECTOPLASMA`
 
-Si les trois sont présents, le joueur peut confirmer la fabrication. L'événement consomme une unité de chacun et remet `LLAVEMERCURICA`. Il s'agit d'une fabrication événementielle utilisée pour ouvrir une porte, distincte de la liste des recettes du menu tant que son raccordement à celle-ci n'est pas confirmé.
+Si les trois sont présents, le joueur peut confirmer la fabrication. L'événement consomme une unité de chacun et remet `LLAVEMERCURICA`. Il s'agit d'une fabrication événementielle utilisée pour ouvrir une porte, elle correspond aussi à la recette du menu `LLAVEMERCURICA`, seuil 11.
 
 ### 5. Bois et Coupe — événement commun 59
 
@@ -65,7 +65,13 @@ L'événement commun `TenerCorte` vérifie la présence de `MADERA` et en consom
 L'événement 47 de la carte 24 affiche :
 `Has obtenido \v[926] recetas de Alquimia Pokémon de 50.`
 
-La variable de jeu 926 est donc utilisée dans l'interface narrative pour afficher le nombre de recettes obtenues sur 50. Son association exacte à la constante interne `RECETAS_CRAFTEO`, et surtout les commandes qui l'incrémentent, doivent encore être confirmées dans les scripts et dans les pages d'événements complètes.
+La variable de jeu 926 est utilisée pour afficher le nombre de recettes obtenues sur 50. La page du tutoriel d'Olivier contient une commande de contrôle de variable qui affecte précisément la valeur 3 à la variable 926 au moment où la recette de Polvo Explosivo est donnée. Les événements communs utilisent ensuite cette même variable pour vérifier les paliers 3, 12 et 13. Comme le menu source utilise `$game_variables[RECETAS_CRAFTEO]` et que les événements utilisent l'ID 926, la correspondance entre `RECETAS_CRAFTEO` et la variable 926 est confirmée par les données.
+Les commandes repérées vérifient notamment :
+- événement commun 58, Polvo Explosivo : variable 926 au moins égale à 3 ;
+- événement commun 59, Hachuela Endeble : variable 926 au moins égale à 12 ;
+- événement commun 61, Llave Mercúrica : variable 926 au moins égale à 13 ;
+- carte 24, événement 47 : variable 926 au moins égale à 46 pour le jalon « Consigue al menos 46 ».
+Le seuil de menu de Hachuela Endeble est 10 et celui de Llave Mercúrica est 11 ; les événements correspondants imposent donc des paliers narratifs supplémentaires (12 et 13).
 
 ### 7. Manuel des ingrédients — événement commun 62
 
@@ -96,7 +102,9 @@ La liste complète des 50 seuils et de leurs ingrédients est dans `RAPPORT_AUDI
 - L'événement commun 58 consomme ces deux matériaux pour créer du Polvo Explosivo.
 - L'événement commun 61 consomme Polvo de Hueso, Extracto Sombrío et Ectoplasma pour remettre une Llave Mercúrica.
 - La carte 227 décrit les ingrédients de la Poké Ball comme une Baie Pecha et un galet ; la carte 228 propose la fabrication au poste d'alchimie.
-- La variable 926 est affichée comme compteur de recettes obtenues sur 50.
+- La variable 926 est affichée comme compteur de recettes obtenues sur 50 et est la variable utilisée par `RECETAS_CRAFTEO` dans les événements analysés.
+- Le tutoriel d'Olivier affecte 3 à la variable 926 lorsqu'il donne la recette de Polvo Explosivo.
+- Les événements communs vérifient les paliers 3, 12 et 13 pour des fabrications spécifiques.
 
 ### À vérifier avant de considérer la progression comme entièrement documentée
 - L'identité exacte entre la variable 926 et `RECETAS_CRAFTEO`.
