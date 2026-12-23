@@ -1,7 +1,7 @@
 # Feuille de route maîtresse et état officiel — Pokémon Sunset Arise
 
 **Version :** 1.0  
-**Date de référence :** 21 décembre 2026  
+**Date de référence :** 23 décembre 2026  
 **Dépôt :** https://github.com/pavirwilliam-web/pokemon-sunset-Arise-  
 **Statut global :** préparation documentaire et architecture ; aucun prototype du jeu ni développement de production commencé.
 
@@ -627,3 +627,68 @@ B3 §11.1 sépare explicitement les Baies tenues et leurs déclenchements automa
 Le contrat Trade §5 indique explicitement que l'éligibilité des objets tenus et leurs effets d'échange doivent provenir des spécifications P1. Son commit atomique actuel décrit les transferts des deux Pokémon et le résultat de transaction, mais ne spécifie pas si l'objet tenu accompagne le Pokémon, est détaché ou produit une opération d'inventaire. L'atomicité de propriété du Pokémon ne permet pas de présumer l'une de ces règles. Il faut encore définir la frontière de commit/récupération entre Collection Pokémon et Inventaire / Économie pour préserver la cohérence sans perte ni duplication.
 
 **Effet documentaire :** le catalogue §6.3 et le registre P2.04 sont enrichis pour tracer explicitement la séparation B3 et le renvoi P1 du contrat Trade. Les règles d'équipement/retrait, de comptabilisation, de consommation automatique, de persistance et de transfert restent ouvertes. P2.04 demeure partiellement documentée ; P2 reste à **4/19** sous-étapes clôturées. Aucun code, test, POC, intégration ou validation pratique n'a été réalisé.
+
+
+## 44. Importations et complétude de la bibliothèque — 23 décembre 2026
+
+Cette mise à jour distingue les fichiers réellement importés, les fichiers volontairement exclus, les index de ressources et les extractions encore en cours. Elle ne clôt aucune phase de documentation, d'architecture ou de validation du moteur.
+
+### 44.1 Méga-Évolutions — import terminé
+
+- Workflow d'import EBDX : run 51272392047, succès.
+- Source épinglée : ChromeValiant/Pokemon-Essentials-21-With-Unofficial-EBDX, commit 884b3c798e780a4403e997a83c65de2512da3c20.
+- 93 entrées du Pokédex Méga ; 96 formes visuelles représentées dans le pack (variantes Magearna/Tatsugiri comprises).
+- 384 sprites de combat front/dos normaux et shiny ; 48 paires d'icônes PC Gen 9 normales/shiny ; total 480 fichiers.
+- Audit SHA-256 : 480/480 valides ; couverture actuelle : 93/93 entrées avec icônes normales et shiny, 96/96 formes visuelles avec les quatre sprites de combat.
+- Les 48 anciennes paires d'icônes restent celles du pack PokéSprite Gen 8 ; aucun doublon n'a été créé.
+- Rapport : bibliotheque/01_POKEMON/MEGA_COUVERTURE/COUVERTURE_MEGA_93_FORMES.md.
+- Primo-Résurgence reste séparée : les icônes Groudon/Kyogre normales et shiny sont déjà présentes (2/2).
+
+Les dix GIF Méga consignés dans le README ne sont pas présents en binaires dans le dépôt. Le workflow IMPORT_OWNER_MEGA_GIFS fonctionne maintenant en mode attente sans échouer en l'absence des fichiers. Ces GIF restent un complément facultatif : la couverture des sprites de combat est déjà assurée par les 96 formes EBDX. Leur import attend le dépôt des fichiers dans incoming/mega-gifs/.
+
+### 44.2 Re:Union DX — réconciliation terminée, pas de nouvel import requis
+
+- Workflow RECONCILE_REUNION_DX_STAGING_AND_LIBRARY : run 51273176667, succès.
+- 19 171 ressources recensées dans le staging : 18 490 importées dans assets/reunion-dx/library/ ; 681 exclues explicitement par la politique existante, car Pokémon Z est la source UI retenue.
+- 0 ressource manquante ; 0 différence de taille ou de SHA-256 ; les 681 fichiers exclus restent préservés dans le staging.
+- Les 4 416 ressources personnages/PNJ et les 569 ressources environnement/tilesets sont déjà présentes dans la bibliothèque source avec les mêmes empreintes que le staging.
+- Index des 569 ressources environnement : bibliotheque/04_TILESETS/REUNION_DX_IMPORT_INDEX.csv.
+- Rapport : assets/reunion-dx/RECONCILIATION_STAGING_VS_LIBRARY.md.
+
+Ne pas relancer l'import des 4 416 personnages/PNJ ou des 569 tilesets. Ne pas promouvoir les 681 fichiers UI exclus sans changement explicite de la politique de sélection d'interface.
+
+### 44.3 Pokémon Z — espèces originales et ressources ciblées
+
+- Comparaison du PBS avec la référence officielle PokéAPI épinglée : 1 018 entrées PBS analysées ; 17 espèces originales/exclusives identifiées ; 1 000 espèces officielles exclues ; Missingno (5 fichiers) exclu du Pokédex et conservé comme ressource auxiliaire.
+- 70 battlers sont associés aux 17 espèces ; 70/70 copies de bibliothèque ont une empreinte SHA-256 identique.
+- Index : bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md ; données PBS structurées : bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_SPECIES_DATA.json.
+- Sudrasil n'avait pas ses deux fichiers shiny dans le lot initial. Cherrilier et Gourmaus déclarent chacun deux formes PBS, mais une seule série de battlers était identifiée ; Constellar possède des suffixes _1 à interpréter.
+- Six slots protagonistes A–F sont définis dans metadata.txt. Des fichiers de même nom existent dans d'autres packs, mais leurs empreintes diffèrent ; ils ne sont pas considérés comme les binaires Pokémon Z confirmés.
+
+Workflow d'extraction ciblée déjà présent et en cours : EXTRACT_MISSING_POKEMON_Z_ASSETS, run 51274228503. Il cible uniquement les références exactes des six protagonistes, les deux fichiers shiny de Sudrasil et les candidats de formes 996/998/1012. Ne pas le relancer pendant son exécution. Après succès, lire les rapports avant de déclarer les ressources complètes.
+
+### 44.4 Données de craft et talents Pokémon Z
+
+- Audit source craft : run 51272467465, succès. 255 scripts analysés ; 38 scripts candidats avec termes craft ; 118 correspondances dans Crafteo ; 69 entrées PBS items liées aux ingrédients/fabrication ; 64 entrées de culture de baies.
+- Rapports : bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.md et .json.
+- Cet audit identifie les sections candidates mais ne constitue pas encore l'extraction structurée des recettes, quantités, effets et conditions de déblocage. Cette étape reste ouverte.
+- Audit talents : run 51272998485, succès ; rapports internes publiés.
+- Audit CT officiel : reste abandonné sur demande du propriétaire ; ne pas le relancer.
+
+### 44.5 Ressources restant réellement à importer ou à fournir
+
+1. Lire le résultat du workflow d'extraction ciblée Pokémon Z ; compléter les formes et ressources originales uniquement selon les preuves trouvées.
+2. Importer les dix GIF Méga si le propriétaire les redépose dans incoming/mega-gifs/.
+3. Audio : ambiances, sons de déplacement/interactions et bruitages complémentaires restent à acquérir depuis une source autorisée ; les musiques restent en attente des fichiers ROM fournis par le propriétaire.
+4. Textes et polices : corpus propre au jeu et polices retenues à fournir/sélectionner ; ne pas inventer les textes du scénario.
+5. Cartes et Pokédex régional : les documents originaux sont déjà importés ; extraction structurée et croisement des 54 pages restent à effectuer, sans résoudre les incohérences de scénario réservées à Lia numéro deux.
+6. Objets : les ressources et les 906 entrées sont déjà acquises ; l'association des icônes aux entrées reste un travail de structuration, pas une nouvelle récupération générale.
+7. Interface : la sélection Galar/Montblanc est déjà acquise ; l'assemblage et l'adaptation des écrans relèvent des étapes de conception/architecture ultérieures, pas d'une nouvelle importation.
+
+### 44.6 Garde-fous de suivi
+
+- Une ressource présente dans assets/reunion-dx/library ou une autre bibliothèque source ne doit pas être déclarée absente uniquement parce qu'elle n'a pas été recopiée dans une catégorie de bibliothèque organisée.
+- Une ressource exclue par politique n'est pas une ressource manquante.
+- Un audit de couverture ne prouve pas une compatibilité moteur.
+- Ne jamais écraser un fichier existant différent ; conserver provenance, crédits et SHA-256.
+- La documentation reste prioritaire : aucun prototype ni développement du moteur n'est démarré par cette mise à jour.
