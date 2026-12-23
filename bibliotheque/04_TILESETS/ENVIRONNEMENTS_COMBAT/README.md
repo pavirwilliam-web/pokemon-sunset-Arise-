@@ -39,7 +39,7 @@ Le dossier EBDX `battlebg/` contient 25 PNG retenus, dont `Teracristal.png`, plu
 
 ## Éléments non terminés dans la bibliothèque
 
-- Pokémon Z : la clé `Molino` ne possède pas de fichier `enemybaseMolino.png` dans la source recensée. C'est une absence dans la source, pas une erreur de copie. Aucun faux fichier n'a été créé.
+- Pokémon Z : la clé `Molino` ne possède pas de fichier `enemybaseMolino.png` dans la source recensée. La recherche dans le dépôt n'a trouvé aucune autre copie de ce fichier. C'est une absence dans la source, pas une erreur de copie ; aucun faux fichier n'a été créé.
 - Re:Union DX : les 154 fichiers Essentials sont présents ; les groupes partiels et variantes restent documentés comme tels, sans créer artificiellement de combinaisons.
 - EBDX : les 98 fichiers sont présents. Les rôles visuels précis de certains éléments restent à identifier.
 
