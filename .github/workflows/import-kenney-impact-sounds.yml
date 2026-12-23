@@ -1,0 +1,119 @@
+name: Import Kenney Impact Sounds CC0
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-kenney-impact-sounds.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kenney-impact-sounds-import
+  cancel-in-progress: false
+
+jobs:
+  import-impact-sounds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download pinned Kenney Impact Sounds source
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_COMMIT="999dd1684873f8b020a3aa5b26e713da21688924"
+          SOURCE_REPO="Boyquotes/kenney-impact-sounds-for-godot"
+          mkdir -p /tmp/kenney-impact
+          curl --fail --location --retry 3 \
+            "https://github.com/${SOURCE_REPO}/archive/${SOURCE_COMMIT}.tar.gz" \
+            -o /tmp/kenney-impact/source.tar.gz
+          tar -xzf /tmp/kenney-impact/source.tar.gz -C /tmp/kenney-impact
+          SOURCE_DIR="$(find /tmp/kenney-impact -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          AUDIO_DIR="${SOURCE_DIR}/addons/kenney impact sounds"
+          test -d "${AUDIO_DIR}"
+          test -f "${SOURCE_DIR}/LICENSE"
+          mapfile -d '' oggs < <(find "${AUDIO_DIR}" -maxdepth 1 -type f -name '*.ogg' -print0 | sort -z)
+          test "${#oggs[@]}" -eq 130
+
+          ASSET_DIR="assets/audio/sfx/kenney-impact"
+          LIB_DIR="bibliotheque/07_AUDIO/fichiers/sfx/kenney-impact"
+          for target in "${ASSET_DIR}" "${LIB_DIR}"; do
+            if [ -e "${target}" ]; then
+              echo "Refusing to overwrite existing directory: ${target}"
+              exit 1
+            fi
+          done
+          mkdir -p "${ASSET_DIR}" "${LIB_DIR}"
+          for file in "${oggs[@]}"; do
+            cp "${file}" "${ASSET_DIR}/"
+            cp "${file}" "${LIB_DIR}/"
+          done
+          cp "${SOURCE_DIR}/LICENSE" "${ASSET_DIR}/LICENSE.txt"
+          cp "${SOURCE_DIR}/LICENSE" "${LIB_DIR}/LICENSE.txt"
+
+          cat > "${ASSET_DIR}/PROVENANCE.md" <<EOF
+          # Kenney Impact Sounds — provenance
+
+          - Pack : https://kenney.nl/assets/impact-sounds
+          - Creator : Kenney (Kenney Vleugels)
+          - License : CC0 1.0 Universal; the source repository includes the CC0 legal code in LICENSE.
+          - Source mirror : https://github.com/${SOURCE_REPO}
+          - Pinned source commit : ${SOURCE_COMMIT}
+          - Imported : 130 OGG sound files. Preview and non-audio files are not included.
+          EOF
+          cp "${ASSET_DIR}/PROVENANCE.md" "${LIB_DIR}/PROVENANCE.md"
+
+          actual_assets="$(find "${ASSET_DIR}" -maxdepth 1 -type f -name '*.ogg' | wc -l)"
+          actual_library="$(find "${LIB_DIR}" -maxdepth 1 -type f -name '*.ogg' | wc -l)"
+          test "${actual_assets}" -eq 130
+          test "${actual_library}" -eq 130
+          diff -qr "${ASSET_DIR}" "${LIB_DIR}"
+
+      - name: Update central library register
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md")
+          text = path.read_text(encoding="utf-8")
+          replacements = [
+              ("35 602", "35 734"),
+              ("| 07 — Audio | **2 100** | Cris, bruitages, sept boucles d’ambiance et 51 effets Kenney RPG CC0 présents |",
+               "| 07 — Audio | **2 232** | Cris, bruitages, sept boucles d’ambiance, 51 effets Kenney RPG et 130 effets Kenney Impact CC0 présents |"),
+              ("**2 100 fichiers** dans la rubrique.", "**2 232 fichiers** dans la rubrique."),
+              ("Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0 et 51 effets Kenney RPG Audio CC0.",
+               "Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0."),
+              ("Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0 et 51 effets Kenney RPG Audio CC0 sont désormais intégrés.",
+               "Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 sont désormais intégrés."),
+              ("Sept boucles d’ambiance et 51 effets Kenney RPG Audio CC0 intégrés ; autres besoins à compléter",
+               "Sept boucles d’ambiance, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 intégrés ; autres besoins à compléter"),
+          ]
+          for old, new in replacements:
+              if old not in text:
+                  raise SystemExit(f"Expected register text not found: {old}")
+              text = text.replace(old, new)
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Commit Kenney Impact Sounds and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add assets/audio/sfx/kenney-impact bibliotheque/07_AUDIO/fichiers/sfx/kenney-impact bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md
+          if git diff --cached --quiet; then
+            echo "No Kenney Impact Sounds changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(audio): import Kenney Impact Sounds CC0"
+          git push origin HEAD:main
