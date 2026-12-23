@@ -1,5 +1,5 @@
 name: AUDIT_CRAFT_POKEMON_Z_EVENTS
-# Event audit exports raw parameters and page conditions for complete recipe progression tracing.
+# Event audit exports complete pages for every recipe progression variable change.
 on:
   push:
     branches: [main]
