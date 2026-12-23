@@ -672,6 +672,7 @@ Workflow d'extraction ciblée : run 51274228503 a téléchargé et analysé l'ar
 - Audit source craft : run 51272467465, succès. 255 scripts analysés ; 38 scripts candidats avec termes craft ; 118 correspondances dans Crafteo ; 69 entrées PBS items liées aux ingrédients/fabrication ; 64 entrées de culture de baies.
 - Rapports : bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.md et .json.
 - Cet audit identifie les sections candidates mais ne constitue pas encore l'extraction structurée des recettes, quantités, effets et conditions de déblocage. Cette étape reste ouverte.
+- Un déclenchement push supplémentaire (run 51275640401) a échoué avant extraction parce que les entrées workflow_dispatch n'étaient pas disponibles dans l'événement push et que MEGA_FILE_URL était vide. Le rapport du run réussi 51272467465 reste la référence ; ne pas relancer l'audit complet pour cette seule erreur. Avant la prochaine extraction de recettes, utiliser un déclenchement manuel avec le lien MEGA ou corriger les valeurs par défaut du workflow.
 - Audit talents : run 51272998485, succès ; rapports internes publiés.
 - Audit CT officiel : reste abandonné sur demande du propriétaire ; ne pas le relancer.
 
