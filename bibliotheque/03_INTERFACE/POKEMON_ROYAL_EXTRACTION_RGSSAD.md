@@ -140,4 +140,19 @@ Le script et le mode d'analyse seule sont enregistrés dans GitHub. Le dépôt n
 
 ### Garde-fou de désérialisation
 
-Le lecteur Ruby de `Scripts.rxdata` utilise une liste blanche de classes Marshal limitée aux types de données nécessaires (`Array`, `String`, `Integer`) et refuse les symboles non autorisés. Les scripts décompressés sont conservés uniquement dans le répertoire temporaire du runner, puis parcourus pour produire des métadonnées. Ils ne sont ni exécutés ni publiés. Si le format Royal requiert des types supplémentaires, l'analyse s'arrêtera et le rapport signalera l'erreur plutôt que d'élargir automatiquement la liste blanche.
+## Correction du lecteur de Scripts.rxdata — 24 décembre 2026
+
+Le run `51460892655` a bien téléchargé et déchiffré le projet, mais l'analyse n'a extrait aucun script : le code appelait `Marshal.load` avec les options `permitted_classes` et `permitted_symbols`, qui ne sont pas prises en charge par Ruby `Marshal.load`. L'erreur `ArgumentError` venait de cette incompatibilité, pas d'une archive corrompue.
+
+Le correctif remplace cette désérialisation par `scripts/interface/extract_pokemon_royal_scripts_rxdata.py`, un lecteur Python restreint du format Marshal :
+- il ne lance pas Ruby pour désérialiser, n'instancie aucune classe Ruby et n'exécute aucun hook sérialisé ;
+- il accepte uniquement les types primitifs/structures attendus (tableaux, chaînes, entiers, symboles, références, valeurs nulles/booléennes, tables de hachage et grands entiers) ;
+- tout type Marshal non pris en charge provoque un arrêt explicite (« fail closed »), sans tentative de chargement permissif ;
+- les scripts décompressés restent dans `/tmp`, utilisés uniquement pour l'analyse de références ; aucun code Royal n'est publié.
+
+Le workflow contient maintenant un test de non-régression : il fabrique un petit `Scripts.rxdata` synthétique avec Ruby `Marshal.dump`, puis vérifie que le lecteur restreint extrait deux entrées. Le vrai fichier Royal est ensuite traité par le même lecteur. Le mode `analysis_only=true` continue d'empêcher toute modification des deux dossiers de staging.
+
+**Commit du lecteur :** `0b3f019c4de0c02b9d3755e5f124f8a6d8951a90`.  
+**Commit du workflow corrigé :** `16de48b2762d40c65d89bccf5437f2011b6af2a9`.
+
+Le test automatisé du workflow et l'analyse de l'archive réelle restent à exécuter sur GitHub Actions. Tant que ce nouveau run n'a pas confirmé un nombre d'entrées extraites supérieur à zéro, les appels d'animations et leur compatibilité runtime restent non établis.
