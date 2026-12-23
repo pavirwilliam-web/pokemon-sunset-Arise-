@@ -1,0 +1,130 @@
+name: Import Tyrbo Retro Jump and Movement Sounds CC0
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-tyrbo-movement-sounds.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tyrbo-movement-sounds-import
+  cancel-in-progress: false
+
+jobs:
+  import-movement-sounds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Retrieve pinned Tyrbo CC0 movement sounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_REPO="https://github.com/KyllianG05/Game-Jam.git"
+          SOURCE_COMMIT="df0b61e3e31f29fce499c2a1f9b776ef3c8b7978"
+          SOURCE_REL="assets/sons/tyrbo-jump-movement-sounds"
+          SOURCE_ROOT="/tmp/tyrbo-source"
+          SOURCE_DIR="${SOURCE_ROOT}/${SOURCE_REL}"
+
+          git clone --filter=blob:none --no-checkout "${SOURCE_REPO}" "${SOURCE_ROOT}"
+          git -C "${SOURCE_ROOT}" sparse-checkout init --cone
+          git -C "${SOURCE_ROOT}" sparse-checkout set "${SOURCE_REL}"
+          git -C "${SOURCE_ROOT}" checkout --detach "${SOURCE_COMMIT}"
+
+          test -d "${SOURCE_DIR}"
+          test -s "${SOURCE_DIR}/README.txt"
+          test -s "${SOURCE_DIR}/LICENSE.txt"
+          test "$(find "${SOURCE_DIR}/wav" -maxdepth 1 -type f -iname '*.wav' | wc -l)" -eq 22
+          test "$(find "${SOURCE_DIR}/ogg" -maxdepth 1 -type f -iname '*.ogg' | wc -l)" -eq 22
+
+          ASSET_DIR="assets/audio/sfx/tyrbo-jump-movement"
+          LIB_DIR="bibliotheque/07_AUDIO/fichiers/sfx/tyrbo-jump-movement"
+          for target in "${ASSET_DIR}" "${LIB_DIR}"; do
+            if [ -e "${target}" ]; then
+              echo "Refusing to overwrite existing directory: ${target}"
+              exit 1
+            fi
+          done
+          mkdir -p "${ASSET_DIR}/wav" "${ASSET_DIR}/ogg" "${LIB_DIR}/wav" "${LIB_DIR}/ogg"
+
+          find "${SOURCE_DIR}/wav" -maxdepth 1 -type f -iname '*.wav' -exec cp {} "${ASSET_DIR}/wav/" \;
+          find "${SOURCE_DIR}/ogg" -maxdepth 1 -type f -iname '*.ogg' -exec cp {} "${ASSET_DIR}/ogg/" \;
+          cp "${SOURCE_DIR}/README.txt" "${ASSET_DIR}/README_SOURCE.txt"
+          cp "${SOURCE_DIR}/LICENSE.txt" "${ASSET_DIR}/LICENSE.txt"
+
+          cp -a "${ASSET_DIR}/wav/." "${LIB_DIR}/wav/"
+          cp -a "${ASSET_DIR}/ogg/." "${LIB_DIR}/ogg/"
+          cp "${ASSET_DIR}/README_SOURCE.txt" "${LIB_DIR}/README_SOURCE.txt"
+          cp "${ASSET_DIR}/LICENSE.txt" "${LIB_DIR}/LICENSE.txt"
+
+          cat > "${ASSET_DIR}/PROVENANCE.md" <<EOF
+          # Tyrbo — Retro Jump and Movement Sounds
+
+          - Original creator: Tyrbo.
+          - Original source page: https://tyrbo.ai/free-game-assets
+          - License: CC0 1.0 Universal; the source LICENSE.txt is preserved.
+          - Pinned public mirror used to retrieve unchanged source files: https://github.com/KyllianG05/Game-Jam
+          - Source commit: ${SOURCE_COMMIT}
+          - Source path: ${SOURCE_REL}
+          - Included: 22 OGG files for web/mobile playback and 22 WAV source/editing files.
+          - Formats: WAV 44.1 kHz / 16-bit / mono; OGG Vorbis.
+          - Content: footsteps, jumps, landings, dash, climb, swim, splash, skid and movement cues.
+          - The original README and full CC0 legal code are retained beside the files.
+
+          These are candidate movement effects in the resource library. Their presence does not mean they have been assigned to gameplay events.
+          EOF
+          cp "${ASSET_DIR}/PROVENANCE.md" "${LIB_DIR}/PROVENANCE.md"
+
+          test "$(find "${ASSET_DIR}" -type f | wc -l)" -eq 47
+          test "$(find "${LIB_DIR}" -type f | wc -l)" -eq 47
+          diff -qr "${ASSET_DIR}" "${LIB_DIR}"
+
+          echo "Imported 22 OGG + 22 WAV + README + CC0 license + provenance." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update central library register
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md")
+          text = path.read_text(encoding="utf-8")
+          replacements = [
+              ("36 094", "36 141"),
+              ("| 07 — Audio | **2 526** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact, 151 effets Kenney UI, 62 effets Kenney Digital et 73 effets Kenney Sci-Fi CC0 présents |",
+               "| 07 — Audio | **2 573** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact, 151 effets Kenney UI, 62 effets Kenney Digital, 73 effets Kenney Sci-Fi et 44 fichiers Tyrbo mouvement CC0 présents |"),
+              ("**2 526 fichiers** dans la rubrique.", "**2 573 fichiers** dans la rubrique."),
+              ("Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 51 effets Kenney UI Audio, 100 effets Kenney Interface Sounds, 62 effets Kenney Digital Audio et 73 effets Kenney Sci-Fi Sounds CC0.",
+               "Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 51 effets Kenney UI Audio, 100 effets Kenney Interface Sounds, 62 effets Kenney Digital Audio, 73 effets Kenney Sci-Fi Sounds et 22 effets Tyrbo Retro Jump and Movement en WAV + 22 en OGG CC0."),
+              ("Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 151 effets Kenney UI, 62 effets Kenney Digital Audio et 73 effets Kenney Sci-Fi Sounds CC0 sont désormais intégrés.",
+               "Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 151 effets Kenney UI, 62 effets Kenney Digital Audio, 73 effets Kenney Sci-Fi Sounds et 22 effets Tyrbo en WAV + 22 en OGG CC0 sont désormais intégrés."),
+          ]
+          for old, new in replacements:
+              if old not in text:
+                  raise SystemExit(f"Expected register text not found: {old}")
+              text = text.replace(old, new)
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Commit Tyrbo movement sounds and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/sfx/tyrbo-jump-movement bibliotheque/07_AUDIO/fichiers/sfx/tyrbo-jump-movement bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md
+          if git diff --cached --quiet; then
+            echo "No Tyrbo movement sound changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(audio): import Tyrbo CC0 movement sounds"
+          git pull --rebase origin main
+          git push origin HEAD:main
