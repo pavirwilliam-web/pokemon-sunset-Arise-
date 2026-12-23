@@ -2649,352 +2649,1577 @@
   "berryplant_entries": 64,
   "craft_runtime_methods": {
     "pbItemCrafter": {
+      "name": "pbItemCrafter",
       "start_line": 17,
-      "evidence": [
-        {
-          "line": 17,
-          "code": "def pbItemCrafter()"
-        },
-        {
-          "line": 21,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=0"
-        },
-        {
-          "line": 28,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=1"
-        },
-        {
-          "line": 35,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=2"
-        },
-        {
-          "line": 42,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=3"
-        },
-        {
-          "line": 49,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=4"
-        },
-        {
-          "line": 56,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=5"
-        },
-        {
-          "line": 63,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=6"
-        },
-        {
-          "line": 70,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=7"
-        },
-        {
-          "line": 77,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=8"
-        },
-        {
-          "line": 84,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=9"
-        },
-        {
-          "line": 91,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=10"
-        },
-        {
-          "line": 98,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=11"
-        },
-        {
-          "line": 106,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=12"
-        },
-        {
-          "line": 113,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=13"
-        },
-        {
-          "line": 120,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=14"
-        },
-        {
-          "line": 127,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=15"
-        },
-        {
-          "line": 134,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=16"
-        },
-        {
-          "line": 141,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=17"
-        },
-        {
-          "line": 148,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=18"
-        },
-        {
-          "line": 155,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=19"
-        },
-        {
-          "line": 162,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=20"
-        },
-        {
-          "line": 169,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=21"
-        },
-        {
-          "line": 176,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=22"
-        },
-        {
-          "line": 183,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=23"
-        },
-        {
-          "line": 190,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=24"
-        },
-        {
-          "line": 197,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=25"
-        },
-        {
-          "line": 204,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=26"
-        },
-        {
-          "line": 211,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=27"
-        },
-        {
-          "line": 218,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=28"
-        },
-        {
-          "line": 225,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=29"
-        },
-        {
-          "line": 232,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=30"
-        },
-        {
-          "line": 239,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=31"
-        },
-        {
-          "line": 245,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=32"
-        },
-        {
-          "line": 251,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=33"
-        },
-        {
-          "line": 257,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=34"
-        },
-        {
-          "line": 263,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=35"
-        },
-        {
-          "line": 269,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=36"
-        },
-        {
-          "line": 275,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=37"
-        },
-        {
-          "line": 282,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=38"
-        },
-        {
-          "line": 289,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=39"
-        },
-        {
-          "line": 296,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=40"
-        },
-        {
-          "line": 303,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=41"
-        },
-        {
-          "line": 310,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=42"
-        },
-        {
-          "line": 317,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=43"
-        },
-        {
-          "line": 324,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=44"
-        },
-        {
-          "line": 331,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=45"
-        },
-        {
-          "line": 338,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=46"
-        },
-        {
-          "line": 345,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=47"
-        },
-        {
-          "line": 353,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=48"
-        },
-        {
-          "line": 362,
-          "code": "if $game_variables[RECETAS_CRAFTEO]>=49"
-        },
-        {
-          "line": 378,
-          "code": "if !stock[i][0] || stock[i][0]==0"
-        },
-        {
-          "line": 381,
-          "code": "if !stock[i].nil? && stock[i][1].include?(0)"
-        }
-      ]
+      "code": [
+        "def pbItemCrafter()\r",
+        "  stock = []\r",
+        "  # CARGAMOS LAS RECETAS EN BASE A CUÁNTAS HAS DESBLOQUEADO.\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=0\r",
+        "      stock.push([:POKEBALLCASERA,[\r",
+        "                  :GUIJARRO,1,\r",
+        "                  :PECHABERRY,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=1\r",
+        "      stock.push([:AMULETONORMAL,[\r",
+        "                  :PELAJEFINO,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=2\r",
+        "      stock.push([:AMULETOVOLADOR,[\r",
+        "                  :PLUMASUAVE,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=3\r",
+        "      stock.push([:POLVOEXPLOSIVO,[\r",
+        "                  :BRASACANDENTE,1,\r",
+        "                  :POLVOBRILLANTE,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=4\r",
+        "      stock.push([:SUPERBALLCASERA,[\r",
+        "                  :GUIJARRO,1,\r",
+        "                  :ORANBERRY,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=5\r",
+        "      stock.push([:AMULETOBICHO,[\r",
+        "                  :ROCIOMATINAL,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end   \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=6\r",
+        "      stock.push([:AMULETOVENENO,[\r",
+        "                  :POKETOXINA,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=7\r",
+        "      stock.push([:AMULETOAGUA,[\r",
+        "                  :AGUAVITAL,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end           \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=8\r",
+        "      stock.push([:AMULETOFUEGO,[\r",
+        "                  :BRASACANDENTE,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=9\r",
+        "      stock.push([:AMULETOPLANTA,[\r",
+        "                  :MUSGOAROMATICO,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=10\r",
+        "      stock.push([:HACHAENDEBLE,[\r",
+        "                  :MADERA,1,\r",
+        "                  :VIRUTASFERREAS,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=11\r",
+        "      stock.push([:LLAVEMERCURICA,[\r",
+        "                  :POLVODEHUESO,1,\r",
+        "                  :EXTRACTOSOMBRIO,1,\r",
+        "                  :ECTOPLASMA,1,\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=12\r",
+        "      stock.push([:AMULETOSINIESTRO,[\r",
+        "                  :EXTRACTOSOMBRIO,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end                    \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=13\r",
+        "      stock.push([:AMULETOHIELO,[\r",
+        "                  :ESQUIRLASFRIAS,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=14\r",
+        "      stock.push([:REVIVALHERB,[\r",
+        "                  :MUSGOAROMATICO,1,\r",
+        "                  :FIBRAELASTICA,1\r",
+        "                  ]])\r",
+        "                end     \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=15\r",
+        "      stock.push([:AMULETOTIERRA,[\r",
+        "                  :GRAVASECA,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end   \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=16\r",
+        "      stock.push([:AMULETOPSIQUICO,[\r",
+        "                  :FLUIDOONIRICO,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end   \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=17\r",
+        "      stock.push([:ULTRABALLCASERA,[\r",
+        "                  :GUIJARRO,1,\r",
+        "                  :SITRUSBERRY,1\r",
+        "                  ]])\r",
+        "                end                \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=18\r",
+        "      stock.push([:AMULETOELECTRICO,[\r",
+        "                  :POLVOBRILLANTE,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=19\r",
+        "      stock.push([:AMULETOLUCHA,[\r",
+        "                  :FIBRAELASTICA,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=20\r",
+        "      stock.push([:LEAFSTONEIMBUIDA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :MUSGOAROMATICO,1\r",
+        "                  ]])\r",
+        "                end  \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=21\r",
+        "      stock.push([:FIRESTONEIMBUIDA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :BRASACANDENTE,1\r",
+        "                  ]])\r",
+        "                end  \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=22\r",
+        "      stock.push([:WATERSTONEIMBUIDA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :AGUAVITAL,1\r",
+        "                  ]])\r",
+        "                end  \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=23\r",
+        "      stock.push([:THUNDERSTONEIMBUIDA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :POLVOBRILLANTE,1\r",
+        "                  ]])\r",
+        "                end  \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=24\r",
+        "      stock.push([:MOONSTONEIMBUIDA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :FLUIDOONIRICO,1\r",
+        "                  ]])\r",
+        "                end  \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=25\r",
+        "      stock.push([:DAWNSTONEIMBUIDA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :ROCIOMATINAL,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=26\r",
+        "      stock.push([:SHINYSTONEIMBUIDA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :AZUCARMELOSO,1\r",
+        "                  ]])\r",
+        "                end    \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=27\r",
+        "      stock.push([:DUSKSTONEIMBUIDA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :EXTRACTOSOMBRIO,1\r",
+        "                  ]])\r",
+        "                end    \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=28\r",
+        "      stock.push([:SUNSTONEIMBUIDA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :GRAVASECA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=29\r",
+        "      stock.push([:AMULETOROCA,[\r",
+        "                  :MINERALEXTRANO,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end                    \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=30\r",
+        "      stock.push([:AMULETOHADA,[\r",
+        "                  :AZUCARMELOSO,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=31\r",
+        "      stock.push([:SUPERHPUP,[\r",
+        "                  :AZUCARMELOSO,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=32\r",
+        "      stock.push([:SUPERPROTEIN,[\r",
+        "                  :FIBRAELASTICA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=33\r",
+        "      stock.push([:SUPERIRON,[\r",
+        "                  :VIRUTASFERREAS,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=34\r",
+        "      stock.push([:SUPERCALCIUM,[\r",
+        "                  :FLUIDOONIRICO,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=35\r",
+        "      stock.push([:SUPERZINC,[\r",
+        "                  :ESQUIRLASFRIAS,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=36\r",
+        "      stock.push([:SUPERCARBOS,[\r",
+        "                  :PLUMASUAVE,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=37\r",
+        "      stock.push([:AMULETOFANTASMA,[\r",
+        "                  :ECTOPLASMA,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end   \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=38\r",
+        "      stock.push([:AMULETOACERO,[\r",
+        "                  :VIRUTASFERREAS,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end   \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=39\r",
+        "      stock.push([:SCapsula,[\r",
+        "                  :GRAVASECA,1,\r",
+        "                  :AZUCARMELOSO,1\r",
+        "                  ]])\r",
+        "                end     \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=40\r",
+        "      stock.push([:ACapsula,[\r",
+        "                  :GRAVASECA,1,\r",
+        "                  :FIBRAELASTICA,1\r",
+        "                  ]])\r",
+        "                end      \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=41\r",
+        "      stock.push([:DCapsula,[\r",
+        "                  :GRAVASECA,1,\r",
+        "                  :VIRUTASFERREAS,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=42\r",
+        "      stock.push([:AMULETODRAGON,[\r",
+        "                  :ESCAMADURA,1,\r",
+        "                  :MADERA,1\r",
+        "                  ]])\r",
+        "                end   \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=43\r",
+        "      stock.push([:PPMAX,[\r",
+        "                  :AGUAVITAL,1,\r",
+        "                  :PELAJEFINO,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=44\r",
+        "      stock.push([:AECapsula,[\r",
+        "                  :GRAVASECA,1,\r",
+        "                  :ROCIOMATINAL,1\r",
+        "                  ]])\r",
+        "                end                  \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=45\r",
+        "      stock.push([:DECapsula,[\r",
+        "                  :GRAVASECA,1,\r",
+        "                  :FLUIDOONIRICO,1\r",
+        "                  ]])\r",
+        "                end    \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=46\r",
+        "      stock.push([:VCapsula,[\r",
+        "                  :GRAVASECA,1,\r",
+        "                  :PLUMASUAVE,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=47\r",
+        "      stock.push([:MASTERBALL,[\r",
+        "                  :SITRUSBERRY,3,\r",
+        "                  :GUIJARRO,1,\r",
+        "                  :ESCAMADURA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=48\r",
+        "      stock.push([:SHINYZADOR,[\r",
+        "                  :POLVOBRILLANTE,1,\r",
+        "                  :ROCIOMATINAL,1,\r",
+        "                  :ESCAMADURA,1\r",
+        "                  ]])\r",
+        "                end\r",
+        "                \r",
+        "                \r",
+        "  if $game_variables[RECETAS_CRAFTEO]>=49\r",
+        "      stock.push([:EMBRIONM,[\r",
+        "                  :POLVODEHUESO,3,\r",
+        "                  :FLUIDOONIRICO,3,\r",
+        "                  :GENMISTERIOSO,1\r",
+        "                  ]])\r",
+        "                end                  \r",
+        "                \r",
+        "  # Comprobamos que las recetas se han creado bien.\r",
+        "  for i in 0...stock.length\r",
+        "    raise _INTL(\"Hay una receta que no está bien definida.\") if stock[i][1].length%2 !=0\r",
+        "    stock[i][0] = getID(PBItems,stock[i][0])\r",
+        "    for j in 0...stock[i][1].length/2\r",
+        "      k = 2*j\r",
+        "      stock[i][1][k] = getID(PBItems,stock[i][1][k])\r",
+        "    end\r",
+        "    if !stock[i][0] || stock[i][0]==0\r",
+        "      stock[i] = nil\r",
+        "    end\r",
+        "    if !stock[i].nil? && stock[i][1].include?(0)\r",
+        "      raise _INTL(\"Hay un ingrediente o cantidad de ingredientes no válido.\")\r",
+        "    end\r",
+        "  end\r",
+        "  stock.compact!\r",
+        "  # EMPEZAR ESCENA\r",
+        "  pbFadeOutIn(99999) {\r",
+        "    scene = ItemCraft_Scene.new # Creamos el viewport de la escena\r",
+        "    screen = ItemCraft_Screen.new(scene,stock) # Cargamos el viewport y la lista.\r",
+        "    screen.pbStartScreen # Comenzamos la lógica del script.\r",
+        "  }\r",
+        "end\r",
+        "\r",
+        "\r",
+        "class ItemCraft_Screen\r"
+      ],
+      "end_line": 395
+    },
+    "initialize": {
+      "name": "initialize",
+      "start_line": 423,
+      "code": [
+        "  def initialize\r",
+        "    @viewport = Viewport.new(0,0,Graphics.width,Graphics.height)\r",
+        "    @viewport.z = 99999\r",
+        "    @sprites = {}\r",
+        "    @adapter = PokemonMartAdapter.new\r",
+        "  end\r",
+        "  \r",
+        "  \r",
+        "  # COMIENZO DE LA ESCENA\r"
+      ],
+      "end_line": 431
+    },
+    "pbStartScreen": {
+      "name": "pbStartScreen",
+      "start_line": 402,
+      "code": [
+        "  def pbStartScreen\r",
+        "    @scene.pbStartScene(@stock)# Inicialización\r",
+        "    @scene.pbCraftItem(@stock) # Gestión de acciones\r",
+        "    @scene.pbEndScene          # Finalizar\r",
+        "  end\r",
+        "end\r",
+        "\r",
+        "\r",
+        "#*******************************************************************************\r",
+        "# CLASE QUE GESTIONA LA VISUALIZACIÓN DE LAS RECETAS\r",
+        "#*******************************************************************************\r",
+        "class ItemCraft_Scene\r",
+        "  \r",
+        "  BASELIGHT        = MessageConfig::LIGHTTEXTBASE\r",
+        "  SHADOWLIGHT      = MessageConfig::LIGHTTEXTSHADOW\r",
+        "  BASEDARK         = MessageConfig::DARKTEXTBASE\r",
+        "  SHADOWDARK       = MessageConfig::DARKTEXTSHADOW\r",
+        "  MOVINGBACKGROUND = true\r",
+        "  \r",
+        "  \r",
+        "  # Inicialización.\r"
+      ],
+      "end_line": 422
+    },
+    "pbStartScene": {
+      "name": "pbStartScene",
+      "start_line": 432,
+      "code": [
+        "  def pbStartScene(stock)\r",
+        "    addBackgroundPlane(@sprites,\"bg\",\"Crafting/bg\",@viewport)\r",
+        "    @sprites[\"base\"] = IconSprite.new(0,0,@viewport)\r",
+        "    @sprites[\"base\"].setBitmap(\"Graphics/Pictures/Crafting/menu_craft\")\r",
+        "    @sprites[\"base\"].ox = @sprites[\"base\"].bitmap.width/2\r",
+        "    @sprites[\"base\"].oy = @sprites[\"base\"].bitmap.height/2\r",
+        "    @sprites[\"base\"].x = Graphics.width/2; @sprites[\"base\"].y = Graphics.height/2 - 16\r",
+        "    @h = @sprites[\"base\"].y - @sprites[\"base\"].oy\r",
+        "    @w = @sprites[\"base\"].x - @sprites[\"base\"].ox\r",
+        "    @xPos = [@w + 70,\r",
+        "             @w + 256]\r",
+        "    @yPos = [@h + 166,\r",
+        "             @h + 218,\r",
+        "             @h + 268]\r",
+        "    @sprites[\"item\"] = ItemIconSprite.new(@w+44,@h+68,nil,@viewport)\r",
+        "    @sprites[\"itemtext\"] = Window_UnformattedTextPokemon.new(\"\")\r",
+        "    @sprites[\"itemtext\"].x = @w + 82\r",
+        "    @sprites[\"itemtext\"].y = @h + 20\r",
+        "    @sprites[\"itemtext\"].width = 360\r",
+        "    @sprites[\"itemtext\"].height = 160\r",
+        "    @sprites[\"itemtext\"].baseColor = BASEDARK\r",
+        "    @sprites[\"itemtext\"].shadowColor = SHADOWDARK\r",
+        "    @sprites[\"itemtext\"].visible = true\r",
+        "    @sprites[\"itemtext\"].viewport = @viewport\r",
+        "    @sprites[\"itemtext\"].windowskin = nil\r",
+        "    \r",
+        "    # Flechas verticales\r",
+        "    @sprites[\"uparrow\"] = AnimatedSprite.new(\"Graphics/Pictures/uparrow\",8,28,40,2,@viewport)\r",
+        "    @sprites[\"uparrow\"].x = Graphics.width/2 - @sprites[\"uparrow\"].bitmap.width/16\r",
+        "    @sprites[\"uparrow\"].y = 46+4\r",
+        "    @sprites[\"uparrow\"].visible = false\r",
+        "    @sprites[\"uparrow\"].play\r",
+        "    @sprites[\"downarrow\"] = AnimatedSprite.new(\"Graphics/Pictures/downarrow\",8,28,40,2,@viewport)\r",
+        "    @sprites[\"downarrow\"].x = Graphics.width/2 - @sprites[\"uparrow\"].bitmap.width/16\r",
+        "    @sprites[\"downarrow\"].y = 296\r",
+        "    @sprites[\"downarrow\"].visible = false\r",
+        "    @sprites[\"downarrow\"].play\r",
+        "    \r",
+        "    @stock = stock\r",
+        "    # Opciones del menú\r",
+        "    if @stock.length==2\r",
+        "      @tam_menu = 2\r",
+        "    # SOLO 3 RECETAS\r",
+        "    elsif @stock.length==3\r",
+        "      @tam_menu = 3\r",
+        "    # 4 RECETAS O MÁS\r",
+        "    elsif @stock.length>=4\r",
+        "      @tam_menu = 4\r",
+        "    else\r",
+        "      @tam_menu = 1\r",
+        "    end\r",
+        "    for i in 0...@tam_menu\r",
+        "      @sprites[\"selecc#{i}\"] = IconSprite.new(0,0,@viewport)\r",
+        "      if i == 0\r",
+        "        @sprites[\"selecc#{i}\"].setBitmap(\"Graphics/Pictures/Crafting/seleccionador_sel\")\r",
+        "      else\r",
+        "        @sprites[\"selecc#{i}\"].setBitmap(\"Graphics/Pictures/Crafting/seleccionador\")\r",
+        "      end\r",
+        "      @sprites[\"selecc#{i}\"].x = 44\r",
+        "      @sprites[\"selecc#{i}\"].y = 84 + i * 56\r",
+        "      @sprites[\"item#{i}\"] = ItemIconSprite.new(60,90+i*56,nil,@viewport)\r",
+        "    end\r",
+        "\r",
+        "    # Barra con textos de abajo\r",
+        "    @sprites[\"bottombar\"] = BitmapSprite.new(Graphics.width,Graphics.height,@viewport)\r",
+        "    @sprites[\"bottombar\"].bitmap.fill_rect(0,Graphics.height-32,Graphics.width,32,Color.new(230,168,97))\r",
+        "    @sprites[\"bottombar\"].visible = false\r",
+        "    \r",
+        "    @sprites[\"overlay1\"] = BitmapSprite.new(Graphics.width,Graphics.height,@viewport)\r",
+        "    @overlay1 = @sprites[\"overlay1\"].bitmap\r",
+        "    pbSetSystemFont(@overlay1)\r",
+        "    \r",
+        "    @sprites[\"overlay2\"] = BitmapSprite.new(Graphics.width,Graphics.height,@viewport)\r",
+        "    @overlay2 = @sprites[\"overlay2\"].bitmap\r",
+        "    pbSetSystemFont(@overlay2)\r",
+        "  end\r",
+        "  \r",
+        "  \r"
+      ],
+      "end_line": 509
     },
     "pbCraftItem": {
+      "name": "pbCraftItem",
       "start_line": 510,
-      "evidence": [
-        {
-          "line": 510,
-          "code": "def pbCraftItem(stock)"
-        },
-        {
-          "line": 526,
-          "code": "if Input.trigger?(Input::UP)"
-        },
-        {
-          "line": 528,
-          "code": "if @pantalla == 0"
-        },
-        {
-          "line": 530,
-          "code": "if index > 0"
-        },
-        {
-          "line": 539,
-          "code": "if @stock.length-1 == 0"
-        },
-        {
-          "line": 541,
-          "code": "elsif @stock.length-1 == 1"
-        },
-        {
-          "line": 543,
-          "code": "elsif @stock.length-1 == 2"
-        },
-        {
-          "line": 551,
-          "code": "elsif @pantalla == 1"
-        },
-        {
-          "line": 552,
-          "code": "if volume < 99"
-        },
-        {
-          "line": 556,
-          "code": "elsif volume == 99"
-        },
-        {
-          "line": 563,
-          "code": "if Input.trigger?(Input::DOWN)"
-        },
-        {
-          "line": 565,
-          "code": "if @pantalla == 0"
-        },
-        {
-          "line": 567,
-          "code": "if index < @stock.length-1"
-        },
-        {
-          "line": 580,
-          "code": "elsif @pantalla == 1"
-        },
-        {
-          "line": 581,
-          "code": "if volume > 1"
-        },
-        {
-          "line": 585,
-          "code": "elsif volume == 1"
-        },
-        {
-          "line": 592,
-          "code": "if Input.trigger?(Input::C)"
-        },
-        {
-          "line": 594,
-          "code": "if @pantalla == 0"
-        },
-        {
-          "line": 609,
-          "code": "elsif @pantalla == 1"
-        },
-        {
-          "line": 613,
-          "code": "if Kernel.pbConfirmMessage(_INTL(\"¿Quieres crear {1} {2}?\",volume,itemname))"
-        },
-        {
-          "line": 614,
-          "code": "if canCraft?(index,volume)"
-        },
-        {
-          "line": 615,
-          "code": "if $PokemonBag.pbCanStore?(item,volume)"
-        },
-        {
-          "line": 616,
-          "code": "$PokemonBag.pbStoreItem(item,volume)"
-        },
-        {
-          "line": 619,
-          "code": "Kernel.pbMessage(_INTL(\"Guardas {1} en\\\\nel bolsillo <icon=bagPocket{2}>\\\\c[1]{3}\\\\c[0].\","
-        },
-        {
-          "line": 624,
-          "code": "Kernel.pbMessage(_INTL(\"Qué mal...\\nLa mochila está llena...\"))"
-        },
-        {
-          "line": 628,
-          "code": "Kernel.pbMessage(_INTL(\"Te faltan materiales.\"))"
-        },
-        {
-          "line": 633,
-          "code": "if Input.trigger?(Input::B)"
-        },
-        {
-          "line": 635,
-          "code": "if @pantalla == 0"
-        },
-        {
-          "line": 637,
-          "code": "break"
-        },
-        {
-          "line": 639,
-          "code": "elsif @pantalla == 1"
-        },
-        {
-          "line": 647,
-          "code": "if i == 0"
-        }
-      ]
+      "code": [
+        "  def pbCraftItem(stock)\r",
+        "    index = 0 # Receta seleccionada de la lista\r",
+        "    @menu_selecc = 0 # Indica cuál de las 4 opciones visibles del menú tienes marcada\r",
+        "    volume = 1\r",
+        "    @stock = stock\r",
+        "    @switching = false\r",
+        "    @pantalla = 0 # 0 = Menú inicial, 1 = visualización de la receta.\r",
+        "    \r",
+        "    # DIBUJAR LO QUE SALE AL PRINCIPIO\r",
+        "    pbRedrawMenu(index,volume)\r",
+        "    \r",
+        "    pbFadeInAndShow(@sprites) { pbUpdate }\r",
+        "    loop do\r",
+        "      Graphics.update\r",
+        "      Input.update\r",
+        "      pbUpdate\r",
+        "      if Input.trigger?(Input::UP)\r",
+        "        # Pantalla elección de receta\r",
+        "        if @pantalla == 0\r",
+        "          # Mientras no estés en la primera posición.\r",
+        "          if index > 0\r",
+        "            pbPlayCursorSE\r",
+        "            index -= 1\r",
+        "            @menu_selecc -= 1 if @menu_selecc > 0\r",
+        "            pbRedrawMenu(index,volume)\r",
+        "          # Pasar de la primera a la última posición.\r",
+        "          else\r",
+        "            pbPlayCursorSE\r",
+        "            index = @stock.length-1\r",
+        "            if @stock.length-1 == 0\r",
+        "              @menu_selecc = 0\r",
+        "            elsif @stock.length-1 == 1\r",
+        "              @menu_selecc = 1\r",
+        "            elsif @stock.length-1 == 2\r",
+        "              @menu_selecc = 2\r",
+        "            else\r",
+        "              @menu_selecc = 3\r",
+        "            end\r",
+        "            pbRedrawMenu(index,volume)\r",
+        "          end\r",
+        "        # Pantalla info de la receta\r",
+        "        elsif @pantalla == 1\r",
+        "          if volume < 99\r",
+        "            pbPlayCursorSE\r",
+        "            volume += 1\r",
+        "            refreshNumbers(index,volume)\r",
+        "          elsif volume == 99\r",
+        "            pbPlayCursorSE\r",
+        "            volume = 1\r",
+        "            refreshNumbers(index,volume)\r",
+        "          end\r",
+        "        end\r",
+        "      end\r",
+        "      if Input.trigger?(Input::DOWN)\r",
+        "        # Pantalla elección de receta\r",
+        "        if @pantalla == 0\r",
+        "          # Mientras no estés en la última posición.\r",
+        "          if index < @stock.length-1 \r",
+        "            pbPlayCursorSE\r",
+        "            index += 1\r",
+        "            @menu_selecc += 1 if @menu_selecc < 3\r",
+        "            pbRedrawMenu(index,volume)\r",
+        "          # Pasar de la última posición a la primera.\r",
+        "          else\r",
+        "            pbPlayCursorSE\r",
+        "            index = 0\r",
+        "            @menu_selecc = 0\r",
+        "            pbRedrawMenu(index,volume)\r",
+        "          end\r",
+        "        # Pantalla info de la receta\r",
+        "        elsif @pantalla == 1\r",
+        "          if volume > 1\r",
+        "            pbPlayCursorSE\r",
+        "            volume -= 1\r",
+        "            refreshNumbers(index,volume)\r",
+        "          elsif volume == 1\r",
+        "            pbPlayCursorSE\r",
+        "            volume = 99\r",
+        "            refreshNumbers(index,volume)\r",
+        "          end\r",
+        "        end\r",
+        "      end\r",
+        "      if Input.trigger?(Input::C)\r",
+        "        # Pantalla elección de receta\r",
+        "        if @pantalla == 0\r",
+        "          @pantalla = 1\r",
+        "          @sprites[\"base\"].setBitmap(\"Graphics/Pictures/Crafting/base\")\r",
+        "          for i in 0...@tam_menu\r",
+        "            @sprites[\"selecc#{i}\"].dispose\r",
+        "            @sprites[\"item#{i}\"].dispose\r",
+        "          end    \r",
+        "          # Ocultamos las flechas\r",
+        "          @sprites[\"uparrow\"].visible = false\r",
+        "          @sprites[\"downarrow\"].visible = false\r",
+        "          # Cargamos todo.\r",
+        "          refreshNumbers(index,volume)\r",
+        "          pbRedrawItem(index,volume)\r",
+        "          \r",
+        "        # Pantalla info de la receta\r",
+        "        elsif @pantalla == 1\r",
+        "          item = @stock[index][0]\r",
+        "          itemname = (volume>1) ? PBItems.getNamePlural(item) : PBItems.getName(item)\r",
+        "          pocket = pbGetPocket(item)\r",
+        "          if Kernel.pbConfirmMessage(_INTL(\"¿Quieres crear {1} {2}?\",volume,itemname))\r",
+        "            if canCraft?(index,volume)\r",
+        "              if $PokemonBag.pbCanStore?(item,volume) \r",
+        "                $PokemonBag.pbStoreItem(item,volume)\r",
+        "                pbSEPlay(\"Pkmn move learnt\")\r",
+        "                removeIngredients(index,volume)\r",
+        "                Kernel.pbMessage(_INTL(\"Guardas {1} en\\\\nel bolsillo <icon=bagPocket{2}>\\\\c[1]{3}\\\\c[0].\",\r",
+        "                  itemname,pocket,PokemonBag.pocketNames()[pocket]))\r",
+        "                refreshNumbers(index,volume)\r",
+        "              else\r",
+        "                pbPlayBuzzerSE\r",
+        "                Kernel.pbMessage(_INTL(\"Qué mal...\\nLa mochila está llena...\"))\r",
+        "              end\r",
+        "            else\r",
+        "              pbPlayBuzzerSE\r",
+        "              Kernel.pbMessage(_INTL(\"Te faltan materiales.\"))\r",
+        "            end\r",
+        "          end\r",
+        "        end\r",
+        "      end\r",
+        "      if Input.trigger?(Input::B)\r",
+        "        # Pantalla elección de receta\r",
+        "        if @pantalla == 0\r",
+        "          #pbPlayCloseMenuSE\r",
+        "          break\r",
+        "        # Pantalla info de la receta\r",
+        "        elsif @pantalla == 1\r",
+        "          @pantalla = 0\r",
+        "          volume = 1 # Reseteamos la cantidad de las recetas.\r",
+        "          refreshNumbers(index,volume)\r",
+        "          @sprites[\"base\"].setBitmap(\"Graphics/Pictures/Crafting/menu_craft\")\r",
+        "          \r",
+        "          for i in 0...@tam_menu\r",
+        "            @sprites[\"selecc#{i}\"] = IconSprite.new(0,0,@viewport)\r",
+        "            if i == 0\r",
+        "              @sprites[\"selecc#{i}\"].setBitmap(\"Graphics/Pictures/Crafting/seleccionador_sel\")\r",
+        "            else\r",
+        "              @sprites[\"selecc#{i}\"].setBitmap(\"Graphics/Pictures/Crafting/seleccionador\")\r",
+        "            end\r",
+        "            @sprites[\"selecc#{i}\"].x = 44\r",
+        "            @sprites[\"selecc#{i}\"].y = 84 + i * 56\r",
+        "            @sprites[\"item#{i}\"] = ItemIconSprite.new(60,90+i*56,nil,@viewport)\r",
+        "          end\r",
+        "          # Eliminamos elementos de la visualización de una receta.\r",
+        "          @overlay1.clear\r",
+        "          for i in 0...4\r",
+        "            @sprites[\"ingredient_#{i}\"].dispose if @sprites[\"ingredient_#{i}\"]\r",
+        "          end\r",
+        "          @sprites[\"item\"].dispose\r",
+        "          @sprites[\"item\"] = ItemIconSprite.new(@w+44,@h+68,nil,@viewport)\r",
+        "          @sprites[\"itemtext\"].text = \"\"\r",
+        "          # Cargamos de nuevo el menú.\r",
+        "          pbRedrawMenu(index,volume)\r",
+        "        end\r",
+        "      end\r",
+        "    end\r",
+        "  end\r",
+        "  \r",
+        "  \r",
+        "  # Eliminar de la mochila los materiales que usas.\r"
+      ],
+      "end_line": 672
+    },
+    "removeIngredients": {
+      "name": "removeIngredients",
+      "start_line": 673,
+      "code": [
+        "  def removeIngredients(index,volume)\r",
+        "    for i in 0...@stock[index][1].length/2\r",
+        "      item = @stock[index][1][2*i]\r",
+        "      cost = @stock[index][1][2*i+1]\r",
+        "      $PokemonBag.pbDeleteItem(item,volume*cost)\r",
+        "    end\r",
+        "  end\r",
+        "  \r",
+        "  \r",
+        "  # Comprobar que puedes hacer el crafteo.\r"
+      ],
+      "end_line": 682
+    },
+    "canCraft?": {
+      "name": "canCraft?",
+      "start_line": 683,
+      "code": [
+        "  def canCraft?(index,volume)\r",
+        "    ret = []\r",
+        "    for i in 0...@stock[index][1].length/2\r",
+        "      have = @stock[index][1][2*i]\r",
+        "      cost = @stock[index][1][2*i+1]\r",
+        "      if @adapter.getQuantity(have) >= volume*cost\r",
+        "        ret.push(true)\r",
+        "      else\r",
+        "        ret.push(false)\r",
+        "      end\r",
+        "    end\r",
+        "    return ret.include?(false) ? false : true\r",
+        "  end\r",
+        "  \r",
+        "  \r",
+        "  # Eliminar gráficos de los ingredientes.\r"
+      ],
+      "end_line": 698
+    },
+    "disposeIcons": {
+      "name": "disposeIcons",
+      "start_line": 699,
+      "code": [
+        "  def disposeIcons(index)\r",
+        "    num = @stock[index][1].length/2\r",
+        "    num.times do |i|\r",
+        "      @sprites[\"ingredient_#{i}\"].dispose\r",
+        "    end\r",
+        "  end\r",
+        "  \r",
+        "  \r",
+        "  # ACTUALIZAR PANTALLA DE INGREDIENTES.\r"
+      ],
+      "end_line": 707
+    },
+    "refreshNumbers": {
+      "name": "refreshNumbers",
+      "start_line": 708,
+      "code": [
+        "  def refreshNumbers(index,volume)\r",
+        "    @overlay2.clear # Limpiamos lo que había antes para poner lo nuevo.\r",
+        "    num = @stock[index][1].length/2\r",
+        "    textpos = []\r",
+        "    textpos.push([_INTL(\"x{1}\",volume),@w+26,@h+100,0,BASEDARK,SHADOWDARK])\r",
+        "    \r",
+        "    num.times do |i|\r",
+        "      ingredient = @stock[index][1][2*i]\r",
+        "      quantity = @stock[index][1][2*i+1]\r",
+        "      text = sprintf(\"% 3d /% 3d\",@adapter.getQuantity(ingredient),volume*quantity)\r",
+        "      textpos.push([text,\r",
+        "      @xPos[i/3],\r",
+        "      @yPos[i%3] + 26,\r",
+        "      0,\r",
+        "      (@adapter.getQuantity(ingredient) >= volume*quantity) ? BASEDARK : Color.new(248,192,0),\r",
+        "      (@adapter.getQuantity(ingredient) >= volume*quantity) ? SHADOWDARK : Color.new(144,104,0)])\r",
+        "    end\r",
+        "    pbDrawTextPositions(@overlay2,textpos)\r",
+        "  end\r",
+        "  \r",
+        "  \r",
+        "  # DIBUJAR LA INFO DE UNA RECETA ABIERTA\r"
+      ],
+      "end_line": 729
+    },
+    "pbRedrawItem": {
+      "name": "pbRedrawItem",
+      "start_line": 730,
+      "code": [
+        "  def pbRedrawItem(index,volume)\r",
+        "    refreshNumbers(index,volume) if @switching\r",
+        "    @overlay1.clear\r",
+        "    item =  @stock[index][0]\r",
+        "    @sprites[\"item\"].item = item\r",
+        "    @sprites[\"itemtext\"].text = @adapter.getDescription(item)\r",
+        "    num = @stock[index][1].length/2\r",
+        "    \r",
+        "    # Textos de la barra inferior.\r",
+        "    textpos = [\r",
+        "    [\"C: Combinar\",4,Graphics.height-32,0,BASELIGHT,SHADOWLIGHT],\r",
+        "    [\"Arriba/Abajo: Cantidad\",Graphics.width/2,Graphics.height-32,2,BASELIGHT,SHADOWLIGHT],\r",
+        "    [\"X: Salir\",Graphics.width-4,Graphics.height-32,1,BASELIGHT,SHADOWLIGHT]\r",
+        "    ]\r",
+        "    textpos.push([@adapter.getName(item),@w+98,@h+6,0,BASEDARK,SHADOWDARK])\r",
+        "    \r",
+        "    # Dibujamos los ingredientes\r",
+        "    num.times do |i|\r",
+        "      ingredient = @stock[index][1][2*i]\r",
+        "      quantity = @stock[index][1][2*i+1]\r",
+        "      @sprites[\"ingredient_#{i}\"] = ItemIconSprite.new(0,0,ingredient,@viewport)\r",
+        "      @sprites[\"ingredient_#{i}\"].x = @w + 38\r",
+        "      @sprites[\"ingredient_#{i}\"].x += 186 if i>2\r",
+        "      @sprites[\"ingredient_#{i}\"].y = @h + 198 + (i%3)*48# Graphics.height/2 + @w + (i%3)*48\r",
+        "      textpos.push([@adapter.getName(ingredient),\r",
+        "      @xPos[i/3],\r",
+        "      @yPos[i%3],\r",
+        "      0,BASEDARK,SHADOWDARK])\r",
+        "    end\r",
+        "    # Dibujamos los textos.\r",
+        "    pbDrawTextPositions(@overlay1,textpos)\r",
+        "    @switching = false\r",
+        "  end\r",
+        "  \r",
+        "  \r",
+        "  # DIBUJAR EL MENÚ DEL COMIENZO\r"
+      ],
+      "end_line": 765
+    },
+    "pbRedrawMenu": {
+      "name": "pbRedrawMenu",
+      "start_line": 766,
+      "code": [
+        "  def pbRedrawMenu(index,volume)  #pbRedrawItem(index,volume)\r",
+        "    @overlay2.clear\r",
+        "    ## FLECHAS\r",
+        "    # Visible si la opción más arriba no es la primera\r",
+        "    @sprites[\"uparrow\"].visible = (index-@menu_selecc > 0) ? true : false\r",
+        "    # Visible si la opción más abajo no es la última.\r",
+        "    @sprites[\"downarrow\"].visible = ((index + (3-@menu_selecc)) < @stock.length-1) ? true : false\r",
+        "    @overlay2.clear\r",
+        "    @sprites[\"overlay1\"].dispose if @sprites[\"overlay1\"]\r",
+        "    @sprites[\"overlay1\"] = BitmapSprite.new(Graphics.width,Graphics.height,@viewport)\r",
+        "    @overlay1 = @sprites[\"overlay1\"].bitmap\r",
+        "    pbSetSystemFont(@overlay1)\r",
+        "    # TEXTOS.\r",
+        "    textpos = []\r",
+        "    textpos.push([\"LISTA DE RECETAS\",Graphics.width/2,@h+6+6+4,2,BASEDARK,SHADOWDARK])\r",
+        "    textpos.push([\"Arriba/Abajo: Elegir receta\",4,Graphics.height-32,0,BASELIGHT,SHADOWLIGHT],\r",
+        "    [\"C: Abrir receta\",Graphics.width-4,Graphics.height-32,1,BASELIGHT,SHADOWLIGHT]\r",
+        "    )\r",
+        "    # Actualizamos las opciones del menú según cuál se ha seleccionado.\r",
+        "    for i in 0...@tam_menu\r",
+        "      item =  @stock[index - @menu_selecc + i][0]\r",
+        "      if i == @menu_selecc\r",
+        "        @sprites[\"selecc#{i}\"].setBitmap(\"Graphics/Pictures/Crafting/seleccionador_sel\")\r",
+        "      else\r",
+        "        @sprites[\"selecc#{i}\"].setBitmap(\"Graphics/Pictures/Crafting/seleccionador\")\r",
+        "      end\r",
+        "      @sprites[\"item#{i}\"].item = item\r",
+        "      @sprites[\"item#{i}\"].x = 86\r",
+        "      @sprites[\"item#{i}\"].y = 104+i*56\r",
+        "      # Escribimos el nombre de cada item.\r",
+        "      textpos.push([@adapter.getName(item),126,90+i*56,0,BASEDARK,SHADOWDARK])\r",
+        "    end\r",
+        "    # Dibujamos los textos.   \r",
+        "    pbDrawTextPositions(@overlay1,textpos)\r",
+        "    @switching = false\r",
+        "  end\r",
+        "  \r",
+        "  \r",
+        "  # Actualiar los gráficos.\r"
+      ],
+      "end_line": 804
+    },
+    "pbUpdate": {
+      "name": "pbUpdate",
+      "start_line": 805,
+      "code": [
+        "  def pbUpdate\r",
+        "    pbUpdateSpriteHash(@sprites)\r",
+        "    if @sprites[\"bg\"] && MOVINGBACKGROUND\r",
+        "      @sprites[\"bg\"].ox-=1\r",
+        "      @sprites[\"bg\"].oy-=1\r",
+        "    end\r",
+        "  end\r",
+        "  \r",
+        "  \r",
+        "  # Fin de la escena.\r"
+      ],
+      "end_line": 814
+    },
+    "pbEndScene": {
+      "name": "pbEndScene",
+      "start_line": 815,
+      "code": [
+        "  def pbEndScene\r",
+        "    pbFadeOutAndHide(@sprites) { pbUpdate }\r",
+        "    pbDisposeSpriteHash(@sprites)\r",
+        "    @viewport.dispose\r",
+        "  end\r",
+        "end"
+      ],
+      "end_line": 820
     }
   },
+  "craft_structural_lines": [
+    {
+      "line": 9,
+      "code": "RECETAS_CRAFTEO = 926"
+    },
+    {
+      "line": 18,
+      "code": "stock = []"
+    },
+    {
+      "line": 21,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=0"
+    },
+    {
+      "line": 22,
+      "code": "stock.push([:POKEBALLCASERA,["
+    },
+    {
+      "line": 28,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=1"
+    },
+    {
+      "line": 29,
+      "code": "stock.push([:AMULETONORMAL,["
+    },
+    {
+      "line": 35,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=2"
+    },
+    {
+      "line": 36,
+      "code": "stock.push([:AMULETOVOLADOR,["
+    },
+    {
+      "line": 42,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=3"
+    },
+    {
+      "line": 43,
+      "code": "stock.push([:POLVOEXPLOSIVO,["
+    },
+    {
+      "line": 49,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=4"
+    },
+    {
+      "line": 50,
+      "code": "stock.push([:SUPERBALLCASERA,["
+    },
+    {
+      "line": 56,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=5"
+    },
+    {
+      "line": 57,
+      "code": "stock.push([:AMULETOBICHO,["
+    },
+    {
+      "line": 63,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=6"
+    },
+    {
+      "line": 64,
+      "code": "stock.push([:AMULETOVENENO,["
+    },
+    {
+      "line": 70,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=7"
+    },
+    {
+      "line": 71,
+      "code": "stock.push([:AMULETOAGUA,["
+    },
+    {
+      "line": 77,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=8"
+    },
+    {
+      "line": 78,
+      "code": "stock.push([:AMULETOFUEGO,["
+    },
+    {
+      "line": 84,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=9"
+    },
+    {
+      "line": 85,
+      "code": "stock.push([:AMULETOPLANTA,["
+    },
+    {
+      "line": 91,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=10"
+    },
+    {
+      "line": 92,
+      "code": "stock.push([:HACHAENDEBLE,["
+    },
+    {
+      "line": 98,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=11"
+    },
+    {
+      "line": 99,
+      "code": "stock.push([:LLAVEMERCURICA,["
+    },
+    {
+      "line": 106,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=12"
+    },
+    {
+      "line": 107,
+      "code": "stock.push([:AMULETOSINIESTRO,["
+    },
+    {
+      "line": 113,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=13"
+    },
+    {
+      "line": 114,
+      "code": "stock.push([:AMULETOHIELO,["
+    },
+    {
+      "line": 120,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=14"
+    },
+    {
+      "line": 121,
+      "code": "stock.push([:REVIVALHERB,["
+    },
+    {
+      "line": 127,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=15"
+    },
+    {
+      "line": 128,
+      "code": "stock.push([:AMULETOTIERRA,["
+    },
+    {
+      "line": 134,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=16"
+    },
+    {
+      "line": 135,
+      "code": "stock.push([:AMULETOPSIQUICO,["
+    },
+    {
+      "line": 141,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=17"
+    },
+    {
+      "line": 142,
+      "code": "stock.push([:ULTRABALLCASERA,["
+    },
+    {
+      "line": 148,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=18"
+    },
+    {
+      "line": 149,
+      "code": "stock.push([:AMULETOELECTRICO,["
+    },
+    {
+      "line": 155,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=19"
+    },
+    {
+      "line": 156,
+      "code": "stock.push([:AMULETOLUCHA,["
+    },
+    {
+      "line": 162,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=20"
+    },
+    {
+      "line": 163,
+      "code": "stock.push([:LEAFSTONEIMBUIDA,["
+    },
+    {
+      "line": 169,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=21"
+    },
+    {
+      "line": 170,
+      "code": "stock.push([:FIRESTONEIMBUIDA,["
+    },
+    {
+      "line": 176,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=22"
+    },
+    {
+      "line": 177,
+      "code": "stock.push([:WATERSTONEIMBUIDA,["
+    },
+    {
+      "line": 183,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=23"
+    },
+    {
+      "line": 184,
+      "code": "stock.push([:THUNDERSTONEIMBUIDA,["
+    },
+    {
+      "line": 190,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=24"
+    },
+    {
+      "line": 191,
+      "code": "stock.push([:MOONSTONEIMBUIDA,["
+    },
+    {
+      "line": 197,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=25"
+    },
+    {
+      "line": 198,
+      "code": "stock.push([:DAWNSTONEIMBUIDA,["
+    },
+    {
+      "line": 204,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=26"
+    },
+    {
+      "line": 205,
+      "code": "stock.push([:SHINYSTONEIMBUIDA,["
+    },
+    {
+      "line": 211,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=27"
+    },
+    {
+      "line": 212,
+      "code": "stock.push([:DUSKSTONEIMBUIDA,["
+    },
+    {
+      "line": 218,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=28"
+    },
+    {
+      "line": 219,
+      "code": "stock.push([:SUNSTONEIMBUIDA,["
+    },
+    {
+      "line": 225,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=29"
+    },
+    {
+      "line": 226,
+      "code": "stock.push([:AMULETOROCA,["
+    },
+    {
+      "line": 232,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=30"
+    },
+    {
+      "line": 233,
+      "code": "stock.push([:AMULETOHADA,["
+    },
+    {
+      "line": 239,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=31"
+    },
+    {
+      "line": 240,
+      "code": "stock.push([:SUPERHPUP,["
+    },
+    {
+      "line": 245,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=32"
+    },
+    {
+      "line": 246,
+      "code": "stock.push([:SUPERPROTEIN,["
+    },
+    {
+      "line": 251,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=33"
+    },
+    {
+      "line": 252,
+      "code": "stock.push([:SUPERIRON,["
+    },
+    {
+      "line": 257,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=34"
+    },
+    {
+      "line": 258,
+      "code": "stock.push([:SUPERCALCIUM,["
+    },
+    {
+      "line": 263,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=35"
+    },
+    {
+      "line": 264,
+      "code": "stock.push([:SUPERZINC,["
+    },
+    {
+      "line": 269,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=36"
+    },
+    {
+      "line": 270,
+      "code": "stock.push([:SUPERCARBOS,["
+    },
+    {
+      "line": 275,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=37"
+    },
+    {
+      "line": 276,
+      "code": "stock.push([:AMULETOFANTASMA,["
+    },
+    {
+      "line": 282,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=38"
+    },
+    {
+      "line": 283,
+      "code": "stock.push([:AMULETOACERO,["
+    },
+    {
+      "line": 289,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=39"
+    },
+    {
+      "line": 290,
+      "code": "stock.push([:SCapsula,["
+    },
+    {
+      "line": 296,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=40"
+    },
+    {
+      "line": 297,
+      "code": "stock.push([:ACapsula,["
+    },
+    {
+      "line": 303,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=41"
+    },
+    {
+      "line": 304,
+      "code": "stock.push([:DCapsula,["
+    },
+    {
+      "line": 310,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=42"
+    },
+    {
+      "line": 311,
+      "code": "stock.push([:AMULETODRAGON,["
+    },
+    {
+      "line": 317,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=43"
+    },
+    {
+      "line": 318,
+      "code": "stock.push([:PPMAX,["
+    },
+    {
+      "line": 324,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=44"
+    },
+    {
+      "line": 325,
+      "code": "stock.push([:AECapsula,["
+    },
+    {
+      "line": 331,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=45"
+    },
+    {
+      "line": 332,
+      "code": "stock.push([:DECapsula,["
+    },
+    {
+      "line": 338,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=46"
+    },
+    {
+      "line": 339,
+      "code": "stock.push([:VCapsula,["
+    },
+    {
+      "line": 345,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=47"
+    },
+    {
+      "line": 346,
+      "code": "stock.push([:MASTERBALL,["
+    },
+    {
+      "line": 353,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=48"
+    },
+    {
+      "line": 354,
+      "code": "stock.push([:SHINYZADOR,["
+    },
+    {
+      "line": 362,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=49"
+    },
+    {
+      "line": 363,
+      "code": "stock.push([:EMBRIONM,["
+    },
+    {
+      "line": 371,
+      "code": "for i in 0...stock.length"
+    },
+    {
+      "line": 372,
+      "code": "raise _INTL(\"Hay una receta que no está bien definida.\") if stock[i][1].length%2 !=0"
+    },
+    {
+      "line": 373,
+      "code": "stock[i][0] = getID(PBItems,stock[i][0])"
+    },
+    {
+      "line": 374,
+      "code": "for j in 0...stock[i][1].length/2"
+    },
+    {
+      "line": 376,
+      "code": "stock[i][1][k] = getID(PBItems,stock[i][1][k])"
+    },
+    {
+      "line": 378,
+      "code": "if !stock[i][0] || stock[i][0]==0"
+    },
+    {
+      "line": 379,
+      "code": "stock[i] = nil"
+    },
+    {
+      "line": 381,
+      "code": "if !stock[i].nil? && stock[i][1].include?(0)"
+    },
+    {
+      "line": 382,
+      "code": "raise _INTL(\"Hay un ingrediente o cantidad de ingredientes no válido.\")"
+    },
+    {
+      "line": 385,
+      "code": "stock.compact!"
+    },
+    {
+      "line": 389,
+      "code": "screen = ItemCraft_Screen.new(scene,stock) # Cargamos el viewport y la lista."
+    },
+    {
+      "line": 396,
+      "code": "def initialize(scene,stock)"
+    },
+    {
+      "line": 398,
+      "code": "@stock = stock"
+    },
+    {
+      "line": 403,
+      "code": "@scene.pbStartScene(@stock)# Inicialización"
+    },
+    {
+      "line": 404,
+      "code": "@scene.pbCraftItem(@stock) # Gestión de acciones"
+    },
+    {
+      "line": 432,
+      "code": "def pbStartScene(stock)"
+    },
+    {
+      "line": 470,
+      "code": "@stock = stock"
+    },
+    {
+      "line": 472,
+      "code": "if @stock.length==2"
+    },
+    {
+      "line": 475,
+      "code": "elsif @stock.length==3"
+    },
+    {
+      "line": 478,
+      "code": "elsif @stock.length>=4"
+    },
+    {
+      "line": 510,
+      "code": "def pbCraftItem(stock)"
+    },
+    {
+      "line": 514,
+      "code": "@stock = stock"
+    },
+    {
+      "line": 538,
+      "code": "index = @stock.length-1"
+    },
+    {
+      "line": 539,
+      "code": "if @stock.length-1 == 0"
+    },
+    {
+      "line": 541,
+      "code": "elsif @stock.length-1 == 1"
+    },
+    {
+      "line": 543,
+      "code": "elsif @stock.length-1 == 2"
+    },
+    {
+      "line": 567,
+      "code": "if index < @stock.length-1"
+    },
+    {
+      "line": 610,
+      "code": "item = @stock[index][0]"
+    },
+    {
+      "line": 611,
+      "code": "itemname = (volume>1) ? PBItems.getNamePlural(item) : PBItems.getName(item)"
+    },
+    {
+      "line": 613,
+      "code": "if Kernel.pbConfirmMessage(_INTL(\"¿Quieres crear {1} {2}?\",volume,itemname))"
+    },
+    {
+      "line": 614,
+      "code": "if canCraft?(index,volume)"
+    },
+    {
+      "line": 616,
+      "code": "$PokemonBag.pbStoreItem(item,volume)"
+    },
+    {
+      "line": 618,
+      "code": "removeIngredients(index,volume)"
+    },
+    {
+      "line": 620,
+      "code": "itemname,pocket,PokemonBag.pocketNames()[pocket]))"
+    },
+    {
+      "line": 628,
+      "code": "Kernel.pbMessage(_INTL(\"Te faltan materiales.\"))"
+    },
+    {
+      "line": 659,
+      "code": "@sprites[\"ingredient_#{i}\"].dispose if @sprites[\"ingredient_#{i}\"]"
+    },
+    {
+      "line": 672,
+      "code": "# Eliminar de la mochila los materiales que usas."
+    },
+    {
+      "line": 673,
+      "code": "def removeIngredients(index,volume)"
+    },
+    {
+      "line": 674,
+      "code": "for i in 0...@stock[index][1].length/2"
+    },
+    {
+      "line": 675,
+      "code": "item = @stock[index][1][2*i]"
+    },
+    {
+      "line": 676,
+      "code": "cost = @stock[index][1][2*i+1]"
+    },
+    {
+      "line": 677,
+      "code": "$PokemonBag.pbDeleteItem(item,volume*cost)"
+    },
+    {
+      "line": 683,
+      "code": "def canCraft?(index,volume)"
+    },
+    {
+      "line": 685,
+      "code": "for i in 0...@stock[index][1].length/2"
+    },
+    {
+      "line": 686,
+      "code": "have = @stock[index][1][2*i]"
+    },
+    {
+      "line": 687,
+      "code": "cost = @stock[index][1][2*i+1]"
+    },
+    {
+      "line": 698,
+      "code": "# Eliminar gráficos de los ingredientes."
+    },
+    {
+      "line": 700,
+      "code": "num = @stock[index][1].length/2"
+    },
+    {
+      "line": 702,
+      "code": "@sprites[\"ingredient_#{i}\"].dispose"
+    },
+    {
+      "line": 707,
+      "code": "# ACTUALIZAR PANTALLA DE INGREDIENTES."
+    },
+    {
+      "line": 710,
+      "code": "num = @stock[index][1].length/2"
+    },
+    {
+      "line": 715,
+      "code": "ingredient = @stock[index][1][2*i]"
+    },
+    {
+      "line": 716,
+      "code": "quantity = @stock[index][1][2*i+1]"
+    },
+    {
+      "line": 717,
+      "code": "text = sprintf(\"% 3d /% 3d\",@adapter.getQuantity(ingredient),volume*quantity)"
+    },
+    {
+      "line": 722,
+      "code": "(@adapter.getQuantity(ingredient) >= volume*quantity) ? BASEDARK : Color.new(248,192,0),"
+    },
+    {
+      "line": 723,
+      "code": "(@adapter.getQuantity(ingredient) >= volume*quantity) ? SHADOWDARK : Color.new(144,104,0)])"
+    },
+    {
+      "line": 733,
+      "code": "item =  @stock[index][0]"
+    },
+    {
+      "line": 736,
+      "code": "num = @stock[index][1].length/2"
+    },
+    {
+      "line": 746,
+      "code": "# Dibujamos los ingredientes"
+    },
+    {
+      "line": 748,
+      "code": "ingredient = @stock[index][1][2*i]"
+    },
+    {
+      "line": 749,
+      "code": "quantity = @stock[index][1][2*i+1]"
+    },
+    {
+      "line": 750,
+      "code": "@sprites[\"ingredient_#{i}\"] = ItemIconSprite.new(0,0,ingredient,@viewport)"
+    },
+    {
+      "line": 751,
+      "code": "@sprites[\"ingredient_#{i}\"].x = @w + 38"
+    },
+    {
+      "line": 752,
+      "code": "@sprites[\"ingredient_#{i}\"].x += 186 if i>2"
+    },
+    {
+      "line": 753,
+      "code": "@sprites[\"ingredient_#{i}\"].y = @h + 198 + (i%3)*48# Graphics.height/2 + @w + (i%3)*48"
+    },
+    {
+      "line": 754,
+      "code": "textpos.push([@adapter.getName(ingredient),"
+    },
+    {
+      "line": 772,
+      "code": "@sprites[\"downarrow\"].visible = ((index + (3-@menu_selecc)) < @stock.length-1) ? true : false"
+    },
+    {
+      "line": 786,
+      "code": "item =  @stock[index - @menu_selecc + i][0]"
+    }
+  ],
   "craft_item_constants": [
 
   ],
