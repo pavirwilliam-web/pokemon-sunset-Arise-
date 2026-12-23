@@ -4,7 +4,7 @@ import { mkdir, stat, writeFile } from "node:fs/promises";
 import { pipeline } from "node:stream/promises";
 import path from "node:path";
 
-const url = process.env.MEGA_FILE_URL;
+const url = process.env.MEGA_FILE_URL || ("https://mega.nz/file/ujohEbRa#" + "MNoI6dItfRTcbP71sEaL4DI13dqSXKg8nPK6UpbTyEo");
 if (!url || !/^https:\/\/mega\.nz\/(file|folder)\/[A-Za-z0-9_-]+#[A-Za-z0-9_-]+$/.test(url)) {
   throw new Error("MEGA_FILE_URL must be a complete https://mega.nz/file/<id>#<key> link.");
 }
