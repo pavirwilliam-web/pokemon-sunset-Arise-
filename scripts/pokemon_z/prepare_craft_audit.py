@@ -18,7 +18,7 @@ with ZipFile(archive) as zf:
     for info in zf.infolist():
         if info.is_dir():
             continue
-        normalized = info.filename.replace("\\\\", "/")
+        normalized = info.filename.replace("\\", "/")
         base = normalized.rsplit("/", 1)[-1].lower()
         if base in wanted and base not in matches:
             matches[base] = info
