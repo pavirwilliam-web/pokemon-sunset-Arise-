@@ -25,8 +25,20 @@ end
 
 # RGSS primitive classes referenced by Marshal data. They are inert audit stubs:
 # event extraction only reads map/event/page/command fields.
-class Tone; end
-class Color; end
+class Tone
+  def self._load(data)
+    value = allocate
+    value.instance_variable_set(:@marshal_data, data)
+    value
+  end
+end
+class Color
+  def self._load(data)
+    value = allocate
+    value.instance_variable_set(:@marshal_data, data)
+    value
+  end
+end
 class Table
   def self._load(data)
     table = allocate
@@ -45,7 +57,7 @@ end
 def collect_strings(value, output, depth = 0)
   return if depth > 8
   case value
-  when String then output << value
+  when String then output << value.dup.force_encoding("UTF-8").scrub
   when Array then value.each { |item| collect_strings(item, output, depth + 1) }
   when Hash
     value.each { |key, item| collect_strings(key, output, depth + 1); collect_strings(item, output, depth + 1) }
