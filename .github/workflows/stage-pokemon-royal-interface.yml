@@ -128,10 +128,10 @@ jobs:
           import os, zipfile
           
           root=Path("/tmp/pokemon-royal/decrypted-project")
-          stage=Path("assets/ui/pokemon-royal/extracted-staging")
-          mirror=Path("bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging")
+          stage=Path("assets/ui/pokemon-royal/extracted-staging-rgssad")
+          mirror=Path("bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad")
           if stage.exists() or mirror.exists():
-              raise SystemExit("Le dossier extracted-staging existe déjà: arrêt sans écrasement.")
+              raise SystemExit("Le dossier extracted-staging-rgssad existe déjà: arrêt sans écrasement.")
           if not root.exists():
               raise SystemExit("Le déchiffrement n'a produit aucun dossier de sortie.")
           
@@ -213,7 +213,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ui/pokemon-royal/extracted-staging bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging
+          git add assets/ui/pokemon-royal/extracted-staging-rgssad bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad
           git diff --cached --quiet && { echo "Aucun nouveau fichier extrait."; exit 1; }
           git commit -m "Extract Pokémon Royal encrypted interface resources"
           git pull --rebase origin main
