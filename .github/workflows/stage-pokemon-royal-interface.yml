@@ -1,17 +1,11 @@
 name: Stage Pokemon Royal interface resources
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/stage-pokemon-royal-interface.yml"
-      - "bibliotheque/03_INTERFACE/POKEMON_ROYAL_EXTRACTION_RGSSAD.md"
   workflow_dispatch:
     inputs:
       source_url:
-        description: "Lien MediaFire de Pokémon Royal ou lien direct vers le ZIP"
-        required: false
-        default: "https://download2338.mediafire.com/74vrc3vd4uzgFfJOBnoBtNARdugGHCJ9CModdWJ2VACpSNF1bEggijy9Yw8RNrXC9eD7fOOIo1iOPIr8QoprMtaeBpPplgDJlNMxtC3sd54vn2Vi970u19T8qBGBuMPp04DUmloOfsMJtXT9XXpEn1fYViB_VIxJakBy5vXstUPeAA/zut30oyzihsckvn/Pokemon+Royal+v0.1.14.zip"
+        description: "Lien MediaFire de la page de téléchargement ou lien direct vers le ZIP valide de Pokémon Royal"
+        required: true
         type: string
 
 permissions:
@@ -37,7 +31,32 @@ jobs:
           set -euo pipefail
           [[ "$SOURCE_URL" == https://* ]] || { echo "Le lien source doit utiliser HTTPS."; exit 1; }
           mkdir -p /tmp/pokemon-royal
-          curl --fail --location --retry 3 --retry-delay 2 --max-filesize 2147483648 "$SOURCE_URL" -o /tmp/pokemon-royal/source.zip
+          mkdir -p /tmp/pokemon-royal
+          if [[ "$SOURCE_URL" == *.zip || "$SOURCE_URL" == *download* ]]; then
+            DOWNLOAD_URL="$SOURCE_URL"
+          else
+            curl --fail --location --retry 3 --retry-delay 2 --max-filesize 20971520 "$SOURCE_URL" -o /tmp/pokemon-royal/download-page.html
+            DOWNLOAD_URL="$(python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Parser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.url=None
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=="a" and a.get("id")=="downloadButton":
+                      self.url=a.get("href")
+          p=Parser()
+          p.feed(Path("/tmp/pokemon-royal/download-page.html").read_text(errors="replace"))
+          if not p.url or not p.url.startswith("https://"):
+              raise SystemExit("Lien direct MediaFire introuvable. Fournir une page MediaFire valide ou une URL ZIP directe.")
+          print(p.url)
+          PY
+          )"
+          fi
+          echo "Téléchargement de l'archive depuis GitHub Actions."
+          curl --fail --location --retry 3 --retry-delay 2 --max-filesize 2147483648 "$DOWNLOAD_URL" -o /tmp/pokemon-royal/source.zip
           python - <<'PY'
           import zipfile
           from pathlib import Path
