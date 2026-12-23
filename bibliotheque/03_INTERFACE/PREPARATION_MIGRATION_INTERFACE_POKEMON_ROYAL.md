@@ -174,3 +174,15 @@ Les répertoires actifs `assets/ui/galar/montmoguri/` et `assets/ui/sunset-arise
 Pokémon Royal est désormais la source principale pour toutes les interfaces utilisateur du jeu, sauf l'écran titre/démarrage et les battlegrounds (fonds et sols de combat). Les ressources de battlegrounds et de sols restent issues de Pokémon Réunion et Pokémon Z. Les interfaces Galar/Montmoguri et les composants UI Pokémon Z correspondants doivent être remplacés dans la sélection active par les composants Royal lorsque leur présence est confirmée. Les originaux historiques restent conservés pour provenance et retour arrière.
 
 **Blocage actuel :** l'URL MediaFire précédemment enregistrée a expiré et renvoie du HTML au lieu du ZIP. Le staging actuel (1 173 fichiers) ne suffit pas à couvrir ni à exclure toutes les familles d'écran. Il n'y a donc pas encore eu de remplacement binaire complet. Il faut une URL ZIP v0.1.14 valide pour relancer le workflow, extraire l'intégralité des ressources UI autorisées, produire le manifeste exhaustif, puis effectuer les remplacements de sélection. Ne pas déclarer les écrans comme absents avant cette réextraction.
+
+
+## 10. Classement physique et synchronisation centrale
+
+Le premier staging de 1 173 ressources est conservé comme source de travail. Le script central `scripts/library/sync_library_files.py` prend désormais en charge `assets/ui/pokemon-royal/extracted-staging/` et classe chaque fichier selon son rôle :
+
+- candidats UI dans `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging/` ;
+- fonds, sols et plateformes de combat explicitement exclus dans `bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/`.
+
+Lors de cette reclassification, une ancienne copie miroir n'est retirée de son ancien emplacement qu'après copie et vérification SHA-256 à la nouvelle destination. Les originaux sous `assets/` ne sont jamais déplacés ni supprimés. Le manifeste général indique la classification de chaque fichier Royal.
+
+Le workflow de synchronisation lance maintenant l'audit d'intégrité après la copie. Il vérifie la présence des sources, des copies et l'identité des empreintes SHA-256. Cela corrige l'absence de Royal dans l'inventaire général, sans pour autant certifier que le staging initial couvre tous les écrans du jeu.
