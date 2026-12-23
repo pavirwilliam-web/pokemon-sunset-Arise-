@@ -12,3 +12,9 @@ Les fonds et sols de combat sont classés séparément des tilesets de monde et 
 - [Manifeste physique détaillé](ENVIRONNEMENTS_COMBAT_IMPORT.json)
 
 Le lot importé comprend 149 fichiers Pokémon Z, 154 Battlebacks Re:Union DX hors `unused/`, et 98 PNG EBDX Battlebacks. Le GIF `Test.gif` reste hors bibliothèque comme fichier de test. Les originaux sont conservés sous `assets/`.
+
+## Classement par biomes
+
+- [Audit général des biomes et décorations (24/12/2026)](AUDIT_GENERAL_BIOMES_DECORATIONS_2026-12-24.md)
+- Biomes retenus : enneigé, montagneux, automnal, jungle et désertique (index préliminaires dans `environnements/`).
+- Biomes candidats non retenus : aquatique, côtier, marais et tempéré ; autres thèmes spéciaux recensés dans l'audit.
