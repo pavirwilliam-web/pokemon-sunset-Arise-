@@ -80,7 +80,7 @@ with ZipFile(ARCHIVE) as zf:
         sudrasil_rows.append({"filename": filename, "source": info.filename, "asset_path": asset_target.as_posix(), "library_path": library_target.as_posix(), "bytes": len(data), "sha256": sha(data), "asset_status": safe_copy(data, asset_target), "library_status": safe_copy(data, library_target)})
     form_variant_rows = {}
     for species_id in (996, 998, 1012):
-        pattern = re.compile(rf"^{species_id}(?:[A-Za-z]*)(?:_[0-9]+[A-Za-z]*)*\\.png$", re.IGNORECASE)
+        pattern = re.compile(rf"^{species_id}(?:[A-Za-z]*)(?:_[0-9]+[A-Za-z]*)*\.png$", re.IGNORECASE)
         found = []
         for info in zf.infolist():
             if info.is_dir() or not pattern.fullmatch(Path(info.filename).name):
