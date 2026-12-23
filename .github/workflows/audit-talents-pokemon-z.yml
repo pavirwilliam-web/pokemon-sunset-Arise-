@@ -1,0 +1,31 @@
+name: Auditer les talents de Pokémon Z
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Auditer les définitions et attributions PBS
+        run: python scripts/pokemon_z/audit_abilities.py
+      - name: Commit des rapports
+        run: |
+          if git diff --quiet -- bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.json bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.md; then
+            echo "Aucun changement dans les rapports."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.json bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.md
+          git commit -m "Add internal Pokémon Z ability audit report"
+          git push
