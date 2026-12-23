@@ -1,0 +1,2830 @@
+{
+  "purpose": "Supplemental physical manifest for combat environment assets imported after the 32,902-file SHA-256 audit snapshot.",
+  "created_at": "2026-12-24",
+  "selected_file_count": 401,
+  "counts": {
+    "pokemon_z_battlebacks": 149,
+    "reunion_dx_battlebacks_excluding_unused": 154,
+    "reunion_dx_ebdx_battleback_pngs": 98
+  },
+  "historical_402_reconciliation": {
+    "historical_count": 402,
+    "selected_physical_files": 401,
+    "excluded_extra_file": {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Test.gif",
+      "size_bytes": 10945,
+      "git_blob_sha": "59147fe39b438b0f2fe3edbb8ec25a646c03f7e0",
+      "reason": "Test.gif est un fichier de test dans le dossier EBDX Battlebacks, pas un fond/sol de combat retenu."
+    },
+    "explanation": "Les 402 entrées historiques comptaient le GIF Test.gif. Le lot retenu contient 401 fichiers image : 149 Pokémon Z + 154 Re:Union DX Battlebacks hors unused/ + 98 PNG EBDX. Aucun fichier de fond de combat manquant n'a été identifié."
+  },
+  "files": [
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgAM1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgAM1.png",
+      "size_bytes": 118132,
+      "git_blob_sha": "52ba7dc9f852ec4c52fe25dcec29dac2ad5d52a4",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgAM2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgAM2.png",
+      "size_bytes": 115650,
+      "git_blob_sha": "261413d7a258e8674e3b4d88984d6a1505be7172",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgAM3.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgAM3.png",
+      "size_bytes": 118317,
+      "git_blob_sha": "1b839269da0968e1cdd8af6a76bfc6f99632ebc7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgAM4.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgAM4.png",
+      "size_bytes": 117916,
+      "git_blob_sha": "7282f4e56c09a64313df8539fdcfdca73a3b0c8c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgAgua.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgAgua.png",
+      "size_bytes": 144934,
+      "git_blob_sha": "7f312f453a9cd8e4cf358f822d9ae713a5a39a45",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgArma.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgArma.png",
+      "size_bytes": 171322,
+      "git_blob_sha": "a212bbdea1134417f6276db55073f034678a39d2",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgAtardecer.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgAtardecer.png",
+      "size_bytes": 199515,
+      "git_blob_sha": "20bd2d6a5a376549546d76fa69a78953aab4bb17",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgBlaine.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgBlaine.png",
+      "size_bytes": 194790,
+      "git_blob_sha": "7016003c9901ac269647ec22dc8ae0fa5ab2b310",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgBosque.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgBosque.png",
+      "size_bytes": 196986,
+      "git_blob_sha": "883f69ec616174dfa1790b8602fa6d38082ec647",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgBosqueAnge.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgBosqueAnge.png",
+      "size_bytes": 193911,
+      "git_blob_sha": "5953501c1eaf3c0c6f107188d41b1ba4d49a4ce6",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgBosqueLila.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgBosqueLila.png",
+      "size_bytes": 187207,
+      "git_blob_sha": "08c27a7e2ffc379d8d12da29a424b43f9128ee16",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgCielo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgCielo.png",
+      "size_bytes": 171445,
+      "git_blob_sha": "0be044bc6e73bdf31aac4e34b8a4acf9a7a21124",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgCorazonArma.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgCorazonArma.png",
+      "size_bytes": 98111,
+      "git_blob_sha": "a519e9ee1839bd04bc3691efcdd5a39c809aa28d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgCueva.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgCueva.png",
+      "size_bytes": 159304,
+      "git_blob_sha": "acb39c8c94d164f1abf3bb770290b616b8894560",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgCuevaAmarilla.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgCuevaAmarilla.png",
+      "size_bytes": 169733,
+      "git_blob_sha": "fd6de7737a91a1496968c5a8d7e9f125cc6be354",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgCuevaAzul.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgCuevaAzul.png",
+      "size_bytes": 185585,
+      "git_blob_sha": "97e4acfb37f18d0f7044f1ccaf44024b5573214b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgCuevaRoja.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgCuevaRoja.png",
+      "size_bytes": 195835,
+      "git_blob_sha": "86a910941f4ef68b1efdcf4ea1d3365989db512c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgDesierto.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgDesierto.png",
+      "size_bytes": 45478,
+      "git_blob_sha": "5459c03ccf68776a413e1e323f8f170e6ae68b37",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgFlare.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgFlare.png",
+      "size_bytes": 44639,
+      "git_blob_sha": "1823590cafbaae90250f7d82660660852c59a24a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgFlores1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgFlores1.png",
+      "size_bytes": 161560,
+      "git_blob_sha": "f34034ac6818043d2dd8dd9c58955b0e418a108b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgFlores2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgFlores2.png",
+      "size_bytes": 165136,
+      "git_blob_sha": "ad4e9963844a2a8c81ea72f811185b9706e0cda7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgG5.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgG5.png",
+      "size_bytes": 122896,
+      "git_blob_sha": "aadb71cb746cc6770bebdf5b99672cfe8c31d830",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgG8.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgG8.png",
+      "size_bytes": 162909,
+      "git_blob_sha": "1514fa6fe0b86a94fc7ea9a36dd7bcb8ab6bb114",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgHelado.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgHelado.png",
+      "size_bytes": 135004,
+      "git_blob_sha": "7a4c2787acc2d422b201bf0a58857b35b4297d3d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgInterior.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgInterior.png",
+      "size_bytes": 84414,
+      "git_blob_sha": "d079f452ad548040e561c746bed2589f5913b336",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgInteriorMarron.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgInteriorMarron.png",
+      "size_bytes": 140878,
+      "git_blob_sha": "dd9181aac4f56b2e0955f9aad9ee190b72bd9e28",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgInteriorOscuro.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgInteriorOscuro.png",
+      "size_bytes": 64101,
+      "git_blob_sha": "0b5563794fba02ee40d9ff03703d55f59c272e0c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgInteriorRojo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgInteriorRojo.png",
+      "size_bytes": 93705,
+      "git_blob_sha": "5790070d79533f5f3ca6641d2d4fd7d4684a7baa",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgMadriguera.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgMadriguera.png",
+      "size_bytes": 186076,
+      "git_blob_sha": "6f0149574257624b6c06ae847e25ffd8b1b4e441",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgMansion.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgMansion.png",
+      "size_bytes": 100823,
+      "git_blob_sha": "2534b5296be1684dddcc5691cce0e823f8b1c34b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgMansionBW.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgMansionBW.png",
+      "size_bytes": 53012,
+      "git_blob_sha": "e1950a72706afe65cc0f7da695f659065ee0652e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgMente.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgMente.png",
+      "size_bytes": 196252,
+      "git_blob_sha": "4eb25e320d69f17bbb7e9d72af868f08f936837e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgMirra.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgMirra.png",
+      "size_bytes": 163442,
+      "git_blob_sha": "a69e3b9760b0a22b51e0a84a4de458cf89daa444",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgMolino.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgMolino.png",
+      "size_bytes": 140878,
+      "git_blob_sha": "dd9181aac4f56b2e0955f9aad9ee190b72bd9e28",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgMonte.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgMonte.png",
+      "size_bytes": 229916,
+      "git_blob_sha": "920d152eca7eb99d167fabdbbbfa2e9368eabc1d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgMonteRojo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgMonteRojo.png",
+      "size_bytes": 245996,
+      "git_blob_sha": "d3f2bb7352d24a4f7dfc51d45ba65e2a5b243c31",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgNocturno.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgNocturno.png",
+      "size_bytes": 243362,
+      "git_blob_sha": "c4752234e50f702908d9dffdea83b331873f0a6d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgOtono.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgOtono.png",
+      "size_bytes": 297465,
+      "git_blob_sha": "202324111c3c761a0c0575cdd8b341806880fa8c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgPantano.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgPantano.png",
+      "size_bytes": 255016,
+      "git_blob_sha": "7d224f5ce3c8423ae8498efd78617b6b5a3a5c96",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgPlaya.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgPlaya.png",
+      "size_bytes": 36328,
+      "git_blob_sha": "a8ff30fe3fe618aa9f3d3f699b0303ef40afab13",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgPlaya2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgPlaya2.png",
+      "size_bytes": 34611,
+      "git_blob_sha": "31e317aa47f89f0d77f8334e68e1dec9c26eec6b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgPradera.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgPradera.png",
+      "size_bytes": 269444,
+      "git_blob_sha": "b1bd397ad274216eb1b2851a96daf63df1d02ae2",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgPradera3.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgPradera3.png",
+      "size_bytes": 165700,
+      "git_blob_sha": "2aeda3429d82246d0c34aeaf3e6de6fa5f4a6c2d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgPrisma1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgPrisma1.png",
+      "size_bytes": 283641,
+      "git_blob_sha": "22f98872bf658d7fc13e26179774a8be715bee31",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgPueblo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgPueblo.png",
+      "size_bytes": 238143,
+      "git_blob_sha": "e5df683469b77540abd1ff4e4f6af8c9998c6c50",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgReflexion.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgReflexion.png",
+      "size_bytes": 115229,
+      "git_blob_sha": "e6573f3bbf9acde9b1d98e230287eb9236c92a9e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgSnow.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgSnow.png",
+      "size_bytes": 186331,
+      "git_blob_sha": "337871d233551ead08348592984a2c23e8622fa7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgSub.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgSub.png",
+      "size_bytes": 188764,
+      "git_blob_sha": "0364bbf9eb88f52f167d76eefcba609ad8706359",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgVanitas.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgVanitas.png",
+      "size_bytes": 193329,
+      "git_blob_sha": "9d5ac0dd3ffdb6a664cbfe93b43cea543b318af0",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/battlebgXerneas.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/battlebgXerneas.png",
+      "size_bytes": 220723,
+      "git_blob_sha": "0849302964a02e6cb0802f0e15a73e4e4293a097",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseAM1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseAM1.png",
+      "size_bytes": 1760,
+      "git_blob_sha": "e59a0185cfb6171ccd80eff35112a089dda6db05",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseAM2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseAM2.png",
+      "size_bytes": 1802,
+      "git_blob_sha": "706969ff000dbdcb8c3955c2585a5e970909babe",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseAM3.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseAM3.png",
+      "size_bytes": 1792,
+      "git_blob_sha": "8fb018b3017552bbcfd581837a3271772de1e3e1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseAM4.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseAM4.png",
+      "size_bytes": 1817,
+      "git_blob_sha": "eb37937d796d13640e901978d84e75f960e83243",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseAgua.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseAgua.png",
+      "size_bytes": 4423,
+      "git_blob_sha": "d8e9e71d2c5826c11469d44ead3161b869111544",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseArma.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseArma.png",
+      "size_bytes": 3339,
+      "git_blob_sha": "032b0ff70e444fe60a9f1562b066ed92309905bc",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseAtardecer.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseAtardecer.png",
+      "size_bytes": 1728,
+      "git_blob_sha": "83132f41e2441060c354d119ef5ca2c42460e259",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseBlaine.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseBlaine.png",
+      "size_bytes": 4348,
+      "git_blob_sha": "7b11af789ad5e5407725ac2b7446821d7820e9dc",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseBosque.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseBosque.png",
+      "size_bytes": 4454,
+      "git_blob_sha": "9c0fdfa51f3c6743f25b2b8fb855280524d06b19",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseBosqueAnge.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseBosqueAnge.png",
+      "size_bytes": 5581,
+      "git_blob_sha": "921a53f181f03486aadca485d83c7a7f14afc2d0",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseBosqueLila.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseBosqueLila.png",
+      "size_bytes": 5670,
+      "git_blob_sha": "e5948e5683af64a988f282ba1c925443cd3a8d39",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseCielo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseCielo.png",
+      "size_bytes": 952,
+      "git_blob_sha": "f2af0dd3b646459d805d4560ed31c97a7abb50aa",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseCorazonArma.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseCorazonArma.png",
+      "size_bytes": 1767,
+      "git_blob_sha": "4e84538ef9f9fdbe1de940f8c3155c1bbdb046f5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseCueva.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseCueva.png",
+      "size_bytes": 1671,
+      "git_blob_sha": "0990e25c61248c7448312b132305827fad817e40",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseCuevaAmarilla.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseCuevaAmarilla.png",
+      "size_bytes": 2979,
+      "git_blob_sha": "4cb926d92c6b5c6b5edb361012377b441f84b66f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseCuevaAzul.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseCuevaAzul.png",
+      "size_bytes": 2971,
+      "git_blob_sha": "2a582af819ade47c454157f0a7d1621f27827eb3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseCuevaRoja.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseCuevaRoja.png",
+      "size_bytes": 3101,
+      "git_blob_sha": "488abf25dd214b8d74efb3f0926aec0434634a1b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseDesierto.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseDesierto.png",
+      "size_bytes": 3102,
+      "git_blob_sha": "d535ed8f1a224b20fa576f0ebb8f6dd5cd9a54b0",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseFlare.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseFlare.png",
+      "size_bytes": 952,
+      "git_blob_sha": "f2af0dd3b646459d805d4560ed31c97a7abb50aa",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseFlores1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseFlores1.png",
+      "size_bytes": 4762,
+      "git_blob_sha": "fb5f0b79dd048497423aff9ef6d54fc843d81037",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseFlores2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseFlores2.png",
+      "size_bytes": 6402,
+      "git_blob_sha": "399c788ffe8cecfa2a9b266ff876ff73c343191d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseG5.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseG5.png",
+      "size_bytes": 952,
+      "git_blob_sha": "f2af0dd3b646459d805d4560ed31c97a7abb50aa",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseG8.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseG8.png",
+      "size_bytes": 1686,
+      "git_blob_sha": "b9d499282b7f75d70b8f015b4592ccccae91606f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseHelado.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseHelado.png",
+      "size_bytes": 2085,
+      "git_blob_sha": "ba062291951ffd2a121c31430715d5cbf0a91662",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseInterior.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseInterior.png",
+      "size_bytes": 1710,
+      "git_blob_sha": "9ddf2ce95ca829fe3bb102d875a1e0a2945530d1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseInteriorMarron.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseInteriorMarron.png",
+      "size_bytes": 1826,
+      "git_blob_sha": "d639ce9d98c22d7842533f2712a4a24811eb78ef",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseInteriorOscuro.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseInteriorOscuro.png",
+      "size_bytes": 1725,
+      "git_blob_sha": "954f6fe788eae4be9ca0fd10543b5896b8289f10",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseInteriorRojo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseInteriorRojo.png",
+      "size_bytes": 1728,
+      "git_blob_sha": "4fa899c832486b02f978c70f37896d06e78bb4b5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseMadriguera.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseMadriguera.png",
+      "size_bytes": 1760,
+      "git_blob_sha": "e59a0185cfb6171ccd80eff35112a089dda6db05",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseMansion.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseMansion.png",
+      "size_bytes": 952,
+      "git_blob_sha": "f2af0dd3b646459d805d4560ed31c97a7abb50aa",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseMansionBW.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseMansionBW.png",
+      "size_bytes": 1389,
+      "git_blob_sha": "8faa7914f0e221ebd8b6857ee7e9ca2e3a4240a5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseMente.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseMente.png",
+      "size_bytes": 1767,
+      "git_blob_sha": "4e84538ef9f9fdbe1de940f8c3155c1bbdb046f5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseMirra.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseMirra.png",
+      "size_bytes": 1686,
+      "git_blob_sha": "b9d499282b7f75d70b8f015b4592ccccae91606f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseMonte.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseMonte.png",
+      "size_bytes": 3150,
+      "git_blob_sha": "8d728aedf02ad9f905977188515f373db64abb21",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseMonteRojo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseMonteRojo.png",
+      "size_bytes": 3104,
+      "git_blob_sha": "b169b1b70f3992a5092c4241f98a8cad11295796",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseNocturno.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseNocturno.png",
+      "size_bytes": 952,
+      "git_blob_sha": "f2af0dd3b646459d805d4560ed31c97a7abb50aa",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseOtono.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseOtono.png",
+      "size_bytes": 5419,
+      "git_blob_sha": "b48c4820ace8bc4e7173b2a49850dc130b8ac64f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybasePantano.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybasePantano.png",
+      "size_bytes": 5642,
+      "git_blob_sha": "52f3e088e3a535df5e72262c82509310f5c8f39b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybasePlaya.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybasePlaya.png",
+      "size_bytes": 1524,
+      "git_blob_sha": "bc605541d5767504767c7ac309f799328c8dbf03",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybasePlaya2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybasePlaya2.png",
+      "size_bytes": 3234,
+      "git_blob_sha": "87e4726f8d2f64e52ab283914210614a34f71d34",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybasePradera.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybasePradera.png",
+      "size_bytes": 5671,
+      "git_blob_sha": "b2983d9c5fc7961c4965f3567b98bea41f4bd921",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybasePradera3.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybasePradera3.png",
+      "size_bytes": 5650,
+      "git_blob_sha": "0a8bae09696e25a63125e1000231194b2afa7d1a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybasePrisma1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybasePrisma1.png",
+      "size_bytes": 952,
+      "git_blob_sha": "f2af0dd3b646459d805d4560ed31c97a7abb50aa",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybasePueblo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybasePueblo.png",
+      "size_bytes": 4762,
+      "git_blob_sha": "fb5f0b79dd048497423aff9ef6d54fc843d81037",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseReflexion.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseReflexion.png",
+      "size_bytes": 952,
+      "git_blob_sha": "f2af0dd3b646459d805d4560ed31c97a7abb50aa",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseSnow.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseSnow.png",
+      "size_bytes": 4557,
+      "git_blob_sha": "f522490c740573d28accf841aff6a4534327bd1f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseSub.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseSub.png",
+      "size_bytes": 3307,
+      "git_blob_sha": "476a1bbbb09992ca2600333bff471b7d1cb5d140",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseVanitas.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseVanitas.png",
+      "size_bytes": 5599,
+      "git_blob_sha": "e1f4166464c02971f2c960a8780e352fee5f002a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/enemybaseXerneas.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/enemybaseXerneas.png",
+      "size_bytes": 2709,
+      "git_blob_sha": "42afc23dc6c6c752110545ca2c49c6742228fc47",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseAM1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseAM1.png",
+      "size_bytes": 2494,
+      "git_blob_sha": "7cdf105ca24052f3b5269c779bbea74d1273b583",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseAM2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseAM2.png",
+      "size_bytes": 2568,
+      "git_blob_sha": "4ed1d3d4de4fdac835b179f7d119a218b118e21a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseAM3.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseAM3.png",
+      "size_bytes": 2544,
+      "git_blob_sha": "31b3b864e083052457a33ecddbf2f9bb6c04afa4",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseAM4.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseAM4.png",
+      "size_bytes": 2561,
+      "git_blob_sha": "50bf426f1c0fccf81602ce5c22a5e4e268d7330b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseAgua.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseAgua.png",
+      "size_bytes": 5447,
+      "git_blob_sha": "0d3533add08a8c9203e96a103de60bee35006575",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseArma.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseArma.png",
+      "size_bytes": 4246,
+      "git_blob_sha": "334539fe5b5ad12d4910903f43d6c7e28bc41bc3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseAtardecer.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseAtardecer.png",
+      "size_bytes": 2482,
+      "git_blob_sha": "c8a08db165300e25d8fbda397702179fcf9b9ff1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseBlaine.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseBlaine.png",
+      "size_bytes": 5338,
+      "git_blob_sha": "8fe8b41d77c7c6de846f825503aa5f1abbafcdf9",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseBosque.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseBosque.png",
+      "size_bytes": 4115,
+      "git_blob_sha": "7cd2d568c878c4cbb18dfab79e9ec970aff769d3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseBosqueAnge.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseBosqueAnge.png",
+      "size_bytes": 4485,
+      "git_blob_sha": "45922ada96e5f3b0219bc3aa773061711b5fd599",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseBosqueLila.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseBosqueLila.png",
+      "size_bytes": 4703,
+      "git_blob_sha": "cf08c42dd1811e1d2be1eefc1b53728e0b46a13f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseCielo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseCielo.png",
+      "size_bytes": 2294,
+      "git_blob_sha": "d5d29468ed576d4b522bab07faa6cace980b680e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseCorazonArma.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseCorazonArma.png",
+      "size_bytes": 2467,
+      "git_blob_sha": "45fd623518f785bf224d12cedbfb7f1e8c81db86",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseCueva.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseCueva.png",
+      "size_bytes": 3543,
+      "git_blob_sha": "25e5640b12ce5e90b8de4f242be86397e0a8230c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseCuevaAmarilla.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseCuevaAmarilla.png",
+      "size_bytes": 3778,
+      "git_blob_sha": "2e1b65a2e4e3fb796c19137d489dcd1d1591bcc6",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseCuevaAzul.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseCuevaAzul.png",
+      "size_bytes": 3756,
+      "git_blob_sha": "c2f46b8c499849ad83fdff64f081349aced6eef2",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseCuevaRoja.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseCuevaRoja.png",
+      "size_bytes": 3924,
+      "git_blob_sha": "9329744d1a41ee285b847a88709492a90d757a65",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseDesierto.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseDesierto.png",
+      "size_bytes": 3865,
+      "git_blob_sha": "09fd39bdbbec3bcc37cd8180ce5e855aaeed92d1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseFlare.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseFlare.png",
+      "size_bytes": 2294,
+      "git_blob_sha": "d5d29468ed576d4b522bab07faa6cace980b680e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseFlores1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseFlores1.png",
+      "size_bytes": 4165,
+      "git_blob_sha": "74b00dcc53402bad49662c6a47ab91b30615452e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseFlores2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseFlores2.png",
+      "size_bytes": 4945,
+      "git_blob_sha": "b9f10ce97016fc0bba56cffee85bf41104b1ea35",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseG5.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseG5.png",
+      "size_bytes": 2294,
+      "git_blob_sha": "d5d29468ed576d4b522bab07faa6cace980b680e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseG8.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseG8.png",
+      "size_bytes": 2427,
+      "git_blob_sha": "5fdd9eb6e2c6ab002c4abb1ca3ab212f5f1845ce",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseHelado.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseHelado.png",
+      "size_bytes": 3791,
+      "git_blob_sha": "178e08ae2fd42be8b2881506afbe1407b33c2f1d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseInterior.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseInterior.png",
+      "size_bytes": 2445,
+      "git_blob_sha": "57e809522da788e7786b318c54dff99715a63ef7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseInteriorMarron.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseInteriorMarron.png",
+      "size_bytes": 2607,
+      "git_blob_sha": "53b23368a21c6515795289f32a9acfabc3cecd16",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseInteriorOscuro.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseInteriorOscuro.png",
+      "size_bytes": 2472,
+      "git_blob_sha": "31b0704c4822f109dc239cc5f09637aa97f3502a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseInteriorRojo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseInteriorRojo.png",
+      "size_bytes": 2482,
+      "git_blob_sha": "8f912e5660928757ede3820a5f3c1c5097f55e11",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseMadriguera.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseMadriguera.png",
+      "size_bytes": 2494,
+      "git_blob_sha": "7cdf105ca24052f3b5269c779bbea74d1273b583",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseMansion.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseMansion.png",
+      "size_bytes": 2294,
+      "git_blob_sha": "0060fbcbcfa80ba5f5fcfdd76a955501ed41624e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseMansionBW.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseMansionBW.png",
+      "size_bytes": 2008,
+      "git_blob_sha": "d397184cbb0f1518de3d0c4624d9681eb7684701",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseMente.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseMente.png",
+      "size_bytes": 2467,
+      "git_blob_sha": "45fd623518f785bf224d12cedbfb7f1e8c81db86",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseMirra.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseMirra.png",
+      "size_bytes": 2427,
+      "git_blob_sha": "5fdd9eb6e2c6ab002c4abb1ca3ab212f5f1845ce",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseMolino.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseMolino.png",
+      "size_bytes": 2607,
+      "git_blob_sha": "53b23368a21c6515795289f32a9acfabc3cecd16",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseMonte.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseMonte.png",
+      "size_bytes": 4009,
+      "git_blob_sha": "8863e23cbc369f1793fc554c2d43d1b3bf47a06c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseMonteRojo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseMonteRojo.png",
+      "size_bytes": 3917,
+      "git_blob_sha": "706c18841e3c906576fab0bd43520a6431043e49",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseNocturno.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseNocturno.png",
+      "size_bytes": 2294,
+      "git_blob_sha": "d5d29468ed576d4b522bab07faa6cace980b680e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseOtono.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseOtono.png",
+      "size_bytes": 4293,
+      "git_blob_sha": "bf13e0e4b99fcfe6c49b46d5e911fe4511db55bc",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbasePantano.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbasePantano.png",
+      "size_bytes": 4526,
+      "git_blob_sha": "c6227ece7716b00f3b865b3ce491633587d63dc3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbasePlaya.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbasePlaya.png",
+      "size_bytes": 3458,
+      "git_blob_sha": "7e3bf182507de6946cac8e937d102f7041384740",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbasePlaya2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbasePlaya2.png",
+      "size_bytes": 4002,
+      "git_blob_sha": "436eee2eb99cc93bdb46175dee685fa7a9e0918e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbasePradera.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbasePradera.png",
+      "size_bytes": 4516,
+      "git_blob_sha": "712d98ba2d032917cdfaeac1eceb4b648de2eb4e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbasePradera3.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbasePradera3.png",
+      "size_bytes": 4446,
+      "git_blob_sha": "47b68b2c3c85dc9660b31dbac116bbadf7feeaec",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbasePrisma1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbasePrisma1.png",
+      "size_bytes": 2294,
+      "git_blob_sha": "779241be5c5da160f2668adeff981d38d6d4818c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbasePueblo.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbasePueblo.png",
+      "size_bytes": 4165,
+      "git_blob_sha": "74b00dcc53402bad49662c6a47ab91b30615452e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseReflexion.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseReflexion.png",
+      "size_bytes": 2294,
+      "git_blob_sha": "d5d29468ed576d4b522bab07faa6cace980b680e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseSnow.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseSnow.png",
+      "size_bytes": 5598,
+      "git_blob_sha": "5d95153b8c145116d54a0915a0f461bf12fbfaf7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseSub.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseSub.png",
+      "size_bytes": 4174,
+      "git_blob_sha": "76a088ab70b4f22816ae91105f9bc0bf6b24ae52",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseVanitas.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseVanitas.png",
+      "size_bytes": 4423,
+      "git_blob_sha": "852b276e599ade2168b6be57567bfc000ae5ad45",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/pokemon-z/interface/Battlebacks/playerbaseXerneas.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/pokemon-z/playerbaseXerneas.png",
+      "size_bytes": 4645,
+      "git_blob_sha": "f64651690351dc2ab3d76f0981516ed8fb70a4de",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave1_base0.png",
+      "size_bytes": 2289,
+      "git_blob_sha": "ef3e5b59ca899b7c541f26cd235693cc5c18bdad",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave1_base1.png",
+      "size_bytes": 2583,
+      "git_blob_sha": "9edfffd8fa2fea3c9e9dabe5f89ba91eb71a62db",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave1_bg.png",
+      "size_bytes": 5169,
+      "git_blob_sha": "38b5628f3ed8fe41e448ed1f140dc12b6010d91e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_ice_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave1_ice_base0.png",
+      "size_bytes": 1403,
+      "git_blob_sha": "e208cac2cf0cb393fd5a96e6355c7a9e22ff260c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_ice_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave1_ice_base1.png",
+      "size_bytes": 1632,
+      "git_blob_sha": "23b5abd222689cf19b3755c24369813e24d3363f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave1_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "433b7f9201103c4517af7a02d384ac705a649af3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_water_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave1_water_base0.png",
+      "size_bytes": 1363,
+      "git_blob_sha": "a2f0984074b8a5ec43696b50f335708aba3c8106",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_water_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave1_water_base1.png",
+      "size_bytes": 1404,
+      "git_blob_sha": "bb96ac1eac118cbbb04043a30593c74d5197802e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave2_base0.png",
+      "size_bytes": 2289,
+      "git_blob_sha": "d1fc645bf99491962aee22a2db2ca750129963bb",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave2_base1.png",
+      "size_bytes": 2583,
+      "git_blob_sha": "3239d1de4ea0b00132f809ce5f0df4536cb043be",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave2_bg.png",
+      "size_bytes": 4771,
+      "git_blob_sha": "2e8734c897934d2f6b8b7298c6944b9fb11c0ad1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_ice_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave2_ice_base0.png",
+      "size_bytes": 1403,
+      "git_blob_sha": "5b39b75b07b650b3c0ee77a4a7dd2e7d9e88f0f1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_ice_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave2_ice_base1.png",
+      "size_bytes": 1632,
+      "git_blob_sha": "5e81c76c530787fd43ff5f88b2f34ab0f3be1091",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave2_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "3dad26b662c1514a180792ac16c72b7e7d8f9ffd",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_water_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave2_water_base0.png",
+      "size_bytes": 1363,
+      "git_blob_sha": "7b7769ffbb2717ac3084c0b4782a548f86900011",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_water_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave2_water_base1.png",
+      "size_bytes": 1404,
+      "git_blob_sha": "49691d8e522a8ef0b40fede6995ae4f3a8fc34b8",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave3_base0.png",
+      "size_bytes": 2289,
+      "git_blob_sha": "b530e6e4154f9954bdfc1329a1aa29abf1d218d1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave3_base1.png",
+      "size_bytes": 2583,
+      "git_blob_sha": "f4c1f2dd54e4e7990485362b82b6bf33f43928ba",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave3_bg.png",
+      "size_bytes": 3120,
+      "git_blob_sha": "e3adb7abc23f5297e69704bf5de18a2429f5bad7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_ice_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave3_ice_base0.png",
+      "size_bytes": 1403,
+      "git_blob_sha": "1294932ca736a78822f5c37216a9713d50c01106",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_ice_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave3_ice_base1.png",
+      "size_bytes": 1632,
+      "git_blob_sha": "17c73897a3aca0e5020c45f09dcb5d2399eb09e7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave3_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "b9349b21d1616f73a3659aa161f2ffe12df6c602",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_water_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave3_water_base0.png",
+      "size_bytes": 1363,
+      "git_blob_sha": "72c5f651dff0d42266fe42b4c9cd990d5f9e6b02",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_water_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/cave3_water_base1.png",
+      "size_bytes": 1404,
+      "git_blob_sha": "0d7aee17924fb32e3bec6b1860b480ee35684bb8",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion1_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/champion1_base0.png",
+      "size_bytes": 1323,
+      "git_blob_sha": "d7555bb636be5bb05e00b80100e2aeef8b1b5ab6",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion1_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/champion1_base1.png",
+      "size_bytes": 1672,
+      "git_blob_sha": "32a4781b7161f29dfa567330c7fa2fccd0a8bd66",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion1_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/champion1_bg.png",
+      "size_bytes": 5928,
+      "git_blob_sha": "4ff960103eab60a91e96054ce5abb2a401f2639e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion1_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/champion1_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "f2b7db83373bdbf77049a3a29d4b3d5665905a89",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion2_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/champion2_base0.png",
+      "size_bytes": 1341,
+      "git_blob_sha": "3640a662f51585f48aa7f7a982037c13fa2a69c5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion2_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/champion2_base1.png",
+      "size_bytes": 1663,
+      "git_blob_sha": "24510e432099f73c56cf08cd711d878883b0c6b4",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion2_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/champion2_bg.png",
+      "size_bytes": 8208,
+      "git_blob_sha": "ca25c0f5f67d3245086ee108d8ec30e44ff98948",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion2_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/champion2_message.png",
+      "size_bytes": 199,
+      "git_blob_sha": "646a360c46b0cccdadec9764659dfaff60eb685c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/city_base0.png",
+      "size_bytes": 1044,
+      "git_blob_sha": "df5e5e3388cd7a77dd6385e667c494fb9613f662",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/city_base1.png",
+      "size_bytes": 1378,
+      "git_blob_sha": "60c789b107a887ce9279ed556d55aeb44407f6d7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/city_bg.png",
+      "size_bytes": 7339,
+      "git_blob_sha": "3d095e2b96c960c78f6815c11e5fa95c73fd2cfc",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_eve_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/city_eve_bg.png",
+      "size_bytes": 6382,
+      "git_blob_sha": "ea20f529df8af2cdb2686c071f93d1f8f84e594e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/city_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "52f6186ca6aec5d8674123d06005d4648b8b41fb",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_night_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/city_night_bg.png",
+      "size_bytes": 6009,
+      "git_blob_sha": "1f6b41b7468ce2a08c29a28737931bff3b4909f9",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/distortion_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/distortion_base0.png",
+      "size_bytes": 1597,
+      "git_blob_sha": "183672f6e5b8695adaf9e932970d415ebefbe2d8",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/distortion_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/distortion_base1.png",
+      "size_bytes": 1718,
+      "git_blob_sha": "e97ea0d765a131b714845f92182c182b55417e87",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/distortion_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/distortion_bg.png",
+      "size_bytes": 8164,
+      "git_blob_sha": "fb2812085e04fbf9fbc153cf5085efc8f23e564a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/distortion_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/distortion_message.png",
+      "size_bytes": 199,
+      "git_blob_sha": "9786e2cc368faa70f1ae92c05cfe973080b9bfb4",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite1_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite1_base0.png",
+      "size_bytes": 1327,
+      "git_blob_sha": "137bb47ce4a50e20283010dbb4264a0a4501a597",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite1_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite1_base1.png",
+      "size_bytes": 1655,
+      "git_blob_sha": "3c44f0dcad5baa1eda29405a070c65cbee2ff75d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite1_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite1_bg.png",
+      "size_bytes": 4730,
+      "git_blob_sha": "4df8c87989f9909308111d9a5bfcc66d0ce27038",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite1_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite1_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "9e6bf93a11330bf49dcb352375ec153cec818dc4",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite2_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite2_base0.png",
+      "size_bytes": 1339,
+      "git_blob_sha": "cdb3df4534865ca881e85eb4858ab43547a8943d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite2_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite2_base1.png",
+      "size_bytes": 1675,
+      "git_blob_sha": "54fb674d92a5f0b35f2b853a6bc7c04a074dac3a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite2_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite2_bg.png",
+      "size_bytes": 4830,
+      "git_blob_sha": "381cfad919af0188f02e3c6fbe1f71a821f6f378",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite2_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite2_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "a037ee878843b25efeb4ebd4c6da95eb427e0d4d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite3_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite3_base0.png",
+      "size_bytes": 1329,
+      "git_blob_sha": "c6e567f5a0b7dd09e984e6f187659a241287ca75",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite3_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite3_base1.png",
+      "size_bytes": 1593,
+      "git_blob_sha": "fc808e6534370eb0d6c2a5d10124eddf4e256a23",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite3_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite3_bg.png",
+      "size_bytes": 4676,
+      "git_blob_sha": "010a268df6bac14612e60adeb25496b2681be6fb",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite3_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite3_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "1a4ef3a07a63ba8ac0a1dc68044707e90bf5adf6",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite4_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite4_base0.png",
+      "size_bytes": 1327,
+      "git_blob_sha": "f2a114ca2012be49bfaec7b78567a376847f33d4",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite4_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite4_base1.png",
+      "size_bytes": 1655,
+      "git_blob_sha": "1b3edae73c7a2cdb9d6e102efbea8b80ab0254db",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite4_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite4_bg.png",
+      "size_bytes": 5071,
+      "git_blob_sha": "dd896ddf96c76be9ac5f2b73f51bfc49ebfb4988",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite4_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite4_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "f67753e675ec93bb333db5b8ee550f0cbd43905d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite5_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite5_base0.png",
+      "size_bytes": 1312,
+      "git_blob_sha": "4e14d952c165f2f0517b1b4e21f82163766eb23c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite5_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite5_base1.png",
+      "size_bytes": 1676,
+      "git_blob_sha": "06be5e95f29e824b0f1ec47575de6f1e134e473e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite5_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite5_bg.png",
+      "size_bytes": 5110,
+      "git_blob_sha": "4462b4c25a7e1bc765b1dc20ea123d825cabffde",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite5_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite5_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "78a5b9c875c468f856c2e74867bfe206aeb5e04e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite6_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite6_base0.png",
+      "size_bytes": 1314,
+      "git_blob_sha": "3eb951e07b729e503098d9daf7891aaba3408ddc",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite6_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite6_base1.png",
+      "size_bytes": 1676,
+      "git_blob_sha": "33244dbbf9af3ce7546fed647357079861c91b76",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite6_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite6_bg.png",
+      "size_bytes": 4887,
+      "git_blob_sha": "08dcb666089690583c5592e6a9470b44b6d98bd3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite6_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite6_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "709f68529f3106bbbe11888bed6d053e7252d22c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite7_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite7_base0.png",
+      "size_bytes": 1316,
+      "git_blob_sha": "53be9f0a93b9ac871130d8a992b41c554c08235a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite7_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite7_base1.png",
+      "size_bytes": 1669,
+      "git_blob_sha": "721ca2387ea3b0d877e6f883bd3b089e5cf36918",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite7_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite7_bg.png",
+      "size_bytes": 4824,
+      "git_blob_sha": "2622d48b92f64f11f5c4132c1ef160262e0e09ad",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite7_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite7_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "1a4ef3a07a63ba8ac0a1dc68044707e90bf5adf6",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite8_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite8_base0.png",
+      "size_bytes": 1303,
+      "git_blob_sha": "0f174d543814a13c003e0a0c333cb0984aca3f4b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite8_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite8_base1.png",
+      "size_bytes": 1661,
+      "git_blob_sha": "99557c950a87dcb4c682bf7cb9f4e7138a533282",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite8_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite8_bg.png",
+      "size_bytes": 5071,
+      "git_blob_sha": "dd896ddf96c76be9ac5f2b73f51bfc49ebfb4988",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite8_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/elite8_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "f67753e675ec93bb333db5b8ee550f0cbd43905d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_base0.png",
+      "size_bytes": 1655,
+      "git_blob_sha": "440c2711e281a23b56be2e9b4175e8e708a73257",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_base1.png",
+      "size_bytes": 1910,
+      "git_blob_sha": "d3e4e2a5b7a814ea4de2a38aaef9fcdb68368178",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_bg.png",
+      "size_bytes": 2696,
+      "git_blob_sha": "ad618930575fa49d9ef6f828eec1f621d72bc614",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_eve_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_eve_base0.png",
+      "size_bytes": 1614,
+      "git_blob_sha": "d31e49439ea8b066b09e877f7a1d68ca2661fcf6",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_eve_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_eve_base1.png",
+      "size_bytes": 1864,
+      "git_blob_sha": "80add2f21e9148298b4acdae62b5de1be87ac88b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_eve_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_eve_bg.png",
+      "size_bytes": 2236,
+      "git_blob_sha": "150bcfbd787bf6b7d1fcc813cf322e13dcbbf4a9",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "e71553144f9f833ec2c858362ce7f01aee1ea99a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_night_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_night_base0.png",
+      "size_bytes": 1631,
+      "git_blob_sha": "c92730ebdbef20c532e6636567b8f285dfe74cef",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_night_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_night_base1.png",
+      "size_bytes": 1881,
+      "git_blob_sha": "573bb9e84b04e9b75d9791a26c8283834c905127",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_night_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/field_night_bg.png",
+      "size_bytes": 2166,
+      "git_blob_sha": "3936f916de489eebb6f4c2c0a2607a13d28b0a42",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/forest_base0.png",
+      "size_bytes": 2289,
+      "git_blob_sha": "013993ee9a5e5e1ddc4cbfa604b169aa0899d7e5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/forest_base1.png",
+      "size_bytes": 2583,
+      "git_blob_sha": "37b635c560771a91539fd939b490d429cb24cb2d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/forest_bg.png",
+      "size_bytes": 5130,
+      "git_blob_sha": "39c41f9501aa068eefba8765d59e9e0e492256a6",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_eve_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/forest_eve_bg.png",
+      "size_bytes": 4739,
+      "git_blob_sha": "3bb186de0aab248c230f26d183efcf86bfa7ddad",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/forest_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "cd24d93e4ac263857803714e994b854881bc4d8f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_night_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/forest_night_bg.png",
+      "size_bytes": 4147,
+      "git_blob_sha": "e883c9981d4a4dfb998191c2b19889808bae1985",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/grass_base0.png",
+      "size_bytes": 2269,
+      "git_blob_sha": "ee2d4265dc93c60c9f6790f2a67e438db7adab39",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/grass_base1.png",
+      "size_bytes": 2176,
+      "git_blob_sha": "7739256eb101cf54f8d40c3bebe90757ce022c44",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_eve_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/grass_eve_base0.png",
+      "size_bytes": 2260,
+      "git_blob_sha": "c3b58f51c1983183a9e94200d9309788b087e77e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_eve_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/grass_eve_base1.png",
+      "size_bytes": 2131,
+      "git_blob_sha": "dd3a320e7fc0ecb33843355f91225ef4669f0c6a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_night_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/grass_night_base0.png",
+      "size_bytes": 2252,
+      "git_blob_sha": "bd078ff94dca6aaa6392e9c5ed072d338713e167",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_night_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/grass_night_base1.png",
+      "size_bytes": 2100,
+      "git_blob_sha": "9ec1e186ad53b41479418993144b7c02917db07d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/ice_base0.png",
+      "size_bytes": 1403,
+      "git_blob_sha": "7bfa622f98d6046f3b778222b1ea261be5757d35",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/ice_base1.png",
+      "size_bytes": 1632,
+      "git_blob_sha": "7556cd9d9a24d06d0bbb56e6a83c4014376be5df",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_eve_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/ice_eve_base0.png",
+      "size_bytes": 1423,
+      "git_blob_sha": "e9c9eb7d254cd083a1380df396de3fe1d33509ef",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_eve_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/ice_eve_base1.png",
+      "size_bytes": 1665,
+      "git_blob_sha": "eb85c2d7567ecdea4030c5446e8fe5238001da7e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_night_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/ice_night_base0.png",
+      "size_bytes": 1412,
+      "git_blob_sha": "158a59701948914c22c355bdda3386dd7113fe65",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_night_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/ice_night_base1.png",
+      "size_bytes": 1645,
+      "git_blob_sha": "6562925acb7e5eb82f8049b5008c3d519b6fb9d5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor1_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor1_base0.png",
+      "size_bytes": 1044,
+      "git_blob_sha": "7065a67a9c6ea609b5bdbacb191e3f90ae5a6795",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor1_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor1_base1.png",
+      "size_bytes": 1378,
+      "git_blob_sha": "5ebaa9462a6b3deb9df94839197b3c3dff7807c4",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor1_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor1_bg.png",
+      "size_bytes": 5321,
+      "git_blob_sha": "158f64ffb4a8b59df3063781723759e49a7891ad",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor1_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor1_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "299fd1bb3c1fe6a4d440e6dce8692d3f5b8174e2",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor2_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor2_base0.png",
+      "size_bytes": 1044,
+      "git_blob_sha": "9b7fdd71fd52707a9288c5c0b1717732f66b9feb",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor2_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor2_base1.png",
+      "size_bytes": 1378,
+      "git_blob_sha": "d84807dd6f38c6ebb49c8058a4dd45c445f8eab1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor2_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor2_bg.png",
+      "size_bytes": 5753,
+      "git_blob_sha": "20c68852d063f3a92ec9de69f9601db8d56820a8",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor2_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor2_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "02ef8825408eb81752b1ef0e9f98564771f78cff",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor3_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor3_base0.png",
+      "size_bytes": 2289,
+      "git_blob_sha": "013993ee9a5e5e1ddc4cbfa604b169aa0899d7e5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor3_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor3_base1.png",
+      "size_bytes": 2583,
+      "git_blob_sha": "37b635c560771a91539fd939b490d429cb24cb2d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor3_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor3_bg.png",
+      "size_bytes": 6717,
+      "git_blob_sha": "2e21b4e5f285c9e6ffd86e25595fbc03c6a64700",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor3_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/indoor3_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "150d90b0ffcfc69e366e0395bc6310a8ff1899fd",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_base0.png",
+      "size_bytes": 2125,
+      "git_blob_sha": "5d7747fb43c8ac658ec707dcd513151dbd86e444",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_base1.png",
+      "size_bytes": 2161,
+      "git_blob_sha": "8e83478211427290008cd2e8cd099451b08a7e49",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_bg.png",
+      "size_bytes": 7211,
+      "git_blob_sha": "e8a97b8bf3a823660e50ff831417990923dd4318",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_eve_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_eve_base0.png",
+      "size_bytes": 2090,
+      "git_blob_sha": "b4422014c9891e53636ff6690fcb96563ad2478d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_eve_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_eve_base1.png",
+      "size_bytes": 2142,
+      "git_blob_sha": "8abfecceb1df2f11bedf91fa24734b7cd77eb75e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_eve_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_eve_bg.png",
+      "size_bytes": 6183,
+      "git_blob_sha": "9a1cfd3d747f2b6368520e0b4c2761a5ccb82bca",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "10a59796adf4dfc86a68f9bc1a4ddb9f3fb23963",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_night_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_night_base0.png",
+      "size_bytes": 2058,
+      "git_blob_sha": "19417515f643e7f1cd7be0bd578b15d3f5f24831",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_night_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_night_base1.png",
+      "size_bytes": 2164,
+      "git_blob_sha": "841219bccfc0537e3331be1f75162a73085c5933",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_night_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/rocky_night_bg.png",
+      "size_bytes": 4900,
+      "git_blob_sha": "aea6cd8752e0b1b7a41b32a6a562ca94a3ba2c81",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/sand_base0.png",
+      "size_bytes": 1273,
+      "git_blob_sha": "342874d303dc1cffae42bd6446a922ef5f27979f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/sand_base1.png",
+      "size_bytes": 1533,
+      "git_blob_sha": "c8d605c12ada888b803fdf6774c5917a3e8ede9a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_eve_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/sand_eve_base0.png",
+      "size_bytes": 1273,
+      "git_blob_sha": "c409b08b8a14be51d7bc1e997a03be5516fdc589",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_eve_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/sand_eve_base1.png",
+      "size_bytes": 1528,
+      "git_blob_sha": "436a9818255cde3b118274cce954d22bd29bd4ba",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_night_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/sand_night_base0.png",
+      "size_bytes": 1253,
+      "git_blob_sha": "9a4a970a1f92e5001f5455cd0f2d25a7dae04f51",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_night_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/sand_night_base1.png",
+      "size_bytes": 1520,
+      "git_blob_sha": "90f2c205787418e5387ab7530c1ba80541dc0ac1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_base0.png",
+      "size_bytes": 1295,
+      "git_blob_sha": "0bd7cbff505338819a910d1c26986841ce2dcab2",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_base1.png",
+      "size_bytes": 1551,
+      "git_blob_sha": "6407c5ce5b8aa0ef2396065a47ab87cc6a50c56d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_bg.png",
+      "size_bytes": 3323,
+      "git_blob_sha": "628d80dd0a5bcd91bbe4448c4b17c17b404891d5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_eve_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_eve_base0.png",
+      "size_bytes": 1298,
+      "git_blob_sha": "b103a8e5e81e9bb42e270fe627d55aa282ee1673",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_eve_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_eve_base1.png",
+      "size_bytes": 1538,
+      "git_blob_sha": "33c2f2e7a10185a5cbae221427ca13be9237ef07",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_eve_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_eve_bg.png",
+      "size_bytes": 2974,
+      "git_blob_sha": "995afe189d1dd2118023ac15105779d74ac16093",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "5b4126afa5670bd148ad3a14e82836bd8a591c80",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_night_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_night_base0.png",
+      "size_bytes": 1302,
+      "git_blob_sha": "6619d13bfa11b5a37107386fb5988fea0746b88f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_night_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_night_base1.png",
+      "size_bytes": 1539,
+      "git_blob_sha": "ae3b83195ba85f4cc6ba0199e5f74cd4bb8c931b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_night_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/snow_night_bg.png",
+      "size_bytes": 2340,
+      "git_blob_sha": "01377f22ec7a30c60d25dc5c6fe04fe4b7c39432",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/underwater_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/underwater_base0.png",
+      "size_bytes": 2289,
+      "git_blob_sha": "013993ee9a5e5e1ddc4cbfa604b169aa0899d7e5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/underwater_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/underwater_base1.png",
+      "size_bytes": 2583,
+      "git_blob_sha": "37b635c560771a91539fd939b490d429cb24cb2d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/underwater_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/underwater_bg.png",
+      "size_bytes": 3382,
+      "git_blob_sha": "4909937eb541438a15fc8ecde4aec908eb382d8b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/underwater_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/underwater_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "65fa1b8556c46119d115c6722a3961c8d753c271",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_base0.png",
+      "size_bytes": 1403,
+      "git_blob_sha": "4879a96a87662f7c7f4046afc022efa93ca73d0f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_base1.png",
+      "size_bytes": 1433,
+      "git_blob_sha": "9beed25d5ef49311e34903c793ace19745c41ab0",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_bg.png",
+      "size_bytes": 4402,
+      "git_blob_sha": "6d59528e20d4ab5c6724a8e4ee82de2b2c982446",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_eve_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_eve_base0.png",
+      "size_bytes": 1455,
+      "git_blob_sha": "8767c244ea7daf515177994f136ff18c59e21930",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_eve_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_eve_base1.png",
+      "size_bytes": 1471,
+      "git_blob_sha": "aa83890e91f6d924f9f04af9dea210299193c836",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_eve_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_eve_bg.png",
+      "size_bytes": 3409,
+      "git_blob_sha": "e02f2379ce90bd7c3702a0b26430eccf94b794ca",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_message.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_message.png",
+      "size_bytes": 230,
+      "git_blob_sha": "65fa1b8556c46119d115c6722a3961c8d753c271",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_night_base0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_night_base0.png",
+      "size_bytes": 1363,
+      "git_blob_sha": "5b4e7dd92880c2816f45d47fa3aa3cbf9dddcf02",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_night_base1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_night_base1.png",
+      "size_bytes": 1404,
+      "git_blob_sha": "d67b37af45424fb92c96d2179322b2bd08300716",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_night_bg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/Battlebacks/water_night_bg.png",
+      "size_bytes": 3382,
+      "git_blob_sha": "4909937eb541438a15fc8ecde4aec908eb382d8b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/base/Concrete.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/base/Concrete.png",
+      "size_bytes": 102009,
+      "git_blob_sha": "18e8ceec0c79428e0da72815ba247c0b0c8d95ba",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/base/Dirt.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/base/Dirt.png",
+      "size_bytes": 76584,
+      "git_blob_sha": "4f7a7508e2156c07d9e7bdd0308ce734cab3a2e3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/base/Puddle.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/base/Puddle.png",
+      "size_bytes": 83338,
+      "git_blob_sha": "45087c7ce3715ccbeebe579e706183242e265359",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/base/Water.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/base/Water.png",
+      "size_bytes": 98127,
+      "git_blob_sha": "8f8bd1c0de44b0c97dd80b470f034173a2acfce0",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Area0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Area0.png",
+      "size_bytes": 145571,
+      "git_blob_sha": "265010157d774dc7805177f623f2028a0c2c584b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Cave.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Cave.png",
+      "size_bytes": 85725,
+      "git_blob_sha": "d5879050b9111a1e70403987382ed7f9fb2330eb",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/CaveDark.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/CaveDark.png",
+      "size_bytes": 119124,
+      "git_blob_sha": "28887d8f821ca36513e4e1d18bdcbdf15abaedbc",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Cavern0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Cavern0.png",
+      "size_bytes": 159372,
+      "git_blob_sha": "e158507059d88a72f768e042ab7fb28c573f45bf",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Champion.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Champion.png",
+      "size_bytes": 69457,
+      "git_blob_sha": "350abe2e832f20de10aeee2861e637c148935598",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/City.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/City.png",
+      "size_bytes": 56376,
+      "git_blob_sha": "7b701a3d96c21d6c7401a8a2cce7bdcc692c7fff",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/DanceFloor.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/DanceFloor.png",
+      "size_bytes": 82569,
+      "git_blob_sha": "1434e796c130ca372252de5c4be69f302c95504b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Darkness.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Darkness.png",
+      "size_bytes": 70410,
+      "git_blob_sha": "fbb799f73eb74ec9416ff10fbe98348c46f1c0d3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Field.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Field.png",
+      "size_bytes": 94255,
+      "git_blob_sha": "b6e2a9f0d4f63c2d020daf44cbd2b4f9c6553f6c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Forest.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Forest.png",
+      "size_bytes": 46976,
+      "git_blob_sha": "96c55fc808fa2346ff8d2ac1809e023bbf2b7f76",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/IndoorA.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/IndoorA.png",
+      "size_bytes": 58059,
+      "git_blob_sha": "36f6a28a3165a7ded16e64468e4a27ba0f4b8d4a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/IndoorB.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/IndoorB.png",
+      "size_bytes": 48588,
+      "git_blob_sha": "68a29ddf2d2bca61cdfc8b72b71e26cce24463ca",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/IndoorC.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/IndoorC.png",
+      "size_bytes": 34372,
+      "git_blob_sha": "bb678ff3aa8423ced5d270e7547f149f3919147d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Mountain.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Mountain.png",
+      "size_bytes": 80921,
+      "git_blob_sha": "27c184bb1a7a2c335f1ffe8cd791a71e797eb7f3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Net.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Net.png",
+      "size_bytes": 224472,
+      "git_blob_sha": "f9e8ef6c10d4eff9911660d70f1c4b14d5c0e64b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Pitchblack.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Pitchblack.png",
+      "size_bytes": 1731,
+      "git_blob_sha": "b0d881a3d0ad3d08a8f012025ef131f0db37650b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Rocket.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Rocket.png",
+      "size_bytes": 18968,
+      "git_blob_sha": "cc729b8231e131f9d29b96274409bb81750f4a89",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Sand.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Sand.png",
+      "size_bytes": 44585,
+      "git_blob_sha": "d4480c97e09aaa054039a8e71ac249e2755bc87c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Sapphire.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Sapphire.png",
+      "size_bytes": 74873,
+      "git_blob_sha": "9e64c2768754d13bd156d533b40aa61d87b0fa0f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Sky.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Sky.png",
+      "size_bytes": 60097,
+      "git_blob_sha": "146816fc2544eb97c7a7d0010a431d25eef91d6d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Snow.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Snow.png",
+      "size_bytes": 37477,
+      "git_blob_sha": "8575bdd3e3e95087d14a66f2e7f81a08f7696356",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Space.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Space.png",
+      "size_bytes": 71276,
+      "git_blob_sha": "9c8a0612baafc0583a647c79b44bfffb5cc8d484",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Teracristal.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Teracristal.png",
+      "size_bytes": 128649,
+      "git_blob_sha": "baaefed094609e5615c22b5d531c270001dd3a43",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Underwater.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Underwater.png",
+      "size_bytes": 109357,
+      "git_blob_sha": "ec3d3f6c5352960ee2321c4ce0c85d6bae913bd9",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Water.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Water.png",
+      "size_bytes": 76417,
+      "git_blob_sha": "6da6481bdf306666a04331b96e5b609371cfe96c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/Space-3.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/Space-3.png",
+      "size_bytes": 113932,
+      "git_blob_sha": "d464ecf3f1d3a1a71a4ade1cb69cd9dc0f488c83",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/base001.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/base001.png",
+      "size_bytes": 424879,
+      "git_blob_sha": "b80d06a7e4985c620962ace6b3669e651738c258",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/base001a.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/base001a.png",
+      "size_bytes": 672063,
+      "git_blob_sha": "fda0dee40ee0323769d34c57df0023ddfa223523",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/base001c.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/base001c.png",
+      "size_bytes": 402899,
+      "git_blob_sha": "f181f17317e89a0330f3445406539d4ba743cda5",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bat1mini.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/bat1mini.png",
+      "size_bytes": 3209,
+      "git_blob_sha": "d9079c01929a43a3398a3fad287a774838f0e3df",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bubble.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/bubble.png",
+      "size_bytes": 48430,
+      "git_blob_sha": "ea5336a7b340f8691fbda4fcd62e8d2d4c7cdbf2",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bubbleDark.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/bubbleDark.png",
+      "size_bytes": 50901,
+      "git_blob_sha": "625c42c4704a77a975f4a09a3277d7684eef2bb4",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bubbleRed.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/bubbleRed.png",
+      "size_bytes": 50898,
+      "git_blob_sha": "ebec3ff9abb59b9f4ae421b880a7af5419a5661a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bubblerainbow.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/bubblerainbow.png",
+      "size_bytes": 1982,
+      "git_blob_sha": "3c4fdb1fe6b2faaf0719c09a5931403dd8f7e20e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/cloud1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/cloud1.png",
+      "size_bytes": 47311,
+      "git_blob_sha": "0bb5d92354a7fd6adf1b2ef4897ef18cddd651e3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/cloud2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/cloud2.png",
+      "size_bytes": 47539,
+      "git_blob_sha": "84514f68993a6f10a36fad0f23d561cc4802d8f4",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/cluster.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/cluster.png",
+      "size_bytes": 50280,
+      "git_blob_sha": "14477dfe53661a30ac6d24778779ebbf7ce37328",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/crowd.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/crowd.png",
+      "size_bytes": 135446,
+      "git_blob_sha": "61032d0b88e33850350a073e2bd424eaf30e127b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/crowd_d.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/crowd_d.png",
+      "size_bytes": 154244,
+      "git_blob_sha": "b70edaa757e6bd99cbc56fe1035445a22d860bb7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark001.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/dark001.png",
+      "size_bytes": 76163,
+      "git_blob_sha": "532150dc0c6fd80ea5b9d6d0753c7ff270d56a7d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark002.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/dark002.png",
+      "size_bytes": 105463,
+      "git_blob_sha": "74acff93d46efe671a29453dc229be5150ef111b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark003.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/dark003.png",
+      "size_bytes": 99542,
+      "git_blob_sha": "6933333584be1863ac9d6386426b55f585877e5f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark004.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/dark004.png",
+      "size_bytes": 84640,
+      "git_blob_sha": "99845cc9adbfdd55379031ce7e871e8d2c06311a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark005.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/dark005.png",
+      "size_bytes": 84425,
+      "git_blob_sha": "cd66584f1776ec745ba5dd13ca820948d54bb3f0",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark006.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/dark006.png",
+      "size_bytes": 102823,
+      "git_blob_sha": "12fd99dd5a0ac089d0cb480244b7f3d12883fbc3",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/darkFog.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/darkFog.png",
+      "size_bytes": 750005,
+      "git_blob_sha": "876edbb5a0f5b7c46c4d909774ebde02e7c43b19",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor.png",
+      "size_bytes": 50875,
+      "git_blob_sha": "bc0080cf0664cb5668b8c6dc7eee83755e6b88b9",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor001.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor001.png",
+      "size_bytes": 53130,
+      "git_blob_sha": "f460516ca188fe9271a86a3465907b9c84a4966e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor002.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor002.png",
+      "size_bytes": 52852,
+      "git_blob_sha": "a8b1f7251463706036c76a293656954d609ebe08",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor003.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor003.png",
+      "size_bytes": 51841,
+      "git_blob_sha": "62245545c558248ad66087710442e475bf1790be",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor003a.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor003a.png",
+      "size_bytes": 54092,
+      "git_blob_sha": "d644e835f31a602f6b752a7119ab9a29a2f928cd",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor003d.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor003d.png",
+      "size_bytes": 52171,
+      "git_blob_sha": "b74f82572e7526c7e1fc1502815a4b58977bf0b7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor004.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor004.png",
+      "size_bytes": 95129,
+      "git_blob_sha": "71eb14f799771b6268cdb96561315c41f0ddf462",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor005.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor005.png",
+      "size_bytes": 52371,
+      "git_blob_sha": "d768fb7c511459b900adbcb13f2da5bfe4cfaf9f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor006.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor006.png",
+      "size_bytes": 53598,
+      "git_blob_sha": "01605a04eca596db14b6d5b5540c002c360a6c14",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor007.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor007.png",
+      "size_bytes": 49494,
+      "git_blob_sha": "700d3f783ffc303502f9ae28945289cbdc66ba00",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor008.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor008.png",
+      "size_bytes": 49025,
+      "git_blob_sha": "2eb60ce3e6e46d1302f457f288911821ea6e58c2",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor009.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/decor009.png",
+      "size_bytes": 49959,
+      "git_blob_sha": "9156f3a74da40c23d281a5260341bd768140e908",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/deltarune.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/deltarune.png",
+      "size_bytes": 2962,
+      "git_blob_sha": "c3029ffcae84b0a83e503f6e1723686a7d534c98",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/discoBg.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/discoBg.png",
+      "size_bytes": 67296,
+      "git_blob_sha": "f238a74da99dec81df540f514d27575c8cfcc9c9",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/fog.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/fog.png",
+      "size_bytes": 323998,
+      "git_blob_sha": "4dcfbbe9a7636a7614b8f9fde0d441c826698f9f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/forestShade.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/forestShade.png",
+      "size_bytes": 60936,
+      "git_blob_sha": "37fa3cae09da115efed2c8b07d2c49f81ee5e3aa",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightA.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/lightA.png",
+      "size_bytes": 52971,
+      "git_blob_sha": "4edc5e6b526111b0960449eb8995e012bb4a4eb7",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightB.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/lightB.png",
+      "size_bytes": 54473,
+      "git_blob_sha": "f2c36e548d2fd43abf869c2718e91c13d9c912eb",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightC1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/lightC1.png",
+      "size_bytes": 55504,
+      "git_blob_sha": "1a72a3fbae042b2deb8db06c917013ba93cd3f09",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightC2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/lightC2.png",
+      "size_bytes": 52341,
+      "git_blob_sha": "30ee1b140a0bda579b278051cc2218217767cd84",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightC3.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/lightC3.png",
+      "size_bytes": 49928,
+      "git_blob_sha": "323880689c278dc1a7896985c2f7bd9007dbc29f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightDecor.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/lightDecor.png",
+      "size_bytes": 323507,
+      "git_blob_sha": "02a3ddbd8e9bfe661317e688544eece678076a3d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/matrix-27.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/matrix-27.png",
+      "size_bytes": 4402318,
+      "git_blob_sha": "ceb1334ace3d8f6eb6bb91ebccc8ca0551e8bef6",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/mountain.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/mountain.png",
+      "size_bytes": 50818,
+      "git_blob_sha": "fffca2fabf1da4d79a7a36aa15ff7d619ecfba8b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/mountainB.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/mountainB.png",
+      "size_bytes": 50396,
+      "git_blob_sha": "2039d29898a7a3884591fc793a88ee516af6861a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/mountainC.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/mountainC.png",
+      "size_bytes": 50099,
+      "git_blob_sha": "4820a722af491ee1e8453de7f8d661e37bcce1a8",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/netfloor.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/netfloor.png",
+      "size_bytes": 67328,
+      "git_blob_sha": "197cfb47457317be42c98c96758e6ebb7956f62d",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/netfloor2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/netfloor2.png",
+      "size_bytes": 12342,
+      "git_blob_sha": "9f29056d792acd151810d6c0d659d545037335ef",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/pillars.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/pillars.png",
+      "size_bytes": 60394,
+      "git_blob_sha": "dd524ed93b5b7f43507e248fa07e166f9f25a826",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/pillars001.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/pillars001.png",
+      "size_bytes": 57597,
+      "git_blob_sha": "e648cc14252f26574ce30a9a8f0b93cdba82b4ab",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/pillars002.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/pillars002.png",
+      "size_bytes": 57171,
+      "git_blob_sha": "edd7e62905cd6b966a9f2080d4167f7cb78e6ccd",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/rocks.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/rocks.png",
+      "size_bytes": 48887,
+      "git_blob_sha": "2b6aac2498228fb61b33801f9dd3773bd15d7ffc",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/seaWeed.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/seaWeed.png",
+      "size_bytes": 60485,
+      "git_blob_sha": "97dadcba4012f86e35f919760382c771cff19f4a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/shade.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/shade.png",
+      "size_bytes": 55881,
+      "git_blob_sha": "c3827095a7d0aea872fb118fe16878c10f84491e",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/skyDawn.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/skyDawn.png",
+      "size_bytes": 53539,
+      "git_blob_sha": "f210c050e6853f487f937ee7accc1887d711e88b",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/skyDay.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/skyDay.png",
+      "size_bytes": 53007,
+      "git_blob_sha": "81e1d210036be5d57e1d1997368df6c9aed2bc21",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/skyNight.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/skyNight.png",
+      "size_bytes": 54141,
+      "git_blob_sha": "8a3da6f99a2d6236e3166ccd13026ea880283d7a",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/snow.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/snow.png",
+      "size_bytes": 48495,
+      "git_blob_sha": "353db849a26a7b7721c851ee52f664c09422017c",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/star.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/star.png",
+      "size_bytes": 47623,
+      "git_blob_sha": "bfb77fba5b8e8dda4b02257e4ee1ede64d415e04",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/starfield-39.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/starfield-39.png",
+      "size_bytes": 2637149,
+      "git_blob_sha": "71c77e98aa3a48835d15c71f6a185f847695eb63",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/sun.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/sun.png",
+      "size_bytes": 51655,
+      "git_blob_sha": "623b733945d3da312212401750bb717dbe7d4000",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/tallGrass.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/tallGrass.png",
+      "size_bytes": 50213,
+      "git_blob_sha": "c3b77e0327a0a333355cc64681bea7e241e72938",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/tree.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/tree.png",
+      "size_bytes": 47709,
+      "git_blob_sha": "e998a96b6ce5b9de8e490636681e604d870ad8af",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/treeB.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/treeB.png",
+      "size_bytes": 53540,
+      "git_blob_sha": "00ecb28ee97d5f662673a69c935c3e38719617e1",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/treeC.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/treeC.png",
+      "size_bytes": 50850,
+      "git_blob_sha": "b231494868d88b080855e2b94369f14628517f48",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/treePine.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/treePine.png",
+      "size_bytes": 50435,
+      "git_blob_sha": "8aebf638f72635fd23095da760fddb2e69b1562f",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/water0.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/water0.png",
+      "size_bytes": 124779,
+      "git_blob_sha": "b164136fe0d735345ef9fc140a8ec5a9cab9e0dd",
+      "classification": "combat_background"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/water1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/elements/water1.png",
+      "size_bytes": 123093,
+      "git_blob_sha": "564bb656f874f625c4ffd217634504d5ac1f8579",
+      "classification": "combat_background"
+    }
+  ]
+}
