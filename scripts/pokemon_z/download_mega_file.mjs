@@ -8,7 +8,7 @@ const url = process.env.MEGA_FILE_URL || ("https://mega.nz/file/ujohEbRa#" + "MN
 if (!url || !/^https:\/\/mega\.nz\/(file|folder)\/[A-Za-z0-9_-]+#[A-Za-z0-9_-]+$/.test(url)) {
   throw new Error("MEGA_FILE_URL must be a complete https://mega.nz/file/<id>#<key> link.");
 }
-const maxBytes = Number(process.env.MAX_DOWNLOAD_GB ?? "2") * 1024 ** 3;
+const maxBytes = Number(process.env.MAX_DOWNLOAD_GB || "2") * 1024 ** 3;
 const destination = path.resolve("work/pokemon-z/source.zip");
 await mkdir(path.dirname(destination), { recursive: true });
 
