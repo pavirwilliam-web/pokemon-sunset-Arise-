@@ -124,7 +124,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/pokemon-royal/marshal-test/input /tmp/pokemon-royal/marshal-test/output
-          ruby -rzlib -e 'File.binwrite("/tmp/pokemon-royal/marshal-test/sample.rxdata", Marshal.dump([[1, "TestIntro", Zlib::Deflate.deflate("class TestIntro; end")], [2, "TestBattle", Zlib::Deflate.deflate("class TestBattle; end")]]))'
+          ruby -rzlib -e 'long_source = "class TestIntro; end\\n" + ("# Marshal length regression test\\n" * 400); File.binwrite("/tmp/pokemon-royal/marshal-test/sample.rxdata", Marshal.dump([[1, "TestIntro", Zlib::Deflate.deflate(long_source)], [2, "TestBattle", Zlib::Deflate.deflate("class TestBattle; end")]]))'
           python scripts/interface/extract_pokemon_royal_scripts_rxdata.py \
             --input /tmp/pokemon-royal/marshal-test/sample.rxdata \
             --output /tmp/pokemon-royal/marshal-test/output \
