@@ -1,0 +1,99 @@
+require "zlib"
+require "json"
+require "fileutils"
+
+source = "work/pokemon-z/craft-audit/Scripts.rxdata"
+output_dir = "work/pokemon-z/craft-audit"
+unless File.file?(source)
+  abort("Temporary Scripts.rxdata is missing.")
+end
+
+entries = Marshal.load(File.binread(source))
+unless entries.is_a?(Array)
+  abort("Unexpected Scripts.rxdata structure; expected an Array.")
+end
+
+keywords = /craft|crafting|recipe|receta|fabric|ingredien|material|pok[eé]ball|pokeball|crear|creaci[oó]n/i
+results = []
+entries.each do |entry|
+  next unless entry.is_a?(Array) && entry.length >= 3
+  id, name, compressed = entry[0], entry[1], entry[2]
+  next unless compressed.is_a?(String)
+  code = begin
+    Zlib::Inflate.inflate(compressed)
+  rescue Zlib::Error
+    compressed
+  end
+  next unless code.is_a?(String)
+  lines = code.force_encoding("UTF-8").scrub.split("\n")
+  hits = []
+  current_scope = nil
+  lines.each_with_index do |line, index|
+    if line =~ /^\s*(class|module|def)\s+(.+)/
+      current_scope = "#{$1} #{$2.strip[0,120]}"
+    end
+    next unless line.match?(keywords)
+    hits << {
+      "line" => index + 1,
+      "scope" => current_scope,
+      "keywords" => line.scan(keywords).uniq
+    }
+  end
+  unless hits.empty?
+    results << {
+      "script_id" => id,
+      "script_name" => name.to_s,
+      "source_line_count" => lines.length,
+      "match_count" => hits.length,
+      "matches" => hits
+    }
+  end
+end
+
+items_path = File.join(output_dir, "items.txt")
+item_lines = File.readlines(items_path, chomp: true, encoding: "bom|utf-8")
+ingredient_lines = item_lines.each_with_index.filter_map do |line, index|
+  next unless line.match?(/ingredient|ingrediente|material|fabric|craft|receta/i)
+  { "line" => index + 1, "entry" => line[0, 300] }
+end
+
+berry_path = File.join(output_dir, "berryplants.txt")
+berry_count = File.file?(berry_path) ? File.readlines(berry_path).length : 0
+
+payload = {
+  "source" => "Pokémon Z v2.19.0 Scripts.rxdata and PBS item data",
+  "scripts_total" => entries.length,
+  "scripts_with_craft_keyword_matches" => results.length,
+  "craft_related_script_candidates" => results,
+  "pbs_item_entries_with_ingredient_or_craft_terms" => ingredient_lines,
+  "berryplant_entries" => berry_count,
+  "raw_scripts_committed" => false,
+  "limitations" => [
+    "Keyword matches identify candidate script sections; they do not by themselves prove runtime behavior.",
+    "Map event pages and common events are not decoded by this first pass.",
+    "Recipe quantities, unlock conditions and effects require follow-up inspection of the identified code and event data."
+  ]
+}
+File.write(File.join(output_dir, "RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.json"), JSON.pretty_generate(payload) + "\n")
+md = []
+md << "# Audit des sources de craft — Pokémon Z v2.19.0"
+md << ""
+md << "- Scripts RXDATA analysés : #{entries.length}"
+md << "- Scripts contenant des termes liés au craft : #{results.length}"
+md << "- Entrées PBS items contenant des termes d'ingrédients/fabrication : #{ingredient_lines.length}"
+md << "- Entrées de culture de baies : #{berry_count}"
+md << "- Le fichier brut Scripts.rxdata n'est pas ajouté au dépôt."
+md << ""
+md << "## Scripts candidats"
+results.each do |script|
+  md << "### #{script["script_name"]} (ID #{script["script_id"]})"
+  md << "- #{script["match_count"]} correspondance(s), #{script["source_line_count"]} lignes."
+  script["matches"].first(80).each do |hit|
+    md << "- Ligne #{hit["line"]} — #{hit["scope"] || "portée non identifiée"} — #{hit["keywords"].join(", ")}"
+  end
+  md << ""
+end
+md << "## Limites"
+payload["limitations"].each { |limitation| md << "- #{limitation}" }
+File.write(File.join(output_dir, "RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.md"), md.join("\n") + "\n")
+puts "Audited #{entries.length} scripts; #{results.length} candidate craft-related scripts."
