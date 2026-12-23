@@ -98,7 +98,7 @@
     "tatsugiri-mega",
     "baxcalibur-mega"
   ],
-  "declared_received_gifs": 2277,
+  "declared_received_gifs": 10,
   "actual_gif_files": [],
   "actual_gif_count": 0,
   "forms": [
@@ -947,4 +947,4 @@
     "No assets are copied or replaced by this workflow.",
     "Primal Reversion is tracked separately."
   ]
-}\n
+}
