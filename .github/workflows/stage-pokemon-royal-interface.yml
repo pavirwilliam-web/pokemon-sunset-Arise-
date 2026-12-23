@@ -1,6 +1,9 @@
 name: Stage Pokemon Royal interface resources
 
 on:
+  push:
+    paths:
+      - '.github/workflows/stage-pokemon-royal-interface.yml'
   workflow_dispatch:
     inputs:
       source_url:
