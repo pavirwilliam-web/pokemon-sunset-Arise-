@@ -7,6 +7,7 @@
 - Le fichier brut Scripts.rxdata n'est pas ajouté au dépôt.
 - Méthodes runtime de craft ciblées : pbItemCrafter, initialize, pbStartScreen, pbStartScene, pbCraftItem, removeIngredients, canCraft?, disposeIcons, refreshNumbers, pbRedrawItem, pbRedrawMenu, pbUpdate, pbEndScene.
 - Constantes d'objets citées par le script : 0.
+- Recettes structurées extraites : 50.
 
 ## Scripts candidats
 ### Settings (ID 3136021)
@@ -370,6 +371,58 @@
 - Ligne 8874 — portée non identifiée — CRAFT
 - Ligne 9181 — portée non identifiée — CRAFT
 - Ligne 9307 — portée non identifiée — CRAFT
+
+## Recettes structurées et noms PBS
+- Déblocage 0 — **Poké Ball Casera** : 1 x Guijarro + 1 x Baya Meloc (ligne 21).
+- Déblocage 1 — **Amuleto Normal** : 1 x Pelaje Fino + 1 x Madera (ligne 28).
+- Déblocage 2 — **Amuleto Volador** : 1 x Pluma Suave + 1 x Madera (ligne 35).
+- Déblocage 3 — **Polvo Explosivo** : 1 x Brasa Candente + 1 x Polvo Brillante (ligne 42).
+- Déblocage 4 — **Super Ball Casera** : 1 x Guijarro + 1 x Baya Aranja (ligne 49).
+- Déblocage 5 — **Amuleto Bicho** : 1 x Rocío Matinal + 1 x Madera (ligne 56).
+- Déblocage 6 — **Amuleto Veneno** : 1 x Pokétoxina + 1 x Madera (ligne 63).
+- Déblocage 7 — **Amuleto Agua** : 1 x Agua Vital + 1 x Madera (ligne 70).
+- Déblocage 8 — **Amuleto Fuego** : 1 x Brasa Candente + 1 x Madera (ligne 77).
+- Déblocage 9 — **Amuleto Planta** : 1 x Musgo Aromático + 1 x Madera (ligne 84).
+- Déblocage 10 — **Hachuela Endeble** : 1 x Madera + 1 x Virutas Férreas (ligne 91).
+- Déblocage 11 — **Llave Mercúrica** : 1 x Polvo de Hueso + 1 x Extracto Sombrío + 1 x Ectoplasma (ligne 98).
+- Déblocage 12 — **Amuleto Siniestro** : 1 x Extracto Sombrío + 1 x Madera (ligne 106).
+- Déblocage 13 — **Amuleto Hielo** : 1 x Esquirlas Frías + 1 x Madera (ligne 113).
+- Déblocage 14 — **Hierba Revivir** : 1 x Musgo Aromático + 1 x Fibra Elástica (ligne 120).
+- Déblocage 15 — **Amuleto Tierra** : 1 x Grava Seca + 1 x Madera (ligne 127).
+- Déblocage 16 — **Amuleto Psíquico** : 1 x Fluido Onírico + 1 x Madera (ligne 134).
+- Déblocage 17 — **Ultra Ball Casera** : 1 x Guijarro + 1 x Baya Zidra (ligne 141).
+- Déblocage 18 — **Amuleto Eléctrico** : 1 x Polvo Brillante + 1 x Madera (ligne 148).
+- Déblocage 19 — **Amuleto Lucha** : 1 x Fibra Elástica + 1 x Madera (ligne 155).
+- Déblocage 20 — **Piedra Hoja Imbuida** : 1 x Mineral Extraño + 1 x Musgo Aromático (ligne 162).
+- Déblocage 21 — **Piedra Fuego Imbuida** : 1 x Mineral Extraño + 1 x Brasa Candente (ligne 169).
+- Déblocage 22 — **Piedra Agua Imbuida** : 1 x Mineral Extraño + 1 x Agua Vital (ligne 176).
+- Déblocage 23 — **Piedra Trueno Imbuida** : 1 x Mineral Extraño + 1 x Polvo Brillante (ligne 183).
+- Déblocage 24 — **Piedra Lunar Imbuida** : 1 x Mineral Extraño + 1 x Fluido Onírico (ligne 190).
+- Déblocage 25 — **Piedra Alba Imbuida** : 1 x Mineral Extraño + 1 x Rocío Matinal (ligne 197).
+- Déblocage 26 — **Piedra Día Imbuida** : 1 x Mineral Extraño + 1 x Azúcar Meloso (ligne 204).
+- Déblocage 27 — **Piedra Noche Imbuida** : 1 x Mineral Extraño + 1 x Extracto Sombrío (ligne 211).
+- Déblocage 28 — **Piedra Solar Imbuida** : 1 x Mineral Extraño + 1 x Grava Seca (ligne 218).
+- Déblocage 29 — **Amuleto Roca** : 1 x Mineral Extraño + 1 x Madera (ligne 225).
+- Déblocage 30 — **Amuleto Hada** : 1 x Azúcar Meloso + 1 x Madera (ligne 232).
+- Déblocage 31 — **Inyección PS** : 1 x Azúcar Meloso (ligne 239).
+- Déblocage 32 — **Inyección Proteína** : 1 x Fibra Elástica (ligne 245).
+- Déblocage 33 — **Inyección Hierro** : 1 x Virutas Férreas (ligne 251).
+- Déblocage 34 — **Inyección Calcio** : 1 x Fluido Onírico (ligne 257).
+- Déblocage 35 — **Inyección Zinc** : 1 x Esquirlas Frías (ligne 263).
+- Déblocage 36 — **Inyección Carburante** : 1 x Pluma Suave (ligne 269).
+- Déblocage 37 — **Amuleto Fantasma** : 1 x Ectoplasma + 1 x Madera (ligne 275).
+- Déblocage 38 — **Amuleto Acero** : 1 x Virutas Férreas + 1 x Madera (ligne 282).
+- Déblocage 39 — **Chapa Vigor** : 1 x Grava Seca + 1 x Azúcar Meloso (ligne 289).
+- Déblocage 40 — **Chapa Fuerte** : 1 x Grava Seca + 1 x Fibra Elástica (ligne 296).
+- Déblocage 41 — **Chapa Robusta** : 1 x Grava Seca + 1 x Virutas Férreas (ligne 303).
+- Déblocage 42 — **Amuleto Dragón** : 1 x Escama Dura + 1 x Madera (ligne 310).
+- Déblocage 43 — **PP Máximos** : 1 x Agua Vital + 1 x Pelaje Fino (ligne 317).
+- Déblocage 44 — **Chapa Sabia** : 1 x Grava Seca + 1 x Rocío Matinal (ligne 324).
+- Déblocage 45 — **Chapa Espíritu** : 1 x Grava Seca + 1 x Fluido Onírico (ligne 331).
+- Déblocage 46 — **Chapa Ímpetu** : 1 x Grava Seca + 1 x Pluma Suave (ligne 338).
+- Déblocage 47 — **Master Ball** : 3 x Baya Zidra + 1 x Guijarro + 1 x Escama Dura (ligne 345).
+- Déblocage 48 — **Poción Brillante** : 1 x Polvo Brillante + 1 x Rocío Matinal + 1 x Escama Dura (ligne 353).
+- Déblocage 49 — **Embrión M** : 3 x Polvo de Hueso + 3 x Fluido Onírico + 1 x Gen Misterioso (ligne 362).
 
 ## Code complet des méthodes du système de craft
 ### pbItemCrafter (lignes 17–395)

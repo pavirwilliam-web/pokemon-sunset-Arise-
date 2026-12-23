@@ -4223,6 +4223,899 @@
   "craft_item_constants": [
 
   ],
+  "craft_recipes": [
+    {
+      "unlock_value": 0,
+      "source_line": 21,
+      "output_internal_name": "POKEBALLCASERA",
+      "ingredients": [
+        {
+          "internal_name": "GUIJARRO",
+          "display_name": "Guijarro",
+          "quantity": 1
+        },
+        {
+          "internal_name": "PECHABERRY",
+          "display_name": "Baya Meloc",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Poké Ball Casera"
+    },
+    {
+      "unlock_value": 1,
+      "source_line": 28,
+      "output_internal_name": "AMULETONORMAL",
+      "ingredients": [
+        {
+          "internal_name": "PELAJEFINO",
+          "display_name": "Pelaje Fino",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Normal"
+    },
+    {
+      "unlock_value": 2,
+      "source_line": 35,
+      "output_internal_name": "AMULETOVOLADOR",
+      "ingredients": [
+        {
+          "internal_name": "PLUMASUAVE",
+          "display_name": "Pluma Suave",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Volador"
+    },
+    {
+      "unlock_value": 3,
+      "source_line": 42,
+      "output_internal_name": "POLVOEXPLOSIVO",
+      "ingredients": [
+        {
+          "internal_name": "BRASACANDENTE",
+          "display_name": "Brasa Candente",
+          "quantity": 1
+        },
+        {
+          "internal_name": "POLVOBRILLANTE",
+          "display_name": "Polvo Brillante",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Polvo Explosivo"
+    },
+    {
+      "unlock_value": 4,
+      "source_line": 49,
+      "output_internal_name": "SUPERBALLCASERA",
+      "ingredients": [
+        {
+          "internal_name": "GUIJARRO",
+          "display_name": "Guijarro",
+          "quantity": 1
+        },
+        {
+          "internal_name": "ORANBERRY",
+          "display_name": "Baya Aranja",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Super Ball Casera"
+    },
+    {
+      "unlock_value": 5,
+      "source_line": 56,
+      "output_internal_name": "AMULETOBICHO",
+      "ingredients": [
+        {
+          "internal_name": "ROCIOMATINAL",
+          "display_name": "Rocío Matinal",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Bicho"
+    },
+    {
+      "unlock_value": 6,
+      "source_line": 63,
+      "output_internal_name": "AMULETOVENENO",
+      "ingredients": [
+        {
+          "internal_name": "POKETOXINA",
+          "display_name": "Pokétoxina",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Veneno"
+    },
+    {
+      "unlock_value": 7,
+      "source_line": 70,
+      "output_internal_name": "AMULETOAGUA",
+      "ingredients": [
+        {
+          "internal_name": "AGUAVITAL",
+          "display_name": "Agua Vital",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Agua"
+    },
+    {
+      "unlock_value": 8,
+      "source_line": 77,
+      "output_internal_name": "AMULETOFUEGO",
+      "ingredients": [
+        {
+          "internal_name": "BRASACANDENTE",
+          "display_name": "Brasa Candente",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Fuego"
+    },
+    {
+      "unlock_value": 9,
+      "source_line": 84,
+      "output_internal_name": "AMULETOPLANTA",
+      "ingredients": [
+        {
+          "internal_name": "MUSGOAROMATICO",
+          "display_name": "Musgo Aromático",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Planta"
+    },
+    {
+      "unlock_value": 10,
+      "source_line": 91,
+      "output_internal_name": "HACHAENDEBLE",
+      "ingredients": [
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        },
+        {
+          "internal_name": "VIRUTASFERREAS",
+          "display_name": "Virutas Férreas",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Hachuela Endeble"
+    },
+    {
+      "unlock_value": 11,
+      "source_line": 98,
+      "output_internal_name": "LLAVEMERCURICA",
+      "ingredients": [
+        {
+          "internal_name": "POLVODEHUESO",
+          "display_name": "Polvo de Hueso",
+          "quantity": 1
+        },
+        {
+          "internal_name": "EXTRACTOSOMBRIO",
+          "display_name": "Extracto Sombrío",
+          "quantity": 1
+        },
+        {
+          "internal_name": "ECTOPLASMA",
+          "display_name": "Ectoplasma",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Llave Mercúrica"
+    },
+    {
+      "unlock_value": 12,
+      "source_line": 106,
+      "output_internal_name": "AMULETOSINIESTRO",
+      "ingredients": [
+        {
+          "internal_name": "EXTRACTOSOMBRIO",
+          "display_name": "Extracto Sombrío",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Siniestro"
+    },
+    {
+      "unlock_value": 13,
+      "source_line": 113,
+      "output_internal_name": "AMULETOHIELO",
+      "ingredients": [
+        {
+          "internal_name": "ESQUIRLASFRIAS",
+          "display_name": "Esquirlas Frías",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Hielo"
+    },
+    {
+      "unlock_value": 14,
+      "source_line": 120,
+      "output_internal_name": "REVIVALHERB",
+      "ingredients": [
+        {
+          "internal_name": "MUSGOAROMATICO",
+          "display_name": "Musgo Aromático",
+          "quantity": 1
+        },
+        {
+          "internal_name": "FIBRAELASTICA",
+          "display_name": "Fibra Elástica",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Hierba Revivir"
+    },
+    {
+      "unlock_value": 15,
+      "source_line": 127,
+      "output_internal_name": "AMULETOTIERRA",
+      "ingredients": [
+        {
+          "internal_name": "GRAVASECA",
+          "display_name": "Grava Seca",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Tierra"
+    },
+    {
+      "unlock_value": 16,
+      "source_line": 134,
+      "output_internal_name": "AMULETOPSIQUICO",
+      "ingredients": [
+        {
+          "internal_name": "FLUIDOONIRICO",
+          "display_name": "Fluido Onírico",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Psíquico"
+    },
+    {
+      "unlock_value": 17,
+      "source_line": 141,
+      "output_internal_name": "ULTRABALLCASERA",
+      "ingredients": [
+        {
+          "internal_name": "GUIJARRO",
+          "display_name": "Guijarro",
+          "quantity": 1
+        },
+        {
+          "internal_name": "SITRUSBERRY",
+          "display_name": "Baya Zidra",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Ultra Ball Casera"
+    },
+    {
+      "unlock_value": 18,
+      "source_line": 148,
+      "output_internal_name": "AMULETOELECTRICO",
+      "ingredients": [
+        {
+          "internal_name": "POLVOBRILLANTE",
+          "display_name": "Polvo Brillante",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Eléctrico"
+    },
+    {
+      "unlock_value": 19,
+      "source_line": 155,
+      "output_internal_name": "AMULETOLUCHA",
+      "ingredients": [
+        {
+          "internal_name": "FIBRAELASTICA",
+          "display_name": "Fibra Elástica",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Lucha"
+    },
+    {
+      "unlock_value": 20,
+      "source_line": 162,
+      "output_internal_name": "LEAFSTONEIMBUIDA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MUSGOAROMATICO",
+          "display_name": "Musgo Aromático",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Piedra Hoja Imbuida"
+    },
+    {
+      "unlock_value": 21,
+      "source_line": 169,
+      "output_internal_name": "FIRESTONEIMBUIDA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "BRASACANDENTE",
+          "display_name": "Brasa Candente",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Piedra Fuego Imbuida"
+    },
+    {
+      "unlock_value": 22,
+      "source_line": 176,
+      "output_internal_name": "WATERSTONEIMBUIDA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "AGUAVITAL",
+          "display_name": "Agua Vital",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Piedra Agua Imbuida"
+    },
+    {
+      "unlock_value": 23,
+      "source_line": 183,
+      "output_internal_name": "THUNDERSTONEIMBUIDA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "POLVOBRILLANTE",
+          "display_name": "Polvo Brillante",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Piedra Trueno Imbuida"
+    },
+    {
+      "unlock_value": 24,
+      "source_line": 190,
+      "output_internal_name": "MOONSTONEIMBUIDA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "FLUIDOONIRICO",
+          "display_name": "Fluido Onírico",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Piedra Lunar Imbuida"
+    },
+    {
+      "unlock_value": 25,
+      "source_line": 197,
+      "output_internal_name": "DAWNSTONEIMBUIDA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "ROCIOMATINAL",
+          "display_name": "Rocío Matinal",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Piedra Alba Imbuida"
+    },
+    {
+      "unlock_value": 26,
+      "source_line": 204,
+      "output_internal_name": "SHINYSTONEIMBUIDA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "AZUCARMELOSO",
+          "display_name": "Azúcar Meloso",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Piedra Día Imbuida"
+    },
+    {
+      "unlock_value": 27,
+      "source_line": 211,
+      "output_internal_name": "DUSKSTONEIMBUIDA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "EXTRACTOSOMBRIO",
+          "display_name": "Extracto Sombrío",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Piedra Noche Imbuida"
+    },
+    {
+      "unlock_value": 28,
+      "source_line": 218,
+      "output_internal_name": "SUNSTONEIMBUIDA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "GRAVASECA",
+          "display_name": "Grava Seca",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Piedra Solar Imbuida"
+    },
+    {
+      "unlock_value": 29,
+      "source_line": 225,
+      "output_internal_name": "AMULETOROCA",
+      "ingredients": [
+        {
+          "internal_name": "MINERALEXTRANO",
+          "display_name": "Mineral Extraño",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Roca"
+    },
+    {
+      "unlock_value": 30,
+      "source_line": 232,
+      "output_internal_name": "AMULETOHADA",
+      "ingredients": [
+        {
+          "internal_name": "AZUCARMELOSO",
+          "display_name": "Azúcar Meloso",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Hada"
+    },
+    {
+      "unlock_value": 31,
+      "source_line": 239,
+      "output_internal_name": "SUPERHPUP",
+      "ingredients": [
+        {
+          "internal_name": "AZUCARMELOSO",
+          "display_name": "Azúcar Meloso",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Inyección PS"
+    },
+    {
+      "unlock_value": 32,
+      "source_line": 245,
+      "output_internal_name": "SUPERPROTEIN",
+      "ingredients": [
+        {
+          "internal_name": "FIBRAELASTICA",
+          "display_name": "Fibra Elástica",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Inyección Proteína"
+    },
+    {
+      "unlock_value": 33,
+      "source_line": 251,
+      "output_internal_name": "SUPERIRON",
+      "ingredients": [
+        {
+          "internal_name": "VIRUTASFERREAS",
+          "display_name": "Virutas Férreas",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Inyección Hierro"
+    },
+    {
+      "unlock_value": 34,
+      "source_line": 257,
+      "output_internal_name": "SUPERCALCIUM",
+      "ingredients": [
+        {
+          "internal_name": "FLUIDOONIRICO",
+          "display_name": "Fluido Onírico",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Inyección Calcio"
+    },
+    {
+      "unlock_value": 35,
+      "source_line": 263,
+      "output_internal_name": "SUPERZINC",
+      "ingredients": [
+        {
+          "internal_name": "ESQUIRLASFRIAS",
+          "display_name": "Esquirlas Frías",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Inyección Zinc"
+    },
+    {
+      "unlock_value": 36,
+      "source_line": 269,
+      "output_internal_name": "SUPERCARBOS",
+      "ingredients": [
+        {
+          "internal_name": "PLUMASUAVE",
+          "display_name": "Pluma Suave",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Inyección Carburante"
+    },
+    {
+      "unlock_value": 37,
+      "source_line": 275,
+      "output_internal_name": "AMULETOFANTASMA",
+      "ingredients": [
+        {
+          "internal_name": "ECTOPLASMA",
+          "display_name": "Ectoplasma",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Fantasma"
+    },
+    {
+      "unlock_value": 38,
+      "source_line": 282,
+      "output_internal_name": "AMULETOACERO",
+      "ingredients": [
+        {
+          "internal_name": "VIRUTASFERREAS",
+          "display_name": "Virutas Férreas",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Acero"
+    },
+    {
+      "unlock_value": 39,
+      "source_line": 289,
+      "output_internal_name": "SCapsula",
+      "ingredients": [
+        {
+          "internal_name": "GRAVASECA",
+          "display_name": "Grava Seca",
+          "quantity": 1
+        },
+        {
+          "internal_name": "AZUCARMELOSO",
+          "display_name": "Azúcar Meloso",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Chapa Vigor"
+    },
+    {
+      "unlock_value": 40,
+      "source_line": 296,
+      "output_internal_name": "ACapsula",
+      "ingredients": [
+        {
+          "internal_name": "GRAVASECA",
+          "display_name": "Grava Seca",
+          "quantity": 1
+        },
+        {
+          "internal_name": "FIBRAELASTICA",
+          "display_name": "Fibra Elástica",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Chapa Fuerte"
+    },
+    {
+      "unlock_value": 41,
+      "source_line": 303,
+      "output_internal_name": "DCapsula",
+      "ingredients": [
+        {
+          "internal_name": "GRAVASECA",
+          "display_name": "Grava Seca",
+          "quantity": 1
+        },
+        {
+          "internal_name": "VIRUTASFERREAS",
+          "display_name": "Virutas Férreas",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Chapa Robusta"
+    },
+    {
+      "unlock_value": 42,
+      "source_line": 310,
+      "output_internal_name": "AMULETODRAGON",
+      "ingredients": [
+        {
+          "internal_name": "ESCAMADURA",
+          "display_name": "Escama Dura",
+          "quantity": 1
+        },
+        {
+          "internal_name": "MADERA",
+          "display_name": "Madera",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Amuleto Dragón"
+    },
+    {
+      "unlock_value": 43,
+      "source_line": 317,
+      "output_internal_name": "PPMAX",
+      "ingredients": [
+        {
+          "internal_name": "AGUAVITAL",
+          "display_name": "Agua Vital",
+          "quantity": 1
+        },
+        {
+          "internal_name": "PELAJEFINO",
+          "display_name": "Pelaje Fino",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "PP Máximos"
+    },
+    {
+      "unlock_value": 44,
+      "source_line": 324,
+      "output_internal_name": "AECapsula",
+      "ingredients": [
+        {
+          "internal_name": "GRAVASECA",
+          "display_name": "Grava Seca",
+          "quantity": 1
+        },
+        {
+          "internal_name": "ROCIOMATINAL",
+          "display_name": "Rocío Matinal",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Chapa Sabia"
+    },
+    {
+      "unlock_value": 45,
+      "source_line": 331,
+      "output_internal_name": "DECapsula",
+      "ingredients": [
+        {
+          "internal_name": "GRAVASECA",
+          "display_name": "Grava Seca",
+          "quantity": 1
+        },
+        {
+          "internal_name": "FLUIDOONIRICO",
+          "display_name": "Fluido Onírico",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Chapa Espíritu"
+    },
+    {
+      "unlock_value": 46,
+      "source_line": 338,
+      "output_internal_name": "VCapsula",
+      "ingredients": [
+        {
+          "internal_name": "GRAVASECA",
+          "display_name": "Grava Seca",
+          "quantity": 1
+        },
+        {
+          "internal_name": "PLUMASUAVE",
+          "display_name": "Pluma Suave",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Chapa Ímpetu"
+    },
+    {
+      "unlock_value": 47,
+      "source_line": 345,
+      "output_internal_name": "MASTERBALL",
+      "ingredients": [
+        {
+          "internal_name": "SITRUSBERRY",
+          "display_name": "Baya Zidra",
+          "quantity": 3
+        },
+        {
+          "internal_name": "GUIJARRO",
+          "display_name": "Guijarro",
+          "quantity": 1
+        },
+        {
+          "internal_name": "ESCAMADURA",
+          "display_name": "Escama Dura",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Master Ball"
+    },
+    {
+      "unlock_value": 48,
+      "source_line": 353,
+      "output_internal_name": "SHINYZADOR",
+      "ingredients": [
+        {
+          "internal_name": "POLVOBRILLANTE",
+          "display_name": "Polvo Brillante",
+          "quantity": 1
+        },
+        {
+          "internal_name": "ROCIOMATINAL",
+          "display_name": "Rocío Matinal",
+          "quantity": 1
+        },
+        {
+          "internal_name": "ESCAMADURA",
+          "display_name": "Escama Dura",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Poción Brillante"
+    },
+    {
+      "unlock_value": 49,
+      "source_line": 362,
+      "output_internal_name": "EMBRIONM",
+      "ingredients": [
+        {
+          "internal_name": "POLVODEHUESO",
+          "display_name": "Polvo de Hueso",
+          "quantity": 3
+        },
+        {
+          "internal_name": "FLUIDOONIRICO",
+          "display_name": "Fluido Onírico",
+          "quantity": 3
+        },
+        {
+          "internal_name": "GENMISTERIOSO",
+          "display_name": "Gen Misterioso",
+          "quantity": 1
+        }
+      ],
+      "output_display_name": "Embrión M"
+    }
+  ],
+  "craft_recipe_count": 50,
   "raw_scripts_committed": false,
   "limitations": [
     "Keyword matches identify candidate script sections; they do not by themselves prove runtime behavior.",
