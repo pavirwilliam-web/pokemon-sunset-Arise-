@@ -53,7 +53,7 @@ Sous-familles :
 - `battlebg/` : arrière-plans de scène ;
 - `elements/` : éléments de décor et effets de scène.
 
-La ressource `battlebg/Teracristal.png` et tout élément exclusivement associé à la Téracristallisation doivent être exclus de l'ensemble activable de Sunset Arise (mécanique non retenue). Les autres ressources restent candidates sous réserve de vérification visuelle, technique et des autorisations applicables.
+`battlebg/Teracristal.png` est conservé dans la bibliothèque comme référence visuelle pour les futurs antres de Méga Férox, inspirés des antres de Zelda. L'original doit rester intact ; toute adaptation sera réalisée sur une copie distincte, renommée selon l'univers de Sunset Arise. Cette conservation comme ressource de référence ne signifie pas que la Téracristallisation est réintroduite dans les mécaniques du jeu. Les autres ressources restent classées comme références/candidates, sans sélection active à ce stade.
 
 ## Politique d'intégration
 
