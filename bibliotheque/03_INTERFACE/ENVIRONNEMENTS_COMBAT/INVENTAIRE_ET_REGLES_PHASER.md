@@ -17,10 +17,10 @@ Les deux bibliothèques doivent contribuer à la sélection active :
 | Pokémon Z — `interface/Battlebacks` | 149 | 50 fonds `battlebg*`, 50 plateformes joueur `playerbase*`, 49 plateformes adversaire `enemybase*` |
 | Re:Union DX — `Graphics/Battlebacks` | 154 | 36 fonds `*_bg`, 94 couches `*_base0/*_base1`, 24 panneaux `*_message` |
 | Re:Union DX EBDX — `Battlebacks/base` | 4 | textures de plateforme : Concrete, Dirt, Puddle, Water |
-| Re:Union DX EBDX — `Battlebacks/battlebg` | 25 | fonds EBDX (après retrait de `Teracristal.png` de la sélection du projet) |
+| Re:Union DX EBDX — `Battlebacks/battlebg` | 26 | 25 fonds EBDX + `Teracristal.png` conservé comme référence spéciale pour les antres de Méga Férox |
 | Re:Union DX EBDX — `Battlebacks/elements` | 69 | éléments de décor et effets environnementaux |
 
-Les totaux sont des fichiers directement présents dans chacun des dossiers listés, pas une mesure de ressources uniques après déduplication. Le dossier `unused` présent dans Battlebacks Re:Union DX n'est pas inclus dans les 154 fichiers du dossier racine.
+Les totaux sont des fichiers directement présents dans chacun des dossiers listés, pas une mesure de ressources uniques après déduplication. Le dossier `unused` présent dans Battlebacks Re:Union DX n'est pas inclus dans les 154 fichiers du dossier racine. Le total historique réconcilié est de **402 fichiers** : 149 Pokémon Z + 154 Re:Union DX + 4 textures EBDX + 26 fichiers EBDX `battlebg` + 69 éléments EBDX. Parmi ces 402 fichiers, `Teracristal.png` est classé comme référence spéciale pour les antres et non comme fond de combat actif.
 
 ## Règles de sélection
 
@@ -29,12 +29,12 @@ Les totaux sont des fichiers directement présents dans chacun des dossiers list
 3. Garder les variantes de moment de journée (jour, soir, nuit) comme variantes distinctes, sans supposer qu'elles sont interchangeables.
 4. Les panneaux `*_message` sont des éléments de présentation du combat, pas des fonds de terrain.
 5. Les éléments EBDX (`elements/`) sont des couches décoratives/effets à évaluer séparément ; ils ne doivent pas être fusionnés automatiquement au fond.
-6. Ne pas retenir `Teracristal.png` pour les antres : le fichier provient du dossier des décors de combat EBDX et ne correspond pas au cristal d'overworld recherché. La recherche doit continuer dans les ressources de cartes/overworld de Re:Union DX.
+6. Conserver `Teracristal.png` comme référence visuelle pour les antres de Méga Férox. Il ne fait pas partie des compositions de combat actives ; créer une copie adaptée sous un nom propre à Sunset Arise et documenter sa nouvelle fonction, sans modifier l'original.
 7. Aucune conversion ni modification destructive des autres fichiers sources n'est autorisée.
 
-## Recherche du cristal d'overworld pour les antres de Méga Férox
+## Réutilisation spéciale de `Teracristal.png` pour les antres de Méga Férox
 
-Le fichier `Teracristal.png` du dossier EBDX `Battlebacks/battlebg/` a été supprimé du dépôt et retiré de la sélection : son emplacement indiquait un usage de décor de combat, pas un objet de carte. La recherche continue dans les ressources d'overworld de Re:Union DX. Première piste examinée : `assets/reunion-dx/library/Graphics/Characters/Terapagos_Stone.png`. L'inspection montre une petite icône de pierre, pas une structure d'overworld adaptée au point d'accès. Elle n'est donc pas retenue pour les antres. Voir `../OVERWORLD/RECHERCHE_CRISTAL_MEGA_FEROX.md` pour la suite de la recherche. Aucun système de Teracristallisation ne sera ajouté au jeu.
+Le fichier source `assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Teracristal.png` a été restauré depuis l'historique Git après son retrait antérieur. L'original est conservé intact. Sa nouvelle fonction est de servir de base visuelle aux antres de Méga Férox, inspirés des antres de Zelda. Il ne sera pas utilisé comme fond de combat actif. Une copie dédiée, avec un nom propre au jeu et les adaptations nécessaires, sera créée séparément lorsque le travail visuel des antres commencera. Aucun système de Téracristallisation ne sera ajouté au jeu.
 
 ## Contrat d'adaptation Phaser
 
