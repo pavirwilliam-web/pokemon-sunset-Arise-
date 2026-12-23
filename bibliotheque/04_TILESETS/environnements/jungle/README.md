@@ -2,17 +2,18 @@
 
 **Biome retenu pour Pokémon Sunset Arise.** Les binaires restent dans leurs bibliothèques sources ; ce dossier les référence sans duplication.
 
-## Éléments inspectés, mais non spécifiques à la jungle
-- `assets/reunion-dx/library/Graphics/Autotiles/grass.png` — herbe verte dense, générique.
-- `assets/reunion-dx/library/Graphics/Autotiles/herbes.png` — petites touffes de végétation, génériques.
-- `assets/reunion-dx/library/Graphics/Autotiles/Flower1.png`, `Flower2.png`, `Flower3.png`, `Flowers1.png`, `Flowers2.png` — fleurs, décorations polyvalentes.
-Ces éléments peuvent enrichir une jungle, mais ne prouvent pas à eux seuls une végétation tropicale.
+## Résultat des inspections visuelles
+- `assets/reunion-dx/library/Graphics/Tilesets/Unys.png` : planche composite avec fleurs, végétation générique, rochers, mobilier et bâtiments. Aucun ensemble de jungle tropicale distinct n'est confirmé.
+- `assets/reunion-dx/library/Graphics/Tilesets/Outside.png` : grande planche composite d'extérieurs avec végétation, constructions et éléments urbains. Polyvalente, pas spécifique à la jungle.
+- `haunted_woods_by_ekat99_deof84x-fullview2.png` : forêt dense sombre avec champignons et arbres verts/bleutés ; classée forêt hantée, pas jungle tropicale confirmée.
 
-## Candidats génériques à inspecter
-- `hoenn_tiles.png`, `hoenn_2.png`, `hoenn inner.png`, `GEN III TILESET.png`, `Outside.png`, `Custom Outside tileset.png`, `Custom_Outside_tileset.png`, `Unys.png`.
+## Éléments génériques utilisables après extraction
+- `Graphics/Autotiles/grass.png` et `herbes.png` — herbe et touffes génériques.
+- `Flower1.png`, `Flowers1.png` et autres autotiles floraux — fleurs génériques.
+- `Graphics/Characters/Object tree 1.png` — arbre feuillu générique.
 
-## Décorations tropicales à rechercher
-Palmiers, grands arbres tropicaux, lianes, fougères, larges feuilles, racines, fleurs exotiques et végétation dense de canopée.
+## Éléments tropicaux encore manquants
+Palmiers en grand nombre, lianes, fougères, grandes feuilles tropicales, racines apparentes, arbres de canopée et végétation dense. Le palmier du tileset Egypt est plutôt associé à l'environnement aride/antique et ne suffit pas à valider une jungle.
 
 ## Statut
-Aucun élément tropical spécifique n'est encore confirmé. Ne pas affecter automatiquement les arbres verts génériques à la jungle.
+Aucun tileset de jungle tropicale complète n'est confirmé à ce stade. Poursuivre la recherche dans les planches composites et les sprites individuels de décoration.
