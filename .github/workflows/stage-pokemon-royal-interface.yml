@@ -57,7 +57,7 @@ jobs:
       - name: Extract the encrypted RGSSAD archive
         run: |
           set -euo pipefail
-          mkdir -p /tmp/pokemon-royal/package /tmp/pokemon-royal/decrypted
+          mkdir -p /tmp/pokemon-royal/package
           python - <<'PY'
           import zipfile
           from pathlib import Path
@@ -74,7 +74,7 @@ jobs:
           PY
           curl --fail --location --retry 3 "https://github.com/uuksu/RPGMakerDecrypter/releases/download/v3.0.4/RPGMakerDecrypter-cli" -o /tmp/pokemon-royal/RPGMakerDecrypter-cli
           chmod +x /tmp/pokemon-royal/RPGMakerDecrypter-cli
-          /tmp/pokemon-royal/RPGMakerDecrypter-cli /tmp/pokemon-royal/package/Game.rgssad --reconstruct-project --output=/tmp/pokemon-royal/decrypted
+          /tmp/pokemon-royal/RPGMakerDecrypter-cli /tmp/pokemon-royal/package/Game.rgssad --reconstruct-project --output=/tmp/pokemon-royal/decrypted-project
 
       - name: Extract and catalogue interface resources
         run: |
@@ -85,7 +85,7 @@ jobs:
           from urllib.parse import urlsplit
           import os, zipfile
           
-          root=Path("/tmp/pokemon-royal/decrypted")
+          root=Path("/tmp/pokemon-royal/decrypted-project")
           stage=Path("assets/ui/pokemon-royal/extracted-staging")
           mirror=Path("bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging")
           if stage.exists() or mirror.exists():
