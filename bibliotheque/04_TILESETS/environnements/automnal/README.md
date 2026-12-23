@@ -1,20 +1,16 @@
 # Biome automnal — index des ressources candidates
 
-**Biome retenu pour Pokémon Sunset Arise.** Les originaux sont conservés dans leurs bibliothèques sources ; ce dossier contient leur classement documentaire.
+**Biome retenu pour Pokémon Sunset Arise.** Les binaires restent dans leurs bibliothèques sources ; ce dossier les référence sans duplication.
 
-## Candidats explicites
-
-### Pokémon Z — extérieurs d'automne
-- `assets/pokemon-z/world/Tilesets/ExteriorOtono.png`
+## Ressources identifiées
+- `assets/pokemon-z/world/Tilesets/ExteriorOtono.png` — ensemble extérieur automnal, explicitement identifié par le nom.
 - `assets/pokemon-z/world/Tilesets/ExteriorOtono2.png`
 - `assets/pokemon-z/world/Tilesets/ExteriorOtono3.png`
 
-### Re:Union DX
-- `assets/reunion-dx/library/Graphics/Tilesets/haunted_woods_by_ekat99_deof84x-fullview2.png`
+Les trois planches sont de grands spritesheets. Leur famille saisonnière est identifiée, mais le relevé détaillé des arbres, feuillages, sols, bâtiments et éléments décoratifs reste à faire à une échelle lisible.
 
-### Brouillards/ambiances de forêt à examiner
-- `assets/reunion-dx/library/Graphics/Fogs/FViridian_Forest.png`
-- `assets/reunion-dx/library/Graphics/Fogs/Viridian Forest.png`
+## Candidat distinct : forêt sombre
+- `assets/reunion-dx/library/Graphics/Tilesets/haunted_woods_by_ekat99_deof84x-fullview2.png` — forêt dense avec champignons, arbres verts et arbres bleutés, eau et éléments de ruines/bâtiments. C'est un décor de forêt hantée/sombre, pas une ressource automnale confirmée. À conserver comme thème spécial de forêt.
 
 ## Statut
-Les trois tilesets Pokémon Z sont explicitement saisonniers. Le tileset Haunted Woods et les deux brouillards sont des candidats de forêt sombre, pas automatiquement des ressources automnales. Vérifier visuellement palette, feuillages, arbres et éléments décoratifs avant de les valider. Aucun original déplacé ou modifié.
+Les trois tilesets Otono constituent les références principales du biome automnal. Le pack Haunted Woods est conservé dans l'inventaire des thèmes spéciaux.
