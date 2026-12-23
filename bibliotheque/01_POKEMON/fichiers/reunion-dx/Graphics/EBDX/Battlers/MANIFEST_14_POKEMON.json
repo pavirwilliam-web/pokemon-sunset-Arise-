@@ -1,0 +1,613 @@
+{
+  "title": "Import ciblé des battlers EBDX Re:Union DX — 14 Pokémon",
+  "created_from_commit": "c41e51e2dbc43f8f60d0e88a5c80857db39346d9",
+  "source_root": "assets/reunion-dx/library/Graphics/EBDX/Battlers/",
+  "assets_destination": "assets/pokemon/battle/ebdx/battlers/",
+  "library_mirror_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/",
+  "source_file_count": 96,
+  "source_counts_by_folder": {
+    "Front": 27,
+    "Back": 27,
+    "FrontShiny": 27,
+    "BackShiny": 15
+  },
+  "note": "PNG statiques EBDX, pas des GIF animés 5G. Les blobs Git sont réutilisés tels quels : source, copie assets et miroir bibliothèque partagent le même SHA Git.",
+  "coverage": {
+    "pokemon": [
+      "IRONBOULDER",
+      "IRONBUNDLE",
+      "IRONCROWN",
+      "IRONHANDS",
+      "IRONJUGULIS",
+      "IRONLEAVES",
+      "IRONMOTH",
+      "IRONTHORNS",
+      "IRONTREADS",
+      "IRONVALIANT",
+      "MIRAIDON",
+      "OGERPON",
+      "PECHARUNT",
+      "TERAPAGOS"
+    ],
+    "missing": "Ogerpon : aucun fichier BackShiny correspondant n'existe dans le dossier source pour ses variantes listées.",
+    "caveat": "Présence de fichiers confirmée, compatibilité visuelle/technique et droits de redistribution non réaudités par cette opération."
+  },
+  "files": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONBOULDER.png",
+      "filename": "IRONBOULDER.png",
+      "folder": "Front",
+      "git_blob_sha": "08c5d786cdcbcb6a2d230be8189da77a9bbdac3d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONBUNDLE.png",
+      "filename": "IRONBUNDLE.png",
+      "folder": "Front",
+      "git_blob_sha": "b8c0b11cc58a8a8f31e4ef5caba4dcd1eec9c8b7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONCROWN.png",
+      "filename": "IRONCROWN.png",
+      "folder": "Front",
+      "git_blob_sha": "f82a44e86a16dcb5e47bc48a7ad0fd94d252f2b6"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONHANDS.png",
+      "filename": "IRONHANDS.png",
+      "folder": "Front",
+      "git_blob_sha": "e01f6772768107e039fcb955ac0d448aa47f0af4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONJUGULIS.png",
+      "filename": "IRONJUGULIS.png",
+      "folder": "Front",
+      "git_blob_sha": "2fcc23cd62581f9556ed5ede37282d1085da54f1"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONLEAVES.png",
+      "filename": "IRONLEAVES.png",
+      "folder": "Front",
+      "git_blob_sha": "0101496dc97782ed6778e107c97683fedb1c11b4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONMOTH.png",
+      "filename": "IRONMOTH.png",
+      "folder": "Front",
+      "git_blob_sha": "8d823527b6b36af0b3b2b9b688faab50862bb0a9"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONTHORNS.png",
+      "filename": "IRONTHORNS.png",
+      "folder": "Front",
+      "git_blob_sha": "b9415b621e592b3adc545f9f3672abc76eadb967"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONTREADS.png",
+      "filename": "IRONTREADS.png",
+      "folder": "Front",
+      "git_blob_sha": "dbe96d52133fb78546d9961e667e4a3779a04aec"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONVALIANT.png",
+      "filename": "IRONVALIANT.png",
+      "folder": "Front",
+      "git_blob_sha": "fba893830e8e590420efdf86e8e0a4ed04589924"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MIRAIDON.png",
+      "filename": "MIRAIDON.png",
+      "folder": "Front",
+      "git_blob_sha": "44d3742bb59829ce2a8cc075651d7b439395bb1e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON.png",
+      "filename": "OGERPON.png",
+      "folder": "Front",
+      "git_blob_sha": "4a3f56c816918e49dd7ee4aa92b65245fba57e99"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_1.png",
+      "filename": "OGERPON_1.png",
+      "folder": "Front",
+      "git_blob_sha": "322f9c6b145dd84657cef1b5f1542cbf5254b5e6"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_10.png",
+      "filename": "OGERPON_10.png",
+      "folder": "Front",
+      "git_blob_sha": "951437011315f66111935b4819fc319125769616"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_11.png",
+      "filename": "OGERPON_11.png",
+      "folder": "Front",
+      "git_blob_sha": "99406b4457697b230d0b881e3466cbff3d391178"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_2.png",
+      "filename": "OGERPON_2.png",
+      "folder": "Front",
+      "git_blob_sha": "e602c1d8dae7517443b77d3f294d796e6dedbe09"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_3.png",
+      "filename": "OGERPON_3.png",
+      "folder": "Front",
+      "git_blob_sha": "8dba8ce1382cc8d99fbde1603fb547988c1aa2ac"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_4.png",
+      "filename": "OGERPON_4.png",
+      "folder": "Front",
+      "git_blob_sha": "4a3f56c816918e49dd7ee4aa92b65245fba57e99"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_5.png",
+      "filename": "OGERPON_5.png",
+      "folder": "Front",
+      "git_blob_sha": "322f9c6b145dd84657cef1b5f1542cbf5254b5e6"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_6.png",
+      "filename": "OGERPON_6.png",
+      "folder": "Front",
+      "git_blob_sha": "e602c1d8dae7517443b77d3f294d796e6dedbe09"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_7.png",
+      "filename": "OGERPON_7.png",
+      "folder": "Front",
+      "git_blob_sha": "8dba8ce1382cc8d99fbde1603fb547988c1aa2ac"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_8.png",
+      "filename": "OGERPON_8.png",
+      "folder": "Front",
+      "git_blob_sha": "47d2ed8f55eb26b8f08481eb8ec703b40f980093"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OGERPON_9.png",
+      "filename": "OGERPON_9.png",
+      "folder": "Front",
+      "git_blob_sha": "5e326f1188e61fea161f349d6b8538041e07811c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PECHARUNT.png",
+      "filename": "PECHARUNT.png",
+      "folder": "Front",
+      "git_blob_sha": "82bf70d37f591cb46bb7fc25c5fd09b1c8208507"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/TERAPAGOS.png",
+      "filename": "TERAPAGOS.png",
+      "folder": "Front",
+      "git_blob_sha": "998e129413a80d050344ae2f195a671826672037"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/TERAPAGOS_1.png",
+      "filename": "TERAPAGOS_1.png",
+      "folder": "Front",
+      "git_blob_sha": "394d74ad0d64e247b2aac951515290ce55ca8391"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/TERAPAGOS_2.png",
+      "filename": "TERAPAGOS_2.png",
+      "folder": "Front",
+      "git_blob_sha": "8f0c46be2b17b1d54d92490ae5210c4078e88357"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONBOULDER.png",
+      "filename": "IRONBOULDER.png",
+      "folder": "Back",
+      "git_blob_sha": "f87307eee835a6baa09799ad012577470202176c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONBUNDLE.png",
+      "filename": "IRONBUNDLE.png",
+      "folder": "Back",
+      "git_blob_sha": "899c329024126c542a722bc4e6d769327c79137b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONCROWN.png",
+      "filename": "IRONCROWN.png",
+      "folder": "Back",
+      "git_blob_sha": "3a42ad63edc9f08703921b978870a57f7f3609eb"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONHANDS.png",
+      "filename": "IRONHANDS.png",
+      "folder": "Back",
+      "git_blob_sha": "992450e508a305c222a6872815a6ab407d807d1e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONJUGULIS.png",
+      "filename": "IRONJUGULIS.png",
+      "folder": "Back",
+      "git_blob_sha": "c6552bb831c1799898092e3c0bb4fe471dbd5ca5"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONLEAVES.png",
+      "filename": "IRONLEAVES.png",
+      "folder": "Back",
+      "git_blob_sha": "d713c4eb38b8b5b466c463d40444d8af0e5e6061"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONMOTH.png",
+      "filename": "IRONMOTH.png",
+      "folder": "Back",
+      "git_blob_sha": "934ac94dc3cbeb02ba5abc04e29bf7d0abc3f2d4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONTHORNS.png",
+      "filename": "IRONTHORNS.png",
+      "folder": "Back",
+      "git_blob_sha": "860673e57c2801d3b4242fc8eb0ba34589bad231"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONTREADS.png",
+      "filename": "IRONTREADS.png",
+      "folder": "Back",
+      "git_blob_sha": "35aac7e14ede51c4363cd862529db627ba87e7a7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONVALIANT.png",
+      "filename": "IRONVALIANT.png",
+      "folder": "Back",
+      "git_blob_sha": "c963e5d409dba3dd9ebdd6b6c13604504d90cf3f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/MIRAIDON.png",
+      "filename": "MIRAIDON.png",
+      "folder": "Back",
+      "git_blob_sha": "2b8491414339ec01eae66f371d2b13cabaa9aac7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON.png",
+      "filename": "OGERPON.png",
+      "folder": "Back",
+      "git_blob_sha": "fa7e8cb63253f52accf828b1ffe4a2c1c5406cdc"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_1.png",
+      "filename": "OGERPON_1.png",
+      "folder": "Back",
+      "git_blob_sha": "ba71da7ec0d4243c346b8311047a3fe0c117ac4b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_10.png",
+      "filename": "OGERPON_10.png",
+      "folder": "Back",
+      "git_blob_sha": "87eb28333ac76290bc4f6b64408bec03f01e492d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_11.png",
+      "filename": "OGERPON_11.png",
+      "folder": "Back",
+      "git_blob_sha": "ba0a685919a1e0516ce3e70c6cffc46e141f191a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_2.png",
+      "filename": "OGERPON_2.png",
+      "folder": "Back",
+      "git_blob_sha": "d59a0ca893b425c072d556e83982c4d60432c301"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_3.png",
+      "filename": "OGERPON_3.png",
+      "folder": "Back",
+      "git_blob_sha": "48fc090e70bc6576b3a6d5194555082c29a3da3a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_4.png",
+      "filename": "OGERPON_4.png",
+      "folder": "Back",
+      "git_blob_sha": "a733151df1048516394aa98627bf20216c43adef"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_5.png",
+      "filename": "OGERPON_5.png",
+      "folder": "Back",
+      "git_blob_sha": "ba71da7ec0d4243c346b8311047a3fe0c117ac4b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_6.png",
+      "filename": "OGERPON_6.png",
+      "folder": "Back",
+      "git_blob_sha": "d59a0ca893b425c072d556e83982c4d60432c301"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_7.png",
+      "filename": "OGERPON_7.png",
+      "folder": "Back",
+      "git_blob_sha": "48fc090e70bc6576b3a6d5194555082c29a3da3a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_8.png",
+      "filename": "OGERPON_8.png",
+      "folder": "Back",
+      "git_blob_sha": "17d8384e79b7bf553e2c3f066d6feef30d78650d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/OGERPON_9.png",
+      "filename": "OGERPON_9.png",
+      "folder": "Back",
+      "git_blob_sha": "fdcb4a8df90d79f171696e96b24c693ba62600d2"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/PECHARUNT.png",
+      "filename": "PECHARUNT.png",
+      "folder": "Back",
+      "git_blob_sha": "1a4f779345bac10b8a70524eabfd5b5d5e01e0da"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/TERAPAGOS.png",
+      "filename": "TERAPAGOS.png",
+      "folder": "Back",
+      "git_blob_sha": "e0bb14775532f74bf39579e4a9b28e680e73b3d0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/TERAPAGOS_1.png",
+      "filename": "TERAPAGOS_1.png",
+      "folder": "Back",
+      "git_blob_sha": "078bf5c7450a250d53c0596673da55cbea019d30"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/TERAPAGOS_2.png",
+      "filename": "TERAPAGOS_2.png",
+      "folder": "Back",
+      "git_blob_sha": "2cced358b8bf65ed1a03b149349598b4f14bd084"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONBOULDER.png",
+      "filename": "IRONBOULDER.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "89412d4822668aee14287a4c13f8b1c6dbd828fc"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONBUNDLE.png",
+      "filename": "IRONBUNDLE.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "a131f0086ea7f40513fb21d8637ec032b71ae6df"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONCROWN.png",
+      "filename": "IRONCROWN.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "21ded676317f8715fa3b052c1c29a1844ddc9601"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONHANDS.png",
+      "filename": "IRONHANDS.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "35e9d781eed092040884027beef67a2027bac264"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONJUGULIS.png",
+      "filename": "IRONJUGULIS.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "b2df5bef849d041a4ecb2fe1e932ae2a24de5a9e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONLEAVES.png",
+      "filename": "IRONLEAVES.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "f115332a5b7f2a6ce1ba9ac11d10eed2f7170c61"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONMOTH.png",
+      "filename": "IRONMOTH.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "bb152dc83d3b2650d60e9398e2ef44f9eb7944a3"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONTHORNS.png",
+      "filename": "IRONTHORNS.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "dd451d03c73ba983c06dbe1d96bbcd6a2def865e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONTREADS.png",
+      "filename": "IRONTREADS.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "737b9c93c652362873075ad3092a0a5a8b3a9446"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONVALIANT.png",
+      "filename": "IRONVALIANT.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "c2d3e5486b08b65fef5d03895712a6487ebfc1dd"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/MIRAIDON.png",
+      "filename": "MIRAIDON.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "640fd4a165531894116ecc825e34f47dc63061b3"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON.png",
+      "filename": "OGERPON.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "091ad1ac4c0b63de78f52e98d3ae0dcaff335b9e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_1.png",
+      "filename": "OGERPON_1.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "0ecb1c4131541827fe88129aaef3d9048f5da5b2"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_10.png",
+      "filename": "OGERPON_10.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "951437011315f66111935b4819fc319125769616"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_11.png",
+      "filename": "OGERPON_11.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "99406b4457697b230d0b881e3466cbff3d391178"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_2.png",
+      "filename": "OGERPON_2.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "71045f3dfa1936fb6760e95d2101d95d1753f122"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_3.png",
+      "filename": "OGERPON_3.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "6153cb45488d2319a112c273d2829789da8aed86"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_4.png",
+      "filename": "OGERPON_4.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "18128701735f60b554f5475992d48c8188b61865"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_5.png",
+      "filename": "OGERPON_5.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "0ecb1c4131541827fe88129aaef3d9048f5da5b2"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_6.png",
+      "filename": "OGERPON_6.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "71045f3dfa1936fb6760e95d2101d95d1753f122"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_7.png",
+      "filename": "OGERPON_7.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "6153cb45488d2319a112c273d2829789da8aed86"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_8.png",
+      "filename": "OGERPON_8.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "47d2ed8f55eb26b8f08481eb8ec703b40f980093"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/OGERPON_9.png",
+      "filename": "OGERPON_9.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "5e326f1188e61fea161f349d6b8538041e07811c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/PECHARUNT.png",
+      "filename": "PECHARUNT.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "6d17604c8af8fadc16336d59cc52ba6eeb93a5a3"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/TERAPAGOS.png",
+      "filename": "TERAPAGOS.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "f3f8b4e10bcef8782b5779a53acf81dcf78606a4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/TERAPAGOS_1.png",
+      "filename": "TERAPAGOS_1.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "d1f0ee067a6e6ced8c4cedd1fced1fcea88133f8"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/TERAPAGOS_2.png",
+      "filename": "TERAPAGOS_2.png",
+      "folder": "FrontShiny",
+      "git_blob_sha": "02c412018baadb4801ffbe72e9cb169e562d3625"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONBOULDER.png",
+      "filename": "IRONBOULDER.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "ea0c1e3286e86824bf0d33b0baff47b9e8d35017"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONBUNDLE.png",
+      "filename": "IRONBUNDLE.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "c41da1ac1b50f5fb52d2c06551c0a67dab22fa04"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONCROWN.png",
+      "filename": "IRONCROWN.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "a69a433777238da3b8597157c0ddde68b46e3719"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONHANDS.png",
+      "filename": "IRONHANDS.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "fd3ca21e09346bae0a59e316a5712970e4fd6c3d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONJUGULIS.png",
+      "filename": "IRONJUGULIS.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "95e022e461e97982338a2d29c895abd001358416"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONLEAVES.png",
+      "filename": "IRONLEAVES.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "384c62af7d13b0d461055f094a5c79d54fd86991"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONMOTH.png",
+      "filename": "IRONMOTH.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "23daae38a69cc66d7844dff4beb95382efbc622b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONTHORNS.png",
+      "filename": "IRONTHORNS.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "44cc88a01493ca50d848b628ba7f3eaae37a6fac"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONTREADS.png",
+      "filename": "IRONTREADS.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "7eab2c7bb3f5ef9625893ae2eba51f6c85c2d2e0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONVALIANT.png",
+      "filename": "IRONVALIANT.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "2d5d7575bb58fb43ce8e589c50cd443867c5292a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/MIRAIDON.png",
+      "filename": "MIRAIDON.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "43075c8e830c82e8b057d1a63ae0451c19e2a715"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/PECHARUNT.png",
+      "filename": "PECHARUNT.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "17a9b76a603857dfdc89b85cdff2f922adb56040"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/TERAPAGOS.png",
+      "filename": "TERAPAGOS.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "fa0ab76fb4cd17142171736daebe349abc33ce9c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/TERAPAGOS_1.png",
+      "filename": "TERAPAGOS_1.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "9006870f3a97b0df01ef3f2643af979f0700c659"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/TERAPAGOS_2.png",
+      "filename": "TERAPAGOS_2.png",
+      "folder": "BackShiny",
+      "git_blob_sha": "cc429ed4289ebf6fd079e6d0b1c4b0b75999b98d"
+    }
+  ]
+}
