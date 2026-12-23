@@ -1,0 +1,57 @@
+name: RECONCILE_REUNION_DX_STAGING_AND_LIBRARY
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/reconcile-reunion-dx-library.yml"
+      - "scripts/library/reconcile_reunion_dx_manifests.py"
+      - "assets/reunion-dx/staging/IMPORT_MANIFEST.json"
+      - "assets/reunion-dx/library/IMPORT_MANIFEST.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reconcile-reunion-dx-library
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reconcile manifests and verify physical files
+        run: python scripts/library/reconcile_reunion_dx_manifests.py
+      - name: Commit reconciliation report and tileset index
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/reunion-dx/RECONCILIATION_STAGING_VS_LIBRARY.md assets/reunion-dx/RECONCILIATION_STAGING_VS_LIBRARY.json bibliotheque/04_TILESETS/REUNION_DX_IMPORT_INDEX.csv bibliotheque/04_TILESETS/REUNION_DX_IMPORT_REFERENCE.md
+          if git diff --cached --quiet; then
+            echo "Reconciliation report is already current."
+            exit 0
+          fi
+          git commit -m "Document ReUnion DX staging and library reconciliation"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "ReUnion DX reconciliation completed." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git rebase --abort || true
+          done
+          echo "::error::Could not push after three safe attempts."
+          exit 1
