@@ -63,3 +63,10 @@ Le workflow central recalcule le manifeste des copies physiques et lance ensuite
 ## 11. Extension de l'exclusion titre / démarrage
 
 Le classement physique exclut également `Titulo.PNG` (visuel de titre) et `InicioVideo.PNG` (visuel d'introduction au démarrage). Ces fichiers sont archivés sous `bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-titre/` et ne sont pas des candidates UI actives. Le staging original sous `assets/` reste intact.
+
+
+## 12. Triage sémantique initial des candidats
+
+Un premier triage structurel des 1 141 candidats Royal a été réalisé et consigné dans `TRIAGE_SEMANTIQUE_POKEMON_ROYAL.md`. Il distingue les familles UI prioritaires des effets de combat, animations overworld, présentations VS/Ligue et illustrations diverses.
+
+Ce triage repose sur les chemins et noms de fichiers ; il ne constitue pas encore une validation visuelle individuelle. Aucun déplacement supplémentaire ni aucune suppression n'a été effectué. Les ressources restent conservées avec leurs originaux et empreintes SHA-256. La prochaine étape est la création de planches-contact et d'un registre de validation visuelle avant toute promotion/adaptation Phaser.
