@@ -1,5 +1,7 @@
 # Inventaire des environnements de combat — Pokémon Sunset Arise
 
+> **Mise à jour du 24 décembre 2026 :** les fichiers physiques retenus sont désormais dans `bibliotheque/04_TILESETS/fichiers/environnements-combat/`, et non dans `03_INTERFACE/fichiers/`. Le manifeste actif est [`04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json`](../../../04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json) : 401 fichiers retenus (149 Pokémon Z + 154 Re:Union DX Essentials + 98 PNG EBDX). Le 402e fichier du décompte historique est `Test.gif`, exclu car il s'agit d'une animation de test. Le présent document est conservé comme relevé historique ; il ne déclenche aucune étape de conception ou d'intégration.
+
 État de l'inventaire : 23 décembre 2026. Branche : `main`.
 
 ## Périmètre et séparation
