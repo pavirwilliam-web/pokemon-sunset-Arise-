@@ -2,7 +2,7 @@
 
 Les originaux restent dans `assets/`. Les copies ci-dessous sont rangées dans les rubriques correspondantes sous `fichiers/`. Aucun contrôle de compatibilité ou de qualité n'est impliqué.
 
-- Total de fichiers copiés : **31444**
+- Total de fichiers copiés : **31453**
 - Manifest détaillé : [INVENTAIRE_COPIES_PHYSIQUES.json](INVENTAIRE_COPIES_PHYSIQUES.json)
 
 ## Répartition par rubrique
@@ -13,7 +13,7 @@ Les originaux restent dans `assets/`. Les copies ci-dessous sont rangées dans l
 - `04_TILESETS` : **339** fichiers
 - `06_OBJETS` : **5788** fichiers
 - `07_AUDIO` : **2565** fichiers
-- `08_EFFETS_VISUELS` : **6759** fichiers
+- `08_EFFETS_VISUELS` : **6768** fichiers
 - `09_DONNEES_ET_MECANIQUES` : **39** fichiers
 
 ## Sources absentes

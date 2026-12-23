@@ -1,7 +1,7 @@
 {
   "purpose": "Copies physiques des ressources déjà intégrées. Les originaux assets/ restent canoniques.",
   "mapping_version": 2,
-  "copied_file_count": 31444,
+  "copied_file_count": 31453,
   "missing_source_roots": [
     "assets/reunion-dx/staging/02_PERSONNAGES_PNJ",
     "assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS"
@@ -147942,6 +147942,60 @@
       "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-z-battle/animations/shadowball.png",
       "size_bytes": 101938,
       "sha256": "ac0619ca2c5dc040aec0a3e0e85c8f7b1999e33c4af35cc709b344889d4bf38e"
+    },
+    {
+      "source": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s.png",
+      "size_bytes": 1771,
+      "sha256": "2f43db4ae8cd4c35a414fd437c28aa21b350f04de7c467323aae48b345e5f670"
+    },
+    {
+      "source": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_01.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_01.png",
+      "size_bytes": 1743,
+      "sha256": "6cd199841c4ac64aa9a12acae5feb7c469d5345240c1273fb0c7a9bc0d8e737d"
+    },
+    {
+      "source": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_02.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_02.png",
+      "size_bytes": 1738,
+      "sha256": "cf277e0e478935966c2676f11ef8cc2e7286f1d8641dd2678db286e42c2f5b3f"
+    },
+    {
+      "source": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_03.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_03.png",
+      "size_bytes": 1758,
+      "sha256": "b2ea145c14187b8a29ede707464b583acd1be2f23db1a97dc866bab8da480f6e"
+    },
+    {
+      "source": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_04.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_04.png",
+      "size_bytes": 3640,
+      "sha256": "f22296ebe930e8cc9f6c5ce7c3bef1a3ec060d3b70adf07ce8e7d6ec03b16dcb"
+    },
+    {
+      "source": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_05.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_05.png",
+      "size_bytes": 2907,
+      "sha256": "67c8fb5e88bad26f350f2244749233bbd31e20b2513e2af0aa8ad7eaaafd8fc0"
+    },
+    {
+      "source": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_06.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_06.png",
+      "size_bytes": 3526,
+      "sha256": "557db3fbb1755f33cd1ead02b2bb7b398b1681a5c1a65ebc0750f4961d3ffd58"
+    },
+    {
+      "source": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_07.png",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/1017s_07.png",
+      "size_bytes": 3193,
+      "sha256": "1fca992e264c1db3994d5b017e42452930d7c1d02c3d12d0f3bc94fde6c8573d"
+    },
+    {
+      "source": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/README.md",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/README.md",
+      "size_bytes": 731,
+      "sha256": "f55d9c60c3386baaf6e4c7050a71565c042fe63182afb6bfb33298339580b3ea"
     },
     {
       "source": "assets/pokemon/battle/ebdx/battlers/README.md",
