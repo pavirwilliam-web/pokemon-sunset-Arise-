@@ -8,9 +8,9 @@
 
 - [Référentiel général de l’interface Sunset Arise](REFERENTIEL_GENERAL_INTERFACE_SUNSET_ARISE.md) — audit Galar/Montmoguri, complément Pokémon Z, couverture et manques identifiés.
 
-## Référence graphique retenue
+## Référence graphique retenue — décision mise à jour
 
-La direction graphique de l'interface est **inspirée de Pokémon Épée / Bouclier (Galar), en pixel art**. Le pack Montblanc / montmoguri déjà importé sert de base de référence pour les écrans et éléments visuels ci-dessous.
+**Pokémon Royal est désormais la source principale de toutes les interfaces du jeu**, à l'exception de l'écran titre/démarrage et des battlegrounds/sols de combat. Pour ces derniers, conserver Pokémon Réunion (Re:Union DX) et Pokémon Z. Les ressources Galar/Montmoguri et Pokémon Z ne seront maintenues comme solutions de remplacement que pour les éléments UI absents de Royal. Voir [la décision de migration Royal](DECISION_MIGRATION_INTERFACE_POKEMON_ROYAL.md).
 
 - [Contrôle de la sélection Galar](CONTROLE_INTERFACE_GALAR_MONTBLANC.md)
 - [Inventaire et classement des ressources retenues](INVENTAIRE_INTERFACE_GALAR.md)
@@ -21,7 +21,8 @@ La direction graphique de l'interface est **inspirée de Pokémon Épée / Boucl
 
 Conformément à l'organisation du projet, les binaires ne sont pas dupliqués dans la bibliothèque documentaire. Les fichiers sources restent dans `assets/` et les fiches de cette bibliothèque indiquent leur emplacement :
 
-- Interface Galar : `assets/ui/galar/montmoguri/`
+- Interface Pokémon Royal : `assets/ui/pokemon-royal/extracted-staging/` (staging incomplet à ce jour)
+- Interface Galar historique : `assets/ui/galar/montmoguri/`
 - Icônes d'objets pour le sac : `assets/items/pokesprite/`
 - Sprites PC PokéSprite Gen 8 : `assets/pokemon/box/pokesprite/gen8/`
 
@@ -39,7 +40,7 @@ Conformément à l'organisation du projet, les binaires ne sont pas dupliqués d
 
 ## Statut général
 
-**Sélection de référence enregistrée — adaptation technique et contrôle visuel écran par écran encore nécessaires.**
+**Référence visuelle active décidée : Pokémon Royal, sous réserve de compléter l'extraction. Le staging actuel de 1 173 fichiers n'est pas encore une récupération exhaustive de tous les écrans.**
 
 Le fait qu'un fichier soit importé ne signifie pas qu'il est déjà intégré au moteur navigateur ou Android. Les éléments GBA `.bin` et palettes `.pal` sont des données spécifiques à leur moteur d'origine et ne doivent pas être chargés directement comme des images web. Les PNG sont des sources graphiques à examiner et adapter avant intégration.
 
