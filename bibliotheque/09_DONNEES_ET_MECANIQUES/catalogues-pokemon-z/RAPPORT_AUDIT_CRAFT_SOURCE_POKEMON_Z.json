@@ -1022,7 +1022,7 @@
           "line": 1375,
           "scope": "def initialize",
           "keywords": [
-            "Craft"
+            "pbItemCrafter"
           ]
         }
       ]
@@ -1051,8 +1051,7 @@
           "line": 9,
           "scope": null,
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
@@ -1066,7 +1065,7 @@
           "line": 17,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "Craft"
+            "pbItemCrafter"
           ]
         },
         {
@@ -1080,8 +1079,7 @@
           "line": 21,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
@@ -1095,392 +1093,343 @@
           "line": 28,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 35,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 42,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 49,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 56,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 63,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 70,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 77,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 84,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 91,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 98,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 106,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 113,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 120,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 127,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 134,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 141,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 148,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 155,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 162,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 169,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 176,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 183,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 190,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 197,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 204,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 211,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 218,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 225,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 232,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 239,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 245,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 251,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 257,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 263,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 269,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 275,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 282,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 289,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 296,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 303,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 310,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 317,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 324,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 331,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 338,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 345,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 353,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
           "line": 362,
           "scope": "def pbItemCrafter()",
           "keywords": [
-            "RECETA",
-            "CRAFT"
+            "RECETAS_CRAFTEO"
           ]
         },
         {
@@ -1529,7 +1478,7 @@
           "line": 404,
           "scope": "def pbStartScreen",
           "keywords": [
-            "Craft"
+            "pbCraftItem"
           ]
         },
         {
@@ -1593,7 +1542,7 @@
           "line": 510,
           "scope": "def pbCraftItem(stock)",
           "keywords": [
-            "Craft"
+            "pbCraftItem"
           ]
         },
         {
@@ -1670,7 +1619,7 @@
           "line": 614,
           "scope": "def pbCraftItem(stock)",
           "keywords": [
-            "Craft"
+            "canCraft"
           ]
         },
         {
@@ -1769,7 +1718,7 @@
           "line": 683,
           "scope": "def canCraft?(index,volume)",
           "keywords": [
-            "Craft"
+            "canCraft"
           ]
         },
         {
@@ -5116,6 +5065,314 @@
     }
   ],
   "craft_recipe_count": 50,
+  "craft_progression_references": [
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 9,
+      "code": "RECETAS_CRAFTEO = 926"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 21,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=0"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 28,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=1"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 35,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=2"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 42,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=3"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 49,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=4"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 56,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=5"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 63,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=6"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 70,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=7"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 77,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=8"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 84,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=9"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 91,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=10"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 98,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=11"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 106,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=12"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 113,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=13"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 120,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=14"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 127,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=15"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 134,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=16"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 141,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=17"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 148,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=18"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 155,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=19"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 162,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=20"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 169,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=21"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 176,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=22"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 183,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=23"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 190,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=24"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 197,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=25"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 204,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=26"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 211,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=27"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 218,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=28"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 225,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=29"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 232,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=30"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 239,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=31"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 245,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=32"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 251,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=33"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 257,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=34"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 263,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=35"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 269,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=36"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 275,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=37"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 282,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=38"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 289,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=39"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 296,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=40"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 303,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=41"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 310,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=42"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 317,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=43"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 324,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=44"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 331,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=45"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 338,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=46"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 345,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=47"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 353,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=48"
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "line": 362,
+      "code": "if $game_variables[RECETAS_CRAFTEO]>=49"
+    }
+  ],
   "raw_scripts_committed": false,
   "limitations": [
     "Keyword matches identify candidate script sections; they do not by themselves prove runtime behavior.",

@@ -8,6 +8,60 @@
 - Méthodes runtime de craft ciblées : pbItemCrafter, initialize, pbStartScreen, pbStartScene, pbCraftItem, removeIngredients, canCraft?, disposeIcons, refreshNumbers, pbRedrawItem, pbRedrawMenu, pbUpdate, pbEndScene.
 - Constantes d'objets citées par le script : 0.
 - Recettes structurées extraites : 50.
+- Références à RECETAS_CRAFTEO dans tous les scripts : 51.
+
+## Références à la progression des recettes
+- Crafteo (ID 76115243), ligne 9 — RECETAS_CRAFTEO = 926
+- Crafteo (ID 76115243), ligne 21 — if $game_variables[RECETAS_CRAFTEO]>=0
+- Crafteo (ID 76115243), ligne 28 — if $game_variables[RECETAS_CRAFTEO]>=1
+- Crafteo (ID 76115243), ligne 35 — if $game_variables[RECETAS_CRAFTEO]>=2
+- Crafteo (ID 76115243), ligne 42 — if $game_variables[RECETAS_CRAFTEO]>=3
+- Crafteo (ID 76115243), ligne 49 — if $game_variables[RECETAS_CRAFTEO]>=4
+- Crafteo (ID 76115243), ligne 56 — if $game_variables[RECETAS_CRAFTEO]>=5
+- Crafteo (ID 76115243), ligne 63 — if $game_variables[RECETAS_CRAFTEO]>=6
+- Crafteo (ID 76115243), ligne 70 — if $game_variables[RECETAS_CRAFTEO]>=7
+- Crafteo (ID 76115243), ligne 77 — if $game_variables[RECETAS_CRAFTEO]>=8
+- Crafteo (ID 76115243), ligne 84 — if $game_variables[RECETAS_CRAFTEO]>=9
+- Crafteo (ID 76115243), ligne 91 — if $game_variables[RECETAS_CRAFTEO]>=10
+- Crafteo (ID 76115243), ligne 98 — if $game_variables[RECETAS_CRAFTEO]>=11
+- Crafteo (ID 76115243), ligne 106 — if $game_variables[RECETAS_CRAFTEO]>=12
+- Crafteo (ID 76115243), ligne 113 — if $game_variables[RECETAS_CRAFTEO]>=13
+- Crafteo (ID 76115243), ligne 120 — if $game_variables[RECETAS_CRAFTEO]>=14
+- Crafteo (ID 76115243), ligne 127 — if $game_variables[RECETAS_CRAFTEO]>=15
+- Crafteo (ID 76115243), ligne 134 — if $game_variables[RECETAS_CRAFTEO]>=16
+- Crafteo (ID 76115243), ligne 141 — if $game_variables[RECETAS_CRAFTEO]>=17
+- Crafteo (ID 76115243), ligne 148 — if $game_variables[RECETAS_CRAFTEO]>=18
+- Crafteo (ID 76115243), ligne 155 — if $game_variables[RECETAS_CRAFTEO]>=19
+- Crafteo (ID 76115243), ligne 162 — if $game_variables[RECETAS_CRAFTEO]>=20
+- Crafteo (ID 76115243), ligne 169 — if $game_variables[RECETAS_CRAFTEO]>=21
+- Crafteo (ID 76115243), ligne 176 — if $game_variables[RECETAS_CRAFTEO]>=22
+- Crafteo (ID 76115243), ligne 183 — if $game_variables[RECETAS_CRAFTEO]>=23
+- Crafteo (ID 76115243), ligne 190 — if $game_variables[RECETAS_CRAFTEO]>=24
+- Crafteo (ID 76115243), ligne 197 — if $game_variables[RECETAS_CRAFTEO]>=25
+- Crafteo (ID 76115243), ligne 204 — if $game_variables[RECETAS_CRAFTEO]>=26
+- Crafteo (ID 76115243), ligne 211 — if $game_variables[RECETAS_CRAFTEO]>=27
+- Crafteo (ID 76115243), ligne 218 — if $game_variables[RECETAS_CRAFTEO]>=28
+- Crafteo (ID 76115243), ligne 225 — if $game_variables[RECETAS_CRAFTEO]>=29
+- Crafteo (ID 76115243), ligne 232 — if $game_variables[RECETAS_CRAFTEO]>=30
+- Crafteo (ID 76115243), ligne 239 — if $game_variables[RECETAS_CRAFTEO]>=31
+- Crafteo (ID 76115243), ligne 245 — if $game_variables[RECETAS_CRAFTEO]>=32
+- Crafteo (ID 76115243), ligne 251 — if $game_variables[RECETAS_CRAFTEO]>=33
+- Crafteo (ID 76115243), ligne 257 — if $game_variables[RECETAS_CRAFTEO]>=34
+- Crafteo (ID 76115243), ligne 263 — if $game_variables[RECETAS_CRAFTEO]>=35
+- Crafteo (ID 76115243), ligne 269 — if $game_variables[RECETAS_CRAFTEO]>=36
+- Crafteo (ID 76115243), ligne 275 — if $game_variables[RECETAS_CRAFTEO]>=37
+- Crafteo (ID 76115243), ligne 282 — if $game_variables[RECETAS_CRAFTEO]>=38
+- Crafteo (ID 76115243), ligne 289 — if $game_variables[RECETAS_CRAFTEO]>=39
+- Crafteo (ID 76115243), ligne 296 — if $game_variables[RECETAS_CRAFTEO]>=40
+- Crafteo (ID 76115243), ligne 303 — if $game_variables[RECETAS_CRAFTEO]>=41
+- Crafteo (ID 76115243), ligne 310 — if $game_variables[RECETAS_CRAFTEO]>=42
+- Crafteo (ID 76115243), ligne 317 — if $game_variables[RECETAS_CRAFTEO]>=43
+- Crafteo (ID 76115243), ligne 324 — if $game_variables[RECETAS_CRAFTEO]>=44
+- Crafteo (ID 76115243), ligne 331 — if $game_variables[RECETAS_CRAFTEO]>=45
+- Crafteo (ID 76115243), ligne 338 — if $game_variables[RECETAS_CRAFTEO]>=46
+- Crafteo (ID 76115243), ligne 345 — if $game_variables[RECETAS_CRAFTEO]>=47
+- Crafteo (ID 76115243), ligne 353 — if $game_variables[RECETAS_CRAFTEO]>=48
+- Crafteo (ID 76115243), ligne 362 — if $game_variables[RECETAS_CRAFTEO]>=49
 
 ## Scripts candidats
 ### Settings (ID 3136021)
@@ -202,74 +256,74 @@
 ### Menu Mejorado (ID 87351322)
 - 2 correspondance(s), 1679 lignes.
 - Ligne 1372 — def initialize — Crear, craft
-- Ligne 1375 — def initialize — Craft
+- Ligne 1375 — def initialize — pbItemCrafter
 
 ### Crafteo (ID 76115243)
 - 118 correspondance(s), 820 lignes.
 - Ligne 2 — portée non identifiée — Craft
 - Ligne 8 — portée non identifiée — receta
-- Ligne 9 — portée non identifiée — RECETA, CRAFT
+- Ligne 9 — portée non identifiée — RECETAS_CRAFTEO
 - Ligne 14 — portée non identifiée — receta
-- Ligne 17 — def pbItemCrafter() — Craft
+- Ligne 17 — def pbItemCrafter() — pbItemCrafter
 - Ligne 19 — def pbItemCrafter() — RECETA
-- Ligne 21 — def pbItemCrafter() — RECETA, CRAFT
+- Ligne 21 — def pbItemCrafter() — RECETAS_CRAFTEO
 - Ligne 22 — def pbItemCrafter() — POKEBALL
-- Ligne 28 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 35 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 42 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 49 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 56 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 63 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 70 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 77 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 84 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 91 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 98 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 106 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 113 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 120 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 127 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 134 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 141 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 148 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 155 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 162 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 169 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 176 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 183 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 190 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 197 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 204 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 211 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 218 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 225 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 232 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 239 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 245 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 251 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 257 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 263 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 269 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 275 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 282 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 289 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 296 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 303 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 310 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 317 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 324 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 331 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 338 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 345 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 353 — def pbItemCrafter() — RECETA, CRAFT
-- Ligne 362 — def pbItemCrafter() — RECETA, CRAFT
+- Ligne 28 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 35 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 42 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 49 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 56 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 63 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 70 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 77 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 84 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 91 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 98 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 106 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 113 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 120 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 127 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 134 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 141 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 148 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 155 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 162 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 169 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 176 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 183 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 190 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 197 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 204 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 211 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 218 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 225 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 232 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 239 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 245 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 251 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 257 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 263 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 269 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 275 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 282 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 289 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 296 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 303 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 310 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 317 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 324 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 331 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 338 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 345 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 353 — def pbItemCrafter() — RECETAS_CRAFTEO
+- Ligne 362 — def pbItemCrafter() — RECETAS_CRAFTEO
 - Ligne 370 — def pbItemCrafter() — receta
 - Ligne 372 — def pbItemCrafter() — receta
 - Ligne 382 — def pbItemCrafter() — ingredien
 - Ligne 388 — def pbItemCrafter() — Craft
 - Ligne 389 — def pbItemCrafter() — Craft
 - Ligne 395 — class ItemCraft_Screen — Craft
-- Ligne 404 — def pbStartScreen — Craft
+- Ligne 404 — def pbStartScreen — pbCraftItem
 - Ligne 411 — def pbStartScreen — RECETA
 - Ligne 413 — class ItemCraft_Scene — Craft
 - Ligne 433 — def pbStartScene(stock) — Craft
@@ -278,7 +332,7 @@
 - Ligne 477 — def pbStartScene(stock) — RECETA
 - Ligne 486 — def pbStartScene(stock) — Craft
 - Ligne 488 — def pbStartScene(stock) — Craft
-- Ligne 510 — def pbCraftItem(stock) — Craft
+- Ligne 510 — def pbCraftItem(stock) — pbCraftItem
 - Ligne 511 — def pbCraftItem(stock) — Receta
 - Ligne 516 — def pbCraftItem(stock) — receta
 - Ligne 527 — def pbCraftItem(stock) — receta
