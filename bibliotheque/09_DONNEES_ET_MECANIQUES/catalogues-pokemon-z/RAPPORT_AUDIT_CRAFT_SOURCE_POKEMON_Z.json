@@ -2647,6 +2647,357 @@
     }
   ],
   "berryplant_entries": 64,
+  "craft_runtime_methods": {
+    "pbItemCrafter": {
+      "start_line": 17,
+      "evidence": [
+        {
+          "line": 17,
+          "code": "def pbItemCrafter()"
+        },
+        {
+          "line": 21,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=0"
+        },
+        {
+          "line": 28,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=1"
+        },
+        {
+          "line": 35,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=2"
+        },
+        {
+          "line": 42,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=3"
+        },
+        {
+          "line": 49,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=4"
+        },
+        {
+          "line": 56,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=5"
+        },
+        {
+          "line": 63,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=6"
+        },
+        {
+          "line": 70,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=7"
+        },
+        {
+          "line": 77,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=8"
+        },
+        {
+          "line": 84,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=9"
+        },
+        {
+          "line": 91,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=10"
+        },
+        {
+          "line": 98,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=11"
+        },
+        {
+          "line": 106,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=12"
+        },
+        {
+          "line": 113,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=13"
+        },
+        {
+          "line": 120,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=14"
+        },
+        {
+          "line": 127,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=15"
+        },
+        {
+          "line": 134,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=16"
+        },
+        {
+          "line": 141,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=17"
+        },
+        {
+          "line": 148,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=18"
+        },
+        {
+          "line": 155,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=19"
+        },
+        {
+          "line": 162,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=20"
+        },
+        {
+          "line": 169,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=21"
+        },
+        {
+          "line": 176,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=22"
+        },
+        {
+          "line": 183,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=23"
+        },
+        {
+          "line": 190,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=24"
+        },
+        {
+          "line": 197,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=25"
+        },
+        {
+          "line": 204,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=26"
+        },
+        {
+          "line": 211,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=27"
+        },
+        {
+          "line": 218,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=28"
+        },
+        {
+          "line": 225,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=29"
+        },
+        {
+          "line": 232,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=30"
+        },
+        {
+          "line": 239,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=31"
+        },
+        {
+          "line": 245,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=32"
+        },
+        {
+          "line": 251,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=33"
+        },
+        {
+          "line": 257,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=34"
+        },
+        {
+          "line": 263,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=35"
+        },
+        {
+          "line": 269,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=36"
+        },
+        {
+          "line": 275,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=37"
+        },
+        {
+          "line": 282,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=38"
+        },
+        {
+          "line": 289,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=39"
+        },
+        {
+          "line": 296,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=40"
+        },
+        {
+          "line": 303,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=41"
+        },
+        {
+          "line": 310,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=42"
+        },
+        {
+          "line": 317,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=43"
+        },
+        {
+          "line": 324,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=44"
+        },
+        {
+          "line": 331,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=45"
+        },
+        {
+          "line": 338,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=46"
+        },
+        {
+          "line": 345,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=47"
+        },
+        {
+          "line": 353,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=48"
+        },
+        {
+          "line": 362,
+          "code": "if $game_variables[RECETAS_CRAFTEO]>=49"
+        },
+        {
+          "line": 378,
+          "code": "if !stock[i][0] || stock[i][0]==0"
+        },
+        {
+          "line": 381,
+          "code": "if !stock[i].nil? && stock[i][1].include?(0)"
+        }
+      ]
+    },
+    "pbCraftItem": {
+      "start_line": 510,
+      "evidence": [
+        {
+          "line": 510,
+          "code": "def pbCraftItem(stock)"
+        },
+        {
+          "line": 526,
+          "code": "if Input.trigger?(Input::UP)"
+        },
+        {
+          "line": 528,
+          "code": "if @pantalla == 0"
+        },
+        {
+          "line": 530,
+          "code": "if index > 0"
+        },
+        {
+          "line": 539,
+          "code": "if @stock.length-1 == 0"
+        },
+        {
+          "line": 541,
+          "code": "elsif @stock.length-1 == 1"
+        },
+        {
+          "line": 543,
+          "code": "elsif @stock.length-1 == 2"
+        },
+        {
+          "line": 551,
+          "code": "elsif @pantalla == 1"
+        },
+        {
+          "line": 552,
+          "code": "if volume < 99"
+        },
+        {
+          "line": 556,
+          "code": "elsif volume == 99"
+        },
+        {
+          "line": 563,
+          "code": "if Input.trigger?(Input::DOWN)"
+        },
+        {
+          "line": 565,
+          "code": "if @pantalla == 0"
+        },
+        {
+          "line": 567,
+          "code": "if index < @stock.length-1"
+        },
+        {
+          "line": 580,
+          "code": "elsif @pantalla == 1"
+        },
+        {
+          "line": 581,
+          "code": "if volume > 1"
+        },
+        {
+          "line": 585,
+          "code": "elsif volume == 1"
+        },
+        {
+          "line": 592,
+          "code": "if Input.trigger?(Input::C)"
+        },
+        {
+          "line": 594,
+          "code": "if @pantalla == 0"
+        },
+        {
+          "line": 609,
+          "code": "elsif @pantalla == 1"
+        },
+        {
+          "line": 613,
+          "code": "if Kernel.pbConfirmMessage(_INTL(\"¿Quieres crear {1} {2}?\",volume,itemname))"
+        },
+        {
+          "line": 614,
+          "code": "if canCraft?(index,volume)"
+        },
+        {
+          "line": 615,
+          "code": "if $PokemonBag.pbCanStore?(item,volume)"
+        },
+        {
+          "line": 616,
+          "code": "$PokemonBag.pbStoreItem(item,volume)"
+        },
+        {
+          "line": 619,
+          "code": "Kernel.pbMessage(_INTL(\"Guardas {1} en\\\\nel bolsillo <icon=bagPocket{2}>\\\\c[1]{3}\\\\c[0].\","
+        },
+        {
+          "line": 624,
+          "code": "Kernel.pbMessage(_INTL(\"Qué mal...\\nLa mochila está llena...\"))"
+        },
+        {
+          "line": 628,
+          "code": "Kernel.pbMessage(_INTL(\"Te faltan materiales.\"))"
+        },
+        {
+          "line": 633,
+          "code": "if Input.trigger?(Input::B)"
+        },
+        {
+          "line": 635,
+          "code": "if @pantalla == 0"
+        },
+        {
+          "line": 637,
+          "code": "break"
+        },
+        {
+          "line": 639,
+          "code": "elsif @pantalla == 1"
+        },
+        {
+          "line": 647,
+          "code": "if i == 0"
+        }
+      ]
+    }
+  },
+  "craft_item_constants": [
+
+  ],
   "raw_scripts_committed": false,
   "limitations": [
     "Keyword matches identify candidate script sections; they do not by themselves prove runtime behavior.",

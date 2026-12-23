@@ -5,6 +5,8 @@
 - Entrées PBS items contenant des termes d'ingrédients/fabrication : 69
 - Entrées de culture de baies : 64
 - Le fichier brut Scripts.rxdata n'est pas ajouté au dépôt.
+- Méthodes runtime de craft ciblées : pbItemCrafter, pbCraftItem.
+- Constantes d'objets citées par le script : 0.
 
 ## Scripts candidats
 ### Settings (ID 3136021)
@@ -368,6 +370,96 @@
 - Ligne 8874 — portée non identifiée — CRAFT
 - Ligne 9181 — portée non identifiée — CRAFT
 - Ligne 9307 — portée non identifiée — CRAFT
+
+## Éléments runtime extraits
+### pbItemCrafter (ligne 17)
+- Ligne 17 — 'def pbItemCrafter()'
+- Ligne 21 — 'if $game_variables[RECETAS_CRAFTEO]>=0'
+- Ligne 28 — 'if $game_variables[RECETAS_CRAFTEO]>=1'
+- Ligne 35 — 'if $game_variables[RECETAS_CRAFTEO]>=2'
+- Ligne 42 — 'if $game_variables[RECETAS_CRAFTEO]>=3'
+- Ligne 49 — 'if $game_variables[RECETAS_CRAFTEO]>=4'
+- Ligne 56 — 'if $game_variables[RECETAS_CRAFTEO]>=5'
+- Ligne 63 — 'if $game_variables[RECETAS_CRAFTEO]>=6'
+- Ligne 70 — 'if $game_variables[RECETAS_CRAFTEO]>=7'
+- Ligne 77 — 'if $game_variables[RECETAS_CRAFTEO]>=8'
+- Ligne 84 — 'if $game_variables[RECETAS_CRAFTEO]>=9'
+- Ligne 91 — 'if $game_variables[RECETAS_CRAFTEO]>=10'
+- Ligne 98 — 'if $game_variables[RECETAS_CRAFTEO]>=11'
+- Ligne 106 — 'if $game_variables[RECETAS_CRAFTEO]>=12'
+- Ligne 113 — 'if $game_variables[RECETAS_CRAFTEO]>=13'
+- Ligne 120 — 'if $game_variables[RECETAS_CRAFTEO]>=14'
+- Ligne 127 — 'if $game_variables[RECETAS_CRAFTEO]>=15'
+- Ligne 134 — 'if $game_variables[RECETAS_CRAFTEO]>=16'
+- Ligne 141 — 'if $game_variables[RECETAS_CRAFTEO]>=17'
+- Ligne 148 — 'if $game_variables[RECETAS_CRAFTEO]>=18'
+- Ligne 155 — 'if $game_variables[RECETAS_CRAFTEO]>=19'
+- Ligne 162 — 'if $game_variables[RECETAS_CRAFTEO]>=20'
+- Ligne 169 — 'if $game_variables[RECETAS_CRAFTEO]>=21'
+- Ligne 176 — 'if $game_variables[RECETAS_CRAFTEO]>=22'
+- Ligne 183 — 'if $game_variables[RECETAS_CRAFTEO]>=23'
+- Ligne 190 — 'if $game_variables[RECETAS_CRAFTEO]>=24'
+- Ligne 197 — 'if $game_variables[RECETAS_CRAFTEO]>=25'
+- Ligne 204 — 'if $game_variables[RECETAS_CRAFTEO]>=26'
+- Ligne 211 — 'if $game_variables[RECETAS_CRAFTEO]>=27'
+- Ligne 218 — 'if $game_variables[RECETAS_CRAFTEO]>=28'
+- Ligne 225 — 'if $game_variables[RECETAS_CRAFTEO]>=29'
+- Ligne 232 — 'if $game_variables[RECETAS_CRAFTEO]>=30'
+- Ligne 239 — 'if $game_variables[RECETAS_CRAFTEO]>=31'
+- Ligne 245 — 'if $game_variables[RECETAS_CRAFTEO]>=32'
+- Ligne 251 — 'if $game_variables[RECETAS_CRAFTEO]>=33'
+- Ligne 257 — 'if $game_variables[RECETAS_CRAFTEO]>=34'
+- Ligne 263 — 'if $game_variables[RECETAS_CRAFTEO]>=35'
+- Ligne 269 — 'if $game_variables[RECETAS_CRAFTEO]>=36'
+- Ligne 275 — 'if $game_variables[RECETAS_CRAFTEO]>=37'
+- Ligne 282 — 'if $game_variables[RECETAS_CRAFTEO]>=38'
+- Ligne 289 — 'if $game_variables[RECETAS_CRAFTEO]>=39'
+- Ligne 296 — 'if $game_variables[RECETAS_CRAFTEO]>=40'
+- Ligne 303 — 'if $game_variables[RECETAS_CRAFTEO]>=41'
+- Ligne 310 — 'if $game_variables[RECETAS_CRAFTEO]>=42'
+- Ligne 317 — 'if $game_variables[RECETAS_CRAFTEO]>=43'
+- Ligne 324 — 'if $game_variables[RECETAS_CRAFTEO]>=44'
+- Ligne 331 — 'if $game_variables[RECETAS_CRAFTEO]>=45'
+- Ligne 338 — 'if $game_variables[RECETAS_CRAFTEO]>=46'
+- Ligne 345 — 'if $game_variables[RECETAS_CRAFTEO]>=47'
+- Ligne 353 — 'if $game_variables[RECETAS_CRAFTEO]>=48'
+- Ligne 362 — 'if $game_variables[RECETAS_CRAFTEO]>=49'
+- Ligne 378 — 'if !stock[i][0] || stock[i][0]==0'
+- Ligne 381 — 'if !stock[i].nil? && stock[i][1].include?(0)'
+### pbCraftItem (ligne 510)
+- Ligne 510 — 'def pbCraftItem(stock)'
+- Ligne 526 — 'if Input.trigger?(Input::UP)'
+- Ligne 528 — 'if @pantalla == 0'
+- Ligne 530 — 'if index > 0'
+- Ligne 539 — 'if @stock.length-1 == 0'
+- Ligne 541 — 'elsif @stock.length-1 == 1'
+- Ligne 543 — 'elsif @stock.length-1 == 2'
+- Ligne 551 — 'elsif @pantalla == 1'
+- Ligne 552 — 'if volume < 99'
+- Ligne 556 — 'elsif volume == 99'
+- Ligne 563 — 'if Input.trigger?(Input::DOWN)'
+- Ligne 565 — 'if @pantalla == 0'
+- Ligne 567 — 'if index < @stock.length-1'
+- Ligne 580 — 'elsif @pantalla == 1'
+- Ligne 581 — 'if volume > 1'
+- Ligne 585 — 'elsif volume == 1'
+- Ligne 592 — 'if Input.trigger?(Input::C)'
+- Ligne 594 — 'if @pantalla == 0'
+- Ligne 609 — 'elsif @pantalla == 1'
+- Ligne 613 — 'if Kernel.pbConfirmMessage(_INTL("¿Quieres crear {1} {2}?",volume,itemname))'
+- Ligne 614 — 'if canCraft?(index,volume)'
+- Ligne 615 — 'if $PokemonBag.pbCanStore?(item,volume)'
+- Ligne 616 — '$PokemonBag.pbStoreItem(item,volume)'
+- Ligne 619 — 'Kernel.pbMessage(_INTL("Guardas {1} en\\nel bolsillo <icon=bagPocket{2}>\\c[1]{3}\\c[0].",'
+- Ligne 624 — 'Kernel.pbMessage(_INTL("Qué mal...\nLa mochila está llena..."))'
+- Ligne 628 — 'Kernel.pbMessage(_INTL("Te faltan materiales."))'
+- Ligne 633 — 'if Input.trigger?(Input::B)'
+- Ligne 635 — 'if @pantalla == 0'
+- Ligne 637 — 'break'
+- Ligne 639 — 'elsif @pantalla == 1'
+- Ligne 647 — 'if i == 0'
+
+### Constantes d'objets associées
 
 ## Limites
 - Keyword matches identify candidate script sections; they do not by themselves prove runtime behavior.
