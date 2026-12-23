@@ -2327,7 +2327,7 @@
       "library_path": "bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/battlebg/Teracristal.png",
       "size_bytes": 128649,
       "git_blob_sha": "baaefed094609e5615c22b5d531c270001dd3a43",
-      "classification": "combat_background"
+      "classification": "mega_ferox_lair_reference"
     },
     {
       "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Underwater.png",
