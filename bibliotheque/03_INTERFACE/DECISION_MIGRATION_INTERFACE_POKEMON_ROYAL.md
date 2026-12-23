@@ -45,3 +45,16 @@ La dernière URL MediaFire enregistrée a expiré/renvoyé du HTML au lieu du ZI
 ## Prochaine action obligatoire
 
 Obtenir une URL ZIP Pokémon Royal v0.1.14 encore valide, relancer l'extraction complète de `Game.rgssad`, puis auditer les écrans et ressources de toutes les familles hors exclusions. Mettre à jour le manifeste et le registre de remplacement avant de modifier les sélections actives.
+
+
+## 10. Règle de classement physique Royal — correction bibliothèque
+
+Le staging d'origine contient aussi des ressources techniques qui ne doivent pas entrer dans la sélection d'interface active. Le mapping central de bibliothèque les classe désormais séparément :
+
+- **Candidats d'interface** : conservés sous `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging/`.
+- **Ressources de fonds/sols/plateformes de combat exclues** : archivées sous `bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/`.
+- Les originaux et le manifeste de staging restent dans `assets/ui/pokemon-royal/extracted-staging/`.
+
+Le filtre porte sur les noms explicites de battlebacks/battlegrounds, les bases joueur/adversaire (`playerbase` / `enemybase`), ainsi que les fonds de Ligue et fonds personnalisés de combat. Il ne supprime pas les animations d'attaques ou les effets de capacités simplement parce qu'ils sont utilisés pendant un combat : l'interface de combat reste dans le périmètre Royal.
+
+Le workflow central recalcule le manifeste des copies physiques et lance ensuite l'audit SHA-256. Les copies déplacées dans l'archive d'exclusion restent inventoriées et vérifiables, mais ne sont pas des candidates d'interface actives.
