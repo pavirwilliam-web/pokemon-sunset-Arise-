@@ -127,11 +127,11 @@ jobs:
           ruby -rzlib -rjson -rfileutils -rpathname -e '
             root = Pathname.new("/tmp/pokemon-royal/decrypted-project")
             out = Pathname.new("/tmp/pokemon-royal/animation-analysis/scripts")
-            candidates = root.glob("**/Scripts.rxdata")
+            candidates = root.glob("**/*").select { |p| p.file? && p.basename.to_s.casecmp("Scripts.rxdata").zero? }
             result = { "scripts_rxdata_found" => candidates.length, "entries_extracted" => 0, "errors" => [] }
             candidates.each do |file|
               begin
-                entries = Marshal.load(File.binread(file))
+                entries = Marshal.load(File.binread(file), permitted_classes: [Array, String, Integer], permitted_symbols: [])
                 entries.each_with_index do |entry, index|
                   next unless entry.is_a?(Array) && entry.length >= 3 && entry[2].is_a?(String)
                   begin
