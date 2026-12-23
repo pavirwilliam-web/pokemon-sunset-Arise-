@@ -1,0 +1,117 @@
+name: Import Analog Studios Dungeon V1 CC0 tilesets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-analog-studios-dungeon-v1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analog-studios-dungeon-v1-import
+  cancel-in-progress: false
+
+jobs:
+  import-dungeon-tilesets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Retrieve pinned Analog Studios dungeon sheets
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_REPO="https://github.com/Kanzu32/strategy-game.git"
+          SOURCE_COMMIT="ab3e21d54cba8650a33ee578750c1ae1928d2dff"
+          SOURCE_REL="graphics/AnalogStudios_/dungeon_ v1.0"
+          SOURCE_ROOT="/tmp/analog-dungeon-source"
+          SOURCE_DIR="${SOURCE_ROOT}/${SOURCE_REL}"
+
+          git clone --filter=blob:none --no-checkout "${SOURCE_REPO}" "${SOURCE_ROOT}"
+          git -C "${SOURCE_ROOT}" sparse-checkout init --cone
+          git -C "${SOURCE_ROOT}" sparse-checkout set "${SOURCE_REL}"
+          git -C "${SOURCE_ROOT}" checkout --detach "${SOURCE_COMMIT}"
+
+          test -d "${SOURCE_DIR}"
+          test "$(find "${SOURCE_DIR}" -maxdepth 1 -type f -iname '*.png' | wc -l)" -eq 10
+          test "$(find "${SOURCE_DIR}" -maxdepth 1 -type f | wc -l)" -eq 10
+
+          ASSET_DIR="assets/tilesets/environment/candidates/cc0/analog-studios-dungeon-v1"
+          LIB_DIR="bibliotheque/04_TILESETS/fichiers/environment/candidates/cc0/analog-studios-dungeon-v1"
+          for target in "${ASSET_DIR}" "${LIB_DIR}"; do
+            if [ -e "${target}" ]; then
+              echo "Refusing to overwrite existing directory: ${target}"
+              exit 1
+            fi
+          done
+          mkdir -p "${ASSET_DIR}" "${LIB_DIR}"
+          cp "${SOURCE_DIR}"/*.png "${ASSET_DIR}/"
+          cp "${SOURCE_DIR}"/*.png "${LIB_DIR}/"
+
+          cat > "${ASSET_DIR}/PROVENANCE.md" <<EOF
+          # Analog Studios — dungeon_ v1.0
+
+          - Original creator: Kevin's Mom's House / Analog Studios.
+          - Original pack: https://kevins-moms-house.itch.io/dungeon
+          - Creator's license statement: CC0; credit appreciated but not required.
+          - License identifier: Creative Commons CC0 1.0 Universal.
+          - License text: https://creativecommons.org/publicdomain/zero/1.0/
+          - Pinned public mirror used to retrieve unchanged source files: https://github.com/Kanzu32/strategy-game
+          - Source commit: ${SOURCE_COMMIT}
+          - Source path: ${SOURCE_REL}
+          - Imported source files: 10 PNG sheets.
+          - Grid: 16x16 pixels; top-down dungeon tiles.
+          - Contents described by the creator: floor/wall tiles, animated floor traps, decorations, structures, gates and puzzle doors.
+
+          This is a source-library import only. It does not approve these sheets for active maps or imply that any game map has been composed from them. Keep the source files unchanged; any future conversion must be stored separately.
+          EOF
+          cp "${ASSET_DIR}/PROVENANCE.md" "${LIB_DIR}/PROVENANCE.md"
+
+          test "$(find "${ASSET_DIR}" -type f | wc -l)" -eq 11
+          test "$(find "${LIB_DIR}" -type f | wc -l)" -eq 11
+          diff -qr "${ASSET_DIR}" "${LIB_DIR}"
+          echo "Imported 10 dungeon PNG sheets plus provenance into both source storage and library." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update central library register
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md")
+          text = path.read_text(encoding="utf-8")
+          replacements = [
+              ("36 840", "36 851"),
+              ("| 04 — Tilesets | **328** | Ressources Pokémon Z, Re:Union DX, 66 fichiers Analog Studios Fantasy V2 et 48 fichiers Analog Studios Forest Village V2 CC0 |",
+               "| 04 — Tilesets | **339** | Ressources Pokémon Z, Re:Union DX, 66 fichiers Analog Studios Fantasy V2, 48 fichiers Forest Village V2 et 11 fichiers Dungeon V1 CC0 |"),
+              ("**328 fichiers** physiques dans la bibliothèque, dont 66 fichiers Analog Studios Fantasy V2 et 48 fichiers Analog Studios Forest Village V2 CC0 (46 PNG et deux documents de provenance/source).",
+               "**339 fichiers** physiques dans la bibliothèque, dont 66 fichiers Analog Studios Fantasy V2, 48 fichiers Forest Village V2 et 11 fichiers Dungeon V1 CC0."),
+          ]
+          for old, new in replacements:
+              if old not in text:
+                  raise SystemExit(f"Expected register text not found: {old}")
+              text = text.replace(old, new)
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Commit dungeon tilesets and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/tilesets/environment/candidates/cc0/analog-studios-dungeon-v1 bibliotheque/04_TILESETS/fichiers/environment/candidates/cc0/analog-studios-dungeon-v1 bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md
+          if git diff --cached --quiet; then
+            echo "No Analog Studios dungeon tileset changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(tilesets): import Analog Studios dungeon CC0 sheets"
+          git pull --rebase origin main
+          git push origin HEAD:main
