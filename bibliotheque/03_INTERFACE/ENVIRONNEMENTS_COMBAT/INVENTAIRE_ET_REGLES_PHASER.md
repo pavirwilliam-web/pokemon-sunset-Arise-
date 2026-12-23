@@ -17,10 +17,22 @@ Les deux bibliothèques doivent contribuer à la sélection active :
 | Pokémon Z — `interface/Battlebacks` | 149 | 50 fonds `battlebg*`, 50 plateformes joueur `playerbase*`, 49 plateformes adversaire `enemybase*` |
 | Re:Union DX — `Graphics/Battlebacks` | 154 | 36 fonds `*_bg`, 94 couches `*_base0/*_base1`, 24 panneaux `*_message` |
 | Re:Union DX EBDX — `Battlebacks/base` | 4 | textures de plateforme : Concrete, Dirt, Puddle, Water |
-| Re:Union DX EBDX — `Battlebacks/battlebg` | 26 | 25 fonds EBDX + `Teracristal.png` conservé comme référence spéciale pour les antres de Méga Férox |
+| Re:Union DX EBDX — `Battlebacks/battlebg` | 26 | 24 fonds PNG, 1 GIF de test (`Test.gif`) et `Teracristal.png` conservé comme référence spéciale pour les antres de Méga Férox |
 | Re:Union DX EBDX — `Battlebacks/elements` | 69 | éléments de décor et effets environnementaux |
 
 Les totaux sont des fichiers directement présents dans chacun des dossiers listés, pas une mesure de ressources uniques après déduplication. Le dossier `unused` présent dans Battlebacks Re:Union DX n'est pas inclus dans les 154 fichiers du dossier racine. Le total historique réconcilié est de **402 fichiers** : 149 Pokémon Z + 154 Re:Union DX + 4 textures EBDX + 26 fichiers EBDX `battlebg` + 69 éléments EBDX. Parmi ces 402 fichiers, `Teracristal.png` est classé comme référence spéciale pour les antres et non comme fond de combat actif.
+
+## Premier contrôle visuel (23 décembre 2026)
+
+Un échantillon représentatif des trois familles a été ouvert depuis les copies physiques de la bibliothèque.
+
+- **Pokémon Z** : les fonds observés (forêt, grotte) sont des scènes complètes, avec perspective et rendu lissé/peint. Les plateformes joueur/adversaire sont des images séparées à fond transparent. La famille comporte 50 fonds, 50 plateformes joueur et 49 plateformes adversaire. **Écart détecté :** `battlebgMolino.png` et `playerbaseMolino.png` existent, mais `enemybaseMolino.png` est absent. Ne pas inventer cette plateforme ni considérer cette composition comme complète.
+- **Re:Union DX — `Graphics/Battlebacks`** : les fichiers suivent une construction en couches (`*_bg`, `*_base0`, `*_base1`, variantes de saison/heure et `*_message`). Les aperçus de grotte montrent un fond séparé et des plateformes transparentes. Il faut reconstituer chaque famille par nom commun et vérifier visuellement les correspondances ; ne pas supposer le rôle de `base0`/`base1` sans contrôle.
+- **EBDX** : les dossiers `base/` et `elements/` fournissent des textures et couches isolées. Les aperçus `Field.png`, `Cave.png`, `Dirt.png` et `skyDay.png` confirment qu'une composition Phaser en profondeur est possible, mais les fonds EBDX observés ont un rendu lissé/3D qui devra être harmonisé avec la direction pixel-art du jeu avant sélection active.
+- **`Test.gif`** : aperçu d'une animation de champ d'étoiles. Son nom et son contenu indiquent une ressource de test ; elle reste inventoriée, mais passe en `review_only` et ne doit pas être intégrée à une scène active avant validation de son utilité, de sa boucle et de ses performances.
+- **`Teracristal.png`** : l'aperçu confirme qu'il s'agit d'une scène de grotte avec cristaux lumineux. Son rôle reste strictement celui de référence visuelle des antres de Méga Férox ; ne pas l'activer comme fond de combat ni ajouter la Téracristallisation.
+
+Ce contrôle est **préliminaire** : seuls des échantillons ont été inspectés visuellement. Les 402 fichiers ne sont pas encore tous classés individuellement par esthétique, résolution, transparence, défauts ou adéquation à une composition finale.
 
 ## Règles de sélection
 
