@@ -119,7 +119,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/pokemon-royal/animation-analysis/scripts /tmp/pokemon-royal/animation-analysis/report
-          ruby -rzlib -rjson -rfileutils -e '
+          ruby -rzlib -rjson -rfileutils -rpathname -e '
             root = Pathname.new("/tmp/pokemon-royal/decrypted-project")
             out = Pathname.new("/tmp/pokemon-royal/animation-analysis/scripts")
             candidates = root.glob("**/Scripts.rxdata")
@@ -163,7 +163,7 @@ jobs:
               "data_directory_found": data.exists(),
               "file_count": len(inventory),
               "files": inventory
-          },indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+          },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
           print(f"Data file inventory: {len(inventory)} entries; names only.")
           PY
 
