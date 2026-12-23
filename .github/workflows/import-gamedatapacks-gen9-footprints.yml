@@ -1,0 +1,124 @@
+name: Import GameDataPacks Gen9 footprints
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-gamedatapacks-gen9-footprints.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gamedatapacks-gen9-footprints-import
+  cancel-in-progress: false
+
+jobs:
+  import-footprints:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Retrieve the pinned GameDataPacks Gen9 footprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_REPO="https://github.com/PokemonWorkshop/GameDataPacks.git"
+          SOURCE_COMMIT="1fe96a463dad95e78eabad24601d4fdac7f8de08"
+          SOURCE_REL="Gen 9/scarlet-violet/graphics/pokedex/footprints"
+          SOURCE_ROOT="/tmp/gamedatapacks-footprints-source"
+          SOURCE_DIR="${SOURCE_ROOT}/${SOURCE_REL}"
+
+          git clone --filter=blob:none --no-checkout "${SOURCE_REPO}" "${SOURCE_ROOT}"
+          git -C "${SOURCE_ROOT}" sparse-checkout init --cone
+          git -C "${SOURCE_ROOT}" sparse-checkout set "${SOURCE_REL}"
+          git -C "${SOURCE_ROOT}" checkout --detach "${SOURCE_COMMIT}"
+
+          test -d "${SOURCE_DIR}"
+          test "$(find "${SOURCE_DIR}" -maxdepth 1 -type f -iname '*.png' | wc -l)" -eq 649
+          test "$(find "${SOURCE_DIR}" -maxdepth 1 -type f | wc -l)" -eq 649
+
+          ASSET_DIR="assets/pokemon/footprints/gamedatapacks/gen9"
+          LIB_DIR="bibliotheque/01_POKEMON/fichiers/gamedatapacks/gen9/footprints"
+          for target in "${ASSET_DIR}" "${LIB_DIR}"; do
+            if [ -e "${target}" ]; then
+              echo "Refusing to overwrite existing directory: ${target}"
+              exit 1
+            fi
+          done
+          mkdir -p "${ASSET_DIR}" "${LIB_DIR}"
+          cp "${SOURCE_DIR}"/*.png "${ASSET_DIR}/"
+          cp "${SOURCE_DIR}"/*.png "${LIB_DIR}/"
+
+          (
+            cd "${ASSET_DIR}"
+            sha256sum *.png | sort -k2 > SHA256SUMS.txt
+          )
+          cp "${ASSET_DIR}/SHA256SUMS.txt" "${LIB_DIR}/SHA256SUMS.txt"
+
+          cat > "${ASSET_DIR}/PROVENANCE.md" <<EOF
+          # GameDataPacks Gen 9 footprints
+
+          - Source repository: https://github.com/PokemonWorkshop/GameDataPacks
+          - Source collection: Gen 9 / Scarlet-Violet / graphics / pokedex / footprints
+          - Pinned source commit: ${SOURCE_COMMIT}
+          - Imported: 649 original PNG footprint files, IDs 0001–0649.
+          - Source files are copied unchanged; SHA-256 manifest is included.
+          - Rights: the project owner reports having obtained permission from the resource owner for redistribution, modification and use in the public browser/mobile game, with credit. The source repository and provenance are retained here.
+          - Credit: PokémonWorkshop / GameDataPacks.
+
+          These are footprint resources stored for future use. Their import does not imply that footprint rendering has been implemented in the game.
+          EOF
+          cp "${ASSET_DIR}/PROVENANCE.md" "${LIB_DIR}/PROVENANCE.md"
+
+          test "$(find "${ASSET_DIR}" -maxdepth 1 -type f -iname '*.png' | wc -l)" -eq 649
+          test "$(find "${LIB_DIR}" -maxdepth 1 -type f -iname '*.png' | wc -l)" -eq 649
+          diff -qr "${ASSET_DIR}" "${LIB_DIR}"
+
+          echo "Imported 649 PNG footprints to assets and library; SHA-256 manifests match." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update central library register
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md")
+          text = path.read_text(encoding="utf-8")
+          replacements = [
+              ("36 189", "36 840"),
+              ("| 01 — Pokémon | **15 039** | Plusieurs grands lots déjà copiés ; formes et variantes encore incomplètes |",
+               "| 01 — Pokémon | **15 690** | Lots Pokémon existants + 649 empreintes GameDataPacks Gen9 supplémentaires |"),
+              ("| **Total rubrique 01** | **15 039** |",
+               "| **Total rubrique 01** | **15 690** |"),
+              ("- Les 649 empreintes GameDataPacks n'ont pas été importées par le workflow statique actuel ; ce n'est pas une priorité d'import décidée.",
+               "- Les 649 empreintes GameDataPacks Gen9 sont maintenant copiées dans runtime et bibliothèque ; le manifeste SHA-256 est présent dans les deux emplacements."),
+              ("| 649 footprints GameDataPacks | Non importées ; hors priorité actuelle |",
+               "| 649 footprints GameDataPacks | Importées, 649 PNG en runtime + bibliothèque, provenance et SHA-256 vérifiés |"),
+          ]
+          for old, new in replacements:
+              if old not in text:
+                  raise SystemExit(f"Expected register text not found: {old}")
+              text = text.replace(old, new)
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Commit Gen9 footprints and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pokemon/footprints/gamedatapacks/gen9 bibliotheque/01_POKEMON/fichiers/gamedatapacks/gen9/footprints bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md
+          if git diff --cached --quiet; then
+            echo "No GameDataPacks Gen9 footprint changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(pokemon): import GameDataPacks Gen9 footprints"
+          git pull --rebase origin main
+          git push origin HEAD:main
