@@ -57,6 +57,7 @@ craft_entry = entries.find { |entry| entry.is_a?(Array) && entry[1].to_s.downcas
 craft_code = nil
 craft_runtime_methods = {}
 craft_item_refs = []
+craft_structural_lines = []
 if craft_entry && craft_entry[2].is_a?(String)
   craft_code = begin
     Zlib::Inflate.inflate(craft_entry[2])
@@ -64,17 +65,32 @@ if craft_entry && craft_entry[2].is_a?(String)
     craft_entry[2]
   end
   craft_lines = craft_code.to_s.force_encoding("UTF-8").scrub.split("\n")
-  active_method = nil
-  evidence_pattern = /PBItems::|pbQuantity|pbDeleteItem|pbStoreItem|pbReceiveItem|pbHasItem|pbMessage|pbConfirmMessage|pbItemCrafter|pbCraftItem|^\s*(if|elsif|case|when|return|next|break)\b/i
+
+  # Keep every method in Crafteo, not only the two entry points. Recipe
+  # definitions and material checks may live in helpers such as canCraft?.
+  current_method = nil
   craft_lines.each_with_index do |line, index|
-    if line =~ /^\s*def\s+(pbItemCrafter|pbCraftItem)\b/
-      active_method = $1
-      craft_runtime_methods[active_method] ||= { "start_line" => index + 1, "evidence" => [] }
-    elsif line =~ /^\s*(def|class|module)\s+/ && !line.match?(/^\s*def\s+(pbItemCrafter|pbCraftItem)\b/)
-      active_method = nil
+    if line =~ /^\s*def\s+([\w!?=]+)/
+      if current_method
+        current_method["end_line"] = index
+        craft_runtime_methods[current_method["name"]] = current_method
+      end
+      current_method = {
+        "name" => $1,
+        "start_line" => index + 1,
+        "code" => [line]
+      }
+    elsif current_method
+      current_method["code"] << line
     end
-    next unless active_method && line.match?(evidence_pattern)
-    craft_runtime_methods[active_method]["evidence"] << { "line" => index + 1, "code" => line.strip }
+
+    if line.match?(/RECETAS_CRAFTEO|stock|canCraft\?|PBItems::|pbQuantity|pbDeleteItem|pbStoreItem|pbHasItem|pbReceiveItem|itemname|material|ingredien/i)
+      craft_structural_lines << { "line" => index + 1, "code" => line.strip }
+    end
+  end
+  if current_method
+    current_method["end_line"] = craft_lines.length
+    craft_runtime_methods[current_method["name"]] = current_method
   end
   craft_item_refs = craft_code.scan(/PBItems::([A-Z0-9_]+)/).flatten.uniq.sort
 end
@@ -111,6 +127,7 @@ payload = {
   "pbs_item_entries_with_ingredient_or_craft_terms" => ingredient_lines,
   "berryplant_entries" => berry_count,
   "craft_runtime_methods" => craft_runtime_methods,
+  "craft_structural_lines" => craft_structural_lines,
   "craft_item_constants" => craft_item_catalog,
   "raw_scripts_committed" => false,
   "limitations" => [
@@ -140,6 +157,19 @@ results.each do |script|
   end
   md << ""
 end
+md << "## Code complet des méthodes du système de craft"
+craft_runtime_methods.each do |method_name, method_data|
+  md << "### #{method_name} (lignes #{method_data["start_line"]}–#{method_data["end_line"]})"
+  md << "```ruby"
+  md.concat(method_data["code"])
+  md << "```"
+  md << ""
+end
+md << "## Lignes structurelles liées aux recettes et matériaux"
+craft_structural_lines.each do |hit|
+  md << "- Ligne #{hit["line"]} — `#{hit["code"].gsub("`", "'")}`"
+end
+md << ""
 md << "## Éléments runtime extraits"
 craft_runtime_methods.each do |method_name, method_data|
   md << "### #{method_name} (ligne #{method_data["start_line"]})"
