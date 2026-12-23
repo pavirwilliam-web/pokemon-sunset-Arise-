@@ -1,3 +1,5 @@
+> **RAPPORT HISTORIQUE — ne pas utiliser comme total actuel.** Ce document décrit un ancien manifeste. Le relevé Git du 23 décembre 2026 est publié dans [REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md](REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md), qui compte 35 541 chemins sous les dossiers `fichiers/` des rubriques principales et distingue copies, ressources runtime et lacunes.
+
 # Inventaire des copies physiques de la bibliothèque
 
 Les originaux restent dans `assets/`. Les copies ci-dessous sont rangées dans les rubriques correspondantes sous `fichiers/`. Aucun contrôle de compatibilité ou de qualité n'est impliqué.
