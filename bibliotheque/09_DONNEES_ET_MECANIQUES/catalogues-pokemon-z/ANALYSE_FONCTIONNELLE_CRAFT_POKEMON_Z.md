@@ -47,20 +47,29 @@ L'événement commun `TenerGolpeRoca` :
 
 Cela établit une utilisation fonctionnelle du Polvo Explosivo pour casser des rochers. Le tutoriel d'Olivier fournit précisément les deux matériaux requis.
 
-### 4. Bois et Coupe — événement commun 59
+### 4. Llave Mercúrica — événement commun 61
+
+L'événement commun `TenerMercurica` vérifie trois matériaux :
+- `POLVODEHUESO`
+- `EXTRACTOSOMBRIO`
+- `ECTOPLASMA`
+
+Si les trois sont présents, le joueur peut confirmer la fabrication. L'événement consomme une unité de chacun et remet `LLAVEMERCURICA`. Il s'agit d'une fabrication événementielle utilisée pour ouvrir une porte, distincte de la liste des recettes du menu tant que son raccordement à celle-ci n'est pas confirmé.
+
+### 5. Bois et Coupe — événement commun 59
 
 L'événement commun `TenerCorte` vérifie la présence de `MADERA` et en consomme une unité. C'est une utilisation d'un matériau dans une interaction liée à Coupe ; ce n'est pas une recette du menu d'Alchimie à proprement parler.
 
-### 5. Compteur de recettes — carte 24
+### 6. Compteur de recettes — carte 24
 
 L'événement 47 de la carte 24 affiche :
 `Has obtenido \v[926] recetas de Alquimia Pokémon de 50.`
 
 La variable de jeu 926 est donc utilisée dans l'interface narrative pour afficher le nombre de recettes obtenues sur 50. Son association exacte à la constante interne `RECETAS_CRAFTEO`, et surtout les commandes qui l'incrémentent, doivent encore être confirmées dans les scripts et dans les pages d'événements complètes.
 
-### 6. Manuel des ingrédients — événement commun 62
+### 7. Manuel des ingrédients — événement commun 62
 
-L'événement commun `LibroAlquimia` ouvre un manuel pour obtenir des ingrédients alchimiques. Le contenu intégral du manuel reste à extraire et à documenter.
+L'événement commun `LibroAlquimia` ouvre un manuel pour obtenir des ingrédients alchimiques. Il affiche quatre images nommées `alquimia1`, `alquimia2`, `alquimia3` et `alquimia4`, avec des commandes d'affichage de texte entre les pages. Le contenu graphique existe donc en quatre planches ; leur lecture visuelle détaillée reste à faire.
 
 ## Éléments à ne pas confondre
 
@@ -73,6 +82,7 @@ La carte 115 contient des énigmes/recettes culinaires de Zafra utilisant deux b
 - Le joueur reçoit une recette de Polvo Explosivo au cours du tutoriel d'Olivier.
 - Les ingrédients `POLVOBRILLANTE` et `BRASACANDENTE` sont fournis pour ce tutoriel.
 - L'événement commun 58 consomme ces deux matériaux pour créer du Polvo Explosivo.
+- L'événement commun 61 consomme Polvo de Hueso, Extracto Sombrío et Ectoplasma pour remettre une Llave Mercúrica.
 - La carte 227 décrit les ingrédients de la Poké Ball comme une Baie Pecha et un galet ; la carte 228 propose la fabrication au poste d'alchimie.
 - La variable 926 est affichée comme compteur de recettes obtenues sur 50.
 
