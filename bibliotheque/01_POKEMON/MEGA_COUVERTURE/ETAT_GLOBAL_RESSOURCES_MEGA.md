@@ -36,12 +36,14 @@ Statut : inventaire documentaire initial fondé sur les fichiers et rapports act
 
 ## 2. Ressources manquantes ou non intégrées
 
-### Dix GIF fournis par le propriétaire
-- Le README de `assets/pokemon/battle/mega/animated/` enregistre dix GIF, leurs dimensions et leur nombre de frames.
-- Les fichiers binaires ne sont pas présents dans le dépôt : seul le README est dans le dossier.
-- Le workflow `.github/workflows/import-owner-mega-gifs.yml` et le script `scripts/pokemon/import_owner_mega_gifs.py` sont prêts à les valider et les importer après dépôt dans `incoming/mega-gifs/`.
-- Identités exactes des Pokémon/formes non confirmées : ne pas les attribuer à une espèce à partir de leur ordre.
-- Blocage actuel : téléversement manuel des dix fichiers d'origine.
+### Seize GIF fournis par le propriétaire — intégrés
+
+- Les 16 fichiers binaires `IMG_1950.gif` à `IMG_1965.gif` sont présents dans `assets/pokemon/battle/mega/animated/`.
+- Les 16 copies binaires ont été intégrées dans `bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/`.
+- Le manifeste `MANIFEST_16_GIFS.json` enregistre l'identité, la vue, la variante, la taille et le SHA Git de chaque fichier ; le SHA Git de chaque copie correspond à celui de sa source.
+- Quatre formes disposent d'un ensemble complet de quatre vues : Méga-Ohmassacre, Méga-Brutalibré, Méga-Draïeul et Méga-Floette.
+- Les 92 autres formes visuelles sur les 96 recensées n'ont pas encore de GIF animés fournis dans ce dossier. Elles disposent néanmoins des quatre sprites statiques EBDX selon le rapport de couverture.
+- Ces GIF sont des animations de Pokémon en combat ; ils ne doivent pas être confondus avec les animations de déclenchement de Méga-Évolution.
 
 ### Animations de transformation et effets
 - Aucun ensemble complet et confirmé d'animations de déclenchement de Méga-Évolution n'est actuellement recensé comme intégré.
@@ -67,7 +69,7 @@ Aucun de ces points n'est déclaré implémenté par la seule présence des imag
 
 ## 3. Prochaines actions de récupération dans la bibliothèque
 
-1. Récupérer les dix GIF du propriétaire dès que les fichiers sont déposés dans `incoming/mega-gifs/`, puis contrôler le workflow, le manifeste et les SHA-256.
+1. Compléter, si souhaité, les GIF animés des 92 autres formes visuelles Méga ; les 16 GIF actuels sont déjà archivés dans la bibliothèque.
 2. Chercher une source autorisée pour les animations de transformation et les effets Méga manquants ; importer seulement les fichiers ciblés, sans copier de scripts ou plugins tiers.
 3. Établir la liste des icônes de Méga-Gemmes attendues et rapprocher chaque icône de son objet/formulaire, sans remplacer de fichier existant différent.
 4. Identifier si des sprites overworld Méga existent dans les packs déjà autorisés ; ne pas en inventer ni les considérer indispensables avant décision de conception.
