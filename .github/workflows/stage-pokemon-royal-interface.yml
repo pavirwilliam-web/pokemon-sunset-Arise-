@@ -1,9 +1,6 @@
 name: Stage Pokemon Royal interface resources
 
 on:
-  push:
-    paths:
-      - '.github/workflows/stage-pokemon-royal-interface.yml'
   workflow_dispatch:
     inputs:
       source_url:
@@ -29,7 +26,7 @@ jobs:
 
       - name: Download and verify Pokémon Royal archive
         env:
-          SOURCE_URL: ${{ inputs.source_url || 'https://www.mediafire.com/file/zut30oyzihsckvn/Pokemon_Royal_v0.1.14.zip/file' }}
+          SOURCE_URL: ${{ inputs.source_url }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_URL" == https://* ]] || { echo "Le lien source doit utiliser HTTPS."; exit 1; }
