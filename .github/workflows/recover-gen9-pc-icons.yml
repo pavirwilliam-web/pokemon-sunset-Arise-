@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/pokemon/box/gamedatapacks/gen9 bibliotheque/01_PERSONNAGES/fichiers/gamedatapacks/gen9 bibliotheque/01_POKEMON/GEN9_PC_ICONS_IMPORT.md bibliotheque/01_POKEMON/GEN9_PC_ICONS_IMPORT_SHA256.txt
+          git add assets/pokemon/box/gamedatapacks/gen9 bibliotheque/01_POKEMON/fichiers/gamedatapacks/gen9 bibliotheque/01_POKEMON/GEN9_PC_ICONS_IMPORT.md bibliotheque/01_POKEMON/GEN9_PC_ICONS_IMPORT_SHA256.txt
           if git diff --cached --quiet; then
             echo "No imported icon or report changes."
             exit 0
