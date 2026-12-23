@@ -1,107 +1,20 @@
-# Mega Evolution coverage — 93 forms
+# Couverture des Méga-Évolutions — 93 entrées / 96 formes visuelles
 
-- Regular PC icons: 48/93
-- Shiny PC icons: 48/93
-- GIF listed as received: 10
-- Actual GIF binaries in dedicated folder: 0
+- Icônes PC normales : **93/93 entrées**
+- Icônes PC shiny : **93/93 entrées**
+- Formes visuelles avec les 4 sprites de combat : **96/96**
+- Sprites de combat vérifiés : front 96/96, back 96/96, front shiny 96/96, back shiny 96/96
+- Icônes EBDX Gen 9 : **48/48 normales, 48/48 shiny**
+- Fichiers EBDX vérifiés SHA-256 : **480/480**
+- GIF notés comme reçus : 10; binaires présents : 0
+- Primo-Résurgence (icônes PokéSprite) : 2/2 normales, 2/2 shiny
 
-## Missing regular PC icons
-- clefable-mega
-- victreebel-mega
-- starmie-mega
-- dragonite-mega
-- meganium-mega
-- feraligatr-mega
-- skarmory-mega
-- froslass-mega
-- emboar-mega
-- excadrill-mega
-- scolipede-mega
-- scrafty-mega
-- eelektross-mega
-- chandelure-mega
-- chesnaught-mega
-- delphox-mega
-- greninja-mega
-- pyroar-mega
-- floette-eternal-mega
-- malamar-mega
-- barbaracle-mega
-- dragalge-mega
-- hawlucha-mega
-- zygarde-complete-mega
-- drampa-mega
-- falinks-mega
-- raichu-mega-x
-- raichu-mega-y
-- chimecho-mega
-- absol-mega-z
-- staraptor-mega
-- garchomp-mega-z
-- lucario-mega-z
-- heatran-mega
-- darkrai-mega
-- golurk-mega
-- meowstic-mega
-- crabominable-mega
-- golisopod-mega
-- magearna-mega
-- zeraora-mega
-- scovillain-mega
-- glimmora-mega
-- tatsugiri-mega
-- baxcalibur-mega
+## Entrées encore sans icône normale
 
-## Missing shiny PC icons
-- clefable-mega
-- victreebel-mega
-- starmie-mega
-- dragonite-mega
-- meganium-mega
-- feraligatr-mega
-- skarmory-mega
-- froslass-mega
-- emboar-mega
-- excadrill-mega
-- scolipede-mega
-- scrafty-mega
-- eelektross-mega
-- chandelure-mega
-- chesnaught-mega
-- delphox-mega
-- greninja-mega
-- pyroar-mega
-- floette-eternal-mega
-- malamar-mega
-- barbaracle-mega
-- dragalge-mega
-- hawlucha-mega
-- zygarde-complete-mega
-- drampa-mega
-- falinks-mega
-- raichu-mega-x
-- raichu-mega-y
-- chimecho-mega
-- absol-mega-z
-- staraptor-mega
-- garchomp-mega-z
-- lucario-mega-z
-- heatran-mega
-- darkrai-mega
-- golurk-mega
-- meowstic-mega
-- crabominable-mega
-- golisopod-mega
-- magearna-mega
-- zeraora-mega
-- scovillain-mega
-- glimmora-mega
-- tatsugiri-mega
-- baxcalibur-mega
+## Entrées encore sans icône shiny
 
-## Limits
-- Path-presence audit only; no visual validation.
-- The roster counts 93 Mega entries; Meowstic, Magearna and Tatsugiri have additional visual variants.
-- The ten GIF in the README are not considered imported unless their binary files exist.
-- No assets are copied or replaced by this workflow.
-- Primal Reversion is tracked separately.
+## Limites
+- Path and SHA-256 validation is automated; manual visual and animation review remains for later engine integration.
+- The official Mega Evolution Pokédex has 93 entries; the EBDX source contains 96 visual forms because Magearna and Tatsugiri have separately represented visual variants.
+- The ten GIFs listed as received in the README are not present as binary files in the repository or current accessible attachments.
+- Primal Reversion is tracked separately and is not counted among Mega forms.
