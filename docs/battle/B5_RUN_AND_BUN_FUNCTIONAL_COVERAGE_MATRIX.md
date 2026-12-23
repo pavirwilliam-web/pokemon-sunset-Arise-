@@ -3183,3 +3183,94 @@ Une projection utile peut calculer qu'un adversaire sera probablement mis K.-O. 
 Le guide Run & Bun établit un scoring action-cible, des bonus de K.-O. conditionnés par l'ordre d'action et des handlers qui exploitent certains éléments du partenaire. Il ne permet pas de reconstruire le planificateur complet des quatre combattants, la projection des K.-O. successifs ou une replanification après la première attaque. Le Battle Planner secondaire n'est pas un témoin de doubles : son scorer et son exécuteur de tour ne représentent qu'un actif par côté. Pokémon Showdown Gen 9 confirme, à titre de référence mécanique indépendante, le fonctionnement d'une file d'actions triée puis vérifiée à l'exécution, sans que cela prouve la politique Run & Bun.
 
 **Statuts :** Run & Bun 1.07 = SOURCE PARTIAL / UNKNOWN sur planification temporelle double ; Battle Planner communautaire = SECONDARY_IMPLEMENTATION mono-actif par côté ; Pokémon Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Run & Bun = UNKNOWN sur la séquence à quatre, l'anticipation des K.-O. alliés, la replanification et le retarget exact. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+
+## 11.65. Tranche 33 — remplacement après K.-O., slots multiples et reprise du tour
+
+**Question :** lorsqu'un ou plusieurs Pokémon tombent K.-O. en double, comment les remplaçants sont-ils choisis, dans quel ordre les slots sont-ils rétablis, et que devient la file d'actions déjà sélectionnées ?
+
+### A. Run & Bun : la décision Post-KO est documentée, son orchestration double ne l'est pas
+
+Les éléments primaires transcrits du guide 1.07 et la feuille distincte « Post-KO Switch-in AI », déjà détaillés en §11.15, établissent un mécanisme de sélection du remplaçant :
+- les candidats K.-O., déjà actifs ou illégaux sont écartés avant le classement ;
+- le barème documenté va de +5 à -1 selon vitesse, capacité de K.-O., survie et comparaison des dégâts en pourcentage ;
+- Ditto reçoit +2 ; Wynaut/Wobbuffet ont un traitement spécial sous condition ;
+- le candidat au score maximal entre ; une égalité est départagée par le premier Pokémon dans l'ordre d'équipe.
+
+La feuille décrit le calcul contre « le Pokémon du joueur présent sur le terrain à ce moment » au singulier. Elle ne précise pas :
+- si deux slots IA vides sont remplis simultanément ou successivement ;
+- quel slot est traité en premier si les deux actifs sont K.-O. ;
+- si le premier remplaçant est intégré à l'état avant le scoring du second ;
+- si le scoring du second candidat prend en compte les deux adversaires encore actifs, un seul adversaire, ou une priorité de slot ;
+- comment sont appliqués hazards et effets d'entrée dans le score Post-KO ;
+- comment les commandes encore en attente sont suspendues, conservées, annulées ou recalculées pendant les remplacements.
+
+**Statut Run & Bun : SOURCE_VERIFIED sur le barème de remplacement et le départage par ordre d'équipe, via la feuille publiée et ses transcriptions ; UNKNOWN sur l'orchestration multi-slots, le calcul conjoint ou séquentiel des remplaçants et la reprise de la file.** La feuille Post-KO est une source distincte du guide IA ; ni l'une ni l'autre n'est le code source runtime.
+
+### B. Battle Planner communautaire : prédicteur Post-KO simple et UI à deux actifs au total
+
+Dépôt secondaire `SynchEleven/rnb-calc-ultimate`, commit épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e`.
+
+**Helper de sélection**
+- `src/js/battle_planner_logic.js`, blob `361ed8e731740f5dd9326b1355fb62efd3069aff`, fonctions `scoreAISwitchIn` et `predictAISwitchIn` :
+  - exclut le slot K.-O. indiqué et les Pokémon à 0 PV ;
+  - si un seul candidat subsiste, le retourne directement ;
+  - sinon compare chaque candidat à un seul Pokémon actif joueur ;
+  - estime le meilleur dégât de chaque côté, puis applique le barème de remplacement ;
+  - conserve le premier candidat de l'équipe lorsque le score est égal, car le meilleur n'est remplacé que si le score suivant est strictement supérieur ;
+  - le helper n'intègre pas un modèle de deux slots adverses, de deux remplaçants coordonnés, ni un score d'entrée multi-cible.
+- `calcBestDamageForAI` dans `src/js/battle_planner_ui.js`, blob `5489098487426325f69a62dbdfcf5ab60f0d2760`, parcourt les attaques offensives et conserve le jet maximal du calculateur. Ce raccourci n'est pas une distribution de dégâts ni une simulation complète de précision, PP, effets résiduels ou hazards.
+
+**Orchestration de l'interface**
+- Le planner représente un seul actif P1 et un seul actif P2 ; ses indicateurs `needsP1Replacement` / `needsP2Replacement` sont des booléens, pas des tableaux de positions doubles.
+- Si les deux côtés doivent remplacer un Pokémon, l'interface affiche d'abord le remplacement P1, puis lance le prédicteur ou le choix manuel P2. Les remplacements ne sont appliqués à l'état qu'ensuite dans `completeTurn`.
+- Conséquence observable : lors du calcul du remplaçant P2 dans cette branche à deux remplacements, `tryPredictP2SwitchIn(newState)` reçoit encore l'état antérieur à l'application de `p1Rep`. Si P1 était K.-O., le prédicteur P2 compare donc ses candidats à l'ancien actif P1 encore présent dans l'instantané, potentiellement à 0 PV. Ce chemin est une limite de l'outil secondaire, pas une règle Run & Bun.
+- Pendant les branches d'égalité IA, les K.-O. sont consignés comme `pendingKO` ; la résolution du remplacement est différée jusqu'à la navigation sur la branche. Lorsque les deux côtés ont un K.-O. en attente, le planner traite P1 puis P2. C'est un mécanisme d'interface pour explorer des branches, pas une preuve de scheduler original.
+
+**Conclusion secondaire :** le helper communautaire reproduit un barème de sélection Post-KO en duel simple, tandis que son interface diffère le remplacement dans l'arbre de branches. Il ne fournit pas une politique de remplacement double multi-slots. SECONDARY_IMPLEMENTATION, périmètre mono-actif par côté.
+
+### C. Référence indépendante : remplacement et reprise de la file dans Pokémon Showdown Gen 9
+
+Révision épinglée `smogon/pokemon-showdown` : `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`.
+
+- `sim/battle.ts`, blob `84f14a50c71cb2ded7e26fc62da597e8e9210da5`, `checkFainted()` parcourt chaque côté puis chaque position active ; chaque actif K.-O. reçoit un `switchFlag` si le côté peut encore remplacer.
+- `getRequests('switch')` construit pour chaque côté un tableau `forceSwitch` aligné sur les positions actives. Si plusieurs positions du même côté doivent être remplacées, plusieurs cases peuvent donc être vraies dans une seule requête de remplacement. Le moteur signale les slots à remplir ; il ne choisit pas la politique stratégique du remplaçant.
+- `makeRequest('switch')` suspend la boucle en installant les requêtes de switch. `turnLoop()` s'arrête lorsqu'une requête est active. Les choix sont ensuite soumis et validés par les règles de l'équipe.
+- `commitChoices()` conserve la file restante, trie les nouvelles actions de remplacement, les place avant les actions déjà en attente, puis reprend `turnLoop()`. La reprise n'est donc pas une réinitialisation complète du tour : les choix de remplacement interviennent au milieu de la résolution et les actions restantes sont conservées, sous réserve des annulations propres au moteur.
+- `sim/battle-actions.ts`, blob `beb3911089a6936465f7180f47d0f12f1283c4b3`, `switchIn` gère le départ de l'ancien actif, l'annulation de son action lorsqu'il est forcé de sortir, l'entrée du nouveau Pokémon et les effets de switch-in. `runSwitch` regroupe les entrées contiguës et déclenche l'événement `SwitchIn` pour les Pokémon entrants.
+- La file et les demandes du moteur sont des règles de résolution Gen 9. Elles ne définissent pas comment une IA doit classer ses remplaçants, ni si elle doit optimiser conjointement plusieurs slots.
+
+**Conclusion mécanique :** Showdown distingue le signalement des positions à remplacer, la sélection des candidats par le côté, l'insertion des switches dans la file restante et les effets d'entrée. La requête multi-slot fournit une référence utile pour le contrat moteur ; elle ne prouve pas que Run & Bun adopte ce protocole.
+
+### D. Réponses aux questions de la tranche
+
+| Question | État de preuve | Conclusion |
+|---|---|---|
+| Run & Bun possède-t-il un barème Post-KO distinct du scoring des attaques ? | SOURCE_VERIFIED documentaire | Oui, score d'entrée +5 à -1, cas spéciaux, égalité par ordre d'équipe. |
+| Le barème calcule-t-il le meilleur remplaçant contre plusieurs adversaires en double ? | UNKNOWN | La feuille décrit un seul Pokémon joueur actif ; aucune agrégation multi-cible n'est spécifiée. |
+| Deux slots IA K.-O. sont-ils remplis conjointement ou séquentiellement ? | UNKNOWN | Ni ordre des slots ni méthode de coordination ne sont documentés. |
+| Le premier remplaçant influence-t-il le score du second ? | UNKNOWN | Aucun protocole d'état intermédiaire n'est établi. |
+| Les actions alliées en attente sont-elles conservées, annulées ou recalculées ? | UNKNOWN | La feuille Post-KO n'est pas une spécification de scheduler. |
+| Le Battle Planner représente-t-il plusieurs slots actifs et remplacements doubles ? | NON dans le chemin audité | Un actif par côté ; booléens de remplacement P1/P2. |
+| Showdown signale-t-il plusieurs slots K.-O. à remplacer ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, tableau `forceSwitch` par position active et requête de switch par côté. |
+| Showdown reprend-il la file après les choix de remplacement ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, les nouveaux choix sont insérés avant les actions conservées de la file restante. |
+
+### E. Contrats à préserver pour Sunset Arise
+
+1. **Slot vacant** : identifier explicitement chaque position active K.-O. et chaque remplacement requis.
+2. **Candidats légaux** : exclure les Pokémon K.-O., déjà actifs ou autrement indisponibles ; faire valider les choix par le moteur.
+3. **Politique Post-KO** : conserver le barème, sa provenance, les calculs de dégâts et le départage comme paramètres distincts et arbitrables.
+4. **Politique multi-slot** : décider explicitement si les remplaçants sont choisis conjointement ou dans un ordre déterministe ; si séquentiellement, recalculer le candidat suivant à partir de l'état réellement mis à jour.
+5. **Projection d'entrée** : prendre en compte hazards, capacités et effets d'entrée selon les règles moteur, sans inventer leur intégration au score Run & Bun.
+6. **Actions en attente** : le moteur doit conserver, annuler ou revalider les actions selon son contrat ; l'IA ne doit pas réécrire implicitement une commande déjà soumise.
+7. **Reprise de décision** : distinguer la reprise de la file de combat et une nouvelle décision tactique après remplacement. L'une n'implique pas automatiquement l'autre.
+8. **Trace** : journaliser slot remplacé, candidats admissibles, scores/composantes, tie-break, état de référence et version de politique.
+
+Les arbitrages B5-DEC-05/06 (Post-KO et bonus d'espèces) et B5-DEC-08 (doubles) demeurent nécessaires. Aucun score communautaire n'est adopté comme valeur Sunset Arise.
+
+### F. Conclusion IA2 et limites
+
+La politique Post-KO Run & Bun est documentée séparément et son barème est recoupé par les transcriptions disponibles. Elle choisit un remplaçant par score maximal et départage par ordre d'équipe. Mais les sources ne démontrent pas comment elle gère plusieurs slots vacants en double, l'état de référence du second remplaçant ou les actions encore en attente. Le Battle Planner secondaire n'est pas une preuve de doubles : il a un seul actif par côté et son chemin à deux remplacements est séquentiel, avec une prédiction P2 calculée avant l'application de la sélection P1. Showdown Gen 9 apporte seulement un contrat moteur indépendant : plusieurs positions peuvent être signalées dans une requête `forceSwitch`, les remplacements sont soumis, puis les nouvelles actions sont insérées avant la file restante.
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur le barème Post-KO, UNKNOWN sur multi-slots et reprise des actions ; Battle Planner = SECONDARY_IMPLEMENTATION mono-actif par côté ; Pokémon Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Run & Bun = UNKNOWN sur orchestration double. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
