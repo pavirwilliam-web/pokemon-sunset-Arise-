@@ -137,8 +137,20 @@ for entry in custom:
         "pbs_data": fields,
     })
 
-# Identify the six playable protagonist definitions from the existing PBS metadata.
+# Identify the six playable protagonist definitions and filename candidates across existing asset packs.
 metadata_lines = METADATA.read_text(encoding="utf-8-sig").replace("\r", "").splitlines()
+search_roots = [
+    ("pokemon_z_import", ROOT / "assets/pokemon-z"),
+    ("reunion_dx_library", ROOT / "assets/reunion-dx/library/Graphics/Characters"),
+    ("vanillasunshine_pack", ROOT / "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine"),
+]
+asset_index = []
+for source_name, base in search_roots:
+    if not base.exists():
+        continue
+    for candidate in base.rglob("*"):
+        if candidate.is_file() and candidate.suffix.lower() in (".png", ".gif", ".webp"):
+            asset_index.append((source_name, candidate))
 protagonists = []
 for line in metadata_lines:
     match = re.match(r"^Player([A-F])=(.*)$", line.strip())
@@ -150,8 +162,20 @@ for line in metadata_lines:
     for label, stem in zip(labels[1:], values[1:]):
         if not stem:
             continue
-        found = [p.as_posix() for p in ROOT.joinpath("assets/pokemon-z").rglob("*") if p.is_file() and p.stem.lower() == stem.lower()]
-        assets.append({"role": label, "stem": stem, "found_in_current_pokemon_z_import": found})
+        candidates = [
+            {"source": source_name, "path": candidate.as_posix(), "sha256": sha256(candidate)}
+            for source_name, candidate in asset_index
+            if candidate.stem.lower() == stem.lower()
+        ]
+        current = [x["path"] for x in candidates if x["source"] == "pokemon_z_import"]
+        elsewhere = [x for x in candidates if x["source"] != "pokemon_z_import"]
+        assets.append({
+            "role": label,
+            "stem": stem,
+            "found_in_current_pokemon_z_import": current,
+            "found_elsewhere_candidates": elsewhere,
+            "source_identity_verified": False,
+        })
     protagonists.append({"slot": match.group(1), **dict(zip(labels, values)), "referenced_assets": assets})
 if len(protagonists) != 6:
     raise SystemExit(f"Expected six playable protagonist definitions in metadata.txt, found {len(protagonists)}")
@@ -217,7 +241,11 @@ lines += [
 ]
 for x in protagonists:
     missing_assets = [a["stem"] for a in x["referenced_assets"] if not a["found_in_current_pokemon_z_import"]]
-    lines.append(f"- Player {x['slot']} — {x['trainer_type']} — sprite dresseur {x['trainer_sprite']} — ressources manquantes dans l'import actuel : {', '.join(missing_assets)}")
+    candidate_assets = [a["stem"] for a in x["referenced_assets"] if a["found_elsewhere_candidates"]]
+    nowhere = [a["stem"] for a in x["referenced_assets"] if not a["found_in_current_pokemon_z_import"] and not a["found_elsewhere_candidates"]]
+    lines.append(f"- Player {x['slot']} — {x['trainer_type']} — sprite dresseur {x['trainer_sprite']} — absents de l'import Pokémon Z : {', '.join(missing_assets)}")
+    lines.append(f"  - Candidats portant le même nom dans d'autres packs (identité Pokémon Z non confirmée) : {', '.join(candidate_assets) if candidate_assets else 'aucun'}.")
+    lines.append(f"  - Références sans fichier candidat dans le dépôt : {', '.join(nowhere) if nowhere else 'aucune'}.")
 lines += [
     "",
     "## Points de complétude",
