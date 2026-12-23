@@ -328,7 +328,7 @@
 "reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg","Sky.png","background","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
 "reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg","Snow.png","background","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
 "reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg","Space.png","background","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
-"reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg","Test.gif","background","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
+"reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg","Test.gif","test_animation","review_only","Animated starfield test asset; inspect loop, purpose and performance before any active Phaser use."
 "reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg","Underwater.png","background","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
 "reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg","Water.png","background","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
 "reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements","Space-3.png","environment_element","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
