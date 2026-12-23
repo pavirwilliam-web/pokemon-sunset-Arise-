@@ -665,7 +665,7 @@ Ne pas relancer l'import des 4 416 personnages/PNJ ou des 569 tilesets. Ne pas p
 - Sudrasil n'avait pas ses deux fichiers shiny dans le lot initial. Cherrilier et Gourmaus déclarent chacun deux formes PBS, mais une seule série de battlers était identifiée ; Constellar possède des suffixes _1 à interpréter.
 - Six slots protagonistes A–F sont définis dans metadata.txt. Des fichiers de même nom existent dans d'autres packs, mais leurs empreintes diffèrent ; ils ne sont pas considérés comme les binaires Pokémon Z confirmés.
 
-Workflow d'extraction ciblée déjà présent et en cours : EXTRACT_MISSING_POKEMON_Z_ASSETS, run 51274228503. Il cible uniquement les références exactes des six protagonistes, les deux fichiers shiny de Sudrasil et les candidats de formes 996/998/1012. Ne pas le relancer pendant son exécution. Après succès, lire les rapports avant de déclarer les ressources complètes.
+Workflow d'extraction ciblée : run 51274228503 a téléchargé et analysé l'archive (36/42 références de sprites protagonistes trouvées, Sudrasil shiny 0/2), mais son étape de publication a échoué car elle tentait d'ajouter deux fichiers shiny absents. Le workflow sur main utilise maintenant git add -A pour ne plus échouer sur ces fichiers optionnels. Le second run 51274327553 est en cours avec cette correction ; ne pas le relancer. Après succès, lire les rapports pour connaître les six références protagonistes restantes et les candidats de formes 996/998/1012.
 
 ### 44.4 Données de craft et talents Pokémon Z
 
