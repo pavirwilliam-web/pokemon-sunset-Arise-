@@ -73,7 +73,7 @@ jobs:
           PY
           curl --fail --location --retry 3 "https://github.com/uuksu/RPGMakerDecrypter/releases/download/v3.0.4/RPGMakerDecrypter-cli" -o /tmp/pokemon-royal/RPGMakerDecrypter-cli
           chmod +x /tmp/pokemon-royal/RPGMakerDecrypter-cli
-          /tmp/pokemon-royal/RPGMakerDecrypter-cli /tmp/pokemon-royal/package/Game.rgssad --recreate-project --output=/tmp/pokemon-royal/decrypted
+          /tmp/pokemon-royal/RPGMakerDecrypter-cli /tmp/pokemon-royal/package/Game.rgssad --reconstruct-project --output=/tmp/pokemon-royal/decrypted
 
       - name: Extract and catalogue interface resources
         run: |
