@@ -1,6 +1,6 @@
 # Pokémon Royal — extraction des interfaces depuis Game.rgssad
 
-Date : 23 décembre 2026
+Date : 23 décembre 2026 — workflow de déchiffrement corrigé et relancé
 
 ## Constat
 
