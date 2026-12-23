@@ -109,11 +109,11 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add assets/audio/sfx/kenney-impact bibliotheque/07_AUDIO/fichiers/sfx/kenney-impact bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md
           if git diff --cached --quiet; then
             echo "No Kenney Impact Sounds changes to commit."
             exit 0
           fi
           git commit -m "assets(audio): import Kenney Impact Sounds CC0"
+          git pull --rebase origin main
           git push origin HEAD:main
