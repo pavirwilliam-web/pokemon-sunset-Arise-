@@ -181,3 +181,5 @@ jobs:
           git commit -m "assets(audio): import DPPT soundtrack FLAC files"
           git pull --rebase origin main
           git push origin HEAD:main
+
+# Trigger the corrected import workflow after fixing the library copy destination.
