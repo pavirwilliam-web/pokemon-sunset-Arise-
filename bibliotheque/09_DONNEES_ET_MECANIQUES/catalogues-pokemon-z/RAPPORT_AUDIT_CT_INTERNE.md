@@ -6,11 +6,11 @@
 - tm_items : **108**
 - unique_tm_numbers : **108**
 - move_definitions : **730**
-- compatibility_sections_raw : **26811**
+- compatibility_sections_raw : **114**
 - unique_moves_with_compatibility : **114**
+- compatibility_pairs : **26811**
 - pokemon_sections : **1018**
 - unique_pokemon_keys : **1018**
-- total_tm_compatibility_pairs : **26802**
 
 ## CT déclarées dans items.txt
 
