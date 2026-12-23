@@ -1,0 +1,174 @@
+name: Stage Pokemon Royal interface resources
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "Lien direct vers l'archive ZIP de Pokémon Royal (pas la page de téléchargement)"
+        required: true
+        type: string
+      source_sha256:
+        description: "SHA-256 exact de l'archive ZIP"
+        required: true
+        type: string
+      permission_confirmed:
+        description: "Confirmez que Skyflyer a autorisé la copie, modification et republication des ressources dans le dépôt public et les builds web/Android"
+        required: true
+        type: choice
+        options:
+          - "NO"
+          - "YES"
+      permission_evidence:
+        description: "URL ou référence précise de la preuve d'autorisation (message, e-mail, conditions)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pokemon-royal-interface-stage
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: ${{ inputs.permission_confirmed == 'YES' && inputs.permission_evidence != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validate authorization input and archive checksum
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          SOURCE_SHA256: ${{ inputs.source_sha256 }}
+          PERMISSION_EVIDENCE: ${{ inputs.permission_evidence }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_URL" == https://* ]] || { echo "Le lien source doit utiliser HTTPS."; exit 1; }
+          [[ "$SOURCE_SHA256" =~ ^[a-fA-F0-9]{64}$ ]] || { echo "SHA-256 invalide."; exit 1; }
+          [[ -n "$PERMISSION_EVIDENCE" ]] || { echo "Référence d'autorisation obligatoire."; exit 1; }
+
+      - name: Download source archive
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          EXPECTED_SHA256: ${{ inputs.source_sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pokemon-royal
+          curl --fail --location --retry 3 --retry-delay 2 --max-filesize 2147483648 \
+            "$SOURCE_URL" -o /tmp/pokemon-royal/source.zip
+          echo "$EXPECTED_SHA256  /tmp/pokemon-royal/source.zip" | sha256sum --check -
+
+      - name: Extract interface-only candidate files
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          SOURCE_SHA256: ${{ inputs.source_sha256 }}
+          PERMISSION_EVIDENCE: ${{ inputs.permission_evidence }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, shutil, zipfile
+          from pathlib import Path, PurePosixPath
+
+          archive = Path("/tmp/pokemon-royal/source.zip")
+          stage = Path("assets/ui/pokemon-royal/staging")
+          mirror = Path("bibliotheque/03_INTERFACE/fichiers/pokemon-royal/staging")
+          if stage.exists() or mirror.exists():
+              raise SystemExit("Le dossier de staging existe déjà : aucun écrasement autorisé.")
+          stage.mkdir(parents=True)
+          mirror.mkdir(parents=True)
+
+          wanted = {
+              ("graphics", "pictures"): "Graphics/Pictures",
+              ("graphics", "windowskins"): "Graphics/Windowskins",
+              ("graphics", "transitions"): "Graphics/Transitions",
+              ("graphics", "icons"): "Graphics/Icons",
+              ("fonts",): "Fonts",
+          }
+          allowed = []
+          rejected = []
+          seen = set()
+
+          with zipfile.ZipFile(archive) as zf:
+              for info in zf.infolist():
+                  if info.is_dir():
+                      continue
+                  raw = info.filename.replace("\\", "/")
+                  path = PurePosixPath(raw)
+                  if path.is_absolute() or ".." in path.parts:
+                      rejected.append({"path": raw, "reason": "unsafe_path"})
+                      continue
+                  parts = list(path.parts)
+                  lower = [p.lower() for p in parts]
+                  selected = None
+                  for key, canonical in wanted.items():
+                      for i in range(len(parts) - len(key) + 1):
+                          if tuple(lower[i:i+len(key)]) == key:
+                              selected = (canonical, parts[i+len(key):])
+                              break
+                      if selected:
+                          break
+                  if not selected or not selected[1]:
+                      rejected.append({"path": raw, "reason": "outside_interface_scope"})
+                      continue
+                  canonical, tail = selected
+                  relative = PurePosixPath(canonical, *tail)
+                  rel = relative.as_posix()
+                  if rel in seen:
+                      raise SystemExit(f"Chemin dupliqué dans l'archive : {rel}")
+                  seen.add(rel)
+                  target = stage.joinpath(*relative.parts)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with zf.open(info) as src, target.open("xb") as dst:
+                      shutil.copyfileobj(src, dst)
+                  digest = hashlib.sha256(target.read_bytes()).hexdigest()
+                  allowed.append({"source_path": raw, "staged_path": str(target), "library_path": str(mirror.joinpath(*relative.parts)), "size": target.stat().st_size, "sha256": digest})
+
+          if not allowed:
+              raise SystemExit("Aucune ressource d'interface reconnue dans l'archive.")
+          for item in allowed:
+              source = Path(item["staged_path"])
+              destination = mirror / PurePosixPath(item["staged_path"]).relative_to(stage)
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, destination)
+              if hashlib.sha256(source.read_bytes()).hexdigest() != hashlib.sha256(destination.read_bytes()).hexdigest():
+                  raise SystemExit(f"Échec de vérification du miroir : {destination}")
+
+          manifest = {
+              "source_project": "Pokémon Royal",
+              "creator": "Skyflyer / Sky Fangames",
+              "source_url": os.environ["SOURCE_URL"],
+              "source_archive_sha256": os.environ["SOURCE_SHA256"].lower(),
+              "permission_confirmed_by_repository_owner": True,
+              "permission_evidence_reference": os.environ["PERMISSION_EVIDENCE"],
+              "scope": ["Graphics/Pictures", "Graphics/Windowskins", "Graphics/Transitions", "Graphics/Icons", "Fonts"],
+              "mode": "staging_only_no_replacement",
+              "files": allowed,
+              "excluded_archive_entries": rejected,
+              "file_count": len(allowed)
+          }
+          (stage / "POKEMON_ROYAL_INTERFACE_MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+          (stage / "README.md").write_text(
+              "# Pokémon Royal — ressources d'interface candidates\\n\\n"
+              "Fichiers extraits de l'archive fournie, limités aux dossiers Pictures, Windowskins, Transitions, Icons et Fonts. "
+              "Ils sont conservés en staging et ne remplacent aucune interface existante.\\n\\n"
+              f"- Créateur : Skyflyer / Sky Fangames\\n- Archive SHA-256 : {manifest['source_archive_sha256']}\\n"
+              f"- Fichiers copiés : {len(allowed)}\\n- Preuve d'autorisation déclarée : {manifest['permission_evidence_reference']}\\n",
+              encoding="utf-8"
+          )
+          print(f"Fichiers d'interface candidats : {len(allowed)}")
+          print(f"Entrées d'archive ignorées : {len(rejected)}")
+          PY
+
+      - name: Commit staged candidates
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ui/pokemon-royal/staging bibliotheque/03_INTERFACE/fichiers/pokemon-royal/staging
+          git diff --cached --quiet && { echo "Aucun nouveau fichier à committer."; exit 1; }
+          git commit -m "Stage Pokémon Royal interface candidates"
+          git push origin HEAD:main
