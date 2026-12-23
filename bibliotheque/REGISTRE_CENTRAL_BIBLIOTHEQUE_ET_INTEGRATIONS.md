@@ -189,3 +189,26 @@ Les runs `51274070230` et `51274044624` se sont terminés sans importer ces GIF 
 7. Actualiser ce registre après chaque lot importé ; les anciens manifestes historiques doivent être clairement datés et ne pas être présentés comme des totaux actuels.
 
 **État opérationnel au relevé du 23 décembre 2026 :** extraction Pokémon Royal terminée et documentée (1 173 fichiers). Les imports audio HGSS et DPPT ont téléchargé/préparé leurs fichiers, mais leurs commits ont rencontré ou rencontrent encore des conflits de publication Git ; ces fichiers ne sont pas comptés comme intégrés tant que les chemins ne sont pas vérifiés sur `main`. Les lacunes listées ci-dessus restent à récupérer ou à clarifier.
+
+
+## 10. Mise à jour du 24 décembre 2026 — environnements de combat
+
+Après le relevé du 23 décembre, la bibliothèque a reçu **401 fichiers physiques** de fonds et sols de combat dans `04_TILESETS/fichiers/environnements-combat/` :
+
+- 149 fonds Pokémon Z ;
+- 154 fichiers Re:Union DX `Graphics/Battlebacks/`, hors sous-dossier `unused/` ;
+- 98 PNG Re:Union DX EBDX `Graphics/EBDX/Battlebacks/`.
+
+### Réconciliation de l'ancien total de 402
+
+L'arborescence EBDX contient 99 fichiers, mais l'un d'eux est `EBDX/Battlebacks/battlebg/Test.gif`, un fichier de test. Il n'est pas retenu dans la bibliothèque. Le lot retenu est donc bien de 401 fichiers : 149 + 154 + 98. L'écart historique de 402 à 401 est expliqué ; aucune ressource de fond/sol retenue n'est manquante.
+
+Le fichier `Teracristal.png` fait partie des 98 PNG EBDX conservés. Son original est intact et sa copie pourra servir de base visuelle aux antres de Méga Férox, conformément à la décision du propriétaire.
+
+### Vérification des copies
+
+Les 401 entrées de la bibliothèque ont été créées en réutilisant les blobs Git exacts des fichiers source. Le contrôle de l'arborescence après commit donne 401/401 fichiers, zéro manquant et zéro différence de blob. Les originaux sous `assets/` n'ont pas été modifiés.
+
+Le manifeste détaillé est [ENVIRONNEMENTS_COMBAT_IMPORT.json](04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json). Le total physique connu passe de 32 902 à **33 303 fichiers**. L'ancien manifeste SHA-256 global de 32 902 entrées reste un instantané antérieur ; les 401 nouveaux fichiers sont documentés dans leur manifeste complémentaire avec les SHA Git des blobs source.
+
+Cette étape concerne uniquement le remplissage et le classement physique de la bibliothèque. L'audit visuel détaillé et toute conception ou intégration restent distincts.
