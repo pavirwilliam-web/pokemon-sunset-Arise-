@@ -1,12 +1,14 @@
 # Audit visuel préliminaire — environnements de combat
 
+> **Mise à jour du 24 décembre 2026 :** les copies physiques sont maintenant centralisées dans `bibliotheque/04_TILESETS/fichiers/environnements-combat/`. Le total retenu est de **401 fichiers** ; l'ancien total de 402 comptait `Test.gif`, qui reste dans la source Re:Union DX comme animation de test et n'est pas importé. Le présent audit est conservé comme relevé visuel préliminaire, sans promotion automatique de ressources.
+
 Date : 23 décembre 2026  
 Projet : Pokémon Sunset Arise  
 Branche : `main`
 
 ## Résultat du contrôle physique
 
-Les copies physiques sont présentes et non vides dans la bibliothèque. L'inventaire vérifié contient 402 fichiers sélectionnés :
+Les copies physiques sont présentes et non vides dans la bibliothèque 04_TILESETS. Le lot sélectionné contient 401 fichiers :
 
 | Famille | Nombre |
 |---|---:|
@@ -15,9 +17,9 @@ Les copies physiques sont présentes et non vides dans la bibliothèque. L'inven
 | EBDX — textures de base | 4 |
 | EBDX — dossier battlebg | 26 |
 | EBDX — éléments | 69 |
-| **Total** | **402** |
+| **Total** | **401** |
 
-Ce total est un décompte de fichiers, pas un décompte de compositions finales. `Teracristal.png` est une référence spéciale hors combat actif ; `Test.gif` est une animation de test en révision.
+Ce total est un décompte de fichiers, pas un décompte de compositions finales. `Teracristal.png` est conservé comme référence spéciale pour les antres de Méga Férox ; `Test.gif` est exclu du lot importé comme animation de test.
 
 ## Échantillons visuellement inspectés
 
