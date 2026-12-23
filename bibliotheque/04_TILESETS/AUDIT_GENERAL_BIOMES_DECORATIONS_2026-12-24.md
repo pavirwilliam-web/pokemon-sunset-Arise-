@@ -1,0 +1,133 @@
+# Audit général des biomes et décorations — 24/12/2026
+
+## Objet
+
+Ce document lance le classement des éléments de décoration et des tilesets selon les biomes retenus pour Pokémon Sunset Arise, puis recense les thèmes environnementaux présents dans la bibliothèque mais pas encore retenus dans le jeu.
+
+## Biomes retenus pour le jeu
+
+1. Neige / enneigé
+2. Montagneux
+3. Automnal
+4. Jungle
+5. Désertique
+
+Les dossiers correspondants sont :
+- `environnements/enneige/`
+- `environnements/montagne/`
+- `environnements/automnal/`
+- `environnements/jungle/`
+- `environnements/desertique/`
+
+Chaque dossier contient désormais un premier index de ressources candidates et leurs chemins source. Ce classement est préliminaire : les noms de fichiers permettent de repérer les candidats, mais ne remplacent pas l'inspection visuelle des sprites, des palettes, des dimensions et des grilles.
+
+## Premier relevé des ressources
+
+L'index Re:Union DX `REUNION_DX_IMPORT_INDEX.csv` recense 569 ressources réparties ainsi :
+
+| Famille source | Nombre | Utilité pour l'audit des biomes |
+|---|---:|---|
+| Autotiles | 195 | Sols, eau, sable, neige, roches, végétation et transitions |
+| Tilesets | 155 | Principaux ensembles de décors et environnements |
+| EBDX | 163 | Transitions et visuels de combat ; à exclure du classement des biomes de carte |
+| MODTS | 18 | Fonds et panoramas, à examiner séparément |
+| Fogs | 8 | Brouillards/ambiances, pas des tilesets |
+| Pokemon | 18 | Icônes et empreintes, hors décoration de carte |
+| Pictures | 5 | Images diverses, hors tilesets de monde |
+| Transitions | 7 | Transitions d'écran, hors décoration de carte |
+
+L'audit doit donc se concentrer en priorité sur les 155 tilesets, les 195 autotiles et les éléments de décor de `Graphics/Characters`. Les 163 ressources EBDX ne doivent pas être confondues avec des décors de carte.
+
+## État des cinq biomes retenus
+
+### Neige
+Candidats explicites repérés :
+- Re:Union DX : `Crystal - ice path.png`, `Route 216.png`, `SNOOOW.png`, `SNOOOW-assets/SNOOOW.png`, `SNow.png`, `Snow Event.png`, `snowtileset.png`.
+- Pokémon Z : `ExteriorInvierno.png`, `ExteriorInvierno2.png`, `ExteriorInvierno3.png`, `ExteriorInvierno4.png`.
+- Autotiles : `Snow cave floor.png`, `Snow cave highlight.png`, `Snow cave ice border.png`, `snow grass.png`.
+Voir `environnements/enneige/README.md`.
+
+### Montagneux
+Candidats rocheux/relief repérés :
+- Re:Union DX : `Arene_roche.png`, `Caves.png`, `grottes_1.png` à `grottes_7.png`, `pilier_celeste.png`, `pillier_celeste.png`, `tileset_tour_celeste.png`, `hoenncavetiles1.png`, `hoenncavetiles2.png`, `Pokemon-Tilesets-Meteor Cave a.png`.
+- Autotiles rocheux à examiner : `Gravel.png`, `Water rock.png`, `White path.png`.
+Attention : grottes, cavernes et volcans sont des thèmes distincts ; ne pas les classer automatiquement comme montagne.
+Voir `environnements/montagne/README.md`.
+
+### Automnal
+Candidats explicites :
+- Pokémon Z : `ExteriorOtono.png`, `ExteriorOtono2.png`, `ExteriorOtono3.png`.
+- Re:Union DX : `haunted_woods_by_ekat99_deof84x-fullview2.png` (forêt sombre, à confirmer comme automnale).
+- Fogs de forêt : `FViridian_Forest.png`, `Viridian Forest.png` (ambiances, pas tilesets).
+Voir `environnements/automnal/README.md`.
+
+### Jungle
+Aucun tileset du premier relevé ne porte un nom explicite de jungle. Candidats génériques à inspecter visuellement : `hoenn_tiles.png`, `hoenn_2.png`, `hoenn inner.png`, `GEN III TILESET.png`, `Outside.png`, `Custom Outside tileset.png`, `Custom_Outside_tileset.png`, `Unys.png`.
+Les arbres tropicaux, palmiers, grandes feuilles, lianes, fougères, racines et fleurs exotiques doivent être recherchés dans les sprites de décoration.
+Voir `environnements/jungle/README.md`.
+
+### Désertique
+Candidats proches :
+- Tilesets égyptiens : `Pokemon-Tilesets-Egypt001.png`, `Pokemon-Tilesets-Egypt001 (1).png` (à confirmer comme désert naturel plutôt que décor antique).
+- Autotiles : `Sand.png`, `Sand shore.png`, `Brown cave sand.png`.
+Un sol sableux seul ne constitue pas un biome désertique complet. Rechercher dunes, cactus, oasis, rochers secs, ruines ensablées et végétation adaptée.
+Voir `environnements/desertique/README.md`.
+
+## Biomes déjà prévus dans la bibliothèque mais non retenus dans la liste actuelle du jeu
+
+Ces dossiers existaient déjà dans la taxonomie de la bibliothèque. Ils sont conservés comme **biomes candidats / réserves de ressources** :
+
+| Biome candidat | Dossier existant | Indice actuel |
+|---|---|---|
+| Aquatique | `environnements/aquatique/` | Eau, rivières, cascades, milieux submergés |
+| Côtier | `environnements/cotier/` | Plages, rivages, ports et zones littorales |
+| Marais | `environnements/marais/` | Catégorie créée, présence de ressources spécifiques à confirmer |
+| Tempéré | `environnements/tempere/` | Environnements génériques/verdoyants non rattachés aux quatre biomes précédents |
+
+## Autres thèmes environnementaux présents dans les ressources
+
+Ces thèmes apparaissent dans les noms de fichiers ou dans les familles d'autotiles/tilesets. Ils ne sont pas encore définis comme biomes du jeu et doivent rester dans l'audit jusqu'à décision ultérieure.
+
+| Thème supplémentaire | Exemples de ressources repérées | Traitement |
+|---|---|---|
+| Grottes / cavernes | `Caves.png`, `grottes_1.png` à `grottes_7.png`, `aqua_cave.png`, `flare_cave.png`, `getho_cave.png`, `helio_cave.png`, `magma_cave.png`, `plasme_cave.png`, `rocket_cave.png`, autotiles de sols de grotte | Environnement souterrain distinct ; à subdiviser par roche, glace, eau ou lave |
+| Volcanique / lave | `magma_cave.png`, `flare_cave.png`, `GSC_lava_*.png`, `lava_autotile_by_dormdude.png`, `flamee.png`, `flames.png` | Thème candidat distinct du désert et de la montagne |
+| Sous-marin | `Underwater.png`, `Sea deep.png`, `Seaweed dark.png`, `underwater_seaweed_1.png`, `underwater_seaweed_2.png`, `Water_Tiles_*.png` | Environnement aquatique spécialisé |
+| Littoral / plage | `Beach_tile*.png`, `Plage.png`, `Sand shore.png`, `Boat.png`, `Boat2.png`, `embarcadere.png`, `Harbour interior.png` | À rattacher au biome côtier candidat |
+| Ruines / souterrain artificiel | `Ruins interior.png`, `Underground path.png`, `Pokemon-Tilesets-PokemonTowerB.png`, `Graveyard tower interior.png`, `prison.png` | Environnement construit, pas un biome naturel |
+| Céleste / nuages / altitude | `pilier_celeste.png`, `pillier_celeste.png`, `tileset_tour_celeste.png`, autotiles `autotil nuage_*`, `autotils_nuage_*`, `Pokemon Autotile Clouds*.png` | Thème spécial à étudier ; certains éléments peuvent aussi servir en montagne |
+| Forêt sombre | `haunted_woods_by_ekat99_deof84x-fullview2.png`, `FViridian_Forest.png`, `Viridian Forest.png` | Peut enrichir forêt automnale/jungle selon l'apparence réelle |
+| Urbain / villages / bâtiments | `tileset_ville_*.png`, `tileset_village_firmament.png`, `tileset_maisons_centres_boutiques.png`, intérieurs de boutiques, centres, arènes et bâtiments | Catégorie d'environnement construit, à garder séparée des biomes |
+| Égypte / antique aride | `Pokemon-Tilesets-Egypt001*.png` | Candidat désertique et/ou ruines ; inspection nécessaire |
+
+## Décorations de carte à auditer séparément
+
+Les décorations ne se limitent pas aux fichiers rangés dans `Graphics/Tilesets`. La bibliothèque source comprend aussi `assets/reunion-dx/library/Graphics/Characters/`, qui contient notamment des objets de carte et des éléments naturels. Le premier relevé repère entre autres :
+- `Object tree 1.png`, `Object tree 2.png`
+- `Object rock.png`, `Object boulder.png`
+- `Water-Tree.png`, `Water-Tree_transparent.png`
+- de nombreux fichiers `berrytree*.png`
+
+Ces éléments ne doivent pas être affectés à un biome sur la seule base de leur nom. Il faut inspecter leur apparence (essence d'arbre, feuillage, couleur, saison, présence d'eau, roche, etc.) puis les classer. Les sprites de Pokémon et de personnages ne sont pas des décorations de biome.
+
+## Méthode de classement et règles de conservation
+
+1. Repérer les candidats par les noms, chemins et familles de ressources.
+2. Inspecter les images avant toute affectation définitive : apparence, palette, dimensions, taille des cases, transparence et éventuelles animations.
+3. Classer les éléments décoratifs dans le biome le plus adapté ; signaler les ressources polyvalentes dans plusieurs index sans dupliquer le binaire.
+4. Conserver les originaux dans leur bibliothèque source (`assets/`). Les dossiers de `bibliotheque/04_TILESETS/environnements/` servent d'index de classement tant qu'une décision de déplacement physique n'a pas été prise.
+5. Ne pas promouvoir une ressource dont la provenance ou la licence est incertaine.
+6. Garder les biomes non retenus dans un inventaire séparé pour une décision future.
+
+## Limites de ce premier audit
+
+- Le relevé des 569 ressources Re:Union DX est un inventaire de chemins, pas une inspection visuelle complète.
+- Les 155 tilesets ont été filtrés par nom pour établir les premières pistes ; les candidats jungle et désertique sont particulièrement à confirmer.
+- Les 195 autotiles doivent être parcourus par famille pour isoler les sols et décorations de chaque biome.
+- Le dossier `Graphics/Characters` dépasse la première page de l'API GitHub et contient de nombreux sprites ; son inventaire exhaustif et son classement visuel restent à faire.
+- Les ressources Pokémon Z World (210 fichiers déjà audités physiquement) doivent être croisées avec ce classement sans recopier les binaires.
+- Aucun fichier graphique n'a été déplacé, renommé, modifié ou converti pendant ce premier classement documentaire.
+
+## Prochaine étape
+
+Poursuivre par l'inspection visuelle et l'inventaire des décorations dans `Graphics/Characters`, puis compléter les cinq index de biomes retenus avec des références vérifiées. Ensuite, finaliser la liste des biomes candidats non retenus et leurs ressources, sans les intégrer au jeu avant décision.
