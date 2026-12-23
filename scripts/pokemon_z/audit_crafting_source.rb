@@ -1,5 +1,6 @@
 require "zlib"
 require "json"
+require "csv"
 require "fileutils"
 
 source = "work/pokemon-z/craft-audit/Scripts.rxdata"
@@ -103,17 +104,45 @@ ingredient_lines = item_lines.each_with_index.filter_map do |line, index|
 end
 
 # Resolve item constants used by the runtime craft code against PBS items.txt.
+# Pokémon Z PBS items.txt is a CSV table: ID, internal name, display name, ...
 pbs_item_names = {}
-current_item = nil
 item_lines.each do |line|
-  if line =~ /^\[([A-Z0-9_]+)\]/i
-    current_item = $1
-  elsif current_item && line =~ /^Name\s*=\s*(.+)$/i
-    pbs_item_names[current_item] = $1.strip
-  end
+  fields = CSV.parse_line(line)
+  next unless fields && fields.length >= 3
+  internal = fields[1].to_s.strip
+  display = fields[2].to_s.strip
+  pbs_item_names[internal] = display unless internal.empty?
 end
+
 craft_item_catalog = craft_item_refs.map do |internal|
   { "internal_name" => internal, "display_name" => pbs_item_names[internal] }
+end
+
+# Convert the 50 stock.push recipe declarations into structured, named records.
+craft_recipes = []
+recipe_code = craft_runtime_methods.dig("pbItemCrafter", "code") || []
+current_recipe = nil
+recipe_code.each_with_index do |line, index|
+  if match = line.match(/if \$game_variables\[RECETAS_CRAFTEO\]\s*>=\s*(\d+)/)
+    current_recipe = {
+      "unlock_value" => match[1].to_i,
+      "source_line" => index + craft_runtime_methods.dig("pbItemCrafter", "start_line").to_i,
+      "output_internal_name" => nil,
+      "ingredients" => []
+    }
+  elsif current_recipe && (match = line.match(/stock\.push\(\[:([A-Za-z0-9_]+),\[/))
+    current_recipe["output_internal_name"] = match[1]
+  elsif current_recipe && (match = line.match(/:([A-Z][A-Z0-9_]*),\s*(\d+)/))
+    current_recipe["ingredients"] << {
+      "internal_name" => match[1],
+      "display_name" => pbs_item_names[match[1]],
+      "quantity" => match[2].to_i
+    }
+  elsif current_recipe && line.strip == "end" && current_recipe["output_internal_name"]
+    current_recipe["output_display_name"] = pbs_item_names[current_recipe["output_internal_name"]]
+    craft_recipes << current_recipe
+    current_recipe = nil
+  end
 end
 
 berry_path = File.join(output_dir, "berryplants.txt")
@@ -129,6 +158,8 @@ payload = {
   "craft_runtime_methods" => craft_runtime_methods,
   "craft_structural_lines" => craft_structural_lines,
   "craft_item_constants" => craft_item_catalog,
+  "craft_recipes" => craft_recipes,
+  "craft_recipe_count" => craft_recipes.length,
   "raw_scripts_committed" => false,
   "limitations" => [
     "Keyword matches identify candidate script sections; they do not by themselves prove runtime behavior.",
@@ -147,6 +178,7 @@ md << "- Entrées de culture de baies : #{berry_count}"
 md << "- Le fichier brut Scripts.rxdata n'est pas ajouté au dépôt."
 md << "- Méthodes runtime de craft ciblées : #{craft_runtime_methods.keys.join(", ")}."
 md << "- Constantes d'objets citées par le script : #{craft_item_catalog.length}."
+md << "- Recettes structurées extraites : #{craft_recipes.length}."
 md << ""
 md << "## Scripts candidats"
 results.each do |script|
@@ -157,6 +189,15 @@ results.each do |script|
   end
   md << ""
 end
+md << "## Recettes structurées et noms PBS"
+craft_recipes.each do |recipe|
+  ingredients = recipe["ingredients"].map do |ingredient|
+    "#{ingredient["quantity"]} x #{ingredient["display_name"] || ingredient["internal_name"]}"
+  end
+  md << "- Déblocage #{recipe["unlock_value"]} — **#{recipe["output_display_name"] || recipe["output_internal_name"]}** : #{ingredients.join(" + ")} (ligne #{recipe["source_line"]})."
+end
+md << ""
+
 md << "## Code complet des méthodes du système de craft"
 craft_runtime_methods.each do |method_name, method_data|
   md << "### #{method_name} (lignes #{method_data["start_line"]}–#{method_data["end_line"]})"
