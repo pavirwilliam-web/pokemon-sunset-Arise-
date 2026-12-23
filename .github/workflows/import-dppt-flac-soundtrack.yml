@@ -1,0 +1,184 @@
+name: Import Pokémon Diamond / Pearl / Platinum FLAC soundtrack
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/import-dppt-flac-soundtrack.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dppt-flac-soundtrack-import
+  cancel-in-progress: false
+
+jobs:
+  import-dppt-flac:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Retrieve every FLAC file listed in the Archive.org item
+        env:
+          IA_IDENTIFIER: pkmn-dppt-soundtrack
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import time
+          from pathlib import Path, PurePosixPath
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+
+          identifier = os.environ["IA_IDENTIFIER"]
+          metadata_url = f"https://archive.org/metadata/{identifier}"
+          headers = {"User-Agent": "PokemonSunsetArise-resource-import/1.0"}
+
+          def get_json(url):
+              last_error = None
+              for attempt in range(5):
+                  try:
+                      request = Request(url, headers=headers)
+                      with urlopen(request, timeout=90) as response:
+                          return json.loads(response.read().decode("utf-8"))
+                  except Exception as exc:
+                      last_error = exc
+                      time.sleep(3 * (attempt + 1))
+              raise RuntimeError(f"Archive.org metadata request failed: {last_error}")
+
+          metadata = get_json(metadata_url)
+          files = metadata.get("files", [])
+          flac_files = [
+              item for item in files
+              if str(item.get("name", "")).lower().endswith(".flac")
+              and item.get("source") != "metadata"
+          ]
+          if not flac_files:
+              raise SystemExit("No FLAC files were listed in this Archive.org item; nothing was imported.")
+
+          asset_dir = Path("assets/audio/music/pokemon-dppt-soundtrack")
+          library_dir = Path("bibliotheque/07_AUDIO/fichiers/music/pokemon-dppt-soundtrack")
+          for target in (asset_dir, library_dir):
+              if target.exists():
+                  raise SystemExit(f"Refusing to overwrite existing directory: {target}")
+
+          asset_dir.mkdir(parents=True)
+          library_dir.mkdir(parents=True)
+
+          manifest = {
+              "archive_identifier": identifier,
+              "archive_item_url": f"https://archive.org/details/{identifier}",
+              "metadata_api": metadata_url,
+              "permission_basis": "User reports explicit permission for non-commercial use and redistribution in the public project repository.",
+              "use_restriction": "Non-commercial only; retain source attribution and provenance.",
+              "format": "FLAC; source files are not converted or re-encoded.",
+              "files": []
+          }
+
+          total_bytes = 0
+          for item in sorted(flac_files, key=lambda value: value["name"].casefold()):
+              name = str(item["name"])
+              relative = PurePosixPath(name)
+              if relative.is_absolute() or ".." in relative.parts:
+                  raise SystemExit(f"Unsafe path in Archive.org metadata: {name}")
+              destination = asset_dir.joinpath(*relative.parts)
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              encoded_name = quote(name, safe="/")
+              download_url = f"https://archive.org/download/{identifier}/{encoded_name}"
+
+              last_error = None
+              for attempt in range(5):
+                  try:
+                      request = Request(download_url, headers=headers)
+                      with urlopen(request, timeout=180) as response, destination.open("wb") as output:
+                          while True:
+                              chunk = response.read(1024 * 1024)
+                              if not chunk:
+                                  break
+                              output.write(chunk)
+                      if destination.stat().st_size < 4:
+                          raise RuntimeError("Downloaded file is empty or truncated.")
+                      with destination.open("rb") as stream:
+                          if stream.read(4) != b"fLaC":
+                              raise RuntimeError("Downloaded file does not have the FLAC signature.")
+                      last_error = None
+                      break
+                  except Exception as exc:
+                      last_error = exc
+                      destination.unlink(missing_ok=True)
+                      time.sleep(4 * (attempt + 1))
+              if last_error:
+                  raise RuntimeError(f"Could not retrieve {name}: {last_error}")
+
+              digest = hashlib.sha256()
+              with destination.open("rb") as stream:
+                  for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                      digest.update(chunk)
+              size = destination.stat().st_size
+              total_bytes += size
+              manifest["files"].append({
+                  "name": name,
+                  "size_bytes": size,
+                  "sha256": digest.hexdigest(),
+                  "download_url": download_url
+              })
+
+          manifest["file_count"] = len(manifest["files"])
+          manifest["total_size_bytes"] = total_bytes
+          manifest_path = asset_dir / "IMPORT_MANIFEST.json"
+          manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+          import shutil
+          shutil.copytree(asset_dir, library_dir)
+          if len(list(asset_dir.rglob("*.flac"))) != len(flac_files):
+              raise SystemExit("FLAC file count mismatch after download.")
+          if len(list(library_dir.rglob("*.flac"))) != len(flac_files):
+              raise SystemExit("FLAC file count mismatch in the library copy.")
+          for source in asset_dir.rglob("*"):
+              if source.is_file():
+                  counterpart = library_dir / source.relative_to(asset_dir)
+                  if source.read_bytes() != counterpart.read_bytes():
+                      raise SystemExit(f"Asset/library mismatch: {source}")
+
+          print(f"Imported {len(flac_files)} FLAC files ({total_bytes} bytes) unchanged.")
+          PY
+
+      - name: Record source, permission condition and integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > assets/audio/music/pokemon-dppt-soundtrack/PROVENANCE.md <<'EOF'
+          # Pokémon Diamond / Pearl / Platinum soundtrack — FLAC source import
+
+          - Source item: https://archive.org/details/pkmn-dppt-soundtrack
+          - Retrieval method: Internet Archive Metadata API and original item download endpoints.
+          - Included files: every .flac file listed in the item's metadata at workflow execution time.
+          - Audio handling: original FLAC files are retained without conversion, re-encoding or renaming.
+          - Permission basis: the project owner reports having received explicit permission for non-commercial use and redistribution in the public Pokémon Sunset Arise repository.
+          - Restriction: non-commercial use only. No commercial distribution or monetization is authorized by this project record.
+          - Attribution: retain the Archive.org item link and original filenames; consult the item metadata for uploader/creator attribution.
+          - Integrity: IMPORT_MANIFEST.json records each file's byte size, download URL and SHA-256 digest.
+
+          This import records the project owner's stated permission; it is not a claim that Archive.org itself granted rights. Keep any permission evidence and the exact scope of the grant with the project's rights records.
+          EOF
+          cp assets/audio/music/pokemon-dppt-soundtrack/PROVENANCE.md bibliotheque/07_AUDIO/fichiers/music/pokemon-dppt-soundtrack/PROVENANCE.md
+          diff -qr assets/audio/music/pokemon-dppt-soundtrack bibliotheque/07_AUDIO/fichiers/music/pokemon-dppt-soundtrack
+
+      - name: Commit original FLAC files and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/music/pokemon-dppt-soundtrack bibliotheque/07_AUDIO/fichiers/music/pokemon-dppt-soundtrack
+          git commit -m "assets(audio): import DPPT soundtrack FLAC files"
+          git pull --rebase origin main
+          git push origin HEAD:main
