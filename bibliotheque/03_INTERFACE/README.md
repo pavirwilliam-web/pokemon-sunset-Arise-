@@ -15,10 +15,12 @@
 
 1. **Écran titre et démarrage Royal** : conservés dans `archives/pokemon-royal-exclus-titre/`.
 2. **Fonds, bases, sols et plateformes de combat Royal** : conservés dans `archives/pokemon-royal-exclus-combat/`.
-3. **Fonds et sols de combat du jeu** : leur bibliothèque dédiée reste `ENVIRONNEMENTS_COMBAT/`, alimentée par Pokémon Réunion (Re:Union DX) et Pokémon Z.
+3. **Fonds, sols et plateformes de combat du jeu** : ils sont classés dans [la bibliothèque 04_TILESETS](../04_TILESETS/README.md), sous `04_TILESETS/fichiers/environnements-combat/`. Ils ne font pas partie de l'interface utilisateur.
 4. Les scripts, exécutables et données internes du jeu source ne sont pas des ressources graphiques d'interface à intégrer dans la bibliothèque.
 
 Les animations d'attaques, effets de capacités, animations d'état et autres éléments graphiques utilisés pendant les combats ne sont pas exclus automatiquement : ils restent des ressources Royal à classer selon leur rôle. Les animations ne sont pas confondues avec les fonds/sols de combat.
+
+Les anciennes copies Pokémon Z/Re:Union DX des battlebacks ont été retirées de `03_INTERFACE/fichiers/` pour éviter leur double classement. Les 401 fichiers retenus sont rangés dans `04_TILESETS/fichiers/environnements-combat/`. Le GIF de test `Test.gif` est volontairement exclu. Les audits historiques conservés dans `03_INTERFACE/ENVIRONNEMENTS_COMBAT/` documentent l'ancien chantier ; le manifeste actif est `04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json`.
 
 ## Où sont les fichiers ?
 
