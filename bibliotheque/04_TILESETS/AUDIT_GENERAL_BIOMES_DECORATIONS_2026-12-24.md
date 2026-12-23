@@ -232,3 +232,30 @@ Le thème cristallin a déjà été confirmé dans le lot précédent par `cryst
 
 ### Limites
 Ce lot est un échantillon ciblé de l'arborescence Autotiles (213 entrées visibles dans le sous-arbre GitHub à cette date). Il ne constitue pas encore une validation complète des 195 entrées de l'index Re:Union DX : les différences de comptage doivent être réconciliées avant de déclarer l'audit exhaustif. Les autotiles floraux et herbeux sont génériques et ne prouvent pas un biome jungle.
+
+
+## Inspection visuelle des grands tilesets — lot complémentaire
+
+### Biome enneigé
+- `snowtileset.png` : planche de décor enneigé avec arbres couverts de neige, éléments de glace, bâtiments et clôtures. Candidat confirmé.
+- `Crystal - ice path.png` : sol gelé et formations de glace/cristal. Confirmé pour une zone glacée/cristalline.
+- `ExteriorInvierno.png` à `ExteriorInvierno4.png` (Pokémon Z) : quatre grands tilesets extérieurs de famille hivernale. Leur nom et leur planche globale confirment le thème saisonnier ; le relevé détaillé des éléments individuels reste à poursuivre à une échelle lisible.
+
+### Biome automnal
+- `ExteriorOtono.png`, `ExteriorOtono2.png`, `ExteriorOtono3.png` (Pokémon Z) : trois grands tilesets extérieurs de famille automnale. Ils sont conservés comme références principales du biome ; l'inventaire précis de chaque arbre, sol et objet décoratif reste à faire.
+
+### Biome désertique / thème antique
+- `Pokemon-Tilesets-Egypt001.png` : inspection visuelle confirmant des éléments de pierre et d'architecture antique, des statues et des palmiers. Candidat pour une zone désertique/antique, mais pas un désert naturel complet.
+- `Pokemon-Tilesets-Egypt001 (1).png` : variante à comparer pour déterminer les différences et éventuels doublons.
+- `Sand.png` : sable clair confirmé par l'inspection précédente.
+
+### Forêt sombre / hantée
+- `haunted_woods_by_ekat99_deof84x-fullview2.png` : forêt dense, champignons, arbres verts et bleutés, eau, éléments de ruines et constructions. Classée comme forêt hantée/sombre ; **pas comme biome automnal** sans éléments saisonniers orange/rouges/bruns confirmés.
+
+### Corrections de classement
+- `Arene_roche.png` montre une arène de combat rocheuse aménagée (sols, gradins/structures et rochers), pas un tileset de montagne extérieure. Elle est retirée des candidats de montagne naturelle et doit être classée avec les arènes/décors de combat.
+- `magma_cave.png` montre dans l'image inspectée des éléments d'intérieur technologique/futuriste et des motifs de sol sombres/rouges ; ce n'est pas un environnement de lave naturel confirmé malgré son nom. Ne pas le classer comme biome volcanique sur son nom seul.
+- Le biome montagneux reste incomplet : rochers et gravier sont disponibles, mais aucun ensemble complet de falaises, pentes, sommets et sentiers de montagne extérieure n'a encore été confirmé.
+
+### Limites de l'inspection des grands spritesheets
+Les planches Pokémon Z hivernales et automnales dépassent le million d'octets et regroupent de nombreux éléments sur une grande surface. Le thème global est identifiable, mais chaque élément décoratif doit être isolé et examiné avant d'être catalogué individuellement. Ne pas prétendre que toutes les ressources de ces planches ont été classées une à une.
