@@ -13,6 +13,7 @@ LIB_BATTLERS = Path("bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers")
 REPORT = Path("bibliotheque/02_PERSONNAGES/EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.json")
 REPORT_MD = Path("bibliotheque/02_PERSONNAGES/EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.md")
 SUDRASIL_REPORT = Path("bibliotheque/01_POKEMON/EXTRACTION_CIBLEE_SUDRASIL_SHINY.json")
+FORM_REPORT = Path("bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json")
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -77,6 +78,16 @@ with ZipFile(ARCHIVE) as zf:
         asset_target = Path("assets/pokemon-z/pokemon/battlers") / filename
         library_target = LIB_BATTLERS / filename
         sudrasil_rows.append({"filename": filename, "source": info.filename, "asset_path": asset_target.as_posix(), "library_path": library_target.as_posix(), "bytes": len(data), "sha256": sha(data), "asset_status": safe_copy(data, asset_target), "library_status": safe_copy(data, library_target)})
+    form_variant_rows = {}
+    for species_id in (996, 998, 1012):
+        pattern = re.compile(rf"^{species_id}(?:[A-Za-z]*)(?:_[0-9]+[A-Za-z]*)*\\.png$", re.IGNORECASE)
+        found = []
+        for info in zf.infolist():
+            if info.is_dir() or not pattern.fullmatch(Path(info.filename).name):
+                continue
+            data = zf.read(info)
+            found.append({"filename": Path(info.filename).name, "source": info.filename, "bytes": len(data), "sha256": sha(data)})
+        form_variant_rows[str(species_id)] = found
     
 payload = {
     "source_archive": "Pokémon Z v2.19.0",
@@ -85,6 +96,7 @@ payload = {
     "protagonist_assets_unresolved": unresolved,
     "protagonist_assets": rows,
     "sudrasil_shiny_files": sudrasil_rows,
+    "multi_form_source_candidates": form_variant_rows,
     "notes": [
         "Only files explicitly referenced by the six protagonist metadata entries and the two missing Sudrasil shiny battlers are considered.",
         "Ambiguous same-basename matches are not imported; their candidate paths are reported for manual source selection.",
