@@ -56,3 +56,38 @@ Le garde-fou reste actif sur ces nouveaux chemins : si une extraction RGSSAD exi
 Le workflow est maintenant déclenché uniquement à la demande (`workflow_dispatch`). Le déclenchement automatique lors d'une modification du fichier workflow a été retiré : il relançait inutilement le téléchargement avec l'ancienne URL MediaFire connue comme invalide. Le champ `source_url` est désormais obligatoire et aucune URL expirée n'est utilisée par défaut.
 
 La prochaine exécution doit donc être lancée manuellement avec une nouvelle URL officielle valide. Elle écrira dans le nouveau staging `extracted-staging-rgssad`, sans toucher aux 1 173 ressources déjà présentes dans l'ancien staging.
+
+
+## Extraction RGSSAD réussie — 23 décembre 2026, 23 h
+
+Le workflow `51455490174` s'est terminé avec `completed / success`.
+
+- Archive ZIP vérifiée : SHA-256 `451817369816245566e28c84ad078ca8781a863e2711048f49583c56fbd3ba62`.
+- Déchiffrement de `Game.rgssad` et reconstruction du projet : étape réussie.
+- Extraction et catalogage : étape réussie.
+- Commit du staging : étape réussie.
+- 1 173 fichiers d'interface catalogués et copiés en miroir.
+- Les deux emplacements possèdent les mêmes SHA de dossiers pour `Fonts` et `Graphics`, ce qui confirme le miroir Git.
+
+Répartition extraite :
+| Famille | Fichiers |
+|---|---:|
+| Graphics/Animations | 712 |
+| Graphics/Transitions | 189 |
+| Graphics/Pictures | 128 |
+| Graphics/Windowskins | 111 |
+| Graphics/Icons | 16 |
+| Fonts | 17 |
+| **Total** | **1 173** |
+
+Le manifeste contient 10 correspondances de noms liées aux évolutions/formes. Il indique deux sources de polices : le dossier `Fonts` du projet et les polices embarquées dans `Data/Ruby Library 3.3.0/rdoc/generator/template/darkfish/fonts`. Il faudra donc distinguer les polices du jeu de celles de la documentation Ruby avant de choisir une police pour l'interface.
+
+### Chemins confirmés
+
+- Staging : `assets/ui/pokemon-royal/extracted-staging-rgssad/`
+- Miroir bibliothèque : `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/`
+- Manifeste : `assets/ui/pokemon-royal/extracted-staging-rgssad/POKEMON_ROYAL_INTERFACE_MANIFEST.json`
+
+### Limite à conserver dans le suivi
+
+Le workflow a reconstruit le projet dans son espace temporaire, mais ne copie dans le dépôt que les familles d'interface énumérées ci-dessus. Les scripts Ruby et les données du jeu ne sont pas publiés dans le staging. L'analyse des appels réels aux animations reste donc à faire à partir d'une extraction temporaire contrôlée, sans redistribuer le code source Royal. Aucun atlas Phaser ni remplacement de l'interface active n'a été généré.
