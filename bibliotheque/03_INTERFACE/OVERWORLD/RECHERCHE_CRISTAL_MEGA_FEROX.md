@@ -16,8 +16,13 @@ Il ne s'agit pas d'ajouter la mécanique de Téracristallisation au jeu.
 
 - `assets/reunion-dx/library/Graphics/Characters/Terapagos_Stone.png`
 - Dossier : `Graphics/Characters/`, qui contient des sprites de personnages et d'objets/événements utilisés sur les cartes.
-- Statut : **candidat à inspection visuelle**, pas encore identifié comme le cristal d'overworld recherché.
-- Motif : le nom « Terapagos Stone » suggère un objet lié à Terapagos et aux cristaux, mais le nom seul ne suffit pas à confirmer qu'il s'agit du cristal/structure aperçu dans Pokémon Réunion.
+- Résultat de l'inspection visuelle : l'image est une petite icône/sprite de pierre isolé sur une grande toile transparente, pas une grande structure cristalline de carte.
+- Statut : **non retenu comme point d'accès/structure**. À conserver uniquement comme petite ressource d'objet si un besoin distinct apparaît.
+- Les fichiers `TERAPAGOS.png`, `TERAPAGOS_1.png` et `TERAPAGOS_2.png` sont des sprites de Terapagos sous différentes formes/présentations ; ils ne représentent pas le cristal/portail d'overworld recherché.
+
+## Résultat intermédiaire
+
+La première piste liée au nom de Terapagos ne correspond pas au grand cristal/à la structure visible sur la carte que l'on recherche. Il faut donc poursuivre l'examen des planches de tilesets et des sprites d'objets de carte, sans valider un asset uniquement parce que son nom contient « crystal » ou « tera ».
 
 ## Autres pistes dans la bibliothèque
 
