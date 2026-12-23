@@ -6,6 +6,18 @@ from pathlib import Path
 ROOT = Path(".")
 OUT = ROOT / "bibliotheque/01_POKEMON/INDIVIDUELS"
 DEX_MAX = 1025
+
+# PokéSprite Gen 8 uses base species filenames for these alternate-form Pokédex slugs.
+PC_SPRITE_ALIASES = {
+    386: "deoxys", 413: "wormadam", 487: "giratina", 492: "shaymin",
+    550: "basculin", 555: "darmanitan", 592: "frillish", 593: "jellicent",
+    641: "tornadus", 642: "thundurus", 645: "landorus", 647: "keldeo",
+    648: "meloetta", 668: "pyroar", 678: "meowstic", 681: "aegislash",
+    710: "pumpkaboo", 711: "gourgeist", 718: "zygarde", 741: "oricorio",
+    745: "lycanroc", 746: "wishiwashi", 774: "minior", 778: "mimikyu",
+    849: "toxtricity", 875: "eiscue", 876: "indeedee", 877: "morpeko",
+    892: "urshifu", 902: "basculegion", 905: "enamorus",
+}
 SHOWDOWN = ROOT / "assets/pokemon/showdown"
 OVERWORLD = ROOT / "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters"
 PC_ROOT = ROOT / "assets/pokemon/box"
@@ -49,6 +61,7 @@ def main():
         ow = [p for p in overworld if re.match(rf"^{key}(?:[a-z0-9_-]*)?\.png$", Path(p).name, re.I)]
         pc_files = [p for p in pc if p.lower().endswith(".png") and (
             Path(p).stem.lower() == slug or Path(p).stem.lower().startswith(slug + "-") or
+            Path(p).stem.lower() == PC_SPRITE_ALIASES.get(dex, "") or
             Path(p).stem.lower() == key or Path(p).stem.lower().startswith(key + "-")
         )]
         cry = [p for p in cries if Path(p).stem == str(dex)]
