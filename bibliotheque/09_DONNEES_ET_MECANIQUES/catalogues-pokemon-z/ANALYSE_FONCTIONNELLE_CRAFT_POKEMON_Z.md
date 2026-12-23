@@ -81,6 +81,19 @@ L'événement commun `LibroAlquimia` ouvre un manuel pour obtenir des ingrédien
 
 La carte 115 contient des énigmes/recettes culinaires de Zafra utilisant deux baies, avec des effets de soin et des contraintes de couleur. Elles relèvent d'un système de cuisine/concours distinct ; elles ne sont pas automatiquement des recettes du système d'Alchimie Pokémon.
 
+## Progression narrative du compteur 926 — premières correspondances établies
+
+L'audit des pages d'événements a permis de retrouver le fonctionnement concret du compteur :
+
+1. Sur la carte 66, événement 1, la séquence d'introduction (lettre de la professeure Olivier et préparation de la nouvelle partie) affecte la valeur **2** à la variable 926.
+2. Sur la carte 16, le tutoriel d'Olivier affecte ensuite la valeur **3** à cette variable au moment où il annonce la recette de Polvo Explosivo et remet `POLVOBRILLANTE` et `BRASACANDENTE`. Trois variantes de cet événement (événements 16, 25 et 26) portent le même bloc de progression ; elles correspondent à des variantes de scène, pas à trois recettes différentes.
+3. **47 événements de carte distincts** affichent le message « ¡Has encontrado otra página de Alquimia Pokémon! » puis « Tu catálogo de creación se ha ampliado. » et ajoutent exactement 1 à la variable 926.
+
+Les 47 événements de découverte sont localisés sur les cartes :
+`17, 23, 27, 29, 36, 39, 43, 46, 56, 58, 79, 81 (2 événements), 90, 91, 95, 96, 100, 107, 110, 113, 121, 123, 128, 138, 156, 159, 163 (2 événements), 177, 183, 234 (2 événements), 242, 258, 263, 269, 287, 292, 299, 323, 339, 354, 358, 367, 373 et 392`.
+
+Cela établit le mécanisme général : l'introduction initialise le compteur, Olivier donne le premier palier du tutoriel, puis les pages d'Alchimie cachées dans le monde augmentent le compteur une par une. Il reste à associer les 47 événements à leurs noms de lieux lisibles et à vérifier les éventuelles pages ou incréments supplémentaires dans les événements communs, désormais inclus dans l'audit corrigé.
+
 ## Règle de disponibilité des 50 recettes
 
 Le script `pbItemCrafter` confirme que chaque recette est ajoutée au menu lorsque `$game_variables[RECETAS_CRAFTEO]` atteint son seuil :
