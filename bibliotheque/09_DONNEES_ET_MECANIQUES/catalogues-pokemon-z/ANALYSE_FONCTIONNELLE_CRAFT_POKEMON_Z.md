@@ -75,6 +75,18 @@ L'événement commun `LibroAlquimia` ouvre un manuel pour obtenir des ingrédien
 
 La carte 115 contient des énigmes/recettes culinaires de Zafra utilisant deux baies, avec des effets de soin et des contraintes de couleur. Elles relèvent d'un système de cuisine/concours distinct ; elles ne sont pas automatiquement des recettes du système d'Alchimie Pokémon.
 
+## Règle de disponibilité des 50 recettes
+
+Le script `pbItemCrafter` confirme que chaque recette est ajoutée au menu lorsque `$game_variables[RECETAS_CRAFTEO]` atteint son seuil :
+- Poké Ball Casera : seuil 0 ;
+- Amuleto Normal : seuil 1 ;
+- Amuleto Volador : seuil 2 ;
+- Polvo Explosivo : seuil 3 ;
+- Super Ball Casera : seuil 4 ;
+- Llave Mercúrica : seuil 11.
+
+La liste complète des 50 seuils et de leurs ingrédients est dans `RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.json`. Cette règle prouve le fonctionnement du verrouillage dans le menu ; elle ne révèle pas encore les événements narratifs qui font progresser la variable.
+
 ## Ce qui est confirmé et ce qui reste ouvert
 
 ### Confirmé
