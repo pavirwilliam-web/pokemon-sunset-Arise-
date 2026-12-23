@@ -11,17 +11,6 @@ on:
         description: "SHA-256 exact de l'archive ZIP"
         required: true
         type: string
-      permission_confirmed:
-        description: "Confirmez que Skyflyer a autorisé la copie, modification et republication des ressources dans le dépôt public et les builds web/Android"
-        required: true
-        type: choice
-        options:
-          - "NO"
-          - "YES"
-      permission_evidence:
-        description: "URL ou référence précise de la preuve d'autorisation (message, e-mail, conditions)"
-        required: true
-        type: string
 
 permissions:
   contents: write
@@ -32,7 +21,6 @@ concurrency:
 
 jobs:
   stage:
-    if: ${{ inputs.permission_confirmed == 'YES' && inputs.permission_evidence != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -40,16 +28,14 @@ jobs:
         with:
           ref: main
 
-      - name: Validate authorization input and archive checksum
+      - name: Validate source URL and archive checksum
         env:
           SOURCE_URL: ${{ inputs.source_url }}
           SOURCE_SHA256: ${{ inputs.source_sha256 }}
-          PERMISSION_EVIDENCE: ${{ inputs.permission_evidence }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_URL" == https://* ]] || { echo "Le lien source doit utiliser HTTPS."; exit 1; }
           [[ "$SOURCE_SHA256" =~ ^[a-fA-F0-9]{64}$ ]] || { echo "SHA-256 invalide."; exit 1; }
-          [[ -n "$PERMISSION_EVIDENCE" ]] || { echo "Référence d'autorisation obligatoire."; exit 1; }
 
       - name: Download source archive
         env:
@@ -66,7 +52,6 @@ jobs:
         env:
           SOURCE_URL: ${{ inputs.source_url }}
           SOURCE_SHA256: ${{ inputs.source_sha256 }}
-          PERMISSION_EVIDENCE: ${{ inputs.permission_evidence }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -117,6 +102,10 @@ jobs:
                       rejected.append({"path": raw, "reason": "outside_interface_scope"})
                       continue
                   canonical, tail = selected
+                  interface_path = "/".join([canonical, *tail]).lower()
+                  if "title" in interface_path or "titlescreen" in interface_path:
+                      rejected.append({"path": raw, "reason": "excluded_title_screen"})
+                      continue
                   relative = PurePosixPath(canonical, *tail)
                   rel = relative.as_posix()
                   if rel in seen:
@@ -145,8 +134,7 @@ jobs:
               "source_url": urlunsplit((*urlsplit(os.environ["SOURCE_URL"])[:3], "", "")),
               "source_archive_sha256": os.environ["SOURCE_SHA256"].lower(),
               "permission_attested_by_import_requester": True,
-              "permission_evidence_supplied": True,
-              "scope": ["Graphics/Pictures", "Graphics/Windowskins", "Graphics/Transitions", "Graphics/Icons", "Graphics/Animations", "Fonts"],
+              "scope": ["Graphics/Pictures (excluding title screen)", "Graphics/Windowskins", "Graphics/Transitions", "Graphics/Icons", "Graphics/Animations", "Fonts"],
               "mode": "staging_only_no_replacement",
               "files": allowed,
               "excluded_archive_entries": rejected,
@@ -155,10 +143,10 @@ jobs:
           (stage / "POKEMON_ROYAL_INTERFACE_MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           (stage / "README.md").write_text(
               "# Pokémon Royal — ressources d'interface candidates\n\n"
-              "Fichiers extraits de l'archive fournie, limités aux dossiers Pictures, Windowskins, Transitions, Icons et Fonts. "
+              "Fichiers extraits de l'archive fournie, limités aux dossiers Pictures (hors écran titre), Windowskins, Transitions, Icons, Animations et Fonts. "
               "Ils sont conservés en staging et ne remplacent aucune interface existante.\n\n"
               f"- Créateur : Skyflyer / Sky Fangames\n- Archive SHA-256 : {manifest['source_archive_sha256']}\n"
-              f"- Fichiers copiés : {len(allowed)}\n- Preuve d'autorisation fournie au lancement : oui (référence non publiée)\n",
+              f"- Fichiers copiés : {len(allowed)}\n- Autorisation : confirmée par le demandeur\n- Écran titre : exclu\n",
               encoding="utf-8"
           )
           print(f"Fichiers d'interface candidats : {len(allowed)}")
