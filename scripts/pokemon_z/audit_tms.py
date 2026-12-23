@@ -137,11 +137,11 @@ report = {
         "tm_items": len(tm_items),
         "unique_tm_numbers": len(item_tm_numbers),
         "move_definitions": len(moves),
-        "compatibility_sections_raw": len(compat_sections),
+        "compatibility_sections_raw": sum(compat_section_counts.values()),
         "unique_moves_with_compatibility": len(compat_by_move),
+        "compatibility_pairs": len(compat_sections),
         "pokemon_sections": len(species_keys),
         "unique_pokemon_keys": len(species_set),
-        "total_tm_compatibility_pairs": sum(len(v) for v in compat_by_move.values()),
     },
     "checks": {
         "duplicate_tm_numbers": duplicate_tm_numbers,
