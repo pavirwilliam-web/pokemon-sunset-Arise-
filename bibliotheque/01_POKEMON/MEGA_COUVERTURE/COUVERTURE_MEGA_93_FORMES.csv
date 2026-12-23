@@ -1,0 +1,94 @@
+slug,name,era,pc_regular,pc_shiny,pc_regular_path,pc_shiny_path
+venusaur-mega,Venusaur Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/venusaur-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/venusaur-mega.png
+charizard-mega-x,Charizard Mega X,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/charizard-mega-x.png,assets/pokemon/box/pokesprite/gen8/shiny/charizard-mega-x.png
+charizard-mega-y,Charizard Mega Y,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/charizard-mega-y.png,assets/pokemon/box/pokesprite/gen8/shiny/charizard-mega-y.png
+blastoise-mega,Blastoise Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/blastoise-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/blastoise-mega.png
+alakazam-mega,Alakazam Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/alakazam-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/alakazam-mega.png
+gengar-mega,Gengar Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/gengar-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/gengar-mega.png
+kangaskhan-mega,Kangaskhan Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/kangaskhan-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/kangaskhan-mega.png
+pinsir-mega,Pinsir Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/pinsir-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/pinsir-mega.png
+gyarados-mega,Gyarados Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/gyarados-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/gyarados-mega.png
+aerodactyl-mega,Aerodactyl Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/aerodactyl-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/aerodactyl-mega.png
+mewtwo-mega-x,Mewtwo Mega X,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/mewtwo-mega-x.png,assets/pokemon/box/pokesprite/gen8/shiny/mewtwo-mega-x.png
+mewtwo-mega-y,Mewtwo Mega Y,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/mewtwo-mega-y.png,assets/pokemon/box/pokesprite/gen8/shiny/mewtwo-mega-y.png
+ampharos-mega,Ampharos Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/ampharos-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/ampharos-mega.png
+scizor-mega,Scizor Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/scizor-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/scizor-mega.png
+heracross-mega,Heracross Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/heracross-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/heracross-mega.png
+houndoom-mega,Houndoom Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/houndoom-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/houndoom-mega.png
+tyranitar-mega,Tyranitar Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/tyranitar-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/tyranitar-mega.png
+blaziken-mega,Blaziken Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/blaziken-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/blaziken-mega.png
+gardevoir-mega,Gardevoir Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/gardevoir-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/gardevoir-mega.png
+mawile-mega,Mawile Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/mawile-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/mawile-mega.png
+aggron-mega,Aggron Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/aggron-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/aggron-mega.png
+medicham-mega,Medicham Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/medicham-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/medicham-mega.png
+manectric-mega,Manectric Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/manectric-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/manectric-mega.png
+banette-mega,Banette Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/banette-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/banette-mega.png
+absol-mega,Absol Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/absol-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/absol-mega.png
+latias-mega,Latias Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/latias-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/latias-mega.png
+latios-mega,Latios Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/latios-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/latios-mega.png
+garchomp-mega,Garchomp Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/garchomp-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/garchomp-mega.png
+lucario-mega,Lucario Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/lucario-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/lucario-mega.png
+abomasnow-mega,Abomasnow Mega,XY,True,True,assets/pokemon/box/pokesprite/gen8/regular/abomasnow-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/abomasnow-mega.png
+beedrill-mega,Beedrill Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/beedrill-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/beedrill-mega.png
+pidgeot-mega,Pidgeot Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/pidgeot-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/pidgeot-mega.png
+slowbro-mega,Slowbro Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/slowbro-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/slowbro-mega.png
+steelix-mega,Steelix Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/steelix-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/steelix-mega.png
+sceptile-mega,Sceptile Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/sceptile-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/sceptile-mega.png
+swampert-mega,Swampert Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/swampert-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/swampert-mega.png
+sableye-mega,Sableye Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/sableye-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/sableye-mega.png
+sharpedo-mega,Sharpedo Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/sharpedo-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/sharpedo-mega.png
+camerupt-mega,Camerupt Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/camerupt-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/camerupt-mega.png
+altaria-mega,Altaria Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/altaria-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/altaria-mega.png
+glalie-mega,Glalie Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/glalie-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/glalie-mega.png
+salamence-mega,Salamence Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/salamence-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/salamence-mega.png
+metagross-mega,Metagross Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/metagross-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/metagross-mega.png
+rayquaza-mega,Rayquaza Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/rayquaza-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/rayquaza-mega.png
+lopunny-mega,Lopunny Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/lopunny-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/lopunny-mega.png
+gallade-mega,Gallade Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/gallade-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/gallade-mega.png
+audino-mega,Audino Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/audino-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/audino-mega.png
+diancie-mega,Diancie Mega,ORAS,True,True,assets/pokemon/box/pokesprite/gen8/regular/diancie-mega.png,assets/pokemon/box/pokesprite/gen8/shiny/diancie-mega.png
+clefable-mega,Clefable Mega,ZA,False,False,,
+victreebel-mega,Victreebel Mega,ZA,False,False,,
+starmie-mega,Starmie Mega,ZA,False,False,,
+dragonite-mega,Dragonite Mega,ZA,False,False,,
+meganium-mega,Meganium Mega,ZA,False,False,,
+feraligatr-mega,Feraligatr Mega,ZA,False,False,,
+skarmory-mega,Skarmory Mega,ZA,False,False,,
+froslass-mega,Froslass Mega,ZA,False,False,,
+emboar-mega,Emboar Mega,ZA,False,False,,
+excadrill-mega,Excadrill Mega,ZA,False,False,,
+scolipede-mega,Scolipede Mega,ZA,False,False,,
+scrafty-mega,Scrafty Mega,ZA,False,False,,
+eelektross-mega,Eelektross Mega,ZA,False,False,,
+chandelure-mega,Chandelure Mega,ZA,False,False,,
+chesnaught-mega,Chesnaught Mega,ZA,False,False,,
+delphox-mega,Delphox Mega,ZA,False,False,,
+greninja-mega,Greninja Mega,ZA,False,False,,
+pyroar-mega,Pyroar Mega,ZA,False,False,,
+floette-eternal-mega,Floette Eternal Mega,ZA,False,False,,
+malamar-mega,Malamar Mega,ZA,False,False,,
+barbaracle-mega,Barbaracle Mega,ZA,False,False,,
+dragalge-mega,Dragalge Mega,ZA,False,False,,
+hawlucha-mega,Hawlucha Mega,ZA,False,False,,
+zygarde-complete-mega,Zygarde Complete Mega,ZA,False,False,,
+drampa-mega,Drampa Mega,ZA,False,False,,
+falinks-mega,Falinks Mega,ZA,False,False,,
+raichu-mega-x,Raichu Mega X,DLC,False,False,,
+raichu-mega-y,Raichu Mega Y,DLC,False,False,,
+chimecho-mega,Chimecho Mega,DLC,False,False,,
+absol-mega-z,Absol Mega Z,DLC,False,False,,
+staraptor-mega,Staraptor Mega,DLC,False,False,,
+garchomp-mega-z,Garchomp Mega Z,DLC,False,False,,
+lucario-mega-z,Lucario Mega Z,DLC,False,False,,
+heatran-mega,Heatran Mega,DLC,False,False,,
+darkrai-mega,Darkrai Mega,DLC,False,False,,
+golurk-mega,Golurk Mega,DLC,False,False,,
+meowstic-mega,Meowstic Mega,DLC,False,False,,
+crabominable-mega,Crabominable Mega,DLC,False,False,,
+golisopod-mega,Golisopod Mega,DLC,False,False,,
+magearna-mega,Magearna Mega,DLC,False,False,,
+zeraora-mega,Zeraora Mega,DLC,False,False,,
+scovillain-mega,Scovillain Mega,DLC,False,False,,
+glimmora-mega,Glimmora Mega,DLC,False,False,,
+tatsugiri-mega,Tatsugiri Mega,DLC,False,False,,
+baxcalibur-mega,Baxcalibur Mega,DLC,False,False,,

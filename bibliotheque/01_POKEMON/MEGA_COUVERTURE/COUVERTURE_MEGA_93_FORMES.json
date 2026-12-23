@@ -1,0 +1,950 @@
+{
+  "reference": "https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution",
+  "reference_accessed": "2026-12-23",
+  "total": 93,
+  "regular_icons": 48,
+  "shiny_icons": 48,
+  "missing_regular": [
+    "clefable-mega",
+    "victreebel-mega",
+    "starmie-mega",
+    "dragonite-mega",
+    "meganium-mega",
+    "feraligatr-mega",
+    "skarmory-mega",
+    "froslass-mega",
+    "emboar-mega",
+    "excadrill-mega",
+    "scolipede-mega",
+    "scrafty-mega",
+    "eelektross-mega",
+    "chandelure-mega",
+    "chesnaught-mega",
+    "delphox-mega",
+    "greninja-mega",
+    "pyroar-mega",
+    "floette-eternal-mega",
+    "malamar-mega",
+    "barbaracle-mega",
+    "dragalge-mega",
+    "hawlucha-mega",
+    "zygarde-complete-mega",
+    "drampa-mega",
+    "falinks-mega",
+    "raichu-mega-x",
+    "raichu-mega-y",
+    "chimecho-mega",
+    "absol-mega-z",
+    "staraptor-mega",
+    "garchomp-mega-z",
+    "lucario-mega-z",
+    "heatran-mega",
+    "darkrai-mega",
+    "golurk-mega",
+    "meowstic-mega",
+    "crabominable-mega",
+    "golisopod-mega",
+    "magearna-mega",
+    "zeraora-mega",
+    "scovillain-mega",
+    "glimmora-mega",
+    "tatsugiri-mega",
+    "baxcalibur-mega"
+  ],
+  "missing_shiny": [
+    "clefable-mega",
+    "victreebel-mega",
+    "starmie-mega",
+    "dragonite-mega",
+    "meganium-mega",
+    "feraligatr-mega",
+    "skarmory-mega",
+    "froslass-mega",
+    "emboar-mega",
+    "excadrill-mega",
+    "scolipede-mega",
+    "scrafty-mega",
+    "eelektross-mega",
+    "chandelure-mega",
+    "chesnaught-mega",
+    "delphox-mega",
+    "greninja-mega",
+    "pyroar-mega",
+    "floette-eternal-mega",
+    "malamar-mega",
+    "barbaracle-mega",
+    "dragalge-mega",
+    "hawlucha-mega",
+    "zygarde-complete-mega",
+    "drampa-mega",
+    "falinks-mega",
+    "raichu-mega-x",
+    "raichu-mega-y",
+    "chimecho-mega",
+    "absol-mega-z",
+    "staraptor-mega",
+    "garchomp-mega-z",
+    "lucario-mega-z",
+    "heatran-mega",
+    "darkrai-mega",
+    "golurk-mega",
+    "meowstic-mega",
+    "crabominable-mega",
+    "golisopod-mega",
+    "magearna-mega",
+    "zeraora-mega",
+    "scovillain-mega",
+    "glimmora-mega",
+    "tatsugiri-mega",
+    "baxcalibur-mega"
+  ],
+  "declared_received_gifs": 2277,
+  "actual_gif_files": [],
+  "actual_gif_count": 0,
+  "forms": [
+    {
+      "slug": "venusaur-mega",
+      "name": "Venusaur Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/venusaur-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/venusaur-mega.png"
+    },
+    {
+      "slug": "charizard-mega-x",
+      "name": "Charizard Mega X",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/charizard-mega-x.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/charizard-mega-x.png"
+    },
+    {
+      "slug": "charizard-mega-y",
+      "name": "Charizard Mega Y",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/charizard-mega-y.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/charizard-mega-y.png"
+    },
+    {
+      "slug": "blastoise-mega",
+      "name": "Blastoise Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/blastoise-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/blastoise-mega.png"
+    },
+    {
+      "slug": "alakazam-mega",
+      "name": "Alakazam Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/alakazam-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/alakazam-mega.png"
+    },
+    {
+      "slug": "gengar-mega",
+      "name": "Gengar Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/gengar-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/gengar-mega.png"
+    },
+    {
+      "slug": "kangaskhan-mega",
+      "name": "Kangaskhan Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/kangaskhan-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/kangaskhan-mega.png"
+    },
+    {
+      "slug": "pinsir-mega",
+      "name": "Pinsir Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/pinsir-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/pinsir-mega.png"
+    },
+    {
+      "slug": "gyarados-mega",
+      "name": "Gyarados Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/gyarados-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/gyarados-mega.png"
+    },
+    {
+      "slug": "aerodactyl-mega",
+      "name": "Aerodactyl Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/aerodactyl-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/aerodactyl-mega.png"
+    },
+    {
+      "slug": "mewtwo-mega-x",
+      "name": "Mewtwo Mega X",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/mewtwo-mega-x.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/mewtwo-mega-x.png"
+    },
+    {
+      "slug": "mewtwo-mega-y",
+      "name": "Mewtwo Mega Y",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/mewtwo-mega-y.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/mewtwo-mega-y.png"
+    },
+    {
+      "slug": "ampharos-mega",
+      "name": "Ampharos Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/ampharos-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/ampharos-mega.png"
+    },
+    {
+      "slug": "scizor-mega",
+      "name": "Scizor Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/scizor-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/scizor-mega.png"
+    },
+    {
+      "slug": "heracross-mega",
+      "name": "Heracross Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/heracross-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/heracross-mega.png"
+    },
+    {
+      "slug": "houndoom-mega",
+      "name": "Houndoom Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/houndoom-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/houndoom-mega.png"
+    },
+    {
+      "slug": "tyranitar-mega",
+      "name": "Tyranitar Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/tyranitar-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/tyranitar-mega.png"
+    },
+    {
+      "slug": "blaziken-mega",
+      "name": "Blaziken Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/blaziken-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/blaziken-mega.png"
+    },
+    {
+      "slug": "gardevoir-mega",
+      "name": "Gardevoir Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/gardevoir-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/gardevoir-mega.png"
+    },
+    {
+      "slug": "mawile-mega",
+      "name": "Mawile Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/mawile-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/mawile-mega.png"
+    },
+    {
+      "slug": "aggron-mega",
+      "name": "Aggron Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/aggron-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/aggron-mega.png"
+    },
+    {
+      "slug": "medicham-mega",
+      "name": "Medicham Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/medicham-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/medicham-mega.png"
+    },
+    {
+      "slug": "manectric-mega",
+      "name": "Manectric Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/manectric-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/manectric-mega.png"
+    },
+    {
+      "slug": "banette-mega",
+      "name": "Banette Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/banette-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/banette-mega.png"
+    },
+    {
+      "slug": "absol-mega",
+      "name": "Absol Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/absol-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/absol-mega.png"
+    },
+    {
+      "slug": "latias-mega",
+      "name": "Latias Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/latias-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/latias-mega.png"
+    },
+    {
+      "slug": "latios-mega",
+      "name": "Latios Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/latios-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/latios-mega.png"
+    },
+    {
+      "slug": "garchomp-mega",
+      "name": "Garchomp Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/garchomp-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/garchomp-mega.png"
+    },
+    {
+      "slug": "lucario-mega",
+      "name": "Lucario Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/lucario-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/lucario-mega.png"
+    },
+    {
+      "slug": "abomasnow-mega",
+      "name": "Abomasnow Mega",
+      "era": "XY",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/abomasnow-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/abomasnow-mega.png"
+    },
+    {
+      "slug": "beedrill-mega",
+      "name": "Beedrill Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/beedrill-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/beedrill-mega.png"
+    },
+    {
+      "slug": "pidgeot-mega",
+      "name": "Pidgeot Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/pidgeot-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/pidgeot-mega.png"
+    },
+    {
+      "slug": "slowbro-mega",
+      "name": "Slowbro Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/slowbro-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/slowbro-mega.png"
+    },
+    {
+      "slug": "steelix-mega",
+      "name": "Steelix Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/steelix-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/steelix-mega.png"
+    },
+    {
+      "slug": "sceptile-mega",
+      "name": "Sceptile Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/sceptile-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/sceptile-mega.png"
+    },
+    {
+      "slug": "swampert-mega",
+      "name": "Swampert Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/swampert-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/swampert-mega.png"
+    },
+    {
+      "slug": "sableye-mega",
+      "name": "Sableye Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/sableye-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/sableye-mega.png"
+    },
+    {
+      "slug": "sharpedo-mega",
+      "name": "Sharpedo Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/sharpedo-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/sharpedo-mega.png"
+    },
+    {
+      "slug": "camerupt-mega",
+      "name": "Camerupt Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/camerupt-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/camerupt-mega.png"
+    },
+    {
+      "slug": "altaria-mega",
+      "name": "Altaria Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/altaria-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/altaria-mega.png"
+    },
+    {
+      "slug": "glalie-mega",
+      "name": "Glalie Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/glalie-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/glalie-mega.png"
+    },
+    {
+      "slug": "salamence-mega",
+      "name": "Salamence Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/salamence-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/salamence-mega.png"
+    },
+    {
+      "slug": "metagross-mega",
+      "name": "Metagross Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/metagross-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/metagross-mega.png"
+    },
+    {
+      "slug": "rayquaza-mega",
+      "name": "Rayquaza Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/rayquaza-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/rayquaza-mega.png"
+    },
+    {
+      "slug": "lopunny-mega",
+      "name": "Lopunny Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/lopunny-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/lopunny-mega.png"
+    },
+    {
+      "slug": "gallade-mega",
+      "name": "Gallade Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/gallade-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/gallade-mega.png"
+    },
+    {
+      "slug": "audino-mega",
+      "name": "Audino Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/audino-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/audino-mega.png"
+    },
+    {
+      "slug": "diancie-mega",
+      "name": "Diancie Mega",
+      "era": "ORAS",
+      "pc_regular": true,
+      "pc_shiny": true,
+      "pc_regular_path": "assets/pokemon/box/pokesprite/gen8/regular/diancie-mega.png",
+      "pc_shiny_path": "assets/pokemon/box/pokesprite/gen8/shiny/diancie-mega.png"
+    },
+    {
+      "slug": "clefable-mega",
+      "name": "Clefable Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "victreebel-mega",
+      "name": "Victreebel Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "starmie-mega",
+      "name": "Starmie Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "dragonite-mega",
+      "name": "Dragonite Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "meganium-mega",
+      "name": "Meganium Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "feraligatr-mega",
+      "name": "Feraligatr Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "skarmory-mega",
+      "name": "Skarmory Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "froslass-mega",
+      "name": "Froslass Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "emboar-mega",
+      "name": "Emboar Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "excadrill-mega",
+      "name": "Excadrill Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "scolipede-mega",
+      "name": "Scolipede Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "scrafty-mega",
+      "name": "Scrafty Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "eelektross-mega",
+      "name": "Eelektross Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "chandelure-mega",
+      "name": "Chandelure Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "chesnaught-mega",
+      "name": "Chesnaught Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "delphox-mega",
+      "name": "Delphox Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "greninja-mega",
+      "name": "Greninja Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "pyroar-mega",
+      "name": "Pyroar Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "floette-eternal-mega",
+      "name": "Floette Eternal Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "malamar-mega",
+      "name": "Malamar Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "barbaracle-mega",
+      "name": "Barbaracle Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "dragalge-mega",
+      "name": "Dragalge Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "hawlucha-mega",
+      "name": "Hawlucha Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "zygarde-complete-mega",
+      "name": "Zygarde Complete Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "drampa-mega",
+      "name": "Drampa Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "falinks-mega",
+      "name": "Falinks Mega",
+      "era": "ZA",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "raichu-mega-x",
+      "name": "Raichu Mega X",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "raichu-mega-y",
+      "name": "Raichu Mega Y",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "chimecho-mega",
+      "name": "Chimecho Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "absol-mega-z",
+      "name": "Absol Mega Z",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "staraptor-mega",
+      "name": "Staraptor Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "garchomp-mega-z",
+      "name": "Garchomp Mega Z",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "lucario-mega-z",
+      "name": "Lucario Mega Z",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "heatran-mega",
+      "name": "Heatran Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "darkrai-mega",
+      "name": "Darkrai Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "golurk-mega",
+      "name": "Golurk Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "meowstic-mega",
+      "name": "Meowstic Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "crabominable-mega",
+      "name": "Crabominable Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "golisopod-mega",
+      "name": "Golisopod Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "magearna-mega",
+      "name": "Magearna Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "zeraora-mega",
+      "name": "Zeraora Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "scovillain-mega",
+      "name": "Scovillain Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "glimmora-mega",
+      "name": "Glimmora Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "tatsugiri-mega",
+      "name": "Tatsugiri Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    },
+    {
+      "slug": "baxcalibur-mega",
+      "name": "Baxcalibur Mega",
+      "era": "DLC",
+      "pc_regular": false,
+      "pc_shiny": false,
+      "pc_regular_path": "",
+      "pc_shiny_path": ""
+    }
+  ],
+  "limits": [
+    "Path-presence audit only; no visual validation.",
+    "The roster counts 93 Mega entries; Meowstic, Magearna and Tatsugiri have additional visual variants.",
+    "The ten GIF in the README are not considered imported unless their binary files exist.",
+    "No assets are copied or replaced by this workflow.",
+    "Primal Reversion is tracked separately."
+  ]
+}\n
