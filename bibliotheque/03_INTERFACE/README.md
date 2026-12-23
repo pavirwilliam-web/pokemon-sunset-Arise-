@@ -80,3 +80,13 @@ Pour chaque famille, comparer la capture de référence avec les ressources Mont
 ## Spécification de conversion
 
 - [Spécification de conversion des ressources Galar Montmoguri](SPECIFICATION_CONVERSION_ASSETS_GALAR.md) — classification des 48 BIN en 38 tilemaps SmolTM et 10 blocs bruts U8, traitement des palettes et pipeline de validation prévu.
+
+
+## Environnements de combat — ressources séparées de l'interface
+
+Les fonds, sols, plateformes et couches de décor de combat sont documentés séparément des menus et fenêtres :
+- [Inventaire et règles d'adaptation Phaser](ENVIRONNEMENTS_COMBAT/INVENTAIRE_ET_REGLES_PHASER.md)
+- [Audit visuel préliminaire du 23 décembre 2026](ENVIRONNEMENTS_COMBAT/AUDIT_VISUEL_PRELIMINAIRE_2026-12-23.md)
+- [Inventaire fichier par fichier (CSV)](ENVIRONNEMENTS_COMBAT/INVENTAIRE_ENVIRONNEMENTS_COMBAT.csv)
+
+Le premier audit a relevé un élément à traiter dans Pokémon Z (enemybaseMolino.png absent) et a classé le GIF EBDX Test.gif en révision, sans le promouvoir comme ressource active.
