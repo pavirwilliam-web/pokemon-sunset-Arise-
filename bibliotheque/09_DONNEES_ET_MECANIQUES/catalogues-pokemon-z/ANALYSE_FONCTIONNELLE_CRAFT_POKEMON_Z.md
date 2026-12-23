@@ -89,7 +89,7 @@ Le script `pbItemCrafter` confirme que chaque recette est ajoutée au menu lorsq
 - Amuleto Volador : seuil 2 ;
 - Polvo Explosivo : seuil 3 ;
 - Super Ball Casera : seuil 4 ;
-- Llave Mercúrica : seuil 11.
+- Hachuela Endeble : seuil 10 ;\n- Llave Mercúrica : seuil 11.
 
 La liste complète des 50 seuils et de leurs ingrédients est dans `RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.json`. Cette règle prouve le fonctionnement du verrouillage dans le menu ; elle ne révèle pas encore les événements narratifs qui font progresser la variable.
 
