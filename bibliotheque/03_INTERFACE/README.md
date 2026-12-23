@@ -20,7 +20,7 @@
 
 Les animations d'attaques, effets de capacités, animations d'état et autres éléments graphiques utilisés pendant les combats ne sont pas exclus automatiquement : ils restent des ressources Royal à classer selon leur rôle. Les animations ne sont pas confondues avec les fonds/sols de combat.
 
-Les anciennes copies Pokémon Z/Re:Union DX des battlebacks ont été retirées de `03_INTERFACE/fichiers/` pour éviter leur double classement. Les 401 fichiers retenus sont rangés dans `04_TILESETS/fichiers/environnements-combat/`. Le GIF de test `Test.gif` est volontairement exclu. Les audits historiques conservés dans `03_INTERFACE/ENVIRONNEMENTS_COMBAT/` documentent l'ancien chantier ; le manifeste actif est `04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json`.
+Les anciennes copies Pokémon Z/Re:Union DX des battlebacks ont été retirées de `03_INTERFACE/fichiers/` pour éviter leur double classement. Les 401 fichiers retenus sont rangés dans `04_TILESETS/fichiers/environnements-combat/`. Le GIF de test `Test.gif` est volontairement exclu. Les rapports d'inventaire et de classement ont été déplacés dans `04_TILESETS/ENVIRONNEMENTS_COMBAT/`. Le dossier `03_INTERFACE/ENVIRONNEMENTS_COMBAT/` ne contient plus qu'un renvoi vers leur nouvel emplacement. Le manifeste actif est `04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json`.
 
 ## Où sont les fichiers ?
 
