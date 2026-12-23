@@ -27,7 +27,8 @@ with ZipFile(archive) as zf:
         raise SystemExit("Required craft-audit source files missing: " + ", ".join(missing))
     manifest = []
     for base, info in matches.items():
-        target = out / base
+        target_name = "Scripts.rxdata" if base == "scripts.rxdata" else base
+        target = out / target_name
         data = zf.read(info)
         target.write_bytes(data)
         manifest.append({
