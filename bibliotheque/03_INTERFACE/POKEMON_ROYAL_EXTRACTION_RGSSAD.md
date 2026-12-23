@@ -156,3 +156,23 @@ Le workflow contient maintenant un test de non-régression : il fabrique un peti
 **Commit du workflow corrigé :** `16de48b2762d40c65d89bccf5437f2011b6af2a9`.
 
 Le test automatisé du workflow et l'analyse de l'archive réelle restent à exécuter sur GitHub Actions. Tant que ce nouveau run n'a pas confirmé un nombre d'entrées extraites supérieur à zéro, les appels d'animations et leur compatibilité runtime restent non établis.
+
+
+## Résultat du run 15 et correction du filtrage — 24 décembre 2026
+
+Le run GitHub Actions `51462849635` s'est terminé avec `completed / success`. Il confirme :
+- déchiffrement RGSSAD réussi ;
+- test du lecteur Marshal restreint réussi, y compris une chaîne compressée de longueur supérieure à 127 octets ;
+- extraction réelle de `Data/Scripts.rxdata` : **574 entrées extraites, aucune erreur** ;
+- mode `analysis_only` respecté : les étapes d'extraction/copie et de commit du staging ont été ignorées.
+
+Cependant, le rapport a révélé un défaut indépendant dans l'analyseur : `text_source_files_scanned = 0`, `reference_rows = 0`. La cause a été identifiée dans le filtre des dossiers exclus : il examinait les composants du chemin absolu du runner. Comme tous les fichiers se trouvent sous `/tmp/`, le composant `tmp` provoquait l'exclusion de toutes les sources, y compris les 574 scripts extraits.
+
+### Correctif enregistré
+
+- Commit analyseur : `af5089ada18a699e38e3919b9d926e5d764c28bb`.
+- Commit workflow : `916bf9d3afe9451223a826b0cef7b3187e6140c5`.
+- Le filtre examine désormais les composants relatifs à chaque racine analysée, et non le chemin absolu du runner.
+- Un test de non-régression a été ajouté au workflow : il crée une animation fictive et un script externe sous `/tmp/`, puis vérifie qu'une source est analysée et que la référence est trouvée.
+
+**État actuel :** le lecteur Marshal est validé sur le vrai fichier Royal et 574 entrées sont extraites temporairement. En revanche, aucune référence réelle parmi les 712 animations n'est encore validée : il faut relancer manuellement le workflow sur le dernier commit, avec `analysis_only = true`, puis vérifier le test du chemin temporaire, le nombre de scripts analysés et les correspondances obtenues. Aucun code source Royal n'est publié et aucun staging existant n'est modifié.
