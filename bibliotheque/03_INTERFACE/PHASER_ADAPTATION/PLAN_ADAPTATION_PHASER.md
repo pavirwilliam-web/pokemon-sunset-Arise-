@@ -49,7 +49,7 @@ Chaque ressource adaptée doit pouvoir être décrite par une entrée de manifes
 - Ne pas générer des conversions en masse avant validation des règles de découpe et d'échelle.
 - Conserver les variantes distinctes tant qu'une comparaison visuelle ne justifie pas leur fusion.
 - Ne pas mélanger UI de combat et environnement de combat : ils seront composés séparément dans Phaser.
-- Ne pas intégrer `Teracristal.png` : ce fichier appartient aux décors de combat EBDX, pas aux ressources d'overworld recherchées. La recherche d'un cristal/point d'intérêt visuel dans les ressources d'overworld reste à effectuer.
+- Conserver `Teracristal.png` comme référence visuelle spéciale pour les futurs antres de Méga Férox. Ne pas l'utiliser comme fond de combat actif et ne pas ajouter de mécanique de Téracristallisation. L'original reste intact ; une copie dédiée sera adaptée séparément au moment de concevoir les antres.
 
 ## Ordre de travail
 
@@ -58,3 +58,10 @@ B. Définir les composants UI Phaser et leurs contrats d'assets.
 C. Définir les scènes/couches d'environnement de combat Phaser.
 D. Générer les premières copies adaptées et tester le rendu.
 E. Brancher les ressources validées au jeu quand l'architecture Phaser sera prête.
+
+
+## Documents détaillés des environnements de combat
+
+- `../ENVIRONNEMENTS_COMBAT/INVENTAIRE_ET_REGLES_PHASER.md` : inventaire et règles de sélection.
+- `../ENVIRONNEMENTS_COMBAT/AUDIT_VISUEL_PRELIMINAIRE_2026-12-23.md` : premiers contrôles visuels et anomalies.
+- `../ENVIRONNEMENTS_COMBAT/MATRICE_COMPOSITIONS_REUNION_Z.md` : correspondances de fichiers Re:Union DX et Pokémon Z.
