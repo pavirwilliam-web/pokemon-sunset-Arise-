@@ -11,6 +11,19 @@ Pokémon Royal remplace Galar/Montmoguri comme source principale de l'interface 
 
 Les ressources binaires restent dans leurs dossiers `assets/` respectifs afin d’éviter les duplications. Ce document est le point d’entrée de la bibliothèque Interface.
 
+> **Mise à jour du 24 décembre 2026 :** Pokémon Royal est la source principale de l'interface utilisateur. Galar/Montblanc et les composants UI Pokémon Z ne sont plus les références principales : ils restent uniquement des réserves pour les éléments UI absents de Royal. L'inventaire courant est [INVENTAIRE_POKEMON_ROYAL.md](INVENTAIRE_POKEMON_ROYAL.md) et le point d'entrée à jour est [README.md](README.md). Les sections historiques ci-dessous décrivent l'ancien état Galar/Z et ne doivent pas être lues comme la sélection active.
+
+## Décision de référence — état actuel
+
+- **Interface utilisateur : Pokémon Royal**, sauf écran titre/démarrage et fonds, bases, sols ou plateformes de combat.
+- **Fonds et sols de combat :** ressources séparées de Pokémon Réunion (Re:Union DX) et Pokémon Z, documentées dans `ENVIRONNEMENTS_COMBAT/`.
+- **Galar/Montblanc et Pokémon Z UI :** sources secondaires conservées, à utiliser uniquement si un élément UI nécessaire est absent de Royal.
+- Les animations d'attaques et effets de combat ne sont pas exclus automatiquement ; seuls les fonds/sols/bases de combat sont archivés hors de la sélection UI Royal.
+- Aucun binaire historique n'est supprimé.
+- La conception des écrans, les conversions et l'intégration moteur sont reportées jusqu'à la constitution complète de la bibliothèque et la reprise dossier par dossier.
+
+## Ancien audit Galar/Montblanc — contexte historique
+
 ## 1. Audit Galar/Montmoguri : présence confirmée
 
 Le contrôle du dépôt confirme que `assets/ui/galar/montmoguri/` est toujours présent avec **122 fichiers** :
