@@ -400,3 +400,4 @@
 "reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements","treePine.png","environment_element","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
 "reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements","water0.png","environment_element","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
 "reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements","water1.png","environment_element","candidate","Preserve source; adapt copy via Phaser loader and scene composition."
+"reunion-dx","assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg","Teracristal.png","mega_ferox_lair_reference","reference_only","Preserve original; use a separate adapted copy as the visual basis for Mega Ferox lairs. Not an active combat background."
