@@ -27,7 +27,7 @@ La première piste liée au nom de Terapagos ne correspond pas au grand cristal/
 ## Autres pistes dans la bibliothèque
 
 - `Graphics/Characters/` : priorité pour les sprites isolés d'objets et les événements placés sur les cartes. Vérifier les autres noms associés à Terapagos, aux pierres, aux cristaux et aux objets de décor.
-- `Graphics/Tilesets/` : vérifier les planches de tilesets de grottes et zones cristallines ; les éléments recherchés peuvent être intégrés à une planche plutôt que fournis comme sprite isolé.
+- `Graphics/Tilesets/` : première piste visuelle secondaire repérée : `assets/reunion-dx/library/Graphics/Tilesets/Crystal - ice path.png`. L'aperçu montre de grandes formations cristallines intégrées à un tileset de zone glacée. Ce n'est pas identifié comme le cristal de Téracristallisation de Pokémon Réunion, mais certaines formes pourraient servir de matière visuelle après découpe/adaptation si aucune ressource plus fidèle n'est retrouvée. `Caves.png` contient aussi des éléments de grotte, sans correspondance spécifique confirmée.
 - `Graphics/Autotiles/` : présence de plusieurs ressources nommées `Crystal_park_water*` et `Crystal_tree_flowing_*`. Elles semblent concerner des surfaces/éléments d'environnement, et ne sont pas encore identifiées comme le cristal d'accès recherché.
 
 ## Règle de validation
