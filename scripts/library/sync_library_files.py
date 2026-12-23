@@ -76,7 +76,8 @@ def royal_classification(relative_path: Path) -> tuple[str, str | None]:
         return "excluded_combat_environment", "combat_background_or_battle_platform"
     if any(part in {"battlebacks", "battlegrounds", "battle_floors"} for part in normalized.split("/")):
         return "excluded_combat_environment", "combat_background_or_battle_platform"
-    if "titlescreen" in filename or filename in {"title.png", "title.jpg", "title.jpeg"}:
+    if ("titlescreen" in filename or "titulo" in filename or "iniciovideo" in filename
+            or filename in {"title.png", "title.jpg", "title.jpeg"}):
         return "excluded_title_screen", "title_screen_excluded"
     return "interface_candidate", None
 
