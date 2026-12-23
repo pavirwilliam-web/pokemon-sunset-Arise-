@@ -1,0 +1,2054 @@
+{
+  "source": "Existing Pokémon Z v2.19.0 RPG Maker event data in repository",
+  "map_files_found": 508,
+  "common_events_found": true,
+  "common_event_count": 0,
+  "matching_event_commands": 0,
+  "script_related_commands": 0,
+  "records": [
+
+  ],
+  "parse_errors": [
+    {
+      "file": "Map001.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map002.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map003.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map004.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map005.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map006.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map007.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map008.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map009.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map010.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map011.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map012.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map013.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map014.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map015.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map016.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map017.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map018.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map019.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map020.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map021.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map022.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map023.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map024.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map025.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map026.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map027.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map028.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map029.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map030.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map031.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map032.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map033.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map034.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map035.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map036.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map037.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map038.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map039.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map040.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map041.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map042.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map043.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map044.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map045.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map046.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map047.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map048.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map049.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map050.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map051.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map052.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map053.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map054.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map055.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map056.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map057.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map058.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map059.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map060.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map061.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map062.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map063.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map064.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map065.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map066.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map067.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map068.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map069.rxdata",
+      "error": "TypeError: class Table needs to have method `_load'"
+    },
+    {
+      "file": "Map070.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map071.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map072.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map073.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map074.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map075.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map076.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map077.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map078.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map079.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map080.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map081.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map082.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map083.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map084.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map085.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map086.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map087.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map088.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map089.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map090.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map091.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map092.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map093.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map094.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map095.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map096.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map097.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map098.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map099.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map100.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map101.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map102.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map103.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map104.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map105.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map106.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map107.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map108.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map109.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map110.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map111.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map112.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map113.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map114.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map115.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map116.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map117.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map118.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map119.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map120.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map121.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map122.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map123.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map124.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map125.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map126.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map127.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map128.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map129.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map130.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map131.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map132.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map133.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map134.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map135.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map136.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map137.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map138.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map139.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map140.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map141.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map142.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map143.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map144.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map145.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map146.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map147.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map148.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map149.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map150.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map151.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map152.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map153.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map154.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map155.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map156.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map157.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map158.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map159.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map160.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map161.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map162.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map163.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map164.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map165.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map166.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map167.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map168.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map169.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map170.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map171.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map172.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map173.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map174.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map175.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map176.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map177.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map178.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map179.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map180.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map181.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map182.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map183.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map184.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map185.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map186.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map187.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map188.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map189.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map190.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map191.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map192.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map193.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map194.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map195.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map196.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map197.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map198.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map199.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map200.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map201.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map202.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map203.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map204.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map205.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map206.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map207.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map208.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map209.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map210.rxdata",
+      "error": "TypeError: class Table needs to have method `_load'"
+    },
+    {
+      "file": "Map211.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map212.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map213.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map214.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map215.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map216.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map217.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map218.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map219.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map220.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map221.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map222.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map223.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map224.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map225.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map226.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map227.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map228.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map229.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map230.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map231.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map232.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map233.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map234.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map235.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map236.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map237.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map238.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map239.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map240.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map241.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map242.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map243.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map244.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map245.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map246.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map247.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map248.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map249.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map250.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map251.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map252.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map253.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map254.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map255.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map256.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map257.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map258.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map259.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map260.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map261.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map262.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map263.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map264.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map265.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map266.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map267.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map268.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map269.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map270.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map271.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map272.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map273.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map274.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map275.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map276.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map277.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map278.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map279.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map280.rxdata",
+      "error": "TypeError: class Table needs to have method `_load'"
+    },
+    {
+      "file": "Map281.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map282.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map283.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map284.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map285.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map286.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map287.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map288.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map289.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map290.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map291.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map292.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map293.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map294.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map295.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map296.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map297.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map298.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map299.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map300.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map301.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map302.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map303.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map304.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map305.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map306.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map307.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map308.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map309.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map310.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map311.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map312.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map313.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map314.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map315.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map316.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map317.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map318.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map319.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map320.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map321.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map322.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map323.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map324.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map325.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map326.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map327.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map328.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map329.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map330.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map331.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map332.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map333.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map334.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map335.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map336.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map337.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map338.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map339.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map340.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map341.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map342.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map343.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map344.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map345.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map346.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map347.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map348.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map349.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map350.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map351.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map352.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map353.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map354.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map355.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map356.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map357.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map358.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map359.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map360.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map361.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map362.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map363.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map364.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map365.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map366.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map367.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map368.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map369.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map370.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map371.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map372.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map373.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map374.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map375.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map376.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map377.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map378.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map379.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map380.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map381.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map382.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map383.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map384.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map385.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map386.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map387.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map388.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map389.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map390.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map391.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map392.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map393.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map394.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map395.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map396.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map397.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map398.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map399.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map400.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map401.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map402.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map403.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map404.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map405.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map406.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map407.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map408.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map409.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map410.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map411.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map412.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map413.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map414.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map415.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map416.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map417.rxdata",
+      "error": "TypeError: class Table needs to have method `_load'"
+    },
+    {
+      "file": "Map418.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map419.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map420.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map421.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map422.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map423.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map424.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map425.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map426.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map427.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map428.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map429.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map430.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map431.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map432.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map433.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map434.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map435.rxdata",
+      "error": "TypeError: class Table needs to have method `_load'"
+    },
+    {
+      "file": "Map436.rxdata",
+      "error": "TypeError: class Table needs to have method `_load'"
+    },
+    {
+      "file": "Map437.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map438.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map439.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map440.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map441.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map442.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map443.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map444.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map445.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map446.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map447.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map448.rxdata",
+      "error": "TypeError: class Table needs to have method `_load'"
+    },
+    {
+      "file": "Map449.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map450.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map451.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map452.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map453.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map454.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map455.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map456.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map457.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map458.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map459.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map460.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map461.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map462.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map463.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map464.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map465.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map466.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map467.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map468.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map469.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map470.rxdata",
+      "error": "TypeError: class Table needs to have method `_load'"
+    },
+    {
+      "file": "Map471.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map472.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map473.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map474.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map475.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map476.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map477.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map478.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map479.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map480.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map481.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map482.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map483.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map484.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map485.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map486.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map487.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map488.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map489.rxdata",
+      "error": "TypeError: class Table needs to have method `_load'"
+    },
+    {
+      "file": "Map490.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map491.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map492.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map493.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map494.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map495.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map496.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    },
+    {
+      "file": "Map497.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map498.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map499.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map500.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map501.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map502.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map503.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map504.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map505.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map506.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "Map507.rxdata",
+      "error": "ArgumentError: undefined class/module Tone"
+    },
+    {
+      "file": "MapInfos.rxdata",
+      "error": "ArgumentError: undefined class/module RPG::MapInfo"
+    },
+    {
+      "file": "CommonEvents.rxdata",
+      "error": "ArgumentError: undefined class/module Color"
+    }
+  ],
+  "limitations": [
+    "Static extraction only; game events are not executed.",
+    "Unlock conditions may depend on variables, switches, quests, or scripts outside matched event text.",
+    "Item effects require tracing runtime handlers and PBS data separately."
+  ]
+}
