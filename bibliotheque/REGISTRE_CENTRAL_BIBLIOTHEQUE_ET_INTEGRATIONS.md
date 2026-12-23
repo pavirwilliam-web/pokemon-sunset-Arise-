@@ -1,0 +1,192 @@
+# Registre central — bibliothèque et intégration des ressources
+
+- Date du relevé : **23 décembre 2026**
+- Dépôt : `pavirwilliam-web/pokemon-sunset-Arise-`
+- Branche : `main`
+- Objet : distinguer les fichiers présents dans la bibliothèque, les ressources présentes seulement dans `assets/`, les ressources absentes et les imports en attente.
+- Méthode : comptage des fichiers Git dans les sous-arbres de la branche `main`. Les nombres représentent des chemins/fichiers, pas des espèces, des ressources uniques ou une validation de qualité.
+
+## 1. Synthèse
+
+La bibliothèque contient actuellement **35 541 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
+
+| Rubrique | Fichiers dans `bibliotheque/*/fichiers/` | État général |
+|---|---:|---|
+| 01 — Pokémon | **15 039** | Plusieurs grands lots déjà copiés ; formes et variantes encore incomplètes |
+| 02 — Personnages | **4 948** | Packs DS humains et overworld Gen 9 présents |
+| 03 — Interface | **6 449** | Montmoguri/Galar et Pokémon Z présents ; composants, pas écrans web finalisés |
+| 04 — Tilesets | **214** | Ressources Pokémon Z et divers lots ; Re:Union DX référencé séparément |
+| 06 — Objets | **5 788** | PokéSprite et icônes Pokémon Z présents |
+| 07 — Audio | **2 039** | Bruitages présents ; les cris sont rangés dans la rubrique Pokémon |
+| 08 — Effets visuels | **442** | Effets Pokémon Z, Re:Union et ressources Méga |
+| 09 — Données et mécaniques | **622** | Données source et fichiers Re:Union présents |
+| **Total** | **35 541** | Comptage de chemins, pas de ressources uniques |
+
+Les rubriques 05, 10, 11, 12 et 13 disposent de structures de classement/documentation ; leur présence ne prouve pas que les cartes, textes, polices, configurations et plans nécessaires au jeu sont complets.
+
+### Avertissement sur les anciens rapports
+
+Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 35 541 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
+
+## 2. Pokémon — rubrique 01 et ressources techniques
+
+### 2.1 Copies physiques dans la bibliothèque
+
+| Ensemble | Nombre constaté | Emplacement |
+|---|---:|---|
+| GameDataPacks Gen 9, cinq groupes importés | **9 139** | `01_POKEMON/fichiers/gamedatapacks/gen9/` |
+| Pokémon Z battlers | **5 659** | `01_POKEMON/fichiers/pokemon-z/battlers/` |
+| Re:Union DX — entrée graphique référencée/copieuse | **1** | `01_POKEMON/fichiers/reunion-dx/Graphics/` |
+| **Total rubrique 01** | **15 039** | |
+
+Les 9 139 fichiers GameDataPacks correspondent à 1 559 pokefront, 1 551 pokeback, 1 558 pokefrontshiny, 1 551 pokebackshiny et 2 920 pokeicon. Le workflow a écrit les copies runtime et bibliothèque ; le journal annonce 18 278 copies au total, soit deux emplacements pour 9 139 fichiers sources.
+
+Les 240 icônes Gen 9 précédemment importées (120 normales + 120 shiny, IDs 906–1025) restent dans leurs chemins de bibliothèque dédiés et ne doivent pas être confondues avec les 2 920 icônes GameDataPacks.
+
+### 2.2 Ressources présentes dans `assets/`, non comptées comme copies physiques de la rubrique 01
+
+| Famille | Nombre présent | Emplacement |
+|---|---:|---|
+| GIF de combat Showdown | **6 352** | `assets/pokemon/showdown/` |
+| Pokémon visibles en exploration Gen 9 | **2 726 PNG** | `assets/pokemon/overworld/gamedatapacks/gen9/` |
+| Icônes PC/équipe PokéSprite Gen 8 | **2 710 PNG** | `assets/pokemon/box/pokesprite/gen8/` |
+| Cris Pokémon | **2 024 OGG** | `assets/audio/pokemon-cries/pokeapi/pokemon/` |
+
+Les cris sont classés comme ressources Pokémon et ne sont pas à additionner aux 2 039 fichiers de la rubrique 07 Audio.
+
+**Prudence de provenance Showdown :** les GIF sont physiquement présents. Le rapport Pokémon précédent signalait toutefois que le workflow copie un miroir PokeAPI et que la licence du logiciel Pokémon Showdown ne couvre pas automatiquement les illustrations Pokémon tierces. La permission rapportée pour les GIF Smogon ne doit pas être extrapolée sans preuve au dépôt source exact. Statut : présents physiquement, provenance/droits du lot exact à documenter avant validation finale.
+
+### 2.3 Lacunes Pokémon encore identifiées
+
+- Pikachu Libre : GIF arrière normal et GIF arrière shiny absents.
+- Quatorze formes Gen 9 n'ont pas encore leur quadruplet GIF de combat confirmé (face, dos, face shiny, dos shiny) : Iron Treads, Iron Bundle, Iron Hands, Iron Jugulis, Iron Moth, Iron Thorns, Iron Valiant, Miraidon, Iron Leaves, Ogerpon, Iron Boulder, Iron Crown, Terapagos et Pecharunt.
+- Les formes alternatives doivent être recensées individuellement ; la présence du sprite de base ne prouve pas la présence de chaque forme.
+- Les formes Dynamax et Gigamax sont exclues du périmètre du jeu et ne sont pas des ressources manquantes à rechercher.
+- Les 649 empreintes GameDataPacks n'ont pas été importées par le workflow statique actuel ; ce n'est pas une priorité d'import décidée.
+
+## 3. Personnages — rubrique 02
+
+La rubrique contient **4 948 chemins/fichiers**.
+
+Lots identifiés :
+- **1 067** sprites humains DS importés depuis les trois packs autorisés (Gen 4 VanillaSunshine, Gen 4 PurpleZaffre, Gen 5 PurpleZaffre).
+- **2 726** sprites overworld Pokémon Gen 9 dans la copie de bibliothèque.
+- Des ressources Pokémon Z et des extractions ciblées sont également présentes.
+- Le classement comporte aussi des copies rangées dans des sous-dossiers de référence ; ne pas additionner les copies de classement comme autant de designs distincts.
+
+**Fichiers manquants ciblés :**
+- `boy_dive_offset`
+- `girl_dive_offset`
+- `boy_dive_offset1`
+- `girl_dive_offset1`
+- `boy_dive_offset2`
+- `girl_dive_offset2`
+
+Aucun de ces six chemins n'a été trouvé dans l'arborescence actuelle. Les variantes vues dans des packs de personnages personnalisés ne sont pas importées sans autorisation de redistribution explicite. Ne pas remplacer les fichiers attendus par des images statiques ou des sprites personnalisés non autorisés.
+
+## 4. Interface — rubrique 03
+
+**6 449 fichiers** sont présents dans la bibliothèque.
+
+- Pack Galar/Montmoguri : **122 fichiers** (71 PNG, 48 BIN, 3 PAL).
+- Pokémon Z : fonds de combat, images, transitions, fenêtres, animations et autres éléments.
+- Des composants sont disponibles, mais ils ne constituent pas automatiquement des écrans complets ni une interface web/mobile prête à l'emploi.
+- Les éléments Téracristallisation sont exclus du jeu. La présence d'éléments Dynamax/Gigamax dans une source ne signifie pas leur adoption.
+
+Les lacunes connues comprennent notamment des écrans complets de combat, Pokédex, HUD d'exploration, sauvegarde/chargement, paramètres, échanges et multijoueur ; les composants existants devront être complétés plus tard, après la constitution de la bibliothèque.
+
+## 5. Tilesets, objets, audio et effets
+
+### 04 — Tilesets
+- **214 fichiers** physiques dans la bibliothèque.
+- **569 ressources environnement/tilesets Re:Union DX** sont référencées dans `assets/reunion-dx/library/`, sans duplication systématique dans la rubrique 04.
+- Les cartes/régions définitives restent liées au scénario et aux documents régionaux, qui sont en attente.
+
+### 06 — Objets
+- **5 788 fichiers** physiques.
+- PokéSprite : 1 074 icônes d'objets + 1 074 variantes avec contour, et 11 fichiers de données.
+- Pokémon Z : icônes et images d'objets supplémentaires.
+- La présence d'une image ne signifie pas que l'objet est identifié, configuré ou utilisable dans le jeu.
+
+### 07 — Audio
+- **2 039 fichiers** dans la rubrique.
+- Six bruitages CC0 d'interface/combat et trois effets originaux (shiny, super-efficace, coup critique).
+- Les 2 024 cris Pokémon sont rangés dans la rubrique Pokémon, pas ici.
+- Musiques et ambiances complémentaires : non intégrées / en attente des sources prévues.
+
+### 08 — Effets visuels
+- **442 fichiers** physiques.
+- Les ressources Méga EBDX ont été importées : **480 fichiers** vérifiés par SHA-256 pour 96 formes visuelles, avec icônes et ressources associées selon le manifeste d'import.
+- Les effets Pokémon Z et les ressources Re:Union sont également présents.
+- Les dix GIF Méga fournis par le propriétaire sont un lot séparé en attente ; leur présence n'est pas prouvée par les exécutions du workflow.
+
+### 09 — Données et mécaniques
+- **622 fichiers** physiques, dont 554 fichiers Data et 27 fichiers PBS Pokémon Z, plus documents/manifeste et données Re:Union.
+- Ce sont des données sources et références, pas la preuve que les mécaniques sont programmées.
+
+## 6. Re:Union DX — collection séparée
+
+État de référence précédent :
+- 19 171 ressources staging.
+- 18 490 ressources dans la bibliothèque Re:Union DX.
+- 681 exclusions non promues : 635 UI, 44 battle UI/FX, 1 Pokémon, 1 objet.
+- Les 4 416 ressources de personnages/PNJ et 569 tilesets/environnement ont été recensées comme présentes dans la bibliothèque Re:Union DX.
+- Ne pas importer automatiquement les 681 exclusions : leur pertinence et leur autorisation doivent être établies pour chaque lot.
+
+## 7. Imports terminés et preuves
+
+| Import | Preuve / résultat | Statut |
+|---|---|---|
+| GameDataPacks Gen 9 statiques | Run `51293770602`, succès ; commit `9add42c63164c95fa0347eaad89ce37018a62558` ; 18 278 copies runtime + bibliothèque | Terminé |
+| Sprites humains DS | Run `51287601892`, succès ; commit `b7d87205` ; 1 067 fichiers | Terminé |
+| Icônes PC Gen 9 906–1025 | Run `51283792061`, succès ; commit `77c9ee559a5084a91f764d7d6d1867f3afbf415d` ; 240 PNG | Terminé |
+| Pokémon Z exclusifs | Run `51274612670`, succès ; 17 espèces originales, 70 sprites associés, 70/70 copies SHA identiques | Terminé |
+| EBDX Méga | Run `51272392047`, succès ; 480 fichiers vérifiés, 96 formes visuelles | Terminé |
+| Cris Pokémon | Workflow d'import existant ; 1 351 latest + 673 legacy | Présents |
+
+Liens :
+- [Import GameDataPacks Gen 9](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/51293770602)
+- [Rapport GameDataPacks Gen 9](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/blob/main/bibliotheque/01_POKEMON/GAMEDATAPACKS_GEN9_STATIC_IMPORT.md)
+
+## 8. Imports et ressources en attente
+
+### Dix GIF Méga du propriétaire
+
+Le workflow existe, mais ses journaux indiquent que les dix fichiers sources ne sont pas dans `incoming/mega-gifs/`. Les noms attendus sont :
+- `IMG_1964(1).gif`
+- `IMG_1963(1).gif`
+- `IMG_1965.gif`
+- `IMG_1962(1).gif`
+- `IMG_1961(1).gif`
+- `IMG_1960(1).gif`
+- `IMG_1957(1).gif`
+- `IMG_1958(1).gif`
+- `IMG_1959(1).gif`
+- `IMG_1956(1).gif`
+
+Les runs `51274070230` et `51274044624` se sont terminés sans importer ces GIF ; les logs indiquent explicitement que le lot complet est toujours attendu. Le dossier contient actuellement seulement son README.
+
+### Autres ressources manquantes ou non confirmées
+
+| Besoin | Situation |
+|---|---|
+| Deux GIF arrière Pikachu Libre | Non trouvés ; aucune substitution statique |
+| Six dive offsets | Absents du dépôt ; recherche de packs complets en cours |
+| Quatorze quadruplets GIF Gen 9 | Couverture non confirmée ; compléter les fichiers exacts manquants |
+| Musiques | En attente de sources utilisateur |
+| Ambiances et bruitages additionnels | À récupérer selon les besoins |
+| Cartes régionales définitives | En attente du scénario / Pokédex régional |
+| 681 exclusions Re:Union DX | Non promues ; pas d'import automatique |
+| 649 footprints GameDataPacks | Non importées ; hors priorité actuelle |
+
+## 9. Règles de suivi pour les prochaines intégrations
+
+1. Ne jamais annoncer une intégration sur la seule base d'un workflow déclenché : vérifier son résultat, le commit et les chemins réellement présents.
+2. Distinguer les fichiers runtime `assets/`, les copies physiques `bibliotheque/*/fichiers/` et les références/index qui ne contiennent pas les binaires.
+3. Ne pas compter deux copies du même fichier comme deux ressources uniques.
+4. Ne pas remplacer un GIF animé par un PNG statique pour fermer artificiellement une lacune.
+5. Ne pas importer de ressources tierces sans vérifier la permission applicable au fichier, au dépôt public et aux usages navigateur/mobile envisagés.
+6. Ne pas lancer d'audit visuel, d'adaptation, de refonte d'interface ou de développement moteur tant que la constitution de la bibliothèque reste la priorité.
+7. Actualiser ce registre après chaque lot importé ; les anciens manifestes historiques doivent être clairement datés et ne pas être présentés comme des totaux actuels.
+
+**État opérationnel au relevé :** aucun workflow d'import de ressources n'était actif dans les runs consultés. Les dernières grosses intégrations étaient terminées ; les lacunes listées ci-dessus restent à récupérer ou à clarifier.
