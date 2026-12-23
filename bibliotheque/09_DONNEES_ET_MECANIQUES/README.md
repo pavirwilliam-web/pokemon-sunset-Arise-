@@ -5,3 +5,7 @@ Emplacement réservé aux ressources de cette catégorie. Déposer uniquement le
 ## Récupération Pokémon Z
 
 - [Plan de récupération des données source Pokémon Z v2.19.0](PLAN_RECUPERATION_DONNEES_SOURCE_POKEMON_Z.md)
+
+## Conception du jeu
+
+- [Registre des fonctionnalités de Pokémon Sunset Arise](REGISTRE_FONCTIONNALITES_SUNSET_ARISE.md) — point d'entrée des mécaniques décidées, retenues pour conception ou restant à préciser.
