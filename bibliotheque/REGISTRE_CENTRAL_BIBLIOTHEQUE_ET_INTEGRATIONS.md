@@ -8,25 +8,25 @@
 
 ## 1. Synthèse
 
-La bibliothèque contient actuellement **36 840 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
+La bibliothèque contient actuellement **36 851 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
 
 | Rubrique | Fichiers dans `bibliotheque/*/fichiers/` | État général |
 |---|---:|---|
 | 01 — Pokémon | **15 690** | Lots Pokémon existants + 649 empreintes GameDataPacks Gen9 supplémentaires |
 | 02 — Personnages | **4 948** | Packs DS humains et overworld Gen 9 présents |
 | 03 — Interface | **6 449** | Montmoguri/Galar et Pokémon Z présents ; composants, pas écrans web finalisés |
-| 04 — Tilesets | **328** | Ressources Pokémon Z, Re:Union DX, 66 fichiers Analog Studios Fantasy V2 et 48 fichiers Analog Studios Forest Village V2 CC0 |
+| 04 — Tilesets | **339** | Ressources Pokémon Z, Re:Union DX, 66 fichiers Analog Studios Fantasy V2, 48 fichiers Forest Village V2 et 11 fichiers Dungeon V1 CC0 |
 | 06 — Objets | **5 788** | PokéSprite et icônes Pokémon Z présents |
 | 07 — Audio | **2 573** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact, 151 effets Kenney UI, 62 effets Kenney Digital, 73 effets Kenney Sci-Fi et 44 fichiers Tyrbo mouvement CC0 présents |
 | 08 — Effets visuels | **442** | Effets Pokémon Z, Re:Union et ressources Méga |
 | 09 — Données et mécaniques | **622** | Données source et fichiers Re:Union présents |
-| **Total** | **36 840** | Comptage de chemins, pas de ressources uniques |
+| **Total** | **36 851** | Comptage de chemins, pas de ressources uniques |
 
 Les rubriques 05, 10, 11, 12 et 13 disposent de structures de classement/documentation ; leur présence ne prouve pas que les cartes, textes, polices, configurations et plans nécessaires au jeu sont complets.
 
 ### Avertissement sur les anciens rapports
 
-Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 36 840 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
+Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 36 851 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
 
 ## 2. Pokémon — rubrique 01 et ressources techniques
 
@@ -98,7 +98,7 @@ Les lacunes connues comprennent notamment des écrans complets de combat, Pokéd
 ## 5. Tilesets, objets, audio et effets
 
 ### 04 — Tilesets
-- **328 fichiers** physiques dans la bibliothèque, dont 66 fichiers Analog Studios Fantasy V2 et 48 fichiers Analog Studios Forest Village V2 CC0 (46 PNG et deux documents de provenance/source).
+- **339 fichiers** physiques dans la bibliothèque, dont 66 fichiers Analog Studios Fantasy V2, 48 fichiers Forest Village V2 et 11 fichiers Dungeon V1 CC0.
 - **569 ressources environnement/tilesets Re:Union DX** sont référencées dans `assets/reunion-dx/library/`, sans duplication systématique dans la rubrique 04.
 - Les cartes/régions définitives restent liées au scénario et aux documents régionaux, qui sont en attente.
 
