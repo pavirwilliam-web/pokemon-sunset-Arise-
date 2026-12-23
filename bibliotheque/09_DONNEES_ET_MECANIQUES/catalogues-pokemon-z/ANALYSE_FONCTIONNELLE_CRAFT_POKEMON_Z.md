@@ -1,0 +1,88 @@
+# Analyse fonctionnelle du Craft — Pokémon Z v2.19.0
+
+## Portée
+
+Cette note synthétise les éléments vérifiés dans les données d'événements déjà présentes dans le dépôt et dans le rapport d'audit statique :
+- `RAPPORT_AUDIT_CRAFT_EVENTS_POKEMON_Z.json`
+- `RAPPORT_AUDIT_CRAFT_EVENTS_POKEMON_Z.md`
+- `RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.json`
+- `RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.md`
+
+L'audit des événements a désérialisé 508 fichiers de cartes et 101 événements communs sans erreur. Il s'agit d'une analyse statique : les événements n'ont pas été exécutés dans le jeu.
+
+## Parcours et systèmes identifiés
+
+### 1. Introduction à l'Alchimie Pokémon — carte 16
+
+Les événements 16, 25 et 26 sont des variantes du même tutoriel d'Olivier. Ils annoncent l'octroi d'une recette d'Alchimie Pokémon pour le **Polvo Explosivo**, puis demandent au joueur d'en fabriquer une unité.
+
+Les commandes de remise d'objets repérées dans ces variantes donnent :
+- `POLVOBRILLANTE`
+- `BRASACANDENTE`
+
+L'événement 17, nommé `olivier`, vérifie ensuite si le joueur possède encore ces deux ingrédients et les redonne si leur quantité est inférieure à 1. Cela confirme qu'ils sont requis dans cette étape du tutoriel, mais le détail complet de la recette doit être rapproché de la définition de recette dans le rapport source.
+
+### 2. Fabrication de Poké Ball en prison — carte 227 et carte 228
+
+Sur la carte 227 :
+- l'événement 1 présente la fabrication d'une Poké Ball ;
+- l'événement 3 indique que les ingrédients sont une **Baya Meloc** (Baie Pecha) et un **Guijarro** (caillou/galet) ;
+- le texte précise que la baie peut être obtenue auprès d'un prisonnier et que le galet doit être recherché à l'extérieur ;
+- l'événement 1 indique que Ferrofaz prend des notes sur la fabrication.
+
+Sur la carte 228 :
+- l'événement 25 correspond au poste/pot d'alchimie ;
+- il propose de fabriquer la Poké Ball et affiche un message lorsqu'aucun ingrédient n'est disponible.
+
+Les événements de la carte 227 placent également des objets de quête `POLVODEHUESO` et `ECTOPLASMA` dans l'environnement ; ils ne doivent pas être confondus avec les deux ingrédients explicitement nommés dans le dialogue de la recette de Poké Ball.
+
+### 3. Recette de Polvo Explosivo et destruction de rochers — événement commun 58
+
+L'événement commun `TenerGolpeRoca` :
+- vérifie la présence d'au moins un `BRASACANDENTE` ;
+- vérifie la présence d'au moins un `POLVOBRILLANTE` ;
+- propose de créer du `POLVOEXPLOSIVO` ;
+- consomme une unité de chacun des deux ingrédients ;
+- remet un `POLVOEXPLOSIVO`.
+
+Cela établit une utilisation fonctionnelle du Polvo Explosivo pour casser des rochers. Le tutoriel d'Olivier fournit précisément les deux matériaux requis.
+
+### 4. Bois et Coupe — événement commun 59
+
+L'événement commun `TenerCorte` vérifie la présence de `MADERA` et en consomme une unité. C'est une utilisation d'un matériau dans une interaction liée à Coupe ; ce n'est pas une recette du menu d'Alchimie à proprement parler.
+
+### 5. Compteur de recettes — carte 24
+
+L'événement 47 de la carte 24 affiche :
+`Has obtenido \v[926] recetas de Alquimia Pokémon de 50.`
+
+La variable de jeu 926 est donc utilisée dans l'interface narrative pour afficher le nombre de recettes obtenues sur 50. Son association exacte à la constante interne `RECETAS_CRAFTEO`, et surtout les commandes qui l'incrémentent, doivent encore être confirmées dans les scripts et dans les pages d'événements complètes.
+
+### 6. Manuel des ingrédients — événement commun 62
+
+L'événement commun `LibroAlquimia` ouvre un manuel pour obtenir des ingrédients alchimiques. Le contenu intégral du manuel reste à extraire et à documenter.
+
+## Éléments à ne pas confondre
+
+La carte 115 contient des énigmes/recettes culinaires de Zafra utilisant deux baies, avec des effets de soin et des contraintes de couleur. Elles relèvent d'un système de cuisine/concours distinct ; elles ne sont pas automatiquement des recettes du système d'Alchimie Pokémon.
+
+## Ce qui est confirmé et ce qui reste ouvert
+
+### Confirmé
+- Le système source contient 50 recettes structurées dans le rapport d'audit des scripts.
+- Le joueur reçoit une recette de Polvo Explosivo au cours du tutoriel d'Olivier.
+- Les ingrédients `POLVOBRILLANTE` et `BRASACANDENTE` sont fournis pour ce tutoriel.
+- L'événement commun 58 consomme ces deux matériaux pour créer du Polvo Explosivo.
+- La carte 227 décrit les ingrédients de la Poké Ball comme une Baie Pecha et un galet ; la carte 228 propose la fabrication au poste d'alchimie.
+- La variable 926 est affichée comme compteur de recettes obtenues sur 50.
+
+### À vérifier avant de considérer la progression comme entièrement documentée
+- L'identité exacte entre la variable 926 et `RECETAS_CRAFTEO`.
+- Toutes les commandes qui incrémentent ou modifient le compteur de recettes.
+- Les 50 conditions de déblocage dans leur ordre réel, avec les quêtes, PNJ, objets ou événements correspondants.
+- Le contenu complet du manuel `LibroAlquimia`.
+- Les effets et usages exacts des 50 objets fabriqués, au-delà des recettes elles-mêmes.
+
+## Prochaine étape technique
+
+Exploiter le rapport enrichi des pages d'événements afin de retrouver les commandes précédant et suivant les dialogues de remise de recette, puis rapprocher ces commandes de toutes les références à `RECETAS_CRAFTEO` dans les scripts. Ne pas déclarer les conditions de déblocage terminées tant que cette correspondance n'est pas établie.
