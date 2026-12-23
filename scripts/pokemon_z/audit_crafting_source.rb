@@ -51,6 +51,7 @@ entries.each do |entry|
 end
 
 # Extract actionable runtime evidence from the dedicated Crafteo script without publishing the raw Scripts.rxdata.
+# The source archive is downloaded using the pinned fallback when push events have no workflow inputs.
 craft_entry = entries.find { |entry| entry.is_a?(Array) && entry[1].to_s.downcase == "crafteo" }
 craft_code = nil
 craft_runtime_methods = {}
