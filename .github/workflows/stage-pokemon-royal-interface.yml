@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/stage-pokemon-royal-interface.yml"
+      - "bibliotheque/03_INTERFACE/POKEMON_ROYAL_EXTRACTION_RGSSAD.md"
   workflow_dispatch:
     inputs:
       source_url:
