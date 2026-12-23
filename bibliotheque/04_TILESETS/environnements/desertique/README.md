@@ -1,17 +1,15 @@
 # Biome désertique — index des ressources candidates
 
-**Biome retenu pour Pokémon Sunset Arise.** Les références ci-dessous restent dans leur bibliothèque source et ne sont pas dupliquées.
+**Biome retenu pour Pokémon Sunset Arise.** Les binaires restent dans leurs bibliothèques sources ; ce dossier les référence sans duplication.
 
-## Candidats explicites ou proches
+## Candidats visuellement inspectés
+- `assets/reunion-dx/library/Graphics/Autotiles/Sand.png` — autotile de sable clair, confirmé.
+- `assets/reunion-dx/library/Graphics/Autotiles/Brown cave sand.png` — sable brun de grotte, à classer en sous-environnement souterrain plutôt qu'en désert extérieur.
+- `assets/reunion-dx/library/Graphics/Autotiles/Sand shore.png` — transition sable/eau ; à référencer d'abord dans le biome côtier candidat.
 
-### Tilesets Re:Union DX à thème égyptien
-- `assets/reunion-dx/library/Graphics/Tilesets/Pokemon-Tilesets-Egypt001.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/Pokemon-Tilesets-Egypt001 (1).png`
-
-### Autotiles de sable et de rivage
-- `assets/reunion-dx/library/Graphics/Autotiles/Sand.png`
-- `assets/reunion-dx/library/Graphics/Autotiles/Sand shore.png`
-- `assets/reunion-dx/library/Graphics/Autotiles/Brown cave sand.png`
+## Tilesets candidats
+- `Pokemon-Tilesets-Egypt001.png` et `Pokemon-Tilesets-Egypt001 (1).png` : ambiance égyptienne/antique, à inspecter avant de confirmer le désert naturel.
+- Rechercher dunes, cactus, oasis, rochers secs, ruines ensablées et végétation xérophyte.
 
 ## Statut
-Les tilesets égyptiens sont des candidats d'ambiance aride/ancienne, mais doivent être inspectés pour confirmer qu'ils conviennent à un désert naturel. Les autotiles de sable ne suffisent pas à constituer un biome désertique complet. Rechercher dunes, cactus, oasis, rochers secs, ruines ensablées et végétation xérophyte. Aucun original déplacé ou modifié.
+Le sable est confirmé, mais aucun ensemble complet de désert naturel n'est encore confirmé visuellement. Aucun cactus ni arbre de désert n'a été identifié dans le premier lot.
