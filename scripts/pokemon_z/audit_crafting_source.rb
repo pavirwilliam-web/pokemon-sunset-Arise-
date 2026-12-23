@@ -14,8 +14,9 @@ unless entries.is_a?(Array)
   abort("Unexpected Scripts.rxdata structure; expected an Array.")
 end
 
-keywords = /craft|crafting|recipe|receta|fabric|ingredien|material|pok[eé]ball|pokeball|crear|creaci[oó]n/i
+keywords = /RECETAS_CRAFTEO|pbItemCrafter|pbCraftItem|canCraft\\?|craft|crafting|recipe|receta|fabric|ingredien|material|pok[eé]ball|pokeball|crear|creaci[oó]n/i
 results = []
+craft_progression_references = []
 entries.each do |entry|
   next unless entry.is_a?(Array) && entry.length >= 3
   id, name, compressed = entry[0], entry[1], entry[2]
@@ -27,6 +28,16 @@ entries.each do |entry|
   end
   next unless code.is_a?(String)
   lines = code.force_encoding("UTF-8").scrub.split("\n")
+  lines.each_with_index do |line, index|
+    if line.match?(/RECETAS_CRAFTEO/i)
+      craft_progression_references << {
+        "script_id" => id,
+        "script_name" => name.to_s,
+        "line" => index + 1,
+        "code" => line.strip[0, 1000]
+      }
+    end
+  end
   hits = []
   current_scope = nil
   lines.each_with_index do |line, index|
@@ -160,6 +171,7 @@ payload = {
   "craft_item_constants" => craft_item_catalog,
   "craft_recipes" => craft_recipes,
   "craft_recipe_count" => craft_recipes.length,
+  "craft_progression_references" => craft_progression_references,
   "raw_scripts_committed" => false,
   "limitations" => [
     "Keyword matches identify candidate script sections; they do not by themselves prove runtime behavior.",
@@ -179,6 +191,12 @@ md << "- Le fichier brut Scripts.rxdata n'est pas ajouté au dépôt."
 md << "- Méthodes runtime de craft ciblées : #{craft_runtime_methods.keys.join(", ")}."
 md << "- Constantes d'objets citées par le script : #{craft_item_catalog.length}."
 md << "- Recettes structurées extraites : #{craft_recipes.length}."
+md << "- Références à RECETAS_CRAFTEO dans tous les scripts : #{craft_progression_references.length}."
+md << ""
+md << "## Références à la progression des recettes"
+craft_progression_references.each do |hit|
+  md << "- #{hit["script_name"]} (ID #{hit["script_id"]}), ligne #{hit["line"]} — #{hit["code"]}"
+end
 md << ""
 md << "## Scripts candidats"
 results.each do |script|
