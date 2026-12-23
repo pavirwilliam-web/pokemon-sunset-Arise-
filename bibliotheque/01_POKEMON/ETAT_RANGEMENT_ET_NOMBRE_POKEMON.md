@@ -12,7 +12,7 @@ Le registre individuel contient **1 025 fiches**, couvrant toutes les entrées d
 | GIF de combat | 1 025/1 025 ont au moins 4 chemins candidats | Présence des fichiers, pas validation visuelle/style |
 | Overworld | 1 025/1 025 ont au moins 2 PNG candidats | Présence de fichiers, pas validation de toutes les directions |
 | Cri | 1 025/1 025 ont au moins 1 OGG candidat | Présence du fichier, pas contrôle audio individuel |
-| Sprite PC/équipe | 994/1 025 reliés automatiquement | 31 correspondances de noms à résoudre, pas 31 manques confirmés |
+| Sprite PC/équipe | 1 025/1 025 reliés après correction des alias | Les 31 correspondances de formes sont résolues ; fichiers normaux et shiny vérifiés |
 
 ### Ressources Gen 9 (906–1025)
 
@@ -21,11 +21,9 @@ Le registre individuel contient **1 025 fiches**, couvrant toutes les entrées d
 - Les quatre chemins GIF de combat sont maintenant présents pour les 14 espèces qui étaient auparavant signalées manquantes.
 - Overworlds normal/shiny et cris présents par chemin pour les 120 espèces ; directions et qualité restent à contrôler.
 
-### 31 associations PC à résoudre
+### Correction des 31 associations PC
 
-Le générateur de fiches ne relie pas automatiquement les sprites pour : Deoxys, Wormadam, Giratina, Shaymin, Basculin, Darumacho, Viskuse, Moyade, Boréas, Fulguris, Démétéros, Keldeo, Meloetta, Némélios, Mistigrix, Exagide, Pitrouille, Banshitrouye, Zygarde, Plumeline, Lougaroc, Froussardine, Météno, Mimiqui, Salarsen, Bekaglaçon, Wimessir, Morpeko, Shifours, Paragruel et Enamorus.
-
-Le problème peut provenir du nom de forme dans le Pokédex (par exemple `deoxys-normal`) alors que le fichier PokéSprite utilise le nom de base (`deoxys.png`). Il faut rapprocher ces noms avant de déclarer ces sprites manquants.
+Les 31 cas ont été résolus par alias explicites entre les slugs de formes du Pokédex et les noms de base PokéSprite. Pour chacune des 31 espèces, les fichiers PC normaux et shiny ont été vérifiés dans `assets/pokemon/box/pokesprite/gen8/regular/` et `assets/pokemon/box/pokesprite/gen8/shiny/`, puis reliés à la fiche individuelle. Le générateur `scripts/pokemon/build_individual_resource_library.py` contient désormais la table d'alias afin d'éviter que le problème réapparaisse.
 
 ## Méga-Évolutions
 
@@ -38,7 +36,7 @@ Le problème peut provenir du nom de forme dans le Pokédex (par exemple `deoxys
 
 ## Conclusion
 
-**Le dépôt possède des ressources candidates pour les 1 025 espèces, mais l'exhaustivité totale des Pokémon n'est pas encore certifiée.** Les principales tâches restantes sont les 31 associations PC, l'inventaire exhaustif des formes, la validation visuelle des animations 5G et des overworlds multi-directions, puis la vérification de l'intégration réelle au moteur.
+**Le dépôt possède des ressources candidates pour les 1 025 espèces, mais l'exhaustivité totale des Pokémon n'est pas encore certifiée.** Les principales tâches restantes sont l'inventaire exhaustif des formes, la validation visuelle des animations 5G et des overworlds multi-directions, puis la vérification de l'intégration réelle au moteur.
 
 La présence d'un fichier dans `assets/` ou dans la bibliothèque ne signifie pas automatiquement qu'il est conforme, animé correctement ou utilisable dans le jeu.
 
