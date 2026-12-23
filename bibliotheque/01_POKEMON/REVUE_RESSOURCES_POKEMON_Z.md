@@ -60,3 +60,53 @@ Cette table est une **hypothèse de lecture des noms**, pas une certification. I
 ## Conclusion
 
 Les 5 659 fichiers Pokémon Z sont désormais physiquement rangés dans la rubrique Pokémon de la bibliothèque et traçables individuellement. Ils constituent un **lot de candidats à examiner**, pas une base déjà validée. La prochaine étape utile est de décoder la structure des planches, confirmer la convention de nommage, puis produire une matrice espèce + forme + vue + shiny/femelle avant de sélectionner les ressources à intégrer dans la base de données.
+
+
+## Filtrage des espèces originales/exclusives — 23 décembre 2026
+
+Comparaison automatisée du PBS Pokémon Z avec la référence officielle PokéAPI épinglée au commit `acf7a9d3a061c6865648e8dc6ce970ae664962fc`.
+
+- 1 018 entrées PBS analysées.
+- **17 espèces originales/exclusives** identifiées par leur nom interne absent du Pokédex officiel.
+- 1 000 espèces officielles exclues du lot Pokémon Z.
+- Nidoran femelle/mâle normalisés comme espèces officielles malgré leurs noms internes particuliers.
+- Missingno (5 fichiers) exclu du Pokédex original et conservé comme ressource auxiliaire.
+- **70 fichiers battlers** associés aux 17 espèces ; les 70 copies bibliothèque ont une empreinte SHA-256 identique à la source.
+
+| ID Pokémon Z | Espèce originale | Fichiers battlers | Couverture actuelle |
+|---:|---|---:|---|
+| 899 | Cefireon | 4 | front/dos normaux et shiny |
+| 900 | Maidible | 4 | front/dos normaux et shiny |
+| 901 | Zippectre | 4 | front/dos normaux et shiny |
+| 902 | Soundow | 4 | front/dos normaux et shiny |
+| 996 | Cherrilier | 4 | front/dos normaux et shiny ; deux formes PBS à vérifier |
+| 997 | Royaleon | 4 | front/dos normaux et shiny |
+| 998 | Gourmaus | 4 | front/dos normaux et shiny ; deux formes PBS à vérifier |
+| 1007 | Halcombate | 4 | front/dos normaux et shiny |
+| 1008 | Serdupla | 4 | front/dos normaux et shiny |
+| 1009 | Zanghoul | 4 | front/dos normaux et shiny |
+| 1010 | Freyjynx | 4 | front/dos normaux et shiny |
+| 1011 | Fobeto | 4 | front/dos normaux et shiny |
+| 1012 | Constellar | 8 | front/dos normaux et shiny ; variantes _1 non expliquées |
+| 1013 | Luvourne | 4 | front/dos normaux et shiny |
+| 1014 | Marolier | 4 | front/dos normaux et shiny |
+| 1015 | Sudrasil | 2 | front/dos normaux ; shiny absent |
+| 1018 | Auretosk | 4 | front/dos normaux et shiny |
+
+Index détaillé :
+- `POKEMON_Z_EXCLUSIVES_INDEX.md`
+- `POKEMON_Z_EXCLUSIVES_INDEX.json`
+- `POKEMON_Z_EXCLUSIVES_FILES.csv`
+- Données PBS structurées : `bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_SPECIES_DATA.json`
+
+## Protagonistes Pokémon Z
+
+Le PBS metadata déclare six slots jouables A–F, avec les sprites dresseur `trchar000` à `trchar005` et leurs variantes de déplacement. Des fichiers portant certains de ces noms existent dans les packs Re:Union DX et VanillaSunshine déjà présents, mais leurs empreintes diffèrent : ils ne sont donc **pas considérés comme les binaires Pokémon Z confirmés**. Les versions exactes de l'archive Pokémon Z restent à récupérer ou à comparer avant intégration.
+
+## Importation restante propre aux espèces originales
+
+- Récupérer les deux battlers shiny de Sudrasil s'ils existent dans la source.
+- Vérifier les variantes distinctes de Cherrilier et Gourmaus.
+- Identifier le rôle des variantes Constellar suffixées `_1`.
+- Compléter les ressources graphiques additionnelles propres aux 17 espèces (icônes, empreintes, followers/overworld, animations) uniquement lorsqu'elles sont identifiées comme telles.
+- Récupérer les versions exactes des sprites des six protagonistes ; ne pas substituer automatiquement des fichiers de même nom provenant d'autres packs.
