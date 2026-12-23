@@ -49,3 +49,10 @@ Correction appliquée : la nouvelle extraction RGSSAD utilisera deux emplacement
 Le garde-fou reste actif sur ces nouveaux chemins : si une extraction RGSSAD existe déjà, le workflow s'arrête plutôt que de l'écraser. Les deux anciens dossiers et leurs empreintes restent inchangés.
 
 **État :** correction du chemin de sortie enregistrée dans le workflow. Le téléchargement et le déchiffrement avaient déjà fonctionné lors du run précédent ; il reste à relancer le workflow avec une URL d'archive Royal v0.1.14 encore valide pour produire le staging complet contenant les scripts/données reconstitués. Aucun nouveau fichier extrait n'est encore confirmé.
+
+
+### Sécurisation complémentaire du déclenchement
+
+Le workflow est maintenant déclenché uniquement à la demande (`workflow_dispatch`). Le déclenchement automatique lors d'une modification du fichier workflow a été retiré : il relançait inutilement le téléchargement avec l'ancienne URL MediaFire connue comme invalide. Le champ `source_url` est désormais obligatoire et aucune URL expirée n'est utilisée par défaut.
+
+La prochaine exécution doit donc être lancée manuellement avec une nouvelle URL officielle valide. Elle écrira dans le nouveau staging `extracted-staging-rgssad`, sans toucher aux 1 173 ressources déjà présentes dans l'ancien staging.
