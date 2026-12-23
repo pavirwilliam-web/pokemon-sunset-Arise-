@@ -883,7 +883,7 @@
   "limits": [
     "Path and SHA-256 validation is automated; manual visual and animation review remains for later engine integration.",
     "The official Mega Evolution Pokédex has 93 entries; the EBDX source contains 96 visual forms because Magearna and Tatsugiri have separately represented visual variants.",
-    "The ten GIFs listed as received in the README are not present as binary files in the repository or current accessible attachments.",
+    "The 16 owner-provided GIFs are present in the repository and archived in the library; they cover four complete visual Mega forms (Eelektross, Hawlucha, Drampa and Eternal Floette). The other 92 of 96 visual Mega forms do not yet have owner-provided animated GIF sets in this folder.",
     "Primal Reversion is tracked separately and is not counted among Mega forms."
   ]
 }
