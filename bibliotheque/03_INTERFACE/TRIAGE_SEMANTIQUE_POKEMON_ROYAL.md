@@ -85,3 +85,76 @@ Créer des planches-contact par famille (Windowskins, Icons, Pictures, Transitio
 - statut de vérification des droits et crédits.
 
 **Ne pas modifier le script de synchronisation pour déplacer les 691 animations restantes à ce stade.** Leur présence dans le staging ne vaut pas validation UI, et leur déplacement prématuré risquerait de masquer des ressources utiles. Les décisions de classement physique viendront après inspection visuelle, avec copies et SHA-256 contrôlés.
+
+
+## Validation visuelle — planches-contact générées le 23 décembre 2026
+
+Le workflow `pokemon-royal-ui-visual-audit` (run `51453829765`) a terminé avec `completed / success`. L'artefact `pokemon-royal-ui-visual-audit` (9 436 834 octets) a été téléchargé et ses planches-contact ont été ouvertes pour les familles ci-dessous. Le script a contrôlé les 1 173 entrées du manifeste : **1 173 statuts OK, 0 divergence de taille/SHA-256**.
+
+### Windowskins — 111 fichiers, inspection des quatre planches
+
+La famille est visuellement confirmée comme une réserve d'éléments d'interface :
+- grands windowskins et cadres génériques (dont `001-Blue01.png`, `Window.png`, `Windowskin.png`) ;
+- nombreuses variantes de cadres de choix `choice*.png` ;
+- flèches/indicateurs de pause ;
+- familles de bulles et fenêtres de dialogue `speech dp*`, `speech hgss*`, `speech pl*`, ainsi que `SpeechShow.png`, `SignShow2To.png` et `shout.png` ;
+- panneaux de signalétique HGSS et variantes de présentation.
+
+**Décision provisoire :** conserver les 111 comme ressources UI candidates. Les regrouper par rôle/style et tester le découpage attendu par le moteur d'origine avant adaptation Phaser. Les images de 48×48, 80×80, 96×48 ou 192×128 ne sont pas des panneaux prêts à afficher tels quels : certaines sont des fenêtres découpables en zones/coins ou des éléments de skin. Aucun doublon ni remplacement n'est validé à ce stade.
+
+### Icons — 16 fichiers, inspection de la planche
+
+La planche confirme huit icônes de poche du sac (`bagPocket1.png` à `bagPocket8.png`) et huit marqueurs directionnels (`east.png`, `north.png`, `northeast.png`, `northwest.png`, `south.png`, `southeast.png`, `southwest.png`, `west.png`).
+
+**Décision provisoire :** candidats UI confirmés. Vérifier l'échelle et les états d'affichage dans Phaser ; ne pas confondre les marqueurs directionnels avec des icônes de navigation de menu sans validation du code source.
+
+### Pictures — 128 fichiers, inspection des cinq planches
+
+La lecture visuelle confirme plusieurs sous-ensembles :
+- Poké Balls en petites bandes/spritesheets (les images `ball_*.png`) : ressources UI/inventaire, à découper en frames ;
+- fonds colorés par type `fondo_poke_*.png` : fonds de fiches/cartes ou panneaux de type, et non fonds de terrain de combat ;
+- `Medallas0.png` à `Medallas8.png` : progression/collection de médailles ;
+- `FrameViento*.png` : séquence d'effet de vent, pas une fenêtre UI ;
+- `expicon.png`, `objeto_nuevo*.png`, `keyitembg.png`, `helpadventurebg.png`, `footset*.png`, flèches `leftarrow.png`/`rightarrow.png` : éléments d'interface ou de retour visuel à confirmer par usage ;
+- illustrations et compositions de présentation (intro gym, légendes Galar, cadre/tableau, dirigeable) : illustration/présentation, pas UI générique ;
+- `impact*.png`, `LE.png`, `Fuegos artificiales*.PNG`, `Turbo*.png`, `Viento*.gif`, fonds blanc/noir/gris et flash : effets/masques/transitions à séparer des composants UI.
+
+Les visuels de titre/démarrage présents dans cette planche sont inclus uniquement pour audit de l'extraction ; ils restent exclus de la sélection active et archivés conformément à la décision précédente.
+
+**Décision provisoire :** ne pas promouvoir les 128 en bloc. Garder les Poké Balls, fonds de type, médailles et aides comme candidats UI ; classer les autres par rôle (effet, transition, illustration, overworld) après vérification de leur appel dans le projet source.
+
+### Transitions — 189 fichiers, inspection des sept planches
+
+Les planches montrent clairement :
+- masques et transitions génériques (dégradés, volets, shutters, wedges, flashs, effets lumineux) ;
+- présentations de Ligue avec fonds/logos par type ;
+- compositions VS/champion, barres, portraits de dresseurs et éléments de présentation ;
+- séquences/effets de badges ;
+- éléments de présentation Rocket et autres compositions de confrontation.
+
+**Décision provisoire :** les présentations VS/Ligue, portraits, logos et effets de badges restent dans le périmètre UI/présentation défini par l'utilisateur. Les masques génériques sont des ressources de transition. Aucun de ces aperçus ne justifie de les classer comme fonds/sols/plateformes de combat exclus. Les éléments réellement destinés à une transition de combat devront être distingués des effets de capacité, qui restent une autre famille.
+
+### Fonts — 17 fichiers, inspection du spécimen
+
+Les 17 fichiers de police ont été chargés avec succès par Pillow et ont une empreinte conforme. La planche révèle cependant des rôles très différents :
+- `liberation.ttf`, les quatre variantes Lato et les deux SourceCodePro rendent le texte français du spécimen de manière lisible ;
+- les polices `power*` ont un rendu pixel/étroit cohérent avec une interface Pokémon, mais certaines semblent ne pas contenir tous les glyphes du spécimen (notamment le tiret cadratin, affiché comme un carré) ;
+- `Sword.ttf` est une police décorative de titre ;
+- `Annon.ttf` est une police symbolique, pas une police de dialogue ordinaire ;
+- les fichiers Lato et SourceCodePro sont situés dans l'arborescence de documentation Ruby (`Data/Ruby Library 3.3.0/rdoc/...`) : leur présence ne prouve pas qu'ils sont des polices de jeu prévues par Royal.
+
+**Décision provisoire :** ne pas déclarer les 17 polices prêtes à intégrer simplement parce qu'elles se chargent. Tester couverture Unicode française (accents, apostrophes, tiret, ponctuation), lisibilité aux tailles réelles et droits/provenance. Les polices décoratives/symboliques restent affectées à des usages spécialisés.
+
+### Animations — 712 fichiers : génération confirmée, validation visuelle restante
+
+Les 26 planches d'animations ont été générées et intégrées à l'artefact. Elles n'ont pas encore fait l'objet d'un examen visuel exhaustif ni d'une classification image par image. Les 13 noms de candidats overworld précédemment isolés restent prioritaires. Ne pas classer automatiquement les 712 comme UI ou comme combat sans inspection et vérification d'usage.
+
+### Portée et limites de cette validation
+
+Cette inspection confirme la nature visuelle générale des familles Windowskins, Icons, Pictures, Transitions et Fonts. Elle ne confirme pas encore :
+- le rôle exact de chaque fichier dans le code de Pokémon Royal ;
+- la découpe/animation attendue de chaque spritesheet ;
+- la compatibilité directe Phaser, les dimensions d'affichage, les ancres ou le redimensionnement ;
+- les droits de redistribution de chaque ressource.
+
+Les originaux et copies physiques restent intacts. **Aucun fichier n'est supprimé, déplacé vers l'interface active ou converti sur la seule base des planches-contact.**
