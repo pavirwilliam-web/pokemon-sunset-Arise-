@@ -91,3 +91,17 @@ Le manifeste contient 10 correspondances de noms liées aux évolutions/formes. 
 ### Limite à conserver dans le suivi
 
 Le workflow a reconstruit le projet dans son espace temporaire, mais ne copie dans le dépôt que les familles d'interface énumérées ci-dessus. Les scripts Ruby et les données du jeu ne sont pas publiés dans le staging. L'analyse des appels réels aux animations reste donc à faire à partir d'une extraction temporaire contrôlée, sans redistribuer le code source Royal. Aucun atlas Phaser ni remplacement de l'interface active n'a été généré.
+
+
+### Réconciliation avec l'ancien miroir de bibliothèque
+
+Une comparaison des arbres Git a montré que les différences entre l'ancien miroir `extracted-staging` et son staging source ne sont pas des corruptions de fichiers : l'ancien miroir applique volontairement les exclusions documentées.
+
+Écarts constatés dans les dossiers directs :
+- Animations : 8 fichiers de bases de terrain (Electric, Grassy, Misty, Psychic — bases joueur et adversaire) exclus de l'ancien miroir.
+- Transitions : 24 fichiers de présentation/combat exclus de l'ancien miroir.
+- Pictures : `Titulo.PNG` et `InicioVideo.PNG` exclus de l'ancien miroir et conservés dans l'archive dédiée aux écrans titre.
+
+Cela correspond aux 32 ressources de combat et aux 2 ressources titre précédemment archivées. Les SHA des fichiers communs sont identiques. Les différences de SHA des dossiers parents sont donc attendues et reflètent ces exclusions, pas des modifications binaires.
+
+**Point de vigilance corrigé dans le suivi :** le nouveau staging RGSSAD est une copie d'extraction brute, pas une bibliothèque UI prête à l'emploi. Il contient les 8 bases de terrain, les ressources de transition exclues et les deux images titre. Le test du workflow qui devait exclure les titres ne reconnaît pas encore les noms espagnols `Titulo.PNG` et `InicioVideo.PNG` ; ils restent donc présents dans cette extraction. Ils ne sont pas promus dans l'interface active. L'ancien archivage demeure la référence pour ces exclusions. Ne pas recopier le nouveau staging brut dans les ressources UI actives.
