@@ -259,3 +259,24 @@ Ce lot est un échantillon ciblé de l'arborescence Autotiles (213 entrées visi
 
 ### Limites de l'inspection des grands spritesheets
 Les planches Pokémon Z hivernales et automnales dépassent le million d'octets et regroupent de nombreux éléments sur une grande surface. Le thème global est identifiable, mais chaque élément décoratif doit être isolé et examiné avant d'être catalogué individuellement. Ne pas prétendre que toutes les ressources de ces planches ont été classées une à une.
+
+
+## Inspection visuelle de candidats grottes, jungle et extérieurs — lot suivant
+
+### Ressources de grotte : corrections après inspection
+- `Pokemon-Tilesets-Meteor Cave a.png` : roche/météorite, petit élément rocheux et structures en bois/métal ; candidat de zone rocheuse ou site d'impact, mais pas un tileset complet de grotte.
+- `aqua_cave.png`, `flare_cave.png`, `helio_cave.png` : malgré leurs noms, les planches inspectées présentent une même base d'intérieur technologique (panneaux, portes, machines/éléments industriels), avec des palettes bleu/violet, orange et jaune. Elles ne représentent pas des grottes naturelles aquatiques, de feu ou solaires.
+- `magma_cave.png` : même famille de décor intérieur technologique, palette rouge sombre ; pas de lave naturelle confirmée.
+Ces quatre variantes doivent être classées comme intérieurs technologiques/thématiques, et non comme biomes ou grottes naturelles.
+
+### Candidats de végétation / jungle
+- `Unys.png` : planche très composite comprenant fleurs, végétation, rochers, mobilier urbain et plusieurs bâtiments. Elle contient des éléments naturels génériques, mais aucune jungle tropicale spécifique n'est confirmée.
+- `Outside.png` : grande planche composite de décors extérieurs, avec végétation et éléments de ville/constructions. Elle est polyvalente et ne constitue pas une preuve de biome jungle.
+Les deux restent des sources à dépouiller élément par élément, sans les attribuer intégralement à un seul biome.
+
+### Thèmes supplémentaires
+- Le thème technologique / installations intérieures devient une catégorie distincte de l'inventaire des environnements.
+- Les ressources de météorite/impact peuvent constituer un thème spécial rocheux/astral, à distinguer de la montagne et des grottes naturelles.
+
+### Conséquence
+Les noms de fichiers tels que `aqua_cave`, `flare_cave`, `helio_cave` et `magma_cave` ne sont pas fiables pour déduire leur contenu. Les classements précédents fondés uniquement sur ces noms sont remplacés par les résultats de l'inspection visuelle ci-dessus.
