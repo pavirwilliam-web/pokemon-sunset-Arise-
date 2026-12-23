@@ -1,0 +1,118 @@
+name: Import Analog Studios Forest Village V2 CC0 tilesets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-analog-studios-village-v2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analog-studios-village-v2-import
+  cancel-in-progress: false
+
+jobs:
+  import-village-tilesets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Retrieve the pinned CC0 village and interior source collection
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_REPO="https://github.com/Kanzu32/strategy-game.git"
+          SOURCE_COMMIT="ab3e21d54cba8650a33ee578750c1ae1928d2dff"
+          SOURCE_REL="graphics/AnalogStudios_/forestVillage_ [version 2.0]"
+          SOURCE_ROOT="/tmp/analog-village-source"
+          SOURCE_DIR="${SOURCE_ROOT}/${SOURCE_REL}"
+
+          git clone --filter=blob:none --no-checkout "${SOURCE_REPO}" "${SOURCE_ROOT}"
+          git -C "${SOURCE_ROOT}" sparse-checkout init --cone
+          git -C "${SOURCE_ROOT}" sparse-checkout set --skip-checks "${SOURCE_REL}"
+          git -C "${SOURCE_ROOT}" checkout --detach "${SOURCE_COMMIT}"
+
+          test -d "${SOURCE_DIR}"
+          test "$(find "${SOURCE_DIR}" -type f | wc -l)" -eq 47
+          test "$(find "${SOURCE_DIR}" -type f -iname '*.png' | wc -l)" -eq 46
+          test "$(find "${SOURCE_DIR}" -type f -iname '*.txt' | wc -l)" -eq 1
+
+          ASSET_DIR="assets/tilesets/environment/candidates/cc0/analog-studios-forest-village-v2"
+          LIB_DIR="bibliotheque/04_TILESETS/fichiers/environment/candidates/cc0/analog-studios-forest-village-v2"
+          for target in "${ASSET_DIR}" "${LIB_DIR}"; do
+            if [ -e "${target}" ]; then
+              echo "Refusing to overwrite existing directory: ${target}"
+              exit 1
+            fi
+          done
+          mkdir -p "${ASSET_DIR}" "${LIB_DIR}"
+          cp -a "${SOURCE_DIR}/." "${ASSET_DIR}/"
+          cp -a "${SOURCE_DIR}/." "${LIB_DIR}/"
+
+          cat > "${ASSET_DIR}/PROVENANCE.md" <<EOF
+          # Analog Studios — forestVillage_ v2.0
+
+          - Original creator: Kevin's Mom's House / Analog Studios.
+          - Original pack: https://kevins-moms-house.itch.io/village
+          - Creator's license statement: CC0; credit appreciated but not required.
+          - License identifier: Creative Commons CC0 1.0 Universal.
+          - License text: https://creativecommons.org/publicdomain/zero/1.0/
+          - Pinned public mirror used to retrieve unchanged source files: https://github.com/Kanzu32/strategy-game
+          - Source commit: ${SOURCE_COMMIT}
+          - Source path: ${SOURCE_REL}
+          - Imported source files: 46 PNG sheets and the creator's original - READ ME -.txt.
+          - Grid: 16x16 pixels.
+          - Contents: village houses in multiple colour variants, shops, stalls, watchtower, village objects, interior floors/objects, books, furniture and related structures.
+
+          This is a source-library import only. It does not approve these sheets for active maps or imply that any game map has been composed from them. Keep the source files unchanged; any future conversion must be stored separately.
+          EOF
+          cp "${ASSET_DIR}/PROVENANCE.md" "${LIB_DIR}/PROVENANCE.md"
+
+          test "$(find "${ASSET_DIR}" -type f | wc -l)" -eq 48
+          test "$(find "${LIB_DIR}" -type f | wc -l)" -eq 48
+          diff -qr "${ASSET_DIR}" "${LIB_DIR}"
+          echo "Imported 46 PNG sheets + original readme + provenance into both source storage and library." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update central library register
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md")
+          text = path.read_text(encoding="utf-8")
+          replacements = [
+              ("36 141", "36 189"),
+              ("| 04 — Tilesets | **280** | Ressources Pokémon Z, Re:Union DX et 66 fichiers Analog Studios Fantasy V2 CC0 (six biomes 16×16) |",
+               "| 04 — Tilesets | **328** | Ressources Pokémon Z, Re:Union DX, 66 fichiers Analog Studios Fantasy V2 et 48 fichiers Analog Studios Forest Village V2 CC0 |"),
+              ("**280 fichiers** physiques dans la bibliothèque, dont 66 fichiers Analog Studios Fantasy V2 CC0 (64 PNG et deux documents de provenance/source).",
+               "**328 fichiers** physiques dans la bibliothèque, dont 66 fichiers Analog Studios Fantasy V2 et 48 fichiers Analog Studios Forest Village V2 CC0 (46 PNG et deux documents de provenance/source)."),
+          ]
+          for old, new in replacements:
+              if old not in text:
+                  raise SystemExit(f"Expected register text not found: {old}")
+              text = text.replace(old, new)
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Commit village tilesets and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/tilesets/environment/candidates/cc0/analog-studios-forest-village-v2 bibliotheque/04_TILESETS/fichiers/environment/candidates/cc0/analog-studios-forest-village-v2 bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md
+          if git diff --cached --quiet; then
+            echo "No Analog Studios village tileset changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(tilesets): import Analog Studios village CC0 tilesets"
+          git pull --rebase origin main
+          git push origin HEAD:main
