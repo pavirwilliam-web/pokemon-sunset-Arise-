@@ -2158,37 +2158,107 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar000",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/trchar000.png",
+              "sha256": "2232c544b8d836b058a728f1c6ddf26ecfa821bb8923a61073f43681bb19878a"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/trchar000.png",
+              "sha256": "5697e41f2d96146145d6d6dec91d818fc71c7a063d8b9c3633106a5a76b5144c"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "bike",
           "stem": "boy_bike",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/boy_bike.png",
+              "sha256": "72a28da6632e15e97ff569c7b8ce96bb990fda7dffa2cc95b39e6bc515f9d8a4"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/boy_bike.png",
+              "sha256": "6f33260643a10b21dc1315717b5e37058bd60240ab026a0bf589f390c2513f80"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "boy_surf_offset",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/boy_surf_offset.png",
+              "sha256": "6740c7b04be5e25196a8bd19e6817973687ac6f4bd9f5fc36afbd4ae384bc807"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "boy_run",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/boy_run.png",
+              "sha256": "0f49351ecdfb2950eab24a6cfad6ab7feab99e3a7074245b7c148f1874fb020c"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/boy_run.png",
+              "sha256": "03f8f5c3f9f1acd18d6369a9fc203ec77e3a64e2aa00a7f15aba81ba08f76eec"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "dive_offset",
           "stem": "boy_dive_offset",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fish_offset",
           "stem": "boy_fish_offset",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/boy_fish_offset.png",
+              "sha256": "fad09fdca6fbc6badce0367632c26bb610db0bed2ecf009c0073499f46847780"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/boy_fish_offset.png",
+              "sha256": "24a3df94eaf8a15ffe8d9ddc11b92148544af2ea0d06394ce6d5130e359947c7"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "boy_fishsurf_offset",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/boy_fishsurf_offset.png",
+              "sha256": "976f8c55d31c73ad56b718940212e564140d7472934821236315533ac3a9647d"
+            }
+          ],
+          "source_identity_verified": false
         }
       ]
     },
@@ -2206,37 +2276,95 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar001",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/trchar001.png",
+              "sha256": "057bd6937d9b477142cedc8b4f3dc75cc5aed1e3010efac558b671b127e45dde"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/trchar001.png",
+              "sha256": "7936b9cc878bc94cd45d418e6a143276b1fe3e71efb162836d582229ef3f18cc"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "bike",
           "stem": "girl_bike",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/girl_bike.png",
+              "sha256": "9cea21904f5357b06d00f2dea3be382590fe06651b0326a119941ae87107a8ee"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/girl_bike.png",
+              "sha256": "21402cc90a70f378946a92530f175013314249c3ebd0fa217e6e91c18ee63aa8"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "girl_surf_offset",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "girl_run",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/girl_run.png",
+              "sha256": "c99a0f614eef67d5b1c4737057f3b231c63935839c18a75673a7d4980e16e0df"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/girl_run.png",
+              "sha256": "f88a3e16b7852f537202f56eb5e956beec5d2f637076fd1f27a62b44366c48ad"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "dive_offset",
           "stem": "girl_dive_offset",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fish_offset",
           "stem": "girl_fish_offset",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/girl_fish_offset.png",
+              "sha256": "9eb911fd8e5882416b5e7a251ba48069e9d8ec84e5a1ccd8d6d67e3136e7fdec"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/girl_fish_offset.png",
+              "sha256": "3bda594d432caf51abbd7353074668c9c121421fa2d7ea156b20c3d33d71d1cb"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "girl_fishsurf_offset",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         }
       ]
     },
@@ -2254,37 +2382,62 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar002",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/trchar002.png",
+              "sha256": "caac21df0bed4bcfc2fba8c0594458c45183c99bfb1a1a70185c38bbebfe3f3d"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/trchar002.png",
+              "sha256": "01ffda848c34397adca5cdb75064d3751bf607e1912f65e0a5e09c937cda7cea"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "bike",
           "stem": "boy_bike1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "boy_surf_offset1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "boy_run1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "dive_offset",
           "stem": "boy_dive_offset1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fish_offset",
           "stem": "boy_fish_offset1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "boy_fishsurf_offset1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         }
       ]
     },
@@ -2302,37 +2455,62 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar003",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/trchar003.png",
+              "sha256": "ac7a8d4cdf582a853493a62ddc0616150da5a0e5a75b0e50c8c72582b63eec71"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/trchar003.png",
+              "sha256": "b18d075e40e2bc75981ba3f0ce1c1f0c9aa74a2a7674c4155eaa615e4918a381"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "bike",
           "stem": "girl_bike1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "girl_surf_offset1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "girl_run1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "dive_offset",
           "stem": "girl_dive_offset1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fish_offset",
           "stem": "girl_fish_offset1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "girl_fishsurf_offset1",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         }
       ]
     },
@@ -2350,37 +2528,62 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar004",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/trchar004.png",
+              "sha256": "9b409e6b86a46de311a679ee4f800f715edd60aaf12018164792452fec38179a"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/trchar004.png",
+              "sha256": "cc8925fcf4a46f8090c33cc6067483ed5f4ca0a265ac255e0b56396bf2b4f035"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "bike",
           "stem": "boy_bike2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "boy_surf_offset2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "boy_run2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "dive_offset",
           "stem": "boy_dive_offset2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fish_offset",
           "stem": "boy_fish_offset2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "boy_fishsurf_offset2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         }
       ]
     },
@@ -2398,37 +2601,62 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar005",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [
+            {
+              "source": "reunion_dx_library",
+              "path": "assets/reunion-dx/library/Graphics/Characters/trchar005.png",
+              "sha256": "4cc30df3d2dcbc0fe0ee0f950ac032585b65c353d75a3a126d8461117a389436"
+            },
+            {
+              "source": "vanillasunshine_pack",
+              "path": "assets/characters/overworld/ds/source-packs/gen4-vanillasunshine/trchar005.png",
+              "sha256": "37ffdf3d0addc81a7c3af863a36278d1d6f8cd552ce31ef425d88e561d60dcd7"
+            }
+          ],
+          "source_identity_verified": false
         },
         {
           "role": "bike",
           "stem": "girl_bike2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "girl_surf_offset2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "girl_run2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "dive_offset",
           "stem": "girl_dive_offset2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fish_offset",
           "stem": "girl_fish_offset2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "girl_fishsurf_offset2",
-          "found_in_current_pokemon_z_import": []
+          "found_in_current_pokemon_z_import": [],
+          "found_elsewhere_candidates": [],
+          "source_identity_verified": false
         }
       ]
     }

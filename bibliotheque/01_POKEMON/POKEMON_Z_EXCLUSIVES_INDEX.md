@@ -31,12 +31,24 @@
 
 Six slots jouables A–F sont déclarés dans metadata.txt. Les fichiers référencés ne sont pas encore trouvés dans les ressources Pokémon Z actuellement importées : une extraction ciblée depuis l'archive source est à faire.
 
-- Player A — POKEMONTRAINER_ChicoNeutro — sprite dresseur trchar000 — ressources manquantes dans l'import actuel : trchar000, boy_bike, boy_surf_offset, boy_run, boy_dive_offset, boy_fish_offset, boy_fishsurf_offset
-- Player B — POKEMONTRAINER_ChicaNeutra — sprite dresseur trchar001 — ressources manquantes dans l'import actuel : trchar001, girl_bike, girl_surf_offset, girl_run, girl_dive_offset, girl_fish_offset, girl_fishsurf_offset
-- Player C — POKEMONTRAINER_ChicoArio — sprite dresseur trchar002 — ressources manquantes dans l'import actuel : trchar002, boy_bike1, boy_surf_offset1, boy_run1, boy_dive_offset1, boy_fish_offset1, boy_fishsurf_offset1
-- Player D — POKEMONTRAINER_ChicaAria — sprite dresseur trchar003 — ressources manquantes dans l'import actuel : trchar003, girl_bike1, girl_surf_offset1, girl_run1, girl_dive_offset1, girl_fish_offset1, girl_fishsurf_offset1
-- Player E — POKEMONTRAINER_ChicoNegro — sprite dresseur trchar004 — ressources manquantes dans l'import actuel : trchar004, boy_bike2, boy_surf_offset2, boy_run2, boy_dive_offset2, boy_fish_offset2, boy_fishsurf_offset2
-- Player F — POKEMONTRAINER_ChicaNegra — sprite dresseur trchar005 — ressources manquantes dans l'import actuel : trchar005, girl_bike2, girl_surf_offset2, girl_run2, girl_dive_offset2, girl_fish_offset2, girl_fishsurf_offset2
+- Player A — POKEMONTRAINER_ChicoNeutro — sprite dresseur trchar000 — absents de l'import Pokémon Z : trchar000, boy_bike, boy_surf_offset, boy_run, boy_dive_offset, boy_fish_offset, boy_fishsurf_offset
+  - Candidats portant le même nom dans d'autres packs (identité Pokémon Z non confirmée) : trchar000, boy_bike, boy_surf_offset, boy_run, boy_fish_offset, boy_fishsurf_offset.
+  - Références sans fichier candidat dans le dépôt : boy_dive_offset.
+- Player B — POKEMONTRAINER_ChicaNeutra — sprite dresseur trchar001 — absents de l'import Pokémon Z : trchar001, girl_bike, girl_surf_offset, girl_run, girl_dive_offset, girl_fish_offset, girl_fishsurf_offset
+  - Candidats portant le même nom dans d'autres packs (identité Pokémon Z non confirmée) : trchar001, girl_bike, girl_run, girl_fish_offset.
+  - Références sans fichier candidat dans le dépôt : girl_surf_offset, girl_dive_offset, girl_fishsurf_offset.
+- Player C — POKEMONTRAINER_ChicoArio — sprite dresseur trchar002 — absents de l'import Pokémon Z : trchar002, boy_bike1, boy_surf_offset1, boy_run1, boy_dive_offset1, boy_fish_offset1, boy_fishsurf_offset1
+  - Candidats portant le même nom dans d'autres packs (identité Pokémon Z non confirmée) : trchar002.
+  - Références sans fichier candidat dans le dépôt : boy_bike1, boy_surf_offset1, boy_run1, boy_dive_offset1, boy_fish_offset1, boy_fishsurf_offset1.
+- Player D — POKEMONTRAINER_ChicaAria — sprite dresseur trchar003 — absents de l'import Pokémon Z : trchar003, girl_bike1, girl_surf_offset1, girl_run1, girl_dive_offset1, girl_fish_offset1, girl_fishsurf_offset1
+  - Candidats portant le même nom dans d'autres packs (identité Pokémon Z non confirmée) : trchar003.
+  - Références sans fichier candidat dans le dépôt : girl_bike1, girl_surf_offset1, girl_run1, girl_dive_offset1, girl_fish_offset1, girl_fishsurf_offset1.
+- Player E — POKEMONTRAINER_ChicoNegro — sprite dresseur trchar004 — absents de l'import Pokémon Z : trchar004, boy_bike2, boy_surf_offset2, boy_run2, boy_dive_offset2, boy_fish_offset2, boy_fishsurf_offset2
+  - Candidats portant le même nom dans d'autres packs (identité Pokémon Z non confirmée) : trchar004.
+  - Références sans fichier candidat dans le dépôt : boy_bike2, boy_surf_offset2, boy_run2, boy_dive_offset2, boy_fish_offset2, boy_fishsurf_offset2.
+- Player F — POKEMONTRAINER_ChicaNegra — sprite dresseur trchar005 — absents de l'import Pokémon Z : trchar005, girl_bike2, girl_surf_offset2, girl_run2, girl_dive_offset2, girl_fish_offset2, girl_fishsurf_offset2
+  - Candidats portant le même nom dans d'autres packs (identité Pokémon Z non confirmée) : trchar005.
+  - Références sans fichier candidat dans le dépôt : girl_bike2, girl_surf_offset2, girl_run2, girl_dive_offset2, girl_fish_offset2, girl_fishsurf_offset2.
 
 ## Points de complétude
 
