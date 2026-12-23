@@ -111,3 +111,15 @@ Les fichiers `matrix-27.png` et `starfield-39.png` sont particulièrement volumi
 5. Comparer ces compositions aux ressources Pokémon Z et Re:Union DX Essentials avant de choisir une direction visuelle.
 
 Les originaux restent intacts. Aucun fichier de ce dossier n'est encore déclaré prêt à être chargé dans le jeu.
+
+
+## 6. Dépendances du moteur source : limite documentaire
+
+Le dossier importé `assets/reunion-dx/library/` ne contient volontairement que des ressources graphiques. Son `README.md` confirme que scripts, plugins, exécutables, audio et fichiers runtime propriétaires n'ont pas été importés. Il n'est donc pas possible, à partir de cette bibliothèque seule, de confirmer les appels EBDX d'origine, les noms de paramètres, les coordonnées, les animations, les conditions météo ou les associations exactes entre chaque fond et ses éléments. Les catégories de ce document restent des classifications visuelles/probables, et non une reproduction certifiée du système EBDX.
+
+Répartition des 69 éléments par familles de classement utilisées dans cet audit :
+- 25 couches d'atmosphère, ciel, obscurité, lumière et effets cosmiques ;
+- 16 éléments de terrain et de décor naturel ;
+- 28 éléments divers, décoratifs, animés ou à rôle encore incertain.
+
+Avant de reproduire le comportement du moteur source, il faudra s'appuyer sur une documentation EBDX autorisée ou sur des informations techniques fournies par le propriétaire. À défaut, le jeu implémentera ses propres manifests Phaser à partir des observations visuelles, sans prétendre reproduire les scripts d'origine.
