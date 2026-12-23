@@ -1,5 +1,56 @@
 # Audit de couverture du Pokédex national 001–1025 et des formes
 
+## Mise à jour du 23 décembre 2026 — état après les imports récents
+
+Cette mise à jour remplace les conclusions de chemin du contrôle du 22 décembre ci-dessous. Les imports GameDataPacks Gen 9 et les GIF récupérés depuis le dernier audit changent sensiblement le résultat.
+
+### Espèces de base — inventaire actuel des chemins candidats
+
+Le registre individuel contient **1 025 fiches**, une pour chaque entrée du Pokédex national.
+
+Croisement de l'index individuel actuel :
+- **1 025/1 025** : au moins quatre chemins GIF de combat candidats.
+- **1 025/1 025** : au moins deux PNG overworld candidats.
+- **1 025/1 025** : un cri OGG candidat.
+- **994/1 025** : au moins un sprite PC/équipe candidat relié automatiquement par le nom de l'espèce.
+- **31/1 025** : aucun sprite PC n'est relié automatiquement par le générateur actuel. Cela ne prouve pas que le sprite manque : plusieurs espèces ont des slugs de forme (par exemple `deoxys-normal`) alors que PokéSprite nomme le sprite avec le nom de base (`deoxys.png`). Ces 31 correspondances doivent être résolues manuellement.
+
+Espèces dont le lien automatique vers un sprite PC reste à résoudre :
+386 Deoxys ; 413 Wormadam ; 487 Giratina ; 492 Shaymin ; 550 Basculin ; 555 Darumacho ; 592 Viskuse ; 593 Moyade ; 641 Boréas ; 642 Fulguris ; 645 Démétéros ; 647 Keldeo ; 648 Meloetta ; 668 Némélios ; 678 Mistigrix ; 681 Exagide ; 710 Pitrouille ; 711 Banshitrouye ; 718 Zygarde ; 741 Plumeline ; 745 Lougaroc ; 746 Froussardine ; 774 Météno ; 778 Mimiqui ; 849 Salarsen ; 875 Bekaglaçon ; 876 Wimessir ; 877 Morpeko ; 892 Shifours ; 902 Paragruel ; 905 Enamorus.
+
+### Gen 9 — vérifications de ressources dédiées
+
+- Les sprites PC/équipe GameDataPacks Gen 9 normaux existent pour les **120 espèces 906–1025**.
+- Les sprites PC/équipe shiny correspondants existent également pour les **120 espèces 906–1025**.
+- Le contrôle actualisé des 14 espèces autrefois signalées sans GIF montre maintenant les quatre chemins attendus présents pour chacune.
+- Les overworlds normal/shiny et les cris 906–1025 sont repérés par chemin. La conformité des directions, de l'association et de l'apparence doit encore être validée visuellement.
+
+### Méga-Évolutions
+
+- **93/93 entrées officielles** ont une icône PC normale et shiny selon le registre Méga.
+- **96/96 formes visuelles** ont les quatre sprites statiques de combat (face, dos, face shiny, dos shiny).
+- **480/480 fichiers EBDX** sont déclarés vérifiés par SHA-256 dans le rapport de couverture.
+- Les **16 GIF** fournis par le propriétaire sont la totalité de sa collection actuelle. Ils sont tous présents dans `assets/pokemon/battle/mega/animated/` et copiés à l'identique dans `bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/`.
+- Ces GIF couvrent quatre formes avec les quatre vues : Méga-Ohmassacre, Méga-Brutalibré, Méga-Draïeul et Méga-Floette. Il ne faut pas compter les 92 autres formes comme des GIF promis ou oubliés.
+- **Aucune forme Méga n'est signalée manquante dans la couverture des icônes et sprites statiques** de ce registre.
+- Primo-Résurgence est suivie séparément ; le rapport indique 2/2 icônes normales et 2/2 shiny, mais ne certifie pas à lui seul les sprites de combat ni l'animation.
+
+### Conclusion et limites
+
+Le dépôt contient maintenant un vaste ensemble de ressources candidates pour les 1 025 espèces de base. **Il n'est toutefois pas possible de déclarer les 1 025 Pokémon entièrement complets et prêts à intégrer au jeu.**
+
+Les raisons restantes sont :
+1. résoudre les 31 liens automatiques vers les sprites PC ;
+2. auditer chaque forme officielle séparément (formes régionales, formes alternatives, différences de sexe, Méga, Primo-Résurgence, Gigamax, Paradoxe et autres formes pertinentes) ;
+3. vérifier visuellement les GIF et leur style pixel art 5G, ainsi que les overworlds, directions, shiny et correspondances ;
+4. vérifier les animations et l'intégration effective dans le moteur.
+
+Les fiches individuelles sont des inventaires de chemins candidats, pas des certificats de conformité. Les anciens résultats du 22 décembre ci-dessous sont conservés à titre d'historique et sont supersédés pour les chemins de base par cette mise à jour.
+
+---
+
+## Résultats historiques du 22 décembre 2026 (supersédés pour les chemins des espèces de base)
+
 Date : 22 décembre 2026  
 Branche auditée : `main`  
 Commit audité : `b165f7ecbf5b3b195ea792fa175d444f1df7c8de`
