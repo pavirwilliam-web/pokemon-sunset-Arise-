@@ -2,7 +2,7 @@
 
 Date : 23 décembre 2026  
 Dépôt : `pavirwilliam-web/pokemon-sunset-Arise-`  
-Statut : extraction réalisée avec succès ; audit comparatif publié ; remplacement non effectué (en attente de sélection visuelle des candidats).
+Statut : extraction réalisée avec succès ; audit comparatif et audit visuel des Windowskins/Transitions terminés ; sélection de remplacement et intégration technique encore à faire.
 
 ## 1. Source identifiée
 
@@ -116,21 +116,52 @@ Après import autorisé, le manifeste permettra d'établir quelles catégories R
 
 La promotion éventuelle se fera dans une étape séparée, avec conservation des sources et sans suppression irréversible. Les ressources Royal seront des candidates de style et de contenu ; leur intégration au moteur et leur adaptation tactile/web/Android resteront des travaux distincts.
 
-## 7. Historique
+## 7. Historique de l'extraction
 
-- Workflow préparé : `.github/workflows/stage-pokemon-royal-interface.yml`
-- Workflow mis à jour : une seule entrée (lien MediaFire ou URL directe ZIP), SHA-256 calculé automatiquement.
-- Premier staging : en attente du lancement manuel par l'utilisateur.
-- Remplacement de l'interface existante : non commencé.
+- Workflow : `.github/workflows/stage-pokemon-royal-interface.yml`
+- Run : `51400695520`, toutes les étapes réussies.
+- Manifeste : 1 173 fichiers (712 animations, 189 transitions, 128 Pictures, 111 Windowskins, 16 icônes et 17 polices).
+- Staging : `assets/ui/pokemon-royal/extracted-staging/`
+- Copie miroir : `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging/`
+- Rapport comparatif : `bibliotheque/03_INTERFACE/AUDIT_COMPARATIF_POKEMON_ROYAL_VS_INTERFACE_ACTIVE.md`
 
+Conclusion du premier audit : Royal ne fournit pas, sur la seule base des familles et noms présents, un remplacement complet des menus Galar de sac, équipe, PC et résumé. Les Pictures nécessitent un tri fonctionnel fichier par fichier. Les 712 animations sont principalement des animations d'attaques/effets et ne doivent pas être assimilées à des composants de menu.
 
-## 8. Mise à jour après extraction — 23 décembre 2026
+## 8. Audit visuel des Windowskins et Transitions — 23 décembre 2026
 
-Le run `51400695520` a été vérifié : toutes les étapes ont réussi. Le manifeste contient 1 173 fichiers (712 animations, 189 transitions, 128 Pictures, 111 Windowskins, 16 icônes et 17 polices). Les ressources sont présentes dans `assets/ui/pokemon-royal/extracted-staging/` et dans la copie miroir de la bibliothèque.
+Le contrôle visuel automatisé a été exécuté par le workflow `.github/workflows/pokemon-royal-ui-visual-audit.yml` (run `51413374066`, succès). Script : `scripts/interface/build_pokemon_royal_ui_visual_audit.py`.
 
-Le rapport comparatif est désormais disponible :
-`bibliotheque/03_INTERFACE/AUDIT_COMPARATIF_POKEMON_ROYAL_VS_INTERFACE_ACTIVE.md`
+Artefact GitHub Actions : `pokemon-royal-ui-visual-audit` (300 images auditées, 2,85 Mo). Les planches de contact ont été examinées visuellement. Le contrôle a vérifié dimensions, tailles et SHA-256 par rapport au manifeste :
 
-Conclusion : Royal ne fournit pas, sur la seule base des familles et noms présents, un remplacement complet des menus Galar de sac, équipe, PC et résumé. Les familles prioritaires à comparer visuellement sont les Windowskins et les Transitions. Les Pictures nécessitent un tri fonctionnel fichier par fichier. Les 712 animations sont principalement des animations d'attaques/effets et ne doivent pas être assimilées à des composants de menu.
+- 111/111 Windowskins : statut OK.
+- 189/189 Transitions : statut OK.
+- 300/300 fichiers : aucune divergence de taille ou d'empreinte (0 mismatch).
 
-Les anciennes ressources Galar/Montmoguri et les compléments Pokémon Z restent intacts. La prochaine étape est la sélection visuelle documentée, puis une promotion séparée avec possibilité de retour arrière.
+### 8.1 Windowskins — contenu visuellement confirmé
+
+La famille contient plusieurs ensembles distincts, pas un seul thème homogène :
+- fenêtres de base et variantes : `Window.png`, `Windowskin.png`, `001-Blue01.png` ;
+- nombreux cadres de choix `choice*.png` ;
+- variantes de dialogues par générations/styles : `speech dp*`, `speech hgss*`, `speech pl*`, ainsi que `speech em.png`, `speech frlg.png`, `speech rs.png` ;
+- éléments complémentaires : `pause_arrow.png`, `shout.png`, `sign hgss*`, `signskin.png`, `goldskin.png`, et petits skins techniques/transparents.
+
+Les planches confirment que les fichiers sont de petits composants graphiques, principalement des fenêtres 96×48, choix 48×48 et skins plus grands 192×128 / 128×128. Ils sont des candidats réalistes pour le style des dialogues, fenêtres et sélecteurs, mais ils ne constituent pas à eux seuls des écrans complets. Les variantes DP/HGSS/Platine/Émeraude/Rubis-Saphir ne doivent pas être mélangées sans définir un thème cohérent. Aucune variante n'est encore validée comme remplacement final.
+
+### 8.2 Transitions — contenu visuellement confirmé
+
+La famille comprend bien quelques masques/transitions génériques et de combat (par exemple `021-Normal01.png`, `022-Normal02.png`, `Battle.png`, `battle1.png` à `battle4.png`, masques noirs géométriques et motifs hexagonaux). Elle comprend aussi une quantité importante de ressources qui ne sont pas des transitions génériques : fonds et logos de Ligue, fonds de combats de dresseurs, écrans VS, portraits/personnages de dresseurs, badges, barres VS et effets associés.
+
+Les éléments Ligue / VS / portraits sont spécifiques à des présentations et personnages de Pokémon Royal. Ils ne remplacent pas les transitions génériques de Sunset Arise sans adaptation. Les masques génériques sont des candidats à tester dans le moteur, mais leurs dimensions (souvent 640×440) et leur format doivent être comparés à l'implémentation actuelle avant tout branchement.
+
+### 8.3 Décision après inspection
+
+**Aucun fichier actif n'a été remplacé.** L'audit visuel identifie des candidats, mais ne prouve pas leur compatibilité technique avec les écrans et le code actuellement utilisés.
+
+Prochaine étape recommandée :
+1. auditer les 128 `Graphics/Pictures` et les 16 `Graphics/Icons` par planches de contact et classification fonctionnelle ;
+2. comparer les dimensions/formats des Windowskins et masques Royal avec les ressources actuellement appelées par le code ;
+3. sélectionner un seul ensemble cohérent de fenêtres/dialogues et de curseurs ;
+4. préparer une migration séparée avec sauvegarde des fichiers Galar/Pokémon Z, manifeste de remplacement et procédure de rollback ;
+5. ne promouvoir les fichiers qu'après validation visuelle et test d'affichage.
+
+Les répertoires actifs `assets/ui/galar/montmoguri/` et `assets/ui/sunset-arise/complements/pokemon-z/` restent intacts. Le staging Royal, le manifeste, les planches et les rapports sont conservés.
