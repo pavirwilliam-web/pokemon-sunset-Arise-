@@ -38,6 +38,6 @@ with ZipFile(archive) as zf:
         })
 
 (out / "EXTRACTION_MANIFEST.json").write_text(
-    json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+    json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
 print("Prepared temporary craft audit inputs:", ", ".join(x["archive_path"] for x in manifest))
