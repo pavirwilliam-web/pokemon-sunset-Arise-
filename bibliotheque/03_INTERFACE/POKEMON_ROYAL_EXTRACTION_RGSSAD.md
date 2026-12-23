@@ -33,3 +33,19 @@ Le manifeste recense les ressources dont les noms évoquent les évolutions, les
 - Lors de la dernière relance, l'ancienne URL MediaFire directe a renvoyé une page HTML de 33 202 octets au lieu du ZIP : lien direct expiré/invalide.
 - Le workflow est désormais manuel et exige une URL MediaFire de page de téléchargement encore valide ou une URL directe vers le ZIP.
 - Aucun remplacement des interfaces actives n'a été effectué. Les trois polices de l'ancien staging restent identifiées comme ressources de l'outil de mise à jour, pas comme interface graphique du jeu.
+
+
+## Analyse du dernier échec et correction du 23 décembre 2026
+
+Le run `51429783793` confirme que les étapes de téléchargement/vérification du ZIP et de déchiffrement de `Game.rgssad` ont réussi. L'échec se situe dans l'étape de catalogage, avant le commit des ressources.
+
+La cause bloquante dans le workflow était le garde-fou qui refuse d'écrire si `assets/ui/pokemon-royal/extracted-staging/` ou son miroir de bibliothèque existe déjà. Ces deux dossiers existent volontairement : ils contiennent le premier lot d'interface déjà audité. Le workflow ne pouvait donc jamais y déposer une seconde extraction sans risquer de les écraser.
+
+Correction appliquée : la nouvelle extraction RGSSAD utilisera deux emplacements distincts, sans toucher au premier staging :
+
+- `assets/ui/pokemon-royal/extracted-staging-rgssad/`
+- `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/`
+
+Le garde-fou reste actif sur ces nouveaux chemins : si une extraction RGSSAD existe déjà, le workflow s'arrête plutôt que de l'écraser. Les deux anciens dossiers et leurs empreintes restent inchangés.
+
+**État :** correction du chemin de sortie enregistrée dans le workflow. Le téléchargement et le déchiffrement avaient déjà fonctionné lors du run précédent ; il reste à relancer le workflow avec une URL d'archive Royal v0.1.14 encore valide pour produire le staging complet contenant les scripts/données reconstitués. Aucun nouveau fichier extrait n'est encore confirmé.
