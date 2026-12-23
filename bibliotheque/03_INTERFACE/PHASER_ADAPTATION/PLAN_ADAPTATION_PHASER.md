@@ -18,7 +18,6 @@ Menus, sac, équipe, PC, résumé Pokémon, fenêtres de dialogue, icônes, tran
 Fonds, plateformes joueur/adversaire, couches de sol, textures, éléments de décor et panneaux de message de combat.
 - Sources à exploiter ensemble : Pokémon Re:Union DX et Pokémon Z.
 - Inventaire détaillé : `../ENVIRONNEMENTS_COMBAT/INVENTAIRE_ENVIRONNEMENTS_COMBAT.csv`.
-- `Teracristal.png` conservé et réaffecté comme base visuelle des antres de Méga Férox (inspiration : antres de Zelda), sous un nom propre au jeu, par exemple `antre-mega-ferox.png`. Aucun contenu ni système Teracristal ne sera repris.
 
 ## Contrat technique cible
 
@@ -50,7 +49,7 @@ Chaque ressource adaptée doit pouvoir être décrite par une entrée de manifes
 - Ne pas générer des conversions en masse avant validation des règles de découpe et d'échelle.
 - Conserver les variantes distinctes tant qu'une comparaison visuelle ne justifie pas leur fusion.
 - Ne pas mélanger UI de combat et environnement de combat : ils seront composés séparément dans Phaser.
-- Ne pas reprendre de mécanique ou de terminologie Teracristal dans le jeu. La ressource graphique source `Teracristal.png` est réutilisée sous une identité propre à Sunset Arise pour les antres de Méga Férox.
+- Ne pas intégrer `Teracristal.png` : ce fichier appartient aux décors de combat EBDX, pas aux ressources d'overworld recherchées. La recherche d'un cristal/point d'intérêt visuel dans les ressources d'overworld reste à effectuer.
 
 ## Ordre de travail
 
