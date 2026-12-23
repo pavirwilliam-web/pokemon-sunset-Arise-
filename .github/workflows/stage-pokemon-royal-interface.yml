@@ -4,11 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_url:
-        description: "Lien direct vers l'archive ZIP de Pokémon Royal (pas la page de téléchargement)"
-        required: true
-        type: string
-      source_sha256:
-        description: "SHA-256 exact de l'archive ZIP"
+        description: "Lien MediaFire de Pokémon Royal ou lien direct vers le ZIP"
         required: true
         type: string
 
@@ -28,30 +24,61 @@ jobs:
         with:
           ref: main
 
-      - name: Validate source URL and archive checksum
+      - name: Resolve download page and download archive
         env:
           SOURCE_URL: ${{ inputs.source_url }}
-          SOURCE_SHA256: ${{ inputs.source_sha256 }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_URL" == https://* ]] || { echo "Le lien source doit utiliser HTTPS."; exit 1; }
-          [[ "$SOURCE_SHA256" =~ ^[a-fA-F0-9]{64}$ ]] || { echo "SHA-256 invalide."; exit 1; }
-
-      - name: Download source archive
-        env:
-          SOURCE_URL: ${{ inputs.source_url }}
-          EXPECTED_SHA256: ${{ inputs.source_sha256 }}
-        run: |
-          set -euo pipefail
           mkdir -p /tmp/pokemon-royal
+          if [[ "$SOURCE_URL" == *.zip || "$SOURCE_URL" == *download* ]]; then
+            DOWNLOAD_URL="$SOURCE_URL"
+          else
+            curl --fail --location --retry 3 --retry-delay 2 --max-filesize 20971520 \
+              "$SOURCE_URL" -o /tmp/pokemon-royal/download-page.html
+            DOWNLOAD_URL="$(python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Parser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.url = None
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "a" and a.get("id") == "downloadButton":
+                      self.url = a.get("href")
+          p = Parser()
+          p.feed(Path("/tmp/pokemon-royal/download-page.html").read_text(errors="replace"))
+          if not p.url or not p.url.startswith("https://"):
+              raise SystemExit("Lien direct MediaFire introuvable sur la page. Arrêt sans modifier le dépôt.")
+          print(p.url)
+          PY
+          )"
+          fi
+          echo "Téléchargement de l'archive depuis le serveur GitHub Actions."
           curl --fail --location --retry 3 --retry-delay 2 --max-filesize 2147483648 \
-            "$SOURCE_URL" -o /tmp/pokemon-royal/source.zip
-          echo "$EXPECTED_SHA256  /tmp/pokemon-royal/source.zip" | sha256sum --check -
+            "$DOWNLOAD_URL" -o /tmp/pokemon-royal/source.zip
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          p = Path("/tmp/pokemon-royal/source.zip")
+          if not zipfile.is_zipfile(p):
+              raise SystemExit("Le téléchargement obtenu n'est pas une archive ZIP valide.")
+          with zipfile.ZipFile(p) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"Archive ZIP endommagée : {bad}")
+          PY
+          SHA256="$(sha256sum /tmp/pokemon-royal/source.zip | cut -d ' ' -f 1)"
+          echo "SOURCE_SHA256=$SHA256" >> "$GITHUB_ENV"
+          echo "RESOLVED_SOURCE_URL=$DOWNLOAD_URL" >> "$GITHUB_ENV"
+          echo "Archive téléchargée et contrôlée. SHA-256 calculé automatiquement : $SHA256"
 
       - name: Extract interface-only candidate files
         env:
           SOURCE_URL: ${{ inputs.source_url }}
-          SOURCE_SHA256: ${{ inputs.source_sha256 }}
+          SOURCE_SHA256: ${{ env.SOURCE_SHA256 }}
+          RESOLVED_SOURCE_URL: ${{ env.RESOLVED_SOURCE_URL }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -131,7 +158,7 @@ jobs:
           manifest = {
               "source_project": "Pokémon Royal",
               "creator": "Skyflyer / Sky Fangames",
-              "source_url": urlunsplit((*urlsplit(os.environ["SOURCE_URL"])[:3], "", "")),
+              "source_url": urlunsplit((*urlsplit(os.environ["RESOLVED_SOURCE_URL"])[:3], "", "")),
               "source_archive_sha256": os.environ["SOURCE_SHA256"].lower(),
               "permission_attested_by_import_requester": True,
               "scope": ["Graphics/Pictures (excluding title screen)", "Graphics/Windowskins", "Graphics/Transitions", "Graphics/Icons", "Graphics/Animations", "Fonts"],
