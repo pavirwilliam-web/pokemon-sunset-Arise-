@@ -1,86 +1,48 @@
 # État du rangement Pokémon — ressources candidates et disponibilité stricte
 
-Date du contrôle : 2026-12-22  
-Branche contrôlée : `main`
+Date de mise à jour : 23 décembre 2026  
+Branche : `main`
 
-## Règle de disponibilité
+## État actuel
 
-Une espèce ne peut être déclarée disponible que si **toutes ses formes officielles retenues dans le projet** possèdent :
-1. GIF de combat normal face avant ;
-2. GIF de combat normal dos ;
-3. GIF de combat shiny face avant ;
-4. GIF de combat shiny dos ;
-5. overworld normal avec toutes les directions ;
-6. overworld shiny avec toutes les directions ;
-7. sprite PC/équipe normal ;
-8. cri Pokémon.
+Le registre individuel contient **1 025 fiches**, couvrant toutes les entrées du Pokédex national.
 
-Le style des GIF de combat doit également être confirmé comme pixel art 5G (Noir/Blanc et Noir 2/Blanc 2), sans modèle 3D ni conversion d'un rendu 3D. La présence d'un fichier ne prouve pas sa conformité visuelle. Les formes régionales, Méga, Primo-Résurgence, Gigamax et autres formes officielles pertinentes doivent être vérifiées séparément. Une forme obligatoire incomplète invalide la disponibilité de l'espèce entière.
+| Famille de ressources | Chemins candidats présents | Ce que cela prouve |
+|---|---:|---|
+| GIF de combat | 1 025/1 025 ont au moins 4 chemins candidats | Présence des fichiers, pas validation visuelle/style |
+| Overworld | 1 025/1 025 ont au moins 2 PNG candidats | Présence de fichiers, pas validation de toutes les directions |
+| Cri | 1 025/1 025 ont au moins 1 OGG candidat | Présence du fichier, pas contrôle audio individuel |
+| Sprite PC/équipe | 994/1 025 reliés automatiquement | 31 correspondances de noms à résoudre, pas 31 manques confirmés |
 
-## Résultat exact du contrôle de chemins pour les formes de base
+### Ressources Gen 9 (906–1025)
 
-Les chemins ont été comparés dans l'arbre Git de `main` avec les identifiants PokéSprite Gen 8.
+- 120/120 sprites PC normaux GameDataPacks présents.
+- 120/120 sprites PC shiny GameDataPacks présents.
+- Les quatre chemins GIF de combat sont maintenant présents pour les 14 espèces qui étaient auparavant signalées manquantes.
+- Overworlds normal/shiny et cris présents par chemin pour les 120 espèces ; directions et qualité restent à contrôler.
 
-| Périmètre | 4 GIF de combat présents | Overworld normal + shiny | PC/équipe normal | Cri | Tous les fichiers présents |
-|---|---:|---:|---:|---:|---:|
-| National Dex 001–905 | 905/905 | 905/905 | 905/905 | 905/905 | **905/905** |
-| National Dex 906–1025 | 106/120 | 120/120 | 0/120 | 120/120 | **0/120** |
-| National Dex 001–1025 | 1 011/1 025 | 1 025/1 025 | 905/1 025 | 1 025/1 025 | **905/1 025** |
+### 31 associations PC à résoudre
 
-Les 14 espèces 906–1025 sans quadruplet GIF trouvé dans le dossier Showdown sont :
-- 990 Iron Treads
-- 991 Iron Bundle
-- 992 Iron Hands
-- 993 Iron Jugulis
-- 994 Iron Moth
-- 995 Iron Thorns
-- 1006 Iron Valiant
-- 1008 Miraidon
-- 1010 Iron Leaves
-- 1017 Ogerpon
-- 1022 Iron Boulder
-- 1023 Iron Crown
-- 1024 Terapagos
-- 1025 Pecharunt
+Le générateur de fiches ne relie pas automatiquement les sprites pour : Deoxys, Wormadam, Giratina, Shaymin, Basculin, Darumacho, Viskuse, Moyade, Boréas, Fulguris, Démétéros, Keldeo, Meloetta, Némélios, Mistigrix, Exagide, Pitrouille, Banshitrouye, Zygarde, Plumeline, Lougaroc, Froussardine, Météno, Mimiqui, Salarsen, Bekaglaçon, Wimessir, Morpeko, Shifours, Paragruel et Enamorus.
 
-Les 120 espèces 906–1025 n'ont pas de sprite PC/équipe normal correspondant dans le catalogue PokéSprite Gen 8 actuellement présent. Les 905 premières ont ce sprite.
+Le problème peut provenir du nom de forme dans le Pokédex (par exemple `deoxys-normal`) alors que le fichier PokéSprite utilise le nom de base (`deoxys.png`). Il faut rapprocher ces noms avant de déclarer ces sprites manquants.
 
-## Nombre exact déclaré disponible dans le jeu
+## Méga-Évolutions
 
-**0 espèce ne peut encore être certifiée disponible selon la règle stricte complète.**
+- 93/93 icônes normales et 93/93 icônes shiny.
+- 96/96 formes visuelles avec sprites statiques face/dos normal et shiny.
+- 480/480 fichiers EBDX vérifiés par SHA-256 selon le rapport Méga.
+- Les 16 GIF appartenant au propriétaire ont été intégrés à la bibliothèque ; ils couvrent quatre Méga-Pokémon avec les vues normales et shiny face/dos.
+- Aucune forme Méga n'est actuellement signalée manquante dans la couverture des icônes et sprites statiques.
+- Primo-Résurgence : icônes normales/shiny présentes (2/2 chacune) ; couverture de combat et animation à vérifier séparément.
 
-Ce zéro signifie « aucune espèce entièrement certifiée par tous les contrôles exigés », et non « aucun fichier Pokémon dans le dépôt ».
+## Conclusion
 
-- **905 espèces de base (001–905)** sont des candidates dont les huit familles de fichiers sont présentes par chemin. Elles ne sont pas encore certifiées : l'apparence 5G de chaque animation et l'exhaustivité de toutes leurs formes alternatives restent à vérifier.
-- **120 espèces (906–1025)** sont incomplètes au niveau de la forme de base : elles manquent toutes le sprite PC/équipe normal ; 14 manquent aussi le quadruplet GIF de combat.
-- **Formes alternatives :** pas encore d'audit exhaustif forme par forme ; aucune espèce ne doit être promue « disponible » avant cet audit.
+**Le dépôt possède des ressources candidates pour les 1 025 espèces, mais l'exhaustivité totale des Pokémon n'est pas encore certifiée.** Les principales tâches restantes sont les 31 associations PC, l'inventaire exhaustif des formes, la validation visuelle des animations 5G et des overworlds multi-directions, puis la vérification de l'intégration réelle au moteur.
 
-## Emplacements de bibliothèque et sources existantes
+La présence d'un fichier dans `assets/` ou dans la bibliothèque ne signifie pas automatiquement qu'il est conforme, animé correctement ou utilisable dans le jeu.
 
-Les dossiers de classement existent déjà sous `bibliotheque/01_POKEMON/` :
-- `combat/face/`
-- `combat/dos/`
-- `combat/animations/`
-- `overworld/`
-- `pc_et_equipe/`
-- `cris/`
-- `formes_regionales/`
-- `formes_alternatives/`
-- `mega_evolution/`
-- `formes_shiny/`
-
-Les fichiers source sont actuellement conservés dans leurs emplacements techniques :
-- GIF Showdown : `assets/pokemon/showdown/`
-- overworld GameDataPacks : `assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/`
-- sprites PC PokéSprite : `assets/pokemon/box/pokesprite/gen8/regular/`
-- cris : `assets/audio/pokemon-cries/pokeapi/pokemon/latest/`
-
-**Décision de rangement :** ne pas dupliquer des centaines ou milliers de fichiers binaires entre `assets/` et `bibliotheque/`. Les dossiers de bibliothèque servent au classement validé et à l'indexation ; les sources binaires restent en un seul exemplaire dans `assets/` jusqu'à ce que l'on dispose d'un pipeline de bibliothèque validé. Les fichiers candidats ne doivent pas être présentés comme « disponibles ».
-
-## Prochaine opération requise
-
-1. Construire le catalogue exhaustif des formes officielles et leurs identifiants techniques.
-2. Contrôler visuellement et par provenance chaque animation candidate contre le filtre 5G.
-3. Comparer chaque forme aux overworlds normal/shiny, icône PC et cri correspondant.
-4. Générer un manifeste par espèce et par forme, puis classer uniquement les espèces dont toutes les formes requises passent les huit critères.
-5. Récupérer les manques depuis des sources compatibles et autorisées ; les ressources Re:Union DX peuvent être examinées comme candidates, sans importer de binaires avant vérification de leurs droits.
+Rapports détaillés :
+- `AUDIT_COUVERTURE_1025_ET_FORMES.md`
+- `INDIVIDUELS/INDEX.json`
+- `MEGA_COUVERTURE/COUVERTURE_MEGA_93_FORMES.md`
