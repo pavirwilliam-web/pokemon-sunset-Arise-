@@ -1,0 +1,35 @@
+name: Audit technique des battlebacks Pokémon Z et Re:Union DX
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "assets/pokemon-z/interface/Battlebacks/**"
+      - "assets/reunion-dx/library/Graphics/Battlebacks/**"
+      - "scripts/interface/audit_z_reunion_battleback_images.py"
+      - ".github/workflows/audit-z-reunion-battlebacks.yml"
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install Pillow
+      - run: python scripts/interface/audit_z_reunion_battleback_images.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-reunion-battleback-contact-sheets
+          path: |
+            bibliotheque/03_INTERFACE/ENVIRONNEMENTS_COMBAT/contact-sheet-pokemon-z.jpg
+            bibliotheque/03_INTERFACE/ENVIRONNEMENTS_COMBAT/contact-sheet-reunion-dx.jpg
+          retention-days: 30
+      - name: Commit technical reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/03_INTERFACE/ENVIRONNEMENTS_COMBAT/AUDIT_TECHNIQUE_Z_REUNION_IMAGES.*
+          git commit -m "Audit technique des battlebacks Pokémon Z et Re:Union DX" || echo "No report changes"
+          git push
