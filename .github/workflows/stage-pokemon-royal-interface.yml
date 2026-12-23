@@ -1,6 +1,9 @@
 name: Stage Pokemon Royal interface resources
 
 on:
+  push:
+    paths:
+      - '.github/workflows/stage-pokemon-royal-interface.yml'
   workflow_dispatch:
     inputs:
       source_url:
@@ -92,7 +95,11 @@ jobs:
           PY
           curl --fail --location --retry 3 "https://github.com/uuksu/RPGMakerDecrypter/releases/download/v3.0.4/RPGMakerDecrypter-cli" -o /tmp/pokemon-royal/RPGMakerDecrypter-cli
           chmod +x /tmp/pokemon-royal/RPGMakerDecrypter-cli
-          /tmp/pokemon-royal/RPGMakerDecrypter-cli /tmp/pokemon-royal/package/Game.rgssad --reconstruct-project --output=/tmp/pokemon-royal/decrypted-project
+          /tmp/pokemon-royal/RPGMakerDecrypter-cli /tmp/pokemon-royal/package/Game.rgssad --reconstruct-project --output /tmp/pokemon-royal/decrypted-project
+          echo '--- Répertoires extraits (diagnostic) ---'
+          find /tmp/pokemon-royal -maxdepth 4 -type d | head -120
+          echo '--- Premiers fichiers extraits (diagnostic) ---'
+          find /tmp/pokemon-royal -type f | head -80
 
       - name: Extract and catalogue interface resources
         run: |
@@ -112,10 +119,12 @@ jobs:
               raise SystemExit("Le déchiffrement n'a produit aucun dossier de sortie.")
           
           wanted={"pictures","windowskins","transitions","icons","animations"}
-          graphics_dirs=[p for p in root.rglob("*") if p.is_dir() and p.name.lower()=="graphics"]
-          fonts_dirs=[p for p in root.rglob("*") if p.is_dir() and p.name.lower()=="fonts"]
+          search_roots=[p for p in (root, Path("/tmp/pokemon-royal/package")) if p.exists()]
+          graphics_dirs=[p for base in search_roots for p in base.rglob("*") if p.is_dir() and p.name.lower()=="graphics"]
+          fonts_dirs=[p for base in search_roots for p in base.rglob("*") if p.is_dir() and p.name.lower()=="fonts"]
           if not graphics_dirs:
-              raise SystemExit("Aucun dossier Graphics n'a été reconstitué depuis Game.rgssad.")
+              sample=[str(p.relative_to(base)) for base in search_roots for p in list(base.rglob("*"))[:120] if p.is_file()]
+              raise SystemExit("Aucun dossier Graphics reconstitué. Racines: "+", ".join(str(p) for p in search_roots)+". Fichiers observés: "+repr(sample[:80]))
           
           stage.mkdir(parents=True)
           mirror.mkdir(parents=True)
