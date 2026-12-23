@@ -99,8 +99,6 @@ jobs:
                "| 04 — Tilesets | **280** | Ressources Pokémon Z, Re:Union DX et 66 fichiers Analog Studios Fantasy V2 CC0 (six biomes 16×16) |"),
               ("**214 fichiers** physiques dans la bibliothèque.",
                "**280 fichiers** physiques dans la bibliothèque, dont 66 fichiers Analog Studios Fantasy V2 CC0 (64 PNG et deux documents de provenance/source)."),
-              ("**36 028** | Comptage de chemins, pas de ressources uniques |",
-               "**36 094** | Comptage de chemins, pas de ressources uniques |"),
           ]
           for old, new in replacements:
               if old not in text:
