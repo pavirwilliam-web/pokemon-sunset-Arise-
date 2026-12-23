@@ -1,20 +1,18 @@
 # Biome jungle — index des ressources candidates
 
-**Biome retenu pour Pokémon Sunset Arise.** Aucun nom de tileset explicitement « jungle » n'a été identifié dans le premier relevé des 155 tilesets Re:Union DX. Les fichiers ci-dessous sont des candidats tropicaux/forestiers à examiner, pas des validations.
+**Biome retenu pour Pokémon Sunset Arise.** Les binaires restent dans leurs bibliothèques sources ; ce dossier les référence sans duplication.
+
+## Éléments inspectés, mais non spécifiques à la jungle
+- `assets/reunion-dx/library/Graphics/Autotiles/grass.png` — herbe verte dense, générique.
+- `assets/reunion-dx/library/Graphics/Autotiles/herbes.png` — petites touffes de végétation, génériques.
+- `assets/reunion-dx/library/Graphics/Autotiles/Flower1.png`, `Flower2.png`, `Flower3.png`, `Flowers1.png`, `Flowers2.png` — fleurs, décorations polyvalentes.
+Ces éléments peuvent enrichir une jungle, mais ne prouvent pas à eux seuls une végétation tropicale.
 
 ## Candidats génériques à inspecter
+- `hoenn_tiles.png`, `hoenn_2.png`, `hoenn inner.png`, `GEN III TILESET.png`, `Outside.png`, `Custom Outside tileset.png`, `Custom_Outside_tileset.png`, `Unys.png`.
 
-- `assets/reunion-dx/library/Graphics/Tilesets/hoenn_tiles.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/hoenn_2.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/hoenn inner.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/GEN III TILESET.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/Outside.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/Custom Outside tileset.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/Custom_Outside_tileset.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/Unys.png`
-
-## Décorations à rechercher dans la bibliothèque source
-Arbres tropicaux, palmiers, grandes feuilles, lianes, fougères, fleurs exotiques, racines, rochers couverts de mousse et éléments de canopée. Les sprites d'arbres génériques ne seront affectés à la jungle qu'après inspection visuelle.
+## Décorations tropicales à rechercher
+Palmiers, grands arbres tropicaux, lianes, fougères, larges feuilles, racines, fleurs exotiques et végétation dense de canopée.
 
 ## Statut
-Aucun candidat n'est encore confirmé comme jungle. Priorité à l'inspection des images et à la recherche d'éléments de décoration dans `Graphics/Characters`, `Graphics/Tilesets` et `Graphics/Autotiles`. Aucun original déplacé ou modifié.
+Aucun élément tropical spécifique n'est encore confirmé. Ne pas affecter automatiquement les arbres verts génériques à la jungle.
