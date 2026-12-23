@@ -210,3 +210,51 @@ Les planches montrent des formats hétérogènes : les 712 fichiers couvrent 79 
 - éventuelles différences entre animation de combat et animation overworld.
 
 Aucun atlas Phaser n'est créé dans cette étape. Les 712 fichiers restent intacts dans leur staging. Cette revue de couverture ne clôt pas le triage fonctionnel : le prochain contrôle utile est l'analyse des scripts de Pokémon Royal pour relier les noms de fichiers aux appels réels, puis la validation individuelle des seuls candidats UI/overworld et des éventuels indicateurs de combat.
+
+
+## Complément après extraction complète de Game.rgssad — 23 décembre 2026
+
+Le staging initial et le staging obtenu après reconstruction RGSSAD contiennent chacun les mêmes 1 173 ressources. La répartition confirmée par le manifeste RGSSAD est : 712 Animations, 189 Transitions, 128 Pictures, 111 Windowskins, 16 Icons et 17 Fonts.
+
+### Correction du repérage automatique « Mega »
+
+Le filtre de noms du manifeste RGSSAD remonte 10 fichiers contenant `mega`, mais ce résultat brut mélange les Méga-Évolutions et des noms d'attaques. Il ne faut donc pas traiter les dix comme des animations de Méga-Évolution.
+
+**Candidats réellement liés à la Méga-Évolution (5 fichiers, d'après leur nom) :**
+- `Graphics/Animations/GEN8- MegaEvolution.png`
+- `Graphics/Animations/PRAS- MegaEvo BG.png`
+- `Graphics/Animations/PRAS- MegaEvo.png`
+- `Graphics/Animations/megaevo_OW.png`
+- `Graphics/Animations/megaevo_OW_blanco.png`
+
+**Faux positifs du filtre (5 fichiers d'attaques) :**
+- `PRAS- Mega Kick BG.png`
+- `PRAS- Mega Kick Opp BG.png`
+- `PRAS- Megahorn BG.png`
+- `PRAS- Megahorn.png`
+- `PRAS- MegahornOpp BG.png`
+
+Cette correction est une classification lexicale, pas une validation visuelle ou une preuve de comportement en jeu. Les cinq candidats Méga doivent être inspectés individuellement et leurs déclencheurs restent inconnus tant que les scripts consommateurs ne sont pas analysés.
+
+### Séparation des 17 polices
+
+Le manifeste confirme deux origines différentes :
+
+**11 polices dans `Fonts/` du jeu :**
+- `Annon.ttf`
+- `Sword.ttf`
+- `liberation.ttf`
+- `power clear bold.ttf`
+- `power clear.ttf`
+- `power green narrow.ttf`
+- `power green small.ttf`
+- `power green.ttf`
+- `power red and blue intl.ttf`
+- `power red and blue.ttf`
+- `power red and green.ttf`
+
+**6 polices embarquées dans la bibliothèque Ruby/RDoc :**
+- Lato Light, Light Italic, Regular, Regular Italic
+- Source Code Pro Bold, Regular
+
+Les six polices sous `Data/Ruby Library 3.3.0/rdoc/` ne doivent pas être considérées comme des polices choisies par Pokémon Royal pour son interface. Elles proviennent du générateur de documentation Ruby embarqué. Les onze polices sous `Fonts/` sont les seules candidates directes à un examen d'usage dans le jeu, sans préjuger de leurs licences ni de leur compatibilité navigateur.
