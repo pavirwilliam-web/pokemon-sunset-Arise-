@@ -136,3 +136,8 @@ Une référence de nom trouvée dans un script n'établit pas à elle seule que 
 ### État
 
 Le script et le mode d'analyse seule sont enregistrés dans GitHub. Le dépôt ne propose pas d'action connectée permettant de déclencher directement un nouveau `workflow_dispatch` depuis cette session. Pour produire l'artefact, il reste à lancer manuellement **Stage Pokemon Royal interface resources**, renseigner l'URL ZIP/page source valide, puis activer `analysis_only`. Le run ne touchera alors pas aux deux stagings déjà présents.
+
+
+### Garde-fou de désérialisation
+
+Le lecteur Ruby de `Scripts.rxdata` utilise une liste blanche de classes Marshal limitée aux types de données nécessaires (`Array`, `String`, `Integer`) et refuse les symboles non autorisés. Les scripts décompressés sont conservés uniquement dans le répertoire temporaire du runner, puis parcourus pour produire des métadonnées. Ils ne sont ni exécutés ni publiés. Si le format Royal requiert des types supplémentaires, l'analyse s'arrêtera et le rapport signalera l'erreur plutôt que d'élargir automatiquement la liste blanche.
