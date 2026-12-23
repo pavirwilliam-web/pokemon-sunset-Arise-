@@ -91,5 +91,6 @@ Les fonds, sols, plateformes et couches de décor de combat sont documentés sé
 - [Matrice des compositions Re:Union DX et Pokémon Z](ENVIRONNEMENTS_COMBAT/MATRICE_COMPOSITIONS_REUNION_Z.md)
 - [Audit EBDX : fonds, textures et éléments](ENVIRONNEMENTS_COMBAT/AUDIT_EBDX_FONDS_TEXTURES_ELEMENTS.md)
 - [Propositions de compositions EBDX pour Phaser](ENVIRONNEMENTS_COMBAT/PROPOSITIONS_COMPOSITIONS_EBDX_PHASER.md)
+- [Audit technique des images EBDX](ENVIRONNEMENTS_COMBAT/AUDIT_TECHNIQUE_EBDX_IMAGES.md)
 
 Le premier audit a relevé un élément à traiter dans Pokémon Z (enemybaseMolino.png absent) et a classé le GIF EBDX Test.gif en révision, sans le promouvoir comme ressource active.
