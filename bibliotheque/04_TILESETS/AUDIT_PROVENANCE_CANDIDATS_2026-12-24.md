@@ -27,3 +27,16 @@ Ce relevé documente les quatre PNG recensés dans `AUDIT_CANDIDATS_TILES_2026-1
 4. Faire l'inspection visuelle et la vérification des dimensions/grilles après établissement de la provenance.
 
 Aucun fichier graphique n'a été déplacé, modifié ou converti pendant cette vérification.
+
+
+## Mise à jour du contrôle des binaires — 24/12/2026
+
+Les pages sources ont été reconsultées :
+- Puny World confirme le fichier distribué `punyworld-overworld-tileset.png` et le champ de licence CC0 1.0 Universal.
+- Puny Dungeon confirme le fichier distribué `punyworld-dungeon-tileset.png`, mais son champ de métadonnées de licence affiche CC BY 4.0 alors que le visuel du texte de licence annonce CC0. Le statut reste bloqué.
+- Puny Trees reste un package Unity Rule Tile (`PunyTrees.unitypackage`) ; cela ne prouve toujours pas la provenance du PNG local.
+- Modern Houses reste associé au téléchargement `TILETEST.png` et à une déclaration CC0 de l'auteur.
+
+**Comparaison SHA-256 non effectuée :** les téléchargements binaires originaux n'ont pas pu être récupérés dans cet environnement de vérification. Aucune égalité de hash n'est donc revendiquée. Les deux candidats Puny World et Modern Houses gardent le statut « source/licence identifiées, identité binaire à confirmer ». Puny Dungeon et Puny Trees restent non validés.
+
+Sources reconsultées : [Puny World — itch.io](https://merchant-shade.itch.io/16x16-puny-world), [Puny Dungeon — itch.io](https://merchant-shade.itch.io/16x16-puny-dungeon), [Puny Trees — itch.io](https://crossinglears.itch.io/puny-trees), [Modern Houses — itch.io](https://ritpop.itch.io/modern-houses-tileset-topdown).
