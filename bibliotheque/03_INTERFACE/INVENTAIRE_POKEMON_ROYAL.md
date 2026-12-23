@@ -12,10 +12,11 @@ Pokémon Royal est la **source principale retenue pour l'interface utilisateur**
 
 - Staging brut extrait de `Game.rgssad` : `assets/ui/pokemon-royal/extracted-staging-rgssad/`.
 - Copie correspondante dans la bibliothèque : `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/`.
+- Le miroir bibliothèque contient **1 139 fichiers UI conservés** après retrait des 34 exclusions du dossier actif.
 - Premier staging historique, conservé sans écrasement : `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging/`.
 - Manifestes : `POKEMON_ROYAL_INTERFACE_MANIFEST.json` dans les dossiers de staging correspondants.
 
-Le manifeste RGSSAD déclare 1 173 fichiers. Les familles recensées sont :
+Le manifeste RGSSAD de la source déclare 1 173 fichiers. Les familles recensées sont :
 
 | Famille source | Fichiers |
 |---|---:|
@@ -27,9 +28,16 @@ Le manifeste RGSSAD déclare 1 173 fichiers. Les familles recensées sont :
 | `Fonts` | 17 |
 | **Total du manifeste** | **1 173** |
 
-Le manifeste contient aussi les chemins sources, les chemins de staging, les chemins miroirs de bibliothèque, les tailles et les empreintes SHA-256. Les originaux sont conservés.
+Le manifeste contient aussi les chemins sources, les chemins de staging, les chemins miroirs ou d'archives de bibliothèque, les tailles et les empreintes SHA-256. Les originaux sont conservés.
 
 ## Exclusions de la sélection d'interface
+
+Les 34 fichiers exclus ont été retirés du miroir UI actif, tout en restant présents dans l'extraction source sous `assets/ui/pokemon-royal/extracted-staging-rgssad/`. Leurs copies de bibliothèque sont conservées séparément :
+
+- 32 ressources de fonds/bases de combat : `bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging/`.
+- 2 images de titre/démarrage : `bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-titre/extracted-staging/`.
+
+Le manifeste source a été mis à jour : le champ `library_path` des 34 fichiers pointe vers leur archive respective.
 
 Ces ressources ne doivent pas être présentées comme des composants UI actifs :
 
