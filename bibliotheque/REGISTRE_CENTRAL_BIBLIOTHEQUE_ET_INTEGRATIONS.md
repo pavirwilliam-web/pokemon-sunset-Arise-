@@ -8,25 +8,25 @@
 
 ## 1. Synthèse
 
-La bibliothèque contient actuellement **38 024 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
+La bibliothèque contient actuellement **38 026 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
 
 | Rubrique | Fichiers dans `bibliotheque/*/fichiers/` | État général |
 |---|---:|---|
 | 01 — Pokémon | **15 690** | Lots Pokémon existants + 649 empreintes GameDataPacks Gen9 supplémentaires |
 | 02 — Personnages | **4 948** | Packs DS humains et overworld Gen 9 présents |
-| 03 — Interface | **7 622** | Montmoguri/Galar et Pokémon Z présents ; composants, pas écrans web finalisés |
+| 03 — Interface | **7 624** | Montmoguri/Galar et Pokémon Z présents ; composants, pas écrans web finalisés |
 | 04 — Tilesets | **339** | Ressources Pokémon Z, Re:Union DX, 66 fichiers Analog Studios Fantasy V2, 48 fichiers Forest Village V2 et 11 fichiers Dungeon V1 CC0 |
 | 06 — Objets | **5 788** | PokéSprite et icônes Pokémon Z présents |
 | 07 — Audio | **2 573** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact, 151 effets Kenney UI, 62 effets Kenney Digital, 73 effets Kenney Sci-Fi et 44 fichiers Tyrbo mouvement CC0 présents |
 | 08 — Effets visuels | **442** | Effets Pokémon Z, Re:Union et ressources Méga |
 | 09 — Données et mécaniques | **622** | Données source et fichiers Re:Union présents |
-| **Total** | **38 024** | Comptage de chemins, pas de ressources uniques |
+| **Total** | **38 026** | Comptage de chemins, pas de ressources uniques |
 
 Les rubriques 05, 10, 11, 12 et 13 disposent de structures de classement/documentation ; leur présence ne prouve pas que les cartes, textes, polices, configurations et plans nécessaires au jeu sont complets.
 
 ### Avertissement sur les anciens rapports
 
-Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 38 024 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
+Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 38 026 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
 
 ## 2. Pokémon — rubrique 01 et ressources techniques
 
@@ -86,7 +86,7 @@ Aucun de ces six chemins n'a été trouvé dans l'arborescence actuelle. Les var
 
 ## 4. Interface — rubrique 03
 
-**7 622 fichiers** sont présents dans la bibliothèque.
+**7 624 fichiers** sont présents dans la bibliothèque.
 
 - Pack Galar/Montmoguri : **122 fichiers** (71 PNG, 48 BIN, 3 PAL).
 - Pokémon Z : fonds de combat, images, transitions, fenêtres, animations et autres éléments.
