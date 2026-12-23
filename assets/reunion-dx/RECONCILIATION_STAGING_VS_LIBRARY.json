@@ -1,0 +1,63 @@
+{
+  "source": "Re:Union DX staging manifest compared with the promoted source library manifest",
+  "staging_files": 19171,
+  "library_imported_files": 18490,
+  "excluded_ui_files": 681,
+  "accounted_for": 19171,
+  "missing_files": 0,
+  "hash_mismatches": 0,
+  "orphan_library_entries": 0,
+  "orphan_excluded_entries": 0,
+  "category_stats": {
+    "07_COMBATS_EFFETS": {
+      "staged": 8439,
+      "imported": 8395,
+      "excluded_by_policy": 44,
+      "missing": 0,
+      "hash_mismatch": 0
+    },
+    "04_ENVIRONNEMENT_TILESETS": {
+      "staged": 569,
+      "imported": 569,
+      "excluded_by_policy": 0,
+      "missing": 0,
+      "hash_mismatch": 0
+    },
+    "02_PERSONNAGES_PNJ": {
+      "staged": 4416,
+      "imported": 4416,
+      "excluded_by_policy": 0,
+      "missing": 0,
+      "hash_mismatch": 0
+    },
+    "06_INTERFACE": {
+      "staged": 635,
+      "imported": 0,
+      "excluded_by_policy": 635,
+      "missing": 0,
+      "hash_mismatch": 0
+    },
+    "03_OBJETS": {
+      "staged": 990,
+      "imported": 989,
+      "excluded_by_policy": 1,
+      "missing": 0,
+      "hash_mismatch": 0
+    },
+    "01_POKEMON": {
+      "staged": 4122,
+      "imported": 4121,
+      "excluded_by_policy": 1,
+      "missing": 0,
+      "hash_mismatch": 0
+    }
+  },
+  "tileset_index_rows": 569,
+  "policy": "Original source paths preserved. Re:Union UI excluded; Pokémon Z remains the selected UI source.",
+  "authorization": "Owner confirms permission to republish selected original resources in this public repository.",
+  "notes": [
+    "The 4,416 character/PNJ resources and 569 environment/tileset resources are already imported into assets/reunion-dx/library/ and hash-match the staging inventory.",
+    "The 681 files not promoted to the source library are explicitly excluded by the existing policy because Pokémon Z is the selected UI source; they remain preserved in staging and are not missing.",
+    "No binary assets are copied or overwritten by this reconciliation workflow."
+  ]
+}
