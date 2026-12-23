@@ -2,6 +2,11 @@ name: Build Gen 9 battle GIF visual audit
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/gen9-battle-gif-visual-audit.yml"
+      - "scripts/pokemon/build_gen9_visual_audit.py"
+      - "assets/pokemon/showdown/**"
 
 permissions:
   contents: read
