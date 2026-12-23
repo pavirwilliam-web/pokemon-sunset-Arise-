@@ -1,0 +1,146 @@
+name: Import Kenney UI Audio and Interface Sounds CC0
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-kenney-ui-sounds.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kenney-ui-sounds-import
+  cancel-in-progress: false
+
+jobs:
+  import-ui-sounds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download and import the two pinned Kenney CC0 packs
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          import_pack() {
+            local pack_id="$1"
+            local title="$2"
+            local page_url="$3"
+            local zip_url="$4"
+            local expected="$5"
+            local asset_dir="$6"
+            local library_dir="$7"
+            local temp_dir="/tmp/kenney-${pack_id}"
+
+            mkdir -p "${temp_dir}"
+            curl --fail --location --retry 3 "${zip_url}" -o "${temp_dir}/pack.zip"
+            mkdir -p "${temp_dir}/extract"
+            unzip -q "${temp_dir}/pack.zip" -d "${temp_dir}/extract"
+
+            mapfile -d '' oggs < <(find "${temp_dir}/extract" -type f -iname '*.ogg' ! -iname 'Preview.ogg' -print0 | sort -z)
+            test "${#oggs[@]}" -eq "${expected}"
+
+            local license_file
+            license_file="$(find "${temp_dir}/extract" -type f -iname 'License.txt' | head -n 1)"
+            test -n "${license_file}"
+
+            for target in "${asset_dir}" "${library_dir}"; do
+              if [ -e "${target}" ]; then
+                echo "Refusing to overwrite existing directory: ${target}"
+                exit 1
+              fi
+            done
+            mkdir -p "${asset_dir}" "${library_dir}"
+
+            for file in "${oggs[@]}"; do
+              cp "${file}" "${asset_dir}/"
+              cp "${file}" "${library_dir}/"
+            done
+            cp "${license_file}" "${asset_dir}/LICENSE.txt"
+            cp "${license_file}" "${library_dir}/LICENSE.txt"
+
+            cat > "${asset_dir}/PROVENANCE.md" <<EOF
+          # ${title} — provenance
+
+          - Original pack : ${page_url}
+          - Creator : Kenney (Kenney Vleugels)
+          - License : Creative Commons CC0 1.0 Universal; the original pack License.txt is preserved.
+          - Original archive : ${zip_url}
+          - Imported : ${expected} OGG sound files. Preview and non-audio files are excluded.
+          EOF
+            cp "${asset_dir}/PROVENANCE.md" "${library_dir}/PROVENANCE.md"
+
+            local count_assets count_library
+            count_assets="$(find "${asset_dir}" -maxdepth 1 -type f -iname '*.ogg' | wc -l)"
+            count_library="$(find "${library_dir}" -maxdepth 1 -type f -iname '*.ogg' | wc -l)"
+            test "${count_assets}" -eq "${expected}"
+            test "${count_library}" -eq "${expected}"
+            diff -qr "${asset_dir}" "${library_dir}"
+          }
+
+          import_pack \
+            "ui-audio" \
+            "Kenney UI Audio" \
+            "https://kenney.nl/assets/ui-audio" \
+            "https://kenney.nl/media/pages/assets/ui-audio/490d233f68-1677590494/kenney_ui-audio.zip" \
+            50 \
+            "assets/audio/sfx/kenney-ui-audio" \
+            "bibliotheque/07_AUDIO/fichiers/sfx/kenney-ui-audio"
+
+          import_pack \
+            "interface-sounds" \
+            "Kenney Interface Sounds" \
+            "https://kenney.nl/assets/interface-sounds" \
+            "https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip" \
+            100 \
+            "assets/audio/sfx/kenney-interface-sounds" \
+            "bibliotheque/07_AUDIO/fichiers/sfx/kenney-interface-sounds"
+
+      - name: Update central library register
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md")
+          text = path.read_text(encoding="utf-8")
+          replacements = [
+              ("35 734", "35 888"),
+              ("| 07 — Audio | **2 232** | Cris, bruitages, sept boucles d’ambiance, 51 effets Kenney RPG et 130 effets Kenney Impact CC0 présents |",
+               "| 07 — Audio | **2 386** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact et 150 effets Kenney UI CC0 présents |"),
+              ("**2 232 fichiers** dans la rubrique.", "**2 386 fichiers** dans la rubrique."),
+              ("Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0.",
+               "Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 50 effets Kenney UI Audio et 100 effets Kenney Interface Sounds CC0."),
+              ("Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 sont désormais intégrés.",
+               "Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 150 effets Kenney UI CC0 sont désormais intégrés."),
+              ("Sept boucles d’ambiance, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 intégrés ; autres besoins à compléter",
+               "Sept boucles d’ambiance, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 150 effets Kenney UI CC0 intégrés ; autres besoins à compléter"),
+          ]
+          for old, new in replacements:
+              if old not in text:
+                  raise SystemExit(f"Expected register text not found: {old}")
+              text = text.replace(old, new)
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Commit Kenney UI sounds and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/sfx/kenney-ui-audio assets/audio/sfx/kenney-interface-sounds bibliotheque/07_AUDIO/fichiers/sfx/kenney-ui-audio bibliotheque/07_AUDIO/fichiers/sfx/kenney-interface-sounds bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md
+          if git diff --cached --quiet; then
+            echo "No Kenney UI sound changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(audio): import Kenney UI and interface sounds CC0"
+          git pull --rebase origin main
+          git push origin HEAD:main
