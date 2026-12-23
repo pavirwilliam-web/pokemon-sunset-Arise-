@@ -80,3 +80,24 @@ Ces valeurs sont des indicateurs de mouvement, pas des défauts confirmés. Il f
 **VALIDÉS techniquement pour lecture et génération d'aperçus : 56/56.** Les quatre planches animées rendent possible le contrôle de la séquence complète, au lieu du seul échantillonnage début/milieu/fin.
 
 **Toujours non validés pour intégration définitive.** Le contrôle humain de la fluidité, des boucles, du centrage en scène de combat et de la cohérence artistique reste à faire. Les espèces 992, 1008 et 1024 sont à examiner en priorité. Aucun changement n'a été apporté aux GIF sources.
+
+
+## Contrôle humain ciblé des aperçus — espèces prioritaires
+
+Contrôle effectué sur cinq instants de lecture pour les variantes face/dos et normal/shiny des espèces 992, 1008 et 1024. Il s'agit d'un premier tri visuel des aperçus synchronisés, pas encore d'une validation image par image de chaque GIF.
+
+### Observations
+
+- **National Dex 992 — face :** silhouette et placement globalement stables ; mouvement visible des membres. Dérive mesurée de 18 px horizontalement, sans décentrage évident sur les cinq vues.
+- **National Dex 992 — dos :** animation globalement stable, mais la dernière vue échantillonnée présente un assombrissement marqué du sprite par rapport aux vues précédentes, en normal comme en shiny. À vérifier pendant la lecture continue pour distinguer un effet animé volontaire d'une transition de palette.
+- **National Dex 1008 — face :** silhouette et cadrage visuellement cohérents sur les cinq vues.
+- **National Dex 1008 — dos :** changement marqué de pose et de volume visible dans la vue autour de 3,6 s, avec une variation verticale de centre allant jusqu'à 25 px. Le phénomène semble lié à une pose d'animation, mais doit être vérifié en lecture continue pour écarter un saut de cadrage. Observé en normal et shiny.
+- **National Dex 1024 — face :** le sprite alterne entre une silhouette sensiblement plus grande et une silhouette très réduite au milieu de la séquence. Les dimensions de boîte visuelle varient de 30 à 52 px en largeur et de 30 à 48 px en hauteur. Le phénomène est présent en normal et shiny ; il faut confirmer que cette variation correspond bien à l'animation attendue de la forme de base et non à un mélange de formes.
+- **National Dex 1024 — dos :** silhouette et cadrage beaucoup plus stables sur les cinq vues.
+
+### Décision après ce premier contrôle humain
+
+- Aucun défaut certain ne justifie de supprimer ou modifier un GIF.
+- Les variantes face de 992 et 1008 ainsi que les variantes dos de 1024 ne montrent pas de problème évident sur les échantillons examinés.
+- Les variantes dos de 992 et 1008, et la face de 1024, restent **à vérifier en lecture continue** avant intégration.
+- Ce contrôle ne couvre pas encore toutes les espèces de la sélection : les 11 autres espèces restent à examiner visuellement.
