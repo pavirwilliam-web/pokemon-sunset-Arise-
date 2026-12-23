@@ -92,3 +92,18 @@ Aucun remplacement 1:1 ne doit être fait sur la seule égalité de nom. Les tro
 Commencer par un contrôle visuel ciblé des **Windowskins Royal** et des **Transitions Royal**, car ce sont les deux familles où un remplacement fonctionnel paraît le plus plausible. Établir une sélection de fichiers précise avec dimensions et SHA-256. Ensuite, examiner les 128 Pictures pour identifier les vrais éléments de menu/HUD/sac/équipe/PC/résumé. Ne promouvoir les ressources qu'après ce tri.
 
 **Statut :** extraction terminée ; comparaison structurelle faite ; remplacement non effectué ; anciennes interfaces préservées.
+
+
+## 8. Préparation du contrôle visuel des Windowskins et Transitions — 23 décembre 2026
+
+Un script et un workflow dédiés ont été ajoutés :
+
+- Script : `scripts/interface/build_pokemon_royal_ui_visual_audit.py`
+- Workflow : `.github/workflows/pokemon-royal-ui-visual-audit.yml`
+- Run : [51413374066](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/51413374066)
+
+Le script doit générer des planches de contact pour les 111 Windowskins et 189 Transitions, avec transparence sur damier, nom de fichier, dimensions et comparaison SHA-256 / taille contre le manifeste. Les images sources sont lues uniquement et ne sont jamais modifiées.
+
+**État au moment de cette mise à jour :** le workflow a démarré, mais le job est encore à l'étape Checkout. Aucun artifact de planches n'est encore disponible. L'examen visuel humain des 300 fichiers n'est donc pas déclaré terminé et aucune ressource n'est approuvée au remplacement à ce stade.
+
+Le remplacement global reste interdit tant que les planches ne sont pas générées, examinées et reliées à une matrice de compatibilité par fonction.
