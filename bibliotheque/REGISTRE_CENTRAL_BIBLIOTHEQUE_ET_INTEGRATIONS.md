@@ -8,11 +8,11 @@
 
 ## 1. Synthèse
 
-La bibliothèque contient actuellement **36 189 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
+La bibliothèque contient actuellement **36 840 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
 
 | Rubrique | Fichiers dans `bibliotheque/*/fichiers/` | État général |
 |---|---:|---|
-| 01 — Pokémon | **15 039** | Plusieurs grands lots déjà copiés ; formes et variantes encore incomplètes |
+| 01 — Pokémon | **15 690** | Lots Pokémon existants + 649 empreintes GameDataPacks Gen9 supplémentaires |
 | 02 — Personnages | **4 948** | Packs DS humains et overworld Gen 9 présents |
 | 03 — Interface | **6 449** | Montmoguri/Galar et Pokémon Z présents ; composants, pas écrans web finalisés |
 | 04 — Tilesets | **328** | Ressources Pokémon Z, Re:Union DX, 66 fichiers Analog Studios Fantasy V2 et 48 fichiers Analog Studios Forest Village V2 CC0 |
@@ -20,13 +20,13 @@ La bibliothèque contient actuellement **36 189 fichiers** sous les dossiers `fi
 | 07 — Audio | **2 573** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact, 151 effets Kenney UI, 62 effets Kenney Digital, 73 effets Kenney Sci-Fi et 44 fichiers Tyrbo mouvement CC0 présents |
 | 08 — Effets visuels | **442** | Effets Pokémon Z, Re:Union et ressources Méga |
 | 09 — Données et mécaniques | **622** | Données source et fichiers Re:Union présents |
-| **Total** | **36 189** | Comptage de chemins, pas de ressources uniques |
+| **Total** | **36 840** | Comptage de chemins, pas de ressources uniques |
 
 Les rubriques 05, 10, 11, 12 et 13 disposent de structures de classement/documentation ; leur présence ne prouve pas que les cartes, textes, polices, configurations et plans nécessaires au jeu sont complets.
 
 ### Avertissement sur les anciens rapports
 
-Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 36 189 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
+Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 36 840 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
 
 ## 2. Pokémon — rubrique 01 et ressources techniques
 
@@ -37,7 +37,7 @@ Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.m
 | GameDataPacks Gen 9, cinq groupes importés | **9 139** | `01_POKEMON/fichiers/gamedatapacks/gen9/` |
 | Pokémon Z battlers | **5 659** | `01_POKEMON/fichiers/pokemon-z/battlers/` |
 | Re:Union DX — entrée graphique référencée/copieuse | **1** | `01_POKEMON/fichiers/reunion-dx/Graphics/` |
-| **Total rubrique 01** | **15 039** | |
+| **Total rubrique 01** | **15 690** | |
 
 Les 9 139 fichiers GameDataPacks correspondent à 1 559 pokefront, 1 551 pokeback, 1 558 pokefrontshiny, 1 551 pokebackshiny et 2 920 pokeicon. Le workflow a écrit les copies runtime et bibliothèque ; le journal annonce 18 278 copies au total, soit deux emplacements pour 9 139 fichiers sources.
 
@@ -62,7 +62,7 @@ Les cris sont classés comme ressources Pokémon et ne sont pas à additionner a
 - Quatorze formes Gen 9 n'ont pas encore leur quadruplet GIF de combat confirmé (face, dos, face shiny, dos shiny) : Iron Treads, Iron Bundle, Iron Hands, Iron Jugulis, Iron Moth, Iron Thorns, Iron Valiant, Miraidon, Iron Leaves, Ogerpon, Iron Boulder, Iron Crown, Terapagos et Pecharunt.
 - Les formes alternatives doivent être recensées individuellement ; la présence du sprite de base ne prouve pas la présence de chaque forme.
 - Les formes Dynamax et Gigamax sont exclues du périmètre du jeu et ne sont pas des ressources manquantes à rechercher.
-- Les 649 empreintes GameDataPacks n'ont pas été importées par le workflow statique actuel ; ce n'est pas une priorité d'import décidée.
+- Les 649 empreintes GameDataPacks Gen9 sont maintenant copiées dans runtime et bibliothèque ; le manifeste SHA-256 est présent dans les deux emplacements.
 
 ## 3. Personnages — rubrique 02
 
@@ -177,7 +177,7 @@ Les runs `51274070230` et `51274044624` se sont terminés sans importer ces GIF 
 | Ambiances et bruitages additionnels | Sept boucles d’ambiance, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 151 effets Kenney UI, 62 effets Kenney Digital Audio et 73 effets Kenney Sci-Fi Sounds CC0 intégrés ; autres besoins à compléter |
 | Cartes régionales définitives | En attente du scénario / Pokédex régional |
 | 681 exclusions Re:Union DX | Non promues ; pas d'import automatique |
-| 649 footprints GameDataPacks | Non importées ; hors priorité actuelle |
+| 649 footprints GameDataPacks | Importées, 649 PNG en runtime + bibliothèque, provenance et SHA-256 vérifiés |
 
 ## 9. Règles de suivi pour les prochaines intégrations
 
