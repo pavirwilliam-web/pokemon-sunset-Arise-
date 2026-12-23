@@ -4,7 +4,7 @@ Cette catégorie appartient à **04_TILESETS**, et non à la bibliothèque Inter
 
 ## Import physique vérifié — 24 décembre 2026
 
-<badge>401 fichiers présents et vérifiés</badge>
+**401 fichiers présents et vérifiés.**
 
 | Source | Fichiers | Destination |
 |---|---:|---|
