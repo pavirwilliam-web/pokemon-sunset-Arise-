@@ -68,3 +68,8 @@ Le tri automatique des 154 noms de fichiers par suffixe donne :
 Plusieurs familles n'ont que des couches `base0/base1` (par exemple certaines bases herbe, glace et sable), tandis que des variantes de moment de journée n'ont parfois qu'un fond. Ces différences ne sont pas automatiquement des erreurs : elles peuvent dépendre d'un fond partagé ou d'une composition définie par le moteur source. Elles doivent être rapprochées des règles Re:Union DX avant de déclarer un fichier manquant.
 
 Les familles avec un fond, deux bases et un panneau message peuvent servir de premiers cas de test pour la reconstruction Phaser. Les variantes et couches seules seront cartographiées séparément, sans compléter artificiellement les combinaisons.
+
+
+## Matrice des associations de fichiers
+
+Le relevé complet des noms a ensuite permis d'établir la matrice `MATRICE_COMPOSITIONS_REUNION_Z.md` : Re:Union DX compte 32 ensembles avec fond + base0 + base1 et 19 groupes partiels ; Pokémon Z compte 50 clés de terrain, dont 49 complètes et une seule incomplète (`Molino`). Les rôles spatiaux de `base0` et `base1` restent volontairement non attribués jusqu'à validation visuelle et vérification du moteur source. Les variantes de fond et les couches glace/eau ne sont pas déclarées orphelines sans examen de leur logique de réutilisation.
