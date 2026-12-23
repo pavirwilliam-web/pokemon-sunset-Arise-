@@ -74,15 +74,13 @@ Lots identifiés :
 - Des ressources Pokémon Z et des extractions ciblées sont également présentes.
 - Le classement comporte aussi des copies rangées dans des sous-dossiers de référence ; ne pas additionner les copies de classement comme autant de designs distincts.
 
-**Fichiers manquants ciblés :**
-- `boy_dive_offset`
-- `girl_dive_offset`
-- `boy_dive_offset1`
-- `girl_dive_offset1`
-- `boy_dive_offset2`
-- `girl_dive_offset2`
-
-Aucun de ces six chemins n'a été trouvé dans l'arborescence actuelle. Les variantes vues dans des packs de personnages personnalisés ne sont pas importées sans autorisation de redistribution explicite. Ne pas remplacer les fichiers attendus par des images statiques ou des sprites personnalisés non autorisés.
+**Audit ciblé des sprites de plongée (23 décembre 2026) :**
+- Les six noms historiques `boy_dive_offset`, `girl_dive_offset`, et leurs variantes `1` et `2`, sont absents de l'arborescence Git actuelle.
+- En revanche, Pokémon Z v2.19 contient déjà les six sprites de surf correspondants dans `assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/` : `boy_surf_offset.png`, `boy_surf_offset1.png`, `boy_surf_offset2.png`, `girl_surf_offset.png`, `girl_surf_offset1.png` et `girl_surf_offset2.png`.
+- Le pack Gen 4 VanillaSunshine contient également `boy_surf.png` et `girl_surf.png`, ainsi que les sprites de course, vélo et pêche ; il ne contient pas de fichiers séparés nommés `*_dive_offset`.
+- La documentation de Pokémon Essentials indique que, dans les versions récentes, le personnage peut utiliser le même charset pour Surf et Dive (`DiveCharset = boy_surf` / `girl_surf`). Cela suggère qu'un lot de six sprites Dive distincts n'est pas forcément nécessaire : les sprites Surf peuvent être réutilisés si le comportement de plongée retenu le permet.
+- **Décision provisoire :** ne pas fabriquer ni importer six doublons sous de nouveaux noms. Garder les six sprites Surf Pokémon Z comme candidats disponibles ; confirmer leur compatibilité visuelle et le comportement de plongée au moment de l'architecture. Si la plongée exige une pose différente, rechercher alors un lot autorisé dédié.
+- Les mentions « ne pas redistribuer » présentes dans les fichiers de crédits des packs PurpleZaffre/VanillaSunshine restent à respecter ; les autorisations particulières rapportées par le propriétaire doivent rester archivées avec leur portée exacte.
 
 ## 4. Interface — rubrique 03
 
