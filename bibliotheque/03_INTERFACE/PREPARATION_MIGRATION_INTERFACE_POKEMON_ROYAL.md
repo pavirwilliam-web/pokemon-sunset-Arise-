@@ -2,7 +2,7 @@
 
 Date : 23 décembre 2026  
 Dépôt : `pavirwilliam-web/pokemon-sunset-Arise-`  
-Statut : workflow ajusté ; autorisation confirmée par le demandeur ; import non lancé ; remplacement non effectué.
+Statut : extraction réalisée avec succès ; audit comparatif publié ; remplacement non effectué (en attente de sélection visuelle des candidats).
 
 ## 1. Source identifiée
 
@@ -122,3 +122,15 @@ La promotion éventuelle se fera dans une étape séparée, avec conservation de
 - Workflow mis à jour : une seule entrée (lien MediaFire ou URL directe ZIP), SHA-256 calculé automatiquement.
 - Premier staging : en attente du lancement manuel par l'utilisateur.
 - Remplacement de l'interface existante : non commencé.
+
+
+## 8. Mise à jour après extraction — 23 décembre 2026
+
+Le run `51400695520` a été vérifié : toutes les étapes ont réussi. Le manifeste contient 1 173 fichiers (712 animations, 189 transitions, 128 Pictures, 111 Windowskins, 16 icônes et 17 polices). Les ressources sont présentes dans `assets/ui/pokemon-royal/extracted-staging/` et dans la copie miroir de la bibliothèque.
+
+Le rapport comparatif est désormais disponible :
+`bibliotheque/03_INTERFACE/AUDIT_COMPARATIF_POKEMON_ROYAL_VS_INTERFACE_ACTIVE.md`
+
+Conclusion : Royal ne fournit pas, sur la seule base des familles et noms présents, un remplacement complet des menus Galar de sac, équipe, PC et résumé. Les familles prioritaires à comparer visuellement sont les Windowskins et les Transitions. Les Pictures nécessitent un tri fonctionnel fichier par fichier. Les 712 animations sont principalement des animations d'attaques/effets et ne doivent pas être assimilées à des composants de menu.
+
+Les anciennes ressources Galar/Montmoguri et les compléments Pokémon Z restent intacts. La prochaine étape est la sélection visuelle documentée, puis une promotion séparée avec possibilité de retour arrière.
