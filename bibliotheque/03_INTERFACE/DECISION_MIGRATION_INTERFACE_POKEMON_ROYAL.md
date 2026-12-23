@@ -2,7 +2,7 @@
 
 Date : 23 décembre 2026  
 Dépôt : `pavirwilliam-web/pokemon-sunset-Arise-`  
-Statut : périmètre confirmé ; récupération complète bloquée par l'archive source à réextraire.
+Statut au 24 décembre 2026 : extraction RGSSAD disponible et ressources Royal classées dans la bibliothèque ; la conception et l'analyse technique détaillée sont reportées.
 
 ## Décision utilisateur
 
@@ -70,3 +70,16 @@ Le classement physique exclut également `Titulo.PNG` (visuel de titre) et `Inic
 Un premier triage structurel des 1 141 candidats Royal a été réalisé et consigné dans `TRIAGE_SEMANTIQUE_POKEMON_ROYAL.md`. Il distingue les familles UI prioritaires des effets de combat, animations overworld, présentations VS/Ligue et illustrations diverses.
 
 Ce triage repose sur les chemins et noms de fichiers ; il ne constitue pas encore une validation visuelle individuelle. Aucun déplacement supplémentaire ni aucune suppression n'a été effectué. Les ressources restent conservées avec leurs originaux et empreintes SHA-256. La prochaine étape est la création de planches-contact et d'un registre de validation visuelle avant toute promotion/adaptation Phaser.
+
+
+## 13. Mise à jour bibliothèque du 24 décembre 2026
+
+Le staging extrait de `Game.rgssad` est disponible sous `assets/ui/pokemon-royal/extracted-staging-rgssad/`, avec copie miroir sous `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/`. Le manifeste RGSSAD déclare 1 173 fichiers (712 Animations, 189 Transitions, 128 Pictures, 111 Windowskins, 16 Icons et 17 Fonts).
+
+Le point d'entrée de bibliothèque a été remis à jour :
+- `README.md` désigne Royal comme source UI principale.
+- `INVENTAIRE_POKEMON_ROYAL.md` enregistre les familles et emplacements.
+- L'ancien inventaire Galar/Z est conservé comme document historique et réserve, non comme sélection active.
+- Les ressources titre et fonds/sols de combat restent dans leurs archives dédiées.
+
+Aucun fichier source n'a été supprimé. Cette mise à jour est un classement documentaire et physique des ressources ; elle ne lance ni conception d'écran, ni conversion, ni intégration moteur. La bibliothèque sera reprise dossier par dossier lorsqu'elle sera suffisamment complète.
