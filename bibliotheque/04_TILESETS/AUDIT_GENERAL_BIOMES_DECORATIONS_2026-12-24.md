@@ -131,3 +131,21 @@ Ces éléments ne doivent pas être affectés à un biome sur la seule base de l
 ## Prochaine étape
 
 Poursuivre par l'inspection visuelle et l'inventaire des décorations dans `Graphics/Characters`, puis compléter les cinq index de biomes retenus avec des références vérifiées. Ensuite, finaliser la liste des biomes candidats non retenus et leurs ressources, sans les intégrer au jeu avant décision.
+
+
+## Extension de l'audit des décorations — Graphics/Characters
+
+L'arborescence complète de `assets/reunion-dx/library/Graphics/Characters/` contient **4 234 fichiers**. Un filtrage des noms a permis de repérer des familles de décorations explicites, à confirmer visuellement :
+- **135 fichiers** `berrytree*` : variantes d'arbres à baies et états génériques.
+- Objets naturels : `Object tree 1.png`, `Object tree 2.png`, `Object rock.png`, `Object boulder.png`.
+- Arbres aquatiques : `Water-Tree.png`, `Water-Tree (1).png`, `Water-Tree_transparent.png`.
+- Cristaux : `crystalsbig.png`, `crystalslittle.png`.
+- Objets de carte complémentaires : `Object raid den.png`, `Object chest.png`, `Object ball.png`, `Object_NinjaHide.png`, `Object_Strength.png`, `Object_heart.png`, `Object_prism.png`.
+
+Les sprites de Pokémon et de personnages contenant des mots comme « tree », « rock » ou « ice » ont été exclus du relevé des décorations lorsqu'ils sont manifestement des créatures ou des PNJ. Le filtrage par nom n'est pas une classification visuelle.
+
+Index détaillés :
+- `vegetation/arbres/README.md`
+- `objets_decoratifs/README.md`
+
+Les 135 arbres à baies ne sont pas encore affectés aux cinq biomes : leurs palettes, silhouettes et variantes doivent être inspectées. Les objets polyvalents peuvent être référencés depuis plusieurs biomes sans copier les fichiers.
