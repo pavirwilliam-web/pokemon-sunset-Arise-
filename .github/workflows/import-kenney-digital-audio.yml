@@ -1,0 +1,119 @@
+name: Import Kenney Digital Audio CC0
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-kenney-digital-audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kenney-digital-audio-import
+  cancel-in-progress: false
+
+jobs:
+  import-digital-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pokémon Sunset Arise
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download pinned Kenney Digital Audio source
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_REPO="Boyquotes/kenney-digital-audio-for-godot"
+          SOURCE_COMMIT="185a77e7c675341ad8d0805b3bbe4f20427c2481"
+          TEMP_DIR="/tmp/kenney-digital-audio"
+          mkdir -p "${TEMP_DIR}"
+          curl --fail --location --retry 3 \
+            "https://github.com/${SOURCE_REPO}/archive/${SOURCE_COMMIT}.tar.gz" \
+            -o "${TEMP_DIR}/source.tar.gz"
+          tar -xzf "${TEMP_DIR}/source.tar.gz" -C "${TEMP_DIR}"
+          SOURCE_ROOT="$(find "${TEMP_DIR}" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          AUDIO_DIR="${SOURCE_ROOT}/addons/kenney digital audio"
+          test -d "${AUDIO_DIR}"
+          test -f "${SOURCE_ROOT}/LICENSE"
+          mapfile -d '' sounds < <(find "${AUDIO_DIR}" -maxdepth 1 -type f -iname '*.ogg' -print0 | sort -z)
+          test "${#sounds[@]}" -eq 62
+
+          ASSET_DIR="assets/audio/sfx/kenney-digital-audio"
+          LIB_DIR="bibliotheque/07_AUDIO/fichiers/sfx/kenney-digital-audio"
+          for target in "${ASSET_DIR}" "${LIB_DIR}"; do
+            if [ -e "${target}" ]; then
+              echo "Refusing to overwrite existing directory: ${target}"
+              exit 1
+            fi
+          done
+          mkdir -p "${ASSET_DIR}" "${LIB_DIR}"
+          for file in "${sounds[@]}"; do
+            cp "${file}" "${ASSET_DIR}/"
+            cp "${file}" "${LIB_DIR}/"
+          done
+          cp "${SOURCE_ROOT}/LICENSE" "${ASSET_DIR}/LICENSE.txt"
+          cp "${SOURCE_ROOT}/LICENSE" "${LIB_DIR}/LICENSE.txt"
+
+          cat > "${ASSET_DIR}/PROVENANCE.md" <<EOF
+          # Kenney Digital Audio — provenance
+
+          - Original pack : https://kenney.nl/assets/digital-audio
+          - Creator : Kenney (Kenney Vleugels)
+          - License : CC0 1.0 Universal; source repository LICENSE preserved.
+          - Source repository : https://github.com/${SOURCE_REPO}
+          - Pinned source commit : ${SOURCE_COMMIT}
+          - Imported : 62 OGG files present in the pinned source folder.
+          - The official pack page advertises 60 assets; the pinned source folder contains 62 OGG files, all retained under the source repository's CC0 declaration.
+          EOF
+          cp "${ASSET_DIR}/PROVENANCE.md" "${LIB_DIR}/PROVENANCE.md"
+
+          test "$(find "${ASSET_DIR}" -maxdepth 1 -type f -iname '*.ogg' | wc -l)" -eq 62
+          test "$(find "${LIB_DIR}" -maxdepth 1 -type f -iname '*.ogg' | wc -l)" -eq 62
+          diff -qr "${ASSET_DIR}" "${LIB_DIR}"
+
+      - name: Update central library register
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md")
+          text = path.read_text(encoding="utf-8")
+          replacements = [
+              ("35 889", "35 953"),
+              ("| 07 — Audio | **2 387** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact et 151 effets Kenney UI CC0 présents |",
+               "| 07 — Audio | **2 451** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact, 151 effets Kenney UI et 62 effets Kenney Digital CC0 présents |"),
+              ("**2 387 fichiers** dans la rubrique.", "**2 451 fichiers** dans la rubrique."),
+              ("Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 51 effets Kenney UI Audio et 100 effets Kenney Interface Sounds CC0.",
+               "Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 51 effets Kenney UI Audio, 100 effets Kenney Interface Sounds et 62 effets Kenney Digital Audio CC0."),
+              ("Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 151 effets Kenney UI CC0 sont désormais intégrés.",
+               "Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 151 effets Kenney UI et 62 effets Kenney Digital Audio CC0 sont désormais intégrés."),
+              ("Sept boucles d’ambiance, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 151 effets Kenney UI CC0 intégrés ; autres besoins à compléter",
+               "Sept boucles d’ambiance, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 151 effets Kenney UI et 62 effets Kenney Digital Audio CC0 intégrés ; autres besoins à compléter"),
+          ]
+          for old, new in replacements:
+              if old not in text:
+                  raise SystemExit(f"Expected register text not found: {old}")
+              text = text.replace(old, new)
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Commit Kenney Digital Audio and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/sfx/kenney-digital-audio bibliotheque/07_AUDIO/fichiers/sfx/kenney-digital-audio bibliotheque/REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md
+          if git diff --cached --quiet; then
+            echo "No Kenney Digital Audio changes to commit."
+            exit 0
+          fi
+          git commit -m "assets(audio): import Kenney Digital Audio CC0"
+          git pull --rebase origin main
+          git push origin HEAD:main
