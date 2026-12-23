@@ -8,7 +8,7 @@
 
 ## 1. Synthèse
 
-La bibliothèque contient actuellement **35 734 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
+La bibliothèque contient actuellement **35 889 fichiers** sous les dossiers `fichiers/` des rubriques principales ci-dessous. Ce total est un comptage de chemins Git présents au relevé ; il ne certifie ni la compatibilité moteur, ni l'exhaustivité des packs, ni les droits de chaque œuvre tierce.
 
 | Rubrique | Fichiers dans `bibliotheque/*/fichiers/` | État général |
 |---|---:|---|
@@ -17,16 +17,16 @@ La bibliothèque contient actuellement **35 734 fichiers** sous les dossiers `fi
 | 03 — Interface | **6 449** | Montmoguri/Galar et Pokémon Z présents ; composants, pas écrans web finalisés |
 | 04 — Tilesets | **214** | Ressources Pokémon Z et divers lots ; Re:Union DX référencé séparément |
 | 06 — Objets | **5 788** | PokéSprite et icônes Pokémon Z présents |
-| 07 — Audio | **2 232** | Cris, bruitages, sept boucles d’ambiance, 51 effets Kenney RPG et 130 effets Kenney Impact CC0 présents |
+| 07 — Audio | **2 387** | Cris, bruitages, sept ambiances, 51 effets Kenney RPG, 130 effets Kenney Impact et 151 effets Kenney UI CC0 présents |
 | 08 — Effets visuels | **442** | Effets Pokémon Z, Re:Union et ressources Méga |
 | 09 — Données et mécaniques | **622** | Données source et fichiers Re:Union présents |
-| **Total** | **35 734** | Comptage de chemins, pas de ressources uniques |
+| **Total** | **35 889** | Comptage de chemins, pas de ressources uniques |
 
 Les rubriques 05, 10, 11, 12 et 13 disposent de structures de classement/documentation ; leur présence ne prouve pas que les cartes, textes, polices, configurations et plans nécessaires au jeu sont complets.
 
 ### Avertissement sur les anciens rapports
 
-Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 35 734 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
+Les fichiers `INVENTAIRE_COPIES_PHYSIQUES.md` et `AUDIT_INTEGRITE_BIBLIOTHEQUE.md` sont des rapports historiques construits sur des manifestes plus anciens. Ils affichent respectivement 24 476 et 18 368 entrées contrôlées. Ils ne décrivent pas le comptage Git actuel de 35 889 chemins et ne doivent pas être utilisés comme total actuel. Leur audit vérifie uniquement les entrées de leur ancien manifeste.
 
 ## 2. Pokémon — rubrique 01 et ressources techniques
 
@@ -109,10 +109,10 @@ Les lacunes connues comprennent notamment des écrans complets de combat, Pokéd
 - La présence d'une image ne signifie pas que l'objet est identifié, configuré ou utilisable dans le jeu.
 
 ### 07 — Audio
-- **2 232 fichiers** dans la rubrique.
-- Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0.
+- **2 387 fichiers** dans la rubrique.
+- Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 51 effets Kenney UI Audio et 100 effets Kenney Interface Sounds CC0.
 - Les 2 024 cris Pokémon sont rangés dans la rubrique Pokémon, pas ici.
-- Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 sont désormais intégrés.
+- Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 151 effets Kenney UI CC0 sont désormais intégrés.
 
 ### 08 — Effets visuels
 - **442 fichiers** physiques.
@@ -174,7 +174,7 @@ Les runs `51274070230` et `51274044624` se sont terminés sans importer ces GIF 
 | Six dive offsets | Absents du dépôt ; recherche de packs complets en cours |
 | Quatorze quadruplets GIF Gen 9 | Couverture non confirmée ; compléter les fichiers exacts manquants |
 | Musiques | En attente de sources utilisateur |
-| Ambiances et bruitages additionnels | Sept boucles d’ambiance, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 intégrés ; autres besoins à compléter |
+| Ambiances et bruitages additionnels | Sept boucles d’ambiance, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 151 effets Kenney UI CC0 intégrés ; autres besoins à compléter |
 | Cartes régionales définitives | En attente du scénario / Pokédex régional |
 | 681 exclusions Re:Union DX | Non promues ; pas d'import automatique |
 | 649 footprints GameDataPacks | Non importées ; hors priorité actuelle |
