@@ -1,7 +1,7 @@
 {
-  "manifest_mapping_version": 2,
-  "manifest_file_count": 18368,
-  "bytes_referenced": 243871316,
+  "manifest_mapping_version": 3,
+  "manifest_file_count": 32902,
+  "bytes_referenced": 458496954,
   "missing_source_roots": [
     "assets/reunion-dx/staging/02_PERSONNAGES_PNJ",
     "assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS"
@@ -11,12 +11,57 @@
   "hash_or_size_mismatches": [],
   "counts_by_section": {
     "01_POKEMON": 5660,
-    "02_PERSONNAGES": 3809,
-    "03_INTERFACE": 762,
-    "04_TILESETS": 214,
+    "02_PERSONNAGES": 3850,
+    "03_INTERFACE": 7877,
+    "04_TILESETS": 339,
     "06_OBJETS": 5788,
-    "07_AUDIO": 2039,
-    "08_EFFETS_VISUELS": 57,
+    "07_AUDIO": 2565,
+    "08_EFFETS_VISUELS": 6784,
     "09_DONNEES_ET_MECANIQUES": 39
+  },
+  "counts_by_classification": {
+    "excluded_combat_environment": 32,
+    "interface_candidate": 1143,
+    "standard": 31727
+  },
+  "pokemon_royal": {
+    "manifested_files": 1175,
+    "interface_candidates": 1143,
+    "excluded_combat_environment": 32,
+    "excluded_title_screen": 0,
+    "excluded_paths": [
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Electric Terrainenemybase.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Electric Terrainplayerbase.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Grassy Terrainenemybase.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Grassy Terrainplayerbase.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Misty Terrainenemybase.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Misty Terrainplayerbase.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Psychic Terrainenemybase.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Psychic Terrainplayerbase.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/League_Ground_Bg.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/League_Ground_Logo.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_ENTRENADOR_Berto.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_ENTRENADOR_Paul.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_ENTRENADOR_Roxy.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_ALISTAIR.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_BASILIO.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_BEA.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_CATHY.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_DREO.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_LANDA.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_MEL.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_MORRIS.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_NABORU.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_NELUS.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_NERIO.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_PERCY.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_ROY.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_SALLY.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_SANDY.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_SERO.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_SOFORA.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_THIAGO.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_TEAMYELL_HAZEL.png"
+    ]
   }
 }
