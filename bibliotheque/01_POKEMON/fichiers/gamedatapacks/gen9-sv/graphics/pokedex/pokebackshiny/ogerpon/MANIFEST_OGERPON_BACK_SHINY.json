@@ -1,0 +1,61 @@
+{
+  "title": "Ogerpon — sprites de dos shiny GameDataPacks",
+  "source_repository": "PokemonWorkshop/GameDataPacks",
+  "source_commit": "1fe96a463dad95e78eabad24601d4fdac7f8de08",
+  "source_directory": "Gen 9/scarlet-violet/graphics/pokedex/pokebackshiny/",
+  "source_metadata": "Gen 9/scarlet-violet/Data/Studio/pokemon/ogerpon.json",
+  "imported_count": 8,
+  "files": [
+    {
+      "name": "1017s.png",
+      "source_blob_sha": "327c5d0aa3d1808105a1a465790d99e9a14c07f4",
+      "copied_blob_sha": "327c5d0aa3d1808105a1a465790d99e9a14c07f4",
+      "form": 0
+    },
+    {
+      "name": "1017s_01.png",
+      "source_blob_sha": "a0d8997554de39585948346d5adf8b4eaeac5230",
+      "copied_blob_sha": "a0d8997554de39585948346d5adf8b4eaeac5230",
+      "form": 1
+    },
+    {
+      "name": "1017s_02.png",
+      "source_blob_sha": "eff9a763ec2a893f2bfdd262e34d07aab12dcf41",
+      "copied_blob_sha": "eff9a763ec2a893f2bfdd262e34d07aab12dcf41",
+      "form": 2
+    },
+    {
+      "name": "1017s_03.png",
+      "source_blob_sha": "a39a00489173281fb85819a7018aea64ac420507",
+      "copied_blob_sha": "a39a00489173281fb85819a7018aea64ac420507",
+      "form": 3
+    },
+    {
+      "name": "1017s_04.png",
+      "source_blob_sha": "0fe4463bb913592cbfc640dd3acbf4389daa054b",
+      "copied_blob_sha": "0fe4463bb913592cbfc640dd3acbf4389daa054b",
+      "form": 4
+    },
+    {
+      "name": "1017s_05.png",
+      "source_blob_sha": "147c4bd6a51e5d755ef09e778f0635e5df8f4dd3",
+      "copied_blob_sha": "147c4bd6a51e5d755ef09e778f0635e5df8f4dd3",
+      "form": 5
+    },
+    {
+      "name": "1017s_06.png",
+      "source_blob_sha": "40dea7ccfba317b8334448786b7dbbcda631b463",
+      "copied_blob_sha": "40dea7ccfba317b8334448786b7dbbcda631b463",
+      "form": 6
+    },
+    {
+      "name": "1017s_07.png",
+      "source_blob_sha": "c09af252b91ae9cd0e3542e2e8d657708eada438",
+      "copied_blob_sha": "c09af252b91ae9cd0e3542e2e8d657708eada438",
+      "form": 7
+    }
+  ],
+  "asset_destination": "assets/pokemon/battle/candidates/gamedatapacks-gen9-sv/ogerpon/back-shiny/",
+  "library_destination": "bibliotheque/01_POKEMON/fichiers/gamedatapacks/gen9-sv/graphics/pokedex/pokebackshiny/ogerpon/",
+  "status": "CANDIDATE — PNG statiques GameDataPacks; pas encore validés comme compatibles EBDX."
+}
