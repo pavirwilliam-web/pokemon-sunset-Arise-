@@ -1,0 +1,2448 @@
+{
+  "source_pbs": "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt",
+  "official_species_reference": "PokeAPI/pokeapi@acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/pokemon_species.csv",
+  "pbs_species_records": 1018,
+  "official_species_reference_count": 1025,
+  "original_exclusive_species_count": 17,
+  "original_exclusive_species": [
+    {
+      "pokemon_z_id": 899,
+      "name": "Cefireon",
+      "internal_name": "CEFIREON",
+      "types": [
+        "FLYING"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "899.png",
+        "899b.png",
+        "899s.png",
+        "899sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 899,
+          "name": "Cefireon",
+          "internal_name": "CEFIREON",
+          "file": "899.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/899.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/899.png",
+          "size_bytes": 48838,
+          "sha256": "9b34c97b45287dc973cb29284f7bc21ea1ee4ebc0afba154604f19f1d9a0d39e",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 899,
+          "name": "Cefireon",
+          "internal_name": "CEFIREON",
+          "file": "899b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/899b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/899b.png",
+          "size_bytes": 35414,
+          "sha256": "37ed55a83680b22c9d4cf6085b255367b6a5913e0cf64f7794fb8dc7f81be4eb",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 899,
+          "name": "Cefireon",
+          "internal_name": "CEFIREON",
+          "file": "899s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/899s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/899s.png",
+          "size_bytes": 26231,
+          "sha256": "06cc9bd009be3a5077f2bd3596d63b63d6e5306beb6187aac3eeed2590531ec1",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 899,
+          "name": "Cefireon",
+          "internal_name": "CEFIREON",
+          "file": "899sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/899sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/899sb.png",
+          "size_bytes": 26132,
+          "sha256": "a8ab4096a8864d0579ac16e7b36a6c80fd4e2eb23fc5c4444555eef3e5122e48",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Cefireon",
+        "InternalName": "CEFIREON",
+        "Type1": "FLYING",
+        "BaseStats": "65,65,60,130,110,95",
+        "GenderRate": "FemaleOneEighth",
+        "GrowthRate": "Medium",
+        "BaseEXP": "184",
+        "EffortPoints": "2,0,0,0,0,0",
+        "Rareness": "45",
+        "Happiness": "70",
+        "Abilities": "LIGHTNINGROD",
+        "HiddenAbility": "COMPOUNDEYES",
+        "Moves": "1,OMINOUSWIND,1,SILVERWIND,1,HELPINGHAND,1,TACKLE,1,TAILWHIP,5,SANDATTACK,9,GUST,13,QUICKATTACK,17,AIRCUTTER,21,TAILWIND,25,TWISTER,29,DEFOG,33,FEATHERDANCE,37,AIRSLASH,41,AGILITY,45,HURRICANE",
+        "Compatibility": "Field",
+        "StepsToHatch": "9180",
+        "Height": "1.0",
+        "Weight": "29.0",
+        "Color": "Blue",
+        "Habitat": "Urban",
+        "Kind": "Nimbo",
+        "Pokedex": "Se ha hecho uno con el viento y ahora es capaz de dominarlo a voluntad. Vuela a gran velocidad atravesando nubes y tormentas.",
+        "BattlerPlayerY": "6",
+        "BattlerEnemyY": "20",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 900,
+      "name": "Maidible",
+      "internal_name": "MAIDIBLE",
+      "types": [
+        "STEEL",
+        "FAIRY"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "900.png",
+        "900b.png",
+        "900s.png",
+        "900sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 900,
+          "name": "Maidible",
+          "internal_name": "MAIDIBLE",
+          "file": "900.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/900.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/900.png",
+          "size_bytes": 17676,
+          "sha256": "05caa4fac43e1873f6a1d49667c4e9227a6e066c535c2f5ad255422564a0a3ad",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 900,
+          "name": "Maidible",
+          "internal_name": "MAIDIBLE",
+          "file": "900b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/900b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/900b.png",
+          "size_bytes": 16298,
+          "sha256": "00764fb48b90d23bee37ba1bb27187f81da3fe0454a3c5561ff773da952085c9",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 900,
+          "name": "Maidible",
+          "internal_name": "MAIDIBLE",
+          "file": "900s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/900s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/900s.png",
+          "size_bytes": 19480,
+          "sha256": "cc33fedebb58c21060ddf151c5de4b23f45452e2c3440bcd4b42fcd060f5fd95",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 900,
+          "name": "Maidible",
+          "internal_name": "MAIDIBLE",
+          "file": "900sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/900sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/900sb.png",
+          "size_bytes": 15839,
+          "sha256": "f09e5fd0fc6f648fac0d8831fb86ab406fc000e536a21d6a73230692aa3f49e3",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Maidible",
+        "InternalName": "MAIDIBLE",
+        "Type1": "STEEL",
+        "Type2": "FAIRY",
+        "BaseStats": "75,115,105,65,55,70",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Fast",
+        "BaseEXP": "133",
+        "EffortPoints": "0,1,1,0,0,0",
+        "Rareness": "45",
+        "Happiness": "70",
+        "Abilities": "HYPERCUTTER,INTIMIDATE",
+        "HiddenAbility": "SHEERFORCE",
+        "Moves": "1,ASTONISH,6,FAKETEARS,11,BITE,16,FAIRYWIND,21,VICEGRIP,26,FAINTATTACK,31,PLAYROUGH,34,MISTYTERRAIN,36,CRUNCH,39,SPIRITBREAK,41,IRONDEFENSE,46,SUCKERPUNCH,51,STOCKPILE,51,SWALLOW,51,SPITUP,56,IRONHEAD,60,JAWLOCK",
+        "EggMoves": "ANCIENTPOWER,CAPTIVATE,FIREFANG,GUARDSWAP,ICEFANG,METALBURST,POISONFANG,PUNISHMENT,SLAM,SUCKERPUNCH,THUNDERFANG,TICKLE",
+        "Compatibility": "Field,Fairy",
+        "StepsToHatch": "5355",
+        "Height": "0.6",
+        "Weight": "11.5",
+        "Color": "Black",
+        "Habitat": "Cave",
+        "Kind": "Deceiver",
+        "Pokedex": "Its giant jaws are actually steel horns that transformed. It fools foes into complacency with its adorable gestures, then chomps them with its huge jaws.",
+        "WildItemUncommon": "OCCABERRY",
+        "BattlerPlayerY": "-6",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 901,
+      "name": "Zippectre",
+      "internal_name": "ZIPPECTRE",
+      "types": [
+        "GHOST"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "901.png",
+        "901b.png",
+        "901s.png",
+        "901sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 901,
+          "name": "Zippectre",
+          "internal_name": "ZIPPECTRE",
+          "file": "901.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/901.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/901.png",
+          "size_bytes": 18735,
+          "sha256": "052ab63d11cc9ab42cb962439fc6b9f47a34e2d9834f69989000f56b0965b934",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 901,
+          "name": "Zippectre",
+          "internal_name": "ZIPPECTRE",
+          "file": "901b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/901b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/901b.png",
+          "size_bytes": 18856,
+          "sha256": "8765403050110b2c09827c6f5e518ef0830f5fef9b25e34fd7eabf345f5b8330",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 901,
+          "name": "Zippectre",
+          "internal_name": "ZIPPECTRE",
+          "file": "901s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/901s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/901s.png",
+          "size_bytes": 10784,
+          "sha256": "534cbe1633ae32fe5963e5df15582ca60e1250aa49b9a412ec68ff9ba7dd08d0",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 901,
+          "name": "Zippectre",
+          "internal_name": "ZIPPECTRE",
+          "file": "901sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/901sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/901sb.png",
+          "size_bytes": 9517,
+          "sha256": "08de69918e2dd61ea8ec21c6f72a30210d00e8672e57b66cca987a3e57535f05",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Zippectre",
+        "InternalName": "ZIPPECTRE",
+        "Type1": "GHOST",
+        "BaseStats": "84,130,75,80,83,73",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Fast",
+        "BaseEXP": "159",
+        "EffortPoints": "0,2,0,0,0,0",
+        "Rareness": "45",
+        "Happiness": "35",
+        "Abilities": "PRANKSTER,FRISK",
+        "HiddenAbility": "CURSEDBODY",
+        "Moves": "1,KNOCKOFF,1,SCREECH,1,NIGHTSHADE,1,CURSE,4,SCREECH,7,NIGHTSHADE,10,SPITE,13,WILLOWISP,16,SHADOWSNEAK,19,CURSE,22,FAINTATTACK,26,HEX,30,SHADOWBALL,34,SUCKERPUNCH,40,SPIRITSHACKLE,44,POLTERGEIST,46,SNATCH,52,GRUDGE,58,TRICK",
+        "Compatibility": "Amorphous",
+        "StepsToHatch": "6630",
+        "Height": "1.1",
+        "Weight": "12.5",
+        "Color": "Black",
+        "Habitat": "Urban",
+        "Kind": "Marionette",
+        "Pokedex": "An abandoned plush doll became this Pokémon. They are said to live in garbage dumps and wander about in search of the children that threw them away.",
+        "WildItemUncommon": "SPELLTAG",
+        "BattlerPlayerY": "11",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 902,
+      "name": "Soundow",
+      "internal_name": "SOUNDOW",
+      "types": [
+        "NORMAL",
+        "FAIRY"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "902.png",
+        "902b.png",
+        "902s.png",
+        "902sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 902,
+          "name": "Soundow",
+          "internal_name": "SOUNDOW",
+          "file": "902.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/902.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/902.png",
+          "size_bytes": 12360,
+          "sha256": "b436a50c05dce3531aefe679b7f316896a1cd4d1524f7edd70f3c452b9043163",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 902,
+          "name": "Soundow",
+          "internal_name": "SOUNDOW",
+          "file": "902b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/902b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/902b.png",
+          "size_bytes": 5213,
+          "sha256": "a74565368d614e4f5dc2bc4ba947d35d603ce1f72e6d42314fb369400e57a553",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 902,
+          "name": "Soundow",
+          "internal_name": "SOUNDOW",
+          "file": "902s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/902s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/902s.png",
+          "size_bytes": 11267,
+          "sha256": "91e0e39cf8617d1eecbd7aaa0b6eda9c7955c6c7a60144416e181da6dc0bf370",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 902,
+          "name": "Soundow",
+          "internal_name": "SOUNDOW",
+          "file": "902sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/902sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/902sb.png",
+          "size_bytes": 5045,
+          "sha256": "fec870bd20c34171a6ce3b9be9ff629d8019a583b07ebecc5ee229260e6ed447",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Soundow",
+        "InternalName": "SOUNDOW",
+        "Type1": "NORMAL",
+        "Type2": "FAIRY",
+        "BaseStats": "100,60,86,50,110,96",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Fast",
+        "BaseEXP": "550",
+        "EffortPoints": "2,0,0,0,0,0",
+        "Rareness": "255",
+        "Happiness": "70",
+        "Abilities": "TRIAGE,REGENERATOR",
+        "HiddenAbility": "NORMALIZE",
+        "Moves": "1,POUND,1,GROWL,1,HELPINGHAND,5,REFRESH,10,DOUBLESLAP,15,ATTRACT,20,ENTRAINMENT,25,SECRETPOWER,27,MISTYTERRAIN,30,TAKEDOWN,35,HEALPULSE,40,AFTERYOU,45,SIMPLEBEAM,50,DOUBLEEDGE,55,RETURN,70,BOOMBURST",
+        "EggMoves": "AMNESIA,BESTOW,ENCORE,HEALBELL,HEALINGWISH,LUCKYCHANT,SLEEPTALK,SWEETKISS,WISH,YAWN",
+        "Compatibility": "Fairy",
+        "StepsToHatch": "5355",
+        "Height": "1.1",
+        "Weight": "31.0",
+        "Color": "Pink",
+        "Kind": "Hearing",
+        "Pokedex": "Its auditory sense is astounding. It has a radar-like ability to understand its surrounding through slight sounds.",
+        "WildItemCommon": "ORANBERRY",
+        "WildItemUncommon": "SITRUSBERRY",
+        "BattlerPlayerY": "10",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 996,
+      "name": "Cherrilier",
+      "internal_name": "CHERRILIER",
+      "types": [
+        "POISON",
+        "GRASS"
+      ],
+      "form_names": [
+        "Overcast Form",
+        "Sunshine Form"
+      ],
+      "form_count_declared": 2,
+      "battler_file_count": 4,
+      "battler_files": [
+        "996.png",
+        "996b.png",
+        "996s.png",
+        "996sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 996,
+          "name": "Cherrilier",
+          "internal_name": "CHERRILIER",
+          "file": "996.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/996.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/996.png",
+          "size_bytes": 13424,
+          "sha256": "9720e930558f6773d39a67c4f9d1d55bc2e21b4041b047db5735f42ca0ff5a99",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 996,
+          "name": "Cherrilier",
+          "internal_name": "CHERRILIER",
+          "file": "996b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/996b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/996b.png",
+          "size_bytes": 17352,
+          "sha256": "f30c00303de1d2179a1b3d13185cfdb5cef8be6adb9ebaa2b11efe8bd84f6d1e",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 996,
+          "name": "Cherrilier",
+          "internal_name": "CHERRILIER",
+          "file": "996s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/996s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/996s.png",
+          "size_bytes": 11408,
+          "sha256": "96c77bd529feef278f22ebaae1afa699e31a4e7ca20296840b9afd7089ef6692",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 996,
+          "name": "Cherrilier",
+          "internal_name": "CHERRILIER",
+          "file": "996sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/996sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/996sb.png",
+          "size_bytes": 4791,
+          "sha256": "d98d9d932ec9df805a4f1babc067aa4299fc26845b3c77c5711ecb62184596a1",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Cherrilier",
+        "InternalName": "CHERRILIER",
+        "Type1": "POISON",
+        "Type2": "GRASS",
+        "BaseStats": "85,85,75,55,117,83",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Medium",
+        "BaseEXP": "158",
+        "EffortPoints": "0,0,0,0,2,0",
+        "Rareness": "75",
+        "Happiness": "70",
+        "Abilities": "PEDANTE",
+        "HiddenAbility": "BERSERK",
+        "Moves": "1,SLUDGE,1,MORNINGSUN,1,TACKLE,1,GROWTH,7,GROWTH,10,LEECHSEED,13,HELPINGHAND,19,MAGICALLEAF,22,SUNNYDAY,25,PETALDANCE,30,MEGADRAIN,32,EXTRASENSORY,35,VINISURTIDO,38,GIGADRAIN,40,PSYSHOCK,43,SOLARBEAM,48,PSYCHIC,50,STRENGTHSAP,53,SLUDGEBOMB,58,SLUDGEWAVE",
+        "Compatibility": "Fairy,Grass",
+        "StepsToHatch": "5355",
+        "Height": "0.5",
+        "Weight": "9.3",
+        "Color": "Pink",
+        "Kind": "Blossom",
+        "Pokedex": "It blooms during times of strong sunlight. It tries to make up for everything it endured as a bud.",
+        "FormNames": "Overcast Form,Sunshine Form",
+        "WildItemUncommon": "MIRACLESEED",
+        "BattlerPlayerY": "0",
+        "BattlerEnemyY": "29",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 997,
+      "name": "Royaleon",
+      "internal_name": "ROYALEON",
+      "types": [
+        "NORMAL"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "997.png",
+        "997b.png",
+        "997s.png",
+        "997sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 997,
+          "name": "Royaleon",
+          "internal_name": "ROYALEON",
+          "file": "997.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/997.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/997.png",
+          "size_bytes": 61846,
+          "sha256": "23dddd8df45a567ceec97f80560f06636516306b1ecdc78f38d72ac943201ed6",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 997,
+          "name": "Royaleon",
+          "internal_name": "ROYALEON",
+          "file": "997b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/997b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/997b.png",
+          "size_bytes": 18395,
+          "sha256": "5cd6e768bcd602522deef57a59ecf6f5448140e99c6416378e4152fd90e9f961",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 997,
+          "name": "Royaleon",
+          "internal_name": "ROYALEON",
+          "file": "997s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/997s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/997s.png",
+          "size_bytes": 60411,
+          "sha256": "222809a93ca7dffe9be27454ec2028658afd70512179ce2ee863a676b152be10",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 997,
+          "name": "Royaleon",
+          "internal_name": "ROYALEON",
+          "file": "997sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/997sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/997sb.png",
+          "size_bytes": 13867,
+          "sha256": "3669c99fec0766adc8b1a4d24cbf06415ab432ffdad3fc26bfdf9b38fc2c3cd9",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Royaleon",
+        "InternalName": "ROYALEON",
+        "Type1": "NORMAL",
+        "BaseStats": "110,60,95,65,130,65",
+        "GenderRate": "FemaleOneEighth",
+        "GrowthRate": "Medium",
+        "BaseEXP": "184",
+        "EffortPoints": "2,0,0,0,0,0",
+        "Rareness": "45",
+        "Happiness": "70",
+        "Abilities": "REALEZA",
+        "HiddenAbility": "FURCOAT",
+        "Moves": "1,FAKEOUT,1,TACKLE,1,TAILWHIP,5,SANDATTACK,9,ECHOEDVOICE,13,QUICKATTACK,17,COVET,21,TAILSLAP,25,SWIFT,29,UPROAR,33,COTTONGUARD,35,CHARM,37,HYPERVOICE,41,LOVELYKISS,45,BATONPASS,50,CAPTIVATE,60,HELPINGHAND,70,PERISHSONG,80,JUDGMENT",
+        "Compatibility": "Field",
+        "StepsToHatch": "9180",
+        "Height": "1.0",
+        "Weight": "29.0",
+        "Color": "Blue",
+        "Habitat": "Urban",
+        "Kind": "Bubble Jet",
+        "Pokedex": "Un Pokémon que perteneció a los grandes reyes del pasado por su porte y enorme poder. Se le creía desaparecido.",
+        "BattlerPlayerY": "0",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 998,
+      "name": "Gourmaus",
+      "internal_name": "GOURMAUS",
+      "types": [
+        "NORMAL",
+        "FAIRY"
+      ],
+      "form_names": [
+        "Familia de cuatro",
+        "Familia de tres"
+      ],
+      "form_count_declared": 2,
+      "battler_file_count": 4,
+      "battler_files": [
+        "998.png",
+        "998b.png",
+        "998s.png",
+        "998sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 998,
+          "name": "Gourmaus",
+          "internal_name": "GOURMAUS",
+          "file": "998.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/998.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/998.png",
+          "size_bytes": 8342,
+          "sha256": "db4f536b058c7d8690e583c668e53c39d8fb24be360dc6d39de13bc01fbd253b",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 998,
+          "name": "Gourmaus",
+          "internal_name": "GOURMAUS",
+          "file": "998b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/998b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/998b.png",
+          "size_bytes": 7517,
+          "sha256": "a47f6dc7bb7e4dabdc6491de847f43dbf7a66cdf4f03bf1a9ddc7998098bb60c",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 998,
+          "name": "Gourmaus",
+          "internal_name": "GOURMAUS",
+          "file": "998s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/998s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/998s.png",
+          "size_bytes": 23698,
+          "sha256": "e08c702abddf248c228cbabbc1856d13551acc0eee1c774c1eb4c0ae98b19ff0",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 998,
+          "name": "Gourmaus",
+          "internal_name": "GOURMAUS",
+          "file": "998sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/998sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/998sb.png",
+          "size_bytes": 20827,
+          "sha256": "d832497f5b88f35ca01408359ca71e4ebe6d468e0ba140204bb9ded01369ee51",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Gourmaus",
+        "InternalName": "GOURMAUS",
+        "Type1": "NORMAL",
+        "Type2": "FAIRY",
+        "BaseStats": "130,115,80,55,55,90",
+        "GenderRate": "Genderless",
+        "GrowthRate": "Fast",
+        "BaseEXP": "180",
+        "EffortPoints": "0,0,0,2,0,0",
+        "Rareness": "75",
+        "Happiness": "50",
+        "Abilities": "THICKFAT",
+        "HiddenAbility": "GLUTTONY",
+        "Moves": "1,POUND,1,FOLLOWME,5,ECHOEDVOICE,8,HELPINGHAND,11,SUPERFANG,14,DOUBLEHIT,18,BULLETSEED,22,ENCORE,29,PLAYROUGH,33,HEADBUTT,35,BODYSLAM,38,DULCEFESTIN,41,BEATUP,44,PLAYROUGH,46,BODYPRESS,50,HYPERFANG,53,BELCH,58,FLAREBLITZ,65,EXPLOSION",
+        "Compatibility": "Field,Fairy",
+        "StepsToHatch": "2560",
+        "Height": "0.3",
+        "Weight": "2.3",
+        "Color": "White",
+        "Kind": "Familia",
+        "Pokedex": "Construyen grandes nidos que dividen en varias cámaras destinadas a distintas funciones, como dormir o comer.",
+        "FormNames": "Familia de cuatro, Familia de tres",
+        "BattlerPlayerY": "0",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1007,
+      "name": "Halcombate",
+      "internal_name": "HALCOMBATE",
+      "types": [
+        "FIGHTING",
+        "FLYING"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "1007.png",
+        "1007b.png",
+        "1007s.png",
+        "1007sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1007,
+          "name": "Halcombate",
+          "internal_name": "HALCOMBATE",
+          "file": "1007.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1007.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1007.png",
+          "size_bytes": 134823,
+          "sha256": "8a194a0ebb3dcb23a20cfe9f5a4184615d6e1a9b84df13a852370db7d1aa795e",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1007,
+          "name": "Halcombate",
+          "internal_name": "HALCOMBATE",
+          "file": "1007b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1007b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1007b.png",
+          "size_bytes": 33078,
+          "sha256": "77f1515e7238dedc43ed5323bad32067d28e707c0a9bf7e56a85ef7232d1c0c6",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1007,
+          "name": "Halcombate",
+          "internal_name": "HALCOMBATE",
+          "file": "1007s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1007s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1007s.png",
+          "size_bytes": 56580,
+          "sha256": "dce0978a388ffc2763fc35779542c3e3bcfb07d90563bf2b74fa09389014a8ea",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1007,
+          "name": "Halcombate",
+          "internal_name": "HALCOMBATE",
+          "file": "1007sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1007sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1007sb.png",
+          "size_bytes": 32216,
+          "sha256": "c4a7582881ce2081c332226070d2ffa49fd93e048395f5f2a2974db0bbd1aec0",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Halcombate",
+        "InternalName": "HALCOMBATE",
+        "Type1": "FIGHTING",
+        "Type2": "FLYING",
+        "BaseStats": "93,120,85,103,86,78",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Medium",
+        "BaseEXP": "235",
+        "EffortPoints": "0,2,0,0,0,0",
+        "Rareness": "128",
+        "Happiness": "70",
+        "Abilities": "AERILATE,LIMBER",
+        "HiddenAbility": "MOLDBREAKER",
+        "Moves": "1,DETECT,1,TACKLE,1,HONECLAWS,4,KARATECHOP,8,WINGATTACK,12,ROOST,16,AERIALACE,20,ENCORE,24,KNOCKOFF,28,BATONPASS,32,BOUNCE,36,ENDEAVOR,38,FLYINGPRESS,40,FEATHERDANCE,44,HIJUMPKICK,48,SKYATTACK,55,BODYSLAM,60,SWORDSDANCE,65,ALABIS",
+        "EggMoves": "AGILITY,ALLYSWITCH,BATONPASS,ENTRAINMENT,MEFIRST,MUDSPORT,QUICKGUARD",
+        "Compatibility": "Humanlike",
+        "StepsToHatch": "5120",
+        "Height": "0.8",
+        "Weight": "21.5",
+        "Color": "Green",
+        "Kind": "Wrestling",
+        "Pokedex": "Halcombate es un Hawlucha que ascendió a campeón de lucha libre tras innumerables victorias contra Pokémon como Machamp o Lucario.",
+        "BattlerPlayerY": "8",
+        "BattlerEnemyY": "39",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1008,
+      "name": "Serdupla",
+      "internal_name": "SERDUPLA",
+      "types": [
+        "POISON",
+        "DRAGON"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "1008.png",
+        "1008b.png",
+        "1008s.png",
+        "1008sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1008,
+          "name": "Serdupla",
+          "internal_name": "SERDUPLA",
+          "file": "1008.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1008.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1008.png",
+          "size_bytes": 13752,
+          "sha256": "fd28aa6813456d8e4a871fb4a9b514c963c8beecb06584a751f5673fbf7c7a32",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1008,
+          "name": "Serdupla",
+          "internal_name": "SERDUPLA",
+          "file": "1008b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1008b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1008b.png",
+          "size_bytes": 23316,
+          "sha256": "3623920fae733632dfe525b30fda4a28503540b1fe3171a25c41c972da519583",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1008,
+          "name": "Serdupla",
+          "internal_name": "SERDUPLA",
+          "file": "1008s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1008s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1008s.png",
+          "size_bytes": 34031,
+          "sha256": "b75cbf127b0cd481e6582f3e63077a5ecef3badbfcfa1627e5b1c7a3f6dacb87",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1008,
+          "name": "Serdupla",
+          "internal_name": "SERDUPLA",
+          "file": "1008sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1008sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1008sb.png",
+          "size_bytes": 18613,
+          "sha256": "1c831b052608ed58350c94662b7ba580218a1ce3bbfc23afbbbe22055af17980",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Serdupla",
+        "InternalName": "SERDUPLA",
+        "Type1": "POISON",
+        "Type2": "DRAGON",
+        "BaseStats": "93,115,70,85,90,70",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Fluctuating",
+        "BaseEXP": "220",
+        "EffortPoints": "0,1,0,0,1,0",
+        "Rareness": "90",
+        "Happiness": "70",
+        "Abilities": "MERCILESS,PARENTALBOND",
+        "HiddenAbility": "SHEDSKIN",
+        "Moves": "1,WRAP,1,LICK,5,BITE,9,SWAGGER,12,POISONTAIL,16,SCREECH,20,VENOSHOCK,23,GLARE,27,POISONFANG,31,NIGHTSLASH,34,GASTROACID,36,VENOMDRENCH,38,HAZE,42,POISONJAB,45,CRUNCH,49,COIL,50,DRAGONTAIL,53,DRAGONDANCE,60,DRAGONCLAW,65,OUTRAGE",
+        "EggMoves": "ASSURANCE,BODYSLAM,RETURN,IRONTAIL,NIGHTSLASH,PUNISHMENT,SCARYFACE,SPITUP,STOCKPILE,SWALLOW,SWITCHEROO,WRINGOUT",
+        "Compatibility": "Field,Dragon",
+        "StepsToHatch": "5355",
+        "Height": "2.7",
+        "Weight": "52.5",
+        "Color": "Black",
+        "Habitat": "Grassland",
+        "Kind": "Fang Snake",
+        "Pokedex": "Seviper and Zangoose are eternal rivals. It counters a Zangoose's dazzling agility with its swordlike tail, which also oozes a horrible poison.",
+        "WildItemCommon": "POKETOXINA",
+        "WildItemUncommon": "PECHABERRY",
+        "BattlerPlayerY": "9",
+        "BattlerEnemyY": "32",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1009,
+      "name": "Zanghoul",
+      "internal_name": "ZANGHOUL",
+      "types": [
+        "NORMAL",
+        "GHOST"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "1009.png",
+        "1009b.png",
+        "1009s.png",
+        "1009sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1009,
+          "name": "Zanghoul",
+          "internal_name": "ZANGHOUL",
+          "file": "1009.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1009.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1009.png",
+          "size_bytes": 31979,
+          "sha256": "e1bb7110db19c0004382708d3082d834db3f9a47fe05f280470f1d735ee06f71",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1009,
+          "name": "Zanghoul",
+          "internal_name": "ZANGHOUL",
+          "file": "1009b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1009b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1009b.png",
+          "size_bytes": 31146,
+          "sha256": "76bf189f5214eddd60e0cc356f8e4f783c7fb85e6f984ac4131c5d84d01209f0",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1009,
+          "name": "Zanghoul",
+          "internal_name": "ZANGHOUL",
+          "file": "1009s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1009s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1009s.png",
+          "size_bytes": 35862,
+          "sha256": "7962648343a677dd50efc0c6b17aad1aab3fd0168115154d1993ecfb83bb017c",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1009,
+          "name": "Zanghoul",
+          "internal_name": "ZANGHOUL",
+          "file": "1009sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1009sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1009sb.png",
+          "size_bytes": 28977,
+          "sha256": "277f547d9839a19bc3f84ea5c440c4a940d277031be0db7f1d6d0e3faecac034",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Zanghoul",
+        "InternalName": "ZANGHOUL",
+        "Type1": "NORMAL",
+        "Type2": "GHOST",
+        "BaseStats": "83,125,80,90,65,80",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Erratic",
+        "BaseEXP": "230",
+        "EffortPoints": "0,2,0,0,0,0",
+        "Rareness": "90",
+        "Happiness": "70",
+        "Abilities": "IMMUNITY,BRUTALIDAD",
+        "HiddenAbility": "TOXICBOOST",
+        "Moves": "1,SCRATCH,1,LEER,5,QUICKATTACK,8,FURYCUTTER,12,PURSUIT,15,SLASH,19,EMBARGO,22,CRUSHCLAW,26,REVENGE,29,FALSESWIPE,33,DETECT,36,XSCISSOR,40,TAUNT,43,SWORDSDANCE,45,SHADOWCLAW,47,CLOSECOMBAT,50,CHULERIA,55,PHANTOMFORCE,60,DIRECLAW",
+        "EggMoves": "COUNTER,CURSE,DISABLE,DOUBLEHIT,DOUBLEKICK,FEINT,RETURN,FLAIL,FURYSWIPES,IRONTAIL,METALCLAW,NIGHTSLASH,RAZORWIND",
+        "Compatibility": "Field",
+        "StepsToHatch": "5355",
+        "Height": "1.3",
+        "Weight": "40.3",
+        "Color": "White",
+        "Habitat": "Grassland",
+        "Kind": "Cat Ferret",
+        "Pokedex": "When it battles, it stands on its hind legs and attacks with its sharply clawed forelegs. Its fur bristles if it encounters any Seviper.",
+        "WildItemCommon": "PELAJEFINO",
+        "WildItemUncommon": "QUICKCLAW",
+        "BattlerPlayerY": "2",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1010,
+      "name": "Freyjynx",
+      "internal_name": "FREYJYNX",
+      "types": [
+        "PSYCHIC",
+        "ICE"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "1010.png",
+        "1010b.png",
+        "1010s.png",
+        "1010sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1010,
+          "name": "Freyjynx",
+          "internal_name": "FREYJYNX",
+          "file": "1010.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1010.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1010.png",
+          "size_bytes": 145141,
+          "sha256": "2d89e2c13a9127af6c19078b29e11c2f5d2caed070e6322f985da06c6b4235f0",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1010,
+          "name": "Freyjynx",
+          "internal_name": "FREYJYNX",
+          "file": "1010b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1010b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1010b.png",
+          "size_bytes": 29766,
+          "sha256": "c26292cb7b144b77cb262c8a018220c93a144a96aebc4196996ada86e05a27ea",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1010,
+          "name": "Freyjynx",
+          "internal_name": "FREYJYNX",
+          "file": "1010s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1010s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1010s.png",
+          "size_bytes": 90443,
+          "sha256": "d20781a5260f2946a09ffb77dee2787398dbaff9bdfd19634939b024c0a8883c",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1010,
+          "name": "Freyjynx",
+          "internal_name": "FREYJYNX",
+          "file": "1010sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1010sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1010sb.png",
+          "size_bytes": 29228,
+          "sha256": "c0a47bd9aefd334f865d4131e73573d5aa586161e39d8426ede6d24c5b03f3db",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Freyjynx",
+        "InternalName": "FREYJYNX",
+        "Type1": "PSYCHIC",
+        "Type2": "ICE",
+        "BaseStats": "75,60,60,105,130,110",
+        "GenderRate": "AlwaysFemale",
+        "GrowthRate": "Medium",
+        "BaseEXP": "159",
+        "EffortPoints": "0,0,0,0,2,0",
+        "Rareness": "45",
+        "Happiness": "70",
+        "Abilities": "VOZVALQUIRIA",
+        "HiddenAbility": "DRYSKIN",
+        "Moves": "1,POUND,1,LICK,1,LOVELYKISS,1,FAIRYWIND,5,LICK,8,LOVELYKISS,11,ICYWIND,15,DOUBLESLAP,18,DRAININGKISS,21,HEARTSTAMP,25,MEANLOOK,28,FAKETEARS,33,WAKEUPSLAP,35,ICEBEAM,39,PSYCHIC,44,PSYCHICTERRAIN,49,PSYSHOCK,55,HYPERVOICE,60,PERISHSONG,65,BLIZZARD",
+        "Compatibility": "Humanlike",
+        "StepsToHatch": "6630",
+        "Height": "1.4",
+        "Weight": "40.6",
+        "Color": "Red",
+        "Habitat": "Urban",
+        "Kind": "Human Shape",
+        "Pokedex": "Dicen que su poderosa voz es capaz de convocar ventiscas terribles. Cantan en honor a los grandes guerreros de las leyendas.",
+        "WildItemCommon": "ASPEARBERRY",
+        "WildItemUncommon": "ASPEARBERRY",
+        "WildItemRare": "ASPEARBERRY",
+        "BattlerPlayerY": "0",
+        "BattlerEnemyY": "27",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1011,
+      "name": "Fobeto",
+      "internal_name": "FOBETO",
+      "types": [
+        "PSYCHIC",
+        "DARK"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "1011.png",
+        "1011b.png",
+        "1011s.png",
+        "1011sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1011,
+          "name": "Fobeto",
+          "internal_name": "FOBETO",
+          "file": "1011.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1011.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1011.png",
+          "size_bytes": 25913,
+          "sha256": "7ecaf85632eb55dc7918d65b5a07f1deea222f0881e422c21988566476328fcd",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1011,
+          "name": "Fobeto",
+          "internal_name": "FOBETO",
+          "file": "1011b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1011b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1011b.png",
+          "size_bytes": 6064,
+          "sha256": "83e3e8312527fff5fa02af6f5ef93fe05989a2d74e59cd14928e5012236f1e14",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1011,
+          "name": "Fobeto",
+          "internal_name": "FOBETO",
+          "file": "1011s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1011s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1011s.png",
+          "size_bytes": 30632,
+          "sha256": "150f60f913879a9c97b5c030968ae95800ec20ffc6aa5123c254ad2259bc0b37",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1011,
+          "name": "Fobeto",
+          "internal_name": "FOBETO",
+          "file": "1011sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1011sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1011sb.png",
+          "size_bytes": 5975,
+          "sha256": "365c4b9dd4d6b94fcba8bea03bba2bcf526f8fd9ab2196110631c17cb231ae9d",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Fobeto",
+        "InternalName": "FOBETO",
+        "Type1": "PSYCHIC",
+        "Type2": "DARK",
+        "BaseStats": "105,93,70,67,100,115",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Medium",
+        "BaseEXP": "230",
+        "EffortPoints": "0,0,0,0,0,2",
+        "Rareness": "75",
+        "Happiness": "70",
+        "Abilities": "GRANPESADILLA",
+        "HiddenAbility": "ESPANTO",
+        "Moves": "1,DREAMEATER,1,DARKPULSE,1,NIGHTMARE,1,SWITCHEROO,1,POUND,1,HYPNOSIS,1,DISABLE,1,CONFUSION,5,DISABLE,9,CONFUSION,13,HEADBUTT,17,POISONGAS,21,MEDITATE,25,PSYBEAM,29,HEADBUTT,33,PSYCHUP,37,SYNCHRONOISE,41,ZENHEADBUTT,43,PSYCHIC,45,SWAGGER,49,PSYCHIC,53,NASTYPLOT,57,PSYSHOCK,61,FUTURESIGHT,65,NIGHTDAZE,70,CHOQUEMENTAL",
+        "Compatibility": "Humanlike",
+        "StepsToHatch": "5355",
+        "Height": "1.6",
+        "Weight": "75.6",
+        "Color": "Yellow",
+        "Habitat": "Grassland",
+        "Kind": "Hypnosis",
+        "Pokedex": "The arcing movement and glitter of the pendulum in a Hypno's hand lull the foe into deep hypnosis. While searching for prey, it polishes the pendulum.",
+        "WildItemCommon": "FLUIDOONIRICO",
+        "WildItemUncommon": "POLVOBRILLANTE",
+        "BattlerPlayerY": "1",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1012,
+      "name": "Constellar",
+      "internal_name": "CONSTELLAR",
+      "types": [
+        "ROCK",
+        "PSYCHIC"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 8,
+      "battler_files": [
+        "1012.png",
+        "1012_1.png",
+        "1012b.png",
+        "1012b_1.png",
+        "1012s.png",
+        "1012s_1.png",
+        "1012sb.png",
+        "1012sb_1.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [
+        "1"
+      ],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1012,
+          "name": "Constellar",
+          "internal_name": "CONSTELLAR",
+          "file": "1012.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1012.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012.png",
+          "size_bytes": 59397,
+          "sha256": "5f031449780d58ceadf340c31ac514f3b625488c756d1be7fe24f7d1f0195188",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1012,
+          "name": "Constellar",
+          "internal_name": "CONSTELLAR",
+          "file": "1012_1.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1012_1.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012_1.png",
+          "size_bytes": 64913,
+          "sha256": "d86d51d93328fa2b966a9ded913c83f52868a781968af38f7a6e4d9720ec8f9c",
+          "suffix": "_1",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [
+            "1"
+          ],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1012,
+          "name": "Constellar",
+          "internal_name": "CONSTELLAR",
+          "file": "1012b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1012b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012b.png",
+          "size_bytes": 21868,
+          "sha256": "086fa6cebd0d380696e0cb4d3d16a5df5ca76ee70f374016597f1e29783bc7ba",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1012,
+          "name": "Constellar",
+          "internal_name": "CONSTELLAR",
+          "file": "1012b_1.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1012b_1.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012b_1.png",
+          "size_bytes": 22122,
+          "sha256": "45bd5962930e6fb09f24383fdd5869c54e8a43e66c0536f1ad56a6b9ba894bb2",
+          "suffix": "b_1",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [
+            "1"
+          ],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1012,
+          "name": "Constellar",
+          "internal_name": "CONSTELLAR",
+          "file": "1012s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1012s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012s.png",
+          "size_bytes": 166734,
+          "sha256": "f20c8db07ebba09c682f911ace9d7f547122f87503395a3c504f71b79322df30",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1012,
+          "name": "Constellar",
+          "internal_name": "CONSTELLAR",
+          "file": "1012s_1.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1012s_1.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012s_1.png",
+          "size_bytes": 176255,
+          "sha256": "5d31748f986c5c82221b1ae647042d03604f0612fa85a59fa13c655274a1238e",
+          "suffix": "s_1",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [
+            "1"
+          ],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1012,
+          "name": "Constellar",
+          "internal_name": "CONSTELLAR",
+          "file": "1012sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1012sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012sb.png",
+          "size_bytes": 165914,
+          "sha256": "21626e919dab1d10675679ea5fe68e83df8bb8f9cf7e0602f4a40ff5ae41d18d",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1012,
+          "name": "Constellar",
+          "internal_name": "CONSTELLAR",
+          "file": "1012sb_1.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1012sb_1.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012sb_1.png",
+          "size_bytes": 174124,
+          "sha256": "e5e46621c9cd4952979ba74485ea2898efdaebd085bbbefe2c797c1dc1f1b8e9",
+          "suffix": "sb_1",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [
+            "1"
+          ],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Constellar",
+        "InternalName": "CONSTELLAR",
+        "Type1": "ROCK",
+        "Type2": "PSYCHIC",
+        "BaseStats": "110,115,120,60,75,80",
+        "GenderRate": "Genderless",
+        "GrowthRate": "Fast",
+        "BaseEXP": "180",
+        "EffortPoints": "0,0,0,0,2,0",
+        "Rareness": "45",
+        "Happiness": "70",
+        "Abilities": "LEVITATE",
+        "Moves": "1,POWERGEM,1,PSYSHOCK,1,ZENHEADBUTT,1,SHADOWBALL,1,PROTECT,1,CALMMIND,1,FLAMETHROWER,1,ICEBEAM,5,FLAREBLITZ,9,HYPNOSIS,13,ROCKPOLISH,17,PSYWAVE,21,EMBARGO,25,ROCKSLIDE,29,COSMICPOWER,33,PSYCHIC,35,PSYCHICTERRAIN,37,HEALBLOCK,41,STONEEDGE,45,FUTURESIGHT,49,EXPLOSION,53,MAGICROOM,55,METEORBEAM,60,ECLIPSE",
+        "Compatibility": "Mineral",
+        "StepsToHatch": "6630",
+        "Height": "1.0",
+        "Weight": "168.0",
+        "Color": "Yellow",
+        "Habitat": "Cave",
+        "Kind": "Meteorite",
+        "Pokedex": "It becomes very active on the night of a full moon. This Pokémon was first discovered 40 years ago at the site of a meteor strike.",
+        "WildItemUncommon": "MOONSTONE",
+        "WildItemRare": "COMETSHARD",
+        "BattlerPlayerY": "0",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "6",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1013,
+      "name": "Luvourne",
+      "internal_name": "LUVOURNE",
+      "types": [
+        "WATER",
+        "DARK"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "1013.png",
+        "1013b.png",
+        "1013s.png",
+        "1013sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1013,
+          "name": "Luvourne",
+          "internal_name": "LUVOURNE",
+          "file": "1013.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1013.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1013.png",
+          "size_bytes": 88589,
+          "sha256": "7d25ca89b8e5baa3de18b79b5b674e7cc72957e15a65cdf3207bfeeb0426e0a6",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1013,
+          "name": "Luvourne",
+          "internal_name": "LUVOURNE",
+          "file": "1013b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1013b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1013b.png",
+          "size_bytes": 32153,
+          "sha256": "52168b3a15a4a9815610c0619da66397304a1485b261309d09e747bf24d42615",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1013,
+          "name": "Luvourne",
+          "internal_name": "LUVOURNE",
+          "file": "1013s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1013s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1013s.png",
+          "size_bytes": 92009,
+          "sha256": "33c1a1241e4bc0d520de3ef64f0dccfe678b6725a98bc131b3f625d8e259295a",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1013,
+          "name": "Luvourne",
+          "internal_name": "LUVOURNE",
+          "file": "1013sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1013sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1013sb.png",
+          "size_bytes": 66959,
+          "sha256": "b12da6470f8555e28fecee5a4640f9b81c7d8bdaac846ce69c9dd7334d9a713d",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Luvourne",
+        "InternalName": "LUVOURNE",
+        "Type1": "WATER",
+        "Type2": "DARK",
+        "BaseStats": "93,60,85,97,120,95",
+        "GenderRate": "Female75Percent",
+        "GrowthRate": "Fast",
+        "BaseEXP": "216",
+        "EffortPoints": "0,0,0,1,0,0",
+        "Rareness": "225",
+        "Happiness": "70",
+        "Abilities": "MULTISCALE",
+        "HiddenAbility": "MARVELSCALE",
+        "Moves": "1,NASTYPLOT,1,SNARL,1,TACKLE,4,CHARM,7,WATERGUN,9,AGILITY,14,TAKEDOWN,17,LUCKYCHANT,20,TEARFULLOOK,22,WATERPULSE,27,ATTRACT,31,FLAIL,34,DRAININGKISS,37,SWEETKISS,40,HYDROPUMP,44,MOONBLAST,46,AQUARING,51,CAPTIVATE,55,SAFEGUARD,60,DARKPULSE,65,CORAZONROTO",
+        "EggMoves": "AQUAJET,AQUARING,BRINE,CAPTIVATE,HEALPULSE,MUDSPORT,SPLASH,SUPERSONIC,WATERSPORT",
+        "Compatibility": "Water2",
+        "StepsToHatch": "5355",
+        "Height": "0.6",
+        "Weight": "8.7",
+        "Color": "Pink",
+        "Habitat": "Sea",
+        "Kind": "Rendezvous",
+        "Pokedex": "Luvdisc make the branches of Corsola their nests. There is a custom from long ago of giving a Luvdisc as a gift to express one's feelings of love.",
+        "WildItemCommon": "HEARTSCALE",
+        "BattlerPlayerY": "0",
+        "BattlerEnemyY": "37",
+        "BattlerAltitude": "14",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1014,
+      "name": "Marolier",
+      "internal_name": "MAROLIER",
+      "types": [
+        "GROUND",
+        "STEEL"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "1014.png",
+        "1014b.png",
+        "1014s.png",
+        "1014sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1014,
+          "name": "Marolier",
+          "internal_name": "MAROLIER",
+          "file": "1014.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1014.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1014.png",
+          "size_bytes": 89503,
+          "sha256": "f253dae35902a96d0fc71dfbf11c93bf3ede69ab0b7ae33998a72926855adbcd",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1014,
+          "name": "Marolier",
+          "internal_name": "MAROLIER",
+          "file": "1014b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1014b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1014b.png",
+          "size_bytes": 69825,
+          "sha256": "12f8d2eb4dd2fe15cf7334b82a34580ed549320479f1494d12e4136fb92a1923",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1014,
+          "name": "Marolier",
+          "internal_name": "MAROLIER",
+          "file": "1014s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1014s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1014s.png",
+          "size_bytes": 129413,
+          "sha256": "ae3dd190d82b5b81e897a2c68692f730f9b1b6df8a373cd82f2bd7f2dc0f730a",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1014,
+          "name": "Marolier",
+          "internal_name": "MAROLIER",
+          "file": "1014sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1014sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1014sb.png",
+          "size_bytes": 124402,
+          "sha256": "f703384eff8f18a50fb4ce7316d093a35474d56d966504b0b6a2ed2244651618",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Marolier",
+        "InternalName": "MAROLIER",
+        "Type1": "GROUND",
+        "Type2": "STEEL",
+        "BaseStats": "90,90,125,80,50,90",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Medium",
+        "BaseEXP": "149",
+        "EffortPoints": "0,0,2,0,0,0",
+        "Rareness": "75",
+        "Happiness": "70",
+        "Abilities": "ROCKHEAD,BATTLEARMOR",
+        "HiddenAbility": "SHEERFORCE",
+        "Moves": "1,GROWL,1,TAILWHIP,1,BONECLUB,1,HEADBUTT,3,TAILWHIP,7,BONECLUB,11,HEADBUTT,13,LEER,17,FOCUSENERGY,21,BULLDOZE,23,IRONHEAD,27,FALSESWIPE,28,CORTEPETREO,33,ROCKSLIDE,37,KNOCKOFF,43,FERROMAZA,46,EARTHQUAKE,49,HEADSMASH,53,SHADOWBONE,59,FLAREBLITZ,65,FERROESPADA",
+        "Compatibility": "Monster",
+        "StepsToHatch": "5355",
+        "Height": "1.0",
+        "Weight": "45.0",
+        "Color": "Brown",
+        "Habitat": "Mountain",
+        "Kind": "Bone Keeper",
+        "Pokedex": "Usan su hueso para producir sonidos golpeando rocas para avisar a otros de que están invadiendo su territorio o para impresionar a las hembras.",
+        "WildItemCommon": "VIRUTASFERREAS",
+        "WildItemUncommon": "GRAVASECA",
+        "WildItemRare": "LAGGINGTAIL",
+        "BattlerPlayerY": "3",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1015,
+      "name": "Sudrasil",
+      "internal_name": "SUDRASIL",
+      "types": [
+        "ROCK",
+        "GRASS"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 2,
+      "battler_files": [
+        "1015.png",
+        "1015b.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "missing_battler_categories": [
+        "front_shiny",
+        "back_shiny"
+      ],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1015,
+          "name": "Sudrasil",
+          "internal_name": "SUDRASIL",
+          "file": "1015.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1015.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1015.png",
+          "size_bytes": 163013,
+          "sha256": "f8f9cce39b6f1d93676d48515b23a0605ba169f59d0eb8dca2c974a2ee4d51a6",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1015,
+          "name": "Sudrasil",
+          "internal_name": "SUDRASIL",
+          "file": "1015b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1015b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1015b.png",
+          "size_bytes": 5234,
+          "sha256": "d7e0f6ceb29e12dbeb1e1fa55064c4028b8937343e93b90ae8149aef07380faa",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Sudrasil",
+        "InternalName": "SUDRASIL",
+        "Type1": "ROCK",
+        "Type2": "GRASS",
+        "BaseStats": "90,130,145,60,40,85",
+        "GenderRate": "Female50Percent",
+        "GrowthRate": "Medium",
+        "BaseEXP": "244",
+        "EffortPoints": "0,0,2,0,0,0",
+        "Rareness": "65",
+        "Happiness": "70",
+        "Abilities": "STURDY,RECKLESS",
+        "HiddenAbility": "GRASSYSURGE",
+        "Moves": "1,WOODHAMMER,1,DISABLE,1,FLAIL,1,LOWKICK,1,ROCKTHROW,5,FLAIL,8,LOWKICK,12,ROCKTHROW,15,MIMIC,15,SLAM,19,FAINTATTACK,20,TEARFULLOOK,22,ROCKTOMB,26,BLOCK,29,ROCKSLIDE,33,COUNTER,36,SUCKERPUNCH,40,WOODHAMMER,44,STONEAXE,47,STONEEDGE,50,HAMMERARM,55,BODYPRESS,60,PETROMAZAZO",
+        "EggMoves": "CURSE,DEFENSECURL,ENDURE,HARDEN,HEADBUTT,ROLLOUT,SANDTOMB,SELFDESTRUCT,STEALTHROCK",
+        "Compatibility": "Mineral",
+        "StepsToHatch": "5355",
+        "Height": "1.2",
+        "Weight": "38.0",
+        "Color": "Brown",
+        "Habitat": "Forest",
+        "Kind": "Imitation",
+        "Pokedex": "It mimics a tree to avoid being attacked by enemies. But since its forelegs remain green throughout the year, it is easily identified as a fake in the winter.",
+        "WildItemCommon": "MINERALEXTRANO",
+        "BattlerPlayerY": "4",
+        "BattlerEnemyY": "29",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    },
+    {
+      "pokemon_z_id": 1018,
+      "name": "Auretosk",
+      "internal_name": "AURETOSK",
+      "types": [
+        "ELECTRIC",
+        "GHOST"
+      ],
+      "form_names": [],
+      "form_count_declared": 1,
+      "battler_file_count": 4,
+      "battler_files": [
+        "1018.png",
+        "1018b.png",
+        "1018s.png",
+        "1018sb.png"
+      ],
+      "battler_coverage": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "missing_battler_categories": [],
+      "extra_variant_numbers_unclassified": [],
+      "battler_assets": [
+        {
+          "pokemon_z_id": 1018,
+          "name": "Auretosk",
+          "internal_name": "AURETOSK",
+          "file": "1018.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1018.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1018.png",
+          "size_bytes": 38263,
+          "sha256": "5ffcddf97631058434f9f9720e13085d02cd4d94f1c587b6fdcd7bddd62fdd4f",
+          "suffix": "",
+          "back": false,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1018,
+          "name": "Auretosk",
+          "internal_name": "AURETOSK",
+          "file": "1018b.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1018b.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1018b.png",
+          "size_bytes": 50427,
+          "sha256": "ca57e9b5e77c9cdb59950e9149d11a7343a535ba142cd82a897ad94051cdff57",
+          "suffix": "b",
+          "back": true,
+          "shiny": false,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1018,
+          "name": "Auretosk",
+          "internal_name": "AURETOSK",
+          "file": "1018s.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1018s.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1018s.png",
+          "size_bytes": 41317,
+          "sha256": "c3136bda5bfa4a639df9fc0540f05d9f02e908e8c51a9309c42967929169e240",
+          "suffix": "s",
+          "back": false,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        },
+        {
+          "pokemon_z_id": 1018,
+          "name": "Auretosk",
+          "internal_name": "AURETOSK",
+          "file": "1018sb.png",
+          "source_path": "assets/pokemon-z/pokemon/battlers/1018sb.png",
+          "library_copy_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1018sb.png",
+          "size_bytes": 50833,
+          "sha256": "2e827d4fc44133e1b4aadac3c3b173918494c50b92b295af1c65bea744041d87",
+          "suffix": "sb",
+          "back": true,
+          "shiny": true,
+          "female": false,
+          "extra_variant_numbers": [],
+          "library_copy_status": "matching"
+        }
+      ],
+      "pbs_data": {
+        "Name": "Auretosk",
+        "InternalName": "AURETOSK",
+        "Type1": "ELECTRIC",
+        "Type2": "GHOST",
+        "BaseStats": "126,131,95,131,99,98",
+        "GenderRate": "Genderless",
+        "GrowthRate": "Fast",
+        "BaseEXP": "300",
+        "EffortPoints": "3,3,3,3,3,3",
+        "Rareness": "10",
+        "Happiness": "70",
+        "Abilities": "AURADORADA",
+        "Moves": "1,HONECLAWS,1,TAILWHIP,1,FAKEOUT,1,SCRATCH,5,THUNDERSHOCK,10,QUICKATTACK,15,SPARK,20,TAUNT,25,SLASH,30,VOLTSWITCH,35,SHADOWCLAW,40,THUNDERPUNCH,45,CLOSECOMBAT,50,WILDCHARGE,55,RENCORREPRIMIDO,60,VOLTTACKLE,65,SHADOWFORCE,70,BOLTSTRIKE,75,LUZINFINITA,80,AGILITY,85,OUTRAGE",
+        "Compatibility": "Undiscovered",
+        "StepsToHatch": "6630",
+        "Height": "1.0",
+        "Weight": "168.0",
+        "Color": "Yellow",
+        "Habitat": "Cave",
+        "Kind": "Infinito",
+        "Pokedex": "Una manifestación del Caos primigenio del universo, siempre tramando alguna artimaña. Su cola desprende energía lumínica infinita.",
+        "BattlerPlayerY": "0",
+        "BattlerEnemyY": "28",
+        "BattlerAltitude": "0",
+        "Evolutions": ""
+      }
+    }
+  ],
+  "official_aliases_excluded": [
+    {
+      "id": 29,
+      "internal_name": "NIDORANfE",
+      "official_identifier": "NIDORANF"
+    },
+    {
+      "id": 32,
+      "internal_name": "NIDORANmA",
+      "official_identifier": "NIDORANM"
+    }
+  ],
+  "non_species_auxiliary_excluded": [
+    {
+      "id": 908,
+      "name": "Missingno",
+      "internal_name": "MISSINGNO",
+      "battler_files": [
+        "908.png",
+        "908_1.png",
+        "908_2.png",
+        "908b.png",
+        "908b_2.png"
+      ]
+    }
+  ],
+  "protagonists": [
+    {
+      "slot": "A",
+      "trainer_type": "POKEMONTRAINER_ChicoNeutro",
+      "trainer_sprite": "trchar000",
+      "bike": "boy_bike",
+      "surf_offset": "boy_surf_offset",
+      "run": "boy_run",
+      "dive_offset": "boy_dive_offset",
+      "fish_offset": "boy_fish_offset",
+      "fishsurf_offset": "boy_fishsurf_offset",
+      "referenced_assets": [
+        {
+          "role": "trainer_sprite",
+          "stem": "trchar000",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "bike",
+          "stem": "boy_bike",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "surf_offset",
+          "stem": "boy_surf_offset",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "run",
+          "stem": "boy_run",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "dive_offset",
+          "stem": "boy_dive_offset",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fish_offset",
+          "stem": "boy_fish_offset",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fishsurf_offset",
+          "stem": "boy_fishsurf_offset",
+          "found_in_current_pokemon_z_import": []
+        }
+      ]
+    },
+    {
+      "slot": "B",
+      "trainer_type": "POKEMONTRAINER_ChicaNeutra",
+      "trainer_sprite": "trchar001",
+      "bike": "girl_bike",
+      "surf_offset": "girl_surf_offset",
+      "run": "girl_run",
+      "dive_offset": "girl_dive_offset",
+      "fish_offset": "girl_fish_offset",
+      "fishsurf_offset": "girl_fishsurf_offset",
+      "referenced_assets": [
+        {
+          "role": "trainer_sprite",
+          "stem": "trchar001",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "bike",
+          "stem": "girl_bike",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "surf_offset",
+          "stem": "girl_surf_offset",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "run",
+          "stem": "girl_run",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "dive_offset",
+          "stem": "girl_dive_offset",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fish_offset",
+          "stem": "girl_fish_offset",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fishsurf_offset",
+          "stem": "girl_fishsurf_offset",
+          "found_in_current_pokemon_z_import": []
+        }
+      ]
+    },
+    {
+      "slot": "C",
+      "trainer_type": "POKEMONTRAINER_ChicoArio",
+      "trainer_sprite": "trchar002",
+      "bike": "boy_bike1",
+      "surf_offset": "boy_surf_offset1",
+      "run": "boy_run1",
+      "dive_offset": "boy_dive_offset1",
+      "fish_offset": "boy_fish_offset1",
+      "fishsurf_offset": "boy_fishsurf_offset1",
+      "referenced_assets": [
+        {
+          "role": "trainer_sprite",
+          "stem": "trchar002",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "bike",
+          "stem": "boy_bike1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "surf_offset",
+          "stem": "boy_surf_offset1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "run",
+          "stem": "boy_run1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "dive_offset",
+          "stem": "boy_dive_offset1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fish_offset",
+          "stem": "boy_fish_offset1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fishsurf_offset",
+          "stem": "boy_fishsurf_offset1",
+          "found_in_current_pokemon_z_import": []
+        }
+      ]
+    },
+    {
+      "slot": "D",
+      "trainer_type": "POKEMONTRAINER_ChicaAria",
+      "trainer_sprite": "trchar003",
+      "bike": "girl_bike1",
+      "surf_offset": "girl_surf_offset1",
+      "run": "girl_run1",
+      "dive_offset": "girl_dive_offset1",
+      "fish_offset": "girl_fish_offset1",
+      "fishsurf_offset": "girl_fishsurf_offset1",
+      "referenced_assets": [
+        {
+          "role": "trainer_sprite",
+          "stem": "trchar003",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "bike",
+          "stem": "girl_bike1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "surf_offset",
+          "stem": "girl_surf_offset1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "run",
+          "stem": "girl_run1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "dive_offset",
+          "stem": "girl_dive_offset1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fish_offset",
+          "stem": "girl_fish_offset1",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fishsurf_offset",
+          "stem": "girl_fishsurf_offset1",
+          "found_in_current_pokemon_z_import": []
+        }
+      ]
+    },
+    {
+      "slot": "E",
+      "trainer_type": "POKEMONTRAINER_ChicoNegro",
+      "trainer_sprite": "trchar004",
+      "bike": "boy_bike2",
+      "surf_offset": "boy_surf_offset2",
+      "run": "boy_run2",
+      "dive_offset": "boy_dive_offset2",
+      "fish_offset": "boy_fish_offset2",
+      "fishsurf_offset": "boy_fishsurf_offset2",
+      "referenced_assets": [
+        {
+          "role": "trainer_sprite",
+          "stem": "trchar004",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "bike",
+          "stem": "boy_bike2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "surf_offset",
+          "stem": "boy_surf_offset2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "run",
+          "stem": "boy_run2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "dive_offset",
+          "stem": "boy_dive_offset2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fish_offset",
+          "stem": "boy_fish_offset2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fishsurf_offset",
+          "stem": "boy_fishsurf_offset2",
+          "found_in_current_pokemon_z_import": []
+        }
+      ]
+    },
+    {
+      "slot": "F",
+      "trainer_type": "POKEMONTRAINER_ChicaNegra",
+      "trainer_sprite": "trchar005",
+      "bike": "girl_bike2",
+      "surf_offset": "girl_surf_offset2",
+      "run": "girl_run2",
+      "dive_offset": "girl_dive_offset2",
+      "fish_offset": "girl_fish_offset2",
+      "fishsurf_offset": "girl_fishsurf_offset2",
+      "referenced_assets": [
+        {
+          "role": "trainer_sprite",
+          "stem": "trchar005",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "bike",
+          "stem": "girl_bike2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "surf_offset",
+          "stem": "girl_surf_offset2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "run",
+          "stem": "girl_run2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "dive_offset",
+          "stem": "girl_dive_offset2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fish_offset",
+          "stem": "girl_fish_offset2",
+          "found_in_current_pokemon_z_import": []
+        },
+        {
+          "role": "fishsurf_offset",
+          "stem": "girl_fishsurf_offset2",
+          "found_in_current_pokemon_z_import": []
+        }
+      ]
+    }
+  ],
+  "battler_files_indexed": 70,
+  "all_library_copies_match": true,
+  "notes": [
+    "Only PBS entries whose internal names do not match the official PokeAPI species reference are included as original Pokémon Z species.",
+    "Nidoran female/male internal-name aliases are normalized and excluded as official species.",
+    "Missingno is excluded from the Pokémon roster and retained only as an auxiliary/test asset.",
+    "All indexed battler binaries remain in their existing canonical source/library locations; this workflow creates indexes and does not duplicate or move them.",
+    "Cherrilier and Gourmaus declare multiple PBS forms but their separate sprite mapping still needs visual confirmation.",
+    "Constellar has additional _1 battler variants whose exact form meaning is not defined in PBS.",
+    "Sudrasil currently lacks shiny front/back files in the imported battler set.",
+    "Six protagonist slots are defined in metadata.txt, but their referenced sprite files are not yet found in the currently imported Pokémon Z visual assets; a targeted archive extraction workflow remains necessary."
+  ]
+}
