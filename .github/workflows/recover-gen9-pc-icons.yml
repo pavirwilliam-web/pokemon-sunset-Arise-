@@ -1,6 +1,11 @@
 name: Recover Gen 9 PC icons (906-1025)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/recover-gen9-pc-icons.yml'
+      - 'scripts/pokemon/recover_gen9_pc_icons.py'
 permissions:
   contents: write
 concurrency:
