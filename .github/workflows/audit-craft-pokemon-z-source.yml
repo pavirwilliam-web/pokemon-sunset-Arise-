@@ -1,0 +1,69 @@
+name: AUDIT_CRAFT_POKEMON_Z_SOURCE
+
+on:
+  workflow_dispatch:
+    inputs:
+      mega_file_url:
+        description: "Pokémon Z v2.19.0 MEGA archive URL (default is the previously verified source)"
+        required: true
+        type: string
+        default: "https://mega.nz/file/ujohEbRa#MNoI6dItfRTcbP71sEaL4DI13dqSXKg8nPK6UpbTyEo"
+      max_download_gb:
+        description: "Maximum archive size in GB"
+        required: true
+        type: choice
+        options: ["1", "2", "3"]
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pokemon-z-craft-source-audit
+  cancel-in-progress: false
+
+jobs:
+  audit-craft-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install archive and image tools
+        run: |
+          npm install --no-save --no-package-lock megajs@1.3.10
+      - name: Download Pokémon Z source archive
+        env:
+          MEGA_FILE_URL: ${{ inputs.mega_file_url }}
+          MAX_DOWNLOAD_GB: ${{ inputs.max_download_gb }}
+        run: node scripts/pokemon_z/download_mega_file.mjs
+      - name: Extract only temporary craft audit inputs
+        run: python scripts/pokemon_z/prepare_craft_audit.py
+      - name: Inspect craft-related script definitions
+        run: ruby scripts/pokemon_z/audit_crafting_source.rb
+      - name: Publish reports only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z
+          cp work/pokemon-z/craft-audit/RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.md bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/
+          cp work/pokemon-z/craft-audit/RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.json bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.*
+          git diff --cached --quiet && { echo "No report changes"; exit 0; }
+          git commit -m "Add Pokémon Z craft source audit reports"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
