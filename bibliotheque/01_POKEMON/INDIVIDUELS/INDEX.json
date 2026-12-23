@@ -3857,7 +3857,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0386-deoxys-normal",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 8,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -4127,7 +4127,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0413-wormadam-plant",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 6,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -4867,7 +4867,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0487-giratina-altered",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -4917,7 +4917,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0492-shaymin-land",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -5497,7 +5497,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0550-basculin-red-striped",
       "battle_gif_candidates": 12,
       "overworld_png_candidates": 6,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -5547,7 +5547,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0555-darmanitan-standard",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -5917,7 +5917,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0592-frillish-male",
       "battle_gif_candidates": 8,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -5927,7 +5927,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0593-jellicent-male",
       "battle_gif_candidates": 8,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -6407,7 +6407,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0641-tornadus-incarnate",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -6417,7 +6417,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0642-thundurus-incarnate",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -6447,7 +6447,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0645-landorus-incarnate",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -6467,7 +6467,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0647-keldeo-ordinary",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -6477,7 +6477,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0648-meloetta-aria",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -6677,7 +6677,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0668-pyroar-male",
       "battle_gif_candidates": 8,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -6777,7 +6777,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0678-meowstic-male",
       "battle_gif_candidates": 8,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -6807,7 +6807,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0681-aegislash-shield",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -7097,7 +7097,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0710-pumpkaboo-average",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 2,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -7107,7 +7107,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0711-gourgeist-average",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 2,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -7177,7 +7177,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0718-zygarde-50",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -7407,7 +7407,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0741-oricorio-baile",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 8,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -7447,7 +7447,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0745-lycanroc-midday",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 6,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -7457,7 +7457,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0746-wishiwashi-solo",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 2,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -7737,7 +7737,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0774-minior-red-meteor",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 16,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -7777,7 +7777,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0778-mimikyu-disguised",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -8487,7 +8487,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0849-toxtricity-amped",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -8747,7 +8747,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0875-eiscue-ice",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -8757,7 +8757,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0876-indeedee-male",
       "battle_gif_candidates": 8,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -8767,7 +8767,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0877-morpeko-full-belly",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -8917,7 +8917,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0892-urshifu-single-strike",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -9017,7 +9017,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0902-basculegion-male",
       "battle_gif_candidates": 8,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
@@ -9047,7 +9047,7 @@
       "folder": "bibliotheque/01_POKEMON/INDIVIDUELS/0905-enamorus-incarnate",
       "battle_gif_candidates": 4,
       "overworld_png_candidates": 4,
-      "pc_sprite_candidates": 0,
+      "pc_sprite_candidates": 2,
       "cry_candidates": 1,
       "status": "CANDIDAT — CONTRÔLE FINAL EN ATTENTE"
     },
