@@ -28,3 +28,18 @@ Ces objets interactifs ne sont pas tous des décorations naturelles. Ils doivent
 Les rochers peuvent être référencés depuis plusieurs biomes sans dupliquer le binaire. Les cristaux ne sont pas classés automatiquement en montagne : ils sont identifiés comme un thème cristallin/souterrain candidat. Les antres, coffres et objets de gameplay restent séparés des éléments purement décoratifs.
 
 Les originaux n'ont pas été déplacés, renommés ou modifiés.
+
+
+## Inspection visuelle complémentaire
+
+| Fichier | Apparence constatée | Catégorie |
+|---|---|---|
+| `Object raid den.png` | Structure circulaire de pierres avec colonne/énergie colorée animée | Objet spécial de carte / antre, pas une décoration naturelle |
+| `Object ball.png` | Poké Balls au sol en plusieurs frames | Objet ramassable / événement |
+| `Object_chest.png` | Coffre rouge en plusieurs états (fermé/ouvert) | Objet interactif de carte |
+| `Object_NinjaHide.png` | Plusieurs petits éléments blancs/bruns/verts en formes de cachette ou d'effet | À identifier précisément ; pas classé comme biome |
+| `Object_Strength.png` | Gros rocher gris en plusieurs frames | Obstacle interactif de type Force ; roche polyvalente |
+| `Object_heart.png` | Cœurs rouges en plusieurs frames | Icône/effet, pas une décoration environnementale |
+| `Object_prism.png` | Prismes verts et bleus en plusieurs frames | Objet/effet spécial, pas une décoration naturelle |
+
+Le fichier `Object_chest.png` utilise bien un « c » minuscule ; le chemin `Object chest.png` n'existe pas à cet emplacement. `Object_NinjaHide.png` reste à documenter avec sa fonction exacte. Les objets interactifs sont référencés dans cette catégorie mais ne seront pas ventilés dans les cinq biomes naturels.
