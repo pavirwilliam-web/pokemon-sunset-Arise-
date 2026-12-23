@@ -105,3 +105,34 @@ Une comparaison des arbres Git a montré que les différences entre l'ancien mir
 Cela correspond aux 32 ressources de combat et aux 2 ressources titre précédemment archivées. Les SHA des fichiers communs sont identiques. Les différences de SHA des dossiers parents sont donc attendues et reflètent ces exclusions, pas des modifications binaires.
 
 **Point de vigilance corrigé dans le suivi :** le nouveau staging RGSSAD est une copie d'extraction brute, pas une bibliothèque UI prête à l'emploi. Il contient les 8 bases de terrain, les ressources de transition exclues et les deux images titre. Le test du workflow qui devait exclure les titres ne reconnaît pas encore les noms espagnols `Titulo.PNG` et `InicioVideo.PNG` ; ils restent donc présents dans cette extraction. Ils ne sont pas promus dans l'interface active. L'ancien archivage demeure la référence pour ces exclusions. Ne pas recopier le nouveau staging brut dans les ressources UI actives.
+
+
+## Préparation de l'analyse des scripts consommateurs — 23 décembre 2026
+
+Un analyseur de références a été ajouté à `scripts/interface/analyze_pokemon_royal_animation_references.py`.
+
+### Fonctionnement
+
+- Il lit les fichiers texte/scripts présents dans le projet déchiffré et les scripts extraits temporairement de `Data/Scripts.rxdata`, si ce conteneur est présent.
+- Il rapproche les noms des 712 fichiers de `Graphics/Animations` des références textuelles trouvées dans les scripts.
+- Il relève également des noms d'API d'animation possibles (heuristique), les fichiers source, les numéros de ligne et une empreinte SHA-256 de la ligne, sans conserver la ligne elle-même.
+- Il produit un CSV de correspondances et un résumé JSON.
+- Il dresse aussi l'inventaire des noms de fichiers de `Data/`, sans copier leur contenu.
+- Aucun script, code source, donnée de sauvegarde ou fichier de jeu Royal n'est ajouté au dépôt. Seuls les rapports de métadonnées sont téléversés comme artefact GitHub Actions avec une rétention de 30 jours.
+
+### Nouveau mode du workflow
+
+Le workflow `.github/workflows/stage-pokemon-royal-interface.yml` possède désormais l'entrée booléenne `analysis_only`.
+
+- `false` : comportement historique, analyse puis staging des ressources si les emplacements sont libres.
+- `true` : téléchargement/déchiffrement et génération de l'artefact d'analyse uniquement ; les étapes de staging et de commit sont ignorées. Ce mode évite toute collision avec les dossiers déjà extraits.
+
+Artefact attendu : `pokemon-royal-animation-reference-analysis`.
+
+### Limites d'interprétation
+
+Une référence de nom trouvée dans un script n'établit pas à elle seule que l'animation est jouée dans tous les cas. Les correspondances sont à examiner avec les numéros de ligne et les candidats d'API, puis à relier aux événements et aux données de combat. Les appels construits dynamiquement, les identifiants numériques et les animations référencées par index peuvent ne pas être repérés par la recherche de noms. L'analyseur ne prétend donc pas fournir une couverture complète du runtime.
+
+### État
+
+Le script et le mode d'analyse seule sont enregistrés dans GitHub. Le dépôt ne propose pas d'action connectée permettant de déclencher directement un nouveau `workflow_dispatch` depuis cette session. Pour produire l'artefact, il reste à lancer manuellement **Stage Pokemon Royal interface resources**, renseigner l'URL ZIP/page source valide, puis activer `analysis_only`. Le run ne touchera alors pas aux deux stagings déjà présents.
