@@ -71,7 +71,6 @@ jobs:
                   raise SystemExit(f"Refusing to overwrite existing directory: {target}")
 
           asset_dir.mkdir(parents=True)
-          library_dir.mkdir(parents=True)
 
           manifest = {
               "archive_identifier": identifier,
