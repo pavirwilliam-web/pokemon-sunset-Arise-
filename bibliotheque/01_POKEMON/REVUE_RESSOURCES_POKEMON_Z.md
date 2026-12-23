@@ -110,3 +110,5 @@ Le PBS metadata déclare six slots jouables A–F, avec les sprites dresseur `tr
 - Identifier le rôle des variantes Constellar suffixées `_1`.
 - Compléter les ressources graphiques additionnelles propres aux 17 espèces (icônes, empreintes, followers/overworld, animations) uniquement lorsqu'elles sont identifiées comme telles.
 - Récupérer les versions exactes des sprites des six protagonistes ; ne pas substituer automatiquement des fichiers de même nom provenant d'autres packs.
+
+- Les 5 659 battlers du lot source restent conservés dans l'archive de provenance pour traçabilité ; l'index de sélection ne retient que les 17 espèces originales. Aucun battler officiel n'est supprimé de l'archive source ni ajouté à la sélection Pokémon Z exclusive.
