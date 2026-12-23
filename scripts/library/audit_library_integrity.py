@@ -46,7 +46,8 @@ for rec in records:
 
 royal = [r for r in records if r["source"].startswith("assets/ui/pokemon-royal/extracted-staging/")]
 royal_excluded = [r for r in royal if r.get("classification") == "excluded_combat_environment"]
-royal_candidates = [r for r in royal if r.get("classification") != "excluded_combat_environment"]
+royal_title = [r for r in royal if r.get("classification") == "excluded_title_screen"]
+royal_candidates = [r for r in royal if r.get("classification") == "interface_candidate"]
 report = {
     "manifest_mapping_version": data.get("mapping_version"),
     "manifest_file_count": len(records),
@@ -61,7 +62,8 @@ report = {
         "manifested_files": len(royal),
         "interface_candidates": len(royal_candidates),
         "excluded_combat_environment": len(royal_excluded),
-        "excluded_paths": [r["source"] for r in royal_excluded],
+        "excluded_title_screen": len(royal_title),
+        "excluded_paths": [r["source"] for r in royal_excluded + royal_title],
     },
 }
 out = ROOT / "bibliotheque/AUDIT_INTEGRITE_BIBLIOTHEQUE.json"
@@ -81,6 +83,7 @@ lines = [
     f"- Fichiers Royal inventoriés : **{len(royal)}**",
     f"- Candidats d’interface : **{len(royal_candidates)}**",
     f"- Ressources exclues (fonds/sols/plateformes de combat) archivées séparément : **{len(royal_excluded)}**",
+    f"- Écrans titre exclus et archivés séparément : **{len(royal_title)}**",
     "",
     "## Répartition par rubrique",
     "",
