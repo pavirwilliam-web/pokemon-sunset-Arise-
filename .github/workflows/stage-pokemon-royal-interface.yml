@@ -120,37 +120,54 @@ jobs:
           if not files: raise SystemExit("Le déchiffrement n'a produit aucun fichier.")
           PY
 
+      - name: Test restricted Scripts.rxdata reader
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pokemon-royal/marshal-test/input /tmp/pokemon-royal/marshal-test/output
+          ruby -rzlib -e 'File.binwrite("/tmp/pokemon-royal/marshal-test/sample.rxdata", Marshal.dump([[1, "TestIntro", Zlib::Deflate.deflate("class TestIntro; end")], [2, "TestBattle", Zlib::Deflate.deflate("class TestBattle; end")]]))'
+          python scripts/interface/extract_pokemon_royal_scripts_rxdata.py \
+            --input /tmp/pokemon-royal/marshal-test/sample.rxdata \
+            --output /tmp/pokemon-royal/marshal-test/output \
+            --report /tmp/pokemon-royal/marshal-test/report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path("/tmp/pokemon-royal/marshal-test/report.json").read_text())
+          files=list(Path("/tmp/pokemon-royal/marshal-test/output").glob("*.rb"))
+          if report["entries_extracted"] != 2 or len(files) != 2:
+              raise SystemExit(f"Restricted Marshal reader self-test failed: {report}")
+          print("Restricted Marshal reader self-test passed: 2 synthetic script entries.")
+          PY
+
       - name: Analyze animation consumers without publishing Royal source
         run: |
           set -euo pipefail
           mkdir -p /tmp/pokemon-royal/animation-analysis/scripts /tmp/pokemon-royal/animation-analysis/report
-          ruby -rzlib -rjson -rfileutils -rpathname -e '
-            root = Pathname.new("/tmp/pokemon-royal/decrypted-project")
-            out = Pathname.new("/tmp/pokemon-royal/animation-analysis/scripts")
-            candidates = root.glob("**/*").select { |p| p.file? && p.basename.to_s.casecmp("Scripts.rxdata").zero? }
-            result = { "scripts_rxdata_found" => candidates.length, "entries_extracted" => 0, "errors" => [] }
-            candidates.each do |file|
-              begin
-                entries = Marshal.load(File.binread(file), permitted_classes: [Array, String, Integer], permitted_symbols: [])
-                entries.each_with_index do |entry, index|
-                  next unless entry.is_a?(Array) && entry.length >= 3 && entry[2].is_a?(String)
-                  begin
-                    source = Zlib::Inflate.inflate(entry[2])
-                    name = entry[1].to_s.gsub(/[^a-zA-Z0-9_-]+/, "_")[0,60]
-                    target = out.join(format("%04d_%s.rb", index, name.empty? ? "script" : name))
-                    File.binwrite(target, source)
-                    result["entries_extracted"] += 1
-                  rescue => e
-                    result["errors"] << { "entry" => index, "error" => e.class.to_s }
-                  end
-                end
-              rescue => e
-                result["errors"] << { "file" => file.relative_path_from(root).to_s, "error" => e.class.to_s }
-              end
-            end
-            File.write("/tmp/pokemon-royal/animation-analysis/report/scripts-rxdata-extraction.json", JSON.pretty_generate(result))
-            puts JSON.generate(result)
-          ' 
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          root=Path("/tmp/pokemon-royal/decrypted-project")
+          output=Path("/tmp/pokemon-royal/animation-analysis/scripts")
+          report=Path("/tmp/pokemon-royal/animation-analysis/report/scripts-rxdata-extraction.json")
+          candidates=sorted(p for p in root.rglob("*") if p.is_file() and p.name.casefold()=="scripts.rxdata")
+          result={"scripts_rxdata_found":len(candidates),"entries_extracted":0,"errors":[]}
+          for index, source in enumerate(candidates):
+              one_report=report.with_name(f"scripts-rxdata-{index}.json")
+              proc=subprocess.run([
+                  "python","scripts/interface/extract_pokemon_royal_scripts_rxdata.py",
+                  "--input",str(source),"--output",str(output),"--report",str(one_report)
+              ],capture_output=True,text=True)
+              if one_report.exists():
+                  data=json.loads(one_report.read_text(encoding="utf-8"))
+                  result["entries_extracted"] += data.get("entries_extracted",0)
+                  result["errors"].extend(data.get("errors",[]))
+              if proc.returncode and not one_report.exists():
+                  result["errors"].append({"file":str(source.relative_to(root)),"error":"ExtractorFailed"})
+          report.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+          print(json.dumps(result,ensure_ascii=False))
+          if candidates and result["entries_extracted"] == 0:
+              raise SystemExit("No script entries could be safely extracted; see scripts-rxdata-extraction.json.")
+          PY
           python scripts/interface/analyze_pokemon_royal_animation_references.py \
             --project-root /tmp/pokemon-royal/decrypted-project \
             --script-root /tmp/pokemon-royal/animation-analysis/scripts \
@@ -168,7 +185,7 @@ jobs:
               "data_directory_found": data.exists(),
               "file_count": len(inventory),
               "files": inventory
-          },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+          },indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
           print(f"Data file inventory: {len(inventory)} entries; names only.")
           PY
 
