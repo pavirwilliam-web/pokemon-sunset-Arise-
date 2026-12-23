@@ -55,3 +55,16 @@ Les compositions finales doivent être décrites dans des manifests de scène, a
 ## Limite de cet audit
 
 Il s'agit d'un premier contrôle par échantillonnage, pas encore d'une validation visuelle exhaustive des 402 fichiers. Aucun fichier n'est promu automatiquement en ressource de combat active sur la seule base de cet audit.
+
+## Analyse de la nomenclature Re:Union DX
+
+Le tri automatique des 154 noms de fichiers par suffixe donne :
+- 36 fonds `*_bg.png` ;
+- 47 couches `*_base0.png` ;
+- 47 couches `*_base1.png` ;
+- 24 panneaux `*_message.png` ;
+- 51 familles/variantes distinctes identifiées par leur préfixe commun.
+
+Plusieurs familles n'ont que des couches `base0/base1` (par exemple certaines bases herbe, glace et sable), tandis que des variantes de moment de journée n'ont parfois qu'un fond. Ces différences ne sont pas automatiquement des erreurs : elles peuvent dépendre d'un fond partagé ou d'une composition définie par le moteur source. Elles doivent être rapprochées des règles Re:Union DX avant de déclarer un fichier manquant.
+
+Les familles avec un fond, deux bases et un panneau message peuvent servir de premiers cas de test pour la reconstruction Phaser. Les variantes et couches seules seront cartographiées séparément, sans compléter artificiellement les combinaisons.
