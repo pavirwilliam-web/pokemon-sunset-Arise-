@@ -58,6 +58,12 @@ La prochaine étape est de retrouver ou d'ajouter au dépôt le code applicatif 
 
 Une fois ce contrat disponible, créer un mapping explicite `composant actif -> ressource Royal candidate -> conversion éventuelle -> test -> rollback`. La migration pourra alors être faite dans un dossier parallèle et activée par configuration, sans écraser les originaux.
 
-## 6. Conclusion
+## 6. Conclusion — mise à jour après l'audit visuel étendu
 
-L'audit visuel Royal est terminé. L'audit de compatibilité runtime reste bloqué par l'absence de code consommateur identifiable dans le dépôt actuel. Les ressources candidates sont classées, mais aucune migration fonctionnelle n'est encore justifiée.
+Les planches-contact des familles Windowskins, Icons, Pictures, Transitions, Fonts et Animations ont été générées et inspectées au niveau de la couverture visuelle générale. Le run `51453829765` est terminé avec succès ; les 1 173 entrées du manifeste ont passé le contrôle de taille et SHA-256.
+
+La revue des 712 animations a confirmé leur caractère majoritairement lié aux capacités, effets de combat, statuts, météo et terrains, avec un petit sous-ensemble de candidats overworld/followers. Cette revue reste un classement de couverture : elle ne valide pas individuellement les 712 fichiers, ni leurs grilles, cadences, offsets et déclencheurs.
+
+**L'audit de compatibilité runtime reste bloqué** par l'absence de code consommateur identifiable dans le dépôt actuel. Le staging visible contient les familles graphiques extraites, mais pas les scripts du projet Royal permettant de relier les images aux écrans et aux appels réels. Les ressources candidates sont documentées ; aucune migration fonctionnelle ou conversion Phaser n'est encore justifiée.
+
+Prochaine condition pour lever ce blocage : disposer des scripts/données du projet Royal extraits de `Game.rgssad` (ou d'une documentation de référence équivalente), puis établir les appels de ressources, les règles de découpage et les comportements d'affichage. En attendant, conserver les originaux et les copies en staging, sans remplacement de l'interface active.
