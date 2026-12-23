@@ -27,6 +27,7 @@ La bibliothèque ne doit contenir à terme que les ressources validées. Les REA
 - `02_PERSONNAGES/` — Ressources des protagonistes, rivaux, personnages du scénario, PNJ et dresseurs. Les animations propres à un personnage restent rangées avec ce personnage.
 - `03_INTERFACE/` — Interface Gen 8 retenue comme base, puis adaptations et écrans spécifiques à Sunset Arise. Conserver les sources originales séparées des adaptations.
 - `04_TILESETS/` — Tilesets validés, rangés par environnement et par familles de décors. Les ressources communes ne doivent pas être dupliquées dans chaque biome.
+  - Fonds et sols de combat : collection séparée dans `04_TILESETS/fichiers/environnements-combat/`, avec manifestes et provenance. Ne pas les confondre avec les tilesets du monde.
 - `05_CARTES/` — Cartes et données spatiales du monde. Les cartes référencent les tilesets ; elles ne contiennent pas de copies de ces ressources.
 - `06_OBJETS/` — Icônes, graphismes et données visuelles des objets, équipements, Poké Balls et Méga-objets.
 - `07_AUDIO/` — Musiques, ambiances et effets sonores. Les cris Pokémon ont leur emplacement de référence dans 01_POKEMON/cris et ne sont pas dupliqués ici.
