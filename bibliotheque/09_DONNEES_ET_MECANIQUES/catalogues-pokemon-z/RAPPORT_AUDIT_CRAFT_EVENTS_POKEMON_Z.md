@@ -1,516 +1,1385 @@
 # Audit des événements de Craft — Pokémon Z v2.19.0
 
 - Fichiers de cartes trouvés : 508
-- Événements communs : 0
-- Commandes d'événement correspondant aux termes Craft : 1
-- Commandes liées aux appels/scripts de Craft : 0
-- Erreurs de désérialisation : 501
+- Événements communs : 101
+- Commandes d'événement correspondant aux termes Craft : 1371
+- Commandes liées aux appels/scripts de Craft : 205
+- Erreurs de désérialisation : 0
 
 ## Occurrences relevées
+- **Événement commun 62 (LibroAlquimia)**, commande 0 / code 101 : Manual para obtener ingredientes alquímicos, ¿quieres leerlo?
+- **Événement commun 59 (TenerCorte)**, commande 1 / code 111 : $PokemonBag.pbQuantity(PBItems::MADERA)>0
+- **Événement commun 61 (TenerMercurica)**, commande 1 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVODEHUESO)>0
+- **Événement commun 58 (TenerGolpeRoca)**, commande 2 / code 111 : $PokemonBag.pbQuantity(PBItems::BRASACANDENTE)>0
+- **Événement commun 58 (TenerGolpeRoca)**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOBRILLANTE)>0
+- **Événement commun 61 (TenerMercurica)**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::ECTOPLASMA)>0
+- **Événement commun 58 (TenerGolpeRoca)**, commande 4 / code 101 : ¿Crear <b>Polvo Explosivo</b> para romper esta roca?
+- **Événement commun 59 (TenerCorte)**, commande 6 / code 355 : $PokemonBag.pbDeleteItem(:MADERA,1)
+- **Événement commun 58 (TenerGolpeRoca)**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:BRASACANDENTE,1)
+- **Événement commun 61 (TenerMercurica)**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVODEHUESO,1)
+- **Événement commun 58 (TenerGolpeRoca)**, commande 8 / code 355 : $PokemonBag.pbDeleteItem(:POLVOBRILLANTE,1)
+- **Événement commun 58 (TenerGolpeRoca)**, commande 9 / code 355 : Kernel.pbItemBall(PBItems::POLVOEXPLOSIVO)
+- **Événement commun 61 (TenerMercurica)**, commande 9 / code 355 : $PokemonBag.pbDeleteItem(:ECTOPLASMA,1)
+- **Événement commun 51 (Tablon Misiones)**, commande 59 / code 101 : Una bruja del <b>Pantano Profano</b> te ha pedido 3 Pokétoxinas.
+- **Événement commun 51 (Tablon Misiones)**, commande 142 / code 101 : Hay un Pokémon ladrón en el <b>Huerto Vánitas</b>. Tal vez puedas atraerlo con las bayas apropiadas.
+- **Événement commun 51 (Tablon Misiones)**, commande 148 / code 101 : Un veterano agricultor del <b>Huerto Vánitas</b> quiere que demuestres tu valía cultivando bayas.
+- **Événement commun 60 (Torre Batalla)**, commande 340 / code 655 : p2 = createPokemon("SCRAFTY", 100)
+- **Événement commun 60 (Torre Batalla)**, commande 616 / code 655 : p2 = createPokemon("SCRAFTY", 100)
+- **Événement commun 60 (Torre Batalla)**, commande 2715 / code 655 : p1 = createPokemon("SCRAFTY", 100)
+- **Événement commun 60 (Torre Batalla)**, commande 4300 / code 655 : p2 = createPokemon("SCRAFTY", 100)
+- **Carte 3, événement 14 (EV014), page 1**, commande 1 / code 101 : Ahora estamos un poco mejor, ¿quieres probar una de las bayas que he recogido esta mañana?
+- **Carte 4, événement 18 (EV018), page 2**, commande 0 / code 101 : Las Pokéball están un poco caras ya que su coste de fabricación es alto, ¡así que aprovecha bien las que te encuentres por ahí!
+- **Carte 4, événement 18 (EV018), page 2**, commande 1 / code 101 : También puedes intentar fabricarlas por tu cuenta si tienes los materiales necesarios.
+- **Carte 5, événement 11 (EV011/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 5, événement 11 (EV011/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::PLUMASUAVE)
+- **Carte 5, événement 11 (EV011/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 5, événement 12 (EV012/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 5, événement 12 (EV012/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::PELAJEFINO)
+- **Carte 5, événement 12 (EV012/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 5, événement 14 (EV014), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ROCIOMATINAL)
+- **Carte 5, événement 15 (EV015), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 5, événement 25 (EV025/noShadow/), page 1**, commande 2 / code 111 : $PokemonBag.pbQuantity(PBItems::EMBRIONM)>0
+- **Carte 5, événement 25 (EV025/noShadow/), page 1**, commande 3 / code 101 : ¿Introducir el <b>Embrión M</b>?
+- **Carte 5, événement 25 (EV025/noShadow/), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:EMBRIONM,1)
+- **Carte 5, événement 25 (EV025/noShadow/), page 1**, commande 9 / code 101 : ¡El embrión empieza a crecer de forma descontrolada!
+- **Carte 6, événement 7 (EV007/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 6, événement 7 (EV007/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 6, événement 9 (EV009/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 6, événement 9 (EV009/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 6, événement 9 (EV009/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 6, événement 10 (EV010/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 6, événement 10 (EV010/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 7, événement 23 (EV023), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 7, événement 23 (EV023), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 7, événement 24 (EV024), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 7, événement 24 (EV024), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 8, événement 11 (EV011/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 8, événement 11 (EV011/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ROCIOMATINAL)
+- **Carte 8, événement 11 (EV011/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 10, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 10, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 10, événement 14 (EV014), page 1**, commande 1 / code 101 : Ojalá pudiera fabricarlas por mi cuenta de alguna manera.
+- **Carte 12, événement 24 (EV024/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 12, événement 24 (EV024/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::PLUMASUAVE)
+- **Carte 12, événement 24 (EV024/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 12, événement 25 (EV025/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 12, événement 25 (EV025/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 14, événement 26 (size(8,1)), page 1**, commande 65 / code 101 : Me da mucha penita porque los niños artesanos de mi taller de niños se esforzaron mucho en fabricarlas para mí.
+- **Carte 15, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 15, événement 10 (EV010/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 15, événement 10 (EV010/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 15, événement 10 (EV010/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 16, événement 11 (EV011), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 16, événement 11 (EV011), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 16, événement 14 (EV014), page 1**, commande 2 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 16, événement 14 (EV014), page 1**, commande 3 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 16, événement 14 (EV014), page 1**, commande 6 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 16, événement 15 (EV015), page 1**, commande 2 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 16, événement 15 (EV015), page 1**, commande 3 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 16, événement 15 (EV015), page 1**, commande 6 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 16, événement 16 (EV016), page 1**, commande 88 / code 101 : \c[2]<b>Olivier:</b>\c[0] Vamos a empezar contigo, \PN. Voy a darte una receta de <b>Polvo Explosivo</b> y los ingredientes necesarios.
+- **Carte 16, événement 16 (EV016), page 1**, commande 91 / code 101 : ¡Has obtenido una receta de <b>Alquimia Pokémon</b>!
+- **Carte 16, événement 16 (EV016), page 1**, commande 92 / code 355 : Kernel.pbReceiveItem(PBItems::POLVOBRILLANTE)
+- **Carte 16, événement 16 (EV016), page 1**, commande 93 / code 355 : Kernel.pbReceiveItem(PBItems::BRASACANDENTE)
+- **Carte 16, événement 16 (EV016), page 1**, commande 96 / code 101 : Busca la receta de <b>Polvo Explosivo</b> que acabo de darte y crea una unidad.
+- **Carte 16, événement 17 (olivier), page 1**, commande 1 / code 101 : Busca la receta de <b>Polvo Explosivo</b> que acabo de darte y crea una unidad.
+- **Carte 16, événement 17 (olivier), page 1**, commande 3 / code 101 : No habrás perdido los ingredientes que te he dado, ¿no?
+- **Carte 16, événement 17 (olivier), page 1**, commande 5 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOBRILLANTE)<1
+- **Carte 16, événement 17 (olivier), page 1**, commande 6 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 16, événement 17 (olivier), page 1**, commande 11 / code 111 : $PokemonBag.pbQuantity(PBItems::BRASACANDENTE)<1
+- **Carte 16, événement 17 (olivier), page 1**, commande 12 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 16, événement 23 (EV023), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 16, événement 24 (EV024), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 16, événement 25 (EV025), page 1**, commande 89 / code 101 : \c[2]<b>Olivier:</b>\c[0] Vamos a empezar contigo, \PN. Voy a darte una receta de <b>Polvo Explosivo</b> y los ingredientes necesarios.
+- **Carte 16, événement 25 (EV025), page 1**, commande 92 / code 101 : ¡Has obtenido una receta de <b>Alquimia Pokémon</b>!
+- **Carte 16, événement 25 (EV025), page 1**, commande 93 / code 355 : Kernel.pbReceiveItem(PBItems::POLVOBRILLANTE)
+- **Carte 16, événement 25 (EV025), page 1**, commande 94 / code 355 : Kernel.pbReceiveItem(PBItems::BRASACANDENTE)
+- **Carte 16, événement 25 (EV025), page 1**, commande 97 / code 101 : Busca la receta de <b>Polvo Explosivo</b> que acabo de darte y crea una unidad.
+- **Carte 16, événement 26 (EV026), page 1**, commande 89 / code 101 : \c[2]<b>Olivier:</b>\c[0] Vamos a empezar contigo, \PN. Voy a darte una receta de <b>Polvo Explosivo</b> y los ingredientes necesarios.
+- **Carte 16, événement 26 (EV026), page 1**, commande 92 / code 101 : ¡Has obtenido una receta de <b>Alquimia Pokémon</b>!
+- **Carte 16, événement 26 (EV026), page 1**, commande 93 / code 355 : Kernel.pbReceiveItem(PBItems::POLVOBRILLANTE)
+- **Carte 16, événement 26 (EV026), page 1**, commande 94 / code 355 : Kernel.pbReceiveItem(PBItems::BRASACANDENTE)
+- **Carte 16, événement 26 (EV026), page 1**, commande 97 / code 101 : Busca la receta de <b>Polvo Explosivo</b> que acabo de darte y crea una unidad.
+- **Carte 16, événement 27 (EV027), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 16, événement 27 (EV027), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 16, événement 28 (EV028), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 16, événement 28 (EV028), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 18, événement 16 (EV016), page 1**, commande 1 / code 101 : Aquí no crecen bonguris, así que los inventores han adaptado el proceso de fabricación usando bayas.
+- **Carte 18, événement 18 (EV018), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 18, événement 18 (EV018), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 19, événement 13 (EV013), page 1**, commande 0 / code 101 : Las bayas son importantes para los combates 
+- **Carte 19, événement 13 (EV013), page 2**, commande 0 / code 101 : La Baya Zidra recuperará parte de la salud de tu 
+- **Carte 19, événement 23 (EV023), page 1**, commande 2 / code 101 : Ahora mismo lo que necesito es un buen abrigo, también. ¿Me traerías 2 muestras de Pelaje Fino a cambio de una de mis mentas?
+- **Carte 19, événement 23 (EV023), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::PELAJEFINO)>1
+- **Carte 19, événement 23 (EV023), page 1**, commande 4 / code 101 : ¡Uy! ¡Cuánto pelaje!
+- **Carte 19, événement 23 (EV023), page 1**, commande 6 / code 355 : $PokemonBag.pbDeleteItem(:PELAJEFINO,3)
+- **Carte 20, événement 6 (EV006), page 1**, commande 0 / code 101 : ¡La pluma y la tinta son igual o más poderosas que la espada y la pokéball!
+- **Carte 20, événement 17 (EV017), page 1**, commande 18 / code 101 : ¡La pluma y la tinta son igual o más poderosas que la espada y la pokéball!
+- **Carte 20, événement 18 (EV018), page 1**, commande 18 / code 101 : ¡La pluma y la tinta son igual o más poderosas que la espada y la pokéball!
+- **Carte 20, événement 19 (EV019/noShadow/), page 1**, commande 18 / code 101 : ¡La pluma y la tinta son igual o más poderosas que la espada y la pokéball!
+- **Carte 21, événement 17 (EV017), page 1**, commande 206 / code 101 : \c[5]<b>Melia:</b>\c[0] O sea, me refiero a que Furfrou es muy bueno olfateando bayas, por eso ayudó a los campesinos a conseguir comida.
+- **Carte 21, événement 19 (EV019), page 1**, commande 205 / code 101 : \c[5]<b>Melia:</b>\c[0] O sea, me refiero a que Furfrou es muy bueno olfateando bayas, por eso ayudó a los campesinos a conseguir comida.
+- **Carte 21, événement 20 (EV020), page 1**, commande 207 / code 101 : \c[5]<b>Melia:</b>\c[0] O sea, me refiero a que Furfrou es muy bueno olfateando bayas, por eso ayudó a los campesinos a conseguir comida.
+- **Carte 22, événement 10 (EV010), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 22, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 22, événement 10 (EV010), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 23, événement 12 (EV012), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 23, événement 12 (EV012), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 23, événement 19 (EV019), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 23, événement 19 (EV019), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 23, événement 20 (EV020), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 24, événement 22 (EV022), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 24, événement 38 (EV038), page 1**, commande 1 / code 101 : <b>Espino:</b> ¡El malhechor <b>Plumanegra</b> ha llegado al pueblo!
+- **Carte 24, événement 38 (EV038), page 1**, commande 20 / code 101 : Hace un tiempo, fui derrotado por un tramposo sicario llamado <b>Plumanegra</b>.
+- **Carte 24, événement 38 (EV038), page 1**, commande 23 / code 101 : Lo último que supe de <b>Plumanegra</b> es que se escondió en las profundidades de <b>Ciudad Luminalia</b>, en un lugar rodeado de
+- **Carte 24, événement 38 (EV038), page 1**, commande 29 / code 101 : Ya no soy muy útil luchando, pero puedo compartirte mis bayas de entrenamiento.
+- **Carte 24, événement 38 (EV038), page 2**, commande 12 / code 101 : Hace un tiempo, fui derrotado por un tramposo sicario llamado <b>Plumanegra</b>.
+- **Carte 24, événement 38 (EV038), page 2**, commande 15 / code 101 : Lo último que supe de <b>Plumanegra</b> es que se escondió en las profundidades de <b>Ciudad Luminalia</b>, en un lugar rodeado de
+- **Carte 24, événement 38 (EV038), page 2**, commande 21 / code 101 : Ya no soy muy útil luchando, pero puedo compartirte mis bayas de entrenamiento.
+- **Carte 24, événement 43 (EV043/noShadow/), page 1**, commande 3 / code 101 : Te cobro solo 10.000 pokéfrancos por el coste de los materiales de pintura. ¿Te interesa?
+- **Carte 24, événement 47 (EV047), page 1**, commande 0 / code 101 : Has obtenido \v[926] recetas de Alquimia Pokémon de 50.
+- **Carte 24, événement 47 (EV047), page 2**, commande 0 / code 101 : Has obtenido \v[926] recetas de Alquimia Pokémon de 50.
+- **Carte 25, événement 15 (EV015), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 25, événement 23 (EV023), page 1**, commande 7 / code 655 : :VENDAJE,:GUIJARRO
+- **Carte 25, événement 23 (EV023), page 2**, commande 8 / code 655 : :VENDAJE,:GUIJARRO
+- **Carte 25, événement 30 (EV030/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 25, événement 30 (EV030/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::PELAJEFINO)
+- **Carte 25, événement 30 (EV030/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 25, événement 31 (EV031/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 25, événement 31 (EV031/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 25, événement 31 (EV031/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 25, événement 32 (EV032/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 25, événement 32 (EV032/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 25, événement 32 (EV032/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 25, événement 48 (EV048), page 1**, commande 4 / code 655 : :QUICKBALL, :GUIJARRO,:MADERA,
+- **Carte 25, événement 48 (EV048), page 1**, commande 6 / code 655 : :BRASACANDENTE,:POLVOBRILLANTE,
+- **Carte 25, événement 48 (EV048), page 1**, commande 7 / code 655 : :ECTOPLASMA, :LEAFSTONE,
+- **Carte 26, événement 4 (EV004), page 1**, commande 1 / code 101 : <b>Plumanegra:</b> No esperaba encontrarme con ese espadachín débil y pretencioso por aquí.
+- **Carte 26, événement 4 (EV004), page 2**, commande 1 / code 101 : <b>Plumanegra:</b> ¡Eh, tú! ¿Dónde te has metido todo este tiempo?
+- **Carte 27, événement 21 (EV021), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 27, événement 23 (EV023), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 27, événement 23 (EV023), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 27, événement 28 (EV028), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 27, événement 28 (EV028), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 27, événement 29 (EV029), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 27, événement 29 (EV029), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 27, événement 30 (EV030), page 1**, commande 24 / code 101 : ¡El Pokémon Alfa ha huido! Pero ha soltado un ingrediente tras de sí.
+- **Carte 27, événement 30 (EV030), page 1**, commande 26 / code 355 : Kernel.pbItemBall(PBItems::INGREDIENTE3)
+- **Carte 28, événement 17 (EV017), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ROCIOMATINAL)
+- **Carte 28, événement 18 (EV018), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 29, événement 17 (EV017), page 1**, commande 2 / code 101 : Se podría decir que, ¡tienes madera de buen entrenador!
+- **Carte 29, événement 17 (EV017), page 1**, commande 6 / code 101 : Se podría decir que, ¡tienes madera de buena entrenadora!
+- **Carte 30, événement 9 (EV009), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 30, événement 9 (EV009), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 31, événement 8 (EV008), page 1**, commande 1 / code 655 : :MADERA
+- **Carte 31, événement 9 (EV009/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 31, événement 9 (EV009/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 31, événement 9 (EV009/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 33, événement 12 (EV012), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 35, événement 20 (EV020), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POKETOXINA)
+- **Carte 35, événement 33 (EV033), page 1**, commande 0 / code 101 : ¿Quieres unas bayas? Siempre llevo algunas encima, por si la comida no es de mi agrado.
+- **Carte 35, événement 33 (EV033), page 2**, commande 0 / code 101 : Las bayas están muy ricas. Creo que las prefiere antes que muchos festines.
+- **Carte 35, événement 49 (EV049/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 35, événement 49 (EV049/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 37, événement 33 (EV033/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 37, événement 33 (EV033/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 38, événement 7 (EV007), page 1**, commande 1 / code 355 : Kernel.pbReceiveItem(:ESCAMADURA)
+- **Carte 38, événement 7 (EV007), page 1**, commande 2 / code 101 : Una Escama Dura perteneció a un Pokémon Dragón, ¡y estoy seguro de que no fue fácil arrancársela!
+- **Carte 38, événement 7 (EV007), page 2**, commande 0 / code 101 : Una Escama Dura perteneció a un Pokémon Dragón, ¡y estoy seguro de que no fue fácil arrancársela!
+- **Carte 39, événement 25 (EV025), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 39, événement 29 (melia), page 1**, commande 0 / code 101 : \c[5]<b>Melia:</b>\c[0] ¡Ay! ¡Cuánto polvo y telarañas!
+- **Carte 39, événement 30 (EV030), page 1**, commande 16 / code 101 : \c[5]<b>Melia:</b>\c[0] ¡Ay! ¡Cuánto polvo y telarañas!
+- **Carte 39, événement 31 (EV031), page 1**, commande 18 / code 101 : \c[5]<b>Melia:</b>\c[0] ¡Ay! ¡Cuánto polvo y telarañas!
+- **Carte 39, événement 37 (Trainer(5)), page 2**, commande 0 / code 101 : Por más que limpie, el polvo de esta biblioteca no se va. Tendré que esforzarme más.
+- **Carte 39, événement 61 (EV061), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 39, événement 64 (EV064), page 1**, commande 16 / code 101 : \c[5]<b>Melia:</b>\c[0] ¡Ay! ¡Cuánto polvo y telarañas!
+- **Carte 39, événement 65 (EV065), page 1**, commande 16 / code 101 : \c[5]<b>Melia:</b>\c[0] ¡Ay! ¡Cuánto polvo y telarañas!
+- **Carte 40, événement 17 (cristal), page 1**, commande 117 / code 101 : \c[3]<b>Crisanto:</b>\c[0] Eso es... ¡apasionante! Y pensar que lleva tanto tiempo cogiendo polvo en esta cámara...
+- **Carte 40, événement 22 (size(12,1)), page 1**, commande 11 / code 101 : <b>Metre:</b> Hay pisadas recientes entre el polvo, ¡los intrusos no deben de andar lejos!
+- **Carte 43, événement 6 (Trainer(5)), page 2**, commande 0 / code 101 : Si es lo que quiere el destino, acataré sin rechistar. Solo soy una mota de polvo frente al orden cósmico.
+- **Carte 44, événement 7 (EV007), page 1**, commande 4 / code 101 : Ya tengo casi todo lo que necesito, pero me hacen falta 2 Pokétoxinas más...
+- **Carte 44, événement 7 (EV007), page 1**, commande 6 / code 111 : $PokemonBag.pbQuantity(PBItems::POKETOXINA)>1
+- **Carte 44, événement 7 (EV007), page 1**, commande 7 / code 101 : ¿Tienes... Pokétoxinas? ¡Dámelas, por favor! Para consumar mi ritual...
+- **Carte 44, événement 7 (EV007), page 1**, commande 9 / code 355 : $PokemonBag.pbDeleteItem(:POKETOXINA,2)
+- **Carte 44, événement 11 (EV011), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POKETOXINA)
+- **Carte 44, événement 37 (EV037), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 45, événement 4 (EV004), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 45, événement 11 (EV011), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 45, événement 12 (EV012), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 45, événement 13 (EV013), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 45, événement 14 (EV014), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 45, événement 16 (EV016), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 45, événement 26 (EV026), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 45, événement 26 (EV026), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 45, événement 27 (EV027), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 45, événement 27 (EV027), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 46, événement 13 (EV013), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 46, événement 17 (EV017), page 1**, commande 5 / code 101 : "La Baya Enigma es uno de los pocos remedios conocidos para revertir el estado Caduco, siempre que no sea demasiado tarde."
+- **Carte 47, événement 5 (EV005), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 47, événement 5 (EV005), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 47, événement 5 (EV005), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 47, événement 5 (EV005), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 47, événement 5 (EV005), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 47, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 49, événement 4 (EV004), page 1**, commande 7 / code 101 : (Recibes materiales de creación)
+- **Carte 49, événement 4 (EV004), page 1**, commande 10 / code 355 : $PokemonBag.pbStoreItem(:GUIJARRO,10)
+- **Carte 49, événement 4 (EV004), page 1**, commande 11 / code 355 : $PokemonBag.pbStoreItem(:MADERA,10)
+- **Carte 50, événement 23 (EV023), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 51, événement 38 (EV038), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 51, événement 38 (EV038), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 51, événement 39 (EV039), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 51, événement 39 (EV039), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 51, événement 40 (EV040), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 51, événement 41 (EV041), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 51, événement 42 (EV042), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 51, événement 43 (EV043), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 52, événement 13 (EV013), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 52, événement 13 (EV013), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 52, événement 14 (EV014), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 52, événement 14 (EV014), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 52, événement 15 (EV015), page 1**, commande 23 / code 101 : ¡El Pokémon Alfa ha huido! Pero ha soltado un ingrediente tras de sí.
+- **Carte 52, événement 15 (EV015), page 1**, commande 25 / code 355 : Kernel.pbItemBall(PBItems::INGREDIENTE1)
+- **Carte 54, événement 2 (EV002), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 2 (EV002), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 2 (EV002), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 2 (EV002), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 2 (EV002), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 3 (EV003), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 3 (EV003), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 3 (EV003), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 3 (EV003), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 4 (EV004), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 4 (EV004), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 4 (EV004), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 4 (EV004), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 4 (EV004), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 5 (EV005), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 5 (EV005), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 5 (EV005), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 5 (EV005), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 9 (EV009), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 9 (EV009), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 9 (EV009), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 9 (EV009), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 9 (EV009), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 10 (EV010), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 10 (EV010), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 10 (EV010), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 10 (EV010), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 10 (EV010), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 11 (EV011), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 11 (EV011), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 11 (EV011), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 11 (EV011), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 12 (EV012), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 12 (EV012), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 12 (EV012), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 12 (EV012), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 12 (EV012), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 20 (EV020), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 21 (EV021), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 22 (EV022), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 23 (EV023), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 24 (EV024), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 25 (EV025), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 27 (EV027), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 54, événement 27 (EV027), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 28 (EV028), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 54, événement 28 (EV028), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 29 (EV029), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 54, événement 29 (EV029), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 30 (EV030), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 54, événement 30 (EV030), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 31 (EV031), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 54, événement 31 (EV031), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 32 (EV032), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 32 (EV032), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 32 (EV032), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 32 (EV032), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 33 (EV033), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 33 (EV033), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 33 (EV033), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 33 (EV033), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 34 (EV034), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 54, événement 34 (EV034), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 54, événement 34 (EV034), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 54, événement 34 (EV034), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 54, événement 34 (EV034), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 55, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 55, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 55, événement 11 (EV011), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 55, événement 49 (EV049), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 55, événement 49 (EV049), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 55, événement 50 (EV050), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 55, événement 50 (EV050), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 55, événement 51 (EV051), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 55, événement 52 (EV052), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 57, événement 15 (EV015), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 57, événement 15 (EV015), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 57, événement 15 (EV015), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 57, événement 15 (EV015), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 57, événement 15 (EV015), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 58, événement 7 (EV007), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 60, événement 11 (EV011), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 60, événement 11 (EV011), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 60, événement 14 (EV014), page 1**, commande 1 / code 101 : Creo que trataré de fabricar mis propias Pokéball.
+- **Carte 61, événement 6 (hisopo), page 1**, commande 3 / code 101 : Haz algo útil y sube al escenario. ¡Vamos a comprobar si tienes madera para emocionar corazones!
+- **Carte 62, événement 39 (EV039), page 1**, commande 0 / code 101 : Los materiales metálicos son muy resistentes y duraderos. ¡Deberíamos empezar a construir nuestras estructuras con metales!
+- **Carte 62, événement 39 (EV039), page 2**, commande 0 / code 101 : Los materiales metálicos son muy resistentes y duraderos. ¡Deberíamos empezar a construir nuestras estructuras con metales!
+- **Carte 62, événement 39 (EV039), page 2**, commande 1 / code 101 : La madera puede quemarse, la piedra quebrarse, ¡pero el metal es para siempre!
+- **Carte 64, événement 7 (EV007), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 68, événement 6 (EV006), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 68, événement 24 (EV024/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 68, événement 24 (EV024/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 68, événement 24 (EV024/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
 - **Carte 69, événement 29 (EV029), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 70, événement 26 (EV026), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 70, événement 26 (EV026), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 70, événement 27 (EV027), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 70, événement 27 (EV027), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 76, événement 8 (size(2,1)), page 1**, commande 0 / code 101 : <b>PISTA DE ENTRENADOR:</b> A los Pokémon de tipo Planta no les afectan los movimientos con esporas y polvos.
+- **Carte 76, événement 20 (EV020), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 76, événement 20 (EV020), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 76, événement 24 (EV024), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 76, événement 24 (EV024), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 78, événement 30 (EV030), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 78, événement 33 (EV033), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 78, événement 33 (EV033), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 78, événement 33 (EV033), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 78, événement 33 (EV033), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 78, événement 33 (EV033), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 78, événement 34 (EV034), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 78, événement 34 (EV034), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 78, événement 35 (EV035), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 78, événement 35 (EV035), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 78, événement 36 (EV036), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 78, événement 37 (EV037), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 78, événement 60 (EV060), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 78, événement 61 (EV061), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 78, événement 64 (EV064), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 78, événement 64 (EV064), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 78, événement 64 (EV064), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 78, événement 64 (EV064), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 78, événement 64 (EV064), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 79, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 79, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 79, événement 10 (EV010), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 79, événement 10 (EV010), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 79, événement 11 (EV011), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 79, événement 11 (EV011), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 80, événement 23 (EV023), page 1**, commande 5 / code 101 : El caso es que si eres un alquimista hábil, puedes fabricar una <b>Llave Mercúrica</b> para abrirlas.
+- **Carte 80, événement 28 (EV028), page 2**, commande 1 / code 101 : Hay otros tipos de balls que aún se están terminando de fabricar, pero el futuro es muy prometedor.
+- **Carte 80, événement 29 (EV029), page 1**, commande 1 / code 101 : Para provocar la creación de ciertos resultados, debes aportar el mismo número de ingredientes para transformarlos.
+- **Carte 80, événement 29 (EV029), page 2**, commande 1 / code 101 : Para provocar la creación de ciertos resultados, debes aportar el mismo número de ingredientes para transformarlos.
+- **Carte 81, événement 13 (EV013/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 81, événement 13 (EV013/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 81, événement 13 (EV013/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 81, événement 14 (EV014), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 81, événement 14 (EV014), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 81, événement 14 (EV014), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 81, événement 20 (EV020), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 81, événement 21 (EV021), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 81, événement 22 (EV022), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 81, événement 28 (EV028), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 81, événement 28 (EV028), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 81, événement 28 (EV028), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 81, événement 28 (EV028), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 81, événement 28 (EV028), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 81, événement 31 (size(7,1)), page 1**, commande 185 / code 101 : \c[2]<b>Olivier:</b>\c[0] Pues parecían bastante interesados y eso me escama.
+- **Carte 81, événement 35 (EV035), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 81, événement 35 (EV035), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 81, événement 35 (EV035), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 81, événement 35 (EV035), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 81, événement 35 (EV035), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 82, événement 11 (EV011), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 82, événement 11 (EV011), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 83, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 85, événement 15 (EV015), page 1**, commande 21 / code 101 : <b>Eneldo:</b> Estofado de bayas, ¿eh? Un poco básico, veremos si me conquista por su sabor. 
+- **Carte 88, événement 9 (Trainer(4)), page 1**, commande 3 / code 111 : pbTrainerBattle(PBTrainers::AZOTHA,"Irene",_I("Me has hecho morder el polvo, no hay otra interpretación."),false,0,false,0)
+- **Carte 90, événement 9 (EV009/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 90, événement 9 (EV009/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 90, événement 10 (EV010/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 90, événement 10 (EV010/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 90, événement 10 (EV010/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 91, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 92, événement 11 (EV011), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 93, événement 36 (EV036/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 93, événement 36 (EV036/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 96, événement 18 (EV018), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 96, événement 18 (EV018), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 96, événement 18 (EV018), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 96, événement 18 (EV018), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 18 (EV018), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 19 (EV019), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 96, événement 19 (EV019), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 96, événement 19 (EV019), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 96, événement 19 (EV019), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 19 (EV019), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 20 (EV020), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 96, événement 20 (EV020), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 21 (EV021), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 96, événement 21 (EV021), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 22 (EV022), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 24 (EV024), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 96, événement 24 (EV024), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 96, événement 24 (EV024), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 96, événement 24 (EV024), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 24 (EV024), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 26 (EV026), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 96, événement 26 (EV026), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 96, événement 26 (EV026), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 96, événement 26 (EV026), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 96, événement 26 (EV026), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 97, événement 2 (size(2,1)), page 1**, commande 0 / code 101 : <b>PISTA DE ENTRENADOR:</b> El Polvo de Hueso es un componente muy valioso para todo buen Alquimista Pokémon. Suele crecer en catacumbas
+- **Carte 99, événement 8 (EV008), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 99, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 99, événement 11 (EV011), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 99, événement 11 (EV011), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 99, événement 12 (EV012), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 99, événement 12 (EV012), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 99, événement 21 (nido/noShadow/), page 1**, commande 25 / code 355 : Kernel.pbReceiveItem([:DECapsula,:DCapsula,:PPMAX,:MAXELIXIR,:POLVODEHUESO][rand(5)])
+- **Carte 102, événement 34 (EV034), page 1**, commande 2 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 102, événement 34 (EV034), page 1**, commande 3 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 102, événement 34 (EV034), page 1**, commande 6 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 102, événement 34 (EV034), page 1**, commande 19 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 102, événement 34 (EV034), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 102, événement 35 (EV035), page 1**, commande 2 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 102, événement 35 (EV035), page 1**, commande 3 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 102, événement 35 (EV035), page 1**, commande 6 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 102, événement 35 (EV035), page 1**, commande 19 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 102, événement 35 (EV035), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 103, événement 2 (size(2,1)), page 1**, commande 0 / code 101 : <b>PISTA DE ENTRENADOR:</b> El Polvo de Hueso es un componente muy valioso para todo buen Alquimista Pokémon. Suele crecer en catacumbas
+- **Carte 104, événement 11 (EV011), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 104, événement 11 (EV011), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 106, événement 24 (EV024/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 106, événement 24 (EV024/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 106, événement 24 (EV024/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 106, événement 25 (EV025), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 106, événement 25 (EV025), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 108, événement 16 (EV016), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 110, événement 14 (EV014), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOEXPLOSIVO)
+- **Carte 110, événement 16 (EV016), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 110, événement 17 (EV017), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 110, événement 19 (EV019), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 110, événement 19 (EV019), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 110, événement 19 (EV019), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 110, événement 19 (EV019), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 110, événement 19 (EV019), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 110, événement 20 (EV020), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 110, événement 20 (EV020), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 110, événement 20 (EV020), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 110, événement 20 (EV020), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 110, événement 20 (EV020), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 110, événement 22 (EV022), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 110, événement 26 (EV026), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 110, événement 26 (EV026), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 110, événement 27 (EV027), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 110, événement 27 (EV027), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 111, événement 2 (nubila), page 1**, commande 188 / code 101 : <b>Núbila:</b> ¡Ay, que sí! ¡No des más la brasa! ¿Ahora citarás a algún maestro que has leído en un libro?
+- **Carte 111, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 111, événement 6 (EV006/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 111, événement 6 (EV006/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 114, événement 11 (EV011), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 114, événement 11 (EV011), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 114, événement 15 (EV015), page 1**, commande 1 / code 101 : También puedes acelerar el proceso de captación de amor dándoles de comer ciertas bayas.
+- **Carte 115, événement 3 (Trainer(1)), page 2**, commande 0 / code 101 : Puedes coger las bayas que necesites para cocinar, pero en serio, ¡lávate las manos al menos un par de veces al día!
+- **Carte 115, événement 3 (Trainer(1)), page 3**, commande 0 / code 101 : Puedes coger las bayas que necesites para cocinar, pero en serio, ¡lávate las manos al menos un par de veces al día!
+- **Carte 115, événement 7 (Trainer(2)), page 2**, commande 0 / code 101 : Una receta por sí sola no tiene alma. Es el cocinero quien debe darle alma a la receta. 
+- **Carte 115, événement 7 (Trainer(2)), page 3**, commande 0 / code 101 : Una receta por sí sola no tiene alma. Es el cocinero quien debe darle alma a la receta. 
+- **Carte 115, événement 20 (EV020), page 1**, commande 0 / code 231 : cartaBayas
+- **Carte 115, événement 21 (EV021), page 1**, commande 0 / code 231 : cartaBayas
+- **Carte 115, événement 22 (EV022), page 1**, commande 0 / code 231 : cartaBayas
+- **Carte 115, événement 23 (EV023), page 1**, commande 0 / code 231 : cartaBayas
+- **Carte 115, événement 26 (EV026), page 1**, commande 0 / code 231 : cartaBayas
+- **Carte 115, événement 27 (EV027), page 1**, commande 0 / code 231 : cartaBayas
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 1 / code 101 : Ya llevas 2 bayas. Intenta cocinar con ellas.
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 4 / code 101 : ¿Qué baya quieres coger? Solo puedes llevar dos.
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 5 / code 102 : Baya Aranja | Baya Zreza | Baya Atania | Baya Zidra
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 6 / code 402 : Baya Aranja
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 8 / code 101 : Ya has cogido una Baya Aranja.
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 12 / code 101 : ¡Coges una Baya Aranja de la caja!
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 18 / code 402 : Baya Zreza
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 20 / code 101 : Ya has cogido una Baya Zreza.
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 24 / code 101 : ¡Coges una Baya Zreza de la caja!
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 30 / code 402 : Baya Atania
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 32 / code 101 : Ya has cogido una Baya Atania.
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 36 / code 101 : ¡Coges una Baya Atania de la caja!
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 42 / code 402 : Baya Zidra
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 44 / code 101 : Ya has cogido una Baya Zidra.
+- **Carte 115, événement 28 (EV028/noShadow/), page 1**, commande 48 / code 101 : ¡Coges una Baya Zidra de la caja!
+- **Carte 115, événement 30 (zafra), page 1**, commande 2 / code 101 : ¿Puedes ayudarme a cocinar el menú? ¡Porfa! ¡Que no doy abasto! Tienes los ingredientes por ahí a tu plena disposición.
+- **Carte 115, événement 31 (EV031), page 1**, commande 0 / code 101 : Receta: "El plato estará formado por 2 Bayas. Curará la Parálisis y será de color Naranja"
+- **Carte 115, événement 31 (EV031), page 1**, commande 2 / code 102 : Cocinar las Bayas | Tirar las Bayas
+- **Carte 115, événement 31 (EV031), page 1**, commande 3 / code 402 : Cocinar las Bayas
+- **Carte 115, événement 31 (EV031), page 1**, commande 5 / code 101 : No tienes suficientes Bayas para cocinar el plato.
+- **Carte 115, événement 31 (EV031), page 1**, commande 14 / code 101 : <b>Zafra:</b> ¿Tienes el plato? ¿Has seguido la receta?
+- **Carte 115, événement 31 (EV031), page 1**, commande 57 / code 402 : Tirar las Bayas
+- **Carte 115, événement 31 (EV031), page 1**, commande 59 / code 101 : No tienes ninguna Baya que tirar a la basura.
+- **Carte 115, événement 31 (EV031), page 1**, commande 62 / code 101 : Tiras a la basura las Bayas que habías cogido.
+- **Carte 115, événement 31 (EV031), page 2**, commande 0 / code 101 : Receta: "El plato estará formado por 2 Bayas. Curará el Sueño y será parcialmente de color Azul"
+- **Carte 115, événement 31 (EV031), page 2**, commande 2 / code 102 : Cocinar las Bayas | Tirar las Bayas
+- **Carte 115, événement 31 (EV031), page 2**, commande 3 / code 402 : Cocinar las Bayas
+- **Carte 115, événement 31 (EV031), page 2**, commande 5 / code 101 : No tienes suficientes Bayas para cocinar el plato.
+- **Carte 115, événement 31 (EV031), page 2**, commande 14 / code 101 : <b>Zafra:</b> ¿Tienes el plato? ¿Has seguido la receta?
+- **Carte 115, événement 31 (EV031), page 2**, commande 57 / code 402 : Tirar las Bayas
+- **Carte 115, événement 31 (EV031), page 2**, commande 59 / code 101 : No tienes ninguna Baya que tirar a la basura.
+- **Carte 115, événement 31 (EV031), page 2**, commande 62 / code 101 : Tiras a la basura las Bayas que habías cogido.
+- **Carte 115, événement 31 (EV031), page 3**, commande 0 / code 101 : Receta: "El plato estará formado por 2 Bayas. Curará una enorme cantidad de PS y será de color Verde"
+- **Carte 115, événement 31 (EV031), page 3**, commande 2 / code 102 : Cocinar las Bayas | Tirar las Bayas
+- **Carte 115, événement 31 (EV031), page 3**, commande 3 / code 402 : Cocinar las Bayas
+- **Carte 115, événement 31 (EV031), page 3**, commande 5 / code 101 : No tienes suficientes Bayas para cocinar el plato.
+- **Carte 115, événement 31 (EV031), page 3**, commande 14 / code 101 : <b>Zafra:</b> ¿Tienes el plato? ¿Has seguido la receta?
+- **Carte 115, événement 31 (EV031), page 3**, commande 57 / code 402 : Tirar las Bayas
+- **Carte 115, événement 31 (EV031), page 3**, commande 59 / code 101 : No tienes ninguna Baya que tirar a la basura.
+- **Carte 115, événement 31 (EV031), page 3**, commande 62 / code 101 : Tiras a la basura las Bayas que habías cogido.
+- **Carte 115, événement 32 (zafra2), page 1**, commande 0 / code 101 : <b>Zafra:</b> ¿No conoces los detalles de las distintas bayas? Puedes revisar el cartel de la pared.
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 1 / code 101 : Ya llevas 2 bayas. Intenta cocinar con ellas.
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 4 / code 101 : ¿Qué baya quieres coger? Solo puedes llevar dos.
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 5 / code 102 : Baya Aranja | Baya Zreza | Baya Atania | Baya Zidra
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 6 / code 402 : Baya Aranja
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 8 / code 101 : Ya has cogido una Baya Aranja.
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 12 / code 101 : ¡Coges una Baya Aranja de la caja!
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 18 / code 402 : Baya Zreza
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 20 / code 101 : Ya has cogido una Baya Zreza.
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 24 / code 101 : ¡Coges una Baya Zreza de la caja!
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 30 / code 402 : Baya Atania
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 32 / code 101 : Ya has cogido una Baya Atania.
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 36 / code 101 : ¡Coges una Baya Atania de la caja!
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 42 / code 402 : Baya Zidra
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 44 / code 101 : Ya has cogido una Baya Zidra.
+- **Carte 115, événement 33 (EV033/noShadow/), page 1**, commande 48 / code 101 : ¡Coges una Baya Zidra de la caja!
+- **Carte 115, événement 36 (EV036), page 1**, commande 0 / code 101 : Receta: "El plato estará formado por 2 Bayas. Curará dos Estados Alterados en total"
+- **Carte 115, événement 36 (EV036), page 1**, commande 2 / code 102 : Cocinar las Bayas | Tirar las Bayas
+- **Carte 115, événement 36 (EV036), page 1**, commande 3 / code 402 : Cocinar las Bayas
+- **Carte 115, événement 36 (EV036), page 1**, commande 5 / code 101 : No tienes suficientes Bayas para cocinar el plato.
+- **Carte 115, événement 36 (EV036), page 1**, commande 14 / code 101 : <b>Zafra:</b> ¿Tienes el plato? ¿Has seguido la receta?
+- **Carte 115, événement 36 (EV036), page 1**, commande 56 / code 402 : Tirar las Bayas
+- **Carte 115, événement 36 (EV036), page 1**, commande 58 / code 101 : No tienes ninguna Baya que tirar a la basura.
+- **Carte 115, événement 36 (EV036), page 1**, commande 61 / code 101 : Tiras a la basura las Bayas que habías cogido.
+- **Carte 115, événement 36 (EV036), page 2**, commande 0 / code 101 : Receta: "El plato estará formado por 2 Bayas. No curará ningún Estado Alterado"
+- **Carte 115, événement 36 (EV036), page 2**, commande 2 / code 102 : Cocinar las Bayas | Tirar las Bayas
+- **Carte 115, événement 36 (EV036), page 2**, commande 3 / code 402 : Cocinar las Bayas
+- **Carte 115, événement 36 (EV036), page 2**, commande 5 / code 101 : No tienes suficientes Bayas para cocinar el plato.
+- **Carte 115, événement 36 (EV036), page 2**, commande 14 / code 101 : <b>Zafra:</b> ¿Tienes el plato? ¿Has seguido la receta?
+- **Carte 115, événement 36 (EV036), page 2**, commande 56 / code 402 : Tirar las Bayas
+- **Carte 115, événement 36 (EV036), page 2**, commande 58 / code 101 : No tienes ninguna Baya que tirar a la basura.
+- **Carte 115, événement 36 (EV036), page 2**, commande 61 / code 101 : Tiras a la basura las Bayas que habías cogido.
+- **Carte 115, événement 36 (EV036), page 3**, commande 0 / code 101 : Receta: "El plato estará formado por 2 Bayas. La mezcla no debe presentar colores fríos"
+- **Carte 115, événement 36 (EV036), page 3**, commande 2 / code 102 : Cocinar las Bayas | Tirar las Bayas
+- **Carte 115, événement 36 (EV036), page 3**, commande 3 / code 402 : Cocinar las Bayas
+- **Carte 115, événement 36 (EV036), page 3**, commande 5 / code 101 : No tienes suficientes Bayas para cocinar el plato.
+- **Carte 115, événement 36 (EV036), page 3**, commande 14 / code 101 : <b>Zafra:</b> ¿Tienes el plato? ¿Has seguido la receta?
+- **Carte 115, événement 36 (EV036), page 3**, commande 56 / code 402 : Tirar las Bayas
+- **Carte 115, événement 36 (EV036), page 3**, commande 58 / code 101 : No tienes ninguna Baya que tirar a la basura.
+- **Carte 115, événement 36 (EV036), page 3**, commande 61 / code 101 : Tiras a la basura las Bayas que habías cogido.
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 1 / code 101 : Ya llevas 2 bayas. Intenta cocinar con ellas.
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 4 / code 101 : ¿Qué baya quieres coger? Solo puedes llevar dos.
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 5 / code 102 : Baya Aranja | Baya Zreza | Baya Ziuela | Baya Zidra
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 6 / code 402 : Baya Aranja
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 8 / code 101 : Ya has cogido una Baya Aranja.
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 12 / code 101 : ¡Coges una Baya Aranja de la caja!
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 18 / code 402 : Baya Zreza
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 20 / code 101 : Ya has cogido una Baya Zreza.
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 24 / code 101 : ¡Coges una Baya Zreza de la caja!
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 30 / code 402 : Baya Ziuela
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 32 / code 101 : Ya has cogido una Baya Ziuela.
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 36 / code 101 : ¡Coges una Baya Ziuela de la caja!
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 42 / code 402 : Baya Zidra
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 44 / code 101 : Ya has cogido una Baya Zidra.
+- **Carte 115, événement 39 (EV039/noShadow/), page 1**, commande 48 / code 101 : ¡Coges una Baya Zidra de la caja!
+- **Carte 115, événement 40 (EV040), page 1**, commande 0 / code 101 : Receta: "El plato estará formado por 2 Bayas. Curará la Quemadura y será de color turquesa"
+- **Carte 115, événement 40 (EV040), page 1**, commande 2 / code 102 : Cocinar las Bayas | Tirar las Bayas
+- **Carte 115, événement 40 (EV040), page 1**, commande 3 / code 402 : Cocinar las Bayas
+- **Carte 115, événement 40 (EV040), page 1**, commande 5 / code 101 : No tienes suficientes Bayas para cocinar el plato.
+- **Carte 115, événement 40 (EV040), page 1**, commande 70 / code 402 : Tirar las Bayas
+- **Carte 115, événement 40 (EV040), page 1**, commande 72 / code 101 : No tienes ninguna Baya que tirar a la basura.
+- **Carte 115, événement 40 (EV040), page 1**, commande 75 / code 101 : Tiras a la basura las Bayas que habías cogido.
+- **Carte 115, événement 40 (EV040), page 2**, commande 0 / code 101 : Receta: "El plato estará formado por 2 Bayas. Curará la Congelación y será parcialmente amarillo"
+- **Carte 115, événement 40 (EV040), page 2**, commande 2 / code 102 : Cocinar las Bayas | Tirar las Bayas
+- **Carte 115, événement 40 (EV040), page 2**, commande 3 / code 402 : Cocinar las Bayas
+- **Carte 115, événement 40 (EV040), page 2**, commande 5 / code 101 : No tienes suficientes Bayas para cocinar el plato.
+- **Carte 115, événement 40 (EV040), page 2**, commande 70 / code 402 : Tirar las Bayas
+- **Carte 115, événement 40 (EV040), page 2**, commande 72 / code 101 : No tienes ninguna Baya que tirar a la basura.
+- **Carte 115, événement 40 (EV040), page 2**, commande 75 / code 101 : Tiras a la basura las Bayas que habías cogido.
+- **Carte 115, événement 40 (EV040), page 3**, commande 0 / code 101 : Receta: "El plato estará formado por 2 Bayas. Curará el Veneno, pero no los PS"
+- **Carte 115, événement 40 (EV040), page 3**, commande 2 / code 102 : Cocinar las Bayas | Tirar las Bayas
+- **Carte 115, événement 40 (EV040), page 3**, commande 3 / code 402 : Cocinar las Bayas
+- **Carte 115, événement 40 (EV040), page 3**, commande 5 / code 101 : No tienes suficientes Bayas para cocinar el plato.
+- **Carte 115, événement 40 (EV040), page 3**, commande 70 / code 402 : Tirar las Bayas
+- **Carte 115, événement 40 (EV040), page 3**, commande 72 / code 101 : No tienes ninguna Baya que tirar a la basura.
+- **Carte 115, événement 40 (EV040), page 3**, commande 75 / code 101 : Tiras a la basura las Bayas que habías cogido.
+- **Carte 116, événement 6 (zafra), page 1**, commande 9 / code 101 : ¡Gracias! ¡Gracias! Resulta que me faltan ingredientes para preparar el menú de los comensales. ¡Y son bastante raros de conseguir!
+- **Carte 116, événement 6 (zafra), page 1**, commande 10 / code 101 : Los ingredientes faltantes son los siguientes.
+- **Carte 116, événement 6 (zafra), page 1**, commande 13 / code 101 : ¡Vuelve con esos 2 ingredientes y estaré en deuda contigo de por vida! ¡Porfi!
+- **Carte 116, événement 6 (zafra), page 2**, commande 0 / code 101 : <b>Zafra:</b> Los ingredientes faltantes son los siguientes.
+- **Carte 116, événement 6 (zafra), page 2**, commande 3 / code 101 : ¡Vuelve con esos 2 ingredientes y estaré en deuda contigo de por vida! ¡Porfi!
+- **Carte 116, événement 6 (zafra), page 3**, commande 0 / code 101 : <b>Zafra:</b> ¡Me has traído los ingredientes! ¡Gracias! Eres una gran persona.
+- **Carte 116, événement 6 (zafra), page 3**, commande 1 / code 355 : $PokemonBag.pbDeleteItem(:INGREDIENTE1,1)
+- **Carte 116, événement 6 (zafra), page 3**, commande 2 / code 355 : $PokemonBag.pbDeleteItem(:INGREDIENTE3,1)
+- **Carte 120, événement 14 (EV014), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 121, événement 18 (EV018), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 121, événement 18 (EV018), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 121, événement 19 (EV019), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 121, événement 19 (EV019), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 125, événement 24 (EV024), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 125, événement 28 (EV028/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 125, événement 28 (EV028/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 127, événement 45 (EV045), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 127, événement 46 (EV046), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 127, événement 47 (EV047), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 128, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 128, événement 23 (EV023), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 130, événement 4 (EV004), page 1**, commande 5 / code 101 : ¿Me harías un favor? Me encantaría leer para distraerme, pero no dispongo de mucho material de lectura aquí. ¿Y si me traes un par de libros?
+- **Carte 130, événement 4 (EV004), page 1**, commande 8 / code 101 : ¡Estupendo! Pues a ver si puedes conseguirme el siguiente material de lectura...
+- **Carte 130, événement 4 (EV004), page 1**, commande 10 / code 101 : 2. El bricolaje también me apasiona, tal vez puedas encontrar un libro sobre ello en un lugar lleno de gente que trabaje la madera.
+- **Carte 130, événement 4 (EV004), page 2**, commande 0 / code 101 : <b>Dendro:</b> Pues a ver si puedes conseguirme el siguiente material de lectura...
+- **Carte 130, événement 4 (EV004), page 2**, commande 2 / code 101 : 2. El bricolaje también me apasiona, tal vez puedas encontrar un libro sobre ello en un lugar lleno de gente que trabaje la madera.
+- **Carte 130, événement 8 (EV008), page 1**, commande 6 / code 655 : :SCRAFTINITE,:EELEKTROSSITE,:CHANDELURITE,
+- **Carte 130, événement 14 (EV014), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 130, événement 14 (EV014), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 130, événement 14 (EV014), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 130, événement 14 (EV014), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 130, événement 14 (EV014), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 130, événement 15 (EV015), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 130, événement 15 (EV015), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 130, événement 15 (EV015), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 130, événement 15 (EV015), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 130, événement 15 (EV015), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 131, événement 3 (EV003), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 131, événement 3 (EV003), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 131, événement 3 (EV003), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 131, événement 4 (EV004), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 131, événement 4 (EV004), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 132, événement 9 (EV009), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 132, événement 10 (EV010), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 132, événement 11 (EV011), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 133, événement 34 (EV034), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 134, événement 11 (EV011), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 134, événement 11 (EV011), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 136, événement 9 (EV009), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 136, événement 9 (EV009), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 136, événement 9 (EV009), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 136, événement 9 (EV009), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 136, événement 9 (EV009), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 136, événement 15 (EV015), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 136, événement 16 (EV016), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 136, événement 17 (EV017), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 136, événement 18 (EV018), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 136, événement 18 (EV018), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 136, événement 19 (EV019), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 136, événement 25 (EV025/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 136, événement 26 (EV026/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 136, événement 26 (EV026/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 137, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 137, événement 29 (EV029), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 137, événement 29 (EV029), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 138, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POKETOXINA)
+- **Carte 138, événement 7 (EV007), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POKETOXINA)
+- **Carte 140, événement 5 (EV005), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 140, événement 29 (EV029/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 140, événement 29 (EV029/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POKETOXINA)
+- **Carte 141, événement 20 (EV020), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 142, événement 11 (EV011), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 142, événement 11 (EV011), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 147, événement 12 (EV012), page 1**, commande 1 / code 101 : Hay un componente, un ingrediente secreto en todo esto...
+- **Carte 149, événement 18 (EV018/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 149, événement 18 (EV018/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 156, événement 7 (EV007), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 7 (EV007), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 8 (EV008), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 8 (EV008), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 9 (EV009), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 9 (EV009), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 10 (EV010), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 10 (EV010), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 11 (EV011), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 11 (EV011), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 12 (EV012), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 12 (EV012), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 13 (EV013), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 13 (EV013), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 14 (EV014), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 14 (EV014), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 15 (EV015), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 15 (EV015), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 16 (EV016), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 16 (EV016), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 17 (EV017), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 17 (EV017), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 18 (EV018), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 18 (EV018), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 19 (EV019), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 19 (EV019), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 20 (EV020), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 156, événement 20 (EV020), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 156, événement 42 (EV042), page 1**, commande 0 / code 101 : Las bayas son ingredientes fundamentales para elaborar las pociones que usamos los Cazadores Pokémon.
+- **Carte 156, événement 42 (EV042), page 1**, commande 1 / code 101 : ¡Pero algunas tienen consecuencias a cambio del poder que ofrecen! Por ejemplo, la Baya Pabaya puede curar enormemente a tu Pokémon, pero
+- **Carte 156, événement 44 (EV044), page 1**, commande 0 / code 101 : Hay un Pokémon que viene de vez en cuando a robarnos bayas.
+- **Carte 156, événement 44 (EV044), page 1**, commande 1 / code 101 : Sé que le gusta mucho la Baya Zidra. ¿Por qué no 
+- **Carte 156, événement 44 (EV044), page 1**, commande 2 / code 401 : intentamos atraerlo llenando esta caja con esa baya?
+- **Carte 156, événement 44 (EV044), page 2**, commande 0 / code 101 : Hay un Pokémon que viene de vez en cuando a robarnos bayas.
+- **Carte 156, événement 44 (EV044), page 2**, commande 1 / code 101 : Sé que le gusta mucho la Baya Zidra. ¿Por qué no intentamos atraerlo llenando esta caja con esa baya?
+- **Carte 156, événement 45 (EV045/noShadow/), page 1**, commande 0 / code 101 : Llena la caja con 5 Bayas Zidra para atraer al Pokémon ladrón.
+- **Carte 156, événement 45 (EV045/noShadow/), page 1**, commande 3 / code 101 : ¿Quieres echar las Bayas Zidra en la caja?
+- **Carte 157, événement 24 (EV024), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 157, événement 24 (EV024), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 157, événement 24 (EV024), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 157, événement 24 (EV024), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 157, événement 24 (EV024), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 157, événement 29 (EV029), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 157, événement 29 (EV029), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 157, événement 30 (EV030), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 157, événement 30 (EV030), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 158, événement 5 (EV005/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 158, événement 5 (EV005/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 158, événement 5 (EV005/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 159, événement 14 (EV014), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 159, événement 14 (EV014), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 159, événement 15 (EV015), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 159, événement 15 (EV015), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 160, événement 49 (EV049), page 1**, commande 9 / code 101 : Si quieres que te haga una nueva batería, necesitaré 3 Brasas Candentes y 3 Aguas Vitales.
+- **Carte 160, événement 49 (EV049), page 1**, commande 10 / code 111 : $PokemonBag.pbQuantity(PBItems::BRASACANDENTE)>2
+- **Carte 160, événement 49 (EV049), page 1**, commande 15 / code 355 : $PokemonBag.pbDeleteItem(:BRASACANDENTE,3)
+- **Carte 161, événement 7 (EV007), page 1**, commande 0 / code 101 : Veo que te desempeñas bien con la Alquimia Pokémon. ¿Has probado a fabricar uno de esos amuletos que atraen a Pokémon salvajes
+- **Carte 162, événement 6 (EV006), page 3**, commande 4 / code 101 : ¿Cómo? ¿Que la pluma de mi sombrero es ridícula?
+- **Carte 162, événement 6 (EV006), page 3**, commande 5 / code 101 : ¡Es de puro Swanna! ¡No toleraré que nadie se meta con mi pluma!
+- **Carte 162, événement 6 (EV006), page 3**, commande 18 / code 101 : El Mosquetero acepta tomar el Polvo de Sueño para no seguir recibiendo afrentas hacia su estilo.
+- **Carte 162, événement 6 (EV006), page 3**, commande 20 / code 355 : $PokemonBag.pbDeleteItem(:POLVODESUENO,1)
+- **Carte 162, événement 6 (EV006), page 4**, commande 4 / code 101 : ¿Cómo? ¿Que la pluma de mi sombrero es ridícula?
+- **Carte 162, événement 6 (EV006), page 4**, commande 5 / code 101 : ¡Es de puro Swanna! ¡No toleraré que nadie se meta con mi pluma!
+- **Carte 162, événement 6 (EV006), page 4**, commande 18 / code 101 : La Mosquetera acepta tomar el Polvo de Sueño para no seguir recibiendo afrentas hacia su estilo.
+- **Carte 164, événement 15 (EV015), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 164, événement 15 (EV015), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 165, événement 8 (EV008), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 165, événement 8 (EV008), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 165, événement 8 (EV008), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 165, événement 8 (EV008), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 165, événement 8 (EV008), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 166, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POKETOXINA)
+- **Carte 166, événement 12 (EV012), page 1**, commande 1 / code 101 : Hay un componente, un ingrediente secreto en todo esto...
+- **Carte 169, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POKETOXINA)
+- **Carte 174, événement 11 (EV011), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 174, événement 11 (EV011), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 175, événement 11 (EV011), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 175, événement 11 (EV011), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 180, événement 15 (EV015), page 1**, commande 1 / code 101 : ¿Qué baya se utiliza para curarles el sueño?
+- **Carte 180, événement 15 (EV015), page 1**, commande 2 / code 102 : Baya Atania | Baya Zreza | Baya Safre
+- **Carte 180, événement 15 (EV015), page 1**, commande 3 / code 402 : Baya Atania
+- **Carte 180, événement 15 (EV015), page 1**, commande 4 / code 101 : ¡Eso es! Una Baya Atania como esta.
+- **Carte 180, événement 15 (EV015), page 1**, commande 8 / code 402 : Baya Zreza
+- **Carte 180, événement 15 (EV015), page 1**, commande 11 / code 402 : Baya Safre
+- **Carte 181, événement 11 (EV011), page 1**, commande 38 / code 111 : $PokemonBag.pbQuantity(PBItems::PLUMASUAVE)>0
+- **Carte 181, événement 11 (EV011), page 1**, commande 45 / code 355 : $PokemonBag.pbDeleteItem(:PLUMASUAVE,1)
+- **Carte 181, événement 11 (EV011), page 1**, commande 60 / code 101 : Necesitas una unidad de Pluma Suave para aplicar este estilo, el cual se obtiene de Pokémon salvajes de tipo Volador.
+- **Carte 181, événement 11 (EV011), page 1**, commande 100 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOBRILLANTE)>0
+- **Carte 181, événement 11 (EV011), page 1**, commande 107 / code 355 : $PokemonBag.pbDeleteItem(:POLVOBRILLANTE,1)
+- **Carte 181, événement 11 (EV011), page 1**, commande 122 / code 101 : Necesitas una unidad de Polvo Brillante para aplicar este estilo, el cual se obtiene de Pokémon salvajes de tipo Eléctrico.
+- **Carte 181, événement 11 (EV011), page 1**, commande 224 / code 111 : $PokemonBag.pbQuantity(PBItems::BRASACANDENTE)>0
+- **Carte 181, événement 11 (EV011), page 1**, commande 231 / code 355 : $PokemonBag.pbDeleteItem(:BRASACANDENTE,1)
+- **Carte 181, événement 11 (EV011), page 1**, commande 246 / code 101 : Necesitas una unidad de Brasa Candente para aplicar este estilo, el cual se obtiene de Pokémon salvajes de tipo Fuego.
+- **Carte 182, événement 17 (mirra), page 1**, commande 63 / code 355 : Kernel.pbItemBall(PBItems::POLVODESUENO)
+- **Carte 182, événement 17 (mirra), page 1**, commande 64 / code 101 : \c[6]<b>Mirra:</b>\c[0] Tendrás que dejarlo fuera de combate y después administrarle este polvo para garantizar que no molestará en un
+- **Carte 182, événement 17 (mirra), page 2**, commande 3 / code 101 : Confío en que podrás hacerte con sus vestiduras, aunque necesitarás el Polvo de Sueño.
+- **Carte 182, événement 17 (mirra), page 2**, commande 4 / code 101 : Tendrás que dejarlo fuera de combate y después administrarle este polvo para garantizar que no molestará en un
+- **Carte 183, événement 15 (EV015), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 183, événement 15 (EV015), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 183, événement 15 (EV015), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 186, événement 1 (EV001), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ITEMPLUMANEGRA)
+- **Carte 186, événement 7 (EV007), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 187, événement 4 (EV004), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 187, événement 4 (EV004), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 187, événement 4 (EV004), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 187, événement 4 (EV004), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 187, événement 4 (EV004), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 187, événement 5 (EV005), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 187, événement 5 (EV005), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 187, événement 5 (EV005), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 187, événement 5 (EV005), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 187, événement 5 (EV005), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 187, événement 8 (EV008), page 1**, commande 0 / code 101 : He fabricado un nuevo tipo de ball con todo lo que sé, ¿me la comprarías por 5000 pokécuartos?
+- **Carte 187, événement 15 (EV015), page 1**, commande 1 / code 101 : Pues soy <b>Plumanegra</b> y siempre consigo lo que quiero.
+- **Carte 187, événement 15 (EV015), page 1**, commande 2 / code 101 : <b>Plumanegra:</b> ¡Dichosas criptas malolientes! Si encontrara mis pertenencias, me largaría de aquí.
+- **Carte 187, événement 15 (EV015), page 1**, commande 5 / code 111 : $PokemonBag.pbQuantity(PBItems::ITEMPLUMANEGRA)>0
+- **Carte 187, événement 15 (EV015), page 1**, commande 9 / code 111 : pbTrainerBattle(PBTrainers::PLUMANEGRA,"Plumanegra",_I("Has dejado claro que eres fuerte, ¿y ahora qué harás?"),false,0,false)
+- **Carte 187, événement 15 (EV015), page 1**, commande 15 / code 355 : $PokemonBag.pbDeleteItem(:ITEMPLUMANEGRA,1)
+- **Carte 187, événement 15 (EV015), page 1**, commande 17 / code 101 : <b>Plumanegra:</b> No es un fallo que suela cometer, pero te he subestimado.
+- **Carte 190, événement 41 (EV041/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 190, événement 42 (EV042/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 190, événement 42 (EV042/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 197, événement 6 (EV006), page 1**, commande 0 / code 101 : Un estado <b>Caduco</b> muy avanzado solo puede curarse con la Baya Enigma, pero esta rara vez crece de forma natural.
+- **Carte 200, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 200, événement 4 (EV004), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 200, événement 5 (EV005), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 200, événement 5 (EV005), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 200, événement 27 (EV027), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 200, événement 27 (EV027), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 206, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 206, événement 7 (EV007/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 206, événement 7 (EV007/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 206, événement 8 (EV008/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 206, événement 8 (EV008/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ESCAMADURA)
+- **Carte 206, événement 8 (EV008/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 207, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 223, événement 18 (EV018), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 223, événement 18 (EV018), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 223, événement 18 (EV018), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 223, événement 18 (EV018), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 223, événement 18 (EV018), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 224, événement 22 (EV022), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::PLUMASUAVE)
+- **Carte 225, événement 1 (EV001), page 1**, commande 1 / code 355 : $PokemonBag.pbDeleteItem(:GUIJARRO,999)
+- **Carte 225, événement 24 (EV024), page 1**, commande 0 / code 101 : (Mejor no darle la brasa a este prisionero)
+- **Carte 225, événement 27 (EV027), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 225, événement 28 (EV028), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 225, événement 33 (p1), page 1**, commande 77 / code 101 : ¡Si por mi fuera dejaría que te consumieras bajo el sol abrasador, por espía!
+- **Carte 225, événement 34 (p2), page 1**, commande 77 / code 101 : ¡Si por mi fuera dejaría que te consumieras bajo el sol abrasador, por espía!
+- **Carte 225, événement 35 (p3), page 1**, commande 77 / code 101 : ¡Si por mi fuera dejaría que te consumieras bajo el sol abrasador, por espía!
+- **Carte 227, événement 1 (EV001/noShadow/), page 5**, commande 196 / code 101 : Entonces empezaremos fabricando una Pokéball.
+- **Carte 227, événement 1 (EV001/noShadow/), page 5**, commande 215 / code 101 : \c[1]<b>Ferrofaz:</b>\c[0] Fa-fabrica la Pokéball. Consigue un Pokémon.
+- **Carte 227, événement 1 (EV001/noShadow/), page 5**, commande 244 / code 101 : <b>Ferrofaz</b> ha apuntado unas notas de lo que sabe para fabricar una Pokéball en este lugar.
+- **Carte 227, événement 3 (EV003/noShadow/), page 3**, commande 0 / code 101 : "Para fabricar una Pokéball, necesitas los siguientes ingredientes."
+- **Carte 227, événement 3 (EV003/noShadow/), page 3**, commande 1 / code 101 : "Una Baya Meloc. Sé que un preso consigue bayas haciendo ciertos favores. Encuéntralo."
+- **Carte 227, événement 3 (EV003/noShadow/), page 3**, commande 3 / code 101 : (Ya tienes una Baya Meloc)
+- **Carte 227, événement 3 (EV003/noShadow/), page 3**, commande 8 / code 101 : "Un Guijarro. Lo más esférico posible. Busca bien en el exterior. Pregunta a los presos si es necesario."
+- **Carte 227, événement 3 (EV003/noShadow/), page 3**, commande 22 / code 101 : "Cuando hayas fabricado la Pokéball en la Forja, ve a la Cantera. Si el destino está de nuestro lado, volverás a encontrarte con un Pokémon."
+- **Carte 227, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 227, événement 28 (EV028), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 228, événement 10 (EV010), page 1**, commande 2 / code 101 : Y luego tienes a ese preso sentado en la mesa de póker, que siempre lleva bayas encima. Tal vez le pida alguna para limpiar el estómago.
+- **Carte 228, événement 23 (EV023), page 1**, commande 1 / code 101 : No voy a darte más bayas, pero podemos procurar nuestro divertimento con otra partida de Blackjack, ¿qué dices?
+- **Carte 228, événement 23 (EV023), page 1**, commande 6 / code 101 : Mira, mientras vosotros coméis basura, a mí me han dado unas deliciosas bayas. ¿Quién se ríe ahora?
+- **Carte 228, événement 23 (EV023), page 1**, commande 25 / code 101 : Explicado esto, ¡comencemos! Si me ganas, te daré una Baya Meloc.
+- **Carte 228, événement 23 (EV023), page 2**, commande 46 / code 101 : No voy a darte más bayas, obviamente. ¡Confórmate con el dulce sabor de la victoria!
+- **Carte 228, événement 23 (EV023), page 2**, commande 49 / code 101 : Como te prometí, te haré entrega de una de mis mejores bayas.
+- **Carte 228, événement 23 (EV023), page 2**, commande 83 / code 101 : No voy a darte más bayas, obviamente. ¡Confórmate con el dulce sabor de la victoria!
+- **Carte 228, événement 23 (EV023), page 2**, commande 86 / code 101 : Como te prometí, te haré entrega de una de mis mejores bayas.
+- **Carte 228, événement 23 (EV023), page 2**, commande 133 / code 101 : No voy a darte más bayas, obviamente. ¡Confórmate con el dulce sabor de la victoria!
+- **Carte 228, événement 23 (EV023), page 2**, commande 136 / code 101 : Como te prometí, te haré entrega de una de mis mejores bayas.
+- **Carte 228, événement 23 (EV023), page 2**, commande 170 / code 101 : No voy a darte más bayas, obviamente. ¡Confórmate con el dulce sabor de la victoria!
+- **Carte 228, événement 23 (EV023), page 2**, commande 173 / code 101 : Como te prometí, te haré entrega de una de mis mejores bayas.
+- **Carte 228, événement 25 (EV025/noShadow/), page 1**, commande 3 / code 101 : ¡Todo listo! ¿Quieres fabricar la Pokéball?
+- **Carte 228, événement 25 (EV025/noShadow/), page 1**, commande 30 / code 101 : Este pote de alquimia se podría usar para propósitos alquímicos, pero no tienes ingredientes para fabricar nada.
+- **Carte 229, événement 21 (EV021), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 229, événement 24 (EV024), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 229, événement 28 (EV028), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 229, événement 32 (EV032), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 230, événement 5 (EV005), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 230, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 230, événement 9 (EV009), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 230, événement 9 (EV009), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 230, événement 9 (EV009), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 230, événement 9 (EV009), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 230, événement 9 (EV009), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 230, événement 10 (EV010), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 230, événement 10 (EV010), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 230, événement 10 (EV010), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 230, événement 10 (EV010), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 230, événement 10 (EV010), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 231, événement 10 (EV010/noShadow/), page 2**, commande 1 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 231, événement 10 (EV010/noShadow/), page 2**, commande 2 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 231, événement 10 (EV010/noShadow/), page 2**, commande 5 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 232, événement 7 (EV007), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 232, événement 13 (EV013), page 1**, commande 1 / code 101 : Pronto las Pokéball fabricadas en ella estarán en las manos de los entrenadores de todo el Mundo Pokémon.
+- **Carte 233, événement 34 (EV034), page 2**, commande 0 / code 101 : Mi corazón encantado vibra... Por el polvo de esperanza y magia...
+- **Carte 234, événement 7 (size(2,1)), page 1**, commande 0 / code 101 : <b>PISTA DE ENTRENADOR:</b> Los Pokémon de tipo Planta no se ven afectados por los movimientos de polvos y esporas.
+- **Carte 234, événement 10 (EV010), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 234, événement 10 (EV010), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 234, événement 11 (EV011), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 234, événement 11 (EV011), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 235, événement 44 (EV044), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 236, événement 1 (EV001), page 1**, commande 0 / code 204 : panoramaFabrica
+- **Carte 236, événement 2 (Trainer(2)), page 2**, commande 0 / code 101 : ¿Es verdad que fabricas tus propias Pokéball a través de eso que llamáis Alquimia Pokémon? ¡Dicen que puedes acabar envenenándote 
+- **Carte 236, événement 8 (EV008), page 1**, commande 0 / code 101 : ¡Eh, tú! ¿No te gustaría tener algunas de las Pokéball modernas que fabricamos? Te las puedo vender en secreto, entre tú y yo...
+- **Carte 236, événement 9 (EV009), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 236, événement 9 (EV009), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 236, événement 10 (EV010), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 236, événement 10 (EV010), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 238, événement 22 (EV022), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 238, événement 22 (EV022), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 238, événement 23 (EV023), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 238, événement 23 (EV023), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 238, événement 24 (EV024), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 238, événement 24 (EV024), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 238, événement 25 (EV025), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 238, événement 25 (EV025), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 238, événement 35 (EV035), page 1**, commande 4 / code 111 : $PokemonBag.pbQuantity(PBItems::BRASACANDENTE)>0
+- **Carte 239, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 239, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 242, événement 2 (Trainer(4)), page 2**, commande 0 / code 101 : Bien, esto es lo que debes saber. Dentro de la Gruta Helada, tus Pokémon sufrirán mucho frío a no ser que lleves un par de Brasas Candentes en
+- **Carte 242, événement 18 (EV018), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 242, événement 18 (EV018), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 242, événement 18 (EV018), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 242, événement 18 (EV018), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 242, événement 18 (EV018), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 243, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 243, événement 21 (EV021), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 243, événement 21 (EV021), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 243, événement 22 (EV022), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 243, événement 22 (EV022), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 243, événement 23 (EV023), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 243, événement 23 (EV023), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 243, événement 29 (EV029), page 1**, commande 4 / code 111 : $PokemonBag.pbQuantity(PBItems::BRASACANDENTE)>0
+- **Carte 245, événement 13 (EV013), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 245, événement 13 (EV013), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 245, événement 14 (EV014), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 245, événement 14 (EV014), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 245, événement 22 (EV022), page 1**, commande 4 / code 111 : $PokemonBag.pbQuantity(PBItems::BRASACANDENTE)>0
+- **Carte 246, événement 21 (EV021), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ESCAMADURA)
+- **Carte 249, événement 6 (EV006), page 1**, commande 2 / code 101 : Y luego tienes a ese preso sentado en la mesa de póker, que siempre lleva bayas encima. Tal vez le pida alguna para limpiar el estómago.
+- **Carte 249, événement 8 (EV008), page 1**, commande 2 / code 101 : Y luego tienes a ese preso sentado en la mesa de póker, que siempre lleva bayas encima. Tal vez le pida alguna para limpiar el estómago.
+- **Carte 258, événement 24 (EV024), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 258, événement 24 (EV024), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 258, événement 24 (EV024), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 258, événement 24 (EV024), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 258, événement 25 (EV025), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 258, événement 25 (EV025), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 258, événement 25 (EV025), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 258, événement 25 (EV025), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 259, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 259, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 259, événement 6 (EV006), page 1**, commande 8 / code 101 : Toma esta baya. Tal vez te ayude también a evitar la confusión.
+- **Carte 270, événement 21 (EV021), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 270, événement 28 (EV028), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 272, événement 2 (EV002), page 3**, commande 1 / code 204 : fogFabrica
+- **Carte 273, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 273, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 276, événement 43 (anturia), page 1**, commande 20 / code 101 : Así que pienso emplear a fondo mi abrasadora magia, ¡espero lo mismo de ti!
+- **Carte 284, événement 14 (EV014), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 284, événement 15 (EV015), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 284, événement 15 (EV015), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 284, événement 15 (EV015), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 284, événement 15 (EV015), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 284, événement 15 (EV015), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 284, événement 16 (EV016), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 284, événement 16 (EV016), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 284, événement 16 (EV016), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 284, événement 16 (EV016), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 284, événement 16 (EV016), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 284, événement 17 (EV017), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 284, événement 17 (EV017), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 284, événement 18 (EV018), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 284, événement 18 (EV018), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 284, événement 19 (EV019), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 284, événement 20 (EV020), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 284, événement 24 (EV024), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 284, événement 24 (EV024), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 284, événement 24 (EV024), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 284, événement 24 (EV024), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 284, événement 24 (EV024), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 284, événement 26 (EV026), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 285, événement 1 (crisanto), page 1**, commande 65 / code 101 : \c[3]<b>Crisanto:</b>\c[0] Pero si de mí depende, aunaré todos mis esfuerzos en materializar los deseos de la gente con cambios reales en la región.
+- **Carte 288, événement 24 (size(1,5)), page 1**, commande 379 / code 101 : No muchos lo saben, pero las medallas de Regente se fabrican en <b>Ciudad Fluxus</b>. Desde ahí son repartidas a los Regentes de <b>Kalos</b>.
+- **Carte 290, événement 10 (EV010), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 290, événement 10 (EV010), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 290, événement 11 (EV011), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 290, événement 11 (EV011), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 290, événement 32 (EV032), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 290, événement 32 (EV032), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 290, événement 32 (EV032), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 290, événement 32 (EV032), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 290, événement 32 (EV032), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 290, événement 63 (Fossil reviver), page 1**, commande 227 / code 101 : Veo que tienes una muestra de un Fósil Pluma, 
+- **Carte 291, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ESCAMADURA)
+- **Carte 292, événement 5 (EV005), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POKETOXINA)
+- **Carte 292, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POKETOXINA)
+- **Carte 292, événement 10 (EV010), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 292, événement 10 (EV010), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 292, événement 11 (EV011), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 292, événement 11 (EV011), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 292, événement 12 (EV012), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 292, événement 12 (EV012), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 292, événement 52 (EV052), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 295, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 295, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 296, événement 10 (EV010), page 2**, commande 1 / code 101 : Pero no lo uses cerca de materiales inflamables.
+- **Carte 297, événement 18 (EV018), page 1**, commande 0 / code 101 : Así que las famosas <b>12 medallas de Regente</b> que se distribuyen por toda la región se fabrican en esta ciudad...
+- **Carte 297, événement 18 (EV018), page 1**, commande 1 / code 101 : Me pregunto qué secretos habrá en su fabricación y por qué tienen unas runas tan peculiares grabadas en ellas.
+- **Carte 297, événement 59 (EV059), page 1**, commande 0 / code 101 : Pareces alguien con cierta maña en la fabricación de Pokéball. Voy a proponerte un lucrativo negocio.
+- **Carte 298, événement 13 (EV013), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 298, événement 14 (EV014), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 298, événement 16 (EV016), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 298, événement 16 (EV016), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 298, événement 16 (EV016), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 298, événement 16 (EV016), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 298, événement 16 (EV016), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 298, événement 18 (EV018), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 298, événement 18 (EV018), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 298, événement 18 (EV018), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 298, événement 18 (EV018), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 298, événement 18 (EV018), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 298, événement 19 (EV019), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 298, événement 19 (EV019), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 298, événement 19 (EV019), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 298, événement 19 (EV019), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 298, événement 19 (EV019), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 299, événement 4 (EV004), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 299, événement 4 (EV004), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 299, événement 5 (EV005), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 299, événement 5 (EV005), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 299, événement 6 (EV006), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 299, événement 6 (EV006), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 299, événement 7 (EV007), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 299, événement 7 (EV007), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 299, événement 28 (EV028), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 299, événement 28 (EV028), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 299, événement 28 (EV028), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 299, événement 28 (EV028), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 299, événement 28 (EV028), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 300, événement 5 (EV005), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 300, événement 5 (EV005), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 300, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 300, événement 6 (EV006), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 300, événement 7 (EV007), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 300, événement 7 (EV007), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 8 (EV008), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 8 (EV008), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 9 (EV009), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 10 (EV010), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 11 (EV011), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 11 (EV011), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 12 (EV012), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 12 (EV012), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 13 (EV013), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 13 (EV013), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 301, événement 34 (EV034), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 303, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 9 (EV009), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 10 (EV010), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 11 (EV011), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 303, événement 12 (EV012), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 12 (EV012), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 13 (EV013), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 303, événement 13 (EV013), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 303, événement 13 (EV013), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 303, événement 13 (EV013), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 13 (EV013), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 27 (EV027), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 303, événement 27 (EV027), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 303, événement 27 (EV027), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 303, événement 27 (EV027), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 27 (EV027), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 28 (EV028), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 303, événement 28 (EV028), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 303, événement 28 (EV028), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 303, événement 28 (EV028), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 28 (EV028), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 29 (EV029), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 303, événement 29 (EV029), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 303, événement 29 (EV029), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 303, événement 29 (EV029), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 29 (EV029), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 30 (EV030), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 303, événement 30 (EV030), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 303, événement 30 (EV030), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 303, événement 30 (EV030), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 30 (EV030), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 31 (EV031), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 303, événement 31 (EV031), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 303, événement 31 (EV031), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 303, événement 31 (EV031), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 31 (EV031), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 41 (EV041), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 303, événement 41 (EV041), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 303, événement 41 (EV041), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 303, événement 41 (EV041), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 41 (EV041), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 42 (EV042), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 303, événement 42 (EV042), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 303, événement 42 (EV042), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 303, événement 42 (EV042), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 42 (EV042), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 303, événement 49 (EV049), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 304, événement 16 (EV016), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 304, événement 16 (EV016), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 304, événement 17 (EV017), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 305, événement 2 (rupico), page 4**, commande 17 / code 101 : ¿Y además se pueden usar para fabricar un arma rara? ¡Pues sí que eran importantes, sí!
+- **Carte 305, événement 10 (EV010), page 1**, commande 34 / code 101 : \c[2]<b>Olivier:</b>\c[0] ¡Polvo de Invisibilidad Temporal!
+- **Carte 305, événement 10 (EV010), page 1**, commande 73 / code 101 : ¿Habéis destruido los <b>moldes para fabricar medallas</b>?
+- **Carte 305, événement 11 (EV011), page 1**, commande 33 / code 101 : \c[2]<b>Olivier:</b>\c[0] ¡Polvo de Invisibilidad Temporal!
+- **Carte 305, événement 11 (EV011), page 1**, commande 72 / code 101 : ¿Habéis destruido los <b>moldes para fabricar medallas</b>?
+- **Carte 305, événement 12 (EV012), page 1**, commande 32 / code 101 : \c[2]<b>Olivier:</b>\c[0] ¡Polvo de Invisibilidad Temporal!
+- **Carte 305, événement 12 (EV012), page 1**, commande 71 / code 101 : ¿Habéis destruido los <b>moldes para fabricar medallas</b>?
+- **Carte 305, événement 13 (EV013), page 1**, commande 31 / code 101 : \c[2]<b>Olivier:</b>\c[0] ¡Polvo de Invisibilidad Temporal!
+- **Carte 305, événement 13 (EV013), page 1**, commande 70 / code 101 : ¿Habéis destruido los <b>moldes para fabricar medallas</b>?
+- **Carte 307, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 307, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 311, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 311, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 312, événement 3 (EV003), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 314, événement 19 (EV019), page 1**, commande 35 / code 655 : p2 = createPokemon("SCRAFTY", 81)
+- **Carte 315, événement 28 (EV028), page 1**, commande 0 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 315, événement 35 (EV035/noShadow/), page 3**, commande 0 / code 355 : Kernel.pbItemBall(PBItems::PLUMAEOLICA)
+- **Carte 318, événement 59 (EV059), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 319, événement 7 (EV007), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 319, événement 16 (EV016), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 319, événement 16 (EV016), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 319, événement 16 (EV016), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 319, événement 16 (EV016), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 319, événement 16 (EV016), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 319, événement 19 (EV019), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 330, événement 13 (EV013), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 330, événement 14 (EV014), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 336, événement 10 (EV010), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 336, événement 10 (EV010), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 336, événement 10 (EV010), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 336, événement 10 (EV010), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 336, événement 10 (EV010), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 336, événement 11 (EV011), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 336, événement 11 (EV011), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 336, événement 11 (EV011), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 336, événement 11 (EV011), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 336, événement 11 (EV011), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 336, événement 12 (EV012), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 336, événement 12 (EV012), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 336, événement 12 (EV012), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 336, événement 12 (EV012), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 336, événement 12 (EV012), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 336, événement 13 (EV013), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 336, événement 13 (EV013), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 336, événement 13 (EV013), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 336, événement 13 (EV013), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 336, événement 13 (EV013), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 337, événement 5 (EV005), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 337, événement 5 (EV005), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 337, événement 5 (EV005), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 337, événement 5 (EV005), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 337, événement 5 (EV005), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 337, événement 6 (EV006), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 337, événement 6 (EV006), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 337, événement 6 (EV006), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 337, événement 6 (EV006), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 337, événement 6 (EV006), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 338, événement 4 (EV004), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 338, événement 4 (EV004), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 338, événement 4 (EV004), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 338, événement 4 (EV004), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 338, événement 4 (EV004), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 349, événement 23 (EV023), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 349, événement 33 (EV033), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 349, événement 34 (EV034), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 353, événement 15 (EV015), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 354, événement 22 (EV022), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 354, événement 22 (EV022), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 354, événement 23 (EV023), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 354, événement 23 (EV023), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 354, événement 24 (EV024), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 354, événement 24 (EV024), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 356, événement 4 (EV004), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 356, événement 8 (EV008), page 2**, commande 1 / code 101 : Cada vez que encontramos a un humano muerto en el bosque, tallo una efigie de madera en su honor.
+- **Carte 356, événement 11 (EV011), page 2**, commande 2 / code 101 : Pero no tardó en corromperse. Ahora se pasa el día durmiendo y acaparando todas las bayas...
+- **Carte 356, événement 22 (EV022), page 2**, commande 1 / code 101 : Debo seguir recolectando y sustrayendo bayas a los demás Pokémon por la gloria del líder <b>Siestín</b>...
+- **Carte 356, événement 23 (siestin/noShadow/), page 2**, commande 44 / code 101 : <b>Siestín:</b> El sabor de las bayas de la superficie... Me empieza a aburrir.
+- **Carte 356, événement 23 (siestin/noShadow/), page 2**, commande 45 / code 101 : Esos Pokémon arácnidos se han quedado con las mejores bayas... Ahí abajo.
+- **Carte 356, événement 23 (siestin/noShadow/), page 2**, commande 54 / code 101 : A por las suculentas y jugosas bayas.
+- **Carte 356, événement 23 (siestin/noShadow/), page 2**, commande 79 / code 101 : A por las suculentas y jugosas bayas.
+- **Carte 356, événement 24 (EV024), page 2**, commande 1 / code 101 : ¿Tú venir a quitarnos bayas?
+- **Carte 356, événement 24 (EV024), page 2**, commande 2 / code 101 : Por favor. Yo tener pocas bayas. Líder supremo <b>Siestín</b> quitarme bayas todas las semanas. Yo hambriento.
+- **Carte 356, événement 26 (EV026), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ROCIOMATINAL)
+- **Carte 357, événement 11 (EV011), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 357, événement 11 (EV011), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 358, événement 6 (EV006), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 358, événement 6 (EV006), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 358, événement 7 (EV007), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 358, événement 7 (EV007), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 360, événement 5 (size(2,1)), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 360, événement 5 (size(2,1)), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 360, événement 39 (EV039), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 360, événement 39 (EV039), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 360, événement 39 (EV039), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 360, événement 39 (EV039), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 360, événement 39 (EV039), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 361, événement 10 (EV010), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 361, événement 10 (EV010), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 361, événement 10 (EV010), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 361, événement 10 (EV010), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 361, événement 10 (EV010), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 361, événement 13 (EV013/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 361, événement 13 (EV013/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::ROCIOMATINAL)
+- **Carte 361, événement 14 (EV014/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 361, événement 14 (EV014/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 361, événement 15 (EV015/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 361, événement 15 (EV015/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 361, événement 23 (EV023), page 1**, commande 4 / code 101 : Aunque nos pilla muy lejos, se ha visto algún recluta deambulando por <b>Kalos</b> con intención de robar material y armamento. ¡Ten cuidado!
+- **Carte 361, événement 42 (size(1,4)), page 1**, commande 42 / code 101 : Si el Pokémon legendario <b>Zygarde</b> ha despertado por aquí cerca, a saber la de vidas y daños materiales que podría llevarse por delante...
+- **Carte 361, événement 51 (EV051/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 361, événement 51 (EV051/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 363, événement 12 (EV012), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 366, événement 10 (EV010), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 366, événement 10 (EV010), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 370, événement 9 (EV009), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 370, événement 9 (EV009), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 370, événement 13 (EV013), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 371, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 371, événement 12 (EV012), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 371, événement 12 (EV012), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 373, événement 21 (EV021), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 373, événement 21 (EV021), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 373, événement 23 (EV023), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 373, événement 23 (EV023), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 373, événement 23 (EV023), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 373, événement 23 (EV023), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 373, événement 23 (EV023), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 375, événement 13 (EV013), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 375, événement 13 (EV013), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 375, événement 13 (EV013), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 375, événement 13 (EV013), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 375, événement 13 (EV013), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 375, événement 15 (EV015/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 375, événement 15 (EV015/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 376, événement 9 (EV009), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 376, événement 9 (EV009), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 376, événement 11 (EV011), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 376, événement 11 (EV011), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 376, événement 24 (Trainer(6)), page 2**, commande 0 / code 101 : No pienso volver a casa hasta que logre megaevolucionar a mi Pokémon. Dormiré bajo el cielo estrellado y me alimentaré de bayas el tiempo que
+- **Carte 377, événement 2 (EV002/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 377, événement 2 (EV002/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::PELAJEFINO)
+- **Carte 377, événement 2 (EV002/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 377, événement 3 (EV003/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 377, événement 3 (EV003/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 387, événement 24 (EV024), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 387, événement 24 (EV024), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 387, événement 24 (EV024), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 387, événement 24 (EV024), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 387, événement 24 (EV024), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 387, événement 25 (EV025), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 387, événement 25 (EV025), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 387, événement 25 (EV025), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 387, événement 25 (EV025), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 387, événement 25 (EV025), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 387, événement 26 (EV026), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 387, événement 36 (size(3,1)), page 1**, commande 7 / code 101 : Por las suculentas bayas...
+- **Carte 388, événement 10 (EV010), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 388, événement 10 (EV010), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 388, événement 10 (EV010), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 388, événement 10 (EV010), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 388, événement 10 (EV010), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 389, événement 13 (EV013), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 389, événement 16 (EV016), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 389, événement 16 (EV016), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 389, événement 16 (EV016), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 389, événement 16 (EV016), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 389, événement 16 (EV016), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 391, événement 8 (EV008/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 391, événement 8 (EV008/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::PLUMASUAVE)
+- **Carte 391, événement 8 (EV008/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::PELAJEFINO)
+- **Carte 392, événement 7 (EV007/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 392, événement 7 (EV007/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 392, événement 8 (EV008/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 392, événement 8 (EV008/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 394, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 394, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 395, événement 4 (EV004), page 1**, commande 0 / code 101 : Estoy buscando un Scrafty, ¿lo cambiarías por 
+- **Carte 395, événement 4 (EV004), page 1**, commande 4 / code 111 : $Trainer.pokemonParty[0].species==PBSpecies::SCRAFTY
+- **Carte 396, événement 4 (clem), page 3**, commande 8 / code 101 : Si quieres que te haga una nueva batería, necesitaré 3 Brasas Candentes y 3 Aguas Vitales.
+- **Carte 396, événement 4 (clem), page 3**, commande 9 / code 111 : $PokemonBag.pbQuantity(PBItems::BRASACANDENTE)>2
+- **Carte 396, événement 4 (clem), page 3**, commande 14 / code 355 : $PokemonBag.pbDeleteItem(:BRASACANDENTE,3)
+- **Carte 396, événement 18 (EV018), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ESCAMADURA)
+- **Carte 398, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 398, événement 10 (EV010/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 398, événement 10 (EV010/noShadow/), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 398, événement 10 (EV010/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 399, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 399, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 400, événement 16 (EV016), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 401, événement 1 (EV001), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 401, événement 2 (EV002), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 404, événement 3 (EV003), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 404, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 406, événement 31 (EV031), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 406, événement 33 (EV033), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 414, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 414, événement 5 (EV005), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ESCAMADURA)
+- **Carte 416, événement 3 (EV003), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 416, événement 6 (EV006), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 416, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 416, événement 6 (EV006), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 416, événement 7 (EV007), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 416, événement 7 (EV007), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 418, événement 19 (carabinera), page 4**, commande 14 / code 111 : pbTrainerBattle(PBTrainers::LIDER4R,"Zafra",_I("Los combates, al igual que la cocina, consisten en saber mezclar los ingredientes en cantidad y calidad para provocar emociones."),false,0,false)
+- **Carte 420, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 420, événement 4 (EV004), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 420, événement 5 (EV005), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 420, événement 5 (EV005), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 420, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 420, événement 6 (EV006), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 421, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ESCAMADURA)
+- **Carte 421, événement 7 (EV007), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 421, événement 12 (EV012), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 421, événement 12 (EV012), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 421, événement 12 (EV012), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 421, événement 12 (EV012), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 421, événement 12 (EV012), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 421, événement 14 (Trainer(4)), page 1**, commande 2 / code 101 : El gran AZ consiguió hallar el último ingrediente del Arma Definitiva. ¡Y ahora su resplandor es eterno! ¡Festejad la llegada del paraíso!
+- **Carte 421, événement 14 (Trainer(4)), page 2**, commande 0 / code 101 : El gran AZ consiguió hallar el último ingrediente del Arma Definitiva: un corazón fuerte. ¡Y ahora su resplandor es eterno!
+- **Carte 422, événement 47 (EV047), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ROCIOMATINAL)
+- **Carte 422, événement 48 (EV048), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ROCIOMATINAL)
+- **Carte 430, événement 13 (EV013), page 1**, commande 2 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 430, événement 13 (EV013), page 1**, commande 3 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 430, événement 13 (EV013), page 1**, commande 6 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 430, événement 13 (EV013), page 1**, commande 19 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 430, événement 13 (EV013), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 430, événement 15 (EV015/noShadow/), page 1**, commande 0 / code 101 : ¡Es una caja con materiales!
+- **Carte 430, événement 15 (EV015/noShadow/), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::MADERA)
+- **Carte 444, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 444, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 452, événement 5 (EV005), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 452, événement 5 (EV005), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 463, événement 12 (EV012), page 1**, commande 6 / code 655 : :GUIJARRO
+- **Carte 463, événement 12 (EV012), page 2**, commande 6 / code 655 : :GUIJARRO
+- **Carte 465, événement 8 (EV008), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 465, événement 8 (EV008), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 465, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 465, événement 9 (EV009), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 465, événement 10 (EV010), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 465, événement 10 (EV010), page 1**, commande 2 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 465, événement 11 (EV011), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 465, événement 16 (EV016), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 465, événement 16 (EV016), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 465, événement 16 (EV016), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 465, événement 16 (EV016), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 465, événement 16 (EV016), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 466, événement 6 (EV006), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 467, événement 7 (EV007), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 467, événement 7 (EV007), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 467, événement 8 (EV008), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 467, événement 8 (EV008), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 470, événement 45 (EV045), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ESCAMADURA)
+- **Carte 477, événement 15 (EV015), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 477, événement 17 (EV017), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 477, événement 17 (EV017), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 477, événement 17 (EV017), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 477, événement 17 (EV017), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 477, événement 17 (EV017), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 478, événement 1 (EV001), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ESCAMADURA)
+- **Carte 478, événement 5 (EV005), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 479, événement 12 (EV012), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 479, événement 12 (EV012), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 479, événement 12 (EV012), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 479, événement 12 (EV012), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 479, événement 12 (EV012), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 480, événement 53 (EV053), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::BRASACANDENTE)
+- **Carte 482, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ECTOPLASMA)
+- **Carte 482, événement 5 (EV005), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVOBRILLANTE)
+- **Carte 483, événement 4 (EV004), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
+- **Carte 484, événement 7 (EV007), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 484, événement 7 (EV007), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 484, événement 8 (EV008), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 484, événement 8 (EV008), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 487, événement 5 (EV005), page 1**, commande 3 / code 111 : $PokemonBag.pbQuantity(PBItems::POLVOEXPLOSIVO)>0
+- **Carte 487, événement 5 (EV005), page 1**, commande 4 / code 101 : ¿Usar <b>Polvo Explosivo</b>?
+- **Carte 487, événement 5 (EV005), page 1**, commande 7 / code 355 : $PokemonBag.pbDeleteItem(:POLVOEXPLOSIVO,1)
+- **Carte 487, événement 5 (EV005), page 1**, commande 20 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 487, événement 5 (EV005), page 1**, commande 21 / code 355 : Kernel.pbItemBall(PBItems::GUIJARRO)
+- **Carte 487, événement 8 (EV008), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ESCAMADURA)
+- **Carte 487, événement 9 (EV009), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::ROCIOMATINAL)
+- **Carte 487, événement 10 (EV010), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 487, événement 10 (EV010), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 487, événement 11 (EV011), page 1**, commande 0 / code 101 : ¡Es un arbusto de bayas!
+- **Carte 487, événement 11 (EV011), page 2**, commande 0 / code 101 : Ya has arrancado las bayas de este arbusto.
+- **Carte 504, événement 14 (EV014), page 1**, commande 1 / code 101 : Ahora estamos un poco mejor, ¿quieres probar una de las bayas que he recogido esta mañana?
 
 ## Erreurs de désérialisation
-- Map001.rxdata : TypeError: class Tone needs to have method `_load'
-- Map002.rxdata : TypeError: class Tone needs to have method `_load'
-- Map003.rxdata : TypeError: class Tone needs to have method `_load'
-- Map004.rxdata : TypeError: class Tone needs to have method `_load'
-- Map005.rxdata : TypeError: class Color needs to have method `_load'
-- Map006.rxdata : TypeError: class Tone needs to have method `_load'
-- Map007.rxdata : TypeError: class Tone needs to have method `_load'
-- Map008.rxdata : TypeError: class Tone needs to have method `_load'
-- Map009.rxdata : TypeError: class Tone needs to have method `_load'
-- Map010.rxdata : TypeError: class Tone needs to have method `_load'
-- Map011.rxdata : TypeError: class Tone needs to have method `_load'
-- Map012.rxdata : TypeError: class Tone needs to have method `_load'
-- Map013.rxdata : TypeError: class Tone needs to have method `_load'
-- Map014.rxdata : TypeError: class Tone needs to have method `_load'
-- Map015.rxdata : TypeError: class Tone needs to have method `_load'
-- Map016.rxdata : TypeError: class Tone needs to have method `_load'
-- Map017.rxdata : TypeError: class Tone needs to have method `_load'
-- Map018.rxdata : TypeError: class Tone needs to have method `_load'
-- Map019.rxdata : TypeError: class Tone needs to have method `_load'
-- Map020.rxdata : TypeError: class Tone needs to have method `_load'
-- Map021.rxdata : TypeError: class Tone needs to have method `_load'
-- Map022.rxdata : TypeError: class Tone needs to have method `_load'
-- Map023.rxdata : TypeError: class Tone needs to have method `_load'
-- Map024.rxdata : TypeError: class Tone needs to have method `_load'
-- Map025.rxdata : TypeError: class Tone needs to have method `_load'
-- Map026.rxdata : TypeError: class Tone needs to have method `_load'
-- Map027.rxdata : TypeError: class Tone needs to have method `_load'
-- Map028.rxdata : TypeError: class Tone needs to have method `_load'
-- Map029.rxdata : TypeError: class Tone needs to have method `_load'
-- Map030.rxdata : TypeError: class Tone needs to have method `_load'
-- Map031.rxdata : TypeError: class Tone needs to have method `_load'
-- Map032.rxdata : TypeError: class Tone needs to have method `_load'
-- Map033.rxdata : TypeError: class Tone needs to have method `_load'
-- Map034.rxdata : TypeError: class Tone needs to have method `_load'
-- Map035.rxdata : TypeError: class Tone needs to have method `_load'
-- Map036.rxdata : TypeError: class Tone needs to have method `_load'
-- Map037.rxdata : TypeError: class Tone needs to have method `_load'
-- Map038.rxdata : TypeError: class Tone needs to have method `_load'
-- Map039.rxdata : TypeError: class Tone needs to have method `_load'
-- Map040.rxdata : TypeError: class Tone needs to have method `_load'
-- Map041.rxdata : TypeError: class Tone needs to have method `_load'
-- Map042.rxdata : TypeError: class Tone needs to have method `_load'
-- Map043.rxdata : TypeError: class Tone needs to have method `_load'
-- Map044.rxdata : TypeError: class Tone needs to have method `_load'
-- Map045.rxdata : TypeError: class Tone needs to have method `_load'
-- Map046.rxdata : TypeError: class Tone needs to have method `_load'
-- Map047.rxdata : TypeError: class Tone needs to have method `_load'
-- Map048.rxdata : TypeError: class Tone needs to have method `_load'
-- Map049.rxdata : TypeError: class Tone needs to have method `_load'
-- Map050.rxdata : TypeError: class Tone needs to have method `_load'
-- Map051.rxdata : TypeError: class Tone needs to have method `_load'
-- Map052.rxdata : TypeError: class Tone needs to have method `_load'
-- Map053.rxdata : TypeError: class Tone needs to have method `_load'
-- Map054.rxdata : TypeError: class Tone needs to have method `_load'
-- Map055.rxdata : TypeError: class Tone needs to have method `_load'
-- Map056.rxdata : TypeError: class Tone needs to have method `_load'
-- Map057.rxdata : TypeError: class Tone needs to have method `_load'
-- Map058.rxdata : TypeError: class Tone needs to have method `_load'
-- Map059.rxdata : TypeError: class Tone needs to have method `_load'
-- Map060.rxdata : TypeError: class Tone needs to have method `_load'
-- Map061.rxdata : TypeError: class Tone needs to have method `_load'
-- Map062.rxdata : TypeError: class Tone needs to have method `_load'
-- Map063.rxdata : TypeError: class Tone needs to have method `_load'
-- Map064.rxdata : TypeError: class Tone needs to have method `_load'
-- Map065.rxdata : TypeError: class Tone needs to have method `_load'
-- Map066.rxdata : TypeError: class Tone needs to have method `_load'
-- Map067.rxdata : TypeError: class Tone needs to have method `_load'
-- Map068.rxdata : TypeError: class Color needs to have method `_load'
-- Map069.rxdata : Encoding::CompatibilityError: incompatible encoding regexp match (UTF-8 regexp with ASCII-8BIT string)
-- Map070.rxdata : TypeError: class Tone needs to have method `_load'
-- Map071.rxdata : TypeError: class Tone needs to have method `_load'
-- Map072.rxdata : TypeError: class Tone needs to have method `_load'
-- Map073.rxdata : TypeError: class Tone needs to have method `_load'
-- Map074.rxdata : TypeError: class Tone needs to have method `_load'
-- Map075.rxdata : TypeError: class Tone needs to have method `_load'
-- Map076.rxdata : TypeError: class Tone needs to have method `_load'
-- Map077.rxdata : TypeError: class Tone needs to have method `_load'
-- Map078.rxdata : TypeError: class Tone needs to have method `_load'
-- Map079.rxdata : TypeError: class Tone needs to have method `_load'
-- Map080.rxdata : TypeError: class Tone needs to have method `_load'
-- Map081.rxdata : TypeError: class Tone needs to have method `_load'
-- Map082.rxdata : TypeError: class Tone needs to have method `_load'
-- Map083.rxdata : TypeError: class Tone needs to have method `_load'
-- Map084.rxdata : TypeError: class Tone needs to have method `_load'
-- Map085.rxdata : TypeError: class Tone needs to have method `_load'
-- Map086.rxdata : TypeError: class Tone needs to have method `_load'
-- Map087.rxdata : TypeError: class Tone needs to have method `_load'
-- Map088.rxdata : TypeError: class Tone needs to have method `_load'
-- Map089.rxdata : TypeError: class Tone needs to have method `_load'
-- Map090.rxdata : TypeError: class Tone needs to have method `_load'
-- Map091.rxdata : TypeError: class Tone needs to have method `_load'
-- Map092.rxdata : TypeError: class Tone needs to have method `_load'
-- Map093.rxdata : TypeError: class Tone needs to have method `_load'
-- Map094.rxdata : TypeError: class Tone needs to have method `_load'
-- Map095.rxdata : TypeError: class Tone needs to have method `_load'
-- Map096.rxdata : TypeError: class Tone needs to have method `_load'
-- Map097.rxdata : TypeError: class Tone needs to have method `_load'
-- Map098.rxdata : TypeError: class Tone needs to have method `_load'
-- Map099.rxdata : TypeError: class Tone needs to have method `_load'
-- Map100.rxdata : TypeError: class Tone needs to have method `_load'
-- Map101.rxdata : TypeError: class Tone needs to have method `_load'
-- Map102.rxdata : TypeError: class Tone needs to have method `_load'
-- Map103.rxdata : TypeError: class Tone needs to have method `_load'
-- Map104.rxdata : TypeError: class Tone needs to have method `_load'
-- Map105.rxdata : TypeError: class Tone needs to have method `_load'
-- Map106.rxdata : TypeError: class Tone needs to have method `_load'
-- Map107.rxdata : TypeError: class Tone needs to have method `_load'
-- Map108.rxdata : TypeError: class Tone needs to have method `_load'
-- Map109.rxdata : TypeError: class Tone needs to have method `_load'
-- Map110.rxdata : TypeError: class Color needs to have method `_load'
-- Map111.rxdata : TypeError: class Tone needs to have method `_load'
-- Map112.rxdata : TypeError: class Tone needs to have method `_load'
-- Map113.rxdata : TypeError: class Tone needs to have method `_load'
-- Map114.rxdata : TypeError: class Tone needs to have method `_load'
-- Map115.rxdata : TypeError: class Tone needs to have method `_load'
-- Map116.rxdata : TypeError: class Tone needs to have method `_load'
-- Map117.rxdata : TypeError: class Tone needs to have method `_load'
-- Map118.rxdata : TypeError: class Color needs to have method `_load'
-- Map119.rxdata : TypeError: class Tone needs to have method `_load'
-- Map120.rxdata : TypeError: class Tone needs to have method `_load'
-- Map121.rxdata : TypeError: class Tone needs to have method `_load'
-- Map122.rxdata : TypeError: class Tone needs to have method `_load'
-- Map123.rxdata : TypeError: class Tone needs to have method `_load'
-- Map124.rxdata : TypeError: class Tone needs to have method `_load'
-- Map125.rxdata : TypeError: class Tone needs to have method `_load'
-- Map126.rxdata : TypeError: class Tone needs to have method `_load'
-- Map127.rxdata : TypeError: class Tone needs to have method `_load'
-- Map128.rxdata : TypeError: class Tone needs to have method `_load'
-- Map129.rxdata : TypeError: class Tone needs to have method `_load'
-- Map130.rxdata : TypeError: class Tone needs to have method `_load'
-- Map131.rxdata : TypeError: class Tone needs to have method `_load'
-- Map132.rxdata : TypeError: class Tone needs to have method `_load'
-- Map133.rxdata : TypeError: class Tone needs to have method `_load'
-- Map134.rxdata : TypeError: class Tone needs to have method `_load'
-- Map135.rxdata : TypeError: class Tone needs to have method `_load'
-- Map136.rxdata : TypeError: class Tone needs to have method `_load'
-- Map137.rxdata : TypeError: class Tone needs to have method `_load'
-- Map138.rxdata : TypeError: class Tone needs to have method `_load'
-- Map139.rxdata : TypeError: class Color needs to have method `_load'
-- Map140.rxdata : TypeError: class Tone needs to have method `_load'
-- Map141.rxdata : TypeError: class Tone needs to have method `_load'
-- Map142.rxdata : TypeError: class Tone needs to have method `_load'
-- Map143.rxdata : TypeError: class Tone needs to have method `_load'
-- Map144.rxdata : TypeError: class Tone needs to have method `_load'
-- Map145.rxdata : TypeError: class Tone needs to have method `_load'
-- Map146.rxdata : TypeError: class Tone needs to have method `_load'
-- Map147.rxdata : TypeError: class Tone needs to have method `_load'
-- Map148.rxdata : TypeError: class Tone needs to have method `_load'
-- Map149.rxdata : TypeError: class Tone needs to have method `_load'
-- Map150.rxdata : TypeError: class Tone needs to have method `_load'
-- Map151.rxdata : TypeError: class Tone needs to have method `_load'
-- Map152.rxdata : TypeError: class Tone needs to have method `_load'
-- Map153.rxdata : TypeError: class Tone needs to have method `_load'
-- Map154.rxdata : TypeError: class Tone needs to have method `_load'
-- Map155.rxdata : TypeError: class Tone needs to have method `_load'
-- Map156.rxdata : TypeError: class Tone needs to have method `_load'
-- Map157.rxdata : TypeError: class Tone needs to have method `_load'
-- Map158.rxdata : TypeError: class Tone needs to have method `_load'
-- Map159.rxdata : TypeError: class Tone needs to have method `_load'
-- Map160.rxdata : TypeError: class Tone needs to have method `_load'
-- Map161.rxdata : TypeError: class Tone needs to have method `_load'
-- Map162.rxdata : TypeError: class Tone needs to have method `_load'
-- Map163.rxdata : TypeError: class Tone needs to have method `_load'
-- Map164.rxdata : TypeError: class Tone needs to have method `_load'
-- Map165.rxdata : TypeError: class Tone needs to have method `_load'
-- Map166.rxdata : TypeError: class Tone needs to have method `_load'
-- Map167.rxdata : TypeError: class Tone needs to have method `_load'
-- Map168.rxdata : TypeError: class Tone needs to have method `_load'
-- Map169.rxdata : TypeError: class Tone needs to have method `_load'
-- Map170.rxdata : TypeError: class Tone needs to have method `_load'
-- Map171.rxdata : TypeError: class Tone needs to have method `_load'
-- Map172.rxdata : TypeError: class Tone needs to have method `_load'
-- Map173.rxdata : TypeError: class Tone needs to have method `_load'
-- Map174.rxdata : TypeError: class Tone needs to have method `_load'
-- Map175.rxdata : TypeError: class Tone needs to have method `_load'
-- Map176.rxdata : TypeError: class Tone needs to have method `_load'
-- Map177.rxdata : TypeError: class Tone needs to have method `_load'
-- Map178.rxdata : TypeError: class Tone needs to have method `_load'
-- Map179.rxdata : TypeError: class Tone needs to have method `_load'
-- Map180.rxdata : TypeError: class Tone needs to have method `_load'
-- Map181.rxdata : TypeError: class Tone needs to have method `_load'
-- Map182.rxdata : TypeError: class Tone needs to have method `_load'
-- Map183.rxdata : TypeError: class Tone needs to have method `_load'
-- Map184.rxdata : TypeError: class Tone needs to have method `_load'
-- Map185.rxdata : TypeError: class Tone needs to have method `_load'
-- Map186.rxdata : TypeError: class Tone needs to have method `_load'
-- Map187.rxdata : TypeError: class Tone needs to have method `_load'
-- Map188.rxdata : TypeError: class Tone needs to have method `_load'
-- Map189.rxdata : TypeError: class Tone needs to have method `_load'
-- Map190.rxdata : TypeError: class Tone needs to have method `_load'
-- Map191.rxdata : TypeError: class Tone needs to have method `_load'
-- Map192.rxdata : TypeError: class Tone needs to have method `_load'
-- Map193.rxdata : TypeError: class Tone needs to have method `_load'
-- Map194.rxdata : TypeError: class Tone needs to have method `_load'
-- Map195.rxdata : TypeError: class Tone needs to have method `_load'
-- Map196.rxdata : TypeError: class Tone needs to have method `_load'
-- Map197.rxdata : TypeError: class Tone needs to have method `_load'
-- Map198.rxdata : TypeError: class Tone needs to have method `_load'
-- Map199.rxdata : TypeError: class Tone needs to have method `_load'
-- Map200.rxdata : TypeError: class Tone needs to have method `_load'
-- Map201.rxdata : TypeError: class Tone needs to have method `_load'
-- Map202.rxdata : TypeError: class Tone needs to have method `_load'
-- Map203.rxdata : TypeError: class Tone needs to have method `_load'
-- Map204.rxdata : TypeError: class Tone needs to have method `_load'
-- Map205.rxdata : TypeError: class Tone needs to have method `_load'
-- Map206.rxdata : TypeError: class Tone needs to have method `_load'
-- Map207.rxdata : TypeError: class Tone needs to have method `_load'
-- Map208.rxdata : TypeError: class Tone needs to have method `_load'
-- Map209.rxdata : TypeError: class Tone needs to have method `_load'
-- Map211.rxdata : TypeError: class Tone needs to have method `_load'
-- Map212.rxdata : TypeError: class Tone needs to have method `_load'
-- Map213.rxdata : TypeError: class Tone needs to have method `_load'
-- Map214.rxdata : TypeError: class Tone needs to have method `_load'
-- Map215.rxdata : TypeError: class Tone needs to have method `_load'
-- Map216.rxdata : TypeError: class Tone needs to have method `_load'
-- Map217.rxdata : TypeError: class Tone needs to have method `_load'
-- Map218.rxdata : TypeError: class Tone needs to have method `_load'
-- Map219.rxdata : TypeError: class Tone needs to have method `_load'
-- Map220.rxdata : TypeError: class Tone needs to have method `_load'
-- Map221.rxdata : TypeError: class Tone needs to have method `_load'
-- Map222.rxdata : TypeError: class Tone needs to have method `_load'
-- Map223.rxdata : TypeError: class Tone needs to have method `_load'
-- Map224.rxdata : TypeError: class Tone needs to have method `_load'
-- Map225.rxdata : TypeError: class Tone needs to have method `_load'
-- Map226.rxdata : TypeError: class Color needs to have method `_load'
-- Map227.rxdata : TypeError: class Tone needs to have method `_load'
-- Map228.rxdata : TypeError: class Tone needs to have method `_load'
-- Map229.rxdata : TypeError: class Tone needs to have method `_load'
-- Map230.rxdata : TypeError: class Tone needs to have method `_load'
-- Map231.rxdata : TypeError: class Tone needs to have method `_load'
-- Map232.rxdata : TypeError: class Tone needs to have method `_load'
-- Map233.rxdata : TypeError: class Tone needs to have method `_load'
-- Map234.rxdata : TypeError: class Tone needs to have method `_load'
-- Map235.rxdata : TypeError: class Tone needs to have method `_load'
-- Map236.rxdata : TypeError: class Tone needs to have method `_load'
-- Map237.rxdata : TypeError: class Tone needs to have method `_load'
-- Map238.rxdata : TypeError: class Tone needs to have method `_load'
-- Map239.rxdata : TypeError: class Tone needs to have method `_load'
-- Map240.rxdata : TypeError: class Tone needs to have method `_load'
-- Map241.rxdata : TypeError: class Tone needs to have method `_load'
-- Map242.rxdata : TypeError: class Tone needs to have method `_load'
-- Map243.rxdata : TypeError: class Tone needs to have method `_load'
-- Map244.rxdata : TypeError: class Tone needs to have method `_load'
-- Map245.rxdata : TypeError: class Tone needs to have method `_load'
-- Map246.rxdata : TypeError: class Tone needs to have method `_load'
-- Map247.rxdata : TypeError: class Tone needs to have method `_load'
-- Map248.rxdata : TypeError: class Tone needs to have method `_load'
-- Map249.rxdata : TypeError: class Tone needs to have method `_load'
-- Map250.rxdata : TypeError: class Tone needs to have method `_load'
-- Map251.rxdata : TypeError: class Tone needs to have method `_load'
-- Map252.rxdata : TypeError: class Color needs to have method `_load'
-- Map253.rxdata : TypeError: class Tone needs to have method `_load'
-- Map254.rxdata : TypeError: class Tone needs to have method `_load'
-- Map255.rxdata : TypeError: class Tone needs to have method `_load'
-- Map256.rxdata : TypeError: class Tone needs to have method `_load'
-- Map257.rxdata : TypeError: class Tone needs to have method `_load'
-- Map258.rxdata : TypeError: class Tone needs to have method `_load'
-- Map259.rxdata : TypeError: class Tone needs to have method `_load'
-- Map260.rxdata : TypeError: class Tone needs to have method `_load'
-- Map261.rxdata : TypeError: class Tone needs to have method `_load'
-- Map262.rxdata : TypeError: class Tone needs to have method `_load'
-- Map263.rxdata : TypeError: class Tone needs to have method `_load'
-- Map264.rxdata : TypeError: class Tone needs to have method `_load'
-- Map265.rxdata : TypeError: class Tone needs to have method `_load'
-- Map266.rxdata : TypeError: class Tone needs to have method `_load'
-- Map267.rxdata : TypeError: class Tone needs to have method `_load'
-- Map268.rxdata : TypeError: class Tone needs to have method `_load'
-- Map269.rxdata : TypeError: class Tone needs to have method `_load'
-- Map270.rxdata : TypeError: class Tone needs to have method `_load'
-- Map271.rxdata : TypeError: class Tone needs to have method `_load'
-- Map272.rxdata : TypeError: class Tone needs to have method `_load'
-- Map273.rxdata : TypeError: class Tone needs to have method `_load'
-- Map274.rxdata : TypeError: class Tone needs to have method `_load'
-- Map275.rxdata : TypeError: class Tone needs to have method `_load'
-- Map276.rxdata : TypeError: class Tone needs to have method `_load'
-- Map277.rxdata : TypeError: class Tone needs to have method `_load'
-- Map278.rxdata : TypeError: class Tone needs to have method `_load'
-- Map279.rxdata : TypeError: class Tone needs to have method `_load'
-- Map281.rxdata : TypeError: class Tone needs to have method `_load'
-- Map282.rxdata : TypeError: class Tone needs to have method `_load'
-- Map283.rxdata : TypeError: class Tone needs to have method `_load'
-- Map284.rxdata : TypeError: class Tone needs to have method `_load'
-- Map285.rxdata : TypeError: class Tone needs to have method `_load'
-- Map286.rxdata : TypeError: class Color needs to have method `_load'
-- Map287.rxdata : TypeError: class Color needs to have method `_load'
-- Map288.rxdata : TypeError: class Tone needs to have method `_load'
-- Map289.rxdata : TypeError: class Tone needs to have method `_load'
-- Map290.rxdata : TypeError: class Tone needs to have method `_load'
-- Map291.rxdata : TypeError: class Tone needs to have method `_load'
-- Map292.rxdata : TypeError: class Tone needs to have method `_load'
-- Map293.rxdata : TypeError: class Tone needs to have method `_load'
-- Map294.rxdata : TypeError: class Tone needs to have method `_load'
-- Map295.rxdata : TypeError: class Tone needs to have method `_load'
-- Map296.rxdata : TypeError: class Tone needs to have method `_load'
-- Map297.rxdata : TypeError: class Tone needs to have method `_load'
-- Map298.rxdata : TypeError: class Tone needs to have method `_load'
-- Map299.rxdata : TypeError: class Tone needs to have method `_load'
-- Map300.rxdata : TypeError: class Tone needs to have method `_load'
-- Map301.rxdata : TypeError: class Color needs to have method `_load'
-- Map302.rxdata : TypeError: class Tone needs to have method `_load'
-- Map303.rxdata : TypeError: class Tone needs to have method `_load'
-- Map304.rxdata : TypeError: class Tone needs to have method `_load'
-- Map305.rxdata : TypeError: class Tone needs to have method `_load'
-- Map306.rxdata : TypeError: class Tone needs to have method `_load'
-- Map307.rxdata : TypeError: class Tone needs to have method `_load'
-- Map308.rxdata : TypeError: class Tone needs to have method `_load'
-- Map309.rxdata : TypeError: class Tone needs to have method `_load'
-- Map310.rxdata : TypeError: class Tone needs to have method `_load'
-- Map311.rxdata : TypeError: class Tone needs to have method `_load'
-- Map312.rxdata : TypeError: class Tone needs to have method `_load'
-- Map313.rxdata : TypeError: class Tone needs to have method `_load'
-- Map314.rxdata : TypeError: class Tone needs to have method `_load'
-- Map315.rxdata : TypeError: class Tone needs to have method `_load'
-- Map316.rxdata : TypeError: class Tone needs to have method `_load'
-- Map317.rxdata : TypeError: class Color needs to have method `_load'
-- Map318.rxdata : TypeError: class Tone needs to have method `_load'
-- Map319.rxdata : TypeError: class Tone needs to have method `_load'
-- Map320.rxdata : TypeError: class Tone needs to have method `_load'
-- Map321.rxdata : TypeError: class Color needs to have method `_load'
-- Map322.rxdata : TypeError: class Tone needs to have method `_load'
-- Map323.rxdata : TypeError: class Tone needs to have method `_load'
-- Map324.rxdata : TypeError: class Tone needs to have method `_load'
-- Map325.rxdata : TypeError: class Tone needs to have method `_load'
-- Map326.rxdata : TypeError: class Tone needs to have method `_load'
-- Map327.rxdata : TypeError: class Tone needs to have method `_load'
-- Map328.rxdata : TypeError: class Tone needs to have method `_load'
-- Map329.rxdata : TypeError: class Tone needs to have method `_load'
-- Map330.rxdata : TypeError: class Tone needs to have method `_load'
-- Map331.rxdata : TypeError: class Tone needs to have method `_load'
-- Map332.rxdata : TypeError: class Tone needs to have method `_load'
-- Map333.rxdata : TypeError: class Color needs to have method `_load'
-- Map334.rxdata : TypeError: class Tone needs to have method `_load'
-- Map335.rxdata : TypeError: class Tone needs to have method `_load'
-- Map336.rxdata : TypeError: class Tone needs to have method `_load'
-- Map337.rxdata : TypeError: class Tone needs to have method `_load'
-- Map338.rxdata : TypeError: class Tone needs to have method `_load'
-- Map339.rxdata : TypeError: class Tone needs to have method `_load'
-- Map340.rxdata : TypeError: class Tone needs to have method `_load'
-- Map341.rxdata : TypeError: class Tone needs to have method `_load'
-- Map342.rxdata : TypeError: class Tone needs to have method `_load'
-- Map343.rxdata : TypeError: class Tone needs to have method `_load'
-- Map344.rxdata : TypeError: class Tone needs to have method `_load'
-- Map345.rxdata : TypeError: class Tone needs to have method `_load'
-- Map346.rxdata : TypeError: class Tone needs to have method `_load'
-- Map347.rxdata : TypeError: class Tone needs to have method `_load'
-- Map348.rxdata : TypeError: class Tone needs to have method `_load'
-- Map349.rxdata : TypeError: class Tone needs to have method `_load'
-- Map350.rxdata : TypeError: class Tone needs to have method `_load'
-- Map351.rxdata : TypeError: class Tone needs to have method `_load'
-- Map352.rxdata : TypeError: class Tone needs to have method `_load'
-- Map353.rxdata : TypeError: class Tone needs to have method `_load'
-- Map354.rxdata : TypeError: class Tone needs to have method `_load'
-- Map355.rxdata : TypeError: class Color needs to have method `_load'
-- Map356.rxdata : TypeError: class Tone needs to have method `_load'
-- Map357.rxdata : TypeError: class Tone needs to have method `_load'
-- Map358.rxdata : TypeError: class Tone needs to have method `_load'
-- Map359.rxdata : TypeError: class Tone needs to have method `_load'
-- Map360.rxdata : TypeError: class Tone needs to have method `_load'
-- Map361.rxdata : TypeError: class Tone needs to have method `_load'
-- Map362.rxdata : TypeError: class Tone needs to have method `_load'
-- Map363.rxdata : TypeError: class Tone needs to have method `_load'
-- Map364.rxdata : TypeError: class Tone needs to have method `_load'
-- Map365.rxdata : TypeError: class Color needs to have method `_load'
-- Map366.rxdata : TypeError: class Color needs to have method `_load'
-- Map367.rxdata : TypeError: class Tone needs to have method `_load'
-- Map368.rxdata : TypeError: class Tone needs to have method `_load'
-- Map369.rxdata : TypeError: class Tone needs to have method `_load'
-- Map370.rxdata : TypeError: class Tone needs to have method `_load'
-- Map371.rxdata : TypeError: class Color needs to have method `_load'
-- Map372.rxdata : TypeError: class Tone needs to have method `_load'
-- Map373.rxdata : TypeError: class Tone needs to have method `_load'
-- Map374.rxdata : TypeError: class Tone needs to have method `_load'
-- Map375.rxdata : TypeError: class Tone needs to have method `_load'
-- Map376.rxdata : TypeError: class Tone needs to have method `_load'
-- Map377.rxdata : TypeError: class Tone needs to have method `_load'
-- Map378.rxdata : TypeError: class Tone needs to have method `_load'
-- Map379.rxdata : TypeError: class Tone needs to have method `_load'
-- Map380.rxdata : TypeError: class Tone needs to have method `_load'
-- Map381.rxdata : TypeError: class Tone needs to have method `_load'
-- Map382.rxdata : TypeError: class Tone needs to have method `_load'
-- Map383.rxdata : TypeError: class Tone needs to have method `_load'
-- Map384.rxdata : TypeError: class Tone needs to have method `_load'
-- Map385.rxdata : TypeError: class Tone needs to have method `_load'
-- Map386.rxdata : TypeError: class Tone needs to have method `_load'
-- Map387.rxdata : TypeError: class Tone needs to have method `_load'
-- Map388.rxdata : TypeError: class Tone needs to have method `_load'
-- Map389.rxdata : TypeError: class Tone needs to have method `_load'
-- Map390.rxdata : TypeError: class Color needs to have method `_load'
-- Map391.rxdata : TypeError: class Tone needs to have method `_load'
-- Map392.rxdata : TypeError: class Tone needs to have method `_load'
-- Map393.rxdata : TypeError: class Tone needs to have method `_load'
-- Map394.rxdata : TypeError: class Tone needs to have method `_load'
-- Map395.rxdata : TypeError: class Tone needs to have method `_load'
-- Map396.rxdata : TypeError: class Tone needs to have method `_load'
-- Map397.rxdata : TypeError: class Tone needs to have method `_load'
-- Map398.rxdata : TypeError: class Tone needs to have method `_load'
-- Map399.rxdata : TypeError: class Tone needs to have method `_load'
-- Map400.rxdata : TypeError: class Tone needs to have method `_load'
-- Map401.rxdata : TypeError: class Tone needs to have method `_load'
-- Map402.rxdata : TypeError: class Tone needs to have method `_load'
-- Map403.rxdata : TypeError: class Tone needs to have method `_load'
-- Map404.rxdata : TypeError: class Tone needs to have method `_load'
-- Map405.rxdata : TypeError: class Tone needs to have method `_load'
-- Map406.rxdata : TypeError: class Tone needs to have method `_load'
-- Map407.rxdata : TypeError: class Tone needs to have method `_load'
-- Map408.rxdata : TypeError: class Tone needs to have method `_load'
-- Map409.rxdata : TypeError: class Tone needs to have method `_load'
-- Map410.rxdata : TypeError: class Tone needs to have method `_load'
-- Map411.rxdata : TypeError: class Tone needs to have method `_load'
-- Map412.rxdata : TypeError: class Tone needs to have method `_load'
-- Map413.rxdata : TypeError: class Tone needs to have method `_load'
-- Map414.rxdata : TypeError: class Tone needs to have method `_load'
-- Map415.rxdata : TypeError: class Tone needs to have method `_load'
-- Map416.rxdata : TypeError: class Tone needs to have method `_load'
-- Map418.rxdata : TypeError: class Tone needs to have method `_load'
-- Map419.rxdata : TypeError: class Tone needs to have method `_load'
-- Map420.rxdata : TypeError: class Tone needs to have method `_load'
-- Map421.rxdata : TypeError: class Tone needs to have method `_load'
-- Map422.rxdata : TypeError: class Tone needs to have method `_load'
-- Map423.rxdata : TypeError: class Tone needs to have method `_load'
-- Map424.rxdata : TypeError: class Tone needs to have method `_load'
-- Map425.rxdata : TypeError: class Tone needs to have method `_load'
-- Map426.rxdata : TypeError: class Tone needs to have method `_load'
-- Map427.rxdata : TypeError: class Tone needs to have method `_load'
-- Map428.rxdata : TypeError: class Tone needs to have method `_load'
-- Map429.rxdata : TypeError: class Color needs to have method `_load'
-- Map430.rxdata : TypeError: class Tone needs to have method `_load'
-- Map431.rxdata : TypeError: class Tone needs to have method `_load'
-- Map432.rxdata : TypeError: class Tone needs to have method `_load'
-- Map433.rxdata : TypeError: class Tone needs to have method `_load'
-- Map434.rxdata : TypeError: class Tone needs to have method `_load'
-- Map437.rxdata : TypeError: class Tone needs to have method `_load'
-- Map438.rxdata : TypeError: class Tone needs to have method `_load'
-- Map439.rxdata : TypeError: class Tone needs to have method `_load'
-- Map440.rxdata : TypeError: class Tone needs to have method `_load'
-- Map441.rxdata : TypeError: class Tone needs to have method `_load'
-- Map442.rxdata : TypeError: class Tone needs to have method `_load'
-- Map443.rxdata : TypeError: class Tone needs to have method `_load'
-- Map444.rxdata : TypeError: class Tone needs to have method `_load'
-- Map445.rxdata : TypeError: class Tone needs to have method `_load'
-- Map446.rxdata : TypeError: class Tone needs to have method `_load'
-- Map447.rxdata : TypeError: class Tone needs to have method `_load'
-- Map449.rxdata : TypeError: class Tone needs to have method `_load'
-- Map450.rxdata : TypeError: class Tone needs to have method `_load'
-- Map451.rxdata : TypeError: class Tone needs to have method `_load'
-- Map452.rxdata : TypeError: class Tone needs to have method `_load'
-- Map453.rxdata : TypeError: class Tone needs to have method `_load'
-- Map454.rxdata : TypeError: class Tone needs to have method `_load'
-- Map455.rxdata : TypeError: class Tone needs to have method `_load'
-- Map456.rxdata : TypeError: class Tone needs to have method `_load'
-- Map457.rxdata : TypeError: class Tone needs to have method `_load'
-- Map458.rxdata : TypeError: class Tone needs to have method `_load'
-- Map459.rxdata : TypeError: class Tone needs to have method `_load'
-- Map460.rxdata : TypeError: class Tone needs to have method `_load'
-- Map461.rxdata : TypeError: class Tone needs to have method `_load'
-- Map462.rxdata : TypeError: class Tone needs to have method `_load'
-- Map463.rxdata : TypeError: class Tone needs to have method `_load'
-- Map464.rxdata : TypeError: class Color needs to have method `_load'
-- Map465.rxdata : TypeError: class Tone needs to have method `_load'
-- Map466.rxdata : TypeError: class Tone needs to have method `_load'
-- Map467.rxdata : TypeError: class Tone needs to have method `_load'
-- Map468.rxdata : TypeError: class Tone needs to have method `_load'
-- Map469.rxdata : TypeError: class Tone needs to have method `_load'
-- Map470.rxdata : Encoding::CompatibilityError: incompatible encoding regexp match (UTF-8 regexp with ASCII-8BIT string)
-- Map471.rxdata : TypeError: class Tone needs to have method `_load'
-- Map472.rxdata : TypeError: class Tone needs to have method `_load'
-- Map473.rxdata : TypeError: class Tone needs to have method `_load'
-- Map474.rxdata : TypeError: class Tone needs to have method `_load'
-- Map475.rxdata : TypeError: class Tone needs to have method `_load'
-- Map476.rxdata : TypeError: class Tone needs to have method `_load'
-- Map477.rxdata : TypeError: class Tone needs to have method `_load'
-- Map478.rxdata : TypeError: class Tone needs to have method `_load'
-- Map479.rxdata : TypeError: class Tone needs to have method `_load'
-- Map480.rxdata : TypeError: class Color needs to have method `_load'
-- Map481.rxdata : TypeError: class Tone needs to have method `_load'
-- Map482.rxdata : TypeError: class Tone needs to have method `_load'
-- Map483.rxdata : TypeError: class Tone needs to have method `_load'
-- Map484.rxdata : TypeError: class Tone needs to have method `_load'
-- Map485.rxdata : TypeError: class Tone needs to have method `_load'
-- Map486.rxdata : TypeError: class Tone needs to have method `_load'
-- Map487.rxdata : TypeError: class Tone needs to have method `_load'
-- Map488.rxdata : TypeError: class Tone needs to have method `_load'
-- Map490.rxdata : TypeError: class Tone needs to have method `_load'
-- Map491.rxdata : TypeError: class Tone needs to have method `_load'
-- Map492.rxdata : TypeError: class Tone needs to have method `_load'
-- Map493.rxdata : TypeError: class Tone needs to have method `_load'
-- Map494.rxdata : TypeError: class Tone needs to have method `_load'
-- Map495.rxdata : TypeError: class Tone needs to have method `_load'
-- Map496.rxdata : TypeError: class Color needs to have method `_load'
-- Map497.rxdata : TypeError: class Tone needs to have method `_load'
-- Map498.rxdata : TypeError: class Tone needs to have method `_load'
-- Map499.rxdata : TypeError: class Tone needs to have method `_load'
-- Map500.rxdata : TypeError: class Tone needs to have method `_load'
-- Map501.rxdata : TypeError: class Tone needs to have method `_load'
-- Map502.rxdata : TypeError: class Tone needs to have method `_load'
-- Map503.rxdata : TypeError: class Tone needs to have method `_load'
-- Map504.rxdata : TypeError: class Tone needs to have method `_load'
-- Map505.rxdata : TypeError: class Tone needs to have method `_load'
-- Map506.rxdata : TypeError: class Tone needs to have method `_load'
-- Map507.rxdata : TypeError: class Tone needs to have method `_load'
-- CommonEvents.rxdata : TypeError: class Color needs to have method `_load'
 
 ## Limites
 - Static extraction only; game events are not executed.
