@@ -186,3 +186,8 @@ Le premier staging de 1 173 ressources est conservé comme source de travail. Le
 Lors de cette reclassification, une ancienne copie miroir n'est retirée de son ancien emplacement qu'après copie et vérification SHA-256 à la nouvelle destination. Les originaux sous `assets/` ne sont jamais déplacés ni supprimés. Le manifeste général indique la classification de chaque fichier Royal.
 
 Le workflow de synchronisation lance maintenant l'audit d'intégrité après la copie. Il vérifie la présence des sources, des copies et l'identité des empreintes SHA-256. Cela corrige l'absence de Royal dans l'inventaire général, sans pour autant certifier que le staging initial couvre tous les écrans du jeu.
+
+
+## 11. Extension de l'exclusion titre / démarrage
+
+La règle de classement du miroir bibliothèque reconnaît aussi les noms `Titulo` et `InicioVideo`, en plus des noms `title` / `titlescreen`. Les fichiers `Titulo.PNG` et `InicioVideo.PNG` sont archivés sous `bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-titre/`. Les originaux du staging ne sont pas modifiés.
