@@ -7,6 +7,11 @@ on:
         description: "Lien MediaFire de la page de téléchargement ou lien direct vers le ZIP valide de Pokémon Royal"
         required: true
         type: string
+      analysis_only:
+        description: "Analyser les scripts sans réextraire ni modifier le staging des ressources"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -176,6 +181,7 @@ jobs:
           retention-days: 30
 
       - name: Extract and catalogue interface resources
+        if: ${{ inputs.analysis_only != true }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -266,6 +272,7 @@ jobs:
           PY
 
       - name: Commit extracted interface candidates
+        if: ${{ inputs.analysis_only != true }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
