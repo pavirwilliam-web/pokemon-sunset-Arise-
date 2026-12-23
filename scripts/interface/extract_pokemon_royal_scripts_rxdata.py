@@ -43,7 +43,7 @@ class Reader:
             return c + 5
         if c > 0:
             raw = self.take(c)
-            return int.from_bytes(raw + (b"\x00" if raw[-1] < 128 else b"\xff"), "little", signed=True)
+            return int.from_bytes(raw, "little", signed=False)
         raw = self.take(-c)
         return int.from_bytes(raw + (b"\xff" if raw[-1] >= 128 else b"\x00"), "little", signed=True)
 
