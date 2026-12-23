@@ -17,7 +17,7 @@ Les deux bibliothèques doivent contribuer à la sélection active :
 | Pokémon Z — `interface/Battlebacks` | 149 | 50 fonds `battlebg*`, 50 plateformes joueur `playerbase*`, 49 plateformes adversaire `enemybase*` |
 | Re:Union DX — `Graphics/Battlebacks` | 154 | 36 fonds `*_bg`, 94 couches `*_base0/*_base1`, 24 panneaux `*_message` |
 | Re:Union DX EBDX — `Battlebacks/base` | 4 | textures de plateforme : Concrete, Dirt, Puddle, Water |
-| Re:Union DX EBDX — `Battlebacks/battlebg` | 26 | fonds EBDX, dont 1 Teracristal exclu |
+| Re:Union DX EBDX — `Battlebacks/battlebg` | 26 | fonds EBDX, dont `Teracristal.png` réaffecté aux antres de Méga Férox |
 | Re:Union DX EBDX — `Battlebacks/elements` | 69 | éléments de décor et effets environnementaux |
 
 Les totaux sont des fichiers directement présents dans chacun des dossiers listés, pas une mesure de ressources uniques après déduplication. Le dossier `unused` présent dans Battlebacks Re:Union DX n'est pas inclus dans les 154 fichiers du dossier racine.
@@ -29,8 +29,12 @@ Les totaux sont des fichiers directement présents dans chacun des dossiers list
 3. Garder les variantes de moment de journée (jour, soir, nuit) comme variantes distinctes, sans supposer qu'elles sont interchangeables.
 4. Les panneaux `*_message` sont des éléments de présentation du combat, pas des fonds de terrain.
 5. Les éléments EBDX (`elements/`) sont des couches décoratives/effets à évaluer séparément ; ils ne doivent pas être fusionnés automatiquement au fond.
-6. Exclure `Teracristal.png` de toute sélection active. L'original peut rester archivé, marqué exclu.
+6. Conserver `Teracristal.png` comme ressource réutilisable : il servira de base visuelle à des antres de Méga Férox, inspirés des antres de Zelda. Le joueur pourra accéder à ces antres depuis cette structure/ce point d'accès. Dans le jeu, utiliser une copie adaptée sous un nom propre à Sunset Arise, par exemple `antre-mega-ferox.png` ; ne jamais afficher le nom source « Teracristal ». L'original reste intact dans l'archive.
 7. Aucune conversion ni modification destructive des fichiers sources n'est autorisée.
+
+## Antres de Méga Férox
+
+`assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Teracristal.png` est réaffecté à un usage original : servir de base visuelle à des antres de Méga Férox, avec une logique d'accès inspirée des antres de Zelda. Il ne s'agit pas d'ajouter une mécanique Teracristal. Le visuel sera repris sous un nom interne au jeu (ex. `antre-mega-ferox.png`) et pourra servir de point d'accès/entrée vers ces antres. La copie adaptée pourra être retravaillée pour correspondre à l'identité de Sunset Arise, tandis que l'original est conservé sans modification.
 
 ## Contrat d'adaptation Phaser
 
