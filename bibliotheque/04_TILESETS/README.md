@@ -1,3 +1,13 @@
 # Dossier de bibliothèque
 
 Emplacement réservé aux ressources de cette catégorie. Déposer uniquement les fichiers validés, avec provenance, crédits, dimensions, format et compatibilité documentés. Les animations restent intégrées au dossier de la ressource à laquelle elles appartiennent. Ne pas dupliquer les fichiers entre catégories.
+
+
+## Environnements de combat
+
+Les fonds et sols de combat sont classés séparément des tilesets de monde et des effets visuels :
+
+- [Collection des 401 fonds et sols de combat](fichiers/environnements-combat/README.md)
+- [Manifeste physique détaillé](ENVIRONNEMENTS_COMBAT_IMPORT.json)
+
+Le lot importé comprend 149 fichiers Pokémon Z, 154 Battlebacks Re:Union DX hors `unused/`, et 98 PNG EBDX Battlebacks. Le GIF `Test.gif` reste hors bibliothèque comme fichier de test. Les originaux sont conservés sous `assets/`.
