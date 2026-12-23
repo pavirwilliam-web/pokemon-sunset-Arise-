@@ -1,5 +1,7 @@
 # Classement des environnements de combat — Pokémon Sunset Arise
 
+> **Mise à jour du 24 décembre 2026 — classement physique :** les environnements de combat ne sont pas des ressources d'interface. Les copies binaires ont été retirées de `03_INTERFACE/fichiers/` et leur emplacement canonique est désormais `bibliotheque/04_TILESETS/fichiers/environnements-combat/`. Le lot retenu comprend **401 fichiers** : 149 Pokémon Z, 154 Re:Union DX Essentials et 98 PNG EBDX. Le seul fichier supplémentaire du relevé historique de 402 entrées est `Test.gif`, exclu comme animation de test. Le manifeste faisant foi est [`04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json`](../../../04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json). Ce dossier conserve les anciens rapports comme historique ; il ne contient plus les copies physiques actives.
+
 Date : 23 décembre 2026
 
 ## Règle de classement
