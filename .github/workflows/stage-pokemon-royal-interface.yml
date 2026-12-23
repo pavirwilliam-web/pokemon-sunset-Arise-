@@ -1,22 +1,27 @@
 name: Stage Pokemon Royal interface resources
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage-pokemon-royal-interface.yml"
   workflow_dispatch:
     inputs:
       source_url:
         description: "Lien MediaFire de Pokémon Royal ou lien direct vers le ZIP"
-        required: true
+        required: false
+        default: "https://download2338.mediafire.com/74vrc3vd4uzgFfJOBnoBtNARdugGHCJ9CModdWJ2VACpSNF1bEggijy9Yw8RNrXC9eD7fOOIo1iOPIr8QoprMtaeBpPplgDJlNMxtC3sd54vn2Vi970u19T8qBGBuMPp04DUmloOfsMJtXT9XXpEn1fYViB_VIxJakBy5vXstUPeAA/zut30oyzihsckvn/Pokemon+Royal+v0.1.14.zip"
         type: string
 
 permissions:
   contents: write
 
 concurrency:
-  group: pokemon-royal-interface-stage
+  group: pokemon-royal-interface-extraction
   cancel-in-progress: false
 
 jobs:
-  stage:
+  extract:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,168 +29,147 @@ jobs:
         with:
           ref: main
 
-      - name: Resolve download page and download archive
+      - name: Download and verify Pokémon Royal archive
         env:
-          SOURCE_URL: ${{ inputs.source_url }}
+          SOURCE_URL: ${{ inputs.source_url || 'https://download2338.mediafire.com/74vrc3vd4uzgFfJOBnoBtNARdugGHCJ9CModdWJ2VACpSNF1bEggijy9Yw8RNrXC9eD7fOOIo1iOPIr8QoprMtaeBpPplgDJlNMxtC3sd54vn2Vi970u19T8qBGBuMPp04DUmloOfsMJtXT9XXpEn1fYViB_VIxJakBy5vXstUPeAA/zut30oyzihsckvn/Pokemon+Royal+v0.1.14.zip' }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_URL" == https://* ]] || { echo "Le lien source doit utiliser HTTPS."; exit 1; }
           mkdir -p /tmp/pokemon-royal
-          if [[ "$SOURCE_URL" == *.zip || "$SOURCE_URL" == *download* ]]; then
-            DOWNLOAD_URL="$SOURCE_URL"
-          else
-            curl --fail --location --retry 3 --retry-delay 2 --max-filesize 20971520 \
-              "$SOURCE_URL" -o /tmp/pokemon-royal/download-page.html
-            DOWNLOAD_URL="$(python - <<'PY'
-          from html.parser import HTMLParser
-          from pathlib import Path
-          class Parser(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.url = None
-              def handle_starttag(self, tag, attrs):
-                  a = dict(attrs)
-                  if tag == "a" and a.get("id") == "downloadButton":
-                      self.url = a.get("href")
-          p = Parser()
-          p.feed(Path("/tmp/pokemon-royal/download-page.html").read_text(errors="replace"))
-          if not p.url or not p.url.startswith("https://"):
-              raise SystemExit("Lien direct MediaFire introuvable sur la page. Arrêt sans modifier le dépôt.")
-          print(p.url)
-          PY
-          )"
-          fi
-          echo "Téléchargement de l'archive depuis le serveur GitHub Actions."
-          curl --fail --location --retry 3 --retry-delay 2 --max-filesize 2147483648 \
-            "$DOWNLOAD_URL" -o /tmp/pokemon-royal/source.zip
+          curl --fail --location --retry 3 --retry-delay 2 --max-filesize 2147483648 "$SOURCE_URL" -o /tmp/pokemon-royal/source.zip
           python - <<'PY'
           import zipfile
           from pathlib import Path
-          p = Path("/tmp/pokemon-royal/source.zip")
+          p=Path("/tmp/pokemon-royal/source.zip")
           if not zipfile.is_zipfile(p):
-              raise SystemExit("Le téléchargement obtenu n'est pas une archive ZIP valide.")
+              raise SystemExit("Le téléchargement n'est pas un ZIP valide.")
           with zipfile.ZipFile(p) as z:
-              bad = z.testzip()
-              if bad:
-                  raise SystemExit(f"Archive ZIP endommagée : {bad}")
+              bad=z.testzip()
+              if bad: raise SystemExit(f"Archive ZIP endommagée: {bad}")
+              names=z.namelist()
+              if not any(n.lower().endswith("/game.rgssad") or n.lower()=="game.rgssad" for n in names):
+                  raise SystemExit("Game.rgssad absent de l'archive.")
+          print(f"ZIP valide; {len(names)} entrées.")
           PY
-          SHA256="$(sha256sum /tmp/pokemon-royal/source.zip | cut -d ' ' -f 1)"
-          echo "SOURCE_SHA256=$SHA256" >> "$GITHUB_ENV"
-          echo "RESOLVED_SOURCE_URL=$DOWNLOAD_URL" >> "$GITHUB_ENV"
-          echo "Archive téléchargée et contrôlée. SHA-256 calculé automatiquement : $SHA256"
+          sha256sum /tmp/pokemon-royal/source.zip | tee /tmp/pokemon-royal/source.zip.sha256
 
-      - name: Extract interface-only candidate files
-        env:
-          SOURCE_URL: ${{ inputs.source_url }}
-          SOURCE_SHA256: ${{ env.SOURCE_SHA256 }}
-          RESOLVED_SOURCE_URL: ${{ env.RESOLVED_SOURCE_URL }}
+      - name: Extract the encrypted RGSSAD archive
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pokemon-royal/package /tmp/pokemon-royal/decrypted
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          z=zipfile.ZipFile("/tmp/pokemon-royal/source.zip")
+          matches=[n for n in z.namelist() if n.lower().endswith("/game.rgssad") or n.lower()=="game.rgssad"]
+          if len(matches)!=1: raise SystemExit(f"Nombre inattendu de Game.rgssad: {len(matches)}")
+          target=Path("/tmp/pokemon-royal/package/Game.rgssad")
+          with z.open(matches[0]) as src, target.open("wb") as dst:
+              while True:
+                  block=src.read(1024*1024)
+                  if not block: break
+                  dst.write(block)
+          print(f"Archive interne copiée: {matches[0]} ({target.stat().st_size} octets)")
+          PY
+          curl --fail --location --retry 3 "https://github.com/uuksu/RPGMakerDecrypter/releases/download/v3.0.4/RPGMakerDecrypter-cli" -o /tmp/pokemon-royal/RPGMakerDecrypter-cli
+          chmod +x /tmp/pokemon-royal/RPGMakerDecrypter-cli
+          /tmp/pokemon-royal/RPGMakerDecrypter-cli /tmp/pokemon-royal/package/Game.rgssad --recreate-project --output=/tmp/pokemon-royal/decrypted
+
+      - name: Extract and catalogue interface resources
         run: |
           set -euo pipefail
           python - <<'PY'
-          import hashlib, json, os, shutil, zipfile
-          from urllib.parse import urlsplit, urlunsplit
+          import hashlib, json, shutil
           from pathlib import Path, PurePosixPath
-
-          archive = Path("/tmp/pokemon-royal/source.zip")
-          stage = Path("assets/ui/pokemon-royal/staging")
-          mirror = Path("bibliotheque/03_INTERFACE/fichiers/pokemon-royal/staging")
+          from urllib.parse import urlsplit
+          import os, zipfile
+          
+          root=Path("/tmp/pokemon-royal/decrypted")
+          stage=Path("assets/ui/pokemon-royal/extracted-staging")
+          mirror=Path("bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging")
           if stage.exists() or mirror.exists():
-              raise SystemExit("Le dossier de staging existe déjà : aucun écrasement autorisé.")
+              raise SystemExit("Le dossier extracted-staging existe déjà: arrêt sans écrasement.")
+          if not root.exists():
+              raise SystemExit("Le déchiffrement n'a produit aucun dossier de sortie.")
+          
+          wanted={"pictures","windowskins","transitions","icons","animations"}
+          graphics_dirs=[p for p in root.rglob("*") if p.is_dir() and p.name.lower()=="graphics"]
+          fonts_dirs=[p for p in root.rglob("*") if p.is_dir() and p.name.lower()=="fonts"]
+          if not graphics_dirs:
+              raise SystemExit("Aucun dossier Graphics n'a été reconstitué depuis Game.rgssad.")
+          
           stage.mkdir(parents=True)
           mirror.mkdir(parents=True)
-
-          wanted = {
-              ("graphics", "pictures"): "Graphics/Pictures",
-              ("graphics", "windowskins"): "Graphics/Windowskins",
-              ("graphics", "transitions"): "Graphics/Transitions",
-              ("graphics", "icons"): "Graphics/Icons",
-              ("graphics", "animations"): "Graphics/Animations",
-              ("fonts",): "Fonts",
+          files=[]
+          skipped=[]
+          seen=set()
+          
+          def copy_file(src, rel, family):
+              rel=PurePosixPath(rel)
+              if any("title" in part.lower() or "titlescreen" in part.lower() for part in rel.parts):
+                  skipped.append({"path":src.as_posix(),"reason":"title_screen_excluded"})
+                  return
+              key=rel.as_posix().lower()
+              if key in seen:
+                  skipped.append({"path":src.as_posix(),"reason":"duplicate_case_insensitive"})
+                  return
+              seen.add(key)
+              dst=stage.joinpath(*rel.parts)
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(src,dst)
+              digest=hashlib.sha256(dst.read_bytes()).hexdigest()
+              mirror_dst=mirror.joinpath(*rel.parts)
+              mirror_dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(dst,mirror_dst)
+              if hashlib.sha256(mirror_dst.read_bytes()).hexdigest()!=digest:
+                  raise SystemExit(f"SHA-256 différent dans le miroir: {mirror_dst}")
+              files.append({"source_path":str(src.relative_to(root)),"staged_path":str(dst),"library_path":str(mirror_dst),"family":family,"size":dst.stat().st_size,"sha256":digest})
+          
+          for gd in graphics_dirs:
+              for family in wanted:
+                  folder=next((p for p in gd.iterdir() if p.is_dir() and p.name.lower()==family),None)
+                  if folder:
+                      for src in sorted(p for p in folder.rglob("*") if p.is_file()):
+                          rel=PurePosixPath("Graphics",folder.name,*src.relative_to(folder).parts)
+                          copy_file(src,rel,f"Graphics/{folder.name}")
+          for fd in fonts_dirs:
+              for src in sorted(p for p in fd.rglob("*") if p.is_file()):
+                  rel=PurePosixPath("Fonts",*src.relative_to(fd).parts)
+                  copy_file(src,rel,"Fonts")
+          
+          if not files:
+              raise SystemExit("Aucun fichier graphique d'interface n'a été extrait; aucune promotion effectuée.")
+          
+          evolution=[f for f in files if any(k in f["source_path"].lower() for k in ("evol","mega","dynamax","formchange","form_change"))]
+          manifest={
+            "source_project":"Pokémon Royal",
+            "creator":"Skyflyer / Sky Fangames",
+            "source_archive_sha256":Path("/tmp/pokemon-royal/source.zip.sha256").read_text().split()[0],
+            "decryption_tool":"uuksu/RPGMakerDecrypter v3.0.4 (MIT)",
+            "mode":"decrypted_interface_staging_only_no_replacement",
+            "scope":["Graphics/Pictures","Graphics/Windowskins","Graphics/Transitions","Graphics/Icons","Graphics/Animations","Fonts"],
+            "title_screen_excluded":True,
+            "file_count":len(files),
+            "files":files,
+            "evolution_related_filename_matches":evolution,
+            "excluded_or_duplicate_entries":skipped,
+            "graphics_directories_found":[str(p.relative_to(root)) for p in graphics_dirs],
+            "fonts_directories_found":[str(p.relative_to(root)) for p in fonts_dirs]
           }
-          allowed = []
-          rejected = []
-          seen = set()
-
-          with zipfile.ZipFile(archive) as zf:
-              for info in zf.infolist():
-                  if info.is_dir():
-                      continue
-                  raw = info.filename.replace("\\", "/")
-                  path = PurePosixPath(raw)
-                  if path.is_absolute() or ".." in path.parts:
-                      rejected.append({"path": raw, "reason": "unsafe_path"})
-                      continue
-                  parts = list(path.parts)
-                  lower = [p.lower() for p in parts]
-                  selected = None
-                  for key, canonical in wanted.items():
-                      for i in range(len(parts) - len(key) + 1):
-                          if tuple(lower[i:i+len(key)]) == key:
-                              selected = (canonical, parts[i+len(key):])
-                              break
-                      if selected:
-                          break
-                  if not selected or not selected[1]:
-                      rejected.append({"path": raw, "reason": "outside_interface_scope"})
-                      continue
-                  canonical, tail = selected
-                  interface_path = "/".join([canonical, *tail]).lower()
-                  if "title" in interface_path or "titlescreen" in interface_path:
-                      rejected.append({"path": raw, "reason": "excluded_title_screen"})
-                      continue
-                  relative = PurePosixPath(canonical, *tail)
-                  rel = relative.as_posix()
-                  if rel in seen:
-                      raise SystemExit(f"Chemin dupliqué dans l'archive : {rel}")
-                  seen.add(rel)
-                  target = stage.joinpath(*relative.parts)
-                  target.parent.mkdir(parents=True, exist_ok=True)
-                  with zf.open(info) as src, target.open("xb") as dst:
-                      shutil.copyfileobj(src, dst)
-                  digest = hashlib.sha256(target.read_bytes()).hexdigest()
-                  allowed.append({"source_path": raw, "staged_path": str(target), "library_path": str(mirror.joinpath(*relative.parts)), "size": target.stat().st_size, "sha256": digest})
-
-          if not allowed:
-              raise SystemExit("Aucune ressource d'interface reconnue dans l'archive.")
-          for item in allowed:
-              source = Path(item["staged_path"])
-              destination = mirror / PurePosixPath(item["staged_path"]).relative_to(stage)
-              destination.parent.mkdir(parents=True, exist_ok=True)
-              shutil.copy2(source, destination)
-              if hashlib.sha256(source.read_bytes()).hexdigest() != hashlib.sha256(destination.read_bytes()).hexdigest():
-                  raise SystemExit(f"Échec de vérification du miroir : {destination}")
-
-          manifest = {
-              "source_project": "Pokémon Royal",
-              "creator": "Skyflyer / Sky Fangames",
-              "source_url": urlunsplit((*urlsplit(os.environ["RESOLVED_SOURCE_URL"])[:3], "", "")),
-              "source_archive_sha256": os.environ["SOURCE_SHA256"].lower(),
-              "permission_attested_by_import_requester": True,
-              "scope": ["Graphics/Pictures (excluding title screen)", "Graphics/Windowskins", "Graphics/Transitions", "Graphics/Icons", "Graphics/Animations", "Fonts"],
-              "mode": "staging_only_no_replacement",
-              "files": allowed,
-              "excluded_archive_entries": rejected,
-              "file_count": len(allowed)
-          }
-          (stage / "POKEMON_ROYAL_INTERFACE_MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-          (stage / "README.md").write_text(
-              "# Pokémon Royal — ressources d'interface candidates\n\n"
-              "Fichiers extraits de l'archive fournie, limités aux dossiers Pictures (hors écran titre), Windowskins, Transitions, Icons, Animations et Fonts. "
-              "Ils sont conservés en staging et ne remplacent aucune interface existante.\n\n"
-              f"- Créateur : Skyflyer / Sky Fangames\n- Archive SHA-256 : {manifest['source_archive_sha256']}\n"
-              f"- Fichiers copiés : {len(allowed)}\n- Autorisation : confirmée par le demandeur\n- Écran titre : exclu\n",
-              encoding="utf-8"
-          )
-          print(f"Fichiers d'interface candidats : {len(allowed)}")
-          print(f"Entrées d'archive ignorées : {len(rejected)}")
+          (stage/"POKEMON_ROYAL_INTERFACE_MANIFEST.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+          (stage/"README.md").write_text("# Pokémon Royal — interfaces extraites de Game.rgssad\n\nRessources graphiques déchiffrées depuis l'archive du jeu. Staging uniquement : aucune ancienne interface n'a été supprimée ni remplacée.\n\n- Fichiers : "+str(len(files))+"\n- Correspondances de noms liées aux évolutions/formes : "+str(len(evolution))+"\n- Écran titre exclu.\n",encoding="utf-8")
+          print(f"Ressources interface copiées et SHA-256 vérifiées: {len(files)}")
+          print(f"Fichiers aux noms liés aux évolutions/formes: {len(evolution)}")
+          print("Familles: "+", ".join(sorted({f["family"] for f in files})))
           PY
 
-      - name: Commit staged candidates
+      - name: Commit extracted interface candidates
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ui/pokemon-royal/staging bibliotheque/03_INTERFACE/fichiers/pokemon-royal/staging
-          git diff --cached --quiet && { echo "Aucun nouveau fichier à committer."; exit 1; }
-          git commit -m "Stage Pokémon Royal interface candidates"
+          git add assets/ui/pokemon-royal/extracted-staging bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging
+          git diff --cached --quiet && { echo "Aucun nouveau fichier extrait."; exit 1; }
+          git commit -m "Extract Pokémon Royal encrypted interface resources"
+          git pull --rebase origin main
           git push origin HEAD:main
