@@ -34,7 +34,8 @@ def main() -> None:
                if not (SOURCE / name).is_file()
                and not (DEST / f"mega_sprite_{i:02d}.gif").is_file()]
     if missing:
-        raise SystemExit("Missing owner-provided GIFs in incoming/mega-gifs/: " + ", ".join(missing))
+        print("Waiting for the complete owner-provided GIF set; still missing: " + ", ".join(missing))
+        return
     DEST.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
