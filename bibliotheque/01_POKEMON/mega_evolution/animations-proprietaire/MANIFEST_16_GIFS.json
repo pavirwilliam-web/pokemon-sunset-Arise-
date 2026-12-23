@@ -1,0 +1,192 @@
+{
+  "title": "Registre des 16 GIF animés Méga fournis par le propriétaire",
+  "date": "2026-12-23",
+  "source_folder": "assets/pokemon/battle/mega/animated/",
+  "library_folder": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/",
+  "count": 16,
+  "verification": "Pour chaque fichier, le SHA Git du blob copié dans la bibliothèque est identique au SHA Git du fichier source ; les tailles correspondent aux métadonnées GitHub.",
+  "notes": [
+    "Copie binaire à l'identique ; aucune conversion ni écrasement des originaux.",
+    "Les noms IMG_1950.gif à IMG_1965.gif sont conservés.",
+    "Les identifications Pokémon, vues et variantes proviennent des confirmations du propriétaire.",
+    "Cette intégration à la bibliothèque ne signifie pas que les ressources sont déjà intégrées au moteur du jeu."
+  ],
+  "files": [
+    {
+      "file": "IMG_1950.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1950.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1950.gif",
+      "size_bytes": 41105,
+      "git_blob_sha": "3ec354db294e289c18eba11714c2eb93a99d8952",
+      "pokemon": "Méga-Ohmassacre",
+      "view": "face",
+      "variant": "normal",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1951.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1951.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1951.gif",
+      "size_bytes": 92379,
+      "git_blob_sha": "8a7876a22727d83ea62a267a25b2048dc2a02791",
+      "pokemon": "Méga-Ohmassacre",
+      "view": "dos",
+      "variant": "normal",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1952.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1952.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1952.gif",
+      "size_bytes": 41105,
+      "git_blob_sha": "5f463e217a6db71423e48bc2446de542e0eba59a",
+      "pokemon": "Méga-Ohmassacre",
+      "view": "face",
+      "variant": "shiny",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1953.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1953.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1953.gif",
+      "size_bytes": 92379,
+      "git_blob_sha": "5bdc1ded76245a12ceff47fd604df05b91a371fa",
+      "pokemon": "Méga-Ohmassacre",
+      "view": "dos",
+      "variant": "shiny",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1954.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1954.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1954.gif",
+      "size_bytes": 22905,
+      "git_blob_sha": "5965003b2255796bd1b15804118f7539863fff17",
+      "pokemon": "Méga-Brutalibré",
+      "view": "face",
+      "variant": "normal",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1955.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1955.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1955.gif",
+      "size_bytes": 18478,
+      "git_blob_sha": "91758aebc55ce8d8748f039aa2475ad870bfc8d4",
+      "pokemon": "Méga-Brutalibré",
+      "view": "dos",
+      "variant": "normal",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1956.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1956.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1956.gif",
+      "size_bytes": 18576,
+      "git_blob_sha": "f0126a7ffc86c44cb3525cf689eef08aacf4f21b",
+      "pokemon": "Méga-Brutalibré",
+      "view": "dos",
+      "variant": "shiny",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1957.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1957.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1957.gif",
+      "size_bytes": 43504,
+      "git_blob_sha": "8e004effc2855cd9add2bc63cd7c7d37b87ec324",
+      "pokemon": "Méga-Draïeul",
+      "view": "face",
+      "variant": "normal",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1958.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1958.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1958.gif",
+      "size_bytes": 12923,
+      "git_blob_sha": "bf1eca5de94e7e603d11d24d5c21ea887348737d",
+      "pokemon": "Méga-Draïeul",
+      "view": "dos",
+      "variant": "normal",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1959.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1959.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1959.gif",
+      "size_bytes": 43714,
+      "git_blob_sha": "540f6c4e510104d9739912ec9f5f3501b3f76e27",
+      "pokemon": "Méga-Draïeul",
+      "view": "face",
+      "variant": "shiny",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1960.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1960.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1960.gif",
+      "size_bytes": 12923,
+      "git_blob_sha": "916d37e2d194b98a402dae707da1e3f6264782f0",
+      "pokemon": "Méga-Draïeul",
+      "view": "dos",
+      "variant": "shiny",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1961.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1961.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1961.gif",
+      "size_bytes": 112213,
+      "git_blob_sha": "cdeb941b447e8de412a128ad9e01ae9d0c70b4de",
+      "pokemon": "Méga-Floette",
+      "view": "face",
+      "variant": "normal",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1962.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1962.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1962.gif",
+      "size_bytes": 27978,
+      "git_blob_sha": "fbf13e3fb15f674ffb7cc78fc4e8636da1a0e57f",
+      "pokemon": "Méga-Floette",
+      "view": "dos",
+      "variant": "normal",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1963.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1963.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1963.gif",
+      "size_bytes": 113062,
+      "git_blob_sha": "9b3b959e677cba7a57d89c97f8bc5130fe9608b8",
+      "pokemon": "Méga-Floette",
+      "view": "face",
+      "variant": "shiny",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1964.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1964.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1964.gif",
+      "size_bytes": 28168,
+      "git_blob_sha": "52e5f2d6180ec2c0321bebe1c67d86d5d1d1cab6",
+      "pokemon": "Méga-Floette",
+      "view": "dos",
+      "variant": "shiny",
+      "binary_copy_verified": true
+    },
+    {
+      "file": "IMG_1965.gif",
+      "source": "assets/pokemon/battle/mega/animated/IMG_1965.gif",
+      "destination": "bibliotheque/01_POKEMON/mega_evolution/animations-proprietaire/IMG_1965.gif",
+      "size_bytes": 22895,
+      "git_blob_sha": "064c5a2c531924d7eda319f55314d289b52cd3ad",
+      "pokemon": "Méga-Brutalibré",
+      "view": "face",
+      "variant": "shiny",
+      "binary_copy_verified": true
+    }
+  ]
+}
