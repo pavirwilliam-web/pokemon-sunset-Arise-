@@ -153,3 +153,8 @@ Les ancres, échelles, profondeurs et positions doivent être stockées dans le 
 5. Évaluer séparément les 4 textures EBDX `base/`, les 24 fonds PNG EBDX, et les 69 éléments EBDX avant d'établir des compositions actives.
 
 Cette matrice ne constitue pas encore une sélection finale de fonds : elle décrit les correspondances de fichiers réellement présentes et les vérifications restantes.
+
+
+## Observation visuelle comparative de base0/base1
+
+Les aperçus de quatre paires (`cave1`, `field`, `forest`, `indoor1`) montrent une différence cohérente : `base0` présente généralement une forme plus haute/profonde ou une bordure arrière plus marquée, tandis que `base1` présente une plateforme plus basse/plus aplatie au premier plan. Cela suggère un ordre **arrière/lointain (`base0`) puis avant/proche (`base1`)** pour la composition visuelle. Cette observation ne suffit toutefois pas à affirmer que `base0` = adversaire et `base1` = joueur dans le moteur d'origine. Le mapping de gameplay reste donc neutre jusqu'à vérification des règles EBDX/Essentials ou d'une scène de combat source.
