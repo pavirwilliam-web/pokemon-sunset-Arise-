@@ -1,3 +1,7 @@
+# Inventaire historique des ressources d'interface Galar/Montblanc
+
+> **Statut depuis le 24 décembre 2026 :** Galar/Montblanc n'est plus la référence principale de l'interface. Pokémon Royal a pris cette place. Les 122 ressources recensées ici restent conservées comme réserve et ne peuvent compléter Royal que lorsqu'un élément UI nécessaire est absent de Royal.
+
 # Inventaire des ressources d'interface Galar retenues
 
 Les ressources binaires sont conservées dans `assets/ui/galar/montmoguri/`. Cette page sert de registre de bibliothèque et évite de dupliquer les fichiers.
