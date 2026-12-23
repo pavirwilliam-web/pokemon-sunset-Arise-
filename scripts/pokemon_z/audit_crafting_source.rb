@@ -50,11 +50,52 @@ entries.each do |entry|
   end
 end
 
+# Extract actionable runtime evidence from the dedicated Crafteo script without publishing the raw Scripts.rxdata.
+craft_entry = entries.find { |entry| entry.is_a?(Array) && entry[1].to_s.downcase == "crafteo" }
+craft_code = nil
+craft_runtime_methods = {}
+craft_item_refs = []
+if craft_entry && craft_entry[2].is_a?(String)
+  craft_code = begin
+    Zlib::Inflate.inflate(craft_entry[2])
+  rescue Zlib::Error
+    craft_entry[2]
+  end
+  craft_lines = craft_code.to_s.force_encoding("UTF-8").scrub.split("\n")
+  active_method = nil
+  evidence_pattern = /PBItems::|pbQuantity|pbDeleteItem|pbStoreItem|pbReceiveItem|pbHasItem|pbMessage|pbConfirmMessage|pbItemCrafter|pbCraftItem|^\s*(if|elsif|case|when|return|next|break)\b/i
+  craft_lines.each_with_index do |line, index|
+    if line =~ /^\s*def\s+(pbItemCrafter|pbCraftItem)\b/
+      active_method = $1
+      craft_runtime_methods[active_method] ||= { "start_line" => index + 1, "evidence" => [] }
+    elsif line =~ /^\s*(def|class|module)\s+/ && !line.match?(/^\s*def\s+(pbItemCrafter|pbCraftItem)\b/)
+      active_method = nil
+    end
+    next unless active_method && line.match?(evidence_pattern)
+    craft_runtime_methods[active_method]["evidence"] << { "line" => index + 1, "code" => line.strip }
+  end
+  craft_item_refs = craft_code.scan(/PBItems::([A-Z0-9_]+)/).flatten.uniq.sort
+end
+
 items_path = File.join(output_dir, "items.txt")
 item_lines = File.readlines(items_path, chomp: true, encoding: "bom|utf-8")
 ingredient_lines = item_lines.each_with_index.filter_map do |line, index|
   next unless line.match?(/ingredient|ingrediente|material|fabric|craft|receta/i)
   { "line" => index + 1, "entry" => line[0, 300] }
+end
+
+# Resolve item constants used by the runtime craft code against PBS items.txt.
+pbs_item_names = {}
+current_item = nil
+item_lines.each do |line|
+  if line =~ /^\[([A-Z0-9_]+)\]/i
+    current_item = $1
+  elsif current_item && line =~ /^Name\s*=\s*(.+)$/i
+    pbs_item_names[current_item] = $1.strip
+  end
+end
+craft_item_catalog = craft_item_refs.map do |internal|
+  { "internal_name" => internal, "display_name" => pbs_item_names[internal] }
 end
 
 berry_path = File.join(output_dir, "berryplants.txt")
@@ -67,6 +108,8 @@ payload = {
   "craft_related_script_candidates" => results,
   "pbs_item_entries_with_ingredient_or_craft_terms" => ingredient_lines,
   "berryplant_entries" => berry_count,
+  "craft_runtime_methods" => craft_runtime_methods,
+  "craft_item_constants" => craft_item_catalog,
   "raw_scripts_committed" => false,
   "limitations" => [
     "Keyword matches identify candidate script sections; they do not by themselves prove runtime behavior.",
@@ -83,6 +126,8 @@ md << "- Scripts contenant des termes liés au craft : #{results.length}"
 md << "- Entrées PBS items contenant des termes d'ingrédients/fabrication : #{ingredient_lines.length}"
 md << "- Entrées de culture de baies : #{berry_count}"
 md << "- Le fichier brut Scripts.rxdata n'est pas ajouté au dépôt."
+md << "- Méthodes runtime de craft ciblées : #{craft_runtime_methods.keys.join(", ")}."
+md << "- Constantes d'objets citées par le script : #{craft_item_catalog.length}."
 md << ""
 md << "## Scripts candidats"
 results.each do |script|
@@ -93,6 +138,19 @@ results.each do |script|
   end
   md << ""
 end
+md << "## Éléments runtime extraits"
+craft_runtime_methods.each do |method_name, method_data|
+  md << "### #{method_name} (ligne #{method_data["start_line"]})"
+  method_data["evidence"].each do |hit|
+    md << "- Ligne #{hit["line"]} — '#{hit["code"].gsub("'", "’")}'"
+  end
+end
+md << ""
+md << "### Constantes d'objets associées"
+craft_item_catalog.each do |item|
+  md << "- #{item["internal_name"]} — #{item["display_name"] || "nom PBS non résolu"}"
+end
+md << ""
 md << "## Limites"
 payload["limitations"].each { |limitation| md << "- #{limitation}" }
 File.write(File.join(output_dir, "RAPPORT_AUDIT_CRAFT_SOURCE_POKEMON_Z.md"), md.join("\n") + "\n")
