@@ -12,11 +12,9 @@ Croisement de l'index individuel actuel :
 - **1 025/1 025** : au moins quatre chemins GIF de combat candidats.
 - **1 025/1 025** : au moins deux PNG overworld candidats.
 - **1 025/1 025** : un cri OGG candidat.
-- **994/1 025** : au moins un sprite PC/équipe candidat relié automatiquement par le nom de l'espèce.
-- **31/1 025** : aucun sprite PC n'est relié automatiquement par le générateur actuel. Cela ne prouve pas que le sprite manque : plusieurs espèces ont des slugs de forme (par exemple `deoxys-normal`) alors que PokéSprite nomme le sprite avec le nom de base (`deoxys.png`). Ces 31 correspondances doivent être résolues manuellement.
-
-Espèces dont le lien automatique vers un sprite PC reste à résoudre :
-386 Deoxys ; 413 Wormadam ; 487 Giratina ; 492 Shaymin ; 550 Basculin ; 555 Darumacho ; 592 Viskuse ; 593 Moyade ; 641 Boréas ; 642 Fulguris ; 645 Démétéros ; 647 Keldeo ; 648 Meloetta ; 668 Némélios ; 678 Mistigrix ; 681 Exagide ; 710 Pitrouille ; 711 Banshitrouye ; 718 Zygarde ; 741 Plumeline ; 745 Lougaroc ; 746 Froussardine ; 774 Météno ; 778 Mimiqui ; 849 Salarsen ; 875 Bekaglaçon ; 876 Wimessir ; 877 Morpeko ; 892 Shifours ; 902 Paragruel ; 905 Enamorus.
+- **1 025/1 025** : au moins un sprite PC/équipe candidat relié après correction des alias de formes.
+- **0/1 025** : aucune association PC non résolue dans le registre actuel.
+- Les 31 cas provenaient de slugs de formes (ex. `deoxys-normal`) alors que PokéSprite utilise le nom de base (`deoxys.png`). Les fichiers normaux et shiny ont été vérifiés dans leurs dossiers source et reliés aux fiches individuelles.
 
 ### Gen 9 — vérifications de ressources dédiées
 
@@ -40,8 +38,7 @@ Espèces dont le lien automatique vers un sprite PC reste à résoudre :
 Le dépôt contient maintenant un vaste ensemble de ressources candidates pour les 1 025 espèces de base. **Il n'est toutefois pas possible de déclarer les 1 025 Pokémon entièrement complets et prêts à intégrer au jeu.**
 
 Les raisons restantes sont :
-1. résoudre les 31 liens automatiques vers les sprites PC ;
-2. auditer chaque forme officielle séparément (formes régionales, formes alternatives, différences de sexe, Méga, Primo-Résurgence, Gigamax, Paradoxe et autres formes pertinentes) ;
+1. auditer chaque forme officielle séparément (formes régionales, formes alternatives, différences de sexe, Méga, Primo-Résurgence, Gigamax, Paradoxe et autres formes pertinentes) ;
 3. vérifier visuellement les GIF et leur style pixel art 5G, ainsi que les overworlds, directions, shiny et correspondances ;
 4. vérifier les animations et l'intégration effective dans le moteur.
 
