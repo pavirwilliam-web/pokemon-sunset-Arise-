@@ -1,7 +1,7 @@
 {
   "purpose": "Copies physiques des ressources déjà intégrées. Les originaux assets/ restent canoniques.",
   "mapping_version": 2,
-  "copied_file_count": 31458,
+  "copied_file_count": 31474,
   "missing_source_roots": [
     "assets/reunion-dx/staging/02_PERSONNAGES_PNJ",
     "assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS"
@@ -148608,6 +148608,102 @@
       "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/ebdx/battlers/front-shiny/TERAPAGOS_2.png",
       "size_bytes": 85393,
       "sha256": "468e607c2fc0bad6a3f32c3f2b06652b288c9021812c94df874b35578774f0d7"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1950.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1950.gif",
+      "size_bytes": 41105,
+      "sha256": "6178e51f41db1ca06a19ccc88d6f4631fb3cf3d13a6fdb79f42963f32fd266da"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1951.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1951.gif",
+      "size_bytes": 92379,
+      "sha256": "ffba883a6bc390441be3664ae2caee2db29da490aa12b0189d7d7a841dcfa3ea"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1952.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1952.gif",
+      "size_bytes": 41105,
+      "sha256": "9fdc642aba0c46d639497a75c28e658172a74a741d29d6a2e12fd8afe0b40cb2"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1953.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1953.gif",
+      "size_bytes": 92379,
+      "sha256": "84eb715bc2cccba93ac4bb048da46af67a0468dc8d435b26b6de2a9e73af9c30"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1954.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1954.gif",
+      "size_bytes": 22905,
+      "sha256": "6b80619a148875e854fe9d94b95c9e70db88aa11864f146f563e5d75f63b8f47"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1955.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1955.gif",
+      "size_bytes": 18478,
+      "sha256": "92eee49db5d610947e0f2356dd5607cdd5487cf9cd15526c10235f249dc0cf20"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1956.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1956.gif",
+      "size_bytes": 18576,
+      "sha256": "a38d3cb6c0c4b050e991fe8e1bf00930269e5a20eedb566efebb4baad9937b75"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1957.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1957.gif",
+      "size_bytes": 43504,
+      "sha256": "e362a4ff7af18da7b3ec10463ebaa2bf786ff43aa0711c257b844ef21eafd11c"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1958.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1958.gif",
+      "size_bytes": 12923,
+      "sha256": "62a4aa8890a035a3f4e32ff2bdc2fb53ed3eedc4371e4532ff95b7eb921ed025"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1959.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1959.gif",
+      "size_bytes": 43714,
+      "sha256": "b1d4b3885554af0fffe45f08deb68f0349010333936365c6cdfe95c67ccd6349"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1960.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1960.gif",
+      "size_bytes": 12923,
+      "sha256": "70c3e0fb013747d343a9e0c3079b7f6ff4ff7153bf4ba4a6ca5b2acd431d38e7"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1961.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1961.gif",
+      "size_bytes": 112213,
+      "sha256": "3bb83096320eb497979099b5a432ea3c6819bf2fe00fac4069a1348fa0954b84"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1962.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1962.gif",
+      "size_bytes": 27978,
+      "sha256": "93804a4a68c8a76dae8977760d62adba29bd2282bacd74bead84340e5ba457e1"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1963.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1963.gif",
+      "size_bytes": 113062,
+      "sha256": "c2f35d654eb5791b1458bd9e0a6d5ceb771753726195f8181c653db6961f9f33"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1964.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1964.gif",
+      "size_bytes": 28168,
+      "sha256": "bb8b95397aaad226087c255cbaae1665997c27fc5ab36940eb99355889027045"
+    },
+    {
+      "source": "assets/pokemon/battle/mega/animated/IMG_1965.gif",
+      "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/pokemon-battle/mega/animated/IMG_1965.gif",
+      "size_bytes": 22895,
+      "sha256": "4c76c8eb60ec57c6123eb0e197d9079df6831541f27fe25841746035bc51cb8d"
     },
     {
       "source": "assets/pokemon/battle/mega/animated/README.md",
