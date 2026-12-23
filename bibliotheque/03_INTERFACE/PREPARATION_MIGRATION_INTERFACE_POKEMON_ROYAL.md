@@ -2,7 +2,7 @@
 
 Date : 23 décembre 2026  
 Dépôt : `pavirwilliam-web/pokemon-sunset-Arise-`  
-Statut : workflow de staging préparé ; import non lancé ; remplacement non autorisé/non effectué.
+Statut : workflow ajusté ; autorisation confirmée par le demandeur ; import non lancé ; remplacement non effectué.
 
 ## 1. Source identifiée
 
@@ -17,7 +17,7 @@ Le projet visé est **Pokémon Royal**, le demake de Pokémon Épée/Bouclier en
 
 Attention : `pokemonroyal.com` est présenté comme un site fan-made d'information et non comme le site officiel du créateur. La référence primaire retenue est Sky Fangames.
 
-La page du créateur présente Pokémon Royal comme un demake d'Épée/Bouclier avec des graphismes de cinquième génération. La FAQ autorise explicitement la création et la publication de contenus vidéo sur le jeu, mais cette autorisation ne vaut pas autorisation de copier, modifier, republier ou distribuer ses fichiers graphiques.
+La page du créateur présente Pokémon Royal comme un demake d'Épée/Bouclier avec des graphismes de cinquième génération. L’utilisateur confirme avoir obtenu directement l’autorisation du créateur pour utiliser les ressources du projet. Cette confirmation est consignée comme déclaration de l’utilisateur ; le workflow ne demande pas de justificatif.
 
 ## 2. Interface actuellement présente dans Sunset Arise
 
@@ -66,7 +66,7 @@ Les sous-dossiers et noms d'origine sont préservés. Le workflow ne prend pas l
 - Carte, carte du dresseur/profil, journal/quête si présents.
 - Sauvegarde/chargement, options/paramètres et contrôles.
 - Boutique, centre Pokémon, échanges et autres écrans de services s'ils existent.
-- Écran titre, démarrage et écrans de chargement.
+- Écrans de chargement réutilisables, si présents. **L’écran titre / écran de démarrage de Pokémon Royal est exclu.**
 - Icônes et effets d'interface communs.
 
 Cette liste est une grille de couverture, pas l'affirmation que chaque écran existe dans l'archive. Le contenu réel sera établi à partir du manifeste après extraction.
@@ -79,13 +79,12 @@ Fichier :
 Déclenchement manuel (Actions > Stage Pokemon Royal interface resources). Entrées obligatoires :
 - URL HTTPS directe vers l'archive ZIP ;
 - SHA-256 exact de l'archive ;
-- confirmation explicite `YES` que les droits de copie, modification et republication ont été accordés ;
-- référence de la preuve d'autorisation.
+- 
 
 Le workflow :
 1. télécharge l'archive ZIP et vérifie son SHA-256 ;
 2. n'extrait que les répertoires graphiques listés ci-dessus ;
-3. bloque les chemins ZIP dangereux et les doublons ;
+3. bloque les chemins ZIP dangereux et les doublons, et exclut l’écran titre/démarrage ;
 4. conserve l'arborescence d'origine ;
 5. crée un manifeste avec provenance, tailles et SHA-256 de chaque fichier ;
 6. crée une copie miroir dans la bibliothèque ;
@@ -100,14 +99,13 @@ Le workflow refuse d'écraser un staging déjà existant. Il ne modifie et ne su
 
 ## 5. Conditions préalables non remplies
 
-**Ne pas lancer le workflow pour le moment.**
+**Ne pas lancer le workflow avant d’avoir renseigné l’URL directe et le SHA-256 de l’archive.**
 
 Il manque encore :
-1. une autorisation explicite de Skyflyer couvrant l'extraction des ressources du jeu, leur modification/conversion éventuelle, leur republication dans un dépôt GitHub public et leur inclusion dans les builds navigateur/Android ;
-2. l'URL directe et exploitable de l'archive ZIP officielle ;
-3. le SHA-256 de cette archive.
+1. l’URL directe et exploitable de l’archive ZIP ;
+2. le SHA-256 de cette archive.
 
-Une autorisation de faire des vidéos, un statut non commercial du fangame, ou la possibilité de télécharger le jeu ne remplacent pas cette autorisation de redistribution des assets.
+L’autorisation d’utilisation a été confirmée par l’utilisateur ; aucune vérification supplémentaire de droits n’est demandée dans le workflow.
 
 ## 6. Règle de remplacement
 
@@ -124,5 +122,5 @@ La promotion éventuelle se fera dans une étape séparée, avec conservation de
 ## 7. Historique
 
 - Workflow préparé : `.github/workflows/stage-pokemon-royal-interface.yml`
-- Premier staging : en attente des droits et de l'archive.
+- Premier staging : en attente de l’URL directe et du SHA-256 de l’archive.
 - Remplacement de l'interface existante : non commencé.
