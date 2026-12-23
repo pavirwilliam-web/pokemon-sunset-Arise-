@@ -1,0 +1,52 @@
+name: IMPORT_OWNER_MEGA_GIFS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "incoming/mega-gifs/**"
+      - ".github/workflows/import-owner-mega-gifs.yml"
+      - "scripts/pokemon/import_owner_mega_gifs.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-owner-mega-gifs
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GIF validation dependency
+        run: python -m pip install Pillow
+      - name: Validate and import the ten owner-provided GIFs
+        run: python scripts/pokemon/import_owner_mega_gifs.py
+      - name: Commit imported GIFs and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pokemon/battle/mega/animated/ bibliotheque/01_POKEMON/MEGA_COUVERTURE/IMPORT_GIFS_MEGA_MANIFEST.json bibliotheque/01_POKEMON/MEGA_COUVERTURE/IMPORT_GIFS_MEGA_REPORT.md incoming/mega-gifs/
+          if git diff --cached --quiet; then
+            echo "No new owner-provided Mega GIFs to import."
+            exit 0
+          fi
+          git commit -m "Import owner-provided Mega battle GIFs"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+          done
+          echo "::error::Could not push Mega GIF import after three attempts."
+          exit 1
