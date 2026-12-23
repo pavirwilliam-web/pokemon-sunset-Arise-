@@ -1,0 +1,16 @@
+{
+  "pokemon": "Sudrasil",
+  "pokemon_z_id": 1015,
+  "files": [
+    {
+      "filename": "1015s.png",
+      "status": "missing",
+      "candidate_paths": []
+    },
+    {
+      "filename": "1015sb.png",
+      "status": "missing",
+      "candidate_paths": []
+    }
+  ]
+}

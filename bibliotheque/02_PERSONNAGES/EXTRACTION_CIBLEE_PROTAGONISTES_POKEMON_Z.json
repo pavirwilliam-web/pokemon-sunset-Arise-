@@ -1,0 +1,857 @@
+{
+  "source_archive": "Pokémon Z v2.19.0",
+  "protagonist_stems_requested": 42,
+  "protagonist_assets_imported_or_identical": 36,
+  "protagonist_assets_unresolved": [
+    {
+      "stem": "boy_dive_offset",
+      "roles": [
+        {
+          "slot": "A",
+          "role": "dive_offset",
+          "stem": "boy_dive_offset"
+        }
+      ],
+      "candidate_paths": [],
+      "reason": "missing"
+    },
+    {
+      "stem": "girl_dive_offset",
+      "roles": [
+        {
+          "slot": "B",
+          "role": "dive_offset",
+          "stem": "girl_dive_offset"
+        }
+      ],
+      "candidate_paths": [],
+      "reason": "missing"
+    },
+    {
+      "stem": "boy_dive_offset1",
+      "roles": [
+        {
+          "slot": "C",
+          "role": "dive_offset",
+          "stem": "boy_dive_offset1"
+        }
+      ],
+      "candidate_paths": [],
+      "reason": "missing"
+    },
+    {
+      "stem": "girl_dive_offset1",
+      "roles": [
+        {
+          "slot": "D",
+          "role": "dive_offset",
+          "stem": "girl_dive_offset1"
+        }
+      ],
+      "candidate_paths": [],
+      "reason": "missing"
+    },
+    {
+      "stem": "boy_dive_offset2",
+      "roles": [
+        {
+          "slot": "E",
+          "role": "dive_offset",
+          "stem": "boy_dive_offset2"
+        }
+      ],
+      "candidate_paths": [],
+      "reason": "missing"
+    },
+    {
+      "stem": "girl_dive_offset2",
+      "roles": [
+        {
+          "slot": "F",
+          "role": "dive_offset",
+          "stem": "girl_dive_offset2"
+        }
+      ],
+      "candidate_paths": [],
+      "reason": "missing"
+    }
+  ],
+  "protagonist_assets": [
+    {
+      "stem": "trchar000",
+      "roles": [
+        {
+          "slot": "A",
+          "role": "trainer_sprite",
+          "stem": "trchar000"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/trchar000.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar000.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar000.png",
+      "bytes": 10302,
+      "sha256": "733260c2e597ecbcd4561595d311bbd955907ba17e352ebf245044acb68fa598",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_bike",
+      "roles": [
+        {
+          "slot": "A",
+          "role": "bike",
+          "stem": "boy_bike"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_bike.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_bike.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_bike.png",
+      "bytes": 12465,
+      "sha256": "c8f525b7356b00166540a9c8edf5d0d94ab3f79763f4f82dc9bfb6e0d727be81",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_surf_offset",
+      "roles": [
+        {
+          "slot": "A",
+          "role": "surf_offset",
+          "stem": "boy_surf_offset"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_surf_offset.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_surf_offset.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_surf_offset.png",
+      "bytes": 10074,
+      "sha256": "9b80a44b94ce811cf5a8e00c329936d7e093a6b133147f6b70cbc32248447ff8",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_run",
+      "roles": [
+        {
+          "slot": "A",
+          "role": "run",
+          "stem": "boy_run"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_run.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_run.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_run.png",
+      "bytes": 11210,
+      "sha256": "48d8bc15b62749c5e214daa090401f38656cca11f607d5ed120ee56ac4d6b58c",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_fish_offset",
+      "roles": [
+        {
+          "slot": "A",
+          "role": "fish_offset",
+          "stem": "boy_fish_offset"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_fish_offset.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fish_offset.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fish_offset.png",
+      "bytes": 13458,
+      "sha256": "54a034b4aec1a8344c3ead2304cec61e81b81cc8151f0b34786dd3bd4be1609c",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_fishsurf_offset",
+      "roles": [
+        {
+          "slot": "A",
+          "role": "fishsurf_offset",
+          "stem": "boy_fishsurf_offset"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset.png",
+      "bytes": 10074,
+      "sha256": "5124e7f305f37431597747b09569a1ddb0dcd62a7a603231f27e6fe8d0616068",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "trchar001",
+      "roles": [
+        {
+          "slot": "B",
+          "role": "trainer_sprite",
+          "stem": "trchar001"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/trchar001.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar001.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar001.png",
+      "bytes": 12935,
+      "sha256": "4a7ad5aaa9da334f75f460011d4bbbb4d51e648da033f61cdb68c0f735b4737d",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_bike",
+      "roles": [
+        {
+          "slot": "B",
+          "role": "bike",
+          "stem": "girl_bike"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_bike.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_bike.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_bike.png",
+      "bytes": 11322,
+      "sha256": "2624fcbf04b92126cbc7419c262377cc6e2ab2b55edd1855f7e32bb9eee33281",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_surf_offset",
+      "roles": [
+        {
+          "slot": "B",
+          "role": "surf_offset",
+          "stem": "girl_surf_offset"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_surf_offset.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_surf_offset.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_surf_offset.png",
+      "bytes": 12299,
+      "sha256": "5a496c17cf64d54dfb3443f95dbbdcadecd46c80dc4fc7fd4fe8f9266f0ceaf2",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_run",
+      "roles": [
+        {
+          "slot": "B",
+          "role": "run",
+          "stem": "girl_run"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_run.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_run.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_run.png",
+      "bytes": 13144,
+      "sha256": "d6510c5f6f0030b00f39c9f6f025deb099f810fa4a67a63c321f3b4d192f8916",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_fish_offset",
+      "roles": [
+        {
+          "slot": "B",
+          "role": "fish_offset",
+          "stem": "girl_fish_offset"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_fish_offset.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fish_offset.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fish_offset.png",
+      "bytes": 13214,
+      "sha256": "ddcd9392ac892a27facd5fdb2f13139f91f9b6539b50b130de74f5df105128a8",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_fishsurf_offset",
+      "roles": [
+        {
+          "slot": "B",
+          "role": "fishsurf_offset",
+          "stem": "girl_fishsurf_offset"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset.png",
+      "bytes": 12299,
+      "sha256": "2136c84a3c542200658a7b92e34b77d87f5e6f7ba3fae5753f5137df272c27f1",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "trchar002",
+      "roles": [
+        {
+          "slot": "C",
+          "role": "trainer_sprite",
+          "stem": "trchar002"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/trchar002.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar002.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar002.png",
+      "bytes": 10628,
+      "sha256": "da7cbbd06ed4fdd576726288621af2816478ed5b98dafd39737017eb91af46a0",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_bike1",
+      "roles": [
+        {
+          "slot": "C",
+          "role": "bike",
+          "stem": "boy_bike1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_bike1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_bike1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_bike1.png",
+      "bytes": 12544,
+      "sha256": "64286f0a92c2f16a84b02fd1250940615c4335e9c401e90ea37172683c83407f",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_surf_offset1",
+      "roles": [
+        {
+          "slot": "C",
+          "role": "surf_offset",
+          "stem": "boy_surf_offset1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_surf_offset1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_surf_offset1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_surf_offset1.png",
+      "bytes": 10249,
+      "sha256": "0aa36d14c39d2375707b656aac96352bff94b1b4592d5f88be4dbaf121450092",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_run1",
+      "roles": [
+        {
+          "slot": "C",
+          "role": "run",
+          "stem": "boy_run1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_run1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_run1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_run1.png",
+      "bytes": 11538,
+      "sha256": "deb95db24dfaaff6974372e85feb2f6ecb5c64af616fc6162a60749fa03f77a3",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_fish_offset1",
+      "roles": [
+        {
+          "slot": "C",
+          "role": "fish_offset",
+          "stem": "boy_fish_offset1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_fish_offset1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fish_offset1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fish_offset1.png",
+      "bytes": 14865,
+      "sha256": "1386ca3a941fcf544a1e511be8fc1223f10329874073af03dc4addc1337dfdb4",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_fishsurf_offset1",
+      "roles": [
+        {
+          "slot": "C",
+          "role": "fishsurf_offset",
+          "stem": "boy_fishsurf_offset1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset1.png",
+      "bytes": 10249,
+      "sha256": "a5ccdc534ac39aee7170c5eb946b9a9214b1e34ac82d26650a4acbf110401691",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "trchar003",
+      "roles": [
+        {
+          "slot": "D",
+          "role": "trainer_sprite",
+          "stem": "trchar003"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/trchar003.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar003.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar003.png",
+      "bytes": 13370,
+      "sha256": "32a08f4356215aa2b12c71521c194f619c8381ebf440f719972cca4d58b93cbc",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_bike1",
+      "roles": [
+        {
+          "slot": "D",
+          "role": "bike",
+          "stem": "girl_bike1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_bike1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_bike1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_bike1.png",
+      "bytes": 11423,
+      "sha256": "324768fd0c4c13510f56f6fb8c957708fef036061541b8c67d294a9374aec4e4",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_surf_offset1",
+      "roles": [
+        {
+          "slot": "D",
+          "role": "surf_offset",
+          "stem": "girl_surf_offset1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_surf_offset1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_surf_offset1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_surf_offset1.png",
+      "bytes": 13008,
+      "sha256": "5a9ed77a6f511af6e29827e9e3458c512639d2d249620b3ae60b2b8d30804d1d",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_run1",
+      "roles": [
+        {
+          "slot": "D",
+          "role": "run",
+          "stem": "girl_run1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_run1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_run1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_run1.png",
+      "bytes": 13584,
+      "sha256": "111e3d5c40f1ed60d914737827d13412ca07b93f03dfbf0b8a71cd746f420586",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_fish_offset1",
+      "roles": [
+        {
+          "slot": "D",
+          "role": "fish_offset",
+          "stem": "girl_fish_offset1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_fish_offset1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fish_offset1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fish_offset1.png",
+      "bytes": 14744,
+      "sha256": "244984eb9f06b9b7b222d7254dd062ad06d5a6b47fac665349d03ef15550b279",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_fishsurf_offset1",
+      "roles": [
+        {
+          "slot": "D",
+          "role": "fishsurf_offset",
+          "stem": "girl_fishsurf_offset1"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset1.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset1.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset1.png",
+      "bytes": 13008,
+      "sha256": "7a9777348bf31644e342e55b2153a4aabbbecd89aec657a6cd7bcd309c74a082",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "trchar004",
+      "roles": [
+        {
+          "slot": "E",
+          "role": "trainer_sprite",
+          "stem": "trchar004"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/trchar004.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar004.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar004.png",
+      "bytes": 10558,
+      "sha256": "88c4e204ba50f402e40c82e978a482412770bb8f370ca93b0f565ff1efdb9e59",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_bike2",
+      "roles": [
+        {
+          "slot": "E",
+          "role": "bike",
+          "stem": "boy_bike2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_bike2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_bike2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_bike2.png",
+      "bytes": 12400,
+      "sha256": "89e60964a4c9e9868c42268f2414665d0be9ad958e32896aa8b39e5003397480",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_surf_offset2",
+      "roles": [
+        {
+          "slot": "E",
+          "role": "surf_offset",
+          "stem": "boy_surf_offset2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_surf_offset2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_surf_offset2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_surf_offset2.png",
+      "bytes": 10247,
+      "sha256": "34c32765ddb95089a5ecd8b377ef1303659255499453f812e729868904743299",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_run2",
+      "roles": [
+        {
+          "slot": "E",
+          "role": "run",
+          "stem": "boy_run2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_run2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_run2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_run2.png",
+      "bytes": 11525,
+      "sha256": "f55079204c806e3ac502caae76c63beaa01166618d48a5f7bb1410dd7482e3d3",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_fish_offset2",
+      "roles": [
+        {
+          "slot": "E",
+          "role": "fish_offset",
+          "stem": "boy_fish_offset2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_fish_offset2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fish_offset2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fish_offset2.png",
+      "bytes": 14597,
+      "sha256": "4b56384f459df717f7b5c97d273a4aaebb09a343d654f6b2845890ac9be645aa",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "boy_fishsurf_offset2",
+      "roles": [
+        {
+          "slot": "E",
+          "role": "fishsurf_offset",
+          "stem": "boy_fishsurf_offset2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset2.png",
+      "bytes": 10247,
+      "sha256": "9ea3ea15ebf95a33b77cb3357ee79b227251829a65d3f991b9ccd6a70bd47c5b",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "trchar005",
+      "roles": [
+        {
+          "slot": "F",
+          "role": "trainer_sprite",
+          "stem": "trchar005"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/trchar005.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar005.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar005.png",
+      "bytes": 13183,
+      "sha256": "39b41b69a5c09cb2b3073df0fc467ff3f052ae95a9011c62050b0ba25cb0f824",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_bike2",
+      "roles": [
+        {
+          "slot": "F",
+          "role": "bike",
+          "stem": "girl_bike2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_bike2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_bike2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_bike2.png",
+      "bytes": 11246,
+      "sha256": "20cdec97a6fdb8aa25dcc79452cc0016c873ee97587a40664746a33e25132185",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_surf_offset2",
+      "roles": [
+        {
+          "slot": "F",
+          "role": "surf_offset",
+          "stem": "girl_surf_offset2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_surf_offset2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_surf_offset2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_surf_offset2.png",
+      "bytes": 12843,
+      "sha256": "11d47ee713f9b88f989863a5230b4c42515535b949f5022c6d04c758055b89dd",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_run2",
+      "roles": [
+        {
+          "slot": "F",
+          "role": "run",
+          "stem": "girl_run2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_run2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_run2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_run2.png",
+      "bytes": 13460,
+      "sha256": "8cb61f8ee7146e56170be1cc2563812a27f2243d6112738c64128342a3419dc2",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_fish_offset2",
+      "roles": [
+        {
+          "slot": "F",
+          "role": "fish_offset",
+          "stem": "girl_fish_offset2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_fish_offset2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fish_offset2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fish_offset2.png",
+      "bytes": 14386,
+      "sha256": "24e3c5bfa8836a93739422d7e72ebdd0ec05e6ed20c70e7161b84d2e75eaa00a",
+      "asset_status": "imported",
+      "library_status": "imported"
+    },
+    {
+      "stem": "girl_fishsurf_offset2",
+      "roles": [
+        {
+          "slot": "F",
+          "role": "fishsurf_offset",
+          "stem": "girl_fishsurf_offset2"
+        }
+      ],
+      "source": "Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset2.png",
+      "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset2.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset2.png",
+      "bytes": 12843,
+      "sha256": "ff38953d22ab4202d03bb970b4d4b30b95856f9b2bef1da83579db8f3edaa88a",
+      "asset_status": "imported",
+      "library_status": "imported"
+    }
+  ],
+  "sudrasil_shiny_files": [
+    {
+      "filename": "1015s.png",
+      "status": "missing",
+      "candidate_paths": []
+    },
+    {
+      "filename": "1015sb.png",
+      "status": "missing",
+      "candidate_paths": []
+    }
+  ],
+  "multi_form_source_candidates": {
+    "996": [
+      {
+        "filename": "996.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/996.png",
+        "bytes": 13424,
+        "sha256": "9720e930558f6773d39a67c4f9d1d55bc2e21b4041b047db5735f42ca0ff5a99"
+      },
+      {
+        "filename": "996b.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/996b.png",
+        "bytes": 17352,
+        "sha256": "f30c00303de1d2179a1b3d13185cfdb5cef8be6adb9ebaa2b11efe8bd84f6d1e"
+      },
+      {
+        "filename": "996s.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/996s.png",
+        "bytes": 11408,
+        "sha256": "96c77bd529feef278f22ebaae1afa699e31a4e7ca20296840b9afd7089ef6692"
+      },
+      {
+        "filename": "996sb.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/996sb.png",
+        "bytes": 4791,
+        "sha256": "d98d9d932ec9df805a4f1babc067aa4299fc26845b3c77c5711ecb62184596a1"
+      },
+      {
+        "filename": "996.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/996.png",
+        "bytes": 5019,
+        "sha256": "ac67a5577bff5162146caacdb93d8297f87067780a3c2af3042894762fc37e24"
+      },
+      {
+        "filename": "996s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/996s.png",
+        "bytes": 3996,
+        "sha256": "f460dd9fca4d3ff0544c32825e8f18ee55ce413a2ce858b5cbce9909de72f298"
+      }
+    ],
+    "998": [
+      {
+        "filename": "998.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/998.png",
+        "bytes": 8342,
+        "sha256": "db4f536b058c7d8690e583c668e53c39d8fb24be360dc6d39de13bc01fbd253b"
+      },
+      {
+        "filename": "998b.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/998b.png",
+        "bytes": 7517,
+        "sha256": "a47f6dc7bb7e4dabdc6491de847f43dbf7a66cdf4f03bf1a9ddc7998098bb60c"
+      },
+      {
+        "filename": "998s.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/998s.png",
+        "bytes": 23698,
+        "sha256": "e08c702abddf248c228cbabbc1856d13551acc0eee1c774c1eb4c0ae98b19ff0"
+      },
+      {
+        "filename": "998sb.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/998sb.png",
+        "bytes": 20827,
+        "sha256": "d832497f5b88f35ca01408359ca71e4ebe6d468e0ba140204bb9ded01369ee51"
+      },
+      {
+        "filename": "998.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/998.png",
+        "bytes": 7518,
+        "sha256": "0f0caf893e3274004e2e81f4ac828181a0aae9079346fa6378db7999a9c4646a"
+      }
+    ],
+    "1012": [
+      {
+        "filename": "1012.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/1012.png",
+        "bytes": 59397,
+        "sha256": "5f031449780d58ceadf340c31ac514f3b625488c756d1be7fe24f7d1f0195188"
+      },
+      {
+        "filename": "1012b.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/1012b.png",
+        "bytes": 21868,
+        "sha256": "086fa6cebd0d380696e0cb4d3d16a5df5ca76ee70f374016597f1e29783bc7ba"
+      },
+      {
+        "filename": "1012b_1.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/1012b_1.png",
+        "bytes": 22122,
+        "sha256": "45bd5962930e6fb09f24383fdd5869c54e8a43e66c0536f1ad56a6b9ba894bb2"
+      },
+      {
+        "filename": "1012s.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/1012s.png",
+        "bytes": 166734,
+        "sha256": "f20c8db07ebba09c682f911ace9d7f547122f87503395a3c504f71b79322df30"
+      },
+      {
+        "filename": "1012sb.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/1012sb.png",
+        "bytes": 165914,
+        "sha256": "21626e919dab1d10675679ea5fe68e83df8bb8f9cf7e0602f4a40ff5ae41d18d"
+      },
+      {
+        "filename": "1012sb_1.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/1012sb_1.png",
+        "bytes": 174124,
+        "sha256": "e5e46621c9cd4952979ba74485ea2898efdaebd085bbbefe2c797c1dc1f1b8e9"
+      },
+      {
+        "filename": "1012s_1.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/1012s_1.png",
+        "bytes": 176255,
+        "sha256": "5d31748f986c5c82221b1ae647042d03604f0612fa85a59fa13c655274a1238e"
+      },
+      {
+        "filename": "1012_1.png",
+        "source": "Pokemon Z v2.19/Graphics/Battlers/1012_1.png",
+        "bytes": 64913,
+        "sha256": "d86d51d93328fa2b966a9ded913c83f52868a781968af38f7a6e4d9720ec8f9c"
+      },
+      {
+        "filename": "1012.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1012.png",
+        "bytes": 16754,
+        "sha256": "52694aa26c4bb62fac01cfb14080cdf19eb2a8bf52047a19b19b240d88f73d10"
+      },
+      {
+        "filename": "1012s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1012s.png",
+        "bytes": 35202,
+        "sha256": "7cfecfbdc4d209efe5fdc1401f999cd33984cddbf0c0e7193536d158585cdc35"
+      },
+      {
+        "filename": "1012s_1.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1012s_1.png",
+        "bytes": 36829,
+        "sha256": "9f55a607f6dd809b52aae3d5a43bc8b2baf0e310bd5f8c4a7f37f2fb451b20e7"
+      },
+      {
+        "filename": "1012_1.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1012_1.png",
+        "bytes": 16253,
+        "sha256": "5b2067766558484f307b3a0fe8e1c972efc166ebf245bf17209ef97a70e680cf"
+      }
+    ]
+  },
+  "notes": [
+    "Only files explicitly referenced by the six protagonist metadata entries and the two missing Sudrasil shiny battlers are considered.",
+    "Ambiguous same-basename matches are not imported; their candidate paths are reported for manual source selection.",
+    "Existing different files are never overwritten.",
+    "Original archive-relative paths are retained for protagonist graphics."
+  ]
+}
