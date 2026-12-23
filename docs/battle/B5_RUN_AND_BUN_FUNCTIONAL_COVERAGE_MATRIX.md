@@ -3109,3 +3109,77 @@ La sélection et le scoring peuvent produire un couple action-cible ; le moteur 
 **Conclusion IA2 :** Run & Bun documente le choix du meilleur couple mouvement-cible et des handlers qui tiennent compte du partenaire. Il ne documente pas suffisamment une optimisation conjointe exhaustive des deux actions, l'agrégation des attaques spread ou la prédiction générale des redirections. Le calculateur communautaire confirme surtout la limite de couverture : son scorer principal est mono-défenseur et plusieurs règles doubles sont des TODO. La référence Gen 9 montre pourquoi le moteur doit rester distinct du choix tactique : une cible choisie peut être invalidée, redirigée ou faire partie d'une résolution spread multi-cible.
 
 **Statuts :** guide Run & Bun 1.07 = SOURCE_DOCUMENTED sur couple action-cible et handlers doubles ciblés ; Battle Planner / calc AI = SECONDARY_IMPLEMENTATION partielle ; Pokémon Showdown = GEN9_REFERENCE_IMPLEMENTATION, code lu statiquement et non exécuté ; runtime Run & Bun = UNKNOWN sur la recherche conjointe, l'agrégation spread, les redirections anticipées et le tie-break complet. Aucun test/build/benchmark ou exécution runtime effectué. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+
+## 11.64. Tranche 32 — ordre d'action et K.-O. successifs en double
+
+**Question :** Run & Bun anticipe-t-il l'ordre d'action des deux partenaires, prévoit-il qu'un partenaire mette une cible K.-O. avant l'action de l'autre, puis replanifie-t-il ou conserve-t-il la seconde action ?
+
+### A. Ce que les règles Run & Bun permettent d'affirmer
+
+Les transcriptions du guide Run & Bun 1.07 déjà confrontées en §11.45–§11.46 établissent :
+- l'évaluation des couples mouvement-cible possibles en double, avec sélection du meilleur score et départage aléatoire des égalités ;
+- plusieurs handlers dont le résultat dépend d'une action, d'un choix ou de l'état du partenaire (notamment Helping Hand / Follow Me, Earthquake / Magnitude, Fling, Weakness Policy, Coaching, Tailwind / Trick Room) ;
+- des bonus de K.-O. et des bonus dépendant de l'ordre d'action dans le scoring général, transcrits et confrontés en §11.62.
+
+En revanche, ces règles ne donnent pas, dans les éléments primaires disponibles, une procédure générale qui :
+1. construit l'ordre prévisionnel des quatre combattants ;
+2. projette le résultat de la première action alliée sur les cibles et options de la seconde ;
+3. évalue les deux actions alliées comme une paire coordonnée ;
+4. recalcule ou remplace la seconde action après le premier K.-O. ;
+5. précise le comportement lorsque la cible tactique de la seconde action est déjà K.-O. au moment de sa résolution.
+
+**Statut Run & Bun : SOURCE PARTIAL sur le scoring action-cible, bonus de K.-O. et handlers contextuels ; UNKNOWN sur la planification temporelle conjointe, les K.-O. successifs et la replanification.** Il ne faut pas déduire une simulation complète de l'ordre des quatre combattants à partir du seul bonus de K.-O. conditionné par vitesse/priorité.
+
+### B. Audit du Battle Planner communautaire : le moteur de tour est mono-combattant par côté
+
+Dépôt secondaire `SynchEleven/rnb-calc-ultimate`, commit épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e` :
+- `src/js/battle_planner_logic.js`, blob `361ed8e731740f5dd9326b1355fb62efd3069aff` : `scoreAIMoves(aiMon, playerMon, state, calcDamage)` reçoit un seul Pokémon défenseur. Le score ne reçoit pas de partenaire allié ni de liste des actions en attente.
+- `src/js/battle_planner_ui.js`, blob `5489098487426325f69a62dbdfcf5ab60f0d2760` : l'appel de scoring prend `state.p2.active` contre `state.p1.active`. La branche des égalités remplace l'action IA par chacun des mouvements ex aequo, puis relance le tour.
+- La fonction `executeTurn()` ne traite que `p1Action` et `p2Action`, calcule leur priorité et leur vitesse, tient compte de Trick Room, et tire au sort le premier acteur en cas d'égalité de vitesse.
+- Le premier mouvement est appliqué à l'état cloné ; le second mouvement préalablement choisi est ensuite appliqué à l'état résultant. Le second n'est pas rescored. Il est sauté si son lanceur a été mis K.-O., s'il est forcé de switcher ou s'il est empêché par un flinch garanti.
+- Il n'existe dans ce chemin qu'un adversaire actif pour chaque action. Ce moteur de tour est une simulation séquentielle d'un duel à deux actifs, pas une simulation de deux partenaires par côté. Il ne permet donc pas de conclure sur la gestion d'une cible éliminée par le premier partenaire en double.
+
+**Conclusion secondaire :** l'outil illustre une exécution séquentielle d'actions préchoisies et une suppression de l'action d'un lanceur mis K.-O. Il ne fournit ni modèle des quatre combattants, ni preuve d'une replanification tactique en double. SECONDARY_IMPLEMENTATION, périmètre mono-actif par côté.
+
+### C. Référence indépendante : file d'actions et résolution Gen 9 de Pokémon Showdown
+
+Révision épinglée `smogon/pokemon-showdown` : `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`.
+- `sim/battle-queue.ts`, blob `5cbc5c1a58fb2a7dd6d2773852b4a356fd303506` : les choix sont convertis en actions, puis triés dans la file. Les méthodes `willMove`, `cancelAction` et `cancelMove` permettent de vérifier ou retirer les actions planifiées d'un Pokémon.
+- `sim/battle.ts`, blob `84f14a50c71cb2ded7e26fc62da597e8e9210da5` : `comparePriority` ordonne les actions par ordre, priorité décroissante, vitesse décroissante, sous-ordre puis ordre d'effet. `speedSort` départage aléatoirement les égalités de comparaison.
+- Dans `runAction`, une action de mouvement n'est exécutée que si son Pokémon est encore actif et n'est pas K.-O. Une action déjà dans la file n'entraîne pas, par elle-même, une nouvelle décision de l'IA.
+- `sim/battle-actions.ts`, blob `beb3911089a6936465f7180f47d0f12f1283c4b3` : `runMove` récupère la cible à partir de la position de cible et des règles du mouvement ; `getMoveTargets` applique les règles de cible et les éventuelles redirections. Si aucune cible valide n'est disponible, le mouvement peut échouer ; les cas de sélection aléatoire sont gouvernés par les règles mécaniques concernées, et ne constituent pas une replanification tactique de l'IA.
+- La résolution du mouvement et des K.-O. intervient au fil de l'exécution, avant le passage aux actions suivantes. Le moteur peut donc constater qu'un acteur est K.-O. et ne pas exécuter son action restante ; cela est distinct d'un recalcul des choix de mouvements de tous les partenaires.
+
+Cette référence décrit une autorité moteur Gen 9, pas la politique Run & Bun. Elle montre pourquoi il faut séparer la file des actions sélectionnées, leur admissibilité au moment d'agir, la cible effective après validation/redirection et une éventuelle nouvelle décision IA.
+
+### D. Réponses aux questions de la tranche
+
+| Question | État de preuve | Conclusion |
+|---|---|---|
+| Run & Bun calcule-t-il la séquence des quatre combattants ? | UNKNOWN | Le scoring par action-cible et les bonus de vitesse ne démontrent pas une simulation de file à quatre acteurs. |
+| Le premier partenaire est-il scoré en tenant compte du K.-O. que son attaque pourrait produire pour le second ? | UNKNOWN | Les handlers dépendant du partenaire sont attestés ; l'anticipation générale de l'action alliée ne l'est pas. |
+| Après le premier K.-O., l'IA replanifie-t-elle le second mouvement ? | UNKNOWN | Aucun mécanisme primaire de replanification n'est établi. |
+| Une cible déjà K.-O. est-elle retargetée, l'action échoue-t-elle ou choisit-elle une autre cible ? | UNKNOWN pour Run & Bun | Cela doit être établi par les règles du moteur Run & Bun, pas extrapolé de Showdown. |
+| Le moteur résout-il chaque mouvement après sélection, ou réévalue-t-il les décisions ? | PARTIAL / UNKNOWN pour Run & Bun | Le guide décrit des scores et des choix, mais pas le protocole complet de résolution et de re-décision. |
+| Le Battle Planner secondaire représente-t-il les quatre combattants ? | NON dans le chemin audité | Un actif par côté ; pas une implémentation de doubles coordonnés. |
+| Showdown Gen 9 exécute-t-il les actions selon une file puis vérifie l'état de l'acteur ? | GEN9_REFERENCE_IMPLEMENTATION | Oui ; ordre/priorité/vitesse puis vérification actif/non-K.-O. à l'exécution. |
+
+### E. Conséquences d'architecture à conserver pour Sunset Arise
+
+Le système doit distinguer au minimum :
+1. **Sélection tactique** : actions et cibles choisies par chaque partenaire, avec les raisons et scores.
+2. **Projection de tour** : ordre probable des quatre acteurs selon priorité, vitesse, effets et éventuels tie-breaks ; conséquences conditionnelles de chaque action.
+3. **Plan coordonné** : évaluation des combinaisons d'actions alliées, y compris redondance de dégâts, K.-O. probable avant l'action suivante, cible alternative et actions de soutien.
+4. **File d'exécution** : actions réellement retenues par le moteur et ordre effectif après application des règles.
+5. **Validation au moment d'agir** : acteur toujours actif et apte, cible encore valide, redirection, protection, immunité et autres règles.
+6. **Réévaluation éventuelle** : uniquement si une politique IA approuvée prévoit explicitement une nouvelle décision après événement ; ne pas confondre cette politique avec la simple validation moteur.
+
+Une projection utile peut calculer qu'un adversaire sera probablement mis K.-O. avant la seconde action alliée, mais elle ne doit pas changer silencieusement une cible ou une action. Le comportement de repli, de retarget ou de replanification doit être décidé et testé explicitement.
+
+### F. Conclusion IA2 et limites
+
+Le guide Run & Bun établit un scoring action-cible, des bonus de K.-O. conditionnés par l'ordre d'action et des handlers qui exploitent certains éléments du partenaire. Il ne permet pas de reconstruire le planificateur complet des quatre combattants, la projection des K.-O. successifs ou une replanification après la première attaque. Le Battle Planner secondaire n'est pas un témoin de doubles : son scorer et son exécuteur de tour ne représentent qu'un actif par côté. Pokémon Showdown Gen 9 confirme, à titre de référence mécanique indépendante, le fonctionnement d'une file d'actions triée puis vérifiée à l'exécution, sans que cela prouve la politique Run & Bun.
+
+**Statuts :** Run & Bun 1.07 = SOURCE PARTIAL / UNKNOWN sur planification temporelle double ; Battle Planner communautaire = SECONDARY_IMPLEMENTATION mono-actif par côté ; Pokémon Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Run & Bun = UNKNOWN sur la séquence à quatre, l'anticipation des K.-O. alliés, la replanification et le retarget exact. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
