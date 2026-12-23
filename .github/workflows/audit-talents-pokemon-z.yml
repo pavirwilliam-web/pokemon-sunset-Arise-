@@ -1,6 +1,11 @@
 name: Auditer les talents de Pokémon Z
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-talents-pokemon-z.yml"
+      - "scripts/pokemon_z/audit_abilities.py"
   workflow_dispatch:
 
 permissions:
