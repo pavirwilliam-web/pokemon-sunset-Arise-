@@ -1,4 +1,4 @@
-# Registre individuel des 1 025 Pokémon
+# Registre individuel des 1 225 Pokémon
 
 Chaque dossier contient un inventaire de chemins candidats vers les ressources déjà présentes dans `assets/`. Les binaires ne sont pas dupliqués.
 
@@ -6,36 +6,36 @@ Chaque dossier contient un inventaire de chemins candidats vers les ressources d
 
 | N° | Espèce | GIF candidats | Overworld candidats | PC candidats | Cri candidat | Fiche |
 |---:|---|---:|---:|---:|---:|---|
-| 0001 | bulbasaur | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0001-bulbasaur/manifest.json) |
-| 0002 | ivysaur | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0002-ivysaur/manifest.json) |
-| 0003 | venusaur | 8 | 4 | 6 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0003-venusaur/manifest.json) |
-| 0004 | charmander | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0004-charmander/manifest.json) |
-| 0005 | charmeleon | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0005-charmeleon/manifest.json) |
-| 0006 | charizard | 4 | 2 | 8 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0006-charizard/manifest.json) |
-| 0007 | squirtle | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0007-squirtle/manifest.json) |
-| 0008 | wartortle | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0008-wartortle/manifest.json) |
-| 0009 | blastoise | 4 | 2 | 6 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0009-blastoise/manifest.json) |
-| 0010 | caterpie | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0010-caterpie/manifest.json) |
-| 0011 | metapod | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0011-metapod/manifest.json) |
-| 0012 | butterfree | 8 | 2 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0012-butterfree/manifest.json) |
-| 0013 | weedle | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0013-weedle/manifest.json) |
-| 0014 | kakuna | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0014-kakuna/manifest.json) |
-| 0015 | beedrill | 4 | 2 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0015-beedrill/manifest.json) |
-| 0016 | pidgey | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0016-pidgey/manifest.json) |
-| 0017 | pidgeotto | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0017-pidgeotto/manifest.json) |
-| 0018 | pidgeot | 4 | 2 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0018-pidgeot/manifest.json) |
-| 0019 | rattata | 8 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0019-rattata/manifest.json) |
-| 0020 | raticate | 8 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0020-raticate/manifest.json) |
-| 0021 | spearow | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0021-spearow/manifest.json) |
-| 0022 | fearow | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0022-fearow/manifest.json) |
-| 0023 | ekans | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0023-ekans/manifest.json) |
-| 0024 | arbok | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0024-arbok/manifest.json) |
-| 0025 | pikachu | 8 | 30 | 54 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0025-pikachu/manifest.json) |
-| 0026 | raichu | 8 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0026-raichu/manifest.json) |
-| 0027 | sandshrew | 4 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0027-sandshrew/manifest.json) |
-| 0028 | sandslash | 4 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0028-sandslash/manifest.json) |
-| 0029 | nidoran-f | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0029-nidoran-f/manifest.json) |
-| 0030 | nidorina | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0030-nidorina/manifest.json) |
+| 2001 | bulbasaur | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0001-bulbasaur/manifest.json) |
+| 2002 | ivysaur | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0002-ivysaur/manifest.json) |
+| 2003 | venusaur | 8 | 4 | 6 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0003-venusaur/manifest.json) |
+| 2004 | charmander | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0004-charmander/manifest.json) |
+| 2005 | charmeleon | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0005-charmeleon/manifest.json) |
+| 2006 | charizard | 4 | 2 | 8 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0006-charizard/manifest.json) |
+| 2007 | squirtle | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0007-squirtle/manifest.json) |
+| 2008 | wartortle | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0008-wartortle/manifest.json) |
+| 2009 | blastoise | 4 | 2 | 6 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0009-blastoise/manifest.json) |
+| 2010 | caterpie | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0010-caterpie/manifest.json) |
+| 2011 | metapod | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0011-metapod/manifest.json) |
+| 2012 | butterfree | 8 | 2 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0012-butterfree/manifest.json) |
+| 2013 | weedle | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0013-weedle/manifest.json) |
+| 2014 | kakuna | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0014-kakuna/manifest.json) |
+| 2015 | beedrill | 4 | 2 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0015-beedrill/manifest.json) |
+| 2016 | pidgey | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0016-pidgey/manifest.json) |
+| 2017 | pidgeotto | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0017-pidgeotto/manifest.json) |
+| 2018 | pidgeot | 4 | 2 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0018-pidgeot/manifest.json) |
+| 2019 | rattata | 8 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0019-rattata/manifest.json) |
+| 2020 | raticate | 8 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0020-raticate/manifest.json) |
+| 2021 | spearow | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0021-spearow/manifest.json) |
+| 2022 | fearow | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0022-fearow/manifest.json) |
+| 2023 | ekans | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0023-ekans/manifest.json) |
+| 2024 | arbok | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0024-arbok/manifest.json) |
+| 2025 | pikachu | 8 | 30 | 54 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0025-pikachu/manifest.json) |
+| 2026 | raichu | 8 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0026-raichu/manifest.json) |
+| 2027 | sandshrew | 4 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0027-sandshrew/manifest.json) |
+| 2028 | sandslash | 4 | 4 | 4 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0028-sandslash/manifest.json) |
+| 2029 | nidoran-f | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0029-nidoran-f/manifest.json) |
+| 2030 | nidorina | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0030-nidorina/manifest.json) |
 | 0031 | nidoqueen | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0031-nidoqueen/manifest.json) |
 | 0032 | nidoran-m | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0032-nidoran-m/manifest.json) |
 | 0033 | nidorino | 4 | 2 | 2 | 1 | [Ouvrir](bibliotheque/01_POKEMON/INDIVIDUELS/0033-nidorino/manifest.json) |
