@@ -1,7 +1,7 @@
 {
   "purpose": "Copies physiques des ressources déjà intégrées. Les originaux assets/ restent canoniques.",
   "mapping_version": 2,
-  "copied_file_count": 31474,
+  "copied_file_count": 31727,
   "missing_source_roots": [
     "assets/reunion-dx/staging/02_PERSONNAGES_PNJ",
     "assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS"
@@ -188616,6 +188616,1524 @@
       "library_path": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/UI/statuses.png",
       "size_bytes": 774,
       "sha256": "3b3763dee76a34819464a8240337e1ebc2c67c04a9e424c27a307107e6e2a578"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave1_base0.png",
+      "size_bytes": 2289,
+      "sha256": "a05e5ffea0ef892fffb525020c16fdb4b8b181e65527f782d5c8d1dcbba9d142"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave1_base1.png",
+      "size_bytes": 2583,
+      "sha256": "2aaa30e1283eaeff6658fd049bf129dab37418e39ddc79dea54b0790000af487"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave1_bg.png",
+      "size_bytes": 5169,
+      "sha256": "b6bb4296735d0b1a0f95e480a2e7f814333d6cf4705fe16b58d4b766a5bc4fdf"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_ice_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave1_ice_base0.png",
+      "size_bytes": 1403,
+      "sha256": "9cb55ee49e98b76e9d3addfd9a9950e0f9ce1d325e52d9dc952c246b2db1a975"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_ice_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave1_ice_base1.png",
+      "size_bytes": 1632,
+      "sha256": "915582188b12b4551ad4c3122a646d2254e99683ef9b66e1c25a8e7a3f753615"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave1_message.png",
+      "size_bytes": 230,
+      "sha256": "d8d202e14e2bb517e2217a70171ba0ac45a0faef51a233eeccecbd3c1f3bff95"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_water_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave1_water_base0.png",
+      "size_bytes": 1363,
+      "sha256": "749eafdcb417c514f59a7089cf5aa43c3a332054a0c1c612fc7830655fdb8a3a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave1_water_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave1_water_base1.png",
+      "size_bytes": 1404,
+      "sha256": "696abec9159bf7011edb3f3525ae0fb70f5f35aab08ef5457e88a6e7d526aa91"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave2_base0.png",
+      "size_bytes": 2289,
+      "sha256": "4b6b603ab6022ad4863daa44d68a01f3ef2d5475ed1f5383c648bdd7d459bdf7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave2_base1.png",
+      "size_bytes": 2583,
+      "sha256": "fd407e439a7ac623c6d22973306f9d43a6f8968cc92afa7ec436030299b60243"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave2_bg.png",
+      "size_bytes": 4771,
+      "sha256": "3d61be9204f58fb19cddced102bf4cdd45a3b88439cbf56b5fde31ace6227134"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_ice_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave2_ice_base0.png",
+      "size_bytes": 1403,
+      "sha256": "401f37d460eca8cd22241772f4da25d0b8236ddd40a9e816a3e6846b20169ac8"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_ice_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave2_ice_base1.png",
+      "size_bytes": 1632,
+      "sha256": "4d35cc1607b3315a939cf1371f42ce0eb8f6f0f751feb3f808fbfa8110acf5e1"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave2_message.png",
+      "size_bytes": 230,
+      "sha256": "91b7701fe606d459e471e70bc82dfe5b579aaf0bc89d08a54afcb9db64f9d784"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_water_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave2_water_base0.png",
+      "size_bytes": 1363,
+      "sha256": "6cb797a6d5ef25a2d57b86be5a7b03bd34273ba837c92ae0205f7fb694eb4164"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave2_water_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave2_water_base1.png",
+      "size_bytes": 1404,
+      "sha256": "20413dbd5c46ee95f353b9a6d0dd5a52d109bb72eea7e372662f2213e169ddd5"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave3_base0.png",
+      "size_bytes": 2289,
+      "sha256": "f03059f9d7d994cfe3403dd82bc8b576a75a48131b7577c420bb627077e265b5"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave3_base1.png",
+      "size_bytes": 2583,
+      "sha256": "c1feba082015642f0a8ed89a3b4097d5b9375ba6c000610da8b24e84edc5c4a2"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave3_bg.png",
+      "size_bytes": 3120,
+      "sha256": "9f225122d176a8755b5b85bedaa0e97effb0dc4ac0084db1c5d8a3187d38abb8"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_ice_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave3_ice_base0.png",
+      "size_bytes": 1403,
+      "sha256": "1c7959d5db5ce6db9df8e3bc392ceb1c0f4f307a910459f26e6b7eff4ee253b8"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_ice_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave3_ice_base1.png",
+      "size_bytes": 1632,
+      "sha256": "111f528bc64995985adfbcda9dc966d47b9f6a852967261baaa8513bd39ceb2e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave3_message.png",
+      "size_bytes": 230,
+      "sha256": "039dfb481ece635ed404315c4d03938f57b3715f18806b2a391f96a6f8c4f4a8"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_water_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave3_water_base0.png",
+      "size_bytes": 1363,
+      "sha256": "694ac522158f6ea7312e3a95d65b0cd9472be96ed5d85476d32c2e7fb4d1135f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/cave3_water_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/cave3_water_base1.png",
+      "size_bytes": 1404,
+      "sha256": "2da3cf0382e6e6102c53490a8f9b057c6145cbbbbe8c35ef875cc6a62b26fe5c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion1_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/champion1_base0.png",
+      "size_bytes": 1323,
+      "sha256": "8cfe60f1292f07cb8bd9e52c3941a61e4cf0b5031abc833fe58662487e3ad023"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion1_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/champion1_base1.png",
+      "size_bytes": 1672,
+      "sha256": "06e407eeaf55801fcedca9d363b4000ac89bb8b30ae79cb33ce8814579547387"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion1_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/champion1_bg.png",
+      "size_bytes": 5928,
+      "sha256": "5865ce90923d66453a863498f8523c3913760822b60e8989b291d4de496d8b4f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion1_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/champion1_message.png",
+      "size_bytes": 230,
+      "sha256": "b0320c7718ed807e8c554f14134f276047647af80470a88cc65f9073f6cb632d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion2_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/champion2_base0.png",
+      "size_bytes": 1341,
+      "sha256": "4b588607146cf24cc74a742d89adcf64fdbc2721de8b7201a963c7e8c8317030"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion2_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/champion2_base1.png",
+      "size_bytes": 1663,
+      "sha256": "b18798271f1bd9f94543ede5f6f771e96f012c05b6a1d20f9d7bf7dea4479262"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion2_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/champion2_bg.png",
+      "size_bytes": 8208,
+      "sha256": "87eb4f7335821d337d4df0d0b3b0308ce184ff39404b44765cea43adc4d84731"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/champion2_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/champion2_message.png",
+      "size_bytes": 199,
+      "sha256": "8cb6bd878b39d15b415b3cf4b428e9be2fb2749597816ac0f289f71b7dfe5466"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/city_base0.png",
+      "size_bytes": 1044,
+      "sha256": "c784aaf570fb0ebf78d0e7304d4fefb713e73346189ad4c781b47f98695f5f7b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/city_base1.png",
+      "size_bytes": 1378,
+      "sha256": "63187e9400cfbe0985db3c0695017d78b453ea93d66f947044a2a12a2ec113a6"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/city_bg.png",
+      "size_bytes": 7339,
+      "sha256": "f509d4ca6310ff0cf950e7bed7cb2a3b51e465748e2c3ee900f597c302d0f411"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_eve_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/city_eve_bg.png",
+      "size_bytes": 6382,
+      "sha256": "89a86a0265180a6f1271beff2dd71c669941cdd84ec90b4661c619301b9caa77"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/city_message.png",
+      "size_bytes": 230,
+      "sha256": "933b8788ccc40fa7f9491eb71034f829f4b354839b2414afce49920b7ed00d6f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/city_night_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/city_night_bg.png",
+      "size_bytes": 6009,
+      "sha256": "a7c05523422bd1b2a78f41f7fd6ec2c5f88c7550f2aa9999882b9919b74ed758"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/distortion_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/distortion_base0.png",
+      "size_bytes": 1597,
+      "sha256": "6b82092284e0a9ec7de6b52e9df753f57e72bfe82e6e81d73afbfa2a7a523249"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/distortion_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/distortion_base1.png",
+      "size_bytes": 1718,
+      "sha256": "bc5ec991412875080bb8c37d3ddbc976e47ba136d16a28f4413336aa874308b8"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/distortion_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/distortion_bg.png",
+      "size_bytes": 8164,
+      "sha256": "78180ca30f94705127c3e47ea3f1dc81c2e0e1de65cbe28050a972efe7e17697"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/distortion_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/distortion_message.png",
+      "size_bytes": 199,
+      "sha256": "cb8f02ef50d55c619f8b6773ab6530b391ec6ec5b19516bb7f28491709fe8144"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite1_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite1_base0.png",
+      "size_bytes": 1327,
+      "sha256": "2d90059416f8393f2f3cd675f7068a960a267a8a0a1934b4eb533899e05c2984"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite1_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite1_base1.png",
+      "size_bytes": 1655,
+      "sha256": "25818ab7ad3c5899bc14948493daac3964158dd066ac9a17f033d8c58bb30f8e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite1_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite1_bg.png",
+      "size_bytes": 4730,
+      "sha256": "e15321e9df08603cbdd2190939528840d18f404d6e74e4d4c29f71f4772e7e51"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite1_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite1_message.png",
+      "size_bytes": 230,
+      "sha256": "ae68b3f34af7232292831e15a7e0131aa3b4dbc6efb9d688cd84130094bc28b4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite2_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite2_base0.png",
+      "size_bytes": 1339,
+      "sha256": "58ab5f2ec92abe3302c0244b4cb699ecf4bc70a4f93a8492513b9ce6a809c362"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite2_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite2_base1.png",
+      "size_bytes": 1675,
+      "sha256": "9ec62f3f9d15207b5a70edf5957bef487fc428b9788ddd700c0e114c9cb939e2"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite2_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite2_bg.png",
+      "size_bytes": 4830,
+      "sha256": "6de23f3e0d28346c40efffcc8667d93dadfbad2595624f5c956f806308b1dcd6"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite2_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite2_message.png",
+      "size_bytes": 230,
+      "sha256": "3158daeed744c12b957ae69e4c8c809cb818feae877b71150e34080aa7a2b49f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite3_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite3_base0.png",
+      "size_bytes": 1329,
+      "sha256": "13dc85fd89b5f72479736120de80133851081f2fb015214b419e4dbe6a22d167"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite3_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite3_base1.png",
+      "size_bytes": 1593,
+      "sha256": "5990a627187b299dd376bfcb69c9b8ebaa6f5f51383e21fcee0d945e753c0988"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite3_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite3_bg.png",
+      "size_bytes": 4676,
+      "sha256": "40fa7873ff7da1cc1c09f0866ed0c0af41e83ce99d42b879723e5d5e9c499d6f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite3_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite3_message.png",
+      "size_bytes": 230,
+      "sha256": "9a9c518c8c6e8f8deae45b25dc93046718721192762f4bb443da063d7fa2cd2b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite4_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite4_base0.png",
+      "size_bytes": 1327,
+      "sha256": "585d5ceba2e248691a7848d027b8fbe07c48101aa4acd3d1f98a827933dd7f15"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite4_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite4_base1.png",
+      "size_bytes": 1655,
+      "sha256": "1678206f20ca5c417ee253c3f21ea3f7552aa0fe9dee3a15c504e0d0ea03246d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite4_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite4_bg.png",
+      "size_bytes": 5071,
+      "sha256": "81c49664e696593f07bd455b35fc5b7c0b6195e1a1584798e39727dd014ae0e5"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite4_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite4_message.png",
+      "size_bytes": 230,
+      "sha256": "fe9448e57af92e140064a8effbad2a9627d9fd5d9e4fed34b9e3ba567039e8d3"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite5_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite5_base0.png",
+      "size_bytes": 1312,
+      "sha256": "5b828da80ac39284ef075a7f62f1ea34a1c23540d6836d21f9a25d1211c6db8b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite5_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite5_base1.png",
+      "size_bytes": 1676,
+      "sha256": "35694bfec97ea4ae93f6c353d5fde71ca1520530e9c4983010ff635f79f769f8"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite5_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite5_bg.png",
+      "size_bytes": 5110,
+      "sha256": "406136447ccc103accf56a33fba8be3e0f6e41c2197822dc0458425782859215"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite5_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite5_message.png",
+      "size_bytes": 230,
+      "sha256": "c425acc2a8637d9b3a72a1c7c9511b3b750269faae9e74581196ab0690d89499"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite6_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite6_base0.png",
+      "size_bytes": 1314,
+      "sha256": "6f06e3639b11f0292c40af1277e297a5991e37ee0c05df0b50f70ced6c732df7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite6_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite6_base1.png",
+      "size_bytes": 1676,
+      "sha256": "1597c54ba3e65da36570e4f993fabf19ade50cb511c54577c21c57e9d413689e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite6_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite6_bg.png",
+      "size_bytes": 4887,
+      "sha256": "97089e1b54a222b51cbcca238b9928209dd67f637c4bd7673361e51c99f63428"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite6_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite6_message.png",
+      "size_bytes": 230,
+      "sha256": "11a4d9eaa0efd51aed85a33e12783ac0977a93794927b03a9c2f8be4546c1b55"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite7_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite7_base0.png",
+      "size_bytes": 1316,
+      "sha256": "1e631ce7ef34c6277a383c66fb124cdbb779d8e82585efd931a80d1e55309bf5"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite7_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite7_base1.png",
+      "size_bytes": 1669,
+      "sha256": "c82563d2d3a75c9f2c41b2610574393710e960fd33435a923d89e6bf2ff8541c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite7_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite7_bg.png",
+      "size_bytes": 4824,
+      "sha256": "30fc06cae37ad78a676f79f54c23a0f28c92411581d4be212fd55d5df16371dd"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite7_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite7_message.png",
+      "size_bytes": 230,
+      "sha256": "9a9c518c8c6e8f8deae45b25dc93046718721192762f4bb443da063d7fa2cd2b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite8_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite8_base0.png",
+      "size_bytes": 1303,
+      "sha256": "6500db040b2dd8272c75f2cc2e85767759cb7226e5f5d35d107fca4004b6b295"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite8_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite8_base1.png",
+      "size_bytes": 1661,
+      "sha256": "b9e88479ab70625f94f03465bb84fed08f1a24804062ec8ad04dc039bcd75acf"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite8_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite8_bg.png",
+      "size_bytes": 5071,
+      "sha256": "81c49664e696593f07bd455b35fc5b7c0b6195e1a1584798e39727dd014ae0e5"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/elite8_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/elite8_message.png",
+      "size_bytes": 230,
+      "sha256": "fe9448e57af92e140064a8effbad2a9627d9fd5d9e4fed34b9e3ba567039e8d3"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_base0.png",
+      "size_bytes": 1655,
+      "sha256": "14d2b764fc968c681a1c40c2b3c4685ef78d5fa32682452b87744cd8dd42cf2b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_base1.png",
+      "size_bytes": 1910,
+      "sha256": "67f8b83bd51159e889ffec669e8ae0986af37e43853742e5e5a03a366284a5ac"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_bg.png",
+      "size_bytes": 2696,
+      "sha256": "c1e477212ef42dff06c80cd28537f9fa40e0e52cb23407847618719617e4ca6d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_eve_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_eve_base0.png",
+      "size_bytes": 1614,
+      "sha256": "3a0531402866ad5680f885819ec761eaeabc6a6d960fbc6e5136eeb44b9daff0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_eve_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_eve_base1.png",
+      "size_bytes": 1864,
+      "sha256": "883ac61e58aa250792771d4f39658dc75b7ea3e6d9371e9ddcf387726d6fabe2"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_eve_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_eve_bg.png",
+      "size_bytes": 2236,
+      "sha256": "c1b1b64d5b5f2345d2b5bf2367585f94ae0c3550094bdcdf48010a4ea4ede3b0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_message.png",
+      "size_bytes": 230,
+      "sha256": "bd2e8b22581cc8d37c04827d6bf691e5219d5acd19e3d0bd15540badd602f148"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_night_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_night_base0.png",
+      "size_bytes": 1631,
+      "sha256": "e47270df35af582ad77a47e874b0ec67a16ecd1eddf83795d58f1eac398389f4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_night_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_night_base1.png",
+      "size_bytes": 1881,
+      "sha256": "da546fa50cbfac85fd8add36bdea90f59e528219b82daa46ea009cff9d7bb843"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/field_night_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/field_night_bg.png",
+      "size_bytes": 2166,
+      "sha256": "86d1c36492ac59bb8bc4677564a229d93cf8441aa2a5f835239b736d96258826"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/forest_base0.png",
+      "size_bytes": 2289,
+      "sha256": "9ba17d31853a201c2378272e80783e7585386cb8300a19fe3e7a1406b40b4352"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/forest_base1.png",
+      "size_bytes": 2583,
+      "sha256": "80b5fd24b2f1a8f509bdbd1dab4481a94d12c6b0b7950bde73affadef312d512"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/forest_bg.png",
+      "size_bytes": 5130,
+      "sha256": "cffb67e561cccee4e432dea4e2e3900f98c777d3302c80cc882129714b8bb034"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_eve_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/forest_eve_bg.png",
+      "size_bytes": 4739,
+      "sha256": "8b6576adc86d2f00ea238494338702ebf3e31c3dd46f28880628eaec25c0b3bc"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/forest_message.png",
+      "size_bytes": 230,
+      "sha256": "d0c04d51922bb483a61aae6b6c27a40afa51f9b17e7945c74e902c5b3cf5c3db"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/forest_night_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/forest_night_bg.png",
+      "size_bytes": 4147,
+      "sha256": "98341ce6e468a81b73ae19559f7d15056139cd70351ebc5c9071f879bde3de78"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/grass_base0.png",
+      "size_bytes": 2269,
+      "sha256": "95545f41b8e282584db802a355d508ab318b21879b68e3b070237d6a6c796c6c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/grass_base1.png",
+      "size_bytes": 2176,
+      "sha256": "954571c8e1b556c5e0b4ff16236047dc5618e51ec099f7b1637541505687c7b2"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_eve_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/grass_eve_base0.png",
+      "size_bytes": 2260,
+      "sha256": "23e345e95fbeef15b5e16bc6e7209fac1e9f36955aaa2b8731d206355491157e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_eve_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/grass_eve_base1.png",
+      "size_bytes": 2131,
+      "sha256": "f5acc560dee6a5040f78e9f3dcabb989ea1d093af2c588eee212082ded8fc115"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_night_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/grass_night_base0.png",
+      "size_bytes": 2252,
+      "sha256": "f0cb61175fb07d6fb5915600384ef49d0e1a40380f2c85f23997ba10a55228c1"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/grass_night_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/grass_night_base1.png",
+      "size_bytes": 2100,
+      "sha256": "591707314646db0b76e8eaaf8f3763851fe1d2408c9738392f361fa8722d2288"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/ice_base0.png",
+      "size_bytes": 1403,
+      "sha256": "4341908559cd7853e18019c062420720165b64a3e36f9e116d567831cee5fabf"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/ice_base1.png",
+      "size_bytes": 1632,
+      "sha256": "4e39e60351675e72c2b68dbdb6d79c71c33f316546b9fd8d70ceaf503d1253cf"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_eve_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/ice_eve_base0.png",
+      "size_bytes": 1423,
+      "sha256": "59f473fd189bb2d24ca7e9ddeb1075ced151c1822a334e6e9b10de0f4235ef7b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_eve_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/ice_eve_base1.png",
+      "size_bytes": 1665,
+      "sha256": "eaeac631ae57120763b9041ae86fdca3c5b610bd0ffe5dd794a3547a6fe50c8a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_night_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/ice_night_base0.png",
+      "size_bytes": 1412,
+      "sha256": "da545a9bca87bbe1259ab32ae188748539a86042abd970fb27951c246d1610d5"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/ice_night_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/ice_night_base1.png",
+      "size_bytes": 1645,
+      "sha256": "eb9fb93d3074934c43d87585c1d52ce9ca4d126f4ffc6831d6d5d956a9141d72"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor1_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor1_base0.png",
+      "size_bytes": 1044,
+      "sha256": "075a5fcca2521603fb128c8c19864729c81f9f63bca6986749e0d6c1a200507f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor1_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor1_base1.png",
+      "size_bytes": 1378,
+      "sha256": "506055b84bbe4806398646f408cda3d847001a257da8013b51a1184c64b7a1db"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor1_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor1_bg.png",
+      "size_bytes": 5321,
+      "sha256": "37208eff259a005cf5c958197590f6f980db22c89c5e9a663cf64e6d3e4b81f4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor1_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor1_message.png",
+      "size_bytes": 230,
+      "sha256": "294d762453119e14c60d6d93395936e03d661142a19c80493cd7fc8fd3afe7a5"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor2_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor2_base0.png",
+      "size_bytes": 1044,
+      "sha256": "12c7e374b66f6e189a88d7652c41073138b9b601c96d44d1e1592bd51b347ad4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor2_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor2_base1.png",
+      "size_bytes": 1378,
+      "sha256": "45a52223dee49d44f8bd962fb473d139a744f207deee4dc444d22dffd8bdc4dd"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor2_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor2_bg.png",
+      "size_bytes": 5753,
+      "sha256": "a304629f26e77095b20b960c1302e1f2f382df8b4a1df7ba46a8ffad65199cf0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor2_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor2_message.png",
+      "size_bytes": 230,
+      "sha256": "cb57490d4ac85e2e6fedc9f00af78f81e6a00a13eb970252b383a6a9f04790dd"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor3_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor3_base0.png",
+      "size_bytes": 2289,
+      "sha256": "9ba17d31853a201c2378272e80783e7585386cb8300a19fe3e7a1406b40b4352"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor3_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor3_base1.png",
+      "size_bytes": 2583,
+      "sha256": "80b5fd24b2f1a8f509bdbd1dab4481a94d12c6b0b7950bde73affadef312d512"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor3_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor3_bg.png",
+      "size_bytes": 6717,
+      "sha256": "332529fe8ccec31b25b87082874372a80779b8a61babcea8135c82ea1b77c1f6"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/indoor3_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/indoor3_message.png",
+      "size_bytes": 230,
+      "sha256": "060e03883e9ffab62a771dc131259d87b07b0a2d7cc644599a066f35bae42a0a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_base0.png",
+      "size_bytes": 2125,
+      "sha256": "6e88a94fc0957ee6b38cdb8ee7d0f8aaf9225f50e801581f35455ec3aff7d5a0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_base1.png",
+      "size_bytes": 2161,
+      "sha256": "f53f66ffead0c6157969e196abdc491b17457bec8a9c1cbcddf2842acdd4e2f3"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_bg.png",
+      "size_bytes": 7211,
+      "sha256": "b8cc71ac768272dacb50ec323880cf09b470982bada5196056b3b9af1a05341b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_eve_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_eve_base0.png",
+      "size_bytes": 2090,
+      "sha256": "9833941bd7a4690d8cdef724a03df97a0ceb95fbbf198d740dc9f55d4ed18f51"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_eve_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_eve_base1.png",
+      "size_bytes": 2142,
+      "sha256": "fb4f01e0c4efa161ccd7ece1e844b6026e35f759f1ea280a5937dfdff78c97c2"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_eve_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_eve_bg.png",
+      "size_bytes": 6183,
+      "sha256": "5a165dcbe9448d75cd0cbcf54916587f8ccd0f0b24378b59a50673add1e86aa4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_message.png",
+      "size_bytes": 230,
+      "sha256": "bae99ae299b720d54d647ec800aa3d405590713670e93729c0847a39320af820"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_night_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_night_base0.png",
+      "size_bytes": 2058,
+      "sha256": "bf5146792b19fed96c7712a02766afec1b91c3ebb76eddb3cb67caae2e800a2f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_night_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_night_base1.png",
+      "size_bytes": 2164,
+      "sha256": "462586c91e9a42b6fc80b439d45a3d957ec043eb3ac9fe2d46162509c0b33796"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/rocky_night_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/rocky_night_bg.png",
+      "size_bytes": 4900,
+      "sha256": "09de4c1a8163645b59582313f3da2d9ed66ecf8c84a3ffeb97fb17cfb5e57fb4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/sand_base0.png",
+      "size_bytes": 1273,
+      "sha256": "3f338b494b9cecde5f15e2e29fa55c4c81308de10e2b217ca8101d8b90a4acf7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/sand_base1.png",
+      "size_bytes": 1533,
+      "sha256": "99f5737180c7d9ab306ed424f833966f4b5836b7dc7e2b9b264d19fcc5f1e9b8"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_eve_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/sand_eve_base0.png",
+      "size_bytes": 1273,
+      "sha256": "586d8ccab249b769e6f8747003a2bdb92e07170ae42a54f046cf7846984b7487"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_eve_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/sand_eve_base1.png",
+      "size_bytes": 1528,
+      "sha256": "ad14df5f8de5472e9a75591e45c043d3d3ab854fa7934e573286f8deb20082d0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_night_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/sand_night_base0.png",
+      "size_bytes": 1253,
+      "sha256": "ffaced3e12d9440024410b9fe9d60496f698ccfb3c9b0e707d950a693c154bcb"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/sand_night_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/sand_night_base1.png",
+      "size_bytes": 1520,
+      "sha256": "6a4b2bca5409395fd1f6538ce57647a70843fd8b41baa845181afcf2282565e1"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_base0.png",
+      "size_bytes": 1295,
+      "sha256": "20d6ea03f663618818c7feef8bf5025740a80ab4b09eb9e473b09231a75af15d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_base1.png",
+      "size_bytes": 1551,
+      "sha256": "ac433c4273855432916003ff256a0e0354106298c98eec02765b2edcf28dd1d1"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_bg.png",
+      "size_bytes": 3323,
+      "sha256": "5ea6eb8ef2981cbcd00630535f24251baf2cbb51482499dd0a59923d1f1d0007"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_eve_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_eve_base0.png",
+      "size_bytes": 1298,
+      "sha256": "7716c0bb85bb237edf8f265e2d2bcc4edd9d1e574ffb8ac6b33543050f524291"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_eve_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_eve_base1.png",
+      "size_bytes": 1538,
+      "sha256": "c814f4cfe2c87f50aaaa7d8d8d4c5acc4ebeb59ac9867a7efd4efa59f765d481"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_eve_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_eve_bg.png",
+      "size_bytes": 2974,
+      "sha256": "6253b56f9bca89d68528b7064de97864889eabc27bd2733bfde314fae405bbc4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_message.png",
+      "size_bytes": 230,
+      "sha256": "d8097043751932e20e9c4024d7e0f7c986496a63ebe4b58d470dd89ec2600b9a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_night_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_night_base0.png",
+      "size_bytes": 1302,
+      "sha256": "0b585522f65f3dd07a85df341032fa3178c0231ec4be35403ea6f4e111552505"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_night_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_night_base1.png",
+      "size_bytes": 1539,
+      "sha256": "5b067b666f9ad4bdabcf845183b439b93de0bf7a839df2bd86a643a9ba986d91"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/snow_night_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/snow_night_bg.png",
+      "size_bytes": 2340,
+      "sha256": "f836bd184696751a99b7ae889d55b13ec4ace292469fbe79642f38298b74e238"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/underwater_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/underwater_base0.png",
+      "size_bytes": 2289,
+      "sha256": "9ba17d31853a201c2378272e80783e7585386cb8300a19fe3e7a1406b40b4352"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/underwater_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/underwater_base1.png",
+      "size_bytes": 2583,
+      "sha256": "80b5fd24b2f1a8f509bdbd1dab4481a94d12c6b0b7950bde73affadef312d512"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/underwater_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/underwater_bg.png",
+      "size_bytes": 3382,
+      "sha256": "12b6460d2fcf7c707c1a3ceddfd9ac5efe083bf0fa76b3868ab34e27520b61ea"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/underwater_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/underwater_message.png",
+      "size_bytes": 230,
+      "sha256": "6d2ffb0fa639f083cc35b8f6687f962932aeca2c0e724a327af14101b5ce3448"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_base0.png",
+      "size_bytes": 1403,
+      "sha256": "ccbf598e969a9667998e3b95cf855262742cdf0e27edab091e5d82a58d0033f3"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_base1.png",
+      "size_bytes": 1433,
+      "sha256": "53833d74c8dc88689e2ae2d708d8a5f26318a1a2ab372a41560d96ec318a463c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_bg.png",
+      "size_bytes": 4402,
+      "sha256": "b1c59118f39c932a068a4ce53bb7007988f025e54f74e37a2e74c86d6655f190"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_eve_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_eve_base0.png",
+      "size_bytes": 1455,
+      "sha256": "422e0b4e10d9041396513762502715961c7ec18db04941ca865231c0f6da0976"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_eve_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_eve_base1.png",
+      "size_bytes": 1471,
+      "sha256": "70c4256d03d66af2f93b610db069e9085e2b1fde8b92402086c973c127004f16"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_eve_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_eve_bg.png",
+      "size_bytes": 3409,
+      "sha256": "a6d4d8c85f6cce4d1cab4cb678250074d83d06bab16e0734cb6ec52c7817c251"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_message.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_message.png",
+      "size_bytes": 230,
+      "sha256": "6d2ffb0fa639f083cc35b8f6687f962932aeca2c0e724a327af14101b5ce3448"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_night_base0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_night_base0.png",
+      "size_bytes": 1363,
+      "sha256": "5c3b65d4410c7d02065e72853292310d28e45222aa099e5640dd189a557ae8c9"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_night_base1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_night_base1.png",
+      "size_bytes": 1404,
+      "sha256": "6f3c0baa10202c2e24aacdb902825320bd4805c84b6c3ee9642c07e4a269edb0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Battlebacks/water_night_bg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/water_night_bg.png",
+      "size_bytes": 3382,
+      "sha256": "12b6460d2fcf7c707c1a3ceddfd9ac5efe083bf0fa76b3868ab34e27520b61ea"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/base/Concrete.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/base/Concrete.png",
+      "size_bytes": 102009,
+      "sha256": "ba6d507287ef943399834a3a66b35a39af3a49f82eeab7287b7f3681580793c6"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/base/Dirt.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/base/Dirt.png",
+      "size_bytes": 76584,
+      "sha256": "6e8c4b2968a733d797463985467a59ce70114ec42a1c5aa7ab8ffdcb879bb87f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/base/Puddle.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/base/Puddle.png",
+      "size_bytes": 83338,
+      "sha256": "a33d344ed51307950ab6b32047ddee093a23185c3dbbe99948502d9527e63eb0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/base/Water.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/base/Water.png",
+      "size_bytes": 98127,
+      "sha256": "823aba991077b13cb1c9d7e44d9f3dcb8f250ca80129944a26951d5c3bd9065c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Area0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Area0.png",
+      "size_bytes": 145571,
+      "sha256": "624d8d321e0f0188aadc3d3693885781a09377f8507447a64336832c8b81c863"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Cave.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Cave.png",
+      "size_bytes": 85725,
+      "sha256": "f83a7a00cad5f3f01816bbba48b17f1d8d882f3bb9b2467882d76b7aa1af1ce7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/CaveDark.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/CaveDark.png",
+      "size_bytes": 119124,
+      "sha256": "57fa0d359892a4b227746900eb864d986d81523fe9c544a7fdb28c41b3f1beea"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Cavern0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Cavern0.png",
+      "size_bytes": 159372,
+      "sha256": "42e3953ef66ba8fd89412f751ec8ffc363fd0e9eb860cbaabeaeb683647399dd"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Champion.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Champion.png",
+      "size_bytes": 69457,
+      "sha256": "ba40fecdcd2a1610e83876cc0c7822c1275b1552434e887ac1cc6df264288867"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/City.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/City.png",
+      "size_bytes": 56376,
+      "sha256": "e37a9ad66701d2edae694b3e02a4a35e09421842d49b0bc1e922d9755b345517"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/DanceFloor.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/DanceFloor.png",
+      "size_bytes": 82569,
+      "sha256": "6ea44c5b7877760b3a73b585d2cf7b5e6f99ab4f5596e8e5763c056bd093548e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Darkness.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Darkness.png",
+      "size_bytes": 70410,
+      "sha256": "7f140a2a72c986127782c2c66bd918134ade6ddcb1188a3cde3b3681d0f98151"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Field.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Field.png",
+      "size_bytes": 94255,
+      "sha256": "78fd2d25975d9edf64f03d483f62a55d4e76578ad3546d2973204f8f43e2340a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Forest.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Forest.png",
+      "size_bytes": 46976,
+      "sha256": "2d5b4854eb0a1f6b52abe00730c1e66953f2aec37768e4baa65f87807bf60dcb"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/IndoorA.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/IndoorA.png",
+      "size_bytes": 58059,
+      "sha256": "637a52577fffb744455019dff043a5257ca5be3469bcc3fbc7756c75d1c6a551"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/IndoorB.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/IndoorB.png",
+      "size_bytes": 48588,
+      "sha256": "02036a45ed8be84e67153d5896b7e6b2240f13c36eff3b5a0b93fc020b89a4db"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/IndoorC.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/IndoorC.png",
+      "size_bytes": 34372,
+      "sha256": "1c62ea8ff8b481d25aed12289791fcb5ab2b7556dda433ce3b0be2c6eb0078ad"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Mountain.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Mountain.png",
+      "size_bytes": 80921,
+      "sha256": "ceaa62d727842a4da1e82a6f57e7f7525fcea50556c90249fc1a1b649d90d640"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Net.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Net.png",
+      "size_bytes": 224472,
+      "sha256": "b3b59b65c6999ee0a4a3e67a8c412774d2d6aaca6d70904ac382b192cae88e19"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Pitchblack.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Pitchblack.png",
+      "size_bytes": 1731,
+      "sha256": "233a4eda3056f67a95ec0bff8463f4fe7a0f142bba8425ad5726bb8d575261df"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Rocket.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Rocket.png",
+      "size_bytes": 18968,
+      "sha256": "802b6b9c794797744e5fa2e2d419f2244a9e64e8810250fa668aae05530aeae4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Sand.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Sand.png",
+      "size_bytes": 44585,
+      "sha256": "5f0671cc51c74eb34182661018984ef9e60c24b46ebe1c20b23b412ea6e0c95c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Sapphire.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Sapphire.png",
+      "size_bytes": 74873,
+      "sha256": "221e67130968a3564a97ac01da2e663247192e349c470e1986dd842a1f14a004"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Sky.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Sky.png",
+      "size_bytes": 60097,
+      "sha256": "a9b8f3c3ecfd1601cf037bc34487eb9bf29ac695c5fe634c8e00cfe1a50edc88"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Snow.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Snow.png",
+      "size_bytes": 37477,
+      "sha256": "86a95dc2ff4b6e4bf8561fdf81ad3d3a68814ca19f59f794de7683af02c12e8c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Space.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Space.png",
+      "size_bytes": 71276,
+      "sha256": "7b0b648de357113c6ad314a895589ee85405747e86f29d441c79137f49182431"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Teracristal.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Teracristal.png",
+      "size_bytes": 128649,
+      "sha256": "e9377501c26a814bc4434f427e287a01b29466189abe75110647c01d41302d83"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Test.gif",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Test.gif",
+      "size_bytes": 10945,
+      "sha256": "fd3dc07c6248ddb5808b422dfed9c7052509a930a8d7f7805bc26c8fc0c06afc"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Underwater.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Underwater.png",
+      "size_bytes": 109357,
+      "sha256": "f17a9c5eac006d3d6648dfe719264437975e20a8d517152e646409686e42d48b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg/Water.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg/Water.png",
+      "size_bytes": 76417,
+      "sha256": "e2fc5f8f7312b23f1eda45b87cacd551d911aeca0b377e8c070c2ccf2f0278d3"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/Space-3.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/Space-3.png",
+      "size_bytes": 113932,
+      "sha256": "cedbefe8f38613d29ab6b8fb926a2f1c1490c3c9fe980b5d48f5a35789c1d093"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/base001.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/base001.png",
+      "size_bytes": 424879,
+      "sha256": "00319979f53ca1ea949e27207f99cba31c15e495843bf1f4caf962bc0941affe"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/base001a.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/base001a.png",
+      "size_bytes": 672063,
+      "sha256": "e49eac0dd79e670abcab8ef57f1c2fff9dc9ece544a0829e4ae85d6c8c716311"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/base001c.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/base001c.png",
+      "size_bytes": 402899,
+      "sha256": "2615a654ce6f62f22b1a97be8feac3457132cfb46c8e7d43e25eb0415775ca99"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bat1mini.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/bat1mini.png",
+      "size_bytes": 3209,
+      "sha256": "c4d3709811c9a2859a70296326ab9aecfcbbce22e4bfebb08052a85ee67e15dc"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bubble.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/bubble.png",
+      "size_bytes": 48430,
+      "sha256": "b37840c7faab1e254ac668743eb750d1960eddeb978a549c3da9137afb632a18"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bubbleDark.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/bubbleDark.png",
+      "size_bytes": 50901,
+      "sha256": "c5b6f6a46b23d5101008a34eb42695d8c02b995eb96faad2f5f7c48dfce0c769"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bubbleRed.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/bubbleRed.png",
+      "size_bytes": 50898,
+      "sha256": "64298e2c162adfc40584fce39531b3ddb9b07824d859a2243526d86b9f76bbc0"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/bubblerainbow.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/bubblerainbow.png",
+      "size_bytes": 1982,
+      "sha256": "19c0b77bfd4055b2473e5c9a611b6a48031387fc107fe425cc9580971cc1e834"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/cloud1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/cloud1.png",
+      "size_bytes": 47311,
+      "sha256": "b4ec6a3928a276db2bca9cfee427c54d4bcd1ee7d062ac4303219135a3a65f19"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/cloud2.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/cloud2.png",
+      "size_bytes": 47539,
+      "sha256": "8d3657dcde16e98fad3abdf66006274244dfcfd13f35abf8700fbc6757754838"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/cluster.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/cluster.png",
+      "size_bytes": 50280,
+      "sha256": "89583604a7c410ed4c1cda1a7356c408954c35195f0b695ff067d22803874265"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/crowd.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/crowd.png",
+      "size_bytes": 135446,
+      "sha256": "11ae2f47e8162426c1405cbb4ce33cdd568d927db639eec726dd5fa4bc41de62"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/crowd_d.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/crowd_d.png",
+      "size_bytes": 154244,
+      "sha256": "cc7d2a970868e0ea2e27ea6c8a245ba8ed6437f2f5a5ab379ee6759d6acdaf0e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark001.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/dark001.png",
+      "size_bytes": 76163,
+      "sha256": "1cb14f223f8f3f377475ff8ddc02b9d41d0a42addcf7a6cfa329f18b63a73c08"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark002.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/dark002.png",
+      "size_bytes": 105463,
+      "sha256": "67253601a1d9662f9aa8cc25d5985e4aab949ab53ae42bab3c59203ca88aafa5"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark003.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/dark003.png",
+      "size_bytes": 99542,
+      "sha256": "5ef2aba4f08855ce2b694e3a38bbd032379fce13c70b87df0d41ab1eaf75984d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark004.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/dark004.png",
+      "size_bytes": 84640,
+      "sha256": "afbbeef6e3741af03e466e34bb4e55f90d55fe5e3908adabc121f2efc693d6a7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark005.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/dark005.png",
+      "size_bytes": 84425,
+      "sha256": "464362e7a3e473a9f37dbc2ae00036a780e9e1e462ca7b4e9019b505847f6ece"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/dark006.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/dark006.png",
+      "size_bytes": 102823,
+      "sha256": "e4c1b0f1c5c75079b1b36801d40dffc1e0b7f21faffb394f82e3f46598c559a7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/darkFog.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/darkFog.png",
+      "size_bytes": 750005,
+      "sha256": "451b41768025fa02f75c1bc53fb7112913a6ff5558b5f9600a81d9cb073a4f18"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor.png",
+      "size_bytes": 50875,
+      "sha256": "e069152277c7b87e1278cf861e58c50d4cb773130feafaf951e6fc394ccbca28"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor001.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor001.png",
+      "size_bytes": 53130,
+      "sha256": "7d2b3a26e8d5869e0b79d843b76ad52d1d7c0108db55a0bba4acaf17629e7c6c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor002.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor002.png",
+      "size_bytes": 52852,
+      "sha256": "dcf046105df6dddba253dd1865a735c0a8a908597144635cda8f1011832f75bb"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor003.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor003.png",
+      "size_bytes": 51841,
+      "sha256": "50196a9f4cd26346190c0172fa6b207e27c04af79a023af53e00d20b89a804bf"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor003a.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor003a.png",
+      "size_bytes": 54092,
+      "sha256": "2e11e3bf49468deb88862f7e958f3c70d85ca1ebbf4042583d291f7d38df97be"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor003d.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor003d.png",
+      "size_bytes": 52171,
+      "sha256": "9a589e0bf1ac6f06eda9b910107fe21ace62697d355b58bb9daa9c770f8d9615"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor004.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor004.png",
+      "size_bytes": 95129,
+      "sha256": "939f428dce039912d8c0151c3d62dbfad63170d75c5400adfcc80961be276b2f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor005.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor005.png",
+      "size_bytes": 52371,
+      "sha256": "97fb48715ca931ac51fe0f7b423594e937eb347f4e49f31d24a2b68eabdaba01"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor006.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor006.png",
+      "size_bytes": 53598,
+      "sha256": "c0e50cedcec78e53715c891737902087e7cbb0797a8053973272f94c40101235"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor007.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor007.png",
+      "size_bytes": 49494,
+      "sha256": "809d5026aefa1e357b1c2c1d9e9e6440c3214c43413e45730475439e8d3bb37f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor008.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor008.png",
+      "size_bytes": 49025,
+      "sha256": "8b421f02e8f606904760be8c6ad6705d2b64064abe5a8974eea966290176a04e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/decor009.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/decor009.png",
+      "size_bytes": 49959,
+      "sha256": "eb040fc085039d9ec0baa3483bfa684e7fc89bc852105c708f6bea7f770cce47"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/deltarune.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/deltarune.png",
+      "size_bytes": 2962,
+      "sha256": "3dbbe38feeab453867377e308ea00f3bfb5fbc950f8982331cfdfa94194de2f8"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/discoBg.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/discoBg.png",
+      "size_bytes": 67296,
+      "sha256": "5a7d9c6553d5543dd8ce3557db216b900d80f5d0638a0f52753b9c6ffcdaf6be"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/fog.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/fog.png",
+      "size_bytes": 323998,
+      "sha256": "14c4a3253bb714a0de0b0384a191a428ba0c917f7bc1b5d22682a227d4f4ff8e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/forestShade.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/forestShade.png",
+      "size_bytes": 60936,
+      "sha256": "d95f96204a4aaaa9542ff63eba1362dd819cef1eaafc189392ad22ef52ee4708"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightA.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/lightA.png",
+      "size_bytes": 52971,
+      "sha256": "646ab515a956cee830de90413f0950d4aaf55bbebd0cfac88fb7bbd51e5d110f"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightB.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/lightB.png",
+      "size_bytes": 54473,
+      "sha256": "456918f58f94afbf57ba6ad0cc6270050926cbf1099d29da98bdc520984c2054"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightC1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/lightC1.png",
+      "size_bytes": 55504,
+      "sha256": "724d9af6dff260ce41b07fd67c7f2a9662f2584270f95f0b19d661cd3a730490"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightC2.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/lightC2.png",
+      "size_bytes": 52341,
+      "sha256": "495321f656e817ee07a86474067c33b0fe842219097cba9964d6aeaaeeed00e9"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightC3.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/lightC3.png",
+      "size_bytes": 49928,
+      "sha256": "a2afd8b3f7eb7f7ab56536bf667ac3c4911777377391301d1e3797dd01bdf23c"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/lightDecor.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/lightDecor.png",
+      "size_bytes": 323507,
+      "sha256": "cb0e33e1c8d3f4dc70f08977c11ba9947b0f01e24eeb1f4f7ce859a00d5b8999"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/matrix-27.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/matrix-27.png",
+      "size_bytes": 4402318,
+      "sha256": "51f3ad0a314467e3883878854aaf44db8fa6fc0cd45e6d0166ba756c023c21b9"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/mountain.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/mountain.png",
+      "size_bytes": 50818,
+      "sha256": "675ccd6b329567349c0128a807b6adaa74590742682846b89829f05e62714d5b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/mountainB.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/mountainB.png",
+      "size_bytes": 50396,
+      "sha256": "fefa4e0713c5dc681ca0a5f33a973738bdca98599d82a6ac1bca7df3103cbb10"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/mountainC.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/mountainC.png",
+      "size_bytes": 50099,
+      "sha256": "9ae7fcbcb03e6a628039ea718b6484e1eb4144f88478134e05193f5a2c4b0067"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/netfloor.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/netfloor.png",
+      "size_bytes": 67328,
+      "sha256": "69494f9e35b8169871dc1c185897a7264a58f5b0b36367cb6c4580ccb75e903d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/netfloor2.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/netfloor2.png",
+      "size_bytes": 12342,
+      "sha256": "a720367e38cf2198539a3146f95f468f07403c410ee842bb1581fc778d12c01b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/pillars.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/pillars.png",
+      "size_bytes": 60394,
+      "sha256": "63f4996662277d07f1b23733fbda6e5cc3934fd3e650e9af0fd7b69d2a34dcfa"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/pillars001.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/pillars001.png",
+      "size_bytes": 57597,
+      "sha256": "7242bfbb1468367a446aff4221263f303b3a515f0ae0de70090625e151ab2f48"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/pillars002.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/pillars002.png",
+      "size_bytes": 57171,
+      "sha256": "0b9a4849c3428cde3dc662933bb0f2695e171623722fbd73c5037407476ec8b7"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/rocks.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/rocks.png",
+      "size_bytes": 48887,
+      "sha256": "895128d4d7a516a64d371f33d9d640ea530260aba7a352871185d73e769bbc03"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/seaWeed.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/seaWeed.png",
+      "size_bytes": 60485,
+      "sha256": "5cffc4b369d994d2e8ed9b44603b331da69eb6262c958102ddd57b549528505d"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/shade.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/shade.png",
+      "size_bytes": 55881,
+      "sha256": "18d4c6b27fbebcb7549b77ed9facfe74c79a6d99a88c4dc559ca82b64da97084"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/skyDawn.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/skyDawn.png",
+      "size_bytes": 53539,
+      "sha256": "faae8fc9d90d53f5be211063943ee9a428487040e86d3ecf9c91695c94e19c6e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/skyDay.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/skyDay.png",
+      "size_bytes": 53007,
+      "sha256": "5d27787ef30e486cf9e6b2ca3f2464a39a8d206f6ac4bdcc58990ff96e43b799"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/skyNight.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/skyNight.png",
+      "size_bytes": 54141,
+      "sha256": "bdb8a4af039a785c4704dcf566a823250e892c920a7aea50be78d892375bc616"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/snow.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/snow.png",
+      "size_bytes": 48495,
+      "sha256": "636a1e20fc74e05802c29ae01bbf80bba1c52d0ab610d4f109be22f883ffdfec"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/star.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/star.png",
+      "size_bytes": 47623,
+      "sha256": "0bc589f8acc2e3eae6fbda8c21764b7dc9dbd69333d4bbc599c23737d56f5f6a"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/starfield-39.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/starfield-39.png",
+      "size_bytes": 2637149,
+      "sha256": "304db8e1f669fb302dad63c7d86b66b16afe25584f53f0456dc2ff14d2857e6b"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/sun.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/sun.png",
+      "size_bytes": 51655,
+      "sha256": "d0dd51402a9686ef3479485664684a139395dd5da793c63d58c53a71366da31e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/tallGrass.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/tallGrass.png",
+      "size_bytes": 50213,
+      "sha256": "b90cc6af85bc54eed2f265e9c86d0be9432cc6f810fd0c5308c508c542d4120e"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/tree.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/tree.png",
+      "size_bytes": 47709,
+      "sha256": "86863a1a7fba0ba8b2b0160052d553b7e4db0f5e9f6640e9be7359ba169d55df"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/treeB.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/treeB.png",
+      "size_bytes": 53540,
+      "sha256": "2b22d554360acd8f817d4a7fd46fb249f53bd3cff3996dda538db69819f3e1d4"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/treeC.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/treeC.png",
+      "size_bytes": 50850,
+      "sha256": "36f49cbad6fc774848577e432c973449bb723e94153d956e7667aaa9df5a55a2"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/treePine.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/treePine.png",
+      "size_bytes": 50435,
+      "sha256": "1925f10a08b7789bb8ef4bd2093821c4d17f1bae32617ec686a3ddc53966bd90"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/water0.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/water0.png",
+      "size_bytes": 124779,
+      "sha256": "68b01803e3d1dfd701850d4b53208d7ff30ed9f4ccfd9885a9ac9c7b29ae7964"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements/water1.png",
+      "library_path": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements/water1.png",
+      "size_bytes": 123093,
+      "sha256": "7106984b32dc7c6d4e9691e9608cc321d404e511f3cd4e1792b7ad2079145774"
     },
     {
       "source": "assets/reunion-dx/data/source/abilities.dat",

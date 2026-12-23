@@ -2,14 +2,14 @@
 
 Les originaux restent dans `assets/`. Les copies ci-dessous sont rangées dans les rubriques correspondantes sous `fichiers/`. Aucun contrôle de compatibilité ou de qualité n'est impliqué.
 
-- Total de fichiers copiés : **31474**
+- Total de fichiers copiés : **31727**
 - Manifest détaillé : [INVENTAIRE_COPIES_PHYSIQUES.json](INVENTAIRE_COPIES_PHYSIQUES.json)
 
 ## Répartition par rubrique
 
 - `01_POKEMON` : **5660** fichiers
 - `02_PERSONNAGES` : **3850** fichiers
-- `03_INTERFACE` : **6449** fichiers
+- `03_INTERFACE` : **6702** fichiers
 - `04_TILESETS` : **339** fichiers
 - `06_OBJETS` : **5788** fichiers
 - `07_AUDIO` : **2565** fichiers
