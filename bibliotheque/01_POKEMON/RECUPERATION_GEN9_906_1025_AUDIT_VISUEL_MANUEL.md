@@ -48,3 +48,35 @@ Avant intégration définitive :
 4. conserver ces fichiers comme candidats tant que ces contrôles ne sont pas achevés.
 
 Aucun fichier GIF source n'a été modifié par cet audit.
+
+
+## Audit complémentaire de lecture réelle — 23 décembre 2026
+
+Run GitHub Actions : [51410757642](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/51410757642)  
+Artefact des quatre aperçus animés et des métriques : [gen9-animation-playback-audit](https://github.com/pavirwilliam-web/pokemon-sunset-Arise-/actions/runs/51410757642/artifacts/17696910156)
+
+### Résultat automatisé
+
+- 56/56 GIF lisibles ; aucun fichier manquant ; aucune erreur de décodage.
+- Quatre planches animées synchronisées générées : face normale, dos normal, face shiny et dos shiny.
+- Pas de modification ni de recompression des GIF sources.
+- Les 56 GIF indiquent une métadonnée de boucle infinie (`loop=0`).
+- Nombre d'images : 4 à 137 par GIF.
+- Durée totale mesurée : 720 à 12 600 ms.
+- Durée d'image observée : 50 à 540 ms.
+- Tous les fichiers disposent de transparence.
+
+### Points à revoir à l'œil
+
+Les plus fortes variations du centre de la boîte visuelle sont :
+- National Dex 992, face : 18 px horizontalement.
+- National Dex 1008, face : 17,5 px horizontalement ; dos : 25 px verticalement.
+- National Dex 1024, face : 17 px horizontalement et 26 px verticalement.
+
+Ces valeurs sont des indicateurs de mouvement, pas des défauts confirmés. Il faut lire les aperçus animés pour déterminer si les déplacements sont intentionnels, si le sprite reste correctement cadré et si la boucle est visuellement propre.
+
+### Décision mise à jour
+
+**VALIDÉS techniquement pour lecture et génération d'aperçus : 56/56.** Les quatre planches animées rendent possible le contrôle de la séquence complète, au lieu du seul échantillonnage début/milieu/fin.
+
+**Toujours non validés pour intégration définitive.** Le contrôle humain de la fluidité, des boucles, du centrage en scène de combat et de la cohérence artistique reste à faire. Les espèces 992, 1008 et 1024 sont à examiner en priorité. Aucun changement n'a été apporté aux GIF sources.
