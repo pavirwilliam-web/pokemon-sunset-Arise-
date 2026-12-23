@@ -155,7 +155,7 @@ if File.file?(common_path)
         next unless event
         context = {"source_type" => "common_event", "source_file" => "CommonEvents.rxdata",
           "common_event_id" => ivar(event, "id"), "event_name" => ivar(event, "name").to_s}
-        command_records(ivar(event, "list"), context, records, related_pages, progression_commands)
+        command_records(ivar(event, "list"), context, records, related_pages, progression_commands, progression_pages)
       end
     end
   rescue StandardError => e
