@@ -2,7 +2,7 @@
 
 Date : 23 décembre 2026  
 Dépôt : `pavirwilliam-web/pokemon-sunset-Arise-`  
-Statut : extraction réalisée avec succès ; audit comparatif et audit visuel des Windowskins/Transitions terminés ; sélection de remplacement et intégration technique encore à faire.
+Statut : périmètre utilisateur confirmé le 23 décembre 2026 ; staging de 1 173 fichiers disponible mais incomplet ; extraction complète à relancer avec une URL ZIP valide avant remplacement effectif.
 
 ## 1. Source identifiée
 
@@ -41,6 +41,8 @@ Références internes déjà présentes :
 Le registre actuel dénombre 122 ressources Galar/Montmoguri et 595 ressources Pokémon Z classées (717 au total dans cet inventaire). Ce sont des ressources de bibliothèque, pas 717 écrans terminés.
 
 ## 3. Périmètre de récupération Pokémon Royal
+
+**Décision mise à jour du propriétaire : récupérer toutes les interfaces Royal, sauf l'écran titre/démarrage et les battlegrounds/fonds et sols de combat.** Les battlegrounds et sols restent fournis par Pokémon Réunion (Re:Union DX) et Pokémon Z. Tous les autres écrans et composants UI Royal sont dans le périmètre : combat UI (commandes, panneaux, PV/EXP, statuts, messages, choix de capacités), équipe, résumé, PC, sac, Pokédex, menus, dialogues, sauvegarde, options, services, échanges, etc. Le document dédié `DECISION_MIGRATION_INTERFACE_POKEMON_ROYAL.md` fait foi.
 
 Le workflow extrait en candidats les répertoires d'interface du projet RPG Maker XP / Pokémon Essentials, lorsqu'ils sont présents dans l'archive :
 
@@ -125,7 +127,7 @@ La promotion éventuelle se fera dans une étape séparée, avec conservation de
 - Copie miroir : `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging/`
 - Rapport comparatif : `bibliotheque/03_INTERFACE/AUDIT_COMPARATIF_POKEMON_ROYAL_VS_INTERFACE_ACTIVE.md`
 
-Conclusion du premier audit : Royal ne fournit pas, sur la seule base des familles et noms présents, un remplacement complet des menus Galar de sac, équipe, PC et résumé. Les Pictures nécessitent un tri fonctionnel fichier par fichier. Les 712 animations sont principalement des animations d'attaques/effets et ne doivent pas être assimilées à des composants de menu.
+Conclusion du premier audit : le staging de 1 173 fichiers ne permet pas de conclure que Royal ne contient pas les interfaces de sac, équipe, PC, résumé ou combat. Il est seulement incomplet au regard du périmètre demandé. Il faut réextraire/inspecter la source complète `Game.rgssad` avant de décider qu'un écran est absent.
 
 ## 8. Audit visuel des Windowskins et Transitions — 23 décembre 2026
 
@@ -165,3 +167,10 @@ Prochaine étape recommandée :
 5. ne promouvoir les fichiers qu'après validation visuelle et test d'affichage.
 
 Les répertoires actifs `assets/ui/galar/montmoguri/` et `assets/ui/sunset-arise/complements/pokemon-z/` restent intacts. Le staging Royal, le manifeste, les planches et les rapports sont conservés.
+
+
+## 9. Décision de remplacement — 23 décembre 2026
+
+Pokémon Royal est désormais la source principale pour toutes les interfaces utilisateur du jeu, sauf l'écran titre/démarrage et les battlegrounds (fonds et sols de combat). Les ressources de battlegrounds et de sols restent issues de Pokémon Réunion et Pokémon Z. Les interfaces Galar/Montmoguri et les composants UI Pokémon Z correspondants doivent être remplacés dans la sélection active par les composants Royal lorsque leur présence est confirmée. Les originaux historiques restent conservés pour provenance et retour arrière.
+
+**Blocage actuel :** l'URL MediaFire précédemment enregistrée a expiré et renvoie du HTML au lieu du ZIP. Le staging actuel (1 173 fichiers) ne suffit pas à couvrir ni à exclure toutes les familles d'écran. Il n'y a donc pas encore eu de remplacement binaire complet. Il faut une URL ZIP v0.1.14 valide pour relancer le workflow, extraire l'intégralité des ressources UI autorisées, produire le manifeste exhaustif, puis effectuer les remplacements de sélection. Ne pas déclarer les écrans comme absents avant cette réextraction.
