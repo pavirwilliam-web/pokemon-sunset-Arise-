@@ -15,7 +15,7 @@ Les copies physiques sont présentes et non vides dans la bibliothèque 04_TILES
 | Pokémon Z — fonds + plateformes | 149 |
 | Re:Union DX — fonds/couches Essentials | 154 |
 | EBDX — textures de base | 4 |
-| EBDX — dossier battlebg | 26 |
+| EBDX — fonds PNG du dossier battlebg | 25 |
 | EBDX — éléments | 69 |
 | **Total** | **401** |
 
@@ -41,22 +41,16 @@ Ce total est un décompte de fichiers, pas un décompte de compositions finales.
 - `Teracristal.png` : grotte avec cristaux lumineux ; réservé aux futures antres de Méga Férox.
 - `Test.gif` : animation de champ d'étoiles, classée `review_only`.
 
-## Points à traiter
+## Éléments restant à documenter dans la bibliothèque
 
-1. Résoudre l'écart de plateforme Pokémon Z pour Molino : rechercher une ressource autorisée compatible, ou documenter une adaptation depuis une autre plateforme après validation visuelle. Ne pas créer un faux fichier vide.
-2. Définir les correspondances des couches Re:Union DX par famille et par variante temporelle.
-3. Évaluer la cohérence esthétique des fonds lissés/3D avec la direction pixel-art Rouge/Bleu de Sunset Arise. Les ressources restent candidates tant que cette décision n'est pas prise.
-4. Classer individuellement les éléments EBDX (décor, météo, lumière, effets, éléments de premier plan) avant toute composition.
-5. Vérifier dimensions, ratio, transparence, bords, ancrages et lisibilité des sprites pour les compositions retenues.
-6. Conserver tous les originaux intacts ; toute conversion, palette, recadrage, assemblage ou correction se fait sur copie.
+- La source Pokémon Z ne fournit pas `enemybaseMolino.png`. Cette absence est relevée ; aucun fichier artificiel n'a été ajouté.
+- Les groupes partiels Re:Union DX sont listés dans la matrice et restent tels quels tant qu'une source n'indique pas qu'une couche manque réellement.
+- Les 69 éléments EBDX ont des rôles probables consignés dans l'audit EBDX ; les identifications non certaines restent explicitement à confirmer.
+- Les originaux restent intacts. Toute modification future éventuelle se fera sur une copie.
 
-## Règle Phaser
+## Étapes de conception et d'intégration reportées
 
-Les compositions finales doivent être décrites dans des manifests de scène, avec des couches explicites : fond distant, décor arrière, sol/plateforme adverse, sol/plateforme joueur, décor avant-plan et interface. Les ancres, profondeurs, échelles et positions sont configurées séparément des fichiers source.
-
-## Limite de cet audit
-
-Il s'agit d'un premier contrôle par échantillonnage, pas encore d'une validation visuelle exhaustive des 402 fichiers. Aucun fichier n'est promu automatiquement en ressource de combat active sur la seule base de cet audit.
+La sélection artistique finale, la reconstruction des compositions, les ancres, profondeurs, échelles, manifests de scène et tests Phaser sont différés jusqu'à la fin du remplissage de la bibliothèque et à la reprise dossier par dossier. Aucun de ces travaux n'est engagé par le présent audit.
 
 ## Analyse de la nomenclature Re:Union DX
 
