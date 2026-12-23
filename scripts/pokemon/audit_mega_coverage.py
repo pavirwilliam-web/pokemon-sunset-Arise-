@@ -22,7 +22,7 @@ for slug in ROSTER:
     rows.append({'slug':slug,'name':slug.replace('-',' ').title(),'era':'XY' if ROSTER.index(slug)<30 else 'ORAS' if ROSTER.index(slug)<48 else 'ZA' if ROSTER.index(slug)<74 else 'DLC','pc_regular':rp.is_file(),'pc_shiny':sp.is_file(),'pc_regular_path':str(rp) if rp.is_file() else '', 'pc_shiny_path':str(sp) if sp.is_file() else ''})
 actual=sorted(p.name for p in MEGA.glob('*.gif')) if MEGA.exists() else []
 readme=MEGA/'README.md'
-declared=len(re.findall(r'^\|\s*\d+\s*\|',readme.read_text(encoding='utf-8'),re.M)) if readme.exists() else 0
+declared=sum(1 for line in readme.read_text(encoding='utf-8').splitlines() if line.startswith('|') and '.gif' in line.lower()) if readme.exists() else 0
 with (OUT/'COUVERTURE_MEGA_93_FORMES.csv').open('w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 payload={'reference':'https://bulbapedia.bulbagarden.net/wiki/Mega_Evolution','reference_accessed':'2026-12-23','total':93,'regular_icons':sum(x['pc_regular'] for x in rows),'shiny_icons':sum(x['pc_shiny'] for x in rows),'missing_regular':[x['slug'] for x in rows if not x['pc_regular']],'missing_shiny':[x['slug'] for x in rows if not x['pc_shiny']],'declared_received_gifs':declared,'actual_gif_files':actual,'actual_gif_count':len(actual),'forms':rows,'limits':['Path-presence audit only; no visual validation.','The roster counts 93 Mega entries; Meowstic, Magearna and Tatsugiri have additional visual variants.','The ten GIF in the README are not considered imported unless their binary files exist.','No assets are copied or replaced by this workflow.','Primal Reversion is tracked separately.']}
@@ -32,5 +32,5 @@ lines += [f"- {x['slug']}" for x in rows if not x['pc_regular']]
 lines += ['','## Missing shiny PC icons']
 lines += [f"- {x['slug']}" for x in rows if not x['pc_shiny']]
 lines += ['','## Limits'] + ['- '+x for x in payload['limits']]
-(OUT/'COUVERTURE_MEGA_93_FORMES.md').write_text('\n'.join(lines)+'\\n',encoding='utf-8')
+(OUT/'COUVERTURE_MEGA_93_FORMES.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 print(f"Mega coverage: {payload['regular_icons']}/93 regular icons, {payload['shiny_icons']}/93 shiny icons, {len(actual)} actual GIFs.")
