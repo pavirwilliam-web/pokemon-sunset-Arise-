@@ -152,13 +152,13 @@ jobs:
               "excluded_archive_entries": rejected,
               "file_count": len(allowed)
           }
-          (stage / "POKEMON_ROYAL_INTERFACE_MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+          (stage / "POKEMON_ROYAL_INTERFACE_MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           (stage / "README.md").write_text(
-              "# Pokémon Royal — ressources d'interface candidates\\n\\n"
+              "# Pokémon Royal — ressources d'interface candidates\n\n"
               "Fichiers extraits de l'archive fournie, limités aux dossiers Pictures, Windowskins, Transitions, Icons et Fonts. "
-              "Ils sont conservés en staging et ne remplacent aucune interface existante.\\n\\n"
-              f"- Créateur : Skyflyer / Sky Fangames\\n- Archive SHA-256 : {manifest['source_archive_sha256']}\\n"
-              f"- Fichiers copiés : {len(allowed)}\\n- Preuve d'autorisation fournie au lancement : oui (référence non publiée)\\n",
+              "Ils sont conservés en staging et ne remplacent aucune interface existante.\n\n"
+              f"- Créateur : Skyflyer / Sky Fangames\n- Archive SHA-256 : {manifest['source_archive_sha256']}\n"
+              f"- Fichiers copiés : {len(allowed)}\n- Preuve d'autorisation fournie au lancement : oui (référence non publiée)\n",
               encoding="utf-8"
           )
           print(f"Fichiers d'interface candidats : {len(allowed)}")
