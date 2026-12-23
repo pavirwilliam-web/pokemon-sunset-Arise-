@@ -58,3 +58,8 @@ Le staging d'origine contient aussi des ressources techniques qui ne doivent pas
 Le filtre porte sur les noms explicites de battlebacks/battlegrounds, les bases joueur/adversaire (`playerbase` / `enemybase`), ainsi que les fonds de Ligue et fonds personnalisés de combat. Il ne supprime pas les animations d'attaques ou les effets de capacités simplement parce qu'ils sont utilisés pendant un combat : l'interface de combat reste dans le périmètre Royal.
 
 Le workflow central recalcule le manifeste des copies physiques et lance ensuite l'audit SHA-256. Les copies déplacées dans l'archive d'exclusion restent inventoriées et vérifiables, mais ne sont pas des candidates d'interface actives.
+
+
+## 11. Extension de l'exclusion titre / démarrage
+
+Le classement physique exclut également `Titulo.PNG` (visuel de titre) et `InicioVideo.PNG` (visuel d'introduction au démarrage). Ces fichiers sont archivés sous `bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-titre/` et ne sont pas des candidates UI actives. Le staging original sous `assets/` reste intact.
