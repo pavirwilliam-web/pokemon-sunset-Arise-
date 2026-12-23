@@ -1,3 +1,5 @@
+> **AUDIT HISTORIQUE — ne décrit pas l'état complet actuel.** Il vérifie les seules entrées de l'ancien manifeste. Pour l'état actuel des fichiers présents, des ressources runtime et des intégrations manquantes, consulter [REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md](REGISTRE_CENTRAL_BIBLIOTHEQUE_ET_INTEGRATIONS.md).
+
 # Audit d’intégrité des copies physiques de la bibliothèque
 
 Audit comparant chaque entrée de INVENTAIRE_COPIES_PHYSIQUES.json à son fichier source et à sa copie physique. Les empreintes SHA-256 sont recalculées.
