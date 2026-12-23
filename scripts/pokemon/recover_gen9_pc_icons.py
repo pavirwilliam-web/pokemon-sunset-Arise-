@@ -58,7 +58,7 @@ def main():
             rows.append((dex, variant, filename, status))
 
     # Mirror validated files into the central library without overwriting conflicts.
-    lib_dest = Path("bibliotheque/01_PERSONNAGES/fichiers/gamedatapacks/gen9")
+    lib_dest = Path("bibliotheque/01_POKEMON/fichiers/gamedatapacks/gen9")
     lib_counts = {"regular": 0, "shiny": 0}
     lib_identical = {"regular": 0, "shiny": 0}
     for variant in ("regular", "shiny"):
