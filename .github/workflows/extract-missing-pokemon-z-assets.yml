@@ -58,7 +58,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/pokemon-z/characters/targeted-extraction assets/pokemon-z/pokemon/battlers/1015s.png assets/pokemon-z/pokemon/battlers/1015sb.png bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction bibliotheque/02_PERSONNAGES/EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.* bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1015s.png bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1015sb.png bibliotheque/01_POKEMON/EXTRACTION_CIBLEE_SUDRASIL_SHINY.json
+          git add -A
           if git diff --cached --quiet; then
             echo "No unique missing assets found; review extraction reports."
             exit 0
