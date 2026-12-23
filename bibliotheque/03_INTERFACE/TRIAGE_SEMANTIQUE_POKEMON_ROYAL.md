@@ -158,3 +158,20 @@ Cette inspection confirme la nature visuelle générale des familles Windowskins
 - les droits de redistribution de chaque ressource.
 
 Les originaux et copies physiques restent intacts. **Aucun fichier n'est supprimé, déplacé vers l'interface active ou converti sur la seule base des planches-contact.**
+
+
+## Premier examen des planches Animations — sélection ciblée
+
+Les planches `animations_01.jpg` à `animations_04.jpg`, `animations_06.jpg`, `animations_23.jpg`, `animations_25.jpg` et `animations_26.jpg` ont été ouvertes. Cet échantillon confirme que la famille mélange principalement des spritesheets d'effets de capacités, projectiles, impacts, explosions, météo et statuts, avec quelques éléments de terrain/overworld. Il ne constitue pas l'inspection complète des 712 fichiers.
+
+Les éléments overworld précédemment isolés ont été retrouvés visuellement :
+- `Follower_ComeInOut.png` et `Follower_Emote1.png` à `Follower_Emote3.png` : petites séquences/états liés au système de follower ; candidats overworld, à vérifier dans le code pour déterminer les déclencheurs et le découpage.
+- `OBJ_arbol_corte_anim.png` et `OBJ_golpe_roca_anim.png` : séquences d'interaction avec arbre/rocher ; candidats overworld/environnement.
+- `Overworld dust and grass*.png` : petits effets de poussière/herbe au sol ; candidats overworld.
+- `Overworld exclaim.png` : indicateur de réaction au-dessus d'un personnage/événement ; candidat overworld/UI contextuelle.
+- `Pokemon-Follow.png` : spritesheet associée par son nom au suivi Pokémon ; le rôle exact et le format des frames doivent encore être confirmés dans le code.
+- `megaevo_OW.png` et `megaevo_OW_blanco.png` : séquences circulaires lumineuses ; candidats effet de Méga-Évolution en overworld, à distinguer des animations de Méga-Évolution en combat.
+
+Les planches montrent également des ressources nommées `*Terrainenemybase.png` et `*Terrainplayerbase.png` dans la famille Animations. Leur présence dans l'archive de staging n'en fait pas des candidats UI : elles relèvent des bases/sols de combat et restent exclues de l'interface active conformément à la règle de classement physique.
+
+**Décision provisoire :** maintenir ces candidats overworld dans le staging sans conversion. La classification par nom et aperçu ne suffit pas à déduire la cadence, le nombre de frames, les offsets ou les événements de déclenchement Phaser. Le reste des planches d'animations doit encore être parcouru avant tout classement définitif.
