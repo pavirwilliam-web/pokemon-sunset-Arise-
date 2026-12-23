@@ -26,11 +26,10 @@ jobs:
 
       - name: Download and verify Pokémon Royal archive
         env:
-          SOURCE_URL: ${{ inputs.source_url || 'https://download2338.mediafire.com/74vrc3vd4uzgFfJOBnoBtNARdugGHCJ9CModdWJ2VACpSNF1bEggijy9Yw8RNrXC9eD7fOOIo1iOPIr8QoprMtaeBpPplgDJlNMxtC3sd54vn2Vi970u19T8qBGBuMPp04DUmloOfsMJtXT9XXpEn1fYViB_VIxJakBy5vXstUPeAA/zut30oyzihsckvn/Pokemon+Royal+v0.1.14.zip' }}
+          SOURCE_URL: ${{ inputs.source_url }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_URL" == https://* ]] || { echo "Le lien source doit utiliser HTTPS."; exit 1; }
-          mkdir -p /tmp/pokemon-royal
           mkdir -p /tmp/pokemon-royal
           if [[ "$SOURCE_URL" == *.zip || "$SOURCE_URL" == *download* ]]; then
             DOWNLOAD_URL="$SOURCE_URL"
