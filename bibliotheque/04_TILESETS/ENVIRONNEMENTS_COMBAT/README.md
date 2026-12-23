@@ -28,6 +28,7 @@ Le dossier EBDX `battlebg/` contient 25 PNG retenus, dont `Teracristal.png`, plu
 ## Documents de classement
 
 - [Manifeste physique détaillé](../ENVIRONNEMENTS_COMBAT_IMPORT.json) — chemins source et destination, taille et SHA Git de chaque fichier.
+- [Correction de l'ancien inventaire global](../../INVENTAIRE_COPIES_PHYSIQUES_CORRECTIONS.md) — explique pourquoi les anciens chemins `03_INTERFACE` ne font plus foi pour ces 401 ressources.
 - [Inventaire des 401 ressources](INVENTAIRE_ENVIRONNEMENTS_COMBAT.csv).
 - [Audit visuel préliminaire](AUDIT_VISUEL_PRELIMINAIRE_2026-12-23.md).
 - [Audit des fonds, textures et éléments EBDX](AUDIT_EBDX_FONDS_TEXTURES_ELEMENTS.md).
