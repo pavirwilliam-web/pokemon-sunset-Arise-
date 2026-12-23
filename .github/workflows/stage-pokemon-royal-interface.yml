@@ -86,6 +86,7 @@ jobs:
               ("graphics", "windowskins"): "Graphics/Windowskins",
               ("graphics", "transitions"): "Graphics/Transitions",
               ("graphics", "icons"): "Graphics/Icons",
+              ("graphics", "animations"): "Graphics/Animations",
               ("fonts",): "Fonts",
           }
           allowed = []
@@ -144,7 +145,7 @@ jobs:
               "source_archive_sha256": os.environ["SOURCE_SHA256"].lower(),
               "permission_confirmed_by_repository_owner": True,
               "permission_evidence_reference": os.environ["PERMISSION_EVIDENCE"],
-              "scope": ["Graphics/Pictures", "Graphics/Windowskins", "Graphics/Transitions", "Graphics/Icons", "Fonts"],
+              "scope": ["Graphics/Pictures", "Graphics/Windowskins", "Graphics/Transitions", "Graphics/Icons", "Graphics/Animations", "Fonts"],
               "mode": "staging_only_no_replacement",
               "files": allowed,
               "excluded_archive_entries": rejected,
