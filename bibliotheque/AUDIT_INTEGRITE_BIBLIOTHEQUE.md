@@ -10,9 +10,9 @@ Audit comparant chaque entrée de INVENTAIRE_COPIES_PHYSIQUES.json à son fichie
 ## Pokémon Royal
 
 - Fichiers Royal inventoriés : **1175**
-- Candidats d’interface : **1143**
+- Candidats d’interface : **1141**
 - Ressources exclues (fonds/sols/plateformes de combat) archivées séparément : **32**
-- Écrans titre exclus et archivés séparément : **0**
+- Écrans titre exclus et archivés séparément : **2**
 
 ## Répartition par rubrique
 

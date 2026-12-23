@@ -21,14 +21,15 @@
   },
   "counts_by_classification": {
     "excluded_combat_environment": 32,
-    "interface_candidate": 1143,
+    "excluded_title_screen": 2,
+    "interface_candidate": 1141,
     "standard": 31727
   },
   "pokemon_royal": {
     "manifested_files": 1175,
-    "interface_candidates": 1143,
+    "interface_candidates": 1141,
     "excluded_combat_environment": 32,
-    "excluded_title_screen": 0,
+    "excluded_title_screen": 2,
     "excluded_paths": [
       "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Electric Terrainenemybase.png",
       "assets/ui/pokemon-royal/extracted-staging/Graphics/Animations/Electric Terrainplayerbase.png",
@@ -61,7 +62,9 @@
       "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_SERO.png",
       "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_SOFORA.png",
       "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_LIDER_THIAGO.png",
-      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_TEAMYELL_HAZEL.png"
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Transitions/custom_background_TEAMYELL_HAZEL.png",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Pictures/InicioVideo.PNG",
+      "assets/ui/pokemon-royal/extracted-staging/Graphics/Pictures/Titulo.PNG"
     ]
   }
 }

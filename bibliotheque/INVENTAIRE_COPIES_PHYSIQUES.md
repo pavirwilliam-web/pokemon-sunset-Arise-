@@ -19,7 +19,8 @@ Les originaux restent dans assets/. Les copies sont rangées dans les rubriques 
 ## Répartition par classification
 
 - excluded_combat_environment : **32** fichiers
-- interface_candidate : **1143** fichiers
+- excluded_title_screen : **2** fichiers
+- interface_candidate : **1141** fichiers
 - standard : **31727** fichiers
 
 ## Sources absentes

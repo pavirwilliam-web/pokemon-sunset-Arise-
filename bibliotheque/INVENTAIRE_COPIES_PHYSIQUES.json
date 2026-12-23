@@ -227881,10 +227881,11 @@
     },
     {
       "source": "assets/ui/pokemon-royal/extracted-staging/Graphics/Pictures/InicioVideo.PNG",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging/Graphics/Pictures/InicioVideo.PNG",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-titre/extracted-staging/Graphics/Pictures/InicioVideo.PNG",
       "size_bytes": 104811,
       "sha256": "968a911a862fb65c731358d0d43985dad422297ab1a6192adc9a2cd5dd3a4e14",
-      "classification": "interface_candidate"
+      "classification": "excluded_title_screen",
+      "classification_reason": "title_screen_excluded"
     },
     {
       "source": "assets/ui/pokemon-royal/extracted-staging/Graphics/Pictures/Intro gym 1.png",
@@ -228056,10 +228057,11 @@
     },
     {
       "source": "assets/ui/pokemon-royal/extracted-staging/Graphics/Pictures/Titulo.PNG",
-      "library_path": "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging/Graphics/Pictures/Titulo.PNG",
+      "library_path": "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-titre/extracted-staging/Graphics/Pictures/Titulo.PNG",
       "size_bytes": 105502,
       "sha256": "086ef6a83874abdc4670c0a2d04483fcfe346ced76f6b6c0ce05082e14f71e97",
-      "classification": "interface_candidate"
+      "classification": "excluded_title_screen",
+      "classification_reason": "title_screen_excluded"
     },
     {
       "source": "assets/ui/pokemon-royal/extracted-staging/Graphics/Pictures/Turbo0.png",
