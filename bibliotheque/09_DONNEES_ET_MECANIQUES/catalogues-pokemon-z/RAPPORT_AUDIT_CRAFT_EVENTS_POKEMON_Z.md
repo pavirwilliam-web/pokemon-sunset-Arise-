@@ -1383,6 +1383,6 @@
 
 ## Limites
 - Static extraction only; game events are not executed.
-- Event command parameters are serialized in a JSON-safe form to expose variable, switch, and conditional operands.
+- Event command parameters and page conditions are serialized in a JSON-safe form to expose variable, switch, and conditional operands.
 - Unlock conditions may depend on variables, switches, quests, or scripts outside matched event text.
 - Item effects require tracing runtime handlers and PBS data separately.
