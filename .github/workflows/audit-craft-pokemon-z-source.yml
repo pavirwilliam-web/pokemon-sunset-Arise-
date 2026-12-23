@@ -1,4 +1,5 @@
 name: AUDIT_CRAFT_POKEMON_Z_SOURCE
+# The source audit also traces every RECETAS_CRAFTEO progression reference.
 
 on:
   push:
