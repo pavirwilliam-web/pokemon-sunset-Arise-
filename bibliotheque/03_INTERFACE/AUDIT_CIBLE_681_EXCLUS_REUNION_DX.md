@@ -64,7 +64,7 @@
 
 - 44 fichiers classés `07_COMBATS_EFFETS` incluent des éléments d'interface de combat, dont boutons/curseurs Méga, icônes Méga/Primo-Résurgence, databox et barres d'état. Ils sont distincts de l'interface générale et méritent un tri séparé pour le combat.
 - 635 fichiers `06_INTERFACE` contiennent des sous-systèmes complets : sac, équipe, PC/stockage, résumé Pokémon, Pokédex, carte, menu, boutique, etc. Ils peuvent servir de référence ou combler un écran non couvert, mais ne doivent pas remplacer globalement le pack choisi.
-- Les 4 ressources sous `Graphics/Characters` et `Graphics/Pokemon` sont probablement des ressources de followers/overworld ou d'empreintes, mal rangées dans la catégorie interface ; elles doivent être réorientées vers leur vraie catégorie avant toute décision d'import.
+- 7 ressources sont mal rangées dans `06_INTERFACE` : 4 sous `Graphics/Characters` (followers/overworld) et 3 sous `Graphics/Pokemon` (icônes/empreintes). Elles doivent être réorientées vers leurs vraies catégories avant toute décision d'import.
 - Les fenêtres/skins de dialogue sont nombreuses (familles DP/HGSS/FRLG et variantes). Elles ne correspondent pas automatiquement à la direction UI Galar choisie.
 
 ### Liste des 44 ressources de combat exclues
