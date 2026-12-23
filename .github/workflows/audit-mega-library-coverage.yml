@@ -1,0 +1,57 @@
+name: AUDIT_MEGA_LIBRARY_COVERAGE
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-mega-library-coverage.yml"
+      - "scripts/pokemon/audit_mega_coverage.py"
+      - "assets/pokemon/box/pokesprite/gen8/**"
+      - "assets/pokemon/battle/mega/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audit-mega-library-coverage
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Mega coverage report
+        run: python scripts/pokemon/audit_mega_coverage.py
+      - name: Commit report
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/01_POKEMON/MEGA_COUVERTURE/
+          if git diff --cached --quiet; then
+            echo "No report changes."
+            exit 0
+          fi
+          git commit -m "Add Mega Evolution resource coverage report"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-library-coverage
+          path: bibliotheque/01_POKEMON/MEGA_COUVERTURE/
+          if-no-files-found: error
+          retention-days: 14
