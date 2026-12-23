@@ -1,0 +1,50 @@
+name: Audit technique des images EBDX
+
+on:
+  push:
+    paths:
+      - "scripts/interface/audit_ebdx_battleback_images.py"
+      - ".github/workflows/audit-ebdx-battleback-images.yml"
+      - "assets/reunion-dx/library/Graphics/EBDX/Battlebacks/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audit-ebdx-battleback-images
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install Pillow
+      - name: Inspect dimensions, alpha, frames, hashes and contact sheets
+        run: python scripts/interface/audit_ebdx_battleback_images.py
+      - name: Upload contact sheets
+        uses: actions/upload-artifact@v4
+        with:
+          name: ebdx-battleback-contact-sheets
+          path: artifacts/ebdx-battleback-audit/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit technical reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/03_INTERFACE/ENVIRONNEMENTS_COMBAT/AUDIT_TECHNIQUE_EBDX_IMAGES.md bibliotheque/03_INTERFACE/ENVIRONNEMENTS_COMBAT/AUDIT_TECHNIQUE_EBDX_IMAGES.json bibliotheque/03_INTERFACE/ENVIRONNEMENTS_COMBAT/AUDIT_TECHNIQUE_EBDX_IMAGES.csv
+          if git diff --cached --quiet; then
+            echo "No audit changes."
+          else
+            git commit -m "docs(battlebacks): add EBDX technical image audit"
+            git pull --rebase origin main
+            git push
+          fi
