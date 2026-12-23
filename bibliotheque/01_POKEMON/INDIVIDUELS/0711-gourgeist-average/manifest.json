@@ -14,7 +14,10 @@
       "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0711.png",
       "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0711s.png"
     ],
-    "pc_sprite_candidates": [],
+    "pc_sprite_candidates": [
+      "assets/pokemon/box/pokesprite/gen8/regular/gourgeist.png",
+      "assets/pokemon/box/pokesprite/gen8/shiny/gourgeist.png"
+    ],
     "cry_candidates": [
       "assets/audio/pokemon-cries/pokeapi/pokemon/latest/711.ogg"
     ]
@@ -22,7 +25,7 @@
   "path_presence_only": {
     "GIF combat avant/arrière normal + shiny": true,
     "Overworld normal + shiny": true,
-    "Sprite PC/équipe normal": false,
+    "Sprite PC/équipe normal": true,
     "Cri": true
   },
   "required_manual_checks": [
@@ -32,5 +35,5 @@
     "Vérifier les overworlds normal et shiny, toutes les directions et les formes requises.",
     "Vérifier le sprite PC/équipe normal et le cri correspondant."
   ],
-  "notes": "Les chemins listés sont des candidats repérés dans assets/. Leur présence ne prouve ni leur conformité, ni leur intégrité, ni la couverture complète des formes."
+  "notes": "Sprite PC normal et shiny présents sous le nom de base PokéSprite ; association corrigée via alias de forme."
 }
