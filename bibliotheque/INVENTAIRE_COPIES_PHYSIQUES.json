@@ -1,7 +1,7 @@
 {
   "purpose": "Copies physiques des ressources déjà intégrées. Les originaux assets/ restent canoniques.",
   "mapping_version": 2,
-  "copied_file_count": 31453,
+  "copied_file_count": 31458,
   "missing_source_roots": [
     "assets/reunion-dx/staging/02_PERSONNAGES_PNJ",
     "assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS"
@@ -38702,6 +38702,24 @@
       "sha256": "6573fc76969433915bda5bd96779ec585063b3a732f97559b175b80456e0ff56"
     },
     {
+      "source": "assets/characters/overworld/candidates/reunion-dx/bagon/BAGON.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/characters-overworld/candidates/reunion-dx/bagon/BAGON.png",
+      "size_bytes": 3299,
+      "sha256": "1da1a4ad7d4daf07babc2892af7c8f9cf00ae7857ae0e2a78984a9c0a917c912"
+    },
+    {
+      "source": "assets/characters/overworld/candidates/reunion-dx/bagon/Bagon_Sleeping_OW.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/characters-overworld/candidates/reunion-dx/bagon/Bagon_Sleeping_OW.png",
+      "size_bytes": 1567,
+      "sha256": "227a08c83fc2d16ceccc7064028119fe9d1b2b467e867e23efd8ae4c2f9bebc4"
+    },
+    {
+      "source": "assets/characters/overworld/candidates/reunion-dx/bagon/README.md",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/characters-overworld/candidates/reunion-dx/bagon/README.md",
+      "size_bytes": 678,
+      "sha256": "6e59a9767b04a7c4330a229f764f644ceb47d75091c36bb01ae5570fb9159c06"
+    },
+    {
       "source": "assets/characters/overworld/ds/source-packs/gen4-purplezaffre/Ultimate Gen 4 Overworlds Pack/All Official Overworlds/NPC_001_Ace_Trainer_M.png",
       "library_path": "bibliotheque/02_PERSONNAGES/fichiers/characters-overworld/ds/source-packs/gen4-purplezaffre/Ultimate Gen 4 Overworlds Pack/All Official Overworlds/NPC_001_Ace_Trainer_M.png",
       "size_bytes": 4666,
@@ -45414,6 +45432,18 @@
       "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-z-characters/tropasCaballeriaEn.png",
       "size_bytes": 23739,
       "sha256": "95d5c739a71d9375c2c462cd0a4897396ac55520b2ea17cf6808cf94072cb3c3"
+    },
+    {
+      "source": "assets/pokemon/overworld/candidates/reunion-dx/bagon/Followers/BAGON.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-overworld/candidates/reunion-dx/bagon/Followers/BAGON.png",
+      "size_bytes": 3299,
+      "sha256": "1da1a4ad7d4daf07babc2892af7c8f9cf00ae7857ae0e2a78984a9c0a917c912"
+    },
+    {
+      "source": "assets/pokemon/overworld/candidates/reunion-dx/bagon/Followers shiny/BAGON.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/pokemon-overworld/candidates/reunion-dx/bagon/Followers shiny/BAGON.png",
+      "size_bytes": 3324,
+      "sha256": "92be9233b02fcd31fd5d403df6674bbafc64f583fa40485bc1438f6c1f6b1989"
     },
     {
       "source": "assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/0 ombre translucide.png",
