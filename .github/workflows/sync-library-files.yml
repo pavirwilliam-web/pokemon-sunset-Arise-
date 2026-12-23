@@ -29,6 +29,8 @@ jobs:
           python-version: "3.12"
       - name: Copy resources into library sections
         run: python scripts/library/sync_library_files.py
+      - name: Audit physical library integrity
+        run: python scripts/library/audit_library_integrity.py
       - name: Commit synchronized library copies
         run: |
           git config user.name "github-actions[bot]"
