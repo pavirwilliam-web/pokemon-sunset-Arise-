@@ -1,0 +1,768 @@
+{
+  "archive_identifier": "pkmn-bw2-soundtrack",
+  "archive_item_url": "https://archive.org/details/pkmn-bw2-soundtrack",
+  "metadata_api": "https://archive.org/metadata/pkmn-bw2-soundtrack",
+  "permission_basis": "User reports explicit permission for non-commercial use and redistribution in the public project repository.",
+  "use_restriction": "Non-commercial only; retain source attribution and provenance.",
+  "format": "FLAC; source files are not converted or re-encoded.",
+  "files": [
+    {
+      "name": "Disc 1/01 - Opening Movie.flac",
+      "size_bytes": 6289578,
+      "sha256": "04cf894eb332dd48e4db69a2e49230d51386c95e8eba0f07f6f4cf121034758a",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/01%20-%20Opening%20Movie.flac"
+    },
+    {
+      "name": "Disc 1/02 - Title Screen.flac",
+      "size_bytes": 14040206,
+      "sha256": "c9e22da3a3080753f797edc4ef88550461f632ff49fd5e6d2b4f43afa86b4e14",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/02%20-%20Title%20Screen.flac"
+    },
+    {
+      "name": "Disc 1/03 - An Adventure Is Beginning.flac",
+      "size_bytes": 4662624,
+      "sha256": "548840391c2c65ae21c13913123e0da7d3230864c5dc4f9f66a182bb12caeaaa",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/03%20-%20An%20Adventure%20Is%20Beginning.flac"
+    },
+    {
+      "name": "Disc 1/04 - Aspertia City.flac",
+      "size_bytes": 20894572,
+      "sha256": "fc462f7544270b1a8b9596271f5d5c60d1d02cc5901645fa81258602471bc055",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/04%20-%20Aspertia%20City.flac"
+    },
+    {
+      "name": "Disc 1/05 - Bianca.flac",
+      "size_bytes": 9435784,
+      "sha256": "db9d873961e726249523320c248ca5541e7671d36849f8f264203c6086261609",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/05%20-%20Bianca.flac"
+    },
+    {
+      "name": "Disc 1/06 - Route 19 (Spring).flac",
+      "size_bytes": 11414982,
+      "sha256": "2d89b53cb5bd8d02bc7621db13be90c838e3dca93e5f668b4b3d9dc2a7c579c7",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/06%20-%20Route%2019%20%28Spring%29.flac"
+    },
+    {
+      "name": "Disc 1/07 - Route 19 (Summer).flac",
+      "size_bytes": 11417679,
+      "sha256": "fa0db4a689a24230aa9f431422aca59109fdd1c9775a3afd4a8934985f232fa7",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/07%20-%20Route%2019%20%28Summer%29.flac"
+    },
+    {
+      "name": "Disc 1/08 - Battle! (Wild Pokémon).flac",
+      "size_bytes": 17891021,
+      "sha256": "b931c050af33c7e97e036e74d97965a90fbf328b6f0f3f67ef3a0aab9fced567",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/08%20-%20Battle%21%20%28Wild%20Pok%C3%A9mon%29.flac"
+    },
+    {
+      "name": "Disc 1/09 - Floccesy Town.flac",
+      "size_bytes": 11828043,
+      "sha256": "d4a89cc79e1a755208e59f69171e18f7587474f230c5059adea2037516d77c90",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/09%20-%20Floccesy%20Town.flac"
+    },
+    {
+      "name": "Disc 1/10 - Floccesy Ranch.flac",
+      "size_bytes": 9447940,
+      "sha256": "777b3daf804d91710f441fe5d576300fd54bcf2ce2d2b10e45272a554208f013",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/10%20-%20Floccesy%20Ranch.flac"
+    },
+    {
+      "name": "Disc 1/11 - Rival.flac",
+      "size_bytes": 12996961,
+      "sha256": "e871cfb9505dde75fa43ec29209c54ec42ff3ac90d115caf54fc590df99304c6",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/11%20-%20Rival.flac"
+    },
+    {
+      "name": "Disc 1/12 - Battle! (Rival).flac",
+      "size_bytes": 20915493,
+      "sha256": "860ab01a0f12fdf82f21401ab99b498a2be3b14e97fee7989ad5d401e8115feb",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/12%20-%20Battle%21%20%28Rival%29.flac"
+    },
+    {
+      "name": "Disc 1/13 - Virbank City.flac",
+      "size_bytes": 12476949,
+      "sha256": "fb633edfcffa17278adfe5cf6a047959ac643f31f894dc947e41b9dd41ac7298",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/13%20-%20Virbank%20City.flac"
+    },
+    {
+      "name": "Disc 1/14 - Virbank Gym (International).flac",
+      "size_bytes": 12089582,
+      "sha256": "688968732ff162d71b67cf889978949a603a50de2b7c2f09b31533b8fb5dec28",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/14%20-%20Virbank%20Gym%20%28International%29.flac"
+    },
+    {
+      "name": "Disc 1/15 - Virbank Gym (Japan).flac",
+      "size_bytes": 12070709,
+      "sha256": "301f89059b24c487100ff62450d985b64a2089748a1643e80ae0e961d501367a",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/15%20-%20Virbank%20Gym%20%28Japan%29.flac"
+    },
+    {
+      "name": "Disc 1/16 - Team Plasma Returns.flac",
+      "size_bytes": 12904025,
+      "sha256": "8c4f4baabae8a668e49c2e1c7a4b2ca3a258500cea85ad8b8144223e80c7d1b1",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/16%20-%20Team%20Plasma%20Returns.flac"
+    },
+    {
+      "name": "Disc 1/17 - Pokéstar Studios.flac",
+      "size_bytes": 15032052,
+      "sha256": "7d4de9b49fc8bf87e45ca5ad27eb88e2a1fc99e81b5aa4a8595024eef16cec49",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/17%20-%20Pok%C3%A9star%20Studios.flac"
+    },
+    {
+      "name": "Disc 1/18 - Filming Underway at Pokéstar Studios!.flac",
+      "size_bytes": 24470197,
+      "sha256": "43d63ffd7b6a23c5aa7639a09a84026491ce30a9c744efa3b85f502b94fe77bb",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/18%20-%20Filming%20Underway%20at%20Pok%C3%A9star%20Studios%21.flac"
+    },
+    {
+      "name": "Disc 1/19 - Pokéstar Studios - Battle.flac",
+      "size_bytes": 12163031,
+      "sha256": "fda9991515fe534cffd369e25ac9c4881bc54253f2c55a5a26051f426271667f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/19%20-%20Pok%C3%A9star%20Studios%20-%20Battle.flac"
+    },
+    {
+      "name": "Disc 1/20 - Pokéstar Studios - Glory.flac",
+      "size_bytes": 10238597,
+      "sha256": "79587c0fc6d7f2504de7d5a51f2910271f4cc0dd5a96f8fb91179bffd05e971a",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/20%20-%20Pok%C3%A9star%20Studios%20-%20Glory.flac"
+    },
+    {
+      "name": "Disc 1/21 - Pokéstar Studios - Defeat.flac",
+      "size_bytes": 9924283,
+      "sha256": "17ad4da6840ff892a97207c7ccb4865269fe00f6506562187458ede71795ff52",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/21%20-%20Pok%C3%A9star%20Studios%20-%20Defeat.flac"
+    },
+    {
+      "name": "Disc 1/22 - Pokéstar Studios - Invasion.flac",
+      "size_bytes": 5430037,
+      "sha256": "f81fed3de6534c0fc4f6847ed09e01ca394fa200053b034108ff29858b393de2",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/22%20-%20Pok%C3%A9star%20Studios%20-%20Invasion.flac"
+    },
+    {
+      "name": "Disc 1/23 - Pokéstar Studios - Success.flac",
+      "size_bytes": 6006209,
+      "sha256": "d2a8203c7e2e8c0f8d6ce63c402a84aead157d49cbb7422a23e6f90d7469f52f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/23%20-%20Pok%C3%A9star%20Studios%20-%20Success.flac"
+    },
+    {
+      "name": "Disc 1/24 - Pokéstar Studios - Retreat.flac",
+      "size_bytes": 7900748,
+      "sha256": "0f78edcf1a6645d35ab72622a50dd6f7837ee1850a76036659e9c97c0934fc5d",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/24%20-%20Pok%C3%A9star%20Studios%20-%20Retreat.flac"
+    },
+    {
+      "name": "Disc 1/25 - Pokéstar Studios - Weird.flac",
+      "size_bytes": 9847309,
+      "sha256": "02b2e2a5e1449e660d6eafaecbf954b3ffded00b07e6417d87cceaef7e856934",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/25%20-%20Pok%C3%A9star%20Studios%20-%20Weird.flac"
+    },
+    {
+      "name": "Disc 1/26 - Pokéstar Studios - Love.flac",
+      "size_bytes": 8341126,
+      "sha256": "139f3245b6a5b4e2ad75a72969132be5f576a320295e730c820f7bf1f91819eb",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/26%20-%20Pok%C3%A9star%20Studios%20-%20Love.flac"
+    },
+    {
+      "name": "Disc 1/27 - Pokéstar Studios - Sorrow.flac",
+      "size_bytes": 6957215,
+      "sha256": "de958b41e5b2e1e08d138198335fee224e72401404514699155db7c7297bfe5a",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/27%20-%20Pok%C3%A9star%20Studios%20-%20Sorrow.flac"
+    },
+    {
+      "name": "Disc 1/28 - Pokéstar Studios - Horror.flac",
+      "size_bytes": 9161980,
+      "sha256": "5c3f56a700a8f85d3686af9b9c9373e2f1671d5e59b61ed389beefba594f7931",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/28%20-%20Pok%C3%A9star%20Studios%20-%20Horror.flac"
+    },
+    {
+      "name": "Disc 1/29 - Pokéstar Studios - Purified.flac",
+      "size_bytes": 9803904,
+      "sha256": "d9e48bff84a4adf33b1cb76fa199a52fc3585f08a2bc5a73cb03e6827efc3c7a",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/29%20-%20Pok%C3%A9star%20Studios%20-%20Purified.flac"
+    },
+    {
+      "name": "Disc 1/30 - Pokéstar Studios - Fear.flac",
+      "size_bytes": 10248097,
+      "sha256": "0161911501ba79742f339c588763f4a4eb823f6853f28d5c9788526845a45811",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/30%20-%20Pok%C3%A9star%20Studios%20-%20Fear.flac"
+    },
+    {
+      "name": "Disc 1/31 - Pokéstar Studios - Humor.flac",
+      "size_bytes": 6283608,
+      "sha256": "baa9ba0daa3dba33672e1f2e93d4e4bdab8ac6a263a0ff55f1653296e39dfbd9",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/31%20-%20Pok%C3%A9star%20Studios%20-%20Humor.flac"
+    },
+    {
+      "name": "Disc 1/32 - Pokéstar Studios - Despair.flac",
+      "size_bytes": 9153025,
+      "sha256": "6a75cedabf6393bdb8cce6f909429db6eac385b7ee2b310d444c3d29bfe5d76b",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/32%20-%20Pok%C3%A9star%20Studios%20-%20Despair.flac"
+    },
+    {
+      "name": "Disc 1/33 - Pokéstar Studios - Shock.flac",
+      "size_bytes": 7125833,
+      "sha256": "3341e2259d25462df45fc1fd7d6a0eeef056fea676651f58a6176be3755dc2b0",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/33%20-%20Pok%C3%A9star%20Studios%20-%20Shock.flac"
+    },
+    {
+      "name": "Disc 1/34 - Immortalized in Pokéstar Studios!.flac",
+      "size_bytes": 1986478,
+      "sha256": "e745aa58adc574eb28fd559b372288428a4c9f9bd462fd82142eaa634753b9a5",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/34%20-%20Immortalized%20in%20Pok%C3%A9star%20Studios%21.flac"
+    },
+    {
+      "name": "Disc 1/35 - Castelia Sewers.flac",
+      "size_bytes": 10631279,
+      "sha256": "83dcf0a03512f00c5743f2ccad91a917cda43413d45777b7523c206eea3ca538",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/35%20-%20Castelia%20Sewers.flac"
+    },
+    {
+      "name": "Disc 1/36 - Castelia Gym.flac",
+      "size_bytes": 16428877,
+      "sha256": "88fe9087024d53e4a0d1311f5be093dc2134b23d550511beec9dda12441f269f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/36%20-%20Castelia%20Gym.flac"
+    },
+    {
+      "name": "Disc 1/37 - Trainers' Eyes Meet (Harlequin).flac",
+      "size_bytes": 5780893,
+      "sha256": "18cb56e3c8d429d5a7307d2f874abbf06391a96cabd981176e322ef03155d78c",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/37%20-%20Trainers%27%20Eyes%20Meet%20%28Harlequin%29.flac"
+    },
+    {
+      "name": "Disc 1/38 - Funfest Mission Start!.flac",
+      "size_bytes": 11915777,
+      "sha256": "46f391062ba444d815e30a2381dcd4fcb3841de06e36e67fd75381a8bf07f861",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/38%20-%20Funfest%20Mission%20Start%21.flac"
+    },
+    {
+      "name": "Disc 1/39 - Colress.flac",
+      "size_bytes": 9137521,
+      "sha256": "596c43bb85aa04ebc4765de82d1cfef4102af2883ec5267f3ffbe53736a0f624",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/39%20-%20Colress.flac"
+    },
+    {
+      "name": "Disc 1/39 - Unity Tower.flac",
+      "size_bytes": 10852923,
+      "sha256": "5f31da4dfea2cd598ce90ac41cbf89a5a7283f1a1e72dce4bf50b926abeffd38",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/39%20-%20Unity%20Tower.flac"
+    },
+    {
+      "name": "Disc 1/40 - Battle! (Trainer).flac",
+      "size_bytes": 29078289,
+      "sha256": "7ace44060d868ee582f77b9ded707b3ba4c611aa99cecd914f9b2106bab2013d",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/40%20-%20Battle%21%20%28Trainer%29.flac"
+    },
+    {
+      "name": "Disc 1/41 - Join Avenue.flac",
+      "size_bytes": 12989000,
+      "sha256": "b2335c6543ea960073d4649b1e402dad88dd231709d2e984ac6e28c406d07e14",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/41%20-%20Join%20Avenue.flac"
+    },
+    {
+      "name": "Disc 1/42 - Join Avenue - Level Up 1.flac",
+      "size_bytes": 1281095,
+      "sha256": "498610c8c8fced9fe71ccdd01d6341522f5d2aff7c4017899d9e58d548672bbc",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/42%20-%20Join%20Avenue%20-%20Level%20Up%201.flac"
+    },
+    {
+      "name": "Disc 1/43 - Join Avenue - Level Up 2.flac",
+      "size_bytes": 1600043,
+      "sha256": "0de985055b5975e4edbcb7cb0b1d3a6fcdfb6dc139cf6edd5ed79f36ca960803",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/43%20-%20Join%20Avenue%20-%20Level%20Up%202.flac"
+    },
+    {
+      "name": "Disc 1/44 - Join Avenue - Meet and Greet!.flac",
+      "size_bytes": 7850997,
+      "sha256": "3f4c88ec7351b865ffdfeef5b8eefcab75bd5f11e22170ddff3c6c16cf2e0bc5",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/44%20-%20Join%20Avenue%20-%20Meet%20and%20Greet%21.flac"
+    },
+    {
+      "name": "Disc 1/45 - Join Avenue - Raffle Won!.flac",
+      "size_bytes": 1149648,
+      "sha256": "fd3252e79cdad50ae2e401b3afe6d25cdf3bfa5d671a964c468613d9b7bd7c05",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/45%20-%20Join%20Avenue%20-%20Raffle%20Won%21.flac"
+    },
+    {
+      "name": "Disc 1/46 - Nimbasa Gym - Runway.flac",
+      "size_bytes": 6210199,
+      "sha256": "42ef5fd71388341e2fa5380c97dc9717cf660b7b86ad32eecbe3e6696df1334d",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/46%20-%20Nimbasa%20Gym%20-%20Runway.flac"
+    },
+    {
+      "name": "Disc 1/47 - Trainers' Eyes Meet (Beauty).flac",
+      "size_bytes": 5299310,
+      "sha256": "86bc7c0dff234249a6ebc51fe72463c62912b0f2fa5384b6cb955b8c139fe00e",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/47%20-%20Trainers%27%20Eyes%20Meet%20%28Beauty%29.flac"
+    },
+    {
+      "name": "Disc 1/48 - Nimbasa Gym - Stage.flac",
+      "size_bytes": 13640859,
+      "sha256": "91c3a55885b5e7189e820d7414b5f9beabcd1c74d98f4dc83c3fe580dd69665e",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/48%20-%20Nimbasa%20Gym%20-%20Stage.flac"
+    },
+    {
+      "name": "Disc 1/49 - Battle! (Gym Leader).flac",
+      "size_bytes": 25162170,
+      "sha256": "8ab3e223abfee9c2a447ea2d33278c6d7c00623683c4fe13c542ff510bb9a063",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/49%20-%20Battle%21%20%28Gym%20Leader%29.flac"
+    },
+    {
+      "name": "Disc 1/50 - Victory Lies Before You!.flac",
+      "size_bytes": 15480276,
+      "sha256": "0d95c8068785b718ce1a387109a1e5ece0ced0c9470e9bd7affa7ba32f53c85c",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%201/50%20-%20Victory%20Lies%20Before%20You%21.flac"
+    },
+    {
+      "name": "Disc 2/01 - Driftveil Gym.flac",
+      "size_bytes": 12330723,
+      "sha256": "9b6c3896cc2c0727c682e2f41ccacf29fbbe2f507c96361a2e9131c92d1f7770",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/01%20-%20Driftveil%20Gym.flac"
+    },
+    {
+      "name": "Disc 2/02 - Pokémon World Tournament (PWT).flac",
+      "size_bytes": 20443786,
+      "sha256": "668028568b6467336d8cb485d9fcc8e1b56c8141f59bfbbf4b518c1b0413953b",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/02%20-%20Pok%C3%A9mon%20World%20Tournament%20%28PWT%29.flac"
+    },
+    {
+      "name": "Disc 2/03 - PWT Venue.flac",
+      "size_bytes": 8219077,
+      "sha256": "8f3613ba4f999c01717a0024d82609675374225dbf9ce7801681b7265ba6c83c",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/03%20-%20PWT%20Venue.flac"
+    },
+    {
+      "name": "Disc 2/04 - Battle! (Gym Leader - Kanto).flac",
+      "size_bytes": 17771146,
+      "sha256": "0aa8196fff51649c2d27467d807a324f807c5f375097860dc16e7afee1fa95c4",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/04%20-%20Battle%21%20%28Gym%20Leader%20-%20Kanto%29.flac"
+    },
+    {
+      "name": "Disc 2/05 - Battle! (Champion - Kanto).flac",
+      "size_bytes": 22216018,
+      "sha256": "0972b0f9648e81dce64b1f9646e8b014690f7e9cc7f522b1d6abf575067ce14f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/05%20-%20Battle%21%20%28Champion%20-%20Kanto%29.flac"
+    },
+    {
+      "name": "Disc 2/06 - Battle! (Gym Leader - Johto).flac",
+      "size_bytes": 21040908,
+      "sha256": "4a543c3f37f99df44bf366e8bcdab9e93a9e9a1d496558c06f2da5c4d559b09a",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/06%20-%20Battle%21%20%28Gym%20Leader%20-%20Johto%29.flac"
+    },
+    {
+      "name": "Disc 2/07 - Battle! (Champion - Johto).flac",
+      "size_bytes": 18106910,
+      "sha256": "aa141d2b018e004107518bfbf2fe6b5070bd454d0d59787bd437272de414085e",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/07%20-%20Battle%21%20%28Champion%20-%20Johto%29.flac"
+    },
+    {
+      "name": "Disc 2/08 - Battle! (Gym Leader - Hoenn).flac",
+      "size_bytes": 23551821,
+      "sha256": "0445ed9818337c126837b74c4f09fe44ac3e3c3677b4d2c0a6e5b53f9bdf6b9b",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/08%20-%20Battle%21%20%28Gym%20Leader%20-%20Hoenn%29.flac"
+    },
+    {
+      "name": "Disc 2/09 - Battle! (Champion - Hoenn).flac",
+      "size_bytes": 19382624,
+      "sha256": "87d1d67b4c8e6f0d6e8655e8e13f2ab8b2614cc2e8bae1365e2cc86abe0de985",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/09%20-%20Battle%21%20%28Champion%20-%20Hoenn%29.flac"
+    },
+    {
+      "name": "Disc 2/10 - Battle! (Gym Leader - Sinnoh).flac",
+      "size_bytes": 26687044,
+      "sha256": "c22980af63a5735baf1c706c04ada05c07c59c46ca20855677ea9d67b574c4d5",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/10%20-%20Battle%21%20%28Gym%20Leader%20-%20Sinnoh%29.flac"
+    },
+    {
+      "name": "Disc 2/11 - Battle! (Champion - Sinnoh).flac",
+      "size_bytes": 25934415,
+      "sha256": "2c89e1a2b85f1fc34d50d03eb9c0f491d531eca4e2af9aa0c22f9c3ca2657314",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/11%20-%20Battle%21%20%28Champion%20-%20Sinnoh%29.flac"
+    },
+    {
+      "name": "Disc 2/12 - PWT Final Round!.flac",
+      "size_bytes": 29212521,
+      "sha256": "f6e4b41161fea9bb3f297ceec959ee9cd900bfe4fb960028e61d8aaed22903f7",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/12%20-%20PWT%20Final%20Round%21.flac"
+    },
+    {
+      "name": "Disc 2/13 - Winning in the PWT!.flac",
+      "size_bytes": 5604841,
+      "sha256": "39742fb137e9d98aeaa47a9ce67a9dc3d5cc6ea1f1c34eec3d614ea79aec0f5d",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/13%20-%20Winning%20in%20the%20PWT%21.flac"
+    },
+    {
+      "name": "Disc 2/14 - PWT Victor!.flac",
+      "size_bytes": 6963330,
+      "sha256": "d33b08f28f59da7275528048ae1547adc11c8ef1cd5b3d5de546fcad85bc275d",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/14%20-%20PWT%20Victor%21.flac"
+    },
+    {
+      "name": "Disc 2/15 - Underground Ruins.flac",
+      "size_bytes": 10444226,
+      "sha256": "971bdaf600c737ec1c8e088f41b6ac78e6bacf36946402461d715b868986e489",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/15%20-%20Underground%20Ruins.flac"
+    },
+    {
+      "name": "Disc 2/16 - Battle! (Regirock-Regice-Registeel).flac",
+      "size_bytes": 13664732,
+      "sha256": "0f2523abbba7ca9a627159aff812120f3e8ea6ef803b83bf80536a21b6de5c5f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/16%20-%20Battle%21%20%28Regirock-Regice-Registeel%29.flac"
+    },
+    {
+      "name": "Disc 2/17 - Aboard the Plasma Frigate.flac",
+      "size_bytes": 13767940,
+      "sha256": "68111b0cc502ee65b4ef10ac6396a76335de35c1ae2bd6ceb56e68572d0658b8",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/17%20-%20Aboard%20the%20Plasma%20Frigate.flac"
+    },
+    {
+      "name": "Disc 2/18 - Zinzolin.flac",
+      "size_bytes": 10698893,
+      "sha256": "34ade898fc2c90079cc647844234d3e0d0f5e4a5fa5e953483a52ad362eb8304",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/18%20-%20Zinzolin.flac"
+    },
+    {
+      "name": "Disc 2/19 - Mistralton Gym.flac",
+      "size_bytes": 11303748,
+      "sha256": "a5a0b97372a1ace04cfd6ff06cc33d2e49cb3379cc1cefa81af3271ad0da032f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/19%20-%20Mistralton%20Gym.flac"
+    },
+    {
+      "name": "Disc 2/20 - Cheren.flac",
+      "size_bytes": 9177504,
+      "sha256": "f18347d35e024c3e9fdab7a5545590693fffa48a5ae1ecef14ae4c136fc15a72",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/20%20-%20Cheren.flac"
+    },
+    {
+      "name": "Disc 2/21 - Hidden Grotto.flac",
+      "size_bytes": 4837586,
+      "sha256": "5cc249ec9b8ac159fa2ebf10a182696838e6c28ce38b64f6662b362fbe4fa612",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/21%20-%20Hidden%20Grotto.flac"
+    },
+    {
+      "name": "Disc 2/22 - Earned a Participation Prize Medal!.flac",
+      "size_bytes": 1396742,
+      "sha256": "8a9fe79c63792bb60e5876dec269fc18ac80742a277d44760cc7a9ef76edf0a4",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/22%20-%20Earned%20a%20Participation%20Prize%20Medal%21.flac"
+    },
+    {
+      "name": "Disc 2/23 - Medal Box - Medal Box Upgraded!.flac",
+      "size_bytes": 1346796,
+      "sha256": "08930d495cb68a9b7ac607e3be00bbc54d9dc9eae0d4d0fc734d69bd4969dd89",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/23%20-%20Medal%20Box%20-%20Medal%20Box%20Upgraded%21.flac"
+    },
+    {
+      "name": "Disc 2/24 - Medal Rally Completed!.flac",
+      "size_bytes": 1446071,
+      "sha256": "e5c005859a4ebb21e21c67e9c4d7b310ec3e9eec35f837dc979e62b2d19a2425",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/24%20-%20Medal%20Rally%20Completed%21.flac"
+    },
+    {
+      "name": "Disc 2/25 - Lentimas Town.flac",
+      "size_bytes": 13693377,
+      "sha256": "c78f2e67cb5b536070aa1f789ff6489489bff82745094debbbd3dee01f4bc0c6",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/25%20-%20Lentimas%20Town.flac"
+    },
+    {
+      "name": "Disc 2/26 - Road to Reversal Mountain.flac",
+      "size_bytes": 8769906,
+      "sha256": "0c23973a6e66ebc856339de661f423cf092fbf92a7f492d8b2bb97ef532fcb1f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/26%20-%20Road%20to%20Reversal%20Mountain.flac"
+    },
+    {
+      "name": "Disc 2/27 - Reversal Mountain (Black).flac",
+      "size_bytes": 22523599,
+      "sha256": "c92108283bfd7df72304fbf819cebbd8ba1d259f06057d1005d8fce261dd23a6",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/27%20-%20Reversal%20Mountain%20%28Black%29.flac"
+    },
+    {
+      "name": "Disc 2/28 - Reversal Mountain (White).flac",
+      "size_bytes": 16543601,
+      "sha256": "f8817fde500c2fa8b3f861910fd579ed190f84514ba4900c8cde00f1118985c2",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/28%20-%20Reversal%20Mountain%20%28White%29.flac"
+    },
+    {
+      "name": "Disc 2/29 - Strange House.flac",
+      "size_bytes": 19976362,
+      "sha256": "1f7265560f383dcf87ea66352dad7a88f6bd3e9fb3891bfb14a5c67b0b0eeeaa",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/29%20-%20Strange%20House.flac"
+    },
+    {
+      "name": "Disc 2/30 - Battle! (Legendary Pokémon - Sinnoh).flac",
+      "size_bytes": 14877331,
+      "sha256": "51cb7125760f1e7dc81c290ad22b1c5c6b6205debe007c3d0a6b18ecc6bb29fb",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/30%20-%20Battle%21%20%28Legendary%20Pok%C3%A9mon%20-%20Sinnoh%29.flac"
+    },
+    {
+      "name": "Disc 2/31 - Opelucid Gym.flac",
+      "size_bytes": 14670857,
+      "sha256": "6cccacd963b2e0f8a89993c08dbc9774a6dd5d42a1a67935a8400dd58cf81c74",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/31%20-%20Opelucid%20Gym.flac"
+    },
+    {
+      "name": "Disc 2/32 - Opelucid City Attacked!.flac",
+      "size_bytes": 7914136,
+      "sha256": "75319cca17e67af08c9b1c46cbecb279ea07c3d10f4e62d25b88c2008d679928",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/32%20-%20Opelucid%20City%20Attacked%21.flac"
+    },
+    {
+      "name": "Disc 2/33 - Frozen City.flac",
+      "size_bytes": 13624042,
+      "sha256": "530ba6e66ff6bcdb93cb3f01fb877e3552b1dccb3d4ae10c03672e02d48f40ff",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/33%20-%20Frozen%20City.flac"
+    },
+    {
+      "name": "Disc 2/34 - Trainers' Eyes Meet (Team Plasma).flac",
+      "size_bytes": 8234804,
+      "sha256": "04ae351fe5a30b99b6168e90c800a5905b6a240121f3f56d6c7efeb3a0322c61",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/34%20-%20Trainers%27%20Eyes%20Meet%20%28Team%20Plasma%29.flac"
+    },
+    {
+      "name": "Disc 2/35 - Battle! (Team Plasma).flac",
+      "size_bytes": 29757680,
+      "sha256": "badc48e58efcedbc1ebc091739ee8be3558a0947037f39f85947e6724edd3012",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/35%20-%20Battle%21%20%28Team%20Plasma%29.flac"
+    },
+    {
+      "name": "Disc 2/36 - Shadow Triad.flac",
+      "size_bytes": 9419788,
+      "sha256": "6e7e152619efe70f743a83d5aa139a5198752bf10746d44ff4da25a408bba302",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/36%20-%20Shadow%20Triad.flac"
+    },
+    {
+      "name": "Disc 2/37 - Marine Tube.flac",
+      "size_bytes": 21181126,
+      "sha256": "60a31dd7a9b389ccdf96c3326d8106fe652cc603f45ddf59922374255dbee859",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/37%20-%20Marine%20Tube.flac"
+    },
+    {
+      "name": "Disc 2/38 - Humilau City.flac",
+      "size_bytes": 24578651,
+      "sha256": "6500c8f7f53609f473dc09be57491fa6470f7bd2ada66312c7c27010b678ebd4",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/38%20-%20Humilau%20City.flac"
+    },
+    {
+      "name": "Disc 2/39 - Humilau Gym.flac",
+      "size_bytes": 13703203,
+      "sha256": "6432f90373242b979915a0c0c3915cedf2cac087020982392438b5d2fb875c41",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/39%20-%20Humilau%20Gym.flac"
+    },
+    {
+      "name": "Disc 2/40 - Route 22 (Spring).flac",
+      "size_bytes": 11702433,
+      "sha256": "6f6f71637711b9feeca1fb1cce4600ec903c76cde077800eca828b72661e5a63",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/40%20-%20Route%2022%20%28Spring%29.flac"
+    },
+    {
+      "name": "Disc 2/41 - Route 22 (Summer).flac",
+      "size_bytes": 11715893,
+      "sha256": "c01748935c7282740845482b602656c4ff75b9b7b253083f0c302748cf30608d",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/41%20-%20Route%2022%20%28Summer%29.flac"
+    },
+    {
+      "name": "Disc 2/42 - Plasma Frigate Sortie.flac",
+      "size_bytes": 5615511,
+      "sha256": "0de63b72c696deb26ae5f16494b110c24eaa5e514e64b31fb81f2f06350dd959",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%202/42%20-%20Plasma%20Frigate%20Sortie.flac"
+    },
+    {
+      "name": "Disc 3/01 - Infiltrating the Plasma Frigate!.flac",
+      "size_bytes": 16918130,
+      "sha256": "ba54e77844af71bc96c5c141e083aa58962534c0698b1c033b45b9f15f16c73f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/01%20-%20Infiltrating%20the%20Plasma%20Frigate%21.flac"
+    },
+    {
+      "name": "Disc 3/02 - Battle! (Colress).flac",
+      "size_bytes": 34107779,
+      "sha256": "cbe438257690ac09b69fed1d83b5bef1fe840b5115a8384e82aa74aac7039a8c",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/02%20-%20Battle%21%20%28Colress%29.flac"
+    },
+    {
+      "name": "Disc 3/03 - Awakening.flac",
+      "size_bytes": 2742569,
+      "sha256": "c38b4ae4901f2de06be1e157bcef9e719893e69fb99e1996a721d71d40fd283c",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/03%20-%20Awakening.flac"
+    },
+    {
+      "name": "Disc 3/04 - Confrontation.flac",
+      "size_bytes": 5638030,
+      "sha256": "ef8f1ada806b1cbd69cc0d72f802e0d03ef78765c46d8374bf0c4bab4d682984",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/04%20-%20Confrontation.flac"
+    },
+    {
+      "name": "Disc 3/05 - Absorption.flac",
+      "size_bytes": 5052271,
+      "sha256": "4b8aafce56b7bd81fc92dc977de85452dc1ee41a6f789c63f4c997f2bd304bd3",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/05%20-%20Absorption.flac"
+    },
+    {
+      "name": "Disc 3/06 - Fusion (Black).flac",
+      "size_bytes": 5556419,
+      "sha256": "e6e6ff243c64528e18ab32b48df0afe5dee193d4beb5a86df0699f5e5d795c29",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/06%20-%20Fusion%20%28Black%29.flac"
+    },
+    {
+      "name": "Disc 3/07 - Fusion (White).flac",
+      "size_bytes": 5557927,
+      "sha256": "3aca2a11397d5dcef7b936a89bab2c26f7b18b264e6d9e4cb119bf578c187687",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/07%20-%20Fusion%20%28White%29.flac"
+    },
+    {
+      "name": "Disc 3/08 - Battle! (Black Kyurem-White Kyurem).flac",
+      "size_bytes": 32895980,
+      "sha256": "a9edc8c127a57ebeecc4bd78ef7da326fcd951a9ddf8bad60e3bffc4b6b8a389",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/08%20-%20Battle%21%20%28Black%20Kyurem-White%20Kyurem%29.flac"
+    },
+    {
+      "name": "Disc 3/09 - Battle! (Ghetsis).flac",
+      "size_bytes": 21642646,
+      "sha256": "ee59b6e61dccfc305f4e8527ddf3fe6a893d9d751ca20dcd6be72fdac76458b1",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/09%20-%20Battle%21%20%28Ghetsis%29.flac"
+    },
+    {
+      "name": "Disc 3/10 - Route 23.flac",
+      "size_bytes": 18596274,
+      "sha256": "6d01330d0515aa17429f6efd077dace6b7d1f9e3ddd5ecd0394e89220f4fb947",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/10%20-%20Route%2023.flac"
+    },
+    {
+      "name": "Disc 3/11 - N's Castle.flac",
+      "size_bytes": 11623738,
+      "sha256": "111316838f6f8fb48b89bc74af5b9c62f17d949720a4a6114fb04cc44248cb3f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/11%20-%20N%27s%20Castle.flac"
+    },
+    {
+      "name": "Disc 3/12 - N's Room.flac",
+      "size_bytes": 6032831,
+      "sha256": "f2818b1a37728b21cbaf5636a16714e20619ca3f4cde83bc6a0e7ef2d9ba8194",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/12%20-%20N%27s%20Room.flac"
+    },
+    {
+      "name": "Disc 3/13 - N's Theme.flac",
+      "size_bytes": 8461372,
+      "sha256": "7a3688febef3e5bc481bc61ebf4df6496117a2c51f5a1377c584e439527edf45",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/13%20-%20N%27s%20Theme.flac"
+    },
+    {
+      "name": "Disc 3/14 - Battle! (N).flac",
+      "size_bytes": 20804287,
+      "sha256": "d3cddd7496c40ca2dcd11d60fb8a4a301765b79b44a00d93082799e5bf2f9cd2",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/14%20-%20Battle%21%20%28N%29.flac"
+    },
+    {
+      "name": "Disc 3/15 - Unova Link.flac",
+      "size_bytes": 5735389,
+      "sha256": "eef6a71a9d2d4e93fe759a84983afc1544dceae7dbf3d8e9f759203a20131c8f",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/15%20-%20Unova%20Link.flac"
+    },
+    {
+      "name": "Disc 3/16 - Xtransceiver Minigames.flac",
+      "size_bytes": 12031722,
+      "sha256": "49834bb50cda6f27fb3cef57251eaa9b2870c5d4cf7b5c8bce5af28e4bbf9c43",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/16%20-%20Xtransceiver%20Minigames.flac"
+    },
+    {
+      "name": "Disc 3/17 - Xtransceiver - Game Start!.flac",
+      "size_bytes": 1156444,
+      "sha256": "778004ac29997a833db8575e458e2589aa533421fe69a0e42f76034b482e470b",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/17%20-%20Xtransceiver%20-%20Game%20Start%21.flac"
+    },
+    {
+      "name": "Disc 3/18 - Xtransceiver - Game Won!.flac",
+      "size_bytes": 1233025,
+      "sha256": "3e1465aa46df60d1a1d543d85e5ba02cda8a1d3f5b775aa2cfd6771f2cfbdfcb",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/18%20-%20Xtransceiver%20-%20Game%20Won%21.flac"
+    },
+    {
+      "name": "Disc 3/19 - Route 19 (Autumn).flac",
+      "size_bytes": 11512940,
+      "sha256": "d5c491a7fbcd1e968dd5f41192c1ccd3965e71d1ba01ea3fd9d4eb8a77d34f9a",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/19%20-%20Route%2019%20%28Autumn%29.flac"
+    },
+    {
+      "name": "Disc 3/20 - Route 19 (Winter).flac",
+      "size_bytes": 11406508,
+      "sha256": "c4931f3abc6b34c4007fc12cb2c5d68d668bba89851eb1566c66da2245c1742d",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/20%20-%20Route%2019%20%28Winter%29.flac"
+    },
+    {
+      "name": "Disc 3/21 - Cave of Being.flac",
+      "size_bytes": 14463149,
+      "sha256": "5e93d427009eebe8601e39f39c459c04d9d6cdecfac0c3af6c8b9029a46c9cd7",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/21%20-%20Cave%20of%20Being.flac"
+    },
+    {
+      "name": "Disc 3/22 - Battle! (Azelf-Mesprit-Uxie).flac",
+      "size_bytes": 28929612,
+      "sha256": "09b1f802ccf6f643fc50c9c9c6d13dfb095fa7295a2a0565f2bb2c7944261a20",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/22%20-%20Battle%21%20%28Azelf-Mesprit-Uxie%29.flac"
+    },
+    {
+      "name": "Disc 3/23 - Black Tower Entrance.flac",
+      "size_bytes": 5655862,
+      "sha256": "c9480e3a5fec95faa2b91fd0115fa3d782d84d8d0ec9d207ae8893d1fca270a3",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/23%20-%20Black%20Tower%20Entrance.flac"
+    },
+    {
+      "name": "Disc 3/24 - Black Tower.flac",
+      "size_bytes": 23609105,
+      "sha256": "e93000e5427602e9696b7a4e6436a417658bc97fca2c0ffd633d0f902184deb1",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/24%20-%20Black%20Tower.flac"
+    },
+    {
+      "name": "Disc 3/25 - White Treehollow Entrance.flac",
+      "size_bytes": 9460722,
+      "sha256": "f1114fae5377957c16aad8ab472d9bc2a623f4dbb15c68f895fc430fe87fe8a7",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/25%20-%20White%20Treehollow%20Entrance.flac"
+    },
+    {
+      "name": "Disc 3/26 - White Treehollow.flac",
+      "size_bytes": 15825068,
+      "sha256": "3541ded23c7c42f3cc5a0080399048fd31ddfc3ed58b256c03c633a278dfc90a",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/26%20-%20White%20Treehollow.flac"
+    },
+    {
+      "name": "Disc 3/27 - Tympole Choir.flac",
+      "size_bytes": 1435846,
+      "sha256": "1695c957d5cf8e84649a55947c038ac365a43ab1295fb33bd25c8ba8bda3504c",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/27%20-%20Tympole%20Choir.flac"
+    },
+    {
+      "name": "Disc 3/28 - Route 22 (Autumn).flac",
+      "size_bytes": 11722604,
+      "sha256": "ea580ef76caac21a2cafeabc8ff16adde189c38f40ec60f6d12519f61c8449e2",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/28%20-%20Route%2022%20%28Autumn%29.flac"
+    },
+    {
+      "name": "Disc 3/29 - Route 22 (Winter).flac",
+      "size_bytes": 11767205,
+      "sha256": "c8e0201b7e8dd8d9ad7fb8af39a161fc08c810e8bc7f67c1b94fe0c3fb716ef7",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/29%20-%20Route%2022%20%28Winter%29.flac"
+    },
+    {
+      "name": "Disc 3/30 - Pokédex Habitat List Complete!.flac",
+      "size_bytes": 1249314,
+      "sha256": "311a9ae6c3d048767554216aadfce9ff6db5579733147e66ea9dad0c173c5b57",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/30%20-%20Pok%C3%A9dex%20Habitat%20List%20Complete%21.flac"
+    },
+    {
+      "name": "Disc 3/31 - Battle! (Champion).flac",
+      "size_bytes": 30877406,
+      "sha256": "ea9a318d8d29cfb7bb20b788569beae0ea307b4f560aa46b2efbebd298b2bbee",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/31%20-%20Battle%21%20%28Champion%29.flac"
+    },
+    {
+      "name": "Disc 3/32 - Staff Credits.flac",
+      "size_bytes": 42138158,
+      "sha256": "342678817ffa2944b4159631c4985974213fcc518e04f5694e73565819b9fa70",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/32%20-%20Staff%20Credits.flac"
+    },
+    {
+      "name": "Disc 3/33 - The End.flac",
+      "size_bytes": 10002831,
+      "sha256": "cdfcdccc2c6c6532d090d672162474a5a91211ca776b3927efab01d5acfc2e9e",
+      "download_url": "https://archive.org/download/pkmn-bw2-soundtrack/Disc%203/33%20-%20The%20End.flac"
+    }
+  ],
+  "file_count": 126,
+  "total_size_bytes": 1605233898
+}
