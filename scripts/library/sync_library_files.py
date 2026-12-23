@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ROYAL_SOURCE = "assets/ui/pokemon-royal/extracted-staging"
 ROYAL_ACTIVE = "bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging"
 ROYAL_EXCLUDED = "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-combat/extracted-staging"
+ROYAL_TITLE_EXCLUDED = "bibliotheque/03_INTERFACE/archives/pokemon-royal-exclus-titre/extracted-staging"
 
 MAPPINGS = [
     ("assets/ui/galar", "bibliotheque/03_INTERFACE/fichiers/galar"),
@@ -137,6 +138,8 @@ def main() -> None:
             classification, reason = royal_classification(relative)
             if classification == "excluded_combat_environment":
                 destination_root = ROOT / ROYAL_EXCLUDED
+            elif classification == "excluded_title_screen":
+                destination_root = ROOT / ROYAL_TITLE_EXCLUDED
             else:
                 destination_root = ROOT / ROYAL_ACTIVE
             dst = destination_root / relative
