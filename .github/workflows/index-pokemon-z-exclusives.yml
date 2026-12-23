@@ -1,0 +1,64 @@
+name: INDEX_POKEMON_Z_EXCLUSIVE_SPECIES
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/index-pokemon-z-exclusives.yml"
+      - "scripts/pokemon_z/index_pokemon_z_exclusives.py"
+      - "assets/pokemon-z/pokemon/battlers/**"
+      - "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt"
+      - "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/metadata.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: index-pokemon-z-exclusive-species
+  cancel-in-progress: false
+
+jobs:
+  index-exclusive-species:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download pinned official PokéAPI species reference
+        run: |
+          mkdir -p work/pokeapi
+          curl --fail --location --retry 3 \
+            https://raw.githubusercontent.com/PokeAPI/pokeapi/acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/pokemon_species.csv \
+            -o work/pokeapi/pokemon_species.csv
+      - name: Index Pokémon Z originals and their existing battlers
+        run: python scripts/pokemon_z/index_pokemon_z_exclusives.py
+      - name: Commit indexes and structured custom species data
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_FILES.csv bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_SPECIES_DATA.json
+          if git diff --cached --quiet; then
+            echo "Pokémon Z exclusive species index is already current."
+            exit 0
+          fi
+          git commit -m "Index Pokémon Z original exclusive species"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "Pokémon Z exclusive species index published." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git rebase --abort || true
+          done
+          echo "::error::Could not push after three safe attempts."
+          exit 1
