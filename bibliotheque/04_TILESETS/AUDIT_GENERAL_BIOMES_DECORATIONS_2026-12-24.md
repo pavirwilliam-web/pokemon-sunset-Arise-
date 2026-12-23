@@ -149,3 +149,35 @@ Index détaillés :
 - `objets_decoratifs/README.md`
 
 Les 135 arbres à baies ne sont pas encore affectés aux cinq biomes : leurs palettes, silhouettes et variantes doivent être inspectées. Les objets polyvalents peuvent être référencés depuis plusieurs biomes sans copier les fichiers.
+
+
+## Contrôle visuel des premières décorations — 24/12/2026
+
+Les PNG suivants ont été ouverts et inspectés, pas seulement repérés par leur nom :
+
+| Fichier | Résultat visuel | Affectation |
+|---|---|---|
+| `Object tree 1.png` | Arbre feuillu vert, planche de sprites avec états/éléments de végétation | Arbre générique, biome à déterminer |
+| `Object tree 2.png` | Petits conifères verts en plusieurs poses/états | Candidat montagneux/tempéré ; pas une variante enneigée confirmée |
+| `Water-Tree.png` | Arbre/îlot entouré d'eau | Aquatique/côtier, donc biome candidat hors de la liste actuelle |
+| `Water-Tree_transparent.png` | Même motif avec transparence | Aquatique/côtier |
+| `Object rock.png` | Petits rochers en plusieurs variantes | Décoration polyvalente, surtout montagne/grotte |
+| `Object boulder.png` | Gros blocs rocheux en plusieurs variantes | Décoration polyvalente, montagne/grotte |
+| `crystalsbig.png` | Grandes formations cristallines iridescentes | Thème cristallin/souterrain candidat |
+| `crystalslittle.png` | Petits cristaux iridescents de tailles variées | Thème cristallin/souterrain candidat |
+
+### Vérification des 135 fichiers `berrytree*`
+
+Des échantillons de plusieurs familles (Aguav, Cheri, Figy, Pinap, Persim, Watmel, Kee, Maranga, Roseli) ont été inspectés. Il s'agit de petites plantes/arbustes à baies et de leurs états de croissance, pas de 135 arbres de grande taille.
+
+Décision provisoire : garder cette famille comme **végétation cultivable polyvalente**, sans la forcer dans un biome particulier. Les variantes doivent être comparées pour identifier d'éventuels doublons exacts.
+
+### Conséquences pour le classement des biomes
+
+- Le conifère vert est un candidat montagneux, mais il ne suffit pas à créer un décor enneigé.
+- Aucun arbre automnal, tropical ou désertique n'est confirmé dans ce premier lot.
+- Les arbres entourés d'eau doivent alimenter l'inventaire aquatique/côtier, pas être rangés artificiellement dans les cinq biomes actuels.
+- Les cristaux révèlent un thème environnemental supplémentaire : **cristallin / grotte de cristal**, à ajouter à l'audit des thèmes non retenus.
+- Les rochers peuvent être référencés depuis plusieurs biomes, sans copier le binaire.
+
+Les fichiers restent dans leur dossier source. Seuls les index documentaires ont été enrichis.
