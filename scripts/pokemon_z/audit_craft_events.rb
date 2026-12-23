@@ -63,6 +63,19 @@ def collect_strings(value, output, depth = 0)
     value.each { |key, item| collect_strings(key, output, depth + 1); collect_strings(item, output, depth + 1) }
   end
 end
+def safe_value(value, depth = 0)
+  return "[depth-limit]" if depth > 12
+  case value
+  when NilClass, TrueClass, FalseClass, Numeric then value
+  when String then value.dup.force_encoding("UTF-8").scrub
+  when Symbol then value.to_s
+  when Array then value.map { |item| safe_value(item, depth + 1) }
+  when Hash
+    value.each_with_object({}) { |(key, item), out| out[safe_value(key, depth + 1).to_s] = safe_value(item, depth + 1) }
+  else
+    {"_class" => value.class.name.to_s}
+  end
+end
 def command_records(list, context, records, related_pages)
   return unless list.is_a?(Array)
   page_commands = []
@@ -73,7 +86,7 @@ def command_records(list, context, records, related_pages)
     strings = []
     collect_strings(ivar(command, "parameters"), strings)
     joined = strings.join(" | ")
-    entry = {"command_index" => index, "command_code" => code, "text" => joined[0, 3000]}
+    entry = {"command_index" => index, "command_code" => code, "text" => joined[0, 3000], "parameters" => safe_value(ivar(command, "parameters"))}
     page_commands << entry
     if joined.match?(CRAFT_TERMS)
       matched << context.merge(entry.merge("script_related" => joined.match?(SCRIPT_TERMS)))
@@ -133,9 +146,8 @@ payload = {"source" => "Existing Pokémon Z v2.19.0 RPG Maker event data in repo
   "common_event_count" => common_count, "matching_event_commands" => records.length,
   "script_related_commands" => script_records.length, "records" => records,
   "craft_related_pages" => related_pages,
-  "craft_related_pages" => related_pages,
   "parse_errors" => parse_errors,
-  "limitations" => ["Static extraction only; game events are not executed.",
+  "limitations" => ["Static extraction only; game events are not executed.", "Event command parameters are serialized in a JSON-safe form to expose variable, switch, and conditional operands.",
     "Unlock conditions may depend on variables, switches, quests, or scripts outside matched event text.",
     "Item effects require tracing runtime handlers and PBS data separately."]}
 json_path = File.join(REPORT_DIR, "RAPPORT_AUDIT_CRAFT_EVENTS_POKEMON_Z.json")
