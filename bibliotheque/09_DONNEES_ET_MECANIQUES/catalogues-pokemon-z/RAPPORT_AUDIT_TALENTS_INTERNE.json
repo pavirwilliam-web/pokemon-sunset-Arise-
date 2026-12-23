@@ -1,0 +1,162 @@
+{
+  "source": "Pokémon Z v2.19.0 PBS",
+  "scope": "Internal PBS ability definitions and species assignments only; no official comparison and no runtime interpretation.",
+  "counts": {
+    "ability_definitions": 256,
+    "unique_ability_ids": 256,
+    "unique_ability_keys": 256,
+    "pokemon_sections": 1018,
+    "normal_ability_assignments": 1500,
+    "hidden_ability_assignments": 870,
+    "unique_normal_ability_keys": 227,
+    "unique_hidden_ability_keys": 174,
+    "unique_assigned_ability_keys": 243,
+    "unassigned_ability_definitions": 13,
+    "species_without_normal_ability": 0,
+    "same_ability_in_normal_and_hidden_fields": 13,
+    "unknown_ability_assignments": 0
+  },
+  "checks": {
+    "duplicate_ability_ids": [],
+    "duplicate_ability_keys": [],
+    "unknown_ability_assignments": [],
+    "species_without_normal_ability": [],
+    "same_ability_in_normal_and_hidden_fields": [
+      {
+        "pokemon": "SLOWBRO",
+        "normal_abilities": [
+          "OBLIVIOUS",
+          "REGENERATOR"
+        ],
+        "hidden_ability": "REGENERATOR",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "DITTO",
+        "normal_abilities": [
+          "IMPOSTER"
+        ],
+        "hidden_ability": "IMPOSTER",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "CACTURNE",
+        "normal_abilities": [
+          "WATERABSORB"
+        ],
+        "hidden_ability": "WATERABSORB",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "CORPHISH",
+        "normal_abilities": [
+          "HYPERCUTTER",
+          "ADAPTABILITY"
+        ],
+        "hidden_ability": "ADAPTABILITY",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "CRAWDAUNT",
+        "normal_abilities": [
+          "HYPERCUTTER",
+          "ADAPTABILITY"
+        ],
+        "hidden_ability": "ADAPTABILITY",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "BANETTE",
+        "normal_abilities": [
+          "CURSEDBODY",
+          "FRISK"
+        ],
+        "hidden_ability": "CURSEDBODY",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "LILLIPUP",
+        "normal_abilities": [
+          "RUNAWAY",
+          "PICKUP"
+        ],
+        "hidden_ability": "RUNAWAY",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "DARMANITAN",
+        "normal_abilities": [
+          "SHEERFORCE"
+        ],
+        "hidden_ability": "SHEERFORCE",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "ELGYEM",
+        "normal_abilities": [
+          "TELEPATHY",
+          "ANALYTIC"
+        ],
+        "hidden_ability": "ANALYTIC",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "BEHEEYEM",
+        "normal_abilities": [
+          "TELEPATHY",
+          "ANALYTIC"
+        ],
+        "hidden_ability": "ANALYTIC",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "MIENFOO",
+        "normal_abilities": [
+          "RECKLESS",
+          "REGENERATOR"
+        ],
+        "hidden_ability": "RECKLESS",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "MIENSHAO",
+        "normal_abilities": [
+          "RECKLESS",
+          "REGENERATOR"
+        ],
+        "hidden_ability": "RECKLESS",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "pokemon": "ARBOLIVA",
+        "normal_abilities": [
+          "GRASSYSURGE"
+        ],
+        "hidden_ability": "GRASSYSURGE",
+        "status": "REVIEW_REQUIRED"
+      }
+    ],
+    "defined_but_unassigned_abilities": [
+      "ALBINISMO",
+      "BABAMAGICA",
+      "CABEZAHIELO",
+      "CUTECHARM",
+      "FLOWERGIFT",
+      "HARVEST",
+      "INFLAMABLE",
+      "MAGMAARMOR",
+      "PIELDRAGONTINA",
+      "PIELELECTRICA",
+      "PIELMALDITA",
+      "SOBRECARGA",
+      "ZENMODE"
+    ]
+  },
+  "limitations": [
+    "This report describes the internal Pokémon Z PBS dataset only; it does not compare ability availability or effects with an official Pokémon game.",
+    "Ability descriptions are copied from PBS/abilities.txt and are not proof of actual runtime behavior.",
+    "The PBS assignment fields are checked for references and overlaps only; no gameplay behavior is inferred.",
+    "Runtime scripts and plugins were not included in the imported source-data scope, so actual ability effects and conditions cannot be verified here.",
+    "No source file under assets/pokemon-z/source-data/PBS/ is modified."
+  ]
+}
