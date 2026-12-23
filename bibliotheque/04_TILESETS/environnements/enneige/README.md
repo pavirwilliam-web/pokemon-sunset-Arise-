@@ -1,29 +1,16 @@
 # Biome enneigé — index des ressources candidates
 
-**Biome retenu pour Pokémon Sunset Arise.** Ce dossier sert d'index de classement. Les binaires Re:Union DX restent dans leur bibliothèque source `assets/reunion-dx/library/` afin d'éviter les duplications ; les chemins ci-dessous indiquent où retrouver les originaux.
+**Biome retenu pour Pokémon Sunset Arise.** Les binaires Re:Union DX restent dans leur bibliothèque source ; ce dossier les référence sans duplication.
 
-## Candidats explicites à inspecter
+## Candidats visuellement inspectés
+- `assets/reunion-dx/library/Graphics/Autotiles/snow grass.png` — herbe couverte de neige, visuellement confirmée.
+- `assets/reunion-dx/library/Graphics/Autotiles/Snow cave floor.png` — sol de grotte glacée/neigeuse.
+- `assets/reunion-dx/library/Graphics/Autotiles/Snow cave highlight.png` — transition/éclairage de grotte glacée.
+- `assets/reunion-dx/library/Graphics/Autotiles/Snow cave ice border.png` — bordure de glace de grotte.
 
-### Tilesets Re:Union DX
-- `assets/reunion-dx/library/Graphics/Tilesets/Crystal - ice path.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/Route 216.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/SNOOOW.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/SNOOOW-assets/SNOOOW.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/SNow.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/Snow Event.png`
-- `assets/reunion-dx/library/Graphics/Tilesets/snowtileset.png`
-
-### Pokémon Z — extérieurs hivernaux
-- `assets/pokemon-z/world/Tilesets/ExteriorInvierno.png`
-- `assets/pokemon-z/world/Tilesets/ExteriorInvierno2.png`
-- `assets/pokemon-z/world/Tilesets/ExteriorInvierno3.png`
-- `assets/pokemon-z/world/Tilesets/ExteriorInvierno4.png`
-
-### Autotiles associés
-- `assets/reunion-dx/library/Graphics/Autotiles/Snow cave floor.png`
-- `assets/reunion-dx/library/Graphics/Autotiles/Snow cave highlight.png`
-- `assets/reunion-dx/library/Graphics/Autotiles/Snow cave ice border.png`
-- `assets/reunion-dx/library/Graphics/Autotiles/snow grass.png`
+## Tilesets candidats à inspecter
+- Re:Union DX : `Crystal - ice path.png`, `Route 216.png`, `SNOOOW.png`, `SNOOOW-assets/SNOOOW.png`, `SNow.png`, `Snow Event.png`, `snowtileset.png`.
+- Pokémon Z : `ExteriorInvierno.png`, `ExteriorInvierno2.png`, `ExteriorInvierno3.png`, `ExteriorInvierno4.png`.
 
 ## Statut
-Candidats repérés par leur nom/source, **pas encore validés visuellement ni techniquement**. Contrôler les sprites de neige, rochers, sapins, décorations et éventuels doublons avant classement définitif. Ne pas modifier les originaux.
+L'autotile `snow grass.png` est confirmé comme élément enneigé. Les autres éléments de la liste restent candidats à vérifier visuellement. Aucun arbre enneigé n'a été confirmé dans le lot d'arbres inspecté.
