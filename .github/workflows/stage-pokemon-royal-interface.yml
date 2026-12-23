@@ -148,7 +148,7 @@ jobs:
           
           def copy_file(src, rel, family):
               rel=PurePosixPath(rel)
-              if any("title" in part.lower() or "titlescreen" in part.lower() for part in rel.parts):
+              if any("title" in part.lower() or "titlescreen" in part.lower() for part in rel.parts) or rel.name.lower() in {"titulo.png", "iniciovideo.png"}:
                   skipped.append({"path":src.as_posix(),"reason":"title_screen_excluded"})
                   return
               key=rel.as_posix().lower()
