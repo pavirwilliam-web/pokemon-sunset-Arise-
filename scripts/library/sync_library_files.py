@@ -35,6 +35,11 @@ MAPPINGS = [
     ("assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS", "bibliotheque/04_TILESETS/fichiers/reunion-dx"),
     ("assets/reunion-dx/staging/03_OBJETS", "bibliotheque/06_OBJETS/fichiers/reunion-dx"),
     ("assets/reunion-dx/staging/07_COMBATS_EFFETS", "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx"),
+    # Re:Union DX combat environments: mirror only the selected source folders.
+    ("assets/reunion-dx/library/Graphics/Battlebacks", "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks"),
+    ("assets/reunion-dx/library/Graphics/EBDX/Battlebacks/base", "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/base"),
+    ("assets/reunion-dx/library/Graphics/EBDX/Battlebacks/battlebg", "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/battlebg"),
+    ("assets/reunion-dx/library/Graphics/EBDX/Battlebacks/elements", "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/EBDX/Battlebacks/elements"),
     # Original structured source data is preserved separately from graphics.
     ("assets/reunion-dx/data/source", "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/reunion-dx/source"),
 ]
@@ -57,6 +62,9 @@ def main() -> None:
             continue
         for src in sorted(p for p in source.rglob("*") if p.is_file()):
             rel = src.relative_to(source)
+            # The unused Re:Union DX battleback alternatives are not part of the 402-file selection.
+            if source_rel == "assets/reunion-dx/library/Graphics/Battlebacks" and rel.parts and rel.parts[0] == "unused":
+                continue
             dst = destination / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             if not dst.exists() or sha256(dst) != sha256(src):
