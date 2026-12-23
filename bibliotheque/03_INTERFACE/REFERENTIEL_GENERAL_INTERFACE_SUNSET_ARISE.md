@@ -2,12 +2,12 @@
 
 Date du contrôle : 22 décembre 2026  
 Branche contrôlée : `main`  
-Référence visuelle principale : interface Galar / Sword & Shield reproduite par Montmoguri (Montblanc).  
-Complément de ressources : Pokémon Z v2.19.
+Référence visuelle principale décidée le 23 décembre 2026 : Pokémon Royal, hors écran titre et battlegrounds/sols.  
+Sources conservées pour les décors de combat : Pokémon Réunion (Re:Union DX) et Pokémon Z v2.19.
 
 ## Décision de référence
 
-L’interface Galar/Montmoguri reste la base visuelle principale de Sunset Arise. Pokémon Z n’est pas un remplacement : il sert à compléter les familles d’écrans et les composants absents de la reproduction Galar. Les deux inventaires sont réunis dans ce référentiel pour guider la future interface du jeu.
+Pokémon Royal remplace Galar/Montmoguri comme source principale de l'interface utilisateur : tous les écrans et composants UI disponibles doivent être récupérés, sauf l'écran titre/démarrage et les battlegrounds/sols de combat. Pokémon Réunion et Pokémon Z restent les sources des fonds et sols de combat. Galar/Montmoguri et les composants UI Pokémon Z ne servent plus que de compléments lorsqu'un élément UI requis est absent de Royal. La récupération Royal est incomplète à ce jour ; voir DECISION_MIGRATION_INTERFACE_POKEMON_ROYAL.md.
 
 Les ressources binaires restent dans leurs dossiers `assets/` respectifs afin d’éviter les duplications. Ce document est le point d’entrée de la bibliothèque Interface.
 
