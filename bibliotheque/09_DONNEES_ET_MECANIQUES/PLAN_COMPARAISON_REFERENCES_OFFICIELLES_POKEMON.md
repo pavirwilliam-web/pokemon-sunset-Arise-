@@ -193,3 +193,13 @@ Ne jamais classer une information comme manquante uniquement parce qu'elle n'app
 6. Générer les rapports et une synthèse des lacunes vérifiées.
 
 L'audit des apprentissages par niveau, œuf, tuteur ou autres méthodes n'est pas inclus dans ce plan. Les rapports historiques correspondants sont conservés, mais ne doivent pas élargir le périmètre de ce travail.
+
+## Limite actuelle des références officielles publiques pour les CT
+
+Le contrôle des pages officielles disponibles confirme une limite documentaire importante :
+
+- Le glossaire officiel Pokémon définit les notions de TM, Accuracy, PP et Ability, mais ne publie pas un catalogue exhaustif des CT d'un jeu donné, leurs paramètres complets ou la compatibilité CT de chaque Pokémon : https://www.pokemon.com/us/play-pokemon/about/video-game-glossary
+- Le communiqué officiel de lancement de Pokémon Scarlet/Violet décrit la TM Machine, la fabrication des CT et leur disponibilité progressive, mais ne fournit pas la liste complète des CT, leurs numéros, leurs effets détaillés ni les compatibilités par espèce : https://press.pokemon.com/en/releases/NEW-POKEMON-PICNICS-AND-MORE-REVEALED-FOR-THE-POKEMON-SCARLET-AND-POKE
+
+En conséquence, ces pages peuvent justifier les définitions générales et le fonctionnement global du système, mais **ne peuvent pas servir de preuve officielle pour chaque ligne du catalogue CT**. Les paramètres, effets ou compatibilités qui ne sont pas publiés officiellement doivent être marqués `NOT_PUBLICLY_VERIFIABLE` jusqu'à ce qu'une preuve officielle adaptée soit disponible (par exemple une vérification directe dans le jeu officiel ciblé ou un guide officiel pertinent). Les sources techniques communautaires peuvent être conservées comme références secondaires, clairement étiquetées, mais ne doivent jamais être présentées comme officielles.
+
