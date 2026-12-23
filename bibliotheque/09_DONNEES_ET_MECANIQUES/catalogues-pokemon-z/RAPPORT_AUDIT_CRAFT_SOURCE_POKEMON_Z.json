@@ -1,0 +1,2656 @@
+{
+  "source": "Pokémon Z v2.19.0 Scripts.rxdata and PBS item data",
+  "scripts_total": 255,
+  "scripts_with_craft_keyword_matches": 38,
+  "craft_related_script_candidates": [
+    {
+      "script_id": 3136021,
+      "script_name": "Settings",
+      "source_line_count": 389,
+      "match_count": 3,
+      "matches": [
+        {
+          "line": 31,
+          "scope": null,
+          "keywords": [
+            "creación"
+          ]
+        },
+        {
+          "line": 33,
+          "scope": null,
+          "keywords": [
+            "creación"
+          ]
+        },
+        {
+          "line": 155,
+          "scope": "def pbPocketNames; return [\"\",",
+          "keywords": [
+            "Ingredien"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 82042322,
+      "script_name": "PBEffects",
+      "source_line_count": 170,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 119,
+          "scope": "module PBEffects",
+          "keywords": [
+            "Craft"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 94514945,
+      "script_name": "PokeBattle_ActiveSideField",
+      "source_line_count": 59,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 7,
+          "scope": "def initialize",
+          "keywords": [
+            "Craft"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 45323307,
+      "script_name": "PokeBattle_Battler",
+      "source_line_count": 3922,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 2804,
+          "scope": "def pbSuccessCheck(thismove,user,target,turneffects,accuracy=true)",
+          "keywords": [
+            "Craft"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 5818042,
+      "script_name": "PokeBattle_Move",
+      "source_line_count": 1745,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 25,
+          "scope": "class PokeBattle_Move",
+          "keywords": [
+            "Creación"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 81220597,
+      "script_name": "PokeBattle_MoveEffects",
+      "source_line_count": 10784,
+      "match_count": 19,
+      "matches": [
+        {
+          "line": 1514,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 2309,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 2527,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 2603,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 2826,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 2873,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 3006,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 4498,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 4519,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 4695,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 5880,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 7200,
+          "scope": "def pbMoveFailed(attacker,opponent)",
+          "keywords": [
+            "PokeBall"
+          ]
+        },
+        {
+          "line": 8074,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "crear"
+          ]
+        },
+        {
+          "line": 8101,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 9356,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 9360,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 9377,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 9516,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 10392,
+          "scope": "def pbEffect(attacker,opponent,hitnum=0,alltargets=nil,showanimation=true)",
+          "keywords": [
+            "Craft"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 37140976,
+      "script_name": "PokeBattle_Battle",
+      "source_line_count": 4554,
+      "match_count": 15,
+      "matches": [
+        {
+          "line": 58,
+          "scope": "def pbThrowPokeBall(idxPokemon,ball,rareness=nil,showplayer=false)",
+          "keywords": [
+            "PokeBall"
+          ]
+        },
+        {
+          "line": 591,
+          "scope": "def pbIsUnlosableItem(pkmn,item)",
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 3176,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "pokeBall"
+          ]
+        },
+        {
+          "line": 3179,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "pokeBall"
+          ]
+        },
+        {
+          "line": 3181,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 3182,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "pokeBall",
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 3183,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 3185,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "pokeBall"
+          ]
+        },
+        {
+          "line": 3188,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "pokeBall"
+          ]
+        },
+        {
+          "line": 3190,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 3191,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "pokeBall",
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 3192,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 3194,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "pokeBall"
+          ]
+        },
+        {
+          "line": 3195,
+          "scope": "def pbAttackPhase",
+          "keywords": [
+            "PokeBall",
+            "pokeBall"
+          ]
+        },
+        {
+          "line": 4394,
+          "scope": "def pbEndOfRoundPhase",
+          "keywords": [
+            "Craft"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 87222320,
+      "script_name": "PokeBattle_AI",
+      "source_line_count": 4418,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 2046,
+          "scope": "def pbGetMoveScore(move,attacker,opponent,skill=100)",
+          "keywords": [
+            "PokeBall"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 76643829,
+      "script_name": "PokeBattle_Scene",
+      "source_line_count": 3499,
+      "match_count": 16,
+      "matches": [
+        {
+          "line": 802,
+          "scope": "class PokeballSendOutAnimation",
+          "keywords": [
+            "Pokeball"
+          ]
+        },
+        {
+          "line": 816,
+          "scope": "def initialize(sprite,spritehash,pkmn,illusionpoke,doublebattle)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 817,
+          "scope": "def initialize(sprite,spritehash,pkmn,illusionpoke,doublebattle)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 840,
+          "scope": "def initialize(sprite,spritehash,pkmn,illusionpoke,doublebattle)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 841,
+          "scope": "def initialize(sprite,spritehash,pkmn,illusionpoke,doublebattle)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 842,
+          "scope": "def initialize(sprite,spritehash,pkmn,illusionpoke,doublebattle)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 870,
+          "scope": "def dispose",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 876,
+          "scope": "def update",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 891,
+          "scope": "def update",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 894,
+          "scope": "def update",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 944,
+          "scope": "class PokeballPlayerSendOutAnimation",
+          "keywords": [
+            "Pokeball"
+          ]
+        },
+        {
+          "line": 1156,
+          "scope": "def pokeballThrow(ball,shakes,critical,targetBattler,scene,battler,burst=-1,showplayer=false)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2163,
+          "scope": "def pbTrainerSendOut(battlerindex,pkmn)",
+          "keywords": [
+            "Pokeball"
+          ]
+        },
+        {
+          "line": 2238,
+          "scope": "def pbSendOut(battlerindex,pkmn) # Player sending out Pokémon",
+          "keywords": [
+            "Pokeball"
+          ]
+        },
+        {
+          "line": 2361,
+          "scope": "def pbCommandMenuEx(index,texts,mode=0)      # Mode: 0 - regular battle",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 3269,
+          "scope": "def pbThrow(ball,shakes,critical,targetBattler,showplayer=false)",
+          "keywords": [
+            "pokeball"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 28830674,
+      "script_name": "PokeBattle_SafariZone",
+      "source_line_count": 235,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 134,
+          "scope": "def pbStartBattle",
+          "keywords": [
+            "PokeBall"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 91695940,
+      "script_name": "PItem_Items",
+      "source_line_count": 851,
+      "match_count": 2,
+      "matches": [
+        {
+          "line": 64,
+          "scope": "def pbIsPokeBall?(item)",
+          "keywords": [
+            "PokeBall"
+          ]
+        },
+        {
+          "line": 112,
+          "scope": "def pbIsMegaStone?(item)   # Does NOT include Red Orb/Blue Orb",
+          "keywords": [
+            "CRAFT"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 98118426,
+      "script_name": "PItem_ItemEffects",
+      "source_line_count": 2537,
+      "match_count": 3,
+      "matches": [
+        {
+          "line": 2508,
+          "scope": "def pbAmuleto(item,steps)",
+          "keywords": [
+            "PokeBall"
+          ]
+        },
+        {
+          "line": 2534,
+          "scope": "def pbAmuleto(item,steps)",
+          "keywords": [
+            "PokeBall"
+          ]
+        },
+        {
+          "line": 2536,
+          "scope": "def pbAmuleto(item,steps)",
+          "keywords": [
+            "PokeBall"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 71716027,
+      "script_name": "PItem_PokeBalls",
+      "source_line_count": 247,
+      "match_count": 4,
+      "matches": [
+        {
+          "line": 39,
+          "scope": "def pbBallTypeToBall(balltype)",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 53,
+          "scope": "def pbGetBallType(ball)",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 78,
+          "scope": "def pbGetBallType(ball)",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 84,
+          "scope": "def pbGetBallType(ball)",
+          "keywords": [
+            "POKEBALL"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 12627955,
+      "script_name": "PokeBattle_Pokemon",
+      "source_line_count": 987,
+      "match_count": 2,
+      "matches": [
+        {
+          "line": 821,
+          "scope": "def changeHappiness(method)",
+          "keywords": [
+            "creación"
+          ]
+        },
+        {
+          "line": 883,
+          "scope": "def calcStats",
+          "keywords": [
+            "Creación"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 99154456,
+      "script_name": "Pokemon_MegaEvolution",
+      "source_line_count": 2895,
+      "match_count": 2,
+      "matches": [
+        {
+          "line": 1607,
+          "scope": "def getBustedForm",
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 1609,
+          "scope": "def getBustedForm",
+          "keywords": [
+            "CRAFT"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 24965382,
+      "script_name": "Pokemon_Evolution",
+      "source_line_count": 992,
+      "match_count": 2,
+      "matches": [
+        {
+          "line": 817,
+          "scope": "def pbEvolution(cancancel=true)",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 855,
+          "scope": "def pbEvolution(cancancel=true)",
+          "keywords": [
+            "POKEBALL"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 45632055,
+      "script_name": "PScreen_Pokedex",
+      "source_line_count": 1134,
+      "match_count": 6,
+      "matches": [
+        {
+          "line": 134,
+          "scope": "def initialize(x,y,width,height)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 135,
+          "scope": "def initialize(x,y,width,height)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 157,
+          "scope": "def dispose",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 158,
+          "scope": "def dispose",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 177,
+          "scope": "def drawItem(index,count,rect)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 179,
+          "scope": "def drawItem(index,count,rect)",
+          "keywords": [
+            "pokeball"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 91591553,
+      "script_name": "PScreen_Party",
+      "source_line_count": 1999,
+      "match_count": 13,
+      "matches": [
+        {
+          "line": 217,
+          "scope": "def initialize(pokemon,index,viewport=nil)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 218,
+          "scope": "def initialize(pokemon,index,viewport=nil)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 244,
+          "scope": "def initialize(pokemon,index,viewport=nil)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 245,
+          "scope": "def initialize(pokemon,index,viewport=nil)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 246,
+          "scope": "def initialize(pokemon,index,viewport=nil)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 260,
+          "scope": "def initialize(pokemon,index,viewport=nil)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 274,
+          "scope": "def dispose",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 346,
+          "scope": "def refresh",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 347,
+          "scope": "def refresh",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 348,
+          "scope": "def refresh",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 349,
+          "scope": "def refresh",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 350,
+          "scope": "def refresh",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 440,
+          "scope": "def update",
+          "keywords": [
+            "pokeball"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 23986370,
+      "script_name": "PScreen_Mart",
+      "source_line_count": 927,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 742,
+          "scope": "def pbBuyScreen",
+          "keywords": [
+            "PokeBall"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 62327845,
+      "script_name": "Debug",
+      "source_line_count": 965,
+      "match_count": 2,
+      "matches": [
+        {
+          "line": 823,
+          "scope": "def pbDebugMenu",
+          "keywords": [
+            "crear"
+          ]
+        },
+        {
+          "line": 824,
+          "scope": "def pbDebugMenu",
+          "keywords": [
+            "crear"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 35205096,
+      "script_name": "Editor",
+      "source_line_count": 4039,
+      "match_count": 2,
+      "matches": [
+        {
+          "line": 2431,
+          "scope": "def pbTrainerTypeEditorNew(trconst)",
+          "keywords": [
+            "crear"
+          ]
+        },
+        {
+          "line": 2727,
+          "scope": "def pbTrainerBattleEditor",
+          "keywords": [
+            "crear"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 83242313,
+      "script_name": "Titulo",
+      "source_line_count": 2793,
+      "match_count": 13,
+      "matches": [
+        {
+          "line": 2219,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2220,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2221,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2222,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2223,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2224,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2225,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2226,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2227,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2228,
+          "scope": "def initialize(bgm=EB_DEMO_BGM)",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2280,
+          "scope": "def play",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2285,
+          "scope": "def play",
+          "keywords": [
+            "pokeball"
+          ]
+        },
+        {
+          "line": 2288,
+          "scope": "def play",
+          "keywords": [
+            "pokeball"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 67016850,
+      "script_name": "Following",
+      "source_line_count": 658,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 16,
+          "scope": null,
+          "keywords": [
+            "Crear"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 79263878,
+      "script_name": "Transiciones",
+      "source_line_count": 3718,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 1268,
+          "scope": "def checkEBFolderPath",
+          "keywords": [
+            "pokeball"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 16717240,
+      "script_name": "Cartelitos",
+      "source_line_count": 573,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 51,
+          "scope": null,
+          "keywords": [
+            "crear"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 87351322,
+      "script_name": "Menu Mejorado",
+      "source_line_count": 1679,
+      "match_count": 2,
+      "matches": [
+        {
+          "line": 1372,
+          "scope": "def initialize",
+          "keywords": [
+            "Crear",
+            "craft"
+          ]
+        },
+        {
+          "line": 1375,
+          "scope": "def initialize",
+          "keywords": [
+            "Craft"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 76115243,
+      "script_name": "Crafteo",
+      "source_line_count": 820,
+      "match_count": 118,
+      "matches": [
+        {
+          "line": 2,
+          "scope": null,
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 8,
+          "scope": null,
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 9,
+          "scope": null,
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 14,
+          "scope": null,
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 17,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 19,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA"
+          ]
+        },
+        {
+          "line": 21,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 22,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 28,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 35,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 42,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 49,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 56,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 63,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 70,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 77,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 84,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 91,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 98,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 106,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 113,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 120,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 127,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 134,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 141,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 148,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 155,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 162,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 169,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 176,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 183,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 190,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 197,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 204,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 211,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 218,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 225,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 232,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 239,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 245,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 251,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 257,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 263,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 269,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 275,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 282,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 289,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 296,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 303,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 310,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 317,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 324,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 331,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 338,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 345,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 353,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 362,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "RECETA",
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 370,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 372,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 382,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 388,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 389,
+          "scope": "def pbItemCrafter()",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 395,
+          "scope": "class ItemCraft_Screen",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 404,
+          "scope": "def pbStartScreen",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 411,
+          "scope": "def pbStartScreen",
+          "keywords": [
+            "RECETA"
+          ]
+        },
+        {
+          "line": 413,
+          "scope": "class ItemCraft_Scene",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 433,
+          "scope": "def pbStartScene(stock)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 435,
+          "scope": "def pbStartScene(stock)",
+          "keywords": [
+            "Craft",
+            "craft"
+          ]
+        },
+        {
+          "line": 474,
+          "scope": "def pbStartScene(stock)",
+          "keywords": [
+            "RECETA"
+          ]
+        },
+        {
+          "line": 477,
+          "scope": "def pbStartScene(stock)",
+          "keywords": [
+            "RECETA"
+          ]
+        },
+        {
+          "line": 486,
+          "scope": "def pbStartScene(stock)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 488,
+          "scope": "def pbStartScene(stock)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 510,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 511,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "Receta"
+          ]
+        },
+        {
+          "line": 516,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 527,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 550,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 564,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 579,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 593,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 596,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 608,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 613,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "crear"
+          ]
+        },
+        {
+          "line": 614,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 618,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "Ingredien"
+          ]
+        },
+        {
+          "line": 628,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "material"
+          ]
+        },
+        {
+          "line": 634,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 638,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 641,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 643,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "Craft",
+            "craft"
+          ]
+        },
+        {
+          "line": 648,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 650,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 656,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 659,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 672,
+          "scope": "def pbCraftItem(stock)",
+          "keywords": [
+            "material"
+          ]
+        },
+        {
+          "line": 673,
+          "scope": "def removeIngredients(index,volume)",
+          "keywords": [
+            "Ingredien"
+          ]
+        },
+        {
+          "line": 682,
+          "scope": "def removeIngredients(index,volume)",
+          "keywords": [
+            "craft"
+          ]
+        },
+        {
+          "line": 683,
+          "scope": "def canCraft?(index,volume)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 698,
+          "scope": "def canCraft?(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 702,
+          "scope": "def disposeIcons(index)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 707,
+          "scope": "def disposeIcons(index)",
+          "keywords": [
+            "INGREDIEN"
+          ]
+        },
+        {
+          "line": 715,
+          "scope": "def refreshNumbers(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 717,
+          "scope": "def refreshNumbers(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 722,
+          "scope": "def refreshNumbers(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 723,
+          "scope": "def refreshNumbers(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 729,
+          "scope": "def refreshNumbers(index,volume)",
+          "keywords": [
+            "RECETA"
+          ]
+        },
+        {
+          "line": 746,
+          "scope": "def pbRedrawItem(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 748,
+          "scope": "def pbRedrawItem(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 750,
+          "scope": "def pbRedrawItem(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 751,
+          "scope": "def pbRedrawItem(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 752,
+          "scope": "def pbRedrawItem(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 753,
+          "scope": "def pbRedrawItem(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 754,
+          "scope": "def pbRedrawItem(index,volume)",
+          "keywords": [
+            "ingredien"
+          ]
+        },
+        {
+          "line": 780,
+          "scope": "def pbRedrawMenu(index,volume)  #pbRedrawItem(index,volume)",
+          "keywords": [
+            "RECETA"
+          ]
+        },
+        {
+          "line": 781,
+          "scope": "def pbRedrawMenu(index,volume)  #pbRedrawItem(index,volume)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 782,
+          "scope": "def pbRedrawMenu(index,volume)  #pbRedrawItem(index,volume)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 788,
+          "scope": "def pbRedrawMenu(index,volume)  #pbRedrawItem(index,volume)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 790,
+          "scope": "def pbRedrawMenu(index,volume)  #pbRedrawItem(index,volume)",
+          "keywords": [
+            "Craft"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 21105938,
+      "script_name": "Atajo Ball",
+      "source_line_count": 186,
+      "match_count": 2,
+      "matches": [
+        {
+          "line": 22,
+          "scope": "def initialize(viewport=nil)",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 24,
+          "scope": "def initialize(viewport=nil)",
+          "keywords": [
+            "POKEBALL"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 93171719,
+      "script_name": "Guia Personajes",
+      "source_line_count": 466,
+      "match_count": 20,
+      "matches": [
+        {
+          "line": 13,
+          "scope": null,
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 206,
+          "scope": "def pbStartScreen",
+          "keywords": [
+            "RECETA"
+          ]
+        },
+        {
+          "line": 228,
+          "scope": "def pbStartScene(lista_infog)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 230,
+          "scope": "def pbStartScene(lista_infog)",
+          "keywords": [
+            "Craft",
+            "craft"
+          ]
+        },
+        {
+          "line": 268,
+          "scope": "def pbStartScene(lista_infog)",
+          "keywords": [
+            "RECETA"
+          ]
+        },
+        {
+          "line": 271,
+          "scope": "def pbStartScene(lista_infog)",
+          "keywords": [
+            "RECETA"
+          ]
+        },
+        {
+          "line": 280,
+          "scope": "def pbStartScene(lista_infog)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 282,
+          "scope": "def pbStartScene(lista_infog)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 304,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "Receta"
+          ]
+        },
+        {
+          "line": 309,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 320,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 346,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 364,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 381,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 389,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 395,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 397,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 402,
+          "scope": "def pbMenuInfog(lista_infog)",
+          "keywords": [
+            "receta"
+          ]
+        },
+        {
+          "line": 437,
+          "scope": "def pbRedrawMenu(index,volume)",
+          "keywords": [
+            "Craft"
+          ]
+        },
+        {
+          "line": 439,
+          "scope": "def pbRedrawMenu(index,volume)",
+          "keywords": [
+            "Craft"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 22274482,
+      "script_name": "Objetos Batalla",
+      "source_line_count": 709,
+      "match_count": 3,
+      "matches": [
+        {
+          "line": 16,
+          "scope": "class NewBattleBag",
+          "keywords": [
+            "Pokéball"
+          ]
+        },
+        {
+          "line": 140,
+          "scope": "def drawPocket(pocket,index)",
+          "keywords": [
+            "Pokeball"
+          ]
+        },
+        {
+          "line": 141,
+          "scope": "def drawPocket(pocket,index)",
+          "keywords": [
+            "PokeBall"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 22994041,
+      "script_name": "Export to Showdown",
+      "source_line_count": 159,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 158,
+          "scope": "def pbShowdown",
+          "keywords": [
+            "crear"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 18130705,
+      "script_name": "Evolucion",
+      "source_line_count": 928,
+      "match_count": 3,
+      "matches": [
+        {
+          "line": 378,
+          "scope": "def createEvolved",
+          "keywords": [
+            "Pokeball"
+          ]
+        },
+        {
+          "line": 379,
+          "scope": "def createEvolved",
+          "keywords": [
+            "POKEBALL"
+          ]
+        },
+        {
+          "line": 418,
+          "scope": "def createEvolved",
+          "keywords": [
+            "POKEBALL"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 65572933,
+      "script_name": "Logros",
+      "source_line_count": 551,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 74,
+          "scope": null,
+          "keywords": [
+            "receta"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 67738162,
+      "script_name": "Cambia Habilidades",
+      "source_line_count": 121,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 12,
+          "scope": "def pbChangeAbility",
+          "keywords": [
+            "Crear"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 41831845,
+      "script_name": "MostrarInicial",
+      "source_line_count": 180,
+      "match_count": 1,
+      "matches": [
+        {
+          "line": 63,
+          "scope": "def mostrar_poke_animado",
+          "keywords": [
+            "crear"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 32065036,
+      "script_name": "RandomObjects",
+      "source_line_count": 517,
+      "match_count": 5,
+      "matches": [
+        {
+          "line": 64,
+          "scope": "module RandomizedChallenge",
+          "keywords": [
+            "INGREDIEN"
+          ]
+        },
+        {
+          "line": 74,
+          "scope": "module RandomizedChallenge",
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 98,
+          "scope": "module RandomizedChallenge",
+          "keywords": [
+            "INGREDIEN"
+          ]
+        },
+        {
+          "line": 108,
+          "scope": "module RandomizedChallenge",
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 285,
+          "scope": "def self.determine_random_item(original_item = PBItems::POKEBALL)",
+          "keywords": [
+            "POKEBALL"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 73830048,
+      "script_name": "RandomMain",
+      "source_line_count": 1575,
+      "match_count": 2,
+      "matches": [
+        {
+          "line": 304,
+          "scope": "module RandomizedChallenge",
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 1005,
+          "scope": "def random_form",
+          "keywords": [
+            "Creación"
+          ]
+        }
+      ]
+    },
+    {
+      "script_id": 64555967,
+      "script_name": "TorreBatalla",
+      "source_line_count": 9659,
+      "match_count": 13,
+      "matches": [
+        {
+          "line": 280,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 1351,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 3457,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 3770,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 5437,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 6776,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 7217,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 7434,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 7642,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 8812,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 8874,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 9181,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        },
+        {
+          "line": 9307,
+          "scope": null,
+          "keywords": [
+            "CRAFT"
+          ]
+        }
+      ]
+    }
+  ],
+  "pbs_item_entries_with_ingredient_or_craft_terms": [
+    {
+      "line": 204,
+      "entry": "204,UPGRADE,Mejora,Mejoras,1,2100,\"Peculiar dispositivo fabricado en Silph S.A. que contiene todo tipo de datos.\",0,0,0,"
+    },
+    {
+      "line": 205,
+      "entry": "205,DUBIOUSDISC,Disco Extraño,Discos Extraños,1,2100,\"Dispositivo transparente que contiene datos misteriosos. Es de fabricante desconocido.\",0,0,0,"
+    },
+    {
+      "line": 405,
+      "entry": "389,CHERIBERRY,Baya Zreza,Bayas Zreza,5,20,\"Ingrediente para Pokochos. Los Pokémon pueden llevarla o usarla para recuperarse de la parálisis.\",1,1,5,"
+    },
+    {
+      "line": 406,
+      "entry": "390,CHESTOBERRY,Baya Atania,Bayas Atania,5,20,\"Ingrediente para Pokochos. Los Pokémon pueden llevarla o usarla para despertar del sueño.\",1,1,5,"
+    },
+    {
+      "line": 407,
+      "entry": "391,PECHABERRY,Baya Meloc,Bayas Meloc,5,20,\"Ingrediente para Pokochos. Los Pokémon pueden llevarla o usarla para curarse del envenenamiento.\",1,1,5,"
+    },
+    {
+      "line": 408,
+      "entry": "392,RAWSTBERRY,Baya Safre,Bayas Safre,5,20,\"Ingrediente para Pokochos. Los Pokémon pueden llevarla o usarla para curarse las quemaduras.\",1,1,5,"
+    },
+    {
+      "line": 409,
+      "entry": "393,ASPEARBERRY,Baya Perasi,Bayas Perasi,5,20,\"Ingrediente para Pokochos. Los Pokémon pueden llevarla o usarla para descongelarse.\",1,1,5,"
+    },
+    {
+      "line": 410,
+      "entry": "394,LEPPABERRY,Baya Zanama,Bayas Zanama,5,20,\"Ingrediente para Pokochos que los Pokémon pueden llevar o usar para restaurar 10 PP de un movimiento.\",1,1,5,"
+    },
+    {
+      "line": 411,
+      "entry": "395,ORANBERRY,Baya Aranja,Bayas Aranja,5,20,\"Ingrediente para Pokochos que los Pokémon pueden usar o llevar para restaurar 10 PS.\",1,1,5,"
+    },
+    {
+      "line": 412,
+      "entry": "396,PERSIMBERRY,Baya Caquic,Bayas Caquic,5,20,\"Ingrediente para Pokochos que los Pokémon pueden usar o llevar para salir del estado de confusión.\",0,1,5,"
+    },
+    {
+      "line": 413,
+      "entry": "397,LUMBERRY,Baya Ziuela,Bayas Ziuela,5,20,\"Ingrediente para Pokochos que los Pokémon pueden llevar o usar para recuperarse de problemas de estado.\",1,1,5,"
+    },
+    {
+      "line": 414,
+      "entry": "398,SITRUSBERRY,Baya Zidra,Bayas Zidra,5,20,\"Ingrediente para Pokochos que los Pokémon pueden usar o llevar para restaurar algunos PS.\",1,1,5,"
+    },
+    {
+      "line": 415,
+      "entry": "399,FIGYBERRY,Baya Higog,Bayas Higog,5,20,\"Ingrediente para Pokochos. Restaura los PS del Pokémon que la usa en un apuro, pero puede causar confusión.\",0,0,5,"
+    },
+    {
+      "line": 416,
+      "entry": "400,WIKIBERRY,Baya Wiki,Bayas Wiki,5,20,\"Ingrediente para Pokochos. Restaura los PS del Pokémon que la usa en un apuro, pero puede causar confusión.\",0,0,5,"
+    },
+    {
+      "line": 417,
+      "entry": "401,MAGOBERRY,Baya Ango,Bayas Ango,5,20,\"Ingrediente para Pokochos. Restaura los PS del Pokémon que la usa en un apuro, pero puede causar confusión.\",0,0,5,"
+    },
+    {
+      "line": 418,
+      "entry": "402,AGUAVBERRY,Baya Guaya,Bayas Guaya,5,20,\"Ingrediente para Pokochos. Restaura los PS del Pokémon que la usa en un apuro, pero puede causar confusión.\",0,0,5,"
+    },
+    {
+      "line": 419,
+      "entry": "403,IAPAPABERRY,Baya Pabaya,Bayas Pabaya,5,20,\"Ingrediente para Pokochos. Restaura los PS del Pokémon que la usa en un apuro, pero puede causar confusión.\",0,0,5,"
+    },
+    {
+      "line": 420,
+      "entry": "404,RAZZBERRY,Baya Frambu,Bayas Frambu,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Frambu.\",0,0,5,"
+    },
+    {
+      "line": 421,
+      "entry": "405,BLUKBERRY,Baya Oram,Bayas Oram,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Oram.\",0,0,5,"
+    },
+    {
+      "line": 422,
+      "entry": "406,NANABBERRY,Baya Latano,Bayas Latano,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Latano.\",0,0,5,"
+    },
+    {
+      "line": 423,
+      "entry": "407,WEPEARBERRY,Baya Peragu,Bayas Peragu,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Peragu.\",0,0,5,"
+    },
+    {
+      "line": 424,
+      "entry": "408,PINAPBERRY,Baya Pinia,Bayas Pinia,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Pinia.\",0,0,5,"
+    },
+    {
+      "line": 425,
+      "entry": "409,POMEGBERRY,Baya Grana,Bayas Grana,5,20,\"Ingrediente para Pokochos. Si la usas en un Pokémon te ganas su amistad, pero también reduces sus PS.\",1,0,5,"
+    },
+    {
+      "line": 426,
+      "entry": "410,KELPSYBERRY,Baya Algama,Bayas Algama,5,20,\"Ingrediente para Pokochos. Si la usas en un Pokémon te ganas su amistad, pero reduces su Ataque.\",1,0,5,"
+    },
+    {
+      "line": 427,
+      "entry": "411,QUALOTBERRY,Baya Ispero,Bayas Ispero,5,20,\"Ingrediente para Pokochos. Si la usas en un Pokémon te ganas su amistad, pero reduces su Defensa.\",1,0,5,"
+    },
+    {
+      "line": 428,
+      "entry": "412,HONDEWBERRY,Baya Meluce,Bayas Meluce,5,20,\"Ingrediente para Pokochos. Si la usas en un Pokémon te ganas su amistad, pero reduces su Ataque Especial.\",1,0,5,"
+    },
+    {
+      "line": 429,
+      "entry": "413,GREPABERRY,Baya Uvav,Bayas Uvav,5,20,\"Ingrediente para Pokochos. Si la usas en un Pokémon te ganas su amistad, pero reduces su Defensa Especial.\",1,0,5,"
+    },
+    {
+      "line": 430,
+      "entry": "414,TAMATOBERRY,Baya Tamate,Bayas Tamate,5,20,\"Ingrediente para Pokochos. Si la usas en un Pokémon te ganas su amistad, pero baja su Velocidad.\",1,0,5,"
+    },
+    {
+      "line": 431,
+      "entry": "415,CORNNBERRY,Baya Mais,Bayas Mais,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Mais.\",0,0,5,"
+    },
+    {
+      "line": 432,
+      "entry": "416,MAGOSTBERRY,Baya Aostan,Bayas Aostan,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Aostan.\",0,0,5,"
+    },
+    {
+      "line": 433,
+      "entry": "417,RABUTABERRY,Baya Rautan,Bayas Rautan,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Rautan.\",0,0,5,"
+    },
+    {
+      "line": 434,
+      "entry": "418,NOMELBERRY,Baya Monli,Bayas Monli,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Monli.\",0,0,5,"
+    },
+    {
+      "line": 435,
+      "entry": "419,SPELONBERRY,Baya Wikano,Bayas Wikano,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Wikano.\",0,0,5,"
+    },
+    {
+      "line": 436,
+      "entry": "420,PAMTREBERRY,Baya Plama,Bayas Plama,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Plama.\",0,0,5,"
+    },
+    {
+      "line": 437,
+      "entry": "421,WATMELBERRY,Baya Sambia,Bayas Sambia,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Sambia.\",0,0,5,"
+    },
+    {
+      "line": 438,
+      "entry": "422,DURINBERRY,Baya Rudion,Bayas Rudion,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Rudion.\",0,0,5,"
+    },
+    {
+      "line": 439,
+      "entry": "423,BELUEBERRY,Baya Andano,Bayas Andano,5,20,\"Ingrediente para Pokochos. Si la plantas en tierra suelta, saldrá una planta de Andano.\",0,0,5,"
+    },
+    {
+      "line": 440,
+      "entry": "424,OCCABERRY,Baya Caoca,Bayas Caoca,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Fuego.\",0,0,5,"
+    },
+    {
+      "line": 441,
+      "entry": "425,PASSHOBERRY,Baya Pasio,Bayas Pasio,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Agua.\",0,0,5,"
+    },
+    {
+      "line": 442,
+      "entry": "426,WACANBERRY,Baya Gualot,Bayas Gualot,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Eléctrico.\",0,0,5,"
+    },
+    {
+      "line": 443,
+      "entry": "427,RINDOBERRY,Baya Tamar,Bayas Tamar,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Planta.\",0,0,5,"
+    },
+    {
+      "line": 444,
+      "entry": "428,YACHEBERRY,Baya Rimoya,Bayas Rimoya,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Hielo.\",0,0,5,"
+    },
+    {
+      "line": 445,
+      "entry": "429,CHOPLEBERRY,Baya Pomaro,Bayas Pomaro,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Lucha.\",0,0,5,"
+    },
+    {
+      "line": 446,
+      "entry": "430,KEBIABERRY,Baya Kebia,Bayas Kebia,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Veneno.\",0,0,5,"
+    },
+    {
+      "line": 447,
+      "entry": "431,SHUCABERRY,Baya Acardo,Bayas Acardo,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Tierra.\",0,0,5,"
+    },
+    {
+      "line": 448,
+      "entry": "432,COBABERRY,Baya Kouba,Bayas Kouba,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Volador.\",0,0,5,"
+    },
+    {
+      "line": 449,
+      "entry": "433,PAYAPABERRY,Baya Payapa,Bayas Payapa,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Psíquico.\",0,0,5,"
+    },
+    {
+      "line": 450,
+      "entry": "434,TANGABERRY,Baya Yecana,Bayas Yecana,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Bicho.\",0,0,5,"
+    },
+    {
+      "line": 451,
+      "entry": "435,CHARTIBERRY,Baya Alcho,Bayas Alcho,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Roca.\",0,0,5,"
+    },
+    {
+      "line": 452,
+      "entry": "436,KASIBBERRY,Baya Drasi,Bayas Drasi,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Fantasma.\",0,0,5,"
+    },
+    {
+      "line": 453,
+      "entry": "437,HABANBERRY,Baya Anjiro,Bayas Anjiro,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Dragón.\",0,0,5,"
+    },
+    {
+      "line": 454,
+      "entry": "438,COLBURBERRY,Baya Dillo,Bayas Dillo,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Siniestro.\",0,0,5,"
+    },
+    {
+      "line": 455,
+      "entry": "439,BABIRIBERRY,Baya Baribá,Bayas Baribá,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita ataques supereficaces de tipo Acero.\",0,0,5,"
+    },
+    {
+      "line": 456,
+      "entry": "440,CHILANBERRY,Baya Chilan,Bayas Chilan,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, debilita el ataque de tipo Normal de un enemigo.\",0,0,5,"
+    },
+    {
+      "line": 457,
+      "entry": "441,LIECHIBERRY,Baya Lichi,Bayas Lichi,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, le subirá el Ataque en un momento de apuro.\",0,0,5,"
+    },
+    {
+      "line": 458,
+      "entry": "442,GANLONBERRY,Baya Gonlan,Bayas Gonlan,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, le subirá la Defensa en un momento de apuro.\",0,0,5,"
+    },
+    {
+      "line": 459,
+      "entry": "443,SALACBERRY,Baya Aslac,Bayas Aslac,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, le subirá la Velocidad en un momento de apuro.\",0,0,5,"
+    },
+    {
+      "line": 460,
+      "entry": "444,PETAYABERRY,Baya Yapati,Bayas Yapati,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, le subirá el At. Esp. en un momento de apuro.\",0,0,5,"
+    },
+    {
+      "line": 461,
+      "entry": "445,APICOTBERRY,Baya Aricoc,Bayas Aricoc,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, le subirá la Def. Esp. en un momento de apuro.\",0,0,5,"
+    },
+    {
+      "line": 462,
+      "entry": "446,LANSATBERRY,Baya Zonlan,Bayas Zonlan,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, sube su capacidad de dar un golpe crítico en un apuro.\",0,0,5,"
+    },
+    {
+      "line": 463,
+      "entry": "447,STARFBERRY,Baya Arabol,Bayas Arabol,5,20,\"Ingrediente para Pokochos. Si la lleva un Pokémon, aumenta drásticamente 1 característica en un momento de apuro.\",0,0,5,"
+    },
+    {
+      "line": 464,
+      "entry": "448,ENIGMABERRY,Baya Enigma,Bayas Enigma,5,20,\"Ingrediente para Pokochos. Restaura los PS de un Pokémon si la lleva cuando le alcanza un ataque supereficaz.\",0,0,5,"
+    },
+    {
+      "line": 732,
+      "entry": "771,INGREDIENTE1,Compota de Manzana,Compota de Manzana,8,0,\"Un ingrediente digno de la cocina más exquisita.\",0,0,6,"
+    },
+    {
+      "line": 733,
+      "entry": "772,INGREDIENTE2,Crema Refinada,Crema Refinada,8,0,\"Un ingrediente digno de la cocina más exquisita.\",0,0,6,"
+    },
+    {
+      "line": 734,
+      "entry": "773,INGREDIENTE3,Aceite de Oliva,Aceite de Oliva,8,0,\"Un ingrediente digno de la cocina más exquisita.\",0,0,6,"
+    },
+    {
+      "line": 798,
+      "entry": "839,ITEMPRISION3,Pokéball hecha con amor,Pokéball hecha con amor,8,0,\"Es, posiblemente, la mejor Pokéball que has fabricado.\",0,0,6,"
+    },
+    {
+      "line": 849,
+      "entry": "891,GENMISTERIOSO,Gen Misterioso,Gen Misterioso,5,2000,\"Material genético que dejó caer Mew. Podría dar lugar a una nueva vida...\",0,0,6,"
+    },
+    {
+      "line": 876,
+      "entry": "918,SCOLIPITE,Scolipedita,Scraftitas,6,100000,\"Permite megaevolucionar a Scolipede en combate.\",0,0,0,"
+    },
+    {
+      "line": 877,
+      "entry": "919,SCRAFTINITE,Scraftita,Scraftitas,6,100000,\"Permite megaevolucionar a Scrafty en combate.\",0,0,0,"
+    }
+  ],
+  "berryplant_entries": 64,
+  "raw_scripts_committed": false,
+  "limitations": [
+    "Keyword matches identify candidate script sections; they do not by themselves prove runtime behavior.",
+    "Map event pages and common events are not decoded by this first pass.",
+    "Recipe quantities, unlock conditions and effects require follow-up inspection of the identified code and event data."
+  ]
+}
