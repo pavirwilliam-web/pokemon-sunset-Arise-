@@ -1,6 +1,11 @@
 name: AUDIT_CRAFT_POKEMON_Z_SOURCE
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-craft-pokemon-z-source.yml"
+      - "scripts/pokemon_z/audit_crafting_source.rb"
   workflow_dispatch:
     inputs:
       mega_file_url:
