@@ -173,8 +173,8 @@ md << ""
 md << "## Éléments runtime extraits"
 craft_runtime_methods.each do |method_name, method_data|
   md << "### #{method_name} (ligne #{method_data["start_line"]})"
-  method_data["evidence"].each do |hit|
-    md << "- Ligne #{hit["line"]} — '#{hit["code"].gsub("'", "’")}'"
+  method_data["code"].each_with_index do |code_line, offset|
+    md << "- Ligne #{method_data["start_line"] + offset} — '#{code_line.strip.gsub("'", "’")}'"
   end
 end
 md << ""
