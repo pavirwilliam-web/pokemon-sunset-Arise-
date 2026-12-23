@@ -175,3 +175,38 @@ Les éléments overworld précédemment isolés ont été retrouvés visuellemen
 Les planches montrent également des ressources nommées `*Terrainenemybase.png` et `*Terrainplayerbase.png` dans la famille Animations. Leur présence dans l'archive de staging n'en fait pas des candidats UI : elles relèvent des bases/sols de combat et restent exclues de l'interface active conformément à la règle de classement physique.
 
 **Décision provisoire :** maintenir ces candidats overworld dans le staging sans conversion. La classification par nom et aperçu ne suffit pas à déduire la cadence, le nombre de frames, les offsets ou les événements de déclenchement Phaser. Le reste des planches d'animations doit encore être parcouru avant tout classement définitif.
+
+
+## Revue des 26 planches Animations — synthèse de couverture
+
+Les 26 planches `animations_01.jpg` à `animations_26.jpg` ont maintenant été parcourues en vue d'ensemble. Le CSV `file-audit.csv` confirme **712 fichiers d'animation, tous avec statut OK**, empreintes SHA-256 conformes et 79 couples de dimensions distincts. La génération et l'intégrité sont donc confirmées ; la revue des planches permet de dégager les grandes familles, mais pas encore de valider chaque animation individuellement.
+
+### Familles dominantes observées
+
+1. **Animations de capacités et attaques** : très grand ensemble de spritesheets nommées par capacité, avec parfois des couches séparées (BG/FG, Opp, Ally) ou des variantes. Les préfixes `PRAS-`, `GEN8-`, `GEN9-` et `Gen 9 -` identifient des lots de capacités. Ce sont des ressources de combat, pas des panneaux d'interface.
+2. **Effets génériques de combat** : impacts, coups, projectiles, explosions, flammes, eau, glace, éclairs, énergie, fumée, lumière, poussière et effets psychiques/élémentaires.
+3. **Statuts et changements d'état** : animations de poison, confusion, sommeil/états, effets de statut mixtes et marqueurs. Elles peuvent soutenir les retours visuels de combat, mais leur affichage dépend du moteur de combat.
+4. **Météo et terrains** : séquences de pluie/neige/soleil/vent et terrains électriques, herbeux, brumeux ou psychiques. Ce sont des effets d'environnement/combat ; les fichiers `*Terrainenemybase.png` et `*Terrainplayerbase.png` sont explicitement des bases de combat et restent exclus de l'UI active.
+5. **Méga-Évolution et transformations** : animations dédiées, notamment `megaevo_OW.png` et `megaevo_OW_blanco.png` pour l'overworld, plus des animations de combat/transformations dans les lots de capacités.
+6. **Overworld et interactions** : les candidats précédemment relevés (`Follower_*`, `Pokemon-Follow.png`, `Overworld dust and grass*.png`, `Overworld exclaim.png`, `OBJ_arbol_corte_anim.png`, `OBJ_golpe_roca_anim.png`) restent le petit sous-ensemble le plus évident pour l'exploration.
+7. **Éléments à usage encore indéterminé** : certains noms tels que `BABACOMETRO.png`, `Stats.png`, `Status.png`, `Shiny.png`, `Shiny2.png`, `block.png`, `efftest4.png`, `Anima (1).png` et quelques fichiers sans nom fonctionnel clair nécessitent une vérification dans les scripts de Pokémon Royal avant de décider s'ils servent d'indicateurs UI, d'effets de combat ou de tests.
+
+### Décision de classement provisoire
+
+- **UI / exploration à examiner en priorité** : les animations de follower, de Pokémon accompagnateur, les réactions au-dessus des personnages et les interactions de terrain listées ci-dessus.
+- **Effets de combat** : la majorité des spritesheets de capacités, projectiles, coups, impacts, statuts et transformations.
+- **Environnement / météo** : séquences météo, terrains et effets de surface ; elles ne deviennent pas automatiquement des composants UI.
+- **Exclus de l'UI active** : bases joueur/adversaire et autres éléments explicitement destinés aux plateformes/sols de combat.
+- **Inconnus** : les noms non explicites et les éléments ressemblant à des indicateurs ; attendre la lecture du code source.
+
+### Compatibilité Phaser — points à prévoir
+
+Les planches montrent des formats hétérogènes : les 712 fichiers couvrent 79 tailles distinctes, et plusieurs spritesheets comportent des couches ou séquences séparées. L'import Phaser ne devra donc pas utiliser un découpage uniforme. Pour chaque animation retenue, il faudra établir :
+- largeur/hauteur d'une frame et grille réelle (ou rectangles de frames) ;
+- ordre de lecture, nombre d'images et durée par frame ;
+- ancrage/offset et position relative à l'entité ou au champ de bataille ;
+- couches BG/FG et distinction joueur/adversaire si présente ;
+- conditions d'apparition et de fin ;
+- éventuelles différences entre animation de combat et animation overworld.
+
+Aucun atlas Phaser n'est créé dans cette étape. Les 712 fichiers restent intacts dans leur staging. Cette revue de couverture ne clôt pas le triage fonctionnel : le prochain contrôle utile est l'analyse des scripts de Pokémon Royal pour relier les noms de fichiers aux appels réels, puis la validation individuelle des seuls candidats UI/overworld et des éventuels indicateurs de combat.
