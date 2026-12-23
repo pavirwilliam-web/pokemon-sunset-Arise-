@@ -2,522 +2,515 @@
 
 - Fichiers de cartes trouvés : 508
 - Événements communs : 0
-- Commandes d'événement correspondant aux termes Craft : 0
+- Commandes d'événement correspondant aux termes Craft : 1
 - Commandes liées aux appels/scripts de Craft : 0
-- Erreurs de désérialisation : 509
+- Erreurs de désérialisation : 501
 
 ## Occurrences relevées
+- **Carte 69, événement 29 (EV029), page 1**, commande 1 / code 355 : Kernel.pbItemBall(PBItems::POLVODEHUESO)
 
 ## Erreurs de désérialisation
-- Map001.rxdata : ArgumentError: undefined class/module Tone
-- Map002.rxdata : ArgumentError: undefined class/module Tone
-- Map003.rxdata : ArgumentError: undefined class/module Tone
-- Map004.rxdata : ArgumentError: undefined class/module Tone
-- Map005.rxdata : ArgumentError: undefined class/module Color
-- Map006.rxdata : ArgumentError: undefined class/module Tone
-- Map007.rxdata : ArgumentError: undefined class/module Tone
-- Map008.rxdata : ArgumentError: undefined class/module Tone
-- Map009.rxdata : ArgumentError: undefined class/module Tone
-- Map010.rxdata : ArgumentError: undefined class/module Tone
-- Map011.rxdata : ArgumentError: undefined class/module Tone
-- Map012.rxdata : ArgumentError: undefined class/module Tone
-- Map013.rxdata : ArgumentError: undefined class/module Tone
-- Map014.rxdata : ArgumentError: undefined class/module Tone
-- Map015.rxdata : ArgumentError: undefined class/module Tone
-- Map016.rxdata : ArgumentError: undefined class/module Tone
-- Map017.rxdata : ArgumentError: undefined class/module Tone
-- Map018.rxdata : ArgumentError: undefined class/module Tone
-- Map019.rxdata : ArgumentError: undefined class/module Tone
-- Map020.rxdata : ArgumentError: undefined class/module Tone
-- Map021.rxdata : ArgumentError: undefined class/module Tone
-- Map022.rxdata : ArgumentError: undefined class/module Tone
-- Map023.rxdata : ArgumentError: undefined class/module Tone
-- Map024.rxdata : ArgumentError: undefined class/module Tone
-- Map025.rxdata : ArgumentError: undefined class/module Tone
-- Map026.rxdata : ArgumentError: undefined class/module Tone
-- Map027.rxdata : ArgumentError: undefined class/module Tone
-- Map028.rxdata : ArgumentError: undefined class/module Tone
-- Map029.rxdata : ArgumentError: undefined class/module Tone
-- Map030.rxdata : ArgumentError: undefined class/module Tone
-- Map031.rxdata : ArgumentError: undefined class/module Tone
-- Map032.rxdata : ArgumentError: undefined class/module Tone
-- Map033.rxdata : ArgumentError: undefined class/module Tone
-- Map034.rxdata : ArgumentError: undefined class/module Tone
-- Map035.rxdata : ArgumentError: undefined class/module Tone
-- Map036.rxdata : ArgumentError: undefined class/module Tone
-- Map037.rxdata : ArgumentError: undefined class/module Tone
-- Map038.rxdata : ArgumentError: undefined class/module Tone
-- Map039.rxdata : ArgumentError: undefined class/module Tone
-- Map040.rxdata : ArgumentError: undefined class/module Tone
-- Map041.rxdata : ArgumentError: undefined class/module Tone
-- Map042.rxdata : ArgumentError: undefined class/module Tone
-- Map043.rxdata : ArgumentError: undefined class/module Tone
-- Map044.rxdata : ArgumentError: undefined class/module Tone
-- Map045.rxdata : ArgumentError: undefined class/module Tone
-- Map046.rxdata : ArgumentError: undefined class/module Tone
-- Map047.rxdata : ArgumentError: undefined class/module Tone
-- Map048.rxdata : ArgumentError: undefined class/module Tone
-- Map049.rxdata : ArgumentError: undefined class/module Tone
-- Map050.rxdata : ArgumentError: undefined class/module Tone
-- Map051.rxdata : ArgumentError: undefined class/module Tone
-- Map052.rxdata : ArgumentError: undefined class/module Tone
-- Map053.rxdata : ArgumentError: undefined class/module Tone
-- Map054.rxdata : ArgumentError: undefined class/module Tone
-- Map055.rxdata : ArgumentError: undefined class/module Tone
-- Map056.rxdata : ArgumentError: undefined class/module Tone
-- Map057.rxdata : ArgumentError: undefined class/module Tone
-- Map058.rxdata : ArgumentError: undefined class/module Tone
-- Map059.rxdata : ArgumentError: undefined class/module Tone
-- Map060.rxdata : ArgumentError: undefined class/module Tone
-- Map061.rxdata : ArgumentError: undefined class/module Tone
-- Map062.rxdata : ArgumentError: undefined class/module Tone
-- Map063.rxdata : ArgumentError: undefined class/module Tone
-- Map064.rxdata : ArgumentError: undefined class/module Tone
-- Map065.rxdata : ArgumentError: undefined class/module Tone
-- Map066.rxdata : ArgumentError: undefined class/module Tone
-- Map067.rxdata : ArgumentError: undefined class/module Tone
-- Map068.rxdata : ArgumentError: undefined class/module Color
-- Map069.rxdata : TypeError: class Table needs to have method `_load'
-- Map070.rxdata : ArgumentError: undefined class/module Tone
-- Map071.rxdata : ArgumentError: undefined class/module Tone
-- Map072.rxdata : ArgumentError: undefined class/module Tone
-- Map073.rxdata : ArgumentError: undefined class/module Tone
-- Map074.rxdata : ArgumentError: undefined class/module Tone
-- Map075.rxdata : ArgumentError: undefined class/module Tone
-- Map076.rxdata : ArgumentError: undefined class/module Tone
-- Map077.rxdata : ArgumentError: undefined class/module Tone
-- Map078.rxdata : ArgumentError: undefined class/module Tone
-- Map079.rxdata : ArgumentError: undefined class/module Tone
-- Map080.rxdata : ArgumentError: undefined class/module Tone
-- Map081.rxdata : ArgumentError: undefined class/module Tone
-- Map082.rxdata : ArgumentError: undefined class/module Tone
-- Map083.rxdata : ArgumentError: undefined class/module Tone
-- Map084.rxdata : ArgumentError: undefined class/module Tone
-- Map085.rxdata : ArgumentError: undefined class/module Tone
-- Map086.rxdata : ArgumentError: undefined class/module Tone
-- Map087.rxdata : ArgumentError: undefined class/module Tone
-- Map088.rxdata : ArgumentError: undefined class/module Tone
-- Map089.rxdata : ArgumentError: undefined class/module Tone
-- Map090.rxdata : ArgumentError: undefined class/module Tone
-- Map091.rxdata : ArgumentError: undefined class/module Tone
-- Map092.rxdata : ArgumentError: undefined class/module Tone
-- Map093.rxdata : ArgumentError: undefined class/module Tone
-- Map094.rxdata : ArgumentError: undefined class/module Tone
-- Map095.rxdata : ArgumentError: undefined class/module Tone
-- Map096.rxdata : ArgumentError: undefined class/module Tone
-- Map097.rxdata : ArgumentError: undefined class/module Tone
-- Map098.rxdata : ArgumentError: undefined class/module Tone
-- Map099.rxdata : ArgumentError: undefined class/module Tone
-- Map100.rxdata : ArgumentError: undefined class/module Tone
-- Map101.rxdata : ArgumentError: undefined class/module Tone
-- Map102.rxdata : ArgumentError: undefined class/module Tone
-- Map103.rxdata : ArgumentError: undefined class/module Tone
-- Map104.rxdata : ArgumentError: undefined class/module Tone
-- Map105.rxdata : ArgumentError: undefined class/module Tone
-- Map106.rxdata : ArgumentError: undefined class/module Tone
-- Map107.rxdata : ArgumentError: undefined class/module Tone
-- Map108.rxdata : ArgumentError: undefined class/module Tone
-- Map109.rxdata : ArgumentError: undefined class/module Tone
-- Map110.rxdata : ArgumentError: undefined class/module Color
-- Map111.rxdata : ArgumentError: undefined class/module Tone
-- Map112.rxdata : ArgumentError: undefined class/module Tone
-- Map113.rxdata : ArgumentError: undefined class/module Tone
-- Map114.rxdata : ArgumentError: undefined class/module Tone
-- Map115.rxdata : ArgumentError: undefined class/module Tone
-- Map116.rxdata : ArgumentError: undefined class/module Tone
-- Map117.rxdata : ArgumentError: undefined class/module Tone
-- Map118.rxdata : ArgumentError: undefined class/module Color
-- Map119.rxdata : ArgumentError: undefined class/module Tone
-- Map120.rxdata : ArgumentError: undefined class/module Tone
-- Map121.rxdata : ArgumentError: undefined class/module Tone
-- Map122.rxdata : ArgumentError: undefined class/module Tone
-- Map123.rxdata : ArgumentError: undefined class/module Tone
-- Map124.rxdata : ArgumentError: undefined class/module Tone
-- Map125.rxdata : ArgumentError: undefined class/module Tone
-- Map126.rxdata : ArgumentError: undefined class/module Tone
-- Map127.rxdata : ArgumentError: undefined class/module Tone
-- Map128.rxdata : ArgumentError: undefined class/module Tone
-- Map129.rxdata : ArgumentError: undefined class/module Tone
-- Map130.rxdata : ArgumentError: undefined class/module Tone
-- Map131.rxdata : ArgumentError: undefined class/module Tone
-- Map132.rxdata : ArgumentError: undefined class/module Tone
-- Map133.rxdata : ArgumentError: undefined class/module Tone
-- Map134.rxdata : ArgumentError: undefined class/module Tone
-- Map135.rxdata : ArgumentError: undefined class/module Tone
-- Map136.rxdata : ArgumentError: undefined class/module Tone
-- Map137.rxdata : ArgumentError: undefined class/module Tone
-- Map138.rxdata : ArgumentError: undefined class/module Tone
-- Map139.rxdata : ArgumentError: undefined class/module Color
-- Map140.rxdata : ArgumentError: undefined class/module Tone
-- Map141.rxdata : ArgumentError: undefined class/module Tone
-- Map142.rxdata : ArgumentError: undefined class/module Tone
-- Map143.rxdata : ArgumentError: undefined class/module Tone
-- Map144.rxdata : ArgumentError: undefined class/module Tone
-- Map145.rxdata : ArgumentError: undefined class/module Tone
-- Map146.rxdata : ArgumentError: undefined class/module Tone
-- Map147.rxdata : ArgumentError: undefined class/module Tone
-- Map148.rxdata : ArgumentError: undefined class/module Tone
-- Map149.rxdata : ArgumentError: undefined class/module Tone
-- Map150.rxdata : ArgumentError: undefined class/module Tone
-- Map151.rxdata : ArgumentError: undefined class/module Tone
-- Map152.rxdata : ArgumentError: undefined class/module Tone
-- Map153.rxdata : ArgumentError: undefined class/module Tone
-- Map154.rxdata : ArgumentError: undefined class/module Tone
-- Map155.rxdata : ArgumentError: undefined class/module Tone
-- Map156.rxdata : ArgumentError: undefined class/module Tone
-- Map157.rxdata : ArgumentError: undefined class/module Tone
-- Map158.rxdata : ArgumentError: undefined class/module Tone
-- Map159.rxdata : ArgumentError: undefined class/module Tone
-- Map160.rxdata : ArgumentError: undefined class/module Tone
-- Map161.rxdata : ArgumentError: undefined class/module Tone
-- Map162.rxdata : ArgumentError: undefined class/module Tone
-- Map163.rxdata : ArgumentError: undefined class/module Tone
-- Map164.rxdata : ArgumentError: undefined class/module Tone
-- Map165.rxdata : ArgumentError: undefined class/module Tone
-- Map166.rxdata : ArgumentError: undefined class/module Tone
-- Map167.rxdata : ArgumentError: undefined class/module Tone
-- Map168.rxdata : ArgumentError: undefined class/module Tone
-- Map169.rxdata : ArgumentError: undefined class/module Tone
-- Map170.rxdata : ArgumentError: undefined class/module Tone
-- Map171.rxdata : ArgumentError: undefined class/module Tone
-- Map172.rxdata : ArgumentError: undefined class/module Tone
-- Map173.rxdata : ArgumentError: undefined class/module Tone
-- Map174.rxdata : ArgumentError: undefined class/module Tone
-- Map175.rxdata : ArgumentError: undefined class/module Tone
-- Map176.rxdata : ArgumentError: undefined class/module Tone
-- Map177.rxdata : ArgumentError: undefined class/module Tone
-- Map178.rxdata : ArgumentError: undefined class/module Tone
-- Map179.rxdata : ArgumentError: undefined class/module Tone
-- Map180.rxdata : ArgumentError: undefined class/module Tone
-- Map181.rxdata : ArgumentError: undefined class/module Tone
-- Map182.rxdata : ArgumentError: undefined class/module Tone
-- Map183.rxdata : ArgumentError: undefined class/module Tone
-- Map184.rxdata : ArgumentError: undefined class/module Tone
-- Map185.rxdata : ArgumentError: undefined class/module Tone
-- Map186.rxdata : ArgumentError: undefined class/module Tone
-- Map187.rxdata : ArgumentError: undefined class/module Tone
-- Map188.rxdata : ArgumentError: undefined class/module Tone
-- Map189.rxdata : ArgumentError: undefined class/module Tone
-- Map190.rxdata : ArgumentError: undefined class/module Tone
-- Map191.rxdata : ArgumentError: undefined class/module Tone
-- Map192.rxdata : ArgumentError: undefined class/module Tone
-- Map193.rxdata : ArgumentError: undefined class/module Tone
-- Map194.rxdata : ArgumentError: undefined class/module Tone
-- Map195.rxdata : ArgumentError: undefined class/module Tone
-- Map196.rxdata : ArgumentError: undefined class/module Tone
-- Map197.rxdata : ArgumentError: undefined class/module Tone
-- Map198.rxdata : ArgumentError: undefined class/module Tone
-- Map199.rxdata : ArgumentError: undefined class/module Tone
-- Map200.rxdata : ArgumentError: undefined class/module Tone
-- Map201.rxdata : ArgumentError: undefined class/module Tone
-- Map202.rxdata : ArgumentError: undefined class/module Tone
-- Map203.rxdata : ArgumentError: undefined class/module Tone
-- Map204.rxdata : ArgumentError: undefined class/module Tone
-- Map205.rxdata : ArgumentError: undefined class/module Tone
-- Map206.rxdata : ArgumentError: undefined class/module Tone
-- Map207.rxdata : ArgumentError: undefined class/module Tone
-- Map208.rxdata : ArgumentError: undefined class/module Tone
-- Map209.rxdata : ArgumentError: undefined class/module Tone
-- Map210.rxdata : TypeError: class Table needs to have method `_load'
-- Map211.rxdata : ArgumentError: undefined class/module Tone
-- Map212.rxdata : ArgumentError: undefined class/module Tone
-- Map213.rxdata : ArgumentError: undefined class/module Tone
-- Map214.rxdata : ArgumentError: undefined class/module Tone
-- Map215.rxdata : ArgumentError: undefined class/module Tone
-- Map216.rxdata : ArgumentError: undefined class/module Tone
-- Map217.rxdata : ArgumentError: undefined class/module Tone
-- Map218.rxdata : ArgumentError: undefined class/module Tone
-- Map219.rxdata : ArgumentError: undefined class/module Tone
-- Map220.rxdata : ArgumentError: undefined class/module Tone
-- Map221.rxdata : ArgumentError: undefined class/module Tone
-- Map222.rxdata : ArgumentError: undefined class/module Tone
-- Map223.rxdata : ArgumentError: undefined class/module Tone
-- Map224.rxdata : ArgumentError: undefined class/module Tone
-- Map225.rxdata : ArgumentError: undefined class/module Tone
-- Map226.rxdata : ArgumentError: undefined class/module Color
-- Map227.rxdata : ArgumentError: undefined class/module Tone
-- Map228.rxdata : ArgumentError: undefined class/module Tone
-- Map229.rxdata : ArgumentError: undefined class/module Tone
-- Map230.rxdata : ArgumentError: undefined class/module Tone
-- Map231.rxdata : ArgumentError: undefined class/module Tone
-- Map232.rxdata : ArgumentError: undefined class/module Tone
-- Map233.rxdata : ArgumentError: undefined class/module Tone
-- Map234.rxdata : ArgumentError: undefined class/module Tone
-- Map235.rxdata : ArgumentError: undefined class/module Tone
-- Map236.rxdata : ArgumentError: undefined class/module Tone
-- Map237.rxdata : ArgumentError: undefined class/module Tone
-- Map238.rxdata : ArgumentError: undefined class/module Tone
-- Map239.rxdata : ArgumentError: undefined class/module Tone
-- Map240.rxdata : ArgumentError: undefined class/module Tone
-- Map241.rxdata : ArgumentError: undefined class/module Tone
-- Map242.rxdata : ArgumentError: undefined class/module Tone
-- Map243.rxdata : ArgumentError: undefined class/module Tone
-- Map244.rxdata : ArgumentError: undefined class/module Tone
-- Map245.rxdata : ArgumentError: undefined class/module Tone
-- Map246.rxdata : ArgumentError: undefined class/module Tone
-- Map247.rxdata : ArgumentError: undefined class/module Tone
-- Map248.rxdata : ArgumentError: undefined class/module Tone
-- Map249.rxdata : ArgumentError: undefined class/module Tone
-- Map250.rxdata : ArgumentError: undefined class/module Tone
-- Map251.rxdata : ArgumentError: undefined class/module Tone
-- Map252.rxdata : ArgumentError: undefined class/module Color
-- Map253.rxdata : ArgumentError: undefined class/module Tone
-- Map254.rxdata : ArgumentError: undefined class/module Tone
-- Map255.rxdata : ArgumentError: undefined class/module Tone
-- Map256.rxdata : ArgumentError: undefined class/module Tone
-- Map257.rxdata : ArgumentError: undefined class/module Tone
-- Map258.rxdata : ArgumentError: undefined class/module Tone
-- Map259.rxdata : ArgumentError: undefined class/module Tone
-- Map260.rxdata : ArgumentError: undefined class/module Tone
-- Map261.rxdata : ArgumentError: undefined class/module Tone
-- Map262.rxdata : ArgumentError: undefined class/module Tone
-- Map263.rxdata : ArgumentError: undefined class/module Tone
-- Map264.rxdata : ArgumentError: undefined class/module Tone
-- Map265.rxdata : ArgumentError: undefined class/module Tone
-- Map266.rxdata : ArgumentError: undefined class/module Tone
-- Map267.rxdata : ArgumentError: undefined class/module Tone
-- Map268.rxdata : ArgumentError: undefined class/module Tone
-- Map269.rxdata : ArgumentError: undefined class/module Tone
-- Map270.rxdata : ArgumentError: undefined class/module Tone
-- Map271.rxdata : ArgumentError: undefined class/module Tone
-- Map272.rxdata : ArgumentError: undefined class/module Tone
-- Map273.rxdata : ArgumentError: undefined class/module Tone
-- Map274.rxdata : ArgumentError: undefined class/module Tone
-- Map275.rxdata : ArgumentError: undefined class/module Tone
-- Map276.rxdata : ArgumentError: undefined class/module Tone
-- Map277.rxdata : ArgumentError: undefined class/module Tone
-- Map278.rxdata : ArgumentError: undefined class/module Tone
-- Map279.rxdata : ArgumentError: undefined class/module Tone
-- Map280.rxdata : TypeError: class Table needs to have method `_load'
-- Map281.rxdata : ArgumentError: undefined class/module Tone
-- Map282.rxdata : ArgumentError: undefined class/module Tone
-- Map283.rxdata : ArgumentError: undefined class/module Tone
-- Map284.rxdata : ArgumentError: undefined class/module Tone
-- Map285.rxdata : ArgumentError: undefined class/module Tone
-- Map286.rxdata : ArgumentError: undefined class/module Color
-- Map287.rxdata : ArgumentError: undefined class/module Color
-- Map288.rxdata : ArgumentError: undefined class/module Tone
-- Map289.rxdata : ArgumentError: undefined class/module Tone
-- Map290.rxdata : ArgumentError: undefined class/module Tone
-- Map291.rxdata : ArgumentError: undefined class/module Tone
-- Map292.rxdata : ArgumentError: undefined class/module Tone
-- Map293.rxdata : ArgumentError: undefined class/module Tone
-- Map294.rxdata : ArgumentError: undefined class/module Tone
-- Map295.rxdata : ArgumentError: undefined class/module Tone
-- Map296.rxdata : ArgumentError: undefined class/module Tone
-- Map297.rxdata : ArgumentError: undefined class/module Tone
-- Map298.rxdata : ArgumentError: undefined class/module Tone
-- Map299.rxdata : ArgumentError: undefined class/module Tone
-- Map300.rxdata : ArgumentError: undefined class/module Tone
-- Map301.rxdata : ArgumentError: undefined class/module Color
-- Map302.rxdata : ArgumentError: undefined class/module Tone
-- Map303.rxdata : ArgumentError: undefined class/module Tone
-- Map304.rxdata : ArgumentError: undefined class/module Tone
-- Map305.rxdata : ArgumentError: undefined class/module Tone
-- Map306.rxdata : ArgumentError: undefined class/module Tone
-- Map307.rxdata : ArgumentError: undefined class/module Tone
-- Map308.rxdata : ArgumentError: undefined class/module Tone
-- Map309.rxdata : ArgumentError: undefined class/module Tone
-- Map310.rxdata : ArgumentError: undefined class/module Tone
-- Map311.rxdata : ArgumentError: undefined class/module Tone
-- Map312.rxdata : ArgumentError: undefined class/module Tone
-- Map313.rxdata : ArgumentError: undefined class/module Tone
-- Map314.rxdata : ArgumentError: undefined class/module Tone
-- Map315.rxdata : ArgumentError: undefined class/module Tone
-- Map316.rxdata : ArgumentError: undefined class/module Tone
-- Map317.rxdata : ArgumentError: undefined class/module Color
-- Map318.rxdata : ArgumentError: undefined class/module Tone
-- Map319.rxdata : ArgumentError: undefined class/module Tone
-- Map320.rxdata : ArgumentError: undefined class/module Tone
-- Map321.rxdata : ArgumentError: undefined class/module Color
-- Map322.rxdata : ArgumentError: undefined class/module Tone
-- Map323.rxdata : ArgumentError: undefined class/module Tone
-- Map324.rxdata : ArgumentError: undefined class/module Tone
-- Map325.rxdata : ArgumentError: undefined class/module Tone
-- Map326.rxdata : ArgumentError: undefined class/module Tone
-- Map327.rxdata : ArgumentError: undefined class/module Tone
-- Map328.rxdata : ArgumentError: undefined class/module Tone
-- Map329.rxdata : ArgumentError: undefined class/module Tone
-- Map330.rxdata : ArgumentError: undefined class/module Tone
-- Map331.rxdata : ArgumentError: undefined class/module Tone
-- Map332.rxdata : ArgumentError: undefined class/module Tone
-- Map333.rxdata : ArgumentError: undefined class/module Color
-- Map334.rxdata : ArgumentError: undefined class/module Tone
-- Map335.rxdata : ArgumentError: undefined class/module Tone
-- Map336.rxdata : ArgumentError: undefined class/module Tone
-- Map337.rxdata : ArgumentError: undefined class/module Tone
-- Map338.rxdata : ArgumentError: undefined class/module Tone
-- Map339.rxdata : ArgumentError: undefined class/module Tone
-- Map340.rxdata : ArgumentError: undefined class/module Tone
-- Map341.rxdata : ArgumentError: undefined class/module Tone
-- Map342.rxdata : ArgumentError: undefined class/module Tone
-- Map343.rxdata : ArgumentError: undefined class/module Tone
-- Map344.rxdata : ArgumentError: undefined class/module Tone
-- Map345.rxdata : ArgumentError: undefined class/module Tone
-- Map346.rxdata : ArgumentError: undefined class/module Tone
-- Map347.rxdata : ArgumentError: undefined class/module Tone
-- Map348.rxdata : ArgumentError: undefined class/module Tone
-- Map349.rxdata : ArgumentError: undefined class/module Tone
-- Map350.rxdata : ArgumentError: undefined class/module Tone
-- Map351.rxdata : ArgumentError: undefined class/module Tone
-- Map352.rxdata : ArgumentError: undefined class/module Tone
-- Map353.rxdata : ArgumentError: undefined class/module Tone
-- Map354.rxdata : ArgumentError: undefined class/module Tone
-- Map355.rxdata : ArgumentError: undefined class/module Color
-- Map356.rxdata : ArgumentError: undefined class/module Tone
-- Map357.rxdata : ArgumentError: undefined class/module Tone
-- Map358.rxdata : ArgumentError: undefined class/module Tone
-- Map359.rxdata : ArgumentError: undefined class/module Tone
-- Map360.rxdata : ArgumentError: undefined class/module Tone
-- Map361.rxdata : ArgumentError: undefined class/module Tone
-- Map362.rxdata : ArgumentError: undefined class/module Tone
-- Map363.rxdata : ArgumentError: undefined class/module Tone
-- Map364.rxdata : ArgumentError: undefined class/module Tone
-- Map365.rxdata : ArgumentError: undefined class/module Color
-- Map366.rxdata : ArgumentError: undefined class/module Color
-- Map367.rxdata : ArgumentError: undefined class/module Tone
-- Map368.rxdata : ArgumentError: undefined class/module Tone
-- Map369.rxdata : ArgumentError: undefined class/module Tone
-- Map370.rxdata : ArgumentError: undefined class/module Tone
-- Map371.rxdata : ArgumentError: undefined class/module Color
-- Map372.rxdata : ArgumentError: undefined class/module Tone
-- Map373.rxdata : ArgumentError: undefined class/module Tone
-- Map374.rxdata : ArgumentError: undefined class/module Tone
-- Map375.rxdata : ArgumentError: undefined class/module Tone
-- Map376.rxdata : ArgumentError: undefined class/module Tone
-- Map377.rxdata : ArgumentError: undefined class/module Tone
-- Map378.rxdata : ArgumentError: undefined class/module Tone
-- Map379.rxdata : ArgumentError: undefined class/module Tone
-- Map380.rxdata : ArgumentError: undefined class/module Tone
-- Map381.rxdata : ArgumentError: undefined class/module Tone
-- Map382.rxdata : ArgumentError: undefined class/module Tone
-- Map383.rxdata : ArgumentError: undefined class/module Tone
-- Map384.rxdata : ArgumentError: undefined class/module Tone
-- Map385.rxdata : ArgumentError: undefined class/module Tone
-- Map386.rxdata : ArgumentError: undefined class/module Tone
-- Map387.rxdata : ArgumentError: undefined class/module Tone
-- Map388.rxdata : ArgumentError: undefined class/module Tone
-- Map389.rxdata : ArgumentError: undefined class/module Tone
-- Map390.rxdata : ArgumentError: undefined class/module Color
-- Map391.rxdata : ArgumentError: undefined class/module Tone
-- Map392.rxdata : ArgumentError: undefined class/module Tone
-- Map393.rxdata : ArgumentError: undefined class/module Tone
-- Map394.rxdata : ArgumentError: undefined class/module Tone
-- Map395.rxdata : ArgumentError: undefined class/module Tone
-- Map396.rxdata : ArgumentError: undefined class/module Tone
-- Map397.rxdata : ArgumentError: undefined class/module Tone
-- Map398.rxdata : ArgumentError: undefined class/module Tone
-- Map399.rxdata : ArgumentError: undefined class/module Tone
-- Map400.rxdata : ArgumentError: undefined class/module Tone
-- Map401.rxdata : ArgumentError: undefined class/module Tone
-- Map402.rxdata : ArgumentError: undefined class/module Tone
-- Map403.rxdata : ArgumentError: undefined class/module Tone
-- Map404.rxdata : ArgumentError: undefined class/module Tone
-- Map405.rxdata : ArgumentError: undefined class/module Tone
-- Map406.rxdata : ArgumentError: undefined class/module Tone
-- Map407.rxdata : ArgumentError: undefined class/module Tone
-- Map408.rxdata : ArgumentError: undefined class/module Tone
-- Map409.rxdata : ArgumentError: undefined class/module Tone
-- Map410.rxdata : ArgumentError: undefined class/module Tone
-- Map411.rxdata : ArgumentError: undefined class/module Tone
-- Map412.rxdata : ArgumentError: undefined class/module Tone
-- Map413.rxdata : ArgumentError: undefined class/module Tone
-- Map414.rxdata : ArgumentError: undefined class/module Tone
-- Map415.rxdata : ArgumentError: undefined class/module Tone
-- Map416.rxdata : ArgumentError: undefined class/module Tone
-- Map417.rxdata : TypeError: class Table needs to have method `_load'
-- Map418.rxdata : ArgumentError: undefined class/module Tone
-- Map419.rxdata : ArgumentError: undefined class/module Tone
-- Map420.rxdata : ArgumentError: undefined class/module Tone
-- Map421.rxdata : ArgumentError: undefined class/module Tone
-- Map422.rxdata : ArgumentError: undefined class/module Tone
-- Map423.rxdata : ArgumentError: undefined class/module Tone
-- Map424.rxdata : ArgumentError: undefined class/module Tone
-- Map425.rxdata : ArgumentError: undefined class/module Tone
-- Map426.rxdata : ArgumentError: undefined class/module Tone
-- Map427.rxdata : ArgumentError: undefined class/module Tone
-- Map428.rxdata : ArgumentError: undefined class/module Tone
-- Map429.rxdata : ArgumentError: undefined class/module Color
-- Map430.rxdata : ArgumentError: undefined class/module Tone
-- Map431.rxdata : ArgumentError: undefined class/module Tone
-- Map432.rxdata : ArgumentError: undefined class/module Tone
-- Map433.rxdata : ArgumentError: undefined class/module Tone
-- Map434.rxdata : ArgumentError: undefined class/module Tone
-- Map435.rxdata : TypeError: class Table needs to have method `_load'
-- Map436.rxdata : TypeError: class Table needs to have method `_load'
-- Map437.rxdata : ArgumentError: undefined class/module Tone
-- Map438.rxdata : ArgumentError: undefined class/module Tone
-- Map439.rxdata : ArgumentError: undefined class/module Tone
-- Map440.rxdata : ArgumentError: undefined class/module Tone
-- Map441.rxdata : ArgumentError: undefined class/module Tone
-- Map442.rxdata : ArgumentError: undefined class/module Tone
-- Map443.rxdata : ArgumentError: undefined class/module Tone
-- Map444.rxdata : ArgumentError: undefined class/module Tone
-- Map445.rxdata : ArgumentError: undefined class/module Tone
-- Map446.rxdata : ArgumentError: undefined class/module Tone
-- Map447.rxdata : ArgumentError: undefined class/module Tone
-- Map448.rxdata : TypeError: class Table needs to have method `_load'
-- Map449.rxdata : ArgumentError: undefined class/module Tone
-- Map450.rxdata : ArgumentError: undefined class/module Tone
-- Map451.rxdata : ArgumentError: undefined class/module Tone
-- Map452.rxdata : ArgumentError: undefined class/module Tone
-- Map453.rxdata : ArgumentError: undefined class/module Tone
-- Map454.rxdata : ArgumentError: undefined class/module Tone
-- Map455.rxdata : ArgumentError: undefined class/module Tone
-- Map456.rxdata : ArgumentError: undefined class/module Tone
-- Map457.rxdata : ArgumentError: undefined class/module Tone
-- Map458.rxdata : ArgumentError: undefined class/module Tone
-- Map459.rxdata : ArgumentError: undefined class/module Tone
-- Map460.rxdata : ArgumentError: undefined class/module Tone
-- Map461.rxdata : ArgumentError: undefined class/module Tone
-- Map462.rxdata : ArgumentError: undefined class/module Tone
-- Map463.rxdata : ArgumentError: undefined class/module Tone
-- Map464.rxdata : ArgumentError: undefined class/module Color
-- Map465.rxdata : ArgumentError: undefined class/module Tone
-- Map466.rxdata : ArgumentError: undefined class/module Tone
-- Map467.rxdata : ArgumentError: undefined class/module Tone
-- Map468.rxdata : ArgumentError: undefined class/module Tone
-- Map469.rxdata : ArgumentError: undefined class/module Tone
-- Map470.rxdata : TypeError: class Table needs to have method `_load'
-- Map471.rxdata : ArgumentError: undefined class/module Tone
-- Map472.rxdata : ArgumentError: undefined class/module Tone
-- Map473.rxdata : ArgumentError: undefined class/module Tone
-- Map474.rxdata : ArgumentError: undefined class/module Tone
-- Map475.rxdata : ArgumentError: undefined class/module Tone
-- Map476.rxdata : ArgumentError: undefined class/module Tone
-- Map477.rxdata : ArgumentError: undefined class/module Tone
-- Map478.rxdata : ArgumentError: undefined class/module Tone
-- Map479.rxdata : ArgumentError: undefined class/module Tone
-- Map480.rxdata : ArgumentError: undefined class/module Color
-- Map481.rxdata : ArgumentError: undefined class/module Tone
-- Map482.rxdata : ArgumentError: undefined class/module Tone
-- Map483.rxdata : ArgumentError: undefined class/module Tone
-- Map484.rxdata : ArgumentError: undefined class/module Tone
-- Map485.rxdata : ArgumentError: undefined class/module Tone
-- Map486.rxdata : ArgumentError: undefined class/module Tone
-- Map487.rxdata : ArgumentError: undefined class/module Tone
-- Map488.rxdata : ArgumentError: undefined class/module Tone
-- Map489.rxdata : TypeError: class Table needs to have method `_load'
-- Map490.rxdata : ArgumentError: undefined class/module Tone
-- Map491.rxdata : ArgumentError: undefined class/module Tone
-- Map492.rxdata : ArgumentError: undefined class/module Tone
-- Map493.rxdata : ArgumentError: undefined class/module Tone
-- Map494.rxdata : ArgumentError: undefined class/module Tone
-- Map495.rxdata : ArgumentError: undefined class/module Tone
-- Map496.rxdata : ArgumentError: undefined class/module Color
-- Map497.rxdata : ArgumentError: undefined class/module Tone
-- Map498.rxdata : ArgumentError: undefined class/module Tone
-- Map499.rxdata : ArgumentError: undefined class/module Tone
-- Map500.rxdata : ArgumentError: undefined class/module Tone
-- Map501.rxdata : ArgumentError: undefined class/module Tone
-- Map502.rxdata : ArgumentError: undefined class/module Tone
-- Map503.rxdata : ArgumentError: undefined class/module Tone
-- Map504.rxdata : ArgumentError: undefined class/module Tone
-- Map505.rxdata : ArgumentError: undefined class/module Tone
-- Map506.rxdata : ArgumentError: undefined class/module Tone
-- Map507.rxdata : ArgumentError: undefined class/module Tone
-- MapInfos.rxdata : ArgumentError: undefined class/module RPG::MapInfo
-- CommonEvents.rxdata : ArgumentError: undefined class/module Color
+- Map001.rxdata : TypeError: class Tone needs to have method `_load'
+- Map002.rxdata : TypeError: class Tone needs to have method `_load'
+- Map003.rxdata : TypeError: class Tone needs to have method `_load'
+- Map004.rxdata : TypeError: class Tone needs to have method `_load'
+- Map005.rxdata : TypeError: class Color needs to have method `_load'
+- Map006.rxdata : TypeError: class Tone needs to have method `_load'
+- Map007.rxdata : TypeError: class Tone needs to have method `_load'
+- Map008.rxdata : TypeError: class Tone needs to have method `_load'
+- Map009.rxdata : TypeError: class Tone needs to have method `_load'
+- Map010.rxdata : TypeError: class Tone needs to have method `_load'
+- Map011.rxdata : TypeError: class Tone needs to have method `_load'
+- Map012.rxdata : TypeError: class Tone needs to have method `_load'
+- Map013.rxdata : TypeError: class Tone needs to have method `_load'
+- Map014.rxdata : TypeError: class Tone needs to have method `_load'
+- Map015.rxdata : TypeError: class Tone needs to have method `_load'
+- Map016.rxdata : TypeError: class Tone needs to have method `_load'
+- Map017.rxdata : TypeError: class Tone needs to have method `_load'
+- Map018.rxdata : TypeError: class Tone needs to have method `_load'
+- Map019.rxdata : TypeError: class Tone needs to have method `_load'
+- Map020.rxdata : TypeError: class Tone needs to have method `_load'
+- Map021.rxdata : TypeError: class Tone needs to have method `_load'
+- Map022.rxdata : TypeError: class Tone needs to have method `_load'
+- Map023.rxdata : TypeError: class Tone needs to have method `_load'
+- Map024.rxdata : TypeError: class Tone needs to have method `_load'
+- Map025.rxdata : TypeError: class Tone needs to have method `_load'
+- Map026.rxdata : TypeError: class Tone needs to have method `_load'
+- Map027.rxdata : TypeError: class Tone needs to have method `_load'
+- Map028.rxdata : TypeError: class Tone needs to have method `_load'
+- Map029.rxdata : TypeError: class Tone needs to have method `_load'
+- Map030.rxdata : TypeError: class Tone needs to have method `_load'
+- Map031.rxdata : TypeError: class Tone needs to have method `_load'
+- Map032.rxdata : TypeError: class Tone needs to have method `_load'
+- Map033.rxdata : TypeError: class Tone needs to have method `_load'
+- Map034.rxdata : TypeError: class Tone needs to have method `_load'
+- Map035.rxdata : TypeError: class Tone needs to have method `_load'
+- Map036.rxdata : TypeError: class Tone needs to have method `_load'
+- Map037.rxdata : TypeError: class Tone needs to have method `_load'
+- Map038.rxdata : TypeError: class Tone needs to have method `_load'
+- Map039.rxdata : TypeError: class Tone needs to have method `_load'
+- Map040.rxdata : TypeError: class Tone needs to have method `_load'
+- Map041.rxdata : TypeError: class Tone needs to have method `_load'
+- Map042.rxdata : TypeError: class Tone needs to have method `_load'
+- Map043.rxdata : TypeError: class Tone needs to have method `_load'
+- Map044.rxdata : TypeError: class Tone needs to have method `_load'
+- Map045.rxdata : TypeError: class Tone needs to have method `_load'
+- Map046.rxdata : TypeError: class Tone needs to have method `_load'
+- Map047.rxdata : TypeError: class Tone needs to have method `_load'
+- Map048.rxdata : TypeError: class Tone needs to have method `_load'
+- Map049.rxdata : TypeError: class Tone needs to have method `_load'
+- Map050.rxdata : TypeError: class Tone needs to have method `_load'
+- Map051.rxdata : TypeError: class Tone needs to have method `_load'
+- Map052.rxdata : TypeError: class Tone needs to have method `_load'
+- Map053.rxdata : TypeError: class Tone needs to have method `_load'
+- Map054.rxdata : TypeError: class Tone needs to have method `_load'
+- Map055.rxdata : TypeError: class Tone needs to have method `_load'
+- Map056.rxdata : TypeError: class Tone needs to have method `_load'
+- Map057.rxdata : TypeError: class Tone needs to have method `_load'
+- Map058.rxdata : TypeError: class Tone needs to have method `_load'
+- Map059.rxdata : TypeError: class Tone needs to have method `_load'
+- Map060.rxdata : TypeError: class Tone needs to have method `_load'
+- Map061.rxdata : TypeError: class Tone needs to have method `_load'
+- Map062.rxdata : TypeError: class Tone needs to have method `_load'
+- Map063.rxdata : TypeError: class Tone needs to have method `_load'
+- Map064.rxdata : TypeError: class Tone needs to have method `_load'
+- Map065.rxdata : TypeError: class Tone needs to have method `_load'
+- Map066.rxdata : TypeError: class Tone needs to have method `_load'
+- Map067.rxdata : TypeError: class Tone needs to have method `_load'
+- Map068.rxdata : TypeError: class Color needs to have method `_load'
+- Map069.rxdata : Encoding::CompatibilityError: incompatible encoding regexp match (UTF-8 regexp with ASCII-8BIT string)
+- Map070.rxdata : TypeError: class Tone needs to have method `_load'
+- Map071.rxdata : TypeError: class Tone needs to have method `_load'
+- Map072.rxdata : TypeError: class Tone needs to have method `_load'
+- Map073.rxdata : TypeError: class Tone needs to have method `_load'
+- Map074.rxdata : TypeError: class Tone needs to have method `_load'
+- Map075.rxdata : TypeError: class Tone needs to have method `_load'
+- Map076.rxdata : TypeError: class Tone needs to have method `_load'
+- Map077.rxdata : TypeError: class Tone needs to have method `_load'
+- Map078.rxdata : TypeError: class Tone needs to have method `_load'
+- Map079.rxdata : TypeError: class Tone needs to have method `_load'
+- Map080.rxdata : TypeError: class Tone needs to have method `_load'
+- Map081.rxdata : TypeError: class Tone needs to have method `_load'
+- Map082.rxdata : TypeError: class Tone needs to have method `_load'
+- Map083.rxdata : TypeError: class Tone needs to have method `_load'
+- Map084.rxdata : TypeError: class Tone needs to have method `_load'
+- Map085.rxdata : TypeError: class Tone needs to have method `_load'
+- Map086.rxdata : TypeError: class Tone needs to have method `_load'
+- Map087.rxdata : TypeError: class Tone needs to have method `_load'
+- Map088.rxdata : TypeError: class Tone needs to have method `_load'
+- Map089.rxdata : TypeError: class Tone needs to have method `_load'
+- Map090.rxdata : TypeError: class Tone needs to have method `_load'
+- Map091.rxdata : TypeError: class Tone needs to have method `_load'
+- Map092.rxdata : TypeError: class Tone needs to have method `_load'
+- Map093.rxdata : TypeError: class Tone needs to have method `_load'
+- Map094.rxdata : TypeError: class Tone needs to have method `_load'
+- Map095.rxdata : TypeError: class Tone needs to have method `_load'
+- Map096.rxdata : TypeError: class Tone needs to have method `_load'
+- Map097.rxdata : TypeError: class Tone needs to have method `_load'
+- Map098.rxdata : TypeError: class Tone needs to have method `_load'
+- Map099.rxdata : TypeError: class Tone needs to have method `_load'
+- Map100.rxdata : TypeError: class Tone needs to have method `_load'
+- Map101.rxdata : TypeError: class Tone needs to have method `_load'
+- Map102.rxdata : TypeError: class Tone needs to have method `_load'
+- Map103.rxdata : TypeError: class Tone needs to have method `_load'
+- Map104.rxdata : TypeError: class Tone needs to have method `_load'
+- Map105.rxdata : TypeError: class Tone needs to have method `_load'
+- Map106.rxdata : TypeError: class Tone needs to have method `_load'
+- Map107.rxdata : TypeError: class Tone needs to have method `_load'
+- Map108.rxdata : TypeError: class Tone needs to have method `_load'
+- Map109.rxdata : TypeError: class Tone needs to have method `_load'
+- Map110.rxdata : TypeError: class Color needs to have method `_load'
+- Map111.rxdata : TypeError: class Tone needs to have method `_load'
+- Map112.rxdata : TypeError: class Tone needs to have method `_load'
+- Map113.rxdata : TypeError: class Tone needs to have method `_load'
+- Map114.rxdata : TypeError: class Tone needs to have method `_load'
+- Map115.rxdata : TypeError: class Tone needs to have method `_load'
+- Map116.rxdata : TypeError: class Tone needs to have method `_load'
+- Map117.rxdata : TypeError: class Tone needs to have method `_load'
+- Map118.rxdata : TypeError: class Color needs to have method `_load'
+- Map119.rxdata : TypeError: class Tone needs to have method `_load'
+- Map120.rxdata : TypeError: class Tone needs to have method `_load'
+- Map121.rxdata : TypeError: class Tone needs to have method `_load'
+- Map122.rxdata : TypeError: class Tone needs to have method `_load'
+- Map123.rxdata : TypeError: class Tone needs to have method `_load'
+- Map124.rxdata : TypeError: class Tone needs to have method `_load'
+- Map125.rxdata : TypeError: class Tone needs to have method `_load'
+- Map126.rxdata : TypeError: class Tone needs to have method `_load'
+- Map127.rxdata : TypeError: class Tone needs to have method `_load'
+- Map128.rxdata : TypeError: class Tone needs to have method `_load'
+- Map129.rxdata : TypeError: class Tone needs to have method `_load'
+- Map130.rxdata : TypeError: class Tone needs to have method `_load'
+- Map131.rxdata : TypeError: class Tone needs to have method `_load'
+- Map132.rxdata : TypeError: class Tone needs to have method `_load'
+- Map133.rxdata : TypeError: class Tone needs to have method `_load'
+- Map134.rxdata : TypeError: class Tone needs to have method `_load'
+- Map135.rxdata : TypeError: class Tone needs to have method `_load'
+- Map136.rxdata : TypeError: class Tone needs to have method `_load'
+- Map137.rxdata : TypeError: class Tone needs to have method `_load'
+- Map138.rxdata : TypeError: class Tone needs to have method `_load'
+- Map139.rxdata : TypeError: class Color needs to have method `_load'
+- Map140.rxdata : TypeError: class Tone needs to have method `_load'
+- Map141.rxdata : TypeError: class Tone needs to have method `_load'
+- Map142.rxdata : TypeError: class Tone needs to have method `_load'
+- Map143.rxdata : TypeError: class Tone needs to have method `_load'
+- Map144.rxdata : TypeError: class Tone needs to have method `_load'
+- Map145.rxdata : TypeError: class Tone needs to have method `_load'
+- Map146.rxdata : TypeError: class Tone needs to have method `_load'
+- Map147.rxdata : TypeError: class Tone needs to have method `_load'
+- Map148.rxdata : TypeError: class Tone needs to have method `_load'
+- Map149.rxdata : TypeError: class Tone needs to have method `_load'
+- Map150.rxdata : TypeError: class Tone needs to have method `_load'
+- Map151.rxdata : TypeError: class Tone needs to have method `_load'
+- Map152.rxdata : TypeError: class Tone needs to have method `_load'
+- Map153.rxdata : TypeError: class Tone needs to have method `_load'
+- Map154.rxdata : TypeError: class Tone needs to have method `_load'
+- Map155.rxdata : TypeError: class Tone needs to have method `_load'
+- Map156.rxdata : TypeError: class Tone needs to have method `_load'
+- Map157.rxdata : TypeError: class Tone needs to have method `_load'
+- Map158.rxdata : TypeError: class Tone needs to have method `_load'
+- Map159.rxdata : TypeError: class Tone needs to have method `_load'
+- Map160.rxdata : TypeError: class Tone needs to have method `_load'
+- Map161.rxdata : TypeError: class Tone needs to have method `_load'
+- Map162.rxdata : TypeError: class Tone needs to have method `_load'
+- Map163.rxdata : TypeError: class Tone needs to have method `_load'
+- Map164.rxdata : TypeError: class Tone needs to have method `_load'
+- Map165.rxdata : TypeError: class Tone needs to have method `_load'
+- Map166.rxdata : TypeError: class Tone needs to have method `_load'
+- Map167.rxdata : TypeError: class Tone needs to have method `_load'
+- Map168.rxdata : TypeError: class Tone needs to have method `_load'
+- Map169.rxdata : TypeError: class Tone needs to have method `_load'
+- Map170.rxdata : TypeError: class Tone needs to have method `_load'
+- Map171.rxdata : TypeError: class Tone needs to have method `_load'
+- Map172.rxdata : TypeError: class Tone needs to have method `_load'
+- Map173.rxdata : TypeError: class Tone needs to have method `_load'
+- Map174.rxdata : TypeError: class Tone needs to have method `_load'
+- Map175.rxdata : TypeError: class Tone needs to have method `_load'
+- Map176.rxdata : TypeError: class Tone needs to have method `_load'
+- Map177.rxdata : TypeError: class Tone needs to have method `_load'
+- Map178.rxdata : TypeError: class Tone needs to have method `_load'
+- Map179.rxdata : TypeError: class Tone needs to have method `_load'
+- Map180.rxdata : TypeError: class Tone needs to have method `_load'
+- Map181.rxdata : TypeError: class Tone needs to have method `_load'
+- Map182.rxdata : TypeError: class Tone needs to have method `_load'
+- Map183.rxdata : TypeError: class Tone needs to have method `_load'
+- Map184.rxdata : TypeError: class Tone needs to have method `_load'
+- Map185.rxdata : TypeError: class Tone needs to have method `_load'
+- Map186.rxdata : TypeError: class Tone needs to have method `_load'
+- Map187.rxdata : TypeError: class Tone needs to have method `_load'
+- Map188.rxdata : TypeError: class Tone needs to have method `_load'
+- Map189.rxdata : TypeError: class Tone needs to have method `_load'
+- Map190.rxdata : TypeError: class Tone needs to have method `_load'
+- Map191.rxdata : TypeError: class Tone needs to have method `_load'
+- Map192.rxdata : TypeError: class Tone needs to have method `_load'
+- Map193.rxdata : TypeError: class Tone needs to have method `_load'
+- Map194.rxdata : TypeError: class Tone needs to have method `_load'
+- Map195.rxdata : TypeError: class Tone needs to have method `_load'
+- Map196.rxdata : TypeError: class Tone needs to have method `_load'
+- Map197.rxdata : TypeError: class Tone needs to have method `_load'
+- Map198.rxdata : TypeError: class Tone needs to have method `_load'
+- Map199.rxdata : TypeError: class Tone needs to have method `_load'
+- Map200.rxdata : TypeError: class Tone needs to have method `_load'
+- Map201.rxdata : TypeError: class Tone needs to have method `_load'
+- Map202.rxdata : TypeError: class Tone needs to have method `_load'
+- Map203.rxdata : TypeError: class Tone needs to have method `_load'
+- Map204.rxdata : TypeError: class Tone needs to have method `_load'
+- Map205.rxdata : TypeError: class Tone needs to have method `_load'
+- Map206.rxdata : TypeError: class Tone needs to have method `_load'
+- Map207.rxdata : TypeError: class Tone needs to have method `_load'
+- Map208.rxdata : TypeError: class Tone needs to have method `_load'
+- Map209.rxdata : TypeError: class Tone needs to have method `_load'
+- Map211.rxdata : TypeError: class Tone needs to have method `_load'
+- Map212.rxdata : TypeError: class Tone needs to have method `_load'
+- Map213.rxdata : TypeError: class Tone needs to have method `_load'
+- Map214.rxdata : TypeError: class Tone needs to have method `_load'
+- Map215.rxdata : TypeError: class Tone needs to have method `_load'
+- Map216.rxdata : TypeError: class Tone needs to have method `_load'
+- Map217.rxdata : TypeError: class Tone needs to have method `_load'
+- Map218.rxdata : TypeError: class Tone needs to have method `_load'
+- Map219.rxdata : TypeError: class Tone needs to have method `_load'
+- Map220.rxdata : TypeError: class Tone needs to have method `_load'
+- Map221.rxdata : TypeError: class Tone needs to have method `_load'
+- Map222.rxdata : TypeError: class Tone needs to have method `_load'
+- Map223.rxdata : TypeError: class Tone needs to have method `_load'
+- Map224.rxdata : TypeError: class Tone needs to have method `_load'
+- Map225.rxdata : TypeError: class Tone needs to have method `_load'
+- Map226.rxdata : TypeError: class Color needs to have method `_load'
+- Map227.rxdata : TypeError: class Tone needs to have method `_load'
+- Map228.rxdata : TypeError: class Tone needs to have method `_load'
+- Map229.rxdata : TypeError: class Tone needs to have method `_load'
+- Map230.rxdata : TypeError: class Tone needs to have method `_load'
+- Map231.rxdata : TypeError: class Tone needs to have method `_load'
+- Map232.rxdata : TypeError: class Tone needs to have method `_load'
+- Map233.rxdata : TypeError: class Tone needs to have method `_load'
+- Map234.rxdata : TypeError: class Tone needs to have method `_load'
+- Map235.rxdata : TypeError: class Tone needs to have method `_load'
+- Map236.rxdata : TypeError: class Tone needs to have method `_load'
+- Map237.rxdata : TypeError: class Tone needs to have method `_load'
+- Map238.rxdata : TypeError: class Tone needs to have method `_load'
+- Map239.rxdata : TypeError: class Tone needs to have method `_load'
+- Map240.rxdata : TypeError: class Tone needs to have method `_load'
+- Map241.rxdata : TypeError: class Tone needs to have method `_load'
+- Map242.rxdata : TypeError: class Tone needs to have method `_load'
+- Map243.rxdata : TypeError: class Tone needs to have method `_load'
+- Map244.rxdata : TypeError: class Tone needs to have method `_load'
+- Map245.rxdata : TypeError: class Tone needs to have method `_load'
+- Map246.rxdata : TypeError: class Tone needs to have method `_load'
+- Map247.rxdata : TypeError: class Tone needs to have method `_load'
+- Map248.rxdata : TypeError: class Tone needs to have method `_load'
+- Map249.rxdata : TypeError: class Tone needs to have method `_load'
+- Map250.rxdata : TypeError: class Tone needs to have method `_load'
+- Map251.rxdata : TypeError: class Tone needs to have method `_load'
+- Map252.rxdata : TypeError: class Color needs to have method `_load'
+- Map253.rxdata : TypeError: class Tone needs to have method `_load'
+- Map254.rxdata : TypeError: class Tone needs to have method `_load'
+- Map255.rxdata : TypeError: class Tone needs to have method `_load'
+- Map256.rxdata : TypeError: class Tone needs to have method `_load'
+- Map257.rxdata : TypeError: class Tone needs to have method `_load'
+- Map258.rxdata : TypeError: class Tone needs to have method `_load'
+- Map259.rxdata : TypeError: class Tone needs to have method `_load'
+- Map260.rxdata : TypeError: class Tone needs to have method `_load'
+- Map261.rxdata : TypeError: class Tone needs to have method `_load'
+- Map262.rxdata : TypeError: class Tone needs to have method `_load'
+- Map263.rxdata : TypeError: class Tone needs to have method `_load'
+- Map264.rxdata : TypeError: class Tone needs to have method `_load'
+- Map265.rxdata : TypeError: class Tone needs to have method `_load'
+- Map266.rxdata : TypeError: class Tone needs to have method `_load'
+- Map267.rxdata : TypeError: class Tone needs to have method `_load'
+- Map268.rxdata : TypeError: class Tone needs to have method `_load'
+- Map269.rxdata : TypeError: class Tone needs to have method `_load'
+- Map270.rxdata : TypeError: class Tone needs to have method `_load'
+- Map271.rxdata : TypeError: class Tone needs to have method `_load'
+- Map272.rxdata : TypeError: class Tone needs to have method `_load'
+- Map273.rxdata : TypeError: class Tone needs to have method `_load'
+- Map274.rxdata : TypeError: class Tone needs to have method `_load'
+- Map275.rxdata : TypeError: class Tone needs to have method `_load'
+- Map276.rxdata : TypeError: class Tone needs to have method `_load'
+- Map277.rxdata : TypeError: class Tone needs to have method `_load'
+- Map278.rxdata : TypeError: class Tone needs to have method `_load'
+- Map279.rxdata : TypeError: class Tone needs to have method `_load'
+- Map281.rxdata : TypeError: class Tone needs to have method `_load'
+- Map282.rxdata : TypeError: class Tone needs to have method `_load'
+- Map283.rxdata : TypeError: class Tone needs to have method `_load'
+- Map284.rxdata : TypeError: class Tone needs to have method `_load'
+- Map285.rxdata : TypeError: class Tone needs to have method `_load'
+- Map286.rxdata : TypeError: class Color needs to have method `_load'
+- Map287.rxdata : TypeError: class Color needs to have method `_load'
+- Map288.rxdata : TypeError: class Tone needs to have method `_load'
+- Map289.rxdata : TypeError: class Tone needs to have method `_load'
+- Map290.rxdata : TypeError: class Tone needs to have method `_load'
+- Map291.rxdata : TypeError: class Tone needs to have method `_load'
+- Map292.rxdata : TypeError: class Tone needs to have method `_load'
+- Map293.rxdata : TypeError: class Tone needs to have method `_load'
+- Map294.rxdata : TypeError: class Tone needs to have method `_load'
+- Map295.rxdata : TypeError: class Tone needs to have method `_load'
+- Map296.rxdata : TypeError: class Tone needs to have method `_load'
+- Map297.rxdata : TypeError: class Tone needs to have method `_load'
+- Map298.rxdata : TypeError: class Tone needs to have method `_load'
+- Map299.rxdata : TypeError: class Tone needs to have method `_load'
+- Map300.rxdata : TypeError: class Tone needs to have method `_load'
+- Map301.rxdata : TypeError: class Color needs to have method `_load'
+- Map302.rxdata : TypeError: class Tone needs to have method `_load'
+- Map303.rxdata : TypeError: class Tone needs to have method `_load'
+- Map304.rxdata : TypeError: class Tone needs to have method `_load'
+- Map305.rxdata : TypeError: class Tone needs to have method `_load'
+- Map306.rxdata : TypeError: class Tone needs to have method `_load'
+- Map307.rxdata : TypeError: class Tone needs to have method `_load'
+- Map308.rxdata : TypeError: class Tone needs to have method `_load'
+- Map309.rxdata : TypeError: class Tone needs to have method `_load'
+- Map310.rxdata : TypeError: class Tone needs to have method `_load'
+- Map311.rxdata : TypeError: class Tone needs to have method `_load'
+- Map312.rxdata : TypeError: class Tone needs to have method `_load'
+- Map313.rxdata : TypeError: class Tone needs to have method `_load'
+- Map314.rxdata : TypeError: class Tone needs to have method `_load'
+- Map315.rxdata : TypeError: class Tone needs to have method `_load'
+- Map316.rxdata : TypeError: class Tone needs to have method `_load'
+- Map317.rxdata : TypeError: class Color needs to have method `_load'
+- Map318.rxdata : TypeError: class Tone needs to have method `_load'
+- Map319.rxdata : TypeError: class Tone needs to have method `_load'
+- Map320.rxdata : TypeError: class Tone needs to have method `_load'
+- Map321.rxdata : TypeError: class Color needs to have method `_load'
+- Map322.rxdata : TypeError: class Tone needs to have method `_load'
+- Map323.rxdata : TypeError: class Tone needs to have method `_load'
+- Map324.rxdata : TypeError: class Tone needs to have method `_load'
+- Map325.rxdata : TypeError: class Tone needs to have method `_load'
+- Map326.rxdata : TypeError: class Tone needs to have method `_load'
+- Map327.rxdata : TypeError: class Tone needs to have method `_load'
+- Map328.rxdata : TypeError: class Tone needs to have method `_load'
+- Map329.rxdata : TypeError: class Tone needs to have method `_load'
+- Map330.rxdata : TypeError: class Tone needs to have method `_load'
+- Map331.rxdata : TypeError: class Tone needs to have method `_load'
+- Map332.rxdata : TypeError: class Tone needs to have method `_load'
+- Map333.rxdata : TypeError: class Color needs to have method `_load'
+- Map334.rxdata : TypeError: class Tone needs to have method `_load'
+- Map335.rxdata : TypeError: class Tone needs to have method `_load'
+- Map336.rxdata : TypeError: class Tone needs to have method `_load'
+- Map337.rxdata : TypeError: class Tone needs to have method `_load'
+- Map338.rxdata : TypeError: class Tone needs to have method `_load'
+- Map339.rxdata : TypeError: class Tone needs to have method `_load'
+- Map340.rxdata : TypeError: class Tone needs to have method `_load'
+- Map341.rxdata : TypeError: class Tone needs to have method `_load'
+- Map342.rxdata : TypeError: class Tone needs to have method `_load'
+- Map343.rxdata : TypeError: class Tone needs to have method `_load'
+- Map344.rxdata : TypeError: class Tone needs to have method `_load'
+- Map345.rxdata : TypeError: class Tone needs to have method `_load'
+- Map346.rxdata : TypeError: class Tone needs to have method `_load'
+- Map347.rxdata : TypeError: class Tone needs to have method `_load'
+- Map348.rxdata : TypeError: class Tone needs to have method `_load'
+- Map349.rxdata : TypeError: class Tone needs to have method `_load'
+- Map350.rxdata : TypeError: class Tone needs to have method `_load'
+- Map351.rxdata : TypeError: class Tone needs to have method `_load'
+- Map352.rxdata : TypeError: class Tone needs to have method `_load'
+- Map353.rxdata : TypeError: class Tone needs to have method `_load'
+- Map354.rxdata : TypeError: class Tone needs to have method `_load'
+- Map355.rxdata : TypeError: class Color needs to have method `_load'
+- Map356.rxdata : TypeError: class Tone needs to have method `_load'
+- Map357.rxdata : TypeError: class Tone needs to have method `_load'
+- Map358.rxdata : TypeError: class Tone needs to have method `_load'
+- Map359.rxdata : TypeError: class Tone needs to have method `_load'
+- Map360.rxdata : TypeError: class Tone needs to have method `_load'
+- Map361.rxdata : TypeError: class Tone needs to have method `_load'
+- Map362.rxdata : TypeError: class Tone needs to have method `_load'
+- Map363.rxdata : TypeError: class Tone needs to have method `_load'
+- Map364.rxdata : TypeError: class Tone needs to have method `_load'
+- Map365.rxdata : TypeError: class Color needs to have method `_load'
+- Map366.rxdata : TypeError: class Color needs to have method `_load'
+- Map367.rxdata : TypeError: class Tone needs to have method `_load'
+- Map368.rxdata : TypeError: class Tone needs to have method `_load'
+- Map369.rxdata : TypeError: class Tone needs to have method `_load'
+- Map370.rxdata : TypeError: class Tone needs to have method `_load'
+- Map371.rxdata : TypeError: class Color needs to have method `_load'
+- Map372.rxdata : TypeError: class Tone needs to have method `_load'
+- Map373.rxdata : TypeError: class Tone needs to have method `_load'
+- Map374.rxdata : TypeError: class Tone needs to have method `_load'
+- Map375.rxdata : TypeError: class Tone needs to have method `_load'
+- Map376.rxdata : TypeError: class Tone needs to have method `_load'
+- Map377.rxdata : TypeError: class Tone needs to have method `_load'
+- Map378.rxdata : TypeError: class Tone needs to have method `_load'
+- Map379.rxdata : TypeError: class Tone needs to have method `_load'
+- Map380.rxdata : TypeError: class Tone needs to have method `_load'
+- Map381.rxdata : TypeError: class Tone needs to have method `_load'
+- Map382.rxdata : TypeError: class Tone needs to have method `_load'
+- Map383.rxdata : TypeError: class Tone needs to have method `_load'
+- Map384.rxdata : TypeError: class Tone needs to have method `_load'
+- Map385.rxdata : TypeError: class Tone needs to have method `_load'
+- Map386.rxdata : TypeError: class Tone needs to have method `_load'
+- Map387.rxdata : TypeError: class Tone needs to have method `_load'
+- Map388.rxdata : TypeError: class Tone needs to have method `_load'
+- Map389.rxdata : TypeError: class Tone needs to have method `_load'
+- Map390.rxdata : TypeError: class Color needs to have method `_load'
+- Map391.rxdata : TypeError: class Tone needs to have method `_load'
+- Map392.rxdata : TypeError: class Tone needs to have method `_load'
+- Map393.rxdata : TypeError: class Tone needs to have method `_load'
+- Map394.rxdata : TypeError: class Tone needs to have method `_load'
+- Map395.rxdata : TypeError: class Tone needs to have method `_load'
+- Map396.rxdata : TypeError: class Tone needs to have method `_load'
+- Map397.rxdata : TypeError: class Tone needs to have method `_load'
+- Map398.rxdata : TypeError: class Tone needs to have method `_load'
+- Map399.rxdata : TypeError: class Tone needs to have method `_load'
+- Map400.rxdata : TypeError: class Tone needs to have method `_load'
+- Map401.rxdata : TypeError: class Tone needs to have method `_load'
+- Map402.rxdata : TypeError: class Tone needs to have method `_load'
+- Map403.rxdata : TypeError: class Tone needs to have method `_load'
+- Map404.rxdata : TypeError: class Tone needs to have method `_load'
+- Map405.rxdata : TypeError: class Tone needs to have method `_load'
+- Map406.rxdata : TypeError: class Tone needs to have method `_load'
+- Map407.rxdata : TypeError: class Tone needs to have method `_load'
+- Map408.rxdata : TypeError: class Tone needs to have method `_load'
+- Map409.rxdata : TypeError: class Tone needs to have method `_load'
+- Map410.rxdata : TypeError: class Tone needs to have method `_load'
+- Map411.rxdata : TypeError: class Tone needs to have method `_load'
+- Map412.rxdata : TypeError: class Tone needs to have method `_load'
+- Map413.rxdata : TypeError: class Tone needs to have method `_load'
+- Map414.rxdata : TypeError: class Tone needs to have method `_load'
+- Map415.rxdata : TypeError: class Tone needs to have method `_load'
+- Map416.rxdata : TypeError: class Tone needs to have method `_load'
+- Map418.rxdata : TypeError: class Tone needs to have method `_load'
+- Map419.rxdata : TypeError: class Tone needs to have method `_load'
+- Map420.rxdata : TypeError: class Tone needs to have method `_load'
+- Map421.rxdata : TypeError: class Tone needs to have method `_load'
+- Map422.rxdata : TypeError: class Tone needs to have method `_load'
+- Map423.rxdata : TypeError: class Tone needs to have method `_load'
+- Map424.rxdata : TypeError: class Tone needs to have method `_load'
+- Map425.rxdata : TypeError: class Tone needs to have method `_load'
+- Map426.rxdata : TypeError: class Tone needs to have method `_load'
+- Map427.rxdata : TypeError: class Tone needs to have method `_load'
+- Map428.rxdata : TypeError: class Tone needs to have method `_load'
+- Map429.rxdata : TypeError: class Color needs to have method `_load'
+- Map430.rxdata : TypeError: class Tone needs to have method `_load'
+- Map431.rxdata : TypeError: class Tone needs to have method `_load'
+- Map432.rxdata : TypeError: class Tone needs to have method `_load'
+- Map433.rxdata : TypeError: class Tone needs to have method `_load'
+- Map434.rxdata : TypeError: class Tone needs to have method `_load'
+- Map437.rxdata : TypeError: class Tone needs to have method `_load'
+- Map438.rxdata : TypeError: class Tone needs to have method `_load'
+- Map439.rxdata : TypeError: class Tone needs to have method `_load'
+- Map440.rxdata : TypeError: class Tone needs to have method `_load'
+- Map441.rxdata : TypeError: class Tone needs to have method `_load'
+- Map442.rxdata : TypeError: class Tone needs to have method `_load'
+- Map443.rxdata : TypeError: class Tone needs to have method `_load'
+- Map444.rxdata : TypeError: class Tone needs to have method `_load'
+- Map445.rxdata : TypeError: class Tone needs to have method `_load'
+- Map446.rxdata : TypeError: class Tone needs to have method `_load'
+- Map447.rxdata : TypeError: class Tone needs to have method `_load'
+- Map449.rxdata : TypeError: class Tone needs to have method `_load'
+- Map450.rxdata : TypeError: class Tone needs to have method `_load'
+- Map451.rxdata : TypeError: class Tone needs to have method `_load'
+- Map452.rxdata : TypeError: class Tone needs to have method `_load'
+- Map453.rxdata : TypeError: class Tone needs to have method `_load'
+- Map454.rxdata : TypeError: class Tone needs to have method `_load'
+- Map455.rxdata : TypeError: class Tone needs to have method `_load'
+- Map456.rxdata : TypeError: class Tone needs to have method `_load'
+- Map457.rxdata : TypeError: class Tone needs to have method `_load'
+- Map458.rxdata : TypeError: class Tone needs to have method `_load'
+- Map459.rxdata : TypeError: class Tone needs to have method `_load'
+- Map460.rxdata : TypeError: class Tone needs to have method `_load'
+- Map461.rxdata : TypeError: class Tone needs to have method `_load'
+- Map462.rxdata : TypeError: class Tone needs to have method `_load'
+- Map463.rxdata : TypeError: class Tone needs to have method `_load'
+- Map464.rxdata : TypeError: class Color needs to have method `_load'
+- Map465.rxdata : TypeError: class Tone needs to have method `_load'
+- Map466.rxdata : TypeError: class Tone needs to have method `_load'
+- Map467.rxdata : TypeError: class Tone needs to have method `_load'
+- Map468.rxdata : TypeError: class Tone needs to have method `_load'
+- Map469.rxdata : TypeError: class Tone needs to have method `_load'
+- Map470.rxdata : Encoding::CompatibilityError: incompatible encoding regexp match (UTF-8 regexp with ASCII-8BIT string)
+- Map471.rxdata : TypeError: class Tone needs to have method `_load'
+- Map472.rxdata : TypeError: class Tone needs to have method `_load'
+- Map473.rxdata : TypeError: class Tone needs to have method `_load'
+- Map474.rxdata : TypeError: class Tone needs to have method `_load'
+- Map475.rxdata : TypeError: class Tone needs to have method `_load'
+- Map476.rxdata : TypeError: class Tone needs to have method `_load'
+- Map477.rxdata : TypeError: class Tone needs to have method `_load'
+- Map478.rxdata : TypeError: class Tone needs to have method `_load'
+- Map479.rxdata : TypeError: class Tone needs to have method `_load'
+- Map480.rxdata : TypeError: class Color needs to have method `_load'
+- Map481.rxdata : TypeError: class Tone needs to have method `_load'
+- Map482.rxdata : TypeError: class Tone needs to have method `_load'
+- Map483.rxdata : TypeError: class Tone needs to have method `_load'
+- Map484.rxdata : TypeError: class Tone needs to have method `_load'
+- Map485.rxdata : TypeError: class Tone needs to have method `_load'
+- Map486.rxdata : TypeError: class Tone needs to have method `_load'
+- Map487.rxdata : TypeError: class Tone needs to have method `_load'
+- Map488.rxdata : TypeError: class Tone needs to have method `_load'
+- Map490.rxdata : TypeError: class Tone needs to have method `_load'
+- Map491.rxdata : TypeError: class Tone needs to have method `_load'
+- Map492.rxdata : TypeError: class Tone needs to have method `_load'
+- Map493.rxdata : TypeError: class Tone needs to have method `_load'
+- Map494.rxdata : TypeError: class Tone needs to have method `_load'
+- Map495.rxdata : TypeError: class Tone needs to have method `_load'
+- Map496.rxdata : TypeError: class Color needs to have method `_load'
+- Map497.rxdata : TypeError: class Tone needs to have method `_load'
+- Map498.rxdata : TypeError: class Tone needs to have method `_load'
+- Map499.rxdata : TypeError: class Tone needs to have method `_load'
+- Map500.rxdata : TypeError: class Tone needs to have method `_load'
+- Map501.rxdata : TypeError: class Tone needs to have method `_load'
+- Map502.rxdata : TypeError: class Tone needs to have method `_load'
+- Map503.rxdata : TypeError: class Tone needs to have method `_load'
+- Map504.rxdata : TypeError: class Tone needs to have method `_load'
+- Map505.rxdata : TypeError: class Tone needs to have method `_load'
+- Map506.rxdata : TypeError: class Tone needs to have method `_load'
+- Map507.rxdata : TypeError: class Tone needs to have method `_load'
+- CommonEvents.rxdata : TypeError: class Color needs to have method `_load'
 
 ## Limites
 - Static extraction only; game events are not executed.

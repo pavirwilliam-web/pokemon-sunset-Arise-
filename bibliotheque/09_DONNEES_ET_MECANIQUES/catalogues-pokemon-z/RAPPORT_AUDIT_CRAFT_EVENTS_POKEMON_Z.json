@@ -3,2047 +3,2026 @@
   "map_files_found": 508,
   "common_events_found": true,
   "common_event_count": 0,
-  "matching_event_commands": 0,
+  "matching_event_commands": 1,
   "script_related_commands": 0,
   "records": [
-
+    {
+      "source_type": "map_event",
+      "source_file": "Map069.rxdata",
+      "map_id": 69,
+      "event_id": 29,
+      "event_name": "EV029",
+      "page_index": 1,
+      "command_index": 1,
+      "command_code": 355,
+      "text": "Kernel.pbItemBall(PBItems::POLVODEHUESO)",
+      "script_related": false
+    }
   ],
   "parse_errors": [
     {
       "file": "Map001.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map002.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map003.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map004.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map005.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map006.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map007.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map008.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map009.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map010.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map011.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map012.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map013.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map014.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map015.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map016.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map017.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map018.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map019.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map020.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map021.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map022.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map023.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map024.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map025.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map026.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map027.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map028.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map029.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map030.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map031.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map032.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map033.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map034.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map035.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map036.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map037.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map038.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map039.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map040.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map041.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map042.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map043.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map044.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map045.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map046.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map047.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map048.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map049.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map050.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map051.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map052.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map053.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map054.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map055.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map056.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map057.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map058.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map059.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map060.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map061.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map062.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map063.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map064.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map065.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map066.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map067.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map068.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map069.rxdata",
-      "error": "TypeError: class Table needs to have method `_load'"
+      "error": "Encoding::CompatibilityError: incompatible encoding regexp match (UTF-8 regexp with ASCII-8BIT string)"
     },
     {
       "file": "Map070.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map071.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map072.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map073.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map074.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map075.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map076.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map077.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map078.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map079.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map080.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map081.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map082.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map083.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map084.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map085.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map086.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map087.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map088.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map089.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map090.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map091.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map092.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map093.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map094.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map095.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map096.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map097.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map098.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map099.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map100.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map101.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map102.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map103.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map104.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map105.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map106.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map107.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map108.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map109.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map110.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map111.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map112.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map113.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map114.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map115.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map116.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map117.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map118.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map119.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map120.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map121.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map122.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map123.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map124.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map125.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map126.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map127.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map128.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map129.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map130.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map131.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map132.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map133.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map134.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map135.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map136.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map137.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map138.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map139.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map140.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map141.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map142.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map143.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map144.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map145.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map146.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map147.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map148.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map149.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map150.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map151.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map152.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map153.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map154.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map155.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map156.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map157.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map158.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map159.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map160.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map161.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map162.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map163.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map164.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map165.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map166.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map167.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map168.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map169.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map170.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map171.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map172.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map173.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map174.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map175.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map176.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map177.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map178.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map179.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map180.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map181.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map182.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map183.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map184.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map185.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map186.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map187.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map188.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map189.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map190.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map191.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map192.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map193.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map194.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map195.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map196.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map197.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map198.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map199.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map200.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map201.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map202.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map203.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map204.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map205.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map206.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map207.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map208.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map209.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
-    },
-    {
-      "file": "Map210.rxdata",
-      "error": "TypeError: class Table needs to have method `_load'"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map211.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map212.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map213.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map214.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map215.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map216.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map217.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map218.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map219.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map220.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map221.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map222.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map223.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map224.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map225.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map226.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map227.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map228.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map229.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map230.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map231.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map232.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map233.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map234.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map235.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map236.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map237.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map238.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map239.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map240.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map241.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map242.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map243.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map244.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map245.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map246.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map247.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map248.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map249.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map250.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map251.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map252.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map253.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map254.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map255.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map256.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map257.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map258.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map259.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map260.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map261.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map262.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map263.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map264.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map265.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map266.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map267.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map268.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map269.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map270.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map271.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map272.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map273.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map274.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map275.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map276.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map277.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map278.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map279.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
-    },
-    {
-      "file": "Map280.rxdata",
-      "error": "TypeError: class Table needs to have method `_load'"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map281.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map282.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map283.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map284.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map285.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map286.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map287.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map288.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map289.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map290.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map291.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map292.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map293.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map294.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map295.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map296.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map297.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map298.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map299.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map300.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map301.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map302.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map303.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map304.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map305.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map306.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map307.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map308.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map309.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map310.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map311.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map312.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map313.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map314.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map315.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map316.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map317.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map318.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map319.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map320.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map321.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map322.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map323.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map324.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map325.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map326.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map327.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map328.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map329.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map330.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map331.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map332.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map333.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map334.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map335.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map336.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map337.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map338.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map339.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map340.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map341.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map342.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map343.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map344.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map345.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map346.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map347.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map348.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map349.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map350.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map351.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map352.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map353.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map354.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map355.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map356.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map357.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map358.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map359.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map360.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map361.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map362.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map363.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map364.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map365.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map366.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map367.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map368.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map369.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map370.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map371.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map372.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map373.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map374.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map375.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map376.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map377.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map378.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map379.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map380.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map381.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map382.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map383.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map384.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map385.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map386.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map387.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map388.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map389.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map390.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map391.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map392.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map393.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map394.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map395.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map396.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map397.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map398.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map399.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map400.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map401.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map402.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map403.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map404.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map405.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map406.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map407.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map408.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map409.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map410.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map411.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map412.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map413.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map414.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map415.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map416.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
-    },
-    {
-      "file": "Map417.rxdata",
-      "error": "TypeError: class Table needs to have method `_load'"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map418.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map419.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map420.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map421.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map422.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map423.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map424.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map425.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map426.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map427.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map428.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map429.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map430.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map431.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map432.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map433.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map434.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
-    },
-    {
-      "file": "Map435.rxdata",
-      "error": "TypeError: class Table needs to have method `_load'"
-    },
-    {
-      "file": "Map436.rxdata",
-      "error": "TypeError: class Table needs to have method `_load'"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map437.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map438.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map439.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map440.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map441.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map442.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map443.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map444.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map445.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map446.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map447.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
-    },
-    {
-      "file": "Map448.rxdata",
-      "error": "TypeError: class Table needs to have method `_load'"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map449.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map450.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map451.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map452.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map453.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map454.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map455.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map456.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map457.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map458.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map459.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map460.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map461.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map462.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map463.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map464.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map465.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map466.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map467.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map468.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map469.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map470.rxdata",
-      "error": "TypeError: class Table needs to have method `_load'"
+      "error": "Encoding::CompatibilityError: incompatible encoding regexp match (UTF-8 regexp with ASCII-8BIT string)"
     },
     {
       "file": "Map471.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map472.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map473.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map474.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map475.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map476.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map477.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map478.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map479.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map480.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map481.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map482.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map483.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map484.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map485.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map486.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map487.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map488.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
-    },
-    {
-      "file": "Map489.rxdata",
-      "error": "TypeError: class Table needs to have method `_load'"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map490.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map491.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map492.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map493.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map494.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map495.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map496.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     },
     {
       "file": "Map497.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map498.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map499.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map500.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map501.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map502.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map503.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map504.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map505.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map506.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "Map507.rxdata",
-      "error": "ArgumentError: undefined class/module Tone"
-    },
-    {
-      "file": "MapInfos.rxdata",
-      "error": "ArgumentError: undefined class/module RPG::MapInfo"
+      "error": "TypeError: class Tone needs to have method `_load'"
     },
     {
       "file": "CommonEvents.rxdata",
-      "error": "ArgumentError: undefined class/module Color"
+      "error": "TypeError: class Color needs to have method `_load'"
     }
   ],
   "limitations": [
