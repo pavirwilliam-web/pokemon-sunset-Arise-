@@ -1,76 +1,64 @@
 # Classement des environnements de combat — Pokémon Sunset Arise
 
-> **Mise à jour du 24 décembre 2026 — classement physique :** les environnements de combat ne sont pas des ressources d'interface. Les copies binaires ont été retirées de `03_INTERFACE/fichiers/` et leur emplacement canonique est désormais `bibliotheque/04_TILESETS/fichiers/environnements-combat/`. Le lot retenu comprend **401 fichiers** : 149 Pokémon Z, 154 Re:Union DX Essentials et 98 PNG EBDX. Le seul fichier supplémentaire du relevé historique de 402 entrées est `Test.gif`, exclu comme animation de test. Le manifeste faisant foi est [`04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json`](../../../04_TILESETS/ENVIRONNEMENTS_COMBAT_IMPORT.json). Ce dossier conserve les anciens rapports comme historique ; il ne contient plus les copies physiques actives.
-
-Date : 23 décembre 2026
+> **Mise à jour du 24 décembre 2026 :** les fonds, plateformes, sols et éléments de décor de combat sont classés dans `bibliotheque/04_TILESETS/`, pas dans la bibliothèque Interface. Le lot physique retenu contient **401 fichiers** : 149 Pokémon Z, 154 Re:Union DX Essentials et 98 PNG EBDX. L'ancien total de 402 comptait aussi `Test.gif`, une animation de test exclue. Le manifeste faisant foi est [`ENVIRONNEMENTS_COMBAT_IMPORT.json`](../ENVIRONNEMENTS_COMBAT_IMPORT.json).
 
 ## Règle de classement
 
-Les fonds de combat, plateformes/sols des Pokémon, arrière-plans de scène et éléments de décor de combat constituent une catégorie séparée des interfaces de menus.
+Les fonds de combat, plateformes/sols Pokémon, arrière-plans de scène et éléments de décor de combat constituent une catégorie distincte des interfaces de menus. Ils restent dans `04_TILESETS/fichiers/environnements-combat/`.
 
-Ils ne doivent pas être mélangés avec :
-- sacs, équipes, PC/stockage et résumés ;
-- fenêtres de dialogue et Windowskins ;
-- icônes de navigation et icônes d'objets ;
-- transitions de menus et éléments de pause.
+Ne pas les mélanger avec les sacs, équipes, PC/stockage, fenêtres de dialogue, Windowskins, icônes de navigation, icônes d'objets, transitions de menus ou éléments de pause.
 
-## Sources déjà présentes dans le dépôt
+## Sources et décomptes physiques
 
 ### Pokémon Z
 
-Source : `assets/pokemon-z/interface/Battlebacks/`
+Source originale : `assets/pokemon-z/interface/Battlebacks/`  
+Bibliothèque : `fichiers/environnements-combat/pokemon-z/`  
+**149 fichiers** : arrière-plans `battlebg*.png`, plateformes joueur `playerbase*.png` et plateformes adversaire `enemybase*.png`.
 
-Inventaire du dépôt : 149 entrées dans ce dossier (fichiers et répertoires).
-
-Familles reconnues par nom :
-- `battlebg*.png` : arrière-plans de combat ;
-- `playerbase*.png` : plateformes/sols côté joueur ;
-- `enemybase*.png` : plateformes/sols côté adversaire.
-
-Conserver les fonds et leurs deux plateformes comme un ensemble cohérent lorsqu'ils partagent le même suffixe. Ne pas dissocier les bases de leur fond sans vérifier le rendu.
+La matrice de noms relève 50 clés de terrain : 50 fonds, 50 plateformes joueur et 49 plateformes adversaire. La seule clé sans paire complète dans la source est `Molino`, pour laquelle `enemybaseMolino.png` est absent. Aucun faux fichier n'a été créé.
 
 ### Pokémon Re:Union DX — Battlebacks Essentials
 
-Source : `assets/reunion-dx/library/Graphics/Battlebacks/`
+Source originale : `assets/reunion-dx/library/Graphics/Battlebacks/`  
+Bibliothèque : `fichiers/environnements-combat/reunion-dx/Battlebacks/`  
+**154 fichiers** retenus hors du sous-dossier `unused/`.
 
-Inventaire du dépôt : 201 entrées dans ce dossier (fichiers et répertoires).
+Familles reconnues par nom :
+- `*_bg.png` : fonds ;
+- `*_base0.png` et `*_base1.png` : couches de plateforme/sol ;
+- `*_message.png` : panneaux associés aux messages de combat.
 
-Familles reconnues :
-- `*_bg.png` : arrière-plans ;
-- `*_base0.png` et `*_base1.png` : sols/plateformes de combat ;
-- `*_message.png` : fonds associés aux messages de combat, à traiter séparément des fonds de scène.
-
-Plusieurs variantes environnementales existent : terrain, forêt, grotte, ville, intérieur, neige, eau, sable, roche, etc., parfois avec versions jour/soir/nuit.
+Les variantes environnementales comprennent notamment terrain, forêt, grotte, ville, intérieur, neige, eau, sable et roche, avec certaines variantes jour/soir/nuit. Les groupes partiels sont conservés tels quels : ils ne constituent pas automatiquement des erreurs ou des fichiers manquants.
 
 ### Pokémon Re:Union DX — EBDX
 
-Source : `assets/reunion-dx/library/Graphics/EBDX/Battlebacks/`
+Source originale : `assets/reunion-dx/library/Graphics/EBDX/Battlebacks/`  
+Bibliothèque : `fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/`  
+**98 PNG retenus** :
+- `base/` : 4 textures ;
+- `battlebg/` : 25 fonds PNG ;
+- `elements/` : 69 éléments de décor et d'effets.
 
-Inventaire du dépôt : 102 entrées dans ce dossier (fichiers et répertoires).
+Le fichier `Test.gif` reste dans la source originale et est exclu de la bibliothèque, car il s'agit d'une animation de test.
 
-Sous-familles :
-- `base/` : textures et sols de plateformes ;
-- `battlebg/` : arrière-plans de scène ;
-- `elements/` : éléments de décor et effets de scène.
+## Ressource spéciale — Teracristal.png
 
-`battlebg/Teracristal.png` est conservé dans la bibliothèque comme référence visuelle pour les futurs antres de Méga Férox, inspirés des antres de Zelda. L'original doit rester intact ; toute adaptation sera réalisée sur une copie distincte, renommée selon l'univers de Sunset Arise. Cette conservation comme ressource de référence ne signifie pas que la Téracristallisation est réintroduite dans les mécaniques du jeu. Les autres ressources restent classées comme références/candidates, sans sélection active à ce stade.
+`battlebg/Teracristal.png` est **conservé dans la bibliothèque** comme référence visuelle pour les futurs antres de Méga Férox, avec une inspiration de grottes/antres de Zelda. L'original doit rester intact ; toute adaptation se fera sur une copie dédiée. Sa présence dans la bibliothèque ne signifie pas que la mécanique de Téracristallisation est retenue dans Sunset Arise.
 
-## Politique d'intégration
+## Provenance et intégrité
 
-1. Conserver les sources originales à leur emplacement actuel.
-2. Créer une sélection dédiée dans la bibliothèque : `03_INTERFACE/ENVIRONNEMENTS_COMBAT/`.
-3. Référencer séparément les fonds, les plateformes joueur/adversaire, les sols et les éléments de décor.
-4. Préserver les variantes jour/soir/nuit et les correspondances fond/plateformes.
-5. Ne pas mélanger ces ressources avec la migration Pokémon Royal des menus.
-6. Adapter les images au futur moteur (dimensions, découpage, échelle, positionnement, transparence et format) dans une copie de travail ; ne pas modifier les originaux.
-7. Avant activation, vérifier les licences/autorisations et réaliser des tests de composition avec les sprites de combat de Sunset Arise.
+Le manifeste physique donne, pour chacun des 401 fichiers, son chemin source, son chemin de bibliothèque, sa taille, son SHA Git et sa classification. Le contrôle des cinq dossiers de destination a confirmé :
+- 401 entrées dans le manifeste ;
+- 401 fichiers physiques ;
+- aucun fichier manquant ou supplémentaire ;
+- aucune divergence de taille ;
+- aucune divergence de SHA Git.
 
-## Relation avec Pokémon Royal
+Les sources originales sous `assets/` n'ont pas été modifiées.
 
-Pokémon Royal reste la source prioritaire pour les composants d'interface générale : fenêtres, icônes, éléments de menu, transitions et images UI, après sélection et adaptation.
+## Statut des travaux
 
-Les fonds de combat et plateformes ne sont pas à prendre dans Royal pour remplacer les deux ensembles dédiés ci-dessus, sauf ressource exceptionnelle explicitement sélectionnée ultérieurement.
+La phase actuelle consiste à remplir la bibliothèque et à conserver les références de provenance et de classement. La sélection artistique finale, les compositions, les règles de chargement, les adaptations et l'intégration moteur sont différées jusqu'à ce que la bibliothèque soit suffisamment complète et que les dossiers soient repris un par un.
 
-## Note sur le moteur
-
-La bibliothèque est indépendante du moteur. Les ressources de ces trois sources peuvent être adaptées au projet web/mobile, même si leurs formats et conventions proviennent de RPG Maker XP / Essentials / EBDX. La compatibilité doit être obtenue par conversion et adaptation, pas supposée native.
+Les anciennes études techniques/Phaser sont conservées sous [`archives/ETUDES_TECHNIQUES_DIFFEREES/`](archives/ETUDES_TECHNIQUES_DIFFEREES/) ; elles ne constituent pas des tâches actives.
