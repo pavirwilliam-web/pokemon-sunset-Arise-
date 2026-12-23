@@ -34,6 +34,7 @@ Le dossier EBDX `battlebg/` contient 25 PNG retenus, dont `Teracristal.png`, plu
 - [Matrice des noms et groupes de fichiers](MATRICE_COMPOSITIONS_REUNION_Z.md).
 - [Index des sources et règles de classement](INDEX_SOURCES_ET_REGLES.md).
 - [Audits techniques des fichiers](AUDIT_TECHNIQUE_Z_REUNION_IMAGES.md) et [EBDX](AUDIT_TECHNIQUE_EBDX_IMAGES.md).
+- [Études techniques/Phaser différées](archives/ETUDES_TECHNIQUES_DIFFEREES/).
 
 ## Éléments non terminés dans la bibliothèque
 
