@@ -130,7 +130,7 @@ jobs:
                "Six bruitages CC0 d'interface/combat, trois effets originaux, sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds, 51 effets Kenney UI Audio et 100 effets Kenney Interface Sounds CC0."),
               ("Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 sont désormais intégrés.",
                "Musiques toujours en attente des sources prévues ; sept boucles d’ambiance CC0, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 151 effets Kenney UI CC0 sont désormais intégrés."),
-              ("Sept boucles d’ambiance et 51 effets Kenney RPG Audio CC0 intégrés ; autres besoins à compléter",
+              ("Sept boucles d’ambiance, 51 effets Kenney RPG Audio et 130 effets Kenney Impact Sounds CC0 intégrés ; autres besoins à compléter",
                "Sept boucles d’ambiance, 51 effets Kenney RPG Audio, 130 effets Kenney Impact Sounds et 151 effets Kenney UI CC0 intégrés ; autres besoins à compléter"),
           ]
           for old, new in replacements:
