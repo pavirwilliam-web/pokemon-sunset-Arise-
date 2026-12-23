@@ -15,7 +15,7 @@ Statut : inventaire et échantillonnage visuel ; aucune ressource n'est promue c
 
 Ces quatre fichiers sont des textures de surface, pas des fonds de scène autonomes. Les essais Phaser devront vérifier le raccord des bords, le tiling, l'échelle et l'absence de couture.
 
-## 2. Dossier `Battlebacks/battlebg/` — 24 fonds PNG
+## 2. Dossier `Battlebacks/battlebg/` — 25 fonds PNG retenus
 
 Les aperçus des 24 fonds PNG montrent majoritairement des scènes complètes en perspective, avec un rendu lissé/3D. Ils ne correspondent pas directement à la direction pixel-art Rouge/Bleu du projet. Ils restent des références/candidats, pas des choix actifs.
 
@@ -46,7 +46,7 @@ Les aperçus des 24 fonds PNG montrent majoritairement des scènes complètes en
 | `Underwater.png` | Fond sous-marin profond | Sous-marin |
 | `Water.png` | Surface d'eau et rochers | Eau / côte ou zone aquatique |
 
-`Teracristal.png` est conservé hors de ce lot des 24 fonds actifs : il reste une référence spéciale pour les futurs antres de Méga Férox. `Test.gif` reste `review_only` et n'est pas compté parmi les 24 PNG.
+`Teracristal.png` fait partie des 25 PNG copiés : il reste une référence spéciale pour les futurs antres de Méga Férox. `Test.gif` reste dans la source originale, classé comme fichier de test, et n'est pas importé dans la bibliothèque.
 
 ## 3. Dossier `Battlebacks/elements/` — 69 fichiers
 
@@ -102,15 +102,11 @@ Les fichiers `matrix-27.png` et `starfield-39.png` sont particulièrement volumi
 - Les éléments doivent être séparés par fonction et non empilés automatiquement : décor, météo, lumière, ombre, premier plan, animation et interface restent des couches distinctes.
 - Les ressources spéciales `Teracristal.png`, `Test.gif`, `deltarune.png` et les grandes textures d'effet ne sont pas des choix actifs de décor de combat.
 
-## 5. Prochaine étape technique
+## 5. Travaux différés
 
-1. Lire les scripts/configurations EBDX d'origine pour identifier les dépendances exactes de chaque fond et de chaque élément.
-2. Vérifier les dimensions, modes couleur, transparence et éventuelles animations des 69 éléments.
-3. Créer une planche de contact complète avec fond contrasté pour tous les éléments transparents.
-4. Proposer quelques compositions candidates (plaine, forêt, grotte, neige, eau, intérieur) en séparant fond, sol, plateformes et décor.
-5. Comparer ces compositions aux ressources Pokémon Z et Re:Union DX Essentials avant de choisir une direction visuelle.
+L'identification détaillée des dépendances EBDX, l'analyse individuelle des transparences/animations, les planches de contact supplémentaires et toute étude de composition sont reportées. Elles ne font pas partie de la phase actuelle de remplissage de la bibliothèque.
 
-Les originaux restent intacts. Aucun fichier de ce dossier n'est encore déclaré prêt à être chargé dans le jeu.
+Les 98 fichiers EBDX sont classés et conservés dans `bibliotheque/04_TILESETS/fichiers/environnements-combat/reunion-dx/EBDX/Battlebacks/`. Les originaux restent intacts ; aucune composition ni ressource prête à charger dans le jeu n'est déclarée à ce stade.
 
 
 ## 6. Dépendances du moteur source : limite documentaire
