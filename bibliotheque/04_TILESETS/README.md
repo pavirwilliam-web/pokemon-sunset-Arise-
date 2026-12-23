@@ -7,7 +7,8 @@ Emplacement réservé aux ressources de cette catégorie. Déposer uniquement le
 
 Les fonds et sols de combat sont classés séparément des tilesets de monde et des effets visuels :
 
-- [Collection des 401 fonds et sols de combat](fichiers/environnements-combat/README.md)
+- [Collection physique des 401 fonds et sols de combat](fichiers/environnements-combat/README.md)
+- [Dossier documentaire, inventaire et audits](ENVIRONNEMENTS_COMBAT/README.md)
 - [Manifeste physique détaillé](ENVIRONNEMENTS_COMBAT_IMPORT.json)
 
 Le lot importé comprend 149 fichiers Pokémon Z, 154 Battlebacks Re:Union DX hors `unused/`, et 98 PNG EBDX Battlebacks. Le GIF `Test.gif` reste hors bibliothèque comme fichier de test. Les originaux sont conservés sous `assets/`.
