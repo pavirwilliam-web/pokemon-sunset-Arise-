@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Import authorized Gen 9 PC/party icons from a pinned GameDataPacks revision."""
+# Also mirror every validated icon into the central Pokémon asset library.
 from __future__ import annotations
 import hashlib, struct, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
