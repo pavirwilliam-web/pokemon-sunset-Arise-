@@ -101,3 +101,30 @@ Contrôle effectué sur cinq instants de lecture pour les variantes face/dos et 
 - Les variantes face de 992 et 1008 ainsi que les variantes dos de 1024 ne montrent pas de problème évident sur les échantillons examinés.
 - Les variantes dos de 992 et 1008, et la face de 1024, restent **à vérifier en lecture continue** avant intégration.
 - Ce contrôle ne couvre pas encore toutes les espèces de la sélection : les 11 autres espèces restent à examiner visuellement.
+
+
+## Contrôle humain des 11 autres espèces — échantillons de lecture
+
+Contrôle complémentaire des espèces 990, 991, 993, 994, 995, 1006, 1010, 1017, 1022, 1023 et 1025. Cinq instants (0, 25, 50, 75 et 100 % de la planche animée) ont été comparés pour les quatre variantes de chaque espèce. Ce contrôle reste un tri par échantillons et ne remplace pas une lecture humaine image par image.
+
+### Observations
+
+- **990 — face :** mouvement globalement cohérent, mais la pose devient très ramassée/enroulée sur l'échantillon à 75 %, puis revient à la pose habituelle. À vérifier en lecture continue pour confirmer que la transition est volontaire et fluide. **Dos :** stable sur les cinq échantillons.
+- **991 — face et dos :** poses et cadrages cohérents ; aucune anomalie évidente sur les échantillons.
+- **993 — face :** assombrissement très marqué à l'échantillon médian, visible en normal et shiny, puis retour à la palette habituelle. À vérifier en lecture continue (effet d'animation possible, mais transition de palette à confirmer). **Dos :** stable.
+- **994 — face :** stable. **Dos :** variation de pose au milieu de la séquence, sans perte évidente de silhouette ni de cadrage ; semble compatible avec une animation normale, à confirmer en lecture continue.
+- **995 — face et dos :** mouvement et cadrage cohérents ; aucune anomalie évidente sur les échantillons.
+- **1006 — face et dos :** mouvement discret et cadrage cohérent ; aucune anomalie évidente.
+- **1010 — face :** légère variation de luminosité/palette sur l'échantillon à 75 %, visible en normal et shiny ; à revoir en lecture continue. **Dos :** stable.
+- **1017 — face et dos :** cadrage cohérent ; aucune anomalie évidente sur les échantillons.
+- **1022 — face et dos :** poses et cadrages cohérents ; aucune anomalie évidente.
+- **1023 — face et dos :** animation discrète et cadrage cohérent ; aucune anomalie évidente.
+- **1025 — face :** changements de silhouette très marqués entre les échantillons (forme compacte, silhouette à appendices déployés, puis forme compacte), en normal et shiny. Cela peut être un mouvement de transformation volontaire, mais doit être vérifié en lecture continue avant validation. **Dos :** stable.
+
+### Bilan consolidé du tri humain
+
+- Les 14 espèces ont maintenant toutes fait l'objet d'un premier contrôle visuel par échantillons, sur les quatre variantes.
+- **À revoir en lecture continue :** 992 dos, 1008 dos, 1024 face (contrôle précédent) ; 990 face, 993 face, 1010 face et 1025 face (présent contrôle).
+- Les autres variantes examinées ne montrent pas de défaut évident sur les échantillons. Cela ne vaut pas validation définitive de leur fluidité ni de leur boucle.
+- Aucun GIF source n'a été supprimé, remplacé, modifié ou recompressé.
+- **Statut global :** 56/56 techniquement lisibles et contrôlées par échantillons ; intégration définitive toujours en attente de la vérification continue des sept points signalés et du test de cadrage dans une scène de combat.
