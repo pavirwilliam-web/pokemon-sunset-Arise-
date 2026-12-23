@@ -93,13 +93,30 @@ jobs:
                   dst.write(block)
           print(f"Archive interne copiée: {matches[0]} ({target.stat().st_size} octets)")
           PY
-          curl --fail --location --retry 3 "https://github.com/uuksu/RPGMakerDecrypter/releases/download/v3.0.4/RPGMakerDecrypter-cli" -o /tmp/pokemon-royal/RPGMakerDecrypter-cli
-          chmod +x /tmp/pokemon-royal/RPGMakerDecrypter-cli
-          /tmp/pokemon-royal/RPGMakerDecrypter-cli /tmp/pokemon-royal/package/Game.rgssad --reconstruct-project --output /tmp/pokemon-royal/decrypted-project
-          echo '--- Répertoires extraits (diagnostic) ---'
-          find /tmp/pokemon-royal -maxdepth 4 -type d | head -120
-          echo '--- Premiers fichiers extraits (diagnostic) ---'
-          find /tmp/pokemon-royal -type f | head -80
+          git clone --depth 1 --branch v3.0.4 https://github.com/uuksu/RPGMakerDecrypter.git /tmp/pokemon-royal/decrypter-source
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("/tmp/pokemon-royal/decrypter-source/RPGMakerDecrypter.RGSSAD/ArchiveFileNameUtils.cs")
+          s=p.read_text(encoding="utf-8-sig")
+          old="return name.Split('\\\\');"
+          new="return name.Replace('/', '\\\\').Split('\\\\');"
+          if old not in s:
+              raise SystemExit("Patch du séparateur de chemins non applicable; arrêt sans extraction.")
+          p.write_text(s.replace(old,new),encoding="utf-8")
+          print("Correctif appliqué: séparateurs / et \\ reconnus.")
+          PY
+          dotnet publish /tmp/pokemon-royal/decrypter-source/RPGMakerDecrypter.Cli/RPGMakerDecrypter.Cli.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o /tmp/pokemon-royal/decrypter-tool
+          chmod +x /tmp/pokemon-royal/decrypter-tool/RPGMakerDecrypter-cli
+          /tmp/pokemon-royal/decrypter-tool/RPGMakerDecrypter-cli /tmp/pokemon-royal/package/Game.rgssad --reconstruct-project --output /tmp/pokemon-royal/decrypted-project
+          python - <<'PY'
+          from pathlib import Path
+          root=Path("/tmp/pokemon-royal/decrypted-project")
+          files=[p for p in root.rglob("*") if p.is_file()]
+          print(f"Fichiers déchiffrés avec arborescence restaurée: {len(files)}")
+          print("Dossiers Graphics:", [str(p.relative_to(root)) for p in root.rglob("*") if p.is_dir() and p.name.lower()=="graphics"][:10])
+          print("Exemples:", [str(p.relative_to(root)) for p in files[:25]])
+          if not files: raise SystemExit("Le déchiffrement n'a produit aucun fichier.")
+          PY
 
       - name: Extract and catalogue interface resources
         run: |
