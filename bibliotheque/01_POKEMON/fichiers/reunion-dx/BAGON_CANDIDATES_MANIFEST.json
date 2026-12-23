@@ -1,0 +1,50 @@
+{
+  "source": "assets/reunion-dx/staging/IMPORT_MANIFEST.json",
+  "source_policy": "Re:Union DX owner permission recorded in the import manifest; selected original resources only.",
+  "resource_count": 7,
+  "items": [
+    {
+      "asset_path": "assets/characters/overworld/candidates/reunion-dx/bagon/BAGON.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/BAGON.png",
+      "blob_sha": "9ad191010dd08bda70b4e5fa4c4505c32c3bb650",
+      "source_sha256": "1da1a4ad7d4daf07babc2892af7c8f9cf00ae7857ae0e2a78984a9c0a917c912"
+    },
+    {
+      "asset_path": "assets/characters/overworld/candidates/reunion-dx/bagon/Bagon_Sleeping_OW.png",
+      "library_path": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/Bagon_Sleeping_OW.png",
+      "blob_sha": "1d5aec7aba6952d320b654f51ed78995f2cf9e8d",
+      "source_sha256": "227a08c83fc2d16ceccc7064028119fe9d1b2b467e867e23efd8ae4c2f9bebc4"
+    },
+    {
+      "asset_path": "assets/pokemon/overworld/candidates/reunion-dx/bagon/Followers/BAGON.png",
+      "library_path": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/BAGON.png",
+      "blob_sha": "9ad191010dd08bda70b4e5fa4c4505c32c3bb650",
+      "source_sha256": "1da1a4ad7d4daf07babc2892af7c8f9cf00ae7857ae0e2a78984a9c0a917c912"
+    },
+    {
+      "asset_path": "assets/pokemon/overworld/candidates/reunion-dx/bagon/Followers shiny/BAGON.png",
+      "library_path": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/BAGON.png",
+      "blob_sha": "eab330b98d61bed84f8427ccb24f9c9bd4afec3e",
+      "source_sha256": "92be9233b02fcd31fd5d403df6674bbafc64f583fa40485bc1438f6c1f6b1989"
+    },
+    {
+      "asset_path": "assets/pokemon/footprints/candidates/reunion-dx/bagon/BAGON.png",
+      "library_path": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BAGON.png",
+      "blob_sha": "cd1d19993d9a8f2cf1cb94216f8787840458ba1e",
+      "source_sha256": "0f7829018640d7488c68467d02e6f8997db9c31cef92c5bdb8ad75da671f0eda"
+    },
+    {
+      "asset_path": "assets/pokemon/box/candidates/reunion-dx/bagon/Icons/BAGON.png",
+      "library_path": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/BAGON.png",
+      "blob_sha": "ada9c47edf90f6be5dd186062d44e88d2a0d394a",
+      "source_sha256": "2a77eec0c4ad229046e754e81f2b74b381eaa7593bf1f44e20a4d80adc5d12d5"
+    },
+    {
+      "asset_path": "assets/pokemon/box/candidates/reunion-dx/bagon/Icons shiny/BAGON.png",
+      "library_path": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/BAGON.png",
+      "blob_sha": "13b14a7b2997c12a8ad76988b5eaffda85e46a72",
+      "source_sha256": "11c25e7f54f3e7c9b7c046e0c281a1db8806c2a15e8d5e9fe3a1068fee81bbe9"
+    }
+  ],
+  "note": "Copies byte-for-byte. Candidate placement only; no engine integration or compatibility audit."
+}
