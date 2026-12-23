@@ -6,7 +6,7 @@
 - Sprites de combat vérifiés : front 96/96, back 96/96, front shiny 96/96, back shiny 96/96
 - Icônes EBDX Gen 9 : **48/48 normales, 48/48 shiny**
 - Fichiers EBDX vérifiés SHA-256 : **480/480**
-- GIF notés comme reçus : 10; binaires présents : 0
+- GIF notés comme reçus : 10; binaires présents : 16
 - Primo-Résurgence (icônes PokéSprite) : 2/2 normales, 2/2 shiny
 
 ## Entrées encore sans icône normale
