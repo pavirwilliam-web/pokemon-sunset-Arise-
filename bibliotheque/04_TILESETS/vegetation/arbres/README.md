@@ -55,3 +55,11 @@ Les familles `Grass1.png` à `Grass6.png` précédemment examinées restent éga
 - `Pokemon_Deerling_Autumn.png` et `Pokemon_Deerling_Winter.png` ont été inspectés : ce sont les sprites overworld du Pokémon Cerfrousse (Deerling) dans ses formes saisonnières automne et hiver, avec directions/états de déplacement. **Ce ne sont pas des décorations d'arbre ou de végétation.** Ils relèvent de la bibliothèque de sprites Pokémon vivants et ne doivent pas être copiés dans les index de décorations de biomes.
 
 Cette distinction évite de comptabiliser des Pokémon saisonniers comme ressources de décor automnal/hivernal.
+
+
+## Arbres spéciaux et obstacles — pack overworld Gen 4
+
+- `All Official Overworlds/Object_Cut_Beta.png` : arbre vert compact décliné en états/directions. Il s'agit d'un obstacle de coupe, version beta, et non d'un arbre décoratif spécialisé.
+- `Animations & Others/DistortionWorld_Tree.png` : forme végétale sombre et déformée, associée à un effet/élément du Monde Distorsion. Classement : décor spécial surnaturel, à réserver aux lieux anormaux ou dimensionnels ; pas une végétation automnale, enneigée ou tropicale ordinaire.
+
+Aucun de ces deux fichiers ne renforce l'inventaire des arbres naturels spécifiques aux cinq biomes.
