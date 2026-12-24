@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Build a single, source-traceable roster of Pokémon Z originals and ReUnion Paradox."""
+"""Build the current source-traceable roster of Pokémon Z originals and ReUnion Paradox.
+This is regenerated after source audits publish their latest manifests.
+"""
 from __future__ import annotations
 import json, hashlib
 from pathlib import Path
