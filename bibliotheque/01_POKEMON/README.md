@@ -83,3 +83,15 @@ Ces ressources sont conservées comme candidates de bibliothèque ; la couvertur
 Les **4 072 fichiers** de `assets/reunion-dx/library/Graphics/Pokemon/` sont déjà représentés dans la bibliothèque : 3 548 chemins source correspondent exactement à leur chemin de destination et 524 autres chemins sont des alias binaires identiques vers des fichiers déjà présents. **Aucun nouveau binaire n'a été ajouté** pour ce lot.
 
 Le lot comprend les œufs, empreintes, icônes normales, icônes shiny et ombres. Les 524 correspondances alternatives sont documentées dans [REUNION_DX_POKEMON_GRAPHICS_COMPLETENESS_MANIFEST.json](REUNION_DX_POKEMON_GRAPHICS_COMPLETENESS_MANIFEST.json). L'overlay shiny du staging (1 fichier) est également déjà présent à son chemin canonique.
+
+## Re:Union DX — collection EBDX Battlers complète
+
+Le dossier source `assets/reunion-dx/library/Graphics/EBDX/Battlers/` contient **7 224 chemins** de sprites de combat (faces, dos, shiny, variantes et formes). Le classement de la catégorie 01_POKEMON conserve désormais les 7 224 chemins à leur emplacement relatif exact sous `fichiers/reunion-dx/Graphics/EBDX/Battlers/`.
+
+- 6 000 chemins ont été ajoutés avec leurs blobs source ; ils représentent 5 691 contenus uniques.
+- 1 000 chemins supplémentaires, dont les contenus étaient déjà représentés ailleurs dans 01_POKEMON, ont été ajoutés comme alias de chemin pour préserver l'arborescence EBDX sans dupliquer le contenu Git.
+- 224 chemins étaient déjà présents à leur emplacement exact.
+- Vérification finale : 7 224/7 224 chemins source retrouvés avec SHA Git identique ; aucune différence ni absence.
+- [Manifeste de l'import complémentaire](REUNION_DX_EBDX_BATTLERS_COMPLETE_IMPORT_MANIFEST.json).
+
+Cette collection est archivée dans la bibliothèque ; cela ne signifie pas que tous les sprites sont déjà branchés au moteur du jeu.
