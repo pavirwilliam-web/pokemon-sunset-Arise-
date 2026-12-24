@@ -4350,3 +4350,126 @@ Le calcul tactique doit partir des statistiques réellement effectives, pas des 
 Le Battle Planner consomme des dégâts et statistiques pré-calculés, tout en consultant parfois directement les boosts bruts ; sa comparaison de vitesse est une heuristique partielle. Run & Bun 1.07 documente des règles tactiques, mais son pipeline runtime exhaustif demeure UNKNOWN. **P1.11 reste ouverte : cette tranche est documentaire, sans validation runtime ni arbitrage propriétaire.**
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur heuristiques antérieures / UNKNOWN sur pipeline exhaustif ; Battle Planner = PRECOMPUTED_DAMAGE_AND_STATS / PARTIAL_AI_HEURISTICS ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+## 11.78. Tranche 46 — pipeline des dégâts, efficacité de type, STAB, arrondis et immunités
+
+**Question :** comment passer d'une attaque candidate à une distribution de dégâts exploitable pour estimer un K.-O., sans confondre puissance, statistiques, immunité, multiplicateurs et arrondis ?
+
+### A. Run & Bun 1.07 — preuves et inconnues
+
+- Les sections antérieures de la matrice transcrivent des scores d'attaque basés sur des estimations de dégâts, des branches de meilleure attaque, des bonus de K.-O. et des cas probabilistes.
+- Le guide 1.07 ne suffit pas à établir le pipeline runtime exact : formule complète, ordre de tous les modificateurs, précision des arrondis, jets aléatoires, effets de type et couches de dégâts finaux.
+- Les règles de scoring (ex. bonus de meilleure attaque ou bonus K.-O.) sont une couche au-dessus des dégâts estimés ; elles ne doivent pas être utilisées comme substitut au calcul des dégâts.
+- Les immunités et échecs conditionnels doivent être traités avant d'interpréter une distribution : une attaque qui ne peut pas toucher ne doit pas être considérée comme un faible jet de dégâts.
+
+**Statut Run & Bun : SOURCE_VERIFIED** pour les heuristiques de score de dégâts/KO déjà transcrites ; **SOURCE SILENT / UNKNOWN** pour l'algorithme runtime exhaustif et ses arrondis.
+
+### B. Battle Planner communautaire — pipeline effectivement observé
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e, fichier calc/src/mechanics/gen789.ts.
+
+1. Prépare les états météo, formes, objets, Wonder Room et capacités conditionnant le contexte.
+2. Détermine le type effectif du mouvement pour les capacités de conversion de type et certains mouvements spéciaux.
+3. Calcule l'efficacité contre les types de la cible, avec cas Tera, Ring Target, Iron Ball et Thousand Arrows.
+4. Retourne sans dégâts dans plusieurs cas d'immunité ou d'échec conditionnel : Wonder Guard, absorptions, Levitate, Air Balloon, Bulletproof, Soundproof, protection de priorité par terrain Psychic, et autres cas dédiés.
+5. Traite séparément les dégâts fixes et mouvements à formule spéciale (Final Gambit, Guardian of Alola, Super Fang/Nature's Madness) ; ils ne passent pas tous par le pipeline standard.
+6. Calcule puissance de base, attaque et défense appropriées, puis dégâts de base.
+7. Applique des couches intermédiaires : spread en multi-cibles, Parental Bond, météo, critique.
+8. Prépare STAB et modificateurs finaux ; calcule une distribution de 16 valeurs par mouvement.
+9. Traite certains mouvements multi-tours/baisses de statistiques avec une simulation spécifique.
+
+**Limites constatées :**
+- Le planner est un calculateur communautaire secondaire, pas une preuve du moteur Run & Bun.
+- Son chemin comporte des simplifications et des cas dédiés ; le fait qu'un cas soit implémenté ne prouve pas une couverture universelle.
+- La fonction retourne immédiatement pour certaines immunités et échecs, ce qui est correct pour ces branches, mais les exceptions doivent être auditées mouvement par mouvement.
+- Le calculateur et le scorer IA sont distincts : le scorer reçoit des distributions et ajoute ensuite ses préférences/bonus. Un bonus de score ne représente pas un multiplicateur de dégâts.
+
+**Statut : SECONDARY_IMPLEMENTATION / DAMAGE_PIPELINE_PARTIAL / 16_ROLL_DISTRIBUTION.** Non-oracle Run & Bun.
+
+### C. Pokémon Showdown Gen 9 — ordre des opérations vérifié dans le code
+
+Révision épinglée afbe26a9c78cc285ce394a07bd4b69607ef8b91b, fichier sim/battle-actions.ts (chemin getDamage et modifyDamage).
+
+**1. Préparation et dégâts de base**
+- Le moteur détermine le mouvement actif et sa puissance, puis déclenche l'événement BasePower.
+- Il choisit l'attaquant/défenseur statistiques selon les overrides du mouvement et sa catégorie (physique/spéciale).
+- Il détermine les boosts offensifs/défensifs applicables ; un coup critique peut ignorer les pénalités offensives et les boosts défensifs positifs selon les flags du mouvement.
+- Il calcule les statistiques via calculateStat, puis applique les événements ModifyAtk/ModifySpA et ModifyDef/ModifySpD.
+- La formule de base est calculée avec troncatures successives : tr(tr(tr(tr(2 * level / 5 + 2) * basePower * attack) / defense) / 50).
+- Les dégâts de base sont ensuite transmis à modifyDamage. Les exceptions à dégâts fixes ou effets spéciaux ne doivent pas être forcées dans cette formule.
+
+**2. Couches de modifyDamage observées**
+1. Ajout de 2 aux dégâts de base.
+2. Modificateur spread (0,75 en double ordinaire ; 0,5 en free-for-all) ou branche Parental Bond selon le cas.
+3. Événement de modification météo.
+4. Multiplicateur critique (Gen 6+ : 1,5 dans ce chemin).
+5. Facteur aléatoire appliqué par le randomizer.
+6. STAB, puis événement ModifySTAB (sauf type ???).
+7. Efficacité de type : multiplicateur ×2 par palier super efficace ; division par 2 avec troncature par palier résisté ; le typeMod est borné dans ce chemin.
+8. Brûlure : réduction des attaques physiques, sauf Guts et exceptions de génération/mouvement.
+9. Événement final ModifyDamage (objets/talents et autres effets de dégâts finaux).
+10. Cas de bypass Protect, plancher de dégâts minimal selon génération, puis troncature 16 bits finale.
+
+L'ordre est celui du chemin de code Gen 9 étudié ; ne pas le présenter comme une formule universelle toutes générations ou tous moteurs.
+
+**3. Immunités et résultats distincts**
+- L'efficacité de type est évaluée par runEffectiveness ; les effets d'immunité et de blocage peuvent aussi intervenir dans les étapes de ciblage/hit et via les événements TryHit/Immunity.
+- Le chemin de dégâts peut retourner un nombre, zéro, false, null ou undefined selon la couche et la signification moteur ; ces états ne sont pas équivalents.
+- Une immunité n'est pas une résistance très forte : elle doit produire un résultat non-touché/aucun dégât, avec la cause enregistrée.
+- Les absorptions, Wonder Guard, immunités de type, protections de priorité et conditions spéciales doivent conserver leur cause pour expliquer pourquoi l'attaque est invalidée.
+- Le calcul de dégâts ne suffit pas à décider si le mouvement touche : précision, protection, redirection, état de cible et effets de mouvement restent des étapes connexes distinctes.
+
+### D. Comparaison et enseignements
+
+| Sujet | Battle Planner secondaire | Showdown Gen 9 |
+|---|---|---|
+| Type effectif du mouvement | conversion de type explicite | événement/type du mouvement dans le moteur |
+| Immunités | nombreux retours anticipés | pipeline d'événements et validation de hit |
+| Dégâts de base | helpers puissance/attaque/défense | getDamage + calculateStat + troncatures |
+| Spread | 0,75 sur cibles spread admissibles | 0,75 double ordinaire, 0,5 FFA |
+| Critique | facteur 1,5 Gen 9 | facteur 1,5 Gen 6+ dans chemin étudié |
+| Randomisation | 16 jets dans la sortie | randomizer moteur |
+| STAB | calcul dédié, Adaptability/Tera | ModifySTAB |
+| Efficacité de type | multiplicateurs et exceptions | palier +2 / divisions successives par 2 |
+| Modificateurs finaux | finalMods chainés | événement ModifyDamage |
+| Résultat | distribution de dégâts | dégâts résolus par moteur |
+
+Les ressemblances ne prouvent pas que Run & Bun utilise l'un ou l'autre. Les écarts d'arrondi et d'ordre sont précisément ce qui doit être validé sur source primaire/runtime.
+
+### E. Contrat de conception Sunset Arise
+
+1. Séparer canHitTarget / résolution immunité, getMoveTypeAndBasePower, getEffectiveAttackDefense, getBaseDamage, applyDamageModifiers, rollDamage et resolveDamage.
+2. Faire retourner un résultat structuré : mouvement valide, cible légale, immunité/cause, type effectif, puissance effective, stats utilisées, dégâts de base, étapes de modificateurs, jet, dégâts finaux.
+3. Distinguer les dégâts fixes, proportionnels, multi-coups, multi-cibles et mouvements spéciaux des attaques standard.
+4. Conserver les arrondis à chaque étape du moteur de référence choisi ; ne pas remplacer par un seul flottant puis arrondir à la fin.
+5. Appliquer le spread seulement si les conditions de cible et de nombre de cibles le justifient ; ne pas appliquer le facteur à un coup mono-cible.
+6. Séparer critique, variance aléatoire, STAB, efficacité de type, brûlure, objets/talents finaux et protection.
+7. Représenter explicitement immunité, blocage, échec, zéro dégât et dommage positif comme des résultats différents.
+8. Calculer les probabilités de K.-O. à partir de la distribution finale réellement admissible : nombre de jets qui atteignent les PV restants / nombre de jets possibles, avec précision et éligibilité du mouvement traitées séparément.
+9. Pour plusieurs tours, propager les PV et états après chaque attaque ; ne pas sommer des dégâts min/max indépendants.
+10. Garder les bonus du scorer IA (meilleure attaque, K.-O., effets secondaires) hors du moteur de dégâts.
+11. Journaliser l'ordre des modificateurs et chaque troncature afin de pouvoir comparer une attaque donnée avec les traces du moteur de référence.
+12. Ne pas déclarer le pipeline Run & Bun fidèle avant fixtures de référence vérifiées, tests de distributions et validation runtime.
+
+### F. Matrice de probes à prévoir
+
+- STAB simple, double type, Adaptability, changement de type et Tera.
+- Double résistance, double faiblesse, immunité simple et immunité par capacité/objet.
+- Attaque physique et spéciale, brûlure, Guts, Facade.
+- Critique activé/désactivé et boosts offensifs/défensifs ignorés.
+- Météo favorable/défavorable, terrain, objets défensifs et modificateurs finaux.
+- Attaque spread touchant une puis plusieurs cibles en double.
+- Dégâts fixes, dégâts proportionnels, multi-coups et mouvements à puissance variable.
+- PV restants exactement égaux à un jet, juste au-dessus et juste au-dessous.
+- Valeurs frontières pour chaque troncature et facteur aléatoire.
+- Probabilité de K.-O. combinant précision, critique, immunité et distribution.
+- Comparaison des 16 jets avec la référence communautaire puis, si accessible, les résultats Run & Bun.
+- Vérifier que le score tactique n'altère jamais les dégâts calculés.
+
+### G. Conclusion IA2 et limites
+
+Le pipeline doit être un moteur de calcul explicable, séparé du scorer. Showdown Gen 9 fournit une référence indépendante détaillée pour l'ordre des étapes et les troncatures ; le Battle Planner fournit un calculateur secondaire avec distributions et nombreuses branches explicites. Aucun des deux ne démontre le comportement runtime exact de Run & Bun.
+
+La règle d'architecture la plus importante est de ne pas confondre immunité, échec, dégâts nuls, dégâts fixes et dégâts aléatoires ; et de ne pas confondre calcul de dégâts et bonus de score IA. La probabilité de K.-O. doit être calculée sur la distribution finale admissible, pas sur un maximum théorique isolé.
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur heuristiques de scoring déjà transcrites / UNKNOWN sur pipeline runtime ; Battle Planner = SECONDARY_IMPLEMENTATION / DAMAGE_PIPELINE_PARTIAL / 16_ROLL_DISTRIBUTION ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
