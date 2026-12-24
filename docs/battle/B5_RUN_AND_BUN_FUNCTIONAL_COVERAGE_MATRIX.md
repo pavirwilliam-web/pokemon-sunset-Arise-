@@ -4132,3 +4132,115 @@ Showdown Gen 9 expose une chaîne ordonnée et différenciée : transformation d
 Run & Bun 1.07 confirme les interactions tactiques, mais pas le pipeline runtime complet. Le Battle Planner n'apporte pas de preuve de cette chaîne. **P1.11 reste ouverte : cette tranche est documentaire et ne constitue ni une validation runtime ni un arbitrage propriétaire.**
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur interactions tactiques / UNKNOWN sur ordre runtime ; Battle Planner = NO_ENTRY_ABILITY_CHAIN / NOT_EXECUTED ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.76. Tranche 44 — boosts transformés, ignorés, copiés et volés
+
+**Question :** comment distinguer les boosts réellement stockés, les changements transformés avant application, les boosts ignorés seulement pendant un calcul de statistique, et les boosts copiés/volés ?
+
+### A. Run & Bun 1.07 — portée des preuves
+
+- Les sections antérieures de la matrice (§11.58–§11.59) ont déjà transcrit des règles de transformation/inversion (Contrary, Simple), d'ignorance (Unaware, Mold Breaker et capacités associées) et de manipulation (Haze, Clear Smog, Topsy-Turvy, Psych Up, Spectral Thief).
+- La présence d'un handler ou d'une branche de scoring n'établit pas à elle seule l'ordre du runtime Run & Bun, ni si le moteur stocke les boosts avant ou après transformation, ni le moment exact où les effets de copie/vol sont résolus.
+- Les sources primaires contrôlées ne démontrent pas un pipeline complet commun pour tous ces mécanismes. La distinction conceptuelle ci-dessous est donc un contrat de conception comparatif, pas une affirmation sur l'implémentation Run & Bun.
+
+**Statut Run & Bun : SOURCE_VERIFIED** pour les comportements tactiques déjà transcrits en §11.58–§11.59 ; **UNKNOWN** pour l'ordre runtime exhaustif, les snapshots et le rescoring associé.
+
+### B. Battle Planner communautaire — couverture de scoring partielle
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e, fichier calc/src/ai.ts.
+
+- Le scorer contient une branche explicite isContrary pour quelques cas : Overheat/Leaf Storm sont traités comme setup offensif et Superpower comme un cas assimilé à Bulk Up.
+- Le traitement de setup contient un filtre défavorable contre plusieurs mouvements de setup lorsque le défenseur possède Unaware, avec quelques exceptions nommées (Power-Up Punch, Swords Dance, Howl). Cette branche est une heuristique de score, pas une simulation générale des statistiques calculées.
+- Dans le même fichier, une branche sur les mouvements qui réduisent la Vitesse pénalise/ajuste le score si la cible a Contrary, Clear Body ou White Smoke.
+- Les recherches ciblées dans ce fichier n'ont pas trouvé de branches générales correspondantes pour Simple, Opportunist, Mirror Herb, Psych Up, Spectral Thief, Haze, Clear Smog ou Topsy-Turvy. Cette absence est limitée au fichier de scoring inspecté ; elle ne prouve pas l'absence dans tout le dépôt ni dans le moteur du jeu.
+- Le planner reste une implémentation secondaire ; aucune exécution de test ou validation runtime n'a été faite pour cette tranche.
+
+**Statut : SECONDARY_IMPLEMENTATION / PARTIAL_HEURISTICS / NOT_A_RUNTIME_ORACLE.**
+
+### C. Pokémon Showdown Gen 9 — mécanismes distincts
+
+Révision indépendante épinglée : afbe26a9c78cc285ce394a07bd4b69607ef8b91b, fichiers sim/battle.ts, sim/pokemon.ts, data/abilities.ts, data/items.ts et data/moves.ts.
+
+**1. Transformation avant application : Contrary et Simple**
+- Contrary intervient dans l'événement ChangeBoost et inverse le signe de chaque delta proposé (hors cas spécial Z-Power dans le handler).
+- Simple intervient dans le même événement et multiplie chaque delta proposé par deux (hors cas spécial Z-Power).
+- Le pipeline boost appelle ensuite getCappedBoost, puis TryBoost, avant l'application. Ainsi, l'inversion ou le doublement précède le plafonnement et les filtres.
+- Exemple conceptuel : une baisse proposée de -1 devient +1 avec Contrary ; une hausse proposée de +1 devient +2 avec Simple. Les plafonds restent ceux du système de niveaux, et non une multiplication illimitée.
+- Les réactions post-application doivent se fonder sur le delta qui a réellement passé les filtres et été appliqué, pas sur la proposition originale.
+
+**2. Ignorance au calcul : Unaware**
+- Unaware intervient via ModifyBoost pendant le calcul de statistique (Pokemon.getStat), pas en effaçant les valeurs stockées dans pokemon.boosts.
+- Lorsque le porteur d'Unaware attaque la cible active, les boosts défensifs de cette cible (Défense, Défense Spéciale, Évasion) sont neutralisés pour ce calcul.
+- Lorsque le porteur d'Unaware est la cible active de l'attaque, les boosts offensifs de l'attaquant (Attaque, Défense, Attaque Spéciale, Précision) sont neutralisés pour ce calcul.
+- Ce n'est donc ni Haze, ni Clear Smog, ni une remise à zéro : les boosts persistent et peuvent redevenir pertinents lorsque la relation de combat change. La liste de statistiques affectées est celle du handler inspecté ; ne pas l'étendre automatiquement à Vitesse ou à toutes les utilisations possibles des boosts.
+
+**3. Copie : Psych Up et Costar**
+- Psych Up copie les niveaux de boosts de la cible vers l'utilisateur, statistique par statistique, puis copie aussi certains états de critique listés par le handler.
+- Costar copie les boosts du partenaire au déclenchement de son effet d'entrée, ainsi que certains états de critique. C'est une copie d'état, non un échange et non une addition.
+- Le modèle doit préciser le snapshot copié et le moment où la copie est exécutée.
+
+**4. Vol : Spectral Thief**
+- La définition du mouvement déclare stealsBoosts: true et délègue l'opération au moteur (scripts.js). Cela distingue le vol d'une simple copie : la résolution doit retirer les boosts concernés à la cible et les attribuer à l'utilisateur selon les règles moteur.
+- La définition de données seule ne suffit pas à détailler tous les cas limites de résolution ; ne pas inventer ici les interactions exactes avec protections ou immunités.
+
+**5. Réinitialisation / inversion explicite**
+- Haze efface les boosts de tous les Pokémon actifs.
+- Clear Smog efface les boosts de la cible touchée.
+- Topsy-Turvy inverse le signe de chaque niveau de boost non nul sur la cible ; ce n'est pas une copie et ce n'est pas une inversion de la formule de dégâts.
+- Ces opérations modifient l'état stocké, contrairement à Unaware qui ne fait que modifier la lecture des boosts pendant un calcul.
+
+**6. Copie opportuniste différée : Opportunist et Mirror Herb**
+- Opportunist observe les hausses de boosts adverses, les accumule par statistique et applique ensuite le total au porteur lors d'événements prévus (notamment après un mouvement, à l'entrée, ou certains événements de forme).
+- Mirror Herb observe également les hausses adverses, accumule les deltas positifs, puis consomme l'objet et copie ces hausses à un point de déclenchement prévu (après un mouvement ou certains événements d'entrée/forme).
+- Les handlers empêchent Opportunist et Mirror Herb de se copier mutuellement en excluant leurs propres effets comme source. Ce mécanisme est différé : ne pas le confondre avec une copie instantanée dans le même événement de boost.
+- Les boosts copiés repassent par le pipeline de boosts ; ils peuvent donc être transformés, plafonnés ou filtrés selon le contexte.
+
+### D. Taxonomie opérationnelle
+
+| Famille | Exemple | Effet sur l'état stocké | Moment conceptuel |
+|---|---|---|---|
+| Transformation | Contrary, Simple | Change le delta avant application | Avant plafonnement / filtres |
+| Filtrage | Clear Body, Mirror Armor | Peut supprimer/renvoyer le delta | Avant application |
+| Ignorance de calcul | Unaware | Aucun effacement | Lecture d'une statistique |
+| Copie | Psych Up, Costar | Remplace les boosts du copieur | Action / entrée |
+| Vol | Spectral Thief | Transfert, avec retrait à la cible | Résolution du mouvement |
+| Réinitialisation | Haze, Clear Smog | Remet les boosts à zéro | Résolution du mouvement |
+| Inversion stockée | Topsy-Turvy | Change le signe des niveaux actuels | Résolution du mouvement |
+| Copie différée | Opportunist, Mirror Herb | Reproduit des hausses observées | Événement différé |
+
+### E. Contrat de conception pour Sunset Arise
+
+1. Conserver séparément storedBoosts, proposedBoostDelta, transformedBoostDelta, acceptedBoostDelta et les boosts effectifs lus par le calcul de statistique.
+2. Transformer Contrary/Simple avant plafonnement, puis appliquer filtres et limites ; ne pas mélanger delta demandé et delta appliqué.
+3. Implémenter Unaware comme modificateur de lecture/contextuel au calcul de statistique, sans muter les boosts persistants.
+4. Distinguer copie (Psych Up/Costar), vol (Spectral Thief), effacement (Haze/Clear Smog), inversion stockée (Topsy-Turvy) et copie différée (Opportunist/Mirror Herb).
+5. Pour les copies, définir explicitement si l'opération remplace, additionne ou transfère ; ne pas déduire ces sémantiques du mot « copie ».
+6. Définir les snapshots et le moment des effets d'entrée / fin de mouvement ; préciser si les actions déjà choisies sont conservées ou rescorrées.
+7. Faire repasser les boosts ajoutés par un point d'entrée commun au pipeline, sauf exception moteur démontrée.
+8. Tester les interactions croisées : Contrary + Defiant, Simple + plafonds, Unaware + boosts persistants, copie de boosts transformés, Spectral Thief avec cible à plusieurs niveaux positifs/négatifs, Haze/Clear Smog après ripostes, Topsy-Turvy sur niveaux mixtes, Opportunist/Mirror Herb sur plusieurs hausses au même tour.
+9. Tracer l'état stocké avant/après, la vue de boosts utilisée pour chaque statistique, le delta transformé et le moment exact de chaque copie/transfert.
+
+### F. Probes runtime à conserver
+
+1. Contrary reçoit une baisse et une hausse : vérifier inversion avant cap et TryBoost.
+2. Simple reçoit des deltas +1/-1 à différents niveaux, notamment près de +6/-6.
+3. Contrary + Defiant/Competitive : vérifier que les réactions suivent le delta final effectivement appliqué, pas le signe d'origine.
+4. Unaware attaque une cible boostée en Défense/SpD/Évasion : vérifier calcul neutralisé sans mutation des boosts.
+5. Une cible Unaware reçoit une attaque d'un adversaire boosté : vérifier neutralisation des boosts offensifs listés sans effacer ceux de l'attaquant.
+6. Psych Up : vérifier remplacement exact des boosts, y compris niveaux négatifs et états critiques concernés.
+7. Costar à l'entrée en double : vérifier snapshot du partenaire et ordre avec les autres effets d'entrée.
+8. Spectral Thief : vérifier transfert et retrait des boosts, y compris mélange de niveaux positifs/négatifs.
+9. Haze en double : vérifier tous les actifs concernés et les effets secondaires de remise à zéro.
+10. Clear Smog : vérifier seulement la cible touchée.
+11. Topsy-Turvy : vérifier inversion des niveaux positifs et négatifs, et aucun changement pour les zéros.
+12. Opportunist et Mirror Herb : vérifier agrégation de plusieurs hausses, point de déclenchement, prévention de copie mutuelle et consommation de l'objet.
+13. Vérifier le recalcul tactique après les modifications, sans confondre calcul des statistiques et choix stratégique.
+
+### G. Conclusion IA2 et limites
+
+Le point architectural central est de ne jamais traiter tous les mécanismes comme une simple « modification de boosts ». Contrary/Simple transforment le delta avant application ; Unaware modifie uniquement la lecture contextuelle des boosts pendant un calcul de statistique ; Psych Up/Costar copient un état ; Spectral Thief transfère des boosts ; Haze/Clear Smog effacent ; Topsy-Turvy inverse les valeurs stockées ; Opportunist/Mirror Herb reproduisent des hausses à un moment différé.
+
+Le Battle Planner secondaire montre quelques heuristiques Contrary et Unaware, mais ne constitue pas une simulation complète de ces familles. Run & Bun 1.07 confirme les règles déjà transcrites, mais le runtime exhaustif reste UNKNOWN. **P1.11 reste ouverte : cette tranche est documentaire, sans validation runtime ni arbitrage propriétaire.**
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur règles tactiques antérieures / UNKNOWN sur pipeline exhaustif ; Battle Planner = PARTIAL_HEURISTICS / NOT_A_RUNTIME_ORACLE ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
