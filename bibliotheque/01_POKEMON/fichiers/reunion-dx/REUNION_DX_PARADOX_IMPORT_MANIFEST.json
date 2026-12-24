@@ -640,5 +640,17 @@
     "DENTDEFER",
     "EXPX24"
   ],
-  "notes": "Les espèces additionnelles sont des entrées personnalisées distinctes du lot des 11 candidates Paradoxe. Leur classification exacte (forme, évolution, crossover ou autre création) reste à établir à partir des champs complets de species.dat et pokemon.ebdx."
+  "notes": "Les espèces additionnelles sont des entrées personnalisées distinctes du lot des 11 candidates Paradoxe. Leur classification exacte (forme, évolution, crossover ou autre création) reste à établir à partir des champs complets de species.dat et pokemon.ebdx.",
+  "duplicate_icon_aliases": [
+    {
+      "alias": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FORGEDEFER.png",
+      "canonical": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FORGE.png",
+      "sha": "15da55eb37a6f3ff7dd450b0f6f2772da2926c6a"
+    },
+    {
+      "alias": "assets/reunion-dx/library/Graphics/Pokemon/Icons/REGNESABRE.png",
+      "canonical": "assets/reunion-dx/library/Graphics/Pokemon/Icons/REGNECROC.png",
+      "sha": "41e960987f29756923eeb3b3b2e4bb52825e2319"
+    }
+  ]
 }
