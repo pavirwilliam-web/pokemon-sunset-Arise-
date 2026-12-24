@@ -69,3 +69,39 @@ Planches ouvertes : `InteriorZ1` à `InteriorZ6`, `InteriorZ8`, `InteriorZ10`, `
 Les planches sont des atlas composites très denses. La présence d'un comptoir ou d'un appareil ne permet pas à elle seule de conclure qu'il s'agit d'un Centre Pokémon, d'un hôtel, d'une gare ou d'un laboratoire précis. Les fonctions de bâtiments devront être identifiées case par case, avec agrandissements et comparaison aux plans complets.
 
 **Statut :** importante réserve d'intérieurs et d'équipements architecturaux confirmée visuellement. Les bâtiments fonctionnels (gare, hôtel, hôpital/centre de soins, mairie, musée, laboratoire) ne sont pas encore validés individuellement. Les planches restent candidates et leur compatibilité avec la direction artistique du jeu n'est pas validée.
+
+
+## Contrôle de présence des sources et fonctions de bâtiments — 24/12/2026
+
+Un contrôle de l'arborescence Git de la branche `main` a été effectué avant de poursuivre l'identification détaillée.
+
+### Résultat du contrôle des planches Re:Union DX
+
+Les noms déjà consignés dans les relevés précédents — notamment `tileset_maisons_centres_boutiques.png`, les planches `tileset_ville_*.png` et `tileset_ville__route_carmin_sur_mer.png` — ne ressortent pas dans l'arborescence actuellement renvoyée pour la branche `main`. Le répertoire `assets/reunion-dx/library/Graphics/Tilesets/` n'y est pas présent sous ce chemin.
+
+Conséquence : les observations visuelles antérieures sont conservées comme relevés documentaires, mais je ne peux pas faire ici de nouvel agrandissement/crop de ces fichiers ni prétendre avoir vérifié leur présence physique actuelle. Il faudra réconcilier ces références avec les archives/manifests ou le dépôt source avant de les traiter comme des fichiers disponibles dans la bibliothèque active.
+
+### Inventaire Pokémon Z : bâtiments extérieurs
+
+Le répertoire `assets/pokemon-z/world/Tilesets/` est bien présent dans l'arborescence et contient, en plus des 15 atlas `InteriorZ*`, plusieurs familles extérieures :
+- saisons : `ExteriorPrimavera*`, `ExteriorVerano*`, `ExteriorOtono*`, `ExteriorInvierno*` ;
+- environnements/lieux particuliers : `ExteriorFinal*`, `ExteriorEpilogo.png`, `ExteriorExtranjero.png`, `ExteriorRaro*` ;
+- autres planches : `Intro.png`, `Prueba.png`, ainsi que les atlas de grottes `Cueva1.png` à `Cueva4.png`.
+
+Ces fichiers constituent des pistes pour rechercher des façades, installations et équipements extérieurs. Leur nom seul ne permet cependant pas d'identifier une gare, un hôtel, un centre de soins, une mairie, un musée, un laboratoire ou un phare. Leur inspection visuelle détaillée reste à effectuer avant toute attribution fonctionnelle.
+
+### État des bâtiments fonctionnels
+
+| Fonction recherchée | État après ce contrôle |
+|---|---|
+| Maisons et boutiques | Références visuelles antérieures consignées ; présence physique Re:Union DX à réconcilier. Forest Village CC0 reste une réserve distincte déjà documentée. |
+| Centre Pokémon / centre de soins | Des éléments évoquant un Centre Pokémon ont été relevés dans l'ancien atlas composite Re:Union DX ; sous-ensembles non isolés et présence actuelle du fichier non vérifiée. |
+| Gare / station | Non identifiée de manière certaine dans les planches contrôlables ici. |
+| Hôtel / hébergement | Non identifié de manière certaine. |
+| Mairie / administration | Non identifiée de manière certaine. |
+| Musée | Non identifié de manière certaine. |
+| Laboratoire | Des équipements techniques/machines existent dans les atlas d'intérieur Pokémon Z, mais aucun laboratoire complet n'est confirmé. |
+| Phare | Non identifié de manière certaine dans les sources contrôlées ici. |
+| Port / installations maritimes | Références de quai et de navires déjà documentées dans le dossier côtier ; ne pas confondre avec un bâtiment public urbain. |
+
+**Conclusion provisoire :** la bibliothèque possède une réserve architecturale intérieure et des candidats de façades, mais le catalogue des bâtiments fonctionnels n'est pas encore fermé. « Non identifié » signifie qu'aucune fonction n'a été confirmée par inspection suffisante ; cela ne prouve pas l'absence de la ressource dans toutes les archives d'origine.
