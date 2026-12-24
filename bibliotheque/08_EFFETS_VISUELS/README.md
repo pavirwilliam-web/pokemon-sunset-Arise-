@@ -29,3 +29,11 @@ Deux overlays du pack MODTS Re:Union DX ont été classés dans `fichiers/reunio
 - Overlays MODTS : 2 nouveaux fichiers uniques.
 
 **Total Re:Union DX conservé dans cette catégorie : 960 fichiers uniques.** Les chiffres comptent les fichiers binaires uniques de destination, pas les alias source.
+
+
+## Chemins EBDX Pictures préservés
+
+Le contrôle des 44 fichiers de `assets/reunion-dx/library/Graphics/EBDX/Pictures/` a confirmé que 42 chemins étaient déjà présents à l'identique. Deux chemins d'origine manquaient, alors que leur contenu était déjà représenté ailleurs : `Evolution/evobg.png` et `Evolution/ray.png`. Ils ont été ajoutés comme alias Git sous `fichiers/reunion-dx/Graphics/EBDX/Pictures/Evolution/` pour préserver les chemins attendus par la structure EBDX.
+
+- [Manifeste des deux alias](REUNION_DX_EBDX_PICTURES_PATH_ALIASES.json).
+- Aucun contenu graphique nouveau n'a été dupliqué ; les blobs source sont réutilisés.
