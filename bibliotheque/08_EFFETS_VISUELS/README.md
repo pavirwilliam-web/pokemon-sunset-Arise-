@@ -1,3 +1,16 @@
 # Dossier de bibliothèque
 
 Emplacement réservé aux ressources de cette catégorie. Déposer uniquement les fichiers validés, avec provenance, crédits, dimensions, format et compatibilité documentés. Les animations restent intégrées au dossier de la ressource à laquelle elles appartiennent. Ne pas dupliquer les fichiers entre catégories.
+
+## Ressources Re:Union DX — contrôle des chemins du 24 décembre 2026
+
+Le dossier physique `fichiers/reunion-dx/Graphics/` contient **1 002 fichiers** et les ressources suivantes sont vérifiées :
+
+- **728 fichiers EBDX uniques** couvrent 840 chemins source (614 animations + 226 transitions). Les 112 chemins supplémentaires ont un contenu binaire strictement identique à un fichier déjà conservé ; ils sont documentés comme alias dans le manifeste principal, sans nouvelle copie.
+- **274 fichiers supplémentaires** déjà présents à l'identique : 107 animations, 93 animations de combat, 22 transitions, 8 brouillards et 44 éléments du staging combats/effets.
+- Un chemin source de `Battle animations` (`ball_SPORTBALL_open.png`) est un alias binaire exact de `ball_POKEBALL_open.png` ; il n'est pas dupliqué.
+- Les 12 animations de combat Pokémon Z sont déjà conservées sous `fichiers/pokemon-z-battle/animations/`.
+
+Manifeste des chemins supplémentaires et alias : [REUNION_DX_GRAPHICS_EFFECTS_PATH_MANIFEST.json](REUNION_DX_GRAPHICS_EFFECTS_PATH_MANIFEST.json). Manifeste EBDX mis à jour : [REUNION_DX_EBDX_ANIMATIONS_TRANSITIONS_IMPORT_MANIFEST.json](REUNION_DX_EBDX_ANIMATIONS_TRANSITIONS_IMPORT_MANIFEST.json).
+
+Le contrôle porte sur la présence et l'identité des fichiers, pas sur la complétude fonctionnelle des séquences, leurs timings, leur association aux mouvements ou leur compatibilité moteur.
