@@ -35,17 +35,17 @@
 
 | Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Overworld | Overworld shiny | Copies centrales vérifiées |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Crête Véloce | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
-| Faufile Dard | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
-| Danse Mirage | oui | oui | oui | oui | oui | non | oui | oui | 0/8 |
-| Faux-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 0/8 |
-| Forge-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
-| Génome-de-fer | oui | oui | non | non | non | non | non | non | 0/2 |
-| Assaut-de-fer | oui | oui | non | non | non | non | non | non | 0/2 |
-| Canon-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
-| Plasma-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
-| Règne Croc | oui | oui | oui | oui | oui | non | oui | oui | 0/8 |
-| Souffle Miracle | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
+| Crête Véloce | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
+| Faufile Dard | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
+| Danse Mirage | oui | oui | oui | oui | oui | non | oui | oui | 8/8 |
+| Faux-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 8/8 |
+| Forge-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
+| Génome-de-fer | oui | oui | non | non | non | non | non | non | 2/2 |
+| Assaut-de-fer | oui | oui | non | non | non | non | non | non | 2/2 |
+| Canon-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
+| Plasma-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
+| Règne Croc | oui | oui | oui | oui | oui | non | oui | oui | 8/8 |
+| Souffle Miracle | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
 
 ## À traiter ensuite
 

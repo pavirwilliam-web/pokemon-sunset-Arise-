@@ -16,7 +16,7 @@
   "source_reports": [
     "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json",
     "bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.json",
-    "bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json",
+    "bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json",
     "bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
   ],
   "species": [
@@ -52,60 +52,74 @@
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers/CRETEVELOCE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CRETEVELOCE.png",
           "exists": true,
-          "sha1_expected": "fb68a66948a81fbbf7bb333be724f325be291790",
-          "sha1_actual": "7f9389232584131faee4f9e36f9afea626c26801",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "f4faa591651e912d069ce74e0d004638e24b48a0b9790ef235ae1239b404cc83",
+          "sha256_source": "f4faa591651e912d069ce74e0d004638e24b48a0b9790ef235ae1239b404cc83",
+          "sha256_library": "f4faa591651e912d069ce74e0d004638e24b48a0b9790ef235ae1239b404cc83",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
           "exists": true,
-          "sha1_expected": "23bf3d13fdb8db16b6f040a10e7f895514294684",
-          "sha1_actual": "fb05adcda93ce1545a3a70838c4553e981cd86c6",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "bcfd610d9833257dfd22fbb24d2d381b9ba98a89592ed1714a4b9746d65be59b",
+          "sha256_source": "bcfd610d9833257dfd22fbb24d2d381b9ba98a89592ed1714a4b9746d65be59b",
+          "sha256_library": "bcfd610d9833257dfd22fbb24d2d381b9ba98a89592ed1714a4b9746d65be59b",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CRETEVELOCE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CRETEVELOCE.png",
           "exists": true,
-          "sha1_expected": "7eccf7b891b18d9b11f1a73cf7dcd81ab2709d2e",
-          "sha1_actual": "d986af212b375a124fa0a7207c87a54e260009da",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "f446f29f400f1d592c12721d6cde00dbd946508735f36ad0405cd785870bf44b",
+          "sha256_source": "f446f29f400f1d592c12721d6cde00dbd946508735f36ad0405cd785870bf44b",
+          "sha256_library": "f446f29f400f1d592c12721d6cde00dbd946508735f36ad0405cd785870bf44b",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/CRETEVELOCE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/CRETEVELOCE.png",
           "exists": true,
-          "sha1_expected": "535d8a0aaeddf5e0e61d0eaaefd9a1446ccb1d41",
-          "sha1_actual": "041ea819f04199080b361d0e2f2b38c8e4e3fd63",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "a657fc61bcc3fb8f4b453d5ec390a4ac49b505d9b1ce8da8cc503e64a8256cdf",
+          "sha256_source": "a657fc61bcc3fb8f4b453d5ec390a4ac49b505d9b1ce8da8cc503e64a8256cdf",
+          "sha256_library": "a657fc61bcc3fb8f4b453d5ec390a4ac49b505d9b1ce8da8cc503e64a8256cdf",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CRETEVELOCE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/CRETEVELOCE.png",
           "exists": true,
-          "sha1_expected": "371733f3d7a6b0f93ef0fb123e64d70c0821b614",
-          "sha1_actual": "d15e4d9f83d44b9ced6da68762a6756e8d264071",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "4d8ac6c12d3578c997479710b584a3544455b8634b81ef5cc90b17f596b31797",
+          "sha256_source": "4d8ac6c12d3578c997479710b584a3544455b8634b81ef5cc90b17f596b31797",
+          "sha256_library": "4d8ac6c12d3578c997479710b584a3544455b8634b81ef5cc90b17f596b31797",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CRETEVELOCE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CRETEVELOCE.png",
           "exists": true,
-          "sha1_expected": "64078a9ab0e5bdc55268199af6a53af42ce29acf",
-          "sha1_actual": "51f9a4683692f42fab13f6352a9caad44296953c",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "2f0fdc95df0708c03af42d6284fae172f4ddc9fbb354d77bb83d1dbb89ca84ee",
+          "sha256_source": "2f0fdc95df0708c03af42d6284fae172f4ddc9fbb354d77bb83d1dbb89ca84ee",
+          "sha256_library": "2f0fdc95df0708c03af42d6284fae172f4ddc9fbb354d77bb83d1dbb89ca84ee",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png",
           "exists": true,
-          "sha1_expected": "aee42dbd4cbfb52e74e7395f703170814cae7d8e",
-          "sha1_actual": "2ab755ce489804d204281b28ff919cae76ebfcb2",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "018e46f6b1cbc626e867032d91b63440668bd4f5e99a3ed76c772998c0646805",
+          "sha256_source": "018e46f6b1cbc626e867032d91b63440668bd4f5e99a3ed76c772998c0646805",
+          "sha256_library": "018e46f6b1cbc626e867032d91b63440668bd4f5e99a3ed76c772998c0646805",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 7,
       "central_library_files_total": 7,
       "evolutions": [],
       "evolves_from": [],
@@ -149,60 +163,74 @@
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers/CROQUEVENIN.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CROQUEVENIN.png",
           "exists": true,
-          "sha1_expected": "0e8e98bae19c7ef58a48b4733eac6e1046852cdb",
-          "sha1_actual": "3cb54ee55d7630b281d9acf026d7a8efe5c97da2",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "72942e58fa7310d03d03965fe3be63594008068fa331aac464a02488f080b21e",
+          "sha256_source": "72942e58fa7310d03d03965fe3be63594008068fa331aac464a02488f080b21e",
+          "sha256_library": "72942e58fa7310d03d03965fe3be63594008068fa331aac464a02488f080b21e",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
           "exists": true,
-          "sha1_expected": "b7e5dc8a3de924f1a81079c416c38d2805d2db06",
-          "sha1_actual": "758a08049becf619b35c2685c35d38b6b1f264b1",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "d7d5b135bd831c86fd8cd77ccf1b04adf324f749a5ee4be2a7911e02ec7177e9",
+          "sha256_source": "d7d5b135bd831c86fd8cd77ccf1b04adf324f749a5ee4be2a7911e02ec7177e9",
+          "sha256_library": "d7d5b135bd831c86fd8cd77ccf1b04adf324f749a5ee4be2a7911e02ec7177e9",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CROQUEVENIN.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CROQUEVENIN.png",
           "exists": true,
-          "sha1_expected": "ff77dd727d7ca82e1e8a449a8a38ba12b47dd905",
-          "sha1_actual": "04263b7763070787560cac80ebe667c73bf5f735",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "189e1c904ba0f0ecb4126cbdaa5294704c13a2c91feac8ca2775c16dfce4d566",
+          "sha256_source": "189e1c904ba0f0ecb4126cbdaa5294704c13a2c91feac8ca2775c16dfce4d566",
+          "sha256_library": "189e1c904ba0f0ecb4126cbdaa5294704c13a2c91feac8ca2775c16dfce4d566",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/CROQUEVENIN.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/CROQUEVENIN.png",
           "exists": true,
-          "sha1_expected": "cce1ecd38df0a84fdb4bd5203f462ca5ac7d6f38",
-          "sha1_actual": "8088680ecb980f28449b22e848d2ea504f72b463",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "aa967765ee439c2d55fefc095a5fa316e86b72a169cb2524eb82aefbb8314788",
+          "sha256_source": "aa967765ee439c2d55fefc095a5fa316e86b72a169cb2524eb82aefbb8314788",
+          "sha256_library": "aa967765ee439c2d55fefc095a5fa316e86b72a169cb2524eb82aefbb8314788",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CROQUEVENIN.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/CROQUEVENIN.png",
           "exists": true,
-          "sha1_expected": "e3304ffc33225ea9df72b91fe0f9a658988c5971",
-          "sha1_actual": "be7ad7971babaf0c97110eb4b11587e1bee39886",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "f61b0259e0c0df3ed9ac6e570020e212a755ad36458d5eca971fff2ae833a905",
+          "sha256_source": "f61b0259e0c0df3ed9ac6e570020e212a755ad36458d5eca971fff2ae833a905",
+          "sha256_library": "f61b0259e0c0df3ed9ac6e570020e212a755ad36458d5eca971fff2ae833a905",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CROQUEVENIN.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CROQUEVENIN.png",
           "exists": true,
-          "sha1_expected": "8096f3283a12fd204bff2f9cd87e050a575cc5ed",
-          "sha1_actual": "f5c0dd7fe29dbd4a383c250e0ec03c5b8b8f8176",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "152e53a4832ea1764aa4425eb10052c2cd93461b30aa8ca9f08278b1a733cd4b",
+          "sha256_source": "152e53a4832ea1764aa4425eb10052c2cd93461b30aa8ca9f08278b1a733cd4b",
+          "sha256_library": "152e53a4832ea1764aa4425eb10052c2cd93461b30aa8ca9f08278b1a733cd4b",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CROQUEVENIN.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/CROQUEVENIN.png",
           "exists": true,
-          "sha1_expected": "a58734421d65aa8876a2996e951b1d19e2bbbeff",
-          "sha1_actual": "8c1229a625419f864f3beebbe44691617555a732",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "e3838420022ec6b6c600d232280e34b24880843d37e4e70fcdc25b8807a887b4",
+          "sha256_source": "e3838420022ec6b6c600d232280e34b24880843d37e4e70fcdc25b8807a887b4",
+          "sha256_library": "e3838420022ec6b6c600d232280e34b24880843d37e4e70fcdc25b8807a887b4",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 7,
       "central_library_files_total": 7,
       "evolutions": [],
       "evolves_from": [],
@@ -246,68 +274,84 @@
           "source": "assets/reunion-dx/library/Graphics/Characters/DANSEMIRAGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/DANSEMIRAGE.png",
           "exists": true,
-          "sha1_expected": "fa4059a47fa8b9e409b59621f2db1f3afd6b0a55",
-          "sha1_actual": "24ce70a4db548e23b2f16d6fea4738cdc3344ca1",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "03935c99f2a0702012221632ad78763871f7a902e6590dbbbaabb08729428058",
+          "sha256_source": "03935c99f2a0702012221632ad78763871f7a902e6590dbbbaabb08729428058",
+          "sha256_library": "03935c99f2a0702012221632ad78763871f7a902e6590dbbbaabb08729428058",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers/DANSEMIRAGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/DANSEMIRAGE.png",
           "exists": true,
-          "sha1_expected": "fa4059a47fa8b9e409b59621f2db1f3afd6b0a55",
-          "sha1_actual": "24ce70a4db548e23b2f16d6fea4738cdc3344ca1",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "03935c99f2a0702012221632ad78763871f7a902e6590dbbbaabb08729428058",
+          "sha256_source": "03935c99f2a0702012221632ad78763871f7a902e6590dbbbaabb08729428058",
+          "sha256_library": "03935c99f2a0702012221632ad78763871f7a902e6590dbbbaabb08729428058",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
           "exists": true,
-          "sha1_expected": "808b07f909afdc09b6c305f8999168d1b935f53a",
-          "sha1_actual": "ef8f52a1dbc68977ddad7a05ab17a92cc20899ce",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "db9945dd95f0dc63380db3a3bd169243e232e2eaa44ceb332d00ff2d81f274ec",
+          "sha256_source": "db9945dd95f0dc63380db3a3bd169243e232e2eaa44ceb332d00ff2d81f274ec",
+          "sha256_library": "db9945dd95f0dc63380db3a3bd169243e232e2eaa44ceb332d00ff2d81f274ec",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/DANSEMIRAGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/DANSEMIRAGE.png",
           "exists": true,
-          "sha1_expected": "f9fbea2689d5159c39d0907a7c8d3ec3ba25eed4",
-          "sha1_actual": "5822c2bdc742c9ab9184d5989ac50216b1ddce77",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "379576f8ec62598d14ea0312390f35cd5cf98082d140c07cfb9e5b397fabbd89",
+          "sha256_source": "379576f8ec62598d14ea0312390f35cd5cf98082d140c07cfb9e5b397fabbd89",
+          "sha256_library": "379576f8ec62598d14ea0312390f35cd5cf98082d140c07cfb9e5b397fabbd89",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/DANSEMIRAGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/DANSEMIRAGE.png",
           "exists": true,
-          "sha1_expected": "12859e5cd036ba4a7a0624a5685e994555cabd54",
-          "sha1_actual": "c42c5e390cc350fea1a6b1a133353afdd57a0e5e",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "8137729c4ba4e118aa64d643f365c052e9764c9d7cd5fb58a9d9e77221cd90b0",
+          "sha256_source": "8137729c4ba4e118aa64d643f365c052e9764c9d7cd5fb58a9d9e77221cd90b0",
+          "sha256_library": "8137729c4ba4e118aa64d643f365c052e9764c9d7cd5fb58a9d9e77221cd90b0",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/DANSEMIRAGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/DANSEMIRAGE.png",
           "exists": true,
-          "sha1_expected": "33f696c3edb51ea8c912fbf822da913032e4f6b9",
-          "sha1_actual": "8da030f1d0916e7ab9eaafc2397027a87bee1610",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "c7f7a55fa3bf8e6f353739e7dad3cb8bc89e1223a98b38c3d68ec56a398f9512",
+          "sha256_source": "c7f7a55fa3bf8e6f353739e7dad3cb8bc89e1223a98b38c3d68ec56a398f9512",
+          "sha256_library": "c7f7a55fa3bf8e6f353739e7dad3cb8bc89e1223a98b38c3d68ec56a398f9512",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DANSEMIRAGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DANSEMIRAGE.png",
           "exists": true,
-          "sha1_expected": "92a7fbb06eeff3692fbcba00b0901ed489f33e84",
-          "sha1_actual": "6cdfc2baa25f1d7d595be6a791418db472ef28d7",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "9d7e26a2f29681577c6b1e029274a8ed5f5f3f7837254c394f0dac38d43f41b5",
+          "sha256_source": "9d7e26a2f29681577c6b1e029274a8ed5f5f3f7837254c394f0dac38d43f41b5",
+          "sha256_library": "9d7e26a2f29681577c6b1e029274a8ed5f5f3f7837254c394f0dac38d43f41b5",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/DANSEMIRAGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/DANSEMIRAGE.png",
           "exists": true,
-          "sha1_expected": "c8f01c12f7002add4136e679e158029098017b4f",
-          "sha1_actual": "29dbf14321d2e1b913f7781b6356cc6a7d4141ce",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "a36eca84eee45448b8989a2eab116d6eeab2232cfb1ba55bd804196503f1c3d0",
+          "sha256_source": "a36eca84eee45448b8989a2eab116d6eeab2232cfb1ba55bd804196503f1c3d0",
+          "sha256_library": "a36eca84eee45448b8989a2eab116d6eeab2232cfb1ba55bd804196503f1c3d0",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 8,
       "central_library_files_total": 8,
       "evolutions": [],
       "evolves_from": [],
@@ -351,68 +395,84 @@
           "source": "assets/reunion-dx/library/Graphics/Characters/FAUXDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/FAUXDEFER.png",
           "exists": true,
-          "sha1_expected": "2525eb7f8ec86e5e71caacbe0c0b2d88a97e2939",
-          "sha1_actual": "1166f816ef6532c220d50f9430dcf9e0a6cd0f3c",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "5563a81ca116389d7ca8a667b74fb542688a57ee8ca33c3b676ff9f1acb7240d",
+          "sha256_source": "5563a81ca116389d7ca8a667b74fb542688a57ee8ca33c3b676ff9f1acb7240d",
+          "sha256_library": "5563a81ca116389d7ca8a667b74fb542688a57ee8ca33c3b676ff9f1acb7240d",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers/FAUXDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/FAUXDEFER.png",
           "exists": true,
-          "sha1_expected": "2525eb7f8ec86e5e71caacbe0c0b2d88a97e2939",
-          "sha1_actual": "1166f816ef6532c220d50f9430dcf9e0a6cd0f3c",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "5563a81ca116389d7ca8a667b74fb542688a57ee8ca33c3b676ff9f1acb7240d",
+          "sha256_source": "5563a81ca116389d7ca8a667b74fb542688a57ee8ca33c3b676ff9f1acb7240d",
+          "sha256_library": "5563a81ca116389d7ca8a667b74fb542688a57ee8ca33c3b676ff9f1acb7240d",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FAUXDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FAUXDEFER.png",
           "exists": true,
-          "sha1_expected": "b87bfdcf89804633bc89447a01f0b41aa804aa41",
-          "sha1_actual": "54f76973e4ce307397abcc1009016c594d4455fb",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "185c0d20dbdd8bb89a1f1153ee67c4d757882c4a11347e70dddc909465ecbafb",
+          "sha256_source": "185c0d20dbdd8bb89a1f1153ee67c4d757882c4a11347e70dddc909465ecbafb",
+          "sha256_library": "185c0d20dbdd8bb89a1f1153ee67c4d757882c4a11347e70dddc909465ecbafb",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FAUXDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FAUXDEFER.png",
           "exists": true,
-          "sha1_expected": "d2b06e1ccb89db8d9f93ea855bdbb05f5e041f5c",
-          "sha1_actual": "ab9175c852592f3959f0656b2941d72ba0164711",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "937fe8436bb86f350ebe51ec694282deaaa313dcdaf2725f65d2919d9fedb254",
+          "sha256_source": "937fe8436bb86f350ebe51ec694282deaaa313dcdaf2725f65d2919d9fedb254",
+          "sha256_library": "937fe8436bb86f350ebe51ec694282deaaa313dcdaf2725f65d2919d9fedb254",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FAUXDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/FAUXDEFER.png",
           "exists": true,
-          "sha1_expected": "10a56362be2ecf0e4b1eb3cf62bc5373cd9dcf48",
-          "sha1_actual": "bf29073c6f654cf10f33843bd9048762756b629b",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "6470fa6fe0492b856f9fb831bd8d9fe0ecb19fd6bf3d65a67c02fa770e83a8c9",
+          "sha256_source": "6470fa6fe0492b856f9fb831bd8d9fe0ecb19fd6bf3d65a67c02fa770e83a8c9",
+          "sha256_library": "6470fa6fe0492b856f9fb831bd8d9fe0ecb19fd6bf3d65a67c02fa770e83a8c9",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FAUXDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/FAUXDEFER.png",
           "exists": true,
-          "sha1_expected": "b59639e76f52c282fb93be06b8d6dacbbe52f19f",
-          "sha1_actual": "e27760b60aae66ab412b9ad02822b0c5a51f28f6",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "2d3a54620d3a3a839b5d7e2225682a5ae5c3cfc06eaad8d73b3dc9460e268f07",
+          "sha256_source": "2d3a54620d3a3a839b5d7e2225682a5ae5c3cfc06eaad8d73b3dc9460e268f07",
+          "sha256_library": "2d3a54620d3a3a839b5d7e2225682a5ae5c3cfc06eaad8d73b3dc9460e268f07",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FAUXDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FAUXDEFER.png",
           "exists": true,
-          "sha1_expected": "53d121e603baf79daace220dff64fcfff213393e",
-          "sha1_actual": "e945a8b3d915d7bb60b8a528bba930e96bf3c380",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "5095e9da1bc7a13914b3e9fec4d379700b6f5b2fbd54cdb420fab5d4f2829177",
+          "sha256_source": "5095e9da1bc7a13914b3e9fec4d379700b6f5b2fbd54cdb420fab5d4f2829177",
+          "sha256_library": "5095e9da1bc7a13914b3e9fec4d379700b6f5b2fbd54cdb420fab5d4f2829177",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FAUXDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/FAUXDEFER.png",
           "exists": true,
-          "sha1_expected": "b0c5ae66b53839204611835c7c0d19c582b60a86",
-          "sha1_actual": "345f9b7ed3b751f7332ef199bf08cf0e9e6cfefe",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "06bbf0f08a641622127c6ebe340ed6a76ff7c475332d4c9e62f84e171bc00fbd",
+          "sha256_source": "06bbf0f08a641622127c6ebe340ed6a76ff7c475332d4c9e62f84e171bc00fbd",
+          "sha256_library": "06bbf0f08a641622127c6ebe340ed6a76ff7c475332d4c9e62f84e171bc00fbd",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 8,
       "central_library_files_total": 8,
       "evolutions": [],
       "evolves_from": [],
@@ -456,60 +516,74 @@
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers/FORGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/FORGE.png",
           "exists": true,
-          "sha1_expected": "108dfab0d586314b67f8c60a0f36ac631fe596e8",
-          "sha1_actual": "100d26b6e5f4ab9466a9a6d5155f5e84a3e21ddb",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "388cbe9f277694671ee613dd6714ca1d7572c1c64d9a7cbcceda9a0a4bcb1776",
+          "sha256_source": "388cbe9f277694671ee613dd6714ca1d7572c1c64d9a7cbcceda9a0a4bcb1776",
+          "sha256_library": "388cbe9f277694671ee613dd6714ca1d7572c1c64d9a7cbcceda9a0a4bcb1776",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FORGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FORGE.png",
           "exists": true,
-          "sha1_expected": "e514e1e5ccda94fac460ad8ca0358b71cc48e151",
-          "sha1_actual": "5e20597e81fe3ae407be9d85120ed20c2c2d87e5",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "617aad0cc0a0a1297eb6b1af36f853fc19a6168bef584f65bdf7eecc978a477f",
+          "sha256_source": "617aad0cc0a0a1297eb6b1af36f853fc19a6168bef584f65bdf7eecc978a477f",
+          "sha256_library": "617aad0cc0a0a1297eb6b1af36f853fc19a6168bef584f65bdf7eecc978a477f",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FORGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FORGE.png",
           "exists": true,
-          "sha1_expected": "15da55eb37a6f3ff7dd450b0f6f2772da2926c6a",
-          "sha1_actual": "b06cebf188a8b3698b80df3bb813e33566305299",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "f766ea8193a5c1f952dd934c743f5feb81e1c788d7477b85b6563535445ea29d",
+          "sha256_source": "f766ea8193a5c1f952dd934c743f5feb81e1c788d7477b85b6563535445ea29d",
+          "sha256_library": "f766ea8193a5c1f952dd934c743f5feb81e1c788d7477b85b6563535445ea29d",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FORGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/FORGE.png",
           "exists": true,
-          "sha1_expected": "940371bed943444b4006a1e8acbeb233b7f9e7c0",
-          "sha1_actual": "f751d458c74bec4040e6644ae314987350257a2a",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "905e4d0287ef1df776c9cc0efa6bd0ceb2dc2e1b6b57826d320d26facb483385",
+          "sha256_source": "905e4d0287ef1df776c9cc0efa6bd0ceb2dc2e1b6b57826d320d26facb483385",
+          "sha256_library": "905e4d0287ef1df776c9cc0efa6bd0ceb2dc2e1b6b57826d320d26facb483385",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FORGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/FORGE.png",
           "exists": true,
-          "sha1_expected": "57cb289f252ce5f42b1228d4fbb640e7520578bb",
-          "sha1_actual": "809cda985f4a3b06f7f585c3b689d138933f41b2",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "896a6a396c486bcb121221045d3687df1a4c4f1fd0e4024e29213dc6e1b41d87",
+          "sha256_source": "896a6a396c486bcb121221045d3687df1a4c4f1fd0e4024e29213dc6e1b41d87",
+          "sha256_library": "896a6a396c486bcb121221045d3687df1a4c4f1fd0e4024e29213dc6e1b41d87",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FORGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FORGE.png",
           "exists": true,
-          "sha1_expected": "3aaed9284712a42f7a8372081fefbdfdb1f5dc76",
-          "sha1_actual": "5972c3ff71ba0478cd256dafbe9b63d8f65de1f4",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "15a124a962d620a13a96f27653cecdc3f7883963b76d2aa250f84f1efcaab0f8",
+          "sha256_source": "15a124a962d620a13a96f27653cecdc3f7883963b76d2aa250f84f1efcaab0f8",
+          "sha256_library": "15a124a962d620a13a96f27653cecdc3f7883963b76d2aa250f84f1efcaab0f8",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FORGE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/FORGE.png",
           "exists": true,
-          "sha1_expected": "f815ce419fbbe658213f86a8209ad4f009714ebb",
-          "sha1_actual": "6e3763a64b89d5e4ebb0b795c66080d61d5062ac",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "878793f653966bb3e69b9c9b586c6fe7f01cda1bbdcfc9da2fd0be7f521bb87b",
+          "sha256_source": "878793f653966bb3e69b9c9b586c6fe7f01cda1bbdcfc9da2fd0be7f521bb87b",
+          "sha256_library": "878793f653966bb3e69b9c9b586c6fe7f01cda1bbdcfc9da2fd0be7f521bb87b",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 7,
       "central_library_files_total": 7,
       "evolutions": [],
       "evolves_from": [],
@@ -553,20 +627,24 @@
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GENOMEDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/GENOMEDEFER.png",
           "exists": true,
-          "sha1_expected": "e01545ad7d939f84f1bbaa21b28153b391d55d51",
-          "sha1_actual": "76f8c8aed79a3500293cbb8c8ee58ba75002a5e6",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "4c8237f171c613919e7d07d0e6137d98d652d206cdf9784047506c5dd7bd49ca",
+          "sha256_source": "4c8237f171c613919e7d07d0e6137d98d652d206cdf9784047506c5dd7bd49ca",
+          "sha256_library": "4c8237f171c613919e7d07d0e6137d98d652d206cdf9784047506c5dd7bd49ca",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/GENOMEDEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/GENOMEDEFER.png",
           "exists": true,
-          "sha1_expected": "5f8986979eb1bd586c04a9ef1ea80e3550495c2f",
-          "sha1_actual": "8878bb1486d2f73fb53dbf027a6ba1a72b98170c",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "2f865b9a27a862776540666dd267cb3cfc919bfaa2238690688b342f6d35ec58",
+          "sha256_source": "2f865b9a27a862776540666dd267cb3cfc919bfaa2238690688b342f6d35ec58",
+          "sha256_library": "2f865b9a27a862776540666dd267cb3cfc919bfaa2238690688b342f6d35ec58",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 2,
       "central_library_files_total": 2,
       "evolutions": [],
       "evolves_from": [],
@@ -615,20 +693,24 @@
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONASSAULT.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONASSAULT.png",
           "exists": true,
-          "sha1_expected": "c18fd31e03ffd3a857870f639ff4ffdca92eca64",
-          "sha1_actual": "fe50ff20a590e56ddf24f06673d38c5a5448a172",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "cf505f9b340d75a96cd6f9a93f253e19d829638ba0883e6ebb18cc69eeb01d57",
+          "sha256_source": "cf505f9b340d75a96cd6f9a93f253e19d829638ba0883e6ebb18cc69eeb01d57",
+          "sha256_library": "cf505f9b340d75a96cd6f9a93f253e19d829638ba0883e6ebb18cc69eeb01d57",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONASSAULT.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONASSAULT.png",
           "exists": true,
-          "sha1_expected": "281c81c46c47332833839089a6a377b66cd79ce7",
-          "sha1_actual": "143c5e4f09c294a45c27e4ef4d45a615ad20ec66",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "c42309b7ed2b571975822fb9ac4a8b064ec6e97cc94d0dab597fa02dee973e83",
+          "sha256_source": "c42309b7ed2b571975822fb9ac4a8b064ec6e97cc94d0dab597fa02dee973e83",
+          "sha256_library": "c42309b7ed2b571975822fb9ac4a8b064ec6e97cc94d0dab597fa02dee973e83",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 2,
       "central_library_files_total": 2,
       "evolutions": [],
       "evolves_from": [],
@@ -677,60 +759,74 @@
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers/IRONSNIPER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/IRONSNIPER.png",
           "exists": true,
-          "sha1_expected": "1331824eba198276e4c9dc18e2080b998b2f2133",
-          "sha1_actual": "c3a4ba80106cd2c2bb3e99a8ce74854bf7acc503",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "3c9ad97c6e689213388485a2f8b37cfdf2f34e974e6f58d826d4f2986c9bad89",
+          "sha256_source": "3c9ad97c6e689213388485a2f8b37cfdf2f34e974e6f58d826d4f2986c9bad89",
+          "sha256_library": "3c9ad97c6e689213388485a2f8b37cfdf2f34e974e6f58d826d4f2986c9bad89",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONSNIPER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/IRONSNIPER.png",
           "exists": true,
-          "sha1_expected": "7609074d737278b59dda5fe897a6eb448eee6b28",
-          "sha1_actual": "bac0c22707700cc18408ddf24a3e9e57772cec21",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "b6b42efd8d071aca699d261bf361c4c1a21d6538de2b722fbffcf1f194b18524",
+          "sha256_source": "b6b42efd8d071aca699d261bf361c4c1a21d6538de2b722fbffcf1f194b18524",
+          "sha256_library": "b6b42efd8d071aca699d261bf361c4c1a21d6538de2b722fbffcf1f194b18524",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONSNIPER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/IRONSNIPER.png",
           "exists": true,
-          "sha1_expected": "7ddd49ca4e51bd8ca4cfb5c2db0dadf07111d059",
-          "sha1_actual": "726c3b6b43e51ad3a4f83da84cb433330ea6986c",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "611520c2d1cbcd1169710fac4f487da65ead1acaad1da935d620557fa830812a",
+          "sha256_source": "611520c2d1cbcd1169710fac4f487da65ead1acaad1da935d620557fa830812a",
+          "sha256_library": "611520c2d1cbcd1169710fac4f487da65ead1acaad1da935d620557fa830812a",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONSNIPER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/IRONSNIPER.png",
           "exists": true,
-          "sha1_expected": "e462434aca51faf5b0857c2439af53569c2a9c96",
-          "sha1_actual": "7c515e164be0a48c77f3da6c95138b8041ba55f9",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "b5b5ea358f459dfa57908b8828a441e095144636f08cb14507d68b4405211710",
+          "sha256_source": "b5b5ea358f459dfa57908b8828a441e095144636f08cb14507d68b4405211710",
+          "sha256_library": "b5b5ea358f459dfa57908b8828a441e095144636f08cb14507d68b4405211710",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONSNIPER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/IRONSNIPER.png",
           "exists": true,
-          "sha1_expected": "48db53e9decf691d3bf96f4f847c881913f3cb2a",
-          "sha1_actual": "19cf634f6ef24b8eaba70a87b5c329f6f95e17a4",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "6bdf7d2c1644e7718b39a67fc36ae11a1983591ae02a23994b4c410fb1bc01ff",
+          "sha256_source": "6bdf7d2c1644e7718b39a67fc36ae11a1983591ae02a23994b4c410fb1bc01ff",
+          "sha256_library": "6bdf7d2c1644e7718b39a67fc36ae11a1983591ae02a23994b4c410fb1bc01ff",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONSNIPER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONSNIPER.png",
           "exists": true,
-          "sha1_expected": "f9c87d2d161ebf423583fbcd9182083da08ea092",
-          "sha1_actual": "80cb34bb90bd58e2b8dd3f9dcbf67abd754aa099",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "447c2543045cd07f564d47bc37304841dad43a4e741a7890a0d901b46a0ede12",
+          "sha256_source": "447c2543045cd07f564d47bc37304841dad43a4e741a7890a0d901b46a0ede12",
+          "sha256_library": "447c2543045cd07f564d47bc37304841dad43a4e741a7890a0d901b46a0ede12",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONSNIPER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONSNIPER.png",
           "exists": true,
-          "sha1_expected": "9ab11b55d773f75476ebe5464f56abde3089c777",
-          "sha1_actual": "646dc4a9930999b1e068083a0f8899d5c70ddd32",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "6a5385657dd3ec33326bcf571b386d3db54a9d20c6bab709b8acf12df3f2f359",
+          "sha256_source": "6a5385657dd3ec33326bcf571b386d3db54a9d20c6bab709b8acf12df3f2f359",
+          "sha256_library": "6a5385657dd3ec33326bcf571b386d3db54a9d20c6bab709b8acf12df3f2f359",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 7,
       "central_library_files_total": 7,
       "evolutions": [],
       "evolves_from": [],
@@ -774,60 +870,74 @@
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PLASMADEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PLASMADEFER.png",
           "exists": true,
-          "sha1_expected": "2bc428a0803db0323be1e36bdc3242aba76b8d90",
-          "sha1_actual": "bb7318b830ce0c2e15aa901f62c658c117895f2b",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "281b081a2f1c8d6e98d62322f3d2da9b9dfda22c1bffec8cc472e4089202fdd8",
+          "sha256_source": "281b081a2f1c8d6e98d62322f3d2da9b9dfda22c1bffec8cc472e4089202fdd8",
+          "sha256_library": "281b081a2f1c8d6e98d62322f3d2da9b9dfda22c1bffec8cc472e4089202fdd8",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PLASMADEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PLASMADEFER.png",
           "exists": true,
-          "sha1_expected": "d1ca53cb4f8b40e48a85e25a0e133457c1ed35f7",
-          "sha1_actual": "b9d62f15b04b7a27eba5e79da43a59c35e87f926",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "384fdfd62a539e89d4c3bbc01878e15aaa579444c9f749f3837b000e2fd0999a",
+          "sha256_source": "384fdfd62a539e89d4c3bbc01878e15aaa579444c9f749f3837b000e2fd0999a",
+          "sha256_library": "384fdfd62a539e89d4c3bbc01878e15aaa579444c9f749f3837b000e2fd0999a",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/PLASMADEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/PLASMADEFER.png",
           "exists": true,
-          "sha1_expected": "431ddf9a77b06143c57ee60f3cca63aefec72a57",
-          "sha1_actual": "f38c88033a31e8b6b4b5c677e31610ab646b0dd0",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "925793e2b2b8000590a9a78a6b97345a7819c7eb5ab4e718417851a417e6cbad",
+          "sha256_source": "925793e2b2b8000590a9a78a6b97345a7819c7eb5ab4e718417851a417e6cbad",
+          "sha256_library": "925793e2b2b8000590a9a78a6b97345a7819c7eb5ab4e718417851a417e6cbad",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/PLASMADEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/PLASMADEFER.png",
           "exists": true,
-          "sha1_expected": "26bc8e7e682d8c3a1e3742d0b78f152f6dd01ab7",
-          "sha1_actual": "efed10b18b96f5b892c96a601dfddaad5e12a5ea",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "b09a8003c56f1659a9343050d9f7f592f90c4fd990e96ddfcd93fa849d0286b0",
+          "sha256_source": "b09a8003c56f1659a9343050d9f7f592f90c4fd990e96ddfcd93fa849d0286b0",
+          "sha256_library": "b09a8003c56f1659a9343050d9f7f592f90c4fd990e96ddfcd93fa849d0286b0",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/PLASMADEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/PLASMADEFER.png",
           "exists": true,
-          "sha1_expected": "1d3ba8923fd4058d0491db47a3f1dba556ac2e81",
-          "sha1_actual": "8ece4b24c06dea34af336942bb791e2ad4ce7863",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "980a61fb4aed94229d739f9079b9a864cd73160794d8643cc3ceaf1bd737c2d0",
+          "sha256_source": "980a61fb4aed94229d739f9079b9a864cd73160794d8643cc3ceaf1bd737c2d0",
+          "sha256_library": "980a61fb4aed94229d739f9079b9a864cd73160794d8643cc3ceaf1bd737c2d0",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
           "exists": true,
-          "sha1_expected": "ba10c8fc2d1fbaa6e7590851886cf5e14cd5492d",
-          "sha1_actual": "b2cb0faaaba8cbf253abb8a3b05245db2c55fcd9",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "680fcd8d67f979982bcf2a923e6d71ac39fbfbe7605ad7ee5c309b1352faeb9d",
+          "sha256_source": "680fcd8d67f979982bcf2a923e6d71ac39fbfbe7605ad7ee5c309b1352faeb9d",
+          "sha256_library": "680fcd8d67f979982bcf2a923e6d71ac39fbfbe7605ad7ee5c309b1352faeb9d",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/PLASMADEFER.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/PLASMADEFER.png",
           "exists": true,
-          "sha1_expected": "79948d17c346be824b80d03e85aec2fe50f68295",
-          "sha1_actual": "84362b495916c4d6823e84da003eb00d194ee382",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "a9c5f9564aab89c2b4c63b7bafa77c284631752c094d4de0357edc2d874b8947",
+          "sha256_source": "a9c5f9564aab89c2b4c63b7bafa77c284631752c094d4de0357edc2d874b8947",
+          "sha256_library": "a9c5f9564aab89c2b4c63b7bafa77c284631752c094d4de0357edc2d874b8947",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 7,
       "central_library_files_total": 7,
       "evolutions": [],
       "evolves_from": [],
@@ -871,68 +981,84 @@
           "source": "assets/reunion-dx/library/Graphics/Characters/REGNECROC.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/REGNECROC.png",
           "exists": true,
-          "sha1_expected": "5f57de9008a51f53bdc76fc3210eea7a0eff0302",
-          "sha1_actual": "3157f853e87ec02619d4cab2f526c92a722432b3",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "9324e1005d7b07f3585d1767995eea5e4ed09076ad9c270fc666051e5d34f338",
+          "sha256_source": "9324e1005d7b07f3585d1767995eea5e4ed09076ad9c270fc666051e5d34f338",
+          "sha256_library": "9324e1005d7b07f3585d1767995eea5e4ed09076ad9c270fc666051e5d34f338",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers/REGNECROC.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/REGNECROC.png",
           "exists": true,
-          "sha1_expected": "5f57de9008a51f53bdc76fc3210eea7a0eff0302",
-          "sha1_actual": "3157f853e87ec02619d4cab2f526c92a722432b3",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "9324e1005d7b07f3585d1767995eea5e4ed09076ad9c270fc666051e5d34f338",
+          "sha256_source": "9324e1005d7b07f3585d1767995eea5e4ed09076ad9c270fc666051e5d34f338",
+          "sha256_library": "9324e1005d7b07f3585d1767995eea5e4ed09076ad9c270fc666051e5d34f338",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/REGNECROC.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/REGNECROC.png",
           "exists": true,
-          "sha1_expected": "149ee5d9b5431557471cfecbd85dc0a711235de3",
-          "sha1_actual": "42b8bc2517e56fb7930fe4674239f14e80b660bb",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "b518de35ee559abbade04e531b831ff9b966f4ed96c4f2f661f4c60835192e9e",
+          "sha256_source": "b518de35ee559abbade04e531b831ff9b966f4ed96c4f2f661f4c60835192e9e",
+          "sha256_library": "b518de35ee559abbade04e531b831ff9b966f4ed96c4f2f661f4c60835192e9e",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/REGNECROC.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/REGNECROC.png",
           "exists": true,
-          "sha1_expected": "41e960987f29756923eeb3b3b2e4bb52825e2319",
-          "sha1_actual": "269e58011d507b1614507b6192fb231e653827ca",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "e991027fd033df502a2eabc4cd77f338995898d70a94be4079fbc1e65529f754",
+          "sha256_source": "e991027fd033df502a2eabc4cd77f338995898d70a94be4079fbc1e65529f754",
+          "sha256_library": "e991027fd033df502a2eabc4cd77f338995898d70a94be4079fbc1e65529f754",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/REGNECROC.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/REGNECROC.png",
           "exists": true,
-          "sha1_expected": "9ec472adc66798f564fd95da14fad84b9f9326d0",
-          "sha1_actual": "fb0576c1efb8f3cca1853b4b924b17676eaf533c",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "62cce16c9ee2b1a66f0cfc5d8bdd56c8d5abf86b2a6994217ac2f3ce3ac3bebd",
+          "sha256_source": "62cce16c9ee2b1a66f0cfc5d8bdd56c8d5abf86b2a6994217ac2f3ce3ac3bebd",
+          "sha256_library": "62cce16c9ee2b1a66f0cfc5d8bdd56c8d5abf86b2a6994217ac2f3ce3ac3bebd",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/REGNECROC.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/REGNECROC.png",
           "exists": true,
-          "sha1_expected": "ef539aee5d3974c2d2e2e83d7d3ead3d174f01f7",
-          "sha1_actual": "7b5e9634e762089d0944682f82c4ac12e6023eea",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "957d12acb7906485307b04910b133a2588f6eebd5e8cf299a548cf64f0332756",
+          "sha256_source": "957d12acb7906485307b04910b133a2588f6eebd5e8cf299a548cf64f0332756",
+          "sha256_library": "957d12acb7906485307b04910b133a2588f6eebd5e8cf299a548cf64f0332756",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/REGNECROC.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/REGNECROC.png",
           "exists": true,
-          "sha1_expected": "1e0384627ad446ebde7612aa55a023ff89420f91",
-          "sha1_actual": "b1af52ff805502cb8bafe8c52dcec65c9128c325",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "0f89ee0cb17180fd592b684844ece0c8e381c04533b1b70fd1f334510fb29976",
+          "sha256_source": "0f89ee0cb17180fd592b684844ece0c8e381c04533b1b70fd1f334510fb29976",
+          "sha256_library": "0f89ee0cb17180fd592b684844ece0c8e381c04533b1b70fd1f334510fb29976",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/REGNECROC.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/REGNECROC.png",
           "exists": true,
-          "sha1_expected": "22e41de877828e3c1405092d12f0e529787bdd3a",
-          "sha1_actual": "96c65fb35b2e61e927e95e47fef491977559c1ad",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "a8267c8b77a3fe1172ad3204be91a95e15845502158a5da0a22dc026b3aff40d",
+          "sha256_source": "a8267c8b77a3fe1172ad3204be91a95e15845502158a5da0a22dc026b3aff40d",
+          "sha256_library": "a8267c8b77a3fe1172ad3204be91a95e15845502158a5da0a22dc026b3aff40d",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 8,
       "central_library_files_total": 8,
       "evolutions": [],
       "evolves_from": [],
@@ -976,60 +1102,74 @@
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
           "exists": true,
-          "sha1_expected": "e7eefe62baf526ad7a3f2c76d07cfdf5b7d3fe76",
-          "sha1_actual": "69d309942774842e4be2d23385113d66aa6e85de",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "5fc51a0670141ae50d73ca9573a6e398b12b3d51c6dc0140cacb4212e637ee39",
+          "sha256_source": "5fc51a0670141ae50d73ca9573a6e398b12b3d51c6dc0140cacb4212e637ee39",
+          "sha256_library": "5fc51a0670141ae50d73ca9573a6e398b12b3d51c6dc0140cacb4212e637ee39",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
           "exists": true,
-          "sha1_expected": "61169b4e4d51d73c03203c68bc0049ad16244d2b",
-          "sha1_actual": "5aebcd33894fafb8e73817ec140eb5b1789ea358",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "fb421f5d078bbb1aac52e23c259fd07857ca8f75335cd9d50af95d7b192e8c62",
+          "sha256_source": "fb421f5d078bbb1aac52e23c259fd07857ca8f75335cd9d50af95d7b192e8c62",
+          "sha256_library": "fb421f5d078bbb1aac52e23c259fd07857ca8f75335cd9d50af95d7b192e8c62",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/SOUFFLEMIRACLE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/SOUFFLEMIRACLE.png",
           "exists": true,
-          "sha1_expected": "9e70c7b32e4880374dc29f4c8311f2ddcf43c8ae",
-          "sha1_actual": "14f4c1e996307f7740d7c4161f8ea58a61f0457f",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "aa4ca18c186f7b6f252e314c0c0d9931004fb7aa070a9db4d2f88de33fdeafd1",
+          "sha256_source": "aa4ca18c186f7b6f252e314c0c0d9931004fb7aa070a9db4d2f88de33fdeafd1",
+          "sha256_library": "aa4ca18c186f7b6f252e314c0c0d9931004fb7aa070a9db4d2f88de33fdeafd1",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SOUFFLEMIRACLE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/SOUFFLEMIRACLE.png",
           "exists": true,
-          "sha1_expected": "e8640c925e7f283bb9a035326902ac841703422c",
-          "sha1_actual": "011b0335a2837082acb317b7368b8737c7de245c",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "b77673c0fd4a2267750251aa8c7acfa59ac14a9a09d98e3a076d692edd484ee4",
+          "sha256_source": "b77673c0fd4a2267750251aa8c7acfa59ac14a9a09d98e3a076d692edd484ee4",
+          "sha256_library": "b77673c0fd4a2267750251aa8c7acfa59ac14a9a09d98e3a076d692edd484ee4",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SOUFFLEMIRACLE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/SOUFFLEMIRACLE.png",
           "exists": true,
-          "sha1_expected": "17e2e7ca8a00f72ab1e6a8ec8338fc2543692f2a",
-          "sha1_actual": "0b8ff6b4c7b6a98d77fd8009f3b53ca2a33a2ecd",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "c052b0801fc76c0d29f3b3e76748e7cbaf8924005df3fa6b14aee3d7fc2c41f5",
+          "sha256_source": "c052b0801fc76c0d29f3b3e76748e7cbaf8924005df3fa6b14aee3d7fc2c41f5",
+          "sha256_library": "c052b0801fc76c0d29f3b3e76748e7cbaf8924005df3fa6b14aee3d7fc2c41f5",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
           "exists": true,
-          "sha1_expected": "c0d7642e92ae5dc3d77041dae67f88dd613360a5",
-          "sha1_actual": "5a9ad9a326d59939411d1a7db51810aa851e241c",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "676e39d0395d4fd8e421c61c9df0f1dba310e605f1a1b7f3cf7b4a86b188d008",
+          "sha256_source": "676e39d0395d4fd8e421c61c9df0f1dba310e605f1a1b7f3cf7b4a86b188d008",
+          "sha256_library": "676e39d0395d4fd8e421c61c9df0f1dba310e605f1a1b7f3cf7b4a86b188d008",
+          "copy_matches": true
         },
         {
           "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SOUFFLEMIRACLE.png",
           "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/SOUFFLEMIRACLE.png",
           "exists": true,
-          "sha1_expected": "3ee2ff8841e7014b575927c01ffc2dc09c09d1d0",
-          "sha1_actual": "aa08666c7aac48fcbe9984de0b39e11f840683ee",
-          "copy_matches": false
+          "source_exists": true,
+          "sha256_manifest": "0a1d5bc80dda6c1f9c240843e93df9627b802a59602ef3552377fb2732443693",
+          "sha256_source": "0a1d5bc80dda6c1f9c240843e93df9627b802a59602ef3552377fb2732443693",
+          "sha256_library": "0a1d5bc80dda6c1f9c240843e93df9627b802a59602ef3552377fb2732443693",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 0,
+      "central_library_files_verified": 7,
       "central_library_files_total": 7,
       "evolutions": [],
       "evolves_from": [],
