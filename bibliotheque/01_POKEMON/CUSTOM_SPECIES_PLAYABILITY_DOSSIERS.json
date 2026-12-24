@@ -25,6 +25,38 @@
         "Special Attack": 110,
         "Special Defense": 95
       },
+      "playability_metadata": {
+        "growth_rate": "Medium",
+        "base_experience": 184,
+        "ev_yield": {
+          "HP": 2,
+          "Attack": 0,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 45,
+        "friendship": 70,
+        "gender_ratio": "FemaleOneEighth",
+        "egg_groups": [
+          "Field"
+        ],
+        "hatch_steps": 9180,
+        "height_m": 1.0,
+        "weight_kg": 29.0,
+        "color": "Blue",
+        "habitat": "Urban",
+        "category": "Nimbo",
+        "pokedex_entry": "Se ha hecho uno con el viento y ahora es capaz de dominarlo a voluntad. Vuela a gran velocidad atravesando nubes y tormentas.",
+        "wild_held_items": {
+          "common": null,
+          "uncommon": null,
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
+      },
       "abilities": [
         {
           "id": 31,
@@ -1514,6 +1546,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -1537,6 +1572,39 @@
         "Speed": 65,
         "Special Attack": 55,
         "Special Defense": 70
+      },
+      "playability_metadata": {
+        "growth_rate": "Fast",
+        "base_experience": 133,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 1,
+          "Defense": 1,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 45,
+        "friendship": 70,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Field",
+          "Fairy"
+        ],
+        "hatch_steps": 5355,
+        "height_m": 0.6,
+        "weight_kg": 11.5,
+        "color": "Black",
+        "habitat": "Cave",
+        "category": "Deceiver",
+        "pokedex_entry": "Its giant jaws are actually steel horns that transformed. It fools foes into complacency with its adorable gestures, then chomps them with its huge jaws.",
+        "wild_held_items": {
+          "common": null,
+          "uncommon": "OCCABERRY",
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -4067,6 +4135,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -4090,6 +4161,38 @@
         "Speed": 80,
         "Special Attack": 83,
         "Special Defense": 73
+      },
+      "playability_metadata": {
+        "growth_rate": "Fast",
+        "base_experience": 159,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 2,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 45,
+        "friendship": 35,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Amorphous"
+        ],
+        "hatch_steps": 6630,
+        "height_m": 1.1,
+        "weight_kg": 12.5,
+        "color": "Black",
+        "habitat": "Urban",
+        "category": "Marionette",
+        "pokedex_entry": "An abandoned plush doll became this Pokémon. They are said to live in garbage dumps and wander about in search of the children that threw them away.",
+        "wild_held_items": {
+          "common": null,
+          "uncommon": "SPELLTAG",
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -5689,6 +5792,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -5712,6 +5818,38 @@
         "Speed": 50,
         "Special Attack": 110,
         "Special Defense": 96
+      },
+      "playability_metadata": {
+        "growth_rate": "Fast",
+        "base_experience": 550,
+        "ev_yield": {
+          "HP": 2,
+          "Attack": 0,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 255,
+        "friendship": 70,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Fairy"
+        ],
+        "hatch_steps": 5355,
+        "height_m": 1.1,
+        "weight_kg": 31.0,
+        "color": "Pink",
+        "habitat": null,
+        "category": "Hearing",
+        "pokedex_entry": "Its auditory sense is astounding. It has a radar-like ability to understand its surrounding through slight sounds.",
+        "wild_held_items": {
+          "common": "ORANBERRY",
+          "uncommon": "SITRUSBERRY",
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -7515,6 +7653,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -7538,6 +7679,39 @@
         "Speed": 55,
         "Special Attack": 117,
         "Special Defense": 83
+      },
+      "playability_metadata": {
+        "growth_rate": "Medium",
+        "base_experience": 158,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 0,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 2,
+          "Special Defense": 0
+        },
+        "catch_rate": 75,
+        "friendship": 70,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Fairy",
+          "Grass"
+        ],
+        "hatch_steps": 5355,
+        "height_m": 0.5,
+        "weight_kg": 9.3,
+        "color": "Pink",
+        "habitat": null,
+        "category": "Blossom",
+        "pokedex_entry": "It blooms during times of strong sunlight. It tries to make up for everything it endured as a bud.",
+        "wild_held_items": {
+          "common": null,
+          "uncommon": "MIRACLESEED",
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": "Overcast Form,Sunshine Form"
       },
       "abilities": [
         {
@@ -9338,6 +9512,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -9361,6 +9538,38 @@
         "Speed": 65,
         "Special Attack": 130,
         "Special Defense": 65
+      },
+      "playability_metadata": {
+        "growth_rate": "Medium",
+        "base_experience": 184,
+        "ev_yield": {
+          "HP": 2,
+          "Attack": 0,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 45,
+        "friendship": 70,
+        "gender_ratio": "FemaleOneEighth",
+        "egg_groups": [
+          "Field"
+        ],
+        "hatch_steps": 9180,
+        "height_m": 1.0,
+        "weight_kg": 29.0,
+        "color": "Blue",
+        "habitat": "Urban",
+        "category": "Bubble Jet",
+        "pokedex_entry": "Un Pokémon que perteneció a los grandes reyes del pasado por su porte y enorme poder. Se le creía desaparecido.",
+        "wild_held_items": {
+          "common": null,
+          "uncommon": null,
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -11076,6 +11285,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -11099,6 +11311,39 @@
         "Speed": 55,
         "Special Attack": 55,
         "Special Defense": 90
+      },
+      "playability_metadata": {
+        "growth_rate": "Fast",
+        "base_experience": 180,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 0,
+          "Defense": 0,
+          "Speed": 2,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 75,
+        "friendship": 50,
+        "gender_ratio": "Genderless",
+        "egg_groups": [
+          "Field",
+          "Fairy"
+        ],
+        "hatch_steps": 2560,
+        "height_m": 0.3,
+        "weight_kg": 2.3,
+        "color": "White",
+        "habitat": null,
+        "category": "Familia",
+        "pokedex_entry": "Construyen grandes nidos que dividen en varias cámaras destinadas a distintas funciones, como dormir o comer.",
+        "wild_held_items": {
+          "common": null,
+          "uncommon": null,
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": "Familia de cuatro, Familia de tres"
       },
       "abilities": [
         {
@@ -13149,6 +13394,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -13172,6 +13420,38 @@
         "Speed": 103,
         "Special Attack": 86,
         "Special Defense": 78
+      },
+      "playability_metadata": {
+        "growth_rate": "Medium",
+        "base_experience": 235,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 2,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 128,
+        "friendship": 70,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Humanlike"
+        ],
+        "hatch_steps": 5120,
+        "height_m": 0.8,
+        "weight_kg": 21.5,
+        "color": "Green",
+        "habitat": null,
+        "category": "Wrestling",
+        "pokedex_entry": "Halcombate es un Hawlucha que ascendió a campeón de lucha libre tras innumerables victorias contra Pokémon como Machamp o Lucario.",
+        "wild_held_items": {
+          "common": null,
+          "uncommon": null,
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -15802,6 +16082,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -15825,6 +16108,39 @@
         "Speed": 85,
         "Special Attack": 90,
         "Special Defense": 70
+      },
+      "playability_metadata": {
+        "growth_rate": "Fluctuating",
+        "base_experience": 220,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 1,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 1,
+          "Special Defense": 0
+        },
+        "catch_rate": 90,
+        "friendship": 70,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Field",
+          "Dragon"
+        ],
+        "hatch_steps": 5355,
+        "height_m": 2.7,
+        "weight_kg": 52.5,
+        "color": "Black",
+        "habitat": "Grassland",
+        "category": "Fang Snake",
+        "pokedex_entry": "Seviper and Zangoose are eternal rivals. It counters a Zangoose's dazzling agility with its swordlike tail, which also oozes a horrible poison.",
+        "wild_held_items": {
+          "common": "POKETOXINA",
+          "uncommon": "PECHABERRY",
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -18335,6 +18651,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -18358,6 +18677,38 @@
         "Speed": 90,
         "Special Attack": 65,
         "Special Defense": 80
+      },
+      "playability_metadata": {
+        "growth_rate": "Erratic",
+        "base_experience": 230,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 2,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 90,
+        "friendship": 70,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Field"
+        ],
+        "hatch_steps": 5355,
+        "height_m": 1.3,
+        "weight_kg": 40.3,
+        "color": "White",
+        "habitat": "Grassland",
+        "category": "Cat Ferret",
+        "pokedex_entry": "When it battles, it stands on its hind legs and attacks with its sharply clawed forelegs. Its fur bristles if it encounters any Seviper.",
+        "wild_held_items": {
+          "common": "PELAJEFINO",
+          "uncommon": "QUICKCLAW",
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -21072,6 +21423,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -21095,6 +21449,38 @@
         "Speed": 105,
         "Special Attack": 130,
         "Special Defense": 110
+      },
+      "playability_metadata": {
+        "growth_rate": "Medium",
+        "base_experience": 159,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 0,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 2,
+          "Special Defense": 0
+        },
+        "catch_rate": 45,
+        "friendship": 70,
+        "gender_ratio": "AlwaysFemale",
+        "egg_groups": [
+          "Humanlike"
+        ],
+        "hatch_steps": 6630,
+        "height_m": 1.4,
+        "weight_kg": 40.6,
+        "color": "Red",
+        "habitat": "Urban",
+        "category": "Human Shape",
+        "pokedex_entry": "Dicen que su poderosa voz es capaz de convocar ventiscas terribles. Cantan en honor a los grandes guerreros de las leyendas.",
+        "wild_held_items": {
+          "common": "ASPEARBERRY",
+          "uncommon": "ASPEARBERRY",
+          "rare": "ASPEARBERRY"
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -23383,6 +23769,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -23406,6 +23795,38 @@
         "Speed": 67,
         "Special Attack": 100,
         "Special Defense": 115
+      },
+      "playability_metadata": {
+        "growth_rate": "Medium",
+        "base_experience": 230,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 0,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 2
+        },
+        "catch_rate": 75,
+        "friendship": 70,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Humanlike"
+        ],
+        "hatch_steps": 5355,
+        "height_m": 1.6,
+        "weight_kg": 75.6,
+        "color": "Yellow",
+        "habitat": "Grassland",
+        "category": "Hypnosis",
+        "pokedex_entry": "The arcing movement and glitter of the pendulum in a Hypno's hand lull the foe into deep hypnosis. While searching for prey, it polishes the pendulum.",
+        "wild_held_items": {
+          "common": "FLUIDOONIRICO",
+          "uncommon": "POLVOBRILLANTE",
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -25792,6 +26213,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -25815,6 +26239,38 @@
         "Speed": 60,
         "Special Attack": 75,
         "Special Defense": 80
+      },
+      "playability_metadata": {
+        "growth_rate": "Fast",
+        "base_experience": 180,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 0,
+          "Defense": 0,
+          "Speed": 0,
+          "Special Attack": 2,
+          "Special Defense": 0
+        },
+        "catch_rate": 45,
+        "friendship": 70,
+        "gender_ratio": "Genderless",
+        "egg_groups": [
+          "Mineral"
+        ],
+        "hatch_steps": 6630,
+        "height_m": 1.0,
+        "weight_kg": 168.0,
+        "color": "Yellow",
+        "habitat": "Cave",
+        "category": "Meteorite",
+        "pokedex_entry": "It becomes very active on the night of a full moon. This Pokémon was first discovered 40 years ago at the site of a meteor strike.",
+        "wild_held_items": {
+          "common": null,
+          "uncommon": "MOONSTONE",
+          "rare": "COMETSHARD"
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -28449,6 +28905,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -28472,6 +28931,38 @@
         "Speed": 97,
         "Special Attack": 120,
         "Special Defense": 95
+      },
+      "playability_metadata": {
+        "growth_rate": "Fast",
+        "base_experience": 216,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 0,
+          "Defense": 0,
+          "Speed": 1,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 225,
+        "friendship": 70,
+        "gender_ratio": "Female75Percent",
+        "egg_groups": [
+          "Water2"
+        ],
+        "hatch_steps": 5355,
+        "height_m": 0.6,
+        "weight_kg": 8.7,
+        "color": "Pink",
+        "habitat": "Sea",
+        "category": "Rendezvous",
+        "pokedex_entry": "Luvdisc make the branches of Corsola their nests. There is a custom from long ago of giving a Luvdisc as a gift to express one's feelings of love.",
+        "wild_held_items": {
+          "common": "HEARTSCALE",
+          "uncommon": null,
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -30783,6 +31274,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -30806,6 +31300,38 @@
         "Speed": 80,
         "Special Attack": 50,
         "Special Defense": 90
+      },
+      "playability_metadata": {
+        "growth_rate": "Medium",
+        "base_experience": 149,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 0,
+          "Defense": 2,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 75,
+        "friendship": 70,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Monster"
+        ],
+        "hatch_steps": 5355,
+        "height_m": 1.0,
+        "weight_kg": 45.0,
+        "color": "Brown",
+        "habitat": "Mountain",
+        "category": "Bone Keeper",
+        "pokedex_entry": "Usan su hueso para producir sonidos golpeando rocas para avisar a otros de que están invadiendo su territorio o para impresionar a las hembras.",
+        "wild_held_items": {
+          "common": "VIRUTASFERREAS",
+          "uncommon": "GRAVASECA",
+          "rare": "LAGGINGTAIL"
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -32855,6 +33381,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -32878,6 +33407,38 @@
         "Speed": 60,
         "Special Attack": 40,
         "Special Defense": 85
+      },
+      "playability_metadata": {
+        "growth_rate": "Medium",
+        "base_experience": 244,
+        "ev_yield": {
+          "HP": 0,
+          "Attack": 0,
+          "Defense": 2,
+          "Speed": 0,
+          "Special Attack": 0,
+          "Special Defense": 0
+        },
+        "catch_rate": 65,
+        "friendship": 70,
+        "gender_ratio": "Female50Percent",
+        "egg_groups": [
+          "Mineral"
+        ],
+        "hatch_steps": 5355,
+        "height_m": 1.2,
+        "weight_kg": 38.0,
+        "color": "Brown",
+        "habitat": "Forest",
+        "category": "Imitation",
+        "pokedex_entry": "It mimics a tree to avoid being attacked by enemies. But since its forelegs remain green throughout the year, it is easily identified as a fake in the winter.",
+        "wild_held_items": {
+          "common": "MINERALEXTRANO",
+          "uncommon": null,
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -34088,6 +34649,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -34111,6 +34675,38 @@
         "Speed": 131,
         "Special Attack": 99,
         "Special Defense": 98
+      },
+      "playability_metadata": {
+        "growth_rate": "Fast",
+        "base_experience": 300,
+        "ev_yield": {
+          "HP": 3,
+          "Attack": 3,
+          "Defense": 3,
+          "Speed": 3,
+          "Special Attack": 3,
+          "Special Defense": 3
+        },
+        "catch_rate": 10,
+        "friendship": 70,
+        "gender_ratio": "Genderless",
+        "egg_groups": [
+          "Undiscovered"
+        ],
+        "hatch_steps": 6630,
+        "height_m": 1.0,
+        "weight_kg": 168.0,
+        "color": "Yellow",
+        "habitat": "Cave",
+        "category": "Infinito",
+        "pokedex_entry": "Una manifestación del Caos primigenio del universo, siempre tramando alguna artimaña. Su cola desprende energía lumínica infinita.",
+        "wild_held_items": {
+          "common": null,
+          "uncommon": null,
+          "rare": null
+        },
+        "evolution_source": "",
+        "forms_source": null
       },
       "abilities": [
         {
@@ -34917,6 +35513,9 @@
       },
       "coverage": {
         "types": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
         "level_up_moves": "extracted",
@@ -34942,6 +35541,40 @@
         "SPECIAL_ATTACK": 134,
         "SPECIAL_DEFENSE": 110,
         "SPEED": 100
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "ATTACK": 1,
+          "HP": 0,
+          "DEFENSE": 0,
+          "SPECIAL_ATTACK": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 163,
+        "growth_rate": "Slow",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 70,
+        "egg_groups": [
+          "Field"
+        ],
+        "hatch_steps": 5120,
+        "height": 14,
+        "weight": 712,
+        "color": "Brown",
+        "shape": "Quadruped",
+        "habitat": "Forest",
+        "generation": 2,
+        "category": "Paradoxe",
+        "pokedex_entry": "Il sillonne les cieux à la recherche de nuages pour s'en délecter. Son souffle pourrait dépolluer toute une ville. On raconte que celui qui l'aperçoit est destiné à un futur radieux.",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -37994,6 +38627,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -38018,6 +38654,41 @@
         "SPECIAL_ATTACK": 80,
         "SPECIAL_DEFENSE": 70,
         "SPEED": 110
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "ATTACK": 1,
+          "HP": 0,
+          "DEFENSE": 0,
+          "SPECIAL_ATTACK": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 163,
+        "growth_rate": "Slow",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 70,
+        "egg_groups": [
+          "Fairy",
+          "Mineral"
+        ],
+        "hatch_steps": 5120,
+        "height": 13,
+        "weight": 266,
+        "color": "White",
+        "shape": "HeadArms",
+        "habitat": "None",
+        "generation": 4,
+        "category": "Paradoxe",
+        "pokedex_entry": "Les jours de blizzard, elle apparait pour séduire les voyageurs égarés grâce à ses mouvements enchanteurs. Ceux qui ont été charmés deviennent les spectateurs de sa comédie macabre.",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -41336,6 +42007,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -41360,6 +42034,46 @@
         "SPECIAL_ATTACK": 90,
         "SPECIAL_DEFENSE": 80,
         "SPEED": 70
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "ATTACK": 1,
+          "HP": 0,
+          "DEFENSE": 0,
+          "SPECIAL_ATTACK": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 163,
+        "growth_rate": "Slow",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 70,
+        "egg_groups": [
+          "Field"
+        ],
+        "hatch_steps": 5120,
+        "height": 19,
+        "weight": 1550,
+        "color": "Brown",
+        "shape": "Quadruped",
+        "habitat": "Grassland",
+        "generation": 1,
+        "category": "Paradoxe",
+        "pokedex_entry": "Il règne dans les jungles reculées par ses crocs acérés qui font de lui un objet de terreur et de vénération. Aucune matière connu ne parait pouvoir y résister.",
+        "wild_held_items": {
+          "common": [
+            "RAWSTBERRY"
+          ],
+          "uncommon": [
+            "RAWSTBERRY"
+          ],
+          "rare": [
+            "RAWSTBERRY"
+          ]
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -44463,6 +45177,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -44487,6 +45204,40 @@
         "SPECIAL_ATTACK": 90,
         "SPECIAL_DEFENSE": 105,
         "SPEED": 40
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "ATTACK": 1,
+          "HP": 0,
+          "DEFENSE": 0,
+          "SPECIAL_ATTACK": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 500,
+        "growth_rate": "Slow",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 70,
+        "egg_groups": [
+          "Bug"
+        ],
+        "hatch_steps": 5120,
+        "height": 20,
+        "weight": 425,
+        "color": "Purple",
+        "shape": "Winged",
+        "habitat": "None",
+        "generation": 4,
+        "category": "Paradoxe",
+        "pokedex_entry": "Il n'existe aucun remède à son venin. Il déchiquete ses proies après leur avoir administré son poison avec son dard aussi solide que de l'acier.",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -47316,6 +48067,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -47340,6 +48094,40 @@
         "SPECIAL_ATTACK": 60,
         "SPECIAL_DEFENSE": 75,
         "SPEED": 130
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "ATTACK": 3,
+          "HP": 0,
+          "DEFENSE": 0,
+          "SPECIAL_ATTACK": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 500,
+        "growth_rate": "Parabolic",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 70,
+        "egg_groups": [
+          "Flying"
+        ],
+        "hatch_steps": 3840,
+        "height": 12,
+        "weight": 249,
+        "color": "Brown",
+        "shape": "Winged",
+        "habitat": "None",
+        "generation": 4,
+        "category": "Paradoxe",
+        "pokedex_entry": "Il se déplace rapidement à l'aide de ses puissantes pattes. Son corps lui permet d'être aérodynamique lors de ses déplacements.",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -49295,6 +50083,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -49319,6 +50110,40 @@
         "SPECIAL_ATTACK": 150,
         "SPECIAL_DEFENSE": 50,
         "SPEED": 150
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "ATTACK": 1,
+          "SPECIAL_ATTACK": 1,
+          "SPEED": 1,
+          "HP": 0,
+          "DEFENSE": 0,
+          "SPECIAL_DEFENSE": 0
+        },
+        "base_experience": 500,
+        "growth_rate": "Slow",
+        "gender_ratio": "Genderless",
+        "catch_rate": 0,
+        "friendship": 0,
+        "egg_groups": [
+          "Undiscovered"
+        ],
+        "hatch_steps": 30855,
+        "height": 17,
+        "weight": 608,
+        "color": "Red",
+        "shape": "Bipedal",
+        "habitat": "Rare",
+        "generation": 3,
+        "category": "Paradoxe",
+        "pokedex_entry": "Il aurait été crée pour une mission particulière. Il possède le code génétique de tous les POKéMON existants, et peut s'adapter en fonction de qui il affronte.",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -52540,6 +53365,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -52564,6 +53392,42 @@
         "SPECIAL_ATTACK": 110,
         "SPECIAL_DEFENSE": 90,
         "SPEED": 60
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "DEFENSE": 3,
+          "HP": 0,
+          "ATTACK": 0,
+          "SPECIAL_ATTACK": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 500,
+        "growth_rate": "Slow",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 70,
+        "egg_groups": [
+          "Flying"
+        ],
+        "hatch_steps": 6400,
+        "height": 17,
+        "weight": 505,
+        "color": "Gray",
+        "shape": "Winged",
+        "habitat": "RoughTerrain",
+        "generation": 2,
+        "category": "Paradoxe",
+        "pokedex_entry": "Son utilité première était de servir aux forgerons. Il semblerait désormais qu'on l'utilise à des fins crématoires",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [
+            "METALCOAT"
+          ],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -55042,6 +55906,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -55066,6 +55933,40 @@
         "SPECIAL_ATTACK": 90,
         "SPECIAL_DEFENSE": 70,
         "SPEED": 120
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "ATTACK": 3,
+          "HP": 0,
+          "DEFENSE": 0,
+          "SPECIAL_ATTACK": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 500,
+        "growth_rate": "Parabolic",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 35,
+        "egg_groups": [
+          "Field"
+        ],
+        "hatch_steps": 6400,
+        "height": 12,
+        "weight": 470,
+        "color": "White",
+        "shape": "Quadruped",
+        "habitat": "Mountain",
+        "generation": 3,
+        "category": "Paradoxe",
+        "pokedex_entry": "Une seule tâche lui a été assignée : celle de mettre en pièce sa cible en toute furtivité et d'un seul coup.",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -58628,6 +59529,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -58652,6 +59556,40 @@
         "SPECIAL_ATTACK": 135,
         "SPECIAL_DEFENSE": 100,
         "SPEED": 145
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "SPECIAL_ATTACK": 3,
+          "HP": 0,
+          "ATTACK": 0,
+          "DEFENSE": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 500,
+        "growth_rate": "Parabolic",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 70,
+        "egg_groups": [
+          "Amorphous"
+        ],
+        "hatch_steps": 5120,
+        "height": 15,
+        "weight": 405,
+        "color": "Purple",
+        "shape": "BipedalTail",
+        "habitat": "Cave",
+        "generation": 1,
+        "category": "Paradoxe",
+        "pokedex_entry": "Il serait la manifestation d'un spectre qui aurait été piégé à l'intérieur d'une machine mystérieuse. Son corps peut traverser n'importe quelle matière.",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -61649,6 +62587,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -61673,6 +62614,40 @@
         "SPECIAL_ATTACK": 145,
         "SPECIAL_DEFENSE": 100,
         "SPEED": 80
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "SPECIAL_ATTACK": 3,
+          "HP": 0,
+          "ATTACK": 0,
+          "DEFENSE": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 500,
+        "growth_rate": "Slow",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 70,
+        "egg_groups": [
+          "Field"
+        ],
+        "hatch_steps": 5120,
+        "height": 14,
+        "weight": 712,
+        "color": "Brown",
+        "shape": "Quadruped",
+        "habitat": "Forest",
+        "generation": 2,
+        "category": "Paradoxe",
+        "pokedex_entry": "Il sillonne les cieux à la recherche de nuages pour s'en délecter. Son souffle pourrait dépolluer toute une ville. On raconte que celui qui l'aperçoit est destiné à un futur radieux.",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -64653,6 +65628,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -64677,6 +65655,41 @@
         "SPECIAL_ATTACK": 95,
         "SPECIAL_DEFENSE": 95,
         "SPEED": 65
+      },
+      "playability_metadata": {
+        "ev_yield": {
+          "SPECIAL_ATTACK": 3,
+          "HP": 0,
+          "ATTACK": 0,
+          "DEFENSE": 0,
+          "SPECIAL_DEFENSE": 0,
+          "SPEED": 0
+        },
+        "base_experience": 500,
+        "growth_rate": "Medium",
+        "gender_ratio": "Genderless",
+        "catch_rate": 4,
+        "friendship": 50,
+        "egg_groups": [
+          "Water1",
+          "Dragon"
+        ],
+        "hatch_steps": 5120,
+        "height": 18,
+        "weight": 1520,
+        "color": "Blue",
+        "shape": "HeadBase",
+        "habitat": "Sea",
+        "generation": 2,
+        "category": "Dragon",
+        "pokedex_entry": "Sa précision dépasse l'entendement. Il est capable de toucher sa cible sur plusieurs kilomètres avec son tir dévastateur.",
+        "wild_held_items": {
+          "common": [],
+          "uncommon": [],
+          "rare": []
+        },
+        "incense": null,
+        "offspring": []
       },
       "abilities": [
         {
@@ -66599,6 +67612,9 @@
       },
       "coverage": {
         "species_record": "extracted",
+        "capture_growth_breeding": "extracted",
+        "ev_yield": "extracted",
+        "pokedex_metadata": "extracted",
         "types": "extracted",
         "base_stats": "extracted",
         "abilities": "extracted",
@@ -73163,6 +74179,7 @@
     }
   ],
   "limitations": [
+    "Les métadonnées de capture, croissance, élevage, EV, expérience, dimensions, habitat, entrées Pokédex et objets tenus sont maintenant extraites lorsque les sources les fournissent.",
     "Les effets des capacités et talents personnalisés doivent être confirmés dans les scripts de combat et callbacks.",
     "Les champs Ruby Marshal Re:Union sont conservés bruts si leur structure exacte reste à mapper.",
     "Les CT compatibles sont listées comme capacités machine-compatibles; la correspondance numéro/objet CT doit être rapprochée de l'inventaire d'objets.",
