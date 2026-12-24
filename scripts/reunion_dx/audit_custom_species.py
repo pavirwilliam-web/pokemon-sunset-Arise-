@@ -43,6 +43,12 @@ custom_records=[x for x in species_records if not x["official_species_name_match
 # Keep official species with non-base forms in a separate review queue; they are not new species by default.
 custom_form_records=[x for x in species_records if x["official_species_name_match"] and str(x.get("form")) not in ("0","None","") and norm(x["form_id"])!=norm(x["internal_name"]) and not GMAX.search(x["form_id"])]
 paradox_species=[x for x in custom_records if str(x.get("category","")).strip().lower()=="paradoxe" or str(x.get("category","")).strip().lower()=="paradox"]
+custom_species_names={norm(x["internal_name"]) for x in custom_records}
+custom_evolution_sources=[]
+for x in species_records:
+    for evo in x.get("evolutions",[]) or []:
+        if isinstance(evo,(list,tuple)) and evo and norm(evo[0]) in custom_species_names:
+            custom_evolution_sources.append({"source_species":x["internal_name"],"source_form_id":x["form_id"],"source_display_name":x["display_name"],"target_custom_species":norm(evo[0]),"evolution_data":evo,"source_record_path":x["source_record_path"]})
 paradox_text=[]
 ebdx_paradox_names=set()
 for node,path in walk(decoded[1].get("data",{}),decoded[1].get("source","pokemon.ebdx")):
@@ -95,7 +101,8 @@ payload={
  "official_reference":"PokeAPI pokemon_species.csv pinned in workflow",
  "species_records_decoded":len(species_records),
  "custom_species_record_count":len(custom_records),
- "custom_species_unique_count":len({norm(x["internal_name"]) for x in custom_records}),
+ "custom_species_unique_count":len(custom_species_names),
+ "custom_evolution_relationships":custom_evolution_sources,
  "paradox_custom_species_count":len({norm(x["internal_name"]) for x in paradox_species}|ebdx_paradox_names),
  "paradox_names_from_species_dat":sorted({norm(x["internal_name"]) for x in paradox_species}),
  "paradox_names_from_ebdx":sorted(ebdx_paradox_names),
@@ -124,6 +131,10 @@ f"- Fichiers graphiques examinés : **{len(assets)}**","",
 for x in rows:
     mark=lambda k:"oui" if x[k] else "non"
     lines.append("| "+x["internal_name"]+" | "+", ".join(x["display_names"])+" | "+", ".join(x["categories"])+" | "+" | ".join(mark(k) for k in ["battle_front_normal","battle_back_normal","battle_front_shiny","battle_back_shiny","pc_icon_normal","pc_icon_shiny","overworld_normal","overworld_shiny"])+" |")
+lines += ["","## Évolutions vers des espèces personnalisées","",
+ f"- Relations d’évolution depuis une espèce déjà présente vers une création personnalisée : **{len(custom_evolution_sources)}**",""]
+for evo in custom_evolution_sources:
+    lines.append(f"- {evo[\"source_display_name\"]} ({evo[\"source_species\"]}) → {evo[\"target_custom_species\"]} : {evo[\"evolution_data\"]}")
 lines += ["","## Formes originales de Pokémon officiels","",
 "Les enregistrements de formes non-base sont conservés dans le JSON avec leur identifiant, nom de forme et catégorie. Ils ne sont pas encore promus comme nouvelles espèces : il faut les comparer au catalogue des formes officielles et vérifier leurs relations de forme.",
 "","## Règles et réserves","",
