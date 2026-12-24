@@ -85,3 +85,15 @@ Ces ressources sont des herbes génériques et des éléments de végétation de
 - `All Official Overworlds/Object_Ice1.png` et `Object_Ice2.png` : blocs de glace en plusieurs états ; éléments de décor/obstacles glacés.
 - `All Official Overworlds/Object_Snowball.png` : boule de neige en plusieurs états ; objet de décor ou interaction.
 - `Animations & Others/Snow1.png` à `Snow3.png` : effets de particules de neige, à classer dans les effets météo/ambiances plutôt que dans les objets décoratifs fixes.
+
+
+## Inspection des planches d'objets — overworld Gen 5 (BW/B2W2)
+
+Sources dans `assets/characters/overworld/ds/source-packs/gen5-purplezaffre/Ultimate Gen 5 Overworlds Pack/` :
+
+- `Object_Various.png` : petite planche composite avec objets de sol/ressources, panneaux, jardinière ou plante en pot, cônes et petites statues/objets. La plante en pot est une décoration générique ; les autres éléments sont objets de carte ou éléments interactifs. Aucun biome spécifique n'est prouvé.
+- `Object_Spiderweb.png` : toile d'araignée et amas de poussière/rochers en plusieurs états. Classement : décoration de grotte, ruine ou lieu abandonné ; thème transversal/sombre, pas jungle.
+- `Object_Cut.png` : petit arbre en plusieurs états identiques, correspondant à un obstacle végétal coupable/retirable. C'est un objet de gameplay, pas une famille d'arbres décoratifs de biome.
+- `Object_Boulder_Unused.png` : rocher rond répété en plusieurs états. Obstacle/rocher générique ; le nom indique en outre qu'il est marqué unused dans le pack source. À garder en réserve, pas en décor actif confirmé.
+
+**Distinction importante :** ces planches contiennent quelques décors réutilisables, mais beaucoup d'objets sont des éléments de gameplay (obstacles, objets ramassables, signalétique). Ne pas les verser automatiquement dans les cinq dossiers de biomes.
