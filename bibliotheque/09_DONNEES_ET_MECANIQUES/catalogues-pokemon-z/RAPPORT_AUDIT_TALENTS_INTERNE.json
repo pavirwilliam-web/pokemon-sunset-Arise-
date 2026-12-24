@@ -14,7 +14,9 @@
     "unassigned_ability_definitions": 13,
     "species_without_normal_ability": 0,
     "same_ability_in_normal_and_hidden_fields": 13,
-    "unknown_ability_assignments": 0
+    "unknown_ability_assignments": 0,
+    "pokemon_z_original_species_found": 17,
+    "pokemon_z_original_species_unique_abilities": 39
   },
   "pokemon_z_original_species": {
     "expected_species_count": 17,
@@ -267,28 +269,94 @@
     "unique_assigned_ability_count": 39,
     "ability_definitions": [
       {
+        "id": 181,
+        "key": "AERILATE",
+        "name_es": "Piel Celeste",
+        "description_es": "Cambia y potencia movs de tipo Normal en Volador."
+      },
+      {
+        "id": 250,
+        "key": "AURADORADA",
+        "name_es": "Aura Dorada",
+        "description_es": "Aumenta el daño de tipo Eléctrico un 30%."
+      },
+      {
         "id": 4,
         "key": "BATTLEARMOR",
         "name_es": "Armadura Batalla",
         "description_es": "Evita que le hagan golpes críticos."
       },
       {
-        "id": 5,
-        "key": "STURDY",
-        "name_es": "Robustez",
-        "description_es": "Este Pokémon no puede ser derrotado de un solo golpe."
+        "id": 201,
+        "key": "BERSERK",
+        "name_es": "Cólera",
+        "description_es": "Al perder la mitad de los PS, aumenta el Ataque Especial."
       },
       {
-        "id": 7,
-        "key": "LIMBER",
-        "name_es": "Flexibilidad",
-        "description_es": "Evita quedar paralizado."
+        "id": 237,
+        "key": "BRUTALIDAD",
+        "name_es": "Brutalidad",
+        "description_es": "Los ataques de contacto pueden aplicar Hemorragia (el objetivo tendrá el doble de prob. de recibir golpes críticos)."
       },
       {
         "id": 14,
         "key": "COMPOUNDEYES",
         "name_es": "Ojocompuesto",
         "description_es": "Sube la precisión un 30%. También aumenta la probabilidad de encontrar objetos en los Pokémon."
+      },
+      {
+        "id": 130,
+        "key": "CURSEDBODY",
+        "name_es": "Cuerpo Maldito",
+        "description_es": "Cuando recibe un ataque del enemigo, tiene un 30% de anulárselo durante 2-3 turnos."
+      },
+      {
+        "id": 87,
+        "key": "DRYSKIN",
+        "name_es": "Piel Seca",
+        "description_es": "Los ataques de Agua le curan, pero recibe más daño de Fuego."
+      },
+      {
+        "id": 174,
+        "key": "ESPANTO",
+        "name_es": "Espanto",
+        "description_es": "Espanta al rival y reduce su Atq.Especial."
+      },
+      {
+        "id": 119,
+        "key": "FRISK",
+        "name_es": "Cacheo",
+        "description_es": "Ve el objeto del oponente y aumenta probabilidad de encontrar objetos."
+      },
+      {
+        "id": 180,
+        "key": "FURCOAT",
+        "name_es": "Pelaje Recio",
+        "description_es": "Aumenta la defensa ante ataques físicos."
+      },
+      {
+        "id": 82,
+        "key": "GLUTTONY",
+        "name_es": "Gula",
+        "description_es": "El PKMN poseedor utiliza la baya equipada antes de lo normal."
+      },
+      {
+        "id": 239,
+        "key": "GRANPESADILLA",
+        "name_es": "Gran Pesadilla",
+        "description_es": "Reduce 1/4 los PS del rival que esté dormido al final de cada turno."
+      },
+      {
+        "id": 196,
+        "key": "GRASSYSURGE",
+        "name_es": "Herbogénesis",
+        "description_es": "Crea un campo de hierba al entrar en combate durante 5 turnos."
+      },
+      {
+        "id": 52,
+        "key": "HYPERCUTTER",
+        "name_es": "Corte Fuerte",
+        "description_es": "Impide que le bajen en el ataque."
       },
       {
         "id": 17,
@@ -315,22 +383,10 @@
         "description_es": "Es inmune a los ataques eléctricos y aumenta su Ataque Especial al recibir uno."
       },
       {
-        "id": 47,
-        "key": "THICKFAT",
-        "name_es": "Sebo",
-        "description_es": "Reduce el daño recibido de los ataques de tipo fuego y hielo a la mitad."
-      },
-      {
-        "id": 52,
-        "key": "HYPERCUTTER",
-        "name_es": "Corte Fuerte",
-        "description_es": "Impide que le bajen en el ataque."
-      },
-      {
-        "id": 61,
-        "key": "SHEDSKIN",
-        "name_es": "Mudar",
-        "description_es": "Tiene un 30% de curarse un estado alterado al final de cada turno."
+        "id": 7,
+        "key": "LIMBER",
+        "name_es": "Flexibilidad",
+        "description_es": "Evita quedar paralizado."
       },
       {
         "id": 63,
@@ -339,28 +395,10 @@
         "description_es": "Sube la def. si sufre de cambio de estado."
       },
       {
-        "id": 69,
-        "key": "ROCKHEAD",
-        "name_es": "Cabeza Roca",
-        "description_es": "Evita el daño al atacar con movimientos que dañan al usuario."
-      },
-      {
-        "id": 82,
-        "key": "GLUTTONY",
-        "name_es": "Gula",
-        "description_es": "El PKMN poseedor utiliza la baya equipada antes de lo normal."
-      },
-      {
-        "id": 87,
-        "key": "DRYSKIN",
-        "name_es": "Piel Seca",
-        "description_es": "Los ataques de Agua le curan, pero recibe más daño de Fuego."
-      },
-      {
-        "id": 96,
-        "key": "NORMALIZE",
-        "name_es": "Normalidad",
-        "description_es": "Convierte los ataques en tipo Normal y los potencia un 50%."
+        "id": 202,
+        "key": "MERCILESS",
+        "name_es": "Ensañamiento",
+        "description_es": "Golpes críticos garantizados contra rivales envenenados."
       },
       {
         "id": 104,
@@ -369,52 +407,16 @@
         "description_es": "Anula la habilidad del rival si es defensiva."
       },
       {
-        "id": 119,
-        "key": "FRISK",
-        "name_es": "Cacheo",
-        "description_es": "Ve el objeto del oponente y aumenta probabilidad de encontrar objetos."
-      },
-      {
-        "id": 120,
-        "key": "RECKLESS",
-        "name_es": "Audaz",
-        "description_es": "Sube el poder de los atq. que también dañan al propio usuario."
-      },
-      {
-        "id": 125,
-        "key": "SHEERFORCE",
-        "name_es": "Potencia Bruta",
-        "description_es": "Los ataques con efecto secundario hacen un 30% más de daño, pero pierden el efecto."
-      },
-      {
-        "id": 130,
-        "key": "CURSEDBODY",
-        "name_es": "Cuerpo Maldito",
-        "description_es": "Cuando recibe un ataque del enemigo, tiene un 30% de anulárselo durante 2-3 turnos."
-      },
-      {
         "id": 136,
         "key": "MULTISCALE",
         "name_es": "Compensación",
         "description_es": "Reduce el daño cuando el PS está lleno."
       },
       {
-        "id": 137,
-        "key": "TOXICBOOST",
-        "name_es": "Ímpetu Tóxico",
-        "description_es": "Sube el Ataque un 50% si esta envenenado."
-      },
-      {
-        "id": 144,
-        "key": "REGENERATOR",
-        "name_es": "Regeneración",
-        "description_es": "Recupera un PS cuando lo regresa a su PokéBall."
-      },
-      {
-        "id": 158,
-        "key": "PRANKSTER",
-        "name_es": "Bromista",
-        "description_es": "Hace que los ataques de efectos tengan prioridad."
+        "id": 96,
+        "key": "NORMALIZE",
+        "name_es": "Normalidad",
+        "description_es": "Convierte los ataques en tipo Normal y los potencia un 50%."
       },
       {
         "id": 171,
@@ -423,52 +425,16 @@
         "description_es": "Ataca dos veces, siendo el segundo ataque un poco más débil."
       },
       {
-        "id": 174,
-        "key": "ESPANTO",
-        "name_es": "Espanto",
-        "description_es": "Espanta al rival y reduce su Atq.Especial."
-      },
-      {
-        "id": 180,
-        "key": "FURCOAT",
-        "name_es": "Pelaje Recio",
-        "description_es": "Aumenta la defensa ante ataques físicos."
-      },
-      {
-        "id": 181,
-        "key": "AERILATE",
-        "name_es": "Piel Celeste",
-        "description_es": "Cambia y potencia movs de tipo Normal en Volador."
-      },
-      {
-        "id": 196,
-        "key": "GRASSYSURGE",
-        "name_es": "Herbogénesis",
-        "description_es": "Crea un campo de hierba al entrar en combate durante 5 turnos."
-      },
-      {
-        "id": 199,
-        "key": "TRIAGE",
-        "name_es": "Primer Auxilio",
-        "description_es": "Los movimientos curativos tiene prioridad."
-      },
-      {
-        "id": 201,
-        "key": "BERSERK",
-        "name_es": "Cólera",
-        "description_es": "Al perder la mitad de los PS, aumenta el Ataque Especial."
-      },
-      {
-        "id": 202,
-        "key": "MERCILESS",
-        "name_es": "Ensañamiento",
-        "description_es": "Golpes críticos garantizados contra rivales envenenados."
-      },
-      {
         "id": 207,
         "key": "PEDANTE",
         "name_es": "Pedante",
         "description_es": "Aumenta un 50% el daño de los ataques de tipo Psíquico."
+      },
+      {
+        "id": 158,
+        "key": "PRANKSTER",
+        "name_es": "Bromista",
+        "description_es": "Hace que los ataques de efectos tengan prioridad."
       },
       {
         "id": 212,
@@ -477,28 +443,64 @@
         "description_es": "Recibe bonus de daño del 50% atacando con todos los tipos y no solo con su tipo original."
       },
       {
-        "id": 237,
-        "key": "BRUTALIDAD",
-        "name_es": "Brutalidad",
-        "description_es": "Los ataques de contacto pueden aplicar Hemorragia (el objetivo tendrá el doble de prob. de recibir golpes críticos)."
+        "id": 120,
+        "key": "RECKLESS",
+        "name_es": "Audaz",
+        "description_es": "Sube el poder de los atq. que también dañan al propio usuario."
+      },
+      {
+        "id": 144,
+        "key": "REGENERATOR",
+        "name_es": "Regeneración",
+        "description_es": "Recupera un PS cuando lo regresa a su PokéBall."
+      },
+      {
+        "id": 69,
+        "key": "ROCKHEAD",
+        "name_es": "Cabeza Roca",
+        "description_es": "Evita el daño al atacar con movimientos que dañan al usuario."
+      },
+      {
+        "id": 61,
+        "key": "SHEDSKIN",
+        "name_es": "Mudar",
+        "description_es": "Tiene un 30% de curarse un estado alterado al final de cada turno."
+      },
+      {
+        "id": 125,
+        "key": "SHEERFORCE",
+        "name_es": "Potencia Bruta",
+        "description_es": "Los ataques con efecto secundario hacen un 30% más de daño, pero pierden el efecto."
+      },
+      {
+        "id": 5,
+        "key": "STURDY",
+        "name_es": "Robustez",
+        "description_es": "Este Pokémon no puede ser derrotado de un solo golpe."
+      },
+      {
+        "id": 47,
+        "key": "THICKFAT",
+        "name_es": "Sebo",
+        "description_es": "Reduce el daño recibido de los ataques de tipo fuego y hielo a la mitad."
+      },
+      {
+        "id": 137,
+        "key": "TOXICBOOST",
+        "name_es": "Ímpetu Tóxico",
+        "description_es": "Sube el Ataque un 50% si esta envenenado."
+      },
+      {
+        "id": 199,
+        "key": "TRIAGE",
+        "name_es": "Primer Auxilio",
+        "description_es": "Los movimientos curativos tiene prioridad."
       },
       {
         "id": 238,
         "key": "VOZVALQUIRIA",
         "name_es": "Voz de Valquiria",
         "description_es": "Los movs. de sonido pasan a ser de tipo Hielo y tienen un 30% de hacer retroceder."
-      },
-      {
-        "id": 239,
-        "key": "GRANPESADILLA",
-        "name_es": "Gran Pesadilla",
-        "description_es": "Reduce 1/4 los PS del rival que esté dormido al final de cada turno."
-      },
-      {
-        "id": 250,
-        "key": "AURADORADA",
-        "name_es": "Aura Dorada",
-        "description_es": "Aumenta el daño de tipo Eléctrico un 30%."
       }
     ],
     "missing_species_ids": [],
