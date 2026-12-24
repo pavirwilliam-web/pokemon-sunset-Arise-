@@ -51,3 +51,24 @@ Le workflow a déclaré 167/167 images lisibles et copies identiques. Cela valid
 - Ne pas transformer le taux de capture source de Génome-de-fer (0 %) en règle de Sunset Arise.
 - Aucune forme Gigamax n'est sélectionnée ni à compléter.
 - Aucune des ressources listées ici n'est déclarée intégrée au moteur de Sunset Arise.
+
+## Revue des ressources du lot Jubilee
+
+Le manifeste global des ressources Re:Union DX a été filtré pour isoler les dix entrées Jubilee. Le nouveau [manifeste de revue Jubilee](../../fichiers/reunion-dx/REUNION_DX_JUBILEE_GRAPHICS_REVIEW_MANIFEST.json) contient **17 fichiers**, tous déclarés identiques à leur source par SHA-256.
+
+| Entrée | Battlers | Icône PC | Suiveur | Autre |
+|---|---:|---:|---:|---|
+| Éclat-de-fer (`IRONFAREWELL`) | 4 (face/dos normal + shiny) | 1 | normal + shiny | — |
+| Chaos-de-fer (`CLONEDEFER`) | 1 face normal | — | — | `CHAOSDEFER.png` (Characters, mapping à confirmer) |
+| Couve Terreur (`COUVETERREUR`) | 1 face normal | — | — | — |
+| Croque Vie (`CROQUEVIE`) | 1 face normal | — | — | — |
+| Echo-de-fer (`ECHODEFER`) | 1 face normal | — | — | — |
+| Bobine-de-fer (`BOBINEDEFER`) | 1 face normal | — | — | — |
+| Crache Toxine (`CRACHETOXINE`) | 1 face normal | — | — | — |
+| Ronge Fureur (`RONGEFUREUR`) | 1 face normal | — | — | — |
+| Dent-de-fer (`DENTDEFER`) | 1 face normal | — | — | — |
+| EXP-X24 (`EXPX24`) | 1 face normal | — | — | — |
+
+**Bilan graphique :** 13 battlers, 1 icône PC, 2 suiveurs et 1 sprite Characters. Les neuf entrées autres qu'Éclat-de-fer n'ont pas encore une couverture combat complète ; seule Éclat-de-fer possède ici une série complète de battlers et un duo de suiveurs. Chaos-de-fer a un sprite Characters supplémentaire, mais son rôle précis n'est pas encore confirmé.
+
+La catégorie source Jubilee et la présence de ressources ne suffisent pas à décider si une entrée est un Pokémon jouable, une forme, une évolution ou une création de crossover. Le classement reste en revue et ne les ajoute pas automatiquement aux 28 espèces du registre jouabilité.
