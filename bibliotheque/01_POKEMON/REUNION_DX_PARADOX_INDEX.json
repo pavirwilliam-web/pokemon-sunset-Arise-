@@ -1,0 +1,291 @@
+{
+  "title": "Index des créations Paradoxe originales de Pokémon Re:Union DX",
+  "date": "2026-12-24",
+  "candidate_count": 11,
+  "official_pokedex_separate": true,
+  "gigantamax_included": false,
+  "source_files": [
+    "assets/reunion-dx/data/source/species.dat",
+    "assets/reunion-dx/data/source/pokemon.ebdx"
+  ],
+  "asset_manifest": "bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json",
+  "asset_library_root": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/",
+  "summary": {
+    "battle_full_normal_and_shiny": 9,
+    "battle_normal_only": 2,
+    "pc_icons_normal": 9,
+    "pc_icons_shiny": 0,
+    "followers_normal": 9,
+    "followers_shiny": 9,
+    "extra_character_sprites": 3,
+    "footprints": 0,
+    "copied_existing_asset_files": 70,
+    "sha_verified_files": 70
+  },
+  "entries": [
+    {
+      "internal_name": "SOUFFLEMIRACLE",
+      "display_name_source": "Souffle Miracle",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "Battle Paradox Pokemon",
+        "cross_source_status": "confirmed_by_both_sources"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": true,
+        "battle_back_shiny": true,
+        "pc_icon_normal": true,
+        "pc_icon_shiny": false,
+        "follower_normal": true,
+        "follower_shiny": true,
+        "extra_character_sprite": false,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "DANSEMIRAGE",
+      "display_name_source": "Danse Mirage",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "Battle Paradox Pokemon",
+        "cross_source_status": "confirmed_by_both_sources"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": true,
+        "battle_back_shiny": true,
+        "pc_icon_normal": true,
+        "pc_icon_shiny": false,
+        "follower_normal": true,
+        "follower_shiny": true,
+        "extra_character_sprite": true,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "REGNECROC",
+      "display_name_source": "Règne Croc",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "Battle Paradox Pokemon",
+        "cross_source_status": "confirmed_by_both_sources"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": true,
+        "battle_back_shiny": true,
+        "pc_icon_normal": true,
+        "pc_icon_shiny": false,
+        "follower_normal": true,
+        "follower_shiny": true,
+        "extra_character_sprite": true,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "CROQUEVENIN",
+      "display_name_source": "Faufile Dard",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "Battle Paradox Pokemon",
+        "cross_source_status": "confirmed_by_both_sources"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": true,
+        "battle_back_shiny": true,
+        "pc_icon_normal": true,
+        "pc_icon_shiny": false,
+        "follower_normal": true,
+        "follower_shiny": true,
+        "extra_character_sprite": false,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "CRETEVELOCE",
+      "display_name_source": "Crête Véloce",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "Battle Paradox Pokemon",
+        "cross_source_status": "confirmed_by_both_sources"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": true,
+        "battle_back_shiny": true,
+        "pc_icon_normal": true,
+        "pc_icon_shiny": false,
+        "follower_normal": true,
+        "follower_shiny": true,
+        "extra_character_sprite": false,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "FORGE",
+      "display_name_source": "Forge-de-fer",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "Battle Paradox Pokemon",
+        "cross_source_status": "confirmed_by_both_sources"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": true,
+        "battle_back_shiny": true,
+        "pc_icon_normal": true,
+        "pc_icon_shiny": false,
+        "follower_normal": true,
+        "follower_shiny": true,
+        "extra_character_sprite": false,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "FAUXDEFER",
+      "display_name_source": "Faux-de-fer",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "Battle Paradox Pokemon",
+        "cross_source_status": "confirmed_by_both_sources"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": true,
+        "battle_back_shiny": true,
+        "pc_icon_normal": true,
+        "pc_icon_shiny": false,
+        "follower_normal": true,
+        "follower_shiny": true,
+        "extra_character_sprite": true,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "PLASMADEFER",
+      "display_name_source": "Plasma-de-fer",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "Battle Paradox Pokemon",
+        "cross_source_status": "confirmed_by_both_sources"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": true,
+        "battle_back_shiny": true,
+        "pc_icon_normal": true,
+        "pc_icon_shiny": false,
+        "follower_normal": true,
+        "follower_shiny": true,
+        "extra_character_sprite": false,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "GENOMEDEFER",
+      "display_name_source": "Génome-de-fer",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "not_found_as_Battle_Paradox_Pokemon",
+        "cross_source_status": "species_dat_only"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": false,
+        "battle_back_shiny": false,
+        "pc_icon_normal": false,
+        "pc_icon_shiny": false,
+        "follower_normal": false,
+        "follower_shiny": false,
+        "extra_character_sprite": false,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "IRONASSAULT",
+      "display_name_source": "Assaut-de-fer",
+      "classification": {
+        "species_dat": "Paradoxe",
+        "pokemon_ebdx": "not_found_as_Battle_Paradox_Pokemon",
+        "cross_source_status": "species_dat_only"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": false,
+        "battle_back_shiny": false,
+        "pc_icon_normal": false,
+        "pc_icon_shiny": false,
+        "follower_normal": false,
+        "follower_shiny": false,
+        "extra_character_sprite": false,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    },
+    {
+      "internal_name": "IRONSNIPER",
+      "display_name_source": "Canon-de-fer",
+      "classification": {
+        "species_dat": "Dragon",
+        "pokemon_ebdx": "Battle Paradox Pokemon",
+        "cross_source_status": "pokemon_ebdx_only"
+      },
+      "assets": {
+        "battle_front_normal": true,
+        "battle_back_normal": true,
+        "battle_front_shiny": true,
+        "battle_back_shiny": true,
+        "pc_icon_normal": true,
+        "pc_icon_shiny": false,
+        "follower_normal": true,
+        "follower_shiny": true,
+        "extra_character_sprite": false,
+        "footprint": false,
+        "all_existing_files_copied_to_central_library": true
+      },
+      "library_status": "copied_and_sha_verified",
+      "game_integration_status": "not_integrated"
+    }
+  ]
+}
