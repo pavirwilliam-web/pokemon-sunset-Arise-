@@ -61,3 +61,14 @@ Galar/Montblanc et Pokémon Z ne sont plus les sources principales. Leurs fichie
 ## Règle de classement
 
 La bibliothèque conserve les fichiers, les chemins, la provenance et les exclusions. Les étapes de conception des écrans, de compatibilité, de conversion et d'intégration moteur sont reportées jusqu'à la phase ultérieure de reprise dossier par dossier.
+
+
+## Vérification d'intégrité du miroir — 24 décembre 2026
+
+- Extraction source Pokémon Royal : 2 355 chemins et 1 174 blobs uniques dans les deux snapshots de staging.
+- Bibliothèque : 2 284 chemins conservés et 1 139 blobs uniques dans les deux snapshots miroir.
+- Les chemins présents dans les deux arbres ont des SHA identiques ; aucun chemin divergent ni fichier de destination supplémentaire n'a été détecté.
+- Les 34 exclusions du périmètre UI actif sont bien archivées séparément : 32 ressources de combat et 2 images de titre/démarrage. L'archive contient 34 chemins (33 contenus uniques).
+- Les 1 139 contenus uniques conservés constituent le miroir UI actif. Les deux manifestes d'extraction déclarent 1 173 entrées chacun ; les exclusions ne doivent pas être réintroduites dans le miroir actif.
+
+**Compatibilité :** la présence et l'intégrité des ressources sont confirmées, mais le runtime n'est pas validé. L'audit technique ne trouve pas dans le dépôt les scripts consommateurs de Pokémon Royal permettant d'établir les appels, découpages, états et comportements d'écran. Aucune conversion Phaser ni intégration web/Android n'est donc déclarée. Voir AUDIT_COMPATIBILITE_TECHNIQUE_POKEMON_ROYAL.md.
