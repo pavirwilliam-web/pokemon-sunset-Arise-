@@ -871,3 +871,14 @@ Ces packs sont déjà importés dans la bibliothèque candidate. Leur présence 
 
 ### Bilan de cette passe CC0
 La bibliothèque dispose désormais de familles documentées pour marais, forêt, grotte, désert, taïga et toundra, ainsi que d'un pack de donjon artificiel séparé. Cette découverte complète les réserves documentaires sans modifier les cinq biomes principaux du projet et sans valider automatiquement ces graphismes pour les cartes finales.
+
+### Inspection des ressources, structures et animations — Analog Studios CC0
+
+- Marais : `swamp_ [resources].png` montre de petits objets/ressources et éléments stylisés ; pas de roseaux, nénuphars ou arbres noyés clairement identifiés à cette échelle. `swamp_ [fountain].png` est un bassin/fontaine carré en pierre et eau bleue. `swamp_ [fencesAndWalls].png` contient clôtures, murs et ouvertures.
+- Forêt/taïga : `forest_ [resources].png` et `taiga_ [resources].png` présentent des petits objets et variantes de ressources ; espèces végétales précises non identifiées. `forest_ [fountain].png` est une fontaine/bassin construit.
+- Toundra : `tundra_ [resources].png` présente de petits éléments de décor/ressources, certains d'apparence rocheuse ou glacée ; `tundra_ [fountain].png` est un bassin construit générique.
+- Construction : `forest_ [fencesAndWalls].png` et `tundra_ [fencesAndWalls].png` montrent clôtures, murs, portes et segments architecturaux. Ils peuvent compléter des lieux construits, mais ne sont pas des décors naturels.
+- Ponts : planches horizontales/verticales statiques et planches séparées `[bridgeAnimatedTiles]` pour l'eau animée. Exemple contrôlé : `forest_ [bridgeVertical].png` et `forest_ [bridgeAnimatedTiles].png`. Ne pas confondre les frames d'animation avec des éléments de pont indépendants.
+- Désert : `desert_ [resources].png` contient de petits objets et éléments végétaux stylisés non identifiés précisément ; `quickSand_.png` est une série de motifs de sable encadrés, candidate au sable mouvant, comportement non testé.
+- Donjon : `dungeonDecoration_1.png` montre des arches, ouvertures, portes et grilles de pierre/bois ; `fire_.png` contient de petits éléments de feu en plusieurs frames. Ces éléments renforcent la piste de donjons artificiels et de salles à mécanismes.
+- Limite : les planches de ressources sont petites et certaines formes restent ambiguës. Aucun nom d'espèce végétale ni fonction d'objet n'est attribué sans inspection suffisante.
