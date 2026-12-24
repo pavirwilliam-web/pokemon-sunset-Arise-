@@ -55,21 +55,19 @@ Contrôle des noms de fichiers dans les dossiers de combat statique Gen 9. Pour 
 - `pokefrontshiny/` (face shiny)
 - `pokebackshiny/` (dos shiny)
 
-Les fichiers shiny portent le suffixe `s` après le numéro Pokédex et conservent les suffixes de variante. Les suffixes numériques restent des identifiants techniques : leur association précise à une forme ne doit pas être déduite du seul nom.
+La convention de nommage shiny n'est pas uniforme : certains fichiers portent `s` juste après le numéro, d'autres conservent le suffixe de variante sans `s` visible dans le nom retourné. Les noms ci-dessous sont recopiés tels qu'observés dans les dossiers shiny. Les suffixes numériques restent des identifiants techniques : leur association précise à une forme ne doit pas être déduite du seul nom.
 
 | Espèce | N° Pokédex | Fichiers normaux repérés par vue | Fichiers shiny repérés par vue |
 |---|---:|---|---|
 | Deoxys | 0386 | `0386.png`, `0386_01.png` à `0386_03.png` | `0386s.png`, `0386s_01.png` à `0386s_03.png` |
-| Motisma | 0479 | `0479.png`, `0479_01.png` à `0479_05.png` | `0479s.png`, `0479_01s`* à `0479_05s`* |
-| Giratina | 0487 | `0487.png`, `0487_01.png` | `0487s.png`, `0487_01s`* |
-| Shaymin | 0492 | `0492.png`, `0492_01.png` | `0492s.png`, `0492_01s`* |
-| Arceus | 0493 | `0493.png`, `0493_01.png` à `0493_17.png` | `0493s.png`, `0493_01s`* à `0493_17s`* |
+| Motisma | 0479 | `0479.png`, `0479_01.png` à `0479_05.png` | `0479s.png`, `0479_01.png` à `0479_05.png` |
+| Giratina | 0487 | `0487.png`, `0487_01.png` | `0487s.png`, `0487_01.png` |
+| Shaymin | 0492 | `0492.png`, `0492_01.png` | `0492s.png`, `0492_01.png` |
+| Arceus | 0493 | `0493.png`, `0493_01.png` à `0493_17.png` | `0493s.png`, `0493_01.png` à `0493_17.png` |
 | Kyurem | 0646 | `0646.png`, `0646_01.png` à `0646_04.png` | `0646s.png`, `0646s_01.png` à `0646s_04.png` |
 | Keldeo | 0647 | `0647.png`, `0647_01.png` | `0647s.png`, `0647s_01.png` |
 | Meloetta | 0648 | `0648.png`, `0648_01.png` | `0648s.png`, `0648s_01.png` |
 | Genesect | 0649 | `0649.png`, `0649_01.png` à `0649_04.png` | `0649s.png`, `0649s_01.png` à `0649s_04.png` |
-
-*Pour Motisma, Giratina, Shaymin et Arceus, les noms shiny réellement retournés par le dépôt suivent le motif du dossier `pokefrontshiny/` et `pokebackshiny/` ; les suffixes ci-dessus sont une notation de famille, pas une liste de chemins à utiliser telle quelle. Vérifier le nom exact avant toute référence individuelle.*
 
 ### Lecture prudente de ces résultats
 
