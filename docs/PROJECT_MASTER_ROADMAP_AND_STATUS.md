@@ -693,3 +693,60 @@ Workflow d'extraction ciblée : run 51274228503 a téléchargé et analysé l'ar
 - Un audit de couverture ne prouve pas une compatibilité moteur.
 - Ne jamais écraser un fichier existant différent ; conserver provenance, crédits et SHA-256.
 - La documentation reste prioritaire : aucun prototype ni développement du moteur n'est démarré par cette mise à jour.
+
+
+## 45. Tranche jouable J0–J7 — autorisation limitée du propriétaire (24 décembre 2026)
+
+**Autorisation :** le propriétaire a explicitement donné GO pour la mission `docs/FIRST_PLAYABLE_SLICE_MISSION.md`. Cette autorisation couvre uniquement le périmètre J0–J7 décrit dans cette mission (TypeScript strict, Vite, Phaser 3, `@pkmn/sim`, prologue Unovar réduit, navigateur mobile portrait, sauvegarde locale). Elle prime sur les anciennes mentions générales d'absence d'autorisation pour ce seul périmètre. Elle ne valide pas le moteur en pratique, ne modifie pas les phases P0–P12 et n'autorise ni backend, ni comptes, ni multijoueur, ni Android, ni achat, ni modification de Toryguite. La publication d'assets protégés reste soumise à l'inventaire des fichiers et à l'accord spécifique demandé par la mission.
+
+### 45.1 J0 — audit documentaire et technique
+
+**Statut : TERMINÉ — audit statique du dépôt uniquement.** Consultation ciblée de la mission, de la feuille de route, de la décision Phaser, des documents de combat, de la bible/du registre de scénario et des index d'assets. Aucun clone local, aucune installation, aucun test, aucune exécution de code, aucune intégration et aucun déploiement n'ont été effectués.
+
+**État technique vérifié :**
+- La racine ne contient pas encore de `package.json`, de `vite.config`, de dossier `src/` ni de projet Phaser/Vite jouable. Les 65 workflows GitHub Actions visibles sont principalement des audits, imports et générations de données ; aucun pipeline général de lint/tests/build/Pages pour le jeu n'a été identifié.
+- La base statique `data/battle/gen9_battle_database.json` est présente (4 686 498 octets) et son audit documente 911 Pokémon/formes, 685 attaques et 50 896 entrées de learnsets Gen 9. Les trois starters sont présents dans cette base : Bulbizarre (`bulbasaur`), Ouisticram (`chimchar`) et Grenousse (`froakie`). Les attaques marquées niveau 1 sont respectivement `growl/tackle`, `leer/scratch` et `growl/pound`. Ce contrôle de données ne prouve pas que le simulateur fonctionne dans Safari ni que les traductions françaises sont prêtes.
+- Le snapshot tiers présent est `pokemon-showdown@0.11.11`, avec son code source et sa licence MIT. Son `package.json` ne déclare pas `@pkmn/sim` comme dépendance ; aucun projet applicatif racine ne référence encore cette bibliothèque. L'intégration et la vérification de l'API `@pkmn/sim` restent donc le point critique de J2.
+- Les cartes de `bibliotheque/05_CARTES/` sont actuellement des index/documentations, pas des cartes jouables Phaser. 507 fichiers `Map001.rxdata` à `Map507.rxdata` sont référencés dans les données sources Pokémon Z, mais aucune correspondance vérifiée entre ces cartes et Unovar n'a été établie. Les RXDATA ne sont pas directement utilisables par Phaser.
+- Le pack Analog Studios Forest Village v2 est présent avec 46 planches annoncées, des étals, boutiques, bâtiments et intérieurs ; sa provenance CC0 1.0 est documentée dans son propre dossier. C'est un candidat solide pour composer un marché, pas une carte Unovar déjà assemblée.
+- Les tilesets Pokémon Z et les packs Analog Studios Fantasy/Dungeon fournissent des candidats d'extérieurs, de forêt, de marais, de végétation et d'intérieurs. Aucun assemblage de route/jungle Unovar avec collisions et connexions n'est validé.
+- Le pack overworld Gen 5 contient notamment `BW_192_Champion_Cynthia.png`, ainsi que des sprites génériques de docteur/infirmière. Aucun sprite overworld correspondant avec certitude au rival Luc n'a été identifié. Les candidats présents ne sont pas encore validés visuellement dans le moteur.
+- Les CSV PokéAPI et la base Showdown fournissent des données de référence, mais aucune table de rencontres sauvages propre à Unovar ni aucun Pokédex régional final n'ont été confirmés dans ce périmètre.
+- La provenance CC0 du pack Forest Village est documentée. Les permissions rapportées par le propriétaire pour des packs de sprites ne sont pas une preuve de licence Pokémon ni une validation indépendante de leur périmètre de redistribution. Les sprites Pokémon, cris et musiques restent exclus d'une publication publique par défaut ; la bande-son BW2 est exclue.
+
+**Limites :** les résultats ci-dessus sont des vérifications de présence, de structure et de documentation GitHub. Ils ne valent ni inspection visuelle exhaustive, ni test d'intégration, ni validation de performance, ni avis juridique.
+
+### 45.2 Estimation de travail — J1 à J7
+
+Estimations en jours de travail, sous réserve que les portes d'arrêt soient respectées et que les décisions du propriétaire arrivent sans délai. Ce ne sont pas des dates calendaires ni des garanties.
+
+| Jalon | Travail principal | Estimation |
+|---|---|---:|
+| J1 | Squelette Vite/Phaser/TypeScript, lint, Vitest, CI, page vide HTTPS accessible sur iPhone | 0,5–1 j |
+| J2 | Preuve `@pkmn/sim` dans Safari, starter data, déterminisme, mesure du bundle et du chargement | 1–2 j |
+| J3 | Façade `BattleSession`, adaptateur de protocole, événements typés et tests | 2–3 j |
+| J4 | Scène de combat mobile, commandes et placeholders | 1,5–2,5 j |
+| J5 | Carte courte, déplacements/collisions, interactions PNJ et rencontres | 2,5–4 j |
+| J6 | Capture, fuite, XP/niveaux, soin et sauvegarde locale versionnée | 2–3 j |
+| J7 | Sélection finale des assets autorisés, audio, parcours complet et validation iPhone | 1,5–2,5 j |
+| **Total J1–J7** |  | **11,5–18 j** |
+
+Prévoir en plus **2 à 4 jours de marge** pour les problèmes Safari, le poids du simulateur, les conversions d'assets et les corrections issues des essais sur téléphone. J2 est la porte technique majeure : en cas d'échec, arrêt et présentation d'options avant J3.
+
+### 45.3 Décisions et confirmations attendues du propriétaire avant les jalons concernés
+
+1. **Limite narrative du prologue jouable :** la bible commence par le réveil sur la plage, le sentier dans la jungle, Jane et Watson avant le laboratoire de Cynthia. La mission J0–J7 résume le parcours en commençant par l'écran titre puis le choix du starter chez Cynthia. Confirmer si cette tranche doit commencer directement chez Cynthia ou inclure aussi la séquence plage/Jane/Watson.
+2. **Rencontres sauvages :** fournir jusqu'à trois espèces Unovar issues du Pokédex régional, ou autoriser explicitement trois espèces provisoires clairement marquées comme telles. Ne pas déduire les espèces de la seule base PokéAPI.
+3. **Duel contre Luc :** la mission fixe le choix du starter avec l'avantage de type ; la bible confirme qu'il prend l'un des deux starters restants et que le duel ouvre la route. Confirmer le niveau de son Pokémon pour le duel (le héros commence au niveau 1 selon DEC-SC-10 ; le niveau de Luc n'est pas fixé par les éléments consultés).
+4. **Soin après défaite :** la bible indique un soin payant auprès du soigneur du marché, mais ne donne pas le prix ni le solde initial du joueur dans les données disponibles. Fixer le montant ou autoriser un soin provisoire sans transaction dans cette tranche.
+5. **Sprites non identifiés :** confirmer si un placeholder générique est acceptable pour Luc et, si nécessaire, pour les personnages du marché jusqu'à ce qu'une correspondance exacte soit validée.
+
+La liste exhaustive des fichiers réellement servis, avec leur source/licence/autorisation et leur risque de publication, sera présentée avant J7 et avant tout déploiement public contenant ces ressources. Aucun feu vert global sur les assets n'est déduit du GO J0–J7.
+
+### 45.4 État de la tranche et règle d'arrêt
+
+- J0 : **terminé** (audit documentaire statique et estimation remis).
+- J1 à J7 : **non commencés**.
+- Aucun code, aucune dépendance, aucun fichier de jeu, aucun test, aucune CI de jeu et aucun déploiement n'ont été créés par J0.
+- La feuille de route globale P0–P12 conserve ses identifiants et ses statuts ; cette tranche est un périmètre d'exécution limité, pas une déclaration que P4/P5/P6 ou le moteur complet sont validés.
+- **Arrêt obligatoire après J0.** Attendre les réponses du propriétaire aux décisions ci-dessus avant de créer la branche de J1.
