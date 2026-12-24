@@ -764,3 +764,28 @@ Les noms proviennent de `MapInfos.rxdata` et les IDs du champ `@tileset_id` lu d
 | 488 | Café Bohemien | 47 | À confirmer dans la table source |
 | 489 | Escena Crisanto | 16 | `InteriorZ5.png` |
 | 490 | Antigua Forja Inundada | 47 | À confirmer dans la table source |
+
+
+## Extension du relevé — cartes 491 à 507
+
+Les IDs proviennent du champ `@tileset_id` lu dans chaque fichier de carte. Les noms des cartes 502–507 n'ont pas pu être isolés de façon fiable avec le décodeur limité de `MapInfos.rxdata` ; ils sont donc laissés explicitement non résolus. Le nom `???` de la carte 498 est conservé tel qu'il apparaît dans la source.
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 491 | Escena 4 | 47 | À confirmer dans la table source |
+| 492 | Cámara Druídica | 47 | À confirmer dans la table source |
+| 493 | Casa | 47 | À confirmer dans la table source |
+| 494 | Expansiones de Luminalia - Oeste | 47 | À confirmer dans la table source |
+| 495 | Casa | 47 | À confirmer dans la table source |
+| 496 | Escena Crisanto 2 | 42 | À confirmer dans la table source |
+| 497 | Antigua Forja Inundada | 42 | À confirmer dans la table source |
+| 498 | ??? | 42 | À confirmer dans la table source |
+| 499 | Expansiones de Luminalia - Este | 47 | À confirmer dans la table source |
+| 500 | Hostal Batik | 42 | À confirmer dans la table source |
+| 501 | Estación de Servicio | 42 | À confirmer dans la table source |
+| 502 | Nom non isolé de façon fiable | 42 | À confirmer dans la table source |
+| 503 | Nom non isolé de façon fiable | 1 | `ExteriorPrimavera.png` |
+| 504 | Nom non isolé de façon fiable | 1 | `ExteriorPrimavera.png` |
+| 505 | Nom non isolé de façon fiable | 48 | À confirmer dans la table source |
+| 506 | Nom non isolé de façon fiable | 48 | À confirmer dans la table source |
+| 507 | Nom non isolé de façon fiable | 48 | À confirmer dans la table source |
