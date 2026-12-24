@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Build complete, source-grounded playability dossiers for Pokémon Z originals and Re:Union Paradoxes."""
+from __future__ import annotations
+import json,re,unicodedata
+from pathlib import Path
+
+ROOT=Path(".")
+OUT=ROOT/"bibliotheque/01_POKEMON"
+ZDIR=ROOT/"bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z"
+PBS=ROOT/"bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt"
+Z_NAMES=["CEFIREON","MAIDIBLE","ZIPPECTRE","SOUNDOW","CHERRILIER","ROYALEON","GOURMAUS","HALCOMBATE","SERDUPLA","ZANGHOUL","FREYJYNX","FOBETO","CONSTELLAR","LUVOURNE","MAROLIER","SUDRASIL","AURETOSK"]
+PARADOX_NAMES=["SOUFFLEMIRACLE","DANSEMIRAGE","REGNECROC","CROQUEVENIN","CRETEVELOCE","GENOMEDEFER","FORGE","FAUXDEFER","PLASMADEFER","IRONASSAULT","IRONSNIPER"]
+STAT_NAMES=["HP","Attack","Defense","Speed","Special Attack","Special Defense"]
+
+def load(path):
+    p=Path(path)
+    if not p.exists(): return None
+    return json.loads(p.read_text(encoding="utf-8"))
+def norm(s):
+    t=unicodedata.normalize("NFKD",str(s or ""))
+    return re.sub(r"[^A-Z0-9]","", "".join(c for c in t if not unicodedata.combining(c)).upper())
+def walk(n,path="$"):
+    yield n,path
+    if isinstance(n,dict):
+        for k,v in n.items(): yield from walk(v,path+"."+str(k))
+    elif isinstance(n,list):
+        for i,v in enumerate(n): yield from walk(v,f"{path}[{i}]")
+def classes(doc,klass):
+    if not doc:return []
+    return [(x,p) for x,p in walk(doc.get("data",{}),doc.get("source","$")) if isinstance(x,dict) and x.get("__class__")==klass]
+def attrs(obj): return obj.get("__attributes__",{}) if isinstance(obj,dict) else {}
+def parse_pbs(path):
+    out=[]; cur=None
+    for line in Path(path).read_text(encoding="utf-8-sig").replace("\r","").splitlines():
+        m=re.match(r"^\[(\d+)\]$",line.strip())
+        if m:
+            if cur: out.append(cur)
+            cur={"id":int(m.group(1)),"fields":{}}
+        elif cur and "=" in line:
+            k,v=line.split("=",1);cur["fields"][k.strip()]=v.strip()
+    if cur:out.append(cur)
+    return out
+def listcsv(s): return [x.strip() for x in str(s or "").split(",") if x.strip()]
+def stats(s):
+    vals=[int(x) for x in str(s or "").split(",") if x.strip().isdigit()]
+    return dict(zip(STAT_NAMES,vals)) if len(vals)==6 else {"raw":s,"status":"unparsed"}
+def move_detail(key,move_map):
+    return move_map.get(key,{"key":key,"status":"move_definition_missing"})
+def ability_detail(key,ability_map):
+    return ability_map.get(key,{"key":key,"status":"ability_definition_missing"})
+
+# Pokémon Z: use the existing PBS and already extracted catalogs, never infer missing entries.
+pbs={x["fields"].get("InternalName"):x for x in parse_pbs(PBS) if x["fields"].get("InternalName")}
+learn_rows=load(ZDIR/"APPRENTISSAGES_COMPLETS_POKEMON_Z.json") or []
+abilities=load(ZDIR/"TALENTS.json") or []
+moves=load(ZDIR/"CAPACITES.json") or []
+tm_compat=load(ZDIR/"CT_COMPATIBILITE.json") or []
+tm_inventory=load(ZDIR/"INVENTAIRE_CT_POKEMON_Z.json") or []
+ability_map={x.get("key"):x for x in abilities}
+move_map={x.get("key"):x for x in moves}
+learn_map={x.get("pokemon"):x for x in learn_rows}
+tm_map={}
+for row in tm_compat:
+    for name in row.get("pokemon",[]): tm_map.setdefault(name,[]).append(row.get("move"))
+ct_inventory_keys=set()
+for node,_ in walk(tm_inventory):
+    if isinstance(node,dict):
+        for k,v in node.items():
+            if isinstance(v,str) and ("TM" in v.upper() or "CT" in v.upper()):ct_inventory_keys.add(v)
+z_species=[]
+for name in Z_NAMES:
+    entry=pbs.get(name); p=entry["fields"] if entry else {}
+    l=learn_map.get(name,{})
+    regular=listcsv(p.get("Abilities")) or l.get("regular_abilities",[])
+    hidden=listcsv(p.get("HiddenAbility")) or l.get("hidden_abilities",[])
+    level=l.get("level_up",[])
+    egg=l.get("egg_moves",[])
+    tutor=l.get("tutor_moves",[])
+    machine=l.get("machine_moves",[])
+    tm=sorted(set(tm_map.get(name,[])))
+    custom_moves=sorted({m for m in [x.get("move") for x in level]+egg+tutor+machine+tm if m and m not in move_map})
+    z_species.append({
+      "internal_name":name,"display_name":p.get("Name"),"source":"Pokémon Z PBS + central extracted catalogues",
+      "source_record_id":entry["id"] if entry else None,
+      "types":[p.get("Type1"),p.get("Type2")] if p else [],
+      "base_stats":stats(p.get("BaseStats")),
+      "abilities":[ability_detail(x,ability_map) for x in regular],
+      "hidden_abilities":[ability_detail(x,ability_map) for x in hidden],
+      "level_up_moves":[{"level":x.get("level"),"move":x.get("move"),"definition":move_detail(x.get("move"),move_map)} for x in level],
+      "egg_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in egg],
+      "tutor_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in tutor],
+      "machine_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in machine],
+      "tm_compatible_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in tm],
+      "tm_compatible_move_count":len(tm),
+      "custom_move_candidates":custom_moves,
+      "evolutions":p.get("Evolutions",""),
+      "forms":p.get("FormNames",""),
+      "source_fields":p,
+      "coverage":{
+       "types":"extracted" if p.get("Type1") else "missing",
+       "base_stats":"extracted" if len(str(p.get("BaseStats","")).split(","))==6 else "missing",
+       "abilities":"extracted" if regular else "missing",
+       "level_up_moves":"extracted" if level else "missing",
+       "tm_compatibility":"extracted" if name in tm_map else "no_compatibility_rows_found",
+       "custom_move_effects":"requires_script_validation"
+      }
+    })
+
+# Re:Union: Ruby Marshal dumps are decoded to plain JSON objects by the existing safe decoder.
+decoded={}
+for fn in ["species.dat","moves.dat","abilities.dat","types.dat","pokemon.ebdx","messages_french.dat_game.dat"]:
+    decoded[fn]=load(fn+".json")
+species_nodes=classes(decoded["species.dat"],"GameData::Species")
+move_nodes=classes(decoded["moves.dat"],"GameData::Move")
+ability_nodes=classes(decoded["abilities.dat"],"GameData::Ability")
+type_nodes=classes(decoded["types.dat"],"GameData::Type")
+move_by_key={str(attrs(o).get("id") or attrs(o).get("real_name") or ""):attrs(o) for o,_ in move_nodes}
+ability_by_key={str(attrs(o).get("id") or attrs(o).get("real_name") or ""):attrs(o) for o,_ in ability_nodes}
+type_by_key={str(attrs(o).get("id") or attrs(o).get("real_name") or ""):attrs(o) for o,_ in type_nodes}
+def index_by_base(nodes):
+    result={}
+    for obj,path in nodes:
+        a=attrs(obj); base=str(a.get("species") or a.get("id") or "").upper()
+        if base: result.setdefault(base,[]).append({"path":path,"attributes":a})
+    return result
+species_index=index_by_base(species_nodes)
+ebdx_index={}
+for obj,path in walk((decoded["pokemon.ebdx"] or {}).get("data",{}),"pokemon.ebdx"):
+    if isinstance(obj,dict):
+        a=attrs(obj)
+        if a: ebdx_index.setdefault(norm(path.split(".")[-1]),[]).append({"path":path,"class":obj.get("__class__"),"attributes":a})
+reunion=[]
+for name in PARADOX_NAMES:
+    records=species_index.get(name,[])
+    chosen=next((x for x in records if str(x["attributes"].get("form",0)) in ("0","None")),records[0] if records else None)
+    a=chosen["attributes"] if chosen else {}
+    ab_keys=a.get("abilities",[]) or []
+    learnset={k:a.get(k) for k in ["moves","level_up_moves","egg_moves","compatible_moves","tutor_moves","machine_moves","tm_moves"] if k in a}
+    related_moves=[]
+    for k,v in learnset.items():
+        for token in (v if isinstance(v,list) else []):
+            if isinstance(token,(list,tuple)) and token:
+                mk=str(token[-1])
+                related_moves.append({"source_field":k,"entry":token,"definition":move_by_key.get(mk) or move_by_key.get(norm(mk))})
+    reunion.append({
+      "internal_name":name,"display_name":a.get("real_name"),"source":"Re:Union DX species.dat / moves.dat / abilities.dat / types.dat / pokemon.ebdx",
+      "source_record_path":chosen["path"] if chosen else None,
+      "types":a.get("types"),"base_stats":a.get("base_stats") or a.get("baseStats") or a.get("stats"),
+      "abilities":[{"id":x,"definition":ability_by_key.get(str(x)) or ability_by_key.get(norm(x))} for x in ab_keys],
+      "evolutions":a.get("evolutions"),"forms":[{"form":x["attributes"].get("form"),"form_id":x["attributes"].get("id"),"form_name":x["attributes"].get("real_form_name")} for x in records],
+      "pokedex_entry":a.get("real_pokedex_entry"),"learnset_fields":learnset,"resolved_move_references":related_moves,
+      "ebdx_records":ebdx_index.get(name,[]),
+      "raw_species_attributes":a,
+      "coverage":{
+        "species_record":"extracted" if chosen else "missing",
+        "types":"extracted" if a.get("types") else "missing",
+        "base_stats":"extracted" if (a.get("base_stats") or a.get("baseStats") or a.get("stats")) else "requires_field_mapping",
+        "abilities":"extracted" if ab_keys else "missing",
+        "learnset":"extracted" if learnset else "requires_field_mapping",
+        "signature_move_effects":"requires_move_script_validation",
+        "tm_compatibility":"requires_field_mapping"
+      }
+    })
+payload={
+ "title":"Pokémon Sunset Arise — dossier de jouabilité des espèces originales",
+ "scope":{"pokemon_z_count":len(z_species),"reunion_paradox_count":len(reunion),"total":len(z_species)+len(reunion),"gigantamax":"explicitly excluded"},
+ "method":"Extraction statique des PBS/catalogues Pokémon Z et des données Ruby Marshal Re:Union DX décodées sans exécuter le jeu. Les descriptions ne sont pas considérées comme preuve de l'effet exécuté.",
+ "pokemon_z":z_species,"reunion_paradoxes":reunion,
+ "limitations":[
+  "Les effets des capacités et talents personnalisés doivent être confirmés dans les scripts de combat et callbacks.",
+  "Les champs Ruby Marshal Re:Union sont conservés bruts si leur structure exacte reste à mapper.",
+  "Les CT compatibles sont listées comme capacités machine-compatibles; la correspondance numéro/objet CT doit être rapprochée de l'inventaire d'objets.",
+  "Aucune capacité ou talent manquant n'est inventé; les champs absents restent explicitement signalés."
+ ]
+}
+(OUT/"CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+lines=["# Dossiers de jouabilité — 28 espèces personnalisées","",
+f"- Pokémon Z : **{len(z_species)}/17 fiches produites**",
+f"- Paradoxes Re:Union DX : **{len(reunion)}/11 fiches produites**",
+"- Gigamax : **exclu**","",
+"## Pokémon Z — couverture extraite","",
+"| Espèce | Types | Stats | Talents | Capacités niveau | CT compatibles |","|---|---|---:|---:|---:|---:|"]
+for x in z_species:
+    lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join([t for t in x['types'] if t])} | {'oui' if 'HP' in x['base_stats'] else 'à vérifier'} | {len(x['abilities'])+len(x['hidden_abilities'])} | {len(x['level_up_moves'])} | {x['tm_compatible_move_count']} |")
+lines += ["","## Paradoxes Re:Union DX — champs extraits / à mapper","",
+"| Espèce | Types | Stats de base | Talents | Apprentissage | Particularités |","|---|---|---|---|---|---|"]
+for x in reunion:
+    lines.append(f"| {x['display_name'] or x['internal_name']} | {x['types'] or 'à mapper'} | {'extraites' if x['base_stats'] else 'à mapper'} | {len(x['abilities'])} | {'données brutes conservées' if x['learnset_fields'] else 'à mapper'} | EBDX: {'présent' if x['ebdx_records'] else 'à vérifier'} |")
+lines += ["","## Contrôles restant à effectuer","",
+"- Relier les identifiants de talents et capacités aux définitions exactes, puis inspecter les scripts/callbacks qui implémentent leurs effets.",
+"- Confirmer quelles capacités personnalisées sont réellement signature (et non simplement rares ou exclusives dans le learnset).",
+"- Mapper les compatibilités de CT vers les objets/numéros de CT et conserver les éventuelles CT personnalisées.",
+"- Vérifier formes, évolutions, capacités initiales, apprentissages par reproduction/tuteur et éventuels mouvements de forme.",
+"- Ne pas considérer ce dossier comme une intégration moteur : il s'agit de données de référence pour la bibliothèque."]
+(OUT/"CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+print(f"Built playability dossiers: {len(z_species)} Pokémon Z + {len(reunion)} Re:Union Paradoxes.")
