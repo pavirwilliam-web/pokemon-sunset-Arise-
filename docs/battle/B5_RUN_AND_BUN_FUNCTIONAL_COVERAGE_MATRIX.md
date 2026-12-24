@@ -3580,3 +3580,82 @@ Les sources Run & Bun contrôlées confirment un +1 de scoring sur K.-O. pour qu
 Pour Sunset Arise, résoudre d'abord les effets de K.-O. et leurs chaînes, puis valider la file restante ; n'effectuer une nouvelle décision IA que selon une règle explicite. Le comportement exact Run & Bun reste à établir par preuve runtime.
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur le bonus +1 de quatre talents et le scoring Destiny Bond, UNKNOWN sur la résolution runtime ; Battle Planner = SECONDARY_IMPLEMENTATION, bonus prédictif +1 sans projection post-K.-O. démontrée ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.70. Tranche 38 — K.-O. indirects, dégâts de contact et représailles
+
+**Question :** comment traiter les K.-O. provoqués par une réaction au contact, une représaille après K.-O., un objet défensif, le recul ou des dégâts secondaires ? Le score du mouvement initial tient-il compte du risque de K.-O. de son propre lanceur ?
+
+### A. Run & Bun 1.07 — preuve disponible et limites
+
+Les sections du guide déjà transcrites établissent des branches de scoring pour les attaques, les K.-O., les mouvements sacrificiels et Destiny Bond. Dans les sources Run & Bun contrôlées pour cette tranche, aucune formule vérifiée ne décrit explicitement Aftermath, Innards Out, Rough Skin, Iron Barbs, Rocky Helmet, ou l'agrégation générique des dégâts de contact/recul dans le score d'une attaque.
+
+Il faut donc distinguer deux questions non résolues : (1) le scorer estime-t-il les dégâts indirects probables/garantis subis par son propre lanceur avant de choisir une attaque de contact ? (2) une fois ces dégâts réellement appliqués et un K.-O. éventuel survenu, comment le runtime résout-il les événements et poursuit-il les actions restantes ? Le silence du guide ne permet pas de répondre non à la première ni de supposer un ordre à la seconde.
+
+**Statut Run & Bun : SOURCE SILENT / UNKNOWN** pour les modificateurs de score dus aux représailles/contact et pour le séquencement runtime des K.-O. indirects.
+
+### B. Battle Planner communautaire — couverture partielle du risque indirect
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e` :
+
+- Le scorer `calc/src/ai.ts` possède une branche de K.-O. qui valorise certains talents offensifs, mais l'audit de ce chemin ne montre pas d'intégration générale des dégâts Aftermath/Innards Out, Rough Skin/Iron Barbs ou Rocky Helmet dans le score des couples mouvement-cible.
+- Les données du calculateur référencent plusieurs talents/objets (notamment Aftermath, Innards Out, Rough Skin, Iron Barbs et Rocky Helmet). Leur présence dans les données ou dans une liste de contenu n'est pas la preuve que le chemin de décision IA simule leurs représailles.
+- Le moteur de calcul de dégâts et les descriptions peuvent traiter certains dégâts/reculs ou propriétés de contact ; cela ne démontre pas une résolution événementielle complète de ces représailles, leur attribution de K.-O. ou une mise à jour de la file d'actions.
+- Le dépôt reste une référence secondaire, pas l'oracle Run & Bun.
+
+**Statut : SECONDARY_IMPLEMENTATION / PARTIAL** pour la présence de données et de métadonnées de contact ; **NON DÉMONTRÉ** pour un modèle stratégique complet des dégâts indirects et leurs conséquences sur la file.
+
+### C. Pokémon Showdown Gen 9 — représailles, contact et séquencement
+
+Révision épinglée : `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`.
+
+- **Aftermath** : handler `onDamagingHit` prioritaire ; si le porteur vient d'être mis K.-O. et que le mouvement fait contact, il inflige au lanceur des dégâts égaux à 1/4 de ses PV max de base. Ce dommage peut à son tour mettre le lanceur K.-O.
+- **Innards Out** : si le porteur est mis K.-O. par l'attaque, il renvoie au lanceur des dégâts fondés sur les dégâts reçus, avec traitement spécifique du total pour les mouvements multi-cibles. Le dommage renvoyé peut provoquer un K.-O. secondaire.
+- **Rough Skin / Iron Barbs** : sur mouvement de contact, infligent chacun 1/8 des PV max de base du lanceur ; la condition n'exige pas que le porteur soit K.-O.
+- **Rocky Helmet** : sur contact, inflige 1/6 des PV max de base du lanceur ; la condition n'exige pas le K.-O. du porteur.
+- **Static, Flame Body, Poison Point et Effect Spore** : autres réactions au contact qui peuvent modifier le statut du lanceur et donc sa capacité à exécuter les actions suivantes, sans être en elles-mêmes des dégâts de K.-O. immédiats. Gooey/Tangling Hair et Perish Body modifient également l'état tactique après contact.
+- Le pipeline de résolution distingue les événements `onDamagingHit`, le traitement des effets secondaires et les dégâts de recul ; les K.-O. sont mis en file puis résolus. Un K.-O. secondaire dû à une représaille ne doit pas être confondu avec le K.-O. direct de la cible par l'attaque initiale.
+- Le contrôle de l'acteur au moment d'exécuter une action restante et la mise à jour mécanique de l'ordre restent des responsabilités du moteur. La survenue d'un K.-O. indirect ne signifie pas que l'IA recalcule automatiquement les choix stratégiques des autres acteurs.
+
+**Limite :** référence d'implémentation Gen 9 indépendante ; elle ne démontre ni les règles Run & Bun ni la prise en compte de ces dommages par son scorer.
+
+### D. Tableau de conclusions
+
+| Question | État de preuve | Conclusion |
+|---|---|---|
+| Run & Bun pénalise-t-il les attaques de contact contre Aftermath/Rough Skin/Rocky Helmet ? | UNKNOWN | Aucun barème explicite vérifié dans les sources contrôlées. |
+| Aftermath peut-il mettre K.-O. l'attaquant après le K.-O. du porteur ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, si contact et dégâts de représaille suffisants. |
+| Innards Out peut-il provoquer un K.-O. secondaire ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, dégâts renvoyés au lanceur après le K.-O. du porteur. |
+| Rough Skin, Iron Barbs et Rocky Helmet exigent-ils le K.-O. du défenseur ? | GEN9_REFERENCE_IMPLEMENTATION | Non : la condition est le contact. |
+| Les statuts/baisses déclenchés au contact peuvent-ils invalider ou modifier l'action suivante ? | GEN9_REFERENCE_IMPLEMENTATION | Ils modifient l'état ; la légalité de l'action suivante doit être vérifiée au moment prévu par le moteur. |
+| Le Battle Planner modélise-t-il complètement ces réactions dans le score IA ? | NON DÉMONTRÉ | Présence de données ≠ simulation du risque et du K.-O. indirect dans le scorer. |
+
+### E. Contrat de conception à préserver pour Sunset Arise
+
+1. Distinguer dégâts directs sur la cible, dégâts de contact au lanceur, représailles conditionnées par le K.-O. du défenseur, dégâts de recul/crash et dégâts résiduels de fin de tour.
+2. Le scorer peut estimer le risque indirect uniquement à partir d'informations légalement connues et d'effets effectivement présents ; ne pas pénaliser un contact sur une capacité/objet caché non révélé dans un profil qui n'autorise pas cette connaissance.
+3. Séparer estimation pré-action (risque attendu ou distribution de dégâts indirects) et résolution autoritative post-action (dégâts réels, K.-O., effets secondaires, source/attribution).
+4. Après représaille, résoudre les K.-O. en chaîne et leurs événements avant de reprendre la file ; invalider toute action dont l'acteur est K.-O. et conserver les autres actions valides sous réserve de leur légalité actualisée.
+5. Une capacité de représaille qui ne nécessite pas le K.-O. du porteur (Rough Skin, Iron Barbs, Rocky Helmet) doit rester distincte d'Aftermath/Innards Out qui exigent un porteur K.-O. dans les handlers étudiés.
+6. Journaliser la cause précise du dommage et le déclencheur : contact, cible K.-O., dégâts renvoyés, recul, statut ou effet résiduel ; ne pas attribuer un K.-O. indirect au mouvement comme s'il s'agissait du K.-O. direct de la cible.
+7. Ne pas lancer de rescoring global automatique à chaque réaction. Définir séparément si une politique choisit de réévaluer les acteurs encore capables d'agir après stabilisation de l'état.
+
+### F. Probes runtime à conserver
+
+1. Attaque de contact qui met K.-O. un porteur Aftermath : dégâts renvoyés, K.-O. éventuel du lanceur et ordre des événements.
+2. Attaque qui met K.-O. un porteur Innards Out : dégâts renvoyés en mono-cible et en spread/multi-cibles.
+3. Attaque de contact contre Rough Skin, Iron Barbs et Rocky Helmet sans K.-O. du défenseur ; puis avec K.-O. du défenseur si les règles permettent le cumul.
+4. Cumul de plusieurs représailles de contact et interaction avec immunité/protection/effets qui empêchent ou réduisent le dommage.
+5. Représaille qui met K.-O. le lanceur alors qu'une autre action de ce même acteur est en file ; vérifier invalidation.
+6. Représaille qui met K.-O. un autre acteur ou déclenche Destiny Bond/une capacité post-K.-O. ; vérifier la chaîne complète.
+7. Recul (Struggle, attaque à recul, Mind Blown/Chloroblast) et crash : attribution, timing et conséquences distincts des représailles du défenseur.
+8. Static/Flame Body/Poison Point/Effect Spore/Gooey/Perish Body : statut ou baisse appliqué avant la prochaine action, et légalité effective de cette action.
+9. Vérifier si l'IA Run & Bun anticipe le risque de contact à partir des informations visibles, ou si ce facteur n'intervient qu'au runtime.
+
+### G. Conclusion IA2 et limites
+
+Aucune formule Run & Bun contrôlée ne confirme que le score des attaques intègre les représailles de contact ou les K.-O. indirects ; ce point reste UNKNOWN. Le Battle Planner secondaire contient des données de capacités/objets et des métadonnées de contact, mais l'audit n'établit pas une simulation événementielle de ces dommages dans le scorer. Showdown Gen 9 démontre des chemins distincts : Aftermath et Innards Out peuvent infliger des dégâts après le K.-O. du défenseur, tandis que Rough Skin, Iron Barbs et Rocky Helmet réagissent au contact même si le défenseur survit ; d'autres capacités appliquent statut ou baisse.
+
+Pour Sunset Arise, calculer séparément le risque connu avant l'action, résoudre les dégâts et représailles réels après l'impact, stabiliser les K.-O. en chaîne, puis vérifier les acteurs et actions restantes. L'implémentation Run & Bun et la politique de rescoring restent à établir par preuve runtime.
+
+**Statuts :** Run & Bun = SOURCE SILENT / UNKNOWN sur le scoring et le séquencement des représailles ; Battle Planner = SECONDARY_IMPLEMENTATION / PARTIAL, présence de données sans simulation stratégique complète démontrée ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
