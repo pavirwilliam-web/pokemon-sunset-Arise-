@@ -23,3 +23,8 @@ Ces créations restent séparées des 1 025 espèces officielles. Gigamax est ex
 
 - Pokémon Z — association des talents par espèce et traduction française des 39 talents utilisés : [POKEMON_Z_TALENTS_TRADUCTION_FR.md](POKEMON_Z_TALENTS_TRADUCTION_FR.md).
 - Cette documentation conserve les identifiants PBS. Les descriptions traduites doivent encore être comparées aux scripts d'effets avant intégration technique.
+## Créations originales classées par source
+
+- [Catalogue central des créations originales](creations-originales/README.md)
+- [Pokémon Z — 17 espèces originales](creations-originales/pokemon-z/README.md)
+- [Re:Union DX — 11 candidates Paradoxe et 10 entrées Jubilee](creations-originales/reunion-dx/README.md)
