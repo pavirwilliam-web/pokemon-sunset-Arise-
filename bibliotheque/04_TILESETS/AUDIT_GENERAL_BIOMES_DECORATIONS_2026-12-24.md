@@ -1027,3 +1027,8 @@ Les cartes 131–150 ont été lues individuellement et associées à leur tiles
 ### Extension des correspondances — cartes 151 à 170
 
 Les cartes 151–170 ont toutes livré un champ `@tileset_id` interprétable. Le lot confirme l'emploi de `ExteriorPrimavera3.png` (ID 14) sur les cartes 152 et 160–163, et de l'atlas `Intro.png` (ID 15) sur les cartes 168 et 170. `ExteriorPrimavera2.png` (ID 13) apparaît notamment sur 155–157, 159, 166, 167 et 169 ; `ExteriorVerano.png` (ID 5) est utilisé sur la carte 165. Les noms et associations détaillés sont ajoutés au référentiel Pokémon Z.
+
+
+### Extension des correspondances — cartes 171 à 190
+
+Les cartes 171–190 ont toutes livré un champ `@tileset_id` lisible. Le lot confirme l'ID 16 (`InteriorZ5.png`) sur les cartes 172, 182–188 et 190, ainsi que l'ID 17 (`ExteriorPrimavera4.png`) sur la carte 189. L'ID 15 (`Intro.png`) est utilisé sur la carte 171. Les associations et noms de cartes sont détaillés dans le référentiel Pokémon Z.
