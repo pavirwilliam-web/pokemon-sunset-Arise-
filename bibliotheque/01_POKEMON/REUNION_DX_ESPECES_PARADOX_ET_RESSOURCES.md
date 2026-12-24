@@ -138,7 +138,7 @@ Le contrôle des chaînes et des champs de `species.dat` confirme que ces dix en
 
 | Nom interne | Nom affiché source | Catégorie `species.dat` |
 |---|---|---|
-| `IRONFAREWELL` | Iron Farewell | Jubilee |
+| `IRONFAREWELL` | Éclat-de-fer | Jubilee |
 | `CLONEDEFER` | Chaos-de-fer | Jubilee |
 | `COUVETERREUR` | Couve Terreur | Jubilee |
 | `CROQUEVIE` | Croque Vie | Jubilee |
