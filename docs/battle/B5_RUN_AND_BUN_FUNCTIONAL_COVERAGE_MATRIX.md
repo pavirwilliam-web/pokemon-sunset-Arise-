@@ -3274,3 +3274,72 @@ Les arbitrages B5-DEC-05/06 (Post-KO et bonus d'espèces) et B5-DEC-08 (doubles)
 La politique Post-KO Run & Bun est documentée séparément et son barème est recoupé par les transcriptions disponibles. Elle choisit un remplaçant par score maximal et départage par ordre d'équipe. Mais les sources ne démontrent pas comment elle gère plusieurs slots vacants en double, l'état de référence du second remplaçant ou les actions encore en attente. Le Battle Planner secondaire n'est pas une preuve de doubles : il a un seul actif par côté et son chemin à deux remplacements est séquentiel, avec une prédiction P2 calculée avant l'application de la sélection P1. Showdown Gen 9 apporte seulement un contrat moteur indépendant : plusieurs positions peuvent être signalées dans une requête `forceSwitch`, les remplacements sont soumis, puis les nouvelles actions sont insérées avant la file restante.
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur le barème Post-KO, UNKNOWN sur multi-slots et reprise des actions ; Battle Planner = SECONDARY_IMPLEMENTATION mono-actif par côté ; Pokémon Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Run & Bun = UNKNOWN sur orchestration double. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+
+## 11.66. Tranche 34 — périmètre des entrées du score Post-KO et distinction avec l'état réel d'entrée
+
+**Question :** le score Post-KO Run & Bun tient-il compte des hazards, des objets, des capacités d'entrée et des effets qui peuvent modifier les PV ou les statistiques du remplaçant avant son premier choix ?
+
+### A. Contrat documentaire Run & Bun
+
+La feuille « Post-KO Switch-in AI », transcrite en §11.15, spécifie les éléments comparés :
+- vitesse du candidat et vitesse du Pokémon joueur présent ;
+- capacité du candidat à mettre K.-O. le Pokémon joueur ;
+- capacité du Pokémon joueur à mettre K.-O. le candidat ;
+- comparaison des dégâts en pourcentage des PV max ;
+- cas spéciaux Ditto, Wynaut et Wobbuffet ;
+- départage par ordre d'équipe.
+
+Le barème ne mentionne pas explicitement, dans sa formule transcrite, une projection préalable des dégâts de hazards, des statuts appliqués à l'entrée, des objets consommés, des capacités switch-in, des boosts provoqués à l'entrée ou des modifications météo/terrain. La formulation disponible ne précise pas non plus si les PV utilisés sont les PV courants avant l'entrée ou une projection après hazards.
+
+**Statut Run & Bun : SOURCE_VERIFIED sur les variables nommées dans la feuille ; SOURCE SILENT / UNKNOWN sur l'intégration des hazards, des capacités switch-in et des autres effets d'entrée au score.** Le silence d'une feuille de score n'est pas une preuve que le moteur ne résout pas ces effets après le choix.
+
+### B. Vérification du calculateur communautaire
+
+Dépôt secondaire `SynchEleven/rnb-calc-ultimate`, commit épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e`.
+
+- `src/js/battle_planner_logic.js`, blob `361ed8e731740f5dd9326b1355fb62efd3069aff`, `scoreAISwitchIn(params)` consomme le nom du candidat, sa vitesse et ses PV, la vitesse et les PV du joueur, les meilleurs dégâts estimés dans les deux sens et les dégâts en pourcentage.
+- `predictAISwitchIn(playerActive, p2Team, faintedSlot, gen, calcBestDamage)` filtre le slot K.-O. et les candidats à 0 PV, puis appelle le scorer. Le helper n'accepte aucun paramètre de hazards, statut, météo, terrain, capacités d'entrée, objet ou état de slot double.
+- Le prédicteur appelle `calcBestDamage(candidat, joueur)` et `calcBestDamage(joueur, candidat)`. Le callback UI `calcBestDamageForAI` parcourt les attaques offensives, ignore les mouvements de statut et conserve le maximum de la plage de dégâts du calculateur. Le champ passé à `window.calc.calculate` est construit par `window.createField()` sans état de hazards documenté dans ce chemin.
+- La branche « un seul candidat disponible » retourne directement ce candidat avec score 0, sans comparer ses dégâts ou sa viabilité.
+- La comparaison de vitesse est stricte (`candidateSpeed > playerSpeed`) dans le scorer : une égalité n'est donc pas considérée comme « plus rapide » dans ce helper. En cas d'égalité des scores entre candidats, le premier de l'équipe reste le meilleur, le remplacement n'ayant lieu que si le nouveau score est strictement supérieur.
+
+**Conclusion secondaire :** ce prédicteur communautaire implémente une version compacte du barème, fondée sur les dégâts maximaux et un duel candidat contre un actif. Il n'intègre pas explicitement l'état hazards/entrée au calcul Post-KO. Cette absence décrit uniquement ce helper, et non le runtime Run & Bun.
+
+### C. Séparer score de sélection et survie effective après entrée
+
+Le score Post-KO ne doit pas être confondu avec le résultat effectif de l'entrée. Au minimum, les couches suivantes sont distinctes :
+1. **Admissibilité** : le candidat existe, n'est pas K.-O., n'occupe pas déjà un slot actif et peut légalement entrer.
+2. **Score de sélection** : seules les variables explicitement attestées par la feuille sont utilisées ; les variables supplémentaires restent non confirmées.
+3. **Résolution d'entrée** : hazards, statut, capacités, objets, météo/terrain et autres effets sont résolus par le moteur de combat selon les règles autoritatives.
+4. **État effectif** : PV, statut, boosts, vitesse, capacités/objets actifs et terrain sont recalculés après l'entrée.
+5. **Reprise tactique** : le choix de la première action du remplaçant utilise l'état effectif, pas un état pré-hazards ou une projection non confirmée.
+
+Un Pokémon peut donc être classé en tête par le barème, puis entrer avec des PV réduits ou un statut causé par le terrain. Rien dans la feuille ne permet de dire que Run & Bun anticipe ou compense ce résultat dans son score.
+
+### D. Référence mécanique indépendante et limites
+
+Les tranches §11.55–§11.60 ont déjà établi :
+- le chemin communautaire `performSwitch` applique un handler hazards simplifié (Stealth Rock, Spikes, Toxic Spikes, Sticky Web) après chargement du remplaçant ;
+- ce même chemin ne démontre pas un dispatcher général de capacités d'entrée ;
+- Showdown Gen 9 dispose d'une séquence switch-in et d'événements d'entrée, mais cette référence ne prouve pas l'intégration de ces effets dans le score Run & Bun.
+
+La tranche présente ne réutilise pas la référence Gen 9 comme preuve de politique IA. Elle s'en sert uniquement pour préserver le contrat de séparation : le moteur résout les effets d'entrée après qu'un candidat a été sélectionné, sauf preuve directe d'une projection anticipée par l'IA.
+
+### E. Probes runtime à conserver
+
+1. Comparer le classement Post-KO du même candidat sur terrain neutre puis avec Stealth Rock/Spikes ; vérifier si le score ou seulement les PV d'entrée changent.
+2. Répéter avec Toxic Spikes et Sticky Web ; distinguer statut/vitesse après entrée et score initial.
+3. Comparer Heavy-Duty Boots, Magic Guard et immunités de type ; observer leur effet sur l'entrée et sur le classement.
+4. Faire entrer un candidat avec Intimidate, Drizzle ou une capacité de terrain ; déterminer si l'effet est anticipé dans le score ou seulement résolu après sélection.
+5. Mesurer le score quand le candidat n'a plus qu'un faible nombre de PV ; vérifier si les PV courants sont utilisés dans les seuils de K.-O.
+6. Vérifier si les dégâts maximaux du meilleur mouvement ou une distribution probabiliste sont utilisés par le runtime.
+7. Vérifier l'ordre de sélection puis d'application des hazards et des capacités d'entrée, sans présumer un ordre fixe.
+8. Refaire les probes avec deux adversaires actifs en double pour déterminer la cible et l'agrégation utilisées.
+
+### F. Conclusion IA2
+
+La feuille Post-KO Run & Bun documente une comparaison vitesse / capacité de K.-O. / dégâts relatifs et des cas spéciaux, mais ne nomme pas les hazards ni les effets switch-in comme entrées du score. Le Battle Planner communautaire reproduit un sous-ensemble de ces variables et n'intègre pas explicitement les hazards, les capacités d'entrée ou les états de terrain dans son helper de sélection. Cela ne permet pas d'affirmer que le runtime Run & Bun les ignore : il peut résoudre ces effets après avoir choisi le remplaçant, ou les anticiper selon une logique non documentée.
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur les variables explicitement décrites, SOURCE SILENT / UNKNOWN sur projection des effets d'entrée ; Battle Planner = SECONDARY_IMPLEMENTATION partielle, scorer sans paramètres explicites d'entrée ; Showdown = GEN9_REFERENCE_IMPLEMENTATION déjà analysée dans les tranches précédentes ; runtime Run & Bun = UNKNOWN. Lecture statique seulement ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
