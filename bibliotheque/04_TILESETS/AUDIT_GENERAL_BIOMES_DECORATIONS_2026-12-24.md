@@ -882,3 +882,13 @@ La bibliothèque dispose désormais de familles documentées pour marais, forêt
 - Désert : `desert_ [resources].png` contient de petits objets et éléments végétaux stylisés non identifiés précisément ; `quickSand_.png` est une série de motifs de sable encadrés, candidate au sable mouvant, comportement non testé.
 - Donjon : `dungeonDecoration_1.png` montre des arches, ouvertures, portes et grilles de pierre/bois ; `fire_.png` contient de petits éléments de feu en plusieurs frames. Ces éléments renforcent la piste de donjons artificiels et de salles à mécanismes.
 - Limite : les planches de ressources sont petites et certaines formes restent ambiguës. Aucun nom d'espèce végétale ni fonction d'objet n'est attribué sans inspection suffisante.
+
+## Réserve de villages et lieux habités — Analog Studios forestVillage_ v2.0
+
+- Source : `assets/tilesets/environment/candidates/cc0/analog-studios-forest-village-v2/`.
+- Provenance vérifiée dans `PROVENANCE.md` : Kevin's Mom's House / Analog Studios ; licence CC0 1.0 Universal ; 46 planches PNG importées ; grille 16×16 pixels. Le fichier original `- READ ME -.txt` précise que plusieurs structures sont multi-cases, que les portes de clôture ont plusieurs états et que les animations sont de 8 frames.
+- Inspection visuelle : `forestVillageObjects_.png` (objets/mobilier et tables), `forestVillageStructures_ [stallsWatchtower].png` (étals de marché et tour de garde), `blueHouse_0_0.png` (maison bleue), `blueShop_0.png` (boutique à plusieurs niveaux), `interior_.png` et `interiorObjects_.png` (pièces, comptoirs, rayonnages, armoires et mobilier), `books_.png` (livres/étagères), `tableObjects_.png`, `stallObjects_.png`, `furnace_.png` et `picnicBlanket_.png`.
+- Les variantes répétées des bâtiments peuvent représenter des frames/états et non des modèles différents. Ne pas compter chaque répétition comme un bâtiment unique sans vérifier l'animation.
+- Classement : réserve autonome de villages et lieux habités. Potentiel pour hameaux, marchés, boutiques et avant-postes. **Ne pas fusionner avec Ovare** : la ville côtière conserve son propre inventaire de bâtiments, plage, port et front de mer.
+- Statut : source CC0 et contenu général documentés ; compatibilité visuelle avec la direction artistique du jeu et choix d'utilisation en carte non validés.
+- Index dédié : `bibliotheque/04_TILESETS/environnements/villages/README.md`.
