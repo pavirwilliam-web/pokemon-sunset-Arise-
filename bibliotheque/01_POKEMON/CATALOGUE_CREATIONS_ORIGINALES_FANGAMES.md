@@ -103,3 +103,11 @@ Détails et matrice : [REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md](REUNION_DX_E
 ## Pokémon Z — traduction des talents
 
 La traduction française des **39 talents distincts** utilisés par les 17 espèces originales, avec leur association par espèce et les descriptions PBS traduites, est documentée ici : [POKEMON_Z_TALENTS_TRADUCTION_FR.md](POKEMON_Z_TALENTS_TRADUCTION_FR.md). Les identifiants techniques PBS sont conservés. Les effets personnalisés restent à confronter aux scripts avant intégration.
+
+## Classement central par origine
+
+Les fiches de classement des créations originales sont désormais regroupées sous [`creations-originales/`](creations-originales/README.md) :
+- [`creations-originales/pokemon-z/`](creations-originales/pokemon-z/README.md) — matrice des 17 espèces Pokémon Z, état des battlers, icônes, candidats overworld, empreintes et liens vers les données/traductions.
+- [`creations-originales/reunion-dx/`](creations-originales/reunion-dx/README.md) — 11 candidates Paradoxe et 10 entrées Jubilee, séparées avec leurs ressources et règles source/cible.
+
+Les binaires ne sont pas déplacés : les emplacements actuels restent canoniques et les manifestes SHA conservent leur traçabilité. Cette étape crée un point d'entrée de bibliothèque organisé ; elle ne signifie pas que les espèces sont intégrées au moteur.
