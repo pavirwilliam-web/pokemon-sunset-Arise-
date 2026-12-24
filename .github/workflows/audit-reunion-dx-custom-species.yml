@@ -1,0 +1,62 @@
+name: AUDIT_REUNION_DX_CUSTOM_SPECIES_AND_GRAPHICS
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-reunion-dx-custom-species.yml"
+      - "scripts/reunion_dx/audit_custom_species.py"
+      - "scripts/reunion_dx/decode_marshal_sources.rb"
+      - "assets/reunion-dx/data/source/species.dat"
+      - "assets/reunion-dx/data/source/pokemon.ebdx"
+      - "assets/reunion-dx/library/Graphics/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reunion-dx-custom-species-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Decode Ruby Marshal source files without modifying originals
+        run: ruby scripts/reunion_dx/decode_marshal_sources.rb assets/reunion-dx/data/source/species.dat assets/reunion-dx/data/source/pokemon.ebdx
+      - name: Download pinned official species reference
+        run: |
+          mkdir -p work/pokeapi
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/PokeAPI/pokeapi/acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/pokemon_species.csv -o work/pokeapi/pokemon_species.csv
+      - name: Build custom species and graphics coverage report
+        run: python scripts/reunion_dx/audit_custom_species.py
+      - name: Commit generated audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.json bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.md
+          if git diff --cached --quiet; then
+            echo "Re:Union custom species audit is already current."
+            exit 0
+          fi
+          git commit -m "Audit Re:Union original species and graphics coverage"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "Audit report committed." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git rebase --abort || true
+          done
+          echo "::error::Could not publish audit after three safe attempts."
+          exit 1
