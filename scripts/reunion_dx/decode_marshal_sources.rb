@@ -41,6 +41,7 @@ def plain(value, seen = Set.new, depth = 0)
 end
 
 def define_missing_class(name)
+  module_only = name.end_with?("::")
   parts = name.split("::").reject(&:empty?)
   raise "Cannot define empty missing constant" if parts.empty?
   parent = Object
@@ -52,7 +53,9 @@ def define_missing_class(name)
     raise "Expected module while defining #{name}" unless parent.is_a?(Module)
   end
   leaf = parts[-1]
-  parent.const_set(leaf, Class.new) unless parent.const_defined?(leaf, false)
+  unless parent.const_defined?(leaf, false)
+    parent.const_set(leaf, module_only ? Module.new : Class.new)
+  end
 end
 
 def load_with_missing_data_classes(raw)
