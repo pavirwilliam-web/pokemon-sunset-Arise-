@@ -8,6 +8,7 @@ ROOT=Path(".")
 OUT=ROOT/"bibliotheque/01_POKEMON"
 ZDIR=ROOT/"bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z"
 PBS=ROOT/"bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt"
+REGISTRY=ROOT/"bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json"
 Z_NAMES=["CEFIREON","MAIDIBLE","ZIPPECTRE","SOUNDOW","CHERRILIER","ROYALEON","GOURMAUS","HALCOMBATE","SERDUPLA","ZANGHOUL","FREYJYNX","FOBETO","CONSTELLAR","LUVOURNE","MAROLIER","SUDRASIL","AURETOSK"]
 PARADOX_NAMES=["SOUFFLEMIRACLE","DANSEMIRAGE","REGNECROC","CROQUEVENIN","CRETEVELOCE","GENOMEDEFER","FORGE","FAUXDEFER","PLASMADEFER","IRONASSAULT","IRONSNIPER"]
 STAT_NAMES=["HP","Attack","Defense","Speed","Special Attack","Special Defense"]
@@ -80,6 +81,8 @@ def ability_detail(key,ability_map):
     return ability_map.get(key,{"key":key,"status":"ability_definition_missing"})
 
 # Pokémon Z: use the existing PBS and already extracted catalogs, never infer missing entries.
+registry_doc=load(REGISTRY) or {}
+registry_by_name={x.get("canonical_id"):x for x in registry_doc.get("species",[])}
 pbs={x["fields"].get("InternalName"):x for x in parse_pbs(PBS) if x["fields"].get("InternalName")}
 learn_rows=load(ZDIR/"APPRENTISSAGES_COMPLETS_POKEMON_Z.json") or []
 abilities=load(ZDIR/"TALENTS.json") or []
@@ -100,6 +103,7 @@ for ct in tm_inventory:
 z_species=[]
 for name in Z_NAMES:
     entry=pbs.get(name); p=entry["fields"] if entry else {}
+    registry_entry=registry_by_name.get(name,{})
     l=learn_map.get(name,{})
     regular=listcsv(p.get("Abilities")) or l.get("regular_abilities",[])
     hidden=listcsv(p.get("HiddenAbility")) or l.get("hidden_abilities",[])
@@ -124,6 +128,9 @@ for name in Z_NAMES:
       "tm_compatible_move_count":len(tm),"compatible_cts":ct_by_species.get(name,[]),
       "custom_move_candidates":custom_moves,
       "evolutions":p.get("Evolutions",""),
+      "evolves_from":registry_entry.get("evolves_from",[]),
+      "declared_forms":registry_entry.get("forms_declared",[]),
+      "asset_coverage":{k:registry_entry.get(k) for k in ["battle_sprites","pc_icons","overworld","footprint"] if k in registry_entry},
       "forms":p.get("FormNames",""),
       "source_fields":p,
       "coverage":{
@@ -170,6 +177,7 @@ for obj,path in walk((decoded["pokemon.ebdx"] or {}).get("data",{}),"pokemon.ebd
 reunion=[]
 for name in PARADOX_NAMES:
     records=species_index.get(name,[])
+    registry_entry=registry_by_name.get(name,{})
     chosen=next((x for x in records if str(x["attributes"].get("form",0)) in ("0","None")),records[0] if records else None)
     a=chosen["attributes"] if chosen else {}
     ab_keys=a.get("abilities",[]) or []
@@ -205,7 +213,10 @@ for name in PARADOX_NAMES:
         "incense":a.get("incense"),"offspring":a.get("offspring")
       },
       "abilities":[{"id":x,"definition":ability_by_key.get(str(x)) or ability_by_key.get(norm(x))} for x in ab_keys],
-      "evolutions":a.get("evolutions"),"forms":[{"form":x["attributes"].get("form"),"form_id":x["attributes"].get("id"),"form_name":x["attributes"].get("real_form_name")} for x in records],
+      "evolutions":a.get("evolutions"),"evolves_from":registry_entry.get("evolves_from",[]),
+      "declared_forms":registry_entry.get("forms_declared",[]),
+      "asset_coverage":{k:registry_entry.get(k) for k in ["battle_sprites","pc_icons","overworld","footprint"] if k in registry_entry},
+      "forms":[{"form":x["attributes"].get("form"),"form_id":x["attributes"].get("id"),"form_name":x["attributes"].get("real_form_name")} for x in records],
       "pokedex_entry":a.get("real_pokedex_entry"),"learnset_fields":learnset,"resolved_move_references":related_moves,"custom_move_candidates":custom_move_candidates,"machine_compatibility_items":tm_items,
       "ebdx_records":ebdx_index.get(name,[]),
       "raw_species_attributes":a,
