@@ -51,3 +51,11 @@ Inspection visuelle directe de `assets/reunion-dx/library/Graphics/Tilesets/snow
 - Un petit bâtiment avec toiture enneigée est également visible.
 
 **Classement :** cette ressource confirme enfin des arbres enneigés individuels utilisables comme décor du biome Neige. Elle est plus probante pour la végétation hivernale que les grands atlas composites `ExteriorInvierno*`, qui restent à dépouiller par zones. Source conservée à son emplacement original ; aucun déplacement ni modification du PNG.
+
+## Réserve complémentaire — toundra Analog Studios fantasy_ v2.0 (CC0)
+
+- Source : `assets/tilesets/environment/candidates/cc0/analog-studios-fantasy-v2/tundra_/`.
+- Licence/provenance : `PROVENANCE.md` du pack fantasy_ indique CC0 1.0 Universal (Kevin's Mom's House / Analog Studios), grille 16×16.
+- `tundra_.png`, `ice_.png` et `igloo_.png` inspectées visuellement : sols/parois pâles de toundra, bordures glacées et bâtiments de type igloo en plusieurs orientations/états.
+- Le dossier contient aussi chemin de toundra, ressources, clôtures/murs, fontaine et ponts statiques/animés.
+- Classement : réserve toundra/glace distincte du biome enneigé principal. Les igloos et structures sont des éléments potentiels, non une validation d'intégration sur l'île.
