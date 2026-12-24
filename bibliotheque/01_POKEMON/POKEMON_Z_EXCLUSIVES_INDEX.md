@@ -84,14 +84,3 @@ Six slots jouables A–F sont déclarés dans metadata.txt. Les fichiers référ
 - Missingno reste une ressource auxiliaire et n'est pas déclaré comme espèce originale.
 
 Les battlers restent à leurs emplacements existants. Les icônes PC correspondantes sont copiées à l'identique dans la bibliothèque centrale ; le manifeste POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json consigne leurs SHA-256. Les empreintes et suiveurs absents restent à rechercher.
-
-
-## Validation technique des battlers — 24 décembre 2026
-
-Le workflow GitHub Actions a ouvert les 70 battlers des 17 espèces avec Pillow :
-- 70/70 images lisibles.
-- 70/70 copies de la bibliothèque identiques à leur source.
-- Aucun fichier illisible et aucun écart de copie.
-- Les dimensions, formats, modes, transparences et frames par fichier sont dans `POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.json`.
-
-Cette validation ne remplace pas l'inspection visuelle des sprites ni leur test dans le moteur.

@@ -3,7 +3,11 @@
 - Espèces originales : **17**
 - Battlers examinés : **70**
 - Images lisibles : **70/70**
-- Copies source/bibliothèque identiques : **70/70**
+- Copies battlers source/bibliothèque identiques : **70/70**
+- Icônes PC lisibles : **33/33**
+- Copies icônes PC identiques : **33/33**
+- Icônes PC lisibles : **33/33**
+- Copies d’icônes PC identiques : **33/33**
 
 | Espèce | Battlers | Lisibles | Copies identiques | Face normal | Dos normal | Face shiny | Dos shiny |
 |---|---:|---:|---:|---|---|---|---|
@@ -24,6 +28,14 @@
 | Marolier (MAROLIER) | 4 | 4 | 4 | oui | oui | oui | oui |
 | Sudrasil (SUDRASIL) | 2 | 2 | 2 | oui | oui | non | non |
 | Auretosk (AURETOSK) | 4 | 4 | 4 | oui | oui | oui | oui |
+
+## Icônes PC — échecs de lecture
+
+Aucune icône PC illisible.
+
+## Icônes PC — écarts de copie
+
+Aucun écart de copie pour les icônes PC.
 
 ## Échecs de lecture
 
