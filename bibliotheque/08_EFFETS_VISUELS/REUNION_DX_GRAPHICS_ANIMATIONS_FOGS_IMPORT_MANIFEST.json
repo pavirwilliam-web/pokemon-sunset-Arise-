@@ -1,0 +1,1395 @@
+{
+  "source": "assets/reunion-dx/library/Graphics",
+  "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics",
+  "method": "Exact Git source blobs reused without image modification.",
+  "imported_at": "2026-12-24",
+  "counts": {
+    "Animations": 107,
+    "Battle animations": 93,
+    "Fogs": 8,
+    "Transitions": 22
+  },
+  "total": 230,
+  "files": [
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/!.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/!.png",
+      "blob_sha": "3a01ab1f53d34e114111d5cb4d8c82a19380b243"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/003-Attack01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/003-Attack01.png",
+      "blob_sha": "e84e677de318d2ec08ce88a1237ad2839fb97060"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/004-Attack02.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/004-Attack02.png",
+      "blob_sha": "dd726325f17423f9cc3fc02e54e26e6395700868"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/007-Weapon02.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/007-Weapon02.png",
+      "blob_sha": "c54d0ef9feee864afbd7b1609020a87f47a2df00"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/008-Weapon03.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/008-Weapon03.png",
+      "blob_sha": "88b64c914bf06eace826512c91778fcd6d37d58c"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/009-Weapon04.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/009-Weapon04.png",
+      "blob_sha": "4769358a6af48bc8dd63591ee24732c824d77612"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/011-Weapon06.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/011-Weapon06.png",
+      "blob_sha": "d2b4b5d761dec310f3d905cbc2dbf6e586325abf"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/015-Fire01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/015-Fire01.png",
+      "blob_sha": "2f50eff5ffa95936eb66a256094457541bfaf662"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/016-Ice01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/016-Ice01.png",
+      "blob_sha": "ee379a7cb85001133a8c0a576594cafa103ce89d"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/017-Thunder01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/017-Thunder01.png",
+      "blob_sha": "203dc2e34a726003131811b138f4133b5297d4cb"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/018-Water01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/018-Water01.png",
+      "blob_sha": "1dfb6eab492891f30d33f75478cd9a437fdf89c8"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/022-Darkness01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/022-Darkness01.png",
+      "blob_sha": "7948acded7291d1956efc694b1065133179e8010"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/023-Burst01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/023-Burst01.png",
+      "blob_sha": "7ebf58735b83064526b7ac8d74f94d84fd29afa1"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/028-State01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/028-State01.png",
+      "blob_sha": "07921864fff7e59cc2e854ee04d4e5bfa0789d8b"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/030-Explosion01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/030-Explosion01.png",
+      "blob_sha": "c2a7dd24f7fb10aacfaad46976ccfb3ec6add3b3"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Aerial Ace.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Aerial Ace.png",
+      "blob_sha": "2d8a58746e481ae7b345e077c189acb41a372446"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Ancient-PowerFilesheet.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Ancient-PowerFilesheet.png",
+      "blob_sha": "98d49b8c2da3ab04b8873d01e0dbf761d4707c33"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Anima (1).png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Anima (1).png",
+      "blob_sha": "0596e36c6bc570926738f4cf81ca9c3d47089de5"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Anima (2).png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Anima (2).png",
+      "blob_sha": "1de99acf57de1ccd055e6ad0b3a727be7bc829f4"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/BABACOMETRO.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/BABACOMETRO.png",
+      "blob_sha": "98a439ebdf0141816a9cd860c3491ff7c20652cc"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Cosmo-01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Cosmo-01.png",
+      "blob_sha": "945a580fd8fea05fd0e00f9d4c533825f9c8b9ac"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Crunch.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Crunch.png",
+      "blob_sha": "84e0a6f1428459d33dea41819d4149545e3eb1b2"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Divine_Smash.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Divine_Smash.png",
+      "blob_sha": "a0dd121c32c8329f3ff76b36a82db232154151b9"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Earth1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Earth1.png",
+      "blob_sha": "8fdca6038448c987be7ef3aa6080d61bf744191f"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Fakeout.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Fakeout.png",
+      "blob_sha": "81d2b013373e5aab304f75e78e4a6510f91a0422"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Fire3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Fire3.png",
+      "blob_sha": "2e00da4765e9571942bdd432e5161e00a18adbf9"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Firebird.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Firebird.png",
+      "blob_sha": "286cda065d585a06e5961e696f64b4eae329866c"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Flames.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Flames.png",
+      "blob_sha": "5dbaf0911f9613a825e704adb4f79b1a2d1912ec"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Fogo - 01.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Fogo - 01.png",
+      "blob_sha": "1bd004a929536a20bcc55c3026cdf39488cffb64"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Follower_ComeInOut.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Follower_ComeInOut.png",
+      "blob_sha": "87eaef8c57f0f08f70934afebb4184d9ef5e14a2"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Follower_Emote1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Follower_Emote1.png",
+      "blob_sha": "8c823a567553b984120648d19d7a124ca3919720"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Follower_Emote2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Follower_Emote2.png",
+      "blob_sha": "4e589f9c9f9fb34bae555fa5a522cfd3ff01d01d"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Follower_Emote3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Follower_Emote3.png",
+      "blob_sha": "b68f9be7499a2266982cb5b7e601319d37d6f95f"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/GEN9- Flower Trick.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/GEN9- Flower Trick.png",
+      "blob_sha": "9144f41ef2eacd633d55a12653d1212a9a631468"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Growl.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Growl.png",
+      "blob_sha": "d2aa5cd6691b7c38e236799ddd593ded49a6be85"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Gust.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Gust.png",
+      "blob_sha": "e1b19000ce8dc2e2aa73096469fce508a028086c"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Heal3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Heal3.png",
+      "blob_sha": "86c94c32b2ca78c53b874bcf9e965604154c2883"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Heal5.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Heal5.png",
+      "blob_sha": "35b1ca0b7b2f424141729ffe46a2f3ca51f607a3"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Ice1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Ice1.png",
+      "blob_sha": "6187d5200904493b38b5517c2edc43c67ab114b6"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Iron Head.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Iron Head.png",
+      "blob_sha": "f98598196400a3fa7444b369ae5857f154de4fb0"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Light1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Light1.png",
+      "blob_sha": "05d4c898cc8efa5d0b9eeadc64361730c2cdd8cb"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Overworld dust and grass.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Overworld dust and grass.png",
+      "blob_sha": "3d5fa5c82cda0b2a2d51529547ef062b8e4b6ed0"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Overworld exclaim.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Overworld exclaim.png",
+      "blob_sha": "485d0c5723b62b0202b618963fa34ee2a0b423a0"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/PRAS- Fire.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/PRAS- Fire.png",
+      "blob_sha": "e80194896d5c0795dd20335a39b80de63494236a"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/PRAS- Metal Burst.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/PRAS- Metal Burst.png",
+      "blob_sha": "286ded53201de22e6a0a103628623c89a76d9487"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/PRAS- Pay Day.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/PRAS- Pay Day.png",
+      "blob_sha": "5842501d3834d79308eb39b6716cc9464e45f07c"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/PRAS- Sticky Web.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/PRAS- Sticky Web.png",
+      "blob_sha": "30bdd5a5dafb1dff317092b274ec03cae77e5c49"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/PRAS- Water.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/PRAS- Water.png",
+      "blob_sha": "3dcc40ec2b5391fbcf7521ad7495e7c56b7e3eb9"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Psycho Cut.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Psycho Cut.png",
+      "blob_sha": "21dadc012280546561327821a4d9ff23112e0785"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Rock Tomb.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Rock Tomb.png",
+      "blob_sha": "ea0583fbbad82c331fb5b5768cddccabe5776b7b"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Sand-Attack.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Sand-Attack.png",
+      "blob_sha": "619b9376bc8da382421782e4bc57b37eca7b4058"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Scratch + Shadow Claw.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Scratch + Shadow Claw.png",
+      "blob_sha": "26a81ff44327947e988eaf2ac71c946539a1cddf"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Special5.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Special5.png",
+      "blob_sha": "c311bd5eb11a1dc4347504ff385f5dfb3904a368"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/State1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/State1.png",
+      "blob_sha": "b8d90395e42a121851690f88fca390a7436375ae"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Struggle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Struggle.png",
+      "blob_sha": "ddf29f2f36a8ecdd320fa8a4e06e81f5a6aa6895"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Sword5.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Sword5.png",
+      "blob_sha": "6729e8b7417fd9b797ae11ccf01a57b33aac8f5e"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Sword6.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Sword6.png",
+      "blob_sha": "6f2e83c8658b55e289d494b94a243fb3ff8b9264"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/T. Shock.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/T. Shock.png",
+      "blob_sha": "a907c165a0735ddef5ebd38131851ee332acd3c7"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Tackle_B.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Tackle_B.png",
+      "blob_sha": "9c796f3b31b834b8912870430dcf2c0aaf02f770"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Thunder2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Thunder2.png",
+      "blob_sha": "dd5c602404905cb8914152fc98a78ebe56df789e"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Trovao.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Trovao.png",
+      "blob_sha": "80606e7f0bfc628cbd1f60038076df04d8fc5c46"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Ultra Beam.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Ultra Beam.png",
+      "blob_sha": "01f4f9c672ac73acd564f6838cea2ec3da85f8a4"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Water pulse.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Water pulse.png",
+      "blob_sha": "c39b4ef94d2f91b75e9cf0500e82e506203a6b2a"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/Wind1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/Wind1.png",
+      "blob_sha": "efa5048096a6c5750da5b5c50e1b9580632c2a06"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/X-Scizzor.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/X-Scizzor.png",
+      "blob_sha": "983efd44ce42bc7b0d0eb743f88cb5fc1496f36b"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/anim sheet.2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/anim sheet.2.png",
+      "blob_sha": "fb2661b293ac686005d99c4194eea7671975e034"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/anim sheet.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/anim sheet.png",
+      "blob_sha": "0e4d8ab012e5b64331f9f9b2d32ee845c9e2ba2c"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/animsheet.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/animsheet.png",
+      "blob_sha": "b1433f6246911adad25bfab478362cbb9d9e4f9c"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/block.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/block.png",
+      "blob_sha": "9cac0df7550ffa85e92f0aa74e3c783d5edd894c"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/confused.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/confused.png",
+      "blob_sha": "d21981351373831ab22780efa9b26ce825c6959a"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/dragon claw.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/dragon claw.png",
+      "blob_sha": "4d15aa8cf9109998f716abb3f37b844429a39e5c"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/efftest4.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/efftest4.png",
+      "blob_sha": "16ae5d2612b9bd274c876c7906487ee423ed97bf"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/electric1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/electric1.png",
+      "blob_sha": "2a913fbac424a272328ee39fbad14f30fecb700a"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/electric2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/electric2.png",
+      "blob_sha": "336e323c85be0158d52ad4c0deaab303ba685239"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/element fangs.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/element fangs.png",
+      "blob_sha": "8d70249a5139dd6fe1ca33521d4ea14fcd64bb61"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/estranho.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/estranho.png",
+      "blob_sha": "a5310099168bcea7da43b158de99b4288ed088d5"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/face and eye.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/face and eye.png",
+      "blob_sha": "22cb8fde34b78080a7bd9dd2c6eaa2603ee58554"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/finger.spoon.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/finger.spoon.png",
+      "blob_sha": "87ae512528b1a1f39b6ece9360c9c4cc9234003a"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/fire blast.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/fire blast.png",
+      "blob_sha": "57170364459cd0b0adfcc5bbaa89d1bc3d6cd866"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/fire4.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/fire4.png",
+      "blob_sha": "4e3a56d8cf0ea2991c0a56965fa4b2dddf4ee0c4"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/fire5.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/fire5.png",
+      "blob_sha": "faff69636cf086b9e1c2e62a1500b771b624349e"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/firepoison.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/firepoison.png",
+      "blob_sha": "13f03ef801af22499adbfa1c0e7d9b666c1fa30c"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/fly copy.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/fly copy.png",
+      "blob_sha": "f6961b28c0ba8ad045b48014e277cff930e33676"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/ghost1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/ghost1.png",
+      "blob_sha": "455b47948b34f76fc01a385811ac9b3d5a6feaf5"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/ghost2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/ghost2.png",
+      "blob_sha": "15d5f05fc749368e4d7778791cb69f6844c57535"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/grass.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/grass.png",
+      "blob_sha": "e5ccf8346a86a647b741c210a580e8e84018e668"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/grass2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/grass2.png",
+      "blob_sha": "3dd38b70ceb44ed71f64d5351443623c7f0ba8e9"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/icewater.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/icewater.png",
+      "blob_sha": "6829d8b2fa94d457385f4ccb3bbba76771442100"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/leech-seed.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/leech-seed.png",
+      "blob_sha": "f175d47b0f0e3f40e3fe725e6f37434ee9503c50"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/leer.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/leer.png",
+      "blob_sha": "9217cae56f203578a76966fbc8a443077ade8e43"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/many.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/many.png",
+      "blob_sha": "5d5583a8d88c67aace62bbc178dfe93c70606cdd"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/mixed status.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/mixed status.png",
+      "blob_sha": "3cbc84416c53738edd66a1b3d7ab73c3f01e3367"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/mixed.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/mixed.png",
+      "blob_sha": "ee29f0ef862ec2087b2c1d112333ab823bb372ac"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/normal1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/normal1.png",
+      "blob_sha": "1bab3974931a30b1cd86cbf84855eadc925d9815"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/normal2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/normal2.png",
+      "blob_sha": "77045ffe361c669fb331831958f1ce3100f312b5"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/poi.hear.mus.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/poi.hear.mus.png",
+      "blob_sha": "6778a2e2a0bd68a1c32d60308bca586380aed3d1"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/poison.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/poison.png",
+      "blob_sha": "f243db0b1324c6517cc69cf73d97830030e7bf60"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/poison2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/poison2.png",
+      "blob_sha": "f4fb4d1e7724287e7b73efe453082e586975ad53"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/poison3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/poison3.png",
+      "blob_sha": "aa3e0d2441b0914e2803b6f3a03edab5758eb933"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/poison4.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/poison4.png",
+      "blob_sha": "128663d3d1a9d63911be4dd84bba402bb9b3894a"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/punches.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/punches.png",
+      "blob_sha": "da779edb75581fa157122252ab3f68e8da392d24"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/rockice.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/rockice.png",
+      "blob_sha": "19bccf895dd8d50b11666575e7d0cfe8388d9839"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/scratchbattle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/scratchbattle.png",
+      "blob_sha": "bb1b501461683d1642ce1999e93a8af4b9387e65"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/teeth.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/teeth.png",
+      "blob_sha": "9ceee5caafd047047a04ee572c5b0c1069e65d19"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/water3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/water3.png",
+      "blob_sha": "6e0892a11070bd911ccbd9ea8d51252e7e97700f"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/weather.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/weather.png",
+      "blob_sha": "638d5331779e1d1f62d9519ebc9bb317018f1f41"
+    },
+    {
+      "category": "Animations",
+      "source": "assets/reunion-dx/library/Graphics/Animations/zan03.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Animations/zan03.png",
+      "blob_sha": "4f5dd6414e4e495b086e4414837c2e1719d244e5"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/Arceus_Plate.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/Arceus_Plate.png",
+      "blob_sha": "0327c24398e8a759ef57dbeb73b3e41088d2de8e"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_bubble.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_bubble.png",
+      "blob_sha": "32a25d68a0852bfa880158e53362dcf5ddd3932d"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_dazzle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_dazzle.png",
+      "blob_sha": "f2303e127ec7aca34f6bda224951067ed27c5e02"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_diamond.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_diamond.png",
+      "blob_sha": "9beea8a357aae354fb75b9bb80632e2553f07c6e"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_particle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_particle.png",
+      "blob_sha": "b3a1eff0ba01c61c8d35c0456a7a976f46be91a8"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_particle_s.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_particle_s.png",
+      "blob_sha": "5f29e9fa87fd5c71d0d97d627ac1248326a446f1"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_ray.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_ray.png",
+      "blob_sha": "1d719e6972f9a8858cb516c732e4d49d76543a94"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_ring1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_ring1.png",
+      "blob_sha": "0efd49c9b7bce50a1f162ceaee039672314a8041"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_ring2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_ring2.png",
+      "blob_sha": "c410f7971eb4aff528200e6273b09481b29a872e"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_ring3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_ring3.png",
+      "blob_sha": "d7f2e611b5532300b6bcba1fe878cacb4657397b"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_ring4.bmp",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_ring4.bmp",
+      "blob_sha": "5208e45cae5ee77411387b91f3836a023ae9fddd"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_star.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_star.png",
+      "blob_sha": "0f9fea0b2ab2e033e72d17d32f1783934c08a517"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_web.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_web.png",
+      "blob_sha": "18ff7bc568fb6166e0c6c2615a706085a74ab51b"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ballBurst_whirl.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ballBurst_whirl.png",
+      "blob_sha": "9482dad7bca004a2cba6d39c4da8a14e841015f2"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_BEASTBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_BEASTBALL.png",
+      "blob_sha": "c604ebc11844f28b5bdca1a56a7d26dfee6b9cc7"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_BEASTBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_BEASTBALL_open.png",
+      "blob_sha": "cb29e03293f09a154a64f13b28c178f621f5285d"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_CHERISHBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_CHERISHBALL.png",
+      "blob_sha": "7b0410944e080d5e81c55f5fc7dfbfcd3a1019aa"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_CHERISHBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_CHERISHBALL_open.png",
+      "blob_sha": "7763c3016eefc2e2d25f56cab5c5671c69b5894c"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_DIVEBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_DIVEBALL.png",
+      "blob_sha": "3d38e551e41d35ecbce7151ea1da1fdef919c12d"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_DIVEBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_DIVEBALL_open.png",
+      "blob_sha": "057453171683626de74a67d9040907fe3695abaf"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_DREAMBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_DREAMBALL.png",
+      "blob_sha": "32c11cf8bff9d1e6314e130c49cd0fd157247c03"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_DREAMBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_DREAMBALL_open.png",
+      "blob_sha": "22f953f14dc22ed658889298091be08c4f477185"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_DUSKBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_DUSKBALL.png",
+      "blob_sha": "1f2d35a42136aa5f0350cbea2487ecf63f11771e"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_DUSKBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_DUSKBALL_open.png",
+      "blob_sha": "a22ad9badebbd3b7f5bd41a08d9bd9d698bf40a4"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_FASTBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_FASTBALL.png",
+      "blob_sha": "d88ac91e4dbbf6ff9597debc3e35d84e465f3a26"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_FASTBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_FASTBALL_open.png",
+      "blob_sha": "aac059b8cb6d035d5629cc025905dbc1f2427cc7"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_FEATHERBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_FEATHERBALL.png",
+      "blob_sha": "cca28c9eab04ca5f730434d755c7c64e61ac8897"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_FEATHERBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_FEATHERBALL_open.png",
+      "blob_sha": "af623e7bda40fd66ddd935fe257b6e5c94f16663"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_FRIENDBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_FRIENDBALL.png",
+      "blob_sha": "7e3583bf4a879236ba83a3f7585292eb679ebda6"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_FRIENDBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_FRIENDBALL_open.png",
+      "blob_sha": "08c5903656ef52ed206f7e043582af5a39e90aa0"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_GIGATONBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_GIGATONBALL.png",
+      "blob_sha": "d450b7fa929226e0965aac9b60f5792d41ad3f00"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_GIGATONBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_GIGATONBALL_open.png",
+      "blob_sha": "01a6bba0638d081d53558997c12d5cde96d650e3"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_GREATBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_GREATBALL.png",
+      "blob_sha": "a83272b3a7bc7acad6917464df357f303fad4343"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_GREATBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_GREATBALL_open.png",
+      "blob_sha": "99676ca1c79c0085f466963e26159b5d72a680c8"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HEALBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HEALBALL.png",
+      "blob_sha": "029a7735e5949726e8ade8254e063cdf68a42334"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HEALBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HEALBALL_open.png",
+      "blob_sha": "c536ad4d00d3d3b55bde9ff37e4db3c3c4a569e9"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HEAVYBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HEAVYBALL.png",
+      "blob_sha": "684f2bc06649b84d623ca92ba6e5a7f962a253dc"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HEAVYBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HEAVYBALL_open.png",
+      "blob_sha": "a77d41aec7a36a1d4c19e995d618c99c1dff31cb"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HISUIANGREATBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HISUIANGREATBALL.png",
+      "blob_sha": "a38e9dfe12673809864a742c0653eb903a89c524"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HISUIANGREATBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HISUIANGREATBALL_open.png",
+      "blob_sha": "a51a0d82796b64da4cc8eafc6e9f502917d59949"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HISUIANHEAVYBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HISUIANHEAVYBALL.png",
+      "blob_sha": "7a927ff8dd9f79dffd70406bea6d307aaf8d5e66"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HISUIANHEAVYBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HISUIANHEAVYBALL_open.png",
+      "blob_sha": "27eaeab9921285bafb86d821debf8b32b0fd6dd0"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HISUIANPOKEBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HISUIANPOKEBALL.png",
+      "blob_sha": "6a06f44a208d363822fd92a64e5663465d18222a"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HISUIANPOKEBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HISUIANPOKEBALL_open.png",
+      "blob_sha": "7711c7c1933211dab0ff0e202f0afc2af563087b"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HISUIANULTRABALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HISUIANULTRABALL.png",
+      "blob_sha": "d5ecfcdc9e50cde0594a790e5147bfc05de29814"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_HISUIANULTRABALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_HISUIANULTRABALL_open.png",
+      "blob_sha": "655f7647073fd10277e0b5c73b3b0497c7576968"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_JETBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_JETBALL.png",
+      "blob_sha": "657ad706c46160baaf18ccbf84d4e0aefa408960"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_JETBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_JETBALL_open.png",
+      "blob_sha": "e9cc1f0ad25755e16655a5e2eac387f4ff87f36b"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LEADENBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LEADENBALL.png",
+      "blob_sha": "90d741f2117bde9af0ff7681b4ec200807169588"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LEADENBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LEADENBALL_open.png",
+      "blob_sha": "1cf439686fb7a8124973a22ecb5f6f70301da933"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LEVELBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LEVELBALL.png",
+      "blob_sha": "a3062e915d4df588b5228539b4ece4f0ab1f0588"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LEVELBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LEVELBALL_open.png",
+      "blob_sha": "5fff07f3389cf457198e6b9ac97e3a8e2f70c1c0"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LOVEBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LOVEBALL.png",
+      "blob_sha": "72677a5ff21f548a61e38998df02310fe7a4e49b"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LOVEBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LOVEBALL_open.png",
+      "blob_sha": "cbba4f0c28183516c1e2756d6dde1139d5f24233"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LUREBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LUREBALL.png",
+      "blob_sha": "16f275370c92adb52937a392984d999c596097e0"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LUREBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LUREBALL_open.png",
+      "blob_sha": "9737728ba41a49c39de63a73b40e3de6d8219a48"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LUXURYBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LUXURYBALL.png",
+      "blob_sha": "98d1ea1ca8acb3d1643742b2d0a3ded5d7d77f91"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_LUXURYBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_LUXURYBALL_open.png",
+      "blob_sha": "d0f52b15d3a6e3afcdf7dc47179ac26582785d46"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_MASTERBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_MASTERBALL.png",
+      "blob_sha": "851e92e5931a510d1a9defbc3a79a4c57d5993ae"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_MASTERBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_MASTERBALL_open.png",
+      "blob_sha": "9cc8d1bf7ebb0e3c925055b90d4d9ddf67b737b5"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_MOONBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_MOONBALL.png",
+      "blob_sha": "cb2331c976f9a962dcd31e8df40eb63de6ccbffa"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_MOONBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_MOONBALL_open.png",
+      "blob_sha": "6d249d1acd12b9849a4ddb341a7c78fab742d87b"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_NESTBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_NESTBALL.png",
+      "blob_sha": "0f0823d41d2fc77bb1953a8200d8caf80bd11e08"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_NESTBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_NESTBALL_open.png",
+      "blob_sha": "9a3d32b558ac020b64e887b1022d40b8b065dfd6"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_NETBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_NETBALL.png",
+      "blob_sha": "5bd73dae0f242f897cd69280e7628761a7ba9288"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_NETBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_NETBALL_open.png",
+      "blob_sha": "31390f8c51fdd4a409747abcf8a6491abfd01225"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_ORIGINBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_ORIGINBALL.png",
+      "blob_sha": "c8b1eca6635573a70dc4b18c5a45437d969fce33"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_ORIGINBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_ORIGINBALL_open.png",
+      "blob_sha": "21af6255ebf64a9bc8bbc2cd1873b603196135a2"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_POKEBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_POKEBALL.png",
+      "blob_sha": "3a65f8ab9da831c71edb42a960dc56f039ba8e14"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_POKEBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_POKEBALL_open.png",
+      "blob_sha": "e400f1f68941fa6cfb3466abf1022eae020ed9d8"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_PREMIERBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_PREMIERBALL.png",
+      "blob_sha": "0c0b01005411e01bb15f80aa6d07a62cc08673a5"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_PREMIERBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_PREMIERBALL_open.png",
+      "blob_sha": "d2a0316703a46ec96193d9dca6baae53d4c5f09e"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_QUICKBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_QUICKBALL.png",
+      "blob_sha": "39e0d5e518226b8d28afcb7ebaf243f73e87939d"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_QUICKBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_QUICKBALL_open.png",
+      "blob_sha": "0d8d11a5b1e531e771d3a26a25aa72795ece7f10"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_REPEATBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_REPEATBALL.png",
+      "blob_sha": "b48a7f74dac6641f98b3d37d5d2b0c16c4cca78b"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_REPEATBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_REPEATBALL_open.png",
+      "blob_sha": "32449c7e54b33cad65f9976caddf85e16c5ceb41"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_SAFARIBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_SAFARIBALL.png",
+      "blob_sha": "cd895f7b1a7d15908e20a5298366251f55300b06"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_SAFARIBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_SAFARIBALL_open.png",
+      "blob_sha": "0c02436272a92613485f56eaa6c53728621cbcb3"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_SPORTBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_SPORTBALL.png",
+      "blob_sha": "a5f05d0c6a59ecddee1f5880f92d2050a708ebdd"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_STRANGEBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_STRANGEBALL.png",
+      "blob_sha": "6f3eca84c5b8748216bddb1a6f71169bb3d5336b"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_STRANGEBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_STRANGEBALL_open.png",
+      "blob_sha": "dd264902cd43616dacaa72ee178d3f047dc0f8a1"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_TIMERBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_TIMERBALL.png",
+      "blob_sha": "fdca9d64ea1201d4bd3e43a779c9a63614f35b59"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_TIMERBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_TIMERBALL_open.png",
+      "blob_sha": "0ba27873224ab4b510e06d3fa1c0a7789e7ca165"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_ULTRABALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_ULTRABALL.png",
+      "blob_sha": "32e3a240eb172d9baadaeb3853501f8c0f2a5989"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_ULTRABALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_ULTRABALL_open.png",
+      "blob_sha": "b2aac5fa633e010e85055b29de80f8c92c6632ab"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_WINGBALL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_WINGBALL.png",
+      "blob_sha": "08011dc08df6091587151f24662a69e171c7c5b1"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_WINGBALL_open.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_WINGBALL_open.png",
+      "blob_sha": "edd0840d7606da356130f26b768dcd74650dfeb2"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/black_bar.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/black_bar.png",
+      "blob_sha": "b2c6616f34e481aba9d63abf00f99ccf6c9aca03"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/black_screen.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/black_screen.png",
+      "blob_sha": "e78881be52fdbf7868998c42fcb8eb5739c2d976"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/safari_anger.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/safari_anger.png",
+      "blob_sha": "36c21125cd35f7f99fd2b7da708124585ee07f25"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/safari_bait.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/safari_bait.png",
+      "blob_sha": "06f218a884650558865ba29162271934671da3b7"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/safari_rock.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/safari_rock.png",
+      "blob_sha": "1477d2d482c0fb6544a927d2b4edee9ffd1c5673"
+    },
+    {
+      "category": "Battle animations",
+      "source": "assets/reunion-dx/library/Graphics/Battle animations/white_screen.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/white_screen.png",
+      "blob_sha": "b5fdb43257459e5a6139ead647ffa3d4c7673915"
+    },
+    {
+      "category": "Fogs",
+      "source": "assets/reunion-dx/library/Graphics/Fogs/Area ZerO Caverne.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Fogs/Area ZerO Caverne.png",
+      "blob_sha": "14934e011436ca6eb2ff8c1ff41d1d62e5c37265"
+    },
+    {
+      "category": "Fogs",
+      "source": "assets/reunion-dx/library/Graphics/Fogs/FViridian_Forest.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Fogs/FViridian_Forest.png",
+      "blob_sha": "0e7c063a58afc4f7f2d9a5b02f28a42d13eaa4ce"
+    },
+    {
+      "category": "Fogs",
+      "source": "assets/reunion-dx/library/Graphics/Fogs/Fog Cave  2-5.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Fogs/Fog Cave  2-5.png",
+      "blob_sha": "69767371d927f9a65eb090289ffd327887bef45a"
+    },
+    {
+      "category": "Fogs",
+      "source": "assets/reunion-dx/library/Graphics/Fogs/Fog Cave 1-2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Fogs/Fog Cave 1-2.png",
+      "blob_sha": "f8b022299a96a23b1782b66a4d2bfefd922061c0"
+    },
+    {
+      "category": "Fogs",
+      "source": "assets/reunion-dx/library/Graphics/Fogs/Fog Cave 1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Fogs/Fog Cave 1.png",
+      "blob_sha": "6db61cf2e23484a1533c4e7dd358a15122dc6b87"
+    },
+    {
+      "category": "Fogs",
+      "source": "assets/reunion-dx/library/Graphics/Fogs/Fog Cave 2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Fogs/Fog Cave 2.png",
+      "blob_sha": "2818f6fa3488ba4f90dfe534f6d9646016045301"
+    },
+    {
+      "category": "Fogs",
+      "source": "assets/reunion-dx/library/Graphics/Fogs/Fog Cave 3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Fogs/Fog Cave 3.png",
+      "blob_sha": "ef5f38a2556fc2130ca49ae2bf6b896125e2bdc7"
+    },
+    {
+      "category": "Fogs",
+      "source": "assets/reunion-dx/library/Graphics/Fogs/Viridian Forest.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Fogs/Viridian Forest.png",
+      "blob_sha": "4688b3be4fda79bf1c713fec3ffc470fe7563ad2"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/Battle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/Battle.png",
+      "blob_sha": "7045d27a89e01aaaa2c64f2a74117abbfca8e872"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/badgeEffect.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/badgeEffect.png",
+      "blob_sha": "b1bf6002b406a393e8b76924ce78a3685a96bb7c"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/ball_large.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/ball_large.png",
+      "blob_sha": "d901f567a79b6ddd9ff7e07e8f893eb72ce7163c"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/ball_small.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/ball_small.png",
+      "blob_sha": "5a7f87938d46b3f37c88eae0e08996d150b6eb85"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/battle1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/battle1.png",
+      "blob_sha": "158af03e622d52e6e46f7bd09cc0426fd829be4f"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/battle2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/battle2.png",
+      "blob_sha": "0f13b5c1ae45a51dc991d37e1a099d35f14b32f8"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/battle3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/battle3.png",
+      "blob_sha": "117cedef5786fdf85924310d86d7909e91710bde"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/battle4.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/battle4.png",
+      "blob_sha": "61ef7c6961add4d7a5648255bea36cb6bb6880d8"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/rocket_ROCKETADMIN_Petrel.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/rocket_ROCKETADMIN_Petrel.png",
+      "blob_sha": "6efd19838328efa2a0d91bf93a75cb9a5d84b265"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/rocket_bg_1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/rocket_bg_1.png",
+      "blob_sha": "1a64a4dd98d30870d1a41f66a2b2881a407d9725"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/rocket_bg_2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/rocket_bg_2.png",
+      "blob_sha": "cbe69fbaf57cc4c699b574b19eca7968719edbd9"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/rocket_logo.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/rocket_logo.png",
+      "blob_sha": "096e7bc8d9ecfd168b484c0675df1ed46f405c41"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/rocket_strobes.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/rocket_strobes.png",
+      "blob_sha": "4e5d3cfa587a931999ad00644b381bec657b9eda"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/vsBar_POKEMONTRAINER_Leaf.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/vsBar_POKEMONTRAINER_Leaf.png",
+      "blob_sha": "20e0bc9694cb905015d0fa02f0d0a014e954aef7"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/vsBar_POKEMONTRAINER_Red.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/vsBar_POKEMONTRAINER_Red.png",
+      "blob_sha": "56b768be7d9816d5b9e5e553ea9fe58a8358cfba"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/vsE4_POKEMONTRAINER_Leaf.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/vsE4_POKEMONTRAINER_Leaf.png",
+      "blob_sha": "41692ce00fe5843a1e895e66c3c78300bccd54f0"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/vsE4_POKEMONTRAINER_Red.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/vsE4_POKEMONTRAINER_Red.png",
+      "blob_sha": "8c4adcd341f3d4a961158bc0fad1576a81c256a9"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/vsTrainer_POKEMONTRAINER_Leaf.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/vsTrainer_POKEMONTRAINER_Leaf.png",
+      "blob_sha": "39b62c8a42e18d12b655ef172fa793f2b46bb78e"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/vsTrainer_POKEMONTRAINER_Red.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/vsTrainer_POKEMONTRAINER_Red.png",
+      "blob_sha": "5f20be95f0040100da5cb749cff4e6f54f2b35cb"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/vsTrainer_RIVAL1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/vsTrainer_RIVAL1.png",
+      "blob_sha": "c78cf1253a56268255e370728e738d3173cbbcee"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/water_1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/water_1.png",
+      "blob_sha": "2eb4f27f1c634bf01e2bb875be2cbcccd5131500"
+    },
+    {
+      "category": "Transitions",
+      "source": "assets/reunion-dx/library/Graphics/Transitions/water_2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Transitions/water_2.png",
+      "blob_sha": "7eec7809178a021a391ea659ce787d6fd52d3a76"
+    }
+  ]
+}
