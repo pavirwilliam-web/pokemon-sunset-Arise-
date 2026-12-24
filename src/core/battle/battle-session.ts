@@ -1,10 +1,4 @@
 import { BattleStreams, Teams } from "@pkmn/sim";
-import { TeamGenerators } from "@pkmn/randoms";
-
-// @pkmn/sim deliberately ships without random-team generation. Register the
-// separate factory once so the simulator can resolve any format-level team
-// generator requests. Story battles still pass their own fixed packed teams.
-Teams.setGeneratorFactory(TeamGenerators);
 
 export type BattleSide = "p1" | "p2";
 
@@ -51,10 +45,17 @@ export class BattleSession {
     }
 
     this.started = true;
+    const p1Team = Teams.unpack(setup.p1.team);
+    const p2Team = Teams.unpack(setup.p2.team);
+    if (!p1Team.length || !p2Team.length) {
+      this.started = false;
+      throw new Error("Les équipes fournies ne contiennent aucun Pokémon valide.");
+    }
+
     const commands = [
       `>start ${JSON.stringify({ formatid: setup.formatId })}`,
-      `>player p1 ${JSON.stringify({ name: setup.p1.name, team: setup.p1.team })}`,
-      `>player p2 ${JSON.stringify({ name: setup.p2.name, team: setup.p2.team })}`
+      `>player p1 ${JSON.stringify({ name: setup.p1.name, team: p1Team })}`,
+      `>player p2 ${JSON.stringify({ name: setup.p2.name, team: p2Team })}`
     ];
 
     await this.streams.omniscient.write(commands.join("\n"));
