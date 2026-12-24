@@ -456,3 +456,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 270 | CorazÃ³n del Arma | 20 | À confirmer dans la table source |
 
 **Note de lecture :** les 20 fichiers Map251–Map270 ont livré un champ `@tileset_id` interprétable. Les IDs 20, 21 et 23 sont rencontrés dans ce lot; les IDs 22 et 24 déjà relevés dans le lot précédent ne sont pas encore associés à un nom d'atlas ici. Les noms sont conservés tels qu'extraits lorsqu'ils sont isolables; pour la carte 268, l'extraction de la chaîne de nom dans `MapInfos.rxdata` n'a pas permis d'isoler proprement l'entrée. Les associations décrivent les références des données et ne valident pas visuellement l'adéquation des atlas.
+
+
+## Extension du relevé — cartes 271 à 290
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 271 | Ruta 8 Oeste | 24 | À confirmer dans la table source |
+| 272 | Casa | 24 | À confirmer dans la table source |
+| 273 | El Arma Definitiva | 2 | `InteriorZ1.png` |
+| 274 | Casa | 2 | `InteriorZ1.png` |
+| 275 | Nom non isolé de façon fiable | 2 | `InteriorZ1.png` |
+| 276 | Escena 1 | 24 | À confirmer dans la table source |
+| 277 | Ruta 8 Este | 24 | À confirmer dans la table source |
+| 278 | Hospicio Caduco | 20 | À confirmer dans la table source |
+| 279 | Ciudad Fluxus | 15 | `Intro.png` |
+| 280 | ??? | 24 | À confirmer dans la table source |
+| 281 | Chateau Rosillon | 24 | À confirmer dans la table source |
+| 282 | FÃ¡brica de PokÃ©ball | 24 | À confirmer dans la table source |
+| 283 | TransiciÃ³n | 21 | À confirmer dans la table source |
+| 284 | Escena 2 | 20 | À confirmer dans la table source |
+| 285 | Escena | 21 | À confirmer dans la table source |
+| 286 | Antigua Forja Inundada | 25 | À confirmer dans la table source |
+| 287 | Gran Hotel Luminalia | 21 | À confirmer dans la table source |
+| 288 | Chateau Rosillon | 21 | À confirmer dans la table source |
+| 289 | Escena Melia 1 | 3 | `Cueva1.png` |
+| 290 | Ciudad Romantis | 26 | À confirmer dans la table source |
+
+**Note de lecture :** les 20 fichiers Map271–Map290 ont livré un champ `@tileset_id` interprétable. Les IDs 25 et 26 apparaissent pour la première fois dans ce lot. Les IDs 20, 21, 24, 25 et 26 ne reçoivent pas de nom d'atlas tant que leur correspondance n'a pas été confirmée dans la structure source. Les entrées de nom des cartes 275 et 280 sont conservées comme non fiables/non résolues, sans reconstruction à partir des chaînes voisines.
