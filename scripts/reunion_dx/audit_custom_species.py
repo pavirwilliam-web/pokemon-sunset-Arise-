@@ -11,6 +11,8 @@ OFFICIAL_CSV=Path("work/pokeapi/pokemon_species.csv")
 KNOWN_PARADOX=["SOUFFLEMIRACLE","DANSEMIRAGE","REGNECROC","CROQUEVENIN","CRETEVELOCE","GENOMEDEFER","FORGE","FAUXDEFER","PLASMADEFER","IRONASSAULT","IRONSNIPER"]
 KNOWN_OTHER=["IRONFAREWELL","CLONEDEFER","COUVETERREUR","CROQUEVIE","ECHODEFER","BOBINEDEFER","CRACHETOXINE","RONGEFUREUR","DENTDEFER","EXPX24"]
 GMAX=re.compile(r"(?:GMAX|GIGANTAMAX|GIGAMAX)(?:$|[_-])",re.I)
+GMAX_PATH=re.compile(r"(?:GMAX|GIGANTAMAX|GIGAMAX)",re.I)
+LIBRARY_GRAPHICS=ROOT/"bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics"
 ALIASES={"FORGEDEFER":"FORGE","REGNESABRE":"REGNECROC","NIDORANFE":"NIDORANF","NIDORANMA":"NIDORANM"}
 def norm(s): return re.sub(r"[^A-Z0-9]","",str(s).upper())
 def walk(node,path="$"):
@@ -86,6 +88,8 @@ for node,path in walk(decoded[1].get("data",{}),decoded[1].get("source","pokemon
             if "paradox" in str(k).lower() or (isinstance(v,str) and "paradox" in v.lower()):
                 paradox_text.append({"path":path,"field":str(k),"value":str(v)[:300]})
 assets=[p for p in GRAPHICS.rglob("*") if p.is_file() and p.suffix.lower() in {".png",".gif",".webp"}]
+gigantamax_excluded_assets=sorted(p.as_posix() for p in GRAPHICS.rglob("*") if p.is_file() and GMAX_PATH.search(p.as_posix()))
+gigantamax_central_assets=sorted(p.as_posix() for p in LIBRARY_GRAPHICS.rglob("*") if p.is_file() and GMAX_PATH.search(p.as_posix())) if LIBRARY_GRAPHICS.exists() else []
 asset_map={}
 for p in assets:
     if GMAX.search(p.stem): continue
@@ -186,12 +190,16 @@ payload={
  "official_species_custom_form_review":custom_form_records,
  "gigantamax_excluded_form_count":len(gigantamax_excluded_forms),
  "gigantamax_excluded_forms":gigantamax_excluded_forms,
+ "gigantamax_excluded_asset_count":len(gigantamax_excluded_assets),
+ "gigantamax_excluded_assets":gigantamax_excluded_assets,
+ "gigantamax_central_asset_count":len(gigantamax_central_assets),
+ "gigantamax_central_assets":gigantamax_central_assets,
  "paradox_mentions_in_ebdx":paradox_text,
  "candidate_count":len(rows),"candidates":rows,
  "graphics_file_count":len(assets),"library_graphics_import_count":len(import_manifest_files),"library_graphics_import_manifest":IMPORT_MANIFEST.as_posix(),"all_library_graphics_copies_match":import_manifest["all_library_copies_match"],"gigantamax_excluded":True,
  "notes":["Species identity is compared using GameData::Species#species, not the per-form #id; this prevents official forms such as ABOMASNOW1 from being miscounted as new species.",
  "Nonzero forms of official species are listed separately for review and are not automatically treated as original species.",
- "Gigantamax forms are excluded by name/category/form label, including forms whose internal ID does not contain GMAX.",
+ "Gigantamax forms and graphics are excluded by form label or any GMAX/GIGAMAX path marker; original source files remain untouched and are not copied to the central Pokémon library.",
  "Only species records are used to identify original Pokémon; items, moves, abilities and arbitrary filenames are excluded.",
  "Filename matches indicate physical presence only; visual identity, dimensions, frames and animations remain to be checked."]
 }
@@ -201,7 +209,8 @@ f"- Enregistrements GameData::Species décodés : **{len(species_records)}**",
 f"- Espèces personnalisées distinctes : **{len({norm(x['internal_name']) for x in custom_records})}**",
 f"- Créations Paradoxe identifiées par union species.dat + pokemon.ebdx : **{len({norm(x['internal_name']) for x in paradox_species}|ebdx_paradox_names)}**",
 f"- Formes non-base de Pokémon officiels à examiner séparément : **{len(custom_form_records)} enregistrements**",
-f"- Formes Gigamax explicitement exclues : **{len(gigantamax_excluded_forms)} enregistrement(s)**",
+f"- Formes Gigamax explicitement exclues des données : **{len(gigantamax_excluded_forms)}**",
+f"- Fichiers Gigamax repérés dans la bibliothèque source mais exclus du miroir central : **{len(gigantamax_excluded_assets)} source(s) / {len(gigantamax_central_assets)} copiée(s)**",
 f"- Noms personnalisés classés Battle Paradox Pokemon dans pokemon.ebdx : **{len(ebdx_paradox_names)}**",
 f"- Fichiers graphiques examinés : **{len(assets)}**",
 f"- Ressources graphiques copiées et SHA-256 vérifiées dans la bibliothèque : **{len(import_manifest_files)}**","",
