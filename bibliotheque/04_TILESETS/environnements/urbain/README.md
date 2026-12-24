@@ -134,3 +134,28 @@ L'inspection visuelle détaillée de ces 27 atlas n'a pas pu être menée dans c
 2. Atlas saisonniers : comparer les quatre saisons pour séparer les changements de palette/état des vrais éléments architecturaux distincts.
 3. Réconcilier les références Re:Union DX précédemment observées avec les fichiers réellement présents dans la branche ou les archives d'origine.
 4. N'enregistrer une fonction de bâtiment que si la façade, les éléments distinctifs ou le contexte visuel l'établissent clairement.
+
+
+## Inspection visuelle des atlas extérieurs spéciaux — première passe
+
+Les images ont maintenant été récupérées depuis les fichiers binaires de la branche et examinées visuellement. Cette passe porte sur `ExteriorFinal1.png`, `ExteriorFinal1Aux.png`, `ExteriorFinal2.png`, `ExteriorFinal3.png`, `ExteriorEpilogo.png`, `ExteriorExtranjero.png`, `ExteriorRaro1.png`, `ExteriorRaro2.png`, `ExteriorRaro3.png`, `Intro.png`, `Prueba.png` et un échantillon saisonnier (`ExteriorPrimavera.png`).
+
+### Résultats visuels confirmés
+
+- **`Prueba.png` :** planche extérieure distincte, avec plusieurs éléments architecturaux complets et lisibles : façades/maisons de tailles et styles différents, structures en bois, petits bâtiments de type boutique/étal, objets de rue et éléments de transport ressemblant à des chariots. On voit aussi végétation, arbres, sols, chemins et éléments aquatiques. C'est la piste la plus directement exploitable de cette passe pour poursuivre l'inventaire de façades. Les bâtiments ne portent toutefois aucun signe assez net pour les identifier comme gare, hôtel, mairie, musée ou centre de soins.
+- **`ExteriorFinal1.png`, `ExteriorFinal1Aux.png`, `ExteriorFinal2.png`, `ExteriorFinal3.png` :** atlas très hauts et composites. Ils présentent un grand ensemble d'objets de décor extérieur, végétation, éléments de sol, structures et variantes architecturales. Les planches se recoupent fortement visuellement ; ne pas compter leurs éléments répétés comme des bâtiments distincts sans comparaison pixel à pixel et découpage.
+- **`ExteriorEpilogo.png` :** reprend une grande partie de la bibliothèque de décor commun et ajoute des éléments plus singuliers, dont des formes végétales/minérales lumineuses et des objets de décor spéciaux. Réserve d'environnement particulier ; aucune fonction de bâtiment public confirmée.
+- **`ExteriorExtranjero.png` :** atlas largement apparenté au décor extérieur commun, avec quelques éléments supplémentaires/variantes. Le nom « Extranjero » n'est pas une preuve d'architecture étrangère ou d'un type de ville particulier.
+- **`ExteriorRaro1.png`, `ExteriorRaro2.png`, `ExteriorRaro3.png` :** réserves de décors atypiques. On y voit des objets/éléments inhabituels, des variantes de végétation et de structure ; `ExteriorRaro2.png` contient notamment un grand motif lumineux violet de type effet/zone spéciale. Ne pas classer ces effets comme bâtiment sans contexte.
+- **`Intro.png` :** planche de décor extérieur composite, avec végétation, terrain et objets/structures. Elle recoupe plusieurs éléments des atlas communs et ne confirme pas un bâtiment fonctionnel précis.
+- **`ExteriorPrimavera.png` (échantillon saisonnier) :** confirme une base d'objets extérieurs proche des autres atlas, avec variations/ajouts liés à l'ensemble saisonnier. Il faudra comparer les autres saisons avant de distinguer les vrais nouveaux objets des variantes de palette ou d'état.
+
+### Conséquence pour le catalogue des bâtiments
+
+La présence de façades et de bâtiments génériques est maintenant confirmée visuellement dans `Prueba.png` et dans les atlas composites. En revanche, **aucune fonction spécialisée n'est encore identifiée avec certitude** : gare, hôtel, mairie, musée, laboratoire complet, hôpital/centre de soins ou phare restent non confirmés. Les équipements techniques repérés dans les atlas intérieurs ne suffisent pas à eux seuls à prouver un laboratoire.
+
+### Prochaine vérification ciblée
+
+- Découper `Prueba.png` par zones pour faire un inventaire des façades, boutiques/étals et objets de rue sans confondre les frames ou variantes.
+- Inspecter les autres saisons (été, automne, hiver) pour repérer les éléments architecturaux stables et les variantes saisonnières.
+- Revenir aux atlas intérieurs Pokémon Z pour isoler les ensembles comptoirs/équipements et rechercher une fonction explicite, sans la déduire d'un appareil isolé.
