@@ -17,3 +17,8 @@
 
 ## Statut
 Le thème enneigé est bien représenté par plusieurs ressources. Les quatre tilesets Pokémon Z restent à inspecter plus finement pour relever les décorations individuelles et éviter de compter plusieurs fois des variantes d'une même planche.
+
+## Objets overworld DS inspectés visuellement
+- `gen4-purplezaffre/.../All Official Overworlds/Object_Ice1.png` et `Object_Ice2.png` : blocs de glace bleus en plusieurs états/frames. Ressources de décor interactif ou obstacle glacé ; utiles aux zones enneigées et grottes gelées, mais à ne pas confondre avec des arbres ou éléments naturels.
+- `.../Object_Snowball.png` : boule de neige déclinée en plusieurs états, probablement objet/obstacle interactif.
+- `.../Animations & Others/Snow1.png`, `Snow2.png`, `Snow3.png` : trois effets de particules/flocons de tailles et densités différentes ; effets météo/neige, pas objets fixes.
