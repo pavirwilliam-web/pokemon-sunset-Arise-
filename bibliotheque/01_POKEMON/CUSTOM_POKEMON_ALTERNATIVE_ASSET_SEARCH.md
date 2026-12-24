@@ -1,8 +1,8 @@
 # Recherche d’autres sprites existants — Pokémon personnalisés
 
-- Fichiers image examinés : **72759**
+- Fichiers image examinés : **72807**
 - Espèces/candidats examinés : **38**
-- Cibles avec correspondance exacte par nom : **0**
+- Cibles avec correspondance exacte par nom : **1**
 
 Les identifiants numériques seuls sont volontairement exclus : les numéros Pokémon Z chevauchent des espèces officielles et pourraient produire de faux positifs.
 
@@ -24,7 +24,7 @@ Les identifiants numériques seuls sont volontairement exclus : les numéros Pok
 | Luvourne | Pokemon Z | 0 |
 | Marolier | Pokemon Z | 0 |
 | Sudrasil | Pokemon Z | 0 |
-| Auretosk | Pokemon Z | 0 |
+| Auretosk | Pokemon Z | 2 |
 | Crête Véloce | Pokemon ReUnion DX | 0 |
 | Faufile Dard | Pokemon ReUnion DX | 0 |
 | Danse Mirage | Pokemon ReUnion DX | 0 |
@@ -48,6 +48,10 @@ Les identifiants numériques seuls sont volontairement exclus : les numéros Pok
 | Ronge Fureur | ReUnion Jubilee review | 0 |
 
 ## Correspondances trouvées
+
+### Auretosk
+- assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/auretosk.png
+- bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/auretosk.png
 
 ## Limites
 

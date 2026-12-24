@@ -7,7 +7,7 @@
     "assets/reunion-dx/library/Graphics",
     "bibliotheque/01_POKEMON/fichiers"
   ],
-  "image_files_scanned": 72759,
+  "image_files_scanned": 72807,
   "targets": [
     {
       "id": "CEFIREON",
@@ -198,8 +198,11 @@
         "footprint",
         "overworld"
       ],
-      "exact_name_matches": [],
-      "match_count": 0
+      "exact_name_matches": [
+        "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/auretosk.png",
+        "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/auretosk.png"
+      ],
+      "match_count": 2
     },
     {
       "id": "CRETEVELOCE",
@@ -478,7 +481,7 @@
   ],
   "totals": {
     "target_count": 38,
-    "targets_with_exact_name_matches": 0,
-    "targets_without_exact_name_matches": 38
+    "targets_with_exact_name_matches": 1,
+    "targets_without_exact_name_matches": 37
   }
 }
