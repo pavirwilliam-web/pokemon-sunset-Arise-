@@ -47,3 +47,11 @@ Les planches `GrassDP1.png` à `GrassDP6.png` ont été ouvertes et inspectées 
 **Classement :** végétation basse générique / décoration de carte. Ces images ne montrent ni fougères tropicales identifiables, ni lianes, ni cactus, ni herbes enneigées. Elles peuvent être réutilisées dans plusieurs environnements selon le tileset et la palette de la carte, sans les déclarer spécifiques à la jungle ou à la montagne.
 
 Les familles `Grass1.png` à `Grass6.png` précédemment examinées restent également polyvalentes. Aucun nouvel arbre spécialisé n'est confirmé par ce lot.
+
+
+## Ressources Gen 5 — arbre obstacle et formes saisonnières de Pokémon
+
+- `Object_Cut.png` (pack overworld Gen 5) montre un petit arbre répété en plusieurs états : classé comme obstacle végétal de gameplay à couper/retirer, pas comme arbre décoratif automnal ou tropical.
+- `Pokemon_Deerling_Autumn.png` et `Pokemon_Deerling_Winter.png` ont été inspectés : ce sont les sprites overworld du Pokémon Cerfrousse (Deerling) dans ses formes saisonnières automne et hiver, avec directions/états de déplacement. **Ce ne sont pas des décorations d'arbre ou de végétation.** Ils relèvent de la bibliothèque de sprites Pokémon vivants et ne doivent pas être copiés dans les index de décorations de biomes.
+
+Cette distinction évite de comptabiliser des Pokémon saisonniers comme ressources de décor automnal/hivernal.
