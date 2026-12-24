@@ -1,6 +1,6 @@
 {
   "title": "Audit des capacités signature candidates et mécaniques personnalisées",
-  "official_reference": "PokeAPI CSV moves.csv and abilities.csv pinned at acf7a9d3a061c6865648e8dc6ce970ae664962fc",
+  "official_reference": "PokeAPI CSV moves.csv and abilities.csv pinned at acf7a9d3a061c6865648e8dc6ce970ae664962fc; internal alias HIJUMPKICK -> HIGHJUMPKICK",
   "scope": {
     "pokemon_z": 17,
     "reunion_paradoxes": 11,
@@ -1387,44 +1387,6 @@
       },
       "custom_abilities": [],
       "custom_moves": [
-        {
-          "move": "HIJUMPKICK",
-          "sources": [
-            "learnset"
-          ],
-          "definition": {
-            "id": 85,
-            "key": "HIJUMPKICK",
-            "name": "Pat. S. Alta",
-            "function_code": "10B",
-            "power": "130",
-            "type": "FIGHTING",
-            "category": "Physical",
-            "accuracy": "90",
-            "pp": "10",
-            "effect_chance": "0",
-            "target": "00",
-            "priority": "0",
-            "flags": "abef",
-            "description": "Salta muy alto y lanza una patada. Si falla, dañará al usuario.",
-            "raw_fields": [
-              "85",
-              "HIJUMPKICK",
-              "Pat. S. Alta",
-              "10B",
-              "130",
-              "FIGHTING",
-              "Physical",
-              "90",
-              "10",
-              "0",
-              "00",
-              "0",
-              "abef",
-              "Salta muy alto y lanza una patada. Si falla, dañará al usuario."
-            ]
-          }
-        },
         {
           "move": "ALABIS",
           "sources": [
@@ -8491,6 +8453,7 @@
     "Pour Pokémon Z, les définitions sont issues du catalogue CAPACITES.json, avec function_code et description source.",
     "Pour Re:Union, les capacités signature candidates et leurs définitions proviennent de moves.dat et de leurs références dans species.dat.",
     "Les function_code décrivent l'identifiant de routine d'effet ; sans scripts de combat correspondants, ils ne prouvent pas le comportement exact en exécution.",
-    "Les CT sont rapprochées des objets TM présents dans items.dat pour Re:Union et des objets TM/compatibilités PBS pour Pokémon Z."
+    "Les CT sont rapprochées des objets TM présents dans items.dat pour Re:Union et des objets TM/compatibilités PBS pour Pokémon Z.",
+    "Legacy internal move identifier HIJUMPKICK is treated as the official HIGHJUMPKICK, not as a custom move."
   ]
 }
