@@ -13,6 +13,7 @@ export class MobileControls extends Phaser.Events.EventEmitter {
   private readonly keyDownHandler: (event: KeyboardEvent) => void;
   private readonly keyUpHandler: (event: KeyboardEvent) => void;
   private readonly heldKeys = new Set<string>();
+  private explorationVisible = true;
 
   constructor(scene: Phaser.Scene) {
     super();
@@ -38,6 +39,17 @@ export class MobileControls extends Phaser.Events.EventEmitter {
     this.layout();
   }
 
+  /** Hide exploration controls while a battle interface owns player input. */
+  setExplorationVisible(visible: boolean): void {
+    this.explorationVisible = visible;
+    this.root.setVisible(visible);
+    if (!visible) this.heldKeys.clear();
+  }
+
+  isExplorationVisible(): boolean {
+    return this.explorationVisible;
+  }
+
   private addDirectionButton(direction: MoveDirection, label: string): void {
     const button = this.scene.add.circle(0, 0, 25, 0x172033, 0.88)
       .setStrokeStyle(2, 0xdbeafe, 0.9)
@@ -49,9 +61,15 @@ export class MobileControls extends Phaser.Events.EventEmitter {
       fontStyle: "bold"
     }).setOrigin(0.5);
 
-    button.on("pointerdown", () => this.emit("direction-down", direction));
-    button.on("pointerup", () => this.emit("direction-up", direction));
-    button.on("pointerout", () => this.emit("direction-up", direction));
+    button.on("pointerdown", () => {
+      if (this.explorationVisible) this.emit("direction-down", direction);
+    });
+    button.on("pointerup", () => {
+      if (this.explorationVisible) this.emit("direction-up", direction);
+    });
+    button.on("pointerout", () => {
+      if (this.explorationVisible) this.emit("direction-up", direction);
+    });
     this.root.add([button, text]);
     button.setData("control", direction);
     button.setData("label", text);
@@ -68,7 +86,9 @@ export class MobileControls extends Phaser.Events.EventEmitter {
       fontStyle: "bold"
     }).setOrigin(0.5);
 
-    button.on("pointerdown", () => this.emit("action", action));
+    button.on("pointerdown", () => {
+      if (this.explorationVisible) this.emit("action", action);
+    });
     this.root.add([button, text]);
     button.setData("control", action);
     button.setData("label", text);
@@ -85,7 +105,9 @@ export class MobileControls extends Phaser.Events.EventEmitter {
       fontStyle: "bold"
     }).setOrigin(0.5);
 
-    button.on("pointerdown", () => this.emit("menu"));
+    button.on("pointerdown", () => {
+      if (this.explorationVisible) this.emit("menu");
+    });
     this.root.add([button, text]);
     button.setData("control", "MENU");
     button.setData("label", text);
@@ -119,6 +141,7 @@ export class MobileControls extends Phaser.Events.EventEmitter {
   }
 
   private handleKeyDown(event: KeyboardEvent): void {
+    if (!this.explorationVisible) return;
     const key = event.key.toLowerCase();
     if (this.heldKeys.has(key)) return;
     this.heldKeys.add(key);
@@ -136,6 +159,7 @@ export class MobileControls extends Phaser.Events.EventEmitter {
   private handleKeyUp(event: KeyboardEvent): void {
     const key = event.key.toLowerCase();
     this.heldKeys.delete(key);
+    if (!this.explorationVisible) return;
     const direction = keyboardDirection(key);
     if (direction) this.emit("direction-up", direction);
   }
@@ -147,21 +171,5 @@ export class MobileControls extends Phaser.Events.EventEmitter {
     this.root.destroy(true);
     this.heldKeys.clear();
     super.destroy();
-  }
-}
-
-function keyboardDirection(key: string): MoveDirection | undefined {
-  switch (key) {
-    case "arrowup":
-    case "w":
-    case "z": return "up";
-    case "arrowdown":
-    case "s": return "down";
-    case "arrowleft":
-    case "a":
-    case "q": return "left";
-    case "arrowright":
-    case "d": return "right";
-    default: return undefined;
   }
 }
