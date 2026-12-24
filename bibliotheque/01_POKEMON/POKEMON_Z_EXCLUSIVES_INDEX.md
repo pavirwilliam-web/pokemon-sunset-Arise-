@@ -120,3 +120,7 @@ Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dre
 - Missingno reste une ressource auxiliaire et n'est pas déclaré comme espèce originale.
 
 Les battlers restent à leurs emplacements existants. Les icônes PC correspondantes sont copiées à l'identique dans la bibliothèque centrale ; le manifeste POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json consigne leurs SHA-256. Les empreintes et suiveurs absents restent à rechercher.
+
+## Précision sur les empreintes source
+
+Le compteur **0/17 empreintes dédiées** concerne bien les créations Pokémon Z. Le pack source contient séparément 649 empreintes génériques (`footprint001.png` à `footprint649.png`), mais aucune ne porte les IDs des 17 créations. Voir [le rapport de couverture et de lacunes](POKEMON_Z_GRAPHICS_GAPS_AND_SOURCE_COVERAGE.md) et [le catalogue des 649 fichiers](POKEMON_Z_FOOTPRINT_SOURCE_COVERAGE.json). Les 649 empreintes ne sont pas encore copiées dans la bibliothèque centrale.
