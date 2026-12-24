@@ -94,3 +94,9 @@ Les **34 exclusions Pokémon Royal** restent volontairement hors du miroir UI ac
 - **Re:Union DX** : 624 ressources dans le manifeste d'interface, plus 63 compléments graphiques classés le 24/12/2026.
 
 Les inventaires Galar et Royal consignent les contrôles de SHA, les exclusions et les limites de compatibilité. Aucun de ces contrôles ne vaut intégration au moteur.
+
+## Complément Re:Union DX — menus VPM
+
+Le staging `assets/reunion-dx/staging/06_INTERFACE/Graphics/` contient 634 fichiers. Le miroir de bibliothèque en couvre 609 aux mêmes chemins ; 12 autres chemins sont des alias binaires déjà présents dans les rubriques Pokémon, Personnages ou Objets. Les **13 chemins réellement absents** ont été ajoutés sous `fichiers/reunion-dx/Graphics/Pictures/VPM/` (12 blobs uniques, car les deux variantes de fermeture partagent le même contenu).
+
+Le détail des 13 ajouts et des 12 alias est conservé dans [REUNION_DX_INTERFACE_MISSING_MENU_ASSETS_IMPORT_MANIFEST.json](REUNION_DX_INTERFACE_MISSING_MENU_ASSETS_IMPORT_MANIFEST.json). Le dossier `poke_updater` du staging n'est pas importé : il contient des éléments de mise à jour logicielle, pas des ressources graphiques.
