@@ -66,6 +66,11 @@ for x in species_records:
     for evo in x.get("evolutions",[]) or []:
         if isinstance(evo,(list,tuple)) and evo and norm(evo[0]) in custom_species_names:
             custom_evolution_sources.append({"source_species":x["internal_name"],"source_form_id":x["form_id"],"source_display_name":x["display_name"],"target_custom_species":norm(evo[0]),"evolution_data":evo,"source_record_path":x["source_record_path"]})
+custom_species_outgoing_evolutions=[]
+for x in custom_records:
+    for evo in x.get("evolutions",[]) or []:
+        if isinstance(evo,(list,tuple)) and evo:
+            custom_species_outgoing_evolutions.append({"source_custom_species":norm(x["internal_name"]),"display_name":x["display_name"],"target_species":norm(evo[0]),"evolution_data":evo,"source_record_path":x["source_record_path"]})
 paradox_text=[]
 ebdx_paradox_names=set()
 for node,path in walk(decoded[1].get("data",{}),decoded[1].get("source","pokemon.ebdx")):
@@ -167,6 +172,7 @@ payload={
  "custom_species_record_count":len(custom_records),
  "custom_species_unique_count":len(custom_species_names),
  "custom_evolution_relationships":custom_evolution_sources,
+ "custom_species_outgoing_evolutions":custom_species_outgoing_evolutions,
  "paradox_custom_species_count":len({norm(x["internal_name"]) for x in paradox_species}|ebdx_paradox_names),
  "paradox_names_from_species_dat":sorted({norm(x["internal_name"]) for x in paradox_species}),
  "paradox_names_from_ebdx":sorted(ebdx_paradox_names),
@@ -197,14 +203,15 @@ f"- Ressources graphiques copiées et SHA-256 vérifiées dans la bibliothèque 
 for x in rows:
     mark=lambda k:"oui" if x[k] else "non"
     lines.append("| "+x["internal_name"]+" | "+", ".join(x["display_names"])+" | "+", ".join(x["categories"])+" | "+" | ".join(mark(k) for k in ["battle_front_normal","battle_back_normal","battle_front_shiny","battle_back_shiny","pc_icon_normal","pc_icon_shiny","overworld_normal","overworld_shiny"])+" |")
-lines += ["","## Évolutions vers des espèces personnalisées","",
- f"- Relations d’évolution depuis une espèce déjà présente vers une création personnalisée : **{len(custom_evolution_sources)}**",""]
+lines += ["","## Évolutions et branches personnalisées","",
+ f"- Évolutions entrantes depuis une espèce existante vers une création : **{len(custom_evolution_sources)}**",
+ f"- Évolutions déclarées par une création personnalisée : **{len(custom_species_outgoing_evolutions)}**",""]
 for evo in custom_evolution_sources:
     lines.append("- {} ({}) → {} : {}".format(evo["source_display_name"],evo["source_species"],evo["target_custom_species"],evo["evolution_data"]))
+for evo in custom_species_outgoing_evolutions:
+    lines.append("- {} ({}) → {} : {}".format(evo["display_name"],evo["source_custom_species"],evo["target_species"],evo["evolution_data"]))
 lines += ["","## Formes originales de Pokémon officiels","",
 "Les enregistrements de formes non-base sont conservés dans le JSON avec leur identifiant, nom de forme et catégorie. Ils ne sont pas encore promus comme nouvelles espèces : il faut les comparer au catalogue des formes officielles et vérifier leurs relations de forme.",
-"","## Évolutions vers des créations personnalisées","",
-"Les relations entrantes ci-dessous sont extraites des champs d’évolution des enregistrements source. Elles permettent de repérer les créations qui sont des évolutions de Pokémon existants, au lieu de les traiter comme espèces isolées.",
 "",
 "## Règles et réserves","",
 "- Gigamax est exclu des candidats et des fichiers examinés.",
