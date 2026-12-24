@@ -47,6 +47,14 @@ jobs:
             exit 0
           fi
           git commit -m "Build combined custom Pokemon species registry"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "Combined custom Pokémon registry published." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 2))
+          done
+          echo "::error::Could not publish registry after five safe attempts."
+          exit 1
