@@ -33,6 +33,7 @@ jobs:
             scripts/pokemon/
             scripts/reunion_dx/decode_marshal_sources.rb
             assets/reunion-dx/data/source/
+            bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json
             bibliotheque/01_POKEMON/
             bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/
             bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt
