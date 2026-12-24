@@ -1,156 +1,128 @@
 #!/usr/bin/env python3
-"""Automated, read-only inventory of non-PokeAPI species in ReUnion DX."""
+"""Species-level audit of Re:Union DX source records and graphics, excluding Gigantamax."""
 from __future__ import annotations
-import csv, json, re
+import csv,json,re
 from pathlib import Path
-
-DATA_FILES = [Path("species.dat.json"), Path("pokemon.ebdx.json")]
-GRAPHICS = Path("assets/reunion-dx/library/Graphics")
-OUT = Path("bibliotheque/01_POKEMON")
-GMAX = re.compile(r"(?:GMAX|GIGANTAMAX|GIGAMAX)(?:$|[_-])", re.I)
-
-def norm(value):
-    return re.sub(r"[^A-Z0-9]", "", str(value).upper())
-
-def flags_of(attrs):
-    flags = attrs.get("flags", [])
-    return [str(x) for x in flags] if isinstance(flags, list) else []
-
-def graphics_categories(paths):
-    normalized = [p.replace("\\", "/").lower() for p in paths]
-    rules = {
-        "battle_front_normal": ("/ebdx/battlers/front/",),
-        "battle_back_normal": ("/ebdx/battlers/back/",),
-        "battle_front_shiny": ("/ebdx/battlers/frontshiny/",),
-        "battle_back_shiny": ("/ebdx/battlers/backshiny/",),
-        "pc_icon_normal": ("/pokemon/icons/",),
-        "pc_icon_shiny": ("/pokemon/icons shiny/", "/pokemon/icons_shiny/"),
-        "overworld_normal": ("/characters/followers/",),
-        "overworld_shiny": ("/characters/followers shiny/", "/characters/followers_shiny/"),
-    }
-    return {label: any(any(marker in p for marker in markers) for p in normalized)
-            for label, markers in rules.items()}
-
-decoded = []
-for p in DATA_FILES:
-    if not p.exists():
-        raise SystemExit(f"Missing decoded source file: {p}")
-    decoded.append({"source": p.name, "data": json.loads(p.read_text(encoding="utf-8"))})
-
-official = set()
-with Path("work/pokeapi/pokemon_species.csv").open(encoding="utf-8-sig", newline="") as f:
-    for row in csv.DictReader(f):
-        official.add(norm(row["identifier"]))
-
-species_root = next((x["data"] for x in decoded if x["source"] == "species.dat.json"), None)
-if not isinstance(species_root, dict):
-    raise SystemExit("species.dat root is not a Hash/object")
-
-assets = [p for p in GRAPHICS.rglob("*") if p.is_file() and p.suffix.lower() in {".png", ".gif", ".webp"}]
-asset_index = {}
+GRAPHICS=Path("assets/reunion-dx/library/Graphics")
+OUT=Path("bibliotheque/01_POKEMON")
+OFFICIAL_CSV=Path("work/pokeapi/pokemon_species.csv")
+KNOWN_PARADOX=["SOUFFLEMIRACLE","DANSEMIRAGE","REGNECROC","CROQUEVENIN","CRETEVELOCE","GENOMEDEFER","FORGE","FAUXDEFER","PLASMADEFER","IRONASSAULT","IRONSNIPER"]
+KNOWN_OTHER=["IRONFAREWELL","CLONEDEFER","COUVETERREUR","CROQUEVIE","ECHODEFER","BOBINEDEFER","CRACHETOXINE","RONGEFUREUR","DENTDEFER","EXPX24"]
+GMAX=re.compile(r"(?:GMAX|GIGANTAMAX|GIGAMAX)(?:$|[_-])",re.I)
+ALIASES={"FORGEDEFER":"FORGE","REGNESABRE":"REGNECROC"}
+def norm(s): return re.sub(r"[^A-Z0-9]","",str(s).upper())
+def walk(node,path="$"):
+    yield node,path
+    if isinstance(node,dict):
+        for k,v in node.items(): yield from walk(v,path+"."+str(k))
+    elif isinstance(node,list):
+        for i,v in enumerate(node): yield from walk(v,f"{path}[{i}]")
+def load_dump(p): return json.loads(Path(p).read_text(encoding="utf-8"))
+decoded=[load_dump("species.dat.json"),load_dump("pokemon.ebdx.json")]
+with OFFICIAL_CSV.open(encoding="utf-8-sig",newline="") as f:
+    official={norm(row["identifier"]) for row in csv.DictReader(f)}
+species_records=[]
+for obj,path in walk(decoded[0].get("data",{}),decoded[0].get("source","species.dat")):
+    if not isinstance(obj,dict) or obj.get("__class__")!="GameData::Species": continue
+    a=obj.get("__attributes__",{})
+    base=a.get("species") or a.get("id")
+    unique=a.get("id") or base
+    if not isinstance(base,str) or not a.get("real_name"): continue
+    species_records.append({
+      "internal_name":base,"form_id":unique,"display_name":a.get("real_name"),
+      "category":a.get("real_category"),"form":a.get("form"),
+      "form_name":a.get("real_form_name"),"pbs_file_suffix":a.get("pbs_file_suffix"),
+      "types":a.get("types",[]),"evolutions":a.get("evolutions",[]),
+      "source_record_path":path,"official_species_name_match":norm(base) in official
+    })
+unique={}
+for x in species_records: unique[(norm(x["internal_name"]),str(x["form"]),norm(x["form_id"]))]=x
+species_records=list(unique.values())
+custom_records=[x for x in species_records if not x["official_species_name_match"] and not GMAX.search(x["internal_name"])]
+# Keep official species with non-base forms in a separate review queue; they are not new species by default.
+custom_form_records=[x for x in species_records if x["official_species_name_match"] and str(x.get("form")) not in ("0","None","") and norm(x["form_id"])!=norm(x["internal_name"]) and not GMAX.search(x["form_id"])]
+paradox_species=[x for x in custom_records if str(x.get("category","")).strip().lower()=="paradoxe" or str(x.get("category","")).strip().lower()=="paradox"]
+paradox_text=[]
+for node,path in walk(decoded[1].get("data",{}),decoded[1].get("source","pokemon.ebdx")):
+    if isinstance(node,str) and "paradox" in node.lower():
+        paradox_text.append({"path":path,"value":node[:300]})
+    elif isinstance(node,dict):
+        for k,v in node.items():
+            if "paradox" in str(k).lower() or (isinstance(v,str) and "paradox" in v.lower()):
+                paradox_text.append({"path":path,"field":str(k),"value":str(v)[:300]})
+assets=[p for p in GRAPHICS.rglob("*") if p.is_file() and p.suffix.lower() in {".png",".gif",".webp"}]
+asset_map={}
 for p in assets:
-    if not GMAX.search(p.stem):
-        asset_index.setdefault(norm(p.stem), []).append(p.as_posix())
-
-custom, paradox = [], []
-for internal_id, record in species_root.items():
-    if not isinstance(record, dict) or record.get("__class__") != "GameData::Species":
-        continue
-    attrs = record.get("__attributes__", {})
-    species_id = str(attrs.get("species") or attrs.get("id") or internal_id)
-    species_norm = norm(species_id)
-    if not species_norm or species_norm in official or GMAX.search(internal_id) or GMAX.search(species_id):
-        continue
-    files = asset_index.get(norm(internal_id), []) or asset_index.get(species_norm, [])
-    item = {
-        "internal_id": str(internal_id),
-        "species_id": species_id,
-        "name": attrs.get("real_name"),
-        "category": attrs.get("real_category"),
-        "types": attrs.get("types", []),
-        "generation_field": attrs.get("generation"),
-        "form": attrs.get("form"),
-        "pokedex_entry": attrs.get("real_pokedex_entry"),
-        "flags": flags_of(attrs),
-        "abilities": attrs.get("abilities", []),
-        "evolutions": attrs.get("evolutions", []),
-        "asset_files": files,
-        **graphics_categories(files),
-    }
-    custom.append(item)
-    if "paradox" in str(attrs.get("real_category", "")).lower() or any("paradox" in x.lower() for x in item["flags"]):
-        paradox.append(item)
-
-custom.sort(key=lambda x: (x["species_id"], x["internal_id"]))
-paradox.sort(key=lambda x: (x["species_id"], x["internal_id"]))
-payload = {
-    "title": "ReUnion DX — custom species absent from official reference",
-    "source_files": [{"source": x["source"], "root_class": "Hash"} for x in decoded],
-    "official_reference": "PokeAPI pokemon_species.csv (pinned by workflow)",
-    "official_species_identifiers": len(official),
-    "custom_species_record_count": len(custom),
-    "custom_species_records": custom,
-    "paradox_species_record_count": len(paradox),
-    "paradox_species_records": paradox,
-    "graphics_file_count": len(assets),
-    "policy": {
-        "gigantamax": "excluded",
-        "source_files": "read-only",
-        "missing_graphics": "reported as missing; never generated or fabricated",
-        "matching": "exact normalized internal/species identifier; visual identity still requires review"
-    }
+    if GMAX.search(p.stem): continue
+    asset_map.setdefault(norm(p.stem),[]).append(p)
+records_by_name={}
+for x in species_records: records_by_name.setdefault(norm(x["internal_name"]),[]).append(x)
+candidate_names={norm(x["internal_name"]) for x in custom_records}
+candidate_names.update(norm(x) for x in KNOWN_PARADOX)
+candidate_names={x for x in candidate_names if x in records_by_name or x in {norm(n) for n in KNOWN_PARADOX}}
+categories={
+ "battle_front_normal":re.compile(r"/EBDX/Battlers/Front/",re.I),
+ "battle_back_normal":re.compile(r"/EBDX/Battlers/Back/",re.I),
+ "battle_front_shiny":re.compile(r"/EBDX/Battlers/FrontShiny/",re.I),
+ "battle_back_shiny":re.compile(r"/EBDX/Battlers/BackShiny/",re.I),
+ "pc_icon_normal":re.compile(r"/Pokemon/Icons/",re.I),
+ "pc_icon_shiny":re.compile(r"/Pokemon/Icons shiny/",re.I),
+ "overworld_normal":re.compile(r"/Characters/Followers/",re.I),
+ "overworld_shiny":re.compile(r"/Characters/Followers shiny/",re.I)}
+rows=[]
+for name in sorted(candidate_names):
+    found=asset_map.get(ALIASES.get(name,name),[])
+    src=records_by_name.get(name,[])
+    rows_for_name=[x for x in src if not x["official_species_name_match"]]
+    rows.append({
+      "internal_name":name,
+      "display_names":sorted({str(x["display_name"]) for x in rows_for_name}),
+      "categories":sorted({str(x["category"]) for x in rows_for_name}),
+      "form_ids":sorted({str(x["form_id"]) for x in rows_for_name}),
+      "types":sorted({"/".join(x["types"]) for x in rows_for_name if x["types"]}),
+      "evolutions":sorted({json.dumps(x["evolutions"],ensure_ascii=False) for x in rows_for_name}),
+      "asset_files":[p.as_posix() for p in found],
+      **{label:any(rx.search("/"+p.as_posix()) for p in found) for label,rx in categories.items()}
+    })
+payload={
+ "title":"Re:Union DX — espèces originales et couverture graphique",
+ "source_files":[{"source":x["source"],"bytes":x["bytes"],"root_class":x["root_class"]} for x in decoded],
+ "official_reference":"PokeAPI pokemon_species.csv pinned in workflow",
+ "species_records_decoded":len(species_records),
+ "custom_species_record_count":len(custom_records),
+ "custom_species_unique_count":len({norm(x["internal_name"]) for x in custom_records}),
+ "paradox_custom_species_count":len({norm(x["internal_name"]) for x in paradox_species}),
+ "paradox_custom_species":paradox_species,
+ "official_species_custom_form_review_count":len(custom_form_records),
+ "official_species_custom_form_review":custom_form_records,
+ "paradox_mentions_in_ebdx":paradox_text,
+ "candidate_count":len(rows),"candidates":rows,
+ "graphics_file_count":len(assets),"gigantamax_excluded":True,
+ "notes":["Species identity is compared using GameData::Species#species, not the per-form #id; this prevents official forms such as ABOMASNOW1 from being miscounted as new species.",
+ "Nonzero forms of official species are listed separately for review and are not automatically treated as original species.",
+ "Only species records are used to identify original Pokémon; items, moves, abilities and arbitrary filenames are excluded.",
+ "Filename matches indicate physical presence only; visual identity, dimensions, frames and animations remain to be checked."]
 }
-(OUT / "REUNION_DX_CUSTOM_SPECIES_AUDIT.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-lines = [
-    "# ReUnion DX — original creations and graphics coverage",
-    "",
-    f"- Official species identifiers in reference: **{len(official)}**",
-    f"- Custom species records absent from reference: **{len(custom)}**",
-    f"- Records classified as Paradox: **{len(paradox)}**",
-    f"- Graphics files examined: **{len(assets)}**",
-    "",
-    "Gigantamax forms are excluded. Regional forms, costumes and variants are not classified as new species when their species field points to an official species.",
-    "",
-    "## Custom creations",
-    "",
-    "| Internal ID | Name | Category | Front | Back | Front shiny | Back shiny | PC icon | PC shiny | Overworld | Overworld shiny |",
-    "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"
-]
-for x in custom:
-    mark = lambda key: "yes" if x[key] else "no"
-    lines.append("| " + " | ".join([
-        x["internal_id"], str(x["name"] or ""), str(x["category"] or ""),
-        mark("battle_front_normal"), mark("battle_back_normal"),
-        mark("battle_front_shiny"), mark("battle_back_shiny"),
-        mark("pc_icon_normal"), mark("pc_icon_shiny"),
-        mark("overworld_normal"), mark("overworld_shiny")
-    ]) + " |")
-lines += [
-    "",
-    "## Paradox creations",
-    "",
-    "| Internal ID | Name | Type(s) | Front | Back | Front shiny | Back shiny | PC icon | PC shiny | Overworld | Overworld shiny |",
-    "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"
-]
-for x in paradox:
-    mark = lambda key: "yes" if x[key] else "no"
-    lines.append("| " + " | ".join([
-        x["internal_id"], str(x["name"] or ""), "/".join(x["types"] or []),
-        mark("battle_front_normal"), mark("battle_back_normal"),
-        mark("battle_front_shiny"), mark("battle_back_shiny"),
-        mark("pc_icon_normal"), mark("pc_icon_shiny"),
-        mark("overworld_normal"), mark("overworld_shiny")
-    ]) + " |")
-lines += [
-    "",
-    "## Audit limits",
-    "",
-    "- Matching uses exact normalized identifiers; visual identity still requires inspection.",
-    "- Animations, dimensions, palettes and form mapping still need validation.",
-    "- Source files are decoded read-only; no original data is modified.",
-    "- Missing files are reported, never invented.",
-    "- This documents the library; it does not claim engine integration."
-]
-(OUT / "REUNION_DX_CUSTOM_SPECIES_AUDIT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-print(f"Custom species records: {len(custom)}; Paradox: {len(paradox)}; graphics scanned: {len(assets)}")
+(OUT/"REUNION_DX_CUSTOM_SPECIES_AUDIT.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+lines=["# Re:Union DX — espèces originales et couverture graphique","",
+f"- Enregistrements GameData::Species décodés : **{len(species_records)}**",
+f"- Espèces personnalisées distinctes : **{len({norm(x['internal_name']) for x in custom_records})}**",
+f"- Espèces personnalisées classées Paradoxe : **{len({norm(x['internal_name']) for x in paradox_species})}**",
+f"- Formes non-base de Pokémon officiels à examiner séparément : **{len(custom_form_records)} enregistrements**",
+f"- Mentions de Paradoxe dans pokemon.ebdx : **{len(paradox_text)} occurrences textuelles à classifier**",
+f"- Fichiers graphiques examinés : **{len(assets)}**","",
+"| Nom interne | Nom affiché | Catégorie | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Overworld | Overworld shiny |",
+"|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+for x in rows:
+    mark=lambda k:"oui" if x[k] else "non"
+    lines.append("| "+x["internal_name"]+" | "+", ".join(x["display_names"])+" | "+", ".join(x["categories"])+" | "+" | ".join(mark(k) for k in ["battle_front_normal","battle_back_normal","battle_front_shiny","battle_back_shiny","pc_icon_normal","pc_icon_shiny","overworld_normal","overworld_shiny"])+" |")
+lines += ["","## Formes originales de Pokémon officiels","",
+"Les enregistrements de formes non-base sont conservés dans le JSON avec leur identifiant, nom de forme et catégorie. Ils ne sont pas encore promus comme nouvelles espèces : il faut les comparer au catalogue des formes officielles et vérifier leurs relations de forme.",
+"","## Règles et réserves","",
+"- Gigamax est exclu des candidats et des fichiers examinés.",
+"- Les noms internes de base sont utilisés pour distinguer une espèce d'une simple forme.",
+"- Les mentions Paradoxe trouvées dans pokemon.ebdx sont conservées avec leur chemin exact pour classifier la structure EBDX.",
+"- Les correspondances de fichiers sont des contrôles de présence, pas une validation visuelle/animation.",
+"- Les données sources sont décodées en lecture seule ; aucun sprite manquant n'est inventé et aucune intégration moteur n'est déclarée."]
+(OUT/"REUNION_DX_CUSTOM_SPECIES_AUDIT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+print(f"Species records {len(species_records)}; custom species {len({norm(x['internal_name']) for x in custom_records})}; Paradox {len({norm(x['internal_name']) for x in paradox_species})}; official form review {len(custom_form_records)}; EBDX Paradox mentions {len(paradox_text)}; graphics {len(assets)}")
