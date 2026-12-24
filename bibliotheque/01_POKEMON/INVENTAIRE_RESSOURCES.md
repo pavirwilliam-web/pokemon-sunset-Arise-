@@ -95,3 +95,10 @@ Les espèces 906 à 1025 ne sont pas couvertes par le PokéSprite Gen 8 actuel p
 Le paquet source `assets/reunion-dx/library/Graphics/Pokemon/` a été classé dans `fichiers/reunion-dx/Graphics/Pokemon/` : 3 536 contenus binaires uniques importés, issus de 4 072 chemins source (icônes normales, icônes shiny, empreintes, œufs et ombres). Les doublons exacts et les blobs déjà présents sont consignés comme alias dans `REUNION_DX_POKEMON_GRAPHICS_IMPORT_MANIFEST.json`.
 
 Les chiffres sont des contenus importés, pas des espèces validées. La couverture shiny, les variantes et la compatibilité en jeu restent à vérifier séparément.
+
+
+## Complément Re:Union DX — suiveurs Pokémon
+
+Les sous-dossiers `Followers/` et `Followers shiny/` de `assets/reunion-dx/library/Graphics/Characters` ont été classés dans `fichiers/reunion-dx/Graphics/Characters/` : 2 662 contenus uniques importés depuis 2 759 chemins source. Les alias et contenus déjà présents sont répertoriés dans `REUNION_DX_FOLLOWER_SPRITES_IMPORT_MANIFEST.json`.
+
+Ces fichiers sont des sprites candidats ; leur nombre ne prouve pas une couverture complète des 1 025 espèces ni des formes.

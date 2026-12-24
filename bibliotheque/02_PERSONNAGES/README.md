@@ -24,3 +24,8 @@ Le lot graphique Re:Union DX a été complété dans cette catégorie à partir 
 - Les followers Pokémon normaux et shiny restent classés dans `01_POKEMON`, et ne sont pas mélangés à ce lot de personnages humains/génériques.
 
 Manifeste détaillé des 1 316 fichiers importés : [REUNION_DX_PERSONNAGES_IMPORT_MANIFEST.json](REUNION_DX_PERSONNAGES_IMPORT_MANIFEST.json).
+
+
+## Suiveurs Pokémon — classement séparé
+
+Les dossiers Re:Union DX `Graphics/Characters/Followers` et `Followers shiny` sont classés dans `01_POKEMON/fichiers/reunion-dx/Graphics/Characters/`, car il s'agit de sprites Pokémon suiveurs, pas de personnages humains. Leur import unique et les alias sont consignés dans `01_POKEMON/REUNION_DX_FOLLOWER_SPRITES_IMPORT_MANIFEST.json`.

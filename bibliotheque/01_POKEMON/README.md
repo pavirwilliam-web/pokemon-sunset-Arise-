@@ -68,3 +68,12 @@ Le lot général `Graphics/Pokemon` a été classé dans cette bibliothèque : *
 - [Manifeste des graphiques Pokémon](REUNION_DX_POKEMON_GRAPHICS_IMPORT_MANIFEST.json)
 
 Ces ressources restent des candidates de bibliothèque. Leur présence et leur SHA ne signifient pas que chaque sprite a été visuellement validé ou branché au moteur.
+
+
+## Suiveurs Pokémon Re:Union DX
+
+Les sprites suiveurs normaux et shiny ont été classés ici : **2 662 contenus binaires uniques** importés depuis 2 759 chemins source. Ils restent séparés des personnages humains et des battlers de dresseurs.
+
+- [Manifeste des suiveurs Pokémon](REUNION_DX_FOLLOWER_SPRITES_IMPORT_MANIFEST.json)
+
+Ces ressources sont conservées comme candidates de bibliothèque ; la couverture par espèce/forme, la validation visuelle et la compatibilité moteur restent à vérifier.

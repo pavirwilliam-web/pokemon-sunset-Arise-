@@ -1,0 +1,706 @@
+{
+  "source_root": "assets/reunion-dx/library/Graphics/Characters/{Followers,Followers shiny}",
+  "destination_root": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/{Followers,Followers shiny}",
+  "source_tree_sha": "3047bd58308f44e070ff47e56aecb870d4db02e5",
+  "imported_at": "2026-12-24",
+  "method": "Exact Git blobs reused. One destination path per unique content; relative source paths preserved for chosen representatives. Exact aliases and blobs already in 01_POKEMON are referenced rather than copied again.",
+  "counts": {
+    "source_paths": 2759,
+    "source_unique_blobs": 2682,
+    "unique_new_blobs": 2662,
+    "alias_or_existing_paths_not_copied": 97
+  },
+  "by_subfolder": {
+    "Followers shiny": {
+      "source_paths": 1376,
+      "unique_imported": 1301,
+      "aliases_not_copied": 75
+    },
+    "Followers": {
+      "source_paths": 1383,
+      "unique_imported": 1361,
+      "aliases_not_copied": 22
+    }
+  },
+  "aliases": [
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_15.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_17.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_10.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_18.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_11.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_19.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_12.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_2.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_16.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_20.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_13.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_21.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_14.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_22.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_23.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_16.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_24.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_10.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_25.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_11.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_26.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_12.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_27.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_13.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_28.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_14.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_29.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_3.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_10.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_30.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_16.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_31.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_10.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_32.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_11.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_33.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_12.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_34.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_13.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_35.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_14.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_36.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_37.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_16.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_38.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_10.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_39.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_11.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_4.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_11.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_40.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_12.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_41.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_13.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_42.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_14.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_43.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_44.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_16.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_45.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_10.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_46.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_11.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_47.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_12.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_48.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_13.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_49.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_14.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_5.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_12.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_50.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_51.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_16.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_52.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_10.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_53.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_11.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_54.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_12.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_55.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_13.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_56.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_14.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_57.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_58.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_16.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_59.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_10.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_6.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_13.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_60.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_11.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_61.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_12.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_62.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_13.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_7.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_14.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_8.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_9.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_16.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "23bf3d13fdb8db16b6f040a10e7f895514294684",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b7e5dc8a3de924f1a81079c416c38d2805d2db06",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "808b07f909afdc09b6c305f8999168d1b935f53a",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/DARMANITAN_2.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "0dba229ad1092f27136a18b7d879c9ba962fc123",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/DARMANITAN_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/DARUMAKA_2.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "072bbbd4ed7c7f8e6b2e40ccb466dbb984421d57",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/DARUMAKA_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FAUXDEFER.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b87bfdcf89804633bc89447a01f0b41aa804aa41",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FAUXDEFER.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FORGE.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "e514e1e5ccda94fac460ad8ca0358b71cc48e151",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FORGE.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONFAREWELL.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "8239327c94b610120736bb5ad5dd20b96ad41235",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/IRONFAREWELL.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONSNIPER.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "7609074d737278b59dda5fe897a6eb448eee6b28",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/IRONSNIPER.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/MABOSTIFF.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "2c0a2a3933d912bff282f869cefe79befa948dbb",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/MABOSSTIFF.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_3_female.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "eeea938d33770279cd14e25f9c621923397f6c38",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_2.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_4_female.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "cf4aeaf1efbb6366445501c3496a3947b46de896",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_3.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_5_female.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b34a20358dde71428f92c6113b2db7e6bf951ec8",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_4.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_6_female.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "b795012e6fa96e35d6bc60b4f3040cb68b5644e0",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_5.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_7_female.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "6bdc0ec01a9bb210be20efc3426cf050306cec1e",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_6.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_8_female.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "0195b2918d1a677290951b1d4ba145c926c6162c",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_7.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_9.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "0551b3844d3b5b6d07715a0ff481e6164e6ce590",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_8.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PLASMADEFER.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "d1ca53cb4f8b40e48a85e25a0e133457c1ed35f7",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PLASMADEFER.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/REGNECROC.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "149ee5d9b5431557471cfecbd85dc0a711235de3",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/REGNECROC.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
+      "subfolder": "Followers shiny",
+      "blob_sha": "61169b4e4d51d73c03203c68bc0049ad16244d2b",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/CRETEVELOCE.png",
+      "subfolder": "Followers",
+      "blob_sha": "fb68a66948a81fbbf7bb333be724f325be291790",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CRETEVELOCE.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/CROQUEVENIN.png",
+      "subfolder": "Followers",
+      "blob_sha": "0e8e98bae19c7ef58a48b4733eac6e1046852cdb",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CROQUEVENIN.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/DANSEMIRAGE.png",
+      "subfolder": "Followers",
+      "blob_sha": "fa4059a47fa8b9e409b59621f2db1f3afd6b0a55",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/DANSEMIRAGE.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/DARMANITAN_2.png",
+      "subfolder": "Followers",
+      "blob_sha": "57c0f99cd2f8275a030ba064971a8eb9580afa7a",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/DARMANITAN_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/DARUMAKA_2.png",
+      "subfolder": "Followers",
+      "blob_sha": "24b1605b1bc3a718d86334b315e0b34aaeef588d",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/DARUMAKA_1.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/FAUXDEFER.png",
+      "subfolder": "Followers",
+      "blob_sha": "2525eb7f8ec86e5e71caacbe0c0b2d88a97e2939",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/FAUXDEFER.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/FORGE.png",
+      "subfolder": "Followers",
+      "blob_sha": "108dfab0d586314b67f8c60a0f36ac631fe596e8",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/FORGE.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/IRONFAREWELL.png",
+      "subfolder": "Followers",
+      "blob_sha": "49b315ae603c828927d238f7a21f09e40067e222",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/IRONFAREWELL.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/IRONSNIPER.png",
+      "subfolder": "Followers",
+      "blob_sha": "1331824eba198276e4c9dc18e2080b998b2f2133",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/IRONSNIPER.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/MABOSTIFF.png",
+      "subfolder": "Followers",
+      "blob_sha": "992ff093ee50562dadd4ab7719e9fdfab6171aff",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/MABOSSTIFF.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_3_female.png",
+      "subfolder": "Followers",
+      "blob_sha": "5a5a8e81347ba41238f8dc1df61b1ed3068f0be3",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_2.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_4_female.png",
+      "subfolder": "Followers",
+      "blob_sha": "da5f9a032b1fbd512798b4b555ec07e3bf7866b9",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_3.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_5_female.png",
+      "subfolder": "Followers",
+      "blob_sha": "c1a0c7cc0237e40d7dd89ed52b270ac2af59117a",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_4.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_6_female.png",
+      "subfolder": "Followers",
+      "blob_sha": "787fa0bc1fb9e3b490f4287b375d7be38821fe15",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_5.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_7_female.png",
+      "subfolder": "Followers",
+      "blob_sha": "5ec743ced32f5dcf00a5191c87c9d23e4f9cfcd7",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_6.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_8_female.png",
+      "subfolder": "Followers",
+      "blob_sha": "77530c1d76fde8ffd4afb69ad565b699ae9179cb",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_7.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_9.png",
+      "subfolder": "Followers",
+      "blob_sha": "f31af0c3d410d6e575fc9491a6d4f69ee913f1d1",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_8.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/PLASMADEFER.png",
+      "subfolder": "Followers",
+      "blob_sha": "2bc428a0803db0323be1e36bdc3242aba76b8d90",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PLASMADEFER.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/REGNECROC.png",
+      "subfolder": "Followers",
+      "blob_sha": "5f57de9008a51f53bdc76fc3210eea7a0eff0302",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/REGNECROC.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/SNEASEL_1.png",
+      "subfolder": "Followers",
+      "blob_sha": "7e630f8b2be6292df9264e5971cb6ebfa4537d4c",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/SNEASEL.png",
+      "reason": "duplicate_source_blob"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
+      "subfolder": "Followers",
+      "blob_sha": "e7eefe62baf526ad7a3f2c76d07cfdf5b7d3fe76",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
+      "reason": "already_present"
+    },
+    {
+      "source_path": "assets/reunion-dx/library/Graphics/Characters/Followers/TYPHLOSION_1.png",
+      "subfolder": "Followers",
+      "blob_sha": "daa8d6c2cf2a32d28794a59cd058126866a69323",
+      "canonical_destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/TYPHLOSION_1.png",
+      "reason": "duplicate_source_blob"
+    }
+  ]
+}
