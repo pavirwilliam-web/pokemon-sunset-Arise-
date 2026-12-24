@@ -1,9 +1,10 @@
-name: J2 browser simulator check
+name: Browser build and simulator check
 
 on:
   pull_request:
     branches:
       - feat/j1-vite-phaser-shell
+      - feat/j2-pkmn-sim-browser
     paths:
       - "package.json"
       - "package-lock.json"
