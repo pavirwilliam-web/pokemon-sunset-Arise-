@@ -6,8 +6,10 @@ def plain(value, seen = Set.new, depth = 0)
   raise "Marshal nesting exceeds 80 levels" if depth > 80
   return "[DEPTH_LIMIT]" if depth > 80
   case value
-  when NilClass, TrueClass, FalseClass, Numeric, String
+  when NilClass, TrueClass, FalseClass, Numeric
     value
+  when String
+    value.encode("UTF-8", invalid: :replace, undef: :replace, replace: "�")
   when Symbol
     value.to_s
   when Array
