@@ -176,3 +176,21 @@ Les atlas `Prueba.png` et `ExteriorVerano.png` sont les deux pistes les plus uti
 ### Suite ciblée
 
 Faire un relevé séparé des silhouettes architecturales réellement distinctes dans `Prueba.png` et `ExteriorVerano.png`, en distinguant : maison, bâtiment commercial probable, étal, structure utilitaire, bâtiment non déterminé. Garder les fonctions précises en « non identifiées » tant que les détails/indices ne les prouvent pas.
+
+
+## Réconciliation avec le manifeste physique Pokémon Z — 24/12/2026
+
+Le manifeste `assets/pokemon-z/IMPORT_MANIFEST.json` a été filtré sur le chemin `assets/pokemon-z/world/Tilesets/`. Il confirme **49 fichiers PNG** dans ce répertoire, et non 27 au total :
+
+| Famille | Nombre | Classement documentaire |
+|---|---:|---|
+| Extérieurs saisonniers et spéciaux recensés plus haut | 27 | Réserve extérieure ; inventaire détaillé ci-dessus |
+| Intérieurs `InteriorZ*` | 15 | Réserve d'intérieurs et d'équipements |
+| Grottes `Cueva1-4` | 4 | Réserve souterraine distincte |
+| `Submarino.png` | 1 | Réserve sous-marine distincte |
+| `ArmaDefinitiva.png`, `ArmaDefinitiva2.png` | 2 | Atlas spéciaux à examiner séparément ; ne pas les intégrer arbitrairement aux extérieurs classiques |
+| **Total** | **49** | **49 fichiers physiques référencés par le manifeste** |
+
+Le manifeste donne également les dimensions : la plupart des atlas ont une largeur de 256 px et une hauteur importante (jusqu'à 31 236 px pour certaines planches saisonnières/spéciales). `Prueba.png` est référencé en 256 × 10 000 px ; `Submarino.png` en 288 × 2 868 px. Ces métadonnées expliquent pourquoi un aperçu complet ne suffit pas à identifier chaque bâtiment et pourquoi les découpages doivent être réalisés sur des zones ciblées.
+
+Cette vérification réconcilie le compte physique avec le manifeste, mais **ne remplace pas une inspection visuelle case par case**. Les relevés visuels antérieurs de `Prueba.png` et `ExteriorVerano.png` restent des observations générales ; aucun décompte exact de façades distinctes ni aucune fonction publique spécialisée n'est ajouté ici. Les deux atlas `ArmaDefinitiva*` sont ajoutés à la file d'inspection, sans présumer de leur contenu.
