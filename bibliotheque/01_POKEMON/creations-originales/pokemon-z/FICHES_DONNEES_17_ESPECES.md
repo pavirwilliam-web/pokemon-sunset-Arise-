@@ -955,6 +955,6 @@ Source calculée depuis `items.txt` (numéro de CT → capacité) et `tm.txt` (c
 
 **Anomalie à résoudre :** Sudrasil (#1015) et Auretosk (#1018) n'ont aucune section dans `tm.txt` (0 CT obtenue par jointure). Cela ne prouve pas qu'ils ne peuvent apprendre aucune CT ; il faut vérifier si les entrées ont été omises du PBS, si une autre table les définit, ou si leurs compatibilités doivent être ajoutées depuis une source fiable. Ne pas interpréter ces zéros comme une décision de conception.
 
-- Inventaire complet des 108 CT et contrôles : [rapport d'audit interne](../../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_CT_INTERNE.md).
-- Matrice machine lisible : [JSON des compatibilités CT](../../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_TM_COMPATIBILITY.json).
+- Inventaire complet des 108 CT et contrôles : [rapport d'audit interne](../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_CT_INTERNE.md).
+- Matrice machine lisible : [JSON des compatibilités CT](../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_TM_COMPATIBILITY.json).
 - L'audit source relève 6 capacités présentes dans `tm.txt` mais sans objet CT correspondant : ATTRACT, BRINE, CHARGEBEAM, ECHOEDVOICE, FURYCUTTER et MIST.
