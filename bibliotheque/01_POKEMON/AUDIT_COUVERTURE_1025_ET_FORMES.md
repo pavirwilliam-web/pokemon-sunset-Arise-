@@ -206,3 +206,28 @@ Après exclusion des fichiers utilitaires non numérotés (œufs, substitut et e
 4. Construire ensuite la matrice espèce-forme pour les formes alternatives, régionales, Paradoxe, Gigamax, Méga et Primo-Résurgence, sans extrapoler depuis le seul nombre de fichiers.
 
 Aucun PNG n'a été modifié, déplacé ou supprimé pendant ce contrôle.
+
+
+## Contrôle de nommage des overworlds Gen 9 — 24 décembre 2026
+
+Contrôle physique du dossier `assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/` :
+
+| Mesure | Résultat |
+|---|---:|
+| PNG totaux | 2 726 |
+| Fichiers à identifiant numérique | 2 724 |
+| Variantes normales | 1 355 |
+| Variantes shiny | 1 369 |
+| Identifiants de base 001–1025 représentés | 1 025/1 025 |
+| Fichiers normaux sans nom shiny correspondant | 0 |
+| Fichiers shiny sans nom normal correspondant | 14 |
+
+Deux PNG non numériques nommés `0 ombre` et `0 ombre translucide` sont également présents ; ils ne sont pas comptés comme sprites Pokémon.
+
+### 14 noms shiny sans correspondant normal strictement homonyme
+
+`0025s_02`, `0025s_03`, `0025s_04`, `0025s_05`, `0025s_06`, `0025s_07`, `0025s_08`, `0025s_15`, `0025sf_03`, `0025sf_04`, `0025sf_05`, `0025sf_06`, `0025sf_07`, `0025sf_08`.
+
+Ces noms concernent des variantes Pikachu/costumes et doivent être rapprochés du mapping de formes du pack avant de conclure à des fichiers manquants. Les identifiants de base 001–1025 sont tous représentés, mais cela ne prouve pas que chaque forme, sexe, costume ou variante shiny est correctement apparié. Le contrôle ne vérifie pas encore les directions, frames, animations, dimensions ni le rendu individuel.
+
+Aucun overworld n'a été modifié, déplacé ou supprimé pendant ce contrôle.
