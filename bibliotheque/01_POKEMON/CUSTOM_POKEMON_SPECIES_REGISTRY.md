@@ -10,7 +10,7 @@
 - Total des espèces personnalisées listées : **28**
 - Pokémon Z : **16/17** ont une origine évolutive officielle (**17 relations**).
 - Pokémon Z : **16/17** séries de combat complètes ; icônes PC normales **17/17**, shiny **14/17** ; empreintes **0/17**, overworld validé **0/17**.
-- Candidats overworld Pokémon Z : **7 fichiers** sur **3 espèces**, mapping à confirmer.
+- Candidats overworld Pokémon Z : **31 fichiers** sur **17 espèces**, mapping à confirmer.
 - Paradoxes ReUnion : **9/11** séries de combat complètes ; icônes PC normales **9/11**, shiny **0/11** ; overworld normal + shiny **9/11**.
 - Copies des fichiers graphiques Paradoxe déjà classés dans la bibliothèque : **72/72** vérifiées par comparaison des SHA-256.
 
@@ -40,13 +40,37 @@
 
 Les sprites Graphics/Characters sont conservés séparément comme candidats tant que leur correspondance de forme n’est pas confirmée.
 
-- Cherrilier (996) — 996.png — imported — mapping de forme non confirmé.
-- Cherrilier (996) — 996s.png — imported — mapping de forme non confirmé.
-- Constellar (1012) — 1012.png — imported — mapping de forme non confirmé.
-- Constellar (1012) — 1012s.png — imported — mapping de forme non confirmé.
-- Constellar (1012) — 1012s_1.png — imported — mapping de forme non confirmé.
-- Constellar (1012) — 1012_1.png — imported — mapping de forme non confirmé.
-- Gourmaus (998) — 998.png — imported — mapping de forme non confirmé.
+- Auretosk (1018) — 1018.png — imported — mapping de forme non confirmé.
+- Auretosk (1018) — 1018s.png — imported — mapping de forme non confirmé.
+- Auretosk (1018) — auretosk.png — imported — mapping de forme non confirmé.
+- Cefireon (899) — 899.png — imported — mapping de forme non confirmé.
+- Cefireon (899) — 899s.png — imported — mapping de forme non confirmé.
+- Cherrilier (996) — 996.png — already_present_identical — mapping de forme non confirmé.
+- Cherrilier (996) — 996s.png — already_present_identical — mapping de forme non confirmé.
+- Constellar (1012) — 1012.png — already_present_identical — mapping de forme non confirmé.
+- Constellar (1012) — 1012s.png — already_present_identical — mapping de forme non confirmé.
+- Constellar (1012) — 1012s_1.png — already_present_identical — mapping de forme non confirmé.
+- Constellar (1012) — 1012_1.png — already_present_identical — mapping de forme non confirmé.
+- Fobeto (1011) — 1011.png — imported — mapping de forme non confirmé.
+- Fobeto (1011) — 1011s.png — imported — mapping de forme non confirmé.
+- Freyjynx (1010) — 1010.png — imported — mapping de forme non confirmé.
+- Freyjynx (1010) — 1010s.png — imported — mapping de forme non confirmé.
+- Gourmaus (998) — 998.png — already_present_identical — mapping de forme non confirmé.
+- Halcombate (1007) — 1007.png — imported — mapping de forme non confirmé.
+- Halcombate (1007) — 1007s.png — imported — mapping de forme non confirmé.
+- Luvourne (1013) — 1013.png — imported — mapping de forme non confirmé.
+- Luvourne (1013) — 1013s.png — imported — mapping de forme non confirmé.
+- Maidible (900) — 900.png — imported — mapping de forme non confirmé.
+- Marolier (1014) — 1014.png — imported — mapping de forme non confirmé.
+- Royaleon (997) — 997.png — imported — mapping de forme non confirmé.
+- Royaleon (997) — 997s.png — imported — mapping de forme non confirmé.
+- Serdupla (1008) — 1008.png — imported — mapping de forme non confirmé.
+- Serdupla (1008) — 1008s.png — imported — mapping de forme non confirmé.
+- Soundow (902) — 902.png — imported — mapping de forme non confirmé.
+- Sudrasil (1015) — 1015.png — imported — mapping de forme non confirmé.
+- Zanghoul (1009) — 1009.png — imported — mapping de forme non confirmé.
+- Zanghoul (1009) — 1009s.png — imported — mapping de forme non confirmé.
+- Zippectre (901) — 901.png — imported — mapping de forme non confirmé.
 
 ## Couverture des espèces Pokémon Z
 
@@ -115,7 +139,3 @@ Ces entrées sont distinctes des 11 Paradoxes confirmés. Leurs fiches PBS les c
 - Les chaînes d'évolution déclarées par les sources doivent être conservées ; aucune nouvelle relation n'est inventée.
 
 Ce registre documente les données et fichiers dans la bibliothèque. Il ne signifie pas que les espèces sont intégrées au moteur.
-
-## Talents Pokémon Z — traduction française
-
-La traduction française des talents attribués aux 17 créations Pokémon Z est centralisée dans [POKEMON_Z_TALENTS_TRADUCTION_FR.md](POKEMON_Z_TALENTS_TRADUCTION_FR.md). Elle contient l'association espèce/talent, les 39 identifiants de talents distincts utilisés et la traduction des descriptions PBS. Les identifiants internes sont conservés ; les effets personnalisés et les conditions exactes restent à vérifier dans les scripts avant toute intégration.
