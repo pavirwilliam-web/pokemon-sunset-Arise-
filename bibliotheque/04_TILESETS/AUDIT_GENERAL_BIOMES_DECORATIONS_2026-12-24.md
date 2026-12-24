@@ -1012,3 +1012,8 @@ Le relevé a été étendu aux cartes 061–100 (une carte, Map075, reste non lu
 ### Cartes 101–120 — les trois atlas d'été sont confirmés
 
 La lecture statique a été étendue aux cartes 101–120 (carte 106 non interprétée par le décodeur limité). L'ID 8 (`ExteriorVerano3.png`) est désormais confirmé sur les cartes 107 et 110, toutes deux nommées « Ruta 11 ». L'ID 6 (`ExteriorVerano2.png`) est notamment associé aux cartes 101, 102, 103, 113 et 118 ; l'ID 5 (`ExteriorVerano.png`) à la carte 108. Les trois atlas de la famille `ExteriorVerano*` sont donc utilisés dans le jeu. Le tableau détaillé des cartes 001–120 lues est dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md` (avec les cartes 075 et 106 signalées comme non lues).
+
+
+### Extension des correspondances — cartes 121 à 130
+
+Les cartes 121–130 ont été reliées à leurs tilesets. L'ID 8 (`ExteriorVerano3.png`) apparaît aussi sur la carte 123 (« Isla Certijo »). Le détail est consigné dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
