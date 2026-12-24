@@ -902,3 +902,20 @@ Pokémon Showdown Gen 9 épinglé `afbe26a9c78cc285ce394a07bd4b69607ef8b91b` fix
 Le calculateur communautaire épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e` contient les modificateurs Helping Hand/Friend Guard dans sa couche de dégâts et un check Intimidate pairwise, mais son scoring IA force Helping Hand/Follow Me à -6 et Coaching à -20 avec TODO doubles. Cela révèle une limite de la reconstruction secondaire, pas du runtime Run & Bun.
 
 Contrat proposé : séparer éligibilité, compatibilité de l'action partenaire, utilité du soutien et modification des dégâts ; traiter Intimidate cible par cible et relier chaque baisse/riposte à sa source. Ne pas attribuer de score à Friend Guard ou à Intimidate sans preuve. Matrice B5 §11.83 publiée. Analyse statique uniquement ; aucun test/build/benchmark/runtime exécuté ; aucun code, asset, fixture ou P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 66. Tranche 52 — redirections élémentaires, absorptions et Telepathy
+
+La transcription Run & Bun 1.07 contrôlée ne donne aucun score, filtre ou algorithme de sélection dédié à Storm Drain, Lightning Rod, Flash Fire, Sap Sipper, Water Absorb, Volt Absorb ou Telepathy. La présence d'une capacité dans un moveset de rencontre ne prouve ni son activation ni une politique de choix IA : UNKNOWN / SOURCE SILENT.
+
+Le snapshot Pokémon Showdown Gen 9 épinglé `fffbaec21d70695badea6bdf6b6c2d2747c56954` distingue :
+- Lightning Rod : redirection des attaques Électrik mono-cible admissibles, puis immunité et tentative +1 SpA si le porteur est touché.
+- Storm Drain : même principe pour Water.
+- Flash Fire : immunité Fire, puis état qui multiplie par 1,5 l'Atk ou la SpA effective pour les attaques Fire.
+- Sap Sipper : immunité Grass et tentative +1 Atk.
+- Water Absorb / Volt Absorb : immunité de type et soin tenté de 25 % des PV max.
+- Telepathy : protège son porteur contre les attaques non-Status provenant d'un allié ; ne redirige pas et ne protège pas contre les attaques adverses.
+
+La redirection se produit avant la finalisation de la cible ; elle n'est pas équivalente à une immunité. Les attaques de zone conservent leur sélection de cibles et se résolvent par cible. Les redirections élémentaires peuvent détourner des attaques alliées si les conditions du mouvement et la validité de cible le permettent.
+
+Le Battle Planner épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e` modélise plusieurs immunités dans `gen789.ts` et Flash Fire dans la couche offensive, mais aucune branche dédiée n'a été trouvée dans le scoring IA ; redirection et Telepathy non établies. Contrat : séparer sélection de cible, redirection, immunité, dégâts, effets après réception et score IA ; respecter la frontière d'information P1-11-A/B. Matrice B5 §11.84 publiée. Analyse statique uniquement ; aucun test/build/benchmark/runtime exécuté ; aucun code, asset, fixture ou fichier P2 modifié. P1.11 et B5-DEC-01..09 restent ouverts.
