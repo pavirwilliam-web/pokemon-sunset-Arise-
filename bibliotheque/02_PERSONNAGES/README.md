@@ -45,3 +45,11 @@ Le contrôle transversal a identifié **378 chemins PNG** à la racine de `asset
 - [Manifeste du complément](REUNION_DX_CHARACTERS_COMPLEMENT_IMPORT_MANIFEST.json) : 378 chemins, 334 blobs uniques, SHA Git et tailles.
 - Les sous-dossiers `Followers`, `Followers shiny`, `MSteps` et `Shadows` étaient déjà couverts ; ils n'ont pas été copiés une seconde fois.
 - Vérification après import : 1 380 fichiers dans le dossier Characters de destination ; les 378 entrées du manifeste correspondent toutes à leur SHA Git attendu.
+
+
+## Chemins Characters Re:Union DX préservés
+
+En complément des 378 sprites importés, **87 chemins source supplémentaires** à la racine de `Graphics/Characters` ont été ajoutés comme alias de contenu déjà présent dans la bibliothèque. Cela préserve les noms de fichiers source pour les sprites de personnages, les dresseurs, les arbres à baies et autres éléments animés classés dans ce dossier source.
+
+- Manifeste transversal des alias (87 chemins Characters + 77 chemins Followers) : [REUNION_DX_CHARACTERS_PATH_ALIASES_IMPORT_MANIFEST.json](REUNION_DX_CHARACTERS_PATH_ALIASES_IMPORT_MANIFEST.json).
+- Vérification finale : 1 461/1 461 fichiers à la racine de Characters et tous les chemins Followers/Followers shiny correspondent aux SHA source.
