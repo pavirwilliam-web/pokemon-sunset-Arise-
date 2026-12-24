@@ -540,3 +540,18 @@ Les besoins suivants restent donc ouverts : cactus/végétation xérophyte pour 
 
 ### Contrôle des totaux Characters
 L'API GitHub indique que l'arbre récursif global est tronqué. Un comptage filtré de la réponse actuelle renvoie 4 234 chemins sous `Graphics/Characters`, mais cette réponse tronquée ne suffit pas à certifier l'exhaustivité du total. L'ancien total de 4 230 reste en conflit. Les deux chiffres sont donc conservés comme relevés non réconciliés ; aucun total définitif n'est annoncé.
+
+
+## Autotiles complémentaires — inspection visuelle
+
+### Bordure de glace
+`Snow cave ice border.png` a été ouverte : bordure pâle de glace/neige irrégulière. Élément confirmé pour les raccords de grotte glacée/rebord, sans le confondre avec un sol complet.
+
+### Architecture égyptienne
+Les trois autotiles `PokemonEgyptAutoTile-1.png` à `PokemonEgyptAutoTile-3.png` ont été inspectés. Ils représentent des éléments architecturaux encadrés, dallages et murs de pierre dans des tons turquoise/brun/beige. Ils relèvent de l'**architecture antique égyptienne**, pas du sable naturel. Ils peuvent être utilisés comme ruines/structures dans une zone désertique, mais ne prouvent pas l'existence d'un tileset désertique complet.
+
+### Forêt cristalline
+Les quatre autotiles `Crystal_tree_flowing_day_A/B.png` et `Crystal_tree_flowing_nite_A/B.png` montrent des feuillages lumineux, verts le jour et bleu-gris la nuit. Classement : **forêt magique/cristalline**, thème spécial distinct de la jungle tropicale. Les variantes jour/nuit doivent rester liées dans l'index.
+
+### Recherche des éléments tropicaux
+Cette vérification ajoute une famille de feuillages spéciaux mais ne confirme toujours aucun palmier de jungle, fougère tropicale, liane ou grande feuille de canopée. La jungle reste incomplète. Les fichiers originaux sont inchangés ; seuls les index documentaires sont enrichis.
