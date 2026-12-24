@@ -63,11 +63,11 @@ learn_map={x.get("pokemon"):x for x in learn_rows}
 tm_map={}
 for row in tm_compat:
     for name in row.get("pokemon",[]): tm_map.setdefault(name,[]).append(row.get("move"))
-ct_inventory_keys=set()
-for node,_ in walk(tm_inventory):
-    if isinstance(node,dict):
-        for k,v in node.items():
-            if isinstance(v,str) and ("TM" in v.upper() or "CT" in v.upper()):ct_inventory_keys.add(v)
+ct_by_species={}
+for ct in tm_inventory:
+    if not isinstance(ct,dict): continue
+    for mon in ct.get("compatibility",[]) or []:
+        ct_by_species.setdefault(mon,[]).append({"tm_label":ct.get("tm_label"),"move_key":ct.get("move_key"),"item_pbs_id":ct.get("item_pbs_id"),"item_name_source":ct.get("item_name_source")})
 z_species=[]
 for name in Z_NAMES:
     entry=pbs.get(name); p=entry["fields"] if entry else {}
@@ -92,7 +92,7 @@ for name in Z_NAMES:
       "tutor_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in tutor],
       "machine_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in machine],
       "tm_compatible_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in tm],
-      "tm_compatible_move_count":len(tm),
+      "tm_compatible_move_count":len(tm),"compatible_cts":ct_by_species.get(name,[]),
       "custom_move_candidates":custom_moves,
       "evolutions":p.get("Evolutions",""),
       "forms":p.get("FormNames",""),
