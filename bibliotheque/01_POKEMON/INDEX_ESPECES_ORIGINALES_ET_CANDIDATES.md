@@ -37,14 +37,14 @@ Le rapprochement inverse de tous les champs `Evolutions` confirme **17 relations
 | Évoli | Cefireon | Item : PLUMAEOLICA |
 | Mysdibule | Maidible | Niveau 45 |
 | Branette | Zippectre | Niveau 40 |
-| Audino | Soundow | Niveau 40 |
+| Nanméouïe (Audino) | Soundow | Niveau 40 |
 | Ceriflor | Cherrilier | Niveau 32 |
 | Évoli | Royaleon | Item : PELUCAREGIA |
 | Famignol | Gourmaus | Niveau 38 |
 | Brutalibré | Halcombate | Niveau 55 |
 | Séviper | Serdupla | Niveau 52 |
 | Mangriff | Zanghoul | Niveau 52 |
-| Jynx | Freyjynx | Niveau 65 |
+| Lippoutou (Jynx) | Freyjynx | Niveau 65 |
 | Hypnomade | Fobeto | Niveau 65 |
 | Séléroc | Constellar | Séléroc + Solaroc dans l'équipe |
 | Solaroc | Constellar | Solaroc + Séléroc dans l'équipe |
