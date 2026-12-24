@@ -11,3 +11,16 @@ Emplacement réservé aux ressources de cette catégorie. Déposer uniquement le
 - [Bilan détaillé de l'extraction ciblée](EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.md). Les ressources sont récupérées, mais leur validation visuelle et leur compatibilité avec le jeu cible ne sont pas acquises.
 
 - [Recherche des données source Pokémon Z (cartes, événements et graphismes référencés)](RECHERCHE_DONNEES_SOURCE_POKEMON_Z.md)
+
+
+## Import Re:Union DX — personnages et dresseurs
+
+Le lot graphique Re:Union DX a été complété dans cette catégorie à partir de `assets/reunion-dx/library/Graphics/` :
+
+- **990 sprites de personnages** importés dans `fichiers/reunion-dx/Graphics/Characters/` ; les 6 contenus binaires déjà présents dans les bibliothèques Pokémon/Personnages n'ont pas été dupliqués.
+- **316 sprites de dresseurs** importés dans `fichiers/reunion-dx/Graphics/Trainers/`.
+- **8 ressources de déplacement** (`MSteps`) et **2 ombres** importées dans les sous-dossiers correspondants.
+- Les fichiers ont été ajoutés en réutilisant leurs blobs Git source : aucune image n'a été redimensionnée, convertie ou retouchée.
+- Les followers Pokémon normaux et shiny restent classés dans `01_POKEMON`, et ne sont pas mélangés à ce lot de personnages humains/génériques.
+
+Manifeste détaillé des 1 316 fichiers importés : [REUNION_DX_PERSONNAGES_IMPORT_MANIFEST.json](REUNION_DX_PERSONNAGES_IMPORT_MANIFEST.json).
