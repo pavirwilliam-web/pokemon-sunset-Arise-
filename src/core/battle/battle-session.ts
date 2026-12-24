@@ -47,7 +47,7 @@ export class BattleSession {
     this.started = true;
     const p1Team = Teams.unpack(setup.p1.team);
     const p2Team = Teams.unpack(setup.p2.team);
-    if (!p1Team.length || !p2Team.length) {
+    if (!p1Team?.length || !p2Team?.length) {
       this.started = false;
       throw new Error("Les équipes fournies ne contiennent aucun Pokémon valide.");
     }
