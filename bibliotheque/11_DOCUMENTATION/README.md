@@ -15,3 +15,14 @@ Les deux rapports de contrôle staging / bibliothèque source ont été archivé
 - [Manifeste d'archivage](REUNION_DX_RECONCILIATION_IMPORT_MANIFEST.json) — provenance et SHA Git des deux originaux.
 
 Les originaux restent dans `assets/reunion-dx/`; les copies archivées sont strictement identiques.
+
+
+## Notices source — Méga-Évolution
+
+Trois notices de provenance et d'état ont été archivées à partir de `assets/pokemon/battle/mega/` :
+
+- `provenance/pokemon/mega/animated/README.md` : identification des 16 GIF propriétaires déjà présents dans la bibliothèque Pokémon.
+- `provenance/pokemon/mega/effects/README.md` : état du dossier d'effets visuels Méga, sans pack graphique complet confirmé.
+- `provenance/pokemon/mega/transformation/README.md` : état des animations de transformation, distinctes des sprites animés en combat.
+
+[Manifeste d'archivage et SHA Git](MEGA_ASSETS_SOURCE_NOTES_IMPORT_MANIFEST.json). Les trois documents ont été copiés à l'identique ; aucun binaire graphique n'a été dupliqué.
