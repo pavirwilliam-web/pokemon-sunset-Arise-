@@ -43,7 +43,7 @@ Note : Soundow possède `TRIAGE` comme premier talent et `REGENERATOR` comme sec
 | `PRANKSTER` | Bromista | Farceur | Les capacités de statut gagnent en priorité. |
 | `FRISK` | Cacheo | Fouille | Révèle l'objet tenu par l'adversaire et augmente les chances de trouver des objets. |
 | `CURSEDBODY` | Cuerpo Maldito | Corps Maudit | Lorsqu'il reçoit une attaque adverse, le Pokémon a 30 % de chances de la neutraliser pendant 2 à 3 tours. |
-| `TRIAGE` | Primer Auxilio | Médecin (Triage) | Les capacités de soin bénéficient de la priorité. |
+| `TRIAGE` | Primer Auxilio | Prioguérison | Les capacités de soin bénéficient de la priorité. |
 | `REGENERATOR` | Regeneración | Régé-Force | Restaure des PV lorsque le Pokémon est retiré du combat et renvoyé dans sa Poké Ball. |
 | `NORMALIZE` | Normalidad | Normalisation | Toutes les capacités deviennent de type Normal et leur puissance augmente de 50 %. |
 | `PEDANTE` | Pedante | Pédant | Augmente de 50 % les dégâts infligés par les capacités de type Psy. |
