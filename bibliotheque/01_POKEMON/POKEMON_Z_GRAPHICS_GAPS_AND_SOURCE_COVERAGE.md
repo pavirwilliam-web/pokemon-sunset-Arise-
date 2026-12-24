@@ -30,3 +30,12 @@ L'archive contient `Graphics/Battlers/1015.png` (face) et `1015b.png` (dos), mai
 ## Conclusion
 
 Ces éléments restent des lacunes réelles du lot Pokémon Z source. Ne pas fabriquer des empreintes ou des icônes shiny en recolorant automatiquement les images normales : une ressource de remplacement devra être retrouvée dans une source autorisée ou produite spécifiquement, puis validée visuellement et documentée.
+
+## Contrôle des bibliothèques alternatives déjà présentes dans le dépôt
+
+- Le pack GameDataPacks Gen9 de footprints contient 649 images numérotées `0001.png` à `0649.png` (plus son fichier SHA256SUMS). Il ne couvre pas les IDs personnalisés Pokémon Z 899–1018.
+- Le pack GameDataPacks Gen9 d'icônes PC contient des sprites normaux et shiny pour les espèces officielles 906–1025. Des fichiers existent donc pour les numéros 996, 998, 1015 et 1018, mais ils représentent les espèces officielles associées à ces numéros, pas Cherrilier, Gourmaus, Sudrasil ou Auretosk. Ils ne sont pas des remplacements acceptables.
+- Le seul candidat d'empreinte Re:Union DX déjà classé dans `assets/pokemon/footprints/candidates/reunion-dx/` est `bagon/BAGON.png`, sans rapport démontré avec les créations Pokémon Z.
+- Aucun substitut spécifique à Soundow, Gourmaus ou Sudrasil n'a été identifié dans ces bibliothèques alternatives.
+
+**Décision de classement :** conserver ces packs alternatifs comme ressources distinctes, sans les associer aux créations originales sur la seule base d'un numéro de Pokédex identique. Une éventuelle ressource de remplacement doit être vérifiée visuellement et par identité d'espèce avant import.
