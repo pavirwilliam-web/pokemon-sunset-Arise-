@@ -87,8 +87,6 @@ Les données `species.dat` contiennent aussi des entrées personnalisées avec d
 
 Les formes Gigamax sont **exclues de Pokémon Sunset Arise**. Elles ne sont ni ajoutées au catalogue des formes candidates, ni comptées comme ressources à compléter. Les éventuels fichiers suffixés `_gmax` restent hors de la sélection du jeu.
 
-## État de validation
-
 ## Copie dans la bibliothèque centrale — 24 décembre 2026
 
 Les 70 fichiers graphiques sélectionnés ont maintenant été copiés à l'identique depuis `assets/reunion-dx/library/Graphics/` vers `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
@@ -102,5 +100,6 @@ Les 70 fichiers graphiques sélectionnés ont maintenant été copiés à l'iden
 
 Cette opération est un rangement dans la bibliothèque centrale. Les fichiers originaux de Re:Union DX restent inchangés et les copies ne sont pas encore intégrées aux répertoires de ressources actives du jeu.
 
+## État de validation
 
 Ce rapport établit la présence physique des fichiers et les classifications textuelles repérées dans les données sources. Il ne certifie pas encore la conformité visuelle, le bon fonctionnement en jeu, la complétude des animations, les évolutions, ni les autorisations de réutilisation. Les originaux Re:Union DX sont conservés sans modification.
