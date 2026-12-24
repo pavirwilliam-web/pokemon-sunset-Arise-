@@ -74,3 +74,14 @@ Les identifiants techniques source sont conservés. Les sept talents personnalis
 ## Décision de capture — Génome-de-fer
 
 Génome-de-fer (`GENOMEDEFER`) sera **capturable dans Pokémon Sunset Arise**. Le taux source de Re:Union DX est nul et l'espèce y est impossible à capturer, mais cette restriction ne sera pas reprise. Le taux de capture propre au jeu reste à définir lors de l'équilibrage. Cette décision est enregistrée dans le registre central et dans une fiche dédiée.
+
+
+## Emplacement des données rangées dans les dossiers spécialisés
+
+- Talents Pokémon Z en français : `donnees/talents/TALENTS_POKEMON_Z_TRADUCTION_FR.md` et `.json`.
+- Compatibilités CT des 28 espèces : `donnees/compatibilites/CT_ESPECES_PERSONNALISEES.md` et `.json`.
+- Capacités signature des 11 Paradoxes : `donnees/capacites_apprises/CAPACITES_SIGNATURE_PARADOXES_REUNION_FR.md` et `.json`.
+- Index des espèces personnalisées : `donnees/especes/INDEX_ESPECES_PERSONNALISEES.json`.
+- Fiches individuelles Pokémon Z et dossier des Paradoxes : `INDIVIDUELS/ESPECES_PERSONNALISEES/`.
+
+Ces catalogues sont des références de bibliothèque. Ils ne signifient pas que les capacités spéciales sont déjà implémentées dans le moteur.
