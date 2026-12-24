@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Read-only PNG metadata and source/library integrity audit for custom Pokemon sprites."""
+"""Read-only PNG metadata and source/library integrity audit for custom Pokemon sprites.
+Triggered by GitHub Actions after the workflow definition is installed.
+"""
 from __future__ import annotations
 import csv, hashlib, json, struct
 from pathlib import Path
