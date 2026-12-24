@@ -49,3 +49,16 @@ Le dossier `Graphics/Characters/` contient 4 230 fichiers au total dans l'arbore
 | `PokemonTowerAutoTileClouds.png` | Nuage blanc/bleu compact | Céleste / tour aérienne |
 
 Ces éléments sont classés par leur apparence réelle. Les autotiles Egypt relèvent du dallage antique, pas d'un désert naturel complet.
+
+## Objets décoratifs des packs overworld DS inspectés
+
+| Fichier source | Observation visuelle | Classement |
+|---|---|---|
+| `gen4-purplezaffre/.../Animations & Others/DistortionWorld_Tree.png` | Arbre sombre stylisé avec éléments/états associés à un portail ou une distorsion | Décor spécial surnaturel / monde distordu |
+| `gen4-purplezaffre/.../Animations & Others/SeaRock.png` | Rochers gris entourés d'eau, plusieurs frames | Aquatique / côtier |
+| `gen4-purplezaffre/.../Autotiles/Flowers1.png` | Petites fleurs bleues répétées | Décoration florale générique |
+| `gen4-purplezaffre/.../Autotiles/Flowers6.png` | Petites fleurs roses répétées | Décoration florale générique |
+| `gen4-vanillasunshine/Object tree 1.png` | Petit arbre vert, sprite-sheet de plusieurs orientations/états | Arbre générique, non spécifique à un biome |
+| `gen4-vanillasunshine/Object rock.png` | Petits rochers brun-gris en plusieurs orientations | Décoration rocheuse générique |
+
+Les fleurs bleues et roses peuvent être utilisées comme touches de couleur dans plusieurs régions, mais ne suffisent pas à caractériser un biome automnal ou une jungle. L'arbre du Monde Distorsion est un décor spécial, pas un arbre naturel de biome. SeaRock relève des réserves aquatique/côtière.
