@@ -1,0 +1,43 @@
+{
+  "imported_at": "2026-12-24",
+  "method": "Exact existing Git tree objects and source blob reused; no image conversion or modification.",
+  "resources": [
+    {
+      "category": "showdown_animated_battle_sprites",
+      "source": "assets/pokemon/showdown",
+      "destination": "bibliotheque/01_POKEMON/fichiers/showdown",
+      "source_tree_sha": "be1e9a547a5b1e032a540240620fe0ab63da58c9",
+      "file_count": 6352,
+      "unique_blob_count": 6075
+    },
+    {
+      "category": "pokesprite_gen8_box_icons",
+      "source": "assets/pokemon/box/pokesprite/gen8",
+      "destination": "bibliotheque/01_POKEMON/fichiers/box/pokesprite/gen8",
+      "source_tree_sha": "e998df0784dda9bd9a2690a942e8a6018447f80e",
+      "file_count": 2710,
+      "unique_blob_count": 2625
+    },
+    {
+      "category": "mega_ebdx_box_icons",
+      "source": "assets/pokemon/box/mega/ebdx",
+      "destination": "bibliotheque/01_POKEMON/fichiers/box/mega/ebdx",
+      "source_tree_sha": "2a5e0ed2aae5a7378be5512f71749464daa4e3e6",
+      "file_count": 96,
+      "unique_blob_count": 96
+    },
+    {
+      "category": "gen9_gamedatapacks_credits",
+      "source": "assets/pokemon/box/gamedatapacks/gen9/CREDITS.md",
+      "destination": "bibliotheque/01_POKEMON/fichiers/gamedatapacks/gen9/CREDITS.md",
+      "blob_sha": "8443268c6c0f6cbc056d1a8556f0f89e0a20d2ae",
+      "file_count": 1
+    }
+  ],
+  "excluded_existing": {
+    "gen9_gamedatapacks_files": 3160,
+    "reunion_dx_bagon_candidates": 2,
+    "note": "Ces contenus étaient déjà présents dans la bibliothèque et n'ont pas été recopiés."
+  },
+  "total_new_files": 9159
+}
