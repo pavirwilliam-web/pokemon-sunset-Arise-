@@ -20,3 +20,12 @@ Le contrôle porte sur la présence et l'identité des fichiers, pas sur la comp
 Deux overlays du pack MODTS Re:Union DX ont été classés dans `fichiers/reunion-dx/Graphics/MODTS/Overlays/`, sans modification des originaux.
 
 - Manifeste : [REUNION_DX_MODTS_OVERLAYS_IMPORT_MANIFEST.json](REUNION_DX_MODTS_OVERLAYS_IMPORT_MANIFEST.json).
+
+
+## Total Re:Union DX — état vérifié au 24/12/2026
+
+- EBDX Animations + Transitions : 728 fichiers uniques (840 chemins source, 112 alias).
+- Graphics Animations / Battle animations / Fogs / Transitions : 230 nouveaux fichiers uniques.
+- Overlays MODTS : 2 nouveaux fichiers uniques.
+
+**Total Re:Union DX conservé dans cette catégorie : 960 fichiers uniques.** Les chiffres comptent les fichiers binaires uniques de destination, pas les alias source.
