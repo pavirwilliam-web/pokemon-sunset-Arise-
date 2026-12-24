@@ -57,6 +57,9 @@ Les 70 battlers et leurs copies bibliothèque ont été déclarés identiques da
 
 - [Fiches de données source des 17 espèces](FICHES_DONNEES_17_ESPECES.md) — types, statistiques, talents, attaques par niveau, capacités de reproduction, formes, évolutions, taux source, groupes d'œufs et état des ressources.
 - Les compatibilités CT ne sont pas présentes dans le JSON structuré utilisé pour ces fiches ; elles restent à importer depuis l'audit PBS des CT. Ne pas confondre le champ `Compatibility` (groupes d'œufs) avec les CT.
+## Règle des icônes PC/équipe
+
+La règle générale pour dériver une icône depuis un battler de face lorsqu'une icône source manque est documentée dans [REGLE_ICONES_DERIVEES_CREATIONS_PERSONNALISEES.md](../../REGLE_ICONES_DERIVEES_CREATIONS_PERSONNALISEES.md). Les 17 icônes normales Pokémon Z existantes sont déjà présentes et validées : elles ne doivent pas être remplacées. Les éventuelles icônes shiny absentes ne doivent pas être inventées.
 ## Compatibilités CT
 
 - La matrice PBS des CT compatibles pour les 17 espèces est intégrée aux [fiches détaillées](FICHES_DONNEES_17_ESPECES.md).
