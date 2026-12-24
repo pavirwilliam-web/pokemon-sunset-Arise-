@@ -192,21 +192,21 @@ Le décodage de `species.dat` a relevé 94 espèces personnalisées distinctes a
 
 ## Ressources Re:Union DX rangées dans la bibliothèque centrale
 
-Le manifeste global `bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json` contient **162 fichiers** repérés pour les 94 entrées personnalisées de Re:Union DX.
+Le manifeste global `bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json` contient **167 fichiers** repérés pour les 94 entrées personnalisées de Re:Union DX.
 
 | Famille | Nombre |
 |---|---:|
-| Battlers EBDX | 127 |
-| Icônes PC normales | 10 |
+| Battlers EBDX | 128 |
+| Icônes PC normales | 12 |
 | Followers normaux | 10 |
 | Followers shiny | 10 |
-| Sprites Characters supplémentaires | 4 |
+| Sprites Characters supplémentaires | 6 |
 | Autres graphiques | 1 |
-| **Total** | **162** |
+| **Total** | **167** |
 
-Le workflow a contrôlé les 162 images : **162/162 lisibles** et **162/162 copies centrales identiques à leur source**, sans échec de décodage ni écart binaire. Les dimensions, modes, transparences et frames sont dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
+Le workflow a contrôlé les 162 images : **167/167 lisibles** et **162/162 copies centrales identiques à leur source**, sans échec de décodage ni écart binaire. Les dimensions, modes, transparences et frames sont dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
 
-Le premier lot de 86 fichiers ciblait les 11 candidates Paradoxe et les 10 entrées Jubilee. Le manifeste global de 162 fichiers l'étend maintenant aux autres entrées personnalisées repérées, notamment les catégories Big Horn et les formes/entités à classifier. Ce rangement élargi ne signifie pas que les crossovers/personnages doivent rejoindre le Pokédex.
+Le premier lot de 86 fichiers ciblait les 11 candidates Paradoxe et les 10 entrées Jubilee. Le manifeste global a ensuite été étendu à 167 fichiers grâce à la recherche par noms internes et noms affichés : cinq correspondances supplémentaires ont été trouvées (BICORNE, CHAOSDEFER, FAUFILEDARD, FORGEDEFER et GAIA). Cela ajoute notamment deux icônes PC alternatives pour Croquevenin et Forge. Ce rangement élargi ne signifie pas que les crossovers/personnages doivent rejoindre le Pokédex.
 
 Répertoire central : `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
 
