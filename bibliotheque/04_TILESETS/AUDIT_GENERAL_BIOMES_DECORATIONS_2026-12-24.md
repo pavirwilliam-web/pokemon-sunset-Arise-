@@ -1037,3 +1037,8 @@ Les cartes 171–190 ont toutes livré un champ `@tileset_id` lisible. Le lot co
 ### Extension des correspondances — cartes 191 à 210
 
 Le lot 191–210 est intégralement lisible au niveau du champ `@tileset_id`. Il ajoute l'ID 18 (`InteriorZMalvo.png`), utilisé par les cartes 207–209. Le lot présente aussi des associations inattendues à conserver telles quelles : les cartes 198–201 (`Molino Fresco`, `Gran Hotel Luminalia`, `Academia Novarte`, `Carruaje 2`) pointent vers l'ID 3 (`Cueva1.png`), tandis que la carte 210 (`Bosque Errante`) pointe vers l'ID 2 (`InteriorZ1.png`). Ces correspondances décrivent les références des données, pas une validation visuelle de leur adéquation.
+
+
+### Extension des correspondances — cartes 211 à 230
+
+Le lot 211–230 est intégralement lisible au niveau du champ `@tileset_id`. Il ajoute l'ID 19 (`InteriorZ6.png`), utilisé par les cartes 226–228 (`Bosque Errante`, `El Arma Definitiva`, `Bosque Ladera`). Plusieurs associations méritent une vérification visuelle ultérieure : ID 17 (`ExteriorPrimavera4.png`) sur `Sima Ardiente`, `Cueva de los Reflejos` et `Prisión del Olvido`; ID 3 (`Cueva1.png`) sur `Ruta 13`; ID 19 (`InteriorZ6.png`) sur des lieux extérieurs nommés forêt. Les références sont retranscrites depuis les données, sans correction ni jugement d'adéquation.
