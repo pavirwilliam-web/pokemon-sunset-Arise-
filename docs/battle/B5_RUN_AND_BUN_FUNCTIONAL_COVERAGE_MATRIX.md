@@ -3825,3 +3825,93 @@ Showdown Gen 9 fournit un modèle clair de gestion multi-slot : les K.-O. sont r
 Pour Sunset Arise, le contrat doit être multi-slot, explicite et traçable. La reprise mécanique de la file, les effets d'entrée et une éventuelle nouvelle décision IA doivent être trois étapes distinctes. **P1.11 reste ouverte : cette tranche apporte une spécification comparative, pas une validation runtime.**
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur filtre Protect / UNKNOWN sur orchestration multi-slot ; Battle Planner = SECONDARY_IMPLEMENTATION / MONO_ACTIVE ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.73. Tranche 41 — effets d'entrée après remplacements multiples en combat double
+
+**Question :** après un ou plusieurs remplacements en doubles, quand les hazards sont-ils appliqués, comment sont ordonnés les effets de capacités/objets à l'entrée, quels Pokémon déjà présents sont visibles par ces effets, et l'IA choisit-elle de nouveau ses actions sur l'état ainsi modifié ?
+
+### A. Run & Bun 1.07 — décision Post-KO versus résolution effective d'entrée
+
+- La feuille distincte « Post-KO Switch-in AI », déjà transcrite en §11.15.2, documente le calcul d'un score pour chaque candidat de remplacement contre le Pokémon du joueur alors présent, puis le choix du score maximal et le départage par ordre d'équipe.
+- Cette feuille ne décrit pas l'application effective des hazards au nouveau Pokémon, les capacités/objets déclenchés à l'entrée, l'ordre de ces déclencheurs, ni la façon dont un entrant modifie l'évaluation ou l'état d'un autre entrant.
+- Le guide 1.07 documente ailleurs des interactions d'Intimidate et des effets du partenaire dans le scoring des mouvements. Cela ne prouve pas que la feuille Post-KO intègre les effets d'entrée ni qu'elle simule le runtime de ces effets.
+- Les sources primaires Run & Bun contrôlées ne permettent pas de confirmer si, en doubles, les remplacements sont évalués conjointement ou successivement, si le premier entrant est déjà pris en compte pour le second, ni si les décisions d'action restantes sont rescorrées après hazards et capacités d'entrée.
+
+**Statut Run & Bun : SOURCE_VERIFIED** pour le barème de choix Post-KO et le départage par ordre d'équipe (§11.15) ; **SOURCE SILENT / UNKNOWN** pour le pipeline runtime hazards → capacités/objets → état stabilisé, l'ordre des entrants et le rescoring après entrée.
+
+### B. Battle Planner communautaire — application partielle et ordre P1 puis P2
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e`, principalement `battle_planner_logic.js` et `battle_planner_ui.js`.
+
+- `performSwitch(state, side, targetSlot)` synchronise les PV/statut de l'actif sortant, remet ses boosts à zéro, clone le remplaçant, initialise ses boosts et met `turnsOnField=-1`, puis appelle `applyEntryHazards`.
+- Les hazards codés sont Stealth Rock (table de type simplifiée), Spikes (1/8, 1/6, 1/4), Toxic Spikes (poison/toxique et absorption Poison) et Sticky Web (-1 Vitesse). Le helper court-circuite tous les hazards si le Pokémon a Magic Guard ; il ne représente pas correctement tous les critères de terrain/groundedness et ne traite pas Heavy-Duty Boots. Ce n'est donc qu'une implémentation partielle.
+- Aucun dispatcher général d'effets switch-in n'est appelé par `performSwitch` : la présence des données de talents/objets ailleurs dans le dépôt ne prouve pas que Intimidate, Trace, Download, météo, terrains ou autres capacités sont déclenchés par ce chemin.
+- Dans `completeTurn`, le remplacement P1 est appliqué à `newState` avant le remplacement P2. Le second appel reçoit donc l'objet d'état déjà muté par le premier : le premier entrant est présent lorsque le second est chargé. Mais le code ne relance pas une sélection Post-KO complète entre ces deux appels et n'applique pas un dispatcher général de capacités d'entrée.
+- Si P1 et P2 doivent tous deux être remplacés, l'interface recueille le choix P1 puis demande/prédit le choix P2 ; le calcul de prédiction P2 reçoit `newState` avant que `completeTurn` ait appliqué le remplacement P1. Il faut donc distinguer l'ordre de collecte/prédiction des choix (P1 puis prédiction P2 sur l'état antérieur au switch P1) de l'ordre d'application final (P1 puis P2 sur l'état partagé).
+- Le modèle ne représente qu'un actif par camp ; il ne permet pas de conclure sur deux entrants alliés, deux slots vacants ou des doubles remplacements multi-slot.
+
+**Statut : SECONDARY_IMPLEMENTATION / PARTIAL_ENTRY_HAZARDS / NO_GENERAL_SWITCH_IN_DISPATCHER / MONO_ACTIVE.** Le planner n'est ni un oracle doubles ni une preuve Run & Bun. Analyse statique ; tests non exécutés.
+
+### C. Pokémon Showdown Gen 9 — hazards et capacités dans l'événement SwitchIn
+
+Révision indépendante épinglée : `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`, principalement `sim/battle-actions.ts`, `sim/battle-queue.ts`, `sim/battle.ts`, `data/moves.ts` et `data/abilities.ts`.
+
+- En Gen 9, `switchIn` installe le nouveau Pokémon dans son emplacement, initialise les états d'effet et déclenche `BeforeSwitchIn`, puis insère une action `runSwitch`. L'appel direct `EntryHazard` dans `switchIn` est limité aux générations 1–4 ; en Gen 9, les hazards sont des side conditions dont les handlers `onSwitchIn` sont collectés pendant l'événement `SwitchIn`.
+- Les handlers des hazards sont dans les conditions de Stealth Rock, Spikes, Toxic Spikes et Sticky Web de `data/moves.ts`. Les règles incluent notamment Heavy-Duty Boots, groundedness, types, immunités, couches et absorption des Toxic Spikes par un entrant Poison au sol. Ce traitement est distinct du choix tactique du remplaçant.
+- `runSwitch` collecte les actions `runSwitch` consécutives déjà en tête de file, récupère les actifs présents, les trie par vitesse et établit `speedOrder`, puis appelle `fieldEvent('SwitchIn', switchersIn)`. Si plusieurs entrants sont dans le même lot, leurs handlers sont donc agrégés dans un événement commun ; l'ordre des handlers switch-in utilise la vitesse et la position des Pokémon.
+- Le tri des événements attribue par défaut le sous-ordre 4 aux side conditions, 5 aux effets de terrain, 7 aux capacités et 8 aux objets. Les hazards (side conditions) passent donc avant les handlers d'Ability/Item lorsque ces handlers partagent le même événement, sauf priorité/sous-ordre explicitement spécialisé. Les hazards ayant égalité de vitesse/priorité/sous-ordre utilisent aussi l'ordre de création de l'effet (`effectOrder`).
+- Pour les événements `SwitchIn`, les vitesses des Pokémon actifs sont préparées avant les handlers et ne sont pas recalculées entre chaque handler. Le code ajoute une fraction liée à `speedOrder` afin de départager les entrants à vitesse égale de façon stable dans l'événement.
+- Pour les capacités/objets qui n'ont pas de handler `onSwitchIn` dédié, `getCallback` utilise leur `onStart` comme callback de SwitchIn. C'est notamment le chemin utilisé par Download dans les données Gen 9 ; Download compare en doubles les totaux Défense et Défense Spéciale des Pokémon adverses présents au moment de son activation. Intimidate, Trace et plusieurs capacités météorologiques sont également des effets d'entrée ; leurs conditions et priorités propres restent à respecter.
+- **Ordre des remplacements ordinaires en cours de tour :** la file attribue l'ordre 103 à l'action `switch` et 101 à `runSwitch`. Comme `switchIn` insère `runSwitch` pendant le traitement du switch, ce traitement d'entrée est prioritaire sur les actions `switch` ordinaires restantes dans la file. Cela implique qu'un remplacement ordinaire peut résoudre ses effets d'entrée avant le switch ordinaire suivant. En revanche, lorsque plusieurs actions `runSwitch` sont déjà contiguës, `runSwitch` les regroupe dans un même lot. Il faut donc distinguer les remplacements ordinaires successifs d'un lot d'entrées déjà contiguës ; ne pas supposer que tous les remplacements multi-slot partagent automatiquement un seul événement SwitchIn.
+- Conséquence tactique : un entrant dont les effets sont résolus avant l'arrivée du prochain remplaçant peut modifier l'état vu par les effets du prochain entrant (ex. un changement de météo persistant, ou une baisse d'Attaque appliquée aux adversaires déjà actifs). Le second entrant n'est pas rétroactivement présent pour les effets du premier événement. Si plusieurs entrants sont dans le même lot, ils sont tous présents lors de l'événement partagé et l'ordre de vitesse des handlers devient déterminant.
+- Ce scheduler moteur ne prouve pas que l'IA rescrore les actions restantes. Le tri, l'application des hazards, les capacités d'entrée, le retargeting et la nouvelle sélection stratégique restent des responsabilités distinctes.
+
+**Limite :** Showdown Gen 9 est une référence indépendante d'ordonnancement et d'effets ; ce n'est pas une preuve du comportement Run & Bun ni la spécification runtime déjà validée de Sunset Arise.
+
+### D. Comparaison
+
+| Question | Run & Bun 1.07 | Battle Planner secondaire | Showdown Gen 9 |
+|---|---|---|---|
+| Barème de sélection du remplaçant | Oui, feuille Post-KO | Oui, simplifié | Hors périmètre du moteur |
+| Hazards appliqués à l'entrée | Runtime UNKNOWN | Partiels | Handlers SwitchIn Gen 9 |
+| Capacités/objets généraux à l'entrée | UNKNOWN dans le chemin Post-KO | Pas de dispatcher général | Événement SwitchIn ordonné |
+| Plusieurs entrants visibles dans un même événement | UNKNOWN | Non représentés | Oui si actions runSwitch contiguës |
+| Ordre des entrants ordinaires successifs | UNKNOWN | Application finale P1 puis P2 | switch (103) puis runSwitch (101) inséré avant les switchs restants |
+| État du premier entrant visible au second | UNKNOWN | Oui à l'application ; non dans la prédiction P2 préalable | Selon lot/scheduler : oui si le premier événement s'est déjà résolu |
+| Rescoring IA après effets d'entrée | UNKNOWN | Non démontré | Non impliqué par le moteur |
+
+### E. Contrat de conception pour Sunset Arise
+
+1. Séparer le **choix du remplaçant** (politique IA), l'**installation dans le slot**, les **hazards**, les **handlers SwitchIn** et la **reprise/éventuelle nouvelle décision**.
+2. Appliquer une fois les hazards de chaque entrant selon les règles autoritatives : terrain, Boots, Magic Guard, immunités, couches, absorption Toxic Spikes, dégâts/KO et Sticky Web.
+3. Définir explicitement si les remplacements d'une même requête forment un lot atomique ou sont résolus séquentiellement. Ne pas choisir implicitement l'un des modèles.
+4. Si les entrées sont séquentielles, le deuxième entrant doit voir l'état réellement produit par le premier (météo, terrain, boosts/statuts, effets de capacité/objet, hazards éventuellement retirés), et non un état théorique calculé avant le premier switch.
+5. Si les entrées sont groupées, définir la collecte des handlers, leur ordre de priorité/sous-ordre/vitesse, et les interactions entre entrants présents simultanément.
+6. Résoudre les K.-O. provoqués par hazards avant de continuer les handlers qui ne peuvent plus s'appliquer ; tracer les handlers ignorés et l'état du slot.
+7. Distinguer l'ordre des switchs, l'ordre des handlers d'entrée et l'ordre des prochaines actions. Une capacité qui modifie le terrain ou les statistiques ne doit pas déclencher automatiquement un rescoring si la politique IA ne le prévoit pas.
+8. Ne rescorrer les actions encore en attente qu'à un point explicite et documenté ; conserver sinon les actions valides déjà soumises, selon les règles du scheduler.
+9. Le profil fidèle et le profil inspiré doivent partager le même runtime d'entrée, mais peuvent appliquer des politiques de sélection différentes selon les décisions P1-11-A/B approuvées.
+
+### F. Probes runtime à conserver
+
+1. Stealth Rock + Spikes + Toxic Spikes + Sticky Web sur un entrant ; vérifier l'ordre, les cumuls, les arrondis, les immunités, Boots et Magic Guard.
+2. Entrant Poison au sol absorbant Toxic Spikes : vérifier si l'effet est appliqué avant ou après les autres hazards et si le retrait profite aux entrants suivants.
+3. Deux remplaçants d'un même camp : déterminer si le premier SwitchIn est résolu avant que le second quitte la réserve.
+4. Remplacements sur les deux camps : faire varier la vitesse des candidats et vérifier quel entrant est installé/activé en premier.
+5. Intimidate : deux entrants porteurs du talent ; vérifier les adversaires effectivement présents à chaque déclenchement, Substitute, immunités et talents de riposte.
+6. Download en doubles : vérifier quels adversaires sont comptés si un autre slot est encore en attente de remplacement.
+7. Trace : vérifier le talent copié, les capacités incompatibles et l'état disponible au moment du déclenchement.
+8. Drizzle/Drought et capacités analogues : vérifier si le changement météo du premier entrant modifie l'entrée et les handlers du suivant.
+9. Plusieurs capacités d'entrée de vitesses différentes ou égales : vérifier priorité, sous-ordre, vitesse et départage exact.
+10. Un entrant K.-O. par hazards : vérifier si ses capacités/objets d'entrée se déclenchent, sont ignorés ou partiellement résolus.
+11. Un entrant retire Toxic Spikes ; vérifier l'état de la side condition pour le second entrant selon le mode séquentiel ou groupé.
+12. Après tous les switch-ins, vérifier séparément la reprise de la file et l'existence (ou non) d'une nouvelle décision IA ; aucun rescoring implicite.
+
+### G. Conclusion IA2 et limites
+
+Run & Bun 1.07 permet de documenter le choix Post-KO, mais pas la résolution des effets d'entrée ni leur séquencement en doubles. Le Battle Planner applique quatre hazards de manière partielle et charge les remplaçants P1 puis P2 dans un état partagé, sans dispatcher les capacités d'entrée ; sa prédiction P2 est cependant calculée avant l'application du remplacement P1. Showdown Gen 9 distingue l'installation du Pokémon et l'événement SwitchIn : les hazards sont des handlers de side conditions, ordonnés avant les capacités/objets par sous-ordre par défaut ; les capacités sont ensuite ordonnées selon les métadonnées et la vitesse. La file peut résoudre un switch ordinaire et son runSwitch avant le switch ordinaire restant, tandis que les runSwitch contigus sont regroupés.
+
+Pour Sunset Arise, le point à arbitrer n'est donc pas seulement « quels hazards appliquer », mais **le caractère séquentiel ou groupé des entrées**, l'état visible par chaque handler et le point où une décision IA peut être reprise. **P1.11 reste ouverte : cette tranche est une analyse documentaire comparative, pas une validation runtime.**
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur scoring Post-KO / UNKNOWN sur résolution d'entrée ; Battle Planner = SECONDARY_IMPLEMENTATION / PARTIAL / MONO_ACTIVE ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
