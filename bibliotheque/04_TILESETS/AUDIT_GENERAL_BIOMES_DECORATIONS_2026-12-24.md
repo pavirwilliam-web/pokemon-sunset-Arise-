@@ -584,3 +584,10 @@ Les planches `ExteriorInvierno3.png` et `ExteriorInvierno4.png` ont été ouvert
 - Les originaux restent inchangés dans `assets/pokemon-z/world/Tilesets/` ; seuls les index documentaires ont été enrichis.
 
 **Étape suivante :** procéder à une extraction/lecture agrandie par zones des planches saisonnières, puis comparer les variantes avant de créer des références d'objets individuels. Ensuite reprendre les planches des biomes montagne, jungle et désert pour chercher les éléments spécifiques manquants.
+
+
+## Vérification visuelle — grottes Pokémon Z Cueva1 à Cueva4
+
+Les quatre fichiers `assets/pokemon-z/world/Tilesets/Cueva1.png` à `Cueva4.png` ont été ouverts individuellement dans ce passage. Ils confirment des planches composites de composants souterrains : sols et bordures, parois rocheuses, éléments de structure, petits objets et variantes de palettes. Cueva1/Cueva2/Cueva4 sont des ressources de grotte rocheuse générique ; Cueva3 se distingue par ses tons bleu-cyan et ses composants lumineux, ce qui en fait une candidate de caverne spéciale/cristalline. L'aperçu ne permet pas de confirmer une grotte sous-marine complète ni d'identifier chaque sprite isolé.
+
+**Classement :** conserver les quatre planches dans `environnements/grottes/`, avec Cueva3 en sous-catégorie spéciale à examiner. Elles ne sont pas ajoutées aux cinq biomes extérieurs et ne constituent pas quatre biomes distincts. Le dépouillement par composants reste à faire ; aucune extraction ni modification des originaux n'a été effectuée.
