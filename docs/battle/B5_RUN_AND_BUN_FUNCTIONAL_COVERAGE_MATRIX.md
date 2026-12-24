@@ -4729,3 +4729,65 @@ Révision de référence épinglée : `smogon/pokemon-showdown` `afbe26a9c78cc28
 - Probes futures : (a) menace prioritaire létale / non létale ; (b) attaque de contact face à Unseen Fist ; (c) Feint et move `breaksProtect` ; (d) Protect répété ; (e) capacité bloquant la priorité ; (f) résiduels létaux après Protect ; (g) protection d'un actif en double et attaque spread. Aucune probe runtime exécutée dans cette tranche.
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur score Protect et filtre résiduel / UNKNOWN sur prévision des attaques entrantes ; Battle Planner = SECONDARY_IMPLEMENTATION / HEURISTIC_PROTECT_SCORE / DOUBLES_TODO ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.81 — Protections, priorité, bypass et anticipation d'une menace adverse (tranche 49)
+
+**Question étudiée :** la décision IA « attaquer / protéger / switcher » repose-t-elle sur une anticipation probabiliste des actions adverses, ou sur des indicateurs statiques de menace ? Il faut séparer le score d'une action défensive de sa légalité et de la résolution moteur.
+
+### A. Run & Bun 1.07 — preuves primaires disponibles
+
+- Le guide documenté donne à Protect une base de **+6**. La transcription détaillée contrôlée indique : **-2** si l'IA subit Poison, Burn, Curse, Infatuation, Perish Song, Leech Seed ou Yawn ; **+1** si le Pokémon joueur subit l'un de ces effets ; **-1** au premier tour de présence de l'IA en combat simple.
+- Protect est dissuadé à **-20** si les dégâts secondaires attendus après sa résolution (météo, statut, etc.) mettent l'IA K.-O. Si Protect a été utilisé au tour précédent, une branche de refus de **50 %** applique -20 ; s'il a été utilisé pendant les deux tours précédents, la branche documentée refuse Protect à -20.
+- King's Shield est présenté comme équivalent à Protect pour le scoring IA, sans score distinct dans la transcription vérifiée. Ne pas étendre cette équivalence mécanique à toutes les générations/effets propres de King's Shield.
+- Une observation de combat double Clifford/Macey attribue apparemment +8 supplémentaire à Protect de Passimian selon Receiver/Huge Power du partenaire. La source formule cela comme une observation incertaine ; ce n'est pas une règle générale.
+- **Limite décisive :** ces éléments documentent une branche de scoring et des filtres d'utilité. Ils ne prouvent pas une distribution des choix adverses, une anticipation de leur action future, une probabilité de toucher entrante, ni une politique complète de choix entre Protect, attaque et switch. Le runtime exact de cette décision reste **UNKNOWN**.
+
+### B. Battle Planner communautaire — implémentation secondaire épinglée
+
+Source : `SynchEleven/rnb-calc-ultimate`, commit `830b4c1f807299f25f7d8d88ed6f393e099e236e`, fichier `calc/src/ai.ts`.
+
+- Le chemin calcule `playerHighestRoll` en parcourant les dégâts pré-calculés des mouvements du joueur et retient le maximum. Il en déduit `aiDeadToPlayer` en comparant ce maximum aux PV actuels, avec exceptions Sturdy/Focus Sash au maximum de PV. Il calcule aussi des seuils deux/trois coups.
+- Cette menace est un **maximum de dégâts statique** fondé sur les mouvements fournis au calculateur ; ce n'est pas une distribution de sélection adverse, un choix d'action anticipé ou une simulation de tour adversaire.
+- Le scorer Protect/King's Shield/Spiky Shield/Baneful Bunker/Detect commence à +6 ; -20 si l'IA est K.-O. par dégâts secondaires ou a protégé pendant les deux tours précédents ; -2 pour le désincitatif ou Burn/Poison/Toxic de l'IA ; +1 pour l'incitatif ou Burn/Poison/Toxic du joueur ; -1 au premier tour de présence. Si Protect a été utilisé au tour précédent, il ajoute une branche -20 à 50 %.
+- Le code contient explicitement `TODO: doubles update` pour la pénalité de premier tour. Ce fichier ne démontre donc pas une politique doubles complète. Il ne suffit pas non plus à établir que le planner communautaire entier est exhaustif.
+- Le même fichier donne +11 à certaines attaques prioritaires de l'IA quand elle est plus lente et considérée K.-O. par le joueur. C'est un ajustement du score de **l'attaque de l'IA**, pas une prévision complète de la sélection adverse.
+- **Conclusion secondaire :** heuristique de menace entrante fondée sur un maximum de dégâts connu + scoring défensif statique ; pas de preuve d'un moteur de prédiction des actions adverses.
+
+### C. Pokémon Showdown Gen 9 — référence mécanique indépendante
+
+Source épinglée : `smogon/pokemon-showdown`, commit `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`.
+
+- Protect et King's Shield sont des mouvements de priorité **+4** et des mouvements de stall. Leur préparation appelle `StallMove`; la volatile `stall` commence avec un compteur 3 et les succès répétés multiplient ce compteur par 3. Le contrôle moteur devient donc probabiliste selon l'historique : première tentative garantie dans ce chemin, puis probabilités successives 1/3, 1/9, etc. Cette mécanique n'est pas le même objet que les branches de score Run & Bun.
+- La volatile Protect dure un tour et intercepte les attaques dans son handler `onTryHit`, avec un contrôle explicite `checkMoveBypassesProtect`. King's Shield possède son propre handler et son propre ensemble d'effets.
+- Le pipeline Gen 9 de résolution de coup inspecté passe par l'événement TryHit (qui inclut Protect), puis immunités de type, immunités propres au mouvement, précision, rupture des protections et boucle des coups. La protection est donc un contrôle moteur, distinct du calcul de dégâts et du scoring IA.
+- Feint est priorité **+2** et porte `breaksProtect`. Hyperspace Fury, Hyperspace Hole, Shadow Force et Phantom Force ont également `breaksProtect` dans les données examinées. Le handler de rupture retire les volatiles Protect/King's Shield/Spiky Shield/Baneful Bunker/Obstruct/Silk Trap/Burning Bulwark ; Feint a une annonce dédiée. Ne pas réduire le bypass à une seule capacité ou à un seul move.
+- Les mouvements Z/Max et les talents de bypass suivent des branches spécifiques dans le moteur ; les dommages partiels de bypass ne doivent pas être assimilés à une protection totale ni à une attaque ordinaire. Les flags et exceptions doivent être validés par génération et format.
+- Les priorités de mouvement, l'ordre d'action effectif et la prédiction IA sont trois choses distinctes. Le moteur résout les choix soumis ; cette lecture statique ne prouve pas qu'il prédit le choix adverse.
+
+### D. Contrat de conception Sunset Arise
+
+1. Maintenir trois composants séparés : `incomingThreatAssessment` (menaces possibles et estimation), `defensiveMoveEligibility` (protection réellement légale/activable), et `defensiveMoveScore` (utilité tactique).
+2. Le profil fidèle ne doit pas recevoir une anticipation adverse non démontrée par une source Run & Bun. Toute information disponible (moves révélés, dégâts max estimés, historique, statut, vitesse, priorité) doit être explicitement identifiée.
+3. Si Sunset Arise adopte une prévision, représenter une distribution `incomingMoveDistribution` avec ses sources et pondérations ; ne pas la remplacer par un simple `playerHighestRoll`. Séparer menace maximale, dégâts attendus, probabilité de K.-O. et probabilité globale de sélection adverse.
+4. Vérifier avant score : état/historique de stall, restrictions de move, possibilité réelle de bloquer la cible, attaques bypass, capacités/objets, terrain, format, dégâts résiduels après protection et K.-O. éventuel.
+5. Le moteur doit appliquer priorité, ordre d'action, interception Protect, bypass/rupture et effets propres au move. Le scorer ne doit pas réimplémenter ni contredire ces règles.
+6. Garder Protect, King's Shield et les autres protections comme profils d'effets distincts, même si Run & Bun les regroupe dans son score.
+7. Le switch est une troisième décision, pas un synonyme de protection : comparer son filtre légal, le risque d'entrée (hazards/effets d'entrée), le remplaçant et le coût d'abandon de l'actif.
+8. Ajouter des probes : Protect première utilisation/répétitions ; dégâts résiduels létaux ; attaque priorité + bypass ; Feint ; attaque Z/Max ; Unseen Fist et autres bypass applicables ; King's Shield et contact ; cible simple/double ; choix adverses inconnus vs révélés ; K.-O. de l'actif et switch sûr.
+9. Toute décision d'architecture entre les deux profils de difficulté reste soumise aux arbitrages propriétaires B5-DEC ; aucune règle nouvelle n'est adoptée par cette tranche.
+
+### E. Statuts et conclusion IA2
+
+| Couche | Résultat |
+|---|---|
+| Run & Bun 1.07 — score Protect | SOURCE_VERIFIED pour les branches transcrites |
+| Run & Bun — anticipation complète de l'action adverse | UNKNOWN |
+| Battle Planner — menace entrante | Maximum de dégâts statique ; SECONDARY_IMPLEMENTATION |
+| Battle Planner — doubles | Limite explicitement signalée ; non validé |
+| Showdown Gen 9 — protection/priorité/bypass | Référence mécanique statique, pas un oracle IA |
+| Sunset Arise — runtime/tests | NON TESTÉ |
+
+**Conclusion :** la preuve la plus solide disponible décrit un score Protect conditionné par l'état et l'historique, ainsi qu'un filtre contre le K.-O. résiduel. Le calculateur communautaire ajoute une estimation de menace par dégâts maximaux, mais ne démontre pas une prédiction de l'action adverse. Showdown apporte la référence de légalité et de résolution des protections, priorités et bypass ; il ne tranche pas la politique IA Run & Bun. La décision « attaquer / protéger / switcher » complète demeure donc à spécifier sans inventer un oracle adverse.
+
+**Limites de tranche :** analyse statique des sources épinglées ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
