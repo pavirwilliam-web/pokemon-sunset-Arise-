@@ -250,25 +250,40 @@ payload={
 lines=["# Dossiers de jouabilité — 28 espèces personnalisées","",
 f"- Pokémon Z : **{len(z_species)}/17 fiches produites**",
 f"- Paradoxes Re:Union DX : **{len(reunion)}/11 fiches produites**",
-"- Gigamax : **exclu**","",
-"## Pokémon Z — couverture extraite","",
-"| Espèce | Types | Stats | Talents | Capacités niveau | CT compatibles |","|---|---|---:|---:|---:|---:|"]
+"- Gigamax : **exclu**",
+f"- Métadonnées capture/croissance/élevage/EV/Pokédex : **{sum(1 for x in z_species+reunion if x['coverage'].get('capture_growth_breeding')=='extracted' and x['coverage'].get('ev_yield')=='extracted' and x['coverage'].get('pokedex_metadata')=='extracted')}/28 espèces complètes dans les sources**",
+f"- Origines évolutives Pokémon Z documentées : **{sum(1 for x in z_species if x.get('evolves_from'))}/17**",
+f"- Espèces Pokémon Z avec formes déclarées : **{sum(1 for x in z_species if x.get('declared_forms'))}**",
+"",
+"## Pokémon Z — données jouables extraites","",
+"| Espèce | Types | Talents | Capacités niveau | CT | Capture | Croissance | Groupes d'œufs | Évolue depuis | Formes |",
+"|---|---|---:|---:|---:|---|---|---|---|---|"]
 for x in z_species:
-    lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join([t for t in x['types'] if t])} | {'oui' if 'HP' in x['base_stats'] else 'à vérifier'} | {len(x['abilities'])+len(x['hidden_abilities'])} | {len(x['level_up_moves'])} | {x['tm_compatible_move_count']} |")
-lines += ["","## Paradoxes Re:Union DX — champs extraits / à mapper","",
-"| Espèce | Types | Stats de base | Talents | Apprentissage | Particularités |","|---|---|---|---|---|---|"]
+    meta=x["playability_metadata"]
+    origins=", ".join(y.get("from_display_name",y.get("from_internal_name","?")) for y in x.get("evolves_from",[])) or "—"
+    forms=", ".join(x.get("declared_forms",[])) or "—"
+    lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join([t for t in x['types'] if t])} | {len(x['abilities'])+len(x['hidden_abilities'])} | {len(x['level_up_moves'])} | {x['tm_compatible_move_count']} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {meta.get('growth_rate') or '—'} | {', '.join(meta.get('egg_groups') or []) or '—'} | {origins} | {forms} |")
+lines += ["","## Paradoxes Re:Union DX — données jouables extraites","",
+"| Espèce | Types | Stats | Talents | Capacités niveau | CT | Capacité personnalisée | Capture | Croissance | Élevage |",
+"|---|---|---:|---:|---:|---:|---|---:|---|---|"]
 for x in reunion:
-    lines.append(f"| {x['display_name'] or x['internal_name']} | {x['types'] or 'à mapper'} | {'extraites' if x['base_stats'] else 'à mapper'} | {len(x['abilities'])} | {'données brutes conservées' if x['learnset_fields'] else 'à mapper'} | EBDX: {'présent' if x['ebdx_records'] else 'à vérifier'} |")
-lines += ["","## Métadonnées nécessaires au fonctionnement Pokémon",
+    meta=x["playability_metadata"]
+    custom=", ".join(m.get("move","?") for m in x.get("custom_move_candidates",[])) or "—"
+    lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join(x['types'] or [])} | {'oui' if x['base_stats'] else 'à mapper'} | {len(x['abilities'])+len(x['raw_species_attributes'].get('hidden_abilities',[]))} | {len(x['raw_species_attributes'].get('moves') or [])} | {len(x['machine_compatibility_items'])} | {custom} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {meta.get('growth_rate') or '—'} | {', '.join(meta.get('egg_groups') or []) or '—'} |")
+lines += ["","## Contenu complet des fiches JSON",
 "",
-"- Les fiches JSON incluent maintenant, quand la source les fournit : croissance, expérience de base, rendement EV, taux de capture, amitié, ratio de genre, groupes d'œufs, pas d'éclosion, taille, poids, couleur, habitat, catégorie, entrée Pokédex et objets tenus.",
-"- Les valeurs absentes restent explicitement nulles ou signalées comme partielles ; aucune valeur standard n'est injectée.",
+"- Statistiques de base, types, talents normaux/cachés et descriptions source.",
+"- Capacités par niveau avec niveau d'apprentissage et définitions : type, catégorie, puissance, précision, PP, cible, priorité, chance d'effet, flags, code de fonction et description.",
+"- Capacités d'œuf, de tuteur et machine/CT ; compatibilités CT rapprochées des objets source quand disponibles.",
+"- Métadonnées de capture, croissance, expérience de base, EV, amitié, genre, groupes d'œufs, éclosion, dimensions, couleur, habitat, catégorie, Pokédex et objets tenus.",
+"- Évolutions entrantes et formes déclarées réconciliées avec le registre central ; état des sprites/icônes/overworld reporté depuis ce registre.",
+"- Données brutes Re:Union conservées pour permettre un audit ultérieur ; aucun champ source n'est remplacé par une supposition.",
 "",
-"## Contrôles restant à effectuer","",
-"- Relier les identifiants de talents et capacités aux définitions exactes, puis inspecter les scripts/callbacks qui implémentent leurs effets.",
-"- Confirmer quelles capacités personnalisées sont réellement signature (et non simplement rares ou exclusives dans le learnset).",
-"- Mapper les compatibilités de CT vers les objets/numéros de CT et conserver les éventuelles CT personnalisées.",
-"- Vérifier formes, évolutions, capacités initiales, apprentissages par reproduction/tuteur et éventuels mouvements de forme.",
-"- Ne pas considérer ce dossier comme une intégration moteur : il s'agit de données de référence pour la bibliothèque."]
+"## Vérifications restantes avant intégration",
+"",
+"- Confirmer dans les scripts/callbacks les effets exécutés des talents personnalisés et des capacités à function_code spécifique ; les descriptions seules ne suffisent pas.",
+"- Vérifier les compatibilités CT par forme et les objets CT réellement actifs dans la version source de Re:Union.",
+"- Résoudre les éventuelles ressources graphiques manquantes et les formes qui ont des variantes de données.",
+"- Ces fiches constituent la référence de bibliothèque ; elles ne signifient pas que les espèces sont déjà intégrées au moteur."] 
 (OUT/"CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 print(f"Built playability dossiers: {len(z_species)} Pokémon Z + {len(reunion)} Re:Union Paradoxes.")
