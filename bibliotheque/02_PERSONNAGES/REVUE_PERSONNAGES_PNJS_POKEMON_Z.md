@@ -89,3 +89,15 @@ Aucun fichier source ni aucune copie physique n'a été supprimé ou remplacé.
 ## 7. Clôture de l'étape Personnages
 
 Décision du propriétaire : les personnages déjà trouvés et copiés suffisent pour passer à la suite. La récupération des protagonistes n'est pas une condition de sortie. Les **16 fichiers** de `characters/` sont donc acceptés dans la bibliothèque en l'état ; les **66 ressources** de `world/Characters/` restent dans les ressources de monde. Cette clôture ne prétend pas que tous les personnages du jeu source ont été retrouvés.
+
+## 7. Extraction ciblée supplémentaire — Graphics/Characters
+
+Une extraction ciblée de `Pokemon Z v2.19/Graphics/Characters` ajoute un lot distinct des 16/17 personnages nommés du dossier source racine :
+
+- 67 PNG présents dans le dossier ciblé.
+- 31 fichiers associés aux 17 Pokémon originaux (normaux, shiny, variantes Constellar et alias Auretosk) ; leur inventaire et leur validation sont référencés dans la catégorie `01_POKEMON`.
+- 36 fichiers de personnages humains : 30 feuilles de déplacement pour les deux protagonistes (course, vélo, surf, pêche et pêche en surf, avec trois variantes chacune) et six sprites de dresseurs `trchar000` à `trchar005`.
+- Les 36 fichiers humains ont été retrouvés dans les deux chemins de copie de la bibliothèque Personnages ; les empreintes SHA-1 GitHub correspondent à la source pour les 36 fichiers et les deux copies sont identiques.
+- Six variantes de plongée attendues ne sont pas présentes : `boy_dive_offset`, `girl_dive_offset`, `boy_dive_offset1`, `girl_dive_offset1`, `boy_dive_offset2`, `girl_dive_offset2`.
+
+Le statut est **récupéré et intégrité vérifiée**, mais pas encore **visuellement validé ou intégré**. Les suffixes de fichiers et les dimensions ne suffisent pas à établir le découpage des frames, les timings ou la correspondance exacte avec les contrôles du jeu cible. Voir [le rapport d'extraction ciblée](EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.md) et [les métadonnées des sprites Pokémon personnalisés](../01_POKEMON/CUSTOM_POKEMON_SPRITE_IMAGE_METADATA.md).
