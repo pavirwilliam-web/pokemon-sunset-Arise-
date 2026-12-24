@@ -804,3 +804,33 @@ Cette section sépare les ressources de scénario et de zones cachées des cinq 
 - `Crystal_tree_flowing_day_A/B.png`, `Crystal_tree_flowing_nite_A/B.png` et la famille `Crystal_park_water*` : réserve de forêt/eau magique cristalline, à documenter comme monde secondaire possible, pas comme jungle ou océan naturel.
 
 Ces ressources secondaires sont conservées dans l'inventaire afin de pouvoir être réutilisées dans le scénario, notamment pour des lieux secrets accessibles par des fissures dimensionnelles.
+
+
+
+## Inspection complémentaire — forêts hantées, cristaux et ambiances célestes
+
+### Forêt hantée / forêt sombre
+- `assets/reunion-dx/library/Graphics/Tilesets/haunted_woods_by_ekat99_deof84x-fullview2.png` a été réouverte en grand.
+- La planche montre une forêt dense aux palettes vert sombre et bleu-gris, des champignons rouges, troncs/souches, rochers, éléments de pierre et bâtiments en bois/pierre.
+- Classement confirmé : **forêt hantée/sombre**, thème secondaire autonome. Ne pas la confondre avec la forêt automnale ni avec la jungle tropicale.
+- Les carrés rouges quadrillés sont des emplacements transparents/repères de planche, pas des objets de décor.
+
+### Forêt cristalline et eau magique
+- `Crystal_tree_flowing_day_A.png` et `Crystal_tree_flowing_nite_A.png` ont été inspectés : feuillage/cimes cristallins verts en version jour et bleu-gris en version nuit.
+- Les variantes B de jour/nuit appartiennent à la même famille et restent à inventorier précisément.
+- `Crystal_park_water_A.png` et `Crystal_park_water_A_nite.png` : eau violette/bleutée avec reflets lumineux, en versions jour/nuit. Les familles B, C et D sont des variantes supplémentaires.
+- Classement : **zone magique/cristalline**, distincte de la jungle, du biome enneigé et de l'océan naturel.
+
+### Ambiances célestes, nuages et effets d'atmosphère
+- `Pokemon Autotile Clouds.png` : nuages stylisés clairs, motif répétitif.
+- `PokemonTowerAutoTileCloudsWater.png` : grande bande d'autotile combinant nuages clairs et surfaces d'eau bleues ; candidat d'environnement céleste/surnaturel, mais son usage exact en carte reste à vérifier.
+- `assets/pokemon-z/world/Fogs/002-Clouds01.png` : groupes de nuages sombres sur fond transparent, effet d'ambiance/overlay et non tileset de sol.
+- `assets/pokemon-z/world/Fogs/star.png` : éclat lumineux en forme d'étoile, effet graphique transparent.
+- Ces ressources peuvent servir à une zone céleste, un lieu suspendu ou une ambiance surnaturelle, sans confirmer à elles seules un monde complet dans le ciel.
+
+### Désert antique — deuxième variante
+- `Pokemon-Tilesets-Egypt001 (1).png` a été inspectée : palmiers isolés et en groupe, formations rocheuses, éléments de pierre et architecture/décor antique. Elle complète la variante `Pokemon-Tilesets-Egypt001.png`; ne pas déclarer les deux fichiers identiques sans comparaison binaire.
+- Classement : réserve désertique/antique et oasis construite. La présence de palmiers ne valide pas une jungle tropicale.
+
+### Marais — résultat négatif provisoire
+Le filtrage des noms dans les dossiers racine Tilesets, Autotiles et World n'a pas révélé de kit explicitement marécageux. Aucun ensemble cohérent de boue, roseaux, nénuphars et arbres noyés n'a été confirmé dans ce passage. Le dossier `environnements/marais/` reste ouvert comme réserve ; ce résultat ne prouve pas l'absence de ressources cachées dans des planches composites ou sous des noms génériques.
