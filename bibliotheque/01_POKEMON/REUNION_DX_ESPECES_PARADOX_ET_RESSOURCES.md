@@ -220,3 +220,13 @@ Le contrôle complet du dossier source `assets/reunion-dx/library/Graphics/` a r
 Ils restent dans l'archive source pour conserver l'intégrité de la bibliothèque Re:Union, mais **aucun des 228 fichiers n'est copié dans le miroir central Pokémon** (`bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/` : 0 fichier Gigamax).
 
 Le décodage de `species.dat` a aussi trouvé une forme officielle `SNORLAX_2`, affichée « Snorlax Gigamax ». Elle est exclue de la file des formes à examiner. Aucune forme ou ressource Gigamax ne doit être sélectionnée pour Sunset Arise.
+
+
+### Contrôle des relations d'évolution
+
+Le workflow a rapproché les champs `Evolutions` de tous les enregistrements :
+- **0 relation entrante** depuis un Pokémon officiel vers l'une des 94 espèces personnalisées Re:Union.
+- **1 relation sortante** depuis une entrée personnalisée : `GRAVELERLEADER` → `GOLEM`, méthode `Item`, objet `LINKINGCORD`.
+- Cette relation ne correspond pas à une nouvelle évolution d'un Pokémon officiel vers une espèce personnalisée ; elle décrit l'évolution sortante de l'entrée Graveler Leader.
+
+Les nouvelles évolutions de Pokémon existants sont donc confirmées dans les données PBS de Pokémon Z (17 relations), pas dans les relations d'évolution Re:Union examinées.
