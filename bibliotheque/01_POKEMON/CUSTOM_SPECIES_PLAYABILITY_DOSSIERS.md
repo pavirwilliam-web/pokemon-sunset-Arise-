@@ -11,7 +11,7 @@
 
 ## Pokémon Z — données jouables extraites
 
-| Espèce | Types | Talents | Capacités niveau | CT | Capture | Croissance | Groupes d'œufs | Évolue depuis | Formes |
+| Espèce | Types | Talents | Capacités niveau | CT | Capture source | Croissance | Groupes d'œufs | Évolue depuis | Formes |
 |---|---|---:|---:|---:|---|---|---|---|---|
 | Cefireon | FLYING | 2 | 16 | 20 | 45 | Medium | Field | Eevee | — |
 | Maidible | STEEL/FAIRY | 3 | 17 | 34 | 45 | Fast | Field, Fairy | Mawile | — |
@@ -31,9 +31,11 @@
 | Sudrasil | ROCK/GRASS | 3 | 23 | 0 | 65 | Medium | Mineral | Sudowoodo | — |
 | Auretosk | ELECTRIC/GHOST | 1 | 21 | 0 | 10 | Fast | Undiscovered | — | — |
 
+> Sudrasil et Auretosk ont 0 CT dans cette extraction parce qu'aucune ligne de compatibilité n'a été trouvée pour eux dans le PBS. Ce zéro décrit une lacune de source à vérifier, pas une preuve qu'ils ne peuvent apprendre aucune CT.
+
 ## Paradoxes Re:Union DX — données jouables extraites
 
-| Espèce | Types | Stats | Talents | Capacités niveau | CT | Capacité personnalisée | Capture | Croissance | Élevage |
+| Espèce | Types | Stats | Talents | Capacités niveau | CT | Capacité personnalisée | Capture source | Croissance | Élevage |
 |---|---|---:|---:|---:|---:|---|---:|---|---|
 | Souffle Miracle | DRAGON/FAIRY | oui | 2 | 24 | 49 | RUEE | 4 | Slow | Field |
 | Danse Mirage | ICE/FIRE | oui | 2 | 29 | 65 | TRAGEDIE | 4 | Slow | Fairy, Mineral |
@@ -46,6 +48,8 @@
 | Plasma-de-fer | ELECTRIC/GHOST | oui | 2 | 18 | 64 | OMBRE | 4 | Parabolic | Amorphous |
 | Assaut-de-fer | STEEL/FIGHTING | oui | 2 | 21 | 51 | ASSAUT | 4 | Slow | Field |
 | Canon-de-fer | WATER/STEEL | oui | 2 | 16 | 38 | ELITESHOOT | 4 | Medium | Water1, Dragon |
+
+**Règle Sunset Arise — Génome-de-fer :** il sera capturable dans Sunset Arise. Le taux source Re:Union DX de 0 reste conservé uniquement comme donnée du jeu d'origine ; le taux cible est à équilibrer et ne doit pas être réglé à 0.
 
 ## Re:Union DX — entrées Jubilee à examiner séparément
 
@@ -61,8 +65,6 @@
 | EXPX24 | EXP-X24 | FIRE/WATER | oui | 2 | 1 | 4 | extracted |
 | IRONFAREWELL | Éclat-de-fer | FAIRY/ELECTRIC | oui | 2 | 1 | 4 | extracted |
 | RONGEFUREUR | Ronge Fureur | NORMAL/GROUND | oui | 2 | 1 | 4 | extracted |
-
-**Règle Sunset Arise — Génome-de-fer :** il sera capturable dans Sunset Arise. Le taux source Re:Union DX de 0 reste conservé uniquement comme donnée du jeu d'origine ; le taux cible est à équilibrer et ne doit pas être réglé à 0.
 
 > Ces dix entrées proviennent du champ `additional_original_species` du manifeste graphique Re:Union. Les autres entrées de catégorie Jubilee sont exclues de cette liste de créations candidates et restent consignées séparément dans le JSON.
 
