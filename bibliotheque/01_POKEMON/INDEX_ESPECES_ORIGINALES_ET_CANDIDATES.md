@@ -1,0 +1,193 @@
+# Catalogue central — espèces originales et créations candidates
+
+Mise à jour : 24 décembre 2026
+
+Ce catalogue rapproche les espèces inédites de Pokémon Z et les créations relevées dans Re:Union DX. Il sert de liste de référence documentaire pour la bibliothèque Pokémon. Il ne signifie pas que ces espèces sont déjà intégrées au moteur.
+
+## Pokémon Z — 17 espèces originales confirmées par le PBS
+
+Le workflow d'indexation Pokémon Z compare les 1 018 entrées PBS à la référence officielle et retient 17 espèces originales. Les 70 fichiers battlers sont présents dans la bibliothèque centrale et leurs copies ont été contrôlées par SHA.
+
+- 899 — Cefireon (CEFIREON)
+- 900 — Maidible (MAIDIBLE)
+- 901 — Zippectre (ZIPPECTRE)
+- 902 — Soundow (SOUNDOW)
+- 996 — Cherrilier (CHERRILIER)
+- 997 — Royaleon (ROYALEON)
+- 998 — Gourmaus (GOURMAUS)
+- 1007 — Halcombate (HALCOMBATE)
+- 1008 — Serdupla (SERDUPLA)
+- 1009 — Zanghoul (ZANGHOUL)
+- 1010 — Freyjynx (FREYJYNX)
+- 1011 — Fobeto (FOBETO)
+- 1012 — Constellar (CONSTELLAR)
+- 1013 — Luvourne (LUVOURNE)
+- 1014 — Marolier (MAROLIER)
+- 1015 — Sudrasil (SUDRASIL)
+- 1018 — Auretosk (AURETOSK)
+
+Référence détaillée : `bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md` et `POKEMON_Z_EXCLUSIVES_INDEX.json`.
+
+Réserves déjà identifiées : Sudrasil n'a pas de battlers shiny ; Cherrilier et Gourmaus déclarent deux formes mais n'ont qu'un seul quadruplet de battlers ; Constellar a une seconde série distincte non nommée dans le PBS. Les icônes PC, empreintes et overworld des 17 espèces restent à rechercher dans les sources complètes.
+
+## Re:Union DX — 11 candidates Paradoxe selon l'union des deux données
+
+Les catégories de `species.dat` et les métadonnées `Battle Paradox Pokemon` de `pokemon.ebdx` ne coïncident pas totalement. L'union donne 11 candidates :
+
+- CRETEVELOCE
+- CROQUEVENIN
+- DANSEMIRAGE
+- FAUXDEFER
+- FORGE
+- GENOMEDEFER
+- IRONASSAULT
+- IRONSNIPER
+- PLASMADEFER
+- REGNECROC
+- SOUFFLEMIRACLE
+
+- 10 sont classées « Paradoxe » dans `species.dat`.
+- 9 créations personnalisées sont marquées par l'étiquette de combat « Battle Paradox Pokemon » dans `pokemon.ebdx`.
+- `GENOMEDEFER` et `IRONASSAULT` ont la catégorie Paradoxe dans les données d'espèce mais pas l'étiquette de combat repérée.
+- `IRONSNIPER` est classé « Dragon » dans les données d'espèce mais porte l'étiquette de combat Paradoxe.
+
+Couverture :
+- 9/11 ont face/dos normal + shiny.
+- 2/11 (`GENOMEDEFER`, `IRONASSAULT`) n'ont que face/dos normaux.
+- 9/11 ont une icône PC normale et un follower normal/shiny.
+- 0/11 n'a d'icône PC shiny distincte dans les chemins inspectés.
+- Aucune empreinte n'a été trouvée dans les dossiers contrôlés.
+
+## Re:Union DX — 10 créations de catégorie Jubilee
+
+- BOBINEDEFER — Bobine-de-fer
+- CLONEDEFER — Chaos-de-fer
+- COUVETERREUR — Couve Terreur
+- CRACHETOXINE — Crache Toxine
+- CROQUEVIE — Croque Vie
+- DENTDEFER — Dent-de-fer
+- ECHODEFER — Echo-de-fer
+- EXPX24 — EXP-X24
+- IRONFAREWELL — Éclat-de-fer
+- RONGEFUREUR — Ronge Fureur
+
+Couverture physique :
+- `IRONFAREWELL` possède face/dos normal, face/dos shiny, icône PC normale et follower normal/shiny (7 fichiers).
+- Les neuf autres n'ont qu'un battler face normal chacun.
+- Les 16 fichiers de ce lot ont été ajoutés à la bibliothèque centrale et vérifiés.
+
+## Autres espèces personnalisées et formes à examiner
+
+Le décodage de `species.dat` a relevé 94 espèces personnalisées distinctes après normalisation des alias Nidoran. Ce nombre ne doit pas être interprété comme 94 Pokémon supplémentaires à ajouter automatiquement au Pokédex : il comprend des entrées de crossover, des personnages et des formes spéciales.
+
+- 70 entrées de catégorie « Big Horn » : 70 entrées. Elles sont conservées comme candidats/entités de jeu à classifier ; plusieurs noms renvoient à des personnages de franchises externes.
+- Autres entrées hors catégories Paradoxe/Jubilee/Big Horn : 3 enregistrements à classifier.
+- Les formes non-base de Pokémon officiels sont gardées séparément : 644 enregistrements à comparer aux formes officielles, sans les compter comme nouvelles espèces.
+- Les alias internes de Nidoran femelle/mâle sont rattachés aux espèces officielles et exclus du décompte personnalisé.
+
+### Liste Big Horn conservée pour classification
+
+- AGATHION
+- AGIDO
+- ANDRAS
+- ARCHANGE
+- ARSENE
+- BASS
+- BATTY
+- BERITH
+- BICORN
+- BIGBRUTE
+- BILLY
+- BLINDSECT
+- BLOK
+- BLUEYES
+- CAVENRAGE
+- DASH
+- DEVILER
+- ELECMAN
+- ELEMPEROR
+- ELIGOR
+- FIREMAN
+- FLASHMAN
+- FROLION
+- GAIAA
+- GEANROC
+- GREGAR
+- HARPIE
+- HATHY
+- HEELNAVI
+- INCUBUS
+- JIGSAWRY
+- KAMOSHIDA
+- KANKRELAT
+- KELDO
+- KILLPLANT
+- KRABE
+- KRIS
+- LADJINN
+- LANCER
+- LUSTRIER
+- MAGECHAOS
+- MAGEOMBRE
+- MANDRAKE
+- MAUDRAGON
+- METTAUR
+- OBELISK
+- OMBRETTE
+- OSIRIS
+- PALADIN
+- PYROJACK
+- REDEYES
+- RENONCE
+- RUDINN
+- SCUTTLEST
+- SEIRARYU
+- SHADEMAN
+- SILKY
+- SPADASSIN
+- SPAMTONNEO
+- SPIKEY
+- SPOOKY
+- SUSIE
+- SWORDY
+- TARENTULE
+- THOUSANDRAGON
+- TRUMPY
+- ULTIMATE
+- WILLIAM
+- ZERA
+- ZOLGA
+
+### Autres entrées à classifier
+
+- DIALGAA — Temporal
+- GRAVELERLEADER — Rock
+- MEGAMAN — Temporal
+
+## Ressources Re:Union DX rangées dans la bibliothèque centrale
+
+Le manifeste `bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json` contient 86 fichiers.
+
+| Famille | Nombre |
+|---|---:|
+| Battlers EBDX | 53 |
+| Icônes PC normales | 10 |
+| Followers normal/shiny | 20 |
+| Sprites Characters supplémentaires | 3 |
+| **Total** | **86** |
+
+Vérification Git du 24 décembre 2026 : 86/86 fichiers du manifeste existent à la source et dans le miroir central avec le SHA Git attendu. Aucun fichier original n'a été modifié.
+
+## Règles de sélection
+
+- Les espèces Pokémon Z originales et les créations Re:Union identifiées ci-dessus restent dans la bibliothèque de candidats à intégrer au Pokédex de Sunset Arise.
+- Les entrées de crossover/personnages et les formes spéciales ne sont pas promues automatiquement comme nouvelles espèces.
+- Toute relation d'évolution doit provenir des données source ; ne pas en inventer.
+- Les sprites manquants doivent être recherchés dans les archives originales ou produits ultérieurement avec validation, jamais simulés par une simple copie de sprite normal.
+- Les formes Gigamax sont exclues du jeu et de tous les futurs catalogues de sélection.
+- La validation des dimensions, animations, empreintes, compatibilité des formats et intégration moteur reste à faire.
+
+## Workflows d'automatisation
+
+- Re:Union DX : `.github/workflows/audit-reunion-dx-custom-species.yml` — décode les données Ruby Marshal, compare les espèces à la référence officielle, indexe les catégories Paradoxe et les fichiers graphiques, puis publie les rapports.
+- Pokémon Z : `.github/workflows/index-pokemon-z-exclusives.yml` — indexe les 17 espèces originales, les battlers, les formes PBS et les évolutions déclarées.
