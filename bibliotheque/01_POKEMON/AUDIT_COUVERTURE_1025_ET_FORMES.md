@@ -184,9 +184,10 @@ Contrôle effectué directement sur les noms des fichiers PNG (blobs Git) dans l
 ### Interprétation prudente
 
 - Les quatre dossiers contiennent au moins un fichier pour chacun des identifiants de base 001–1025. Cela établit la présence des identifiants de base, pas la couverture de toutes les formes.
-- Les écarts portent surtout sur des noms suffixés `f` (variantes de sexe) et ne doivent pas être automatiquement qualifiés de sprites manquants : une ressource arrière peut éventuellement être commune à plusieurs variantes, mais cette équivalence n'a pas encore été validée visuellement ni par la nomenclature source.
-- Le cas `0718_03` est un nom de forme présent en face avant sans fichier de même nom dans le dossier arrière ; il doit rester signalé comme **association arrière de forme à vérifier**.
-- Les écarts shiny reproduisent les écarts de noms des familles normales. Les noms seuls ne prouvent ni l'absence d'une image équivalente, ni que l'image de base convient à la variante.
+- Les quatre sous-arborescences du dépôt ont exactement les mêmes SHA de tree Git que les quatre sous-arborescences de la révision source GameDataPacks épinglée. Le contrôle des noms dans la source confirme les mêmes volumes et les mêmes écarts : **l'import est fidèle à la source sur ces quatre dossiers** ; les différences ne sont pas dues à une perte pendant le transfert.
+- Les écarts portent surtout sur des noms suffixés `f` (variantes de sexe). La source elle-même ne fournit pas de paire de noms identiques pour ces cas. Une ressource arrière peut éventuellement être commune à plusieurs variantes, mais cette équivalence n'a pas encore été validée visuellement ni par la nomenclature source.
+- Le cas `0718_03` est présent dans le dossier avant mais absent du dossier arrière, également dans la source épinglée ; il doit rester signalé comme **association arrière de forme à vérifier**, et non comme erreur d'import.
+- Les écarts shiny reproduisent les écarts de noms des familles normales, à l'exception de `0718_03` qui n'a pas d'entrée shiny avant dédiée dans le dossier inspecté. Les noms seuls ne prouvent ni l'absence d'une image équivalente, ni que l'image de base convient à la variante.
 - Ce contrôle est un rapprochement de noms et de présence Git. Il ne valide pas les dimensions, le contenu visuel, l'orientation, les pixels, la correspondance exacte des formes, ni le rendu en jeu.
 
 ### Suite de l'audit
