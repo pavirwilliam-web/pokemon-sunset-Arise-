@@ -5,6 +5,9 @@ Emplacement réservé aux ressources de cette catégorie. Déposer uniquement le
 ## Revue Pokémon Z
 
 - [Revue des personnages, PNJ et sprites de monde Pokémon Z](REVUE_PERSONNAGES_PNJS_POKEMON_Z.md)
-- Les 16 ressources de `assets/pokemon-z/characters/` sont copiées sous `fichiers/pokemon-z-characters/`. L'étape Personnages est clôturée avec les 16 fichiers trouvés ; retrouver les protagonistes n'est pas bloquant.
+- Les 17 fichiers de premier niveau de `assets/pokemon-z/characters/` sont copiés sous `fichiers/pokemon-z-characters/` (17/17, SHA concordants).
+- L'extraction ciblée `Graphics/Characters` contient 67 PNG : 31 candidats de sprites Pokémon, référencés dans `01_POKEMON`, et 36 ressources de protagonistes/dresseurs, déjà présentes dans deux chemins de la bibliothèque Personnages. Les 36/36 correspondent à la source par SHA-256 ; les deux copies de bibliothèque sont elles-mêmes identiques.
+- Les 36 ressources protagonistes se répartissent en 30 fichiers de déplacement (marche/course, vélo, surf, pêche et pêche en surf, deux genres × trois poses) et six sprites `trchar000` à `trchar005`. Les six variantes de plongée attendues restent absentes.
+- [Bilan détaillé de l'extraction ciblée](EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.md). Les ressources sont récupérées, mais leur validation visuelle et leur compatibilité avec le jeu cible ne sont pas acquises.
 
 - [Recherche des données source Pokémon Z (cartes, événements et graphismes référencés)](RECHERCHE_DONNEES_SOURCE_POKEMON_Z.md)
