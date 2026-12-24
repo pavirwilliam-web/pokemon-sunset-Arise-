@@ -11,7 +11,9 @@
     "reunion_paradox_species": 11,
     "total_custom_species": 28,
     "pokemon_z_species_with_missing_battle_sprites": 1,
-    "reunion_paradox_with_missing_categories": 11
+    "reunion_paradox_with_missing_categories": 11,
+    "pokemon_z_evolution_relationships": 17,
+    "pokemon_z_species_with_multiple_declared_forms": 2
   },
   "source_reports": [
     "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json",
@@ -1256,7 +1258,15 @@
       "pokemon_z_id": 899,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 133,
+          "from_internal_name": "EEVEE",
+          "from_display_name": "Eevee",
+          "method": "Item",
+          "parameter": "PLUMAEOLICA"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1323,7 +1333,15 @@
         "Sunshine Form"
       ],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 421,
+          "from_internal_name": "CHERRIM",
+          "from_display_name": "Cherrim",
+          "method": "Level",
+          "parameter": "32"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1387,7 +1405,22 @@
       "pokemon_z_id": 1012,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 337,
+          "from_internal_name": "LUNATONE",
+          "from_display_name": "Lunatone",
+          "method": "HasInParty",
+          "parameter": "SOLROCK"
+        },
+        {
+          "from_species_id": 338,
+          "from_internal_name": "SOLROCK",
+          "from_display_name": "Solrock",
+          "method": "HasInParty",
+          "parameter": "LUNATONE"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1477,7 +1510,15 @@
       "pokemon_z_id": 1011,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 97,
+          "from_internal_name": "HYPNO",
+          "from_display_name": "Hypno",
+          "method": "Level",
+          "parameter": "65"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1541,7 +1582,15 @@
       "pokemon_z_id": 1010,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 124,
+          "from_internal_name": "JYNX",
+          "from_display_name": "Jynx",
+          "method": "Level",
+          "parameter": "65"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1608,7 +1657,15 @@
         "Familia de tres"
       ],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 947,
+          "from_internal_name": "MAUSHOLD",
+          "from_display_name": "Maushold",
+          "method": "Level",
+          "parameter": "38"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1673,7 +1730,15 @@
       "pokemon_z_id": 1007,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 701,
+          "from_internal_name": "HAWLUCHA",
+          "from_display_name": "Hawlucha",
+          "method": "Level",
+          "parameter": "55"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1737,7 +1802,15 @@
       "pokemon_z_id": 1013,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 370,
+          "from_internal_name": "LUVDISC",
+          "from_display_name": "Luvdisc",
+          "method": "Level",
+          "parameter": "60"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1801,7 +1874,15 @@
       "pokemon_z_id": 900,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 303,
+          "from_internal_name": "MAWILE",
+          "from_display_name": "Mawile",
+          "method": "Level",
+          "parameter": "45"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1865,7 +1946,15 @@
       "pokemon_z_id": 1014,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 105,
+          "from_internal_name": "MAROWAK",
+          "from_display_name": "Marowak",
+          "method": "Level",
+          "parameter": "65"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1928,7 +2017,15 @@
       "pokemon_z_id": 997,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 133,
+          "from_internal_name": "EEVEE",
+          "from_display_name": "Eevee",
+          "method": "Item",
+          "parameter": "PELUCAREGIA"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -1992,7 +2089,15 @@
       "pokemon_z_id": 1008,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 336,
+          "from_internal_name": "SEVIPER",
+          "from_display_name": "Seviper",
+          "method": "Level",
+          "parameter": "52"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -2056,7 +2161,15 @@
       "pokemon_z_id": 902,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 531,
+          "from_internal_name": "AUDINO",
+          "from_display_name": "Audino",
+          "method": "Level",
+          "parameter": "40"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -2121,7 +2234,15 @@
       "pokemon_z_id": 1015,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 185,
+          "from_internal_name": "SUDOWOODO",
+          "from_display_name": "Sudowoodo",
+          "method": "Level",
+          "parameter": "70"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -2177,7 +2298,15 @@
       "pokemon_z_id": 1009,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 335,
+          "from_internal_name": "ZANGOOSE",
+          "from_display_name": "Zangoose",
+          "method": "Level",
+          "parameter": "52"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
@@ -2240,7 +2369,15 @@
       "pokemon_z_id": 901,
       "forms_declared": [],
       "evolution_data": "",
-      "evolves_from": [],
+      "evolves_from": [
+        {
+          "from_species_id": 354,
+          "from_internal_name": "BANETTE",
+          "from_display_name": "Banette",
+          "method": "Level",
+          "parameter": "40"
+        }
+      ],
       "battle_sprites": {
         "front_normal": true,
         "back_normal": true,
