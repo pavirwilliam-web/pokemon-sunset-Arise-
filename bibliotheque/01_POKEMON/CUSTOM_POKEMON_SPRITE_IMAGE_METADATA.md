@@ -16,6 +16,10 @@ Contrôle technique des en-têtes PNG et de l’intégrité des copies source/bi
 
 - 1152x96, 128x64, 1728x96, 256x256, 3456x192, 96x96
 
+### ReUnion Jubilee review
+
+- 1152x96, 128x64, 1296x48, 1728x96, 2016x96, 256x256, 384x384
+
 ## Points à vérifier visuellement
 
 - Pokémon Z — Cherrilier et Gourmaus déclarent chacun deux formes PBS, mais une seule série de quatre battlers est indexée pour chaque espèce.
