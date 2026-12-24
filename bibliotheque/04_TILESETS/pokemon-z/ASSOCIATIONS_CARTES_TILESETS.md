@@ -596,3 +596,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 370 | Chateau Lanto | 32 | À confirmer dans la table source |
 
 **Note de lecture :** les 20 fichiers Map351–Map370 ont livré un champ `@tileset_id` interprétable. Nouveaux IDs rencontrés : 32, 33, 35 et 36. Les IDs 2, 3 et 16 sont associés à des atlas déjà identifiés. Les IDs 32, 33, 35 et 36 restent sans nom d'atlas confirmé; les noms des cartes sont conservés tels qu'extraits de `MapInfos.rxdata`.
+
+
+## Extension du relevé — cartes 371 à 390
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 371 | Gruta Helada | 32 | À confirmer dans la table source |
+| 372 | Pesadilla del Circo | 32 | À confirmer dans la table source |
+| 373 | EpÃ­logo | 36 | À confirmer dans la table source |
+| 374 | Catacumbas Meridionales | 38 | À confirmer dans la table source |
+| 375 | CafÃ© Concordia | 39 | À confirmer dans la table source |
+| 376 | PrisiÃ³n del Olvido | 37 | À confirmer dans la table source |
+| 377 | Ilusiones 3 | 38 | À confirmer dans la table source |
+| 378 | Pueblo BodegÃ³n | 38 | À confirmer dans la table source |
+| 379 | Casa | 38 | À confirmer dans la table source |
+| 380 | EstaciÃ³n Luminalia | 38 | À confirmer dans la table source |
+| 381 | EpÃ­logo 2 | 37 | À confirmer dans la table source |
+| 382 | GuarderÃ­a PokÃ©mon | 37 | À confirmer dans la table source |
+| 383 | CafÃ© Can Can | 38 | À confirmer dans la table source |
+| 384 | Ciudad Fractal | 32 | À confirmer dans la table source |
+| 385 | Guarida Team Flare | 38 | À confirmer dans la table source |
+| 386 | Centro PokÃ©mon | 38 | À confirmer dans la table source |
+| 387 | Gruta Helada | 32 | À confirmer dans la table source |
+| 388 | Ruta 24 | 32 | À confirmer dans la table source |
+| 389 | EpÃ­logo 3 | 38 | À confirmer dans la table source |
+| 390 | Casa | 38 | À confirmer dans la table source |
+
+**Note de lecture :** les 20 fichiers Map371–Map390 ont livré un champ `@tileset_id` interprétable. Nouveaux IDs rencontrés : 37, 38 et 39. Les IDs 32 et 36 réapparaissent. Aucun nom d'atlas n'est attribué aux IDs 32 et supérieurs sans confirmation dans la table source. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`.
