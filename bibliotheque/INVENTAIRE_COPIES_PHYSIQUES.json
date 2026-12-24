@@ -1,7 +1,7 @@
 {
   "purpose": "Copies physiques des ressources intégrées. Les originaux assets/ restent canoniques. Les ressources Royal de combat exclues sont archivées et explicitement classées.",
   "mapping_version": 3,
-  "copied_file_count": 32902,
+  "copied_file_count": 32911,
   "missing_source_roots": [
     "assets/reunion-dx/staging/02_PERSONNAGES_PNJ",
     "assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS"
@@ -72976,6 +72976,41 @@
       "classification": "standard"
     },
     {
+      "source": "assets/tilesets/environment/candidates/hoenn-atlas/GEN III TILESET.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/hoenn-atlas/GEN III TILESET.png",
+      "size_bytes": 390144,
+      "sha256": "21920c252ff4be431a758cc8f0cabe4a2a40e342555bd5e0ad8b80d083f4e74f",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/hoenn-atlas/hoenn inner.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/hoenn-atlas/hoenn inner.png",
+      "size_bytes": 308656,
+      "sha256": "88ba7a4478e2170d083d20ced81514fb6ec4be9f01ee71ab8ac1c7daf8f301d4",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/hoenn-atlas/hoenn_2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/hoenn-atlas/hoenn_2.png",
+      "size_bytes": 552435,
+      "sha256": "f83e398e821639de016b0cc8d10a409c2a74951ed08358fe8fdf3f920f8b54e1",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/hoenn-atlas/hoenn_tiles.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/hoenn-atlas/hoenn_tiles.png",
+      "size_bytes": 563985,
+      "sha256": "f5203372e6de9c92bd258bf8f00cd5138783fbce98fc004ad474bc1290bdab64",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/island/ilelointaine.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/island/ilelointaine.png",
+      "size_bytes": 189269,
+      "sha256": "b4d1800c848d66e1e251ac876561d5ebbd80b75a76593cc05d310337ebc78606",
+      "classification": "standard"
+    },
+    {
       "source": "assets/tilesets/environment/cc0/puny-trees/puny-trees-tileset.png",
       "library_path": "bibliotheque/04_TILESETS/fichiers/environment/cc0/puny-trees/puny-trees-tileset.png",
       "size_bytes": 1665,
@@ -72997,10 +73032,38 @@
       "classification": "standard"
     },
     {
+      "source": "assets/tilesets/interiors/arena/getho_cave.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/interiors/arena/getho_cave.png",
+      "size_bytes": 41358,
+      "sha256": "3638fb9189deb41dfa88111cb363e084240261a5568e640386d6a1cd918ad4d5",
+      "classification": "standard"
+    },
+    {
       "source": "assets/tilesets/interiors/cc0/puny-dungeon/punyworld-dungeon-tileset.png",
       "library_path": "bibliotheque/04_TILESETS/fichiers/interiors/cc0/puny-dungeon/punyworld-dungeon-tileset.png",
       "size_bytes": 24790,
       "sha256": "3aa73f296b872c930465bc1c03858312b37dd1229b31d4718b888f643aa80de7",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/interiors/technical/flare_base.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/interiors/technical/flare_base.png",
+      "size_bytes": 31610,
+      "sha256": "4b27b2e8545c3d7d110b193c6f4120f1c9d728cec3ea4699fe841df5f084270a",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/interiors/technical/gn 6.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/interiors/technical/gn 6.png",
+      "size_bytes": 130864,
+      "sha256": "638e77f7ff1a0ea7a7d0eaa5d7b0b95ab8af77b4e163e6e983f38d9b2c73c587",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/interiors/technical/plasme_cave.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/interiors/technical/plasme_cave.png",
+      "size_bytes": 16011,
+      "sha256": "a2e46074ba3739301234f63bb3e2487144e147deca664c5be35831efe4418b08",
       "classification": "standard"
     },
     {
