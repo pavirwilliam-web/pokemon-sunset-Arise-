@@ -47,3 +47,15 @@ Ils sont déjà conservés dans la bibliothèque source `assets/reunion-dx/libra
 Six ressources de panorama ont été classées dans `fichiers/reunion-dx/Graphics/` : cinq fichiers du sous-dossier MODTS/Panorama et un panorama autonome. Ces éléments restent des ressources d'environnement candidates, pas des croquis ni des cartes finales.
 
 - Manifeste : [REUNION_DX_PANORAMAS_IMPORT_MANIFEST.json](REUNION_DX_PANORAMAS_IMPORT_MANIFEST.json).
+
+
+## Réserve Re:Union DX — Battlebacks classés unused
+
+Le dossier source `assets/reunion-dx/library/Graphics/Battlebacks/unused/` contient **46 ressources** qui n'étaient pas comprises dans le lot physique principal de 401 fonds et sols de combat. Pour ne pas les perdre et garder la bibliothèque exhaustive, les 46 blobs ont été archivés sans modification dans :
+
+`fichiers/reunion-dx/Graphics/Battlebacks/unused/`
+
+- [Manifeste de la réserve](REUNION_DX_UNUSED_BATTLEBACKS_RESERVE_IMPORT.json) : chemins source/destination, tailles et SHA Git des 46 fichiers.
+- Ces ressources restent **non validées pour le jeu** : leur présence en réserve ne signifie pas qu'elles doivent être utilisées.
+- `unused_message.png` est conservé parce qu'il appartient au dossier source, sans être requalifié comme sol ou fond de terrain.
+- Le GIF `Test.gif` reste séparément exclu du lot physique, conformément au manifeste principal.
