@@ -4244,3 +4244,109 @@ Le point architectural central est de ne jamais traiter tous les mécanismes com
 Le Battle Planner secondaire montre quelques heuristiques Contrary et Unaware, mais ne constitue pas une simulation complète de ces familles. Run & Bun 1.07 confirme les règles déjà transcrites, mais le runtime exhaustif reste UNKNOWN. **P1.11 reste ouverte : cette tranche est documentaire, sans validation runtime ni arbitrage propriétaire.**
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur règles tactiques antérieures / UNKNOWN sur pipeline exhaustif ; Battle Planner = PARTIAL_HEURISTICS / NOT_A_RUNTIME_ORACLE ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.77. Tranche 45 — statistiques effectives, modificateurs et ordre de combat
+
+**Question :** quelle valeur doit alimenter l'évaluation des dégâts, du K.-O. et de l'ordre d'action lorsque boosts, talents, objets, statut et effets de champ modifient les statistiques ?
+
+### A. Run & Bun 1.07 — preuve et limite
+
+- Les analyses précédentes du guide 1.07 documentent des branches tactiques qui tiennent compte des dégâts estimés, des probabilités de K.-O., de la vitesse relative et de plusieurs effets particuliers.
+- Ces branches ne suffisent pas à établir un calcul universel de statistique effective ni l'ordre exact de cumul des boosts, talents, objets, statuts et champ dans le runtime Run & Bun.
+- La formule de dégâts exacte, les arrondis, les priorités de modificateurs et les snapshots de vitesse restent à valider dans la source primaire/runtime.
+- Il faut donc séparer les règles de scoring Run & Bun déjà vérifiées de l'implémentation technique indépendante ci-dessous.
+
+**Statut Run & Bun : SOURCE_VERIFIED** pour les heuristiques de dégâts/KO/vitesse déjà transcrites ; **SOURCE SILENT / UNKNOWN** pour le pipeline exhaustif des statistiques effectives.
+
+### B. Battle Planner communautaire — données de calcul et limites IA
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e.
+
+- Le scorer consomme les objets de dégâts/distributions produits en amont par le calculateur ; il ne reconstruit pas un pipeline complet de statistiques à partir des boosts bruts dans chaque branche de score.
+- Dans calc/src/ai.ts, la comparaison de vitesse utilise notamment `attacker.stats.spe >= defender.stats.spe` (égalité traitée comme avantage IA dans cette branche). La variable `aiFaster` est aussi dérivée de `fastestSide`.
+- Des heuristiques lisent directement les niveaux `boosts` pour des décisions spécifiques (ex. attaque déjà à +6, boosts offensifs présents, seuils défensifs) ; ces lectures directes ne sont pas équivalentes à une statistique effective incluant tous les modificateurs.
+- Le fichier calc/src/ai.ts contient des cas ciblés pour Contrary/Unaware et des estimations de dégâts calculées via calculateSMSSSV ; il ne démontre pas que chaque score recalcule toutes les combinaisons d'objets, talents, statuts, boosts et effets de champ.
+- La comparaison de vitesse au niveau du scorer ne démontre pas, à elle seule, la gestion universelle de Trick Room, priorités, égalités, capacités de priorité ou changements de vitesse au cours d'un tour.
+
+**Statut : SECONDARY_IMPLEMENTATION / PRECOMPUTED_DAMAGE_AND_STATS / PARTIAL_AI_HEURISTICS.** Ce dépôt n'est pas l'oracle du runtime Run & Bun.
+
+### C. Pokémon Showdown Gen 9 — calcul d'une statistique effective
+
+Révision indépendante épinglée : afbe26a9c78cc285ce394a07bd4b69607ef8b91b, fichiers sim/pokemon.ts, sim/battle.ts, data/abilities.ts et data/items.ts.
+
+**1. Séquence visible dans Pokemon.getStat**
+1. Partir de la statistique stockée (storedStats), calculée depuis les données du Pokémon et sa configuration.
+2. Si les boosts sont inclus, obtenir la table de boosts. Sauf mode unmodified, déclencher ModifyBoost sur une copie de cette table : Unaware et autres effets peuvent modifier la vue utilisée sans muter pokemon.boosts.
+3. Appliquer le multiplicateur de niveau de boost, avec bornes -6 à +6 et table Gen 9 (1, 1,5, 2, 2,5, 3, 3,5, 4 ; valeurs négatives divisent).
+4. Sauf mode unmodified, déclencher l'événement propre à la statistique (ModifyAtk, ModifyDef, ModifySpA, ModifySpD, ModifySpe) pour talents, objets et autres modificateurs.
+5. Pour la Vitesse, appliquer ensuite la borne supérieure du moteur prévue par ce chemin.
+- Les paramètres unboosted et unmodified changent le calcul demandé : ils ne doivent pas être confondus avec une statistique de combat ordinaire.
+- getActionSpeed() et la résolution de priorité sont des chemins dédiés ; ne pas remplacer l'ordre d'action par une comparaison naïve de storedStats.spe.
+
+**2. Exemples de modificateurs de statistiques**
+- Huge Power : double l'Attaque via ModifyAtk.
+- Guts : multiplie l'Attaque par 1,5 si le Pokémon a un statut.
+- Hustle : augmente l'Attaque physique par un multiplicateur appliqué directement et modifie aussi la précision des attaques physiques via un événement distinct.
+- Defeatist : divise Attaque et Attaque Spéciale par deux à 50 % PV ou moins.
+- Fur Coat : double Défense ; Ice Scales réduit les dégâts spéciaux à un autre stade du pipeline de dégâts, ce n'est pas un simple doublement de SpD.
+- Choice Band : multiplie Atk par 1,5 ; Choice Specs : SpA par 1,5 ; Choice Scarf : Spe par 1,5. Les effets Dynamax explicitement testés dans ces handlers suspendent le multiplicateur.
+- Assault Vest multiplie SpD par 1,5 et désactive les mouvements de statut selon son handler ; Eviolite multiplie Def et SpD par 1,5 uniquement si l'espèce est admissible.
+- Adaptability modifie le STAB via ModifySTAB, pas la statistique Atk/SpA.
+- Tinted Lens intervient dans ModifyDamage selon l'efficacité de type ; ce n'est pas une modification de statistique.
+- Protosynthesis et Quark Drive activent un volatile de boost lié à la condition de terrain/météo ; le choix de la statistique concernée et son application doivent rester séparés des boosts de niveau ordinaires. Booster Energy et les conditions de fin de volatile sont à considérer dans les tests.
+- Cette liste illustre des étapes différentes : statistiques, précision, STAB, dégâts finaux et états conditionnels ne sont pas interchangeables.
+
+**3. Vitesse effective et ordre d'action**
+- La Vitesse effective peut intégrer boosts et événements ModifySpe (Choice Scarf, effets de statut, talents et effets de champ).
+- L'ordre d'action ne se réduit pas à la Vitesse : priorité du mouvement, modificateurs de priorité, Trick Room, égalités et règles de tri du moteur interviennent aussi.
+- Le moteur prépare une vitesse d'action pour la file ; certaines phases réordonnent les actions restantes selon leurs règles. Ce comportement mécanique ne signifie pas que l'IA rescrore ses choix.
+- Les comparaisons de vitesse doivent être prises au moment prévu par le moteur ; après un changement d'état, une nouvelle lecture peut être nécessaire selon la phase.
+
+### D. Taxonomie : ne pas mélanger les couches
+
+| Couche | Exemples | Ce qui est modifié |
+|---|---|---|
+| Statistique de base/stockée | base stats, EV/IV, nature/niveau | Valeur source de calcul |
+| Boost de niveau | +Atk, -Spe | Multiplicateur par rang |
+| Vue de boosts | Unaware | Boosts considérés pendant un calcul |
+| Modificateur de statistique | Huge Power, Guts, Choice Scarf | Atk/SpA/Def/Spe effectifs |
+| Précision | Hustle | Chance de toucher, pas la statistique Atk |
+| STAB | Adaptability | Bonus de dégâts |
+| Modificateur de dégâts | Tinted Lens, Ice Scales | Dégâts calculés, sans mutation de stat |
+| Ordre d'action | priorité, Trick Room, vitesse | Rang/ordre de résolution |
+
+### E. Contrat de conception pour Sunset Arise
+
+1. Créer un point d'accès unique getEffectiveStat(combatant, stat, context) qui expose les étapes et retourne une valeur traçable.
+2. Garder base/stored stat, stored boosts, contextual boost view, stage multiplier, ability/item/status/field modifier et effective stat dans des champs/logs distincts.
+3. Séparer calcul d'Attaque/Défense, précision, STAB, efficacité de type, réduction/augmentation de dégâts et immunité.
+4. Faire calculer dégâts et probabilités de K.-O. avec les valeurs effectives pertinentes pour le mouvement, la cible, le tour et le contexte de champ.
+5. Utiliser une fonction dédiée à la vitesse effective et une résolution d'ordre distincte : priorité → modificateurs de priorité → vitesse contextuelle → Trick Room/égalité → file moteur.
+6. Ne pas lire directement boosts.atk comme substitut à Atk effective ; une heuristique peut examiner le niveau stocké, mais doit nommer cette intention.
+7. Définir les snapshots : état pré-tour, avant chaque action, après switch-in, après boost/riposte, et après K.-O. ; expliciter quand les valeurs de vitesse sont recalculées.
+8. Les objets Choice, statuts, talents conditionnels et effets de terrain doivent être évalués dans leur contexte réel ; ne pas cumuler un modificateur déjà intégré dans une valeur pré-calculée.
+9. Ajouter des tests de comparaison entre statistique brute, boostée, effective et dégâts obtenus, avec logs de chaque facteur et des arrondis.
+
+### F. Probes runtime à conserver
+
+1. Huge Power + Choice Band + boosts d'Atk : vérifier ordre et arrondis.
+2. Guts avec statut et Choice Band ; vérifier non-double comptage et dégâts finaux.
+3. Defeatist exactement à 50 % PV et juste au-dessus.
+4. Fur Coat contre attaque physique ; Ice Scales contre attaque spéciale ; vérifier couche distincte.
+5. Unaware contre cible boostée, puis changement de cible : boosts stockés inchangés et vue contextuelle correcte.
+6. Choice Scarf avec boosts de Vitesse, paralysie et Trick Room ; vérifier ordre effectif.
+7. Hustle : Atk et précision traitées indépendamment.
+8. Adaptability + STAB et Tinted Lens sur résistance : vérifier que les modificateurs ne sont pas rangés dans la statistique.
+9. Protosynthesis/Quark Drive avec soleil/terrain électrique, Booster Energy, changement météo/terrain et switch.
+10. Effets qui changent la vitesse après la première action : vérifier le réordonnancement mécanique des actions restantes et l'absence de rescoring implicite.
+11. Vérifier l'égalité de vitesse, priorité et Trick Room.
+12. Comparer valeur affichée, valeur utilisée par dégâts et valeur utilisée pour ordre d'action ; tracer tout écart.
+
+### G. Conclusion IA2 et limites
+
+Le calcul tactique doit partir des statistiques réellement effectives, pas des seuls boosts stockés ni d'une valeur de vitesse brute. Showdown Gen 9 distingue la lecture contextuelle des boosts (ModifyBoost), le multiplicateur de rang, les modificateurs propres à chaque statistique et les couches ultérieures de précision, STAB et dégâts. Les objets et talents cités montrent pourquoi une unique variable « attaque » ou « vitesse » non qualifiée est insuffisante.
+
+Le Battle Planner consomme des dégâts et statistiques pré-calculés, tout en consultant parfois directement les boosts bruts ; sa comparaison de vitesse est une heuristique partielle. Run & Bun 1.07 documente des règles tactiques, mais son pipeline runtime exhaustif demeure UNKNOWN. **P1.11 reste ouverte : cette tranche est documentaire, sans validation runtime ni arbitrage propriétaire.**
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur heuristiques antérieures / UNKNOWN sur pipeline exhaustif ; Battle Planner = PRECOMPUTED_DAMAGE_AND_STATS / PARTIAL_AI_HEURISTICS ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
