@@ -16,3 +16,13 @@ Dunes, cactus, oasis, rochers secs, sols craquelés, végétation xérophyte et 
 
 ## Statut
 Le thème désertique/antique est représenté par un candidat visuel et du sable. Un ensemble de désert naturel complet reste à trouver.
+
+
+## Autotiles égyptiens — vérification visuelle
+
+Les trois ressources `PokemonEgyptAutoTile-1.png`, `PokemonEgyptAutoTile-2.png` et `PokemonEgyptAutoTile-3.png` ont été ouvertes :
+- `-1` : encadrement/bloc architectural turquoise et brun ;
+- `-2` : dallage ou mur de pierre brun, avec encadrement ;
+- `-3` : dallage clair encadré.
+
+**Classement corrigé :** architecture/décor antique égyptien, pas sol de sable ni preuve d'un désert naturel. Elles peuvent accompagner une ruine ou un site antique dans le biome désertique, mais restent des composants architecturaux. Le sable naturel est confirmé séparément par `Sand.png`.
