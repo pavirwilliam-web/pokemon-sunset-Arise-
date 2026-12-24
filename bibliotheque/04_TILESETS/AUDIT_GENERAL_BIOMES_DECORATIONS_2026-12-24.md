@@ -693,3 +693,10 @@ La planche `assets/reunion-dx/library/Graphics/Tilesets/snowtileset.png` a été
 
 ### Réinspection des candidats désertiques
 La planche `Pokemon-Tilesets-Egypt001.png` a été rouverte : plusieurs palmiers sont confirmés (arbres isolés et groupe), accompagnés de rochers et d'architecture antique. Ils sont classés désertique/antique ou oasis construite. Aucun cactus n'est visible dans cette planche. La jungle tropicale n'est donc pas validée par la seule présence de palmiers égyptiens.
+
+
+## Inspection complémentaire — jardin végétal aux tons automnaux
+
+La ressource `assets/reunion-dx/library/Graphics/Tilesets/arene_plante.png` a été ouverte en grand. Elle montre un décor de jardin/arène avec haies taillées, arbres arrondis vert olive, sol clair et amas de feuilles jaune-orangé. Elle peut compléter un secteur végétal aux couleurs automnales, mais **ne confirme pas une collection d'arbres automnaux individuels** : la majorité des cimes visibles restent vertes/olive et les tons orangés sont surtout au sol/amas de feuilles.
+
+Les trois planches `ExteriorOtono.png`, `ExteriorOtono2.png` et `ExteriorOtono3.png` ont également été rouvertes individuellement. Elles restent des atlas verticaux composites ; à l'échelle actuellement lisible, elles ne permettent toujours pas une identification fiable de chaque arbre ou un décompte. Aucune extraction sprite par sprite n'est revendiquée.
