@@ -89,8 +89,8 @@ Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dre
 
 ## Points de complétude
 
-- Cherrilier et Gourmaus déclarent chacun deux formes PBS, mais une seule série de battlers est actuellement identifiée pour chacun ; confirmer si les fichiers couvrent les deux formes ou s'il manque une variante.
-- Constellar possède des variantes de fichiers suffixées _1 dont la signification n'est pas documentée.
+- Cherrilier et Gourmaus déclarent chacun deux formes PBS. Sept fichiers Graphics/Characters ont été extraits et copiés dans la bibliothèque pour Cherrilier (996.png, 996s.png), Gourmaus (998.png) et Constellar (1012.png, 1012s.png, 1012_1.png, 1012s_1.png). Ils sont classés comme candidats overworld, pas comme suiveurs validés. Cherrilier n'a qu'une paire normale/shiny candidate pour deux formes ; Gourmaus n'a qu'un fichier normal, sans shiny Character. Il faut déterminer si les formes partagent un sprite ou si des fichiers manquent.
+- Constellar possède deux paires de fichiers Character normal/shiny : 1012.png + 1012s.png et 1012_1.png + 1012s_1.png. Les deux séries ont des SHA distincts et des dimensions identiques (256×384) ; leur correspondance exacte et leur rôle restent à établir. Le PBS ne déclare pas de FormNames pour Constellar.
 - Sudrasil ne possède actuellement que les battlers front/dos normaux ; les deux variantes shiny sont absentes du lot importé.
 - Les espèces officielles, dont Nidoran femelle/mâle et les espèces officielles de Paldea, sont exclues de cet index.
 - Missingno reste une ressource auxiliaire et n'est pas déclaré comme espèce originale.
