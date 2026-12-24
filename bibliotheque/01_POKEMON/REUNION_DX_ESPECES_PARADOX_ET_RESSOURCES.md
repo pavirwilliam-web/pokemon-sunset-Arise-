@@ -130,3 +130,25 @@ Leur classification précise (nouvelle espèce, forme originale, évolution, per
 - Aucun dos, shiny, icône PC ou suiveur n'a été repéré pour ces neuf entrées dans les chemins inspectés.
 
 **16 fichiers complémentaires** ont été copiés à l'identique dans la bibliothèque centrale, à côté du lot Paradoxe. Le manifeste de copie est étendu de 70 à 86 fichiers. Cette copie reste un rangement documentaire : aucune ressource n'est intégrée au moteur.
+
+
+### Classification du lot complémentaire — données internes décodées
+
+Le contrôle des chaînes et des champs de `species.dat` confirme que ces dix entrées portent toutes la catégorie source **`Jubilee`**. Elles constituent donc un groupe personnalisé distinct des 11 candidates classées Paradoxe.
+
+| Nom interne | Nom affiché source | Catégorie `species.dat` |
+|---|---|---|
+| `IRONFAREWELL` | Iron Farewell | Jubilee |
+| `CLONEDEFER` | Chaos-de-fer | Jubilee |
+| `COUVETERREUR` | Couve Terreur | Jubilee |
+| `CROQUEVIE` | Croque Vie | Jubilee |
+| `ECHODEFER` | Echo-de-fer | Jubilee |
+| `BOBINEDEFER` | Bobine-de-fer | Jubilee |
+| `CRACHETOXINE` | Crache Toxine | Jubilee |
+| `RONGEFUREUR` | Ronge Fureur | Jubilee |
+| `DENTDEFER` | Dent-de-fer | Jubilee |
+| `EXPX24` | EXP-X24 | Jubilee |
+
+Le nom interne `CLONEDEFER` porte en plus l'étiquette de combat `Battle Clone` dans `pokemon.ebdx`. Cette étiquette ne remplace pas sa catégorie Pokédex `Jubilee`. Pour les neuf autres entrées, aucune étiquette de combat équivalente n'est attribuée ici sans preuve dans les données.
+
+Leur statut dans Sunset Arise reste celui de **candidates originales Re:Union DX à examiner**, et non de Pokémon déjà validés dans le Pokédex du jeu. Il faudra encore relever leurs types, statistiques, talents, attaques, évolutions éventuelles et relations avec les espèces existantes avant de décider de leur statut final.
