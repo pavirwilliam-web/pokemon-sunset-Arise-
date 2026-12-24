@@ -163,7 +163,7 @@ Leur statut dans Sunset Arise reste celui de **candidates originales Re:Union DX
 
 Les 21 candidates personnalisées Re:Union DX ont également été recherchées par nom interne dans les autres packs importés : battle, box/PC, empreintes, overworld, Showdown, sprites humains, battlers Pokémon Z et personnages de terrain Pokémon Z. **Aucune correspondance supplémentaire** n'a été trouvée dans ces familles.
 
-Le dépôt ne fournit donc pas, pour les créations Re:Union, d'autres icônes PC shiny, empreintes ou sprites overworld au-delà des 86 fichiers déjà rangés. Les manques de Génome-de-fer, Assaut-de-fer et des neuf entrées Jubilee restent à rechercher dans les archives originales complètes ou à produire plus tard. Les fichiers présents ne sont pas encore vérifiés visuellement pour leurs dimensions, directions, frames ou compatibilité d'animation.
+Le dépôt ne fournit donc pas, pour les créations Re:Union, d'autres icônes PC shiny, empreintes ou sprites overworld au-delà des 162 fichiers du manifeste global désormais rangés. Les manques de Génome-de-fer, Assaut-de-fer et des neuf entrées Jubilee restent à rechercher dans les archives originales complètes ou à produire plus tard. Les fichiers présents ne sont pas encore vérifiés visuellement pour leurs dimensions, directions, frames ou compatibilité d'animation.
 
 
 ## Audit automatisé complet — workflow GitHub Actions du 24 décembre 2026
@@ -196,14 +196,14 @@ Le rapport machine lisible, avec les noms, catégories, types, chemins des fichi
 Le catalogue transversal des espèces originales Pokémon Z et Re:Union est maintenant :
 `bibliotheque/01_POKEMON/INDEX_ESPECES_ORIGINALES_ET_CANDIDATES.md`.
 
-Le workflow n'a pas généré de sprites manquants et n'a pas intégré de ressources au moteur. Les 86 fichiers du manifeste central restent vérifiés individuellement par SHA Git. Gigamax demeure exclu.
+Le workflow n'a pas généré de sprites manquants et n'a pas intégré de ressources au moteur. Les 162 fichiers du manifeste global restent vérifiés individuellement par SHA Git. Gigamax demeure exclu.
 
 
-## Validation technique des 86 images rangées — 24 décembre 2026
+## Validation technique des 162 images rangées — 24 décembre 2026
 
-Le workflow a aussi ouvert les 86 images du manifeste avec Pillow et contrôlé les copies source/bibliothèque :
-- **86/86 images lisibles** ; aucune erreur de décodage image.
-- **86/86 copies identiques** à la source, avec SHA Git recalculé et comparaison binaire.
+Le workflow a ouvert les 162 images du manifeste global avec Pillow et contrôlé les copies source/bibliothèque :
+- **162/162 images lisibles** ; aucune erreur de décodage image.
+- **162/162 copies identiques** à la source, avec SHA Git recalculé et comparaison binaire.
 - Les dimensions, formats, modes colorimétriques, transparences et nombres de frames sont consignés dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
 - Le rapport récapitulatif est `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.md`.
 
