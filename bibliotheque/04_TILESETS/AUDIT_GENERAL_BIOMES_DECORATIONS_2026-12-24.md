@@ -633,3 +633,19 @@ Les planches `Unys.png`, `Outside.png`, `Custom Outside tileset.png` et `Custom_
 - **Custom Outside tileset / Custom_Outside_tileset :** deux planches de contenu extérieur, bâtiments, sols, mobilier et décor. Leur forte proximité visuelle ne suffit pas à les déclarer identiques ; comparaison binaire et visuelle précise non réalisée.
 
 Ces quatre planches ne confirment pas une jungle tropicale. Les composants végétaux d'Unys restent candidats à la catégorie végétation générique/tempérée. Les planches restent des références vers les originaux, sans déplacement ni modification.
+
+
+## Planches d'objets Gen 5 inspectées — Overworld BW/B2W2
+
+Dans `assets/characters/overworld/ds/source-packs/gen5-purplezaffre/Ultimate Gen 5 Overworlds Pack/`, les planches suivantes ont été ouvertes :
+
+- `Object_Various.png` : planche composite de petits objets de sol/ressources, panneaux, plante en pot/jardinière, cônes et statues/objets. La plante en pot est une décoration générique ; les autres sont des objets de carte ou éléments interactifs.
+- `Object_Spiderweb.png` : toiles d'araignée et amas de poussière/rochers en plusieurs états. Classement : grotte, ruine ou lieu abandonné.
+- `Object_Cut.png` : arbre en plusieurs états, obstacle végétal à couper/retirer, pas un arbre de décor spécialisé.
+- `Object_Boulder_Unused.png` : rocher rond en plusieurs états, obstacle générique marqué `Unused` dans son nom source ; réserve, pas décor actif confirmé.
+- `Pokemon_Deerling_Autumn.png` et `Pokemon_Deerling_Winter.png` : sprites overworld du Pokémon Cerfrousse/Deerling dans ses formes saisonnières. Ce sont des Pokémon vivants, pas des décorations de biome. Ils sont exclus des inventaires d'objets décoratifs.
+
+### Résultat pour les cinq biomes
+Ce lot ajoute une plante en pot polyvalente, un obstacle arbre, un rocher générique et des éléments de grotte/lieu abandonné. Il ne confirme toujours pas de cactus, liane, fougère tropicale, grande feuille de canopée ou arbre automnal/enneigé individuel. La végétation tropicale et les arbres saisonniers décoratifs restent à rechercher.
+
+Les images sources sont référencées uniquement ; aucun fichier n'a été déplacé ou modifié.
