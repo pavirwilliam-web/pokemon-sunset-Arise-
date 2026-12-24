@@ -997,3 +997,8 @@ Une lecture structurelle statique, sans lancer le jeu ni exécuter ses scripts, 
 - `Prueba.png` n'a pas d'entrée nommée parmi les 48 tilesets configurés. Son statut reste à éclaircir ; ne pas le considérer comme utilisé ou inutilisé sans autre preuve.
 
 Le processus d'import continue à préserver les RXDATA bruts sans exécution ni modification. La lecture structurelle ponctuelle est documentée séparément et n'altère pas ces fichiers. La table détaillée des 48 entrées et des 20 premières cartes est dans `bibliotheque/04_TILESETS/pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
+
+
+### Extension de la lecture des cartes — 021 à 060
+
+Le relevé des champs `@tileset_id` a été étendu aux cartes 021–060 : 60 cartes sur 507 sont maintenant reliées à leur tileset configuré. Parmi ces 60 cartes, les IDs 5, 6 et 8 (famille `ExteriorVerano*`) ne sont toujours pas référencés. L'ID 4 (`ExteriorOtono.png`) et l'ID 32 (`ExteriorPrimavera5.png`) sont en revanche utilisés. La table complète de ce premier lot de 60 cartes est dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
