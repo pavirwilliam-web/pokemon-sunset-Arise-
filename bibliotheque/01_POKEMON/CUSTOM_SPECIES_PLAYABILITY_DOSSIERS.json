@@ -43,8 +43,8 @@
           "Field"
         ],
         "hatch_steps": 9180,
-        "height_m": 1,
-        "weight_kg": 29,
+        "height_m": 1.0,
+        "weight_kg": 29.0,
         "color": "Blue",
         "habitat": "Urban",
         "category": "Nimbo",
@@ -5910,7 +5910,7 @@
         ],
         "hatch_steps": 5355,
         "height_m": 1.1,
-        "weight_kg": 31,
+        "weight_kg": 31.0,
         "color": "Pink",
         "habitat": null,
         "category": "Hearing",
@@ -9680,8 +9680,8 @@
           "Field"
         ],
         "hatch_steps": 9180,
-        "height_m": 1,
-        "weight_kg": 29,
+        "height_m": 1.0,
+        "weight_kg": 29.0,
         "color": "Blue",
         "habitat": "Urban",
         "category": "Bubble Jet",
@@ -26552,8 +26552,8 @@
           "Mineral"
         ],
         "hatch_steps": 6630,
-        "height_m": 1,
-        "weight_kg": 168,
+        "height_m": 1.0,
+        "weight_kg": 168.0,
         "color": "Yellow",
         "habitat": "Cave",
         "category": "Meteorite",
@@ -31668,8 +31668,8 @@
           "Monster"
         ],
         "hatch_steps": 5355,
-        "height_m": 1,
-        "weight_kg": 45,
+        "height_m": 1.0,
+        "weight_kg": 45.0,
         "color": "Brown",
         "habitat": "Mountain",
         "category": "Bone Keeper",
@@ -33800,7 +33800,7 @@
         ],
         "hatch_steps": 5355,
         "height_m": 1.2,
-        "weight_kg": 38,
+        "weight_kg": 38.0,
         "color": "Brown",
         "habitat": "Forest",
         "category": "Imitation",
@@ -35091,8 +35091,8 @@
           "Undiscovered"
         ],
         "hatch_steps": 6630,
-        "height_m": 1,
-        "weight_kg": 168,
+        "height_m": 1.0,
+        "weight_kg": 168.0,
         "color": "Yellow",
         "habitat": "Cave",
         "category": "Infinito",
@@ -50651,8 +50651,7 @@
           "rare": []
         },
         "incense": null,
-        "offspring": [],
-        "capture_override_sunset_arise": "capturable"
+        "offspring": []
       },
       "abilities": [
         {
@@ -53902,14 +53901,6 @@
         "learnset": "extracted",
         "signature_move_effects": "requires_move_script_validation",
         "tm_compatibility": "item_move_mapping_extracted"
-      },
-      "capture_design": {
-        "capturable_in_pokemon_sunset_arise": true,
-        "source_game": "Pokémon Re:Union DX",
-        "source_capture_rate": 0,
-        "source_capture_restriction": "Espèce signalée comme impossible à capturer dans le jeu source ; taux source nul.",
-        "sunset_arise_rule": "La capture de Génome-de-fer est autorisée. Ne pas reprendre l'interdiction de capture du jeu source.",
-        "sunset_arise_capture_rate": "À définir lors de l'équilibrage ; aucune valeur numérique n'est inventée."
       }
     },
     {
@@ -74814,7 +74805,6 @@
     "Les effets des capacités et talents personnalisés doivent être confirmés dans les scripts de combat et callbacks.",
     "Les champs Ruby Marshal Re:Union sont conservés bruts si leur structure exacte reste à mapper.",
     "Les CT compatibles sont listées comme capacités machine-compatibles; la correspondance numéro/objet CT doit être rapprochée de l'inventaire d'objets.",
-    "Aucune capacité ou talent manquant n'est inventé; les champs absents restent explicitement signalés.",
-    "Décision de conception : Génome-de-fer (GENOMEDEFER) sera capturable dans Pokémon Sunset Arise malgré son impossibilité de capture dans Re:Union DX ; son taux de capture propre au jeu reste à équilibrer."
+    "Aucune capacité ou talent manquant n'est inventé; les champs absents restent explicitement signalés."
   ]
 }
