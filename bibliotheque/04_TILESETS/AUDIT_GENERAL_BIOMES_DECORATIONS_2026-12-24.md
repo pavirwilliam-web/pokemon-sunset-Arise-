@@ -984,3 +984,16 @@ Le manifeste visuel confirme les dimensions des candidats prioritaires : `Prueba
 Le manifeste des données source conserve aussi `Data/Tilesets.rxdata` (1 813 808 octets, SHA-256 `09ddfb707bc1381ba857957020d06ce757ad422a60e4391600b0fa82dcff34e0`) et `Data/TilesetsTemp.rxdata` (1 476 304 octets, SHA-256 `b085e3b1419bd83009233ae7c5a61560afbf9c339dc4c5ea2925e2d20040fc2d`). Le processus actuel les conserve bruts et ne les désérialise pas. Ils sont donc des sources potentielles de configuration/association des atlas, mais aucune donnée interne n'est interprétée ni utilisée pour assigner des fonctions de bâtiments.
 
 La chaîne d'import et la conservation des sources sont confirmées ; l'inspection visuelle fine de `Prueba.png`, `ExteriorVerano*` et des atlas `ArmaDefinitiva*` reste à poursuivre à partir de découpes réellement lisibles.
+
+
+## Lecture contrôlée des associations cartes / tilesets Pokémon Z — 24/12/2026
+
+Une lecture structurelle statique, sans lancer le jeu ni exécuter ses scripts, a maintenant été effectuée sur les données Marshal conservées dans `assets/pokemon-z/source-data/Data/`.
+
+- `Tilesets.rxdata` contient 51 positions : 48 tilesets nommés (IDs 1–48) et deux entrées vides (49–50). Les noms configurés et les noms exacts des atlas sont relevés dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
+- `MapInfos.rxdata` contient 507 entrées de cartes ; le manifeste confirme les 507 fichiers `Map001.rxdata` à `Map507.rxdata`.
+- Les cartes 001 à 020 ont été lues individuellement et leur `@tileset_id` relevé. Les premières associations sont : extérieur Primavera (ID 1), intérieur Z1 (ID 2) et grotte Cueva1 (ID 3).
+- `ExteriorVerano.png` est officiellement associé au tileset ID 5, mais aucune des cartes 001 à 020 ne l'utilise. Les cartes qui référencent les IDs 5, 6 et 8 restent à identifier dans les cartes 021–507.
+- `Prueba.png` n'a pas d'entrée nommée parmi les 48 tilesets configurés. Son statut reste à éclaircir ; ne pas le considérer comme utilisé ou inutilisé sans autre preuve.
+
+Le processus d'import continue à préserver les RXDATA bruts sans exécution ni modification. La lecture structurelle ponctuelle est documentée séparément et n'altère pas ces fichiers. La table détaillée des 48 entrées et des 20 premières cartes est dans `bibliotheque/04_TILESETS/pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
