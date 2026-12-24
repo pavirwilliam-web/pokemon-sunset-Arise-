@@ -1,0 +1,59 @@
+# Registre central — Pokémon originaux et Paradoxe
+
+- Gigamax : **exclu**.
+- Les espèces officielles ne sont pas recréées comme nouvelles espèces.
+- Les créations Pokémon Z et les Paradoxes ReUnion sont inclus séparément.
+- Les ressources manquantes restent signalées ; aucune image n'est fabriquée.
+
+- Pokémon originaux Pokémon Z : **17**
+- Pokémon Paradoxe ReUnion : **11**
+- Total des espèces personnalisées listées : **28**
+
+## Couverture des espèces Pokémon Z
+
+| Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Empreinte | Overworld |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Auretosk | oui | oui | oui | oui | oui | oui | non | non |
+| Cefireon | oui | oui | oui | oui | oui | oui | non | non |
+| Cherrilier | oui | oui | oui | oui | oui | oui | non | non |
+| Constellar | oui | oui | oui | oui | oui | oui | non | non |
+| Fobeto | oui | oui | oui | oui | oui | oui | non | non |
+| Freyjynx | oui | oui | oui | oui | oui | oui | non | non |
+| Gourmaus | oui | oui | oui | oui | oui | non | non | non |
+| Halcombate | oui | oui | oui | oui | oui | oui | non | non |
+| Luvourne | oui | oui | oui | oui | oui | oui | non | non |
+| Maidible | oui | oui | oui | oui | oui | oui | non | non |
+| Marolier | oui | oui | oui | oui | oui | oui | non | non |
+| Royaleon | oui | oui | oui | oui | oui | oui | non | non |
+| Serdupla | oui | oui | oui | oui | oui | oui | non | non |
+| Soundow | oui | oui | oui | oui | oui | non | non | non |
+| Sudrasil | oui | oui | non | non | oui | non | non | non |
+| Zanghoul | oui | oui | oui | oui | oui | oui | non | non |
+| Zippectre | oui | oui | oui | oui | oui | oui | non | non |
+
+## Couverture des Paradoxes ReUnion
+
+| Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Overworld | Overworld shiny | Copies centrales vérifiées |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Crête Véloce | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
+| Faufile Dard | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
+| Danse Mirage | oui | oui | oui | oui | oui | non | oui | oui | 0/8 |
+| Faux-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 0/8 |
+| Forge-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
+| Génome-de-fer | oui | oui | non | non | non | non | non | non | 0/2 |
+| Assaut-de-fer | oui | oui | non | non | non | non | non | non | 0/2 |
+| Canon-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
+| Plasma-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
+| Règne Croc | oui | oui | oui | oui | oui | non | oui | oui | 0/8 |
+| Souffle Miracle | oui | oui | oui | oui | oui | non | oui | oui | 0/7 |
+
+## À traiter ensuite
+
+- Les trois espèces Pokémon Z dont l'icône PC shiny est absente doivent être recherchées dans les autres sources autorisées.
+- Sudrasil nécessite ses deux battlers shiny.
+- Les 17 espèces Pokémon Z ont encore leurs empreintes et sprites overworld à rechercher dans les archives et packs compatibles.
+- Cherrilier et Gourmaus ont plusieurs formes PBS : vérifier que chaque forme possède sa propre série de sprites ou une règle de réutilisation.
+- Les créations Paradoxe ReUnion sans icône PC shiny ou sans overworld doivent être complétées à partir de ressources autorisées, si elles existent.
+- Les chaînes d'évolution déclarées par les sources doivent être conservées ; aucune nouvelle relation n'est inventée.
+
+Ce registre documente les données et fichiers dans la bibliothèque. Il ne signifie pas que les espèces sont intégrées au moteur.

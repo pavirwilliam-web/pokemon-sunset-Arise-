@@ -1,0 +1,2156 @@
+{
+  "title": "Pokémon Sunset Arise — registre des espèces originales Pokémon Z et Paradoxe ReUnion",
+  "policy": {
+    "gigantamax": "excluded",
+    "official_species": "not duplicated as new species",
+    "missing_assets": "reported, never fabricated",
+    "engine_integration": "not implied"
+  },
+  "counts": {
+    "pokemon_z_original_species": 17,
+    "reunion_paradox_species": 11,
+    "total_custom_species": 28,
+    "pokemon_z_species_with_missing_battle_sprites": 1,
+    "reunion_paradox_with_missing_categories": 11
+  },
+  "source_reports": [
+    "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json",
+    "bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.json",
+    "bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json",
+    "bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
+  ],
+  "species": [
+    {
+      "canonical_id": "CRETEVELOCE",
+      "display_name": "Crête Véloce",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": true
+      },
+      "types": [
+        "FLYING",
+        "GROUND"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/CRETEVELOCE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CRETEVELOCE.png",
+          "exists": true,
+          "sha1_expected": "fb68a66948a81fbbf7bb333be724f325be291790",
+          "sha1_actual": "7f9389232584131faee4f9e36f9afea626c26801",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
+          "exists": true,
+          "sha1_expected": "23bf3d13fdb8db16b6f040a10e7f895514294684",
+          "sha1_actual": "fb05adcda93ce1545a3a70838c4553e981cd86c6",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CRETEVELOCE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CRETEVELOCE.png",
+          "exists": true,
+          "sha1_expected": "7eccf7b891b18d9b11f1a73cf7dcd81ab2709d2e",
+          "sha1_actual": "d986af212b375a124fa0a7207c87a54e260009da",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/CRETEVELOCE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/CRETEVELOCE.png",
+          "exists": true,
+          "sha1_expected": "535d8a0aaeddf5e0e61d0eaaefd9a1446ccb1d41",
+          "sha1_actual": "041ea819f04199080b361d0e2f2b38c8e4e3fd63",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CRETEVELOCE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/CRETEVELOCE.png",
+          "exists": true,
+          "sha1_expected": "371733f3d7a6b0f93ef0fb123e64d70c0821b614",
+          "sha1_actual": "d15e4d9f83d44b9ced6da68762a6756e8d264071",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CRETEVELOCE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CRETEVELOCE.png",
+          "exists": true,
+          "sha1_expected": "64078a9ab0e5bdc55268199af6a53af42ce29acf",
+          "sha1_actual": "51f9a4683692f42fab13f6352a9caad44296953c",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png",
+          "exists": true,
+          "sha1_expected": "aee42dbd4cbfb52e74e7395f703170814cae7d8e",
+          "sha1_actual": "2ab755ce489804d204281b28ff919cae76ebfcb2",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 7,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "pc_icon_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "CROQUEVENIN",
+      "display_name": "Faufile Dard",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": true
+      },
+      "types": [
+        "GROUND",
+        "POISON"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/CROQUEVENIN.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CROQUEVENIN.png",
+          "exists": true,
+          "sha1_expected": "0e8e98bae19c7ef58a48b4733eac6e1046852cdb",
+          "sha1_actual": "3cb54ee55d7630b281d9acf026d7a8efe5c97da2",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
+          "exists": true,
+          "sha1_expected": "b7e5dc8a3de924f1a81079c416c38d2805d2db06",
+          "sha1_actual": "758a08049becf619b35c2685c35d38b6b1f264b1",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CROQUEVENIN.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CROQUEVENIN.png",
+          "exists": true,
+          "sha1_expected": "ff77dd727d7ca82e1e8a449a8a38ba12b47dd905",
+          "sha1_actual": "04263b7763070787560cac80ebe667c73bf5f735",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/CROQUEVENIN.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/CROQUEVENIN.png",
+          "exists": true,
+          "sha1_expected": "cce1ecd38df0a84fdb4bd5203f462ca5ac7d6f38",
+          "sha1_actual": "8088680ecb980f28449b22e848d2ea504f72b463",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CROQUEVENIN.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/CROQUEVENIN.png",
+          "exists": true,
+          "sha1_expected": "e3304ffc33225ea9df72b91fe0f9a658988c5971",
+          "sha1_actual": "be7ad7971babaf0c97110eb4b11587e1bee39886",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CROQUEVENIN.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CROQUEVENIN.png",
+          "exists": true,
+          "sha1_expected": "8096f3283a12fd204bff2f9cd87e050a575cc5ed",
+          "sha1_actual": "f5c0dd7fe29dbd4a383c250e0ec03c5b8b8f8176",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CROQUEVENIN.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/CROQUEVENIN.png",
+          "exists": true,
+          "sha1_expected": "a58734421d65aa8876a2996e951b1d19e2bbbeff",
+          "sha1_actual": "8c1229a625419f864f3beebbe44691617555a732",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 7,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "pc_icon_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "DANSEMIRAGE",
+      "display_name": "Danse Mirage",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": true
+      },
+      "types": [
+        "ICE",
+        "FIRE"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/DANSEMIRAGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/DANSEMIRAGE.png",
+          "exists": true,
+          "sha1_expected": "fa4059a47fa8b9e409b59621f2db1f3afd6b0a55",
+          "sha1_actual": "24ce70a4db548e23b2f16d6fea4738cdc3344ca1",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/DANSEMIRAGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/DANSEMIRAGE.png",
+          "exists": true,
+          "sha1_expected": "fa4059a47fa8b9e409b59621f2db1f3afd6b0a55",
+          "sha1_actual": "24ce70a4db548e23b2f16d6fea4738cdc3344ca1",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
+          "exists": true,
+          "sha1_expected": "808b07f909afdc09b6c305f8999168d1b935f53a",
+          "sha1_actual": "ef8f52a1dbc68977ddad7a05ab17a92cc20899ce",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/DANSEMIRAGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/DANSEMIRAGE.png",
+          "exists": true,
+          "sha1_expected": "f9fbea2689d5159c39d0907a7c8d3ec3ba25eed4",
+          "sha1_actual": "5822c2bdc742c9ab9184d5989ac50216b1ddce77",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/DANSEMIRAGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/DANSEMIRAGE.png",
+          "exists": true,
+          "sha1_expected": "12859e5cd036ba4a7a0624a5685e994555cabd54",
+          "sha1_actual": "c42c5e390cc350fea1a6b1a133353afdd57a0e5e",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/DANSEMIRAGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/DANSEMIRAGE.png",
+          "exists": true,
+          "sha1_expected": "33f696c3edb51ea8c912fbf822da913032e4f6b9",
+          "sha1_actual": "8da030f1d0916e7ab9eaafc2397027a87bee1610",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DANSEMIRAGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DANSEMIRAGE.png",
+          "exists": true,
+          "sha1_expected": "92a7fbb06eeff3692fbcba00b0901ed489f33e84",
+          "sha1_actual": "6cdfc2baa25f1d7d595be6a791418db472ef28d7",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/DANSEMIRAGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/DANSEMIRAGE.png",
+          "exists": true,
+          "sha1_expected": "c8f01c12f7002add4136e679e158029098017b4f",
+          "sha1_actual": "29dbf14321d2e1b913f7781b6356cc6a7d4141ce",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 8,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "pc_icon_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "FAUXDEFER",
+      "display_name": "Faux-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": true
+      },
+      "types": [
+        "DARK",
+        "PSYCHIC"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/FAUXDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/FAUXDEFER.png",
+          "exists": true,
+          "sha1_expected": "2525eb7f8ec86e5e71caacbe0c0b2d88a97e2939",
+          "sha1_actual": "1166f816ef6532c220d50f9430dcf9e0a6cd0f3c",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/FAUXDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/FAUXDEFER.png",
+          "exists": true,
+          "sha1_expected": "2525eb7f8ec86e5e71caacbe0c0b2d88a97e2939",
+          "sha1_actual": "1166f816ef6532c220d50f9430dcf9e0a6cd0f3c",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FAUXDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FAUXDEFER.png",
+          "exists": true,
+          "sha1_expected": "b87bfdcf89804633bc89447a01f0b41aa804aa41",
+          "sha1_actual": "54f76973e4ce307397abcc1009016c594d4455fb",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FAUXDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FAUXDEFER.png",
+          "exists": true,
+          "sha1_expected": "d2b06e1ccb89db8d9f93ea855bdbb05f5e041f5c",
+          "sha1_actual": "ab9175c852592f3959f0656b2941d72ba0164711",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FAUXDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/FAUXDEFER.png",
+          "exists": true,
+          "sha1_expected": "10a56362be2ecf0e4b1eb3cf62bc5373cd9dcf48",
+          "sha1_actual": "bf29073c6f654cf10f33843bd9048762756b629b",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FAUXDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/FAUXDEFER.png",
+          "exists": true,
+          "sha1_expected": "b59639e76f52c282fb93be06b8d6dacbbe52f19f",
+          "sha1_actual": "e27760b60aae66ab412b9ad02822b0c5a51f28f6",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FAUXDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FAUXDEFER.png",
+          "exists": true,
+          "sha1_expected": "53d121e603baf79daace220dff64fcfff213393e",
+          "sha1_actual": "e945a8b3d915d7bb60b8a528bba930e96bf3c380",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FAUXDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/FAUXDEFER.png",
+          "exists": true,
+          "sha1_expected": "b0c5ae66b53839204611835c7c0d19c582b60a86",
+          "sha1_actual": "345f9b7ed3b751f7332ef199bf08cf0e9e6cfefe",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 8,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "pc_icon_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "FORGE",
+      "display_name": "Forge-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": true
+      },
+      "types": [
+        "STEEL",
+        "FIRE"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/FORGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/FORGE.png",
+          "exists": true,
+          "sha1_expected": "108dfab0d586314b67f8c60a0f36ac631fe596e8",
+          "sha1_actual": "100d26b6e5f4ab9466a9a6d5155f5e84a3e21ddb",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FORGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FORGE.png",
+          "exists": true,
+          "sha1_expected": "e514e1e5ccda94fac460ad8ca0358b71cc48e151",
+          "sha1_actual": "5e20597e81fe3ae407be9d85120ed20c2c2d87e5",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FORGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FORGE.png",
+          "exists": true,
+          "sha1_expected": "15da55eb37a6f3ff7dd450b0f6f2772da2926c6a",
+          "sha1_actual": "b06cebf188a8b3698b80df3bb813e33566305299",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FORGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/FORGE.png",
+          "exists": true,
+          "sha1_expected": "940371bed943444b4006a1e8acbeb233b7f9e7c0",
+          "sha1_actual": "f751d458c74bec4040e6644ae314987350257a2a",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FORGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/FORGE.png",
+          "exists": true,
+          "sha1_expected": "57cb289f252ce5f42b1228d4fbb640e7520578bb",
+          "sha1_actual": "809cda985f4a3b06f7f585c3b689d138933f41b2",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FORGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FORGE.png",
+          "exists": true,
+          "sha1_expected": "3aaed9284712a42f7a8372081fefbdfdb1f5dc76",
+          "sha1_actual": "5972c3ff71ba0478cd256dafbe9b63d8f65de1f4",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FORGE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/FORGE.png",
+          "exists": true,
+          "sha1_expected": "f815ce419fbbe658213f86a8209ad4f009714ebb",
+          "sha1_actual": "6e3763a64b89d5e4ebb0b795c66080d61d5062ac",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 7,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "pc_icon_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "GENOMEDEFER",
+      "display_name": "Génome-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": false
+      },
+      "types": [
+        "PSYCHIC",
+        "ELECTRIC"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GENOMEDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/GENOMEDEFER.png",
+          "exists": true,
+          "sha1_expected": "e01545ad7d939f84f1bbaa21b28153b391d55d51",
+          "sha1_actual": "76f8c8aed79a3500293cbb8c8ee58ba75002a5e6",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/GENOMEDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/GENOMEDEFER.png",
+          "exists": true,
+          "sha1_expected": "5f8986979eb1bd586c04a9ef1ea80e3550495c2f",
+          "sha1_actual": "8878bb1486d2f73fb53dbf027a6ba1a72b98170c",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 2,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "IRONASSAULT",
+      "display_name": "Assaut-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": false
+      },
+      "types": [
+        "STEEL",
+        "FIGHTING"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONASSAULT.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONASSAULT.png",
+          "exists": true,
+          "sha1_expected": "c18fd31e03ffd3a857870f639ff4ffdca92eca64",
+          "sha1_actual": "fe50ff20a590e56ddf24f06673d38c5a5448a172",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONASSAULT.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONASSAULT.png",
+          "exists": true,
+          "sha1_expected": "281c81c46c47332833839089a6a377b66cd79ce7",
+          "sha1_actual": "143c5e4f09c294a45c27e4ef4d45a615ad20ec66",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 2,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "IRONSNIPER",
+      "display_name": "Canon-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": null,
+        "pokemon_ebdx_paradox_tag": true
+      },
+      "types": [
+        "WATER",
+        "STEEL"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/IRONSNIPER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/IRONSNIPER.png",
+          "exists": true,
+          "sha1_expected": "1331824eba198276e4c9dc18e2080b998b2f2133",
+          "sha1_actual": "c3a4ba80106cd2c2bb3e99a8ce74854bf7acc503",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONSNIPER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/IRONSNIPER.png",
+          "exists": true,
+          "sha1_expected": "7609074d737278b59dda5fe897a6eb448eee6b28",
+          "sha1_actual": "bac0c22707700cc18408ddf24a3e9e57772cec21",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONSNIPER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/IRONSNIPER.png",
+          "exists": true,
+          "sha1_expected": "7ddd49ca4e51bd8ca4cfb5c2db0dadf07111d059",
+          "sha1_actual": "726c3b6b43e51ad3a4f83da84cb433330ea6986c",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONSNIPER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/IRONSNIPER.png",
+          "exists": true,
+          "sha1_expected": "e462434aca51faf5b0857c2439af53569c2a9c96",
+          "sha1_actual": "7c515e164be0a48c77f3da6c95138b8041ba55f9",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONSNIPER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/IRONSNIPER.png",
+          "exists": true,
+          "sha1_expected": "48db53e9decf691d3bf96f4f847c881913f3cb2a",
+          "sha1_actual": "19cf634f6ef24b8eaba70a87b5c329f6f95e17a4",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONSNIPER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONSNIPER.png",
+          "exists": true,
+          "sha1_expected": "f9c87d2d161ebf423583fbcd9182083da08ea092",
+          "sha1_actual": "80cb34bb90bd58e2b8dd3f9dcbf67abd754aa099",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONSNIPER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONSNIPER.png",
+          "exists": true,
+          "sha1_expected": "9ab11b55d773f75476ebe5464f56abde3089c777",
+          "sha1_actual": "646dc4a9930999b1e068083a0f8899d5c70ddd32",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 7,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "pc_icon_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "PLASMADEFER",
+      "display_name": "Plasma-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": true
+      },
+      "types": [
+        "ELECTRIC",
+        "GHOST"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PLASMADEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PLASMADEFER.png",
+          "exists": true,
+          "sha1_expected": "2bc428a0803db0323be1e36bdc3242aba76b8d90",
+          "sha1_actual": "bb7318b830ce0c2e15aa901f62c658c117895f2b",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PLASMADEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PLASMADEFER.png",
+          "exists": true,
+          "sha1_expected": "d1ca53cb4f8b40e48a85e25a0e133457c1ed35f7",
+          "sha1_actual": "b9d62f15b04b7a27eba5e79da43a59c35e87f926",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/PLASMADEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/PLASMADEFER.png",
+          "exists": true,
+          "sha1_expected": "431ddf9a77b06143c57ee60f3cca63aefec72a57",
+          "sha1_actual": "f38c88033a31e8b6b4b5c677e31610ab646b0dd0",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/PLASMADEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/PLASMADEFER.png",
+          "exists": true,
+          "sha1_expected": "26bc8e7e682d8c3a1e3742d0b78f152f6dd01ab7",
+          "sha1_actual": "efed10b18b96f5b892c96a601dfddaad5e12a5ea",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/PLASMADEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/PLASMADEFER.png",
+          "exists": true,
+          "sha1_expected": "1d3ba8923fd4058d0491db47a3f1dba556ac2e81",
+          "sha1_actual": "8ece4b24c06dea34af336942bb791e2ad4ce7863",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
+          "exists": true,
+          "sha1_expected": "ba10c8fc2d1fbaa6e7590851886cf5e14cd5492d",
+          "sha1_actual": "b2cb0faaaba8cbf253abb8a3b05245db2c55fcd9",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/PLASMADEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/PLASMADEFER.png",
+          "exists": true,
+          "sha1_expected": "79948d17c346be824b80d03e85aec2fe50f68295",
+          "sha1_actual": "84362b495916c4d6823e84da003eb00d194ee382",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 7,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "pc_icon_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "REGNECROC",
+      "display_name": "Règne Croc",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": true
+      },
+      "types": [
+        "STEEL",
+        "FIRE"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/REGNECROC.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/REGNECROC.png",
+          "exists": true,
+          "sha1_expected": "5f57de9008a51f53bdc76fc3210eea7a0eff0302",
+          "sha1_actual": "3157f853e87ec02619d4cab2f526c92a722432b3",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/REGNECROC.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/REGNECROC.png",
+          "exists": true,
+          "sha1_expected": "5f57de9008a51f53bdc76fc3210eea7a0eff0302",
+          "sha1_actual": "3157f853e87ec02619d4cab2f526c92a722432b3",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/REGNECROC.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/REGNECROC.png",
+          "exists": true,
+          "sha1_expected": "149ee5d9b5431557471cfecbd85dc0a711235de3",
+          "sha1_actual": "42b8bc2517e56fb7930fe4674239f14e80b660bb",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/REGNECROC.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/REGNECROC.png",
+          "exists": true,
+          "sha1_expected": "41e960987f29756923eeb3b3b2e4bb52825e2319",
+          "sha1_actual": "269e58011d507b1614507b6192fb231e653827ca",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/REGNECROC.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/REGNECROC.png",
+          "exists": true,
+          "sha1_expected": "9ec472adc66798f564fd95da14fad84b9f9326d0",
+          "sha1_actual": "fb0576c1efb8f3cca1853b4b924b17676eaf533c",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/REGNECROC.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/REGNECROC.png",
+          "exists": true,
+          "sha1_expected": "ef539aee5d3974c2d2e2e83d7d3ead3d174f01f7",
+          "sha1_actual": "7b5e9634e762089d0944682f82c4ac12e6023eea",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/REGNECROC.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/REGNECROC.png",
+          "exists": true,
+          "sha1_expected": "1e0384627ad446ebde7612aa55a023ff89420f91",
+          "sha1_actual": "b1af52ff805502cb8bafe8c52dcec65c9128c325",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/REGNECROC.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/REGNECROC.png",
+          "exists": true,
+          "sha1_expected": "22e41de877828e3c1405092d12f0e529787bdd3a",
+          "sha1_actual": "96c65fb35b2e61e927e95e47fef491977559c1ad",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 8,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "pc_icon_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "SOUFFLEMIRACLE",
+      "display_name": "Souffle Miracle",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "paradox_species",
+      "classification_sources": {
+        "species_dat_category": "Paradoxe",
+        "pokemon_ebdx_paradox_tag": true
+      },
+      "types": [
+        "DRAGON",
+        "FAIRY"
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
+          "exists": true,
+          "sha1_expected": "e7eefe62baf526ad7a3f2c76d07cfdf5b7d3fe76",
+          "sha1_actual": "69d309942774842e4be2d23385113d66aa6e85de",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
+          "exists": true,
+          "sha1_expected": "61169b4e4d51d73c03203c68bc0049ad16244d2b",
+          "sha1_actual": "5aebcd33894fafb8e73817ec140eb5b1789ea358",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/SOUFFLEMIRACLE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/SOUFFLEMIRACLE.png",
+          "exists": true,
+          "sha1_expected": "9e70c7b32e4880374dc29f4c8311f2ddcf43c8ae",
+          "sha1_actual": "14f4c1e996307f7740d7c4161f8ea58a61f0457f",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SOUFFLEMIRACLE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/SOUFFLEMIRACLE.png",
+          "exists": true,
+          "sha1_expected": "e8640c925e7f283bb9a035326902ac841703422c",
+          "sha1_actual": "011b0335a2837082acb317b7368b8737c7de245c",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SOUFFLEMIRACLE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/SOUFFLEMIRACLE.png",
+          "exists": true,
+          "sha1_expected": "17e2e7ca8a00f72ab1e6a8ec8338fc2543692f2a",
+          "sha1_actual": "0b8ff6b4c7b6a98d77fd8009f3b53ca2a33a2ecd",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
+          "exists": true,
+          "sha1_expected": "c0d7642e92ae5dc3d77041dae67f88dd613360a5",
+          "sha1_actual": "5a9ad9a326d59939411d1a7db51810aa851e241c",
+          "copy_matches": false
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SOUFFLEMIRACLE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/SOUFFLEMIRACLE.png",
+          "exists": true,
+          "sha1_expected": "3ee2ff8841e7014b575927c01ffc2dc09c09d1d0",
+          "sha1_actual": "aa08666c7aac48fcbe9984de0b39e11f840683ee",
+          "copy_matches": false
+        }
+      ],
+      "central_library_files_verified": 0,
+      "central_library_files_total": 7,
+      "evolutions": [],
+      "evolves_from": [],
+      "missing_categories": [
+        "pc_icon_shiny"
+      ],
+      "notes": [
+        "The classification includes the EBDX Paradox tag where species.dat category differs.",
+        "Gigantamax is excluded from the registry."
+      ]
+    },
+    {
+      "canonical_id": "AURETOSK",
+      "display_name": "Auretosk",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "ELECTRIC",
+        "GHOST"
+      ],
+      "pokemon_z_id": 1018,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1018.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1018.png",
+          "sha256": "5ffcddf97631058434f9f9720e13085d02cd4d94f1c587b6fdcd7bddd62fdd4f",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1018b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1018b.png",
+          "sha256": "ca57e9b5e77c9cdb59950e9149d11a7343a535ba142cd82a897ad94051cdff57",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1018s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1018s.png",
+          "sha256": "c3136bda5bfa4a639df9fc0540f05d9f02e908e8c51a9309c42967929169e240",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1018sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1018sb.png",
+          "sha256": "2e827d4fc44133e1b4aadac3c3b173918494c50b92b295af1c65bea744041d87",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon1018.png",
+        "icon1018s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "CEFIREON",
+      "display_name": "Cefireon",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "FLYING"
+      ],
+      "pokemon_z_id": 899,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/899.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/899.png",
+          "sha256": "9b34c97b45287dc973cb29284f7bc21ea1ee4ebc0afba154604f19f1d9a0d39e",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/899b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/899b.png",
+          "sha256": "37ed55a83680b22c9d4cf6085b255367b6a5913e0cf64f7794fb8dc7f81be4eb",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/899s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/899s.png",
+          "sha256": "06cc9bd009be3a5077f2bd3596d63b63d6e5306beb6187aac3eeed2590531ec1",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/899sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/899sb.png",
+          "sha256": "a8ab4096a8864d0579ac16e7b36a6c80fd4e2eb23fc5c4444555eef3e5122e48",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon899.png",
+        "icon899s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "CHERRILIER",
+      "display_name": "Cherrilier",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "POISON",
+        "GRASS"
+      ],
+      "pokemon_z_id": 996,
+      "forms_declared": [
+        "Overcast Form",
+        "Sunshine Form"
+      ],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/996.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/996.png",
+          "sha256": "9720e930558f6773d39a67c4f9d1d55bc2e21b4041b047db5735f42ca0ff5a99",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/996b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/996b.png",
+          "sha256": "f30c00303de1d2179a1b3d13185cfdb5cef8be6adb9ebaa2b11efe8bd84f6d1e",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/996s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/996s.png",
+          "sha256": "96c77bd529feef278f22ebaae1afa699e31a4e7ca20296840b9afd7089ef6692",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/996sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/996sb.png",
+          "sha256": "d98d9d932ec9df805a4f1babc067aa4299fc26845b3c77c5711ecb62184596a1",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon996.png",
+        "icon996s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": true,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "CONSTELLAR",
+      "display_name": "Constellar",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "ROCK",
+        "PSYCHIC"
+      ],
+      "pokemon_z_id": 1012,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1012.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012.png",
+          "sha256": "5f031449780d58ceadf340c31ac514f3b625488c756d1be7fe24f7d1f0195188",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1012_1.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012_1.png",
+          "sha256": "d86d51d93328fa2b966a9ded913c83f52868a781968af38f7a6e4d9720ec8f9c",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1012b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012b.png",
+          "sha256": "086fa6cebd0d380696e0cb4d3d16a5df5ca76ee70f374016597f1e29783bc7ba",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1012b_1.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012b_1.png",
+          "sha256": "45bd5962930e6fb09f24383fdd5869c54e8a43e66c0536f1ad56a6b9ba894bb2",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1012s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012s.png",
+          "sha256": "f20c8db07ebba09c682f911ace9d7f547122f87503395a3c504f71b79322df30",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1012s_1.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012s_1.png",
+          "sha256": "5d31748f986c5c82221b1ae647042d03604f0612fa85a59fa13c655274a1238e",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1012sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012sb.png",
+          "sha256": "21626e919dab1d10675679ea5fe68e83df8bb8f9cf7e0602f4a40ff5ae41d18d",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1012sb_1.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1012sb_1.png",
+          "sha256": "e5e46621c9cd4952979ba74485ea2898efdaebd085bbbefe2c797c1dc1f1b8e9",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon1012.png",
+        "icon1012_1.png",
+        "icon1012s.png",
+        "icon1012s_1.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "FOBETO",
+      "display_name": "Fobeto",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "PSYCHIC",
+        "DARK"
+      ],
+      "pokemon_z_id": 1011,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1011.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1011.png",
+          "sha256": "7ecaf85632eb55dc7918d65b5a07f1deea222f0881e422c21988566476328fcd",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1011b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1011b.png",
+          "sha256": "83e3e8312527fff5fa02af6f5ef93fe05989a2d74e59cd14928e5012236f1e14",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1011s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1011s.png",
+          "sha256": "150f60f913879a9c97b5c030968ae95800ec20ffc6aa5123c254ad2259bc0b37",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1011sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1011sb.png",
+          "sha256": "365c4b9dd4d6b94fcba8bea03bba2bcf526f8fd9ab2196110631c17cb231ae9d",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon1011.png",
+        "icon1011s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "FREYJYNX",
+      "display_name": "Freyjynx",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "PSYCHIC",
+        "ICE"
+      ],
+      "pokemon_z_id": 1010,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1010.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1010.png",
+          "sha256": "2d89e2c13a9127af6c19078b29e11c2f5d2caed070e6322f985da06c6b4235f0",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1010b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1010b.png",
+          "sha256": "c26292cb7b144b77cb262c8a018220c93a144a96aebc4196996ada86e05a27ea",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1010s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1010s.png",
+          "sha256": "d20781a5260f2946a09ffb77dee2787398dbaff9bdfd19634939b024c0a8883c",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1010sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1010sb.png",
+          "sha256": "c0a47bd9aefd334f865d4131e73573d5aa586161e39d8426ede6d24c5b03f3db",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon1010.png",
+        "icon1010s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "GOURMAUS",
+      "display_name": "Gourmaus",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "NORMAL",
+        "FAIRY"
+      ],
+      "pokemon_z_id": 998,
+      "forms_declared": [
+        "Familia de cuatro",
+        "Familia de tres"
+      ],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/998.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/998.png",
+          "sha256": "db4f536b058c7d8690e583c668e53c39d8fb24be360dc6d39de13bc01fbd253b",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/998b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/998b.png",
+          "sha256": "a47f6dc7bb7e4dabdc6491de847f43dbf7a66cdf4f03bf1a9ddc7998098bb60c",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/998s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/998s.png",
+          "sha256": "e08c702abddf248c228cbabbc1856d13551acc0eee1c774c1eb4c0ae98b19ff0",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/998sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/998sb.png",
+          "sha256": "d832497f5b88f35ca01408359ca71e4ebe6d468e0ba140204bb9ded01369ee51",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "pc_icon_files": [
+        "icon998.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [
+        "shiny"
+      ],
+      "forms_need_review": true,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "HALCOMBATE",
+      "display_name": "Halcombate",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "FIGHTING",
+        "FLYING"
+      ],
+      "pokemon_z_id": 1007,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1007.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1007.png",
+          "sha256": "8a194a0ebb3dcb23a20cfe9f5a4184615d6e1a9b84df13a852370db7d1aa795e",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1007b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1007b.png",
+          "sha256": "77f1515e7238dedc43ed5323bad32067d28e707c0a9bf7e56a85ef7232d1c0c6",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1007s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1007s.png",
+          "sha256": "dce0978a388ffc2763fc35779542c3e3bcfb07d90563bf2b74fa09389014a8ea",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1007sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1007sb.png",
+          "sha256": "c4a7582881ce2081c332226070d2ffa49fd93e048395f5f2a2974db0bbd1aec0",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon1007.png",
+        "icon1007s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "LUVOURNE",
+      "display_name": "Luvourne",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "WATER",
+        "DARK"
+      ],
+      "pokemon_z_id": 1013,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1013.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1013.png",
+          "sha256": "7d25ca89b8e5baa3de18b79b5b674e7cc72957e15a65cdf3207bfeeb0426e0a6",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1013b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1013b.png",
+          "sha256": "52168b3a15a4a9815610c0619da66397304a1485b261309d09e747bf24d42615",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1013s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1013s.png",
+          "sha256": "33c1a1241e4bc0d520de3ef64f0dccfe678b6725a98bc131b3f625d8e259295a",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1013sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1013sb.png",
+          "sha256": "b12da6470f8555e28fecee5a4640f9b81c7d8bdaac846ce69c9dd7334d9a713d",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon1013.png",
+        "icon1013s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "MAIDIBLE",
+      "display_name": "Maidible",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "STEEL",
+        "FAIRY"
+      ],
+      "pokemon_z_id": 900,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/900.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/900.png",
+          "sha256": "05caa4fac43e1873f6a1d49667c4e9227a6e066c535c2f5ad255422564a0a3ad",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/900b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/900b.png",
+          "sha256": "00764fb48b90d23bee37ba1bb27187f81da3fe0454a3c5561ff773da952085c9",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/900s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/900s.png",
+          "sha256": "cc33fedebb58c21060ddf151c5de4b23f45452e2c3440bcd4b42fcd060f5fd95",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/900sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/900sb.png",
+          "sha256": "f09e5fd0fc6f648fac0d8831fb86ab406fc000e536a21d6a73230692aa3f49e3",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon900.png",
+        "icon900s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "MAROLIER",
+      "display_name": "Marolier",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "GROUND",
+        "STEEL"
+      ],
+      "pokemon_z_id": 1014,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1014.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1014.png",
+          "sha256": "f253dae35902a96d0fc71dfbf11c93bf3ede69ab0b7ae33998a72926855adbcd",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1014b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1014b.png",
+          "sha256": "12f8d2eb4dd2fe15cf7334b82a34580ed549320479f1494d12e4136fb92a1923",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1014s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1014s.png",
+          "sha256": "ae3dd190d82b5b81e897a2c68692f730f9b1b6df8a373cd82f2bd7f2dc0f730a",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1014sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1014sb.png",
+          "sha256": "f703384eff8f18a50fb4ce7316d093a35474d56d966504b0b6a2ed2244651618",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon1014.png",
+        "icon1014s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "ROYALEON",
+      "display_name": "Royaleon",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "NORMAL"
+      ],
+      "pokemon_z_id": 997,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/997.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/997.png",
+          "sha256": "23dddd8df45a567ceec97f80560f06636516306b1ecdc78f38d72ac943201ed6",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/997b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/997b.png",
+          "sha256": "5cd6e768bcd602522deef57a59ecf6f5448140e99c6416378e4152fd90e9f961",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/997s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/997s.png",
+          "sha256": "222809a93ca7dffe9be27454ec2028658afd70512179ce2ee863a676b152be10",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/997sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/997sb.png",
+          "sha256": "3669c99fec0766adc8b1a4d24cbf06415ab432ffdad3fc26bfdf9b38fc2c3cd9",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon997.png",
+        "icon997s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "SERDUPLA",
+      "display_name": "Serdupla",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "POISON",
+        "DRAGON"
+      ],
+      "pokemon_z_id": 1008,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1008.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1008.png",
+          "sha256": "fd28aa6813456d8e4a871fb4a9b514c963c8beecb06584a751f5673fbf7c7a32",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1008b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1008b.png",
+          "sha256": "3623920fae733632dfe525b30fda4a28503540b1fe3171a25c41c972da519583",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1008s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1008s.png",
+          "sha256": "b75cbf127b0cd481e6582f3e63077a5ecef3badbfcfa1627e5b1c7a3f6dacb87",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1008sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1008sb.png",
+          "sha256": "1c831b052608ed58350c94662b7ba580218a1ce3bbfc23afbbbe22055af17980",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon1008.png",
+        "icon1008s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "SOUNDOW",
+      "display_name": "Soundow",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "NORMAL",
+        "FAIRY"
+      ],
+      "pokemon_z_id": 902,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/902.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/902.png",
+          "sha256": "b436a50c05dce3531aefe679b7f316896a1cd4d1524f7edd70f3c452b9043163",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/902b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/902b.png",
+          "sha256": "a74565368d614e4f5dc2bc4ba947d35d603ce1f72e6d42314fb369400e57a553",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/902s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/902s.png",
+          "sha256": "91e0e39cf8617d1eecbd7aaa0b6eda9c7955c6c7a60144416e181da6dc0bf370",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/902sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/902sb.png",
+          "sha256": "fec870bd20c34171a6ce3b9be9ff629d8019a583b07ebecc5ee229260e6ed447",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "pc_icon_files": [
+        "icon902.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [
+        "shiny"
+      ],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "SUDRASIL",
+      "display_name": "Sudrasil",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "ROCK",
+        "GRASS"
+      ],
+      "pokemon_z_id": 1015,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1015.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1015.png",
+          "sha256": "f8f9cce39b6f1d93676d48515b23a0605ba169f59d0eb8dca2c974a2ee4d51a6",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1015b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1015b.png",
+          "sha256": "d7e0f6ceb29e12dbeb1e1fa55064c4028b8937343e93b90ae8149aef07380faa",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "pc_icon_files": [
+        "icon1015.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [
+        "front_shiny",
+        "back_shiny"
+      ],
+      "missing_pc_icon_categories": [
+        "shiny"
+      ],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "ZANGHOUL",
+      "display_name": "Zanghoul",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "NORMAL",
+        "GHOST"
+      ],
+      "pokemon_z_id": 1009,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1009.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1009.png",
+          "sha256": "e1bb7110db19c0004382708d3082d834db3f9a47fe05f280470f1d735ee06f71",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1009b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1009b.png",
+          "sha256": "76bf189f5214eddd60e0cc356f8e4f783c7fb85e6f984ac4131c5d84d01209f0",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1009s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1009s.png",
+          "sha256": "7962648343a677dd50efc0c6b17aad1aab3fd0168115154d1993ecfb83bb017c",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/1009sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/1009sb.png",
+          "sha256": "277f547d9839a19bc3f84ea5c440c4a940d277031be0db7f1d6d0e3faecac034",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon1009.png",
+        "icon1009s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    },
+    {
+      "canonical_id": "ZIPPECTRE",
+      "display_name": "Zippectre",
+      "source_game": "Pokemon Z",
+      "classification": "original_species",
+      "types": [
+        "GHOST"
+      ],
+      "pokemon_z_id": 901,
+      "forms_declared": [],
+      "evolution_data": "",
+      "evolves_from": [],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "battle_files": [
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/901.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/901.png",
+          "sha256": "052ab63d11cc9ab42cb962439fc6b9f47a34e2d9834f69989000f56b0965b934",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/901b.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/901b.png",
+          "sha256": "8765403050110b2c09827c6f5e518ef0830f5fef9b25e34fd7eabf345f5b8330",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/901s.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/901s.png",
+          "sha256": "534cbe1633ae32fe5963e5df15582ca60e1250aa49b9a412ec68ff9ba7dd08d0",
+          "copy_status": "matching"
+        },
+        {
+          "source": "assets/pokemon-z/pokemon/battlers/901sb.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/901sb.png",
+          "sha256": "08de69918e2dd61ea8ec21c6f72a30210d00e8672e57b66cca987a3e57535f05",
+          "copy_status": "matching"
+        }
+      ],
+      "pc_icons": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_files": [
+        "icon901.png",
+        "icon901s.png"
+      ],
+      "pc_icon_library_copy_status": "matching",
+      "footprint": null,
+      "overworld_files": [],
+      "missing_battle_categories": [],
+      "missing_pc_icon_categories": [],
+      "forms_need_review": false,
+      "notes": [
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record."
+      ]
+    }
+  ]
+}
