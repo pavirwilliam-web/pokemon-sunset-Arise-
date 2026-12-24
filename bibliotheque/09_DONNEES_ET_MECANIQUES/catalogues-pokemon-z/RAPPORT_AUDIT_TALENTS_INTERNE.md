@@ -17,6 +17,28 @@
 - same_ability_in_normal_and_hidden_fields : **13**
 - unknown_ability_assignments : **0**
 
+## 17 espèces originales Pokémon Z
+- Sections PBS trouvées : **17/17**
+- Talents distincts attribués à ces espèces : **39**
+- Références de talents sans définition : **0**
+- 899 — Cefireon (CEFIREON) : LIGHTNINGROD ; caché : COMPOUNDEYES
+- 900 — Maidible (MAIDIBLE) : HYPERCUTTER, INTIMIDATE ; caché : SHEERFORCE
+- 901 — Zippectre (ZIPPECTRE) : PRANKSTER, FRISK ; caché : CURSEDBODY
+- 902 — Soundow (SOUNDOW) : TRIAGE, REGENERATOR ; caché : NORMALIZE
+- 996 — Cherrilier (CHERRILIER) : PEDANTE ; caché : BERSERK
+- 997 — Royaleon (ROYALEON) : REALEZA ; caché : FURCOAT
+- 998 — Gourmaus (GOURMAUS) : THICKFAT ; caché : GLUTTONY
+- 1007 — Halcombate (HALCOMBATE) : AERILATE, LIMBER ; caché : MOLDBREAKER
+- 1008 — Serdupla (SERDUPLA) : MERCILESS, PARENTALBOND ; caché : SHEDSKIN
+- 1009 — Zanghoul (ZANGHOUL) : IMMUNITY, BRUTALIDAD ; caché : TOXICBOOST
+- 1010 — Freyjynx (FREYJYNX) : VOZVALQUIRIA ; caché : DRYSKIN
+- 1011 — Fobeto (FOBETO) : GRANPESADILLA ; caché : ESPANTO
+- 1012 — Constellar (CONSTELLAR) : LEVITATE ; caché : —
+- 1013 — Luvourne (LUVOURNE) : MULTISCALE ; caché : MARVELSCALE
+- 1014 — Marolier (MAROLIER) : ROCKHEAD, BATTLEARMOR ; caché : SHEERFORCE
+- 1015 — Sudrasil (SUDRASIL) : STURDY, RECKLESS ; caché : GRASSYSURGE
+- 1018 — Auretosk (AURETOSK) : AURADORADA ; caché : —
+
 ## Cohérence des références
 - duplicate_ability_ids : **0**
 - duplicate_ability_keys : **0**
