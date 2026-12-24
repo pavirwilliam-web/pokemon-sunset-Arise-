@@ -214,6 +214,17 @@ for name in PARADOX_NAMES:
         "wild_held_items":{"common":a.get("wild_item_common"),"uncommon":a.get("wild_item_uncommon"),"rare":a.get("wild_item_rare")},
         "incense":a.get("incense"),"offspring":a.get("offspring")
       },
+      "sunset_arise_target_rules": (
+        {
+          "capture": "capturable",
+          "target_catch_rate": "to_be_balanced",
+          "source_catch_rate": a.get("catch_rate"),
+          "source_rate_must_not_be_reused_as_target": True
+        } if name == "GENOMEDEFER" else {
+          "capture": "not_decided_from_source_data",
+          "target_catch_rate": "not_decided"
+        }
+      ),
       "abilities":[{"id":x,"definition":ability_by_key.get(str(x)) or ability_by_key.get(norm(x))} for x in ab_keys],
       "evolutions":a.get("evolutions"),"evolves_from":registry_entry.get("evolves_from",[]),
       "declared_forms":registry_entry.get("forms_declared",[]),
@@ -354,7 +365,7 @@ for x in reunion_jubilee:
     stat_status="oui" if x["base_stats"] else "à mapper"
     form_record_count=len(x["forms"])
     lines.append(f"| {x['internal_name']} | {x['display_name'] or '—'} | {'/'.join(x['types'] or [])} | {stat_status} | {len(x['abilities'])+len(x['hidden_abilities'])} | {form_record_count} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {x['coverage']['species_record']} |")
-lines += ["","> Ces dix entrées proviennent du champ `additional_original_species` du manifeste graphique Re:Union. Les autres entrées de catégorie Jubilee sont exclues de cette liste de créations candidates et restent consignées séparément dans le JSON.","",f"- Entrées de catégorie Jubilee non candidates : {', '.join(jubilee_category_non_candidates) or 'aucune'}","","> Ces entrées restent un lot de revue : leur présence dans la catégorie source Jubilee ne suffit pas à les sélectionner comme espèces/formes jouables de Sunset Arise.","","> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.","","## Contenu complet des fiches JSON",
+lines += ["","**Règle Sunset Arise — Génome-de-fer :** il sera capturable dans Sunset Arise. Le taux source Re:Union DX de 0 reste conservé uniquement comme donnée du jeu d'origine ; le taux cible est à équilibrer et ne doit pas être réglé à 0.","","> Ces dix entrées proviennent du champ `additional_original_species` du manifeste graphique Re:Union. Les autres entrées de catégorie Jubilee sont exclues de cette liste de créations candidates et restent consignées séparément dans le JSON.","",f"- Entrées de catégorie Jubilee non candidates : {', '.join(jubilee_category_non_candidates) or 'aucune'}","","> Ces entrées restent un lot de revue : leur présence dans la catégorie source Jubilee ne suffit pas à les sélectionner comme espèces/formes jouables de Sunset Arise.","","> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.","","## Contenu complet des fiches JSON",
 "",
 "- Statistiques de base, types, talents normaux/cachés et descriptions source.",
 "- Capacités par niveau avec niveau d'apprentissage et définitions : type, catégorie, puissance, précision, PP, cible, priorité, chance d'effet, flags, code de fonction et description.",
