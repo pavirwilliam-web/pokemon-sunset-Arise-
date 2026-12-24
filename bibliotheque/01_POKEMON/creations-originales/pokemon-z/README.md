@@ -53,3 +53,7 @@ Les 70 battlers et leurs copies bibliothèque ont été déclarés identiques da
 - Overworld/followers : candidats présents dans les extractions, mais aucune espèce n'est encore déclarée animée et validée.
 - Empreintes : 0/17 identifiée.
 - Gigamax : exclu.
+## Fiches détaillées des 17 espèces
+
+- [Fiches de données source des 17 espèces](FICHES_DONNEES_17_ESPECES.md) — types, statistiques, talents, attaques par niveau, capacités de reproduction, formes, évolutions, taux source, groupes d'œufs et état des ressources.
+- Les compatibilités CT ne sont pas présentes dans le JSON structuré utilisé pour ces fiches ; elles restent à importer depuis l'audit PBS des CT. Ne pas confondre le champ `Compatibility` (groupes d'œufs) avec les CT.
