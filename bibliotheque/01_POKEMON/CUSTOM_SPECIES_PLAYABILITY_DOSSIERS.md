@@ -62,6 +62,8 @@
 | IRONFAREWELL | Éclat-de-fer | FAIRY/ELECTRIC | oui | 2 | 1 | 4 | extracted |
 | RONGEFUREUR | Ronge Fureur | NORMAL/GROUND | oui | 2 | 1 | 4 | extracted |
 
+**Règle Sunset Arise — Génome-de-fer :** il sera capturable dans Sunset Arise. Le taux source Re:Union DX de 0 reste conservé uniquement comme donnée du jeu d'origine ; le taux cible est à équilibrer et ne doit pas être réglé à 0.
+
 > Ces dix entrées proviennent du champ `additional_original_species` du manifeste graphique Re:Union. Les autres entrées de catégorie Jubilee sont exclues de cette liste de créations candidates et restent consignées séparément dans le JSON.
 
 - Entrées de catégorie Jubilee non candidates : TOGEKISS

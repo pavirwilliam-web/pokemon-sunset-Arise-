@@ -36008,6 +36008,10 @@
         "incense": null,
         "offspring": []
       },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
+      },
       "abilities": [
         {
           "id": "PROTOSYNTHESIS",
@@ -39140,6 +39144,10 @@
         },
         "incense": null,
         "offspring": []
+      },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
       },
       "abilities": [
         {
@@ -42545,6 +42553,10 @@
         "incense": null,
         "offspring": []
       },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
+      },
       "abilities": [
         {
           "id": "PROTOSYNTHESIS",
@@ -45728,6 +45740,10 @@
         "incense": null,
         "offspring": []
       },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
+      },
       "abilities": [
         {
           "id": "PROTOSYNTHESIS",
@@ -48637,6 +48653,10 @@
         "incense": null,
         "offspring": []
       },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
+      },
       "abilities": [
         {
           "id": "PROTOSYNTHESIS",
@@ -50671,6 +50691,12 @@
         },
         "incense": null,
         "offspring": []
+      },
+      "sunset_arise_target_rules": {
+        "capture": "capturable",
+        "target_catch_rate": "to_be_balanced",
+        "source_catch_rate": 0,
+        "source_rate_must_not_be_reused_as_target": true
       },
       "abilities": [
         {
@@ -53975,6 +54001,10 @@
         "incense": null,
         "offspring": []
       },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
+      },
       "abilities": [
         {
           "id": "QUARKDRIVE",
@@ -56532,6 +56562,10 @@
         },
         "incense": null,
         "offspring": []
+      },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
       },
       "abilities": [
         {
@@ -60175,6 +60209,10 @@
         "incense": null,
         "offspring": []
       },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
+      },
       "abilities": [
         {
           "id": "QUARKDRIVE",
@@ -63252,6 +63290,10 @@
         "incense": null,
         "offspring": []
       },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
+      },
       "abilities": [
         {
           "id": "QUARKDRIVE",
@@ -66312,6 +66354,10 @@
         },
         "incense": null,
         "offspring": []
+      },
+      "sunset_arise_target_rules": {
+        "capture": "not_decided_from_source_data",
+        "target_catch_rate": "not_decided"
       },
       "abilities": [
         {
