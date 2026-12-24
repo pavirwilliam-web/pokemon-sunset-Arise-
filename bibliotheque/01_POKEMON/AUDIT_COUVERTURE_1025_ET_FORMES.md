@@ -239,6 +239,10 @@ Aucun overworld n'a été modifié, déplacé ou supprimé pendant ce contrôle.
 
 Le rapprochement complet du PBS `pokemon.txt` confirme que **16 des 17 espèces exclusives Pokémon Z** ont une évolution entrante explicitement déclarée depuis un Pokémon existant. Auretosk est la seule sans parent référencé dans les champs `Evolutions=` consultés. Les parents, méthodes et formes de Cherrilier, Gourmaus et Constellar sont détaillés dans `POKEMON_Z_EXCLUSIVES_INDEX.md` et `REVUE_RESSOURCES_POKEMON_Z.md`.
 
+### Ressources complémentaires Pokémon Z
+
+Les 70 battlers des 17 créations sont présents dans les deux emplacements source Pokémon Z (`pokemon/battlers/` et `interface/Battlers/`) avec 70/70 SHA identiques, et dans le miroir central Pokémon Z avec 70/70 copies vérifiées. Aucun fichier correspondant aux espèces pour les icônes PC, empreintes ou followers/overworld n'a été retrouvé dans les autres familles importées de Pokémon Z ; ces ressources restent à rechercher dans l'archive originale ou une autre source autorisée. Sudrasil n'a pas ses deux battlers shiny dans le lot importé.
+
 ### Copie des créations Paradoxe Re:Union DX
 
 Les **70 fichiers** associés aux 11 candidates Paradoxe ont été rangés dans `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`. Les 70 SHA de blobs correspondent exactement aux sources ; le manifeste est `bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json`. Cette copie ne signifie pas intégration au jeu.
