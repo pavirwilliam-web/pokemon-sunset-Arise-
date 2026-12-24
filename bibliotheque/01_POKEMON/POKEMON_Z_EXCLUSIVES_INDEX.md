@@ -52,9 +52,16 @@
 - Marowak (MAROWAK) → MAROLIER : Level / 65
 - Sudowoodo (SUDOWOODO) → SUDRASIL : Level / 70
 
-## Protagonistes et animations de déplacement
+## Candidats de sprites Pokémon dans Graphics/Characters
+
+Ces fichiers proviennent de l’archive source et sont classés comme candidats overworld. Leur correspondance exacte avec les formes PBS n’est pas encore confirmée ; ils ne sont pas comptés comme overworld validé.
+
 
 Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dresseurs et la majorité de leurs animations de déplacement ont été retrouvés dans l'extraction Pokémon Z v2.19 ; seuls les fichiers de plongée référencés restent absents.
+
+- Aucun fichier Characters Pokémon n'a encore été extrait.
+
+## Protagonistes et animations de déplacement
 
 - Player A — POKEMONTRAINER_ChicoNeutro — sprite dresseur trchar000.
   - Fichiers Pokémon Z retrouvés : trchar000, boy_bike, boy_surf_offset, boy_run, boy_fish_offset, boy_fishsurf_offset.
@@ -84,14 +91,3 @@ Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dre
 - Missingno reste une ressource auxiliaire et n'est pas déclaré comme espèce originale.
 
 Les battlers restent à leurs emplacements existants. Les icônes PC correspondantes sont copiées à l'identique dans la bibliothèque centrale ; le manifeste POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json consigne leurs SHA-256. Les empreintes et suiveurs absents restent à rechercher.
-
-
-## Validation technique des icônes PC — 24 décembre 2026
-
-Le workflow a ouvert les 33 icônes PC originales avec Pillow :
-- 33/33 images lisibles.
-- 33/33 copies de la bibliothèque identiques à leur source.
-- Dimensions constatées : 128 × 64 px pour chaque icône.
-- Aucun fichier illisible et aucun écart de copie.
-
-Détail par fichier : `POKEMON_Z_EXCLUSIVE_ICON_VALIDATION.json`.

@@ -3,6 +3,7 @@
   "official_species_reference": "PokeAPI/pokeapi@acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/pokemon_species.csv",
   "pbs_species_records": 1018,
   "official_species_reference_count": 1025,
+  "form_variant_source_report": "bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json",
   "original_exclusive_species_count": 17,
   "original_exclusive_species": [
     {
@@ -107,6 +108,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Cefireon",
         "InternalName": "CEFIREON",
@@ -247,6 +249,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Maidible",
         "InternalName": "MAIDIBLE",
@@ -389,6 +392,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Zippectre",
         "InternalName": "ZIPPECTRE",
@@ -529,6 +533,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Soundow",
         "InternalName": "SOUNDOW",
@@ -675,6 +680,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Cherrilier",
         "InternalName": "CHERRILIER",
@@ -816,6 +822,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Royaleon",
         "InternalName": "ROYALEON",
@@ -958,6 +965,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Gourmaus",
         "InternalName": "GOURMAUS",
@@ -1099,6 +1107,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Halcombate",
         "InternalName": "HALCOMBATE",
@@ -1240,6 +1249,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Serdupla",
         "InternalName": "SERDUPLA",
@@ -1384,6 +1394,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Zanghoul",
         "InternalName": "ZANGHOUL",
@@ -1528,6 +1539,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Freyjynx",
         "InternalName": "FREYJYNX",
@@ -1672,6 +1684,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Fobeto",
         "InternalName": "FOBETO",
@@ -1895,6 +1908,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Constellar",
         "InternalName": "CONSTELLAR",
@@ -2044,6 +2058,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Luvourne",
         "InternalName": "LUVOURNE",
@@ -2187,6 +2202,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Marolier",
         "InternalName": "MAROLIER",
@@ -2299,6 +2315,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Sudrasil",
         "InternalName": "SUDRASIL",
@@ -2442,6 +2459,7 @@
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
       "overworld_follower_files": [],
+      "overworld_character_candidates": [],
       "pbs_data": {
         "Name": "Auretosk",
         "InternalName": "AURETOSK",
@@ -3098,6 +3116,7 @@
   },
   "custom_species_footprints_found": 0,
   "custom_species_overworld_followers_found": 0,
+  "pokemon_z_overworld_character_candidate_files": 0,
   "custom_species_evolution_incoming": {
     "CEFIREON": [
       {
