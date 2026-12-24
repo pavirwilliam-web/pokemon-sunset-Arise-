@@ -1106,9 +1106,14 @@ Les cartes 451–470 ont livré un champ `@tileset_id` interprétable. Les IDs o
 
 ### Extension des correspondances — cartes 471 à 490
 
-Les cartes 471–490 ont livré un champ `@tileset_id` interprétable. Les IDs observés sont 2, 16, 37, 42, 45, 46 et 47. Les IDs 2 et 16 renvoient aux atlas déjà confirmés (`InteriorZ1.png` et `InteriorZ5.png`). Les IDs 37, 42, 45, 46 et 47 restent à confirmer dans la table source ; aucun atlas n'est inféré depuis le nom des lieux. Le relevé couvre maintenant les cartes 001 à 490 sur 507.
+Les cartes 471–490 ont livré un champ `@tileset_id` interprétable. Les IDs observés sont 2, 16, 37, 42, 45, 46 et 47. La table source `Tilesets.rxdata` a maintenant été décodée et fournit les correspondances exactes : ID 2 = `InteriorZ1.png`, 16 = `InteriorZ5.png`, 37 = `ExteriorFinal2.png`, 42 = `ExteriorFinal3.png`, 45 = `ArmaDefinitiva.png`, 46 = `ExteriorFinal3Aux.png` et 47 = `ArmaDefinitiva2.png`. Le relevé couvre maintenant les cartes 001 à 490 sur 507.
 
 
 ### Extension des correspondances — cartes 491 à 507
 
-Les 17 fichiers Map491–Map507 ont livré un champ `@tileset_id` interprétable. Les IDs observés sont 1, 42, 47 et 48. L'ID 1 renvoie à l'atlas déjà confirmé (`ExteriorPrimavera.png`). Les IDs 42, 47 et 48 restent à confirmer dans la table source ; l'ID 48 apparaît dans les trois dernières cartes du relevé. Les noms des cartes 502–507 n'ont pas pu être isolés de façon fiable avec le décodeur limité de `MapInfos.rxdata` et restent non résolus ; le nom `???` de la carte 498 est conservé tel quel. Le relevé des 507 cartes est maintenant terminé.
+Les 17 fichiers Map491–Map507 ont livré un champ `@tileset_id` interprétable. Les IDs observés sont 1, 42, 47 et 48 ; ils sont désormais résolus par la table source : ID 1 = `ExteriorPrimavera.png`, ID 42 = `ExteriorFinal3.png`, ID 47 = `ArmaDefinitiva2.png` et ID 48 = `ExteriorEpilogo.png`. Les noms des cartes 502–507 n'ont pas pu être isolés de façon fiable avec le lecteur limité de `MapInfos.rxdata` et restent explicitement non résolus ; le nom `???` de la carte 498 est conservé tel quel. Le relevé des 507 cartes est terminé.
+
+
+### Résolution de la table source des tilesets
+
+`assets/pokemon-z/source-data/Data/Tilesets.rxdata` a été décodé avec un lecteur compatible avec le format Ruby Marshal 4.8. Le flux complet (1 813 808 octets) a été consommé sans reste. La table contient 50 entrées indexées par ID ; les IDs 1 à 48 ont des noms source et des noms d'atlas, tandis que les IDs 49 et 50 ont des champs de nom vides. Les 196 lignes d'associations qui portaient encore la mention « À confirmer dans la table source » ont été résolues dans `ASSOCIATIONS_CARTES_TILESETS.md` par jointure exacte sur l'ID. Cela confirme aussi les correspondances des cartes 491–507, sans utiliser les noms de lieux pour deviner les atlas.
