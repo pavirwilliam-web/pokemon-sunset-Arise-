@@ -76,6 +76,7 @@ for raw in (PBS / "tm.txt").read_text(encoding="utf-8-sig").splitlines():
 
 # Species keys from PBS/pokemon.txt.
 species_keys = []
+species_records = []
 current = None
 for raw in (PBS / "pokemon.txt").read_text(encoding="utf-8-sig").splitlines():
     line = raw.strip()
@@ -84,12 +85,14 @@ for raw in (PBS / "pokemon.txt").read_text(encoding="utf-8-sig").splitlines():
     if re.fullmatch(r"\[\d+\]", line):
         if current is not None:
             species_keys.append(current.get("InternalName", ""))
-        current = {}
+            species_records.append({"pbs_id": current.get("_PBSID"), "internal_name": current.get("InternalName", "")})
+        current = {"_PBSID": int(line[1:-1])}
     elif current is not None and "=" in line:
         k, v = line.split("=", 1)
         current[k.strip()] = v.strip()
 if current is not None:
     species_keys.append(current.get("InternalName", ""))
+    species_records.append({"pbs_id": current.get("_PBSID"), "internal_name": current.get("InternalName", "")})
 species_set = {x for x in species_keys if x}
 species_counts = Counter(species_keys)
 
@@ -130,6 +133,27 @@ duplicate_species = sorted(k for k, count in species_counts.items() if k and cou
 duplicate_move_ids = sorted(i for i, count in move_id_counts.items() if count > 1)
 duplicate_compat_sections = sorted(k for k, count in compat_section_counts.items() if count > 1)
 
+# Dedicated TM compatibility matrix for the 17 original Pokémon Z species.
+CUSTOM_POKEMON_Z_IDS = {899, 900, 901, 902, 996, 997, 998, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1018}
+tm_by_move = defaultdict(list)
+for item in tm_items:
+    tm_by_move[item["move_key"]].append(item["tm_label"])
+custom_tm_matrix = []
+for record in sorted(species_records, key=lambda x: x["pbs_id"] or 0):
+    if record["pbs_id"] not in CUSTOM_POKEMON_Z_IDS:
+        continue
+    compatible_moves = sorted(move for move, pokemon_set in compat_by_move.items() if record["internal_name"] in pokemon_set)
+    compatible_tms = []
+    for move_key in compatible_moves:
+        for tm_label in tm_by_move.get(move_key, []):
+            compatible_tms.append({"tm": tm_label, "move_key": move_key})
+    custom_tm_matrix.append({
+        "pbs_id": record["pbs_id"],
+        "internal_name": record["internal_name"],
+        "compatible_tm_count": len(compatible_tms),
+        "compatible_tms": sorted(compatible_tms, key=lambda x: (int(x["tm"][2:]), x["move_key"]))
+    })
+
 report = {
     "source": "Pokémon Z v2.19.0 PBS",
     "scope": "Internal PBS inventory and referential checks only; no official-game comparison and no runtime interpretation.",
@@ -142,6 +166,12 @@ report = {
         "compatibility_pairs": len(compat_sections),
         "pokemon_sections": len(species_keys),
         "unique_pokemon_keys": len(species_set),
+    },
+    "pokemon_z_original_species_tm_compatibility": {
+        "expected_species_count": len(CUSTOM_POKEMON_Z_IDS),
+        "found_species_count": len(custom_tm_matrix),
+        "species": custom_tm_matrix,
+        "missing_species_ids": sorted(CUSTOM_POKEMON_Z_IDS - {x["pbs_id"] for x in custom_tm_matrix})
     },
     "checks": {
         "duplicate_tm_numbers": duplicate_tm_numbers,
@@ -165,6 +195,9 @@ report = {
 }
 
 (OUT / "INVENTAIRE_CT_POKEMON_Z.json").write_text(json.dumps(tms, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+(OUT / "POKEMON_Z_EXCLUSIVE_TM_COMPATIBILITY.json").write_text(
+    json.dumps(custom_tm_matrix, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+)
 (OUT / "RAPPORT_AUDIT_CT_INTERNE.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 lines = [
@@ -179,6 +212,14 @@ for x in tms:
     m = x["move"] or {}
     vals = [x["tm_label"], x["move_key"], m.get("type", ""), m.get("category", ""), m.get("power", ""), m.get("accuracy", ""), m.get("pp", ""), m.get("effect_chance", ""), str(x["compatibility_count"]), x["status"]]
     lines.append("| " + " | ".join(str(v).replace("|", "\\|").replace("\n", " ") for v in vals) + " |")
+lines += [
+    "",
+    "## Matrice CT des 17 créations originales Pokémon Z",
+    f"- Espèces couvertes : **{len(custom_tm_matrix)}/{len(CUSTOM_POKEMON_Z_IDS)}**"
+]
+for item in custom_tm_matrix:
+    labels = ", ".join(x["tm"] + "→" + x["move_key"] for x in item["compatible_tms"]) or "aucune CT déclarée"
+    lines.append(f"- {item['pbs_id']} — {item['internal_name']} ({item['compatible_tm_count']} CT) : {labels}")
 lines += ["", "## Contrôles de cohérence"]
 for key, values in report["checks"].items():
     lines.append(f"- {key} : **{len(values)}**")
