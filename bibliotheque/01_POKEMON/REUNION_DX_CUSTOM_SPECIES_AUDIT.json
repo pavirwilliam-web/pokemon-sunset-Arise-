@@ -16,6 +16,7 @@
   "species_records_decoded": 1763,
   "custom_species_record_count": 94,
   "custom_species_unique_count": 94,
+  "custom_evolution_relationships": [],
   "paradox_custom_species_count": 27,
   "paradox_names_from_species_dat": [
     "CRETEVELOCE",
@@ -14186,13 +14187,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BRUTEBONNET.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/BRUTEBONNET.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/BRUTEBONNET.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/BRUTEBONNET.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/BRUTEBONNET.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/BRUTEBONNET.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/BRUTEBONNET.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BRUTEBONNET.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/BRUTEBONNET.png"
       ],
@@ -14339,11 +14340,11 @@
         "[]"
       ],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/CRETEVELOCE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/CRETEVELOCE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CRETEVELOCE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/CRETEVELOCE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/CRETEVELOCE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CRETEVELOCE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CRETEVELOCE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png"
       ],
@@ -14374,11 +14375,11 @@
         "[]"
       ],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/CROQUEVENIN.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/CROQUEVENIN.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CROQUEVENIN.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/CROQUEVENIN.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/CROQUEVENIN.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CROQUEVENIN.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CROQUEVENIN.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CROQUEVENIN.png"
       ],
@@ -14439,11 +14440,11 @@
       ],
       "asset_files": [
         "assets/reunion-dx/library/Graphics/Characters/DANSEMIRAGE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/DANSEMIRAGE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/DANSEMIRAGE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/DANSEMIRAGE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/DANSEMIRAGE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/DANSEMIRAGE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/DANSEMIRAGE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DANSEMIRAGE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/DANSEMIRAGE.png"
       ],
@@ -14736,11 +14737,11 @@
       ],
       "asset_files": [
         "assets/reunion-dx/library/Graphics/Characters/FAUXDEFER.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/FAUXDEFER.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/FAUXDEFER.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FAUXDEFER.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FAUXDEFER.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/FAUXDEFER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FAUXDEFER.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FAUXDEFER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FAUXDEFER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FAUXDEFER.png"
       ],
@@ -14820,13 +14821,13 @@
       "evolutions": [],
       "asset_files": [
         "assets/reunion-dx/library/Graphics/Characters/FLUTTERMANE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FLUTTERMANE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/FLUTTERMANE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/FLUTTERMANE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/FLUTTERMANE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FLUTTERMANE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/FLUTTERMANE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FLUTTERMANE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FLUTTERMANE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FLUTTERMANE.png"
       ],
@@ -14857,11 +14858,11 @@
         "[]"
       ],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/FORGE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/FORGE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FORGE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FORGE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/FORGE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FORGE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FORGE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FORGE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FORGE.png"
       ],
@@ -15029,13 +15030,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GREATTUSK.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/GREATTUSK.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/GREATTUSK.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/GREATTUSK.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/GREATTUSK.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/GREATTUSK.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/GREATTUSK.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GREATTUSK.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/GREATTUSK.png"
       ],
@@ -15231,13 +15232,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONBUNDLE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONBUNDLE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONBUNDLE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONBUNDLE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONBUNDLE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONBUNDLE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONBUNDLE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONBUNDLE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONBUNDLE.png"
       ],
@@ -15268,11 +15269,11 @@
         "[]"
       ],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONFAREWELL.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONFAREWELL.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONFAREWELL.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONFAREWELL.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONFAREWELL.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONFAREWELL.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONFAREWELL.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONFAREWELL.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONFAREWELL.png"
       ],
@@ -15293,13 +15294,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONHANDS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONHANDS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONHANDS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONHANDS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONHANDS.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONHANDS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONHANDS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONHANDS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONHANDS.png"
       ],
@@ -15321,13 +15322,13 @@
       "evolutions": [],
       "asset_files": [
         "assets/reunion-dx/library/Graphics/Characters/IRONJUGULIS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONJUGULIS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONJUGULIS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONJUGULIS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONJUGULIS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONJUGULIS.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONJUGULIS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONJUGULIS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONJUGULIS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONJUGULIS.png"
       ],
@@ -15348,13 +15349,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONLEAVES.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONLEAVES.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONLEAVES.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONLEAVES.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONLEAVES.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONLEAVES.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONLEAVES.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONLEAVES.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONLEAVES.png"
       ],
@@ -15376,13 +15377,13 @@
       "evolutions": [],
       "asset_files": [
         "assets/reunion-dx/library/Graphics/Characters/IRONMOTH.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONMOTH.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONMOTH.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONMOTH.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONMOTH.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONMOTH.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONMOTH.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONMOTH.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONMOTH.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONMOTH.png"
       ],
@@ -15413,11 +15414,11 @@
         "[]"
       ],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONSNIPER.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONSNIPER.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONSNIPER.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONSNIPER.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONSNIPER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONSNIPER.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONSNIPER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONSNIPER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONSNIPER.png"
       ],
@@ -15438,13 +15439,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONTHORNS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONTHORNS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONTHORNS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONTHORNS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONTHORNS.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONTHORNS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONTHORNS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONTHORNS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONTHORNS.png"
       ],
@@ -15465,13 +15466,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONTREADS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONTREADS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONTREADS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONTREADS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONTREADS.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONTREADS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONTREADS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONTREADS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONTREADS.png"
       ],
@@ -15492,13 +15493,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONVALIANT.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONVALIANT.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONVALIANT.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/IRONVALIANT.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONVALIANT.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONVALIANT.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONVALIANT.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONVALIANT.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONVALIANT.png"
       ],
@@ -16110,11 +16111,11 @@
         "[]"
       ],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/PLASMADEFER.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/PLASMADEFER.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PLASMADEFER.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/PLASMADEFER.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/PLASMADEFER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/PLASMADEFER.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/PLASMADEFER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/PLASMADEFER.png"
       ],
@@ -16204,11 +16205,11 @@
       ],
       "asset_files": [
         "assets/reunion-dx/library/Graphics/Characters/REGNECROC.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/REGNECROC.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/REGNECROC.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/REGNECROC.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/REGNECROC.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/REGNECROC.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/REGNECROC.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/REGNECROC.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/REGNECROC.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/REGNECROC.png"
       ],
@@ -16258,13 +16259,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ROARINGMOON.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ROARINGMOON.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/ROARINGMOON.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/ROARINGMOON.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ROARINGMOON.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ROARINGMOON.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/ROARINGMOON.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ROARINGMOON.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/ROARINGMOON.png"
       ],
@@ -16343,13 +16344,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SANDYSHOCKS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/SANDYSHOCKS.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SANDYSHOCKS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/SANDYSHOCKS.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SANDYSHOCKS.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/SANDYSHOCKS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SANDYSHOCKS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SANDYSHOCKS.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SANDYSHOCKS.png"
       ],
@@ -16370,13 +16371,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SCREAMTAIL.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/SCREAMTAIL.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SCREAMTAIL.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/SCREAMTAIL.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SCREAMTAIL.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/SCREAMTAIL.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SCREAMTAIL.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SCREAMTAIL.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SCREAMTAIL.png"
       ],
@@ -16513,13 +16514,13 @@
       "types": [],
       "evolutions": [],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SLITHERWING.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/SLITHERWING.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SLITHERWING.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/SLITHERWING.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SLITHERWING.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/SLITHERWING.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SLITHERWING.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SLITHERWING.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SLITHERWING.png"
       ],
@@ -16550,11 +16551,11 @@
         "[]"
       ],
       "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SOUFFLEMIRACLE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SOUFFLEMIRACLE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SOUFFLEMIRACLE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SOUFFLEMIRACLE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SOUFFLEMIRACLE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SOUFFLEMIRACLE.png"
       ],
@@ -16866,13 +16867,13 @@
       "evolutions": [],
       "asset_files": [
         "assets/reunion-dx/library/Graphics/Characters/WALKINGWAKE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WALKINGWAKE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/WALKINGWAKE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/WALKINGWAKE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers/WALKINGWAKE.png",
         "assets/reunion-dx/library/Graphics/Characters/Followers shiny/WALKINGWAKE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/WALKINGWAKE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/WALKINGWAKE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/WALKINGWAKE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/WALKINGWAKE.png"
       ],

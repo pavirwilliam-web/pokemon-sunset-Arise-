@@ -120,6 +120,11 @@
 | ZERA | Zera | Big Horn | oui | non | non | non | non | non | non | non |
 | ZOLGA | Zolga | Big Horn | oui | non | non | non | non | non | non | non |
 
+## Évolutions vers des espèces personnalisées
+
+- Relations d’évolution depuis une espèce déjà présente vers une création personnalisée : **0**
+
+
 ## Formes originales de Pokémon officiels
 
 Les enregistrements de formes non-base sont conservés dans le JSON avec leur identifiant, nom de forme et catégorie. Ils ne sont pas encore promus comme nouvelles espèces : il faut les comparer au catalogue des formes officielles et vérifier leurs relations de forme.
