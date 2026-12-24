@@ -1047,3 +1047,8 @@ Le lot 211–230 est intégralement lisible au niveau du champ `@tileset_id`. Il
 ### Extension des correspondances — cartes 231 à 250
 
 Les cartes 231–250 ont toutes livré un champ `@tileset_id` lisible. Ce lot fait apparaître cinq nouveaux IDs (20 à 24). Leurs numéros sont consignés dans le référentiel, mais leurs noms d'atlas restent explicitement en attente de confirmation dans la structure de `Tilesets.rxdata`; aucune correspondance n'est déduite de l'ordre brut des chaînes. Les noms de lieux qui semblent extérieurs ou intérieurs ne sont pas utilisés pour corriger les IDs.
+
+
+### Extension des correspondances — cartes 251 à 270
+
+Les cartes 251–270 ont toutes livré un champ `@tileset_id` lisible par lecture statique. Les IDs déjà connus se confirment sur plusieurs lieux; les IDs 20, 21 et 23 réapparaissent, sans que leur nom d'atlas soit encore confirmé. Les cartes 255–256 utilisent l'ID 21, 258 et 268 l'ID 23, et 269–270 l'ID 20. La carte 268 conserve un nom non isolé de façon fiable depuis `MapInfos.rxdata`. Aucune correspondance d'atlas n'est déduite par supposition.
