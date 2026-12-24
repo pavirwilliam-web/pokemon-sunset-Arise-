@@ -937,3 +937,10 @@ Le dossier Pokémon Z contient 15 atlas d'intérieur et plusieurs familles d'ext
 À ce stade, aucun atlas ne permet de confirmer individuellement une gare, un hôtel, une mairie, un musée, un laboratoire complet ou un phare. Des éléments de Centre Pokémon avaient été relevés dans l'ancien atlas composite Re:Union DX, mais ils ne sont pas encore isolés et le fichier correspondant n'est pas retrouvé dans l'arborescence actuelle. Les machines et équipements visibles dans les intérieurs Pokémon Z restent génériques tant que leur contexte n'est pas établi.
 
 Voir l'index détaillé : `environnements/urbain/README.md`. Cette absence de confirmation n'est pas une preuve d'absence dans les archives d'origine.
+
+
+## Inventaire physique des atlas extérieurs Pokémon Z — 24/12/2026
+
+L'arborescence de la branche `main` confirme 27 atlas extérieurs dans `assets/pokemon-z/world/Tilesets/` : 5 printemps (`ExteriorPrimavera*`), 3 été (`ExteriorVerano*`), 3 automne (`ExteriorOtono*`), 4 hiver (`ExteriorInvierno*`), 5 Final (`ExteriorFinal1`, `ExteriorFinal1Aux`, `ExteriorFinal2`, `ExteriorFinal3`, `ExteriorFinal3Aux`) et 7 autres (`ExteriorEpilogo`, `ExteriorExtranjero`, `ExteriorRaro1-3`, `Intro`, `Prueba`). Les quatre atlas `Cueva*` et `Submarino.png` sont séparés de ce compte.
+
+Cet inventaire confirme les fichiers et leurs familles de noms, mais pas leur contenu précis. L'inspection visuelle détaillée des 27 planches n'a pas été possible dans cette passe faute d'accès aux images sous une forme exploitable pour agrandissement/cadrage. Aucune fonction de bâtiment (gare, hôtel, mairie, musée, laboratoire, phare) n'est nouvellement confirmée. Voir `environnements/urbain/README.md` pour la liste complète et l'ordre de contrôle proposé.
