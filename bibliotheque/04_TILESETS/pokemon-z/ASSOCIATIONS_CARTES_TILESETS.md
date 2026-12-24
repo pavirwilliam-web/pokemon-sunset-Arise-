@@ -11,7 +11,7 @@ Les fichiers RXDATA originaux restent conservés sans modification dans `assets/
 - `MapInfos.rxdata` contient 507 entrées de cartes, avec leurs noms, ordres et relations parent/enfant.
 - Le manifeste de données confirme 507 fichiers `Map001.rxdata` à `Map507.rxdata`.
 - Les 20 premières cartes ont été lues individuellement : chacune expose un champ `@tileset_id`. Les correspondances ci-dessous sont donc des associations de configuration réelles, pas des suppositions visuelles.
-- Les 487 autres cartes restent à parcourir pour compléter la matrice exhaustive.
+- Les 447 autres cartes (061 à 507) restent à parcourir pour compléter la matrice exhaustive.
 
 ## Référentiel des 48 tilesets nommés
 
@@ -98,14 +98,14 @@ Les IDs 49 et 50 sont des entrées vides dans le tableau de configuration et ne 
 ## Priorité pour la suite : Prueba et ExteriorVerano
 
 - `ExteriorVerano.png` est explicitement enregistré comme tileset ID **5**, nom de configuration **Exterior Verano**. Les autotiles d'eau et de fleurs sont également déclarés dans sa configuration.
-- Les cartes 001 à 020 ne référencent pas encore l'ID 5 : elles utilisent les IDs 1, 2 et 3. Il ne faut donc pas leur attribuer `ExteriorVerano.png`.
+- Les cartes 001 à 060 ne référencent pas encore les IDs 5, 6 ou 8 : elles utilisent notamment les IDs 1, 2, 3, 4 et 32. Il ne faut donc pas leur attribuer `ExteriorVerano.png`.
 - `Prueba.png` n'apparaît pas parmi les 48 atlas nommés de `Tilesets.rxdata`. Cela ne prouve pas qu'il est inutilisé : il peut s'agir d'un atlas non référencé, d'un élément de test, ou d'une ressource appelée autrement. Il faut rechercher son nom dans les autres configurations et confronter les chemins d'images.
 - L'identification visuelle antérieure de façades/maisons, petites structures en bois, étals, objets de rue, chariots possibles, végétation, sols et éléments aquatiques de `Prueba.png` reste un relevé général ; aucun nombre de bâtiments distincts ni aucune fonction publique spécialisée n'est confirmé.
 - L'inspection visuelle antérieure d'`ExteriorVerano.png` a relevé des façades/maisons, petites constructions, éléments de marché/étal, chariots, clôtures et végétation. Les correspondances de configuration ne remplacent pas une inspection visuelle case par case.
 
 ## Étapes restantes
 
-1. Parcourir les cartes 021 à 507 et construire la table complète `Map ID → nom → tileset ID → atlas`.
+1. Parcourir les cartes 061 à 507 et construire la table complète `Map ID → nom → tileset ID → atlas`.
 2. Vérifier si les IDs 5, 6 et 8 (`ExteriorVerano*`) sont effectivement référencés, puis relever les noms de cartes correspondants.
 3. Contrôler les autres fichiers de configuration et les éventuelles références d'images pour comprendre le statut de `Prueba.png`.
 4. Examiner `TilesetsTemp.rxdata` séparément : sa structure est différente et son rôle n'est pas encore établi.
