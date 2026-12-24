@@ -93,7 +93,7 @@ Cette liste sert de contrôle de couverture du Pokédex régional. Elle ne signi
 
 ### Hisui
 - 0058 Caninos, 0059 Arcanin, 0100 Voltorbe, 0101 Électrode, 0157 Typhlosion.
-- 0211 Qwilfish, 0215 Farfuret, 0503 Clamiral, 0549 Fragilady, 0570 Zorua, 0571 Zoroark.
+- 0211 Qwilfish, 0215 Farfuret, 0503 Clamiral, 0549 Fragilady, 0550 Bargantua (forme à rayures blanches), 0570 Zorua, 0571 Zoroark.
 - 0628 Gueriaigle, 0705 Colimucus, 0706 Muplodocus, 0713 Séracrawl, 0724 Archéduc.
 
 ### Paldea
