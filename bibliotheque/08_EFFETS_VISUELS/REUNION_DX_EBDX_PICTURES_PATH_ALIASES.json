@@ -1,0 +1,26 @@
+{
+  "title": "Re:Union DX — alias de chemins EBDX Pictures",
+  "created_at": "2026-12-24",
+  "source_root": "assets/reunion-dx/library/Graphics/EBDX/Pictures/",
+  "destination_root": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Pictures/",
+  "source_path_count": 44,
+  "previously_exact_paths": 42,
+  "added_path_aliases": 2,
+  "method": "Ajout des deux chemins EBDX d'origine en réutilisant les blobs déjà archivés ailleurs ; aucun contenu nouveau ni conversion.",
+  "files": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Pictures/Evolution/evobg.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Pictures/Evolution/evobg.png",
+      "blob_sha": "abc1005ff7d727dd6a8511588945439fdf38fa4c",
+      "size_bytes": 56704,
+      "already_represented_at": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/evolution.png"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Pictures/Evolution/ray.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Pictures/Evolution/ray.png",
+      "blob_sha": "4cef4096bd0f1a1dc4257cc12906648e6daafd7a",
+      "size_bytes": 38342,
+      "already_represented_at": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Forest/ray.png"
+    }
+  ]
+}
