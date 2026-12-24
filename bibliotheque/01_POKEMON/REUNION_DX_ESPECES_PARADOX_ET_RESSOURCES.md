@@ -159,3 +159,36 @@ Leur statut dans Sunset Arise reste celui de **candidates originales Re:Union DX
 Les 21 candidates personnalisées Re:Union DX ont également été recherchées par nom interne dans les autres packs importés : battle, box/PC, empreintes, overworld, Showdown, sprites humains, battlers Pokémon Z et personnages de terrain Pokémon Z. **Aucune correspondance supplémentaire** n'a été trouvée dans ces familles.
 
 Le dépôt ne fournit donc pas, pour les créations Re:Union, d'autres icônes PC shiny, empreintes ou sprites overworld au-delà des 86 fichiers déjà rangés. Les manques de Génome-de-fer, Assaut-de-fer et des neuf entrées Jubilee restent à rechercher dans les archives originales complètes ou à produire plus tard. Les fichiers présents ne sont pas encore vérifiés visuellement pour leurs dimensions, directions, frames ou compatibilité d'animation.
+
+
+## Audit automatisé complet — workflow GitHub Actions du 24 décembre 2026
+
+Le workflow `.github/workflows/audit-reunion-dx-custom-species.yml` a décodé en lecture seule les deux sources Ruby Marshal (`species.dat` et `pokemon.ebdx`), puis comparé les identifiants d'espèces à la référence officielle PokéAPI épinglée.
+
+Résultats confirmés par le rapport généré :
+- **1 763 enregistrements GameData::Species** décodés.
+- **94 espèces personnalisées distinctes** après exclusion des espèces officielles et normalisation des alias internes de Nidoran.
+- **10 espèces** portent la catégorie Pokédex « Paradoxe » dans `species.dat`.
+- **9 créations personnalisées** portent l'étiquette de combat « Battle Paradox Pokemon » dans `pokemon.ebdx`.
+- **11 candidates Paradoxe dans l'union des deux sources**, en conservant l'écart de classification de Génome-de-fer, Assaut-de-fer et Canon-de-fer.
+- **10 créations de catégorie Jubilee** : les dix noms du lot complémentaire listé plus haut.
+- **644 enregistrements de formes non-base de Pokémon officiels** restent séparés des nouvelles espèces.
+- **18 488 fichiers graphiques** ont été examinés pour les correspondances de noms.
+
+Répartition des 94 entrées personnalisées :
+- 70 catégories « Big Horn » : conservées dans une file de classification séparée, car plusieurs sont des personnages/crossovers et ne doivent pas être ajoutés automatiquement au Pokédex.
+- 10 catégories « Paradoxe ».
+- 10 catégories « Jubilee ».
+- 1 catégorie « Temporal » pour Dialga Primal (`DIALGAA`) : à traiter comme forme spéciale potentielle, pas comme nouvelle espèce confirmée.
+- 1 catégorie « Rock » pour Graveler Leader (`GRAVELERLEADER`) : sa fiche indique une évolution sortante vers Golem par Linking Cord ; son statut exact reste à examiner.
+- 1 catégorie « Dragon » pour Canon-de-fer (`IRONSNIPER`) : déjà inclus dans l'union des 11 candidates Paradoxe par son étiquette de combat.
+
+Les alias internes Nidoran femelle/mâle sont rattachés aux espèces officielles et ne sont pas conservés comme espèces inédites.
+
+Le rapport machine lisible, avec les noms, catégories, types, chemins des fichiers et matrice de présence, est disponible dans :
+`bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.json` et `REUNION_DX_CUSTOM_SPECIES_AUDIT.md`.
+
+Le catalogue transversal des espèces originales Pokémon Z et Re:Union est maintenant :
+`bibliotheque/01_POKEMON/INDEX_ESPECES_ORIGINALES_ET_CANDIDATES.md`.
+
+Le workflow n'a pas généré de sprites manquants et n'a pas intégré de ressources au moteur. Les 86 fichiers du manifeste central restent vérifiés individuellement par SHA Git. Gigamax demeure exclu.
