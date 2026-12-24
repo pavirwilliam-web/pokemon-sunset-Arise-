@@ -33,7 +33,8 @@ for obj,path in walk(decoded[0].get("data",{}),decoded[0].get("source","species.
       "internal_name":base,"form_id":unique,"display_name":a.get("real_name"),
       "category":a.get("real_category"),"form":a.get("form"),
       "form_name":a.get("real_form_name"),"pbs_file_suffix":a.get("pbs_file_suffix"),
-      "types":a.get("types",[]),"evolutions":a.get("evolutions",[]),\n      "pokedex_entry":a.get("real_pokedex_entry"),"flags":a.get("flags",[]),"abilities":a.get("abilities",[]),
+      "types":a.get("types",[]),"evolutions":a.get("evolutions",[]),
+      "pokedex_entry":a.get("real_pokedex_entry"),"flags":a.get("flags",[]),"abilities":a.get("abilities",[]),
       "source_record_path":path,"official_species_name_match":canonical(base) in official
     })
 unique={}
@@ -105,7 +106,9 @@ for name in sorted(candidate_names):
       "categories":sorted({str(x["category"]) for x in rows_for_name}),
       "form_ids":sorted({str(x["form_id"]) for x in rows_for_name}),
       "types":sorted({"/".join(x["types"]) for x in rows_for_name if x["types"]}),
-      "evolutions":sorted({json.dumps(x["evolutions"],ensure_ascii=False) for x in rows_for_name}),\n      "evolves_from":evolution_incoming.get(name,[]),\n      "pokedex_entries":sorted({str(x.get("pokedex_entry") or "") for x in rows_for_name}),
+      "evolutions":sorted({json.dumps(x["evolutions"],ensure_ascii=False) for x in rows_for_name}),
+      "evolves_from":evolution_incoming.get(name,[]),
+      "pokedex_entries":sorted({str(x.get("pokedex_entry") or "") for x in rows_for_name}),
       "asset_files":[p.as_posix() for p in found],
       **{label:any(rx.search("/"+p.as_posix()) for p in found) for label,rx in categories.items()}
     })
@@ -121,7 +124,8 @@ payload={
  "paradox_names_from_species_dat":sorted({norm(x["internal_name"]) for x in paradox_species}),
  "paradox_names_from_ebdx":sorted(ebdx_paradox_names),
  "paradox_custom_species_names_union":sorted({norm(x["internal_name"]) for x in paradox_species}|ebdx_paradox_names),
- "paradox_custom_species":paradox_species,\n "custom_species_evolution_incoming":evolution_incoming,
+ "paradox_custom_species":paradox_species,
+ "custom_species_evolution_incoming":evolution_incoming,
  "official_species_custom_form_review_count":len(custom_form_records),
  "official_species_custom_form_review":custom_form_records,
  "paradox_mentions_in_ebdx":paradox_text,
@@ -151,7 +155,10 @@ for evo in custom_evolution_sources:
     lines.append("- {} ({}) → {} : {}".format(evo["source_display_name"],evo["source_species"],evo["target_custom_species"],evo["evolution_data"]))
 lines += ["","## Formes originales de Pokémon officiels","",
 "Les enregistrements de formes non-base sont conservés dans le JSON avec leur identifiant, nom de forme et catégorie. Ils ne sont pas encore promus comme nouvelles espèces : il faut les comparer au catalogue des formes officielles et vérifier leurs relations de forme.",
-"","## Évolutions vers des créations personnalisées","",\n"Les relations entrantes ci-dessous sont extraites des champs d’évolution des enregistrements source. Elles permettent de repérer les créations qui sont des évolutions de Pokémon existants, au lieu de les traiter comme espèces isolées.",\n"",\n"## Règles et réserves","",
+"","## Évolutions vers des créations personnalisées","",
+"Les relations entrantes ci-dessous sont extraites des champs d’évolution des enregistrements source. Elles permettent de repérer les créations qui sont des évolutions de Pokémon existants, au lieu de les traiter comme espèces isolées.",
+"",
+"## Règles et réserves","",
 "- Gigamax est exclu des candidats et des fichiers examinés.",
 "- Les noms internes de base sont utilisés pour distinguer une espèce d'une simple forme.",
 "- Les mentions Paradoxe trouvées dans pokemon.ebdx sont conservées avec leur chemin exact pour classifier la structure EBDX.",
