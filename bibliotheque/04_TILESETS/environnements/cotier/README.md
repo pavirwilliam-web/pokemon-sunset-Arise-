@@ -34,3 +34,20 @@ Inspection visuelle directe des ressources Re:Union DX :
 
 ## Ressources de navigation / port à examiner séparément
 - `assets/reunion-dx/library/Graphics/Tilesets/Boat.png` et `Boat2.png` : planches composites montrant un grand navire, des ponts/passerelles, garde-corps, éléments de cabine et mobilier. Elles semblent davantage orientées vers un bateau/navire aménagé que vers un petit port de pêche. Les éléments précis doivent être sélectionnés selon le besoin d'Ovare ; ne pas les décrire comme un port complet.
+
+
+## Inspection complémentaire — port, navire et personnages de pêche
+
+### `Harbour interior.png`
+Source : `assets/reunion-dx/library/Graphics/Tilesets/Harbour interior.png`.
+
+Inspection visuelle directe : planche composite d'intérieur portuaire/navire, avec murs et sol carrelé, étagères/rangements, caisses, éléments de mobilier, deux embarcations/navires représentés en coupe ou en vue partielle, et un élément bleu ressemblant à un équipement/engin marin. **Classement : intérieur portuaire ou intérieur de navire**, pas quai extérieur. Ressource utile pour un bâtiment d'Ovare ou une zone intérieure liée à la navigation, après vérification du raccord avec les autres tilesets.
+
+### Personnages liés à la pêche
+- `assets/reunion-dx/library/Graphics/Characters/Red_Fishing.png` : personnage en animation de pêche, avec canne/gestuelle de lancer ou de remontée. Personnage/animation de gameplay, pas décoration.
+- `assets/reunion-dx/library/Graphics/Characters/bNPCFisher.png` : sprite d'un PNJ pêcheur avec plusieurs directions/états. Peut servir à peupler le port, la plage ou les quais d'Ovare.
+
+Ces deux ressources confirment la présence de personnages liés à la pêche dans la bibliothèque, mais ne remplacent pas un tileset de quai.
+
+### État des manques
+Toujours pas de quai extérieur complet, de petit bateau clairement pilotable, de phare ou de mobilier de plage confirmé dans les planches examinées. À rechercher dans les autres catégories et packs avant de conclure à l'absence.
