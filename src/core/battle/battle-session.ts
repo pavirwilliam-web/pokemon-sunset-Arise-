@@ -22,7 +22,6 @@ export type BattleEvent =
   | { type: "error"; message: string; raw: string }
   | { type: "protocol"; raw: string };
 
-type PlayerStreams = ReturnType<typeof BattleStreams.getPlayerStreams>;
 
 /**
  * Browser-safe boundary around the local Showdown simulator.
