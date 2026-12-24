@@ -105,18 +105,16 @@
 | ZERA | Zera | Big Horn | oui | non | non | non | non | non | non | non |
 | ZOLGA | Zolga | Big Horn | oui | non | non | non | non | non | non | non |
 
-## Évolutions vers des espèces personnalisées
+## Évolutions et branches personnalisées
 
-- Relations d’évolution depuis une espèce déjà présente vers une création personnalisée : **0**
+- Évolutions entrantes depuis une espèce existante vers une création : **0**
+- Évolutions déclarées par une création personnalisée : **1**
 
+- Graveler Leader (GRAVELERLEADER) → GOLEM : ['GOLEM', 'Item', 'LINKINGCORD', False]
 
 ## Formes originales de Pokémon officiels
 
 Les enregistrements de formes non-base sont conservés dans le JSON avec leur identifiant, nom de forme et catégorie. Ils ne sont pas encore promus comme nouvelles espèces : il faut les comparer au catalogue des formes officielles et vérifier leurs relations de forme.
-
-## Évolutions vers des créations personnalisées
-
-Les relations entrantes ci-dessous sont extraites des champs d’évolution des enregistrements source. Elles permettent de repérer les créations qui sont des évolutions de Pokémon existants, au lieu de les traiter comme espèces isolées.
 
 ## Règles et réserves
 
