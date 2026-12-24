@@ -78,3 +78,8 @@ Le premier lot d'import historique ne contenait que 16 fichiers Jubilee. Le mani
 
 - [Dossiers de jouabilité — synthèse Markdown](../../CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.md) — 11 Paradoxes, 10 créations Jubilee examinées séparément et exclusion des entrées non candidates.
 - [Dossiers JSON complets](../../CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.json) — données sources décodées, statistiques, types, talents, attaques, capacités, métadonnées et limites par entrée.
+## Audits transversaux complémentaires
+
+- [Compatibilités CT des 28 espèces personnalisées](../../CUSTOM_SPECIES_TM_COMPATIBILITY.md).
+- [Audit des capacités signature et mécaniques personnalisées](../../CUSTOM_SPECIES_SIGNATURE_MOVES_AUDIT.md).
+- [Validation des 167 ressources graphiques Re:Union DX](../../REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.md) — intégrité et lisibilité des copies, pas validation visuelle en jeu.
