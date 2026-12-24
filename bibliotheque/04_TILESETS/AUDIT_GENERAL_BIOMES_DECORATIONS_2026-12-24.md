@@ -685,3 +685,11 @@ Le filtrage des 996 fichiers directement listés dans ce dossier par noms indica
 **Comptage à ne pas confondre :** 996 fichiers sont directement listés à la racine de `Graphics/Characters/`. Les anciens totaux récursifs 4 230/4 234 ne sont pas réconciliés avec cette portée et restent non validés. Aucun total récursif global n'est revendiqué ici.
 
 Les détails visuels sont consignés dans `objets_decoratifs/README.md`. Aucun fichier source n'a été déplacé ni modifié.
+
+
+## Confirmation visuelle d'arbres enneigés — tileset dédié
+
+La planche `assets/reunion-dx/library/Graphics/Tilesets/snowtileset.png` a été ouverte en grand. Elle montre plusieurs arbres dont les cimes sont visiblement couvertes de neige, ainsi que des rochers/reliefs enneigés, des sols glacés et des éléments de construction hivernale. C'est une preuve visuelle directe de **décorations d'arbres enneigés individuelles** dans la bibliothèque. Le fichier rejoint donc les références candidates du biome Neige, sans être déplacé ni modifié.
+
+### Réinspection des candidats désertiques
+La planche `Pokemon-Tilesets-Egypt001.png` a été rouverte : plusieurs palmiers sont confirmés (arbres isolés et groupe), accompagnés de rochers et d'architecture antique. Ils sont classés désertique/antique ou oasis construite. Aucun cactus n'est visible dans cette planche. La jungle tropicale n'est donc pas validée par la seule présence de palmiers égyptiens.
