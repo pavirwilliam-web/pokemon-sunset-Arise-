@@ -78,10 +78,14 @@ for s in reg["species"]:
     if s["source_game"]!="Pokemon ReUnion DX": continue
     for a in s.get("asset_files",[]):
         add_pair("Pokemon ReUnion DX",s["display_name"],Path(a["source"]).parent.name,a["source"],a["library"],a.get("sha256_source"))
+for s in reg.get("review_candidates",[]):
+    for a in s.get("asset_files",[]):
+        if a.get("library"):
+            add_pair("ReUnion Jubilee review",s["display_name"],Path(a["source"]).parent.name,a["source"],a["library"])
 
 # Summarize by source family and image role without assuming every PNG is a single-frame sprite.
 summary={}
-for group in ("Pokemon Z","Pokemon ReUnion DX"):
+for group in ("Pokemon Z","Pokemon ReUnion DX","ReUnion Jubilee review"):
     subset=[x for x in rows if x["source_game"]==group]
     summary[group]={
       "files_examined":len(subset),
