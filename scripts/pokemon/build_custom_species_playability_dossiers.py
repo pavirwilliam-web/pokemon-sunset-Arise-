@@ -125,7 +125,7 @@ for name in Z_NAMES:
       "tutor_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in tutor],
       "machine_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in machine],
       "tm_compatible_moves":[{"move":x,"definition":move_detail(x,move_map)} for x in tm],
-      "tm_compatible_move_count":len(tm),"compatible_cts":ct_by_species.get(name,[]),
+      "tm_compatible_move_count":len(tm),"compatible_ct_count":len(ct_by_species.get(name,[])),"compatible_cts":ct_by_species.get(name,[]),
       "custom_move_candidates":custom_moves,
       "evolutions":p.get("Evolutions",""),
       "evolves_from":registry_entry.get("evolves_from",[]),
@@ -264,7 +264,7 @@ for x in z_species:
     meta=x["playability_metadata"]
     origins=", ".join(y.get("from_display_name",y.get("from_internal_name","?")) for y in x.get("evolves_from",[])) or "—"
     forms=", ".join(x.get("declared_forms",[])) or "—"
-    lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join([t for t in x['types'] if t])} | {len(x['abilities'])+len(x['hidden_abilities'])} | {len(x['level_up_moves'])} | {x['tm_compatible_move_count']} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {meta.get('growth_rate') or '—'} | {', '.join(meta.get('egg_groups') or []) or '—'} | {origins} | {forms} |")
+    lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join([t for t in x['types'] if t])} | {len(x['abilities'])+len(x['hidden_abilities'])} | {len(x['level_up_moves'])} | {x['compatible_ct_count']} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {meta.get('growth_rate') or '—'} | {', '.join(meta.get('egg_groups') or []) or '—'} | {origins} | {forms} |")
 lines += ["","## Paradoxes Re:Union DX — données jouables extraites","",
 "| Espèce | Types | Stats | Talents | Capacités niveau | CT | Capacité personnalisée | Capture | Croissance | Élevage |",
 "|---|---|---:|---:|---:|---:|---|---:|---|---|"]
@@ -272,7 +272,7 @@ for x in reunion:
     meta=x["playability_metadata"]
     custom=", ".join(m.get("move","?") for m in x.get("custom_move_candidates",[])) or "—"
     lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join(x['types'] or [])} | {'oui' if x['base_stats'] else 'à mapper'} | {len(x['abilities'])+len(x['raw_species_attributes'].get('hidden_abilities',[]))} | {len(x['raw_species_attributes'].get('moves') or [])} | {len(x['machine_compatibility_items'])} | {custom} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {meta.get('growth_rate') or '—'} | {', '.join(meta.get('egg_groups') or []) or '—'} |")
-lines += ["","## Contenu complet des fiches JSON",
+lines += ["","> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.","","## Contenu complet des fiches JSON",
 "",
 "- Statistiques de base, types, talents normaux/cachés et descriptions source.",
 "- Capacités par niveau avec niveau d'apprentissage et définitions : type, catégorie, puissance, précision, PP, cible, priorité, chance d'effet, flags, code de fonction et description.",
