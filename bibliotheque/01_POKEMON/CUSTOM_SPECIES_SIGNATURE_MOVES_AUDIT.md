@@ -1,7 +1,7 @@
 # Audit des capacités signature candidates et mécaniques personnalisées
 
 - 17 espèces originales Pokémon Z et 11 Paradoxes Re:Union DX.
-- Référence de comparaison : PokeAPI épinglé au commit `acf7a9d3a061c6865648e8dc6ce970ae664962fc`.
+- Référence de comparaison : PokeAPI épinglé au commit `acf7a9d3a061c6865648e8dc6ce970ae664962fc`. L'identifiant historique `HIJUMPKICK` est normalisé vers `HIGHJUMPKICK`.
 - Gigamax explicitement exclu.
 
 ## Pokémon Z — capacités et talents personnalisés candidats
@@ -15,7 +15,7 @@
 | Cherrilier | POISON/GRASS | 24 | PEDANTE | VINISURTIDO, ABRECAMINOS |
 | Royaleon | NORMAL | 22 | REALEZA | AGUAFRIA |
 | Gourmaus | NORMAL/FAIRY | 31 | — | DULCEFESTIN |
-| Halcombate | FIGHTING/FLYING | 39 | — | HIJUMPKICK, ALABIS |
+| Halcombate | FIGHTING/FLYING | 39 | — | ALABIS |
 | Serdupla | POISON/DRAGON | 30 | — | ABRECAMINOS, BRINCO, PSICOCOLMILLO |
 | Zanghoul | NORMAL/GHOST | 35 | BRUTALIDAD | CHULERIA, ABRECAMINOS |
 | Freyjynx | PSYCHIC/ICE | 35 | VOZVALQUIRIA | — |
@@ -52,7 +52,6 @@
 - **DULCEFESTIN** — Dulce Festín (FAIRY, puissance 110, précision 95, PP 10). Effet source : Ataca con euforia azucarada. Solo puede usarse si el Pokémon ha consumido una baya.. Code d'effet : `158`.
 ### Halcombate
 - Aucun talent personnalisé distinct de la liste officielle n'a été détecté.
-- **HIJUMPKICK** — Pat. S. Alta (FIGHTING, puissance 130, précision 90, PP 10). Effet source : Salta muy alto y lanza una patada. Si falla, dañará al usuario.. Code d'effet : `10B`.
 - **ALABIS** — Ala Bis (FLYING, puissance 40, précision 90, PP 10). Effet source : Golpea dos veces con las dos alas.. Code d'effet : `0BD`.
 ### Serdupla
 - Aucun talent personnalisé distinct de la liste officielle n'a été détecté.
