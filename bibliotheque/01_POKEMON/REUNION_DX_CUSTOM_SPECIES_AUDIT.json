@@ -14,9 +14,77 @@
   ],
   "official_reference": "PokeAPI pokemon_species.csv pinned in workflow",
   "species_records_decoded": 1763,
-  "custom_species_record_count": 96,
-  "custom_species_unique_count": 96,
-  "paradox_custom_species_count": 10,
+  "custom_species_record_count": 94,
+  "custom_species_unique_count": 94,
+  "paradox_custom_species_count": 27,
+  "paradox_names_from_species_dat": [
+    "CRETEVELOCE",
+    "CROQUEVENIN",
+    "DANSEMIRAGE",
+    "FAUXDEFER",
+    "FORGE",
+    "GENOMEDEFER",
+    "IRONASSAULT",
+    "PLASMADEFER",
+    "REGNECROC",
+    "SOUFFLEMIRACLE"
+  ],
+  "paradox_names_from_ebdx": [
+    "BRUTEBONNET",
+    "CRETEVELOCE",
+    "CROQUEVENIN",
+    "DANSEMIRAGE",
+    "FAUXDEFER",
+    "FLUTTERMANE",
+    "FORGE",
+    "GREATTUSK",
+    "IRONBUNDLE",
+    "IRONHANDS",
+    "IRONJUGULIS",
+    "IRONLEAVES",
+    "IRONMOTH",
+    "IRONSNIPER",
+    "IRONTHORNS",
+    "IRONTREADS",
+    "IRONVALIANT",
+    "PLASMADEFER",
+    "REGNECROC",
+    "ROARINGMOON",
+    "SANDYSHOCKS",
+    "SCREAMTAIL",
+    "SLITHERWING",
+    "SOUFFLEMIRACLE",
+    "WALKINGWAKE"
+  ],
+  "paradox_custom_species_names_union": [
+    "BRUTEBONNET",
+    "CRETEVELOCE",
+    "CROQUEVENIN",
+    "DANSEMIRAGE",
+    "FAUXDEFER",
+    "FLUTTERMANE",
+    "FORGE",
+    "GENOMEDEFER",
+    "GREATTUSK",
+    "IRONASSAULT",
+    "IRONBUNDLE",
+    "IRONHANDS",
+    "IRONJUGULIS",
+    "IRONLEAVES",
+    "IRONMOTH",
+    "IRONSNIPER",
+    "IRONTHORNS",
+    "IRONTREADS",
+    "IRONVALIANT",
+    "PLASMADEFER",
+    "REGNECROC",
+    "ROARINGMOON",
+    "SANDYSHOCKS",
+    "SCREAMTAIL",
+    "SLITHERWING",
+    "SOUFFLEMIRACLE",
+    "WALKINGWAKE"
+  ],
   "paradox_custom_species": [
     {
       "internal_name": "SOUFFLEMIRACLE",
@@ -13673,7 +13741,7 @@
       "value": "Battle Paradox Pokemon"
     }
   ],
-  "candidate_count": 96,
+  "candidate_count": 110,
   "candidates": [
     {
       "internal_name": "AGATHION",
@@ -14109,6 +14177,33 @@
       "pc_icon_shiny": false,
       "overworld_normal": false,
       "overworld_shiny": false
+    },
+    {
+      "internal_name": "BRUTEBONNET",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BRUTEBONNET.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/BRUTEBONNET.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
     },
     {
       "internal_name": "CAVENRAGE",
@@ -14717,6 +14812,34 @@
       "overworld_shiny": false
     },
     {
+      "internal_name": "FLUTTERMANE",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Characters/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FLUTTERMANE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FLUTTERMANE.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
       "internal_name": "FORGE",
       "display_names": [
         "Forge-de-fer"
@@ -14899,6 +15022,33 @@
       "overworld_shiny": false
     },
     {
+      "internal_name": "GREATTUSK",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GREATTUSK.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/GREATTUSK.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
       "internal_name": "GREGAR",
       "display_names": [
         "Gregar"
@@ -15074,6 +15224,33 @@
       "overworld_shiny": false
     },
     {
+      "internal_name": "IRONBUNDLE",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONBUNDLE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONBUNDLE.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
       "internal_name": "IRONFAREWELL",
       "display_names": [
         "Éclat-de-fer"
@@ -15109,6 +15286,116 @@
       "overworld_shiny": true
     },
     {
+      "internal_name": "IRONHANDS",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONHANDS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONHANDS.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
+      "internal_name": "IRONJUGULIS",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Characters/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONJUGULIS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONJUGULIS.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
+      "internal_name": "IRONLEAVES",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONLEAVES.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONLEAVES.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
+      "internal_name": "IRONMOTH",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Characters/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONMOTH.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONMOTH.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
       "internal_name": "IRONSNIPER",
       "display_names": [
         "Canon-de-fer"
@@ -15140,6 +15427,87 @@
       "battle_back_shiny": true,
       "pc_icon_normal": true,
       "pc_icon_shiny": false,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
+      "internal_name": "IRONTHORNS",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONTHORNS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONTHORNS.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
+      "internal_name": "IRONTREADS",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONTREADS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONTREADS.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
+      "internal_name": "IRONVALIANT",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONVALIANT.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONVALIANT.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
       "overworld_normal": true,
       "overworld_shiny": true
     },
@@ -15609,80 +15977,6 @@
       "overworld_shiny": false
     },
     {
-      "internal_name": "NIDORANFE",
-      "display_names": [
-        "Nidoran♀"
-      ],
-      "categories": [
-        "Poison Pin"
-      ],
-      "form_ids": [
-        "NIDORANfE"
-      ],
-      "types": [
-        "POISON"
-      ],
-      "evolutions": [
-        "[[\"NIDORINA\", \"Level\", 16, false]]"
-      ],
-      "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/NIDORANfE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/NIDORANfE.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/NIDORANfE.png",
-        "assets/reunion-dx/library/Graphics/Characters/Followers/NIDORANfE.png",
-        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/NIDORANfE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/NIDORANfE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/NIDORANfE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/NIDORANfE.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/NIDORANfE.png"
-      ],
-      "battle_front_normal": true,
-      "battle_back_normal": true,
-      "battle_front_shiny": true,
-      "battle_back_shiny": true,
-      "pc_icon_normal": true,
-      "pc_icon_shiny": true,
-      "overworld_normal": true,
-      "overworld_shiny": true
-    },
-    {
-      "internal_name": "NIDORANMA",
-      "display_names": [
-        "Nidoran♂"
-      ],
-      "categories": [
-        "Poison Pin"
-      ],
-      "form_ids": [
-        "NIDORANmA"
-      ],
-      "types": [
-        "POISON"
-      ],
-      "evolutions": [
-        "[[\"NIDORINO\", \"Level\", 16, false]]"
-      ],
-      "asset_files": [
-        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/NIDORANmA.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/NIDORANmA.png",
-        "assets/reunion-dx/library/Graphics/Pokemon/Icons/NIDORANmA.png",
-        "assets/reunion-dx/library/Graphics/Characters/Followers/NIDORANmA.png",
-        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/NIDORANmA.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/NIDORANmA.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/NIDORANmA.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/NIDORANmA.png",
-        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/NIDORANmA.png"
-      ],
-      "battle_front_normal": true,
-      "battle_back_normal": true,
-      "battle_front_shiny": true,
-      "battle_back_shiny": true,
-      "pc_icon_normal": true,
-      "pc_icon_shiny": true,
-      "overworld_normal": true,
-      "overworld_shiny": true
-    },
-    {
       "internal_name": "OBELISK",
       "display_names": [
         "Dieu Obélisk"
@@ -15957,6 +16251,33 @@
       "overworld_shiny": false
     },
     {
+      "internal_name": "ROARINGMOON",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ROARINGMOON.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/ROARINGMOON.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
       "internal_name": "RONGEFUREUR",
       "display_names": [
         "Ronge Fureur"
@@ -16013,6 +16334,60 @@
       "pc_icon_shiny": false,
       "overworld_normal": false,
       "overworld_shiny": false
+    },
+    {
+      "internal_name": "SANDYSHOCKS",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SANDYSHOCKS.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SANDYSHOCKS.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
+    },
+    {
+      "internal_name": "SCREAMTAIL",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SCREAMTAIL.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SCREAMTAIL.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
     },
     {
       "internal_name": "SCUTTLEST",
@@ -16129,6 +16504,33 @@
       "pc_icon_shiny": false,
       "overworld_normal": false,
       "overworld_shiny": false
+    },
+    {
+      "internal_name": "SLITHERWING",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SLITHERWING.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SLITHERWING.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
     },
     {
       "internal_name": "SOUFFLEMIRACLE",
@@ -16454,6 +16856,34 @@
       "pc_icon_shiny": false,
       "overworld_normal": false,
       "overworld_shiny": false
+    },
+    {
+      "internal_name": "WALKINGWAKE",
+      "display_names": [],
+      "categories": [],
+      "form_ids": [],
+      "types": [],
+      "evolutions": [],
+      "asset_files": [
+        "assets/reunion-dx/library/Graphics/Characters/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/Pokemon/Icons/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/Characters/Followers shiny/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/WALKINGWAKE.png",
+        "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/WALKINGWAKE.png"
+      ],
+      "battle_front_normal": true,
+      "battle_back_normal": true,
+      "battle_front_shiny": true,
+      "battle_back_shiny": true,
+      "pc_icon_normal": true,
+      "pc_icon_shiny": true,
+      "overworld_normal": true,
+      "overworld_shiny": true
     },
     {
       "internal_name": "WILLIAM",
