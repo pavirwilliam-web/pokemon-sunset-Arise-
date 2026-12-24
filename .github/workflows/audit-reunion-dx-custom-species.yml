@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/audit-reunion-dx-custom-species.yml"
       - "scripts/reunion_dx/audit_custom_species.py"
+      - "scripts/reunion_dx/validate_custom_species_assets.py"
       - "scripts/reunion_dx/decode_marshal_sources.rb"
       - "assets/reunion-dx/data/source/species.dat"
       - "assets/reunion-dx/data/source/pokemon.ebdx"
@@ -43,6 +44,10 @@ jobs:
           curl --fail --location --retry 3 https://raw.githubusercontent.com/PokeAPI/pokeapi/acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/pokemon_species.csv -o work/pokeapi/pokemon_species.csv
       - name: Build custom species and graphics coverage report
         run: python scripts/reunion_dx/audit_custom_species.py
+      - name: Install pinned image validation dependency
+        run: python -m pip install Pillow==11.1.0
+      - name: Validate custom species image integrity and central copies
+        run: python scripts/reunion_dx/validate_custom_species_assets.py
       - name: Commit generated audit
         shell: bash
         run: |
