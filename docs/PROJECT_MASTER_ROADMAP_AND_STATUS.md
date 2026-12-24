@@ -750,3 +750,28 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 - Aucun code, aucune dépendance, aucun fichier de jeu, aucun test, aucune CI de jeu et aucun déploiement n'ont été créés par J0.
 - La feuille de route globale P0–P12 conserve ses identifiants et ses statuts ; cette tranche est un périmètre d'exécution limité, pas une déclaration que P4/P5/P6 ou le moteur complet sont validés.
 - **Arrêt obligatoire après J0.** Attendre les réponses du propriétaire aux décisions ci-dessus avant de créer la branche de J1.
+
+## 46. Tranche J0–J7 — clôture de J1 (24 décembre 2026)
+
+**Décisions du propriétaire reçues après J0 :**
+- Départ directement chez Cynthia.
+- Trois espèces sauvages maximum ; choix libre dans les données disponibles et espèces provisoires autorisées, à signaler comme telles.
+- Starter du joueur au niveau 5 ; Pokémon de Luc au niveau 5 également.
+- Prix du soin au marché à fixer provisoirement et à rendre modifiable.
+- Sprite provisoire de Luc choisi parmi les ressources disponibles ; sélection visuelle et compatibilité moteur à confirmer.
+
+**J1 — Socle projet et page navigateur :**
+- Branche : `feat/j1-vite-phaser-shell`, créée depuis `audit/j0-unovar-readiness`.
+- Ajout de `package.json` avec scripts Vite (dev/build/preview/typecheck), Phaser 3 comme dépendance et TypeScript/Vite comme outils de développement.
+- Ajout de `index.html`, `vite.config.ts`, `tsconfig.json`, point d'entrée `src/main.ts` et style mobile `src/style.css`.
+- Page configurée en français, viewport mobile avec prise en compte des safe areas, canvas Phaser redimensionnable et rendu pixel-art.
+- `.gitignore` complété en conservant les règles préexistantes.
+- Aucun contenu de jeu, aucune ressource Pokémon, aucune donnée narrative et aucune règle de combat n'ont été intégrés à ce jalon.
+
+**Limites de validation :**
+- Les fichiers sont déposés sur la branche GitHub, mais aucune installation npm, génération de lockfile, compilation TypeScript/Vite, exécution locale ou test Safari/iPhone n'a été effectué.
+- Les versions de dépendances sont déclarées ; leur résolution et la compatibilité réelle restent à vérifier au jalon de validation technique prévu.
+- Aucun déploiement ni publication d'assets n'a été effectué.
+- J1 est donc un socle de code créé, pas encore un build vérifié ni une page testée sur appareil.
+
+**État :** J1 — code de base déposé ; vérification de build et test navigateur restent à effectuer. Continuer uniquement dans le périmètre J2 autorisé, sans prétendre que J1 est validé en pratique.
