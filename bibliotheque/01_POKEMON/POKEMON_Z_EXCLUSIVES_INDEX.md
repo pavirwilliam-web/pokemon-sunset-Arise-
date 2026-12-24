@@ -56,13 +56,37 @@
 
 Ces fichiers proviennent de l’archive source et sont classés comme candidats overworld. Leur correspondance exacte avec les formes PBS n’est pas encore confirmée ; ils ne sont pas comptés comme overworld validé.
 
-- Cherrilier (996) — 996.png — imported — mapping de forme non confirmé.
-- Cherrilier (996) — 996s.png — imported — mapping de forme non confirmé.
-- Gourmaus (998) — 998.png — imported — mapping de forme non confirmé.
-- Constellar (1012) — 1012.png — imported — mapping de forme non confirmé.
-- Constellar (1012) — 1012s.png — imported — mapping de forme non confirmé.
-- Constellar (1012) — 1012s_1.png — imported — mapping de forme non confirmé.
-- Constellar (1012) — 1012_1.png — imported — mapping de forme non confirmé.
+- Cefireon (899) — 899.png — imported — mapping de forme non confirmé.
+- Cefireon (899) — 899s.png — imported — mapping de forme non confirmé.
+- Maidible (900) — 900.png — imported — mapping de forme non confirmé.
+- Zippectre (901) — 901.png — imported — mapping de forme non confirmé.
+- Soundow (902) — 902.png — imported — mapping de forme non confirmé.
+- Cherrilier (996) — 996.png — already_present_identical — mapping de forme non confirmé.
+- Cherrilier (996) — 996s.png — already_present_identical — mapping de forme non confirmé.
+- Royaleon (997) — 997.png — imported — mapping de forme non confirmé.
+- Royaleon (997) — 997s.png — imported — mapping de forme non confirmé.
+- Gourmaus (998) — 998.png — already_present_identical — mapping de forme non confirmé.
+- Halcombate (1007) — 1007.png — imported — mapping de forme non confirmé.
+- Halcombate (1007) — 1007s.png — imported — mapping de forme non confirmé.
+- Serdupla (1008) — 1008.png — imported — mapping de forme non confirmé.
+- Serdupla (1008) — 1008s.png — imported — mapping de forme non confirmé.
+- Zanghoul (1009) — 1009.png — imported — mapping de forme non confirmé.
+- Zanghoul (1009) — 1009s.png — imported — mapping de forme non confirmé.
+- Freyjynx (1010) — 1010.png — imported — mapping de forme non confirmé.
+- Freyjynx (1010) — 1010s.png — imported — mapping de forme non confirmé.
+- Fobeto (1011) — 1011.png — imported — mapping de forme non confirmé.
+- Fobeto (1011) — 1011s.png — imported — mapping de forme non confirmé.
+- Constellar (1012) — 1012.png — already_present_identical — mapping de forme non confirmé.
+- Constellar (1012) — 1012s.png — already_present_identical — mapping de forme non confirmé.
+- Constellar (1012) — 1012s_1.png — already_present_identical — mapping de forme non confirmé.
+- Constellar (1012) — 1012_1.png — already_present_identical — mapping de forme non confirmé.
+- Luvourne (1013) — 1013.png — imported — mapping de forme non confirmé.
+- Luvourne (1013) — 1013s.png — imported — mapping de forme non confirmé.
+- Marolier (1014) — 1014.png — imported — mapping de forme non confirmé.
+- Sudrasil (1015) — 1015.png — imported — mapping de forme non confirmé.
+- Auretosk (1018) — 1018.png — imported — mapping de forme non confirmé.
+- Auretosk (1018) — 1018s.png — imported — mapping de forme non confirmé.
+- Auretosk (1018) — auretosk.png — imported — mapping de forme non confirmé.
 
 ## Protagonistes et animations de déplacement
 

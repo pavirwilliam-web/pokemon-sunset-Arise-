@@ -37,7 +37,40 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 899,
+        "species": "Cefireon",
+        "filename": "899.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/899.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/899.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/899.png",
+        "bytes": 5408,
+        "sha256": "f79e4fde902dc5d483268583f35fd8c853cdcce07ae64f367107ec561122db86",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 899,
+        "species": "Cefireon",
+        "filename": "899s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/899s.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/899s.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/899s.png",
+        "bytes": 5465,
+        "sha256": "217e0f8faa003db9e06d4263ef6ae31d4601948cfbec3ac118607f674416867d",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Cefireon",
       "InternalName": "CEFIREON",
@@ -114,7 +147,24 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 900,
+        "species": "Maidible",
+        "filename": "900.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/900.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/900.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/900.png",
+        "bytes": 5573,
+        "sha256": "b9929ada2970643c8df1deff52a6124d468b029058ae2b2e0124d85d2f292504",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Maidible",
       "InternalName": "MAIDIBLE",
@@ -193,7 +243,24 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 901,
+        "species": "Zippectre",
+        "filename": "901.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/901.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/901.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/901.png",
+        "bytes": 5557,
+        "sha256": "c126b3027f579e099ca104d0cf8dc07fd8ec254157af1a3dc46604867e7a06a0",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Zippectre",
       "InternalName": "ZIPPECTRE",
@@ -270,7 +337,24 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 902,
+        "species": "Soundow",
+        "filename": "902.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/902.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/902.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/902.png",
+        "bytes": 6514,
+        "sha256": "0615960d0d12d91e8c9def026c5921d7e4905ef04aa60ac0a9a9471b9d816221",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Soundow",
       "InternalName": "SOUNDOW",
@@ -364,8 +448,10 @@
         "bytes": 5019,
         "sha256": "ac67a5577bff5162146caacdb93d8297f87067780a3c2af3042894762fc37e24",
         "asset_status": "already_present_identical",
-        "library_status": "imported",
+        "library_status": "already_present_identical",
         "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
         "form_mapping": "unconfirmed"
       },
       {
@@ -378,8 +464,10 @@
         "bytes": 3996,
         "sha256": "f460dd9fca4d3ff0544c32825e8f18ee55ce413a2ce858b5cbce9909de72f298",
         "asset_status": "already_present_identical",
-        "library_status": "imported",
+        "library_status": "already_present_identical",
         "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
         "form_mapping": "unconfirmed"
       }
     ],
@@ -460,7 +548,40 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 997,
+        "species": "Royaleon",
+        "filename": "997.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/997.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/997.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/997.png",
+        "bytes": 5146,
+        "sha256": "37e8d642da65c14444053c498690bf063fea46573d77aab8f9d3ce7d3b5d78f3",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 997,
+        "species": "Royaleon",
+        "filename": "997s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/997s.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/997s.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/997s.png",
+        "bytes": 4545,
+        "sha256": "81f70336a1d553745d7834a1ff9020c3db13893b3932425919bfd53316c0b2cf",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Royaleon",
       "InternalName": "ROYALEON",
@@ -550,8 +671,10 @@
         "bytes": 7518,
         "sha256": "0f0caf893e3274004e2e81f4ac828181a0aae9079346fa6378db7999a9c4646a",
         "asset_status": "already_present_identical",
-        "library_status": "imported",
+        "library_status": "already_present_identical",
         "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
         "form_mapping": "unconfirmed"
       }
     ],
@@ -632,7 +755,40 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 1007,
+        "species": "Halcombate",
+        "filename": "1007.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1007.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1007.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1007.png",
+        "bytes": 7324,
+        "sha256": "cc91759358ef77ea0f7b264798fd978f94570dfa2414deee85d66eb5e7b4d023",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 1007,
+        "species": "Halcombate",
+        "filename": "1007s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1007s.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1007s.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1007s.png",
+        "bytes": 5651,
+        "sha256": "de13a57bb077df155e49bb35bc46a2bc3a889ad80d5e0d32cf551864611dff37",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Halcombate",
       "InternalName": "HALCOMBATE",
@@ -710,7 +866,40 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 1008,
+        "species": "Serdupla",
+        "filename": "1008.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1008.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1008.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1008.png",
+        "bytes": 7084,
+        "sha256": "4149d6042447e26a220b576a62c353b402dcb99375e34e75c6062c7f05194aca",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 1008,
+        "species": "Serdupla",
+        "filename": "1008s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1008s.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1008s.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1008s.png",
+        "bytes": 5780,
+        "sha256": "ea993cbc03c152c09dc0cfbf6f4f664b4bf9f9589d16183edef00a0ba750b221",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Serdupla",
       "InternalName": "SERDUPLA",
@@ -791,7 +980,40 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 1009,
+        "species": "Zanghoul",
+        "filename": "1009.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1009.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1009.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1009.png",
+        "bytes": 5121,
+        "sha256": "6f122ce0ead3d1e0d91c155960bec2cb1e730507919ff2c3bf712334bde464d0",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 1009,
+        "species": "Zanghoul",
+        "filename": "1009s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1009s.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1009s.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1009s.png",
+        "bytes": 20367,
+        "sha256": "71c647803ab3906aa3648690233d08909ac1b92a1223150c5d9c54bfa880f020",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Zanghoul",
       "InternalName": "ZANGHOUL",
@@ -872,7 +1094,40 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 1010,
+        "species": "Freyjynx",
+        "filename": "1010.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1010.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1010.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1010.png",
+        "bytes": 6264,
+        "sha256": "faabb8e3503b54623814e94239cdf09af6ebffc17b965b8c56f281c395a10ce5",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 1010,
+        "species": "Freyjynx",
+        "filename": "1010s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1010s.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1010s.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1010s.png",
+        "bytes": 6950,
+        "sha256": "4d2a27a2903231938bbcc0b7a2aabdd351854ce967a3d7cd4f81f101dbab0a25",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Freyjynx",
       "InternalName": "FREYJYNX",
@@ -953,7 +1208,40 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 1011,
+        "species": "Fobeto",
+        "filename": "1011.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1011.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1011.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1011.png",
+        "bytes": 14329,
+        "sha256": "c84a6a2d41a5557100dd31293e47783e75fba9a4ef78788ec675c68cf4ccc66b",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 1011,
+        "species": "Fobeto",
+        "filename": "1011s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1011s.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1011s.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1011s.png",
+        "bytes": 34339,
+        "sha256": "330ef1c6d9757f6353a5fb12c38849426bd234e85be474a3bd94c29f1c50ed7c",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Fobeto",
       "InternalName": "FOBETO",
@@ -1052,8 +1340,10 @@
         "bytes": 16754,
         "sha256": "52694aa26c4bb62fac01cfb14080cdf19eb2a8bf52047a19b19b240d88f73d10",
         "asset_status": "already_present_identical",
-        "library_status": "imported",
+        "library_status": "already_present_identical",
         "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
         "form_mapping": "unconfirmed"
       },
       {
@@ -1066,8 +1356,10 @@
         "bytes": 35202,
         "sha256": "7cfecfbdc4d209efe5fdc1401f999cd33984cddbf0c0e7193536d158585cdc35",
         "asset_status": "already_present_identical",
-        "library_status": "imported",
+        "library_status": "already_present_identical",
         "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
         "form_mapping": "unconfirmed"
       },
       {
@@ -1080,8 +1372,10 @@
         "bytes": 36829,
         "sha256": "9f55a607f6dd809b52aae3d5a43bc8b2baf0e310bd5f8c4a7f37f2fb451b20e7",
         "asset_status": "already_present_identical",
-        "library_status": "imported",
+        "library_status": "already_present_identical",
         "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s_1",
         "form_mapping": "unconfirmed"
       },
       {
@@ -1094,8 +1388,10 @@
         "bytes": 16253,
         "sha256": "5b2067766558484f307b3a0fe8e1c972efc166ebf245bf17209ef97a70e680cf",
         "asset_status": "already_present_identical",
-        "library_status": "imported",
+        "library_status": "already_present_identical",
         "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "_1",
         "form_mapping": "unconfirmed"
       }
     ],
@@ -1184,7 +1480,40 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 1013,
+        "species": "Luvourne",
+        "filename": "1013.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1013.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1013.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1013.png",
+        "bytes": 4933,
+        "sha256": "57aa565ece670411542d63b4e65f0cc0c5d91b33ccf843e6a5640324a72ff9f3",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 1013,
+        "species": "Luvourne",
+        "filename": "1013s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1013s.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1013s.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1013s.png",
+        "bytes": 4955,
+        "sha256": "d268e5d4f58221f11dd7dcd9cf53d4069e3eebb89d801b95011e1f2ee24292e9",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Luvourne",
       "InternalName": "LUVOURNE",
@@ -1264,7 +1593,24 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 1014,
+        "species": "Marolier",
+        "filename": "1014.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1014.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1014.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1014.png",
+        "bytes": 15877,
+        "sha256": "2153fbb45cf652ee1fb06b32b6ac5504bfb2a931797fea79ae899ca764f8f834",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Marolier",
       "InternalName": "MAROLIER",
@@ -1345,7 +1691,24 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 1015,
+        "species": "Sudrasil",
+        "filename": "1015.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1015.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1015.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1015.png",
+        "bytes": 9264,
+        "sha256": "827d186e67634d684dd853727ccc846e4863e230fd023879257eaf60e1eb8d7c",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Sudrasil",
       "InternalName": "SUDRASIL",
@@ -1425,7 +1788,56 @@
     "footprint_library_file": null,
     "footprint_library_copy_status": "missing",
     "overworld_follower_files": [],
-    "overworld_character_candidates": [],
+    "overworld_character_candidates": [
+      {
+        "pokemon_z_id": 1018,
+        "species": "Auretosk",
+        "filename": "1018.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1018.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1018.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1018.png",
+        "bytes": 9801,
+        "sha256": "930de9413d71f7f1dff10bfd09ec7d4d1663ba060ed872f3941be02ceab74103",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 1018,
+        "species": "Auretosk",
+        "filename": "1018s.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/1018s.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1018s.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1018s.png",
+        "bytes": 25410,
+        "sha256": "78d57cc842f4a7e40c83402b337f0299efbf79633e0436ede304e1ff90367117",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": true,
+        "variant_suffix": "s",
+        "form_mapping": "unconfirmed"
+      },
+      {
+        "pokemon_z_id": 1018,
+        "species": "Auretosk",
+        "filename": "auretosk.png",
+        "source": "Pokemon Z v2.19/Graphics/Characters/auretosk.png",
+        "asset_path": "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/auretosk.png",
+        "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/auretosk.png",
+        "bytes": 9801,
+        "sha256": "930de9413d71f7f1dff10bfd09ec7d4d1663ba060ed872f3941be02ceab74103",
+        "asset_status": "imported",
+        "library_status": "imported",
+        "classification": "overworld_character_candidate",
+        "shiny_candidate": false,
+        "variant_suffix": "",
+        "form_mapping": "unconfirmed"
+      }
+    ],
     "pbs_data": {
       "Name": "Auretosk",
       "InternalName": "AURETOSK",
