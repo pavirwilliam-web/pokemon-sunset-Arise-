@@ -38,3 +38,11 @@ Les trois ressources `PokemonEgyptAutoTile-1.png`, `PokemonEgyptAutoTile-2.png` 
 ## Réinspection ciblée de la végétation désertique — Egypt001
 
 La vue agrandie de `assets/reunion-dx/library/Graphics/Tilesets/Pokemon-Tilesets-Egypt001.png` confirme plusieurs palmiers isolés et un groupe de palmiers, avec rochers/reliefs bruns et constructions en pierre sableuse. **Palmier confirmé pour le thème désertique/antique ou oasis construite.** Aucun cactus n'est visible sur cette planche. Ne pas la présenter comme une jungle tropicale ni comme un désert naturel complet : le sable est fourni séparément par `Sand.png`.
+
+## Réserve complémentaire — désert Analog Studios fantasy_ v2.0 (CC0)
+
+- Source : `assets/tilesets/environment/candidates/cc0/analog-studios-fantasy-v2/desert_/`.
+- Licence/provenance : `PROVENANCE.md` du pack fantasy_ indique CC0 1.0 Universal (Kevin's Mom's House / Analog Studios), grille 16×16.
+- `desert_.png` inspectée visuellement : sols sableux jaunes, bordures et éléments de raccord/relief ; le dossier contient aussi `desertPath_.png`, ressources, murs/clôtures, fontaine, ponts statiques et animés, ainsi que `quickSand_.png`.
+- Les planches de transition comprennent désert-forêt et désert-marais. Elles constituent des raccords de palettes/environnements, pas une obligation de fusionner les biomes.
+- Classement : kit désertique secondaire candidat, distinct des planches égyptiennes/antiques déjà inventoriées. Compatibilité avec la direction artistique du jeu à tester ; ne pas remplacer le désert principal sur la seule base de sa licence.
