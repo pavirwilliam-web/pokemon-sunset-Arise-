@@ -249,7 +249,7 @@ Les **70 fichiers** associés aux 11 candidates Paradoxe ont été rangés dans 
 
 
 - Pokémon Z : conserver le catalogue séparé des **17 espèces originales/exclusives** déjà identifiées dans `POKEMON_Z_EXCLUSIVES_INDEX.md`. Leurs battlers de combat sont documentés, mais les icônes, empreintes, followers/overworld et formes multiples restent à compléter.
-- Re:Union DX : le premier décodage croisé de `species.dat` et `pokemon.ebdx` identifie **11 candidates Paradoxe originales**. Leur matrice de sprites de combat, icônes PC et followers est consignée dans `REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md`.
+- Re:Union DX : le premier décodage croisé de `species.dat` et `pokemon.ebdx` identifie **11 candidates Paradoxe originales**. Leur matrice de sprites de combat, icônes PC et followers est consignée dans `REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md` et l'index structuré `REUNION_DX_PARADOX_INDEX.json`.
 - Le rapport Re:Union distingue 9 créations avec les quatre vues de combat normal/shiny et 2 créations sans sprites shiny ; aucune des 11 n'a d'icône PC shiny.
 - Les autres créations personnalisées de Re:Union repérées dans les données restent dans un lot distinct à classifier ; elles ne sont pas confondues avec les 11 candidates Paradoxe.
 - **Gigamax exclu** : aucune forme Gigamax ne rejoint le catalogue de Sunset Arise.
