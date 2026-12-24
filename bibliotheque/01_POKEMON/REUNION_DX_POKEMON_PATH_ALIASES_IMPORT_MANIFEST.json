@@ -1,0 +1,3163 @@
+{
+  "title": "Re:Union DX — chemins Pokémon Graphics préservés",
+  "created_at": "2026-12-24",
+  "source_root": "assets/reunion-dx/library/Graphics/Pokemon/",
+  "destination_root": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/",
+  "source_path_count": 4072,
+  "paths_already_exact": 3548,
+  "alias_paths_added": 524,
+  "unique_blobs_among_aliases": 101,
+  "counts_by_subfolder": {
+    "Footprints": 336,
+    "Icons shiny": 72,
+    "Icons": 114,
+    "Shadow": 2
+  },
+  "method": "Réutilisation des blobs Git déjà représentés dans 01_POKEMON, avec ajout des chemins source relatifs manquants. Aucun contenu graphique nouveau ni conversion.",
+  "files": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/AEGISLASH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/AEGISLASH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ALCREMIE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ALCREMIE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ALOMOMOLA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ALOMOMOLA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/AMOONGUSS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/AMOONGUSS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ANORITH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ANORITH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/APPLIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/APPLIN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ARBOK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ARBOK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ARCTOZOLT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ARCTOZOLT.png",
+      "blob_sha": "094536ad109224fe1f02804e128b0694f04b5462",
+      "size_bytes": 117
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ARROKUDA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ARROKUDA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BARBOACH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BARBOACH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BARRASKEWDA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BARRASKEWDA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BASCULIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BASCULIN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BELLOSSOM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BELLOSSOM.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BINACLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BINACLE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BLIPBUG.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BLIPBUG.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BRAMBLEGHAST.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BRAMBLEGHAST.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BRAMBLIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BRAMBLIN.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BRIONNE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BRIONNE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BRONZONG.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BRONZONG.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BRONZOR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BRONZOR.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BRUXISH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BRUXISH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BUDEW.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BUDEW.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BURMY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BURMY.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/BUZZWOLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/BUZZWOLE.png",
+      "blob_sha": "24df441b06a09b4f506bc92d4d7c46508e4ded77",
+      "size_bytes": 205
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CALYREX.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CALYREX.png",
+      "blob_sha": "a44795d76591602827db8bf71890756af7aea117",
+      "size_bytes": 167
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CARBINK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CARBINK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CARNIVINE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CARNIVINE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CARVANHA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CARVANHA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CASCOON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CASCOON.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CASTFORM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CASTFORM.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CATERPIE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CATERPIE.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CENTISKORCH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CENTISKORCH.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CHANDELURE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CHANDELURE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CHARJABUG.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CHARJABUG.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CHERRIM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CHERRIM.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CHERUBI.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CHERUBI.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CHIMECHO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CHIMECHO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CHINCHOU.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CHINCHOU.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CHIYU.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CHIYU.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CLAMPERL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CLAMPERL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CLAWITZER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CLAWITZER.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CLOYSTER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CLOYSTER.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/COFAGRIGUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/COFAGRIGUS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/COMBEE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/COMBEE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/COMFEY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/COMFEY.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/COSMOEM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/COSMOEM.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/COSMOG.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/COSMOG.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/COTTONEE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/COTTONEE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CRABRAWLER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CRABRAWLER.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CRESSELIA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CRESSELIA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CROBAT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CROBAT.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CRUSTLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CRUSTLE.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CRYOGONAL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CRYOGONAL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/CUTIEFLY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/CUTIEFLY.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DARKRAI.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DARKRAI.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DARTRIX.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DARTRIX.png",
+      "blob_sha": "af600ed517b2ec3620c5c4af8772037008404fda",
+      "size_bytes": 126
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DEWGONG.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DEWGONG.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DEWPIDER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DEWPIDER.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DHELMISE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DHELMISE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DIANCIE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DIANCIE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DIGLETT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DIGLETT.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DIPPLIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DIPPLIN.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DITTO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DITTO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DONDOZO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DONDOZO.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DOUBLADE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DOUBLADE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DRACOZOLT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DRACOZOLT.png",
+      "blob_sha": "a4f4e65a5c0978aafdb06fe7761a55c666e3ca81",
+      "size_bytes": 132
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DRAGALGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DRAGALGE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DRAGONAIR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DRAGONAIR.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DRAKLOAK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DRAKLOAK.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DRAMPA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DRAMPA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DRAPION.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DRAPION.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DRATINI.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DRATINI.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DREEPY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DREEPY.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DRIFBLIM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DRIFBLIM.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DRIFLOON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DRIFLOON.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DUDUNSPARCE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DUDUNSPARCE.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DUGTRIO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DUGTRIO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DUNSPARCE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DUNSPARCE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DUOSION.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DUOSION.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DURANT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DURANT.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DUSKNOIR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DUSKNOIR.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DUSKULL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DUSKULL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/DWEBBLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/DWEBBLE.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/EELEKTRIK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/EELEKTRIK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/EELEKTROSS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/EELEKTROSS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/EKANS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/EKANS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ELDEGOSS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ELDEGOSS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ELECTRODE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ELECTRODE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ENAMORUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ENAMORUS.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ESCAVALIER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ESCAVALIER.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/EXEGGCUTE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/EXEGGCUTE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FALINKS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FALINKS.png",
+      "blob_sha": "5616516373a00b37803b5d64b85808193d0172b8",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FEEBAS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FEEBAS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FENNEKIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FENNEKIN.png",
+      "blob_sha": "a44795d76591602827db8bf71890756af7aea117",
+      "size_bytes": 167
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FERROSEED.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FERROSEED.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FINIZEN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FINIZEN.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FINNEON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FINNEON.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FLABEBE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FLABEBE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FLAPPLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FLAPPLE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FLOETTE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FLOETTE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FLORGES.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FLORGES.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FLUTTERMANE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FLUTTERMANE.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FOMANTIS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FOMANTIS.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FOONGUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FOONGUS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FORRETRESS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FORRETRESS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FRILLISH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FRILLISH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FROSLASS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FROSLASS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/FROSMOTH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/FROSMOTH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GASTLY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GASTLY.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GEODUDE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GEODUDE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GIMMIGHOUL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GIMMIGHOUL.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GLALIE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GLALIE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GLASTRIER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GLASTRIER.png",
+      "blob_sha": "7ee4e8e87deffd3e309c060103c14771b16a17e7",
+      "size_bytes": 213
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GLIMMET.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GLIMMET.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GLIMMORA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GLIMMORA.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GOLDEEN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GOLDEEN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GOOMY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GOOMY.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GOREBYSS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GOREBYSS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GOTHITA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GOTHITA.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GOURGEIST.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GOURGEIST.png",
+      "blob_sha": "a44795d76591602827db8bf71890756af7aea117",
+      "size_bytes": 167
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GRIMER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GRIMER.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GRIMMSNARL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GRIMMSNARL.png",
+      "blob_sha": "a4f4e65a5c0978aafdb06fe7761a55c666e3ca81",
+      "size_bytes": 132
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GROOKEY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GROOKEY.png",
+      "blob_sha": "dc5dc02ef712d58f83695c23cd70ab6925727c72",
+      "size_bytes": 212
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GRUBBIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GRUBBIN.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GULPIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GULPIN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/GYARADOS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/GYARADOS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HATENNA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HATENNA.png",
+      "blob_sha": "faac37b35400e08e02f92620f7eddac80ee171c5",
+      "size_bytes": 118
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HATTERENE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HATTERENE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HATTREM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HATTREM.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HAUNTER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HAUNTER.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HONEDGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HONEDGE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HOOPA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HOOPA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HORSEA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HORSEA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HUNTAIL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HUNTAIL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HYDRAPPLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HYDRAPPLE.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/HYDREIGON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/HYDREIGON.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IMPIDIMP.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/IMPIDIMP.png",
+      "blob_sha": "faac37b35400e08e02f92620f7eddac80ee171c5",
+      "size_bytes": 118
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/INDEEDEE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/INDEEDEE.png",
+      "blob_sha": "56444a0dc0eb6180443b6a85e5f7a426230a5e87",
+      "size_bytes": 204
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/INKAY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/INKAY.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONJUGULIS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/IRONJUGULIS.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/IRONMOTH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/IRONMOTH.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/JELLICENT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/JELLICENT.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/JOLTIK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/JOLTIK.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/JYNX.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/JYNX.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KABUTO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KABUTO.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KAKUNA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KAKUNA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KARTANA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KARTANA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KINGDRA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KINGDRA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KIRLIA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KIRLIA.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KLANG.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KLANG.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KLEFKI.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KLEFKI.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KLINK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KLINK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KLINKLANG.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KLINKLANG.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KOFFING.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KOFFING.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/KRICKETUNE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/KRICKETUNE.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LAMPENT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LAMPENT.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LANDORUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LANDORUS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LANTURN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LANTURN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LAPRAS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LAPRAS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LARVESTA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LARVESTA.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LEAFEON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LEAFEON.png",
+      "blob_sha": "dd557254c235830abd06fcbfcb887c3587f4821b",
+      "size_bytes": 298
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LEAVANNY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LEAVANNY.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LIEPARD.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LIEPARD.png",
+      "blob_sha": "1eaf57f805a5f9048211497976f9fcd004d1b9c2",
+      "size_bytes": 287
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LITTEN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LITTEN.png",
+      "blob_sha": "dc5dc02ef712d58f83695c23cd70ab6925727c72",
+      "size_bytes": 212
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LITWICK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LITWICK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LUMINEON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LUMINEON.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LUNALA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LUNALA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LUNATONE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LUNATONE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LURANTIS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LURANTIS.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/LUVDISC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/LUVDISC.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MAGCARGO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MAGCARGO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MAGEARNA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MAGEARNA.png",
+      "blob_sha": "24df441b06a09b4f506bc92d4d7c46508e4ded77",
+      "size_bytes": 205
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MAGIKARP.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MAGIKARP.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MAGNEZONE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MAGNEZONE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MANAPHY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MANAPHY.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MANTINE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MANTINE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MANTYKE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MANTYKE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MAREANIE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MAREANIE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MASQUERAIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MASQUERAIN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MELOETTA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MELOETTA.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MELTAN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MELTAN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MEOWSCARADA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MEOWSCARADA.png",
+      "blob_sha": "bc3dcef47ed7cc146651326193dea84e06b31e5d",
+      "size_bytes": 220
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MESPRIT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MESPRIT.png",
+      "blob_sha": "b4f7a17d28bf528074c179596e0e8c1b8b14445d",
+      "size_bytes": 290
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/METAPOD.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/METAPOD.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MILCERY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MILCERY.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MILOTIC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MILOTIC.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MIMIKYU.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MIMIKYU.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MINIOR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MINIOR.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MIRAIDON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MIRAIDON.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MISDREAVUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MISDREAVUS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MISMAGIUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MISMAGIUS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MORPEKO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MORPEKO.png",
+      "blob_sha": "faac37b35400e08e02f92620f7eddac80ee171c5",
+      "size_bytes": 118
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MOTHIM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MOTHIM.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MUK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MUK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MUNNA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MUNNA.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/MUSHARNA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/MUSHARNA.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/NAGANADEL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/NAGANADEL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/NECROZMA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/NECROZMA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/NECROZMA_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/NECROZMA_2.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/NIHILEGO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/NIHILEGO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ONIX.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ONIX.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ORICORIO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ORICORIO.png",
+      "blob_sha": "59de5b1f8b1315e38eb4ba243296c5a8e7205170",
+      "size_bytes": 140
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ORTHWORM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ORTHWORM.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/OVERQWIL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/OVERQWIL.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PALAFIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PALAFIN.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PALOSSAND.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PALOSSAND.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PANSAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PANSAGE.png",
+      "blob_sha": "107b02f230c5c5df010fbd47b1cc9de1d28b7924",
+      "size_bytes": 306
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PANSEAR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PANSEAR.png",
+      "blob_sha": "107b02f230c5c5df010fbd47b1cc9de1d28b7924",
+      "size_bytes": 306
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PECHARUNT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PECHARUNT.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PETILIL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PETILIL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PHANTUMP.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PHANTUMP.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PHIONE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PHIONE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PINCURCHIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PINCURCHIN.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PINECO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PINECO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PLUSLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PLUSLE.png",
+      "blob_sha": "5a25b012505cee06085af581af7dede85628ae4c",
+      "size_bytes": 296
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/POIPOLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/POIPOLE.png",
+      "blob_sha": "24df441b06a09b4f506bc92d4d7c46508e4ded77",
+      "size_bytes": 205
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/POLTCHAGEIST.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/POLTCHAGEIST.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/POLTEAGEIST.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/POLTEAGEIST.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/POPPLIO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/POPPLIO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PORYGONZ.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PORYGONZ.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PRIMARINA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PRIMARINA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PUMPKABOO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PUMPKABOO.png",
+      "blob_sha": "3685b9db5a3089714ea5d7a963cbc09125b9d966",
+      "size_bytes": 168
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PUPITAR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PUPITAR.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/PYUKUMUKU.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/PYUKUMUKU.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/QWILFISH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/QWILFISH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/RABSCA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/RABSCA.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/RALTS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/RALTS.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/RAYQUAZA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/RAYQUAZA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/REGICE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/REGICE.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/REGIELEKI.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/REGIELEKI.png",
+      "blob_sha": "0769837c7a84b7d9fe7b8ecabf6b635d4807cd11",
+      "size_bytes": 153
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/RELICANTH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/RELICANTH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/REMORAID.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/REMORAID.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/REUNICLUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/REUNICLUS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/REVAVROOM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/REVAVROOM.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ROTOM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ROTOM.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ROWLET.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ROWLET.png",
+      "blob_sha": "d6f6519e5ffb649ab81b03ee920531834fb062bb",
+      "size_bytes": 126
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/RUNERIGUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/RUNERIGUS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SANDACONDA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SANDACONDA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SANDYGAST.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SANDYGAST.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SCATTERBUG.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SCATTERBUG.png",
+      "blob_sha": "0769837c7a84b7d9fe7b8ecabf6b635d4807cd11",
+      "size_bytes": 153
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SCRAGGY.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SCRAGGY.png",
+      "blob_sha": "1f90ca2a334af2be58f2ea231d2f204d304e24f9",
+      "size_bytes": 287
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SEADRA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SEADRA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SEAKING.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SEAKING.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SEALEO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SEALEO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SEEL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SEEL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SERPERIOR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SERPERIOR.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SEVIPER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SEVIPER.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SEWADDLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SEWADDLE.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SHARPEDO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SHARPEDO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SHELLDER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SHELLDER.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SHELMET.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SHELMET.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SHIINOTIC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SHIINOTIC.png",
+      "blob_sha": "faac37b35400e08e02f92620f7eddac80ee171c5",
+      "size_bytes": 118
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SHROODLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SHROODLE.png",
+      "blob_sha": "cbe640f8ac60d55fb588346e6255435e1344150b",
+      "size_bytes": 169
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SHUPPET.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SHUPPET.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SIGILYPH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SIGILYPH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SILCOON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SILCOON.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SILICOBRA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SILICOBRA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SIMISAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SIMISAGE.png",
+      "blob_sha": "d03b538c6211ae72d6a1d781b2b0faa79e6623ec",
+      "size_bytes": 341
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SIMISEAR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SIMISEAR.png",
+      "blob_sha": "d03b538c6211ae72d6a1d781b2b0faa79e6623ec",
+      "size_bytes": 341
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SINISTEA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SINISTEA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SIZZLIPEDE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SIZZLIPEDE.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SKORUPI.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SKORUPI.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SKRELP.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SKRELP.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SLIGGOO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SLIGGOO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SLUGMA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SLUGMA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SLURPUFF.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SLURPUFF.png",
+      "blob_sha": "e1a4451e2d718b07769e52c6b4b2f396e476f6ab",
+      "size_bytes": 221
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SNOM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SNOM.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SOLOSIS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SOLOSIS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SOLROCK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SOLROCK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SPEAROW.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SPEAROW.png",
+      "blob_sha": "9d5a749620543990bcf860d888d661f51debd465",
+      "size_bytes": 323
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SPECTRIER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SPECTRIER.png",
+      "blob_sha": "5df27b146f81ec21e7f6c8de9401025c9ff9eacf",
+      "size_bytes": 211
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SPEWPA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SPEWPA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SPHEAL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SPHEAL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SPINARAK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SPINARAK.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SPIRITOMB.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SPIRITOMB.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SPOINK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SPOINK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SPRITZEE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SPRITZEE.png",
+      "blob_sha": "3685b9db5a3089714ea5d7a963cbc09125b9d966",
+      "size_bytes": 168
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/STARMIE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/STARMIE.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/STARYU.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/STARYU.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/STEELIX.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/STEELIX.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/STEENEE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/STEENEE.png",
+      "blob_sha": "24df441b06a09b4f506bc92d4d7c46508e4ded77",
+      "size_bytes": 205
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/STUNFISK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/STUNFISK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SUNKERN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SUNKERN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SWADLOON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SWADLOON.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/SWALOT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/SWALOT.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TADBULB.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TADBULB.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TAPUBULU.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TAPUBULU.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TAPUFINI.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TAPUFINI.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TAPUKOKO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TAPUKOKO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TAPULELE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TAPULELE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TATSUGIRI.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TATSUGIRI.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TENTACOOL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TENTACOOL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TENTACRUEL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TENTACRUEL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TERAPAGOS_1.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TERAPAGOS_1.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TERAPAGOS_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TERAPAGOS_2.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/THUNDURUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/THUNDURUS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TIRTOUGA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TIRTOUGA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TOGEDEMARU.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TOGEDEMARU.png",
+      "blob_sha": "faac37b35400e08e02f92620f7eddac80ee171c5",
+      "size_bytes": 118
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TORNADUS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TORNADUS.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TREVENANT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TREVENANT.png",
+      "blob_sha": "a44795d76591602827db8bf71890756af7aea117",
+      "size_bytes": 167
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TSAREENA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TSAREENA.png",
+      "blob_sha": "24df441b06a09b4f506bc92d4d7c46508e4ded77",
+      "size_bytes": 205
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TYMPOLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TYMPOLE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TYNAMO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TYNAMO.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/TYPENULL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/TYPENULL.png",
+      "blob_sha": "cbc7fa587f496d9ec25c9c4d103665ae010dcf5f",
+      "size_bytes": 352
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/UNOWN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/UNOWN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/UXIE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/UXIE.png",
+      "blob_sha": "b4f7a17d28bf528074c179596e0e8c1b8b14445d",
+      "size_bytes": 290
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VANILLISH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VANILLISH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VANILLITE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VANILLITE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VANILLUXE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VANILLUXE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VAROOM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VAROOM.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VELUZA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VELUZA.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VENIPEDE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VENIPEDE.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VENOMOTH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VENOMOTH.png",
+      "blob_sha": "919469b6fa949f5a56f24d91ee7770b22cf2097e",
+      "size_bytes": 97
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VESPIQUEN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VESPIQUEN.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VICTREEBEL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VICTREEBEL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VOLCARONA.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VOLCARONA.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/VOLTORB.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/VOLTORB.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WAILMER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WAILMER.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WAILORD.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WAILORD.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WEEDLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WEEDLE.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WEEPINBELL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WEEPINBELL.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WEEZING.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WEEZING.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WHIMSICOTT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WHIMSICOTT.png",
+      "blob_sha": "8d3736e1936115b9797833f6fc08d54d95037e6c",
+      "size_bytes": 111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WHIRLIPEDE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WHIRLIPEDE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WHISCASH.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WHISCASH.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WIGLETT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WIGLETT.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WIMPOD.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WIMPOD.png",
+      "blob_sha": "24df441b06a09b4f506bc92d4d7c46508e4ded77",
+      "size_bytes": 205
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WISHIWASHI.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WISHIWASHI.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WOCHIEN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WOCHIEN.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WOOBAT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WOOBAT.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WORMADAM.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WORMADAM.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/WUGTRIO.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/WUGTRIO.png",
+      "blob_sha": "f8ce48c58e4f1c423b78a1cfba7ecc45181eb6b2",
+      "size_bytes": 116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/XERNEAS.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/XERNEAS.png",
+      "blob_sha": "a44795d76591602827db8bf71890756af7aea117",
+      "size_bytes": 167
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/YAMASK.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/YAMASK.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ZUBAT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ZUBAT.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Footprints/ZYGARDE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Footprints/ZYGARDE.png",
+      "blob_sha": "016d8ba5a76c0112a48860254da8e5f54a1767d7",
+      "size_bytes": 83
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_14.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_14.png",
+      "blob_sha": "c823feba69ecdbe68881688ba1787e549a85bf95",
+      "size_bytes": 1067
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_15.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_15.png",
+      "blob_sha": "208210f5b49f7c76a9fe200e204f25483794fab0",
+      "size_bytes": 1078
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_17.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_17.png",
+      "blob_sha": "89c291ef366e9e18a68da2a11aa6a521df38674f",
+      "size_bytes": 1086
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_18.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_18.png",
+      "blob_sha": "d1cd70aebcfad8981fbcf86eb878fa045d22a5e4",
+      "size_bytes": 1077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_19.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_19.png",
+      "blob_sha": "0a5c99206cafa19d6245626c59cd93a3d661d7a7",
+      "size_bytes": 1073
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_2.png",
+      "blob_sha": "cef677c6d55ea230e4d842e878202c6353f26831",
+      "size_bytes": 1050
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_20.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_20.png",
+      "blob_sha": "3e0f739726d4be81d4b6a742401bf2e637250183",
+      "size_bytes": 1096
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_21.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_21.png",
+      "blob_sha": "c823feba69ecdbe68881688ba1787e549a85bf95",
+      "size_bytes": 1067
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_22.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_22.png",
+      "blob_sha": "208210f5b49f7c76a9fe200e204f25483794fab0",
+      "size_bytes": 1078
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_23.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_23.png",
+      "blob_sha": "cef677c6d55ea230e4d842e878202c6353f26831",
+      "size_bytes": 1050
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_24.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_24.png",
+      "blob_sha": "89c291ef366e9e18a68da2a11aa6a521df38674f",
+      "size_bytes": 1086
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_25.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_25.png",
+      "blob_sha": "d1cd70aebcfad8981fbcf86eb878fa045d22a5e4",
+      "size_bytes": 1077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_26.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_26.png",
+      "blob_sha": "0a5c99206cafa19d6245626c59cd93a3d661d7a7",
+      "size_bytes": 1073
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_27.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_27.png",
+      "blob_sha": "3e0f739726d4be81d4b6a742401bf2e637250183",
+      "size_bytes": 1096
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_28.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_28.png",
+      "blob_sha": "c823feba69ecdbe68881688ba1787e549a85bf95",
+      "size_bytes": 1067
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_29.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_29.png",
+      "blob_sha": "208210f5b49f7c76a9fe200e204f25483794fab0",
+      "size_bytes": 1078
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_3.png",
+      "blob_sha": "89c291ef366e9e18a68da2a11aa6a521df38674f",
+      "size_bytes": 1086
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_30.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_30.png",
+      "blob_sha": "cef677c6d55ea230e4d842e878202c6353f26831",
+      "size_bytes": 1050
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_31.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_31.png",
+      "blob_sha": "89c291ef366e9e18a68da2a11aa6a521df38674f",
+      "size_bytes": 1086
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_32.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_32.png",
+      "blob_sha": "d1cd70aebcfad8981fbcf86eb878fa045d22a5e4",
+      "size_bytes": 1077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_33.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_33.png",
+      "blob_sha": "0a5c99206cafa19d6245626c59cd93a3d661d7a7",
+      "size_bytes": 1073
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_34.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_34.png",
+      "blob_sha": "3e0f739726d4be81d4b6a742401bf2e637250183",
+      "size_bytes": 1096
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_35.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_35.png",
+      "blob_sha": "c823feba69ecdbe68881688ba1787e549a85bf95",
+      "size_bytes": 1067
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_36.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_36.png",
+      "blob_sha": "208210f5b49f7c76a9fe200e204f25483794fab0",
+      "size_bytes": 1078
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_37.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_37.png",
+      "blob_sha": "cef677c6d55ea230e4d842e878202c6353f26831",
+      "size_bytes": 1050
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_38.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_38.png",
+      "blob_sha": "89c291ef366e9e18a68da2a11aa6a521df38674f",
+      "size_bytes": 1086
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_39.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_39.png",
+      "blob_sha": "d1cd70aebcfad8981fbcf86eb878fa045d22a5e4",
+      "size_bytes": 1077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_4.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_4.png",
+      "blob_sha": "d1cd70aebcfad8981fbcf86eb878fa045d22a5e4",
+      "size_bytes": 1077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_40.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_40.png",
+      "blob_sha": "0a5c99206cafa19d6245626c59cd93a3d661d7a7",
+      "size_bytes": 1073
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_41.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_41.png",
+      "blob_sha": "3e0f739726d4be81d4b6a742401bf2e637250183",
+      "size_bytes": 1096
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_42.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_42.png",
+      "blob_sha": "c823feba69ecdbe68881688ba1787e549a85bf95",
+      "size_bytes": 1067
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_43.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_43.png",
+      "blob_sha": "208210f5b49f7c76a9fe200e204f25483794fab0",
+      "size_bytes": 1078
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_44.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_44.png",
+      "blob_sha": "cef677c6d55ea230e4d842e878202c6353f26831",
+      "size_bytes": 1050
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_45.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_45.png",
+      "blob_sha": "89c291ef366e9e18a68da2a11aa6a521df38674f",
+      "size_bytes": 1086
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_46.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_46.png",
+      "blob_sha": "d1cd70aebcfad8981fbcf86eb878fa045d22a5e4",
+      "size_bytes": 1077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_47.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_47.png",
+      "blob_sha": "0a5c99206cafa19d6245626c59cd93a3d661d7a7",
+      "size_bytes": 1073
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_48.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_48.png",
+      "blob_sha": "3e0f739726d4be81d4b6a742401bf2e637250183",
+      "size_bytes": 1096
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_49.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_49.png",
+      "blob_sha": "c823feba69ecdbe68881688ba1787e549a85bf95",
+      "size_bytes": 1067
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_5.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_5.png",
+      "blob_sha": "0a5c99206cafa19d6245626c59cd93a3d661d7a7",
+      "size_bytes": 1073
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_50.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_50.png",
+      "blob_sha": "208210f5b49f7c76a9fe200e204f25483794fab0",
+      "size_bytes": 1078
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_51.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_51.png",
+      "blob_sha": "cef677c6d55ea230e4d842e878202c6353f26831",
+      "size_bytes": 1050
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_52.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_52.png",
+      "blob_sha": "89c291ef366e9e18a68da2a11aa6a521df38674f",
+      "size_bytes": 1086
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_53.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_53.png",
+      "blob_sha": "d1cd70aebcfad8981fbcf86eb878fa045d22a5e4",
+      "size_bytes": 1077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_54.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_54.png",
+      "blob_sha": "0a5c99206cafa19d6245626c59cd93a3d661d7a7",
+      "size_bytes": 1073
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_55.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_55.png",
+      "blob_sha": "3e0f739726d4be81d4b6a742401bf2e637250183",
+      "size_bytes": 1096
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_56.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_56.png",
+      "blob_sha": "c823feba69ecdbe68881688ba1787e549a85bf95",
+      "size_bytes": 1067
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_57.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_57.png",
+      "blob_sha": "208210f5b49f7c76a9fe200e204f25483794fab0",
+      "size_bytes": 1078
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_58.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_58.png",
+      "blob_sha": "cef677c6d55ea230e4d842e878202c6353f26831",
+      "size_bytes": 1050
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_59.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_59.png",
+      "blob_sha": "89c291ef366e9e18a68da2a11aa6a521df38674f",
+      "size_bytes": 1086
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_6.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_6.png",
+      "blob_sha": "3e0f739726d4be81d4b6a742401bf2e637250183",
+      "size_bytes": 1096
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_60.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_60.png",
+      "blob_sha": "d1cd70aebcfad8981fbcf86eb878fa045d22a5e4",
+      "size_bytes": 1077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_61.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_61.png",
+      "blob_sha": "0a5c99206cafa19d6245626c59cd93a3d661d7a7",
+      "size_bytes": 1073
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_62.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_62.png",
+      "blob_sha": "3e0f739726d4be81d4b6a742401bf2e637250183",
+      "size_bytes": 1096
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_7.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_7.png",
+      "blob_sha": "c823feba69ecdbe68881688ba1787e549a85bf95",
+      "size_bytes": 1067
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_8.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_8.png",
+      "blob_sha": "208210f5b49f7c76a9fe200e204f25483794fab0",
+      "size_bytes": 1078
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ALCREMIE_9.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ALCREMIE_9.png",
+      "blob_sha": "cef677c6d55ea230e4d842e878202c6353f26831",
+      "size_bytes": 1050
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/BASCULEGION_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/BASCULEGION_female.png",
+      "blob_sha": "83bad5f412746bd2bf7deb81d0d827aac1e99e86",
+      "size_bytes": 897
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/MINIOR_11.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/MINIOR_11.png",
+      "blob_sha": "7edd42e010003e5e6b9ffb239cc214b48c341eb6",
+      "size_bytes": 530
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/MINIOR_12.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/MINIOR_12.png",
+      "blob_sha": "7edd42e010003e5e6b9ffb239cc214b48c341eb6",
+      "size_bytes": 530
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/MINIOR_13.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/MINIOR_13.png",
+      "blob_sha": "7edd42e010003e5e6b9ffb239cc214b48c341eb6",
+      "size_bytes": 530
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/MINIOR_7.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/MINIOR_7.png",
+      "blob_sha": "7edd42e010003e5e6b9ffb239cc214b48c341eb6",
+      "size_bytes": 530
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/MINIOR_8.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/MINIOR_8.png",
+      "blob_sha": "7edd42e010003e5e6b9ffb239cc214b48c341eb6",
+      "size_bytes": 530
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/MINIOR_9.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/MINIOR_9.png",
+      "blob_sha": "7edd42e010003e5e6b9ffb239cc214b48c341eb6",
+      "size_bytes": 530
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/NECROZMA_4.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/NECROZMA_4.png",
+      "blob_sha": "b2a6457753c210d44bffd46b7f31427473b1b788",
+      "size_bytes": 742
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/OGERPON_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/OGERPON_2.png",
+      "blob_sha": "9532ed904895c9ddac9fd575b665ef1178e5e7ed",
+      "size_bytes": 1318
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/OGERPON_5.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/OGERPON_5.png",
+      "blob_sha": "52d3a5d2f94a361bb2e2d17958d57d81254d0742",
+      "size_bytes": 1165
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/OGERPON_6.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/OGERPON_6.png",
+      "blob_sha": "9532ed904895c9ddac9fd575b665ef1178e5e7ed",
+      "size_bytes": 1318
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/OGERPON_7.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/OGERPON_7.png",
+      "blob_sha": "c9fab742fcd464d7e4f29817cb90d6afec4f117e",
+      "size_bytes": 1167
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/OGERPON_8.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/OGERPON_8.png",
+      "blob_sha": "fe3108fb3dfbbebd0f361cd24a652044737c7b8f",
+      "size_bytes": 1164
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/OGERPON_9.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/OGERPON_9.png",
+      "blob_sha": "52d3a5d2f94a361bb2e2d17958d57d81254d0742",
+      "size_bytes": 1165
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/TOXTRICITY_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/TOXTRICITY_3.png",
+      "blob_sha": "95d700d79912254259d35a5c95294422d4938d9c",
+      "size_bytes": 1414
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/ZYGARDE_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/ZYGARDE_3.png",
+      "blob_sha": "f243c0166e49b7a1ebde328c1f50de425aad671d",
+      "size_bytes": 1465
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_1.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_1.png",
+      "blob_sha": "5410d3c0fe25f4e33c9b0c2b7a6b7966657b4ce6",
+      "size_bytes": 1986
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_11.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_11.png",
+      "blob_sha": "452cbb1b6f80189b9f648c7d2d4c1adf30387e2c",
+      "size_bytes": 1974
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_12.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_12.png",
+      "blob_sha": "452cbb1b6f80189b9f648c7d2d4c1adf30387e2c",
+      "size_bytes": 1974
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_13.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_13.png",
+      "blob_sha": "452cbb1b6f80189b9f648c7d2d4c1adf30387e2c",
+      "size_bytes": 1974
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_15.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_15.png",
+      "blob_sha": "ae04d0e27a39927b66102b0303fe4b0a70642069",
+      "size_bytes": 2011
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_16.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_16.png",
+      "blob_sha": "ae04d0e27a39927b66102b0303fe4b0a70642069",
+      "size_bytes": 2011
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_17.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_17.png",
+      "blob_sha": "ae04d0e27a39927b66102b0303fe4b0a70642069",
+      "size_bytes": 2011
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_18.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_18.png",
+      "blob_sha": "ae04d0e27a39927b66102b0303fe4b0a70642069",
+      "size_bytes": 2011
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_19.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_19.png",
+      "blob_sha": "ae04d0e27a39927b66102b0303fe4b0a70642069",
+      "size_bytes": 2011
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_2.png",
+      "blob_sha": "5410d3c0fe25f4e33c9b0c2b7a6b7966657b4ce6",
+      "size_bytes": 1986
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_20.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_20.png",
+      "blob_sha": "ae04d0e27a39927b66102b0303fe4b0a70642069",
+      "size_bytes": 2011
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_22.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_22.png",
+      "blob_sha": "bc8207937b8b4333f32635d743c5dcda14db1eee",
+      "size_bytes": 2044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_23.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_23.png",
+      "blob_sha": "bc8207937b8b4333f32635d743c5dcda14db1eee",
+      "size_bytes": 2044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_24.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_24.png",
+      "blob_sha": "bc8207937b8b4333f32635d743c5dcda14db1eee",
+      "size_bytes": 2044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_25.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_25.png",
+      "blob_sha": "bc8207937b8b4333f32635d743c5dcda14db1eee",
+      "size_bytes": 2044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_26.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_26.png",
+      "blob_sha": "bc8207937b8b4333f32635d743c5dcda14db1eee",
+      "size_bytes": 2044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_27.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_27.png",
+      "blob_sha": "bc8207937b8b4333f32635d743c5dcda14db1eee",
+      "size_bytes": 2044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_29.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_29.png",
+      "blob_sha": "41725a4140e0ba13c46b3f6c96564bd6347d21eb",
+      "size_bytes": 2009
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_3.png",
+      "blob_sha": "5410d3c0fe25f4e33c9b0c2b7a6b7966657b4ce6",
+      "size_bytes": 1986
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_30.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_30.png",
+      "blob_sha": "41725a4140e0ba13c46b3f6c96564bd6347d21eb",
+      "size_bytes": 2009
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_31.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_31.png",
+      "blob_sha": "41725a4140e0ba13c46b3f6c96564bd6347d21eb",
+      "size_bytes": 2009
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_32.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_32.png",
+      "blob_sha": "41725a4140e0ba13c46b3f6c96564bd6347d21eb",
+      "size_bytes": 2009
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_33.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_33.png",
+      "blob_sha": "41725a4140e0ba13c46b3f6c96564bd6347d21eb",
+      "size_bytes": 2009
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_34.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_34.png",
+      "blob_sha": "41725a4140e0ba13c46b3f6c96564bd6347d21eb",
+      "size_bytes": 2009
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_36.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_36.png",
+      "blob_sha": "8852805dd7315c633726df5279a1ca040e680b73",
+      "size_bytes": 1975
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_37.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_37.png",
+      "blob_sha": "8852805dd7315c633726df5279a1ca040e680b73",
+      "size_bytes": 1975
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_38.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_38.png",
+      "blob_sha": "8852805dd7315c633726df5279a1ca040e680b73",
+      "size_bytes": 1975
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_39.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_39.png",
+      "blob_sha": "8852805dd7315c633726df5279a1ca040e680b73",
+      "size_bytes": 1975
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_4.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_4.png",
+      "blob_sha": "5410d3c0fe25f4e33c9b0c2b7a6b7966657b4ce6",
+      "size_bytes": 1986
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_40.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_40.png",
+      "blob_sha": "8852805dd7315c633726df5279a1ca040e680b73",
+      "size_bytes": 1975
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_41.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_41.png",
+      "blob_sha": "8852805dd7315c633726df5279a1ca040e680b73",
+      "size_bytes": 1975
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_43.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_43.png",
+      "blob_sha": "077dd0a5f359c24497381eafb2673d35365e184f",
+      "size_bytes": 1966
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_44.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_44.png",
+      "blob_sha": "077dd0a5f359c24497381eafb2673d35365e184f",
+      "size_bytes": 1966
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_45.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_45.png",
+      "blob_sha": "077dd0a5f359c24497381eafb2673d35365e184f",
+      "size_bytes": 1966
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_46.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_46.png",
+      "blob_sha": "077dd0a5f359c24497381eafb2673d35365e184f",
+      "size_bytes": 1966
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_47.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_47.png",
+      "blob_sha": "077dd0a5f359c24497381eafb2673d35365e184f",
+      "size_bytes": 1966
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_48.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_48.png",
+      "blob_sha": "077dd0a5f359c24497381eafb2673d35365e184f",
+      "size_bytes": 1966
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_5.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_5.png",
+      "blob_sha": "5410d3c0fe25f4e33c9b0c2b7a6b7966657b4ce6",
+      "size_bytes": 1986
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_50.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_50.png",
+      "blob_sha": "02ba2038fec964efb27ef57f176ab40b8918bc9b",
+      "size_bytes": 2061
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_51.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_51.png",
+      "blob_sha": "02ba2038fec964efb27ef57f176ab40b8918bc9b",
+      "size_bytes": 2061
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_52.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_52.png",
+      "blob_sha": "02ba2038fec964efb27ef57f176ab40b8918bc9b",
+      "size_bytes": 2061
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_53.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_53.png",
+      "blob_sha": "02ba2038fec964efb27ef57f176ab40b8918bc9b",
+      "size_bytes": 2061
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_54.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_54.png",
+      "blob_sha": "02ba2038fec964efb27ef57f176ab40b8918bc9b",
+      "size_bytes": 2061
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_55.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_55.png",
+      "blob_sha": "02ba2038fec964efb27ef57f176ab40b8918bc9b",
+      "size_bytes": 2061
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_57.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_57.png",
+      "blob_sha": "e59723e0ed80a0bc4a34e25c3423fa27ff965221",
+      "size_bytes": 2034
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_58.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_58.png",
+      "blob_sha": "e59723e0ed80a0bc4a34e25c3423fa27ff965221",
+      "size_bytes": 2034
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_59.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_59.png",
+      "blob_sha": "e59723e0ed80a0bc4a34e25c3423fa27ff965221",
+      "size_bytes": 2034
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_6.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_6.png",
+      "blob_sha": "5410d3c0fe25f4e33c9b0c2b7a6b7966657b4ce6",
+      "size_bytes": 1986
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_60.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_60.png",
+      "blob_sha": "e59723e0ed80a0bc4a34e25c3423fa27ff965221",
+      "size_bytes": 2034
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_61.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_61.png",
+      "blob_sha": "e59723e0ed80a0bc4a34e25c3423fa27ff965221",
+      "size_bytes": 2034
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_62.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_62.png",
+      "blob_sha": "e59723e0ed80a0bc4a34e25c3423fa27ff965221",
+      "size_bytes": 2034
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_7.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_7.png",
+      "blob_sha": "452cbb1b6f80189b9f648c7d2d4c1adf30387e2c",
+      "size_bytes": 1974
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_8.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_8.png",
+      "blob_sha": "452cbb1b6f80189b9f648c7d2d4c1adf30387e2c",
+      "size_bytes": 1974
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_9.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_9.png",
+      "blob_sha": "452cbb1b6f80189b9f648c7d2d4c1adf30387e2c",
+      "size_bytes": 1974
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ALCREMIE_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ALCREMIE_gmax.png",
+      "blob_sha": "d0f7586f4bfcbe1f53915a0a6ee828d0849f5a7c",
+      "size_bytes": 2267
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/APPLETUN_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/APPLETUN_gmax.png",
+      "blob_sha": "dfbafd26cf67fd5c7393459daa563a1d841fe184",
+      "size_bytes": 2196
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/BASCULEGION_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/BASCULEGION_female.png",
+      "blob_sha": "e897a7f4ddb8e5411a3a23acad435e850fb5bc70",
+      "size_bytes": 471
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/BLASTOISE_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/BLASTOISE_2.png",
+      "blob_sha": "9b0be72144b7db24d01ee56adb6d53e4d5de6f45",
+      "size_bytes": 2937
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/BUTTERFREE_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/BUTTERFREE_gmax.png",
+      "blob_sha": "f6105cbde25f0121dd8732bc62de5f2db2890035",
+      "size_bytes": 3080
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CENTISKORCH_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CENTISKORCH_gmax.png",
+      "blob_sha": "462aabff8d5348e856fd3750ad3dc58343b767ed",
+      "size_bytes": 2851
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CHARIZARD_4.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CHARIZARD_4.png",
+      "blob_sha": "f36bd459bb7f7b16c2ddcf45ea39dc6e691fb53c",
+      "size_bytes": 3490
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CHARIZARD_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CHARIZARD_gmax.png",
+      "blob_sha": "5692f41157e51ae35033d9c3f496c5eed4932b64",
+      "size_bytes": 2686
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CINDERACE_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CINDERACE_gmax.png",
+      "blob_sha": "8a5c228348e2f7c81673703efe438362d56c62d3",
+      "size_bytes": 3817
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/COALOSSAL_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/COALOSSAL_gmax.png",
+      "blob_sha": "b9d0384738eb73d0a95d0a7087ccc0936d0a7a00",
+      "size_bytes": 3012
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/COPPERAJAH_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/COPPERAJAH_gmax.png",
+      "blob_sha": "074719e8cf5b77d2f0b16a7adc442f59ce9ec8b1",
+      "size_bytes": 3120
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/DREDNAW_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/DREDNAW_gmax.png",
+      "blob_sha": "0629838f75d0fbbf687128d0b403ea6da2d32640",
+      "size_bytes": 2852
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/DURALUDON_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/DURALUDON_gmax.png",
+      "blob_sha": "4ee116789a5f86853dac2132d03fa61ea0e39ff9",
+      "size_bytes": 2321
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/EEVEE_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/EEVEE_gmax.png",
+      "blob_sha": "ec5a3236b08790b75305f544b20c619eeeb91da3",
+      "size_bytes": 2562
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ETERNATUS_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ETERNATUS_gmax.png",
+      "blob_sha": "0ed09b6595851f115ddf8ff092eee85505c085fc",
+      "size_bytes": 3300
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FLAPPLE_1.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FLAPPLE_1.png",
+      "blob_sha": "dfbafd26cf67fd5c7393459daa563a1d841fe184",
+      "size_bytes": 2196
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FLAPPLE_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FLAPPLE_gmax.png",
+      "blob_sha": "dfbafd26cf67fd5c7393459daa563a1d841fe184",
+      "size_bytes": 2196
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/GARBODOR_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/GARBODOR_gmax.png",
+      "blob_sha": "08f50aef6401f7ac67cbd98d34a88c6cdc7cc31f",
+      "size_bytes": 3679
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/GENGAR_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/GENGAR_gmax.png",
+      "blob_sha": "c231aa98b5da0400b5d32cef4ebf47e2181c4cc0",
+      "size_bytes": 2947
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/GRIMMSNARL_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/GRIMMSNARL_gmax.png",
+      "blob_sha": "154f921aee3311a3a23684a1f0d93320b634eac2",
+      "size_bytes": 2531
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/Gigantamax/FLAPPLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/Gigantamax/FLAPPLE.png",
+      "blob_sha": "22d270c7eb3290e0448471e15974676696623653",
+      "size_bytes": 1138
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/Gigantamax/PIKACHU_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/Gigantamax/PIKACHU_female.png",
+      "blob_sha": "c8d893328ff38196beebc15affc8a6eb637666d5",
+      "size_bytes": 1277
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/Gigantamax/TOXTRICITY_1.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/Gigantamax/TOXTRICITY_1.png",
+      "blob_sha": "fa834ff068f8a8f19948533ca4bb4e4dae9d765a",
+      "size_bytes": 1304
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/HATTERENE_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/HATTERENE_gmax.png",
+      "blob_sha": "3857860125f5433d5c8c97b42783a7ddd5cc371a",
+      "size_bytes": 3174
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/INTELEON_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/INTELEON_gmax.png",
+      "blob_sha": "a51f66799429451f2535c5ffd19fdddb6df701cf",
+      "size_bytes": 3253
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/KINGLER_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/KINGLER_gmax.png",
+      "blob_sha": "7633653bb31a49c474f94d681a3ef1aa40bcea03",
+      "size_bytes": 2938
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/KYUREM_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/KYUREM_3.png",
+      "blob_sha": "c54be526a4712e9ab6760a591945855147001164",
+      "size_bytes": 4393
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/KYUREM_4.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/KYUREM_4.png",
+      "blob_sha": "281a8eaa417830b0a860628dbd455e4789560511",
+      "size_bytes": 2741
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/LAPRAS_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/LAPRAS_gmax.png",
+      "blob_sha": "ff29b32f82e079c50ee9cddfbafab2de7a82058d",
+      "size_bytes": 2893
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/MACHAMP_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/MACHAMP_gmax.png",
+      "blob_sha": "39f2aab27c8f68b7e037dd7d967a9588b7f0f6b1",
+      "size_bytes": 3421
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/MELMETAL_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/MELMETAL_gmax.png",
+      "blob_sha": "e5be79e69226f0730a371c6619b1fee97588d842",
+      "size_bytes": 2378
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/MEOWTH_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/MEOWTH_gmax.png",
+      "blob_sha": "6f8de1d0bb5d5f275e1da9b307af8a1fcabe5efe",
+      "size_bytes": 2445
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/NECROZMA_4.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/NECROZMA_4.png",
+      "blob_sha": "75297e75b277a373a2b994a982ed67492034a30c",
+      "size_bytes": 1972
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON.png",
+      "blob_sha": "fe3108fb3dfbbebd0f361cd24a652044737c7b8f",
+      "size_bytes": 1164
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_1.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_1.png",
+      "blob_sha": "52d3a5d2f94a361bb2e2d17958d57d81254d0742",
+      "size_bytes": 1165
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_10.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_10.png",
+      "blob_sha": "9532ed904895c9ddac9fd575b665ef1178e5e7ed",
+      "size_bytes": 1318
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_11.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_11.png",
+      "blob_sha": "5124e1fb652db8ca8056fc4147cf2dfceb562950",
+      "size_bytes": 1164
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_2.png",
+      "blob_sha": "9532ed904895c9ddac9fd575b665ef1178e5e7ed",
+      "size_bytes": 1318
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_3.png",
+      "blob_sha": "5124e1fb652db8ca8056fc4147cf2dfceb562950",
+      "size_bytes": 1164
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_4.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_4.png",
+      "blob_sha": "fe3108fb3dfbbebd0f361cd24a652044737c7b8f",
+      "size_bytes": 1164
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_5.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_5.png",
+      "blob_sha": "52d3a5d2f94a361bb2e2d17958d57d81254d0742",
+      "size_bytes": 1165
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_6.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_6.png",
+      "blob_sha": "9532ed904895c9ddac9fd575b665ef1178e5e7ed",
+      "size_bytes": 1318
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_7.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_7.png",
+      "blob_sha": "5124e1fb652db8ca8056fc4147cf2dfceb562950",
+      "size_bytes": 1164
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_8.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_8.png",
+      "blob_sha": "fe3108fb3dfbbebd0f361cd24a652044737c7b8f",
+      "size_bytes": 1164
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/OGERPON_9.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/OGERPON_9.png",
+      "blob_sha": "52d3a5d2f94a361bb2e2d17958d57d81254d0742",
+      "size_bytes": 1165
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ORBEETLE_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ORBEETLE_gmax.png",
+      "blob_sha": "3236a6bc14a538e384637dd32554fa9feca569e2",
+      "size_bytes": 2566
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/PIKACHU_female_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/PIKACHU_female_gmax.png",
+      "blob_sha": "8f5edd452fbc5c91c88eacdc423b3284a832d53b",
+      "size_bytes": 2104
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/PIKACHU_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/PIKACHU_gmax.png",
+      "blob_sha": "8f5edd452fbc5c91c88eacdc423b3284a832d53b",
+      "size_bytes": 2104
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/REGNESABRE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/REGNESABRE.png",
+      "blob_sha": "41e960987f29756923eeb3b3b2e4bb52825e2319",
+      "size_bytes": 2970
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/RILLABOOM_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/RILLABOOM_gmax.png",
+      "blob_sha": "80904940c12efe0eddc9456e7d019c0d0a278f69",
+      "size_bytes": 5425
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/SANDACONDA_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/SANDACONDA_gmax.png",
+      "blob_sha": "bdfecde48c851a1007d7ccd5a1f969348f75f940",
+      "size_bytes": 2660
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/SNEASEL_1.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/SNEASEL_1.png",
+      "blob_sha": "62bb9f3096e4ad2764c0c04f79bfba3cc70c20ff",
+      "size_bytes": 2388
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/SNORLAX_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/SNORLAX_gmax.png",
+      "blob_sha": "02dac34cbfaea7bca9ac1da3089d4277ee53538c",
+      "size_bytes": 2967
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/TOXTRICITY_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/TOXTRICITY_2.png",
+      "blob_sha": "a73fa69ea0fed0f37bab5210f471d50eb13718b8",
+      "size_bytes": 2698
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/TOXTRICITY_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/TOXTRICITY_3.png",
+      "blob_sha": "a73fa69ea0fed0f37bab5210f471d50eb13718b8",
+      "size_bytes": 2698
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/TOXTRICITY_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/TOXTRICITY_gmax.png",
+      "blob_sha": "a73fa69ea0fed0f37bab5210f471d50eb13718b8",
+      "size_bytes": 2698
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/URSHIFU_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/URSHIFU_3.png",
+      "blob_sha": "efee6eb082f667625b031c578bea2d6febe6c14d",
+      "size_bytes": 2798
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/URSHIFU_gmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/URSHIFU_gmax.png",
+      "blob_sha": "90e8f30bf74e74f3103e2de25a87ec49e03ce49a",
+      "size_bytes": 2989
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/VENUSAUR_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/VENUSAUR_2.png",
+      "blob_sha": "bee96262e16f7d5917336c9fd6bc4d170de6c747",
+      "size_bytes": 3027
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/ZYGARDE_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/ZYGARDE_3.png",
+      "blob_sha": "42e094fa92d493879579e75850737eecadf83ca1",
+      "size_bytes": 2135
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Shadow/CALYREX_2_dmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Shadow/CALYREX_2_dmax.png",
+      "blob_sha": "77cae8815645f44a1a3fd67b9264e5516ad6874e",
+      "size_bytes": 500
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Shadow/CALYREX_dmax.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Shadow/CALYREX_dmax.png",
+      "blob_sha": "77cae8815645f44a1a3fd67b9264e5516ad6874e",
+      "size_bytes": 500
+    }
+  ]
+}
