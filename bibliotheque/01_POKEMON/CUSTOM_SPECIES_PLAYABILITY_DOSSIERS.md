@@ -2,6 +2,7 @@
 
 - Pokémon Z : **17/17 fiches produites**
 - Paradoxes Re:Union DX : **11/11 fiches produites**
+- Entrées Re:Union classées Jubilee et conservées séparément : **11**
 - Gigamax : **exclu**
 - Métadonnées capture/croissance/élevage/EV/Pokédex : **28/28 espèces complètes dans les sources**
 - Origines évolutives Pokémon Z documentées : **16/17**
@@ -44,6 +45,24 @@
 | Plasma-de-fer | ELECTRIC/GHOST | oui | 2 | 18 | 64 | OMBRE | 4 | Parabolic | Amorphous |
 | Assaut-de-fer | STEEL/FIGHTING | oui | 2 | 21 | 51 | ASSAUT | 4 | Slow | Field |
 | Canon-de-fer | WATER/STEEL | oui | 2 | 16 | 38 | ELITESHOOT | 4 | Medium | Water1, Dragon |
+
+## Re:Union DX — entrées Jubilee à examiner séparément
+
+| ID interne | Nom source | Types | Stats | Talents | Formes | Capture source | État données |
+|---|---|---|---|---:|---|---:|---|
+| BOBINEDEFER | Bobine-de-fer | POISON/STEEL | oui | 2 | BOBINEDEFER | 4 | extracted |
+| CLONEDEFER | Chaos-de-fer | PSYCHIC/DARK | oui | 2 | CLONEDEFER | 4 | extracted |
+| COUVETERREUR | Couve Terreur | NORMAL/DRAGON | oui | 2 | COUVETERREUR | 4 | extracted |
+| CRACHETOXINE | Crache Toxine | POISON/FIRE | oui | 2 | CRACHETOXINE | 4 | extracted |
+| CROQUEVIE | Croque Vie | POISON/DRAGON | oui | 2 | CROQUEVIE | 4 | extracted |
+| DENTDEFER | Dent-de-fer | NORMAL/ROCK | oui | 2 | DENTDEFER | 4 | extracted |
+| ECHODEFER | Echo-de-fer | FLYING/PSYCHIC | oui | 2 | ECHODEFER | 4 | extracted |
+| EXPX24 | EXP-X24 | FIRE/WATER | oui | 2 | EXPX24 | 4 | extracted |
+| IRONFAREWELL | Éclat-de-fer | FAIRY/ELECTRIC | oui | 2 | IRONFAREWELL | 4 | extracted |
+| RONGEFUREUR | Ronge Fureur | NORMAL/GROUND | oui | 2 | RONGEFUREUR | 4 | extracted |
+| TOGEKISS | Togekiss | FAIRY/FLYING | oui | 3 | TOGEKISS | 30 | extracted |
+
+> Ces entrées restent un lot de revue : leur présence dans la catégorie source Jubilee ne suffit pas à les sélectionner comme espèces/formes jouables de Sunset Arise.
 
 > Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.
 
