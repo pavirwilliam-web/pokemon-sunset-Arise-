@@ -1,0 +1,2283 @@
+{
+  "title": "Re:Union DX — complément des sprites Characters",
+  "created_at": "2026-12-24",
+  "source_root": "assets/reunion-dx/library/Graphics/Characters/",
+  "destination_root": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/",
+  "source_root_file_count": 1461,
+  "source_folder_total_count": 4230,
+  "already_covered_by_exact_blob_in_01_or_02": 2391,
+  "imported_path_count": 378,
+  "unique_blob_count": 334,
+  "method": "Réutilisation exacte des blobs Git source ; aucun sprite modifié, renommé ou converti.",
+  "classification": "Fichiers PNG directement contenus dans Graphics/Characters/ et absents par SHA de la bibliothèque 01_POKEMON et 02_PERSONNAGES. Les sous-dossiers Followers, Followers shiny, MSteps et Shadows sont déjà couverts ; ce complément concerne uniquement les fichiers à la racine de Characters.",
+  "files": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_KEEBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_KEEBERRY.png",
+      "blob_sha": "d31f2b00db9af8843a95eb55db16ec964f78d49b",
+      "size_bytes": 3889
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_MARANGABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_MARANGABERRY.png",
+      "blob_sha": "7b607ee919cdfa841c0f6eba7a0630ac466d1764",
+      "size_bytes": 3385
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_ROSELIBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_ROSELIBERRY.png",
+      "blob_sha": "58bc2d320e0a8dae1ded929cd284c9e67c35d073",
+      "size_bytes": 3509
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytreedamp.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytreedamp.png",
+      "blob_sha": "88a46524f2a8bda285ae2cf31809e33a55bb4ea1",
+      "size_bytes": 393
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytreedry.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytreedry.png",
+      "blob_sha": "ccf5eac2af21314eb23fc48e0954ed6d13c06a40",
+      "size_bytes": 413
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytreeplanted.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytreeplanted.png",
+      "blob_sha": "07613ad060da76f752e4d6b654ed0813be9d1ff1",
+      "size_bytes": 591
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytreewet.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytreewet.png",
+      "blob_sha": "3d8261b94033ad7defeed15ca36e081b02906417",
+      "size_bytes": 356
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/boy npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/boy npc.png",
+      "blob_sha": "c3665da77833e024ef063fdeec9cde8866906499",
+      "size_bytes": 2204
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/boy_bike.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/boy_bike.png",
+      "blob_sha": "e056407c08d6a93054cf4bbd6c7d9947e181d39c",
+      "size_bytes": 3713
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/boy_fish_offset.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/boy_fish_offset.png",
+      "blob_sha": "b7cd66c97f4604b47aa85637508e836339f43dd2",
+      "size_bytes": 4044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/boy_fishsurf_offset.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/boy_fishsurf_offset.png",
+      "blob_sha": "7e21cc269dce33c6431462e54e449340f46e0e1b",
+      "size_bytes": 11857
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/boy_run.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/boy_run.png",
+      "blob_sha": "dd0197f2e6fb3a5417da8f37c218ca1add777e40",
+      "size_bytes": 3161
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/boy_surf.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/boy_surf.png",
+      "blob_sha": "dbe6bdf6c3b309cbe5bc21e09a4bc889200cbe16",
+      "size_bytes": 2309
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/boy_surf_offset.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/boy_surf_offset.png",
+      "blob_sha": "9924f914c51e8e2b80a87472022d1865770ef4ac",
+      "size_bytes": 7678
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/brawly_by_aveontrainer_dcxvwwz.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/brawly_by_aveontrainer_dcxvwwz.png",
+      "blob_sha": "eaa02ab06594777b324d890b60bf193b40922d71",
+      "size_bytes": 4988
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/bruno.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/bruno.png",
+      "blob_sha": "cd58301c6c55ba8a1f0294b8dcdc4be4b17cb765",
+      "size_bytes": 4788
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 01_B.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 01_B.png",
+      "blob_sha": "bb5c9b0708e65300a045a0099e86e4ba07e23b85",
+      "size_bytes": 1390
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 02_D.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 02_D.png",
+      "blob_sha": "6d569d1b8bda40d2815912ce365a5c284efa9d4b",
+      "size_bytes": 1481
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 06_A.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 06_A.png",
+      "blob_sha": "6850352c50398b173d5cd77445b541888836003b",
+      "size_bytes": 1192
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 06_B.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 06_B.png",
+      "blob_sha": "de37178ab78971cf469901f88ce5451075841060",
+      "size_bytes": 1181
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 07_D.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 07_D.png",
+      "blob_sha": "fdfd22e3e5727a4d4e6eaab40687e381650a134d",
+      "size_bytes": 1453
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 11_A.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 11_A.png",
+      "blob_sha": "09da5eca3b00b1f3f6c6fc9d822d220b4b43ae58",
+      "size_bytes": 1424
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 12_A.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 12_A.png",
+      "blob_sha": "229a969ca2f836f75a7474c6672b7333e6ed66a5",
+      "size_bytes": 1077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 14_C.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 14_C.png",
+      "blob_sha": "210c4edc9b0b04a418cb87022c8e4d182ade4508",
+      "size_bytes": 1544
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 19_D.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 19_D.png",
+      "blob_sha": "019288e625f0467e8181834a60cfb8ed64d2ad5f",
+      "size_bytes": 1438
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 21_A.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 21_A.png",
+      "blob_sha": "d41286159ba745dbfae3cd5d66caa4a7cd81469c",
+      "size_bytes": 1197
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 29_B.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 29_B.png",
+      "blob_sha": "053f3facb1b4cafc720c193f75677b454a30da3d",
+      "size_bytes": 1481
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 33_B.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 33_B.png",
+      "blob_sha": "b5aafd3ce1fd2dd9993ea081fc835866dcf2c1bb",
+      "size_bytes": 1246
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 34_B.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 34_B.png",
+      "blob_sha": "913a74a7536f050a6617af70d404b6a9846becbf",
+      "size_bytes": 1438
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 39_B.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 39_B.png",
+      "blob_sha": "0796ef05175c58f24a0bf27b15293912c571c9e3",
+      "size_bytes": 1433
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 43_A.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 43_A.png",
+      "blob_sha": "90c5438ba811c5c1ab5abaf49b42b5e092d309c9",
+      "size_bytes": 1298
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 47_B.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 47_B.png",
+      "blob_sha": "8d28a1fb738ceff894cd81ba93b2b154cd464026",
+      "size_bytes": 1431
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 47_D.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 47_D.png",
+      "blob_sha": "8a1ec3d389bbe00be991fb8d11cd3a43f7ade603",
+      "size_bytes": 1434
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 53_A.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 53_A.png",
+      "blob_sha": "4edb8bdc71ebce02644c76adb98c77f146514323",
+      "size_bytes": 1240
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 58_D.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 58_D.png",
+      "blob_sha": "0d6c334151583e57207211046bae3426a35b3c5f",
+      "size_bytes": 1425
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_ 61_B.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_ 61_B.png",
+      "blob_sha": "1c30b17dd23ab4fef4806d27762c1b3deb752297",
+      "size_bytes": 1448
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_016.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_016.png",
+      "blob_sha": "82c3aeeae71cef1a5465afe49aaedc5104db2429",
+      "size_bytes": 1723
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/char_161.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/char_161.png",
+      "blob_sha": "606cb211bf9e814e3800617609fb14bab998559e",
+      "size_bytes": 6744
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/cocon.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/cocon.png",
+      "blob_sha": "d37a1c565be1a0b8caa00c5e544edc3e5a1bf6f5",
+      "size_bytes": 19205
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code1.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code1.png",
+      "blob_sha": "37bee7639ff9c58cf3ba226668d0d2d0133ce323",
+      "size_bytes": 2126
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code10.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code10.png",
+      "blob_sha": "f9e37319f76c68204870ea6310dac0ce7fcdd71c",
+      "size_bytes": 1891
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code11.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code11.png",
+      "blob_sha": "0dbc7094cbb1975f77c42ee064d18780a577a0e5",
+      "size_bytes": 1905
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code12.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code12.png",
+      "blob_sha": "31bde82181905466c6e151735d48a5ae556cdc69",
+      "size_bytes": 1814
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code2.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code2.png",
+      "blob_sha": "102537a9ca095035b0077072da6c52e876e5b4e8",
+      "size_bytes": 1852
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code3.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code3.png",
+      "blob_sha": "c3ee81b3c56d98c10fa1eedbe0ab10966571d36e",
+      "size_bytes": 1905
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code4.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code4.png",
+      "blob_sha": "b36ff639cf8cf394345cc9054a40b0974da8c136",
+      "size_bytes": 2495
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code5.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code5.png",
+      "blob_sha": "5f82655afeb5132f506c23663e9725e291eba9db",
+      "size_bytes": 2375
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code6.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code6.png",
+      "blob_sha": "82115d6fc593ff7dcecaad3047049dca7bdac631",
+      "size_bytes": 2549
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code7.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code7.png",
+      "blob_sha": "4c791e1e42973773b5d83d9c9e4afb839a2d5870",
+      "size_bytes": 2055
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code8.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code8.png",
+      "blob_sha": "53d9534bece67d27c0c954ce7b011ee3b9b11042",
+      "size_bytes": 2380
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/code9.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/code9.png",
+      "blob_sha": "66bd7ef8d06d7fd6af6f7653d24bacf703e53d91",
+      "size_bytes": 2087
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/colress npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/colress npc.png",
+      "blob_sha": "bc28e0b7e6b90f8bd064490c2436f054fe0f4fe0",
+      "size_bytes": 1790
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/cristal.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/cristal.png",
+      "blob_sha": "99a26133db1f2d4fdd5f6b632496076d9f4aa77c",
+      "size_bytes": 25585
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/crystalsbig.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/crystalsbig.png",
+      "blob_sha": "1c42007dd5cabda30036b58bb8a80a0cfec32f8d",
+      "size_bytes": 86883
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/crystalslittle.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/crystalslittle.png",
+      "blob_sha": "dabc5437001fbb7e9fb4d425ac97ef6485bd465e",
+      "size_bytes": 25646
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/cyrus npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/cyrus npc.png",
+      "blob_sha": "26fbf31e7cde9aef17fefe13749aa6d668cd3575",
+      "size_bytes": 1630
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/d5vzj42-41fb6bb6-10d2-49d4-bcf8-6fc1aea782e3.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/d5vzj42-41fb6bb6-10d2-49d4-bcf8-6fc1aea782e3.png",
+      "blob_sha": "eb2462f24e3445e41b3c003e30fa87f23a1e4b75",
+      "size_bytes": 7030
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/darkrai_mirror.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/darkrai_mirror.png",
+      "blob_sha": "5f0970699a63d45a5ea80948c7db8781a4a1de81",
+      "size_bytes": 9418
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dauv6zv-d8038754-f72e-4b4b-af4f-01cedf198024.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dauv6zv-d8038754-f72e-4b4b-af4f-01cedf198024.png",
+      "blob_sha": "a9a3675b164e6d5a796393712260804c555a13c0",
+      "size_bytes": 26364
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dbju8nk-2f138aad-b03b-4afc-9227-35f1dc2d119c.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dbju8nk-2f138aad-b03b-4afc-9227-35f1dc2d119c.png",
+      "blob_sha": "8d89388cd8cbdd45b01f0455787bc43e36724b77",
+      "size_bytes": 4163
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dbzvstq-d4e8d1e0-3a5a-461e-b194-9ee0ca052373.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dbzvstq-d4e8d1e0-3a5a-461e-b194-9ee0ca052373.png",
+      "blob_sha": "5ef18f3148a1ae4956d0771a2e2192d1091091c0",
+      "size_bytes": 6103
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dbzvt1s-cd47bb57-ac32-4927-b2c5-d26c04fb34e9.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dbzvt1s-cd47bb57-ac32-4927-b2c5-d26c04fb34e9.png",
+      "blob_sha": "4de688d612f0a54a8b59da722ae47ceb03938b33",
+      "size_bytes": 4917
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dcn2osy-6ea17aec-299b-4aa1-85be-511968826f91.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dcn2osy-6ea17aec-299b-4aa1-85be-511968826f91.png",
+      "blob_sha": "e6b9400b75a5332391616ed465edd655aebb8e62",
+      "size_bytes": 4931
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dcsl2ys-55549d4f-9717-4efd-bf01-36de3f4c78f7.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dcsl2ys-55549d4f-9717-4efd-bf01-36de3f4c78f7.png",
+      "blob_sha": "11ebc72d7cd2363cf3e39ede5740d795c271e35d",
+      "size_bytes": 36293
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dcuvfrx-f75eccea-104c-4aab-a503-5367cdfda193.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dcuvfrx-f75eccea-104c-4aab-a503-5367cdfda193.png",
+      "blob_sha": "8eada2500ff2c1db009e114d97925ec8ad095ffb",
+      "size_bytes": 4666
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dcxibs2-232d2782-0faf-4df5-9aff-0e5b60c386aa.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dcxibs2-232d2782-0faf-4df5-9aff-0e5b60c386aa.png",
+      "blob_sha": "0fa0201de7334ce3fd37198db9a48b186ad6376c",
+      "size_bytes": 3116
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dcyqacy-1061642f-a31f-4f3f-a724-765d7acf8305.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dcyqacy-1061642f-a31f-4f3f-a724-765d7acf8305.png",
+      "blob_sha": "e0df90277f87aab500667e0937d49aa4a882fb19",
+      "size_bytes": 3233
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dczvxqx-3cab14e3-3537-4a42-b06e-a1e8ddee4f7a.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dczvxqx-3cab14e3-3537-4a42-b06e-a1e8ddee4f7a.png",
+      "blob_sha": "7be79363bab2dc919b504c4c73b48cad0bf77d3c",
+      "size_bytes": 2714
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd06ar3-0c782e38-ec45-46bd-98c2-0e224a12de26 (1).png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd06ar3-0c782e38-ec45-46bd-98c2-0e224a12de26 (1).png",
+      "blob_sha": "4ba189e235bff31149868eb27cd0de07714eae3a",
+      "size_bytes": 5171
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd06ar3-0c782e38-ec45-46bd-98c2-0e224a12de26.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd06ar3-0c782e38-ec45-46bd-98c2-0e224a12de26.png",
+      "blob_sha": "4ba189e235bff31149868eb27cd0de07714eae3a",
+      "size_bytes": 5171
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd06hgw-30bd4b64-f752-444f-8c53-44d82bcaedfc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd06hgw-30bd4b64-f752-444f-8c53-44d82bcaedfc.png",
+      "blob_sha": "970924405be3ea9403b979c54be211e4a29745d1",
+      "size_bytes": 5213
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd0dr68-6fb3747a-2a23-4197-b53e-0f25d9660492.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd0dr68-6fb3747a-2a23-4197-b53e-0f25d9660492.png",
+      "blob_sha": "8c9a48aa6362919831556a2f8027f4918819d1e7",
+      "size_bytes": 5806
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd0idyo-050c83ef-463b-491a-af8e-229f8b1d35c5.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd0idyo-050c83ef-463b-491a-af8e-229f8b1d35c5.png",
+      "blob_sha": "ccd33ea90cf063f4bf65a62ed6dec542908209fc",
+      "size_bytes": 6135
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd27g6j-8007fdab-c681-40f1-b140-3b52fa1b8eb9.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd27g6j-8007fdab-c681-40f1-b140-3b52fa1b8eb9.png",
+      "blob_sha": "3d4e7eb58609dd406d131eeaaab4a4931b1150b0",
+      "size_bytes": 5269
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd27j0c-6ab086a7-692f-41c7-84ee-405498223d2b.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd27j0c-6ab086a7-692f-41c7-84ee-405498223d2b.png",
+      "blob_sha": "aceaa07868ffd623e85fe2209f413c5533c26318",
+      "size_bytes": 5493
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd29cul-980373c6-099a-47d9-930c-a5dd14cf31dc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd29cul-980373c6-099a-47d9-930c-a5dd14cf31dc.png",
+      "blob_sha": "850106f1a01f85a473909a9701f63b6b3731dd33",
+      "size_bytes": 6303
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd2y1l2-a0a27d56-16f3-4b4c-8f09-6d256c890865.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd2y1l2-a0a27d56-16f3-4b4c-8f09-6d256c890865.png",
+      "blob_sha": "33d1ee39e5312815141185e38dd9dadd33319173",
+      "size_bytes": 21981
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd560oh-386f202a-1ed2-43cd-882e-3df85cd27e2f.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd560oh-386f202a-1ed2-43cd-882e-3df85cd27e2f.png",
+      "blob_sha": "38d1afc10d562998659b97d65b9157be1d42bf54",
+      "size_bytes": 2372
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd5626i-b1643994-94d1-42d6-8d03-18b227a44deb.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd5626i-b1643994-94d1-42d6-8d03-18b227a44deb.png",
+      "blob_sha": "029bafecffdf0b15498d0eb67fc8ac7b0ba63ec5",
+      "size_bytes": 2294
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd5ms4g-fde591f1-3326-4997-b4dc-049cf5239fe6.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd5ms4g-fde591f1-3326-4997-b4dc-049cf5239fe6.png",
+      "blob_sha": "822389dcaa892d2d1e4adfe7f10a03fc7deccfa1",
+      "size_bytes": 4929
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd68aqk-3506f924-82b5-4c1c-969b-b8ee22c65aa0.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd68aqk-3506f924-82b5-4c1c-969b-b8ee22c65aa0.png",
+      "blob_sha": "32b9443e07fde27fc386d5143cb79d3189734e54",
+      "size_bytes": 7128
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dd69l5o-c0465af0-532e-4f64-a567-f6a391cb225d.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dd69l5o-c0465af0-532e-4f64-a567-f6a391cb225d.png",
+      "blob_sha": "47497e78b9da9cb2988c32a55c799cab5e7bdba8",
+      "size_bytes": 6102
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddhrcof-6535ab8b-b012-4461-b96e-5a4ffd330b6a.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddhrcof-6535ab8b-b012-4461-b96e-5a4ffd330b6a.png",
+      "blob_sha": "0a9f8ede485e30bd95dfd00ea2900625bbbffff4",
+      "size_bytes": 7705
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddiah9t-b4f0ba7c-4564-49f9-8fc9-845c0a05e457.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddiah9t-b4f0ba7c-4564-49f9-8fc9-845c0a05e457.png",
+      "blob_sha": "1309c1c32d777dc88e4631a587fe355a405e1895",
+      "size_bytes": 5640
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddljlmg-86a995d3-fee1-405f-88ac-4d5e2d85dd95.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddljlmg-86a995d3-fee1-405f-88ac-4d5e2d85dd95.png",
+      "blob_sha": "091e05464454380dfce9bbe183e16c4f92cdcc8b",
+      "size_bytes": 4840
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddmgu9n-947e4298-5602-4c97-b965-1f623ef5644e.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddmgu9n-947e4298-5602-4c97-b965-1f623ef5644e.png",
+      "blob_sha": "281e4447f39bb4848637b3e17f5602590fe72aaf",
+      "size_bytes": 4916
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddmoon3-47134992-73dd-4d77-98fe-d88905480395.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddmoon3-47134992-73dd-4d77-98fe-d88905480395.png",
+      "blob_sha": "5a60ca7848a48656e1606e9d557cb11f3d303791",
+      "size_bytes": 5493
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddmorf7-a897abdc-6e4b-40a2-b82b-8b0d1126cdd3 (1).png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddmorf7-a897abdc-6e4b-40a2-b82b-8b0d1126cdd3 (1).png",
+      "blob_sha": "b33b7d838a17e956c648f1370498befdf75951f7",
+      "size_bytes": 5499
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddmorf7-a897abdc-6e4b-40a2-b82b-8b0d1126cdd3.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddmorf7-a897abdc-6e4b-40a2-b82b-8b0d1126cdd3.png",
+      "blob_sha": "b33b7d838a17e956c648f1370498befdf75951f7",
+      "size_bytes": 5499
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddnnls8-d2201dfa-0677-4c32-a4af-f2ea58259df0.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddnnls8-d2201dfa-0677-4c32-a4af-f2ea58259df0.png",
+      "blob_sha": "727facea4e770de286823e8826528dea51d14e34",
+      "size_bytes": 29661
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddnowpa-bf1e9247-aa17-4998-92ea-9f7085d9c783.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddnowpa-bf1e9247-aa17-4998-92ea-9f7085d9c783.png",
+      "blob_sha": "0b67967141edbaaf538e8188936bc169705a2c61",
+      "size_bytes": 4891
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddojle4-95386534-e670-4d79-98e5-06b45b3023b2.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddojle4-95386534-e670-4d79-98e5-06b45b3023b2.png",
+      "blob_sha": "5c0d9c13659425b57af0b255ab3217abb13acec0",
+      "size_bytes": 5551
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/de1y8dt-ee6b3029-2a10-43d5-b14e-03bae4e1058f.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/de1y8dt-ee6b3029-2a10-43d5-b14e-03bae4e1058f.png",
+      "blob_sha": "58b61d4d47915a91e3de51e25a80643f01fac6a7",
+      "size_bytes": 4490
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/de1yknn-68468dd6-3c0c-4de1-aafe-94b924bab8a0.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/de1yknn-68468dd6-3c0c-4de1-aafe-94b924bab8a0.png",
+      "blob_sha": "d08b8d528fd4ac2d12098066747827d6bc191c43",
+      "size_bytes": 4627
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/de2h0nx-91a0acbb-2280-4ba2-a057-c63fc343f4e9.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/de2h0nx-91a0acbb-2280-4ba2-a057-c63fc343f4e9.png",
+      "blob_sha": "3dd115237f77567a78d3cbdadf2c38ca6a87f223",
+      "size_bytes": 6088
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/de2rze4-d51b7b0e-75c7-4e24-b3b6-54b2a3e10e3e.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/de2rze4-d51b7b0e-75c7-4e24-b3b6-54b2a3e10e3e.png",
+      "blob_sha": "9e979b48d5337f564b2f6363535d54b9fa14633b",
+      "size_bytes": 6644
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/de2sllc-3766e1ea-3a26-4858-8ce9-8fc830fb8cce.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/de2sllc-3766e1ea-3a26-4858-8ce9-8fc830fb8cce.png",
+      "blob_sha": "246f28d5540b5eb003d5340fa309bef4c13fa064",
+      "size_bytes": 5631
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dealer.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dealer.png",
+      "blob_sha": "43a368bb933215cf1302a62009d10e3052632ecb",
+      "size_bytes": 23817
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/debv4c1-afd4f66b-7564-4777-a318-ee0703affe5d.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/debv4c1-afd4f66b-7564-4777-a318-ee0703affe5d.png",
+      "blob_sha": "88e1f9c9521d07093c117491b415aabd4a862909",
+      "size_bytes": 3592
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/decod2h-d8cf1557-fed3-48b2-8579-464827fa3a62.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/decod2h-d8cf1557-fed3-48b2-8579-464827fa3a62.png",
+      "blob_sha": "053b86c998293e4d10a6ce65c3fb4a88589265dc",
+      "size_bytes": 123132
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dekkp14-dae4563c-4687-4d9f-8a2d-55e94f61f67e.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dekkp14-dae4563c-4687-4d9f-8a2d-55e94f61f67e.png",
+      "blob_sha": "36fd3c9c46009f35315369af681c28942e18b922",
+      "size_bytes": 21796
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dekkq1b-c3c0b8a2-ecb7-4deb-b935-837856984948.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dekkq1b-c3c0b8a2-ecb7-4deb-b935-837856984948.png",
+      "blob_sha": "9d58017041abc3f8b06d9e62881aca2e4c18ba7f",
+      "size_bytes": 17632
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/demult9-d30c4d90-d562-414c-9591-3611803200a6.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/demult9-d30c4d90-d562-414c-9591-3611803200a6.png",
+      "blob_sha": "5000aa2388bcfe640015c9216248d8f3346a9241",
+      "size_bytes": 6597
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/den803t-8e5d2854-13d9-4390-9699-e5b637bf1849.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/den803t-8e5d2854-13d9-4390-9699-e5b637bf1849.png",
+      "blob_sha": "3bb8c473fa0d126c5e5dff5023f40a4215abf7b3",
+      "size_bytes": 4718
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dena9mu-6e906ca2-fec4-4c3a-b1ec-c0d60fd00724.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dena9mu-6e906ca2-fec4-4c3a-b1ec-c0d60fd00724.png",
+      "blob_sha": "b72c4d834e17608928126488b5c5cd883fcc337d",
+      "size_bytes": 5038
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/deof84x-9c31435b-3ab0-4aac-af00-866ba7ffabda.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/deof84x-9c31435b-3ab0-4aac-af00-866ba7ffabda.png",
+      "blob_sha": "7beba333eca5d94a2b548692e8f268125d975aa6",
+      "size_bytes": 34974
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/depmj6o-9b0cc511-102f-43ee-9469-d2b60eed019c.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/depmj6o-9b0cc511-102f-43ee-9469-d2b60eed019c.png",
+      "blob_sha": "dd02373b16cab4307d61f548ee53ee76d9672f30",
+      "size_bytes": 1720
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/doors1.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/doors1.png",
+      "blob_sha": "c389c6409713b980b7fcc68aa7d42c317079480b",
+      "size_bytes": 865
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/doors2.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/doors2.png",
+      "blob_sha": "cab940014ce3a9db5db7e9fb4c02ecb6cdc2392c",
+      "size_bytes": 2089
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/doors3.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/doors3.png",
+      "blob_sha": "41214e5ccb5cd0781fa4f7e01689d2611b56fb1b",
+      "size_bytes": 951
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/doors4.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/doors4.png",
+      "blob_sha": "1714a47091e338ba411aabd12301d3edb59fa4ca",
+      "size_bytes": 920
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/doors5.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/doors5.png",
+      "blob_sha": "a60f3ec52b6d0fafdd2394ac7d80c1595e941017",
+      "size_bytes": 1948
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/doors6.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/doors6.png",
+      "blob_sha": "b07c774580ce003eed2b4476b48b822e3aac0d0a",
+      "size_bytes": 443
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/doors7.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/doors7.png",
+      "blob_sha": "e52a96e58559318c7ef8f891bf01eb09b02f0293",
+      "size_bytes": 758
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/doors8.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/doors8.png",
+      "blob_sha": "422bb2d20b7e335bf431f383b8afa9c6a9931504",
+      "size_bytes": 1276
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/doors9.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/doors9.png",
+      "blob_sha": "f54e99f9831f89757b80e7daea3ee5630bd53b58",
+      "size_bytes": 1337
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/draca.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/draca.png",
+      "blob_sha": "f19c8983e50364b36133a1c43bda8297071f026c",
+      "size_bytes": 5765
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/drake_by_aveontrainer_ddia24k.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/drake_by_aveontrainer_ddia24k.png",
+      "blob_sha": "4a477860fd9739912687c65579f5f4544c13d9b6",
+      "size_bytes": 4785
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/drapeau_animes.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/drapeau_animes.png",
+      "blob_sha": "b60aff6c2201bf23718556eb41be12007838a671",
+      "size_bytes": 4064
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/e4wall.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/e4wall.png",
+      "blob_sha": "8fdbeec2d05ea4dcf71bcfe4351f6726583626d4",
+      "size_bytes": 1416
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/egyptian_boy_NPC.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/egyptian_boy_NPC.png",
+      "blob_sha": "a2383ca9e23a4b2a26c83cf4c39ef0e02bbcfa55",
+      "size_bytes": 1648
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/egyptian_girl_NPC.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/egyptian_girl_NPC.png",
+      "blob_sha": "7870ee1b7993457dc81bc42a59c8fe75cbc0e3e6",
+      "size_bytes": 1810
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/elevatorwall.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/elevatorwall.png",
+      "blob_sha": "730feb4e51a78260dfca4793c398896d4408085d",
+      "size_bytes": 1255
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/enthomaniac.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/enthomaniac.png",
+      "blob_sha": "bb0b0be036d6b37af54eb428013eccaf8316617d",
+      "size_bytes": 7670
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/escaliers.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/escaliers.png",
+      "blob_sha": "35dad1c1cdaaf3a01c086f60a24ba2370b5403ed",
+      "size_bytes": 4202
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ezechiel npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ezechiel npc.png",
+      "blob_sha": "4aed9ca4b559ad70969c091cafed9a5c261f1405",
+      "size_bytes": 1727
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/flames.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/flames.png",
+      "blob_sha": "f02e99f14c2b30994462b65bceec1fbd869d02da",
+      "size_bytes": 2991
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/flannery_by_aveontrainer_dcxxt1q.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/flannery_by_aveontrainer_dcxxt1q.png",
+      "blob_sha": "90a4886bdc42512e52f71117ebb7d32ac5b41677",
+      "size_bytes": 6456
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/galactic_grunt_female_by_aveontrainer_ddllmwx.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/galactic_grunt_female_by_aveontrainer_ddllmwx.png",
+      "blob_sha": "dc69df8286f00f57d0e7c2ea8614b0a5379692e1",
+      "size_bytes": 4854
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/galarianzapdos___overworld_by_sagedeoxys_ddojle4.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/galarianzapdos___overworld_by_sagedeoxys_ddojle4.png",
+      "blob_sha": "5c0d9c13659425b57af0b255ab3217abb13acec0",
+      "size_bytes": 5551
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/gigamax.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/gigamax.png",
+      "blob_sha": "eb37d130c93265b8e3eb29e79ea62247ef07ab3d",
+      "size_bytes": 4489
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/giovanni.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/giovanni.png",
+      "blob_sha": "ab3423def345c50f0a2632e268d7de10cc8b0914",
+      "size_bytes": 6110
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/girl_bike.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/girl_bike.png",
+      "blob_sha": "158a18fd1a64435914e037a6825863bb80d37f3c",
+      "size_bytes": 3461
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/girl_fish_offset.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/girl_fish_offset.png",
+      "blob_sha": "0b4ac610786d256d1e3d7a90246070c889eedb1c",
+      "size_bytes": 5940
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/girl_run.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/girl_run.png",
+      "blob_sha": "d418d067cbcd7143e2a565e710ba73e9eb90fc05",
+      "size_bytes": 3041
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/girl_surf.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/girl_surf.png",
+      "blob_sha": "b102eaaf2826276d0f35169e50726329fbeefeb3",
+      "size_bytes": 2162
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/glacia_by_aveontrainer_ddi8wvv.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/glacia_by_aveontrainer_ddi8wvv.png",
+      "blob_sha": "25303ab6c8a98fcc842c9ad30100097eeb957c3d",
+      "size_bytes": 6365
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/gladion.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/gladion.png",
+      "blob_sha": "d266308ad0e2f8f971e402047af622fda37475c2",
+      "size_bytes": 5104
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/gold.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/gold.png",
+      "blob_sha": "a7ed39140a807427092bd0f09123f1df2ab1ea38",
+      "size_bytes": 8318
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/grinze.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/grinze.png",
+      "blob_sha": "5145d3d1e2c3f8429682da104fea4293c05338c3",
+      "size_bytes": 2106
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/groudon kyogre.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/groudon kyogre.png",
+      "blob_sha": "f0f3b6315dfa0beb5c699e06d2a27ca841a73961",
+      "size_bytes": 10167
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/guy_ritchie.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/guy_ritchie.png",
+      "blob_sha": "09da8cbb085c170ac6008c0f42c4f3ffe62fc876",
+      "size_bytes": 9258
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/hagrah.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/hagrah.png",
+      "blob_sha": "670bd6364765376e5a80b5303898e18ec6c7fef2",
+      "size_bytes": 4655
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/heel_navi_OW.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/heel_navi_OW.png",
+      "blob_sha": "7d9d55822e289b21c926ee0f7146956cacef0667",
+      "size_bytes": 3583
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/jarvis.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/jarvis.png",
+      "blob_sha": "6f76e4664be767975a033fa3cd3f5704152a8295",
+      "size_bytes": 2352
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/jeremy npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/jeremy npc.png",
+      "blob_sha": "0346bbd27429d48e9b94ad740b073928f58b190f",
+      "size_bytes": 1302
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/jogger.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/jogger.png",
+      "blob_sha": "d137d88d03756a700b74e371094c30077a2da827",
+      "size_bytes": 5086
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/joker_persona_5_npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/joker_persona_5_npc.png",
+      "blob_sha": "78b9082b2a6a41b8f1eb819ef8f3896201665c38",
+      "size_bytes": 2639
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/juan_by_aveontrainer_dcxyhnf.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/juan_by_aveontrainer_dcxyhnf.png",
+      "blob_sha": "19ec77e85e27af04edb4dc0f0d02ab33cc73ef34",
+      "size_bytes": 5498
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/koga.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/koga.png",
+      "blob_sha": "fad518e172a67a23e77b0916a227072a426444a8",
+      "size_bytes": 4372
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/lampadaires (1).png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/lampadaires (1).png",
+      "blob_sha": "27d485144b8074220f5f44345cbe911e8843eeac",
+      "size_bytes": 34049
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/lampadaires.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/lampadaires.png",
+      "blob_sha": "b8bbb5eba680c22f95566267c7cbeac40c728cf3",
+      "size_bytes": 7936
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/lan npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/lan npc.png",
+      "blob_sha": "9bd1c04a81cbd2fc0dffb3ff9d037b09117345bb",
+      "size_bytes": 2502
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/lights3.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/lights3.png",
+      "blob_sha": "e432ea1bf1577149d859fda9e9c4fd1bdecff22e",
+      "size_bytes": 107122
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/lightt.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/lightt.png",
+      "blob_sha": "f844df87d81eba178e893df4227baae0be4bd3ff",
+      "size_bytes": 109292
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/lilith npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/lilith npc.png",
+      "blob_sha": "b43682dd393653693ddc2b1fa7fc726aee05ebd4",
+      "size_bytes": 1700
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/liza_by_aveontrainer_ddhwcy1.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/liza_by_aveontrainer_ddhwcy1.png",
+      "blob_sha": "65affa15488289e83864e68bb07b1cdd0d1aa5a2",
+      "size_bytes": 5457
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/looker gen 3.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/looker gen 3.png",
+      "blob_sha": "2aa2cfc84bd76cb7620862ea24d1f1a05ceef80d",
+      "size_bytes": 3072
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/lusamine.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/lusamine.png",
+      "blob_sha": "e79d0e30429a6cbaf50f334a69e4bd22179d314a",
+      "size_bytes": 2542
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ma,a.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ma,a.png",
+      "blob_sha": "c74363dbd7ea6a05dde340e7bd39d7050ef7f25f",
+      "size_bytes": 2552
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/masked_down.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/masked_down.png",
+      "blob_sha": "a78d8f5b3e4fdaa25bd811b29f7e9486034eaecf",
+      "size_bytes": 1721
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/maxie gym leader npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/maxie gym leader npc.png",
+      "blob_sha": "5026d391eb3eadbbbf2b6d7895aee4ff95c14fc7",
+      "size_bytes": 8188
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/mega blastoise.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/mega blastoise.png",
+      "blob_sha": "aead1eedb8ebd96b9b2d6e7654f2c8519beb6bb0",
+      "size_bytes": 5397
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/mentalist.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/mentalist.png",
+      "blob_sha": "c8abe0f0a29bc1298ce0e29139672bce8b1fbbf8",
+      "size_bytes": 4888
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/mr_prog_npc_2.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/mr_prog_npc_2.png",
+      "blob_sha": "6daa50ecdc2f9f6b20c48c51611367f0f08bd313",
+      "size_bytes": 2048
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/nemona.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/nemona.png",
+      "blob_sha": "b4e6556ca224dbe9dcd7d0a6603abd7d701d6600",
+      "size_bytes": 6299
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/nidoran.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/nidoran.png",
+      "blob_sha": "f03ae263047b495e899af788a1b48139acf8d40d",
+      "size_bytes": 3054
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/nidorina.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/nidorina.png",
+      "blob_sha": "46594b7c232b98cf493fd3bdd04e40cbebc0deb7",
+      "size_bytes": 3511
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/nikolai.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/nikolai.png",
+      "blob_sha": "f10e7cd8d2c388a3869744e6338b5d5abfe1458f",
+      "size_bytes": 5720
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/norman_by_aveontrainer_dcxw0l2.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/norman_by_aveontrainer_dcxw0l2.png",
+      "blob_sha": "13b914018ba583f5c95a9292c7a248f3bbe9ffa1",
+      "size_bytes": 4945
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/phantom npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/phantom npc.png",
+      "blob_sha": "e24654d1b9b6356afc67e76e0a54bf8b64eff1c3",
+      "size_bytes": 6004
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/pheobe_by_aveontrainer_ddi41su.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/pheobe_by_aveontrainer_ddi41su.png",
+      "blob_sha": "72982befff02708ead90ba955e5319c50b31ab50",
+      "size_bytes": 7461
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/phone001.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/phone001.png",
+      "blob_sha": "7efddccf45da35e96e1b21e656de479fdc555ca5",
+      "size_bytes": 4394
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/pokemon_trainer_lusamine_by_aveontrainer_de1rx3v.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/pokemon_trainer_lusamine_by_aveontrainer_de1rx3v.png",
+      "blob_sha": "e79d0e30429a6cbaf50f334a69e4bd22179d314a",
+      "size_bytes": 2542
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/porte_zone_stade.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/porte_zone_stade.png",
+      "blob_sha": "762a5208ee2494fe698be834ae20f07cec1e3b8d",
+      "size_bytes": 5829
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/rainbow M.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/rainbow M.png",
+      "blob_sha": "f495bc250cee4f45d0a46731242adff9c61cf9e5",
+      "size_bytes": 6444
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/rayquaza Zinnia.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/rayquaza Zinnia.png",
+      "blob_sha": "9b7d2ca9cacdf6a3d18b14e4b7083b8e7923618f",
+      "size_bytes": 16111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/red masters npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/red masters npc.png",
+      "blob_sha": "5a155602a8e02133cf39f54694282ade87a1367f",
+      "size_bytes": 1598
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ren.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ren.png",
+      "blob_sha": "b24505ab45801bb5bb9f5df283aee9923d2f3865",
+      "size_bytes": 3211
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/roin.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/roin.png",
+      "blob_sha": "0af28e6df6f403aaa2d4fd781892471714e7161b",
+      "size_bytes": 4082
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/roxanne_by_aveontrainer_dcxw4tb.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/roxanne_by_aveontrainer_dcxw4tb.png",
+      "blob_sha": "a409fc2970d966ad3c6ef8ef621d97ebca8a2fff",
+      "size_bytes": 5513
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/serena.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/serena.png",
+      "blob_sha": "7329216520a1a0b05afc04de773fae0edfb799cd",
+      "size_bytes": 8019
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/shop_panel.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/shop_panel.png",
+      "blob_sha": "fed7cf8bb0f3d31b89413e482f4642bd0fea052f",
+      "size_bytes": 36833
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/sidney_by_aveontrainer_ddi3tin.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/sidney_by_aveontrainer_ddi3tin.png",
+      "blob_sha": "dfe7036a9d68d5c71e7ad975639b10093a949d6c",
+      "size_bytes": 4829
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/smaller_cat_NPC.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/smaller_cat_NPC.png",
+      "blob_sha": "f719ef076a9545bff9caada79c109dbfa35645f7",
+      "size_bytes": 1920
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/sparkles.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/sparkles.png",
+      "blob_sha": "9965f1196159ac14b24b5489b48340bdb609d543",
+      "size_bytes": 5853
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/sparklesS.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/sparklesS.png",
+      "blob_sha": "d15648987efa6de567134c092118e578320dad10",
+      "size_bytes": 1499
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ssportif.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ssportif.png",
+      "blob_sha": "f998026df503b044db34edbbcc34fc9d55a063dd",
+      "size_bytes": 2373
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/steven magma boss npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/steven magma boss npc.png",
+      "blob_sha": "8aa1aedaacd7a7547fa942fd399f051ba448803a",
+      "size_bytes": 8207
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/steven_by_aveontrainer_dd26fwl.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/steven_by_aveontrainer_dd26fwl.png",
+      "blob_sha": "ebea3bbf906483135dfc1371a9dfe590bd678b09",
+      "size_bytes": 3841
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfakwawa.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfakwawa.png",
+      "blob_sha": "bbbcd512be713ee85f85a87188624b2ebd621b53",
+      "size_bytes": 5209
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfazumarill.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfazumarill.png",
+      "blob_sha": "1681dc1435bcdbacf863d13a5bd2601816ab7b82",
+      "size_bytes": 5258
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfcarapuce.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfcarapuce.png",
+      "blob_sha": "57a245b02f643aef6c626cd4b7ded38f6f4705b7",
+      "size_bytes": 4553
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfcrocodil.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfcrocodil.png",
+      "blob_sha": "448c377aa88e5472f582fb504346a5247ce9d41b",
+      "size_bytes": 5866
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfecayon.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfecayon.png",
+      "blob_sha": "c056c21b98263d1429520f048e5a6793da4ea56f",
+      "size_bytes": 5384
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfflamango.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfflamango.png",
+      "blob_sha": "4f9d1bafc1f65dec05960a831957145a48bc20b9",
+      "size_bytes": 5981
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfkaiminus.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfkaiminus.png",
+      "blob_sha": "668771f7bfd38c01218a57162015720d5204fa81",
+      "size_bytes": 5178
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfkeunotor.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfkeunotor.png",
+      "blob_sha": "d80d46d6accfd6970873d04e797211a17a26fd36",
+      "size_bytes": 5149
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surflamantine.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surflamantine.png",
+      "blob_sha": "6aa27c682cced62583f6fae9385999ab5c5725bc",
+      "size_bytes": 5644
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfloklass.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfloklass.png",
+      "blob_sha": "0469d2cdf74b6c7d46f90261dc348cee58713696",
+      "size_bytes": 3333
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surflombre.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surflombre.png",
+      "blob_sha": "ffd092ebb064ed5b7133a703110523114b9ac183",
+      "size_bytes": 5721
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surflumineon.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surflumineon.png",
+      "blob_sha": "c17e2514e1c35ff60a6ec00ff38737ab365875b5",
+      "size_bytes": 6305
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfmarill.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfmarill.png",
+      "blob_sha": "61f938791390b5cc1e6bbf3cbd45aa798232e120",
+      "size_bytes": 5009
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfmoustillon.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfmoustillon.png",
+      "blob_sha": "ed995131e22a6e91ab8c6a3911610670ed730957",
+      "size_bytes": 4469
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfmustebouee.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfmustebouee.png",
+      "blob_sha": "bd8afb1df36bb652971f629d7722b0afc1803af0",
+      "size_bytes": 5996
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfmusteflott.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfmusteflott.png",
+      "blob_sha": "0da1da1084f0fa6e292f872e7b7edff7d6ee2bed",
+      "size_bytes": 4874
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfoctil.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfoctil.png",
+      "blob_sha": "7f522c86ecaaeda550ddabe60c10af4ba21d451d",
+      "size_bytes": 5155
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfoctilleryu.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfoctilleryu.png",
+      "blob_sha": "766b4d7475a26db83673d9211dfea01db62bcaa0",
+      "size_bytes": 4868
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfotaria.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfotaria.png",
+      "blob_sha": "8ce3f9d5a1dfec1198750cea7ae44815f3498614",
+      "size_bytes": 4777
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfpoissirene.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfpoissirene.png",
+      "blob_sha": "274785fa39b371c51ec5ab8970c917839ad8d9f3",
+      "size_bytes": 5842
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfpoissoroy.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfpoissoroy.png",
+      "blob_sha": "4f6eac6e0efcf7dc83c949d1efaa721e6dc4fe4d",
+      "size_bytes": 6741
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfpoliwag.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfpoliwag.png",
+      "blob_sha": "93d4922b73037668574e2000233d786ab60529f6",
+      "size_bytes": 4819
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfpsykokwak.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfpsykokwak.png",
+      "blob_sha": "e0fa2a2e2a0700e4bef49985265448353c6117a5",
+      "size_bytes": 3818
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfqwilfish.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfqwilfish.png",
+      "blob_sha": "ceab5744bfe8a924bd079e3c60ce8350a5f8d460",
+      "size_bytes": 5579
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfremoraid.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfremoraid.png",
+      "blob_sha": "f5523829292f0205876ce6a605b1496f74ad4d4e",
+      "size_bytes": 4484
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surfstaross.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surfstaross.png",
+      "blob_sha": "7fe49ab7da23d599787b02d31c69c379e37416ac",
+      "size_bytes": 5860
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surftentacool.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surftentacool.png",
+      "blob_sha": "5fffe8b718e6e801c009203c6baf030da2bb3a54",
+      "size_bytes": 5315
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surftentacruel.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surftentacruel.png",
+      "blob_sha": "1255e863be3a1d1ed4197690afd86903076e312c",
+      "size_bytes": 5587
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/surftiplouf.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/surftiplouf.png",
+      "blob_sha": "9531187b50c798d1486ca2283788f8d053f49155",
+      "size_bytes": 4624
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/tAvatar-Gladion.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/tAvatar-Gladion.png",
+      "blob_sha": "b3c5f69269f7132f0323c8d812d8d38c5248841c",
+      "size_bytes": 1696
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/tate_by_aveontrainer_ddhwccj.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/tate_by_aveontrainer_ddhwccj.png",
+      "blob_sha": "7c736546e1d7582f77f9268a71e6ca5daaf2dbfa",
+      "size_bytes": 5418
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/timmy.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/timmy.png",
+      "blob_sha": "2b211c95971a76617a42448fbde2290ae3cfcfdf",
+      "size_bytes": 5878
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/torche_enflamee_sur_socle.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/torche_enflamee_sur_socle.png",
+      "blob_sha": "eaf9b4c19eba279ef132a9dbb69cd5964374afaf",
+      "size_bytes": 5700
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/tour_pc_anime.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/tour_pc_anime.png",
+      "blob_sha": "d856855b5d5518b3b9c20be3229ffed3a7fa64a3",
+      "size_bytes": 2825
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trAZ.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trAZ.png",
+      "blob_sha": "85175432f3da74f1c44897421738df2a5d577a85",
+      "size_bytes": 6714
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trBianca.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trBianca.png",
+      "blob_sha": "388a94f59d90e0c99358797fa86f7c520e42c9fb",
+      "size_bytes": 4463
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trElite4_1.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trElite4_1.png",
+      "blob_sha": "ecd6eb345232d0a7010fb5320cadb4aad8f983b6",
+      "size_bytes": 5375
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trElite4_2.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trElite4_2.png",
+      "blob_sha": "9b4838bf6a6cce92dc1a2de349b6d9c2dbc94d60",
+      "size_bytes": 5972
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trElite4_3.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trElite4_3.png",
+      "blob_sha": "c65ac3753caf0e06adbd66a2de89426121a9eea5",
+      "size_bytes": 8481
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trElite4_4.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trElite4_4.png",
+      "blob_sha": "a372dec999c9d393f18f5da0fffaba7aa4a962e4",
+      "size_bytes": 4531
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trEliteFourDrasna.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trEliteFourDrasna.png",
+      "blob_sha": "94be7ae99f9e36ba8c54530ea24a0b6b29b5e074",
+      "size_bytes": 5884
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trEliteFourMalva.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trEliteFourMalva.png",
+      "blob_sha": "f5c6538c51f39e5e921ea47d4c3842360e306439",
+      "size_bytes": 5441
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trEliteFourSiebold.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trEliteFourSiebold.png",
+      "blob_sha": "e4b546e24812f02b9c0d327c1104245726bb0a55",
+      "size_bytes": 5333
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trEliteFourWikstrom.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trEliteFourWikstrom.png",
+      "blob_sha": "f71539d44756acd9028e923bd43695852526d834",
+      "size_bytes": 7079
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trFisherman.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trFisherman.png",
+      "blob_sha": "3c83967b93535c3ef30cdb1aff38c152b2b7a8d2",
+      "size_bytes": 5447
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trGymLeaderClemont.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trGymLeaderClemont.png",
+      "blob_sha": "af082ea82f2a1cd307258712c25ad88525c579b9",
+      "size_bytes": 5722
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trGymLeaderGrant.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trGymLeaderGrant.png",
+      "blob_sha": "b74eafc072a73f214ec67b31285dbe79c6e2a7d2",
+      "size_bytes": 5867
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trGymLeaderKorinna.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trGymLeaderKorinna.png",
+      "blob_sha": "c90fb76b427ea792155080f0639b0a3d6ef29a71",
+      "size_bytes": 6366
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trGymLeaderOlympia.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trGymLeaderOlympia.png",
+      "blob_sha": "386dd716b62677e6febe886e8eb67c8cbd484dc9",
+      "size_bytes": 5325
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trGymLeaderRamos.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trGymLeaderRamos.png",
+      "blob_sha": "1a34733a5ad0893b3c52c09d48cae41e4f4f6ad4",
+      "size_bytes": 6832
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trGymLeaderValerie.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trGymLeaderValerie.png",
+      "blob_sha": "8773d5fc019821655a2f2062281b39ba6a7134e3",
+      "size_bytes": 5678
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trGymLeaderViola.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trGymLeaderViola.png",
+      "blob_sha": "33999656d91f57eb0e6aef218e58b24cd946bba0",
+      "size_bytes": 2428
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trGymLeaderWulfric.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trGymLeaderWulfric.png",
+      "blob_sha": "d448aff85d4b3a64d5b3c82032fc6e67bbbe3ad9",
+      "size_bytes": 6110
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trPoliceman.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trPoliceman.png",
+      "blob_sha": "6102413c38f67e467c9915af9ff5f1ea5e257c13",
+      "size_bytes": 6375
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trRivalShauna.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trRivalShauna.png",
+      "blob_sha": "d38df70284dc9fa365309daf1300c2da8523814b",
+      "size_bytes": 5268
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trRivalTierno.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trRivalTierno.png",
+      "blob_sha": "5c359356f7699bc9c17bc05987fb842f9af59246",
+      "size_bytes": 5713
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trRivalTrevor.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trRivalTrevor.png",
+      "blob_sha": "df13897147ae9dda430f4bfcf803ea8beb40e6f9",
+      "size_bytes": 5466
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trYoungster.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trYoungster.png",
+      "blob_sha": "c4d8ebf21fb31473c6d3e9608dd0deea04d9e275",
+      "size_bytes": 4325
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer.png",
+      "blob_sha": "7b59a31ab0ffd792611239f76ff0db5a611b2b92",
+      "size_bytes": 5061
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_AROMALADY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_AROMALADY.png",
+      "blob_sha": "c3dd063aec59b10fd692005a6bab195ab9727cd5",
+      "size_bytes": 24802
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_BEAUTY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_BEAUTY.png",
+      "blob_sha": "2dd0b15b9b0f78ca67ac6fc402ee8958f6c1d695",
+      "size_bytes": 5323
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_BIKER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_BIKER.png",
+      "blob_sha": "f26c2c748063ade62e7b23cfa154f2598c6d0f2b",
+      "size_bytes": 4814
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_BIRDKEEPER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_BIRDKEEPER.png",
+      "blob_sha": "6b806524c1d34012e85492f834b48d8074da493b",
+      "size_bytes": 4850
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_BUGCATCHER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_BUGCATCHER.png",
+      "blob_sha": "bf30ec5d6b08491cc767c8fbbb790797d349ecb1",
+      "size_bytes": 5256
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_BURGLAR.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_BURGLAR.png",
+      "blob_sha": "114cb54de1af313446236c61736bfce788bea690",
+      "size_bytes": 4927
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_CAMPER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_CAMPER.png",
+      "blob_sha": "c62118b4f7ed52c4f7968d0fe8b8130d6e5673d2",
+      "size_bytes": 4922
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_CHAMPION.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_CHAMPION.png",
+      "blob_sha": "d5dfdb431514ce80c2084da474d3f11edc307d7f",
+      "size_bytes": 5125
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_CUEBALL - Copie.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_CUEBALL - Copie.png",
+      "blob_sha": "f26c2c748063ade62e7b23cfa154f2598c6d0f2b",
+      "size_bytes": 4814
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_CUEBALL.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_CUEBALL.png",
+      "blob_sha": "40d1b6df1728a688decad3b3362c707498f1a31a",
+      "size_bytes": 3613
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_ELITEFOUR_Agatha.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_ELITEFOUR_Agatha.png",
+      "blob_sha": "d5ef1d542d37d91904f90d4def03f31d8c9c6713",
+      "size_bytes": 5984
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_ELITEFOUR_Bruno.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_ELITEFOUR_Bruno.png",
+      "blob_sha": "b587c04788628030060f7fd4e5a6dca6012b2437",
+      "size_bytes": 6263
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_ELITEFOUR_Lance.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_ELITEFOUR_Lance.png",
+      "blob_sha": "f50b6334b72d385325f5e0a7d1add5ce49a38ad9",
+      "size_bytes": 5093
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_ELITEFOUR_Lorelei.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_ELITEFOUR_Lorelei.png",
+      "blob_sha": "30083b883bd5f43a36a5e859c0d36e5bf0ff71cf",
+      "size_bytes": 6567
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_ELITEFOUR_Terry.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_ELITEFOUR_Terry.png",
+      "blob_sha": "4cd1a8d117ad9a52982e6b99ca45f8c3997c466e",
+      "size_bytes": 4257
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_ENGINEER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_ENGINEER.png",
+      "blob_sha": "46c6a67580121c2092391081e531b59d2c3d6ea3",
+      "size_bytes": 4754
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_FISHERMAN.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_FISHERMAN.png",
+      "blob_sha": "36c16a77d949587590101e3469cdf49b3d201efe",
+      "size_bytes": 4987
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_GAMBLER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_GAMBLER.png",
+      "blob_sha": "7c3129db8d0f0404a6fbc900045b61bda4626672",
+      "size_bytes": 5196
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_GENTLEMAN.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_GENTLEMAN.png",
+      "blob_sha": "54db97b5d837538f95d0da7dd520a60d83319585",
+      "size_bytes": 5111
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_HIKER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_HIKER.png",
+      "blob_sha": "fcba0a027fac8ecf3bf8b82072b24a4b992cd150",
+      "size_bytes": 5371
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_JUGGLER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_JUGGLER.png",
+      "blob_sha": "dfdfe34af9ce6e915aef7921259ad2c6a1752b6c",
+      "size_bytes": 5564
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LADY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LADY.png",
+      "blob_sha": "2dd0b15b9b0f78ca67ac6fc402ee8958f6c1d695",
+      "size_bytes": 5323
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LASS.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LASS.png",
+      "blob_sha": "c3dd063aec59b10fd692005a6bab195ab9727cd5",
+      "size_bytes": 24802
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LEADER_Blaine.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LEADER_Blaine.png",
+      "blob_sha": "5d81bd537aeffa249ba874ac7c244baaa089edf5",
+      "size_bytes": 2393
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LEADER_Brock - Copie.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LEADER_Brock - Copie.png",
+      "blob_sha": "78f177ac1f2c300e1574ad960e1d29378a9f2fce",
+      "size_bytes": 5262
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LEADER_Brock.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LEADER_Brock.png",
+      "blob_sha": "78f177ac1f2c300e1574ad960e1d29378a9f2fce",
+      "size_bytes": 5262
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LEADER_Erika.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LEADER_Erika.png",
+      "blob_sha": "f165b86636994d3203d1b8f4bb50040985710882",
+      "size_bytes": 4671
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LEADER_Giovanni.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LEADER_Giovanni.png",
+      "blob_sha": "3e1fbde2d99151e3e88db9cf9f32ebd5d6507db1",
+      "size_bytes": 2991
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LEADER_Koga.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LEADER_Koga.png",
+      "blob_sha": "d03143e6beb84f5758024bfa8e059a37828d06a6",
+      "size_bytes": 2238
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LEADER_Misty.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LEADER_Misty.png",
+      "blob_sha": "a75a8f09b919c896a9e4c485fe1283dd620a75e3",
+      "size_bytes": 5481
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LEADER_Sabrina.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LEADER_Sabrina.png",
+      "blob_sha": "d406f1e09d408d40c3c8050cad3a8e2392572820",
+      "size_bytes": 2077
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_LEADER_Surge.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_LEADER_Surge.png",
+      "blob_sha": "fda2fcf596ce09e38d356496a349da728a3f90aa",
+      "size_bytes": 2376
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_PICNICKER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_PICNICKER.png",
+      "blob_sha": "b0eb2c3016cd14ac7bc430e0122097028ab734af",
+      "size_bytes": 5000
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_POKEMONRANGER_F.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_POKEMONRANGER_F.png",
+      "blob_sha": "5200995886b7b4ecc878c2eb14a99bb87a11bc06",
+      "size_bytes": 4836
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_POKEMONRANGER_M.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_POKEMONRANGER_M.png",
+      "blob_sha": "5724742baddbf7101c68b19018cf8b15051760df",
+      "size_bytes": 6329
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_POKEMONTRAINER_Brendan.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_POKEMONTRAINER_Brendan.png",
+      "blob_sha": "c854b5eebe336f82d1ce728226846f766a88b9cc",
+      "size_bytes": 3348
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_POKEMONTRAINER_Leaf.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_POKEMONTRAINER_Leaf.png",
+      "blob_sha": "6f47d73ae56c07c9a2115c9efb9fe039a0b8d6b1",
+      "size_bytes": 2957
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_POKEMONTRAINER_May.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_POKEMONTRAINER_May.png",
+      "blob_sha": "f26d2d6c0d27a98c6b1b3dc77890de1745eb29e6",
+      "size_bytes": 3454
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_POKEMONTRAINER_Red.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_POKEMONTRAINER_Red.png",
+      "blob_sha": "7c04bb46697d11619a0bc7d9edc4e0a28aea927d",
+      "size_bytes": 3333
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_PROFESSOR.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_PROFESSOR.png",
+      "blob_sha": "7efddccf45da35e96e1b21e656de479fdc555ca5",
+      "size_bytes": 4394
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_PSYCHIC_M.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_PSYCHIC_M.png",
+      "blob_sha": "874864bdb6e13dea37b97b2b788fc1f57d37822d",
+      "size_bytes": 3332
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_RIVAL1.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_RIVAL1.png",
+      "blob_sha": "581f1712220c960b8cc1a78d5d82084d9314953f",
+      "size_bytes": 3137
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_RIVAL2.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_RIVAL2.png",
+      "blob_sha": "581f1712220c960b8cc1a78d5d82084d9314953f",
+      "size_bytes": 3137
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_ROCKER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_ROCKER.png",
+      "blob_sha": "0b67967141edbaaf538e8188936bc169705a2c61",
+      "size_bytes": 4891
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_ROCKETBOSS.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_ROCKETBOSS.png",
+      "blob_sha": "a7161b849b729ee99d2ca2008e6d4f8f89d6a84c",
+      "size_bytes": 2991
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_SAILOR.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_SAILOR.png",
+      "blob_sha": "a08a6d35338211f17a70756eef4bab3e58706916",
+      "size_bytes": 6197
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_SCIENTIST.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_SCIENTIST.png",
+      "blob_sha": "114cb54de1af313446236c61736bfce788bea690",
+      "size_bytes": 4927
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_SUPERNERD.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_SUPERNERD.png",
+      "blob_sha": "114cb54de1af313446236c61736bfce788bea690",
+      "size_bytes": 4927
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_SWIMMER2_F.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_SWIMMER2_F.png",
+      "blob_sha": "c8aa3e136afc4f85360ad7c71c2e328ac66a6834",
+      "size_bytes": 3860
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_SWIMMER2_M.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_SWIMMER2_M.png",
+      "blob_sha": "e9bd1bb80042cb7cea4bdf05eebafc75c0114d3d",
+      "size_bytes": 3467
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_SWIMMER_F.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_SWIMMER_F.png",
+      "blob_sha": "6388cec4f0e344d8863ed1ac6675da84507b429a",
+      "size_bytes": 3018
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_SWIMMER_M.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_SWIMMER_M.png",
+      "blob_sha": "77acb6ee44fc836459156079932bbe56b9b0427c",
+      "size_bytes": 3017
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_TEAMROCKET_F.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_TEAMROCKET_F.png",
+      "blob_sha": "3920b57d6989f84b658436a799f2afff9412ba15",
+      "size_bytes": 2989
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_TEAMROCKET_M.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_TEAMROCKET_M.png",
+      "blob_sha": "99f19977433777adb16aa4b124c540a27d8150df",
+      "size_bytes": 2880
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_TUBER2_F.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_TUBER2_F.png",
+      "blob_sha": "7c469305b958a7e240343cf531258ec30b01c9fd",
+      "size_bytes": 2337
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_TUBER2_M.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_TUBER2_M.png",
+      "blob_sha": "c2cf9e45adcf8b537728501bcf2557d41bf71a08",
+      "size_bytes": 2286
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_TUBER_F.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_TUBER_F.png",
+      "blob_sha": "b7187d82ee4b97a867a8761b094bb75c84b25e3a",
+      "size_bytes": 2403
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_TUBER_M.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_TUBER_M.png",
+      "blob_sha": "d5d82fa764515c75a55a93e7b461bca7bbfaa15e",
+      "size_bytes": 2282
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_TWINS.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_TWINS.png",
+      "blob_sha": "d531f916583c210830358f48bf1ce375846b8a90",
+      "size_bytes": 2576
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_YOUNGSTER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_YOUNGSTER.png",
+      "blob_sha": "b2d88dfe37ec238c613432258a9737f8401e166a",
+      "size_bytes": 5021
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_ow.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_ow.png",
+      "blob_sha": "27e30397d9c51d3dec33e8858f456b347f3268a5",
+      "size_bytes": 3163
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar000.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar000.png",
+      "blob_sha": "7c04bb46697d11619a0bc7d9edc4e0a28aea927d",
+      "size_bytes": 3333
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar001.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar001.png",
+      "blob_sha": "6f47d73ae56c07c9a2115c9efb9fe039a0b8d6b1",
+      "size_bytes": 2957
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar002.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar002.png",
+      "blob_sha": "c854b5eebe336f82d1ce728226846f766a88b9cc",
+      "size_bytes": 3348
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar003.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar003.png",
+      "blob_sha": "f26d2d6c0d27a98c6b1b3dc77890de1745eb29e6",
+      "size_bytes": 3454
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar004.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar004.png",
+      "blob_sha": "bfa07bc6393eb7f8adbba4070f57022de33f2e54",
+      "size_bytes": 3918
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar005.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar005.png",
+      "blob_sha": "d5dfdb431514ce80c2084da474d3f11edc307d7f",
+      "size_bytes": 5125
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar008.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar008.png",
+      "blob_sha": "f26c2c748063ade62e7b23cfa154f2598c6d0f2b",
+      "size_bytes": 4814
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar009.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar009.png",
+      "blob_sha": "0b67967141edbaaf538e8188936bc169705a2c61",
+      "size_bytes": 4891
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar010.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar010.png",
+      "blob_sha": "2a17928920b17202db698d5bfa765ef6b6aaced8",
+      "size_bytes": 5211
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar011.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar011.png",
+      "blob_sha": "114cb54de1af313446236c61736bfce788bea690",
+      "size_bytes": 4927
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar013.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar013.png",
+      "blob_sha": "f26c2c748063ade62e7b23cfa154f2598c6d0f2b",
+      "size_bytes": 4814
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar014.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar014.png",
+      "blob_sha": "46c6a67580121c2092391081e531b59d2c3d6ea3",
+      "size_bytes": 4754
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar019.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar019.png",
+      "blob_sha": "0b67967141edbaaf538e8188936bc169705a2c61",
+      "size_bytes": 4891
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar022.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar022.png",
+      "blob_sha": "114cb54de1af313446236c61736bfce788bea690",
+      "size_bytes": 4927
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar024.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar024.png",
+      "blob_sha": "7efddccf45da35e96e1b21e656de479fdc555ca5",
+      "size_bytes": 4394
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar025.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar025.png",
+      "blob_sha": "0b67967141edbaaf538e8188936bc169705a2c61",
+      "size_bytes": 4891
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar027.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar027.png",
+      "blob_sha": "a08a6d35338211f17a70756eef4bab3e58706916",
+      "size_bytes": 6197
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar030.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar030.png",
+      "blob_sha": "815de66b9f9bcf009b283e7bffc98cb90fafc1d0",
+      "size_bytes": 3242
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar032.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar032.png",
+      "blob_sha": "c3dd063aec59b10fd692005a6bab195ab9727cd5",
+      "size_bytes": 24802
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar033.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar033.png",
+      "blob_sha": "bf0708e7e670b240c1c08b549fdc903535764319",
+      "size_bytes": 5044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar034.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar034.png",
+      "blob_sha": "b0eb2c3016cd14ac7bc430e0122097028ab734af",
+      "size_bytes": 5000
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar035.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar035.png",
+      "blob_sha": "9ebf63a48c5406ff9fbd13de5dc11013aa0284b8",
+      "size_bytes": 6588
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar035_-_Lance.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar035_-_Lance.png",
+      "blob_sha": "f50b6334b72d385325f5e0a7d1add5ce49a38ad9",
+      "size_bytes": 5093
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar036.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar036.png",
+      "blob_sha": "6dfdf142769aced5a258ce6ef3c3d72e762a36c0",
+      "size_bytes": 33057
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar037.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar037.png",
+      "blob_sha": "c1ecf2d4f97dce1e77a40230dd2caf1175b0a76e",
+      "size_bytes": 5616
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar038.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar038.png",
+      "blob_sha": "3404c6ec1ab916fd8828177312e35e0b118f8457",
+      "size_bytes": 29044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar039.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar039.png",
+      "blob_sha": "bf0708e7e670b240c1c08b549fdc903535764319",
+      "size_bytes": 5044
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar040.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar040.png",
+      "blob_sha": "b0eb2c3016cd14ac7bc430e0122097028ab734af",
+      "size_bytes": 5000
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar043.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar043.png",
+      "blob_sha": "77acb6ee44fc836459156079932bbe56b9b0427c",
+      "size_bytes": 3017
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar044.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar044.png",
+      "blob_sha": "6388cec4f0e344d8863ed1ac6675da84507b429a",
+      "size_bytes": 3018
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar045.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar045.png",
+      "blob_sha": "e9bd1bb80042cb7cea4bdf05eebafc75c0114d3d",
+      "size_bytes": 3467
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar046.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar046.png",
+      "blob_sha": "c8aa3e136afc4f85360ad7c71c2e328ac66a6834",
+      "size_bytes": 3860
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar047.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar047.png",
+      "blob_sha": "d5d82fa764515c75a55a93e7b461bca7bbfaa15e",
+      "size_bytes": 2282
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar049.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar049.png",
+      "blob_sha": "fc35573127522570c514ada31ea8646089e9d8c2",
+      "size_bytes": 3841
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar050.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar050.png",
+      "blob_sha": "5fbd47a5417599b8b530b969c936c9dd6143541f",
+      "size_bytes": 4278
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar054.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar054.png",
+      "blob_sha": "049efc0f0303254e3024ac4a7db7e09eae0ccc15",
+      "size_bytes": 5592
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar055.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar055.png",
+      "blob_sha": "8a258e3d6ca325d8dc16c13b27bc43783961d69f",
+      "size_bytes": 4255
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar055_2.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar055_2.png",
+      "blob_sha": "a2436832249ef411ac209bf60b41b572c0825174",
+      "size_bytes": 7026
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar056.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar056.png",
+      "blob_sha": "3f666442390f4786f000f256fee7ebf855ecedda",
+      "size_bytes": 4694
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar057.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar057.png",
+      "blob_sha": "17e06449ff10d602f0cef6cff1ac143537256251",
+      "size_bytes": 4812
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar058.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar058.png",
+      "blob_sha": "72d216f30838d575c2e7e5f24483bfb4f8192121",
+      "size_bytes": 4367
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar059.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar059.png",
+      "blob_sha": "78f177ac1f2c300e1574ad960e1d29378a9f2fce",
+      "size_bytes": 5262
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar060.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar060.png",
+      "blob_sha": "a75a8f09b919c896a9e4c485fe1283dd620a75e3",
+      "size_bytes": 5481
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar061.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar061.png",
+      "blob_sha": "3ddfd6b1b98577a6e1061801b5c481049ca9ea01",
+      "size_bytes": 4997
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar062.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar062.png",
+      "blob_sha": "f165b86636994d3203d1b8f4bb50040985710882",
+      "size_bytes": 4671
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar063.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar063.png",
+      "blob_sha": "d3d61082bb539d8cd8f5decc34a0e61f992033e9",
+      "size_bytes": 5714
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar064.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar064.png",
+      "blob_sha": "de75cf069ceb8db05631b482ccd1c760750da8b8",
+      "size_bytes": 5039
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar065.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar065.png",
+      "blob_sha": "8823dd1b7960f5d8d8ce93209c921e1a9b1dcce2",
+      "size_bytes": 5204
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar066.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar066.png",
+      "blob_sha": "9be5d2099fa5d4adceeb72b18638d6e79d5c3fa7",
+      "size_bytes": 4705
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar067.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar067.png",
+      "blob_sha": "936e917cbfeaf1d7be2da9a9594270cd9093cf79",
+      "size_bytes": 5383
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar068.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar068.png",
+      "blob_sha": "b587c04788628030060f7fd4e5a6dca6012b2437",
+      "size_bytes": 6263
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar069.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar069.png",
+      "blob_sha": "d5ef1d542d37d91904f90d4def03f31d8c9c6713",
+      "size_bytes": 5984
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar070.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar070.png",
+      "blob_sha": "f50b6334b72d385325f5e0a7d1add5ce49a38ad9",
+      "size_bytes": 5093
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar071.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar071.png",
+      "blob_sha": "7153e77c45baf688c2eca63ea494250e774f3230",
+      "size_bytes": 5825
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/unknown npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/unknown npc.png",
+      "blob_sha": "ebcc557b72de038c7024ae83a5959b2609260c53",
+      "size_bytes": 9803
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/unknown.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/unknown.png",
+      "blob_sha": "51574f85522040e1570a6d4d31ba0f6159bc2e29",
+      "size_bytes": 5983
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/unknown3 npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/unknown3 npc.png",
+      "blob_sha": "e59821416aa4cf98b0801fd3215d88ab697a12d1",
+      "size_bytes": 2415
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/unknown_woman_NPC.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/unknown_woman_NPC.png",
+      "blob_sha": "8e8f9600f0834cd262d62a352f266cd6841f4576",
+      "size_bytes": 1847
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/vincent npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/vincent npc.png",
+      "blob_sha": "70f3e1929c5c1652df2423ed32e7181b8aa68ec0",
+      "size_bytes": 1654
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/vincent_npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/vincent_npc.png",
+      "blob_sha": "f40bdf1eaaef94a07d368c832515c274493d59c6",
+      "size_bytes": 1792
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/wallace team aqua boss npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/wallace team aqua boss npc.png",
+      "blob_sha": "26d48a95b2e8f9a6b889ef0f436ca274b76064f7",
+      "size_bytes": 9314
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/wallace_by_aveontrainer_dcxvm2z.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/wallace_by_aveontrainer_dcxvm2z.png",
+      "blob_sha": "aba63504b178d9394d8f47f41cc0c145a8945716",
+      "size_bytes": 5258
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/wattson_by_aveontrainer_dcxvq2l.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/wattson_by_aveontrainer_dcxvq2l.png",
+      "blob_sha": "202996579626683ec2dbbbff99e4d1d96af5c7bf",
+      "size_bytes": 5829
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/william npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/william npc.png",
+      "blob_sha": "5ea3a66e743afdd385f0ab74cda824bb6e8c17b8",
+      "size_bytes": 1545
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/winona_by_aveontrainer_dcxy0bv.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/winona_by_aveontrainer_dcxy0bv.png",
+      "blob_sha": "89369c7d08a6176f3baab492e9f987855de5b44b",
+      "size_bytes": 6251
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/yogre.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/yogre.png",
+      "blob_sha": "768066d9b18f1c4dfb41b2edbae8d159b5080391",
+      "size_bytes": 23429
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/yugioh npc.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/yugioh npc.png",
+      "blob_sha": "5ee4723c91eb13f4b2f8a389aa20fe4e36c57f9d",
+      "size_bytes": 2328
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/zinniagrandma.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/zinniagrandma.png",
+      "blob_sha": "819b7edaf54a3d0a792751065bacc57adaeb501d",
+      "size_bytes": 7880
+    }
+  ]
+}
