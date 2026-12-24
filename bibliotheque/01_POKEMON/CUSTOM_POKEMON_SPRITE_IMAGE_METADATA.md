@@ -3,7 +3,7 @@
 Contrôle technique des en-têtes PNG et de l’intégrité des copies source/bibliothèque. Ce contrôle ne remplace pas l’inspection visuelle.
 
 - Pokémon Z : **103/103** copies concordantes.
-- ReUnion DX : **70/70** copies concordantes.
+- ReUnion DX : **72/72** copies concordantes.
 - PNG invalides ou illisibles : **0**.
 
 ## Dimensions observées
@@ -15,6 +15,16 @@ Contrôle technique des en-têtes PNG et de l’intégrité des copies source/bi
 ### Pokemon ReUnion DX
 
 - 1152x96, 128x64, 1728x96, 256x256, 3456x192, 96x96
+
+## Points à vérifier visuellement
+
+- Pokémon Z — Cherrilier et Gourmaus déclarent chacun deux formes PBS, mais une seule série de quatre battlers est indexée pour chaque espèce.
+- Pokémon Z — Constellar possède un second ensemble numéroté `_1` pour ses quatre battlers et ses icônes ; son association à une forme ou variante doit être confirmée.
+- Pokémon Z — Sudrasil ne possède que deux battlers normaux ; les vues shiny avant et arrière sont absentes.
+- Pokémon Z — les 17 espèces n’ont actuellement ni empreinte ni overworld confirmé dans les sources indexées.
+- ReUnion DX — Génome-de-fer et Assaut-de-fer n’ont que les battlers avant/arrière normaux ; leurs fichiers arrière font 96x96 au lieu des bandes 1728x96 observées sur les autres battlers.
+- ReUnion DX — Règne Croc possède une face shiny de 3456x192, soit un canevas double par rapport aux bandes 1728x96 habituelles ; contrôler le découpage des frames.
+- ReUnion DX — les 11 Paradoxes n’ont pas d’icône PC shiny ; Génome-de-fer et Assaut-de-fer n’ont pas non plus d’icône PC normale ni d’overworld.
 
 ## Limites
 
