@@ -93,3 +93,4 @@ Le contrôle direct des deux arbres Git a identifié **31 fichiers Pokémon** da
 - [Catalogue SHA des 649 empreintes source](../../POKEMON_Z_FOOTPRINT_SOURCE_COVERAGE.json) — inventaire intégral, dimensions et vérification des noms attendus.
 
 **Précision importante :** « 649 empreintes présentes » décrit le pack générique de la source ; cela ne signifie pas que les créations Pokémon Z disposent d'empreintes dédiées ni que ces 649 fichiers ont été copiés dans la bibliothèque centrale.
+- [Revue visuelle des 31 sprites Characters](../../POKEMON_Z_CHARACTER_SPRITES_VISUAL_REVIEW.md) — feuilles 4×4 observées, dimensions hétérogènes, anomalie visuelle Luvourne et seconde variante Constellar documentées. Les sprites restent candidats, non validés dans le moteur.
