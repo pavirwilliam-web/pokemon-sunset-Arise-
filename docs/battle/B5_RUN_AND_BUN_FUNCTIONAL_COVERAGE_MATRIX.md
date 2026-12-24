@@ -4791,3 +4791,63 @@ Source épinglée : `smogon/pokemon-showdown`, commit `afbe26a9c78cc285ce394a07b
 **Conclusion :** la preuve la plus solide disponible décrit un score Protect conditionné par l'état et l'historique, ainsi qu'un filtre contre le K.-O. résiduel. Le calculateur communautaire ajoute une estimation de menace par dégâts maximaux, mais ne démontre pas une prédiction de l'action adverse. Showdown apporte la référence de légalité et de résolution des protections, priorités et bypass ; il ne tranche pas la politique IA Run & Bun. La décision « attaquer / protéger / switcher » complète demeure donc à spécifier sans inventer un oracle adverse.
 
 **Limites de tranche :** analyse statique des sources épinglées ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.82 — Protections collectives en doubles : Quick Guard, Wide Guard, Crafty Shield et Mat Block (tranche 50)
+
+**Question étudiée :** quelles protections de côté existent, quelles classes d'attaques elles interceptent, quelles conditions les rendent utilisables et quelles preuves existent d'une sélection tactique Run & Bun en doubles ?
+
+### A. Run & Bun 1.07 — état de la preuve primaire
+
+- Les éléments primaires déjà transcrits documentent Protect/King's Shield et un cas particulier de Protect en double, mais ne donnent pas de règle suffisamment détaillée pour établir le scoring IA de **Quick Guard, Wide Guard, Crafty Shield ou Mat Block**.
+- La trace du guide identifie explicitement des TODO doubles (Protect, Tailwind, Helping Hand, spread, Trick Room, Coaching et sélection générale) dans le calculateur communautaire. Cela ne constitue pas en soi une preuve que le runtime Run & Bun ne sait pas utiliser ces protections ; cela limite seulement la portée de l'implémentation secondaire examinée.
+- En conséquence, pour Run & Bun 1.07, l'éligibilité, les conditions de sélection, les scores, la pondération des attaques adverses et les interactions doubles propres à ces quatre mouvements restent **UNKNOWN** tant qu'une page primaire ou un test runtime ciblé ne les établit pas. Aucun score ne doit être extrapolé du +6 de Protect individuel.
+
+### B. Battle Planner communautaire — implémentation secondaire épinglée
+
+Source : `SynchEleven/rnb-calc-ultimate`, commit `830b4c1f807299f25f7d8d88ed6f393e099e236e`.
+
+- Dans `calc/src/ai.ts`, le scoring Protect examiné nomme Protect, King's Shield, Spiky Shield, Baneful Bunker et Detect. Il ne nomme pas Quick Guard, Wide Guard, Crafty Shield ou Mat Block dans cette branche de scoring.
+- Le README/trace du dépôt identifie des TODO doubles explicites, notamment Protect, spread, Tailwind, Helping Hand, Trick Room et Coaching. Ce calculateur ne peut donc pas servir de preuve d'une politique complète de choix des protections de côté.
+- Dans `calc/src/mechanics/gen789.ts`, la résolution de dégâts connaît un booléen de protection du côté défenseur : `field.defenderSide.isProtected`. Les mouvements marqués `breaksProtect`, les mouvements Z, un attaquant Dynamax et le contact d'un attaquant Unseen Fist peuvent contourner cette protection dans ce chemin de calcul. Ce champ générique n'implémente pas à lui seul les règles de ciblage spécifiques à Quick Guard/Wide Guard/Crafty Shield/Mat Block.
+- Le même calculateur filtre certaines attaques prioritaires via Queenly Majesty, Dazzling, Armor Tail et Psychic Terrain dans le calcul de dégâts. Cela prouve un traitement mécanique secondaire de ces conditions, pas que son IA choisit Quick Guard ni qu'elle anticipe correctement une action adverse en doubles.
+
+### C. Pokémon Showdown Gen 9 — référence mécanique indépendante
+
+Source épinglée : `smogon/pokemon-showdown`, commit `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`.
+
+- **Quick Guard** : mouvement de côté, priorité +3, durée d'un tour. Son handler bloque les mouvements dont la priorité effective est supérieure à 0.1, y compris les mouvements dont la priorité a été augmentée par Prankster ou Gale Wings ; il vérifie aussi le bypass Protect. Les augmentations d'ordre par Quick Claw/Custap Berry ne sont pas assimilées à une priorité de mouvement dans le commentaire moteur.
+- **Wide Guard** : mouvement de côté, priorité +3, durée d'un tour. Il bloque les mouvements dont la cible est `allAdjacent` ou `allAdjacentFoes` (spread), sous réserve du contrôle de bypass. Il ne bloque donc pas indistinctement toute attaque visant un allié.
+- **Crafty Shield** : mouvement de côté, priorité +3, durée d'un tour. Il bloque les mouvements de catégorie Status dirigés vers une cible autre que `self` ou `all`. La règle est fondée sur catégorie et cible, pas seulement sur le fait qu'un effet soit « non dommageable » dans le langage courant.
+- **Mat Block** : mouvement de côté, priorité 0 et stalling move ; sa tentative échoue si le lanceur a déjà effectué plus d'une action de mouvement (`activeMoveActions > 1`), ce qui encode la restriction de premier tour de présence dans ce handler. Il bloque les mouvements visant autre chose que `self`, avec un contrôle de bypass Protect ; les exceptions exactes doivent être testées par type de mouvement et format.
+- Ces protections de côté posent une volatile `stall` à leur activation, ce qui les relie au mécanisme de répétition Protect/stall dans cette référence moteur. Leurs priorités différentes (+3 pour Quick/Wide/Crafty ; 0 pour Mat Block) restent distinctes de Protect individuel (+4).
+- **Anti-priorité** : Armor Tail, Dazzling et Queenly Majesty empêchent certains mouvements de priorité positive visant le côté protégé (avec exceptions de ciblage dans leurs handlers). Psychic Terrain bloque les attaques prioritaires contre une cible au sol. Ces règles ne sont pas des protections de côté activées par un mouvement et doivent rester dans une couche de légalité distincte.
+- **Ordre de traitement** : les handlers Quick/Wide/Crafty/Mat Block sont des règles de résolution moteur des side conditions. Leur existence dans Showdown n'est pas une preuve que l'IA Run & Bun sélectionne ces mouvements, ni qu'elle prédit le choix adverse.
+
+### D. Contrat de conception Sunset Arise
+
+1. Modéliser chaque protection collective avec une règle de ciblage indépendante : `priorityOnly` (Quick Guard), `spreadOnly` (Wide Guard), `statusTargeted` (Crafty Shield), `firstTurnAttackBlock` (Mat Block). Ne pas les réduire à un booléen `protected` unique sans métadonnées.
+2. Séparer `sideProtectionEligibility` (mouvement utilisable maintenant), `sideProtectionResolution` (attaques réellement interceptées) et `sideProtectionUtility` (score de choix IA).
+3. Pour Quick Guard, calculer la priorité effective après modifications de capacités/effets, sans confondre priorité de mouvement et ordre d'action modifié par un objet.
+4. Pour Wide Guard, classifier les cibles spread selon la définition du moteur ; une attaque individuelle ou un mouvement ciblant le terrain entier ne doit pas être supposé bloqué sans règle explicite.
+5. Pour Crafty Shield, contrôler catégorie Status et ciblage, avec tests pour self/all/ally/foeSide et effets de côté.
+6. Pour Mat Block, vérifier l'état du tour de sortie, la priorité réelle, l'historique stall et les règles de bypass ; ne pas appliquer sa restriction à tous les autres guards.
+7. Maintenir les filtres Armor Tail/Dazzling/Queenly Majesty/Psychic Terrain distincts des mouvements de protection. Tester les exceptions de cible et les priorités effectives.
+8. Le score IA en doubles doit utiliser une estimation explicite des menaces pertinentes : probabilité de move adverse, priorité effective, catégorie, cible, spread, dégâts/effets attendus et alliés exposés. En l'absence de preuve Run & Bun, ne pas inventer de distribution ni copier un score Showdown.
+9. Probes minimales : attaques priorité +1 et priorité modifiée ; attaques spread et single-target ; status dirigé contre allié/self/side ; Mat Block premier tour puis tour suivant ; répétitions de chaque guard ; bypass/Feint/Unseen Fist/Z/Max selon les règles applicables ; partenaire allié et adversaires multiples ; anti-priorité via talents et terrain.
+10. Les deux profils de difficulté restent soumis aux arbitrages propriétaires B5-DEC ; cette tranche ne décide pas si le profil fidèle doit reproduire une heuristique non prouvée.
+
+### E. Statuts et conclusion IA2
+
+| Couche | Résultat |
+|---|---|
+| Run & Bun 1.07 — scoring des quatre guards collectifs | UNKNOWN |
+| Battle Planner — scoring IA des quatre guards | Non observé dans la branche examinée ; TODO doubles explicites |
+| Battle Planner — mécanique générique protection | SECONDARY_IMPLEMENTATION, portée limitée |
+| Showdown Gen 9 — Quick/Wide/Crafty/Mat Block | Référence mécanique épinglée, non preuve IA |
+| Anti-priorité talents/terrain | Règles mécaniques distinctes des guards |
+| Sunset Arise — runtime/tests | NON TESTÉ |
+
+**Conclusion :** les quatre protections collectives ne sont pas interchangeables. Quick Guard filtre la priorité, Wide Guard les attaques spread, Crafty Shield les mouvements Status ciblant autrui, et Mat Block bloque des attaques sous condition de premier tour. La référence moteur fixe leurs conditions de résolution, mais les preuves Run & Bun disponibles ne permettent pas d'affirmer comment son IA les choisit en doubles. La sélection IA et son anticipation des actions adverses restent donc ouvertes.
+
+**Limites de tranche :** analyse statique des sources épinglées ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
