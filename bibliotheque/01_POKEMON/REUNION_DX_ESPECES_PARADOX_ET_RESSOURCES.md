@@ -59,6 +59,14 @@ Contrôle effectué sur les fichiers physiques du tree Git de `Graphics/`, sans 
 | Assaut-de-fer | oui | oui | non | non | non | non | non | non |
 | Canon-de-fer | oui | oui | oui | oui | oui | non | oui | oui |
 
+### Alias d'icônes repérés
+
+Deux autres noms de fichiers existent dans la source, mais ne représentent pas deux icônes supplémentaires :
+- `FORGEDEFER.png` a exactement le même SHA Git que `FORGE.png`.
+- `REGNESABRE.png` a exactement le même SHA Git que `REGNECROC.png`.
+
+Ils sont consignés comme alias dans le manifeste et ne sont pas comptés comme ressources distinctes.
+
 ### Bilan physique exact
 
 - **40 sprites de combat** : 9 créations possèdent les quatre vues (face/dos normal + shiny) ; Génome-de-fer et Assaut-de-fer n'ont que face/dos normaux.
