@@ -181,6 +181,14 @@ Contrôle effectué directement sur les noms des fichiers PNG (blobs Git) dans l
 - Face avant shiny sans nom strictement identique côté arrière (10) : `0025sf_3`, `0042sf`, `0202sf`, `0332sf`, `0398sf`, `0400sf`, `0415sf`, `0417sf`, `0460sf`, `0876sf`.
 - Face arrière shiny sans nom strictement identique côté avant (3) : `0255sf`, `0418sf`, `0419sf`.
 
+### Correspondance normal / shiny dans les quatre dossiers
+
+Après exclusion des fichiers utilitaires non numérotés (œufs, substitut et entrée 000), les noms numériques normaux possèdent tous un nom shiny correspondant dans les dossiers avant et arrière, sauf l'asymétrie suivante :
+
+- `0718s_03` existe dans `pokebackshiny/`, alors que `0718_03` n'existe pas dans `pokeback/`.
+- Le fichier `0718_03` existe bien dans `pokefront/` et son pendant `0718s_03` existe dans `pokefrontshiny/`.
+- Il faut donc vérifier l'association de la vue arrière de cette forme : la variante shiny arrière est présente sans sa variante normale arrière homonyme.
+
 ### Interprétation prudente
 
 - Les quatre dossiers contiennent au moins un fichier pour chacun des identifiants de base 001–1025. Cela établit la présence des identifiants de base, pas la couverture de toutes les formes.
