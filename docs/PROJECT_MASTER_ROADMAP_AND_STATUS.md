@@ -775,3 +775,30 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 - J1 est donc un socle de code créé, pas encore un build vérifié ni une page testée sur appareil.
 
 **État :** J1 — code de base déposé ; vérification de build et test navigateur restent à effectuer. Continuer uniquement dans le périmètre J2 autorisé, sans prétendre que J1 est validé en pratique.
+
+## 47. Tranche J0–J7 — travail J2 (24 décembre 2026)
+
+**J2 — Vérification ciblée du simulateur Gen 9 côté navigateur :**
+- Branche : `feat/j2-pkmn-sim-browser`, créée depuis la tête de la branche J1 `feat/j1-vite-phaser-shell`.
+- Dépendance `@pkmn/sim` ajoutée et épinglée à la version exacte `0.11.3`. Le paquet est une extraction du simulateur Pokémon Showdown, fournit des types TypeScript et est conçu pour être utilisable dans le navigateur via un bundler.
+- Une sonde minimale `src/core/battle/simulator-check.ts` appelle `Dex.forGen(9)` et vérifie la présence des données Bulbizarre et Charge (Tackle).
+- La scène de démarrage importe cette sonde et affiche un état indicatif du moteur.
+- Le snapshot `third_party/pokemon-showdown/snapshot` reste conservé comme source de référence ; son propre `sim/README.md` indique que son API de package Node.js ne fonctionne pas dans les navigateurs. Il n'est donc pas importé dans le client Web.
+- Aucun système de combat, BattleSession, IA adverse, protocole de tour ou règle personnalisée n'est encore développé : ces éléments restent dans le périmètre J3 et suivants.
+- Réserve de compatibilité : `@pkmn/sim` ne fournit pas les formats de combat aléatoires ni toute la configuration de formats du serveur Showdown ; les équipes doivent être fournies par le jeu et les formats nécessaires doivent être vérifiés.
+
+**Validation non effectuée :**
+- Aucun `npm install`, lockfile, build Vite, typecheck, exécution navigateur ou test Safari/iPhone n'a été réalisé.
+- La sonde est écrite mais son exécution réelle reste à prouver. L'ajout de la dépendance n'est pas une preuve de compatibilité runtime.
+- Aucun asset Pokémon, aucune musique et aucune ressource tierce protégée ne sont inclus dans ce changement.
+
+**État J2 :** intégration statique préparée ; jalon **non clôturé** tant que le paquet n'a pas été installé, compilé et exécuté dans un navigateur mobile. Ne pas commencer J3 avant cette porte de validation.
+
+- Après le GO de poursuite, ajout du workflow `.github/workflows/j2-browser-check.yml` pour installer les dépendances puis exécuter `npm run build` sur GitHub Actions.
+- Exécution GitHub Actions observée : run `51635015606`, job `browser-build`, statut encore `in_progress` au dernier contrôle ; checkout en cours, installation et build pas encore commencés. Aucune conclusion de réussite/échec ne peut être tirée à ce stade.
+
+- Premier run CI `51635015606` terminé en échec avant installation : `actions/setup-node` ne trouvait pas de lockfile car le workflow activait `cache: npm`. Il ne s'agit pas d'un échec de compilation ; les étapes npm ont été ignorées.
+- Correction du workflow : retrait du cache npm (aucun lockfile n'est encore présent).
+- Nouveau run CI `51635270031` terminé avec succès : checkout, configuration Node.js, installation des dépendances (`npm install`) et étape `Type-check and build` (`npm run build`) toutes terminées avec `conclusion: success`.
+- Cette réussite valide l'installation et la compilation automatisées sur runner GitHub, mais pas l'exécution réelle de la sonde dans Safari/iPhone. La validation mobile manuelle reste obligatoire.
+- **État J2 :** build CI réussi ; jalon toujours **non clôturé** en attente de l'essai runtime dans Safari sur iPhone. Ne pas commencer J3 avant cette vérification. PR #5 reste ouverte et non fusionnée ; aucun déploiement n'a été effectué.

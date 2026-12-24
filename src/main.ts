@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { checkGen9Simulator } from "./core/battle/simulator-check";
 import "./style.css";
 
 class BootstrapScene extends Phaser.Scene {
@@ -7,16 +8,30 @@ class BootstrapScene extends Phaser.Scene {
   }
 
   create(): void {
+    const simulator = checkGen9Simulator();
+    const status = simulator.bulbasaurAvailable && simulator.tackleAvailable
+      ? `Moteur Gen ${simulator.generation} chargé`
+      : "Moteur de combat indisponible";
+
     const title = this.add
-      .text(this.scale.width / 2, this.scale.height / 2, "Pokémon Sunset Arise", {
+      .text(this.scale.width / 2, this.scale.height / 2 - 18, "Pokémon Sunset Arise", {
         color: "#f8fafc",
         fontFamily: "Arial, sans-serif",
         fontSize: "20px"
       })
       .setOrigin(0.5);
 
+    const engineStatus = this.add
+      .text(this.scale.width / 2, this.scale.height / 2 + 18, status, {
+        color: "#a7f3d0",
+        fontFamily: "Arial, sans-serif",
+        fontSize: "14px"
+      })
+      .setOrigin(0.5);
+
     this.scale.on("resize", (gameSize: Phaser.Structs.Size) => {
-      title.setPosition(gameSize.width / 2, gameSize.height / 2);
+      title.setPosition(gameSize.width / 2, gameSize.height / 2 - 18);
+      engineStatus.setPosition(gameSize.width / 2, gameSize.height / 2 + 18);
     });
   }
 }
