@@ -77,3 +77,14 @@ Ce sont des sources de données et de configuration cartographique, pas des imag
 - Vérifier les formats et les relations entre les 507 fichiers Map*.rxdata, MapInfos.rxdata et Tilesets.rxdata sans exécuter le contenu.
 - Identifier les exports cartographiques non binaires éventuellement présents ailleurs dans le dépôt.
 - Corriger ensuite le mapping Re:Union DX des ressources graphiques vers 04_TILESETS, à partir des répertoires réellement présents sous `assets/reunion-dx/library/Graphics/`.
+
+
+## Mise à jour — index cartographique du 24 décembre 2026
+
+Un index transversal a été créé : [INDEX_SOURCES_CARTOGRAPHIQUES.csv](INDEX_SOURCES_CARTOGRAPHIQUES.csv). Il référence **516 fichiers cartographiques et de support** déjà conservés dans 09_DONNEES_ET_MECANIQUES :
+
+- 507 cartes Pokémon Z (Map001.rxdata à Map507.rxdata) ;
+- MapInfos.rxdata, Tilesets.rxdata et PBS/townmap.txt ;
+- six fichiers cartographiques Re:Union DX (maps.ebdx, map_connections.dat, map_metadata.dat, town_map.dat, dungeon_tilesets.dat, dungeon_parameters.dat).
+
+Les 516 références ont été vérifiées par comparaison des blobs Git source/bibliothèque. **Aucune copie physique supplémentaire n'a été créée.** La rubrique 05 dispose donc maintenant d'un index cartographique complet pour ces sources brutes, mais elle ne contient toujours pas de cartes rendues ou exportées prêtes à visualiser. La conversion vers un format neutre et la compatibilité moteur restent hors de cette étape.
