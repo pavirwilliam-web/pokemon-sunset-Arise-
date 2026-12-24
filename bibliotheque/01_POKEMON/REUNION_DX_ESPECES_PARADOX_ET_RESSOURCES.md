@@ -192,3 +192,14 @@ Le catalogue transversal des espèces originales Pokémon Z et Re:Union est main
 `bibliotheque/01_POKEMON/INDEX_ESPECES_ORIGINALES_ET_CANDIDATES.md`.
 
 Le workflow n'a pas généré de sprites manquants et n'a pas intégré de ressources au moteur. Les 86 fichiers du manifeste central restent vérifiés individuellement par SHA Git. Gigamax demeure exclu.
+
+
+## Validation technique des 86 images rangées — 24 décembre 2026
+
+Le workflow a aussi ouvert les 86 images du manifeste avec Pillow et contrôlé les copies source/bibliothèque :
+- **86/86 images lisibles** ; aucune erreur de décodage image.
+- **86/86 copies identiques** à la source, avec SHA Git recalculé et comparaison binaire.
+- Les dimensions, formats, modes colorimétriques, transparences et nombres de frames sont consignés dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
+- Le rapport récapitulatif est `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.md`.
+
+Cette validation confirme l'intégrité et la lisibilité des fichiers. Elle ne remplace pas le contrôle visuel des dessins, du cadrage, des directions ou de l'animation.
