@@ -235,6 +235,15 @@ Aucun overworld n'a été modifié, déplacé ou supprimé pendant ce contrôle.
 
 ## Créations originales de Pokémon Z et Re:Union DX — 24 décembre 2026
 
+### Évolutions des créations Pokémon Z
+
+Le rapprochement complet du PBS `pokemon.txt` confirme que **16 des 17 espèces exclusives Pokémon Z** ont une évolution entrante explicitement déclarée depuis un Pokémon existant. Auretosk est la seule sans parent référencé dans les champs `Evolutions=` consultés. Les parents, méthodes et formes de Cherrilier, Gourmaus et Constellar sont détaillés dans `POKEMON_Z_EXCLUSIVES_INDEX.md` et `REVUE_RESSOURCES_POKEMON_Z.md`.
+
+### Copie des créations Paradoxe Re:Union DX
+
+Les **70 fichiers** associés aux 11 candidates Paradoxe ont été rangés dans `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`. Les 70 SHA de blobs correspondent exactement aux sources ; le manifeste est `bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json`. Cette copie ne signifie pas intégration au jeu.
+
+
 - Pokémon Z : conserver le catalogue séparé des **17 espèces originales/exclusives** déjà identifiées dans `POKEMON_Z_EXCLUSIVES_INDEX.md`. Leurs battlers de combat sont documentés, mais les icônes, empreintes, followers/overworld et formes multiples restent à compléter.
 - Re:Union DX : le premier décodage croisé de `species.dat` et `pokemon.ebdx` identifie **11 candidates Paradoxe originales**. Leur matrice de sprites de combat, icônes PC et followers est consignée dans `REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md`.
 - Le rapport Re:Union distingue 9 créations avec les quatre vues de combat normal/shiny et 2 créations sans sprites shiny ; aucune des 11 n'a d'icône PC shiny.
