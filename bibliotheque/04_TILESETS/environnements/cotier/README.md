@@ -51,3 +51,27 @@ Ces deux ressources confirment la présence de personnages liés à la pêche da
 
 ### État des manques
 Toujours pas de quai extérieur complet, de petit bateau clairement pilotable, de phare ou de mobilier de plage confirmé dans les planches examinées. À rechercher dans les autres catégories et packs avant de conclure à l'absence.
+
+
+## Découverte majeure — embarcadere.png
+
+Source : assets/reunion-dx/library/Graphics/Tilesets/embarcadere.png (19 669 octets).
+
+Inspection visuelle directe de la planche complète :
+- segments de quai/ponton avec bordure bleue et éléments d'amarrage ;
+- portions de ponton en bois et barrières/clôtures ;
+- caisses et petits équipements de port ;
+- petit voilier isolé ;
+- très grand navire à plusieurs ponts, représenté en plusieurs grandes sections/sprites ;
+- éléments de mobilier et de signalétique portuaire.
+
+**Classement :** c'est la ressource la plus directement pertinente trouvée jusqu'ici pour construire le port extérieur d'Ovare. Elle fournit des éléments de quai et des navires représentés en sprites. En revanche, la planche seule ne prouve pas que le voilier ou le grand navire sont pilotables : ils peuvent être décoratifs, événements ou moyens de transport scénarisés. La navigation jouable reste à vérifier séparément.
+
+## Complément navire — Boat.png et Boat2.png
+
+Réinspection visuelle directe :
+- les deux planches contiennent des éléments de grand navire/passager : coursives, rambardes, escaliers, ponts, cabines, mobilier, plantes en pot et éléments techniques ;
+- Boat2.png présente des zones transparentes/rouges de découpe ou de repérage ; ne pas traiter ces aplats rouges comme des éléments de décor.
+- Elles semblent surtout adaptées à l'aménagement et à l'intérieur/structure d'un navire, tandis que embarcadere.png fournit les éléments extérieurs de port et des silhouettes de bateaux.
+
+**Ovare :** associer potentiellement embarcadere.png (quais et navires extérieurs) à Harbour interior.png (intérieur portuaire) et aux planches Boat* (aménagements de navire), après vérification de leur compatibilité de style et de grille.
