@@ -19,3 +19,7 @@ Les battlers Pokémon Z sont classés comme candidats à examiner, pas comme res
 - Audit des Paradoxes et ressources Re:Union DX : [REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md](REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md)
 
 Ces créations restent séparées des 1 025 espèces officielles. Gigamax est exclu du jeu.
+## Traductions des talents des créations originales
+
+- Pokémon Z — association des talents par espèce et traduction française des 39 talents utilisés : [POKEMON_Z_TALENTS_TRADUCTION_FR.md](POKEMON_Z_TALENTS_TRADUCTION_FR.md).
+- Cette documentation conserve les identifiants PBS. Les descriptions traduites doivent encore être comparées aux scripts d'effets avant intégration technique.
