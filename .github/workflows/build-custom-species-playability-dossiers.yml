@@ -42,6 +42,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Download pinned official move identifier reference
+        run: |
+          mkdir -p work/pokeapi
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/PokeAPI/pokeapi/acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/moves.csv -o work/pokeapi/moves.csv
       - name: Decode Re:Union source Marshal data without running game code
         run: >-
           ruby scripts/reunion_dx/decode_marshal_sources.rb
