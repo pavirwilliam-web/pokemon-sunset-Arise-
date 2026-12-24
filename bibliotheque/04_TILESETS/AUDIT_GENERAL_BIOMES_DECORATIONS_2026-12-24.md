@@ -649,3 +649,23 @@ Dans `assets/characters/overworld/ds/source-packs/gen5-purplezaffre/Ultimate Gen
 Ce lot ajoute une plante en pot polyvalente, un obstacle arbre, un rocher générique et des éléments de grotte/lieu abandonné. Il ne confirme toujours pas de cactus, liane, fougère tropicale, grande feuille de canopée ou arbre automnal/enneigé individuel. La végétation tropicale et les arbres saisonniers décoratifs restent à rechercher.
 
 Les images sources sont référencées uniquement ; aucun fichier n'a été déplacé ou modifié.
+
+
+## Planches d'objets HGSS/DP complémentaires — inspection visuelle
+
+Dans `assets/characters/overworld/ds/source-packs/gen4-purplezaffre/Ultimate Gen 4 Overworlds Pack/All Official Overworlds/`, les fichiers suivants ont été ouverts :
+
+- `Object_Various2.png` : statues en plusieurs variantes, barrières, portail/objet lumineux et petits éléments divers. Principalement décor construit et objets interactifs.
+- `Object_Various3.png` : drapeau et coffre/boîte ; décor construit ou interaction.
+- `Object_Statue.png` : statue monumentale répétée en plusieurs états/directions ; ruine ou site construit.
+- `Object_RockSmash.png` et `Object_RockSmash_Beta.png` : petits rochers destructibles, obstacles de gameplay et non rochers décoratifs fixes.
+- `Object_Cut_Beta.png` : arbre vert compact en plusieurs états, obstacle de coupe (version beta).
+- `Object_Ice1.png` et `Object_Ice2.png` : blocs de glace bleutés, éléments de décor/obstacle adaptés aux environnements enneigés ou grottes glacées.
+- `Object_Snowball.png` : boules de neige en plusieurs états, objet hivernal/interactif.
+
+Dans `Animations & Others/DistortionWorld_Tree.png`, une forme végétale sombre et déformée est visible avec des éléments graphiques associés. Elle est classée comme décor surnaturel du Monde Distorsion, pas comme arbre naturel de biome.
+
+### Impact sur les cinq biomes
+Le lot confirme des éléments hivernaux (blocs de glace et boules de neige) mais toujours aucun arbre enneigé individuel. Les arbres observés dans les planches `Object_Cut*` sont des obstacles de coupe, pas des arbres de décor. Aucune nouvelle fougère/liane tropicale, cactus ou arbre automnal n'est confirmé. Les statues, drapeaux, coffres et barrières restent dans la catégorie décor construit/interactif ; les rochers destructibles restent dans la catégorie obstacles.
+
+Aucun fichier source n'a été déplacé ni modifié.
