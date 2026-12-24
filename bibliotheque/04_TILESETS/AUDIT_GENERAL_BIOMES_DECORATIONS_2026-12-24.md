@@ -453,3 +453,33 @@ Printemps et été deviennent des **thèmes saisonniers de réserve**. Ce ne son
 
 ### État du relevé Pokémon Z
 Les 49 fichiers sont recensés par nom dans le dépôt, mais seules certaines planches ont été inspectées visuellement jusqu'ici. Les familles printemps, été, sous-marin et extérieur rare sont maintenant identifiées pour l'audit général ; les variantes restantes doivent encore être inspectées avant d'affecter des objets individuels aux réserves.
+
+
+## Inspection visuelle : Cueva, ExteriorRaro, ExteriorFinal et Epilogo
+
+### Grottes Pokémon Z
+Les quatre planches `Cueva1.png` à `Cueva4.png` ont été inspectées et détaillées dans `environnements/grottes/README.md`.
+- Cueva1, Cueva2 et Cueva4 : collections composites de composants de grottes rocheuses, avec sols, parois, structures, entrées et objets de décor.
+- Cueva3 : variante davantage bleu-cyan, avec éléments lumineux/cristallins ; candidate de caverne spéciale, à confirmer élément par élément.
+Elles complètent les réserves de grottes sans constituer un biome extérieur.
+
+### Extérieurs rares
+Les planches `ExteriorRaro2.png` et `ExteriorRaro3.png` ont été ouvertes, en complément de `ExteriorRaro1.png`.
+- Les trois sont des planches extérieures composites et très variées, contenant bâtiments, mobilier, végétation, sols et objets.
+- Les deuxième et troisième présentent également des éléments isolés et des palettes particulières, mais aucun thème naturel homogène n'est identifiable à partir de la planche entière.
+- La famille est conservée comme **réserve d'extérieurs spéciaux / ressources composites à dépouiller**, pas comme un biome.
+
+### Extérieurs finaux
+Les planches `ExteriorFinal1.png`, `ExteriorFinal2.png` et `ExteriorFinal3.png` ont été ouvertes.
+- Elles rassemblent des ressources d'extérieur : bâtiments, façades, structures, mobilier, sols, végétation et éléments de décor.
+- Final2 et Final3 comportent des ensembles de composants supplémentaires et des variantes ; elles semblent liées à une zone ou un ensemble de zones de fin de jeu, mais ne sont pas un biome naturel.
+- Ne pas les classer comme montagne, jungle ou désert sans isoler un composant particulier.
+
+### Épilogue
+`ExteriorEpilogo.png` a été ouverte. C'est une planche extérieure composite comprenant des bâtiments/structures, objets, végétation et éléments décoratifs, avec quelques composants visuellement dorés/jaunes qui peuvent relever d'une zone scénarisée ou cérémonielle. Le nom et la planche ne suffisent pas à déterminer leur fonction exacte. Réserve d'environnement scénarisé, pas un biome.
+
+### Conclusion de ce lot
+- La réserve grottes est enrichie de quatre planches Pokémon Z.
+- Les familles ExteriorRaro, ExteriorFinal et ExteriorEpilogo sont documentées comme collections extérieures spéciales/composites.
+- Aucun nouveau biome naturel n'est ajouté aux cinq biomes retenus.
+- L'affectation finale des objets individuels attendra leur extraction visuelle depuis les planches et les décisions de scénario.
