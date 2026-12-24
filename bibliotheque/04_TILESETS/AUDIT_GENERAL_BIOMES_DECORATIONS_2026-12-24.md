@@ -973,3 +973,14 @@ Avec `Prueba.png`, `ExteriorVerano.png` est la seconde piste prioritaire pour un
 Filtrage de `assets/pokemon-z/IMPORT_MANIFEST.json` sur `assets/pokemon-z/world/Tilesets/` : **49 PNG confirmés**. Répartition : 27 extérieurs saisonniers/spéciaux, 15 intérieurs `InteriorZ*`, 4 grottes `Cueva1-4`, 1 atlas sous-marin `Submarino.png` et 2 atlas spéciaux `ArmaDefinitiva.png` / `ArmaDefinitiva2.png`. Les deux derniers étaient absents du précédent résumé des familles et sont maintenant enregistrés comme réserve spéciale à inspecter, sans attribution fonctionnelle.
 
 Le manifeste indique une largeur de 256 px pour la quasi-totalité des atlas et des hauteurs pouvant dépasser 30 000 px ; `Prueba.png` mesure 256 × 10 000 px et `Submarino.png` 288 × 2 868 px. Ce sont des métadonnées du manifeste, pas une validation visuelle du contenu. Le relevé de façades de `Prueba.png` reste général : aucun nombre de bâtiments distincts ni aucune fonction de gare, hôtel, mairie, musée, laboratoire, centre de soins ou phare n'est confirmé par cette réconciliation.
+
+
+## Chaîne d'import et données de configuration des tilesets Pokémon Z — 24/12/2026
+
+Le workflow d'import utilise `extract_selected_assets.py` pour valider les images et enregistrer dimensions, format, mode et chemin source dans le manifeste visuel. Les répertoires source `Graphics/Tilesets`, `Autotiles`, `Panoramas` et `Fogs` sont classés dans le bucket `world`, ce qui explique leur destination `assets/pokemon-z/world/Tilesets/`.
+
+Le manifeste visuel confirme les dimensions des candidats prioritaires : `Prueba.png` 256 × 10 000 px (554 003 octets) ; `ExteriorVerano.png` 256 × 15 433 px (781 771 octets), `ExteriorVerano2.png` 256 × 19 070 px (847 308 octets), `ExteriorVerano3.png` 256 × 15 722 px (798 376 octets) ; `ArmaDefinitiva.png` et `ArmaDefinitiva2.png` 256 × 20 162 px (512 357 et 743 605 octets). Ces métadonnées ne constituent pas une identification visuelle.
+
+Le manifeste des données source conserve aussi `Data/Tilesets.rxdata` (1 813 808 octets, SHA-256 `09ddfb707bc1381ba857957020d06ce757ad422a60e4391600b0fa82dcff34e0`) et `Data/TilesetsTemp.rxdata` (1 476 304 octets, SHA-256 `b085e3b1419bd83009233ae7c5a61560afbf9c339dc4c5ea2925e2d20040fc2d`). Le processus actuel les conserve bruts et ne les désérialise pas. Ils sont donc des sources potentielles de configuration/association des atlas, mais aucune donnée interne n'est interprétée ni utilisée pour assigner des fonctions de bâtiments.
+
+La chaîne d'import et la conservation des sources sont confirmées ; l'inspection visuelle fine de `Prueba.png`, `ExteriorVerano*` et des atlas `ArmaDefinitiva*` reste à poursuivre à partir de découpes réellement lisibles.
