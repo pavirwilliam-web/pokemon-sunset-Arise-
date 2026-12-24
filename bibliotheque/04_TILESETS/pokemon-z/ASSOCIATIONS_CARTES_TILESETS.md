@@ -344,3 +344,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 190 | Escena | 16 | `InteriorZ5.png` |
 
 **Note de lecture :** les fichiers Map171–Map190 ont tous fourni un champ `@tileset_id` lisible. Les IDs 16 et 17 sont identifiés dans la table source des tilesets comme `InteriorZ5.png` et `ExteriorPrimavera4.png`. Les noms de cartes sont reproduits tels qu'extraits de `MapInfos.rxdata`, y compris les caractères mal encodés.
+
+
+## Extension du relevé — cartes 191 à 210
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 191 | Laboratorio | 16 | `InteriorZ5.png` |
+| 192 | BastiÃ³n PokÃ©mon | 16 | `InteriorZ5.png` |
+| 193 | Carruaje | 16 | `InteriorZ5.png` |
+| 194 | Cueva Psique | 2 | `InteriorZ1.png` |
+| 195 | Afueras de Cromlech | 1 | `ExteriorPrimavera.png` |
+| 196 | Pueblo AcrÃ­lico | 13 | `ExteriorPrimavera2.png` |
+| 197 | Casa de Entrenamiento | 13 | `ExteriorPrimavera2.png` |
+| 198 | Molino Fresco | 3 | `Cueva1.png` |
+| 199 | Gran Hotel Luminalia | 3 | `Cueva1.png` |
+| 200 | Academia Novarte | 3 | `Cueva1.png` |
+| 201 | Carruaje 2 | 3 | `Cueva1.png` |
+| 202 | GalerÃ­a de Arte | 16 | `InteriorZ5.png` |
+| 203 | Ruta 25 | 16 | `InteriorZ5.png` |
+| 204 | Pueblo AcrÃ­lico | 16 | `InteriorZ5.png` |
+| 205 | Huerto VÃ¡nitas | 14 | `ExteriorPrimavera3.png` |
+| 206 | Ruta 18 | 16 | `InteriorZ5.png` |
+| 207 | Gran Hotel Luminalia | 18 | `InteriorZMalvo.png` |
+| 208 | Ruta 8 Oeste | 18 | `InteriorZMalvo.png` |
+| 209 | PrisiÃ³n del Olvido | 18 | `InteriorZMalvo.png` |
+| 210 | Bosque Errante | 2 | `InteriorZ1.png` |
+
+**Note de lecture :** les 20 fichiers Map191–Map210 ont fourni un champ `@tileset_id` interprétable. L'ID 18 correspond à `InteriorZMalvo.png`, identifié dans la table source `Tilesets.rxdata`. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`, sans correction des caractères mal encodés.
