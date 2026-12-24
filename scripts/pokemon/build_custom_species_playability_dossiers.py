@@ -235,11 +235,73 @@ for name in PARADOX_NAMES:
         "tm_compatibility":"item_move_mapping_extracted" if tm_items else "tutor_moves_preserved; CT_item_mapping_pending"
       }
     })
+# Jubilee entries are a separate source category and are not automatically selected as playable species.
+jubilee_names=sorted(
+    name for name,records in species_index.items()
+    if any(norm(x["attributes"].get("real_category"))=="JUBILEE" for x in records)
+)
+reunion_jubilee=[]
+for name in jubilee_names:
+    records=species_index.get(name,[])
+    chosen=next((x for x in records if str(x["attributes"].get("form",0)) in ("0","None")),records[0] if records else None)
+    a=chosen["attributes"] if chosen else {}
+    ab_keys=a.get("abilities",[]) or []
+    learnset={k:a.get(k) for k in ["moves","level_up_moves","egg_moves","compatible_moves","tutor_moves","machine_moves","tm_moves"] if k in a}
+    related_moves=[]
+    for k,v in learnset.items():
+        for token in (v if isinstance(v,list) else []):
+            mk=str(token[-1]) if isinstance(token,(list,tuple)) and token else str(token)
+            if mk:
+                related_moves.append({"source_field":k,"entry":token,"move":mk,"definition":move_by_key.get(mk) or move_by_key.get(norm(mk))})
+    tutor_keys=set(a.get("tutor_moves") or [])
+    tm_items=[]
+    for item in item_records:
+        ia=item["attributes"]
+        item_id=str(ia.get("id") or "")
+        move_id=str(ia.get("move") or ia.get("move_id") or ia.get("machine_move") or "")
+        if move_id and move_id in tutor_keys and item_id.upper().startswith("TM") and item_id[2:].isdigit():
+            tm_items.append({"item_id":item_id,"name":str(ia.get("real_name") or ""),"move":move_id,"source_path":item["path"]})
+    level_keys=sorted({str(x[-1]) for x in (a.get("moves") or []) if isinstance(x,(list,tuple)) and x})
+    custom_move_candidates=[{"move":k,"definition":move_by_key.get(k) or move_by_key.get(norm(k))} for k in level_keys if MOVE_ALIASES.get(norm(k),norm(k)) not in official_move_ids]
+    reunion_jubilee.append({
+      "internal_name":name,"display_name":a.get("real_name"),"source_category":a.get("real_category"),
+      "source":"Re:Union DX species.dat / moves.dat / abilities.dat / types.dat / pokemon.ebdx",
+      "source_record_path":chosen["path"] if chosen else None,
+      "forms":[{"form":x["attributes"].get("form"),"form_id":x["attributes"].get("id"),"form_name":x["attributes"].get("real_form_name")} for x in records],
+      "types":a.get("types"),"base_stats":a.get("base_stats") or a.get("baseStats") or a.get("stats"),
+      "playability_metadata":{
+        "ev_yield":a.get("evs"),"base_experience":a.get("base_exp"),"growth_rate":a.get("growth_rate"),
+        "gender_ratio":a.get("gender_ratio"),"catch_rate":a.get("catch_rate"),"friendship":a.get("happiness"),
+        "egg_groups":a.get("egg_groups"),"hatch_steps":a.get("hatch_steps"),"height":a.get("height"),"weight":a.get("weight"),
+        "color":a.get("color"),"shape":a.get("shape"),"habitat":a.get("habitat"),"generation":a.get("generation"),
+        "category":a.get("real_category"),"pokedex_entry":a.get("real_pokedex_entry"),
+        "wild_held_items":{"common":a.get("wild_item_common"),"uncommon":a.get("wild_item_uncommon"),"rare":a.get("wild_item_rare")},
+        "incense":a.get("incense"),"offspring":a.get("offspring")
+      },
+      "abilities":[{"id":x,"definition":ability_by_key.get(str(x)) or ability_by_key.get(norm(x))} for x in ab_keys],
+      "hidden_abilities":a.get("hidden_abilities",[]),
+      "learnset_fields":learnset,"resolved_move_references":related_moves,
+      "custom_move_candidates":custom_move_candidates,"machine_compatibility_items":tm_items,
+      "ebdx_records":ebdx_index.get(name,[]),"raw_species_attributes":a,
+      "coverage":{
+        "species_record":"extracted" if chosen else "missing",
+        "capture_growth_breeding":"extracted" if all(a.get(k) is not None for k in ["growth_rate","catch_rate","gender_ratio","egg_groups","hatch_steps"]) else "partial",
+        "ev_yield":"extracted" if a.get("evs") is not None else "missing",
+        "pokedex_metadata":"extracted" if a.get("real_pokedex_entry") else "missing",
+        "types":"extracted" if a.get("types") else "missing",
+        "base_stats":"extracted" if (a.get("base_stats") or a.get("baseStats") or a.get("stats")) else "requires_field_mapping",
+        "abilities":"extracted" if ab_keys else "missing",
+        "learnset":"extracted" if learnset else "requires_field_mapping",
+        "signature_move_effects":"requires_move_script_validation",
+        "tm_compatibility":"item_move_mapping_extracted" if tm_items else "tutor_moves_preserved; CT_item_mapping_pending"
+      }
+    })
+
 payload={
  "title":"Pokémon Sunset Arise — dossier de jouabilité des espèces originales",
- "scope":{"pokemon_z_count":len(z_species),"reunion_paradox_count":len(reunion),"total":len(z_species)+len(reunion),"gigantamax":"explicitly excluded"},
+ "scope":{"pokemon_z_count":len(z_species),"reunion_paradox_count":len(reunion),"reunion_jubilee_review_candidates":len(reunion_jubilee),"total_playability_dossiers":len(z_species)+len(reunion),"gigantamax":"explicitly excluded"},
  "method":"Extraction statique des PBS/catalogues Pokémon Z et des données Ruby Marshal Re:Union DX décodées sans exécuter le jeu. Les descriptions ne sont pas considérées comme preuve de l'effet exécuté.",
- "pokemon_z":z_species,"reunion_paradoxes":reunion,"reunion_tm_item_catalog":[{"path":x["path"],"attributes":x["attributes"]} for x in item_records if str(x["attributes"].get("id","")).upper().startswith("TM") and str(x["attributes"].get("id",""))[2:].isdigit()],
+ "pokemon_z":z_species,"reunion_paradoxes":reunion,"reunion_jubilee_review_candidates":reunion_jubilee,"reunion_tm_item_catalog":[{"path":x["path"],"attributes":x["attributes"]} for x in item_records if str(x["attributes"].get("id","")).upper().startswith("TM") and str(x["attributes"].get("id",""))[2:].isdigit()],
  "limitations":[
   "Les métadonnées de capture, croissance, élevage, EV, expérience, dimensions, habitat, entrées Pokédex et objets tenus sont maintenant extraites lorsque les sources les fournissent.",
   "Les effets des capacités et talents personnalisés doivent être confirmés dans les scripts de combat et callbacks.",
@@ -252,6 +314,7 @@ payload={
 lines=["# Dossiers de jouabilité — 28 espèces personnalisées","",
 f"- Pokémon Z : **{len(z_species)}/17 fiches produites**",
 f"- Paradoxes Re:Union DX : **{len(reunion)}/11 fiches produites**",
+f"- Entrées Re:Union classées Jubilee et conservées séparément : **{len(reunion_jubilee)}**",
 "- Gigamax : **exclu**",
 f"- Métadonnées capture/croissance/élevage/EV/Pokédex : **{sum(1 for x in z_species+reunion if x['coverage'].get('capture_growth_breeding')=='extracted' and x['coverage'].get('ev_yield')=='extracted' and x['coverage'].get('pokedex_metadata')=='extracted')}/28 espèces complètes dans les sources**",
 f"- Origines évolutives Pokémon Z documentées : **{sum(1 for x in z_species if x.get('evolves_from'))}/17**",
@@ -272,7 +335,15 @@ for x in reunion:
     meta=x["playability_metadata"]
     custom=", ".join(m.get("move","?") for m in x.get("custom_move_candidates",[])) or "—"
     lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join(x['types'] or [])} | {'oui' if x['base_stats'] else 'à mapper'} | {len(x['abilities'])+len(x['raw_species_attributes'].get('hidden_abilities',[]))} | {len(x['raw_species_attributes'].get('moves') or [])} | {len(x['machine_compatibility_items'])} | {custom} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {meta.get('growth_rate') or '—'} | {', '.join(meta.get('egg_groups') or []) or '—'} |")
-lines += ["","> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.","","## Contenu complet des fiches JSON",
+lines += ["","## Re:Union DX — entrées Jubilee à examiner séparément","",
+"| ID interne | Nom source | Types | Stats | Talents | Formes | Capture source | État données |",
+"|---|---|---|---|---:|---|---:|---|"]
+for x in reunion_jubilee:
+    meta=x["playability_metadata"]
+    stat_status="oui" if x["base_stats"] else "à mapper"
+    form_names=", ".join(str(f.get("form_name") or f.get("form_id") or f.get("form")) for f in x["forms"]) or "—"
+    lines.append(f"| {x['internal_name']} | {x['display_name'] or '—'} | {'/'.join(x['types'] or [])} | {stat_status} | {len(x['abilities'])+len(x['hidden_abilities'])} | {form_names} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {x['coverage']['species_record']} |")
+lines += ["","> Ces entrées restent un lot de revue : leur présence dans la catégorie source Jubilee ne suffit pas à les sélectionner comme espèces/formes jouables de Sunset Arise.","","> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.","","## Contenu complet des fiches JSON",
 "",
 "- Statistiques de base, types, talents normaux/cachés et descriptions source.",
 "- Capacités par niveau avec niveau d'apprentissage et définitions : type, catégorie, puissance, précision, PP, cible, priorité, chance d'effet, flags, code de fonction et description.",
