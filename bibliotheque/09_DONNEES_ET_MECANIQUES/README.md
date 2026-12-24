@@ -19,3 +19,10 @@ Les sources de données déjà conservées dans cette catégorie ont été compa
 - Les 507 cartes Pokémon Z et les fichiers de support, ainsi que les six fichiers cartographiques Re:Union DX, sont référencés dans `05_CARTES/INDEX_SOURCES_CARTOGRAPHIQUES.csv` ; aucune seconde copie n'a été créée.
 
 Les fichiers restent bruts et non exécutés. Cette vérification confirme leur présence et leur identité, pas leur conversion ni leur compatibilité avec le futur moteur.
+
+## Notices de provenance archivées
+
+- `fichiers/pokemon-z-source-data/README_SOURCE.md` reprend la notice des données PBS/Data Pokémon Z.
+- `fichiers/reunion-dx/DATA_README.md` et `fichiers/reunion-dx/DATA_IMPORT_MANIFEST.json` conservent la notice et le manifeste d'import des données Re:Union DX.
+
+Ces notices et manifestes complètent les fichiers bruts déjà présents ; aucun binaire de données n'a été dupliqué.
