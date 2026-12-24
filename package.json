@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "phaser": "^3.90.0"
+    "phaser": "^3.90.0",
+    "@pkmn/sim": "0.11.3"
   },
   "devDependencies": {
     "typescript": "^5.8.3",
