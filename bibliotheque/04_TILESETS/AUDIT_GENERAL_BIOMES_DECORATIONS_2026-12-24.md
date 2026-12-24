@@ -483,3 +483,21 @@ Les planches `ExteriorFinal1.png`, `ExteriorFinal2.png` et `ExteriorFinal3.png` 
 - Les familles ExteriorRaro, ExteriorFinal et ExteriorEpilogo sont documentées comme collections extérieures spéciales/composites.
 - Aucun nouveau biome naturel n'est ajouté aux cinq biomes retenus.
 - L'affectation finale des objets individuels attendra leur extraction visuelle depuis les planches et les décisions de scénario.
+
+
+## Inspection des variantes Aux et de la famille ArmaDefinitiva
+
+### Variantes Aux des extérieurs finaux
+- `ExteriorFinal1Aux.png` : planche très proche de `ExteriorFinal1.png`, avec composants extérieurs et objets similaires ; à conserver comme variante complémentaire, sans compter comme un nouveau biome.
+- `ExteriorFinal3Aux.png` : planche proche de `ExteriorFinal3.png`, avec de nombreuses ressources communes et quelques variations de composants/palettes. À considérer comme variante technique/complémentaire.
+
+Les suffixes Aux signalent des planches auxiliaires ou complémentaires, mais le rôle précis de chaque différence devra être confirmé si les composants sont extraits. Les sources ne doivent pas être fusionnées ni supprimées.
+
+### Famille ArmaDefinitiva
+Les planches `ArmaDefinitiva.png` et `ArmaDefinitiva2.png` ont été inspectées.
+- Elles contiennent des ensembles de structures et éléments architecturaux/techniques, avec des formes géométriques, panneaux, machines/équipements, barrières et objets de décor.
+- Plusieurs éléments évoquent une installation scénarisée ou un complexe spécial ; ce n'est pas un biome naturel.
+- Classement provisoire : **installations spéciales / environnement technologique scénarisé**, dans la réserve des thèmes spéciaux.
+
+### Réserve des environnements spéciaux
+La catégorie technologique/scénarisée comprend désormais les planches ArmaDefinitiva, les familles ExteriorFinal et les intérieurs techniques déjà repérés. Elles ne sont pas à verser automatiquement dans les cinq biomes naturels retenus.
