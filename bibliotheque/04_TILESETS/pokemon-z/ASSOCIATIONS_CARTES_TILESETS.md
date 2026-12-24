@@ -568,3 +568,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 350 | Pantano Profano | 3 | `Cueva1.png` |
 
 **Note de lecture :** les 20 fichiers Map331–Map350 ont livré un champ `@tileset_id` interprétable. L'ID 31 apparaît pour la première fois (carte 345). Les IDs 25 à 31 restent sans nom d'atlas confirmé; les associations déjà établies pour les IDs 1, 2 et 3 sont reprises. Les noms de cartes sont conservés tels qu'extraits de `MapInfos.rxdata`.
+
+
+## Extension du relevé — cartes 351 à 370
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 351 | Centro PokÃ©mon | 3 | `Cueva1.png` |
+| 352 | TransiciÃ³n | 16 | `InteriorZ5.png` |
+| 353 | Manantial Profundo | 32 | À confirmer dans la table source |
+| 354 | Ruta 11 | 36 | À confirmer dans la table source |
+| 355 | Casa | 32 | À confirmer dans la table source |
+| 356 | Bosque Errante | 32 | À confirmer dans la table source |
+| 357 | Escena 2 | 2 | `InteriorZ1.png` |
+| 358 | Cueva LÃ³brega | 33 | À confirmer dans la table source |
+| 359 | Casa | 33 | À confirmer dans la table source |
+| 360 | Centro PokÃ©mon | 33 | À confirmer dans la table source |
+| 361 | Ilusiones 1 | 35 | À confirmer dans la table source |
+| 362 | Chateau Lanto | 35 | À confirmer dans la table source |
+| 363 | Ruta 17 | 2 | `InteriorZ1.png` |
+| 364 | Ruta 23 | 2 | `InteriorZ1.png` |
+| 365 | Pueblo Lienzo | 32 | À confirmer dans la table source |
+| 366 | Bosque Ladera | 32 | À confirmer dans la table source |
+| 367 | CafÃ© Soleil | 32 | À confirmer dans la table source |
+| 368 | Casa | 32 | À confirmer dans la table source |
+| 369 | Ilusiones 2 | 32 | À confirmer dans la table source |
+| 370 | Chateau Lanto | 32 | À confirmer dans la table source |
+
+**Note de lecture :** les 20 fichiers Map351–Map370 ont livré un champ `@tileset_id` interprétable. Nouveaux IDs rencontrés : 32, 33, 35 et 36. Les IDs 2, 3 et 16 sont associés à des atlas déjà identifiés. Les IDs 32, 33, 35 et 36 restent sans nom d'atlas confirmé; les noms des cartes sont conservés tels qu'extraits de `MapInfos.rxdata`.
