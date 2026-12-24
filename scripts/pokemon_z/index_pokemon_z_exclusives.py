@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Index only Pokémon Z original species; keep official species out and avoid binary duplication."""
 from __future__ import annotations
-import csv, hashlib, json, re
+import csv, hashlib, json, re, shutil
 from pathlib import Path
 
 ROOT = Path(".")
@@ -10,6 +10,10 @@ METADATA = ROOT / "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-sour
 OFFICIAL_CSV = ROOT / "work/pokeapi/pokemon_species.csv"
 BATTLERS = ROOT / "assets/pokemon-z/pokemon/battlers"
 LIBRARY_BATTLERS = ROOT / "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers"
+ICONS = ROOT / "assets/pokemon-z/items/Icons"
+FOOTPRINTS = ICONS / "Footprints"
+LIBRARY_ICONS = ROOT / "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons"
+ICON_MANIFEST = ROOT / "bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
 OUT = ROOT / "bibliotheque/01_POKEMON"
 DATA_OUT = ROOT / "bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z"
 EXPECTED = {
@@ -31,6 +35,10 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+def icon_files_for(species_id: int) -> list[Path]:
+    pattern = re.compile(rf"^icon{species_id}(?:s)?(?:_[0-9]+)?\.png$", re.IGNORECASE)
+    return sorted([p for p in ICONS.iterdir() if p.is_file() and pattern.fullmatch(p.name)], key=lambda p: p.name.lower())
 
 def parse_pbs(path: Path) -> list[dict]:
     entries, current = [], None
@@ -87,7 +95,8 @@ observed = {entry["id"]: entry["fields"].get("InternalName", "") for entry in cu
 if observed != EXPECTED:
     raise SystemExit("Custom Pokémon Z roster changed; expected review required. Observed: " + json.dumps(observed, ensure_ascii=False, sort_keys=True))
 
-species_rows, file_rows = [], []
+species_rows, file_rows, icon_manifest_rows = [], [], []
+LIBRARY_ICONS.mkdir(parents=True, exist_ok=True)
 for entry in custom:
     sid = entry["id"]
     fields = entry["fields"]
@@ -103,6 +112,35 @@ for entry in custom:
         "front_shiny": any(not x["back"] and x["shiny"] for x in suffixes),
         "back_shiny": any(x["back"] and x["shiny"] for x in suffixes),
     }
+    icon_files = icon_files_for(sid)
+    icon_normal = [p for p in icon_files if re.fullmatch(rf"icon{sid}(?:_[0-9]+)?\.png", p.name, re.IGNORECASE)]
+    icon_shiny = [p for p in icon_files if re.fullmatch(rf"icon{sid}s(?:_[0-9]+)?\.png", p.name, re.IGNORECASE)]
+    for icon_path in icon_files:
+        library_icon = LIBRARY_ICONS / icon_path.name
+        source_hash = sha256(icon_path)
+        if library_icon.exists() and sha256(library_icon) != source_hash:
+            raise SystemExit(f"Refusing to overwrite mismatched Pokémon Z icon: {library_icon}")
+        if not library_icon.exists():
+            shutil.copy2(icon_path, library_icon)
+        if sha256(library_icon) != source_hash:
+            raise SystemExit(f"Icon copy verification failed: {library_icon}")
+        icon_manifest_rows.append({
+            "pokemon_z_id": sid, "internal_name": internal,
+            "source_path": icon_path.as_posix(), "destination_path": library_icon.as_posix(),
+            "size_bytes": icon_path.stat().st_size, "sha256": source_hash,
+            "library_copy_status": "matching"
+        })
+    footprint_path = FOOTPRINTS / f"footprint{sid:03d}.png"
+    follower_roots = [ROOT / "assets/pokemon-z", ROOT / "assets/reunion-dx/library/Graphics/Characters"]
+    follower_files = []
+    for follower_root in follower_roots:
+        if follower_root.exists():
+            follower_files.extend(
+                q for q in follower_root.rglob("*")
+                if q.is_file() and q.suffix.lower() == ".png"
+                and any("follower" in part.lower() or "overworld" in part.lower() for part in q.parts)
+                and normalize(q.stem) == normalize(internal)
+            )
     form_names = [x.strip() for x in fields.get("FormNames", "").split(",") if x.strip()]
     extra_variants = sorted({n for x in suffixes for n in x["extra_variant_numbers"]})
     species_files = []
@@ -134,8 +172,24 @@ for entry in custom:
         "missing_battler_categories": [k for k, v in categories.items() if not v],
         "extra_variant_numbers_unclassified": extra_variants,
         "battler_assets": species_files,
+        "pc_icon_file_count": len(icon_files),
+        "pc_icon_files": [p.name for p in icon_files],
+        "pc_icon_coverage": {"normal": bool(icon_normal), "shiny": bool(icon_shiny)},
+        "pc_icon_library_copy_status": "matching" if len(icon_files) == len([x for x in icon_manifest_rows if x["pokemon_z_id"] == sid]) else "missing_or_mismatch",
+        "footprint_file": footprint_path.as_posix() if footprint_path.is_file() else None,
+        "overworld_follower_files": [p.as_posix() for p in follower_files],
         "pbs_data": fields,
     })
+
+icon_manifest = {
+    "title": "Pokémon Z — icônes PC des espèces originales",
+    "source_root": ICONS.as_posix(),
+    "destination_root": LIBRARY_ICONS.as_posix(),
+    "file_count": len(icon_manifest_rows),
+    "all_library_copies_match": all(x["library_copy_status"] == "matching" for x in icon_manifest_rows),
+    "files": icon_manifest_rows,
+}
+ICON_MANIFEST.write_text(json.dumps(icon_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 # Identify the six playable protagonist definitions and filename candidates across existing asset packs.
 metadata_lines = METADATA.read_text(encoding="utf-8-sig").replace("\r", "").splitlines()
@@ -194,7 +248,15 @@ payload = {
     "non_species_auxiliary_excluded": [{"id": x["id"], "name": x["fields"].get("Name"), "internal_name": x["fields"].get("InternalName"), "battler_files": missingno_files} for x in missingno],
     "protagonists": protagonists,
     "battler_files_indexed": len(file_rows),
-    "all_library_copies_match": all(x["library_copy_status"] == "matching" for x in file_rows),
+    "all_library_battler_copies_match": all(x["library_copy_status"] == "matching" for x in file_rows),
+    "pc_icon_files_imported": len(icon_manifest_rows),
+    "all_library_icon_copies_match": all(x["library_copy_status"] == "matching" for x in icon_manifest_rows),
+    "custom_species_pc_icon_coverage": {
+        "normal": sum(1 for x in species_rows if x["pc_icon_coverage"]["normal"]),
+        "shiny": sum(1 for x in species_rows if x["pc_icon_coverage"]["shiny"]),
+    },
+    "custom_species_footprints_found": sum(1 for x in species_rows if x["footprint_file"]),
+    "custom_species_overworld_followers_found": sum(1 for x in species_rows if x["overworld_follower_files"]),
     "notes": [
         "Only PBS entries whose internal names do not match the official PokeAPI species reference are included as original Pokémon Z species.",
         "Nidoran female/male internal-name aliases are normalized and excluded as official species.",
@@ -222,6 +284,11 @@ lines = [
     f"- Entrées PBS Pokémon analysées : **{len(entries)}**",
     f"- Espèces originales/exclusives identifiées : **{len(species_rows)}**",
     f"- Fichiers battlers associés : **{len(file_rows)}**",
+    f"- Icônes PC normales : **{sum(1 for x in species_rows if x['pc_icon_coverage']['normal'])}/17**",
+    f"- Icônes PC shiny : **{sum(1 for x in species_rows if x['pc_icon_coverage']['shiny'])}/17**",
+    f"- Icônes copiées et vérifiées dans la bibliothèque centrale : **{len(icon_manifest_rows)}/{len(icon_manifest_rows)}**",
+    f"- Empreintes identifiées : **{sum(1 for x in species_rows if x['footprint_file'])}/17**",
+    f"- Sprites overworld/suiveurs identifiés : **{sum(1 for x in species_rows if x['overworld_follower_files'])}/17**",
     f"- Copies bibliothèque vérifiées : **{sum(x['library_copy_status'] == 'matching' for x in file_rows)}/{len(file_rows)}**",
     f"- Espèces officielles exclues : **{len(official_matches := [x for x in entries if ALIASES.get(normalize(x['fields'].get('InternalName','')), normalize(x['fields'].get('InternalName',''))) in official_names])}**",
     f"- Missingno exclu comme ressource auxiliaire : **{len(missingno_files)} fichier(s)**",
@@ -256,7 +323,7 @@ lines += [
     "- Les espèces officielles, dont Nidoran femelle/mâle et les espèces officielles de Paldea, sont exclues de cet index.",
     "- Missingno reste une ressource auxiliaire et n'est pas déclaré comme espèce originale.",
     "",
-    "Les fichiers binaires restent à leurs emplacements existants : aucun doublon n'est créé. Le manifeste JSON et le CSV servent d'index canonique pour les ressources Pokémon Z originales.",
+    "Les battlers restent à leurs emplacements existants. Les icônes PC correspondantes sont copiées à l'identique dans la bibliothèque centrale ; le manifeste POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json consigne leurs SHA-256. Les empreintes et suiveurs absents restent à rechercher.",
 ]
 (OUT / "POKEMON_Z_EXCLUSIVES_INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(f"Indexed {len(species_rows)} original Pokémon Z species and {len(file_rows)} battler files.")
