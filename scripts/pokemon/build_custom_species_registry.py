@@ -191,7 +191,8 @@ lines=[
  f"- Pokémon Paradoxe ReUnion : **{summary['counts']['reunion_paradox_species']}**",
  f"- Total des espèces personnalisées listées : **{summary['counts']['total_custom_species']}**",
  f"- Pokémon Z : **{summary['counts']['pokemon_z_species_with_evolution_origin']}/17** ont une origine évolutive officielle (**{summary['counts']['pokemon_z_evolution_relationships']} relations**).",
- f"- Pokémon Z : **{summary['counts']['pokemon_z_full_battle_sets']}/17** séries de combat complètes ; icônes PC normales **{summary['counts']['pokemon_z_pc_icon_normal']}/17**, shiny **{summary['counts']['pokemon_z_pc_icon_shiny']}/17** ; empreintes **{summary['counts']['pokemon_z_footprints']}/17**, overworld **{summary['counts']['pokemon_z_overworld_species']}/17**.",
+ f"- Pokémon Z : **{summary['counts']['pokemon_z_full_battle_sets']}/17** séries de combat complètes ; icônes PC normales **{summary['counts']['pokemon_z_pc_icon_normal']}/17**, shiny **{summary['counts']['pokemon_z_pc_icon_shiny']}/17** ; empreintes **{summary['counts']['pokemon_z_footprints']}/17**, overworld validé **{summary['counts']['pokemon_z_overworld_species']}/17**.",
+ f"- Candidats overworld Pokémon Z : **{summary['counts']['pokemon_z_overworld_candidate_files']} fichiers** sur **{summary['counts']['pokemon_z_overworld_candidate_species']} espèces**, mapping à confirmer.",
  f"- Paradoxes ReUnion : **{summary['counts']['reunion_paradox_full_battle_sets']}/11** séries de combat complètes ; icônes PC normales **{summary['counts']['reunion_paradox_pc_icon_normal']}/11**, shiny **{summary['counts']['reunion_paradox_pc_icon_shiny']}/11** ; overworld normal + shiny **{summary['counts']['reunion_paradox_overworld_species']}/11**.",
  f"- Copies des fichiers graphiques Paradoxe déjà classés dans la bibliothèque : **{summary['counts']['reunion_paradox_verified_asset_files']}/{summary['counts']['reunion_paradox_total_asset_files']}** vérifiées par comparaison des SHA-256.",
  "",
@@ -209,8 +210,19 @@ lines += [
  "## Candidats overworld Pokémon Z",
  "",
  "Les sprites Graphics/Characters sont conservés séparément comme candidats tant que leur correspondance de forme n’est pas confirmée.",
+ ""
+]
+candidate_count=0
+for x in registry:
+ if x["source_game"]!="Pokemon Z": continue
+ for candidate in x.get("overworld_character_candidates",[]):
+  candidate_count+=1
+  lines.append(f"- {x['display_name']} ({x.get('pokemon_z_id')}) — {candidate['filename']} — {candidate.get('library_status','status à vérifier')} — mapping de forme non confirmé.")
+if candidate_count==0:
+ lines.append("- Aucun fichier Graphics/Characters Pokémon extrait pour le moment.")
+lines += [
  "",
-
+ "## Couverture des espèces Pokémon Z",
  "",
  "| Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Empreinte | Overworld |",
  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
