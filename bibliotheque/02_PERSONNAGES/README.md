@@ -36,3 +36,12 @@ Les dossiers Re:Union DX `Graphics/Characters/Followers` et `Followers shiny` so
 Le sous-dossier source Graphics/Characters contient 1 461 fichiers directs hors followers : 990 ont été importés dans ce lot Personnages, et 471 restent conservés dans assets/reunion-dx/library/Graphics/Characters/ sans copie automatique. Ce reliquat mélange plusieurs types de sprites et styles ; il devra être sélectionné visuellement avant un éventuel import, afin de ne pas réintroduire des personnages de qualité ou de style non retenus.
 
 Le relevé transversal est disponible dans [REUNION_DX_GRAPHICS_SOURCE_COVERAGE_2026-12-24.md](../11_DOCUMENTATION/REUNION_DX_GRAPHICS_SOURCE_COVERAGE_2026-12-24.md).
+
+
+## Complément Re:Union DX — Graphics/Characters
+
+Le contrôle transversal a identifié **378 chemins PNG** à la racine de `assets/reunion-dx/library/Graphics/Characters/` qui n'étaient pas encore représentés dans les catégories 01_POKEMON et 02_PERSONNAGES. Ils ont été importés sans modification dans `fichiers/reunion-dx/Graphics/Characters/`, en conservant les noms source.
+
+- [Manifeste du complément](REUNION_DX_CHARACTERS_COMPLEMENT_IMPORT_MANIFEST.json) : 378 chemins, 334 blobs uniques, SHA Git et tailles.
+- Les sous-dossiers `Followers`, `Followers shiny`, `MSteps` et `Shadows` étaient déjà couverts ; ils n'ont pas été copiés une seconde fois.
+- Vérification après import : 1 380 fichiers dans le dossier Characters de destination ; les 378 entrées du manifeste correspondent toutes à leur SHA Git attendu.
