@@ -5203,3 +5203,49 @@ Source : snapshot local référencé par `third_party/pokemon-showdown/SOURCE_MA
 - Ne pas transformer les scores de la section §11.50 ni les filtres du calculateur en règle propriétaire sans source ou décision explicite.
 
 **Limites :** analyse statique documentaire du snapshot épinglé ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.89 — Effets secondaires des coups : filtrage, chances, Sheer Force et effets déclenchés à l'impact (tranche 57)
+
+### A. Périmètre et sources
+
+Cette tranche approfondit le sous-système des effets secondaires des mouvements offensifs et le distingue des effets d'aptitude déclenchés lors d'un coup dommageable. Elle complète §11.88 sans réécrire les immunités de statut primaire, les terrains ou Safeguard.
+
+- **Run & Bun 1.07 :** transcriptions de la matrice B5, notamment §11.13 et §11.50, et registre des rencontres. Ces sources attestent des prédicats ciblés (Fake Out et Shield Dust) ainsi que de sets portant Serene Grace, Sheer Force, Poison Touch ou King's Rock ; elles ne constituent pas un scoring complet de ces effets.
+- **Référence mécanique :** snapshot Pokémon Showdown Gen 9 épinglé fffbaec21d70695badea6bdf6b6c2d2747c56954, fichiers sim/battle-actions.ts, sim/battle.ts, data/abilities.ts, data/items.ts et data/moves.ts.
+
+### B. Pipeline des effets secondaires déclarés par le mouvement
+
+1. Les données de mouvement peuvent déclarer des effets secondaires ciblés (statut, volatile, baisse de stage, etc.) et/ou des effets secondaires personnels. Dans BattleActions.moveHit, le moteur exécute les effets de coup, puis les self-drops, puis le traitement des effets secondaires déclarés ; ces étapes ne sont pas interchangeables.
+2. Pour chaque cible encore valide, secondaries appelle d'abord runEvent('ModifySecondaries', ...) sur une copie de la liste. Les filtres d'aptitude/objet modifient donc la liste avant le tirage aléatoire.
+3. Le moteur effectue ensuite un tirage par effet secondaire restant et par cible. Un effet sans champ chance est appliqué sans ce tirage conditionnel ; sinon le résultat du tirage est comparé à la chance déclarée. Les effets ne doivent pas être réduits à une probabilité globale unique lorsque plusieurs secondaires coexistent.
+4. **Shield Dust** et **Covert Cloak** filtrent les secondaires en conservant les entrées marquées self. Ils empêchent donc les effets secondaires dirigés contre le porteur, mais ne neutralisent pas automatiquement les boosts/effets personnels de l'attaquant. Shield Dust porte le flag breakable ; Covert Cloak est un objet, pas une capacité contournable par Mold Breaker.
+5. **Serene Grace** double les chances non nulles des secondaires du mouvement et la chance de move.self au stade onModifyMove. C'est une modification des chances, pas une garantie d'application ni une suppression des filtres de la cible. Les capacités de statut primaire et les protections de côté restent des contrôles distincts.
+
+### C. Sheer Force : trois conséquences distinctes
+
+- Si le mouvement comporte des secondaires et n'est pas déjà marqué hasSheerForceBoost, Sheer Force retire move.secondaries, retire aussi move.self et marque le mouvement hasSheerForce.
+- Le mouvement marqué reçoit le multiplicateur de puissance codé 5325/4096 (environ +30 %).
+- Le moteur expose suppressingSecondaries() et saute alors les hooks AfterMoveSecondary / AfterMoveSecondarySelf dans les chemins concernés. Il ne faut donc pas assimiler Sheer Force à une suppression générale de tous les événements déclenchés par dégâts : les handlers d'aptitude situés sur d'autres événements, tels que onSourceDamagingHit, doivent être analysés séparément.
+
+### D. Effets ressemblants, mais hors du tableau standard des secondaires
+
+1. **King's Rock et Razor Fang** ajoutent chacun un secondaire de flinch à 10 % aux mouvements non-Status, sauf si un flinch est déjà présent. Une fois ajouté à move.secondaries, cet effet passe par le pipeline ModifySecondaries et peut être filtré par Shield Dust / Covert Cloak. Il ne s'agit pas d'un bonus de score IA établi.
+2. **Poison Touch** n'est explicitement pas un secondaire de mouvement : son handler onSourceDamagingHit vérifie d'abord Shield Dust et Covert Cloak, exige le contact, puis tente un poison avec une chance de 30 %.
+3. **Toxic Chain** est également un effet onSourceDamagingHit, pas une entrée move.secondaries. Il vérifie explicitement Shield Dust / Covert Cloak puis tente le poison grave avec une chance de 30 % ; le handler consulté ne pose pas le test de contact de Poison Touch.
+4. Il serait donc incorrect de modéliser ces deux aptitudes comme de simples secondaires ajoutés au mouvement, ou de supposer que Serene Grace double leurs chances : leurs handlers utilisent un tirage propre et ne passent pas par le tableau ModifySecondaries.
+
+### E. Ce que les sources IA Run & Bun établissent — et n'établissent pas
+
+- Le guide transcrit donne un cas de filtrage explicite : **Fake Out +9** au premier tour de présence de l'IA si la cible n'a ni Shield Dust ni Inner Focus (§11.13). C'est un prédicat de sélection propre à Fake Out, pas une règle universelle pour tous les effets secondaires.
+- Le registre de rencontres atteste des sets avec Serene Grace (notamment Meloetta et Shaymin-Sky), Sheer Force (notamment Camerupt-Mega, Landorus et Nidoking), Poison Touch et des objets King's Rock. La présence dans un set ne prouve pas le scoring, le choix de l'attaque ni une simulation de chance secondaire.
+- Aucun barème Run & Bun vérifiable n'est établi ici pour Serene Grace, Sheer Force, Shield Dust hors cas Fake Out, Covert Cloak, King's Rock, Razor Fang, Poison Touch ou Toxic Chain : **UNKNOWN / SOURCE SILENT** pour leur valorisation tactique générale. Ne pas dériver un score du rating d'aptitude Showdown ni du fonctionnement moteur.
+
+### F. Contrat fonctionnel proposé, non adopté
+
+- Représenter séparément MoveSecondaryDefinition, SecondaryTargetFilter, SecondaryChanceModifier, SecondaryRollAndApplication, AfterMoveSecondaryHook et OnDamagingHitAbilityEffect.
+- Conserver, pour chaque effet, sa provenance (mouvement, aptitude ou objet), sa cible (adversaire, allié, utilisateur), sa chance avant/après modificateur et la raison d'un filtrage.
+- Évaluer la valeur tactique à partir de la probabilité d'application réellement admissible, sans confondre probabilité de toucher, probabilité du secondaire et utilité de l'effet.
+- Ne pas appliquer Serene Grace à Poison Touch/Toxic Chain sans règle source ; ne pas faire de Shield Dust/Covert Cloak une immunité à tous les événements post-dégâts ; ne pas transformer Sheer Force en annulation globale de tous les effets d'aptitude.
+
+**Limites :** analyse statique du snapshot épinglé et confrontation documentaire Run & Bun ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
