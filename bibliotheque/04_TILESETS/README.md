@@ -21,3 +21,5 @@ Le lot importé comprend 149 fichiers Pokémon Z, 154 Battlebacks Re:Union DX ho
 
 - [Index complémentaire des 18 autotiles Re:Union DX manquants de l'index initial](REUNION_DX_AUTOTILES_COMPLEMENT_18_FICHIERS.csv) — rapprochement effectué avec les 213 fichiers présents.
 - [Réserve transversale des grottes et cavernes](environnements/grottes/README.md) — catégorie documentaire, pas un biome ajouté au jeu.
+
+- [Audit général des biomes, saisons et environnements de réserve](AUDIT_GENERAL_BIOMES_DECORATIONS_2026-12-24.md) — inclut désormais les familles printemps, été, sous-marin et extérieur spécial de Pokémon Z.
