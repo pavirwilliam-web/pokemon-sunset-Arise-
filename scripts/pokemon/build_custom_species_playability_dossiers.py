@@ -45,6 +45,35 @@ def listcsv(s): return [x.strip() for x in str(s or "").split(",") if x.strip()]
 def stats(s):
     vals=[int(x) for x in str(s or "").split(",") if x.strip().isdigit()]
     return dict(zip(STAT_NAMES,vals)) if len(vals)==6 else {"raw":s,"status":"unparsed"}
+def int_or_none(value):
+    try:return int(value)
+    except (TypeError,ValueError):return None
+def float_or_none(value):
+    try:return float(value)
+    except (TypeError,ValueError):return None
+def z_metadata(p):
+    ev=listcsv(p.get("EffortPoints"))
+    ev_values=[int(x) for x in ev if x.isdigit()]
+    ev_stats=["HP","Attack","Defense","Speed","Special Attack","Special Defense"]
+    return {
+      "growth_rate":p.get("GrowthRate"),
+      "base_experience":int_or_none(p.get("BaseEXP")),
+      "ev_yield":dict(zip(ev_stats,ev_values)) if len(ev_values)==6 else {"raw":p.get("EffortPoints"),"status":"unparsed"},
+      "catch_rate":int_or_none(p.get("Rareness")),
+      "friendship":int_or_none(p.get("Happiness")),
+      "gender_ratio":p.get("GenderRate"),
+      "egg_groups":listcsv(p.get("Compatibility")),
+      "hatch_steps":int_or_none(p.get("StepsToHatch")),
+      "height_m":float_or_none(p.get("Height")),
+      "weight_kg":float_or_none(p.get("Weight")),
+      "color":p.get("Color"),"habitat":p.get("Habitat"),
+      "category":p.get("Kind"),"pokedex_entry":p.get("Pokedex"),
+      "wild_held_items":{
+        "common":p.get("WildItemCommon"),"uncommon":p.get("WildItemUncommon"),"rare":p.get("WildItemRare")
+      },
+      "evolution_source":p.get("Evolutions"),
+      "forms_source":p.get("FormNames")
+    }
 def move_detail(key,move_map):
     return move_map.get(key,{"key":key,"status":"move_definition_missing"})
 def ability_detail(key,ability_map):
@@ -84,7 +113,7 @@ for name in Z_NAMES:
       "internal_name":name,"display_name":p.get("Name"),"source":"Pokémon Z PBS + central extracted catalogues",
       "source_record_id":entry["id"] if entry else None,
       "types":[p.get("Type1"),p.get("Type2")] if p else [],
-      "base_stats":stats(p.get("BaseStats")),
+      "base_stats":stats(p.get("BaseStats")),"playability_metadata":z_metadata(p),
       "abilities":[ability_detail(x,ability_map) for x in regular],
       "hidden_abilities":[ability_detail(x,ability_map) for x in hidden],
       "level_up_moves":[{"level":x.get("level"),"move":x.get("move"),"definition":move_detail(x.get("move"),move_map)} for x in level],
@@ -99,6 +128,9 @@ for name in Z_NAMES:
       "source_fields":p,
       "coverage":{
        "types":"extracted" if p.get("Type1") else "missing",
+       "capture_growth_breeding":"extracted" if all(p.get(k) for k in ["GrowthRate","Rareness","GenderRate","Compatibility","StepsToHatch"]) else "partial",
+       "ev_yield":"extracted" if len(listcsv(p.get("EffortPoints")))==6 else "missing",
+       "pokedex_metadata":"extracted" if p.get("Pokedex") else "missing",
        "base_stats":"extracted" if len(str(p.get("BaseStats","")).split(","))==6 else "missing",
        "abilities":"extracted" if regular else "missing",
        "level_up_moves":"extracted" if level else "missing",
@@ -163,6 +195,15 @@ for name in PARADOX_NAMES:
       "internal_name":name,"display_name":a.get("real_name"),"source":"Re:Union DX species.dat / moves.dat / abilities.dat / types.dat / pokemon.ebdx",
       "source_record_path":chosen["path"] if chosen else None,
       "types":a.get("types"),"base_stats":a.get("base_stats") or a.get("baseStats") or a.get("stats"),
+      "playability_metadata":{
+        "ev_yield":a.get("evs"),"base_experience":a.get("base_exp"),"growth_rate":a.get("growth_rate"),
+        "gender_ratio":a.get("gender_ratio"),"catch_rate":a.get("catch_rate"),"friendship":a.get("happiness"),
+        "egg_groups":a.get("egg_groups"),"hatch_steps":a.get("hatch_steps"),"height":a.get("height"),"weight":a.get("weight"),
+        "color":a.get("color"),"shape":a.get("shape"),"habitat":a.get("habitat"),"generation":a.get("generation"),
+        "category":a.get("real_category"),"pokedex_entry":a.get("real_pokedex_entry"),
+        "wild_held_items":{"common":a.get("wild_item_common"),"uncommon":a.get("wild_item_uncommon"),"rare":a.get("wild_item_rare")},
+        "incense":a.get("incense"),"offspring":a.get("offspring")
+      },
       "abilities":[{"id":x,"definition":ability_by_key.get(str(x)) or ability_by_key.get(norm(x))} for x in ab_keys],
       "evolutions":a.get("evolutions"),"forms":[{"form":x["attributes"].get("form"),"form_id":x["attributes"].get("id"),"form_name":x["attributes"].get("real_form_name")} for x in records],
       "pokedex_entry":a.get("real_pokedex_entry"),"learnset_fields":learnset,"resolved_move_references":related_moves,"custom_move_candidates":custom_move_candidates,"machine_compatibility_items":tm_items,
@@ -170,6 +211,9 @@ for name in PARADOX_NAMES:
       "raw_species_attributes":a,
       "coverage":{
         "species_record":"extracted" if chosen else "missing",
+        "capture_growth_breeding":"extracted" if all(a.get(k) is not None for k in ["growth_rate","catch_rate","gender_ratio","egg_groups","hatch_steps"]) else "partial",
+        "ev_yield":"extracted" if a.get("evs") is not None else "missing",
+        "pokedex_metadata":"extracted" if a.get("real_pokedex_entry") else "missing",
         "types":"extracted" if a.get("types") else "missing",
         "base_stats":"extracted" if (a.get("base_stats") or a.get("baseStats") or a.get("stats")) else "requires_field_mapping",
         "abilities":"extracted" if ab_keys else "missing",
@@ -184,6 +228,7 @@ payload={
  "method":"Extraction statique des PBS/catalogues Pokémon Z et des données Ruby Marshal Re:Union DX décodées sans exécuter le jeu. Les descriptions ne sont pas considérées comme preuve de l'effet exécuté.",
  "pokemon_z":z_species,"reunion_paradoxes":reunion,"reunion_tm_item_catalog":[{"path":x["path"],"attributes":x["attributes"]} for x in item_records if str(x["attributes"].get("id","")).upper().startswith("TM") and str(x["attributes"].get("id",""))[2:].isdigit()],
  "limitations":[
+  "Les métadonnées de capture, croissance, élevage, EV, expérience, dimensions, habitat, entrées Pokédex et objets tenus sont maintenant extraites lorsque les sources les fournissent.",
   "Les effets des capacités et talents personnalisés doivent être confirmés dans les scripts de combat et callbacks.",
   "Les champs Ruby Marshal Re:Union sont conservés bruts si leur structure exacte reste à mapper.",
   "Les CT compatibles sont listées comme capacités machine-compatibles; la correspondance numéro/objet CT doit être rapprochée de l'inventaire d'objets.",
@@ -203,7 +248,12 @@ lines += ["","## Paradoxes Re:Union DX — champs extraits / à mapper","",
 "| Espèce | Types | Stats de base | Talents | Apprentissage | Particularités |","|---|---|---|---|---|---|"]
 for x in reunion:
     lines.append(f"| {x['display_name'] or x['internal_name']} | {x['types'] or 'à mapper'} | {'extraites' if x['base_stats'] else 'à mapper'} | {len(x['abilities'])} | {'données brutes conservées' if x['learnset_fields'] else 'à mapper'} | EBDX: {'présent' if x['ebdx_records'] else 'à vérifier'} |")
-lines += ["","## Contrôles restant à effectuer","",
+lines += ["","## Métadonnées nécessaires au fonctionnement Pokémon",
+"",
+"- Les fiches JSON incluent maintenant, quand la source les fournit : croissance, expérience de base, rendement EV, taux de capture, amitié, ratio de genre, groupes d'œufs, pas d'éclosion, taille, poids, couleur, habitat, catégorie, entrée Pokédex et objets tenus.",
+"- Les valeurs absentes restent explicitement nulles ou signalées comme partielles ; aucune valeur standard n'est injectée.",
+"",
+"## Contrôles restant à effectuer","",
 "- Relier les identifiants de talents et capacités aux définitions exactes, puis inspecter les scripts/callbacks qui implémentent leurs effets.",
 "- Confirmer quelles capacités personnalisées sont réellement signature (et non simplement rares ou exclusives dans le learnset).",
 "- Mapper les compatibilités de CT vers les objets/numéros de CT et conserver les éventuelles CT personnalisées.",
