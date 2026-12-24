@@ -349,10 +349,6 @@ lines += [
     "",
     "Ces fichiers proviennent de l’archive source et sont classés comme candidats overworld. Leur correspondance exacte avec les formes PBS n’est pas encore confirmée ; ils ne sont pas comptés comme overworld validé.",
     "",
-
-    "",
-    "Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dresseurs et la majorité de leurs animations de déplacement ont été retrouvés dans l'extraction Pokémon Z v2.19 ; seuls les fichiers de plongée référencés restent absents.",
-    "",
 ]
 for species in species_rows:
     if species["overworld_character_candidates"]:
@@ -360,7 +356,13 @@ for species in species_rows:
             lines.append(f"- {species['name']} ({species['pokemon_z_id']}) — {candidate['filename']} — {candidate['library_status']} — mapping de forme non confirmé.")
 if not any(x["overworld_character_candidates"] for x in species_rows):
     lines.append("- Aucun fichier Characters Pokémon n'a encore été extrait.")
-lines += ["", "## Protagonistes et animations de déplacement", ""]
+lines += [
+    "",
+    "## Protagonistes et animations de déplacement",
+    "",
+    "Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dresseurs et la majorité de leurs animations de déplacement ont été retrouvés dans l'extraction Pokémon Z v2.19 ; seuls les fichiers de plongée référencés restent absents.",
+    "",
+]
 for x in protagonists:
     found_assets = [a["stem"] for a in x["referenced_assets"] if a["found_in_current_pokemon_z_import"]]
     missing_assets = [a["stem"] for a in x["referenced_assets"] if not a["found_in_current_pokemon_z_import"]]
