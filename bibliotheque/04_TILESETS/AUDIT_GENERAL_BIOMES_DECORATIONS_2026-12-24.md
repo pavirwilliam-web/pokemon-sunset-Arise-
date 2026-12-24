@@ -926,3 +926,14 @@ La réserve urbaine n'ajoute pas un nouveau biome principal et ne remplace pas l
 - Limite : atlas très denses. Aucun rôle précis (gare, hôtel, centre de soins, mairie, musée ou laboratoire) ne doit être attribué à une planche entière sans isoler les sous-ensembles et vérifier leur contexte.
 - Classement : réserve d'intérieurs et d'équipements architecturaux, à rattacher plus tard aux bâtiments appropriés. Les besoins fonctionnels restent à auditer individuellement ; la compatibilité artistique n'est pas validée.
 - Index : `bibliotheque/04_TILESETS/environnements/urbain/README.md`.
+
+
+## Contrôle complémentaire des bâtiments fonctionnels — 24/12/2026
+
+Le contrôle de l'arborescence de la branche `main` confirme la présence de `assets/pokemon-z/world/Tilesets/` et de ses atlas intérieurs et extérieurs. En revanche, les références Re:Union DX consignées précédemment (`tileset_maisons_centres_boutiques.png`, `tileset_ville_*.png`, `tileset_ville__route_carmin_sur_mer.png`) ne sont pas retrouvées sous le chemin documentaire `assets/reunion-dx/library/Graphics/Tilesets/` dans l'arborescence actuelle. Les relevés visuels antérieurs sont conservés, mais leur disponibilité physique dans la branche active doit être réconciliée avec les manifests ou archives sources.
+
+Le dossier Pokémon Z contient 15 atlas d'intérieur et plusieurs familles d'extérieurs (`ExteriorPrimavera*`, `ExteriorVerano*`, `ExteriorOtono*`, `ExteriorInvierno*`, `ExteriorFinal*`, `ExteriorEpilogo.png`, `ExteriorExtranjero.png`, `ExteriorRaro*`, `Intro.png`, `Prueba.png`) ainsi que quatre atlas de grottes. Les extérieurs sont des candidats à l'inspection, mais leurs noms ne suffisent pas à identifier des bâtiments fonctionnels précis.
+
+À ce stade, aucun atlas ne permet de confirmer individuellement une gare, un hôtel, une mairie, un musée, un laboratoire complet ou un phare. Des éléments de Centre Pokémon avaient été relevés dans l'ancien atlas composite Re:Union DX, mais ils ne sont pas encore isolés et le fichier correspondant n'est pas retrouvé dans l'arborescence actuelle. Les machines et équipements visibles dans les intérieurs Pokémon Z restent génériques tant que leur contexte n'est pas établi.
+
+Voir l'index détaillé : `environnements/urbain/README.md`. Cette absence de confirmation n'est pas une preuve d'absence dans les archives d'origine.
