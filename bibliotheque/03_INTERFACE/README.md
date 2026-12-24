@@ -4,6 +4,10 @@
 
 **Pokémon Royal est désormais la source principale de l'interface utilisateur du jeu.** Cette règle remplace les anciennes décisions qui plaçaient Galar/Montblanc ou Pokémon Z en tête de la sélection.
 
+## Décision définitive de sélection pour la composition de l'interface
+
+**L'interface de Pokémon Royal est l'interface retenue comme base de composition de l'interface de Pokémon Sunset Arise.** C'est donc à partir des ressources graphiques et composants UI de Pokémon Royal que l'interface du jeu doit être composée. Galar/Montblanc et les ressources UI de Pokémon Z ne sont pas des bases alternatives à mélanger librement : elles restent des réserves secondaires, utilisables uniquement pour compléter un élément nécessaire qui serait absent de Pokémon Royal, après vérification et classement. Cette décision concerne la sélection de la source graphique ; elle ne signifie pas que les écrans ont déjà été assemblés, adaptés ou intégrés au moteur.
+
 - [Inventaire des ressources Pokémon Royal](INVENTAIRE_POKEMON_ROYAL.md) — extraction, familles, chemins canoniques et exclusions.
 - [Décision de migration Pokémon Royal](DECISION_MIGRATION_INTERFACE_POKEMON_ROYAL.md) — périmètre retenu et règles de classement.
 - [Triage sémantique Royal](TRIAGE_SEMANTIQUE_POKEMON_ROYAL.md) — premier classement par familles.
