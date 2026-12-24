@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { checkGen9Simulator } from "./core/battle/simulator-check";
+import { MobileControls } from "./input/mobile-controls";
 import "./style.css";
 
 class BootstrapScene extends Phaser.Scene {
@@ -12,6 +13,9 @@ class BootstrapScene extends Phaser.Scene {
     const status = simulator.bulbasaurAvailable && simulator.tackleAvailable
       ? `Moteur Gen ${simulator.generation} chargé`
       : "Moteur de combat indisponible";
+
+    // The scene owns the shared touch/keyboard input layer.
+    new MobileControls(this);
 
     const title = this.add
       .text(this.scale.width / 2, this.scale.height / 2 - 18, "Pokémon Sunset Arise", {
