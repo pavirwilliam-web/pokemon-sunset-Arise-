@@ -110,3 +110,53 @@ Les IDs 49 et 50 sont des entrées vides dans le tableau de configuration et ne 
 3. Contrôler les autres fichiers de configuration et les éventuelles références d'images pour comprendre le statut de `Prueba.png`.
 4. Examiner `TilesetsTemp.rxdata` séparément : sa structure est différente et son rôle n'est pas encore établi.
 5. Ne pas attribuer de fonction architecturale précise aux atlas sur la seule base de leur nom ou de la carte qui les utilise.
+
+
+## Extension du relevé — cartes 021 à 060
+
+Les cartes 021 à 060 ont également été lues individuellement. Les noms viennent de `MapInfos.rxdata`; les IDs viennent du champ `@tileset_id` de chaque fichier de carte.
+
+| Carte | Nom | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 021 | Bastión Pokémon | 2 | `InteriorZ1.png` |
+| 022 | Cuartel Mosquetero | 2 | `InteriorZ1.png` |
+| 023 | Ruta 3 | 1 | `ExteriorPrimavera.png` |
+| 024 | Pueblo Acrílico | 1 | `ExteriorPrimavera.png` |
+| 025 | Pueblo Acrílico | 2 | `InteriorZ1.png` |
+| 026 | Hospicio Acrílico | 2 | `InteriorZ1.png` |
+| 027 | Ruta 4 | 1 | `ExteriorPrimavera.png` |
+| 028 | Bosque Ladera | 1 | `ExteriorPrimavera.png` |
+| 029 | Pueblo Collage | 1 | `ExteriorPrimavera.png` |
+| 030 | Centro Pokémon | 2 | `InteriorZ1.png` |
+| 031 | Aserradero | 2 | `InteriorZ1.png` |
+| 032 | Bosque Errante | 32 | `ExteriorPrimavera5.png` |
+| 033 | Transición | 2 | `InteriorZ1.png` |
+| 034 | Casa | 2 | `InteriorZ1.png` |
+| 035 | Chateau Rosillon | 2 | `InteriorZ1.png` |
+| 036 | Chateau Rosillon | 4 | `ExteriorOtono.png` |
+| 037 | Chateau Rosillon | 2 | `InteriorZ1.png` |
+| 038 | Chateau Rosillon | 4 | `ExteriorOtono.png` |
+| 039 | Vieja Biblioteca | 4 | `ExteriorOtono.png` |
+| 040 | Vieja Biblioteca | 4 | `ExteriorOtono.png` |
+| 041 | Ruta 6 | 4 | `ExteriorOtono.png` |
+| 042 | Pueblo Profano | 4 | `ExteriorOtono.png` |
+| 043 | Pantano Profano | 4 | `ExteriorOtono.png` |
+| 044 | Pantano Profano | 4 | `ExteriorOtono.png` |
+| 045 | Cueva Lóbrega | 3 | `Cueva1.png` |
+| 046 | Bosque Ladera | 1 | `ExteriorPrimavera.png` |
+| 047 | Catacumbas Meridionales | 2 | `InteriorZ1.png` |
+| 048 | Guardería Pokémon | 2 | `InteriorZ1.png` |
+| 049 | Casa | 2 | `InteriorZ1.png` |
+| 050 | Casa | 2 | `InteriorZ1.png` |
+| 051 | Cueva Refulgente | 3 | `Cueva1.png` |
+| 052 | Ruta 2 | 1 | `ExteriorPrimavera.png` |
+| 053 | Ruta 3 | 1 | `ExteriorPrimavera.png` |
+| 054 | Cueva Grisalla | 3 | `Cueva1.png` |
+| 055 | Ruta 5 | 4 | `ExteriorOtono.png` |
+| 056 | Ruta 5 | 4 | `ExteriorOtono.png` |
+| 057 | Pantano Profano | 4 | `ExteriorOtono.png` |
+| 058 | Santuario de los Reyes | 4 | `ExteriorOtono.png` |
+| 059 | Ciudad Óleo | 4 | `ExteriorOtono.png` |
+| 060 | Centro Pokémon | 2 | `InteriorZ1.png` |
+
+**Constat à ce stade :** parmi les cartes 001 à 060, aucune ne référence les tilesets ID 5, 6 ou 8 (les trois entrées `Exterior Verano*`). En revanche, l'ID 4 (`ExteriorOtono.png`) et l'ID 32 (`ExteriorPrimavera5.png`) sont utilisés. Cette absence est limitée aux 60 premières cartes inspectées et ne permet pas de conclure pour l'ensemble des 507 cartes.
