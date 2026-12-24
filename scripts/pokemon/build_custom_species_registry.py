@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Build a single, source-traceable roster of Pokémon Z originals and ReUnion Paradox."""
+from __future__ import annotations
+import json, hashlib
+from pathlib import Path
+
+ROOT=Path(".")
+POKEZ=ROOT/"bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json"
+REUNION=ROOT/"bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.json"
+REUNION_MANIFEST=ROOT/"bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json"
+POKEZ_ICON_MANIFEST=ROOT/"bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
+OUT=ROOT/"bibliotheque/01_POKEMON"
+
+def load(p):
+    if not p.is_file(): raise SystemExit(f"Required input missing: {p}")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+def sha(path):
+    h=hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+    return h.hexdigest()
+
+z=load(POKEZ)
+r=load(REUNION)
+rm=load(REUNION_MANIFEST)
+zim=load(POKEZ_ICON_MANIFEST)
+registry=[]
+
+for s in z["original_exclusive_species"]:
+    pbs=s.get("pbs_data",{})
+    registry.append({
+      "canonical_id":s["internal_name"],
+      "display_name":s["name"],
+      "source_game":"Pokemon Z",
+      "classification":"original_species",
+      "types":s.get("types",[]),
+      "pokemon_z_id":s.get("pokemon_z_id"),
+      "forms_declared":s.get("form_names",[]),
+      "evolution_data":pbs.get("Evolutions",""),
+      "evolves_from":[],
+      "battle_sprites":s.get("battler_coverage",{}),
+      "battle_files":[{"source":x["source_path"],"library":x["library_copy_path"],"sha256":x["sha256"],"copy_status":x["library_copy_status"]} for x in s.get("battler_assets",[])],
+      "pc_icons":s.get("pc_icon_coverage",{}),
+      "pc_icon_files":s.get("pc_icon_files",[]),
+      "pc_icon_library_copy_status":s.get("pc_icon_library_copy_status"),
+      "footprint":s.get("footprint_file"),
+      "overworld_files":s.get("overworld_follower_files",[]),
+      "missing_battle_categories":s.get("missing_battler_categories",[]),
+      "missing_pc_icon_categories":[k for k,v in s.get("pc_icon_coverage",{}).items() if not v],
+      "forms_need_review":len(s.get("form_names",[]))>1,
+      "notes":[
+        "All four battle poses are not yet guaranteed; consult coverage fields.",
+        "No evolution relation is declared in the current PBS record." if not pbs.get("Evolutions") else "PBS evolution data is retained verbatim.",
+      ]
+    })
+
+candidate_by_name={x["internal_name"]:x for x in r.get("candidates",[])}
+species_by_name={x["internal_name"]:x for x in r.get("paradox_custom_species",[])}
+manifest_files={x["source"]:x for x in rm.get("files",[])}
+for name in r.get("paradox_custom_species_names_union",[]):
+    c=candidate_by_name.get(name,{})
+    s=species_by_name.get(name,{})
+    files=[]
+    for source in c.get("asset_files",[]):
+        rel=source.removeprefix("assets/reunion-dx/library/Graphics/")
+        dest="bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/"+rel
+        entry=manifest_files.get(source)
+        path=ROOT/dest
+        exists=path.is_file()
+        actual_sha=sha(path) if exists else None
+        expected_sha=entry.get("sha") if entry else None
+        files.append({"source":source,"library":dest,"exists":exists,"sha1_expected":expected_sha,"sha1_actual":actual_sha,"copy_matches":bool(exists and expected_sha and actual_sha==expected_sha)})
+    registry.append({
+      "canonical_id":name,
+      "display_name":(s.get("display_name") or (c.get("display_names") or [name])[0]),
+      "source_game":"Pokemon ReUnion DX",
+      "classification":"paradox_species",
+      "classification_sources":{
+        "species_dat_category":s.get("category"),
+        "pokemon_ebdx_paradox_tag":name in r.get("paradox_names_from_ebdx",[])
+      },
+      "types":s.get("types") or ((c.get("types") or [""])[0].split("/") if c.get("types") else []),
+      "battle_sprites":{
+        "front_normal":c.get("battle_front_normal",False),
+        "back_normal":c.get("battle_back_normal",False),
+        "front_shiny":c.get("battle_front_shiny",False),
+        "back_shiny":c.get("battle_back_shiny",False)
+      },
+      "pc_icons":{"normal":c.get("pc_icon_normal",False),"shiny":c.get("pc_icon_shiny",False)},
+      "overworld":{"normal":c.get("overworld_normal",False),"shiny":c.get("overworld_shiny",False)},
+      "asset_files":files,
+      "central_library_files_verified":sum(x["copy_matches"] for x in files),
+      "central_library_files_total":len(files),
+      "evolutions":s.get("evolutions",[]),
+      "evolves_from":c.get("evolves_from",[]),
+      "missing_categories":[k for k,v in {
+        "battle_front_normal":c.get("battle_front_normal",False),
+        "battle_back_normal":c.get("battle_back_normal",False),
+        "battle_front_shiny":c.get("battle_front_shiny",False),
+        "battle_back_shiny":c.get("battle_back_shiny",False),
+        "pc_icon_normal":c.get("pc_icon_normal",False),
+        "pc_icon_shiny":c.get("pc_icon_shiny",False),
+        "overworld_normal":c.get("overworld_normal",False),
+        "overworld_shiny":c.get("overworld_shiny",False)
+      }.items() if not v],
+      "notes":["The classification includes the EBDX Paradox tag where species.dat category differs.","Gigantamax is excluded from the registry."]
+    })
+
+registry.sort(key=lambda x:(x["source_game"],x["canonical_id"]))
+summary={
+ "title":"Pokémon Sunset Arise — registre des espèces originales Pokémon Z et Paradoxe ReUnion",
+ "policy":{"gigantamax":"excluded","official_species":"not duplicated as new species","missing_assets":"reported, never fabricated","engine_integration":"not implied"},
+ "counts":{
+   "pokemon_z_original_species":sum(x["source_game"]=="Pokemon Z" for x in registry),
+   "reunion_paradox_species":sum(x["source_game"]=="Pokemon ReUnion DX" for x in registry),
+   "total_custom_species":len(registry),
+   "pokemon_z_species_with_missing_battle_sprites":sum(bool(x.get("missing_battle_categories")) for x in registry if x["source_game"]=="Pokemon Z"),
+   "reunion_paradox_with_missing_categories":sum(bool(x.get("missing_categories")) for x in registry if x["source_game"]=="Pokemon ReUnion DX")
+ },
+ "source_reports":[str(POKEZ),str(REUNION),str(REUNION_MANIFEST),str(POKEZ_ICON_MANIFEST)],
+ "species":registry
+}
+(OUT/"CUSTOM_POKEMON_SPECIES_REGISTRY.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+lines=[
+ "# Registre central — Pokémon originaux et Paradoxe",
+ "",
+ "- Gigamax : **exclu**.",
+ "- Les espèces officielles ne sont pas recréées comme nouvelles espèces.",
+ "- Les créations Pokémon Z et les Paradoxes ReUnion sont inclus séparément.",
+ "- Les ressources manquantes restent signalées ; aucune image n'est fabriquée.",
+ "",
+ f"- Pokémon originaux Pokémon Z : **{summary['counts']['pokemon_z_original_species']}**",
+ f"- Pokémon Paradoxe ReUnion : **{summary['counts']['reunion_paradox_species']}**",
+ f"- Total des espèces personnalisées listées : **{summary['counts']['total_custom_species']}**",
+ "",
+ "## Couverture des espèces Pokémon Z",
+ "",
+ "| Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Empreinte | Overworld |",
+ "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
+]
+for x in registry:
+ if x["source_game"]!="Pokemon Z": continue
+ b=x["battle_sprites"]; pc=x["pc_icons"]
+ yes=lambda v:"oui" if v else "non"
+ lines.append("| "+" | ".join([x["display_name"],yes(b.get("front_normal")),yes(b.get("back_normal")),yes(b.get("front_shiny")),yes(b.get("back_shiny")),yes(pc.get("normal")),yes(pc.get("shiny")),yes(bool(x.get("footprint"))),yes(bool(x.get("overworld_files")))])+" |")
+lines += [
+ "",
+ "## Couverture des Paradoxes ReUnion",
+ "",
+ "| Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Overworld | Overworld shiny | Copies centrales vérifiées |",
+ "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
+]
+for x in registry:
+ if x["source_game"]!="Pokemon ReUnion DX": continue
+ b=x["battle_sprites"]; pc=x["pc_icons"]; ow=x["overworld"]
+ yes=lambda v:"oui" if v else "non"
+ lines.append("| "+" | ".join([x["display_name"],yes(b.get("front_normal")),yes(b.get("back_normal")),yes(b.get("front_shiny")),yes(b.get("back_shiny")),yes(pc.get("normal")),yes(pc.get("shiny")),yes(ow.get("normal")),yes(ow.get("shiny")),f"{x['central_library_files_verified']}/{x['central_library_files_total']}"])+" |")
+lines += [
+ "",
+ "## À traiter ensuite",
+ "",
+ "- Les trois espèces Pokémon Z dont l'icône PC shiny est absente doivent être recherchées dans les autres sources autorisées.",
+ "- Sudrasil nécessite ses deux battlers shiny.",
+ "- Les 17 espèces Pokémon Z ont encore leurs empreintes et sprites overworld à rechercher dans les archives et packs compatibles.",
+ "- Cherrilier et Gourmaus ont plusieurs formes PBS : vérifier que chaque forme possède sa propre série de sprites ou une règle de réutilisation.",
+ "- Les créations Paradoxe ReUnion sans icône PC shiny ou sans overworld doivent être complétées à partir de ressources autorisées, si elles existent.",
+ "- Les chaînes d'évolution déclarées par les sources doivent être conservées ; aucune nouvelle relation n'est inventée.",
+ "",
+ "Ce registre documente les données et fichiers dans la bibliothèque. Il ne signifie pas que les espèces sont intégrées au moteur."
+]
+(OUT/"CUSTOM_POKEMON_SPECIES_REGISTRY.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+print("Built combined custom Pokémon registry:",summary["counts"])
