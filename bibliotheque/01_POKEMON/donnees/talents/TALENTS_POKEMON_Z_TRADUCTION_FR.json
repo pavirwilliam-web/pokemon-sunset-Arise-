@@ -1,0 +1,806 @@
+{
+  "title": "Talents des espèces originales Pokémon Z — version française",
+  "source": "PBS Pokémon Z, repris dans CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.json",
+  "species_count": 17,
+  "unique_ability_count": 39,
+  "entries": [
+    {
+      "species": "Cefireon",
+      "species_id": "CEFIREON",
+      "ability_id": "LIGHTNINGROD",
+      "name_source_es": "Pararrayos",
+      "name_fr": "Paratonnerre",
+      "description_source_es": "Es inmune a los ataques eléctricos y aumenta su Ataque Especial al recibir uno.",
+      "description_fr": "Immunise contre les attaques Électrik et augmente l'Attaque Spéciale lorsque le Pokémon est touché par l'une d'elles.",
+      "slot": "talent"
+    },
+    {
+      "species": "Cefireon",
+      "species_id": "CEFIREON",
+      "ability_id": "COMPOUNDEYES",
+      "name_source_es": "Ojocompuesto",
+      "name_fr": "Œil composé",
+      "description_source_es": "Sube la precisión un 30%. También aumenta la probabilidad de encontrar objetos en los Pokémon.",
+      "description_fr": "Augmente la précision de 30 %. La source indique également une hausse des chances de trouver des objets sur les Pokémon.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Maidible",
+      "species_id": "MAIDIBLE",
+      "ability_id": "HYPERCUTTER",
+      "name_source_es": "Corte Fuerte",
+      "name_fr": "Hyper Cutter",
+      "description_source_es": "Impide que le bajen en el ataque.",
+      "description_fr": "Empêche la baisse de l'Attaque.",
+      "slot": "talent"
+    },
+    {
+      "species": "Maidible",
+      "species_id": "MAIDIBLE",
+      "ability_id": "INTIMIDATE",
+      "name_source_es": "Intimidación",
+      "name_fr": "Intimidation",
+      "description_source_es": "Baja el ataque al rival.",
+      "description_fr": "Baisse l'Attaque de l'adversaire à l'arrivée du Pokémon.",
+      "slot": "talent"
+    },
+    {
+      "species": "Marolier",
+      "species_id": "MAROLIER",
+      "ability_id": "SHEERFORCE",
+      "name_source_es": "Potencia Bruta",
+      "name_fr": "Sans Limite",
+      "description_source_es": "Los ataques con efecto secundario hacen un 30% más de daño, pero pierden el efecto.",
+      "description_fr": "Les capacités ayant un effet secondaire infligent 30 % de dégâts supplémentaires, mais perdent cet effet secondaire.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Zippectre",
+      "species_id": "ZIPPECTRE",
+      "ability_id": "PRANKSTER",
+      "name_source_es": "Bromista",
+      "name_fr": "Farceur",
+      "description_source_es": "Hace que los ataques de efectos tengan prioridad.",
+      "description_fr": "Donne la priorité aux capacités de statut.",
+      "slot": "talent"
+    },
+    {
+      "species": "Zippectre",
+      "species_id": "ZIPPECTRE",
+      "ability_id": "FRISK",
+      "name_source_es": "Cacheo",
+      "name_fr": "Fouille",
+      "description_source_es": "Ve el objeto del oponente y aumenta probabilidad de encontrar objetos.",
+      "description_fr": "Révèle l'objet tenu par l'adversaire et augmente les chances de trouver des objets.",
+      "slot": "talent"
+    },
+    {
+      "species": "Zippectre",
+      "species_id": "ZIPPECTRE",
+      "ability_id": "CURSEDBODY",
+      "name_source_es": "Cuerpo Maldito",
+      "name_fr": "Corps Maudit",
+      "description_source_es": "Cuando recibe un ataque del enemigo, tiene un 30% de anulárselo durante 2-3 turnos.",
+      "description_fr": "Lorsqu'il reçoit une attaque adverse, le Pokémon a 30 % de chances de l'annuler pendant 2 à 3 tours.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Soundow",
+      "species_id": "SOUNDOW",
+      "ability_id": "TRIAGE",
+      "name_source_es": "Primer Auxilio",
+      "name_fr": "Prioguérison",
+      "description_source_es": "Los movimientos curativos tiene prioridad.",
+      "description_fr": "Les capacités de soin deviennent prioritaires.",
+      "slot": "talent"
+    },
+    {
+      "species": "Soundow",
+      "species_id": "SOUNDOW",
+      "ability_id": "REGENERATOR",
+      "name_source_es": "Regeneración",
+      "name_fr": "Régé-Force",
+      "description_source_es": "Recupera un PS cuando lo regresa a su PokéBall.",
+      "description_fr": "Restaure des PV lorsque le Pokémon est retiré du combat.",
+      "slot": "talent"
+    },
+    {
+      "species": "Soundow",
+      "species_id": "SOUNDOW",
+      "ability_id": "NORMALIZE",
+      "name_source_es": "Normalidad",
+      "name_fr": "Normalise",
+      "description_source_es": "Convierte los ataques en tipo Normal y los potencia un 50%.",
+      "description_fr": "Transforme les capacités en capacités de type Normal et les renforce de 50 %.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Cherrilier",
+      "species_id": "CHERRILIER",
+      "ability_id": "PEDANTE",
+      "name_source_es": "Pedante",
+      "name_fr": "Pédanterie",
+      "description_source_es": "Aumenta un 50% el daño de los ataques de tipo Psíquico.",
+      "description_fr": "Augmente de 50 % les dégâts infligés par les capacités de type Psy.",
+      "slot": "talent"
+    },
+    {
+      "species": "Cherrilier",
+      "species_id": "CHERRILIER",
+      "ability_id": "BERSERK",
+      "name_source_es": "Cólera",
+      "name_fr": "Berserk",
+      "description_source_es": "Al perder la mitad de los PS, aumenta el Ataque Especial.",
+      "description_fr": "Lorsque le Pokémon perd la moitié de ses PV, son Attaque Spéciale augmente.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Royaleon",
+      "species_id": "ROYALEON",
+      "ability_id": "REALEZA",
+      "name_source_es": "Realeza",
+      "name_fr": "Royauté",
+      "description_source_es": "Recibe bonus de daño del 50% atacando con todos los tipos y no solo con su tipo original.",
+      "description_fr": "Accorde un bonus de dégâts de 50 % aux capacités, quel que soit leur type.",
+      "slot": "talent"
+    },
+    {
+      "species": "Royaleon",
+      "species_id": "ROYALEON",
+      "ability_id": "FURCOAT",
+      "name_source_es": "Pelaje Recio",
+      "name_fr": "Toison Épaisse",
+      "description_source_es": "Aumenta la defensa ante ataques físicos.",
+      "description_fr": "Augmente la Défense contre les attaques physiques.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Gourmaus",
+      "species_id": "GOURMAUS",
+      "ability_id": "THICKFAT",
+      "name_source_es": "Sebo",
+      "name_fr": "Isograisse",
+      "description_source_es": "Reduce el daño recibido de los ataques de tipo fuego y hielo a la mitad.",
+      "description_fr": "Réduit de moitié les dégâts subis des capacités de type Feu et Glace.",
+      "slot": "talent"
+    },
+    {
+      "species": "Gourmaus",
+      "species_id": "GOURMAUS",
+      "ability_id": "GLUTTONY",
+      "name_source_es": "Gula",
+      "name_fr": "Gloutonnerie",
+      "description_source_es": "El PKMN poseedor utiliza la baya equipada antes de lo normal.",
+      "description_fr": "Permet au Pokémon d'utiliser sa Baie tenue plus tôt que normalement.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Halcombate",
+      "species_id": "HALCOMBATE",
+      "ability_id": "AERILATE",
+      "name_source_es": "Piel Celeste",
+      "name_fr": "Peau Céleste",
+      "description_source_es": "Cambia y potencia movs de tipo Normal en Volador.",
+      "description_fr": "Transforme les capacités de type Normal en capacités de type Vol et les renforce.",
+      "slot": "talent"
+    },
+    {
+      "species": "Halcombate",
+      "species_id": "HALCOMBATE",
+      "ability_id": "LIMBER",
+      "name_source_es": "Flexibilidad",
+      "name_fr": "Échauffement",
+      "description_source_es": "Evita quedar paralizado.",
+      "description_fr": "Empêche la paralysie.",
+      "slot": "talent"
+    },
+    {
+      "species": "Halcombate",
+      "species_id": "HALCOMBATE",
+      "ability_id": "MOLDBREAKER",
+      "name_source_es": "Rompemoldes",
+      "name_fr": "Brise Moule",
+      "description_source_es": "Anula la habilidad del rival si es defensiva.",
+      "description_fr": "Ignore les talents défensifs de l'adversaire.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Serdupla",
+      "species_id": "SERDUPLA",
+      "ability_id": "MERCILESS",
+      "name_source_es": "Ensañamiento",
+      "name_fr": "Cruauté",
+      "description_source_es": "Golpes críticos garantizados contra rivales envenenados.",
+      "description_fr": "Les attaques portées contre un adversaire empoisonné sont toujours des coups critiques.",
+      "slot": "talent"
+    },
+    {
+      "species": "Serdupla",
+      "species_id": "SERDUPLA",
+      "ability_id": "PARENTALBOND",
+      "name_source_es": "Amor Filial",
+      "name_fr": "Amour Filial",
+      "description_source_es": "Ataca dos veces, siendo el segundo ataque un poco más débil.",
+      "description_fr": "La capacité frappe deux fois ; la seconde frappe est moins puissante.",
+      "slot": "talent"
+    },
+    {
+      "species": "Serdupla",
+      "species_id": "SERDUPLA",
+      "ability_id": "SHEDSKIN",
+      "name_source_es": "Mudar",
+      "name_fr": "Mue",
+      "description_source_es": "Tiene un 30% de curarse un estado alterado al final de cada turno.",
+      "description_fr": "A 30 % de chances de soigner une altération de statut à la fin de chaque tour.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Zanghoul",
+      "species_id": "ZANGHOUL",
+      "ability_id": "IMMUNITY",
+      "name_source_es": "Inmunidad",
+      "name_fr": "Vaccin",
+      "description_source_es": "Evita ser envenenado.",
+      "description_fr": "Empêche l'empoisonnement.",
+      "slot": "talent"
+    },
+    {
+      "species": "Zanghoul",
+      "species_id": "ZANGHOUL",
+      "ability_id": "BRUTALIDAD",
+      "name_source_es": "Brutalidad",
+      "name_fr": "Brutalité",
+      "description_source_es": "Los ataques de contacto pueden aplicar Hemorragia (el objetivo tendrá el doble de prob. de recibir golpes críticos).",
+      "description_fr": "Les attaques de contact peuvent infliger Hémorragie. La cible a alors deux fois plus de chances de subir des coups critiques.",
+      "slot": "talent"
+    },
+    {
+      "species": "Zanghoul",
+      "species_id": "ZANGHOUL",
+      "ability_id": "TOXICBOOST",
+      "name_source_es": "Ímpetu Tóxico",
+      "name_fr": "Rage Poison",
+      "description_source_es": "Sube el Ataque un 50% si esta envenenado.",
+      "description_fr": "Augmente l'Attaque de 50 % lorsque le Pokémon est empoisonné.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Freyjynx",
+      "species_id": "FREYJYNX",
+      "ability_id": "VOZVALQUIRIA",
+      "name_source_es": "Voz de Valquiria",
+      "name_fr": "Voix de Valkyrie",
+      "description_source_es": "Los movs. de sonido pasan a ser de tipo Hielo y tienen un 30% de hacer retroceder.",
+      "description_fr": "Les capacités sonores deviennent de type Glace et ont 30 % de chances de faire reculer la cible.",
+      "slot": "talent"
+    },
+    {
+      "species": "Freyjynx",
+      "species_id": "FREYJYNX",
+      "ability_id": "DRYSKIN",
+      "name_source_es": "Piel Seca",
+      "name_fr": "Peau Sèche",
+      "description_source_es": "Los ataques de Agua le curan, pero recibe más daño de Fuego.",
+      "description_fr": "Les attaques Eau soignent le Pokémon, mais les attaques Feu lui infligent davantage de dégâts.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Fobeto",
+      "species_id": "FOBETO",
+      "ability_id": "GRANPESADILLA",
+      "name_source_es": "Gran Pesadilla",
+      "name_fr": "Grand Cauchemar",
+      "description_source_es": "Reduce 1/4 los PS del rival que esté dormido al final de cada turno.",
+      "description_fr": "Retire un quart des PV de chaque adversaire endormi à la fin de chaque tour.",
+      "slot": "talent"
+    },
+    {
+      "species": "Fobeto",
+      "species_id": "FOBETO",
+      "ability_id": "ESPANTO",
+      "name_source_es": "Espanto",
+      "name_fr": "Épouvante",
+      "description_source_es": "Espanta al rival y reduce su Atq.Especial.",
+      "description_fr": "Effraie l'adversaire et réduit son Attaque Spéciale.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Constellar",
+      "species_id": "CONSTELLAR",
+      "ability_id": "LEVITATE",
+      "name_source_es": "Levitación",
+      "name_fr": "Lévitation",
+      "description_source_es": "Inmunidad a los ataques de tipo tierra.",
+      "description_fr": "Immunise contre les attaques de type Sol.",
+      "slot": "talent"
+    },
+    {
+      "species": "Luvourne",
+      "species_id": "LUVOURNE",
+      "ability_id": "MULTISCALE",
+      "name_source_es": "Compensación",
+      "name_fr": "Multiécaille",
+      "description_source_es": "Reduce el daño cuando el PS está lleno.",
+      "description_fr": "Réduit les dégâts subis lorsque les PV du Pokémon sont au maximum.",
+      "slot": "talent"
+    },
+    {
+      "species": "Luvourne",
+      "species_id": "LUVOURNE",
+      "ability_id": "MARVELSCALE",
+      "name_source_es": "Escama Especial",
+      "name_fr": "Écaille Spéciale",
+      "description_source_es": "Sube la def. si sufre de cambio de estado.",
+      "description_fr": "Augmente la Défense lorsque le Pokémon souffre d'une altération de statut.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Marolier",
+      "species_id": "MAROLIER",
+      "ability_id": "ROCKHEAD",
+      "name_source_es": "Cabeza Roca",
+      "name_fr": "Tête de Roc",
+      "description_source_es": "Evita el daño al atacar con movimientos que dañan al usuario.",
+      "description_fr": "Empêche les dégâts de contrecoup infligés au Pokémon par ses propres capacités.",
+      "slot": "talent"
+    },
+    {
+      "species": "Marolier",
+      "species_id": "MAROLIER",
+      "ability_id": "BATTLEARMOR",
+      "name_source_es": "Armadura Batalla",
+      "name_fr": "Armurbaston",
+      "description_source_es": "Evita que le hagan golpes críticos.",
+      "description_fr": "Empêche de subir des coups critiques.",
+      "slot": "talent"
+    },
+    {
+      "species": "Sudrasil",
+      "species_id": "SUDRASIL",
+      "ability_id": "STURDY",
+      "name_source_es": "Robustez",
+      "name_fr": "Fermeté",
+      "description_source_es": "Este Pokémon no puede ser derrotado de un solo golpe.",
+      "description_fr": "Empêche le Pokémon d'être mis K.O. en un seul coup lorsqu'il a tous ses PV.",
+      "slot": "talent"
+    },
+    {
+      "species": "Sudrasil",
+      "species_id": "SUDRASIL",
+      "ability_id": "RECKLESS",
+      "name_source_es": "Audaz",
+      "name_fr": "Téméraire",
+      "description_source_es": "Sube el poder de los atq. que también dañan al propio usuario.",
+      "description_fr": "Augmente la puissance des capacités qui infligent aussi des dégâts à leur utilisateur.",
+      "slot": "talent"
+    },
+    {
+      "species": "Sudrasil",
+      "species_id": "SUDRASIL",
+      "ability_id": "GRASSYSURGE",
+      "name_source_es": "Herbogénesis",
+      "name_fr": "Créa-Herbe",
+      "description_source_es": "Crea un campo de hierba al entrar en combate durante 5 turnos.",
+      "description_fr": "Crée un Champ Herbu pendant cinq tours lorsque le Pokémon entre au combat.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Auretosk",
+      "species_id": "AURETOSK",
+      "ability_id": "AURADORADA",
+      "name_source_es": "Aura Dorada",
+      "name_fr": "Aura dorée",
+      "description_source_es": "Aumenta el daño de tipo Eléctrico un 30%.",
+      "description_fr": "Augmente de 30 % les dégâts des capacités de type Électrik.",
+      "slot": "talent"
+    }
+  ],
+  "assignments": [
+    {
+      "species": "Cefireon",
+      "species_id": "CEFIREON",
+      "ability_id": "LIGHTNINGROD",
+      "name_source_es": "Pararrayos",
+      "name_fr": "Paratonnerre",
+      "description_source_es": "Es inmune a los ataques eléctricos y aumenta su Ataque Especial al recibir uno.",
+      "description_fr": "Immunise contre les attaques Électrik et augmente l'Attaque Spéciale lorsque le Pokémon est touché par l'une d'elles.",
+      "slot": "talent"
+    },
+    {
+      "species": "Cefireon",
+      "species_id": "CEFIREON",
+      "ability_id": "COMPOUNDEYES",
+      "name_source_es": "Ojocompuesto",
+      "name_fr": "Œil composé",
+      "description_source_es": "Sube la precisión un 30%. También aumenta la probabilidad de encontrar objetos en los Pokémon.",
+      "description_fr": "Augmente la précision de 30 %. La source indique également une hausse des chances de trouver des objets sur les Pokémon.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Maidible",
+      "species_id": "MAIDIBLE",
+      "ability_id": "HYPERCUTTER",
+      "name_source_es": "Corte Fuerte",
+      "name_fr": "Hyper Cutter",
+      "description_source_es": "Impide que le bajen en el ataque.",
+      "description_fr": "Empêche la baisse de l'Attaque.",
+      "slot": "talent"
+    },
+    {
+      "species": "Maidible",
+      "species_id": "MAIDIBLE",
+      "ability_id": "INTIMIDATE",
+      "name_source_es": "Intimidación",
+      "name_fr": "Intimidation",
+      "description_source_es": "Baja el ataque al rival.",
+      "description_fr": "Baisse l'Attaque de l'adversaire à l'arrivée du Pokémon.",
+      "slot": "talent"
+    },
+    {
+      "species": "Maidible",
+      "species_id": "MAIDIBLE",
+      "ability_id": "SHEERFORCE",
+      "name_source_es": "Potencia Bruta",
+      "name_fr": "Sans Limite",
+      "description_source_es": "Los ataques con efecto secundario hacen un 30% más de daño, pero pierden el efecto.",
+      "description_fr": "Les capacités ayant un effet secondaire infligent 30 % de dégâts supplémentaires, mais perdent cet effet secondaire.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Zippectre",
+      "species_id": "ZIPPECTRE",
+      "ability_id": "PRANKSTER",
+      "name_source_es": "Bromista",
+      "name_fr": "Farceur",
+      "description_source_es": "Hace que los ataques de efectos tengan prioridad.",
+      "description_fr": "Donne la priorité aux capacités de statut.",
+      "slot": "talent"
+    },
+    {
+      "species": "Zippectre",
+      "species_id": "ZIPPECTRE",
+      "ability_id": "FRISK",
+      "name_source_es": "Cacheo",
+      "name_fr": "Fouille",
+      "description_source_es": "Ve el objeto del oponente y aumenta probabilidad de encontrar objetos.",
+      "description_fr": "Révèle l'objet tenu par l'adversaire et augmente les chances de trouver des objets.",
+      "slot": "talent"
+    },
+    {
+      "species": "Zippectre",
+      "species_id": "ZIPPECTRE",
+      "ability_id": "CURSEDBODY",
+      "name_source_es": "Cuerpo Maldito",
+      "name_fr": "Corps Maudit",
+      "description_source_es": "Cuando recibe un ataque del enemigo, tiene un 30% de anulárselo durante 2-3 turnos.",
+      "description_fr": "Lorsqu'il reçoit une attaque adverse, le Pokémon a 30 % de chances de l'annuler pendant 2 à 3 tours.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Soundow",
+      "species_id": "SOUNDOW",
+      "ability_id": "TRIAGE",
+      "name_source_es": "Primer Auxilio",
+      "name_fr": "Prioguérison",
+      "description_source_es": "Los movimientos curativos tiene prioridad.",
+      "description_fr": "Les capacités de soin deviennent prioritaires.",
+      "slot": "talent"
+    },
+    {
+      "species": "Soundow",
+      "species_id": "SOUNDOW",
+      "ability_id": "REGENERATOR",
+      "name_source_es": "Regeneración",
+      "name_fr": "Régé-Force",
+      "description_source_es": "Recupera un PS cuando lo regresa a su PokéBall.",
+      "description_fr": "Restaure des PV lorsque le Pokémon est retiré du combat.",
+      "slot": "talent"
+    },
+    {
+      "species": "Soundow",
+      "species_id": "SOUNDOW",
+      "ability_id": "NORMALIZE",
+      "name_source_es": "Normalidad",
+      "name_fr": "Normalise",
+      "description_source_es": "Convierte los ataques en tipo Normal y los potencia un 50%.",
+      "description_fr": "Transforme les capacités en capacités de type Normal et les renforce de 50 %.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Cherrilier",
+      "species_id": "CHERRILIER",
+      "ability_id": "PEDANTE",
+      "name_source_es": "Pedante",
+      "name_fr": "Pédanterie",
+      "description_source_es": "Aumenta un 50% el daño de los ataques de tipo Psíquico.",
+      "description_fr": "Augmente de 50 % les dégâts infligés par les capacités de type Psy.",
+      "slot": "talent"
+    },
+    {
+      "species": "Cherrilier",
+      "species_id": "CHERRILIER",
+      "ability_id": "BERSERK",
+      "name_source_es": "Cólera",
+      "name_fr": "Berserk",
+      "description_source_es": "Al perder la mitad de los PS, aumenta el Ataque Especial.",
+      "description_fr": "Lorsque le Pokémon perd la moitié de ses PV, son Attaque Spéciale augmente.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Royaleon",
+      "species_id": "ROYALEON",
+      "ability_id": "REALEZA",
+      "name_source_es": "Realeza",
+      "name_fr": "Royauté",
+      "description_source_es": "Recibe bonus de daño del 50% atacando con todos los tipos y no solo con su tipo original.",
+      "description_fr": "Accorde un bonus de dégâts de 50 % aux capacités, quel que soit leur type.",
+      "slot": "talent"
+    },
+    {
+      "species": "Royaleon",
+      "species_id": "ROYALEON",
+      "ability_id": "FURCOAT",
+      "name_source_es": "Pelaje Recio",
+      "name_fr": "Toison Épaisse",
+      "description_source_es": "Aumenta la defensa ante ataques físicos.",
+      "description_fr": "Augmente la Défense contre les attaques physiques.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Gourmaus",
+      "species_id": "GOURMAUS",
+      "ability_id": "THICKFAT",
+      "name_source_es": "Sebo",
+      "name_fr": "Isograisse",
+      "description_source_es": "Reduce el daño recibido de los ataques de tipo fuego y hielo a la mitad.",
+      "description_fr": "Réduit de moitié les dégâts subis des capacités de type Feu et Glace.",
+      "slot": "talent"
+    },
+    {
+      "species": "Gourmaus",
+      "species_id": "GOURMAUS",
+      "ability_id": "GLUTTONY",
+      "name_source_es": "Gula",
+      "name_fr": "Gloutonnerie",
+      "description_source_es": "El PKMN poseedor utiliza la baya equipada antes de lo normal.",
+      "description_fr": "Permet au Pokémon d'utiliser sa Baie tenue plus tôt que normalement.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Halcombate",
+      "species_id": "HALCOMBATE",
+      "ability_id": "AERILATE",
+      "name_source_es": "Piel Celeste",
+      "name_fr": "Peau Céleste",
+      "description_source_es": "Cambia y potencia movs de tipo Normal en Volador.",
+      "description_fr": "Transforme les capacités de type Normal en capacités de type Vol et les renforce.",
+      "slot": "talent"
+    },
+    {
+      "species": "Halcombate",
+      "species_id": "HALCOMBATE",
+      "ability_id": "LIMBER",
+      "name_source_es": "Flexibilidad",
+      "name_fr": "Échauffement",
+      "description_source_es": "Evita quedar paralizado.",
+      "description_fr": "Empêche la paralysie.",
+      "slot": "talent"
+    },
+    {
+      "species": "Halcombate",
+      "species_id": "HALCOMBATE",
+      "ability_id": "MOLDBREAKER",
+      "name_source_es": "Rompemoldes",
+      "name_fr": "Brise Moule",
+      "description_source_es": "Anula la habilidad del rival si es defensiva.",
+      "description_fr": "Ignore les talents défensifs de l'adversaire.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Serdupla",
+      "species_id": "SERDUPLA",
+      "ability_id": "MERCILESS",
+      "name_source_es": "Ensañamiento",
+      "name_fr": "Cruauté",
+      "description_source_es": "Golpes críticos garantizados contra rivales envenenados.",
+      "description_fr": "Les attaques portées contre un adversaire empoisonné sont toujours des coups critiques.",
+      "slot": "talent"
+    },
+    {
+      "species": "Serdupla",
+      "species_id": "SERDUPLA",
+      "ability_id": "PARENTALBOND",
+      "name_source_es": "Amor Filial",
+      "name_fr": "Amour Filial",
+      "description_source_es": "Ataca dos veces, siendo el segundo ataque un poco más débil.",
+      "description_fr": "La capacité frappe deux fois ; la seconde frappe est moins puissante.",
+      "slot": "talent"
+    },
+    {
+      "species": "Serdupla",
+      "species_id": "SERDUPLA",
+      "ability_id": "SHEDSKIN",
+      "name_source_es": "Mudar",
+      "name_fr": "Mue",
+      "description_source_es": "Tiene un 30% de curarse un estado alterado al final de cada turno.",
+      "description_fr": "A 30 % de chances de soigner une altération de statut à la fin de chaque tour.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Zanghoul",
+      "species_id": "ZANGHOUL",
+      "ability_id": "IMMUNITY",
+      "name_source_es": "Inmunidad",
+      "name_fr": "Vaccin",
+      "description_source_es": "Evita ser envenenado.",
+      "description_fr": "Empêche l'empoisonnement.",
+      "slot": "talent"
+    },
+    {
+      "species": "Zanghoul",
+      "species_id": "ZANGHOUL",
+      "ability_id": "BRUTALIDAD",
+      "name_source_es": "Brutalidad",
+      "name_fr": "Brutalité",
+      "description_source_es": "Los ataques de contacto pueden aplicar Hemorragia (el objetivo tendrá el doble de prob. de recibir golpes críticos).",
+      "description_fr": "Les attaques de contact peuvent infliger Hémorragie. La cible a alors deux fois plus de chances de subir des coups critiques.",
+      "slot": "talent"
+    },
+    {
+      "species": "Zanghoul",
+      "species_id": "ZANGHOUL",
+      "ability_id": "TOXICBOOST",
+      "name_source_es": "Ímpetu Tóxico",
+      "name_fr": "Rage Poison",
+      "description_source_es": "Sube el Ataque un 50% si esta envenenado.",
+      "description_fr": "Augmente l'Attaque de 50 % lorsque le Pokémon est empoisonné.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Freyjynx",
+      "species_id": "FREYJYNX",
+      "ability_id": "VOZVALQUIRIA",
+      "name_source_es": "Voz de Valquiria",
+      "name_fr": "Voix de Valkyrie",
+      "description_source_es": "Los movs. de sonido pasan a ser de tipo Hielo y tienen un 30% de hacer retroceder.",
+      "description_fr": "Les capacités sonores deviennent de type Glace et ont 30 % de chances de faire reculer la cible.",
+      "slot": "talent"
+    },
+    {
+      "species": "Freyjynx",
+      "species_id": "FREYJYNX",
+      "ability_id": "DRYSKIN",
+      "name_source_es": "Piel Seca",
+      "name_fr": "Peau Sèche",
+      "description_source_es": "Los ataques de Agua le curan, pero recibe más daño de Fuego.",
+      "description_fr": "Les attaques Eau soignent le Pokémon, mais les attaques Feu lui infligent davantage de dégâts.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Fobeto",
+      "species_id": "FOBETO",
+      "ability_id": "GRANPESADILLA",
+      "name_source_es": "Gran Pesadilla",
+      "name_fr": "Grand Cauchemar",
+      "description_source_es": "Reduce 1/4 los PS del rival que esté dormido al final de cada turno.",
+      "description_fr": "Retire un quart des PV de chaque adversaire endormi à la fin de chaque tour.",
+      "slot": "talent"
+    },
+    {
+      "species": "Fobeto",
+      "species_id": "FOBETO",
+      "ability_id": "ESPANTO",
+      "name_source_es": "Espanto",
+      "name_fr": "Épouvante",
+      "description_source_es": "Espanta al rival y reduce su Atq.Especial.",
+      "description_fr": "Effraie l'adversaire et réduit son Attaque Spéciale.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Constellar",
+      "species_id": "CONSTELLAR",
+      "ability_id": "LEVITATE",
+      "name_source_es": "Levitación",
+      "name_fr": "Lévitation",
+      "description_source_es": "Inmunidad a los ataques de tipo tierra.",
+      "description_fr": "Immunise contre les attaques de type Sol.",
+      "slot": "talent"
+    },
+    {
+      "species": "Luvourne",
+      "species_id": "LUVOURNE",
+      "ability_id": "MULTISCALE",
+      "name_source_es": "Compensación",
+      "name_fr": "Multiécaille",
+      "description_source_es": "Reduce el daño cuando el PS está lleno.",
+      "description_fr": "Réduit les dégâts subis lorsque les PV du Pokémon sont au maximum.",
+      "slot": "talent"
+    },
+    {
+      "species": "Luvourne",
+      "species_id": "LUVOURNE",
+      "ability_id": "MARVELSCALE",
+      "name_source_es": "Escama Especial",
+      "name_fr": "Écaille Spéciale",
+      "description_source_es": "Sube la def. si sufre de cambio de estado.",
+      "description_fr": "Augmente la Défense lorsque le Pokémon souffre d'une altération de statut.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Marolier",
+      "species_id": "MAROLIER",
+      "ability_id": "ROCKHEAD",
+      "name_source_es": "Cabeza Roca",
+      "name_fr": "Tête de Roc",
+      "description_source_es": "Evita el daño al atacar con movimientos que dañan al usuario.",
+      "description_fr": "Empêche les dégâts de contrecoup infligés au Pokémon par ses propres capacités.",
+      "slot": "talent"
+    },
+    {
+      "species": "Marolier",
+      "species_id": "MAROLIER",
+      "ability_id": "BATTLEARMOR",
+      "name_source_es": "Armadura Batalla",
+      "name_fr": "Armurbaston",
+      "description_source_es": "Evita que le hagan golpes críticos.",
+      "description_fr": "Empêche de subir des coups critiques.",
+      "slot": "talent"
+    },
+    {
+      "species": "Marolier",
+      "species_id": "MAROLIER",
+      "ability_id": "SHEERFORCE",
+      "name_source_es": "Potencia Bruta",
+      "name_fr": "Sans Limite",
+      "description_source_es": "Los ataques con efecto secundario hacen un 30% más de daño, pero pierden el efecto.",
+      "description_fr": "Les capacités ayant un effet secondaire infligent 30 % de dégâts supplémentaires, mais perdent cet effet secondaire.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Sudrasil",
+      "species_id": "SUDRASIL",
+      "ability_id": "STURDY",
+      "name_source_es": "Robustez",
+      "name_fr": "Fermeté",
+      "description_source_es": "Este Pokémon no puede ser derrotado de un solo golpe.",
+      "description_fr": "Empêche le Pokémon d'être mis K.O. en un seul coup lorsqu'il a tous ses PV.",
+      "slot": "talent"
+    },
+    {
+      "species": "Sudrasil",
+      "species_id": "SUDRASIL",
+      "ability_id": "RECKLESS",
+      "name_source_es": "Audaz",
+      "name_fr": "Téméraire",
+      "description_source_es": "Sube el poder de los atq. que también dañan al propio usuario.",
+      "description_fr": "Augmente la puissance des capacités qui infligent aussi des dégâts à leur utilisateur.",
+      "slot": "talent"
+    },
+    {
+      "species": "Sudrasil",
+      "species_id": "SUDRASIL",
+      "ability_id": "GRASSYSURGE",
+      "name_source_es": "Herbogénesis",
+      "name_fr": "Créa-Herbe",
+      "description_source_es": "Crea un campo de hierba al entrar en combate durante 5 turnos.",
+      "description_fr": "Crée un Champ Herbu pendant cinq tours lorsque le Pokémon entre au combat.",
+      "slot": "talent_cache"
+    },
+    {
+      "species": "Auretosk",
+      "species_id": "AURETOSK",
+      "ability_id": "AURADORADA",
+      "name_source_es": "Aura Dorada",
+      "name_fr": "Aura dorée",
+      "description_source_es": "Aumenta el daño de tipo Eléctrico un 30%.",
+      "description_fr": "Augmente de 30 % les dégâts des capacités de type Électrik.",
+      "slot": "talent"
+    }
+  ],
+  "notes": [
+    "Les identifiants internes restent inchangés pour préserver la compatibilité avec les données source.",
+    "Les noms et descriptions français sont destinés à l'affichage dans Pokémon Sunset Arise.",
+    "Les effets décrits sont traduits depuis la source Pokémon Z ; ils restent à confirmer dans les scripts d'exécution.",
+    "Les talents personnalisés PEDANTE, REALEZA, BRUTALIDAD, VOZVALQUIRIA, GRANPESADILLA, ESPANTO et AURADORADA ont une traduction française proposée."
+  ]
+}
