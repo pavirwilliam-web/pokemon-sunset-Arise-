@@ -71,3 +71,9 @@ Les ressources graphiques Re:Union DX déjà sélectionnées dans le staging ont
 Soit **624 fichiers importés**. Deux contenus binaires identiques étaient déjà présents dans la bibliothèque et n'ont pas été dupliqués. Les sprites de personnages et followers du staging ne sont pas recopiés ici : ils sont classés dans les catégories Personnages et Pokémon. L'image `overlay_item.png` est déjà classée dans 06_OBJETS.
 
 Les fichiers importés conservent les blobs source sans conversion ni retouche. Voir le [manifeste Re:Union DX Interface](REUNION_DX_INTERFACE_IMPORT_MANIFEST.json). Ces ressources restent une réserve documentaire ; leur import ne les rend pas prioritaires sur Pokémon Royal.
+
+## Compléments Pokémon Z déjà représentés — contrôle du 24 décembre 2026
+
+Le lot `assets/ui/sunset-arise/` contient **45 fichiers**. Les 45/45 contenus sont déjà représentés dans la bibliothèque d'interface : 42 dans `fichiers/complements-pokemon-z/` et 3 dans `fichiers/pokemon-z/`. Les trois fichiers dont le chemin source diffère (`Transitions/Battle.png`, `Transitions/battle1.png`, `Windowskins/Jess_Letreros/BW2.png`) sont déjà présents sous leurs chemins canoniques. Aucun nouveau binaire n'a été copié.
+
+Les **34 exclusions Pokémon Royal** restent volontairement hors du miroir UI actif et sont toutes conservées dans les archives dédiées : 32 ressources de combat et 2 ressources de titre. Le manifeste source est présent dans `fichiers/pokemon-royal/extracted-staging-rgssad/POKEMON_ROYAL_INTERFACE_MANIFEST.json` ; ne pas réimporter ces 34 fichiers dans l'interface active.
