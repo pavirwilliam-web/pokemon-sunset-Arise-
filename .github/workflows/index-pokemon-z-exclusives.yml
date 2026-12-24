@@ -9,6 +9,8 @@ on:
       - "scripts/pokemon_z/validate_original_battlers.py"
       - "scripts/pokemon_z/validate_original_icons.py"
       - "assets/pokemon-z/characters/targeted-extraction/**"
+      - "assets/pokemon-z/items/Icons/**"
+      - "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/**"
       - "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/**"
       - "bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json"
       - "scripts/pokemon_z/extract_missing_pokemon_z_assets.py"
