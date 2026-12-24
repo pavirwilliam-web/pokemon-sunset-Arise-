@@ -8,25 +8,27 @@ Les feuilles montrent une organisation visuelle en **4 colonnes × 4 rangées** 
 
 ## Couverture par espèce
 
-| ID | Espèce | Dimensions | Normal | Shiny | Observation |
-|---:|---|---:|:---:|:---:|---|
-| 899 | Cefireon | 256×256 | oui | oui | Feuille 4×4 lisible |
-| 900 | Maidible | 256×256 | oui | non | Feuille 4×4 lisible |
-| 901 | Zippectre | 256×256 | oui | non | Feuille 4×4 lisible |
-| 902 | Soundow | 256×256 | oui | non | Feuille 4×4 lisible |
-| 996 | Cherrilier | 256×256 | oui | oui | Feuille 4×4 lisible |
-| 997 | Royaleon | 256×256 | oui | oui | Feuille 4×4 lisible |
-| 998 | Gourmaus | 256×288 | oui | non | Cellules plus hautes ; découpage à paramétrer |
-| 1007 | Halcombate | 256×256 | oui | oui | Feuille 4×4 lisible |
-| 1008 | Serdupla | 256×256 | oui | oui | Feuille 4×4 lisible |
-| 1009 | Zanghoul | 256×256 | oui | oui | Feuille 4×4 lisible |
-| 1010 | Freyjynx | 256×256 | oui | oui | Feuille 4×4 lisible |
-| 1011 | Fobeto | 320×320 | oui | oui | Cellules plus grandes ; découpage à paramétrer |
-| 1012 | Constellar | 256×384 | oui | oui | Deuxième paire de variante `_1` |
-| 1013 | Luvourne | 256×256 | oui | oui | Anomalies de blocs rouges/noirs visibles |
-| 1014 | Marolier | 256×384 | oui | non | Cellules plus hautes ; découpage à paramétrer |
-| 1015 | Sudrasil | 256×256 | oui | non | Feuille 4×4 lisible |
-| 1018 | Auretosk | 256×384 | oui | oui | `auretosk.png` est un alias de `1018.png` |
+| ID | Espèce | Feuille | Cellule estimée* | Normal | Shiny | Observation |
+|---:|---|---:|---:|:---:|:---:|---|
+| 899 | Cefireon | 256×256 | 64×64 | oui | oui | Feuille 4×4 lisible |
+| 900 | Maidible | 256×256 | 64×64 | oui | non | Feuille 4×4 lisible |
+| 901 | Zippectre | 256×256 | 64×64 | oui | non | Feuille 4×4 lisible |
+| 902 | Soundow | 256×256 | 64×64 | oui | non | Feuille 4×4 lisible |
+| 996 | Cherrilier | 256×256 | 64×64 | oui | oui | Feuille 4×4 lisible |
+| 997 | Royaleon | 256×256 | 64×64 | oui | oui | Feuille 4×4 lisible |
+| 998 | Gourmaus | 256×288 | 64×72 | oui | non | Cellules plus hautes ; découpage à paramétrer |
+| 1007 | Halcombate | 256×256 | 64×64 | oui | oui | Feuille 4×4 lisible |
+| 1008 | Serdupla | 256×256 | 64×64 | oui | oui | Feuille 4×4 lisible |
+| 1009 | Zanghoul | 256×256 | 64×64 | oui | oui | Feuille 4×4 lisible |
+| 1010 | Freyjynx | 256×256 | 64×64 | oui | oui | Feuille 4×4 lisible |
+| 1011 | Fobeto | 320×320 | 80×80 | oui | oui | Cellules plus grandes ; découpage à paramétrer |
+| 1012 | Constellar | 256×384 | 64×96 | oui | oui | Deuxième paire de variante `_1` |
+| 1013 | Luvourne | 256×256 | 64×64 | oui | oui | Anomalies de blocs rouges/noirs visibles |
+| 1014 | Marolier | 256×384 | 64×96 | oui | non | Cellules plus hautes ; découpage à paramétrer |
+| 1015 | Sudrasil | 256×256 | 64×64 | oui | non | Feuille 4×4 lisible |
+| 1018 | Auretosk | 256×384 | 64×96 | oui | oui | `auretosk.png` est un alias de `1018.png` |
+
+*Dimensions estimées en supposant une grille de 4 colonnes × 4 rangées, conformément à la structure observée à l'écran. À confirmer avec les conventions de lecture du moteur.
 
 ## Anomalies et points à confirmer
 
