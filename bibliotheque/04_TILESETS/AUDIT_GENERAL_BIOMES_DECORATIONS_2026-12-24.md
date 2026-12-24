@@ -1007,3 +1007,8 @@ Le relevé des champs `@tileset_id` a été étendu aux cartes 021–060 : 60 ca
 ### Résultat des cartes 061–100 — atlas d'été retrouvés
 
 Le relevé a été étendu aux cartes 061–100 (une carte, Map075, reste non lue par le décodeur limité en raison d'un marqueur Marshal non pris en charge). Les associations confirment que `ExteriorVerano.png` (tileset ID 5) est utilisé par les cartes 080, 091, 099 et 100, et que `ExteriorVerano2.png` (ID 6) est utilisé par les cartes 096 et 097. L'ID 8 (`ExteriorVerano3.png`) n'a pas encore été observé dans les cartes 001–100. Le détail figure dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
+
+
+### Cartes 101–120 — les trois atlas d'été sont confirmés
+
+La lecture statique a été étendue aux cartes 101–120 (carte 106 non interprétée par le décodeur limité). L'ID 8 (`ExteriorVerano3.png`) est désormais confirmé sur les cartes 107 et 110, toutes deux nommées « Ruta 11 ». L'ID 6 (`ExteriorVerano2.png`) est notamment associé aux cartes 101, 102, 103, 113 et 118 ; l'ID 5 (`ExteriorVerano.png`) à la carte 108. Les trois atlas de la famille `ExteriorVerano*` sont donc utilisés dans le jeu. Le tableau détaillé des cartes 001–120 lues est dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md` (avec les cartes 075 et 106 signalées comme non lues).
