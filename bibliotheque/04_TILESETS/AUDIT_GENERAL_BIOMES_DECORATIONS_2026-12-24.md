@@ -613,3 +613,12 @@ Les quatre fichiers `assets/pokemon-z/world/Tilesets/Cueva1.png` à `Cueva4.png`
 - Forêt hantée confirmée comme thème de réserve distinct.
 - La jungle tropicale reste incomplète ; la montagne extérieure jouable reste incomplète.
 - Les fichiers sources sont conservés à leur emplacement d'origine, sans déplacement ni modification.
+
+
+## Planches composites Hoenn / Génération III — premier passage
+
+Quatre atlas ont été ouverts : `hoenn_tiles.png`, `hoenn_2.png`, `hoenn inner.png` et `GEN III TILESET.png` (dans `assets/reunion-dx/library/Graphics/Tilesets/`). Ce sont des planches verticales très denses. À l'échelle globale, on distingue des groupes de sols/bordures, éléments d'eau, végétation, bâtiments et décors intérieurs/extérieurs. L'échelle d'aperçu ne permet pas d'identifier sûrement des palmiers, fougères, lianes, grandes feuilles ou arbres de canopée ; aucune de ces formes n'est donc confirmée par ce passage.
+
+**Classement provisoire :** quatre atlas composites Hoenn polyvalents, à dépouiller par zones agrandies. Ils ne sont pas automatiquement classés comme jungle et ne constituent pas quatre biomes. Le statut de jungle tropicale complète reste « non confirmé » tant que des composants tropicaux spécifiques ne sont pas identifiés.
+
+Aucun fichier source n'a été déplacé ou modifié. Les index restent des références documentaires.
