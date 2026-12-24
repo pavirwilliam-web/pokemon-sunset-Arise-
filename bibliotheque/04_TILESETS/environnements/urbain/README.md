@@ -105,3 +105,32 @@ Ces fichiers constituent des pistes pour rechercher des façades, installations 
 | Port / installations maritimes | Références de quai et de navires déjà documentées dans le dossier côtier ; ne pas confondre avec un bâtiment public urbain. |
 
 **Conclusion provisoire :** la bibliothèque possède une réserve architecturale intérieure et des candidats de façades, mais le catalogue des bâtiments fonctionnels n'est pas encore fermé. « Non identifié » signifie qu'aucune fonction n'a été confirmée par inspection suffisante ; cela ne prouve pas l'absence de la ressource dans toutes les archives d'origine.
+
+
+## Inventaire des atlas extérieurs Pokémon Z à examiner — 24/12/2026
+
+Le contrôle de l'arborescence Git confirme **27 atlas extérieurs** dans `assets/pokemon-z/world/Tilesets/`. Cet inventaire est fondé sur les chemins physiques de la branche, pas sur une interprétation visuelle des images.
+
+### Familles recensées
+
+- **Printemps (5)** : `ExteriorPrimavera.png`, `ExteriorPrimavera2.png`, `ExteriorPrimavera3.png`, `ExteriorPrimavera4.png`, `ExteriorPrimavera5.png`.
+- **Été (3)** : `ExteriorVerano.png`, `ExteriorVerano2.png`, `ExteriorVerano3.png`.
+- **Automne (3)** : `ExteriorOtono.png`, `ExteriorOtono2.png`, `ExteriorOtono3.png`.
+- **Hiver (4)** : `ExteriorInvierno.png`, `ExteriorInvierno2.png`, `ExteriorInvierno3.png`, `ExteriorInvierno4.png`.
+- **Final (5)** : `ExteriorFinal1.png`, `ExteriorFinal1Aux.png`, `ExteriorFinal2.png`, `ExteriorFinal3.png`, `ExteriorFinal3Aux.png`.
+- **Autres ensembles (7)** : `ExteriorEpilogo.png`, `ExteriorExtranjero.png`, `ExteriorRaro1.png`, `ExteriorRaro2.png`, `ExteriorRaro3.png`, `Intro.png`, `Prueba.png`.
+
+Total : 27. Les quatre `Cueva*.png` sont des atlas de grottes et `Submarino.png` est l'atlas sous-marin ; ils sont hors de ce total extérieur.
+
+### Limite de l'audit à ce stade
+
+Les noms des fichiers saisonniers indiquent une organisation par saison, mais ne prouvent ni les objets présents ni l'existence de bâtiments fonctionnels. Les familles Final, Épilogue, Extranjero, Raro, Intro et Prueba sont des catégories de source dont le contenu doit être lu sur les planches, sans leur attribuer d'avance un rôle urbain.
+
+L'inspection visuelle détaillée de ces 27 atlas n'a pas pu être menée dans cette passe : l'accès disponible a confirmé leur présence et leurs noms, mais n'a pas permis de récupérer les images sous une forme exploitable pour les agrandir et les découper. **Aucune nouvelle identification de gare, hôtel, mairie, musée, laboratoire ou phare n'est donc revendiquée.** Ce travail reste ouvert et devra être fait à partir des images réellement inspectables.
+
+### Ordre de contrôle recommandé pour la prochaine passe
+
+1. Atlas extérieurs non saisonniers : `ExteriorFinal*`, `ExteriorEpilogo`, `ExteriorExtranjero`, `ExteriorRaro*`, `Intro`, `Prueba` ; ce sont les candidats les plus importants à vérifier pour les installations particulières.
+2. Atlas saisonniers : comparer les quatre saisons pour séparer les changements de palette/état des vrais éléments architecturaux distincts.
+3. Réconcilier les références Re:Union DX précédemment observées avec les fichiers réellement présents dans la branche ou les archives d'origine.
+4. N'enregistrer une fonction de bâtiment que si la façade, les éléments distinctifs ou le contexte visuel l'établissent clairement.
