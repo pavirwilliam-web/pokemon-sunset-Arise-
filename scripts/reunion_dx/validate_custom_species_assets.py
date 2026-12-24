@@ -76,11 +76,11 @@ for entry in manifest.get("files",[]):
     dst_bytes=dst.read_bytes() if dst.is_file() else None
     copies.append({
         "source":entry["source"],"destination":entry["destination"],
-        "expected_git_blob_sha":entry["sha"],
-        "source_git_blob_sha":git_blob_sha(src_bytes) if src_bytes is not None else None,
-        "destination_git_blob_sha":git_blob_sha(dst_bytes) if dst_bytes is not None else None,
-        "source_ok":src_bytes is not None and git_blob_sha(src_bytes)==entry["sha"],
-        "destination_ok":dst_bytes is not None and git_blob_sha(dst_bytes)==entry["sha"],
+        "expected_sha256":entry["sha256"],
+        "source_sha256":sha256(src_bytes) if src_bytes is not None else None,
+        "destination_sha256":sha256(dst_bytes) if dst_bytes is not None else None,
+        "source_ok":src_bytes is not None and sha256(src_bytes)==entry["sha256"],
+        "destination_ok":dst_bytes is not None and sha256(dst_bytes)==entry["sha256"],
         "byte_identical":src_bytes is not None and dst_bytes is not None and src_bytes==dst_bytes
     })
 
