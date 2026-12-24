@@ -23,6 +23,12 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+          sparse-checkout: |
+            scripts/pokemon/
+            bibliotheque/01_POKEMON/
+            assets/pokemon-z/pokemon/battlers/
+            assets/pokemon-z/items/Icons/
+            assets/reunion-dx/library/Graphics/
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
