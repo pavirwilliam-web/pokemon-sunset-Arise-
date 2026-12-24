@@ -3422,3 +3422,85 @@ Les sources primaires Run & Bun disponibles ne révèlent pas si le runtime repl
 Pour Sunset Arise, la règle sûre est de résoudre d'abord les effets d'entrée et de baser toute nouvelle décision sur l'état effectif, tout en conservant les actions déjà soumises sauf annulation ou replanification explicitement autorisée. La politique de réévaluation et son périmètre restent à arbitrer et à prouver par runtime.
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur scoring vitesse/dégâts et sélection Post-KO séparée, UNKNOWN sur le cycle de réévaluation ; Battle Planner = SECONDARY_IMPLEMENTATION, hazards partiels et absence de rescoring intra-tour dans le chemin audité ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.68. Tranche 36 — K.-O. en cours de tour, annulation de l'action et décision de remplacement
+
+**Question :** lorsqu'un Pokémon est mis K.-O. avant son action prévue, l'action est-elle annulée ? L'IA choisit-elle immédiatement une action pour le remplaçant dans le même créneau, ou attend-elle une phase de remplacement/nouveau choix ? Un K.-O. modifie-t-il les actions restantes des autres combattants ?
+
+### A. Run & Bun 1.07 — preuve limitée
+
+Le guide 1.07 documente un bonus de K.-O. dans le scoring des mouvements, modulé par la vitesse/priorité (bonus différent selon que l'IA agit avant ou après la cible), ainsi que des branches tactiques et handlers spécifiques. La feuille Post-KO documente séparément le classement des remplaçants. Ces deux éléments établissent que le K.-O. intervient dans le raisonnement offensif et qu'il existe une politique de choix du remplaçant.
+
+Les sources Run & Bun contrôlées ne décrivent cependant pas le protocole complet d'un K.-O. en cours de tour : annulation de l'action déjà choisie du Pokémon vaincu, moment exact de la demande de remplacement, conservation des actions des autres combattants, et éventuelle décision du remplaçant avant la fin du tour. Le bonus K.-O. du scorer ne doit pas être confondu avec un mécanisme de replanification post-K.-O.
+
+**Statut Run & Bun : SOURCE_VERIFIED** pour le bonus de K.-O. dans le scoring et l'existence d'une politique Post-KO distincte ; **SOURCE SILENT / UNKNOWN** pour le cycle d'exécution et de replanification après K.-O. en cours de tour.
+
+### B. Battle Planner communautaire — annulation de la seconde action et remplacement différé
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e :
+
+- Dans executeTurn, après la première action, le calculateur mesure firstKO et poursuit avec executeSecondAction.
+- executeSecondAction lit le Pokémon actif du second côté dans l'état courant et calcule secondAttackerKO à partir de ses PV. Si ce Pokémon est à 0 PV, le bloc d'exécution de sa seconde action n'est pas exécuté. Il n'y a pas de substitution de l'action par une attaque du remplaçant dans le même créneau.
+- Le calculateur exécute ensuite la continuation de tour, applique les effets de fin de tour et établit les besoins de remplacement. Les K.-O. sont transformés en demandes/modalités de remplacement ; les remplacements sont appliqués dans completeTurn.
+- Pour P2, handleP2Replacement appelle tryPredictP2SwitchIn et affiche une prédiction de remplaçant. Le nouveau Pokémon est chargé dans l'état avant la création du nouveau nœud de l'arbre.
+- completeTurn crée un nouveau nœud, navigue vers cet état et remet p1Action/p2Action à null. Les sélections sont donc réinitialisées pour le prochain tour/choix. Le remplaçant ne récupère pas l'action du Pokémon mis K.-O. dans le créneau déjà passé.
+- Lors d'une nouvelle phase de sélection, le scorer scoreAIMoves peut être invoqué à partir du nouvel état du nœud. C'est une nouvelle phase de choix, pas une replanification rétroactive de l'action annulée.
+- Limite : cet outil est un calculateur communautaire mono-actif par côté et ne prouve pas la politique runtime Run & Bun.
+
+**Conclusion secondaire :** le Pokémon mis K.-O. avant sa seconde action ne joue pas ; le calculateur ne donne pas ce créneau à son remplaçant. Le remplaçant est choisi ensuite, l'état est mis à jour, les choix sont réinitialisés, puis une nouvelle décision de mouvement peut être produite.
+
+### C. Pokémon Showdown Gen 9 — résolution du K.-O. et file d'actions
+
+Révision épinglée : afbe26a9c78cc285ce394a07bd4b69607ef8b91b.
+
+- Pokemon.faint() place le Pokémon dans la faintQueue et met ses PV à zéro ; la résolution effective est différée à Battle.resolveFaints().
+- resolveFaints traite les événements BeforeFaint/Faint, termine les effets/capacités/objets du Pokémon, nettoie ses états volatils puis marque le Pokémon fainted et non actif. La vérification de victoire est effectuée selon les règles moteur.
+- runAction('move') vérifie que l'acteur est toujours actif et n'est pas fainted. Une action déjà présente dans la file pour un Pokémon tombé K.-O. est donc ignorée à son tour d'exécution. Cela n'attribue pas automatiquement son action à un remplaçant.
+- En Gen 5+, la résolution d'un K.-O. ne signifie pas que toute la file restante est annulée. Les autres actions déjà soumises peuvent continuer. Quand une action reste en file, le moteur Gen 8+ met à jour les vitesses effectives des actions restantes et retrie la file ; il s'agit d'un recalcul mécanique de l'ordre, pas d'un nouveau choix tactique des mouvements.
+- La phase de remplacement est gérée par les switch flags, checkFainted et les requêtes de switch. Elle est distincte du simple fait de marquer le Pokémon K.-O. et du skip de son action.
+- La file expose aussi des opérations explicites cancelAction/changeAction ; elles sont des mécanismes de moteur/effets, et ne signifient pas que l'IA stratégique rescoring systématiquement les autres combattants après chaque K.-O.
+
+**Limite :** cette description est une référence mécanique indépendante Gen 9. Elle ne démontre pas le runtime Run & Bun ni la politique de décision de son IA.
+
+### D. Tableau de conclusions
+
+| Question | État de preuve | Conclusion |
+|---|---|---|
+| Run & Bun valorise-t-il le K.-O. dans le score offensif ? | SOURCE_VERIFIED | Oui, bonus lié au K.-O. et à l'ordre vitesse/priorité dans le guide 1.07. |
+| Run & Bun documente-t-il une politique de sélection Post-KO ? | SOURCE_VERIFIED | Oui, barème de sélection du remplaçant documenté séparément. |
+| Run & Bun annule-t-il l'action d'un Pokémon K.-O. avant son tour ? | UNKNOWN | Le protocole runtime n'est pas spécifié dans les sources contrôlées. |
+| Le Battle Planner exécute-t-il la seconde action si son acteur a été mis K.-O. ? | NON | secondAttackerKO bloque le bloc d'exécution. |
+| Le Battle Planner donne-t-il ce créneau au remplaçant ? | NON | Le remplaçant est chargé ensuite ; les actions sont réinitialisées dans le nouveau nœud. |
+| Showdown ignore-t-il l'action en file d'un acteur K.-O. ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, runAction vérifie actif et fainted avant runMove. |
+| Les autres actions en file sont-elles nécessairement annulées ? | NON en Gen 9 | Elles peuvent continuer ; le moteur met à jour l'ordre/vitesse des actions restantes Gen 8+. |
+| Le moteur choisit-il automatiquement une nouvelle attaque pour le remplaçant ? | NON démontré | Le remplacement est une requête/phase distincte ; le choix stratégique dépend du contrôleur/IA. |
+
+### E. Contrat de conception à préserver pour Sunset Arise
+
+1. **Invalidation de l'acteur :** dès que l'état autoritatif confirme un K.-O., l'action de cet acteur ne doit pas être exécutée ; ne pas transférer implicitement son mouvement au remplaçant.
+2. **File restante :** préserver les actions des autres acteurs, sauf invalidation mécanique ou règle explicite. Après un K.-O., vérifier les acteurs vivants, les conditions d'action, la validité de cible et l'ordre restant.
+3. **Réévaluation séparée :** distinguer la simple suppression d'une action devenue impossible, la mise à jour mécanique de l'ordre, le retarget d'une cible et une décision stratégique nouvelle.
+4. **Remplaçant :** résoudre les remplacements obligatoires/volontaires selon la phase prévue, appliquer les effets d'entrée, puis lancer une nouvelle décision IA sur l'état actualisé. Ne pas consommer rétroactivement un créneau déjà passé.
+5. **Bonus K.-O. :** le bonus du scorer évalue l'utilité d'une action avant son exécution ; il ne définit pas à lui seul le traitement de la file après que le K.-O. s'est produit.
+6. **Doubles :** après le K.-O. d'un acteur, l'action du partenaire vivant ne doit pas être automatiquement effacée. Son action et sa cible doivent être validées selon les règles explicites de résolution, avec traçabilité.
+7. **État et journal :** enregistrer l'acteur K.-O., l'action devenue inexécutable, les actions restantes conservées/annulées, les changements d'ordre, le moment du remplacement et l'état exact utilisé pour la nouvelle décision.
+
+### F. Probes runtime à conserver
+
+1. K.-O. du second acteur avant son action : vérifier qu'il ne joue pas et déterminer si un remplaçant est demandé immédiatement ou à la phase prévue.
+2. K.-O. du premier acteur après qu'il a agi : vérifier que la seconde action de l'autre côté continue si son acteur est vivant.
+3. En doubles, K.-O. d'un Pokémon alors que son partenaire a une action déjà soumise : vérifier conservation, cible et ordre de cette action.
+4. K.-O. d'une cible déjà choisie par un autre acteur : distinguer action maintenue avec retarget moteur, échec et nouvelle sélection IA.
+5. K.-O. simultanés : déterminer l'ordre des événements, la demande de remplacement multi-slot et la projection d'équipe.
+6. K.-O. suivi de capacités/effets déclenchés (talent de K.-O., effets après K.-O., Destiny Bond ou effets similaires) : distinguer la résolution de ces événements de la décision IA.
+7. Après remplacement : vérifier si le remplaçant reçoit une décision neuve et si son score utilise les PV, statuts, boosts, capacités, terrain et cibles effectifs.
+8. Vérifier séparément K.-O. en milieu de file, K.-O. sur la dernière action et K.-O. par dégâts de fin de tour.
+
+### G. Conclusion IA2 et limites
+
+Le guide Run & Bun 1.07 confirme que le K.-O. est une donnée de scoring offensif et que le choix Post-KO possède un barème séparé ; il ne documente pas le cycle d'exécution complet après un K.-O. en cours de tour. Le Battle Planner communautaire saute la seconde action lorsque son acteur est K.-O., ne transfère pas ce créneau au remplaçant, puis effectue le remplacement, crée un nouveau nœud et réinitialise les sélections. Showdown Gen 9 confirme une distinction mécanique analogue entre acteur K.-O. (action ignorée), actions restantes (conservées et ordre mis à jour selon les règles moteur) et requête de remplacement.
+
+Pour Sunset Arise, le contrat robuste est : invalider l'action du Pokémon K.-O., préserver les actions valides des autres acteurs, laisser le moteur vérifier l'ordre et les cibles, traiter le remplacement comme une phase distincte, puis effectuer une nouvelle décision sur l'état post-remplacement. La politique Run & Bun correspondante reste à établir par preuve runtime.
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur bonus K.-O. et barème Post-KO, UNKNOWN sur l'ordonnancement runtime ; Battle Planner = SECONDARY_IMPLEMENTATION, skip explicite de la seconde action et remplacement différé ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
