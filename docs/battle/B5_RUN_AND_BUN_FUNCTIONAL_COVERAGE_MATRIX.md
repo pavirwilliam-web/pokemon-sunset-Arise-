@@ -4851,3 +4851,67 @@ Source épinglée : `smogon/pokemon-showdown`, commit `afbe26a9c78cc285ce394a07b
 **Conclusion :** les quatre protections collectives ne sont pas interchangeables. Quick Guard filtre la priorité, Wide Guard les attaques spread, Crafty Shield les mouvements Status ciblant autrui, et Mat Block bloque des attaques sous condition de premier tour. La référence moteur fixe leurs conditions de résolution, mais les preuves Run & Bun disponibles ne permettent pas d'affirmer comment son IA les choisit en doubles. La sélection IA et son anticipation des actions adverses restent donc ouvertes.
 
 **Limites de tranche :** analyse statique des sources épinglées ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.83 — Soutien allié, réduction des dégâts et Intimidate multi-cible (tranche 51)
+
+**Question étudiée :** comment les effets de soutien et les capacités qui modifient les dégâts/statistiques s'appliquent-ils aux partenaires et à plusieurs adversaires en combat double, et que sait-on du scoring IA Run & Bun ?
+
+### A. Run & Bun 1.07 — règles de décision documentées
+
+- **Helping Hand / Follow Me :** le guide Croven 1.07 attribue +6 à chacun. Il indique que l'IA n'utilise pas l'un de ces mouvements lorsque son partenaire utilise également ce mouvement, ou lorsque le partenaire utilise un mouvement de catégorie Status. Ce filtre dépend donc de l'action du partenaire, pas seulement de l'état des adversaires. Le guide ne fournit pas de formule générale de valeur du soutien selon les dégâts attendus, le nombre de menaces ou la cible probable.
+- **Coaching :** base +6. En double, si le partenaire n'a pas Contrary, le score reçoit séparément (1 - stage\) d'Attaque lorsque son stage est inférieur à +2 et (1 - stage\) de Défense lorsque son stage est inférieur à +2 ; un +1 supplémentaire intervient environ 80 % du temps. Hors double ou avec Contrary sur le partenaire, le mouvement est refusé (-20). À stages neutres, cela donne +8 environ 20 % du temps et +9 environ 80 %. Cette branche consulte explicitement l'état du partenaire ; elle ne prouve pas une optimisation conjointe des deux actions.
+- **Friend Guard :** aucune branche de scoring ou de pondération IA dédiée n'a été trouvée dans la transcription primaire 1.07 contrôlée. Son utilisation par l'IA, sa valeur tactique estimée et une éventuelle anticipation de dégâts réduits restent **UNKNOWN**.
+- **Intimidate :** les interactions tactiques avec les protections et talents de riposte sont documentées dans la trace déjà analysée en §11.57 et §11.75 (Substitute, Clear Body, White Smoke, Inner Focus, Own Tempo, Oblivious, Scrappy, Mirror Armor, Guard Dog, Defiant, Competitive, Rattled). Cela ne fixe pas le séquencement runtime d'Intimidate contre plusieurs adversaires présents, ni un éventuel rescoring après les ripostes.
+- **Limite générale :** une capacité citée dans un moveset de Boss ou dans une règle d'interaction n'est pas une preuve que l'IA choisit cette capacité, ni qu'elle calcule sa valeur à partir de tous les effets alliés/adverses.
+
+**Statut Run & Bun :** SOURCE_DOCUMENTED pour les scores Helping Hand, Follow Me et Coaching et pour les interactions tactiques Intimidate déjà référencées ; SOURCE SILENT / UNKNOWN pour Friend Guard, le score d'Intimidate, la valorisation quantitative générique du soutien et le rescoring runtime multi-cible.
+
+### B. Battle Planner communautaire — calcul de dégâts distinct du scoring IA
+
+Source secondaire : `SynchEleven/rnb-calc-ultimate`, commit `830b4c1f807299f25f7d8d88ed6f393e099e236e`.
+
+- Dans `calc/src/ai.ts`, Helping Hand et Follow Me sont forcés à -6 avec le commentaire « just make it -6 since no doubles » et un TODO doubles. Coaching est forcé à -20 avec un TODO doubles. Ces valeurs sont une limitation explicite de cette reconstruction, pas des scores Run & Bun.
+- Dans `calc/src/mechanics/gen789.ts`, la couche de dégâts accepte toutefois un indicateur `attackerSide.isHelpingHand` (modificateur de puissance correspondant) et `defenderSide.isFriendGuard` (modificateur final de dégâts correspondant). Elle appelle également `checkIntimidate` dans les deux sens sur le matchup attaquant/défenseur.
+- Cette présence dans le calculateur de dégâts ne signifie pas que son IA sélectionne Helping Hand, estime Friend Guard ou modélise Intimidate sur les deux adversaires d'un terrain double. Le chemin examiné reste un calcul de matchup et le scoring IA a des TODO doubles explicites.
+- Aucune branche de scoring Friend Guard ou Intimidate multi-cible n'a été établie dans `calc/src/ai.ts`.
+
+**Statut :** SECONDARY_IMPLEMENTATION pour les modificateurs de dégâts Helping Hand/Friend Guard et le check Intimidate pairwise ; RECONSTRUCTION_LIMITATION pour le scoring IA de Helping Hand/Follow Me/Coaching et la coordination double ; aucune validation runtime.
+
+### C. Pokémon Showdown Gen 9 — référence mécanique épinglée
+
+Source : `smogon/pokemon-showdown`, commit `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`, fichiers `data/moves.ts` et `data/abilities.ts`.
+
+- **Helping Hand :** mouvement Status, cible `adjacentAlly`, priorité +5. Il pose sur l'allié un effet d'un tour qui multiplie la puissance de ses attaques par 1,5. Le `onTryHit` échoue si la cible n'a pas nouvellement switché et que la file ne prévoit plus qu'elle joue ce tour. Il s'agit d'un multiplicateur de puissance appliqué à l'attaque du partenaire, pas d'un bonus permanent aux statistiques ni d'un multiplicateur générique de dégâts de tous les alliés.
+- **Friend Guard :** `onAnyModifyDamage` applique un modificateur final de 0,75 lorsque la cible est un allié du porteur et n'est pas le porteur lui-même. Le talent réduit donc les dégâts subis par un partenaire ; il ne réduit pas les dégâts reçus par son propre porteur. La vérification est effectuée au niveau de chaque cible touchée.
+- **Intimidate :** `onStart` parcourt `pokemon.adjacentFoes()` et tente une baisse de -1 Attaque sur chaque adversaire adjacent. Substitute bloque l'effet pour la cible concernée ; chaque tentative passe par le pipeline commun des boosts et ses protections/ripostes. En double, les deux adversaires peuvent donc être affectés, mais chacun conserve ses propres immunités, protections et réactions.
+- **Conséquence multi-cible :** une baisse bloquée ou renvoyée sur un adversaire ne doit pas annuler automatiquement la baisse sur l'autre. De même, Friend Guard doit être évalué pour chaque Pokémon qui reçoit effectivement des dégâts ; Helping Hand doit être rattaché au partenaire bénéficiaire et à son attaque, et non au côté entier sans distinction.
+- Les handlers Showdown définissent la résolution mécanique de référence. Ils ne prouvent ni le scoring Run & Bun, ni que l'IA connaît la future action du partenaire ou des adversaires, ni qu'elle recalcule une décision après un effet.
+
+### D. Contrat fonctionnel à préserver pour Sunset Arise
+
+1. Représenter les effets de soutien avec un acteur source, un bénéficiaire explicite, une durée, une portée et une couche d'application. Helping Hand modifie la puissance de l'action offensive du bénéficiaire ; Friend Guard réduit les dégâts reçus par un allié du porteur.
+2. Séparer `supportMoveEligibility`, `supportMoveUtility`, `partnerActionCompatibility` et `damageModification`. Le filtre Run & Bun du partenaire ne doit pas être remplacé par une règle générale inventée.
+3. Conserver les scores Run & Bun +6 de Helping Hand/Follow Me et la branche détaillée de Coaching comme **source-documented**, mais ne pas les déclarer approuvés pour Sunset Arise tant que les arbitrages B5-DEC correspondants ne sont pas rendus.
+4. Modéliser Intimidate comme une résolution par cible adjacente, suivie du pipeline de baisse de statistique déjà décrit en §11.75. Tracer la source, la cause, la cible et les réactions pour éviter les ripostes indues ou les doubles déclenchements.
+5. Ne pas confondre l'impact mécanique d'Intimidate sur les attaques physiques futures avec un bonus de score IA automatique. Le calcul des dégâts doit lire les statistiques effectives après application des boosts acceptés.
+6. Ne pas supposer que Friend Guard est pris en compte par l'IA Run & Bun, ni qu'il est absent de son moteur : la preuve primaire de sélection est silencieuse.
+7. En doubles, maintenir les états des deux adversaires et des deux alliés séparés. Une action de soutien, une protection d'allié, une baisse de statistique et une réaction de talent ont des cibles et des effets différents.
+8. Probes futures, uniquement après autorisation de test : Helping Hand avant/après l'action du partenaire et sur un partenaire nouvellement entré ; cumul/éligibilité ; Friend Guard sur porteur vs partenaire et sur attaques spread ; Intimidate avec deux adversaires, Substitute sur un seul, immunités partielles, Mirror Armor, Defiant/Competitive/Guard Dog ; ordre de résolution et éventuel rescoring.
+
+### E. Statuts et conclusion IA2
+
+| Couche | Résultat |
+|---|---|
+| Run & Bun — Helping Hand / Follow Me | SOURCE_DOCUMENTED : +6 et filtre partenaire décrit |
+| Run & Bun — Coaching | SOURCE_DOCUMENTED : formule dépendante des stages et de Contrary |
+| Run & Bun — Friend Guard / score dédié Intimidate | UNKNOWN |
+| Run & Bun — Intimidate, interactions tactiques | SOURCE_DOCUMENTED, détails en §§11.57 et 11.75 |
+| Battle Planner — scoring IA double | RECONSTRUCTION_LIMITATION / TODO |
+| Battle Planner — calcul de dégâts Helping Hand / Friend Guard | SECONDARY_IMPLEMENTATION |
+| Showdown Gen 9 — résolution mécanique | Référence épinglée, non preuve IA |
+| Sunset Arise — coefficients et runtime | NON APPROUVÉ / NON TESTÉ |
+
+**Conclusion :** les effets alliés ne forment pas un bonus unique. Helping Hand amplifie l'attaque du partenaire, Friend Guard protège le partenaire contre les dégâts, Coaching modifie les stages du partenaire et Intimidate applique des baisses séparées à chaque adversaire adjacent. Run & Bun documente les scores de plusieurs mouvements de soutien, mais ne fournit pas de scoring vérifiable pour Friend Guard ni une politique quantitative générale d'anticipation des effets alliés. Les inconnues restent explicitement ouvertes.
+
+**Limites de tranche :** analyse statique de sources documentaires et de code épinglé ; aucun build, test, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
