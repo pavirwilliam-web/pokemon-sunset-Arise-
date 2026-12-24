@@ -212,3 +212,33 @@ Les noms ci-dessous proviennent de `MapInfos.rxdata`. Les IDs de tileset provien
 **Carte 075 :** la lecture statique s'interrompt sur un marqueur Marshal non pris en charge par le décodeur limité utilisé pour ce relevé. Son tileset n'est donc pas renseigné ; aucune valeur n'est déduite.
 
 **Nouveau résultat important :** le tileset ID 5 (`ExteriorVerano.png`) est effectivement référencé par les cartes 080, 091, 099 et 100. Le tileset ID 6 (`ExteriorVerano2.png`) est référencé par les cartes 096 et 097. Dans les cartes 001 à 100, l'ID 8 (`ExteriorVerano3.png`) n'a pas encore été observé.
+
+
+## Extension du relevé — cartes 101 à 120
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 101 | Escena | 6 | `ExteriorVerano2.png` |
+| 102 | Pueblo Petroglifo | 6 | `ExteriorVerano2.png` |
+| 103 | Ruta 9 | 6 | `ExteriorVerano2.png` |
+| 104 | Centro PokÃ©mon | 2 | `InteriorZ1.png` |
+| 105 | TransiciÃ³n | 2 | `InteriorZ1.png` |
+| 106 | Fort LeviatÃ¡n | non lu | — |
+| 107 | Ruta 11 | 8 | `ExteriorVerano3.png` |
+| 108 | Chateau Lanto | 5 | `ExteriorVerano.png` |
+| 109 | Chateau Lanto | 7 | `InteriorZ2.png` |
+| 110 | Ruta 11 | 8 | `ExteriorVerano3.png` |
+| 111 | Chateau Lanto | 7 | `InteriorZ2.png` |
+| 112 | Chateau Lanto | 7 | `InteriorZ2.png` |
+| 113 | Pueblo BodegÃ³n | 6 | `ExteriorVerano2.png` |
+| 114 | Centro PokÃ©mon | 2 | `InteriorZ1.png` |
+| 115 | BastiÃ³n PokÃ©mon | 7 | `InteriorZ2.png` |
+| 116 | Restaurante Le Chonk | 9 | `InteriorZ3.png` |
+| 117 | Casa | 9 | `InteriorZ3.png` |
+| 118 | Santuario Prosperidad | 6 | `ExteriorVerano2.png` |
+| 119 | Santuario Prosperidad | 3 | `Cueva1.png` |
+| 120 | CÃ¡mara DruÃ­dica | 3 | `Cueva1.png` |
+
+**Carte 106 :** la lecture du fichier s'arrête sur un marqueur Marshal non pris en charge ; son tileset reste non renseigné. Aucun ID n'est extrapolé depuis le nom de la carte.
+
+**Résultat actualisé :** l'ID 8 (`ExteriorVerano3.png`) est maintenant confirmé sur les cartes 107 et 110 (toutes deux nommées « Ruta 11 »). L'ID 6 apparaît aussi sur 101, 102, 103, 113 et 118 ; l'ID 5 apparaît sur la carte 108. La famille complète des trois atlas `ExteriorVerano*` est donc effectivement utilisée dans les cartes 001–120.
