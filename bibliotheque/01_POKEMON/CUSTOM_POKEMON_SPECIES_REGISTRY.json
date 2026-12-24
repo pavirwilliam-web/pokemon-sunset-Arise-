@@ -33,6 +33,12 @@
     "reunion_paradox_verified_asset_files": 72,
     "reunion_paradox_total_asset_files": 72
   },
+  "exclusions": {
+    "gigantamax_included": false,
+    "gigantamax_excluded_form_count": 1,
+    "gigantamax_excluded_asset_count": 228,
+    "gigantamax_central_asset_count": 0
+  },
   "source_reports": [
     "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json",
     "bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.json",
