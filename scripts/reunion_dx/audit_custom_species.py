@@ -187,7 +187,8 @@ for name in sorted(candidate_names):
       "evolutions":sorted({json.dumps(x["evolutions"],ensure_ascii=False) for x in rows_for_name}),
       "evolves_from":evolution_incoming.get(name,[]),
       "pokedex_entries":sorted({str(x.get("pokedex_entry") or "") for x in rows_for_name}),
-      "asset_files":[p.as_posix() for p in found],\n      "matched_asset_aliases":{alias:[p.as_posix() for p in asset_map.get(alias,[])] for alias in aliases_for_species(name) if asset_map.get(alias,[])},
+      "asset_files":[p.as_posix() for p in found],
+      "matched_asset_aliases":{alias:[p.as_posix() for p in asset_map.get(alias,[])] for alias in aliases_for_species(name) if asset_map.get(alias,[])},
       "library_graphics_files":[x["destination"] for x in import_manifest_files if x["species_internal_name"]==name],
       "library_graphics_copy_status":"matching" if all(x["library_copy_status"]=="matching" for x in import_manifest_files if x["species_internal_name"]==name) else "missing_or_mismatch",
       **{label:any(rx.search("/"+p.as_posix()) for p in found) for label,rx in categories.items()}
