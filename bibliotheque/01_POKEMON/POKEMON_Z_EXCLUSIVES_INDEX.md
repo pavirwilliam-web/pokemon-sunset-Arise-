@@ -95,3 +95,18 @@ Rapprochement effectué sur les champs `Evolutions=` de l'ensemble du fichier PB
 - Les 16 autres espèces ont un quadruplet de battlers normal/shiny avant/arrière, tandis que Sudrasil n'a que les deux battlers normaux. Ces constats concernent les fichiers de combat, pas encore les icônes PC, empreintes ou overworld.
 
 Aucune relation d'évolution ni forme n'a été inventée pour compléter le tableau.
+
+
+## Ressources hors battlers — recherche ciblée du 24 décembre 2026
+
+Les 70 battlers des 17 espèces sont présents dans `assets/pokemon-z/pokemon/battlers/`, et les mêmes 70 fichiers existent aussi dans `assets/pokemon-z/interface/Battlers/`. Le rapprochement SHA confirme **70/70 identiques** entre ces deux emplacements. Le miroir central `bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers/` conserve également les 70 copies vérifiées.
+
+Aucun fichier correspondant aux 17 espèces (par nom interne ou identifiant) n'a été retrouvé dans les autres familles importées Pokémon Z pour les éléments suivants :
+- icônes PC/équipe ;
+- empreintes ;
+- followers/overworld ;
+- autres sprites de terrain propres aux espèces.
+
+Ces éléments sont donc **non trouvés dans le lot Pokémon Z actuellement importé**, et non déclarés inexistants dans l'archive originale complète. Ils restent à rechercher dans la source complète ou dans une autre ressource autorisée.
+
+La couverture combat reste : 16 espèces avec face/dos normal et shiny ; Sudrasil avec face/dos normaux seulement. Cherrilier et Gourmaus ont deux formes PBS pour un seul quadruplet graphique chacun ; Constellar possède une seconde série suffixée `_1` non expliquée par le PBS.
