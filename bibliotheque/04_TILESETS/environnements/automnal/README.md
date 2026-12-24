@@ -14,3 +14,10 @@ Les trois planches sont de grands spritesheets. Leur famille saisonnière est id
 
 ## Statut
 Les trois tilesets Otono constituent les références principales du biome automnal. Le pack Haunted Woods est conservé dans l'inventaire des thèmes spéciaux.
+
+
+## Première inspection visuelle — ExteriorOtono
+
+La planche `ExteriorOtono.png` a été ouverte. Il s'agit d'un atlas vertical très dense de sprites d'extérieur, et non d'une carte ou d'un tileset immédiatement lisible à l'échelle d'aperçu. On y distingue des familles d'objets de décor, constructions/mobilier et éléments de végétation. La famille automnale est cohérente avec le nom et le dossier source, mais l'aperçu ne permet pas d'attribuer avec certitude chaque petit sprite à un arbre orange/rouge ou à une décoration précise.
+
+**Décision de classement :** conserver la planche dans le biome automnal comme source composite à dépouiller par zones/cadres. Ne pas annoncer un nombre d'arbres automnaux ni extraire des objets individuels sans inspection agrandie. `ExteriorOtono2.png` et `ExteriorOtono3.png` restent à examiner individuellement.
