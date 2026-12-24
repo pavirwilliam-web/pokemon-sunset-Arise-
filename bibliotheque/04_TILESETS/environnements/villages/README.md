@@ -57,4 +57,4 @@ Le contenu du répertoire a été listé depuis GitHub : **46 PNG confirmés** (
 
 ### Résultat du contrôle
 
-Les 46 fichiers du pack sont bien pris en compte dans l'index : bâtiments (30 planches), intérieurs (4), objets/structures de village (plusieurs planches racine), fourneau et couverture de pique-nique. Les planches de maisons et boutiques inspectées couvrent les palettes bleue, verte et rouge. Les fichiers sources sont conservés intacts.
+Les 46 fichiers du pack sont bien pris en compte dans l'index : bâtiments (36 planches : 30 feuilles de maisons et 6 feuilles de boutiques), intérieurs (4), objets/structures de village (4 autres planches racine), fourneau et couverture de pique-nique. Les planches de maisons et boutiques inspectées couvrent les palettes bleue, verte et rouge. Les fichiers sources sont conservés intacts.
