@@ -42,7 +42,7 @@ ARGV.each do |path|
   begin
     raw = File.binread(path)
     object = Marshal.load(raw)
-    output = path.sub(/[^A-Za-z0-9_.-]/, "_") + ".json"
+    output = File.basename(path) + ".json"
     File.write(output, JSON.pretty_generate({"source" => path, "bytes" => raw.bytesize, "root_class" => object.class.name, "data" => plain(object)}) + "\n")
     puts "#{path}: decoded #{object.class} (#{raw.bytesize} bytes) -> #{output}"
   rescue => e
