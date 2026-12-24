@@ -382,3 +382,19 @@ Ces ressources renforcent la catégorie céleste/aérienne déjà recensée.
 - Le désert reste surtout soutenu par le sable et les éléments antiques ; aucun cactus/dune complet confirmé dans ce lot.
 - Le volcanique est confirmé par des autotiles de lave dédiés.
 - Les thèmes cristallin/météoritique et céleste ont plusieurs ressources concrètes, mais restent des environnements spéciaux en réserve, pas des biomes actuels.
+
+
+## Lot complémentaire : objets overworld DS et décoration florale
+
+Des ressources issues des packs overworld DS ont été ouvertes et examinées :
+- `gen4-purplezaffre/.../DistortionWorld_Tree.png` : arbre sombre/surnaturel lié au Monde Distorsion, catégorie décor spécial.
+- `gen4-purplezaffre/.../SeaRock.png` : rochers dans l'eau, thème aquatique/côtier.
+- `gen4-purplezaffre/.../Flowers1.png` : petites fleurs bleues.
+- `gen4-purplezaffre/.../Flowers6.png` : petites fleurs roses.
+- `gen4-vanillasunshine/Object tree 1.png` : petit arbre vert générique.
+- `gen4-vanillasunshine/Object rock.png` : rochers brun-gris génériques.
+
+Ces ressources sont des décorations de carte utilisables comme éléments isolés. Les fleurs bleues/roses ne suffisent pas à confirmer un biome automnal ou jungle ; les arbres génériques ne sont pas affectés à un biome sans contexte de tileset. Les rochers dans l'eau restent dans la réserve aquatique/côtière.
+
+### Conclusion du lot
+Aucun cactus, palmier, fougère, liane, arbre enneigé ou feuillage automnal spécifique n'a été confirmé dans ces objets individuels. Les besoins de recherche restent ouverts. La documentation ne transforme pas ces objets génériques en ressources de biome spécifiques.
