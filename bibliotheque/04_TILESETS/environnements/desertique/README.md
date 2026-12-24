@@ -33,3 +33,8 @@ Les trois ressources `PokemonEgyptAutoTile-1.png`, `PokemonEgyptAutoTile-2.png` 
 `Pokemon-Tilesets-Egypt001.png` a été ouvert en grand. Il contient clairement plusieurs palmiers (individuels et en groupe), des rochers/reliefs bruns, des structures et murs de pierre sableuse, une façade de bâtiment avec auvent rouge, ainsi qu'un mobilier/statue de style antique.
 
 **Classement affiné :** les palmiers et les éléments de pierre sont des composants utilisables pour un secteur désertique/antique ou une oasis construite. Cela confirme la présence de palmiers dans la bibliothèque, mais pas leur appartenance à une jungle tropicale. Le fichier ne montre pas un système complet de dunes/sols désertiques ; `Sand.png` reste la preuve séparée du sol sableux. La variante `Egypt001 (1)` n'a pas été comparée pixel par pixel et ne doit pas être déclarée doublon.
+
+
+## Réinspection ciblée de la végétation désertique — Egypt001
+
+La vue agrandie de `assets/reunion-dx/library/Graphics/Tilesets/Pokemon-Tilesets-Egypt001.png` confirme plusieurs palmiers isolés et un groupe de palmiers, avec rochers/reliefs bruns et constructions en pierre sableuse. **Palmier confirmé pour le thème désertique/antique ou oasis construite.** Aucun cactus n'est visible sur cette planche. Ne pas la présenter comme une jungle tropicale ni comme un désert naturel complet : le sable est fourni séparément par `Sand.png`.
