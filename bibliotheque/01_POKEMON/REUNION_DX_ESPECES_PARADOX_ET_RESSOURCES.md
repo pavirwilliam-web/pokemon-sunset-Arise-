@@ -109,7 +109,7 @@ Le manifeste global actuel `bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GR
 - 6 sprites complémentaires sous `Characters/` ;
 - 1 autre graphique.
 
-Le workflow a vérifié **162/167 images lisibles** et **167/167 copies identiques à la source** (SHA Git et comparaison binaire). Les dimensions, formats, modes colorimétriques, transparences et frames sont dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
+Le workflow a vérifié **167/167 images lisibles** et **167/167 copies identiques à la source** (SHA Git et comparaison binaire). Les dimensions, formats, modes colorimétriques, transparences et frames sont dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
 
 Le manifeste initial des 86 fichiers reste conservé comme trace du premier lot. Le manifeste global de 167 fichiers le complète et devient la référence de copie courante.
 
