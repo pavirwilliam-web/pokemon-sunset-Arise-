@@ -4,10 +4,11 @@
   "method": "Exact Git source blobs reused; no transformations.",
   "imported_at": "2026-12-24",
   "counts": {
-    "animations": 614,
-    "transitions": 226,
-    "already_present": 0,
-    "imported": 728
+    "source_animation_paths": 614,
+    "source_transition_paths": 226,
+    "source_paths_total": 840,
+    "unique_destination_files": 728,
+    "alias_paths": 112
   },
   "files": [
     {
@@ -4377,6 +4378,680 @@
       "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/species967.png",
       "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/species967.png",
       "blob_sha": "fe8504fafef5ebbee68cfe0f02a12c20b528a492"
+    }
+  ],
+  "aliases": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/GSBALL_particle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/GREATBALL_particle.png",
+      "blob_sha": "87774e3ef7e169d2285eb05ad813878491296cf2",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/LUXURYBALL_ray.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/HEALBALL_ray.png",
+      "blob_sha": "dfff8207c106bc806b63d5ac7ba4bae8bc4603dc",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/MASTERBALL_particle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/LUXURYBALL_particle.png",
+      "blob_sha": "7ff73870a6a24731283236e4cf8feb22fc59140e",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/NESTBALL_shine.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/HEALBALL_shine.png",
+      "blob_sha": "ef0a25d4a93bacc2cc8f29e7dcf1e1d61aae6f2d",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/NETBALL_eff.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/LUXURYBALL_eff.png",
+      "blob_sha": "764ad6e1816cc6792266a75c9f03cefd83af403a",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/NETBALL_particle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/NESTBALL_eff.png",
+      "blob_sha": "aebb802c2f77c47c809cf6f856b9b65f1f4029d6",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/POKEBALL_eff.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/HEALBALL_eff.png",
+      "blob_sha": "96b88fb1293c9b6397a23aa31c28b6234762f1fb",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/PREMIERBALL_eff.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/GSBALL_eff.png",
+      "blob_sha": "8d6122a23a146fdba054537e0fa8ff44e62ac4a4",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/QUICKBALL_eff.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/GREATBALL_eff.png",
+      "blob_sha": "91680f5398a23a2bfebca4159d4da7fd9f5cced4",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/QUICKBALL_ray.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/DIVEBALL_ray.png",
+      "blob_sha": "942d68006dde986c85f0d1d65517d57d6e02b841",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/REPEATBALL_eff.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/NESTBALL_eff.png",
+      "blob_sha": "aebb802c2f77c47c809cf6f856b9b65f1f4029d6",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/SAFARIBALL_ray.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/NESTBALL_ray.png",
+      "blob_sha": "ae3261fa7e0af9b38e6638d6073836e82a4ead1b",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/TIMERBALL_eff.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/GSBALL_eff.png",
+      "blob_sha": "8d6122a23a146fdba054537e0fa8ff44e62ac4a4",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/TIMERBALL_particle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/HEALBALL_particle.png",
+      "blob_sha": "e2c9ed56c59d447d2c957b160e169a945f727ced",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/TIMERBALL_ray.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/PREMIERBALL_ray.png",
+      "blob_sha": "be21ed63076daffa1f09436b648972cca3ab018c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/ULTRABALL_eff.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/GREATBALL_eff.png",
+      "blob_sha": "91680f5398a23a2bfebca4159d4da7fd9f5cced4",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/ULTRABALL_particle.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/GREATBALL_particle.png",
+      "blob_sha": "87774e3ef7e169d2285eb05ad813878491296cf2",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Ballburst/ray024.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Ballburst/POKEBALL_ray.png",
+      "blob_sha": "436777ffdbcd8e12d96819ab1d21b43b2b9b4cdb",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Moves/eb613_10.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Moves/eb519_10.png",
+      "blob_sha": "01a0325a7160435a24819f63bf28e103f0ec6856",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Moves/eb613_2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Moves/eb519_2.png",
+      "blob_sha": "cde945df8461c42c8c4021b4f40bc8bb17880b2b",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Moves/eb613_3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Moves/eb519_3.png",
+      "blob_sha": "0cd2368ac6a7f6e5515579dc50c3bf69afb9415f",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Moves/eb613_4.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Moves/eb519_4.png",
+      "blob_sha": "507890e4ba211e650fb644143dcb0d28c87fa800",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Moves/eb613_5.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Moves/eb519_5.png",
+      "blob_sha": "2886c338031ac42d8b30ec59b51c3bd8943d279e",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Moves/eb613_6.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Moves/eb519_6.png",
+      "blob_sha": "e94abede1a40496da2c42fe2e271c16f4aedeb31",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Moves/eb613_9.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Moves/eb519_9.png",
+      "blob_sha": "9488a95bda11da26839656a1dea431b54ac34a3f",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Animations/Moves/eb645_2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Animations/Moves/eb519_2.png",
+      "blob_sha": "cde945df8461c42c8c4021b4f40bc8bb17880b2b",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundAETHERM.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundAETHERF.png",
+      "blob_sha": "b359f0901f6aebffdef1235aff0618e00d112426",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundAQUA2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundAQUA.png",
+      "blob_sha": "28465fa37fd301b2ea4b77b5c868b48a9fff83a6",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundARTHUR.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundAQUA.png",
+      "blob_sha": "28465fa37fd301b2ea4b77b5c868b48a9fff83a6",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundCHRONOSDUO.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundCHRONOS.png",
+      "blob_sha": "66f98810171070b855fcd1855baeb1ec5ec52f33",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundGALACTIF_F.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundCYNTHIAG.png",
+      "blob_sha": "18ce9951922d31704981b0a55c690f0b92a7dc91",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundINFLUENCEUSE.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundEvil.png",
+      "blob_sha": "41043b35b4ffa40b5de2468f3e774fb1209370ed",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundJUPITER.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundGALACTIC_M.png",
+      "blob_sha": "49ed7d8d406f61d74c6d7e8ec5a6816720b64920",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundKARASU.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundGALACTIC_M.png",
+      "blob_sha": "49ed7d8d406f61d74c6d7e8ec5a6816720b64920",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundLYSANDRE.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundFLAREDUO.png",
+      "blob_sha": "8682133a3ef026861077e1a64785a47ce1ff3f11",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundMAGMAF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundFLAREDUO.png",
+      "blob_sha": "8682133a3ef026861077e1a64785a47ce1ff3f11",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundMAGMAM.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundFLAREDUO.png",
+      "blob_sha": "8682133a3ef026861077e1a64785a47ce1ff3f11",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundMARK.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundEvil.png",
+      "blob_sha": "41043b35b4ffa40b5de2468f3e774fb1209370ed",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundMELOCO.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundFLAREDUO.png",
+      "blob_sha": "8682133a3ef026861077e1a64785a47ce1ff3f11",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundNIKOLAI - Copie.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundEvil.png",
+      "blob_sha": "41043b35b4ffa40b5de2468f3e774fb1209370ed",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundNIKOLAI.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundEvil.png",
+      "blob_sha": "41043b35b4ffa40b5de2468f3e774fb1209370ed",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundPIERREF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundFLAREDUO.png",
+      "blob_sha": "8682133a3ef026861077e1a64785a47ce1ff3f11",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundPLASMAM.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundPLASMAF.png",
+      "blob_sha": "f7c66d60e50b8218bc6b1a2bd6256c2ab691c412",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundPLATANEF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundFLAREDUO.png",
+      "blob_sha": "8682133a3ef026861077e1a64785a47ce1ff3f11",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundRAVEN.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundCYNTHIAG.png",
+      "blob_sha": "18ce9951922d31704981b0a55c690f0b92a7dc91",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundROIN.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundPLASMAF.png",
+      "blob_sha": "f7c66d60e50b8218bc6b1a2bd6256c2ab691c412",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundSKULLF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundGUZMA.png",
+      "blob_sha": "5b47602693e284dc6824b439e65c27def98b8304",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundSKULLM.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundGUZMA.png",
+      "blob_sha": "5b47602693e284dc6824b439e65c27def98b8304",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundSOLANNA.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundEvil.png",
+      "blob_sha": "41043b35b4ffa40b5de2468f3e774fb1209370ed",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundTEST2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundCOLRESS.png",
+      "blob_sha": "1de2a418dd0c4ad56927642dedb22c0339bdca9d",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundYELL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundCHAMPION_Rosemary.png",
+      "blob_sha": "4620d25047bf18d1757da40fa1721f85efcbd5ba",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/Default/backgroundYELLF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/Default/backgroundCHAMPION_Rosemary.png",
+      "blob_sha": "4620d25047bf18d1757da40fa1721f85efcbd5ba",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background105.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background109.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background129.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background143.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background145.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background144.png",
+      "blob_sha": "f99bd25aa5e730f3976cdbd888ef0c3384d1152c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background146.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background212.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background213.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUA2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUA.png",
+      "blob_sha": "8356ea49bb1d2ac2d86e6665da5365de0bc297a5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUAF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUA.png",
+      "blob_sha": "8356ea49bb1d2ac2d86e6665da5365de0bc297a5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUAM.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUA.png",
+      "blob_sha": "8356ea49bb1d2ac2d86e6665da5365de0bc297a5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundARTHUR.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUA.png",
+      "blob_sha": "8356ea49bb1d2ac2d86e6665da5365de0bc297a5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundCHRONOSDUO.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background.png",
+      "blob_sha": "a5f0052810661431d53d6a0efe142c3d84083a1d",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundFLAREDUO.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background144.png",
+      "blob_sha": "f99bd25aa5e730f3976cdbd888ef0c3384d1152c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundGALACTIC_F.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background.png",
+      "blob_sha": "a5f0052810661431d53d6a0efe142c3d84083a1d",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundLYSANDRE.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background144.png",
+      "blob_sha": "f99bd25aa5e730f3976cdbd888ef0c3384d1152c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundMAGMAF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundMAGMAM.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundMARCA.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUA.png",
+      "blob_sha": "8356ea49bb1d2ac2d86e6665da5365de0bc297a5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundMASKARADE.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background199.png",
+      "blob_sha": "1c33130a71666671554c9bb2f9ff4291d522ab7d",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundPIERREM.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background083.png",
+      "blob_sha": "1ae63ae16b9738db763295e37cc2efcf20f283e9",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/backgroundPLATANEF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background144.png",
+      "blob_sha": "f99bd25aa5e730f3976cdbd888ef0c3384d1152c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_081.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_080.png",
+      "blob_sha": "76564ee0f8655e248c6b1c7ee44ef19f36d8506c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_083.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/backgroundJUPITER.png",
+      "blob_sha": "48f173617ffba2d108b1b3cb0b7ccd23c1d3a180",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_096.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_095.png",
+      "blob_sha": "061250ca7b7bb76c3824b387ebaaccb5864d2ed5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_098.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_097.png",
+      "blob_sha": "3437cba9a98b45665e9f6321a7cc344264853062",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_100.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_097.png",
+      "blob_sha": "3437cba9a98b45665e9f6321a7cc344264853062",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_104.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_080.png",
+      "blob_sha": "76564ee0f8655e248c6b1c7ee44ef19f36d8506c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_106.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUA.png",
+      "blob_sha": "8356ea49bb1d2ac2d86e6665da5365de0bc297a5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_109.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_105.png",
+      "blob_sha": "8cad67305f743422436f9b95cf91f85ab9f59a8c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_127.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_095.png",
+      "blob_sha": "061250ca7b7bb76c3824b387ebaaccb5864d2ed5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_130.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_095.png",
+      "blob_sha": "061250ca7b7bb76c3824b387ebaaccb5864d2ed5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_143.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_105.png",
+      "blob_sha": "8cad67305f743422436f9b95cf91f85ab9f59a8c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_145.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_095.png",
+      "blob_sha": "061250ca7b7bb76c3824b387ebaaccb5864d2ed5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_147.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_126.png",
+      "blob_sha": "8032e8cee2c20f6414ab1d283ec1d7a9bcf2a5c1",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_149.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_105.png",
+      "blob_sha": "8cad67305f743422436f9b95cf91f85ab9f59a8c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_166.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_150.png",
+      "blob_sha": "fe7d3cff6fdac05a7324eca1c7bc97aead5d3000",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_210.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUA.png",
+      "blob_sha": "8356ea49bb1d2ac2d86e6665da5365de0bc297a5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_211.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/backgroundAQUA.png",
+      "blob_sha": "8356ea49bb1d2ac2d86e6665da5365de0bc297a5",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_AETHERF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_097.png",
+      "blob_sha": "3437cba9a98b45665e9f6321a7cc344264853062",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_AETHERM.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_097.png",
+      "blob_sha": "3437cba9a98b45665e9f6321a7cc344264853062",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_CYBORG24.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_073.png",
+      "blob_sha": "ddda9b33e9687162e6b2719361f6f2fa905f3832",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_DAVID.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_105.png",
+      "blob_sha": "8cad67305f743422436f9b95cf91f85ab9f59a8c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_GIOVANNI.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background.png",
+      "blob_sha": "a5f0052810661431d53d6a0efe142c3d84083a1d",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_GOLIATH.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_105.png",
+      "blob_sha": "8cad67305f743422436f9b95cf91f85ab9f59a8c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_HELIO.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_097.png",
+      "blob_sha": "3437cba9a98b45665e9f6321a7cc344264853062",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_JUPITER.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_080.png",
+      "blob_sha": "76564ee0f8655e248c6b1c7ee44ef19f36d8506c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_LILITH.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_126.png",
+      "blob_sha": "8032e8cee2c20f6414ab1d283ec1d7a9bcf2a5c1",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_LILITHB.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_126.png",
+      "blob_sha": "8032e8cee2c20f6414ab1d283ec1d7a9bcf2a5c1",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_LILITHF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_126.png",
+      "blob_sha": "8032e8cee2c20f6414ab1d283ec1d7a9bcf2a5c1",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_ROCKETRF.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background.png",
+      "blob_sha": "a5f0052810661431d53d6a0efe142c3d84083a1d",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_ROCKETRM.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background.png",
+      "blob_sha": "a5f0052810661431d53d6a0efe142c3d84083a1d",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_SPECTRA.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_146.png",
+      "blob_sha": "7a80c7822684e13810d12d05a307c1977a333515",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_TEST2.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_073.png",
+      "blob_sha": "ddda9b33e9687162e6b2719361f6f2fa905f3832",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_VINCENT.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_150.png",
+      "blob_sha": "fe7d3cff6fdac05a7324eca1c7bc97aead5d3000",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_YELL.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_080.png",
+      "blob_sha": "76564ee0f8655e248c6b1c7ee44ef19f36d8506c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/EvilTeam/background_YELL_F.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/EvilTeam/background_080.png",
+      "blob_sha": "76564ee0f8655e248c6b1c7ee44ef19f36d8506c",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/species006_3.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/species006.png",
+      "blob_sha": "4fc592ecf9256572ebf87a5f8acdf8af1d9b98f7",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/species646_1.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/species646.png",
+      "blob_sha": "65233e6294c198b8c3034898927d1aaa9b414d6a",
+      "alias": true
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Transitions/species796.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/EBDX/Transitions/XURKITREE.png",
+      "blob_sha": "0eb77a8ea015cd789e532e1c4ae759a201b5b900",
+      "alias": true
     }
   ]
 }
