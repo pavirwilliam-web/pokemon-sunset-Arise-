@@ -23,6 +23,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon899.png",
+      "icon899s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Cefireon",
       "InternalName": "CEFIREON",
@@ -76,6 +88,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon900.png",
+      "icon900s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Maidible",
       "InternalName": "MAIDIBLE",
@@ -131,6 +155,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon901.png",
+      "icon901s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Zippectre",
       "InternalName": "ZIPPECTRE",
@@ -185,6 +221,17 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 1,
+    "pc_icon_files": [
+      "icon902.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": false
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Soundow",
       "InternalName": "SOUNDOW",
@@ -244,6 +291,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon996.png",
+      "icon996s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Cherrilier",
       "InternalName": "CHERRILIER",
@@ -298,6 +357,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon997.png",
+      "icon997s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Royaleon",
       "InternalName": "ROYALEON",
@@ -354,6 +425,17 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 1,
+    "pc_icon_files": [
+      "icon998.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": false
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Gourmaus",
       "InternalName": "GOURMAUS",
@@ -408,6 +490,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon1007.png",
+      "icon1007s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Halcombate",
       "InternalName": "HALCOMBATE",
@@ -462,6 +556,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon1008.png",
+      "icon1008s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Serdupla",
       "InternalName": "SERDUPLA",
@@ -519,6 +625,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon1009.png",
+      "icon1009s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Zanghoul",
       "InternalName": "ZANGHOUL",
@@ -576,6 +694,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon1010.png",
+      "icon1010s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Freyjynx",
       "InternalName": "FREYJYNX",
@@ -633,6 +763,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon1011.png",
+      "icon1011s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Fobeto",
       "InternalName": "FOBETO",
@@ -695,6 +837,20 @@
     "extra_variant_numbers_unclassified": [
       "1"
     ],
+    "pc_icon_file_count": 4,
+    "pc_icon_files": [
+      "icon1012.png",
+      "icon1012_1.png",
+      "icon1012s.png",
+      "icon1012s_1.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Constellar",
       "InternalName": "CONSTELLAR",
@@ -750,6 +906,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon1013.png",
+      "icon1013s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Luvourne",
       "InternalName": "LUVOURNE",
@@ -806,6 +974,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon1014.png",
+      "icon1014s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Marolier",
       "InternalName": "MAROLIER",
@@ -864,6 +1044,17 @@
       "back_shiny"
     ],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 1,
+    "pc_icon_files": [
+      "icon1015.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": false
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Sudrasil",
       "InternalName": "SUDRASIL",
@@ -920,6 +1111,18 @@
     },
     "missing_battler_categories": [],
     "extra_variant_numbers_unclassified": [],
+    "pc_icon_file_count": 2,
+    "pc_icon_files": [
+      "icon1018.png",
+      "icon1018s.png"
+    ],
+    "pc_icon_coverage": {
+      "normal": true,
+      "shiny": true
+    },
+    "pc_icon_library_copy_status": "matching",
+    "footprint_file": null,
+    "overworld_follower_files": [],
     "pbs_data": {
       "Name": "Auretosk",
       "InternalName": "AURETOSK",

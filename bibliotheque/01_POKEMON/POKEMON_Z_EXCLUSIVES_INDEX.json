@@ -95,6 +95,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon899.png",
+        "icon899s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Cefireon",
         "InternalName": "CEFIREON",
@@ -121,11 +133,7 @@
         "BattlerEnemyY": "20",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "EEVEE"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 900,
@@ -218,6 +226,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon900.png",
+        "icon900s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Maidible",
         "InternalName": "MAIDIBLE",
@@ -247,11 +267,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "MAWILE"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 901,
@@ -343,6 +359,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon901.png",
+        "icon901s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Zippectre",
         "InternalName": "ZIPPECTRE",
@@ -370,11 +398,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "BANETTE"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 902,
@@ -467,6 +491,17 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 1,
+      "pc_icon_files": [
+        "icon902.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": false
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Soundow",
         "InternalName": "SOUNDOW",
@@ -496,11 +531,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "AUDINO"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 996,
@@ -596,6 +627,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon996.png",
+        "icon996s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Cherrilier",
         "InternalName": "CHERRILIER",
@@ -624,11 +667,7 @@
         "BattlerEnemyY": "29",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "CHERRIM"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 997,
@@ -720,6 +759,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon997.png",
+        "icon997s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Royaleon",
         "InternalName": "ROYALEON",
@@ -746,11 +797,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "EEVEE"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 998,
@@ -846,6 +893,17 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 1,
+      "pc_icon_files": [
+        "icon998.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": false
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Gourmaus",
         "InternalName": "GOURMAUS",
@@ -873,11 +931,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "MAUSHOLD"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1007,
@@ -970,6 +1024,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon1007.png",
+        "icon1007s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Halcombate",
         "InternalName": "HALCOMBATE",
@@ -997,11 +1063,7 @@
         "BattlerEnemyY": "39",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "HAWLUCHA"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1008,
@@ -1094,6 +1156,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon1008.png",
+        "icon1008s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Serdupla",
         "InternalName": "SERDUPLA",
@@ -1124,11 +1198,7 @@
         "BattlerEnemyY": "32",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "SEVIPER"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1009,
@@ -1221,6 +1291,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon1009.png",
+        "icon1009s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Zanghoul",
         "InternalName": "ZANGHOUL",
@@ -1251,11 +1333,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "ZANGOOSE"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1010,
@@ -1348,6 +1426,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon1010.png",
+        "icon1010s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Freyjynx",
         "InternalName": "FREYJYNX",
@@ -1378,11 +1468,7 @@
         "BattlerEnemyY": "27",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "JYNX"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1011,
@@ -1475,6 +1561,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon1011.png",
+        "icon1011s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Fobeto",
         "InternalName": "FOBETO",
@@ -1504,11 +1602,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "HYPNO"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1012,
@@ -1679,6 +1773,20 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 4,
+      "pc_icon_files": [
+        "icon1012.png",
+        "icon1012_1.png",
+        "icon1012s.png",
+        "icon1012s_1.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Constellar",
         "InternalName": "CONSTELLAR",
@@ -1707,12 +1815,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "6",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "LUNATONE",
-        "SOLROCK"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1013,
@@ -1805,6 +1908,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon1013.png",
+        "icon1013s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Luvourne",
         "InternalName": "LUVOURNE",
@@ -1834,11 +1949,7 @@
         "BattlerEnemyY": "37",
         "BattlerAltitude": "14",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "LUVDISC"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1014,
@@ -1931,6 +2042,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon1014.png",
+        "icon1014s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Marolier",
         "InternalName": "MAROLIER",
@@ -1961,11 +2084,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "SUDOWOODO"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1015,
@@ -2027,6 +2146,17 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 1,
+      "pc_icon_files": [
+        "icon1015.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": false
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Sudrasil",
         "InternalName": "SUDRASIL",
@@ -2056,11 +2186,7 @@
         "BattlerEnemyY": "29",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [
-        "SUDOWOODO"
-      ],
-      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
+      }
     },
     {
       "pokemon_z_id": 1018,
@@ -2153,6 +2279,18 @@
           "library_copy_status": "matching"
         }
       ],
+      "pc_icon_file_count": 2,
+      "pc_icon_files": [
+        "icon1018.png",
+        "icon1018s.png"
+      ],
+      "pc_icon_coverage": {
+        "normal": true,
+        "shiny": true
+      },
+      "pc_icon_library_copy_status": "matching",
+      "footprint_file": null,
+      "overworld_follower_files": [],
       "pbs_data": {
         "Name": "Auretosk",
         "InternalName": "AURETOSK",
@@ -2179,9 +2317,7 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      },
-      "evolves_from": [],
-      "evolution_reference_status": "no_inbound_PBS_evolution_reference_found"
+      }
     }
   ],
   "official_aliases_excluded": [
@@ -2225,7 +2361,9 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar000",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar000.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2243,7 +2381,9 @@
         {
           "role": "bike",
           "stem": "boy_bike",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_bike.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2261,7 +2401,9 @@
         {
           "role": "surf_offset",
           "stem": "boy_surf_offset",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_surf_offset.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2274,7 +2416,9 @@
         {
           "role": "run",
           "stem": "boy_run",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_run.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2299,7 +2443,9 @@
         {
           "role": "fish_offset",
           "stem": "boy_fish_offset",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fish_offset.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2317,7 +2463,9 @@
         {
           "role": "fishsurf_offset",
           "stem": "boy_fishsurf_offset",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2343,7 +2491,9 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar001",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar001.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2361,7 +2511,9 @@
         {
           "role": "bike",
           "stem": "girl_bike",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_bike.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2379,14 +2531,18 @@
         {
           "role": "surf_offset",
           "stem": "girl_surf_offset",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_surf_offset.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "girl_run",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_run.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2411,7 +2567,9 @@
         {
           "role": "fish_offset",
           "stem": "girl_fish_offset",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fish_offset.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2429,7 +2587,9 @@
         {
           "role": "fishsurf_offset",
           "stem": "girl_fishsurf_offset",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         }
@@ -2449,7 +2609,9 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar002",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar002.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2467,21 +2629,27 @@
         {
           "role": "bike",
           "stem": "boy_bike1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_bike1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "boy_surf_offset1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_surf_offset1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "boy_run1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_run1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
@@ -2495,14 +2663,18 @@
         {
           "role": "fish_offset",
           "stem": "boy_fish_offset1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fish_offset1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "boy_fishsurf_offset1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         }
@@ -2522,7 +2694,9 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar003",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar003.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2540,21 +2714,27 @@
         {
           "role": "bike",
           "stem": "girl_bike1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_bike1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "girl_surf_offset1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_surf_offset1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "girl_run1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_run1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
@@ -2568,14 +2748,18 @@
         {
           "role": "fish_offset",
           "stem": "girl_fish_offset1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fish_offset1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "girl_fishsurf_offset1",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset1.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         }
@@ -2595,7 +2779,9 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar004",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar004.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2613,21 +2799,27 @@
         {
           "role": "bike",
           "stem": "boy_bike2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_bike2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "boy_surf_offset2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_surf_offset2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "boy_run2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_run2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
@@ -2641,14 +2833,18 @@
         {
           "role": "fish_offset",
           "stem": "boy_fish_offset2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fish_offset2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "boy_fishsurf_offset2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/boy_fishsurf_offset2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         }
@@ -2668,7 +2864,9 @@
         {
           "role": "trainer_sprite",
           "stem": "trchar005",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/trchar005.png"
+          ],
           "found_elsewhere_candidates": [
             {
               "source": "reunion_dx_library",
@@ -2686,21 +2884,27 @@
         {
           "role": "bike",
           "stem": "girl_bike2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_bike2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "surf_offset",
           "stem": "girl_surf_offset2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_surf_offset2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "run",
           "stem": "girl_run2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_run2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
@@ -2714,14 +2918,18 @@
         {
           "role": "fish_offset",
           "stem": "girl_fish_offset2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fish_offset2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         },
         {
           "role": "fishsurf_offset",
           "stem": "girl_fishsurf_offset2",
-          "found_in_current_pokemon_z_import": [],
+          "found_in_current_pokemon_z_import": [
+            "assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/girl_fishsurf_offset2.png"
+          ],
           "found_elsewhere_candidates": [],
           "source_identity_verified": false
         }
@@ -2729,7 +2937,15 @@
     }
   ],
   "battler_files_indexed": 70,
-  "all_library_copies_match": true,
+  "all_library_battler_copies_match": true,
+  "pc_icon_files_imported": 33,
+  "all_library_icon_copies_match": true,
+  "custom_species_pc_icon_coverage": {
+    "normal": 17,
+    "shiny": 14
+  },
+  "custom_species_footprints_found": 0,
+  "custom_species_overworld_followers_found": 0,
   "notes": [
     "Only PBS entries whose internal names do not match the official PokeAPI species reference are included as original Pokémon Z species.",
     "Nidoran female/male internal-name aliases are normalized and excluded as official species.",
