@@ -49,6 +49,7 @@ Les documents d'audit et de récupération déjà présents à la racine de cett
 - `REUNION_DX_PLAN_AUDIT_COMPLET_ET_SELECTION.md`
 - `REUNION_DX_RECUPERATION_PAR_CATEGORIES.md`
 - `REUNION_DX_SELECTION_COMPATIBILITE.md`
+- `REUNION_DX_GRAPHICS_SOURCE_COVERAGE_2026-12-24.md` — couverture des familles graphiques Re:Union DX, destinations, alias et reliquats non sélectionnés.
 
 Les sous-dossiers `architecture`, `autorisations`, `compatibilite`, `credits`, `dimensions_et_formats`, `fiches_techniques`, `historique_validations`, `licences` et `provenance` sont des emplacements de classement ; ils ne contiennent pour l'instant que leurs README de réservation.
 
