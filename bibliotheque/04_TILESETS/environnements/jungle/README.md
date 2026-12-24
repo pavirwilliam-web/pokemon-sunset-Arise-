@@ -60,3 +60,12 @@ Constats au premier passage :
 - Les deux planches `Custom Outside...` ont une organisation très proche et regroupent des éléments de bâtiments, sols, mobilier et décor extérieur. Elles ne sont pas déclarées doublons exacts sans comparaison des fichiers.
 
 **Classement :** ces planches restent des ressources d'extérieur polyvalentes ou urbaines, pas des preuves de jungle tropicale. Les arbres/fleurs visibles peuvent être référencés comme végétation générique après examen agrandi, mais ne doivent pas combler artificiellement le manque de plantes tropicales.
+
+
+## Contrôle complémentaire des planches Hoenn et d'une île — 24/12/2026
+
+Les aperçus globaux de `hoenn_tiles.png`, `hoenn_2.png`, `hoenn inner.png` et `GEN III TILESET.png` ont été réexaminés. Ce sont des atlas très longs et denses, regroupant des éléments de terrain, végétation, bâtiments, objets et intérieurs. À cette échelle, aucun ensemble clairement identifiable de palmiers, grandes feuilles tropicales, fougères ou lianes ne peut être isolé avec certitude. **Ils restent des candidats composites polyvalents** ; l'inspection par zones agrandies demeure nécessaire avant d'ajouter des éléments à l'index jungle.
+
+La planche `assets/reunion-dx/library/Graphics/Tilesets/ilelointaine.png` a également été ouverte. Elle présente un assemblage de sols herbeux et sableux, végétation, arbres, mobilier et bâtiments de styles variés, dont des structures modernes. Elle constitue une **réserve d'île / extérieur habité à dominante littorale ou insulaire**, mais ne confirme pas une jungle tropicale complète : la présence d'arbres et de végétation ne suffit pas à identifier une canopée tropicale.
+
+**Bilan inchangé :** aucun tileset de jungle tropicale complète n'est confirmé. Ne pas réaffecter artificiellement ces planches à la jungle pour combler le manque ; conserver leurs références dans les réserves polyvalentes et insulaires.
