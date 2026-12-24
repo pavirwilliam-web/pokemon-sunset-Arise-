@@ -148,5 +148,5 @@ REPORT_MD.write_text(
 SUDRASIL_REPORT.parent.mkdir(parents=True, exist_ok=True)
 SUDRASIL_REPORT.write_text(json.dumps({"pokemon": "Sudrasil", "pokemon_z_id": 1015, "files": sudrasil_rows}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 FORM_REPORT.parent.mkdir(parents=True, exist_ok=True)
-FORM_REPORT.write_text(json.dumps({"source_archive": "Pokémon Z v2.19.0", "species": {"996": "Cherrilier", "998": "Gourmaus", "1012": "Constellar"}, "candidates": form_variant_rows, "note": "Source candidates are indexed only; no form is assigned without confirming the PBS mapping."}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+FORM_REPORT.write_text(json.dumps({"source_archive": "Pokémon Z v2.19.0", "species": {"996": "Cherrilier", "998": "Gourmaus", "1012": "Constellar"}, "candidates": form_variant_rows, "pokemon_overworld_character_candidates": character_asset_rows, "note": "Source candidates are indexed only; no form is assigned without confirming the PBS mapping. Graphics/Characters assets are overworld candidates only."}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Protagonists: {len(rows)}/{len(requested)} unique assets imported or already present; Sudrasil shiny: {sum(x.get('asset_status') in ('imported','already_present_identical') for x in sudrasil_rows)}/2.")
