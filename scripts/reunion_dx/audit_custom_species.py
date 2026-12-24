@@ -129,7 +129,7 @@ import_manifest={
  "category_counts":{cat:sum(1 for x in import_manifest_files if x["category"]==cat) for cat in sorted({x["category"] for x in import_manifest_files})},
  "files":import_manifest_files
 }
-IMPORT_MANIFEST.write_text(json.dumps(import_manifest,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+IMPORT_MANIFEST.write_text(json.dumps(import_manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 categories={
  "battle_front_normal":re.compile(r"/EBDX/Battlers/Front/",re.I),
