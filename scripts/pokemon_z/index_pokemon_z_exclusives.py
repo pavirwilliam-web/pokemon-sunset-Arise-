@@ -335,18 +335,17 @@ if not any(evolution_incoming.values()):
     lines.append("- Aucune entrée PBS ne déclare actuellement une évolution vers ces 17 espèces originales.")
 lines += [
     "",
-    "## Protagonistes",
+    "## Protagonistes et animations de déplacement",
     "",
-    "Six slots jouables A–F sont déclarés dans metadata.txt. Les fichiers référencés ne sont pas encore trouvés dans les ressources Pokémon Z actuellement importées : une extraction ciblée depuis l'archive source est à faire.",
+    "Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dresseurs et la majorité de leurs animations de déplacement ont été retrouvés dans l'extraction Pokémon Z v2.19 ; seuls les fichiers de plongée référencés restent absents.",
     "",
 ]
 for x in protagonists:
+    found_assets = [a["stem"] for a in x["referenced_assets"] if a["found_in_current_pokemon_z_import"]]
     missing_assets = [a["stem"] for a in x["referenced_assets"] if not a["found_in_current_pokemon_z_import"]]
-    candidate_assets = [a["stem"] for a in x["referenced_assets"] if a["found_elsewhere_candidates"]]
-    nowhere = [a["stem"] for a in x["referenced_assets"] if not a["found_in_current_pokemon_z_import"] and not a["found_elsewhere_candidates"]]
-    lines.append(f"- Player {x['slot']} — {x['trainer_type']} — sprite dresseur {x['trainer_sprite']} — absents de l'import Pokémon Z : {', '.join(missing_assets)}")
-    lines.append(f"  - Candidats portant le même nom dans d'autres packs (identité Pokémon Z non confirmée) : {', '.join(candidate_assets) if candidate_assets else 'aucun'}.")
-    lines.append(f"  - Références sans fichier candidat dans le dépôt : {', '.join(nowhere) if nowhere else 'aucune'}.")
+    lines.append(f"- Player {x['slot']} — {x['trainer_type']} — sprite dresseur {x['trainer_sprite']}.")
+    lines.append(f"  - Fichiers Pokémon Z retrouvés : {', '.join(found_assets) if found_assets else 'aucun'}.")
+    lines.append(f"  - Fichiers absents de l'extraction : {', '.join(missing_assets) if missing_assets else 'aucun'}.")
 lines += [
     "",
     "## Points de complétude",
