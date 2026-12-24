@@ -591,3 +591,25 @@ Les planches `ExteriorInvierno3.png` et `ExteriorInvierno4.png` ont été ouvert
 Les quatre fichiers `assets/pokemon-z/world/Tilesets/Cueva1.png` à `Cueva4.png` ont été ouverts individuellement dans ce passage. Ils confirment des planches composites de composants souterrains : sols et bordures, parois rocheuses, éléments de structure, petits objets et variantes de palettes. Cueva1/Cueva2/Cueva4 sont des ressources de grotte rocheuse générique ; Cueva3 se distingue par ses tons bleu-cyan et ses composants lumineux, ce qui en fait une candidate de caverne spéciale/cristalline. L'aperçu ne permet pas de confirmer une grotte sous-marine complète ni d'identifier chaque sprite isolé.
 
 **Classement :** conserver les quatre planches dans `environnements/grottes/`, avec Cueva3 en sous-catégorie spéciale à examiner. Elles ne sont pas ajoutées aux cinq biomes extérieurs et ne constituent pas quatre biomes distincts. Le dépouillement par composants reste à faire ; aucune extraction ni modification des originaux n'a été effectuée.
+
+
+## Réinspection de grandes planches — désert, montagne et forêt sombre
+
+### Désert/antique — Egypt001
+`Pokemon-Tilesets-Egypt001.png` a été ouvert en grand. On y voit plusieurs palmiers (sprites individuels et groupe), des rochers/reliefs bruns, des murs et structures de pierre sableuse, une façade avec auvent rouge et du mobilier/statue antique. Cela confirme des **palmiers et composants désertiques/antiques** dans la bibliothèque. Ils peuvent servir à un secteur désertique ou une oasis construite, mais ne prouvent pas une jungle tropicale ni un désert complet avec dunes. `Sand.png` demeure la ressource de sol sableux confirmée. La variante `Egypt001 (1)` n'a pas été comparée pixel par pixel.
+
+### Montagne enneigée — Route 216
+`assets/reunion-dx/library/Graphics/Tilesets/Route 216.png` a été inspecté. La planche contient plusieurs panoramas gris/blancs de sommets enneigés et de conifères en silhouette, plus des composants de route/hiver. Classement : **arrière-plans de montagne enneigée** et silhouettes de conifères, non des arbres individuels plaçables ni un tileset de relief jouable. Le manque de falaises/pentes/sentiers jouables demeure.
+
+### Forêt sombre — Haunted Woods
+`haunted_woods_by_ekat99_deof84x-fullview2.png` montre une forêt dense vert sombre/bleu-vert, des conifères, champignons rouges, troncs/rochers et structures de pierre/maisons. Classement : **forêt sombre/hantée**, thème de réserve distinct de la jungle tropicale. Aucun palmier de jungle, liane ou grande feuille tropicale n'est confirmé par cette planche.
+
+### Hoenn tiles — limite d'identification
+`hoenn_tiles.png` a été ouvert, mais son aperçu global est une planche composite très dense. Sans agrandissement par zones, les petits composants ne peuvent pas être classés sûrement comme jungle, montagne ou décor urbain. Il reste candidat à un dépouillement ciblé ; aucune attribution biome spécifique n'est ajoutée.
+
+### Bilan
+- Palmiers confirmés dans la planche Egypt001, à classer côté désert/antique ou oasis construite.
+- Panoramas de montagne enneigée et silhouettes de conifères confirmés dans Route 216.
+- Forêt hantée confirmée comme thème de réserve distinct.
+- La jungle tropicale reste incomplète ; la montagne extérieure jouable reste incomplète.
+- Les fichiers sources sont conservés à leur emplacement d'origine, sans déplacement ni modification.
