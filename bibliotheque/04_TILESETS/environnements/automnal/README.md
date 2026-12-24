@@ -21,3 +21,10 @@ Les trois tilesets Otono constituent les références principales du biome autom
 La planche `ExteriorOtono.png` a été ouverte. Il s'agit d'un atlas vertical très dense de sprites d'extérieur, et non d'une carte ou d'un tileset immédiatement lisible à l'échelle d'aperçu. On y distingue des familles d'objets de décor, constructions/mobilier et éléments de végétation. La famille automnale est cohérente avec le nom et le dossier source, mais l'aperçu ne permet pas d'attribuer avec certitude chaque petit sprite à un arbre orange/rouge ou à une décoration précise.
 
 **Décision de classement :** conserver la planche dans le biome automnal comme source composite à dépouiller par zones/cadres. Ne pas annoncer un nombre d'arbres automnaux ni extraire des objets individuels sans inspection agrandie. `ExteriorOtono2.png` et `ExteriorOtono3.png` restent à examiner individuellement.
+
+
+## Inspection visuelle — ExteriorOtono2 et ExteriorOtono3
+
+Les deux planches ont été ouvertes individuellement. Elles confirment le caractère composite de la famille Otono : sprites de constructions et mobilier, objets d'extérieur, éléments de végétation et plusieurs variantes de palette/décor. Certaines petites formes de végétation présentent des tons plus chauds, mais l'aperçu global reste trop réduit pour attribuer avec certitude chaque sprite à un arbre automnal précis ou dresser un inventaire exhaustif.
+
+**État de la famille Otono :** les trois planches `ExteriorOtono.png`, `ExteriorOtono2.png` et `ExteriorOtono3.png` ont maintenant toutes été ouvertes. Elles sont confirmées comme sources composites d'extérieur de la famille automnale. Extraction et identification sprite par sprite restent à faire ; aucun décompte de décorations n'est annoncé.
