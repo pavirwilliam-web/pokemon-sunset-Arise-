@@ -759,3 +759,17 @@ Inspection visuelle directe : planche sous-marine riche avec parois et cavités 
 Autotiles d'eau bleue bordée, avec trois variations de teinte de bordure. Candidats pour bassins, criques ou eaux enclavées ; ne pas les considérer automatiquement comme des autotiles d'océan ouvert.
 
 **État actualisé :** le port extérieur d'Ovare dispose maintenant d'une planche candidate explicite (embarcadere.png) et le fonds sous-marin possède une planche riche confirmée (Submarino.png). La navigation pilotable, le raccord exact des quais et les transitions de surface restent des vérifications techniques ultérieures.
+
+
+## Compléments — quartier côtier urbain et phénomènes marins
+
+### Quartiers urbains pouvant alimenter Ovare
+- tileset_ville__route_carmin_sur_mer.png : planche composite de ville avec bâtiments, arbres, clôtures, panneaux, mobilier et éléments côtiers/portuaires ; un voilier et des structures turquoise de type plateforme/ponton sont visibles. Candidat pour le quartier maritime d'Ovare, sans preuve que les éléments forment déjà un port complet.
+- tileset_ville_hoenn.png et tileset_ville_hoenn_2.png : planches de ville avec bâtiments, végétation, mobilier, clôtures et infrastructures modernes/techniques. Réserve urbaine polyvalente ; pas des planches exclusivement côtières.
+
+### Autotiles marins supplémentaires
+- Plage.png : eau bleu clair avec bordure sable/écume, candidate pour plage et eaux peu profondes.
+- GSC_whirlpool.png : tourbillon animé, élément spécial de navigation.
+- GSC_cave_sea_1.png : mer de grotte, sous-thème de cavité aquatique et non océan ouvert.
+
+Ces découvertes complètent Ovare (ville côtière) et les phénomènes de navigation. Elles restent distinctes des cinq biomes terrestres principaux.
