@@ -24,7 +24,7 @@ Ce dossier est la porte d'entrée documentaire des 17 espèces inédites de Pok�
 | 1015 | Sudrasil | face/dos normaux seulement ; shiny manquants | oui | non | candidat à vérifier | non identifiée |
 | 1018 | Auretosk | 4/4 | oui | oui | candidats à vérifier | non identifiée |
 
-Les 33 icônes (17 normales + 16 shiny) ont une copie centrale vérifiée dans le manifeste ; le rapport d'index antérieur indiquait 14/17 shiny. Cette matrice doit être réconciliée avant toute déclaration de complétude : les trois absences signalées sont Soundow, Gourmaus et Sudrasil, donc le total attendu à vérifier est **14/17 shiny**, pas 16/17. La présence de 33 chemins manifestés ne prouve pas à elle seule 17 icônes shiny : contrôler les entrées exactes du manifeste.
+Le manifeste contient **33 chemins** : 17 icônes normales et 14 espèces avec icône shiny (14/17), plus deux variantes supplémentaires pour Constellar (`icon1012_1.png` et `icon1012s_1.png`). Les icônes shiny absentes sont celles de Soundow, Gourmaus et Sudrasil. Les 33 copies sont déclarées identiques à leur source dans le manifeste.
 
 ## Données et traduction
 
