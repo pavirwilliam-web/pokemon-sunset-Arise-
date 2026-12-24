@@ -22,3 +22,8 @@ Le thème enneigé est bien représenté par plusieurs ressources. Les quatre ti
 - `gen4-purplezaffre/.../All Official Overworlds/Object_Ice1.png` et `Object_Ice2.png` : blocs de glace bleus en plusieurs états/frames. Ressources de décor interactif ou obstacle glacé ; utiles aux zones enneigées et grottes gelées, mais à ne pas confondre avec des arbres ou éléments naturels.
 - `.../Object_Snowball.png` : boule de neige déclinée en plusieurs états, probablement objet/obstacle interactif.
 - `.../Animations & Others/Snow1.png`, `Snow2.png`, `Snow3.png` : trois effets de particules/flocons de tailles et densités différentes ; effets météo/neige, pas objets fixes.
+
+
+## Confirmation visuelle — bordure de glace
+
+`assets/reunion-dx/library/Graphics/Autotiles/Snow cave ice border.png` a été ouverte : elle représente une bordure de glace/neige pâle avec reliefs irréguliers. **Élément confirmé pour les transitions de grotte glacée et les rebords enneigés**, à distinguer d'un sol enneigé complet.
