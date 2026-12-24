@@ -4,7 +4,8 @@
 - Espèces personnalisées distinctes : **94**
 - Créations Paradoxe identifiées par union species.dat + pokemon.ebdx : **11**
 - Formes non-base de Pokémon officiels à examiner séparément : **643 enregistrements**
-- Formes Gigamax explicitement exclues : **1 enregistrement(s)**
+- Formes Gigamax explicitement exclues des données : **1**
+- Fichiers Gigamax repérés dans la bibliothèque source mais exclus du miroir central : **228 source(s) / 0 copiée(s)**
 - Noms personnalisés classés Battle Paradox Pokemon dans pokemon.ebdx : **9**
 - Fichiers graphiques examinés : **18488**
 - Ressources graphiques copiées et SHA-256 vérifiées dans la bibliothèque : **162**
