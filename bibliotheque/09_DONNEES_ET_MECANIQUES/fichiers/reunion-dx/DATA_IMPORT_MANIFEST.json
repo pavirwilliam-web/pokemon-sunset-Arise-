@@ -1,0 +1,281 @@
+{
+  "source": "Pokémon Re:Union DX original archive supplied by project owner",
+  "purpose": "Preserve source species, forms, items, moves, abilities, descriptions, animation maps and related game data.",
+  "policy": "Raw source data copied unchanged. No scripts, plugins, executables, RXDATA or runtime libraries copied or executed.",
+  "files_count": 39,
+  "files": [
+    {
+      "path": "assets/reunion-dx/data/source/abilities.dat",
+      "source": "Data/abilities.dat",
+      "size_bytes": 31967,
+      "sha256": "172204d4b69068f8649aa6c07640a06ec38ca2c096ec093fe0b9a4a60af65ac6",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/animationmap.ebdx",
+      "source": "Data/animationmap.ebdx",
+      "size_bytes": 1544,
+      "sha256": "ba8eff98d09c5feb4490cc443ffbaf0ad4b5c957c96f9cb4d5a7f3bc4018c705",
+      "format": ".ebdx"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/berry_plants.dat",
+      "source": "Data/berry_plants.dat",
+      "size_bytes": 2788,
+      "sha256": "383280968cf40fa62f311b4cd7b408544deb7f9acfd6f1cbc95ba3ccdffa86ef",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/dungeon_parameters.dat",
+      "source": "Data/dungeon_parameters.dat",
+      "size_bytes": 706,
+      "sha256": "294581e70355d469640bd594042dc6388a426fdb2469e3179a89caf12df4976b",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/dungeon_tilesets.dat",
+      "source": "Data/dungeon_tilesets.dat",
+      "size_bytes": 1202,
+      "sha256": "fb3d0759bfc123c3820abbf80e2c1aac9ed0f47618856ebe69d7cc1be0359ed8",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/encounters.dat",
+      "source": "Data/encounters.dat",
+      "size_bytes": 47082,
+      "sha256": "a51f74766c6166453e2cc675a08fe70c470fa8771deb8996e7906675a40c2dbc",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/ilegal_tournament.dat",
+      "source": "Data/ilegal_tournament.dat",
+      "size_bytes": 15868,
+      "sha256": "ed01132a2cb7f30ea36803d71171e71876b576acac46fad10cfa8f1586f864b6",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/items.dat",
+      "source": "Data/items.dat",
+      "size_bytes": 261332,
+      "sha256": "380d7499fae0c65c2a098b8e5ca0431130513d89fa6ce84f2a327ee9822f02a1",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/legal_tournament.dat",
+      "source": "Data/legal_tournament.dat",
+      "size_bytes": 17284,
+      "sha256": "11f3d08302b0b84d890c4d5db4b862df6514387032d41c68715d6e7bcc1fc82f",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/map_connections.dat",
+      "source": "Data/map_connections.dat",
+      "size_bytes": 2254,
+      "sha256": "ff24b38225bb1dead7f24a08f70558d61b3a30c99fecffb6ac757e790f304700",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/map_metadata.dat",
+      "source": "Data/map_metadata.dat",
+      "size_bytes": 56703,
+      "sha256": "368d8ca9f6855dafaf01d53ec7c37b40934bfe2911b298191eca231ca5c4f8bb",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/maps.ebdx",
+      "source": "Data/maps.ebdx",
+      "size_bytes": 2658,
+      "sha256": "7cc8ce8405890868beaab60d3f3f50ec86d0b55467c30deb15488bf591bd1fe0",
+      "format": ".ebdx"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/messages_core.dat",
+      "source": "Data/messages_core.dat",
+      "size_bytes": 1674,
+      "sha256": "ed15f7068e91071a6ec110c97186b8791a46eb647274e4ccab3d598436ad44a5",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/messages_english.dat_game.dat",
+      "source": "Data/messages_english.dat_game.dat",
+      "size_bytes": 4407923,
+      "sha256": "b3eb492b65aebe378df5da8f0394b2349bbb851604077943604217e37fae7cd0",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/messages_french.dat_game.dat",
+      "source": "Data/messages_french.dat_game.dat",
+      "size_bytes": 4443754,
+      "sha256": "2585ffbadc72d91ad343e63eacfacde8b42a4f19f9b4cabc7218646cb8200bf6",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/messages_game.dat",
+      "source": "Data/messages_game.dat",
+      "size_bytes": 4420859,
+      "sha256": "b8250eef9f456ba2fb8475e36773be88e6f641c7e49daab5b7bd57dc3504fca1",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/metadata.dat",
+      "source": "Data/metadata.dat",
+      "size_bytes": 399,
+      "sha256": "bcea1acb5a2a164c9e7e951fc4ab7cc171540f41f7f1bde30b27cafa8423b4b1",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/metrics.ebdx",
+      "source": "Data/metrics.ebdx",
+      "size_bytes": 1160,
+      "sha256": "29b726502236cb81590ed1e26beb13e241ecf9199148399fbcd794d448b8e893",
+      "format": ".ebdx"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/move2anim.dat",
+      "source": "Data/move2anim.dat",
+      "size_bytes": 2907,
+      "sha256": "1c5a2b70548eec8a191ccbda8a66ce589e78ab8bce5a09744aacdeadc01c95ed",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/moves.dat",
+      "source": "Data/moves.dat",
+      "size_bytes": 245236,
+      "sha256": "96d49e0fa8ef09a5e37078fdad5b939be0b56b858c389085c035a4bf56b4859c",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/phone.dat",
+      "source": "Data/phone.dat",
+      "size_bytes": 4,
+      "sha256": "c5bc4c41ac7b4627483446a853d2bbaa2b33b1cebbb54a56dfa2a0615079b4ea",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/player_metadata.dat",
+      "source": "Data/player_metadata.dat",
+      "size_bytes": 1243,
+      "sha256": "d332b6e463768d9b10a4a53551076c5c83ff96074b8ca1b6cd714bfc4e879ecb",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/pokedex_1G.list",
+      "source": "Data/pokedex_1G.list",
+      "size_bytes": 8732,
+      "sha256": "b3e1a382d7f354b18d5ce93aedb6f1c5737dec1dab67367d26cf6dd5518799b3",
+      "format": ".list"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/pokemon.ebdx",
+      "source": "Data/pokemon.ebdx",
+      "size_bytes": 120228,
+      "sha256": "180b9185e469f76dc3c4e9925c0eb47cb23eddfc652c301179753ec374b2f97d",
+      "format": ".ebdx"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/regional_dexes.dat",
+      "source": "Data/regional_dexes.dat",
+      "size_bytes": 2724,
+      "sha256": "becf1e7dae53bc558864df439ff5e79590a35f8a546794b06418147cd4b4883e",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/ribbons.dat",
+      "source": "Data/ribbons.dat",
+      "size_bytes": 9434,
+      "sha256": "dd4e7de82ac3d6cae0621268aa854889765dbd4f768adff28ebf8d1c10f589f0",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/rules.ebdx",
+      "source": "Data/rules.ebdx",
+      "size_bytes": 231,
+      "sha256": "3064c22c2c5a74f355d0ffd170a0a21d5aedaa3c57cb8678843752742d49c0c9",
+      "format": ".ebdx"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/shadow_pokemon.dat",
+      "source": "Data/shadow_pokemon.dat",
+      "size_bytes": 4,
+      "sha256": "c5bc4c41ac7b4627483446a853d2bbaa2b33b1cebbb54a56dfa2a0615079b4ea",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/species.dat",
+      "source": "Data/species.dat",
+      "size_bytes": 1139504,
+      "sha256": "ac0f59acd55ab80a96177085411c39ed62f5f92455faf3e547a32316d4625ee2",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/species_metrics.dat",
+      "source": "Data/species_metrics.dat",
+      "size_bytes": 129361,
+      "sha256": "68868fab7fa7f197b3df068840e70d0f7f620ec719a9977dc7c04312abb501e2",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/story_tournament.dat",
+      "source": "Data/story_tournament.dat",
+      "size_bytes": 3276,
+      "sha256": "95f135d0f7f3ff3e49b97700efafb9cbbdc624b6d7d0e6d52a30f54f94f8890b",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/tournament.dat",
+      "source": "Data/tournament.dat",
+      "size_bytes": 384,
+      "sha256": "215ece1bdb6d9cd281c857fe46949f474f28da580f4000df87540ddd68f58de7",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/town_map.dat",
+      "source": "Data/town_map.dat",
+      "size_bytes": 2979,
+      "sha256": "ec01b251d890989549e2ea83f4c799d360030aa7f2e71b76bac3eb77bb5ad7fb",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/trainer_lists.dat",
+      "source": "Data/trainer_lists.dat",
+      "size_bytes": 354104,
+      "sha256": "bfa22da799e4d336ac556f67b575818db4bd9b2a6a1d9a33adf57345ce518453",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/trainer_types.dat",
+      "source": "Data/trainer_types.dat",
+      "size_bytes": 45851,
+      "sha256": "6d50be8817382d3f5db96d0a0dccde5468b6c1cbe3f2806d51a77cae8caa2b74",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/trainers.dat",
+      "source": "Data/trainers.dat",
+      "size_bytes": 280852,
+      "sha256": "b12e80b40f8f314600279f7a96f35e5bb1c86ee0d9ed1a62868291b5d5cd9565",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/trainers.ebdx",
+      "source": "Data/trainers.ebdx",
+      "size_bytes": 32654,
+      "sha256": "ed4a80969c3aac431551747302a06a6207ed3688b9c60f5f42776e75a316c707",
+      "format": ".ebdx"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/types.dat",
+      "source": "Data/types.dat",
+      "size_bytes": 1504,
+      "sha256": "77fb82d73f1f78dbaf78136843de5048c08c56fb7c64aaff3bfed287f2a0b3b9",
+      "format": ".dat"
+    },
+    {
+      "path": "assets/reunion-dx/data/source/ui.ebdx",
+      "source": "Data/ui.ebdx",
+      "size_bytes": 1012,
+      "sha256": "61d9264942176c9b53318ce0ade70603bb22edb42559e35d44d2ead292f30af6",
+      "format": ".ebdx"
+    }
+  ]
+}
