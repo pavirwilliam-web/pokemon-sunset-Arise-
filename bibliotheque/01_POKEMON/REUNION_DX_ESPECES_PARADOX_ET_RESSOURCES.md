@@ -177,7 +177,7 @@ Résultats confirmés par le rapport généré :
 - **9 créations personnalisées** portent l'étiquette de combat « Battle Paradox Pokemon » dans `pokemon.ebdx`.
 - **11 candidates Paradoxe dans l'union des deux sources**, en conservant l'écart de classification de Génome-de-fer, Assaut-de-fer et Canon-de-fer.
 - **10 créations de catégorie Jubilee** : les dix noms du lot complémentaire listé plus haut.
-- **644 enregistrements de formes non-base de Pokémon officiels** restent séparés des nouvelles espèces.
+- **643 enregistrements de formes non-base de Pokémon officiels** restent séparés des nouvelles espèces.
 - **18 488 fichiers graphiques** ont été examinés pour les correspondances de noms.
 
 Répartition des 94 entrées personnalisées :
