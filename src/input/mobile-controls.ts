@@ -14,7 +14,6 @@ export class MobileControls extends Phaser.Events.EventEmitter {
   private readonly keyUpHandler: (event: KeyboardEvent) => void;
   private readonly heldKeys = new Set<string>();
   private explorationVisible = true;
-  private explorationVisible = true;
 
   constructor(scene: Phaser.Scene) {
     super();
@@ -161,7 +160,6 @@ export class MobileControls extends Phaser.Events.EventEmitter {
     if (!this.explorationVisible) return;
     const key = event.key.toLowerCase();
     this.heldKeys.delete(key);
-    if (!this.explorationVisible) return;
     const direction = keyboardDirection(key);
     if (direction) this.emit("direction-up", direction);
   }
@@ -173,5 +171,21 @@ export class MobileControls extends Phaser.Events.EventEmitter {
     this.root.destroy(true);
     this.heldKeys.clear();
     super.destroy();
+  }
+}
+
+function keyboardDirection(key: string): MoveDirection | undefined {
+  switch (key) {
+    case "arrowup":
+    case "w":
+    case "z": return "up";
+    case "arrowdown":
+    case "s": return "down";
+    case "arrowleft":
+    case "a":
+    case "q": return "left";
+    case "arrowright":
+    case "d": return "right";
+    default: return undefined;
   }
 }
