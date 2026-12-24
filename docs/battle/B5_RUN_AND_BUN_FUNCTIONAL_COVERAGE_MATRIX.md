@@ -5361,3 +5361,65 @@ Le guide B5 demande de comparer dégâts, K.-O. probables, ordre d'action, cons�
 - Probes runtime ultérieures : multi-coups avec K.-O. au premier impact ; Aftermath/Innards Out en chaîne ; Destiny Bond/Grudge face à une cause non-mouvement ; Soul-Heart en double K.-O. ; Fell Stinger ; franchissement ou non du seuil 50 % ; Eject Button/Pack/Red Card ; phazing bloqué/accepté ; action restante de l'ancien actif.
 
 **Limites :** analyse statique documentaire ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.92 — Frontière de fin de tour, demandes de remplacement et reprise de la file (tranche 60)
+
+### A. Articulation avec §11.71 et §11.91
+
+Cette tranche ne répète pas les formules et l'ordre interne des effets résiduels documentés en §11.71, ni les réactions au K.-O. et les sorties forcées de §11.91. Elle précise la frontière entre la file des actions du tour, l'action `residual`, les remplacements demandés au milieu d'un tour, la reprise de la file et le passage effectif au tour suivant.
+
+Référence mécanique : snapshot Pokémon Showdown Gen 9 épinglé `fffbaec21d70695badea6bdf6b6c2d2747c56954`, principalement `sim/battle.ts` et `sim/battle-queue.ts`. Il s'agit d'une lecture statique de code de simulation, pas d'une preuve du runtime Sunset Arise.
+
+### B. Ordre de la file et position du résiduel
+
+- Le moteur attribue un ordre structurel aux actions : `beforeTurn` = 4 ; switch/instaswitch = 103/3 selon la catégorie ; actions de mouvement = 200 par défaut ; `residual` = 300. Le tri compare d'abord `order` croissant, puis priorité décroissante, vitesse décroissante, sous-ordre croissant et effectOrder croissant.
+- Au démarrage d'une séquence de tour, `turnLoop` insère `beforeTurn`, puis ajoute `residual` à la file. Les choix des Pokémon sont ensuite exécutés avant le résiduel, qui sert de frontière de fin de tour, pas d'action intercalée entre deux attaques ordinaires.
+- Après une action, en Gen 8+, si la prochaine action de la file est un mouvement ou une activation Dynamax, le moteur actualise les vitesses, recalcule les vitesses d'action des éléments encore en file et retrie cette file. Il ne faut donc pas figer une fois pour toutes la vitesse des actions restantes lorsqu'un événement précédent l'a modifiée.
+- La séquence `Residual` elle-même reste un ordonnanceur distinct : §11.71 décrit ses handlers, leur tri et la résolution des K.-O. après chaque handler. Le rang `residual=300` ne donne pas l'ordre entre poison, météo, terrain, soins ou autres effets internes.
+
+### C. K.-O. et demandes de remplacement avant le résiduel
+
+- Après une action de mouvement, le moteur résout les K.-O. et contrôle les demandes de switch. Si un actif tombe K.-O. et que son côté peut encore changer, le moteur demande un choix de remplacement avant de reprendre la file.
+- Pour une demande en cours de tour, `commitChoices` conserve la file restante (`oldQueue`), trie les nouveaux choix de remplacement, puis les place avant les actions qui restaient déjà en attente. Le tour est suspendu pendant la demande et reprend ensuite ; les actions des autres acteurs ne sont pas automatiquement supprimées ni entièrement rechoisies.
+- Le remplacement est une action de switch, pas une action de mouvement. Le nouveau Pokémon n'hérite donc pas de l'attaque que l'ancien actif avait sélectionnée. Les mouvements encore en attente des autres actifs restent soumis à leurs propres conditions de validité au moment de leur exécution.
+- En doubles, la demande identifie les slots qui nécessitent un remplacement. Il faut traiter les slots K.-O. et les remplaçants légaux séparément ; un K.-O. ne signifie pas que tout le côté reçoit un nouveau choix d'attaque.
+
+### D. K.-O. résiduel et remplacement à la frontière de tour
+
+Le chemin Gen 9 du snapshot précise la séquence suivante :
+
+1. L'action `residual` capture les actifs et leurs PV initiaux, puis lance `fieldEvent('Residual')`. Chaque handler résiduel exécuté est suivi d'un `resolveFaints()` ; un porteur K.-O. n'exécute plus ses handlers ultérieurs, sauf exception de condition de slot.
+2. À la fin de l'événement résiduel, le moteur traite les indicateurs de phazing éventuels, puis stabilise encore la file des K.-O. avec `resolveFaints`.
+3. `checkFainted()` marque les actifs K.-O. comme nécessitant un remplacement lorsque leur côté peut changer. En Gen 9, le moteur émet ensuite `Update` puis réévalue `EmergencyExit` pour les Pokémon présents au début du résiduel, à partir de leurs PV initiaux capturés avant les effets résiduels.
+4. Si un remplacement est nécessaire, le moteur émet une demande `switch` et suspend `turnLoop`. La décision de remplacement intervient donc après la résolution résiduelle, mais avant la fin effective du tour.
+5. Quand les choix de remplacement sont validés, le tour reprend. Comme le résiduel est déjà passé et qu'il n'est pas réinséré dans la file conservée, les entrants ne subissent pas une deuxième séquence résiduelle pour le même tour. Lorsque la file est vide, `endTurn()` incrémente le compteur du tour et réinitialise plusieurs états locaux au tour (mouvement utilisé, résultats, marqueurs d'objet/statistiques, données de dégâts de tour, etc.).
+
+### E. Conséquences pour la modélisation de l'IA
+
+- Distinguer trois moments de décision : (1) choix initial des actions ; (2) choix de remplacement déclenché en cours de tour après un K.-O. ou une sortie forcée ; (3) choix du tour suivant après la fin de la file et la transition `endTurn`.
+- Un K.-O. provoqué par un mouvement peut donc ouvrir une demande de remplacement avant que les actions alliées restantes soient exécutées. Un K.-O. résiduel ouvre une demande après la séquence résiduelle, mais avant le passage au tour suivant.
+- La décision de remplacement doit utiliser l'état réellement stabilisé : actifs encore présents, slots à remplacer, PV, statuts, hazards, effets de terrain/météo et options légales. Ne pas évaluer le remplaçant comme s'il pouvait encore agir pendant le tour déjà en cours.
+- Ne pas supposer qu'une action alliée déjà choisie est recalculée automatiquement après le remplacement. Le moteur conserve la file restante ; une politique IA peut toutefois vérifier la légalité de chaque action à son exécution. Le snapshot ne prouve pas une réévaluation stratégique générale par le décideur Run & Bun.
+- Le seuil Emergency Exit/Wimp Out peut être franchi pendant les dégâts résiduels : le moteur mémorise les PV avant le résiduel et réévalue le hook après l'événement. Ce cas est distinct d'un K.-O. résiduel et de l'activation des objets Eject Button/Red Card traités en §11.91.
+- En doubles, ne pas confondre le remplacement d'un slot avec une nouvelle phase de décision pour tous les Pokémon actifs ; les actions alliées conservées dans la file peuvent encore être exécutées.
+
+### F. Ce que Run & Bun permet d'affirmer
+
+Le guide B5 §3.2–3.5 demande d'évaluer l'ordre d'action, le risque de K.-O., les conséquences des tours suivants et les remplacements. §11.71 établit que le scoring Run & Bun tient compte du risque résiduel dans certaines branches Protect, mais aucune source primaire contrôlée ne prouve :
+- si Run & Bun réévalue les mouvements alliés déjà sélectionnés après un remplacement en milieu de tour ;
+- si le choix du remplaçant après un K.-O. résiduel est fondé sur un rescoring complet ou sur une sélection plus limitée ;
+- si l'IA simule l'effet d'un résiduel sur tous les slots et tous les K.-O. possibles avant son choix initial ;
+- si elle réordonne ou annule stratégiquement une action alliée restante après le changement d'état du terrain.
+
+**Statut : UNKNOWN / SOURCE SILENT** pour le rescoring et la politique de reprise Run & Bun. La mécanique de file Showdown n'est pas transposée comme règle propriétaire.
+
+### G. Contrat proposé, non adopté
+
+- Modéliser séparément `ActionQueue`, `ResidualResolution`, `FaintResolution`, `ReplacementRequest`, `QueueResume` et `TurnAdvance`.
+- Pour une demande intermédiaire, conserver explicitement les actions en attente et leur acteur d'origine ; revalider leur légalité sans les transférer au remplaçant.
+- Après le résiduel, calculer les slots à remplacer sur l'état stabilisé, appliquer les règles de remplacement, puis clôturer le tour une seule fois la file épuisée.
+- Garder un champ de cause et d'étape (`move`, `residual-handler`, `post-residual-threshold`) pour distinguer K.-O., seuil Emergency Exit et phazing.
+- Probes runtime ultérieures : K.-O. direct avec deux actions alliées restantes ; K.-O. résiduel simple et double ; plusieurs slots K.-O. ; seuil Emergency Exit franchi par résiduel ; switch request bloqué/faute de remplaçant ; ordre des entrants ; conservation des actions restantes ; reprise et incrément du tour ; changement de vitesse pendant une action antérieure.
+
+**Limites :** analyse statique du guide B5 et du snapshot Showdown épinglé ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
