@@ -23,12 +23,12 @@ Chaque dossier contient désormais un premier index de ressources candidates et 
 
 ## Premier relevé des ressources
 
-L'index Re:Union DX `REUNION_DX_IMPORT_INDEX.csv` recense 569 ressources réparties ainsi :
+L'index principal Re:Union DX recense 569 chemins ; les deux fichiers complémentaires ajoutent 18 autotiles et 12 tilesets déjà présents dans `assets/reunion-dx/library/`. Le relevé complet couvre donc 599 chemins. Répartition actualisée des familles principales :
 
 | Famille source | Nombre | Utilité pour l'audit des biomes |
 |---|---:|---|
-| Autotiles | 195 | Sols, eau, sable, neige, roches, végétation et transitions |
-| Tilesets | 155 | Principaux ensembles de décors et environnements |
+| Autotiles | 213 | Sols, eau, sable, neige, roches, végétation et transitions |
+| Tilesets | 167 | Principaux ensembles de décors et environnements |
 | EBDX | 163 | Transitions et visuels de combat ; à exclure du classement des biomes de carte |
 | MODTS | 18 | Fonds et panoramas, à examiner séparément |
 | Fogs | 8 | Brouillards/ambiances, pas des tilesets |
@@ -36,7 +36,7 @@ L'index Re:Union DX `REUNION_DX_IMPORT_INDEX.csv` recense 569 ressources répart
 | Pictures | 5 | Images diverses, hors tilesets de monde |
 | Transitions | 7 | Transitions d'écran, hors décoration de carte |
 
-L'audit doit donc se concentrer en priorité sur les 155 tilesets, les 195 autotiles et les éléments de décor de `Graphics/Characters`. Les 163 ressources EBDX ne doivent pas être confondues avec des décors de carte.
+L'audit doit donc se concentrer en priorité sur les 167 tilesets, les 213 autotiles et les éléments de décor de `Graphics/Characters`. Les 18 autotiles et 12 tilesets ajoutés aux compléments restent dans les chemins source existants : aucun binaire n'a été dupliqué. Les 163 ressources EBDX ne doivent pas être confondues avec des décors de carte.
 
 ## État des cinq biomes retenus
 
