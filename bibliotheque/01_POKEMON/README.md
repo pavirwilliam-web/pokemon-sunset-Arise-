@@ -10,3 +10,12 @@ Emplacement réservé aux ressources de cette catégorie. Déposer uniquement le
 - Traçabilité par fichier (source, destination, taille, SHA-256) : [INVENTAIRE_COPIES_PHYSIQUES.json](../INVENTAIRE_COPIES_PHYSIQUES.json)
 
 Les battlers Pokémon Z sont classés comme candidats à examiner, pas comme ressources validées ou Pokémon disponibles. Les variantes et formes doivent être associées après contrôle du contenu réel des spritesheets.
+
+
+## Créations originales des fangames
+
+- Catalogue unifié des 17 espèces originales Pokémon Z, des 11 candidates Paradoxe Re:Union DX et des 10 autres entrées personnalisées : [CATALOGUE_CREATIONS_ORIGINALES_FANGAMES.md](CATALOGUE_CREATIONS_ORIGINALES_FANGAMES.md)
+- Ressources Re:Union DX rangées dans la bibliothèque : `fichiers/reunion-dx/Graphics/`
+- Audit des Paradoxes et ressources Re:Union DX : [REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md](REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md)
+
+Ces créations restent séparées des 1 025 espèces officielles. Gigamax est exclu du jeu.
