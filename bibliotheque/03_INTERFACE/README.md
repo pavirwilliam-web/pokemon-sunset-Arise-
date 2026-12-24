@@ -106,3 +106,10 @@ Le détail des 13 ajouts et des 12 alias est conservé dans [REUNION_DX_INTERFAC
 Deux images de la source `assets/reunion-dx/library/Graphics/MODTS/Overlays/` manquaient au classement physique : `pokemon.png` et `pokemonOverlay.png`. Elles ont été ajoutées dans `fichiers/reunion-dx/Graphics/MODTS/Overlays/` sans modification.
 
 - [Manifeste d'import et SHA Git](REUNION_DX_MODTS_OVERLAYS_IMPORT_MANIFEST.json).
+
+
+## Complément UI Re:Union DX
+
+Le contrôle du dossier source `assets/reunion-dx/staging/06_INTERFACE/Graphics/UI/` a confirmé 440 fichiers. Les 438 chemins déjà présents correspondaient à leur SHA source ; deux fichiers manquaient et ont été ajoutés sans modification : `Party/icon_item.png` et `Ready Menu/icon_itembutton.png`.
+
+- [Manifeste du complément](REUNION_DX_STAGING_UI_COMPLEMENT_IMPORT_MANIFEST.json).
