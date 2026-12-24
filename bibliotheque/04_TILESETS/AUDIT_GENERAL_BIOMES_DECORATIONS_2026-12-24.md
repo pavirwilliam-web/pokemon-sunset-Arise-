@@ -1002,3 +1002,8 @@ Le processus d'import continue à préserver les RXDATA bruts sans exécution ni
 ### Extension de la lecture des cartes — 021 à 060
 
 Le relevé des champs `@tileset_id` a été étendu aux cartes 021–060 : 60 cartes sur 507 sont maintenant reliées à leur tileset configuré. Parmi ces 60 cartes, les IDs 5, 6 et 8 (famille `ExteriorVerano*`) ne sont toujours pas référencés. L'ID 4 (`ExteriorOtono.png`) et l'ID 32 (`ExteriorPrimavera5.png`) sont en revanche utilisés. La table complète de ce premier lot de 60 cartes est dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
+
+
+### Résultat des cartes 061–100 — atlas d'été retrouvés
+
+Le relevé a été étendu aux cartes 061–100 (une carte, Map075, reste non lue par le décodeur limité en raison d'un marqueur Marshal non pris en charge). Les associations confirment que `ExteriorVerano.png` (tileset ID 5) est utilisé par les cartes 080, 091, 099 et 100, et que `ExteriorVerano2.png` (ID 6) est utilisé par les cartes 096 et 097. L'ID 8 (`ExteriorVerano3.png`) n'a pas encore été observé dans les cartes 001–100. Le détail figure dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
