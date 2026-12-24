@@ -8,10 +8,18 @@ on:
       - "scripts/pokemon_z/index_pokemon_z_exclusives.py"
       - "scripts/pokemon_z/validate_original_battlers.py"
       - "scripts/pokemon_z/validate_original_icons.py"
+      - "assets/pokemon-z/characters/targeted-extraction/**"
+      - "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/**"
+      - "bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json"
+      - "scripts/pokemon_z/extract_missing_pokemon_z_assets.py"
       - "assets/pokemon-z/pokemon/battlers/**"
       - "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt"
       - "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/metadata.txt"
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - EXTRACT_MISSING_POKEMON_Z_ASSETS
+    types: [completed]
 
 permissions:
   contents: write
@@ -22,6 +30,7 @@ concurrency:
 
 jobs:
   index-exclusive-species:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
