@@ -3,7 +3,8 @@
 Contrôle technique des en-têtes PNG et de l’intégrité des copies source/bibliothèque. Ce contrôle ne remplace pas l’inspection visuelle.
 
 - Pokémon Z : **103/103** copies concordantes.
-- ReUnion DX : **72/72** copies concordantes.
+- ReUnion DX — Paradoxes confirmés : **72/72** copies concordantes.
+- ReUnion DX — candidats Jubilee en attente : **17/17** copies concordantes.
 - PNG invalides ou illisibles : **0**.
 
 ## Dimensions observées
