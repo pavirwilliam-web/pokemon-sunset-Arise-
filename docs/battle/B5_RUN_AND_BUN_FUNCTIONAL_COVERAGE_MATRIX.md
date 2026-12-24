@@ -4677,3 +4677,55 @@ Le pipeline Gen 9 sépare clairement ciblage, immunités, précision, protection
 Le Battle Planner secondaire ne fournit pas, dans le chemin IA inspecté, un oracle fiable de précision et porte un TODO explicite sur les dégâts multi-coups. Run & Bun reste à confirmer. Pour Sunset Arise, l'architecture doit représenter l'éligibilité, la précision et les dégâts dans des couches distinctes, puis agréger les branches jointes pour obtenir la chance réelle de K.-O.
 
 **Statuts :** Run & Bun = UNKNOWN sur pipeline runtime précision/esquive ; Battle Planner = SECONDARY_IMPLEMENTATION / ACCURACY_PIPELINE_NOT_ESTABLISHED / MULTI_HIT_ACCURACY_LIMITED ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.81. Tranche 49 — Protect, priorité, contournement des protections et anticipation adverse
+
+**Périmètre :** distinguer (1) la légalité et la résolution mécanique d'une protection, (2) le score Run & Bun attribué au choix Protect, (3) la prévision éventuelle de l'action adverse. Une règle mécanique du moteur ne constitue pas une politique de décision IA.
+
+### A. Run & Bun 1.07 — scoring Protect documenté, menace directe non établie
+
+- La transcription primaire déjà référencée en §11.8.1 et §11.12.4 donne Protect / King's Shield à +6 ; -2 si l'IA subit poison, brûlure, malédiction, attraction, Perish Song, Vampigraine ou Yawn ; +1 si le joueur subit un de ces états ; -1 au premier tour de présence hors double.
+- Le filtre refuse Protect si les dégâts secondaires attendus après l'action mettent l'IA K.-O. Après une utilisation au tour précédent, un tirage de 50 % peut attribuer -20 ; après deux tours consécutifs, la protection est refusée (-20). La copie consultée indique que King's Shield suit le même scoring, sans démontrer l'équivalence mécanique des effets propres à chaque move.
+- Ces conditions attestent une estimation de l'utilité et du risque résiduel. Elles ne prouvent pas que l'IA simule une distribution des attaques que le joueur pourrait choisir, qu'elle prédit un move précis, ni qu'elle choisit Protect spécifiquement contre une attaque prioritaire.
+- La matrice §11.12.4 identifie déjà explicitement comme inconnues la réponse de Protect face à la priorité adverse, la protection du partenaire et les interactions spread en double. Les informations de moveset et le dernier move connu sont des informations observables distinctes d'une commande future non résolue.
+- **Statut : SOURCE_VERIFIED** pour les modificateurs de score Protect déjà transcrits ; **UNKNOWN** pour une anticipation complète des attaques adverses et pour la réponse tactique dédiée à la priorité.
+
+### B. Battle Planner communautaire — heuristique Protect et limites de prévision
+
+Révision secondaire épinglée : `SynchEleven/rnb-calc-ultimate` `830b4c1f807299f25f7d8d88ed6f393e099e236e`.
+
+- Dans `calc/src/ai.ts`, la branche Protect / King's Shield / Spiky Shield / Baneful Bunker / Detect commence à la ligne 1271 : elle refuse avec -20 si le filtre `aiProtectLastTwoTurns` ou `getAiDeadToSecondaryDamage(...)` est vrai ; sinon score de base 6, -2 selon `protectDisincentive` ou statut de l'IA, +1 selon `protectIncentive` ou statut du joueur, -1 au premier tour de présence ; une utilisation au tour précédent ajoute une branche -20 à 50 %. Un TODO doubles est placé immédiatement avant le modificateur de premier tour.
+- Cette branche consomme des options d'incitation/désincitation et l'état des statuts/historique. Elle ne lit pas, dans ce bloc, une distribution des moves adverses entrants, leur priorité ou une cible de K.-O. adverse calculée pour décider de Protect. Ne pas extrapoler à l'ensemble du dépôt à partir de ce seul bloc.
+- Le README du même snapshot présente une prédiction des moves IA en général, mais répertorie explicitement « Protect usage in doubles context » parmi les TODO doubles. Le README n'établit donc pas une politique de protection anticipant les actions dans les doubles.
+- `calc/src/mechanics/gen789.ts` traite la protection dans le calcul de dégâts : `breaksProtect`, les mouvements Z, Dynamax et Unseen Fist avec contact sont des exceptions de traversée dans ce calculateur. C'est une règle de simulation des dégâts, pas une preuve que le scorer IA prévoit l'action adverse.
+- **Statut : SECONDARY_IMPLEMENTATION / HEURISTIC_PROTECT_SCORE / INCOMING_THREAT_FORECAST_NOT_ESTABLISHED / DOUBLES_TODO.** Le calculateur communautaire n'est pas une preuve du runtime Run & Bun.
+
+### C. Pokémon Showdown Gen 9 — résolution mécanique indépendante
+
+Révision de référence épinglée : `smogon/pokemon-showdown` `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`.
+
+- Protect est un mouvement de statut à priorité +4, marqué `stallingMove`. Sa préparation demande que la file ait encore une action à exécuter et passe par l'événement `StallMove`. La volatile `stall` initialise son compteur à 3 ; chaque protection réussie augmente le dénominateur par facteur 3, produisant une probabilité mécanique de réussite décroissante (1/3, puis 1/9, puis 1/27, etc. dans cette implémentation). Ce mécanisme moteur n'est pas le tirage de scoring 50 % décrit par Run & Bun.
+- Les protections personnelles sont des volatiles distinctes (Protect, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Silk Trap, Burning Bulwark). Le moteur vérifie les exceptions de contournement au point de résolution du coup ; la protection n'est donc pas une simple réduction uniforme de dégâts.
+- Les mouvements marqués `breaksProtect` peuvent retirer les volatiles de protection et certaines protections de côté. Feint déclenche son message dédié ; après rupture, le compteur `stall` est supprimé à partir de la génération 6. Les propriétés `breaksProtect`, `isZ` et `isMax` restent des propriétés de mouvement/traitement moteur, à ne pas confondre avec le score IA.
+- Des capacités de priorité comme Armor Tail, Dazzling et Queenly Majesty peuvent empêcher certaines attaques prioritaires selon leurs conditions et leur portée ; Unseen Fist peut faire traverser certaines protections aux attaques de contact. Ces contrôles interviennent dans la légalité/résolution de l'attaque, indépendamment du choix prédictif de l'adversaire.
+- L'ordre de priorité du mouvement Protect (+4), l'ordre vitesse/Trick Room et les restrictions de priorité adverse doivent être calculés par le moteur. Une attaque prioritaire n'est pas nécessairement une menace légale, et une attaque qui contourne Protect peut rendre la protection inefficace.
+- **Statut : GEN9_REFERENCE_IMPLEMENTATION, lecture statique seulement.** Cette référence explique la résolution mécanique ; elle ne dit pas comment l'IA Run & Bun prédit les commandes du joueur.
+
+### D. Contrat fonctionnel proposé pour Sunset Arise — non adopté
+
+1. **ActionEligibility** : valider move, PP, statut, conditions de tour, cible/format et capacité réelle à activer Protect.
+2. **ProtectionResolution** : appliquer la priorité, la volatile appropriée, le compteur de répétition, les exceptions de bypass/break, les effets de contact et les interactions de capacité selon les règles moteur retenues.
+3. **IncomingThreatForecast** : si le profil IA est autorisé à anticiper, produire une distribution explicite des actions adverses possibles à partir des seules informations autorisées (moves connus, historique, état, cibles légales). Ne jamais remplacer cette distribution par une commande future certaine.
+4. **ProtectUtility** : comparer le gain attendu de protection (attaques évitées, protection personnelle/alliée selon le format, effets déclenchés) au coût d'opportunité, aux risques résiduels et aux probabilités de contournement. Conserver séparément le score Run & Bun documenté et toute extension propre à Sunset Arise.
+5. **ActionSelection** : comparer Protect, attaques et switch uniquement après les filtres d'éligibilité ; enregistrer la distribution, les raisons et le résultat RNG sans confondre échec mécanique et décision tactique.
+
+### E. Questions ouvertes / probes non exécutées
+
+- Une attaque prioritaire adverse est-elle prise en compte dans le score Protect ou seulement dans le score offensif générique ?
+- Le filtre Protect lit-il le moveset adverse complet, les seuls moves révélés, ou une estimation des actions possibles ?
+- Comment le guide traite-t-il une attaque qui brise/contourne Protect, un move qui échoue sur la cible ou une priorité bloquée par terrain/capacité ?
+- En double, Protect protège-t-il uniquement son utilisateur dans la branche étudiée, et comment l'IA compare-t-elle Protect à une action de soutien ou à une attaque de zone ?
+- Probes futures : (a) menace prioritaire létale / non létale ; (b) attaque de contact face à Unseen Fist ; (c) Feint et move `breaksProtect` ; (d) Protect répété ; (e) capacité bloquant la priorité ; (f) résiduels létaux après Protect ; (g) protection d'un actif en double et attaque spread. Aucune probe runtime exécutée dans cette tranche.
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur score Protect et filtre résiduel / UNKNOWN sur prévision des attaques entrantes ; Battle Planner = SECONDARY_IMPLEMENTATION / HEURISTIC_PROTECT_SCORE / DOUBLES_TODO ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
