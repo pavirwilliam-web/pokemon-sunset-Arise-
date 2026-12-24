@@ -49,3 +49,10 @@
 - Mapper les compatibilités de CT vers les objets/numéros de CT et conserver les éventuelles CT personnalisées.
 - Vérifier formes, évolutions, capacités initiales, apprentissages par reproduction/tuteur et éventuels mouvements de forme.
 - Ne pas considérer ce dossier comme une intégration moteur : il s'agit de données de référence pour la bibliothèque.
+
+## Dossiers complémentaires
+
+- [Audit des capacités personnalisées candidates, effets et talents](CUSTOM_SPECIES_SIGNATURE_MOVES_AUDIT.md) — 21 identifiants de capacités personnalisées candidates pour Pokémon Z, 7 talents personnalisés, et 11 capacités personnalisées candidates pour les Paradoxes Re:Union DX. Les effets source et codes de fonction sont conservés.
+- [Compatibilité CT des 28 espèces](CUSTOM_SPECIES_TM_COMPATIBILITY.md) — correspondances détaillées entre CT et capacités pour chaque espèce, avec les identifiants exacts des objets CT.
+- Les listes CT de Re:Union préservent les identifiants TM historiques et à trois chiffres lorsqu'ils existent ; leur activation dans la version du jeu d'origine reste à confirmer.
+
