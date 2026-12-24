@@ -7,6 +7,7 @@ on:
       - ".github/workflows/index-pokemon-z-exclusives.yml"
       - "scripts/pokemon_z/index_pokemon_z_exclusives.py"
       - "scripts/pokemon_z/validate_original_battlers.py"
+      - "scripts/pokemon_z/validate_original_icons.py"
       - "assets/pokemon-z/pokemon/battlers/**"
       - "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt"
       - "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/metadata.txt"
@@ -45,13 +46,15 @@ jobs:
         run: python -m pip install Pillow==11.1.0
       - name: Validate original battler image integrity
         run: python scripts/pokemon_z/validate_original_battlers.py
+      - name: Validate original PC icon image integrity
+        run: python scripts/pokemon_z/validate_original_icons.py
       - name: Commit indexes and structured custom species data
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_FILES.csv bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.md bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/ bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_SPECIES_DATA.json
+          git add bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_FILES.csv bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.md bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVE_ICON_VALIDATION.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVE_ICON_VALIDATION.md bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/ bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_SPECIES_DATA.json
           if git diff --cached --quiet; then
             echo "Pokémon Z exclusive species index is already current."
             exit 0
