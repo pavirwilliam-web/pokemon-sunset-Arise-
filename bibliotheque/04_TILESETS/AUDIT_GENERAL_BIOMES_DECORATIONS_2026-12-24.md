@@ -1057,3 +1057,8 @@ Les cartes 251–270 ont toutes livré un champ `@tileset_id` lisible par lectur
 ### Extension des correspondances — cartes 271 à 290
 
 Les cartes 271–290 ont toutes livré un champ `@tileset_id` interprétable. Deux nouveaux IDs apparaissent : 25 sur `Antigua Forja Inundada` (carte 286) et 26 sur `Ciudad Romantis` (carte 290). L'ID 24 est fréquent dans ce lot, notamment sur les cartes 271–272, 276–277 et 280–282. L'ID 15 (`Intro.png`) est confirmé sur `Ciudad Fluxus` (279), et l'ID 3 (`Cueva1.png`) sur `Escena Melia 1` (289). Les noms des atlas 20–26 restent à confirmer; les noms de cartes 275 et 280 ne sont pas isolés de façon fiable.
+
+
+### Extension des correspondances — cartes 291 à 310
+
+Les cartes 291–310 ont toutes livré un champ `@tileset_id` interprétable. Deux nouveaux IDs apparaissent : 30 sur `Transición` (291) et 27 sur `Bosque Errante` (298). Le lot confirme plusieurs réutilisations d'atlas déjà identifiés : `InteriorZ1.png` (ID 2), `Cueva1.png` (ID 3), `InteriorZ3.png` (ID 9), `InteriorZ6.png` (ID 19) et `InteriorZ2.png` (ID 7). Les IDs 20 à 30 dont le nom d'atlas n'a pas été confirmé restent non attribués; les noms de lieux ne servent pas à inférer leur contenu.
