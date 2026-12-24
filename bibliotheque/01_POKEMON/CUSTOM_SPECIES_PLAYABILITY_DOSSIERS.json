@@ -1526,6 +1526,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -4135,6 +4136,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -5817,6 +5819,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -7699,6 +7702,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -9585,6 +9589,7 @@
         "Overcast Form",
         "Sunshine Form"
       ],
+      "form_data_status": "form_names_declared_but_per_form_gameplay_data_not_found_in_PBS",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -11383,6 +11388,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -13517,6 +13523,7 @@
         "Familia de cuatro",
         "Familia de tres"
       ],
+      "form_data_status": "form_names_declared_but_per_form_gameplay_data_not_found_in_PBS",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -16228,6 +16235,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -18817,6 +18825,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -21612,6 +21621,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -23981,6 +23991,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -26449,6 +26460,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -29172,6 +29184,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -31563,6 +31576,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -33692,6 +33706,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -34984,6 +34999,7 @@
         }
       ],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -35866,6 +35882,7 @@
       "evolutions": "",
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -35987,6 +36004,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -39119,6 +39137,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -42522,6 +42541,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -45704,6 +45724,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -48612,6 +48633,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -50646,6 +50668,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -53948,6 +53971,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -56505,6 +56529,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -60146,6 +60171,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -63222,6 +63248,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,
@@ -66282,6 +66309,7 @@
       "evolutions": [],
       "evolves_from": [],
       "declared_forms": [],
+      "form_data_status": "single_species_record",
       "asset_coverage": {
         "battle_sprites": {
           "front_normal": true,

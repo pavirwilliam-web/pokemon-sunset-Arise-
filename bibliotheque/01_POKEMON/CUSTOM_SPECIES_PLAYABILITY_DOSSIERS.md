@@ -57,6 +57,7 @@
 ## Vérifications restantes avant intégration
 
 - Confirmer dans les scripts/callbacks les effets exécutés des talents personnalisés et des capacités à function_code spécifique ; les descriptions seules ne suffisent pas.
+- Pour Cherrilier et Gourmaus, récupérer les données de gameplay propres à chaque forme : les noms de formes sont connus, mais aucune fiche PBS distincte par forme n’a été trouvée dans le fichier audité.
 - Vérifier les compatibilités CT par forme et les objets CT réellement actifs dans la version source de Re:Union.
 - Résoudre les éventuelles ressources graphiques manquantes et les formes qui ont des variantes de données.
 - Ces fiches constituent la référence de bibliothèque ; elles ne signifient pas que les espèces sont déjà intégrées au moteur.
