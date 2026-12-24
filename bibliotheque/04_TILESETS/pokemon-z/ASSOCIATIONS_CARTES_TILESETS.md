@@ -652,3 +652,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 410 | Circo Sanguino | 39 | À confirmer dans la table source |
 
 **Note de lecture :** les 20 fichiers Map391–Map410 ont livré un champ `@tileset_id` interprétable. Les IDs 2 et 12 renvoient aux atlas déjà identifiés (`InteriorZ1.png`, `InteriorZ4.png`). Les IDs 35, 38 et 39 réapparaissent; leurs noms d'atlas restent à confirmer. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`.
+
+
+## Extension du relevé — cartes 411 à 430
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 411 | Otro Lugar | 39 | À confirmer dans la table source |
+| 412 | Batalla de Kalos Este | 39 | À confirmer dans la table source |
+| 413 | Ruta 2 | 39 | À confirmer dans la table source |
+| 414 | Catedral SeÃ±orial | 42 | À confirmer dans la table source |
+| 415 | Pesadilla del Circo | 39 | À confirmer dans la table source |
+| 416 | Escena Entrenamiento 1 | 44 | À confirmer dans la table source |
+| 417 | Santuario Prosperidad | 39 | À confirmer dans la table source |
+| 418 | Ruta 3 | 39 | À confirmer dans la table source |
+| 419 | GalerÃ­a de Arte | 39 | À confirmer dans la table source |
+| 420 | Isla Montesanto | 40 | À confirmer dans la table source |
+| 421 | Otro Lugar | 42 | À confirmer dans la table source |
+| 422 | Santuario Prosperidad | 37 | À confirmer dans la table source |
+| 423 | Escena Entrenamiento 2 | 39 | À confirmer dans la table source |
+| 424 | Ciudad Yantra | 39 | À confirmer dans la table source |
+| 425 | Escena | 39 | À confirmer dans la table source |
+| 426 | Batalla de Kalos Este | 16 | `InteriorZ5.png` |
+| 427 | Cueva Grisalla | 14 | `ExteriorPrimavera3.png` |
+| 428 | Casa | 47 | À confirmer dans la table source |
+| 429 | Ciudad Yantra | 39 | À confirmer dans la table source |
+| 430 | Escena Entrenamiento 3 | 39 | À confirmer dans la table source |
+
+**Note de lecture :** les 20 fichiers Map411–Map430 ont livré un champ `@tileset_id` interprétable. Les IDs 14 et 16 renvoient aux atlas déjà identifiés (`ExteriorPrimavera3.png` et `InteriorZ5.png`). Les IDs 37, 39, 40, 42, 44 et 47 restent à résoudre; aucune association n'est déduite du nom de la carte.
