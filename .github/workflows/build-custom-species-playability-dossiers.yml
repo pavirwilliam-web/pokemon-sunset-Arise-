@@ -51,6 +51,7 @@ jobs:
           assets/reunion-dx/data/source/types.dat
           assets/reunion-dx/data/source/pokemon.ebdx
           assets/reunion-dx/data/source/messages_french.dat_game.dat
+          assets/reunion-dx/data/source/items.dat
       - name: Extract playability dossiers
         run: python scripts/pokemon/build_custom_species_playability_dossiers.py
       - name: Commit generated dossiers
