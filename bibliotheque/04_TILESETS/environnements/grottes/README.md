@@ -84,3 +84,11 @@ Les planches `magma_cave.png`, `flare_cave.png`, `aqua_cave.png` et `helio_cave.
 
 ### Ruines souterraines
 - `Ruins interior.png` : planche d'intérieur de ruines avec murs en pierre, portes/encadrements et éléments de structure ancienne ; les zones rouges quadrillées sont des emplacements transparents/vides de la planche, pas des motifs de décor. Réserve pour ruines antiques ou souterraines.
+
+## Réserve supplémentaire — grottes Analog Studios fantasy_ v2.0 (CC0)
+
+- Source : `assets/tilesets/environment/candidates/cc0/analog-studios-fantasy-v2/cave_/`.
+- Provenance globale : `../PROVENANCE.md` à la racine du pack fantasy_ ; licence indiquée CC0 1.0 Universal, grille 16×16.
+- `cave_.png` inspectée visuellement : ensemble de sols/parois de caverne en plusieurs palettes (brun, bleu-gris et orange/rouge), avec bordures et raccords. Les variantes de couleur doivent être considérées comme des options de grotte et non automatiquement comme lave.
+- Compléments présents : ressources, clôtures/murs, fontaine, ponts statiques et animation de pont, ainsi qu'une planche de voie/rail.
+- Classement : réserve de grotte modulaire CC0 ; compatibilité artistique et détail de chaque objet à vérifier avant intégration.
