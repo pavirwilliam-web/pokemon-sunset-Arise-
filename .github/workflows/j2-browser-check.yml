@@ -1,10 +1,9 @@
-name: Browser build and simulator check
+name: J2 browser simulator check
 
 on:
   pull_request:
     branches:
       - feat/j1-vite-phaser-shell
-      - feat/j2-pkmn-sim-browser
     paths:
       - "package.json"
       - "package-lock.json"
@@ -25,7 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install dependencies
