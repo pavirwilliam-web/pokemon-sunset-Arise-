@@ -3,54 +3,60 @@
 - Pokémon Z : **17/17 fiches produites**
 - Paradoxes Re:Union DX : **11/11 fiches produites**
 - Gigamax : **exclu**
+- Métadonnées capture/croissance/élevage/EV/Pokédex : **28/28 espèces complètes dans les sources**
+- Origines évolutives Pokémon Z documentées : **16/17**
+- Espèces Pokémon Z avec formes déclarées : **2**
 
-## Pokémon Z — couverture extraite
+## Pokémon Z — données jouables extraites
 
-| Espèce | Types | Stats | Talents | Capacités niveau | CT compatibles |
-|---|---|---:|---:|---:|---:|
-| Cefireon | FLYING | oui | 2 | 16 | 21 |
-| Maidible | STEEL/FAIRY | oui | 3 | 17 | 35 |
-| Zippectre | GHOST | oui | 3 | 19 | 21 |
-| Soundow | NORMAL/FAIRY | oui | 3 | 16 | 20 |
-| Cherrilier | POISON/GRASS | oui | 2 | 20 | 25 |
-| Royaleon | NORMAL | oui | 2 | 19 | 24 |
-| Gourmaus | NORMAL/FAIRY | oui | 2 | 19 | 32 |
-| Halcombate | FIGHTING/FLYING | oui | 3 | 19 | 40 |
-| Serdupla | POISON/DRAGON | oui | 3 | 20 | 32 |
-| Zanghoul | NORMAL/GHOST | oui | 3 | 19 | 37 |
-| Freyjynx | PSYCHIC/ICE | oui | 2 | 20 | 37 |
-| Fobeto | PSYCHIC/DARK | oui | 2 | 26 | 34 |
-| Constellar | ROCK/PSYCHIC | oui | 1 | 24 | 42 |
-| Luvourne | WATER/DARK | oui | 2 | 21 | 29 |
-| Marolier | GROUND/STEEL | oui | 3 | 21 | 30 |
-| Sudrasil | ROCK/GRASS | oui | 3 | 23 | 0 |
-| Auretosk | ELECTRIC/GHOST | oui | 1 | 21 | 0 |
+| Espèce | Types | Talents | Capacités niveau | CT | Capture | Croissance | Groupes d'œufs | Évolue depuis | Formes |
+|---|---|---:|---:|---:|---|---|---|---|---|
+| Cefireon | FLYING | 2 | 16 | 21 | 45 | Medium | Field | Eevee | — |
+| Maidible | STEEL/FAIRY | 3 | 17 | 35 | 45 | Fast | Field, Fairy | Mawile | — |
+| Zippectre | GHOST | 3 | 19 | 21 | 45 | Fast | Amorphous | Banette | — |
+| Soundow | NORMAL/FAIRY | 3 | 16 | 20 | 255 | Fast | Fairy | Audino | — |
+| Cherrilier | POISON/GRASS | 2 | 20 | 25 | 75 | Medium | Fairy, Grass | Cherrim | Overcast Form, Sunshine Form |
+| Royaleon | NORMAL | 2 | 19 | 24 | 45 | Medium | Field | Eevee | — |
+| Gourmaus | NORMAL/FAIRY | 2 | 19 | 32 | 75 | Fast | Field, Fairy | Maushold | Familia de cuatro, Familia de tres |
+| Halcombate | FIGHTING/FLYING | 3 | 19 | 40 | 128 | Medium | Humanlike | Hawlucha | — |
+| Serdupla | POISON/DRAGON | 3 | 20 | 32 | 90 | Fluctuating | Field, Dragon | Seviper | — |
+| Zanghoul | NORMAL/GHOST | 3 | 19 | 37 | 90 | Erratic | Field | Zangoose | — |
+| Freyjynx | PSYCHIC/ICE | 2 | 20 | 37 | 45 | Medium | Humanlike | Jynx | — |
+| Fobeto | PSYCHIC/DARK | 2 | 26 | 34 | 75 | Medium | Humanlike | Hypno | — |
+| Constellar | ROCK/PSYCHIC | 1 | 24 | 42 | 45 | Fast | Mineral | Lunatone, Solrock | — |
+| Luvourne | WATER/DARK | 2 | 21 | 29 | 225 | Fast | Water2 | Luvdisc | — |
+| Marolier | GROUND/STEEL | 3 | 21 | 30 | 75 | Medium | Monster | Marowak | — |
+| Sudrasil | ROCK/GRASS | 3 | 23 | 0 | 65 | Medium | Mineral | Sudowoodo | — |
+| Auretosk | ELECTRIC/GHOST | 1 | 21 | 0 | 10 | Fast | Undiscovered | — | — |
 
-## Paradoxes Re:Union DX — champs extraits / à mapper
+## Paradoxes Re:Union DX — données jouables extraites
 
-| Espèce | Types | Stats de base | Talents | Apprentissage | Particularités |
-|---|---|---|---|---|---|
-| Souffle Miracle | ['DRAGON', 'FAIRY'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Danse Mirage | ['ICE', 'FIRE'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Règne Croc | ['STEEL', 'FIRE'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Faufile Dard | ['GROUND', 'POISON'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Crête Véloce | ['FLYING', 'GROUND'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Génome-de-fer | ['PSYCHIC', 'ELECTRIC'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Forge-de-fer | ['STEEL', 'FIRE'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Faux-de-fer | ['DARK', 'PSYCHIC'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Plasma-de-fer | ['ELECTRIC', 'GHOST'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Assaut-de-fer | ['STEEL', 'FIGHTING'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
-| Canon-de-fer | ['WATER', 'STEEL'] | extraites | 1 | données brutes conservées | EBDX: à vérifier |
+| Espèce | Types | Stats | Talents | Capacités niveau | CT | Capacité personnalisée | Capture | Croissance | Élevage |
+|---|---|---:|---:|---:|---:|---|---:|---|---|
+| Souffle Miracle | DRAGON/FAIRY | oui | 2 | 24 | 49 | RUEE | 4 | Slow | Field |
+| Danse Mirage | ICE/FIRE | oui | 2 | 29 | 65 | TRAGEDIE | 4 | Slow | Fairy, Mineral |
+| Règne Croc | STEEL/FIRE | oui | 2 | 26 | 66 | CROCROYAL | 4 | Slow | Field |
+| Faufile Dard | GROUND/POISON | oui | 2 | 24 | 55 | DARDNOCIF | 4 | Slow | Bug |
+| Crête Véloce | FLYING/GROUND | oui | 2 | 20 | 31 | ALLEGRO | 4 | Parabolic | Flying |
+| Génome-de-fer | PSYCHIC/ELECTRIC | oui | 1 | 14 | 80 | ANNI | 0 | Slow | Undiscovered |
+| Forge-de-fer | STEEL/FIRE | oui | 2 | 19 | 44 | CREMATION | 4 | Slow | Flying |
+| Faux-de-fer | DARK/PSYCHIC | oui | 2 | 16 | 77 | EXECUTION | 4 | Parabolic | Field |
+| Plasma-de-fer | ELECTRIC/GHOST | oui | 2 | 18 | 64 | OMBRE | 4 | Parabolic | Amorphous |
+| Assaut-de-fer | STEEL/FIGHTING | oui | 2 | 21 | 51 | ASSAUT | 4 | Slow | Field |
+| Canon-de-fer | WATER/STEEL | oui | 2 | 16 | 38 | ELITESHOOT | 4 | Medium | Water1, Dragon |
 
-## Métadonnées nécessaires au fonctionnement Pokémon
+## Contenu complet des fiches JSON
 
-- Les fiches JSON incluent maintenant, quand la source les fournit : croissance, expérience de base, rendement EV, taux de capture, amitié, ratio de genre, groupes d'œufs, pas d'éclosion, taille, poids, couleur, habitat, catégorie, entrée Pokédex et objets tenus.
-- Les valeurs absentes restent explicitement nulles ou signalées comme partielles ; aucune valeur standard n'est injectée.
+- Statistiques de base, types, talents normaux/cachés et descriptions source.
+- Capacités par niveau avec niveau d'apprentissage et définitions : type, catégorie, puissance, précision, PP, cible, priorité, chance d'effet, flags, code de fonction et description.
+- Capacités d'œuf, de tuteur et machine/CT ; compatibilités CT rapprochées des objets source quand disponibles.
+- Métadonnées de capture, croissance, expérience de base, EV, amitié, genre, groupes d'œufs, éclosion, dimensions, couleur, habitat, catégorie, Pokédex et objets tenus.
+- Évolutions entrantes et formes déclarées réconciliées avec le registre central ; état des sprites/icônes/overworld reporté depuis ce registre.
+- Données brutes Re:Union conservées pour permettre un audit ultérieur ; aucun champ source n'est remplacé par une supposition.
 
-## Contrôles restant à effectuer
+## Vérifications restantes avant intégration
 
-- Relier les identifiants de talents et capacités aux définitions exactes, puis inspecter les scripts/callbacks qui implémentent leurs effets.
-- Confirmer quelles capacités personnalisées sont réellement signature (et non simplement rares ou exclusives dans le learnset).
-- Mapper les compatibilités de CT vers les objets/numéros de CT et conserver les éventuelles CT personnalisées.
-- Vérifier formes, évolutions, capacités initiales, apprentissages par reproduction/tuteur et éventuels mouvements de forme.
-- Ne pas considérer ce dossier comme une intégration moteur : il s'agit de données de référence pour la bibliothèque.
+- Confirmer dans les scripts/callbacks les effets exécutés des talents personnalisés et des capacités à function_code spécifique ; les descriptions seules ne suffisent pas.
+- Vérifier les compatibilités CT par forme et les objets CT réellement actifs dans la version source de Re:Union.
+- Résoudre les éventuelles ressources graphiques manquantes et les formes qui ont des variantes de données.
+- Ces fiches constituent la référence de bibliothèque ; elles ne signifient pas que les espèces sont déjà intégrées au moteur.
