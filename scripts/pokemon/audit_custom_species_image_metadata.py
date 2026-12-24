@@ -118,6 +118,16 @@ for group,data in summary.items():
     lines.append("- " + (", ".join(data["dimension_pairs"]) if data["dimension_pairs"] else "Aucune dimension exploitable.") )
     lines.append("")
 lines += [
+ "## Points à vérifier visuellement",
+ "",
+ "- Pokémon Z — Cherrilier et Gourmaus déclarent chacun deux formes PBS, mais une seule série de quatre battlers est indexée pour chaque espèce.",
+ "- Pokémon Z — Constellar possède un second ensemble numéroté `_1` pour ses quatre battlers et ses icônes ; son association à une forme ou variante doit être confirmée.",
+ "- Pokémon Z — Sudrasil ne possède que deux battlers normaux ; les vues shiny avant et arrière sont absentes.",
+ "- Pokémon Z — les 17 espèces n’ont actuellement ni empreinte ni overworld confirmé dans les sources indexées.",
+ "- ReUnion DX — Génome-de-fer et Assaut-de-fer n’ont que les battlers avant/arrière normaux ; leurs fichiers arrière font 96x96 au lieu des bandes 1728x96 observées sur les autres battlers.",
+ "- ReUnion DX — Règne Croc possède une face shiny de 3456x192, soit un canevas double par rapport aux bandes 1728x96 habituelles ; contrôler le découpage des frames.",
+ "- ReUnion DX — les 11 Paradoxes n’ont pas d’icône PC shiny ; Génome-de-fer et Assaut-de-fer n’ont pas non plus d’icône PC normale ni d’overworld.",
+ "",
  "## Limites",
  "",
  "- Les dimensions sont extraites de l’en-tête PNG ; aucun jugement de qualité artistique n’est porté.",
