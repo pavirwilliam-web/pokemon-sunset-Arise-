@@ -1,0 +1,10 @@
+{
+  "title": "Re:Union DX — alias de chemin Battle animations",
+  "created_at": "2026-12-24",
+  "source": "assets/reunion-dx/library/Graphics/Battle animations/ball_SPORTBALL_open.png",
+  "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_SPORTBALL_open.png",
+  "blob_sha": "e400f1f68941fa6cfb3466abf1022eae020ed9d8",
+  "size_bytes": 480,
+  "already_represented_at": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/Battle animations/ball_POKEBALL_open.png",
+  "reason": "Le contenu du sprite était déjà archivé sous un autre nom ; ajout de l'alias pour préserver le chemin source et la variante SPORTBALL."
+}
