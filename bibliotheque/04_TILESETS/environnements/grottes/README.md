@@ -28,3 +28,11 @@ Cette catégorie est un **thème de réserve**, pas un sixième biome actuelleme
 
 ## Réserve
 Ne pas intégrer toutes les variantes dans chaque biome. Conserver les fichiers sources intacts et sélectionner les palettes selon les régions et les besoins du scénario, qui reste en attente.
+
+## Autres grands tilesets de grottes inspectés
+
+- `Caves.png` : planche composite très large, réunissant de nombreuses familles de sols, murs, rochers, entrées et transitions de grottes, avec plusieurs palettes (terre, roche, glace et variantes colorées). À traiter comme une bibliothèque de composants et non comme un seul biome uniforme.
+- `hoenncavetiles1.png` : très grande planche composite avec décors intérieurs et extérieurs, éléments de grotte, roches, eau et objets divers. Elle nécessite un tri par sous-élément avant affectation.
+- `hoenncavetiles2.png` : planche composite apparentée, avec éléments de décor variés et larges aplats de couleurs/fonds. Ne pas compter chaque partie comme un environnement autonome.
+
+Ces trois planches sont des sources de composants souterrains à dépouiller. Le classement final doit se faire à partir des éléments isolés, pas de l'intégralité de la planche.
