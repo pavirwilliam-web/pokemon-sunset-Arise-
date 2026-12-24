@@ -56,12 +56,11 @@
 
 Ces fichiers proviennent de l’archive source et sont classés comme candidats overworld. Leur correspondance exacte avec les formes PBS n’est pas encore confirmée ; ils ne sont pas comptés comme overworld validé.
 
-
-Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dresseurs et la majorité de leurs animations de déplacement ont été retrouvés dans l'extraction Pokémon Z v2.19 ; seuls les fichiers de plongée référencés restent absents.
-
 - Aucun fichier Characters Pokémon n'a encore été extrait.
 
 ## Protagonistes et animations de déplacement
+
+Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dresseurs et la majorité de leurs animations de déplacement ont été retrouvés dans l'extraction Pokémon Z v2.19 ; seuls les fichiers de plongée référencés restent absents.
 
 - Player A — POKEMONTRAINER_ChicoNeutro — sprite dresseur trchar000.
   - Fichiers Pokémon Z retrouvés : trchar000, boy_bike, boy_surf_offset, boy_run, boy_fish_offset, boy_fishsurf_offset.
