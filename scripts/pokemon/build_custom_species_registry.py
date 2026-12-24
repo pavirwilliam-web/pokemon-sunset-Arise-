@@ -174,6 +174,7 @@ summary={
    "reunion_jubilee_pc_icon_normal":sum(bool(x["pc_icons"].get("normal")) for x in review_candidates),
    "reunion_jubilee_overworld_sets":sum(bool(x["overworld"].get("normal") and x["overworld"].get("shiny")) for x in review_candidates)
  },
+ "exclusions":{"gigantamax_included":False,"gigantamax_excluded_form_count":r.get("gigantamax_excluded_form_count",0),"gigantamax_excluded_asset_count":r.get("gigantamax_excluded_asset_count",0),"gigantamax_central_asset_count":r.get("gigantamax_central_asset_count",0)},
  "source_reports":[str(POKEZ),str(REUNION),str(REUNION_MANIFEST),str(POKEZ_ICON_MANIFEST)],
  "species":registry,
  "review_candidates":review_candidates
