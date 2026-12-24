@@ -1,0 +1,57 @@
+name: SEARCH_CUSTOM_POKEMON_ALTERNATIVE_ASSETS
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/pokemon/search_custom_species_asset_alternatives.py"
+      - "bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json"
+      - "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: custom-pokemon-alternative-asset-search
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/pokemon/
+            bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json
+            bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json
+            bibliotheque/01_POKEMON/CUSTOM_POKEMON_ALTERNATIVE_ASSET_SEARCH.json
+            bibliotheque/01_POKEMON/CUSTOM_POKEMON_ALTERNATIVE_ASSET_SEARCH.md
+            assets/pokemon/
+            assets/pokemon-z/
+            assets/reunion-dx/library/Graphics/
+            bibliotheque/01_POKEMON/fichiers/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search exact custom species filenames
+        run: python scripts/pokemon/search_custom_species_asset_alternatives.py
+      - name: Commit search report
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/01_POKEMON/CUSTOM_POKEMON_ALTERNATIVE_ASSET_SEARCH.json bibliotheque/01_POKEMON/CUSTOM_POKEMON_ALTERNATIVE_ASSET_SEARCH.md
+          if git diff --cached --quiet; then
+            echo "Alternative asset search already current."
+            exit 0
+          fi
+          git commit -m "Search alternative assets for custom Pokemon"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push race on attempt $attempt; retrying after refresh."
+          done
+          exit 1
