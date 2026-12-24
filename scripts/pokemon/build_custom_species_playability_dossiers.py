@@ -343,21 +343,21 @@ f"- Origines évolutives Pokémon Z documentées : **{sum(1 for x in z_species i
 f"- Espèces Pokémon Z avec formes déclarées : **{sum(1 for x in z_species if x.get('declared_forms'))}**",
 "",
 "## Pokémon Z — données jouables extraites","",
-"| Espèce | Types | Talents | Capacités niveau | CT | Capture | Croissance | Groupes d'œufs | Évolue depuis | Formes |",
+"| Espèce | Types | Talents | Capacités niveau | CT | Capture source | Croissance | Groupes d'œufs | Évolue depuis | Formes |",
 "|---|---|---:|---:|---:|---|---|---|---|---|"]
 for x in z_species:
     meta=x["playability_metadata"]
     origins=", ".join(y.get("from_display_name",y.get("from_internal_name","?")) for y in x.get("evolves_from",[])) or "—"
     forms=", ".join(x.get("declared_forms",[])) or "—"
     lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join([t for t in x['types'] if t])} | {len(x['abilities'])+len(x['hidden_abilities'])} | {len(x['level_up_moves'])} | {x['compatible_ct_count']} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {meta.get('growth_rate') or '—'} | {', '.join(meta.get('egg_groups') or []) or '—'} | {origins} | {forms} |")
-lines += ["","## Paradoxes Re:Union DX — données jouables extraites","",
-"| Espèce | Types | Stats | Talents | Capacités niveau | CT | Capacité personnalisée | Capture | Croissance | Élevage |",
+lines += ["","> Sudrasil et Auretosk ont 0 CT dans cette extraction parce qu'aucune ligne de compatibilité n'a été trouvée pour eux dans le PBS. Ce zéro décrit une lacune de source à vérifier, pas une preuve qu'ils ne peuvent apprendre aucune CT.","","## Paradoxes Re:Union DX — données jouables extraites","",
+"| Espèce | Types | Stats | Talents | Capacités niveau | CT | Capacité personnalisée | Capture source | Croissance | Élevage |",
 "|---|---|---:|---:|---:|---:|---|---:|---|---|"]
 for x in reunion:
     meta=x["playability_metadata"]
     custom=", ".join(m.get("move","?") for m in x.get("custom_move_candidates",[])) or "—"
     lines.append(f"| {x['display_name'] or x['internal_name']} | {'/'.join(x['types'] or [])} | {'oui' if x['base_stats'] else 'à mapper'} | {len(x['abilities'])+len(x['raw_species_attributes'].get('hidden_abilities',[]))} | {len(x['raw_species_attributes'].get('moves') or [])} | {len(x['machine_compatibility_items'])} | {custom} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {meta.get('growth_rate') or '—'} | {', '.join(meta.get('egg_groups') or []) or '—'} |")
-lines += ["","## Re:Union DX — entrées Jubilee à examiner séparément","",
+lines += ["","**Règle Sunset Arise — Génome-de-fer :** il sera capturable dans Sunset Arise. Le taux source Re:Union DX de 0 reste conservé uniquement comme donnée du jeu d'origine ; le taux cible est à équilibrer et ne doit pas être réglé à 0.","","## Re:Union DX — entrées Jubilee à examiner séparément","",
 "| ID interne | Nom source | Types | Stats | Talents | Enregistrements de forme | Capture source | État données |",
 "|---|---|---|---|---:|---|---:|---|"]
 for x in reunion_jubilee:
@@ -365,7 +365,7 @@ for x in reunion_jubilee:
     stat_status="oui" if x["base_stats"] else "à mapper"
     form_record_count=len(x["forms"])
     lines.append(f"| {x['internal_name']} | {x['display_name'] or '—'} | {'/'.join(x['types'] or [])} | {stat_status} | {len(x['abilities'])+len(x['hidden_abilities'])} | {form_record_count} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {x['coverage']['species_record']} |")
-lines += ["","**Règle Sunset Arise — Génome-de-fer :** il sera capturable dans Sunset Arise. Le taux source Re:Union DX de 0 reste conservé uniquement comme donnée du jeu d'origine ; le taux cible est à équilibrer et ne doit pas être réglé à 0.","","> Ces dix entrées proviennent du champ `additional_original_species` du manifeste graphique Re:Union. Les autres entrées de catégorie Jubilee sont exclues de cette liste de créations candidates et restent consignées séparément dans le JSON.","",f"- Entrées de catégorie Jubilee non candidates : {', '.join(jubilee_category_non_candidates) or 'aucune'}","","> Ces entrées restent un lot de revue : leur présence dans la catégorie source Jubilee ne suffit pas à les sélectionner comme espèces/formes jouables de Sunset Arise.","","> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.","","## Contenu complet des fiches JSON",
+lines += ["","> Ces dix entrées proviennent du champ `additional_original_species` du manifeste graphique Re:Union. Les autres entrées de catégorie Jubilee sont exclues de cette liste de créations candidates et restent consignées séparément dans le JSON.","",f"- Entrées de catégorie Jubilee non candidates : {', '.join(jubilee_category_non_candidates) or 'aucune'}","","> Ces entrées restent un lot de revue : leur présence dans la catégorie source Jubilee ne suffit pas à les sélectionner comme espèces/formes jouables de Sunset Arise.","","> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.","","## Contenu complet des fiches JSON",
 "",
 "- Statistiques de base, types, talents normaux/cachés et descriptions source.",
 "- Capacités par niveau avec niveau d'apprentissage et définitions : type, catégorie, puissance, précision, PP, cible, priorité, chance d'effet, flags, code de fonction et description.",
