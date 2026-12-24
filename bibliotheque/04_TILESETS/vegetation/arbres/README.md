@@ -33,3 +33,17 @@ L'inspection visuelle des échantillons (Aguav, Cheri, Figy, Pinap, Persim, Watm
 Aucune ressource de ce lot ne permet de confirmer une décoration spécifique de jungle, de désert, de neige ou d'automne. Les conifères sont un candidat montagneux, mais restent génériques. Les arbres flottants/entourés d'eau relèvent des thèmes aquatique et côtier, qui restent des réserves de bibliothèque.
 
 Aucune ressource n'a été déplacée ou modifiée. Les chemins sources restent les références officielles de la bibliothèque.
+
+
+## Lot complémentaire — végétation Gen 4 DS
+
+Sources : `assets/characters/overworld/ds/source-packs/gen4-purplezaffre/Ultimate Gen 4 Overworlds Pack/Animations & Others/`.
+
+Les planches `GrassDP1.png` à `GrassDP6.png` ont été ouvertes et inspectées :
+- GrassDP1 à GrassDP4 : petites touffes d'herbes vertes, dont certaines avec fleurs ;
+- GrassDP5 : plusieurs petites formes de végétation/herbes ;
+- GrassDP6 : touffes plus sombres/vert-gris.
+
+**Classement :** végétation basse générique / décoration de carte. Ces images ne montrent ni fougères tropicales identifiables, ni lianes, ni cactus, ni herbes enneigées. Elles peuvent être réutilisées dans plusieurs environnements selon le tileset et la palette de la carte, sans les déclarer spécifiques à la jungle ou à la montagne.
+
+Les familles `Grass1.png` à `Grass6.png` précédemment examinées restent également polyvalentes. Aucun nouvel arbre spécialisé n'est confirmé par ce lot.
