@@ -133,7 +133,16 @@
         "BattlerEnemyY": "20",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 133,
+          "from_internal_name": "EEVEE",
+          "from_display_name": "Eevee",
+          "method": "Item",
+          "parameter": "PLUMAEOLICA"
+        }
+      ]
     },
     {
       "pokemon_z_id": 900,
@@ -267,7 +276,16 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 303,
+          "from_internal_name": "MAWILE",
+          "from_display_name": "Mawile",
+          "method": "Level",
+          "parameter": "45"
+        }
+      ]
     },
     {
       "pokemon_z_id": 901,
@@ -398,7 +416,16 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 354,
+          "from_internal_name": "BANETTE",
+          "from_display_name": "Banette",
+          "method": "Level",
+          "parameter": "40"
+        }
+      ]
     },
     {
       "pokemon_z_id": 902,
@@ -531,7 +558,16 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 531,
+          "from_internal_name": "AUDINO",
+          "from_display_name": "Audino",
+          "method": "Level",
+          "parameter": "40"
+        }
+      ]
     },
     {
       "pokemon_z_id": 996,
@@ -667,7 +703,16 @@
         "BattlerEnemyY": "29",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 421,
+          "from_internal_name": "CHERRIM",
+          "from_display_name": "Cherrim",
+          "method": "Level",
+          "parameter": "32"
+        }
+      ]
     },
     {
       "pokemon_z_id": 997,
@@ -797,7 +842,16 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 133,
+          "from_internal_name": "EEVEE",
+          "from_display_name": "Eevee",
+          "method": "Item",
+          "parameter": "PELUCAREGIA"
+        }
+      ]
     },
     {
       "pokemon_z_id": 998,
@@ -931,7 +985,16 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 947,
+          "from_internal_name": "MAUSHOLD",
+          "from_display_name": "Maushold",
+          "method": "Level",
+          "parameter": "38"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1007,
@@ -1063,7 +1126,16 @@
         "BattlerEnemyY": "39",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 701,
+          "from_internal_name": "HAWLUCHA",
+          "from_display_name": "Hawlucha",
+          "method": "Level",
+          "parameter": "55"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1008,
@@ -1198,7 +1270,16 @@
         "BattlerEnemyY": "32",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 336,
+          "from_internal_name": "SEVIPER",
+          "from_display_name": "Seviper",
+          "method": "Level",
+          "parameter": "52"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1009,
@@ -1333,7 +1414,16 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 335,
+          "from_internal_name": "ZANGOOSE",
+          "from_display_name": "Zangoose",
+          "method": "Level",
+          "parameter": "52"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1010,
@@ -1468,7 +1558,16 @@
         "BattlerEnemyY": "27",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 124,
+          "from_internal_name": "JYNX",
+          "from_display_name": "Jynx",
+          "method": "Level",
+          "parameter": "65"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1011,
@@ -1602,7 +1701,16 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 97,
+          "from_internal_name": "HYPNO",
+          "from_display_name": "Hypno",
+          "method": "Level",
+          "parameter": "65"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1012,
@@ -1815,7 +1923,23 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "6",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 337,
+          "from_internal_name": "LUNATONE",
+          "from_display_name": "Lunatone",
+          "method": "HasInParty",
+          "parameter": "SOLROCK"
+        },
+        {
+          "from_species_id": 338,
+          "from_internal_name": "SOLROCK",
+          "from_display_name": "Solrock",
+          "method": "HasInParty",
+          "parameter": "LUNATONE"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1013,
@@ -1949,7 +2073,16 @@
         "BattlerEnemyY": "37",
         "BattlerAltitude": "14",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 370,
+          "from_internal_name": "LUVDISC",
+          "from_display_name": "Luvdisc",
+          "method": "Level",
+          "parameter": "60"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1014,
@@ -2084,7 +2217,16 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 105,
+          "from_internal_name": "MAROWAK",
+          "from_display_name": "Marowak",
+          "method": "Level",
+          "parameter": "65"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1015,
@@ -2186,7 +2328,16 @@
         "BattlerEnemyY": "29",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        {
+          "from_species_id": 185,
+          "from_internal_name": "SUDOWOODO",
+          "from_display_name": "Sudowoodo",
+          "method": "Level",
+          "parameter": "70"
+        }
+      ]
     },
     {
       "pokemon_z_id": 1018,
@@ -2317,7 +2468,8 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": []
     }
   ],
   "official_aliases_excluded": [
@@ -2946,7 +3098,162 @@
   },
   "custom_species_footprints_found": 0,
   "custom_species_overworld_followers_found": 0,
+  "custom_species_evolution_incoming": {
+    "CEFIREON": [
+      {
+        "from_species_id": 133,
+        "from_internal_name": "EEVEE",
+        "from_display_name": "Eevee",
+        "method": "Item",
+        "parameter": "PLUMAEOLICA"
+      }
+    ],
+    "MAIDIBLE": [
+      {
+        "from_species_id": 303,
+        "from_internal_name": "MAWILE",
+        "from_display_name": "Mawile",
+        "method": "Level",
+        "parameter": "45"
+      }
+    ],
+    "ZIPPECTRE": [
+      {
+        "from_species_id": 354,
+        "from_internal_name": "BANETTE",
+        "from_display_name": "Banette",
+        "method": "Level",
+        "parameter": "40"
+      }
+    ],
+    "SOUNDOW": [
+      {
+        "from_species_id": 531,
+        "from_internal_name": "AUDINO",
+        "from_display_name": "Audino",
+        "method": "Level",
+        "parameter": "40"
+      }
+    ],
+    "CHERRILIER": [
+      {
+        "from_species_id": 421,
+        "from_internal_name": "CHERRIM",
+        "from_display_name": "Cherrim",
+        "method": "Level",
+        "parameter": "32"
+      }
+    ],
+    "ROYALEON": [
+      {
+        "from_species_id": 133,
+        "from_internal_name": "EEVEE",
+        "from_display_name": "Eevee",
+        "method": "Item",
+        "parameter": "PELUCAREGIA"
+      }
+    ],
+    "GOURMAUS": [
+      {
+        "from_species_id": 947,
+        "from_internal_name": "MAUSHOLD",
+        "from_display_name": "Maushold",
+        "method": "Level",
+        "parameter": "38"
+      }
+    ],
+    "HALCOMBATE": [
+      {
+        "from_species_id": 701,
+        "from_internal_name": "HAWLUCHA",
+        "from_display_name": "Hawlucha",
+        "method": "Level",
+        "parameter": "55"
+      }
+    ],
+    "SERDUPLA": [
+      {
+        "from_species_id": 336,
+        "from_internal_name": "SEVIPER",
+        "from_display_name": "Seviper",
+        "method": "Level",
+        "parameter": "52"
+      }
+    ],
+    "ZANGHOUL": [
+      {
+        "from_species_id": 335,
+        "from_internal_name": "ZANGOOSE",
+        "from_display_name": "Zangoose",
+        "method": "Level",
+        "parameter": "52"
+      }
+    ],
+    "FREYJYNX": [
+      {
+        "from_species_id": 124,
+        "from_internal_name": "JYNX",
+        "from_display_name": "Jynx",
+        "method": "Level",
+        "parameter": "65"
+      }
+    ],
+    "FOBETO": [
+      {
+        "from_species_id": 97,
+        "from_internal_name": "HYPNO",
+        "from_display_name": "Hypno",
+        "method": "Level",
+        "parameter": "65"
+      }
+    ],
+    "CONSTELLAR": [
+      {
+        "from_species_id": 337,
+        "from_internal_name": "LUNATONE",
+        "from_display_name": "Lunatone",
+        "method": "HasInParty",
+        "parameter": "SOLROCK"
+      },
+      {
+        "from_species_id": 338,
+        "from_internal_name": "SOLROCK",
+        "from_display_name": "Solrock",
+        "method": "HasInParty",
+        "parameter": "LUNATONE"
+      }
+    ],
+    "LUVOURNE": [
+      {
+        "from_species_id": 370,
+        "from_internal_name": "LUVDISC",
+        "from_display_name": "Luvdisc",
+        "method": "Level",
+        "parameter": "60"
+      }
+    ],
+    "MAROLIER": [
+      {
+        "from_species_id": 105,
+        "from_internal_name": "MAROWAK",
+        "from_display_name": "Marowak",
+        "method": "Level",
+        "parameter": "65"
+      }
+    ],
+    "SUDRASIL": [
+      {
+        "from_species_id": 185,
+        "from_internal_name": "SUDOWOODO",
+        "from_display_name": "Sudowoodo",
+        "method": "Level",
+        "parameter": "70"
+      }
+    ],
+    "AURETOSK": []
+  },
   "notes": [
+    "Evolution relations are reverse-mapped from every PBS entry, including official species entries that evolve into a Pokémon Z original.",
     "Only PBS entries whose internal names do not match the official PokeAPI species reference are included as original Pokémon Z species.",
     "Nidoran female/male internal-name aliases are normalized and excluded as official species.",
     "Missingno is excluded from the Pokémon roster and retained only as an auxiliary/test asset.",

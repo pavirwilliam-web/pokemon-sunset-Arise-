@@ -32,6 +32,26 @@
 | 1015 | Sudrasil | — | 2 | oui | oui | non | non |
 | 1018 | Auretosk | — | 4 | oui | oui | oui | oui |
 
+## Relations d’évolution entrantes
+
+- Eevee (EEVEE) → CEFIREON : Item / PLUMAEOLICA
+- Mawile (MAWILE) → MAIDIBLE : Level / 45
+- Banette (BANETTE) → ZIPPECTRE : Level / 40
+- Audino (AUDINO) → SOUNDOW : Level / 40
+- Cherrim (CHERRIM) → CHERRILIER : Level / 32
+- Eevee (EEVEE) → ROYALEON : Item / PELUCAREGIA
+- Maushold (MAUSHOLD) → GOURMAUS : Level / 38
+- Hawlucha (HAWLUCHA) → HALCOMBATE : Level / 55
+- Seviper (SEVIPER) → SERDUPLA : Level / 52
+- Zangoose (ZANGOOSE) → ZANGHOUL : Level / 52
+- Jynx (JYNX) → FREYJYNX : Level / 65
+- Hypno (HYPNO) → FOBETO : Level / 65
+- Lunatone (LUNATONE) → CONSTELLAR : HasInParty / SOLROCK
+- Solrock (SOLROCK) → CONSTELLAR : HasInParty / LUNATONE
+- Luvdisc (LUVDISC) → LUVOURNE : Level / 60
+- Marowak (MAROWAK) → MAROLIER : Level / 65
+- Sudowoodo (SUDOWOODO) → SUDRASIL : Level / 70
+
 ## Protagonistes
 
 Six slots jouables A–F sont déclarés dans metadata.txt. Les fichiers référencés ne sont pas encore trouvés dans les ressources Pokémon Z actuellement importées : une extraction ciblée depuis l'archive source est à faire.
