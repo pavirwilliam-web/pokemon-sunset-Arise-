@@ -13,7 +13,8 @@
     "pokemon_z_species_with_missing_battle_sprites": 1,
     "pokemon_z_evolution_relationships": 17,
     "pokemon_z_species_with_multiple_declared_forms": 2,
-    "reunion_paradox_with_missing_categories": 11
+    "reunion_paradox_with_missing_categories": 11,
+    "pokemon_z_species_with_evolution_origin": 16
   },
   "source_reports": [
     "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json",
