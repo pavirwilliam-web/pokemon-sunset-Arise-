@@ -427,3 +427,29 @@ Les herbes sont génériques et polyvalentes, pas une preuve de jungle. Les bloc
 
 ### Limites inchangées
 Ce lot n'apporte toujours pas de cactus, de palmiers confirmés comme décor désertique naturel, de fougères/lianes tropicales ni d'arbres à feuillage automnal. Les ressources `Pokemon_Deerling_Autumn.png` et les autres sprites de Pokémon contenant des mots saisonniers restent des sprites Pokémon, pas des objets décoratifs.
+
+
+## Extension de l'audit : familles saisonnières et environnements spéciaux de Pokémon Z
+
+Le dossier `assets/pokemon-z/world/Tilesets/` contient **49 planches**. La liste complète des familles de noms fait apparaître plusieurs environnements non retenus dans les cinq biomes actuels.
+
+### Familles saisonnières supplémentaires
+- **Printemps** : `ExteriorPrimavera.png`, `ExteriorPrimavera2.png`, `ExteriorPrimavera3.png`, `ExteriorPrimavera4.png`, `ExteriorPrimavera5.png`. La première planche a été ouverte : grande planche extérieure composite, avec bâtiments, végétation et éléments de décor. Le nom indique une famille de saison printanière ; les cinq variantes ne sont pas encore dépouillées individuellement.
+- **Été** : `ExteriorVerano.png`, `ExteriorVerano2.png`, `ExteriorVerano3.png`. `ExteriorVerano.png` a été ouverte : planche extérieure composite avec constructions, végétation et objets de ville. Famille estivale identifiée, inventaire élément par élément à poursuivre.
+- **Hiver** : `ExteriorInvierno.png` à `ExteriorInvierno4.png`, déjà répertoriés comme famille hivernale.
+- **Automne** : `ExteriorOtono.png` à `ExteriorOtono3.png`, déjà répertoriés comme famille automnale.
+
+Printemps et été deviennent des **thèmes saisonniers de réserve**. Ce ne sont pas de nouveaux biomes confirmés pour le jeu.
+
+### Environnements sous-marins
+- `Submarino.png` a été ouvert : la planche contient des fonds/eaux turquoise, des parois rocheuses sous-marines, des algues/plantes aquatiques, des coraux et des éléments de structures anciennes. Catégorie sous-marine confirmée, distincte d'une simple plage ou côte.
+- Les autotiles de mer, algues et fonds sous-marins identifiés précédemment complètent cette réserve.
+
+### Familles spéciales et non classées
+- `ExteriorRaro1.png`, `ExteriorRaro2.png`, `ExteriorRaro3.png` : famille « extérieur rare » selon les noms. La première planche a été ouverte ; elle est composite et rassemble de nombreux éléments, mais son rôle exact et ses sous-thèmes ne sont pas encore assez établis. À conserver comme réserve spéciale/non classée plutôt que lui inventer un biome.
+- `ExteriorExtranjero.png`, `ExteriorFinal1/2/3` et leurs variantes, `ExteriorEpilogo.png`, `ArmaDefinitiva.png` et ses variantes : familles d'extérieurs ou de zones spéciales identifiées dans le nommage. Elles demandent un audit visuel propre avant d'être assimilées à un biome naturel.
+- `Cueva1.png` à `Cueva4.png` : famille de grottes supplémentaire dans Pokémon Z ; non encore inspectée dans ce lot.
+- `Intro.png`, `Prueba.png`, `InteriorZ*` : ressources de séquences, tests ou intérieurs ; ne pas compter comme biomes extérieurs sans examen.
+
+### État du relevé Pokémon Z
+Les 49 fichiers sont recensés par nom dans le dépôt, mais seules certaines planches ont été inspectées visuellement jusqu'ici. Les familles printemps, été, sous-marin et extérieur rare sont maintenant identifiées pour l'audit général ; les variantes restantes doivent encore être inspectées avant d'affecter des objets individuels aux réserves.
