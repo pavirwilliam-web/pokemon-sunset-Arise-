@@ -53,3 +53,21 @@ Inspection visuelle directe des ressources suivantes :
 
 ### Eau cristalline de réserve
 - `Crystal_park_water_A.png` : eau violette/bleutée ponctuée de reflets et motifs cristallins. À classer dans le thème magique/cristallin secondaire, potentiellement intéressant pour une zone secrète ou dimensionnelle ; ne pas confondre avec l'océan naturel d'Ovare.
+
+
+## Découverte majeure — Submarino.png (Pokémon Z)
+
+Source : assets/pokemon-z/world/Tilesets/Submarino.png.
+
+Inspection visuelle directe : véritable planche de décor sous-marin comprenant :
+- grandes formations rocheuses et parois/cavités ;
+- sols et transitions de fond marin ;
+- petits rochers et formations minérales ;
+- végétation sous-marine en plusieurs formes et groupes ;
+- éléments de corail coloré (dont des formes rouges/rosées et jaunes) ;
+- éléments de ruines/structures immergées, dont des fragments de colonnes ou dispositifs.
+
+**Classement :** ressource majeure pour les zones sous-marines et les fonds océaniques, plus riche et plus directement exploitable pour un décor sous-marin que la seule planche Underwater.png de Re:Union DX. Les éléments de corail et de végétation sont visuellement confirmés. Ne pas la confondre avec un tileset de surface ou de plage.
+
+### Autotiles Water_Tiles_1/2/3.png
+Trois planches d'autotiles montrent des surfaces d'eau bleue entourées d'une bordure rocheuse/sableuse, avec des variations de teinte de bordure (brun, rouge/brun, bleu sombre). Ce sont des motifs d'eau encadrée, pas nécessairement de l'océan ouvert. Tester leur usage comme bassins, criques ou eaux de grotte avant de les classer comme mer navigable.
