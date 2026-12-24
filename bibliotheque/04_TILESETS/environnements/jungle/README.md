@@ -17,3 +17,10 @@ Palmiers en grand nombre, lianes, fougères, grandes feuilles tropicales, racine
 
 ## Statut
 Aucun tileset de jungle tropicale complète n'est confirmé à ce stade. Poursuivre la recherche dans les planches composites et les sprites individuels de décoration.
+
+
+## Végétation cristalline — réserve spéciale
+
+Les autotiles `Crystal_tree_flowing_day_A.png`, `Crystal_tree_flowing_day_B.png`, `Crystal_tree_flowing_nite_A.png` et `Crystal_tree_flowing_nite_B.png` ont été ouverts. Ils montrent des couronnes/feuillages verts lumineux le jour et des variantes bleu-gris la nuit, avec un aspect stylisé/cristallin.
+
+**Classement :** végétation de forêt magique/cristalline avec variantes jour/nuit. Ce n'est pas une preuve de jungle tropicale (pas de palmiers, lianes ou grandes feuilles reconnaissables). Conserver dans la réserve de thèmes spéciaux et ne pas l'utiliser pour combler artificiellement le manque de jungle.
