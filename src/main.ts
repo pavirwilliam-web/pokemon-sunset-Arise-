@@ -73,13 +73,37 @@ class BootstrapScene extends Phaser.Scene {
           p1: {
             name: "Joueur",
             team: Teams.pack([
-              { species: "Bulbasaur", moves: ["tackle", "growl"], level: 5 }
+              {
+                name: "Bulbasaur",
+                species: "Bulbasaur",
+                item: "",
+                ability: "Overgrow",
+                moves: ["tackle", "growl"],
+                nature: "Serious",
+                teraType: "Grass",
+                gender: "M",
+                evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+                ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+                level: 5
+              }
             ])
           },
           p2: {
             name: "Luc",
             team: Teams.pack([
-              { species: "Charmander", moves: ["scratch", "growl"], level: 5 }
+              {
+                name: "Charmander",
+                species: "Charmander",
+                item: "",
+                ability: "Blaze",
+                moves: ["scratch", "growl"],
+                nature: "Serious",
+                teraType: "Fire",
+                gender: "M",
+                evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+                ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+                level: 5
+              }
             ])
           }
         });
