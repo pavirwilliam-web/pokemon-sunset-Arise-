@@ -1,0 +1,112 @@
+# Pokémon Z — associations entre cartes et tilesets
+
+**Date de vérification : 24/12/2026**  
+**Source :** `assets/pokemon-z/source-data/Data/Tilesets.rxdata`, `Data/MapInfos.rxdata` et `Data/Map001.rxdata` à `Data/Map020.rxdata`.
+
+## Méthode et niveau de preuve
+
+Les fichiers RXDATA originaux restent conservés sans modification dans `assets/pokemon-z/source-data/Data/`. Leur structure a été lue par un décodeur statique limité aux types de données Marshal nécessaires (tableaux, hashes, objets, chaînes, symboles et valeurs primitives). Aucun script du jeu, plugin ou exécutable Pokémon Z n'a été lancé. Cette lecture n'écrit rien dans les fichiers sources.
+
+- `Tilesets.rxdata` contient un tableau de 51 positions : 48 tilesets nommés (IDs 1 à 48), puis deux entrées vides (IDs 49 et 50).
+- `MapInfos.rxdata` contient 507 entrées de cartes, avec leurs noms, ordres et relations parent/enfant.
+- Le manifeste de données confirme 507 fichiers `Map001.rxdata` à `Map507.rxdata`.
+- Les 20 premières cartes ont été lues individuellement : chacune expose un champ `@tileset_id`. Les correspondances ci-dessous sont donc des associations de configuration réelles, pas des suppositions visuelles.
+- Les 487 autres cartes restent à parcourir pour compléter la matrice exhaustive.
+
+## Référentiel des 48 tilesets nommés
+
+Le champ « Atlas » donne le nom de fichier attendu dans `assets/pokemon-z/world/Tilesets/`. Les autotiles sont les noms enregistrés dans la configuration, et non une validation de leur contenu graphique.
+
+| ID | Nom du tileset | Atlas | Autotiles configurés |
+|---:|---|---|---|
+| 1 | Exterior Primavera | `ExteriorPrimavera.png` | agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 2 | Interior 1 | `InteriorZ1.png` | — |
+| 3 | Cueva 1 | `Cueva1.png` | chispa1–4 |
+| 4 | Exterior Otono | `ExteriorOtono.png` | agua, florOtono, florOtonoGrande, florOtonoGrandeTop |
+| 5 | Exterior Verano | `ExteriorVerano.png` | agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 6 | Exterior Verano 2 | `ExteriorVerano2.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 7 | Interior 2 | `InteriorZ2.png` | — |
+| 8 | Exterior Verano 3 | `ExteriorVerano3.png` | agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande |
+| 9 | Interior 3 | `InteriorZ3.png` | agua |
+| 10 | Interior 2Aux | `InteriorZ2Aux.png` | — |
+| 11 | Interior 2 BW | `InteriorZ2BW.png` | — |
+| 12 | Interior 4 | `InteriorZ4.png` | — |
+| 13 | Exterior Primavera 2 | `ExteriorPrimavera2.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 14 | Exterior Primavera 3 | `ExteriorPrimavera3.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 15 | Intro | `Intro.png` | agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 16 | Interior 5 | `InteriorZ5.png` | — |
+| 17 | Exterior Primavera 4 | `ExteriorPrimavera4.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 18 | Interior Malvo | `InteriorZMalvo.png` | aguaSombria, aguaSombriaSombra |
+| 19 | Interior 6 | `InteriorZ6.png` | — |
+| 20 | Exterior Otono 2 | `ExteriorOtono2.png` | catarata, agua, florOtono, florOtonoGrande, florOtonoGrandeTop |
+| 21 | Exterior Invierno | `ExteriorInvierno.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 22 | Cueva 2 | `Cueva2.png` | chispa1–4 |
+| 23 | Exterior Invierno 2 | `ExteriorInvierno2.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 24 | Interior 7 | `InteriorZ7.png` | — |
+| 25 | Interior 8 | `InteriorZ8.png` | — |
+| 26 | Exterior Invierno 3 | `ExteriorInvierno3.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 27 | Cueva 3 | `Cueva3.png` | chispa1–4 |
+| 28 | Submarino | `submarino.png` | — |
+| 29 | Exterior Otono 3 | `ExteriorOtono3.png` | catarata, agua, florOtono, florOtonoGrande, florOtonoGrandeTop |
+| 30 | Exterior Invierno 4 | `ExteriorInvierno4.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 31 | Interior 9 | `InteriorZ9.png` | — |
+| 32 | Exterior Primavera 5 | `ExteriorPrimavera5.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 33 | Exterior Raro 1 | `ExteriorRaro1.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 34 | Exterior Raro 2 | `ExteriorRaro2.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 35 | Exterior Raro 3 | `ExteriorRaro3.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 36 | Exterior Final 1 | `ExteriorFinal1.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 37 | Exterior Final 2 | `ExteriorFinal2.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 38 | Interior 10 | `InteriorZ10.png` | — |
+| 39 | Interior 11 | `InteriorZ11.png` | — |
+| 40 | Cueva 4 | `Cueva4.png` | chispa1–4 |
+| 41 | Exterior Final 1Aux | `ExteriorFinal1Aux.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 42 | Exterior Final 3 | `ExteriorFinal3.png` | catarataNaranja, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 43 | Exterior Extranjero | `ExteriorExtranjero.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 44 | Interior 12 | `InteriorZ12.png` | — |
+| 45 | ArmaDefinitiva | `ArmaDefinitiva.png` | — |
+| 46 | Exterior Final 3Aux | `ExteriorFinal3Aux.png` | catarataCueva, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+| 47 | ArmaDefinitiva 2 | `ArmaDefinitiva2.png` | — |
+| 48 | Exterior Epilogo | `ExteriorEpilogo.png` | catarata, agua, florAmarilla, florAmarillaGrande, florAmarillaGrandeTop, florLilaGrande, florLilaGrandeTop |
+
+Les IDs 49 et 50 sont des entrées vides dans le tableau de configuration et ne sont pas comptés comme tilesets utilisables.
+
+## Correspondances de cartes vérifiées — cartes 001 à 020
+
+| Fichier carte | Nom dans MapInfos | Tileset ID | Tileset / atlas |
+|---|---|---:|---|
+| `Map001.rxdata` | Intro | 1 | Exterior Primavera / `ExteriorPrimavera.png` |
+| `Map002.rxdata` | Pirineos de Kalos | 1 | Exterior Primavera / `ExteriorPrimavera.png` |
+| `Map003.rxdata` | Pueblo Lienzo | 1 | Exterior Primavera / `ExteriorPrimavera.png` |
+| `Map004.rxdata` | Casa | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map005.rxdata` | Laboratorio Flare | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map006.rxdata` | Torre de Guardia Sur | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map007.rxdata` | Ruta 1 | 1 | Exterior Primavera / `ExteriorPrimavera.png` |
+| `Map008.rxdata` | Bodega | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map009.rxdata` | Pueblo Vinilo | 1 | Exterior Primavera / `ExteriorPrimavera.png` |
+| `Map010.rxdata` | Centro Pokémon | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map011.rxdata` | Casa | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map012.rxdata` | Chateau Merlot | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map013.rxdata` | Chateau Merlot | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map014.rxdata` | Ruta 2 | 1 | Exterior Primavera / `ExteriorPrimavera.png` |
+| `Map015.rxdata` | Granja Gogoat | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map016.rxdata` | Cueva Grisalla | 3 | Cueva 1 / `Cueva1.png` |
+| `Map017.rxdata` | Ciudad Grisalla | 1 | Exterior Primavera / `ExteriorPrimavera.png` |
+| `Map018.rxdata` | Centro Pokémon | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map019.rxdata` | Casa | 2 | Interior 1 / `InteriorZ1.png` |
+| `Map020.rxdata` | Bastión Pokémon | 2 | Interior 1 / `InteriorZ1.png` |
+
+## Priorité pour la suite : Prueba et ExteriorVerano
+
+- `ExteriorVerano.png` est explicitement enregistré comme tileset ID **5**, nom de configuration **Exterior Verano**. Les autotiles d'eau et de fleurs sont également déclarés dans sa configuration.
+- Les cartes 001 à 020 ne référencent pas encore l'ID 5 : elles utilisent les IDs 1, 2 et 3. Il ne faut donc pas leur attribuer `ExteriorVerano.png`.
+- `Prueba.png` n'apparaît pas parmi les 48 atlas nommés de `Tilesets.rxdata`. Cela ne prouve pas qu'il est inutilisé : il peut s'agir d'un atlas non référencé, d'un élément de test, ou d'une ressource appelée autrement. Il faut rechercher son nom dans les autres configurations et confronter les chemins d'images.
+- L'identification visuelle antérieure de façades/maisons, petites structures en bois, étals, objets de rue, chariots possibles, végétation, sols et éléments aquatiques de `Prueba.png` reste un relevé général ; aucun nombre de bâtiments distincts ni aucune fonction publique spécialisée n'est confirmé.
+- L'inspection visuelle antérieure d'`ExteriorVerano.png` a relevé des façades/maisons, petites constructions, éléments de marché/étal, chariots, clôtures et végétation. Les correspondances de configuration ne remplacent pas une inspection visuelle case par case.
+
+## Étapes restantes
+
+1. Parcourir les cartes 021 à 507 et construire la table complète `Map ID → nom → tileset ID → atlas`.
+2. Vérifier si les IDs 5, 6 et 8 (`ExteriorVerano*`) sont effectivement référencés, puis relever les noms de cartes correspondants.
+3. Contrôler les autres fichiers de configuration et les éventuelles références d'images pour comprendre le statut de `Prueba.png`.
+4. Examiner `TilesetsTemp.rxdata` séparément : sa structure est différente et son rôle n'est pas encore établi.
+5. Ne pas attribuer de fonction architecturale précise aux atlas sur la seule base de leur nom ou de la carte qui les utilise.
