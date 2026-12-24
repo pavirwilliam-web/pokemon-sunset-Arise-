@@ -163,3 +163,24 @@ Rappel des points à résoudre :
 - Constellar : deuxième série complète de quatre fichiers `_1` au dessin visuellement distinct ; aucune forme correspondante n'est déclarée dans le PBS consulté.
 - Auretosk : création originale sans parent d'évolution entrant référencé dans le PBS.
 - Les 16 autres espèces ont une évolution entrante explicitement déclarée ; voir le tableau des parents et méthodes dans `POKEMON_Z_EXCLUSIVES_INDEX.md`.
+
+
+## Recherche croisée des ressources manquantes dans les autres packs importés — 24 décembre 2026
+
+Une recherche par nom interne exact a été effectuée pour les 17 créations Pokémon Z dans les autres familles de ressources déjà présentes dans le dépôt :
+
+| Famille inspectée | Fichiers physiques | Correspondance par nom interne |
+|---|---:|---:|
+| `assets/pokemon/battle/` | 6 728 | aucune |
+| `assets/pokemon/box/` | 5 969 | aucune |
+| `assets/pokemon/footprints/` | 652 | aucune |
+| `assets/pokemon/overworld/` | 2 728 | aucune |
+| `assets/pokemon/showdown/` | 6 352 | aucune |
+| `assets/characters/overworld/` | 1 070 | aucune |
+| Re:Union DX `Graphics/Pokemon/` | 4 072 | aucune |
+| Re:Union DX `Graphics/Characters/` | 4 230 | aucune |
+| Pokémon Z `world/Characters/` | 66 | aucune |
+
+**Conclusion limitée au dépôt actuellement importé :** aucun sprite PC/équipe, aucune empreinte, aucun follower/overworld ni autre ressource portant le nom interne des 17 créations n'a été retrouvé en dehors des battlers Pokémon Z déjà recensés. Les dossiers inspectés ne prouvent pas l'absence de ces ressources dans les archives originales complètes ou sur d'autres sources autorisées.
+
+Les besoins restent donc ouverts : icônes PC/équipe, empreintes et sprites overworld pour les 17 espèces ; shiny face/dos de Sudrasil ; mapping de formes Cherrilier/Gourmaus et deuxième série Constellar.
