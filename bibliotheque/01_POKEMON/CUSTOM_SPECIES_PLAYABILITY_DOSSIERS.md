@@ -61,3 +61,16 @@
 - Vérifier les compatibilités CT par forme et les objets CT réellement actifs dans la version source de Re:Union.
 - Résoudre les éventuelles ressources graphiques manquantes et les formes qui ont des variantes de données.
 - Ces fiches constituent la référence de bibliothèque ; elles ne signifient pas que les espèces sont déjà intégrées au moteur.
+
+
+## Traductions françaises des talents Pokémon Z
+
+Les noms et descriptions français de l'ensemble des talents présents sur les 17 espèces Pokémon Z sont centralisés dans :
+- `donnees/talents/TALENTS_POKEMON_Z_TRADUCTION_FR.md`
+- `donnees/talents/TALENTS_POKEMON_Z_TRADUCTION_FR.json`
+
+Les identifiants techniques source sont conservés. Les sept talents personnalisés ont notamment reçu les noms français proposés : Pédanterie, Royauté, Brutalité, Voix de Valkyrie, Grand Cauchemar, Épouvante et Aura dorée.
+
+## Décision de capture — Génome-de-fer
+
+Génome-de-fer (`GENOMEDEFER`) sera **capturable dans Pokémon Sunset Arise**. Le taux source de Re:Union DX est nul et l'espèce y est impossible à capturer, mais cette restriction ne sera pas reprise. Le taux de capture propre au jeu reste à définir lors de l'équilibrage. Cette décision est enregistrée dans le registre central et dans une fiche dédiée.
