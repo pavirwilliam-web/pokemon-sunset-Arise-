@@ -87,3 +87,9 @@ Le contrôle direct des deux arbres Git a identifié **31 fichiers Pokémon** da
 
 - [Manifeste Characters détaillé (SHA, chemins, mapping par espèce)](../../fichiers/pokemon-z/characters/POKEMON_Z_CHARACTER_CANDIDATES_MANIFEST.json)
 **Métadonnées des 31 PNG Characters :** 20 fichiers en 256×256, 8 en 256×384, 2 en 320×320 et 1 en 256×288. Aucun ne contient de contrôles APNG ; si une animation existe, elle doit être encodée dans la feuille de sprites et son découpage n'est pas encore établi. Les copies source/bibliothèque sont toutes concordantes dans l'audit PNG.
+## Vérification complète des lacunes graphiques
+
+- [Rapport des lacunes et couverture des sources](../../POKEMON_Z_GRAPHICS_GAPS_AND_SOURCE_COVERAGE.md) — 649 empreintes génériques disponibles dans l'archive, mais aucune empreinte dédiée pour les 17 créations ; trois icônes PC shiny et les deux battlers shiny de Sudrasil sont absents de la source.
+- [Catalogue SHA des 649 empreintes source](../../POKEMON_Z_FOOTPRINT_SOURCE_COVERAGE.json) — inventaire intégral, dimensions et vérification des noms attendus.
+
+**Précision importante :** « 649 empreintes présentes » décrit le pack générique de la source ; cela ne signifie pas que les créations Pokémon Z disposent d'empreintes dédiées ni que ces 649 fichiers ont été copiés dans la bibliothèque centrale.
