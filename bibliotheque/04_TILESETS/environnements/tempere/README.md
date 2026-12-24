@@ -38,3 +38,12 @@ Ces éléments sont des réserves de bibliothèque, pas des décisions d'ajout �
 - Les planches de transition `taigaForest_.png`, `swampTaiga_.png`, `tundraTaiga_.png`, `tundraForest.png`, `forestDesert_.png`, `swampForest_.png` et `swampDesert_.png` sont présentes dans le pack. Elles servent à documenter les raccords visuels entre familles.
 - Les deux planches `tundraSwampTaigaForestDesert_0.png` et `_1.png` regroupent des variantes de palettes/sols. Ne pas les interpréter comme des biomes complets sans inspection des autres planches.
 - Classement : taïga, toundra et transitions restent des réserves environnementales distinctes. Elles ne changent pas la liste des cinq biomes principaux.
+
+### Inspection complémentaire — ressources forestières, clôtures et ponts CC0
+
+- `forest_ [resources].png` inspectée : petits éléments végétaux/ressources et objets de décor, avec des variantes de couleurs ; certains objets ressemblent à des contenants ou éléments de mobilier. Les espèces végétales exactes ne sont pas identifiables à cette échelle.
+- `taiga_ [resources].png` : planche de ressources similaire, avec quelques variantes visuelles adaptées à la palette sombre.
+- `forest_ [fencesAndWalls].png` et `tundra_ [fencesAndWalls].png` : clôtures, murs, portes/ouvertures et segments architecturaux. Ce sont des éléments de construction, pas des décors naturels.
+- `forest_ [fountain].png` : bassin/fontaine carré en pierre et eau bleue.
+- `forest_ [bridgeVertical].png` et `forest_ [bridgeAnimatedTiles].png` : ponts statiques et éléments d'animation de l'eau séparés. L'animation ne constitue pas un pont autonome.
+- Ces planches enrichissent les possibilités de construction, mais ne confirment pas à elles seules une collection complète d'arbres ou de végétation forestière.
