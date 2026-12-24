@@ -37,3 +37,10 @@ Le contrôle des 44 fichiers de `assets/reunion-dx/library/Graphics/EBDX/Picture
 
 - [Manifeste des deux alias](REUNION_DX_EBDX_PICTURES_PATH_ALIASES.json).
 - Aucun contenu graphique nouveau n'a été dupliqué ; les blobs source sont réutilisés.
+
+
+## Chemin SPORTBALL — Battle animations
+
+Le lot source `assets/reunion-dx/library/Graphics/Battle animations/` compte 94 chemins. Le contenu de `ball_SPORTBALL_open.png` était déjà archivé sous le nom `ball_POKEBALL_open.png`, mais le chemin source SPORTBALL manquait. Un alias exact a été ajouté pour préserver cette variante ; les 94 chemins source sont maintenant conservés.
+
+- [Manifeste de l'alias](REUNION_DX_BATTLE_ANIMATIONS_PATH_ALIAS.json).
