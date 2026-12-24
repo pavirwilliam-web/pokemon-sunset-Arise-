@@ -46,7 +46,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_FILES.csv bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_SPECIES_DATA.json
+          git add bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_FILES.csv bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/ bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_SPECIES_DATA.json
           if git diff --cached --quiet; then
             echo "Pokémon Z exclusive species index is already current."
             exit 0
