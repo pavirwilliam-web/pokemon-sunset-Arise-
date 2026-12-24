@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT=Path(".")
 POKEZ=ROOT/"bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json"
 REUNION=ROOT/"bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.json"
-REUNION_MANIFEST=ROOT/"bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json"
+REUNION_MANIFEST=ROOT/"bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
 POKEZ_ICON_MANIFEST=ROOT/"bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
 OUT=ROOT/"bibliotheque/01_POKEMON"
 
@@ -16,7 +16,7 @@ def load(p):
     return json.loads(p.read_text(encoding="utf-8"))
 
 def sha(path):
-    h=hashlib.sha1()
+    h=hashlib.sha256()
     with path.open("rb") as f:
         for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
     return h.hexdigest()
@@ -72,8 +72,8 @@ for name in r.get("paradox_custom_species_names_union",[]):
         source_exists=source_path.is_file()
         actual_sha=sha(path) if exists else None
         source_sha=sha(source_path) if source_exists else None
-        expected_sha=entry.get("sha") if entry else None
-        files.append({"source":source,"library":dest,"exists":exists,"source_exists":source_exists,"sha1_manifest":expected_sha,"sha1_source":source_sha,"sha1_library":actual_sha,"copy_matches":bool(exists and source_exists and actual_sha==source_sha)})
+        expected_sha=entry.get("sha256") if entry else None
+        files.append({"source":source,"library":dest,"exists":exists,"source_exists":source_exists,"sha256_manifest":expected_sha,"sha256_source":source_sha,"sha256_library":actual_sha,"copy_matches":bool(exists and source_exists and actual_sha==source_sha)})
     registry.append({
       "canonical_id":name,
       "display_name":(s.get("display_name") or (c.get("display_names") or [name])[0]),
