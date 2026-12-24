@@ -71,3 +71,10 @@ Inspection visuelle directe : véritable planche de décor sous-marin comprenant
 
 ### Autotiles Water_Tiles_1/2/3.png
 Trois planches d'autotiles montrent des surfaces d'eau bleue entourées d'une bordure rocheuse/sableuse, avec des variations de teinte de bordure (brun, rouge/brun, bleu sombre). Ce sont des motifs d'eau encadrée, pas nécessairement de l'océan ouvert. Tester leur usage comme bassins, criques ou eaux de grotte avant de les classer comme mer navigable.
+
+
+## Compléments marins — tourbillons et mer de grotte
+
+- assets/reunion-dx/library/Graphics/Autotiles/GSC_whirlpool.png : autotile animé de tourbillon en spirale, adapté à un obstacle/courant marin spécial ou à un événement de navigation.
+- assets/reunion-dx/library/Graphics/Autotiles/GSC_cave_sea_1.png : motif d'eau marin en environnement de grotte, à réserver aux cavités/cavernes aquatiques plutôt qu'à la surface de l'océan ouvert.
+- assets/reunion-dx/library/Graphics/Autotiles/Plage.png : autotile d'eau bleu clair bordée de sable/écume, transition candidate pour les eaux peu profondes des plages et criques.
