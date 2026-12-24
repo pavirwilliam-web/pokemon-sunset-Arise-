@@ -8,7 +8,7 @@
 - Fichiers Gigamax repérés dans la bibliothèque source mais exclus du miroir central : **228 source(s) / 0 copiée(s)**
 - Noms personnalisés classés Battle Paradox Pokemon dans pokemon.ebdx : **9**
 - Fichiers graphiques examinés : **18488**
-- Ressources graphiques copiées et SHA-256 vérifiées dans la bibliothèque : **162**
+- Ressources graphiques copiées et SHA-256 vérifiées dans la bibliothèque : **167**
 
 | Nom interne | Nom affiché | Catégorie | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Overworld | Overworld shiny |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|

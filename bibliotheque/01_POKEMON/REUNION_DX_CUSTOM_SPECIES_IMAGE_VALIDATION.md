@@ -1,9 +1,9 @@
 # ReUnion DX — validation des images des espèces personnalisées
 
 - Espèces personnalisées contrôlées : **94** (Paradoxe : 11 ; Jubilee : 10)
-- Fichiers image uniques ouverts : **162**
-- Images lisibles : **162/162**
-- Copies centrales identiques au manifeste : **162/162**
+- Fichiers image uniques ouverts : **167**
+- Images lisibles : **167/167**
+- Copies centrales identiques au manifeste : **167/167**
 
 | Espèce | Fichiers image | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône shiny | Overworld | Overworld shiny |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -108,7 +108,7 @@ Aucune image illisible parmi les fichiers contrôlés.
 
 ## Copies centrales
 
-Les 162 fichiers du manifeste global sont présents, lisibles en octets et identiques à leur source (SHA Git et comparaison binaire).
+Les 167 fichiers du manifeste global sont présents, lisibles en octets et identiques à leur source (SHA Git et comparaison binaire).
 
 ## Métadonnées
 
