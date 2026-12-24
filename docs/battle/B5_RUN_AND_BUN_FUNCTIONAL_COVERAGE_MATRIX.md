@@ -3915,3 +3915,108 @@ Run & Bun 1.07 permet de documenter le choix Post-KO, mais pas la résolution de
 Pour Sunset Arise, le point à arbitrer n'est donc pas seulement « quels hazards appliquer », mais **le caractère séquentiel ou groupé des entrées**, l'état visible par chaque handler et le point où une décision IA peut être reprise. **P1.11 reste ouverte : cette tranche est une analyse documentaire comparative, pas une validation runtime.**
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur scoring Post-KO / UNKNOWN sur résolution d'entrée ; Battle Planner = SECONDARY_IMPLEMENTATION / PARTIAL / MONO_ACTIVE ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.74. Tranche 42 — interactions entre capacités d'entrée et état déjà actif
+
+**Question :** lorsqu'un Pokémon entre, comment Intimidate, Download, Trace et les capacités de météo/terrain lisent-ils ou modifient-ils l'état du combat, particulièrement si plusieurs entrants arrivent en séquence ou dans un même lot ? Ces modifications impliquent-elles une nouvelle décision IA ?
+
+### A. Run & Bun 1.07 — limite des preuves primaires
+
+- Les éléments Run & Bun 1.07 déjà transcrits documentent des branches de scoring tenant compte d'Intimidate, des boosts, du partenaire et du contexte de combat. La feuille Post-KO documente le choix du remplaçant, mais ne décrit pas la résolution runtime des handlers d'entrée.
+- Les sources primaires contrôlées ne donnent pas de séquence vérifiable qui précise, pour plusieurs entrants, quels adversaires sont déjà présents lors d'Intimidate ou Download, quels Pokémon Trace peut copier, si une météo/un terrain posé par le premier entrant affecte le second, ou si les scores des actions restantes sont recalculés.
+- Il faut donc maintenir la séparation : **preuve de prise en compte d'une capacité dans un score** ≠ **preuve de son déclenchement runtime à l'entrée** ≠ **preuve d'une nouvelle décision IA après son déclenchement**.
+
+**Statut Run & Bun : SOURCE_VERIFIED** pour certaines branches de scoring et interactions documentées antérieurement ; **SOURCE SILENT / UNKNOWN** pour le séquencement runtime multi-entrant de ces capacités et le rescoring après entrée.
+
+### B. Battle Planner communautaire — pas de simulation générale des capacités d'entrée
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e`.
+
+- La fonction `performSwitch` appelle le helper `applyEntryHazards`, mais aucune résolution générale des handlers Intimidate, Download, Trace, Drizzle/Drought, Sand Stream/Snow Warning ou Surge n'est appelée dans ce chemin.
+- Le helper hazards peut modifier PV, statut, boosts de Vitesse et side condition Toxic Spikes. Ces modifications ne sont pas équivalentes à la simulation des capacités d'entrée.
+- Le flux mono-actif et l'application P1 puis P2 déjà décrits en §11.73 ne fournissent pas de représentation fiable de plusieurs alliés entrants, ni de collecte/ordonnancement global de leurs handlers.
+- Ce calculateur ne peut donc servir à vérifier ni les chaînes d'Intimidate, ni les sommes de statistiques de Download en doubles, ni le choix aléatoire de Trace, ni les interactions météo/terrain entre entrants.
+
+**Statut : SECONDARY_IMPLEMENTATION / NO_GENERAL_ENTRY_ABILITY_RESOLUTION / MONO_ACTIVE.** Analyse statique ; aucune exécution de tests dans cette tranche.
+
+### C. Pokémon Showdown Gen 9 — effets concrets et dépendance à l'état présent
+
+Révision indépendante épinglée : `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`, `data/abilities.ts` et ordonnanceur `sim/battle.ts`.
+
+**Intimidate**
+- Le handler `onStart` parcourt `pokemon.adjacentFoes()`. Il baisse l'Attaque de chaque adversaire adjacent, sauf si Substitute bloque l'effet ; la baisse passe par le pipeline `boost`, donc les immunités, protections et talents de riposte (Defiant, Competitive, Mirror Armor, Guard Dog, etc.) restent des interactions distinctes.
+- Deux entrants Intimidate peuvent donc produire deux déclenchements distincts. Le deuxième déclenchement agit sur les adversaires adjacents qui sont effectivement présents au moment de son handler ; les baisses et éventuels boosts de riposte du premier déclenchement sont déjà dans l'état si son événement a été résolu avant le second.
+- En événement groupé, l'ensemble des entrants est présent lors de la collecte/résolution commune ; l'ordre global des handlers et les positions de terrain déterminent les effets successifs. Il ne faut pas réduire cela à « Intimidate se déclenche une fois par camp ».
+
+**Download**
+- Le handler `onStart` additionne, sur tous les Pokémon de `pokemon.foes()`, les statistiques Défense et Défense Spéciale calculées sans boosts. Si la somme Défense est non nulle et supérieure ou égale à la somme Défense Spéciale, il augmente l'Attaque Spéciale ; sinon, si la somme Défense Spéciale est non nulle, il augmente l'Attaque.
+- En doubles, le résultat dépend donc de l'ensemble des adversaires présents dans `foes()` au moment précis du handler. Si un slot adverse n'a pas encore été remplacé, le calcul n'est pas celui qu'il ferait après l'arrivée de ce remplaçant.
+- Le boost obtenu devient un état persistant du Pokémon entrant ; cela ne signifie pas que les actions déjà choisies par les autres combattants sont automatiquement rescorrées.
+
+**Trace**
+- Le handler `onStart` déclenche une mise à jour ; `onUpdate` construit une liste des adversaires adjacents éligibles (sans No Ability et sans capacités marquées non copiables), puis sélectionne une cible par `sample` et copie son talent.
+- Trace dépend donc de la présence et de l'éligibilité des adversaires adjacents au moment de l'Update. En cas de plusieurs entrants ou de cibles multiples, il ne faut pas remplacer cette sélection par « copier le meilleur talent » ou par un choix déterministe non prouvé.
+- Les protections telles que Ability Shield et les restrictions propres aux talents sont des conditions du handler, pas des heuristiques de score.
+
+**Météo et terrains**
+- Drizzle, Drought, Sand Stream et Snow Warning appellent `field.setWeather` dans leur `onStart`. Electric Surge, Psychic Surge, Misty Surge et Grassy Surge appellent `field.setTerrain`.
+- Le changement est une mutation du champ partagé, pas un simple bonus privé du Pokémon entrant. Un entrant résolu avant le suivant peut donc imposer la météo/le terrain que le second et les combattants déjà présents verront ensuite ; un changement ultérieur peut remplacer l'état précédent selon les règles de `setWeather`/`setTerrain`.
+- Plusieurs capacités de météo/terrain qui se déclenchent dans un même événement doivent respecter l'ordre des handlers (priorité, sous-ordre, vitesse et départage moteur). Il n'est pas correct de choisir arbitrairement le dernier entrant, le plus rapide ou le plus lent sans reproduire l'ordonnanceur.
+- Les conséquences sur les dégâts, soins, précision, vitesse ou priorité des mouvements sont des lectures ultérieures de l'état météo/terrain. Elles ne prouvent pas à elles seules un recalcul des choix tactiques.
+
+**Ordonnanceur et point de visibilité**
+- En Gen 9, `getCallback` permet aux capacités/objets sans `onSwitchIn` dédié d'utiliser leur `onStart` pendant l'événement `SwitchIn`.
+- `findEventHandlers` collecte les handlers des Pokémon visés et de leurs alliés/foes concernés ; `fieldEvent('SwitchIn', switchersIn)` peut donc traiter un tableau de switchers.
+- Les handlers sont triés selon priorité, ordre/sous-ordre, vitesse et métadonnées de départage. Les vitesses des Pokémon switchers sont préparées avant les handlers SwitchIn et ne sont pas recalculées entre chacun d'eux.
+- La structure de la file décrite en §11.73 reste essentielle : si un switch ordinaire est suivi immédiatement de son `runSwitch` avant le switch ordinaire restant, le premier événement peut modifier l'état avant que le prochain entrant soit installé ; si plusieurs `runSwitch` sont contigus et regroupés, plusieurs entrants sont présents dans le même événement.
+- Les effets sont donc sensibles au **lot exact de switchers** et à l'état du terrain au début de l'événement. Les exemples Intimidate/Download/Trace/météo doivent être testés dans les deux modes, et non déduits du seul ordre des choix de remplacement.
+
+**Limite :** ces handlers et règles sont une référence d'implémentation Pokémon Showdown Gen 9. Ils ne prouvent pas que Run & Bun ou le runtime Sunset Arise emploie le même ordre, le même ciblage ou le même comportement aléatoire.
+
+### D. Comparaison
+
+| Interaction | Run & Bun 1.07 | Battle Planner secondaire | Showdown Gen 9 |
+|---|---|---|---|
+| Intimidate au switch-in et chaîne entre entrants | Scoring/contextes partiels ; runtime UNKNOWN | Pas de dispatcher | onStart, foes adjacents, pipeline boost |
+| Download avec plusieurs adversaires | UNKNOWN | Pas de dispatcher | Somme Def/SpD de tous les foes présents |
+| Trace et sélection de talent | UNKNOWN | Pas de dispatcher | Update, cible adjacente éligible échantillonnée |
+| Météo/terrain posés à l'entrée | UNKNOWN dans ce cycle | Pas de dispatcher | Mutation du champ partagé |
+| Entrants visibles ensemble | UNKNOWN | Non représentés | Selon lot SwitchIn collecté |
+| Ordre des effets concurrents | UNKNOWN | Pas d'ordonnanceur général | Priorité/sous-ordre/vitesse/métadonnées |
+| Rescoring IA après effets | UNKNOWN | Non démontré | Non impliqué par le moteur |
+
+### E. Contrat de conception pour Sunset Arise
+
+1. Les effets d'entrée doivent lire un snapshot d'état cohérent et explicitement défini : slots déjà installés, adversaires présents, partenaires, météo, terrain, hazards et boosts.
+2. Pour un lot groupé, installer tous les entrants avant de collecter les handlers, puis exécuter un ordonnanceur global documenté ; pour un mode séquentiel, stabiliser le premier événement avant d'installer le suivant. Le choix entre les deux reste un arbitrage runtime, pas une hypothèse.
+3. Intimidate doit cibler les adversaires adjacents présents au moment de son handler et passer par le pipeline commun des boosts et protections.
+4. Download doit définir exactement quels adversaires contribuent aux sommes, quelles statistiques sont utilisées (base, modifiées ou effectives) et quand le snapshot est pris.
+5. Trace doit appliquer les critères d'éligibilité et le mécanisme de sélection réellement observés ; ne pas remplacer un tirage par une préférence stratégique inventée.
+6. Météo et terrains doivent muter un état de champ partagé, avec durée, remplacement, priorité et source tracés.
+7. Les effets d'entrée qui changent les boosts, talents, météo ou terrain doivent être résolus avant toute nouvelle décision qui dépend de ces valeurs.
+8. Séparer strictement : résolution des effets d'entrée, mise à jour de l'ordre mécanique des actions, validation/retarget des actions en attente et rescoring stratégique. Le dernier point nécessite une règle IA explicite.
+9. Produire une trace événementielle : entrant/slot, lot, handler, cibles vues, snapshot, mutation, effets bloqués, RNG éventuel, état final et politique de décision appelée.
+
+### F. Probes runtime à conserver
+
+1. Deux Intimidate entrants dans un lot : mesurer les baisses cumulées et les réactions Defiant/Competitive/Guard Dog/Mirror Armor.
+2. Intimidate séquentiels : vérifier si le second agit sur les boosts et protections déjà modifiés par le premier.
+3. Substitute sur un adversaire, puis remplacement de cet adversaire entre les deux entrants : vérifier les cibles effectivement touchées.
+4. Download avec deux adversaires de défenses différentes ; retirer/remplacer le second entre deux entrées et comparer les sommes.
+5. Download avec égalité Défense/Défense Spéciale et avec une somme nulle : vérifier les branches.
+6. Trace avec plusieurs capacités éligibles, No Ability, Ability Shield et capacités non copiables ; répéter pour déterminer le caractère aléatoire et le périmètre des cibles.
+7. Drizzle puis Drought (et inversement), en entrées séquentielles puis groupées ; vérifier météo finale, durée et messages.
+8. Combiner capacités de terrain concurrentes ; vérifier priorité, vitesse, départage et remplacement du terrain.
+9. Combiner météo et terrain avec hazards et capacités d'entrée : vérifier quel état chaque handler lit.
+10. Un entrant K.-O. par hazard avant son handler : vérifier si son onStart est exécuté ou annulé.
+11. Vérifier les actions déjà soumises après Intimidate/Download/Trace/météo/terrain : conservation, réordonnancement mécanique ou rescoring.
+12. Répéter avec plusieurs entrants alliés et adverses, vitesses égales, et permutations des slots pour identifier le vrai ordre moteur.
+
+### G. Conclusion IA2 et limites
+
+Showdown Gen 9 confirme que les effets étudiés sont des mutations dépendantes de l'état réellement présent : Intimidate parcourt les adversaires adjacents et passe par le pipeline de boosts ; Download agrège les Défense et Défense Spéciale de tous les adversaires présents ; Trace échantillonne une cible adjacente éligible ; météo et terrains modifient le champ partagé. Le lot SwitchIn et l'ordre des handlers déterminent donc les cibles et snapshots visibles. Le Battle Planner ne simule pas ces capacités dans son chemin de remplacement. Run & Bun 1.07 ne fournit pas les preuves runtime nécessaires pour affirmer qu'il suit ces règles ou qu'il rescrore après elles.
+
+Pour Sunset Arise, il faut fixer le modèle d'entrée (séquentiel ou groupé), les snapshots lus par chaque handler et le point de reprise tactique. **P1.11 reste ouverte : cette tranche ajoute des références et des probes, pas une validation runtime ni une décision propriétaire.**
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur éléments de scoring antérieurs / UNKNOWN sur handlers runtime multi-entrant ; Battle Planner = SECONDARY_IMPLEMENTATION / NO_GENERAL_ENTRY_ABILITY_RESOLUTION / MONO_ACTIVE ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
