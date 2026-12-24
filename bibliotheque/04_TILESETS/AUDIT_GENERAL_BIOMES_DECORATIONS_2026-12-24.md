@@ -398,3 +398,16 @@ Ces ressources sont des décorations de carte utilisables comme éléments isol�
 
 ### Conclusion du lot
 Aucun cactus, palmier, fougère, liane, arbre enneigé ou feuillage automnal spécifique n'a été confirmé dans ces objets individuels. Les besoins de recherche restent ouverts. La documentation ne transforme pas ces objets génériques en ressources de biome spécifiques.
+
+### Complément floral : sept palettes + bouquet HGSS
+Les planches florales du pack overworld Gen 4 ont été inspectées une par une :
+- `Flowers1.png` : bleu ;
+- `Flowers2.png` : mauve pâle ;
+- `Flowers3.png` : rose/saumon ;
+- `Flowers4.png` : jaune ;
+- `Flowers5.png` : violet ;
+- `Flowers6.png` : rose vif ;
+- `Flowers7.png` : petites touffes orange/jaune ;
+- `FlowersHGSS.png` : bouquet multicolore plus grand.
+
+Elles enrichissent le stock de décoration florale générique. Les palettes ne permettent pas de conclure à un biome automnal ou jungle ; elles restent polyvalentes jusqu'à une affectation par carte.
