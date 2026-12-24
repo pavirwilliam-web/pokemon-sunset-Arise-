@@ -400,3 +400,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 230 | Pueblo Mosaico | 17 | `ExteriorPrimavera4.png` |
 
 **Note de lecture :** les 20 fichiers Map211–Map230 ont livré un champ `@tileset_id` lisible. L'ID 19 correspond à `InteriorZ6.png` dans la table source `Tilesets.rxdata`. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`, sans correction des caractères mal encodés. Les associations sont documentaires et ne constituent pas une validation visuelle de l'adéquation des atlas.
+
+
+## Extension du relevé — cartes 231 à 250
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 231 | Ruta 25 | 17 | `ExteriorPrimavera4.png` |
+| 232 | Chateau Lanto | 20 | À confirmer dans la table source |
+| 233 | PrisiÃ³n del Olvido | 20 | À confirmer dans la table source |
+| 234 | Villa Pokemon | 20 | À confirmer dans la table source |
+| 235 | Ruta 26 | 24 | À confirmer dans la table source |
+| 236 | Pueblo Collage | 24 | À confirmer dans la table source |
+| 237 | Ciudad Luminalia - Sur | 20 | À confirmer dans la table source |
+| 238 | Balneario Oculto | 22 | À confirmer dans la table source |
+| 239 | Pueblo Cromlech | 2 | `InteriorZ1.png` |
+| 240 | Chateau Lanto | 2 | `InteriorZ1.png` |
+| 241 | PrisiÃ³n del Olvido | 2 | `InteriorZ1.png` |
+| 242 | Centro PokÃ©mon | 21 | À confirmer dans la table source |
+| 243 | El Arma Definitiva | 22 | À confirmer dans la table source |
+| 244 | Centro PokÃ©mon | 2 | `InteriorZ1.png` |
+| 245 | Ciudad Luminalia - Este | 22 | À confirmer dans la table source |
+| 246 | Ruta 20 | 2 | `InteriorZ1.png` |
+| 247 | Torre Maestra | 23 | À confirmer dans la table source |
+| 248 | Ruta 10 | 1 | `ExteriorPrimavera.png` |
+| 249 | PrisiÃ³n del Olvido | 19 | `InteriorZ6.png` |
+| 250 | Ruta 22 | 17 | `ExteriorPrimavera4.png` |
+
+**Note de lecture :** les 20 fichiers Map231–Map250 ont fourni un champ `@tileset_id` lisible. Les IDs 20 à 24 sont bien relevés, mais leur nom d'atlas n'est pas encore attribué ici : la correspondance exacte doit être confirmée dans la structure complète de `Tilesets.rxdata` plutôt que déduite de l'ordre des chaînes extraites. Les noms de cartes sont conservés tels qu'extraits de `MapInfos.rxdata`.
