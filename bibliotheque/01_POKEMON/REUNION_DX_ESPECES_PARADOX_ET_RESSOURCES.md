@@ -99,14 +99,19 @@ Les formes Gigamax sont **exclues de Pokémon Sunset Arise**. Elles ne sont ni a
 
 ## Copie dans la bibliothèque centrale — 24 décembre 2026
 
-Les **86 fichiers graphiques** retenus pour les 11 candidates Paradoxe et les 10 entrées personnalisées complémentaires ont été copiés à l'identique depuis `assets/reunion-dx/library/Graphics/` vers `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
+Le premier lot de **86 fichiers graphiques** (11 candidates Paradoxe + 10 entrées Jubilee) a été copié à l'identique dans la bibliothèque centrale. L'import documentaire a ensuite été élargi à l'ensemble des 94 entrées personnalisées identifiées par les données source.
 
-- 53 battlers EBDX (face/dos normal et shiny selon disponibilité).
-- 10 icônes PC/équipe normales.
-- 20 sprites followers (10 normaux + 10 shiny).
-- 3 sprites complémentaires sous `Characters/`.
-- **70/70 fichiers du premier lot et 16/16 fichiers du lot complémentaire vérifiés par SHA Git**, soit 86/86 entrées du manifeste.
-- Manifeste de copie : `bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json`.
+Le manifeste global actuel `bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json` recense **162 fichiers** copiés depuis `assets/reunion-dx/library/Graphics/` vers `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/` :
+- 127 battlers EBDX ;
+- 10 icônes PC normales ;
+- 10 followers normaux ;
+- 10 followers shiny ;
+- 4 sprites complémentaires sous `Characters/` ;
+- 1 autre graphique.
+
+Le workflow a vérifié **162/162 images lisibles** et **162/162 copies identiques à la source** (SHA Git et comparaison binaire). Les dimensions, formats, modes colorimétriques, transparences et frames sont dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
+
+Le manifeste initial des 86 fichiers reste conservé comme trace du premier lot. Le manifeste global de 162 fichiers le complète et devient la référence de copie courante.
 
 Cette opération est un rangement dans la bibliothèque centrale. Les fichiers originaux de Re:Union DX restent inchangés et les copies ne sont pas encore intégrées aux répertoires de ressources actives du jeu.
 
