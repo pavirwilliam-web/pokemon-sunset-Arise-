@@ -49,18 +49,18 @@
 
 ## Re:Union DX — entrées Jubilee à examiner séparément
 
-| ID interne | Nom source | Types | Stats | Talents | Formes | Capture source | État données |
+| ID interne | Nom source | Types | Stats | Talents | Enregistrements de forme | Capture source | État données |
 |---|---|---|---|---:|---|---:|---|
-| BOBINEDEFER | Bobine-de-fer | POISON/STEEL | oui | 2 | BOBINEDEFER | 4 | extracted |
-| CLONEDEFER | Chaos-de-fer | PSYCHIC/DARK | oui | 2 | CLONEDEFER | 4 | extracted |
-| COUVETERREUR | Couve Terreur | NORMAL/DRAGON | oui | 2 | COUVETERREUR | 4 | extracted |
-| CRACHETOXINE | Crache Toxine | POISON/FIRE | oui | 2 | CRACHETOXINE | 4 | extracted |
-| CROQUEVIE | Croque Vie | POISON/DRAGON | oui | 2 | CROQUEVIE | 4 | extracted |
-| DENTDEFER | Dent-de-fer | NORMAL/ROCK | oui | 2 | DENTDEFER | 4 | extracted |
-| ECHODEFER | Echo-de-fer | FLYING/PSYCHIC | oui | 2 | ECHODEFER | 4 | extracted |
-| EXPX24 | EXP-X24 | FIRE/WATER | oui | 2 | EXPX24 | 4 | extracted |
-| IRONFAREWELL | Éclat-de-fer | FAIRY/ELECTRIC | oui | 2 | IRONFAREWELL | 4 | extracted |
-| RONGEFUREUR | Ronge Fureur | NORMAL/GROUND | oui | 2 | RONGEFUREUR | 4 | extracted |
+| BOBINEDEFER | Bobine-de-fer | POISON/STEEL | oui | 2 | 1 | 4 | extracted |
+| CLONEDEFER | Chaos-de-fer | PSYCHIC/DARK | oui | 2 | 1 | 4 | extracted |
+| COUVETERREUR | Couve Terreur | NORMAL/DRAGON | oui | 2 | 1 | 4 | extracted |
+| CRACHETOXINE | Crache Toxine | POISON/FIRE | oui | 2 | 1 | 4 | extracted |
+| CROQUEVIE | Croque Vie | POISON/DRAGON | oui | 2 | 1 | 4 | extracted |
+| DENTDEFER | Dent-de-fer | NORMAL/ROCK | oui | 2 | 1 | 4 | extracted |
+| ECHODEFER | Echo-de-fer | FLYING/PSYCHIC | oui | 2 | 1 | 4 | extracted |
+| EXPX24 | EXP-X24 | FIRE/WATER | oui | 2 | 1 | 4 | extracted |
+| IRONFAREWELL | Éclat-de-fer | FAIRY/ELECTRIC | oui | 2 | 1 | 4 | extracted |
+| RONGEFUREUR | Ronge Fureur | NORMAL/GROUND | oui | 2 | 1 | 4 | extracted |
 
 > Ces dix entrées proviennent du champ `additional_original_species` du manifeste graphique Re:Union. Les autres entrées de catégorie Jubilee sont exclues de cette liste de créations candidates et restent consignées séparément dans le JSON.
 
