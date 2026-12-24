@@ -107,6 +107,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -248,6 +250,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -391,6 +395,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -532,6 +538,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -679,6 +687,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [
         {
@@ -850,6 +860,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -993,6 +1005,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [
         {
@@ -1150,6 +1164,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -1292,6 +1308,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -1437,6 +1455,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -1582,6 +1602,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -1727,6 +1749,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -1951,6 +1975,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [
         {
@@ -2158,6 +2184,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -2302,6 +2330,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -2415,6 +2445,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -2559,6 +2591,8 @@
       },
       "pc_icon_library_copy_status": "matching",
       "footprint_file": null,
+      "footprint_library_file": null,
+      "footprint_library_copy_status": "missing",
       "overworld_follower_files": [],
       "overworld_character_candidates": [],
       "pbs_data": {
@@ -3216,6 +3250,7 @@
     "shiny": 14
   },
   "custom_species_footprints_found": 0,
+  "custom_species_footprints_copied": 0,
   "custom_species_overworld_followers_found": 0,
   "pokemon_z_overworld_character_candidate_files": 7,
   "custom_species_evolution_incoming": {
@@ -3378,9 +3413,9 @@
     "Nidoran female/male internal-name aliases are normalized and excluded as official species.",
     "Missingno is excluded from the Pokémon roster and retained only as an auxiliary/test asset.",
     "All indexed battler binaries remain in their existing canonical source/library locations; this workflow creates indexes and does not duplicate or move them.",
-    "Cherrilier and Gourmaus declare multiple PBS forms but their separate sprite mapping still needs visual confirmation.",
-    "Constellar has additional _1 battler variants whose exact form meaning is not defined in PBS.",
+    "Cherrilier and Gourmaus each declare two PBS forms. Seven Graphics/Characters candidates are copied for Cherrilier (normal/shiny), Gourmaus (normal only) and Constellar (two normal/shiny pairs); all remain unconfirmed overworld candidates until visually mapped.",
+    "Constellar has two distinct Graphics/Characters pairs, including _1 variants; PBS declares no FormNames for it, so their exact role remains unknown.",
     "Sudrasil currently lacks shiny front/back files in the imported battler set.",
-    "Six protagonist slots are defined in metadata.txt, but their referenced sprite files are not yet found in the currently imported Pokémon Z visual assets; a targeted archive extraction workflow remains necessary."
+    "The targeted Pokémon Z archive extraction found 36 of 42 unique protagonist graphics; the six unresolved files are the dive offsets. Details are in EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.json."
   ]
 }
