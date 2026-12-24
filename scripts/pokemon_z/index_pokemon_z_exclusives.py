@@ -14,6 +14,7 @@ ICONS = ROOT / "assets/pokemon-z/items/Icons"
 FOOTPRINTS = ICONS / "Footprints"
 LIBRARY_ICONS = ROOT / "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons"
 ICON_MANIFEST = ROOT / "bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
+FORM_VARIANT_REPORT = ROOT / "bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json"
 OUT = ROOT / "bibliotheque/01_POKEMON"
 DATA_OUT = ROOT / "bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z"
 EXPECTED = {
@@ -116,6 +117,12 @@ for source_entry in entries:
                 "parameter": parameter
             })
 
+form_variant_report = json.loads(FORM_VARIANT_REPORT.read_text(encoding="utf-8")) if FORM_VARIANT_REPORT.is_file() else {}
+overworld_candidate_rows = form_variant_report.get("pokemon_overworld_character_candidates", [])
+overworld_candidates_by_id = {}
+for candidate in overworld_candidate_rows:
+    overworld_candidates_by_id.setdefault(int(candidate["pokemon_z_id"]), []).append(candidate)
+
 species_rows, file_rows, icon_manifest_rows = [], [], []
 LIBRARY_ICONS.mkdir(parents=True, exist_ok=True)
 for entry in custom:
@@ -199,6 +206,7 @@ for entry in custom:
         "pc_icon_library_copy_status": "matching" if len(icon_files) == len([x for x in icon_manifest_rows if x["pokemon_z_id"] == sid]) else "missing_or_mismatch",
         "footprint_file": footprint_path.as_posix() if footprint_path.is_file() else None,
         "overworld_follower_files": [p.as_posix() for p in follower_files],
+        "overworld_character_candidates": overworld_candidates_by_id.get(sid, []),
         "pbs_data": fields,
         "evolves_from": evolution_incoming.get(normalize(internal), []),
     })
@@ -264,6 +272,7 @@ payload = {
     "official_species_reference": "PokeAPI/pokeapi@acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/pokemon_species.csv",
     "pbs_species_records": len(entries),
     "official_species_reference_count": len(official_names),
+    "form_variant_source_report": FORM_VARIANT_REPORT.as_posix() if FORM_VARIANT_REPORT.is_file() else None,
     "original_exclusive_species_count": len(species_rows),
     "original_exclusive_species": species_rows,
     "official_aliases_excluded": official_aliases,
@@ -279,6 +288,7 @@ payload = {
     },
     "custom_species_footprints_found": sum(1 for x in species_rows if x["footprint_file"]),
     "custom_species_overworld_followers_found": sum(1 for x in species_rows if x["overworld_follower_files"]),
+    "pokemon_z_overworld_character_candidate_files": sum(len(x["overworld_character_candidates"]) for x in species_rows),
     "custom_species_evolution_incoming": evolution_incoming,
     "notes": [
         "Evolution relations are reverse-mapped from every PBS entry, including official species entries that evolve into a Pokémon Z original.",
@@ -335,11 +345,22 @@ if not any(evolution_incoming.values()):
     lines.append("- Aucune entrée PBS ne déclare actuellement une évolution vers ces 17 espèces originales.")
 lines += [
     "",
-    "## Protagonistes et animations de déplacement",
+    "## Candidats de sprites Pokémon dans Graphics/Characters",
+    "",
+    "Ces fichiers proviennent de l’archive source et sont classés comme candidats overworld. Leur correspondance exacte avec les formes PBS n’est pas encore confirmée ; ils ne sont pas comptés comme overworld validé.",
+    "",
+
     "",
     "Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dresseurs et la majorité de leurs animations de déplacement ont été retrouvés dans l'extraction Pokémon Z v2.19 ; seuls les fichiers de plongée référencés restent absents.",
     "",
 ]
+for species in species_rows:
+    if species["overworld_character_candidates"]:
+        for candidate in species["overworld_character_candidates"]:
+            lines.append(f"- {species['name']} ({species['pokemon_z_id']}) — {candidate['filename']} — {candidate['library_status']} — mapping de forme non confirmé.")
+if not any(x["overworld_character_candidates"] for x in species_rows):
+    lines.append("- Aucun fichier Characters Pokémon n'a encore été extrait.")
+lines += ["", "## Protagonistes et animations de déplacement", ""]
 for x in protagonists:
     found_assets = [a["stem"] for a in x["referenced_assets"] if a["found_in_current_pokemon_z_import"]]
     missing_assets = [a["stem"] for a in x["referenced_assets"] if not a["found_in_current_pokemon_z_import"]]
