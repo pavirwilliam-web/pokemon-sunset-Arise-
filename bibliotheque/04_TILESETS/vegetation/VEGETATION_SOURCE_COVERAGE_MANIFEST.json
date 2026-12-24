@@ -1,0 +1,699 @@
+{
+  "title": "Assets de végétation — couverture transversale",
+  "created_at": "2026-12-24",
+  "source_root": "assets/tilesets/vegetation/",
+  "source_file_count": 133,
+  "subfolder_counts": {
+    "aquatique": 2,
+    "arbres": 3,
+    "automnal": 6,
+    "cristallin": 4,
+    "fleurs": 30,
+    "herbes": 14,
+    "neige": 3,
+    "tropical": 3,
+    "verger": 68
+  },
+  "coverage_check": {
+    "already_represented_by_sha_in_04_TILESETS": 37,
+    "not_in_04_but_represented_by_sha_in_other_library_categories": 96,
+    "missing_from_all_checked_library_categories": 0,
+    "checked_categories": [
+      "01_POKEMON",
+      "02_PERSONNAGES",
+      "03_INTERFACE",
+      "04_TILESETS",
+      "06_OBJETS",
+      "08_EFFETS_VISUELS"
+    ],
+    "binary_copies_created": 0
+  },
+  "policy": "Les binaires restent dans leurs chemins source ou leur catégorie de bibliothèque existante. Aucun doublon n'est créé. Le présent manifeste relie les 133 fichiers source à leurs empreintes Git et consigne le contrôle transversal de couverture.",
+  "files": [
+    {
+      "source": "assets/tilesets/vegetation/aquatique/Water-Tree.png",
+      "blob_sha": "ac7017c388b1b861d33ed166b5e34827fe8e1564",
+      "size_bytes": 12672
+    },
+    {
+      "source": "assets/tilesets/vegetation/aquatique/Water-Tree_transparent.png",
+      "blob_sha": "b46ec6f78c2e00f26bdb2de61bbf532a24c38fe0",
+      "size_bytes": 12686
+    },
+    {
+      "source": "assets/tilesets/vegetation/arbres/Object tree 1.png",
+      "blob_sha": "b5484ec8fe9579124b48e09dd6cb9364e54b1416",
+      "size_bytes": 1584
+    },
+    {
+      "source": "assets/tilesets/vegetation/arbres/Object tree 2.png",
+      "blob_sha": "dc3d30fb80e7f4f9ae1ed3a7592dd0eaccc6caf6",
+      "size_bytes": 1108
+    },
+    {
+      "source": "assets/tilesets/vegetation/arbres/Object_Cut.png",
+      "blob_sha": "d2ecd0aca07c38a66393ea5c86fe8dc3e4b64d57",
+      "size_bytes": 2489
+    },
+    {
+      "source": "assets/tilesets/vegetation/automnal/atlas/ExteriorOtono.png",
+      "blob_sha": "5a7a4dbf0e3d30eb5d53463b8255178c6e79d5cd",
+      "size_bytes": 1252194
+    },
+    {
+      "source": "assets/tilesets/vegetation/automnal/atlas/ExteriorOtono2.png",
+      "blob_sha": "e399257930cf842d6aa54647b204ae42e8e83f1c",
+      "size_bytes": 1357038
+    },
+    {
+      "source": "assets/tilesets/vegetation/automnal/atlas/ExteriorOtono3.png",
+      "blob_sha": "55386be65ff1fdbd4eb1ef63ea651601d0f18cae",
+      "size_bytes": 1313152
+    },
+    {
+      "source": "assets/tilesets/vegetation/automnal/autotiles/pokemon-z-florOtono.png",
+      "blob_sha": "7aebd024e9a6dc6bbcce032cd7affd86664cc67d",
+      "size_bytes": 1086
+    },
+    {
+      "source": "assets/tilesets/vegetation/automnal/autotiles/pokemon-z-florOtonoGrande.png",
+      "blob_sha": "33db2c2c757ca75239ac0f3096a19175d1ee6936",
+      "size_bytes": 817
+    },
+    {
+      "source": "assets/tilesets/vegetation/automnal/autotiles/pokemon-z-florOtonoGrandeTop.png",
+      "blob_sha": "57ce35f61eff06a8246a32cb4874ea0cb2e88a78",
+      "size_bytes": 361
+    },
+    {
+      "source": "assets/tilesets/vegetation/cristallin/Crystal_tree_flowing_day_A.png",
+      "blob_sha": "61143b3f4b6c7fb04276c6d1100cf76ae70188f0",
+      "size_bytes": 413
+    },
+    {
+      "source": "assets/tilesets/vegetation/cristallin/Crystal_tree_flowing_day_B.png",
+      "blob_sha": "a3df5ec33dcababc6c5c773df3aa882890d020ac",
+      "size_bytes": 438
+    },
+    {
+      "source": "assets/tilesets/vegetation/cristallin/Crystal_tree_flowing_nite_A.png",
+      "blob_sha": "7f1789e1219a0346686e85ddf0c5f8e6e6d9fbac",
+      "size_bytes": 424
+    },
+    {
+      "source": "assets/tilesets/vegetation/cristallin/Crystal_tree_flowing_nite_B.png",
+      "blob_sha": "9c60b393d54765af524ddcc8db9348bd0c704f2b",
+      "size_bytes": 447
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gen4-autotiles/Flowers1.png",
+      "blob_sha": "4d340e131c901f3951903a23c137d7bab5d83a3e",
+      "size_bytes": 474
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gen4-autotiles/Flowers2.png",
+      "blob_sha": "c21cfb862edade49014ade7048a408d5eefcb7f3",
+      "size_bytes": 483
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gen4-autotiles/Flowers3.png",
+      "blob_sha": "b0ba26db8855f9454c020cbf8c78141a9685abdd",
+      "size_bytes": 484
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gen4-autotiles/Flowers4.png",
+      "blob_sha": "5deffc13faf452c7487d810b40bda1be138790c6",
+      "size_bytes": 488
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gen4-autotiles/Flowers5.png",
+      "blob_sha": "892149193a07c7654fea243a03eaa3cdddb9dd8e",
+      "size_bytes": 511
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gen4-autotiles/Flowers6.png",
+      "blob_sha": "bd224619302476b83fee3a12522bac9644ec319c",
+      "size_bytes": 569
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gen4-autotiles/Flowers7.png",
+      "blob_sha": "4d63afb0c838372dcd50230984d5ee2103b6f111",
+      "size_bytes": 788
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gen4/FlowersHGSS.png",
+      "blob_sha": "1488c8b2d74d7f5aa6d8c47d308885b9ffd5c86e",
+      "size_bytes": 1194
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower1.png",
+      "blob_sha": "a65b9b2409a3cf1369ca4c2b15fec10e9901203c",
+      "size_bytes": 336
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower1_morning.png",
+      "blob_sha": "5dd3b66c215c5ddfdda82ae57d0e5c6370b24c34",
+      "size_bytes": 321
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower1_nite.png",
+      "blob_sha": "5c67d044ce7ef19edaa9b298371ff3c1e4ac8184",
+      "size_bytes": 318
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower2.png",
+      "blob_sha": "f64d1088147900720fc99869c917c431fba34fcb",
+      "size_bytes": 307
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower2_morning.png",
+      "blob_sha": "06182015ffe8ebad110d6fd51dc8f24194a860c8",
+      "size_bytes": 315
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower2_nite.png",
+      "blob_sha": "35957f26195d01f82aee6136f72b9c117e3a8bc4",
+      "size_bytes": 312
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower3.png",
+      "blob_sha": "5066c0c5c0188fc2a9a0dc702b6ac358ebcc7515",
+      "size_bytes": 335
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower3_morning.png",
+      "blob_sha": "98f4287032cce4260e85b23130ed5a481cd60a54",
+      "size_bytes": 316
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower3_nite.png",
+      "blob_sha": "1684c689ec92789ed4a52d6af307c8f510f60bb1",
+      "size_bytes": 313
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower4.png",
+      "blob_sha": "a1210c8cd2b3ce5a822ffe29d3ae60c887a060ac",
+      "size_bytes": 302
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower4_morning.png",
+      "blob_sha": "4b17fa295884cd98c517cf14ee2c6dafde18cf38",
+      "size_bytes": 314
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower4_nite.png",
+      "blob_sha": "5560037b4fee0cf148de337ff92be2f56c1b4aeb",
+      "size_bytes": 311
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower5.png",
+      "blob_sha": "c22819a456943fc0f6fadfe2e9144c7d4cc7f251",
+      "size_bytes": 303
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower5_morning.png",
+      "blob_sha": "b254ac29177fb0881a77965b5f9491701f7c1da9",
+      "size_bytes": 305
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower5_nite.png",
+      "blob_sha": "71d25e4d4ff6c3ec6bc08219330d1d5be63441c3",
+      "size_bytes": 303
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower6.png",
+      "blob_sha": "566c76ec83c0cd9c3b2313680bcf778ba8050083",
+      "size_bytes": 301
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower6_morning.png",
+      "blob_sha": "d1ee9cbcbe43b67aeb331acbf5118cd8350963b7",
+      "size_bytes": 303
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/gsc-autotiles/GSC_flower6_nite.png",
+      "blob_sha": "4ce4823b909248745329b4a25498f805323a672e",
+      "size_bytes": 300
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/reunion-autotiles/Flowers1.png",
+      "blob_sha": "bddaf6504ae66b2b7560db3873c2249350e89e35",
+      "size_bytes": 416
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/reunion-autotiles/Flowers11.png",
+      "blob_sha": "f16da3e693a906749c3ba0b08e87d9119b3be2f5",
+      "size_bytes": 465
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/reunion-autotiles/Flowers2.png",
+      "blob_sha": "d07b0ec2c8e880c1c11a4c4bc7b69e24b25e4779",
+      "size_bytes": 807
+    },
+    {
+      "source": "assets/tilesets/vegetation/fleurs/reunion-autotiles/Flowers22.png",
+      "blob_sha": "bde8945852587a3c011c8d4a99bf32ca5005102f",
+      "size_bytes": 452
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/Grass1.png",
+      "blob_sha": "853ed25815accec8915bae20cbdc413f40ba93e8",
+      "size_bytes": 1005
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/Grass2.png",
+      "blob_sha": "84d90d3bd97fb0c05e28fcf18171a6c05d8dcc01",
+      "size_bytes": 1274
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/Grass3.png",
+      "blob_sha": "36782c055b8942c241736965929d1e9cfb6ebd7a",
+      "size_bytes": 1051
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/Grass4.png",
+      "blob_sha": "573ea93825fda921f93546d5c21a94aee3033826",
+      "size_bytes": 675
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/Grass5.png",
+      "blob_sha": "46f8ebdddc31d62872d4c84ee17f12ba5ade5e48",
+      "size_bytes": 712
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/Grass6.png",
+      "blob_sha": "998f2eadded293d3bc130cd2491946ead4e905a2",
+      "size_bytes": 420
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/GrassDP1.png",
+      "blob_sha": "1404e994e897a4a6a070c938cd9234a9797b2fb0",
+      "size_bytes": 738
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/GrassDP2.png",
+      "blob_sha": "a3b861388a528cc9badcf785e17a8b5943f8d7f3",
+      "size_bytes": 935
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/GrassDP3.png",
+      "blob_sha": "04b4c4f0144870021096b961d933a647348b7513",
+      "size_bytes": 860
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/GrassDP4.png",
+      "blob_sha": "0c74435c81aa2ad47379fcaa6298b92fd59273fb",
+      "size_bytes": 738
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/GrassDP5.png",
+      "blob_sha": "47170d18864b7d6f59cb645d27cfac8c12a843f6",
+      "size_bytes": 907
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/GrassDP6.png",
+      "blob_sha": "6b25a9e4f2fc0837d781e223eacfb19065e3fac3",
+      "size_bytes": 454
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/reunion-autotiles/Light-grass.png",
+      "blob_sha": "a96c7917c913b73605322efdec01880bbe712a40",
+      "size_bytes": 1070
+    },
+    {
+      "source": "assets/tilesets/vegetation/herbes/reunion-autotiles/snow-grass.png",
+      "blob_sha": "0cab494afc0c842e5e913d5498ee301f4238eb64",
+      "size_bytes": 1915
+    },
+    {
+      "source": "assets/tilesets/vegetation/neige/Object_Ice1.png",
+      "blob_sha": "d90faf0022e577134811b3b380b81e9f3889826b",
+      "size_bytes": 2032
+    },
+    {
+      "source": "assets/tilesets/vegetation/neige/Object_Ice2.png",
+      "blob_sha": "943ffec389e18c407f7ca657cb8ae3eeae5d22dc",
+      "size_bytes": 2122
+    },
+    {
+      "source": "assets/tilesets/vegetation/neige/Object_Snowball.png",
+      "blob_sha": "b50d078f8fd949424a85d8f73abf8f11b1f9a879",
+      "size_bytes": 2421
+    },
+    {
+      "source": "assets/tilesets/vegetation/tropical/atlas-candidates/pokemon-z/ExteriorVerano.png",
+      "blob_sha": "d3c0c540d3b2068ffed9ca9b9531572cd7aab002",
+      "size_bytes": 781771
+    },
+    {
+      "source": "assets/tilesets/vegetation/tropical/atlas-candidates/pokemon-z/ExteriorVerano2.png",
+      "blob_sha": "eac5d5dc00344ebc4f49459dc51d8bacee1fc477",
+      "size_bytes": 847308
+    },
+    {
+      "source": "assets/tilesets/vegetation/tropical/atlas-candidates/pokemon-z/ExteriorVerano3.png",
+      "blob_sha": "9642273e94422a4a1b0bb2034bd2c43833cdf580",
+      "size_bytes": 798376
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeAGUAVBERRY.png",
+      "blob_sha": "3c5d20811bda2edb43a1edcfa3f48f2db72e9b67",
+      "size_bytes": 2281
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeAPICOTBERRY.png",
+      "blob_sha": "56b36e2db934304a1cbd7153574c0cac2195a95f",
+      "size_bytes": 2682
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeASPEARBERRY.png",
+      "blob_sha": "6e48086ab02281ac805c1a3aaa8e126f06ea8d05",
+      "size_bytes": 3352
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeBABIRIBERRY.png",
+      "blob_sha": "ddd32bf487755830f29b457715b8612cb3b34f14",
+      "size_bytes": 2470
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeBELUEBERRY.png",
+      "blob_sha": "f4e9809f584d2c86922d5f17d3204a7f92749fcd",
+      "size_bytes": 2539
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeBLUKBERRY.png",
+      "blob_sha": "f9166e6e4ef2d48d1a91c437be8ffea97efe71e5",
+      "size_bytes": 3011
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeCHARTIBERRY.png",
+      "blob_sha": "dca4e37edd675294b7efcc4d0d87318b9a14964a",
+      "size_bytes": 2372
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeCHERIBERRY.png",
+      "blob_sha": "10016dca85731b2aab1e03e0afbbe36cfa0d3150",
+      "size_bytes": 2383
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeCHESTOBERRY.png",
+      "blob_sha": "6ebe1e45d0b22faf191c62af5bc79910e9c64bee",
+      "size_bytes": 3000
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeCHILANBERRY.png",
+      "blob_sha": "916849c967c7405078cd159002528cae236ee056",
+      "size_bytes": 2691
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeCHOPLEBERRY.png",
+      "blob_sha": "a095cb1226488cb3520f62e5bfefe2110081d479",
+      "size_bytes": 2822
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeCOBABERRY.png",
+      "blob_sha": "0fd084591aa82bb815e8072dc3cf20cb5159c99e",
+      "size_bytes": 2294
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeCOLBURBERRY.png",
+      "blob_sha": "a75cfe4b7103a47efa32712b33a266da1306730b",
+      "size_bytes": 2621
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeCORNNBERRY.png",
+      "blob_sha": "334e669e6288e9892021d91125cf994192e13fa5",
+      "size_bytes": 2511
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeCUSTAPBERRY.png",
+      "blob_sha": "01be0532c25fad07536a441cae34a9b2b4891fbf",
+      "size_bytes": 2566
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeDURINBERRY.png",
+      "blob_sha": "88b495b3c55a7d474b3765423e01e80f9a670207",
+      "size_bytes": 2537
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeENIGMABERRY.png",
+      "blob_sha": "6ebcfccb9f42f813f28f5e9ff8ae766ed1d1d33f",
+      "size_bytes": 2482
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeFIGYBERRY.png",
+      "blob_sha": "98f9618234393767b31aeaf7e24b58b33dfc5a6e",
+      "size_bytes": 2758
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeGANLONBERRY.png",
+      "blob_sha": "f634e2860a3632fc017e1be36f60e99d3e07cfdc",
+      "size_bytes": 2651
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeGREPABERRY.png",
+      "blob_sha": "386edc698ad0e73a6c42da291b07725a851c26b6",
+      "size_bytes": 2645
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeHABANBERRY.png",
+      "blob_sha": "1d78a2d130c16d251543f5e9d6bc20e7e6f2b4be",
+      "size_bytes": 2561
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeHONDEWBERRY.png",
+      "blob_sha": "76fa3fafd8ed3ff1e32e866abeb5bfda7b6e6a70",
+      "size_bytes": 2563
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeIAPAPABERRY.png",
+      "blob_sha": "a464a3fda4f573d635b23eb0e40189db757705a5",
+      "size_bytes": 1972
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeJABOCABERRY.png",
+      "blob_sha": "3383c5ee50767bf48035b489353313a67e756bd3",
+      "size_bytes": 2539
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeKASIBBERRY.png",
+      "blob_sha": "d80bc547bd2baf00d59f248896d6f7351a384318",
+      "size_bytes": 2582
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeKEBIABERRY.png",
+      "blob_sha": "19d0e35c8b2d78ba53f460085400541f41aa2631",
+      "size_bytes": 2724
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeKELPSYBERRY.png",
+      "blob_sha": "45366968a7cb3726052c9184fb4bf185af1f3f8d",
+      "size_bytes": 2870
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeLANSATBERRY.png",
+      "blob_sha": "53e2760b8b6a8b11cb63452ad4bb6c6f4ad7dd9a",
+      "size_bytes": 2371
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeLEPPABERRY.png",
+      "blob_sha": "0ae96d597d1d7362136962e5a9aa869a0b2609c1",
+      "size_bytes": 2599
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeLIECHIBERRY.png",
+      "blob_sha": "c9f29fa2a2d2aa7d4bfd15ebf6628e8115bdda8b",
+      "size_bytes": 2490
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeLUMBERRY.png",
+      "blob_sha": "18bfa3b894ee8b121b630314b6b20b6d8c14fbaf",
+      "size_bytes": 2494
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeMAGOBERRY.png",
+      "blob_sha": "1fa8166206ce254ce1049d00ecf38d267e983b1d",
+      "size_bytes": 2762
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeMAGOSTBERRY.png",
+      "blob_sha": "e923cdf78814c8dba67d40468e503ef6b812f0ba",
+      "size_bytes": 1948
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeMICLEBERRY.png",
+      "blob_sha": "8d2c402c3906e8679db1202992b642e07a8af437",
+      "size_bytes": 2638
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeNANABBERRY.png",
+      "blob_sha": "8530f2571ce1b28655045dafda021513e189de46",
+      "size_bytes": 2757
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeNOMELBERRY.png",
+      "blob_sha": "8315d8b56e498355c08b78626de1fc66ec3d6e76",
+      "size_bytes": 2622
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeOCCABERRY.png",
+      "blob_sha": "9d4128f94d16c222c7e4d2c50b5ce5a0b854d0c4",
+      "size_bytes": 2569
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeORANBERRY.png",
+      "blob_sha": "0a00064cb3134a9bef005a7b345ff6bb5dc5a471",
+      "size_bytes": 3031
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreePAMTREBERRY.png",
+      "blob_sha": "6d3ace86ba963b4cca755faba90564f811e590a4",
+      "size_bytes": 2592
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreePASSHOBERRY.png",
+      "blob_sha": "71da5c6589ecabcd4ccc029098c5dfd90d39af6e",
+      "size_bytes": 2750
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreePAYAPABERRY.png",
+      "blob_sha": "c105108f14c2386e94867b26a02db8f69bc6b2b4",
+      "size_bytes": 2630
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreePECHABERRY.png",
+      "blob_sha": "026e348311d78678c22849b785c9e421d057737b",
+      "size_bytes": 2806
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreePERSIMBERRY.png",
+      "blob_sha": "2f410a2afae8253401250592acb5574fc040faa2",
+      "size_bytes": 2459
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreePETAYABERRY.png",
+      "blob_sha": "15f0e6675ef6143b8c54c08724a27c54667a5586",
+      "size_bytes": 2005
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreePINAPBERRY.png",
+      "blob_sha": "3ce66dd451f574df6a9627ed25127e9dc5fd62a4",
+      "size_bytes": 1816
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreePOMEGBERRY.png",
+      "blob_sha": "c9676ef3a0c14b7e7404f72525e5d6cbfddf0fc4",
+      "size_bytes": 1987
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeQUALOTBERRY.png",
+      "blob_sha": "3f9b8c61cbc94a9b38401726ed0e7af7d3b8350c",
+      "size_bytes": 2550
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeRABUTABERRY.png",
+      "blob_sha": "deaa065755a6ed8319a6055ff4aec2e20a977056",
+      "size_bytes": 2545
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeRAWSTBERRY.png",
+      "blob_sha": "4892a8d820b7d61d8a32ae0f470d6d595a805fac",
+      "size_bytes": 2371
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeRAZZBERRY.png",
+      "blob_sha": "1193e4c621774a9f04b174242bff744ea3791e7c",
+      "size_bytes": 3005
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeRINDOBERRY.png",
+      "blob_sha": "e24b9bb905eb7e1f27cd885e173aaedc39a89ac8",
+      "size_bytes": 2503
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeROWAPBERRY.png",
+      "blob_sha": "0951dca5c380d746c6f076ec52f0c18070558723",
+      "size_bytes": 2632
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeSALACBERRY.png",
+      "blob_sha": "66884c786dbd52b42f839f23a6e41dbe6e8769db",
+      "size_bytes": 2198
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeSHUCABERRY.png",
+      "blob_sha": "16390c10eec3797b70ebbd7588202b8ff335e527",
+      "size_bytes": 2523
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeSITRUSBERRY.png",
+      "blob_sha": "862378437342bb44091dbc24edd097c50b902cb6",
+      "size_bytes": 2970
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeSPELONBERRY.png",
+      "blob_sha": "957f7d2b206514cba41b10a676dcd1faca9006fd",
+      "size_bytes": 2043
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeSTARFBERRY.png",
+      "blob_sha": "941e1a1d1fb65ad5766feda5452ca95e78694cf5",
+      "size_bytes": 2596
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeTAMATOBERRY.png",
+      "blob_sha": "948c9118135f2bf0ebf347a66fe5dcab84ce53c5",
+      "size_bytes": 2547
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeTANGABERRY.png",
+      "blob_sha": "0f26bcc14cf703c3cd0eff1dcaaff9337f18c5e9",
+      "size_bytes": 2512
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeWACANBERRY.png",
+      "blob_sha": "b392004c437fc2fa0fe734dd62b11bfb4bcd55c5",
+      "size_bytes": 3099
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeWATMELBERRY.png",
+      "blob_sha": "15bf8ef2c25d7eaa5bfe9972bcf8d4e2d00d1b88",
+      "size_bytes": 2622
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeWEPEARBERRY.png",
+      "blob_sha": "d4631b5114a50ec24351a17d5132eb4c20988a0b",
+      "size_bytes": 2612
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeWIKIBERRY.png",
+      "blob_sha": "d285bac399cd7122eea703a10b964ed372d9c0a9",
+      "size_bytes": 2522
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeYACHEBERRY.png",
+      "blob_sha": "5936b4b45e4edcdea8066b36d2e82990c444eaca",
+      "size_bytes": 1872
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreedamp.png",
+      "blob_sha": "88a46524f2a8bda285ae2cf31809e33a55bb4ea1",
+      "size_bytes": 393
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreedry.png",
+      "blob_sha": "ccf5eac2af21314eb23fc48e0954ed6d13c06a40",
+      "size_bytes": 413
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreeplanted.png",
+      "blob_sha": "07613ad060da76f752e4d6b654ed0813be9d1ff1",
+      "size_bytes": 591
+    },
+    {
+      "source": "assets/tilesets/vegetation/verger/berrytreewet.png",
+      "blob_sha": "3d8261b94033ad7defeed15ca36e081b02906417",
+      "size_bytes": 356
+    }
+  ]
+}
