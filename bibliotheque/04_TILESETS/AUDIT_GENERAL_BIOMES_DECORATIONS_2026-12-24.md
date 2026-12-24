@@ -329,3 +329,27 @@ En plus des cinq biomes retenus, l'audit recense désormais explicitement :
 - technologique / intérieurs et installations.
 
 Ces thèmes sont des catégories de bibliothèque et des possibilités futures, pas des décisions d'ajout au jeu. Leur intégration attendra la décision de conception et le scénario.
+
+
+## Inspection complémentaire des décorations végétales
+
+Le dossier source `assets/reunion-dx/library/Graphics/Characters/` contient **4 230 fichiers** dans l'arborescence actuelle. Un filtrage lexical repère des candidats, mais inclut aussi des personnages et sprites Pokémon : les mots-clés ne suffisent donc pas à classer une ressource comme décoration.
+
+Inspection visuelle complémentaire :
+- `Object tree 1.png` : petites formes feuillues vertes / végétation basse générique. Pas de preuve suffisante pour le classer jungle.
+- `Object tree 2.png` : petits conifères verts. Candidat montagne/tempéré ; aucune neige visible.
+- `Water-Tree.png`, `Water-Tree_transparent.png`, `Water-Tree (1).png` : arbre/îlot entouré d'eau, à classer aquatique/littoral. Les trois fichiers ont des tailles et Git blob SHA distincts ; ils ne sont pas des doublons binaires identiques.
+- Les 135 fichiers `berrytree*` sont des plantes à baies/cultures et états de croissance, pas 135 grands arbres. Ils restent dans la végétation cultivable polyvalente.
+- Les états `berrytreedamp.png`, `berrytreedry.png`, `berrytreeplanted.png` et `berrytreewet.png` ont été vus : états de sol/plante, pas des décorations de biome.
+
+### Bilan actualisé des cinq biomes pour les arbres
+- **Neige :** pas d'arbre enneigé confirmé dans ce lot.
+- **Montagne :** conifères verts disponibles, mais génériques.
+- **Automnal :** aucun feuillage automnal confirmé parmi ces objets individuels ; les grandes planches `ExteriorOtono` restent les sources principales.
+- **Jungle :** pas d'arbre tropical distinct confirmé dans ce lot.
+- **Désert :** pas de cactus ou végétation xérophyte confirmé dans ce lot.
+
+Les trois variantes Water-Tree sont référencées dans la réserve aquatique/côtière, sans les déplacer physiquement.
+
+## Limite méthodologique
+Le dépouillement des 4 230 fichiers Characters ne peut pas se faire par mots-clés seuls : la grande majorité des correspondances sont des Pokémon, personnages ou sprites d'animation. La sélection doit rester visuelle et limitée aux objets de décor identifiés. Aucun sprite Pokémon ou personnage n'est classé comme végétation sur la seule base de son nom.
