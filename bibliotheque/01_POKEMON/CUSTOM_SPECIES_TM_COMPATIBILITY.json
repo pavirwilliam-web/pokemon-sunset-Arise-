@@ -1,0 +1,6582 @@
+{
+  "title": "CT compatibility for the 28 custom species",
+  "scope": {
+    "pokemon_z": 17,
+    "reunion_paradoxes": 11,
+    "total": 28
+  },
+  "pokemon_z": [
+    {
+      "species": "CEFIREON",
+      "name": "Cefireon",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 20,
+      "cts": [
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM23",
+          "move_key": "AIRCUTTER",
+          "item_pbs_id": 310,
+          "item_name_source": "MT23"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM28",
+          "move_key": "FLY",
+          "item_pbs_id": 315,
+          "item_name_source": "MT28"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM40",
+          "move_key": "AERIALACE",
+          "item_pbs_id": 327,
+          "item_name_source": "MT40"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM89",
+          "move_key": "UTURN",
+          "item_pbs_id": 376,
+          "item_name_source": "MT89"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM105",
+          "move_key": "ROOST",
+          "item_pbs_id": 713,
+          "item_name_source": "MT105"
+        }
+      ]
+    },
+    {
+      "species": "MAIDIBLE",
+      "name": "Maidible",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 34,
+      "cts": [
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM05",
+          "move_key": "VENOSHOCK",
+          "item_pbs_id": 292,
+          "item_name_source": "MT05"
+        },
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM08",
+          "move_key": "BULKUP",
+          "item_pbs_id": 295,
+          "item_name_source": "MT08"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM38",
+          "move_key": "FIREBLAST",
+          "item_pbs_id": 325,
+          "item_name_source": "MT38"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM56",
+          "move_key": "IRONTAIL",
+          "item_pbs_id": 343,
+          "item_name_source": "MT56"
+        },
+        {
+          "tm_label": "TM58",
+          "move_key": "FLAMETHROWER",
+          "item_pbs_id": 345,
+          "item_name_source": "MT58"
+        },
+        {
+          "tm_label": "TM65",
+          "move_key": "SHADOWCLAW",
+          "item_pbs_id": 352,
+          "item_name_source": "MT65"
+        },
+        {
+          "tm_label": "TM68",
+          "move_key": "PLAYROUGH",
+          "item_pbs_id": 355,
+          "item_name_source": "MT68"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM75",
+          "move_key": "SWORDSDANCE",
+          "item_pbs_id": 362,
+          "item_name_source": "MT75"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM95",
+          "move_key": "PSICOCOLMILLO",
+          "item_pbs_id": 382,
+          "item_name_source": "MT95"
+        },
+        {
+          "tm_label": "TM96",
+          "move_key": "DRAINPUNCH",
+          "item_pbs_id": 667,
+          "item_name_source": "MT96"
+        }
+      ]
+    },
+    {
+      "species": "ZIPPECTRE",
+      "name": "Zippectre",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 19,
+      "cts": [
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM61",
+          "move_key": "WILLOWISP",
+          "item_pbs_id": 348,
+          "item_name_source": "MT61"
+        },
+        {
+          "tm_label": "TM65",
+          "move_key": "SHADOWCLAW",
+          "item_pbs_id": 352,
+          "item_name_source": "MT65"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM75",
+          "move_key": "SWORDSDANCE",
+          "item_pbs_id": 362,
+          "item_name_source": "MT75"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        }
+      ]
+    },
+    {
+      "species": "SOUNDOW",
+      "name": "Soundow",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 18,
+      "cts": [
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM13",
+          "move_key": "ICEBEAM",
+          "item_pbs_id": 300,
+          "item_name_source": "MT13"
+        },
+        {
+          "tm_label": "TM15",
+          "move_key": "SURF",
+          "item_pbs_id": 302,
+          "item_name_source": "MT15"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM21",
+          "move_key": "SIGNALBEAM",
+          "item_pbs_id": 308,
+          "item_name_source": "MT21"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM33",
+          "move_key": "REFLECT",
+          "item_pbs_id": 320,
+          "item_name_source": "MT33"
+        },
+        {
+          "tm_label": "TM38",
+          "move_key": "FIREBLAST",
+          "item_pbs_id": 325,
+          "item_name_source": "MT38"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM58",
+          "move_key": "FLAMETHROWER",
+          "item_pbs_id": 345,
+          "item_name_source": "MT58"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        }
+      ]
+    },
+    {
+      "species": "CHERRILIER",
+      "name": "Cherrilier",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 24,
+      "cts": [
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM05",
+          "move_key": "VENOSHOCK",
+          "item_pbs_id": 292,
+          "item_name_source": "MT05"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM19",
+          "move_key": "ABRECAMINOS",
+          "item_pbs_id": 306,
+          "item_name_source": "MT19"
+        },
+        {
+          "tm_label": "TM22",
+          "move_key": "SOLARBEAM",
+          "item_pbs_id": 309,
+          "item_name_source": "MT22"
+        },
+        {
+          "tm_label": "TM25",
+          "move_key": "SEEDBOMB",
+          "item_pbs_id": 312,
+          "item_name_source": "MT25"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM53",
+          "move_key": "ENERGYBALL",
+          "item_pbs_id": 340,
+          "item_name_source": "MT53"
+        },
+        {
+          "tm_label": "TM63",
+          "move_key": "GIGADRAIN",
+          "item_pbs_id": 350,
+          "item_name_source": "MT63"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM79",
+          "move_key": "NASTYPLOT",
+          "item_pbs_id": 366,
+          "item_name_source": "MT79"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        }
+      ]
+    },
+    {
+      "species": "ROYALEON",
+      "name": "Royaleon",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 22,
+      "cts": [
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM34",
+          "move_key": "POWERGEM",
+          "item_pbs_id": 321,
+          "item_name_source": "MT34"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM53",
+          "move_key": "ENERGYBALL",
+          "item_pbs_id": 340,
+          "item_name_source": "MT53"
+        },
+        {
+          "tm_label": "TM55",
+          "move_key": "AGUAFRIA",
+          "item_pbs_id": 342,
+          "item_name_source": "MT55"
+        },
+        {
+          "tm_label": "TM70",
+          "move_key": "HYPERVOICE",
+          "item_pbs_id": 357,
+          "item_name_source": "MT70"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM91",
+          "move_key": "FLASHCANNON",
+          "item_pbs_id": 378,
+          "item_name_source": "MT91"
+        }
+      ]
+    },
+    {
+      "species": "GOURMAUS",
+      "name": "Gourmaus",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 31,
+      "cts": [
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM08",
+          "move_key": "BULKUP",
+          "item_pbs_id": 295,
+          "item_name_source": "MT08"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM43",
+          "move_key": "FLAMECHARGE",
+          "item_pbs_id": 330,
+          "item_name_source": "MT43"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM57",
+          "move_key": "CUT",
+          "item_pbs_id": 344,
+          "item_name_source": "MT57"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM68",
+          "move_key": "PLAYROUGH",
+          "item_pbs_id": 355,
+          "item_name_source": "MT68"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM74",
+          "move_key": "GYROBALL",
+          "item_pbs_id": 361,
+          "item_name_source": "MT74"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM93",
+          "move_key": "WILDCHARGE",
+          "item_pbs_id": 380,
+          "item_name_source": "MT93"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM104",
+          "move_key": "SNARL",
+          "item_pbs_id": 712,
+          "item_name_source": "MT104"
+        },
+        {
+          "tm_label": "TM106",
+          "move_key": "SUPERPOWER",
+          "item_pbs_id": 714,
+          "item_name_source": "MT106"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ]
+    },
+    {
+      "species": "HALCOMBATE",
+      "name": "Halcombate",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 39,
+      "cts": [
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM08",
+          "move_key": "BULKUP",
+          "item_pbs_id": 295,
+          "item_name_source": "MT08"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM23",
+          "move_key": "AIRCUTTER",
+          "item_pbs_id": 310,
+          "item_name_source": "MT23"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM28",
+          "move_key": "FLY",
+          "item_pbs_id": 315,
+          "item_name_source": "MT28"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM35",
+          "move_key": "LOWKICK",
+          "item_pbs_id": 322,
+          "item_name_source": "MT35"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM40",
+          "move_key": "AERIALACE",
+          "item_pbs_id": 327,
+          "item_name_source": "MT40"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM54",
+          "move_key": "FALSESWIPE",
+          "item_pbs_id": 341,
+          "item_name_source": "MT54"
+        },
+        {
+          "tm_label": "TM60",
+          "move_key": "STEELWING",
+          "item_pbs_id": 347,
+          "item_name_source": "MT60"
+        },
+        {
+          "tm_label": "TM62",
+          "move_key": "ACROBATICS",
+          "item_pbs_id": 349,
+          "item_name_source": "MT62"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM67",
+          "move_key": "ALABIS",
+          "item_pbs_id": 354,
+          "item_name_source": "MT67"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM75",
+          "move_key": "SWORDSDANCE",
+          "item_pbs_id": 362,
+          "item_name_source": "MT75"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM81",
+          "move_key": "XSCISSOR",
+          "item_pbs_id": 368,
+          "item_name_source": "MT81"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM89",
+          "move_key": "UTURN",
+          "item_pbs_id": 376,
+          "item_name_source": "MT89"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM96",
+          "move_key": "DRAINPUNCH",
+          "item_pbs_id": 667,
+          "item_name_source": "MT96"
+        },
+        {
+          "tm_label": "TM105",
+          "move_key": "ROOST",
+          "item_pbs_id": 713,
+          "item_name_source": "MT105"
+        },
+        {
+          "tm_label": "TM106",
+          "move_key": "SUPERPOWER",
+          "item_pbs_id": 714,
+          "item_name_source": "MT106"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ]
+    },
+    {
+      "species": "SERDUPLA",
+      "name": "Serdupla",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 30,
+      "cts": [
+        {
+          "tm_label": "TM05",
+          "move_key": "VENOSHOCK",
+          "item_pbs_id": 292,
+          "item_name_source": "MT05"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM19",
+          "move_key": "ABRECAMINOS",
+          "item_pbs_id": 306,
+          "item_name_source": "MT19"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM32",
+          "move_key": "AQUATAIL",
+          "item_pbs_id": 319,
+          "item_name_source": "MT32"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM56",
+          "move_key": "IRONTAIL",
+          "item_pbs_id": 343,
+          "item_name_source": "MT56"
+        },
+        {
+          "tm_label": "TM57",
+          "move_key": "CUT",
+          "item_pbs_id": 344,
+          "item_name_source": "MT57"
+        },
+        {
+          "tm_label": "TM58",
+          "move_key": "FLAMETHROWER",
+          "item_pbs_id": 345,
+          "item_name_source": "MT58"
+        },
+        {
+          "tm_label": "TM63",
+          "move_key": "GIGADRAIN",
+          "item_pbs_id": 350,
+          "item_name_source": "MT63"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM81",
+          "move_key": "XSCISSOR",
+          "item_pbs_id": 368,
+          "item_name_source": "MT81"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM95",
+          "move_key": "PSICOCOLMILLO",
+          "item_pbs_id": 382,
+          "item_name_source": "MT95"
+        },
+        {
+          "tm_label": "TM101",
+          "move_key": "BRINCO",
+          "item_pbs_id": 679,
+          "item_name_source": "MT101"
+        },
+        {
+          "tm_label": "TM104",
+          "move_key": "SNARL",
+          "item_pbs_id": 712,
+          "item_name_source": "MT104"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ]
+    },
+    {
+      "species": "ZANGHOUL",
+      "name": "Zanghoul",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 35,
+      "cts": [
+        {
+          "tm_label": "TM08",
+          "move_key": "BULKUP",
+          "item_pbs_id": 295,
+          "item_name_source": "MT08"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM19",
+          "move_key": "ABRECAMINOS",
+          "item_pbs_id": 306,
+          "item_name_source": "MT19"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM35",
+          "move_key": "LOWKICK",
+          "item_pbs_id": 322,
+          "item_name_source": "MT35"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM40",
+          "move_key": "AERIALACE",
+          "item_pbs_id": 327,
+          "item_name_source": "MT40"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM43",
+          "move_key": "FLAMECHARGE",
+          "item_pbs_id": 330,
+          "item_name_source": "MT43"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM54",
+          "move_key": "FALSESWIPE",
+          "item_pbs_id": 341,
+          "item_name_source": "MT54"
+        },
+        {
+          "tm_label": "TM56",
+          "move_key": "IRONTAIL",
+          "item_pbs_id": 343,
+          "item_name_source": "MT56"
+        },
+        {
+          "tm_label": "TM57",
+          "move_key": "CUT",
+          "item_pbs_id": 344,
+          "item_name_source": "MT57"
+        },
+        {
+          "tm_label": "TM65",
+          "move_key": "SHADOWCLAW",
+          "item_pbs_id": 352,
+          "item_name_source": "MT65"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM68",
+          "move_key": "PLAYROUGH",
+          "item_pbs_id": 355,
+          "item_name_source": "MT68"
+        },
+        {
+          "tm_label": "TM75",
+          "move_key": "SWORDSDANCE",
+          "item_pbs_id": 362,
+          "item_name_source": "MT75"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM81",
+          "move_key": "XSCISSOR",
+          "item_pbs_id": 368,
+          "item_name_source": "MT81"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM89",
+          "move_key": "UTURN",
+          "item_pbs_id": 376,
+          "item_name_source": "MT89"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ]
+    },
+    {
+      "species": "FREYJYNX",
+      "name": "Freyjynx",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 35,
+      "cts": [
+        {
+          "tm_label": "TM01",
+          "move_key": "BLIZZARD",
+          "item_pbs_id": 288,
+          "item_name_source": "MT01"
+        },
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM07",
+          "move_key": "HAIL",
+          "item_pbs_id": 294,
+          "item_name_source": "MT07"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM13",
+          "move_key": "ICEBEAM",
+          "item_pbs_id": 300,
+          "item_name_source": "MT13"
+        },
+        {
+          "tm_label": "TM14",
+          "move_key": "DREAMEATER",
+          "item_pbs_id": 301,
+          "item_name_source": "MT14"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM21",
+          "move_key": "SIGNALBEAM",
+          "item_pbs_id": 308,
+          "item_name_source": "MT21"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM29",
+          "move_key": "PSYCHIC",
+          "item_pbs_id": 316,
+          "item_name_source": "MT29"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM33",
+          "move_key": "REFLECT",
+          "item_pbs_id": 320,
+          "item_name_source": "MT33"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM51",
+          "move_key": "WATERPULSE",
+          "item_pbs_id": 338,
+          "item_name_source": "MT51"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM53",
+          "move_key": "ENERGYBALL",
+          "item_pbs_id": 340,
+          "item_name_source": "MT53"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM70",
+          "move_key": "HYPERVOICE",
+          "item_pbs_id": 357,
+          "item_name_source": "MT70"
+        },
+        {
+          "tm_label": "TM79",
+          "move_key": "NASTYPLOT",
+          "item_pbs_id": 366,
+          "item_name_source": "MT79"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM85",
+          "move_key": "ICYWIND",
+          "item_pbs_id": 372,
+          "item_name_source": "MT85"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM96",
+          "move_key": "DRAINPUNCH",
+          "item_pbs_id": 667,
+          "item_name_source": "MT96"
+        },
+        {
+          "tm_label": "TM99",
+          "move_key": "TRIPLEAXEL",
+          "item_pbs_id": 670,
+          "item_name_source": "MT99"
+        },
+        {
+          "tm_label": "TM107",
+          "move_key": "TRICKROOM",
+          "item_pbs_id": 715,
+          "item_name_source": "MT107"
+        }
+      ]
+    },
+    {
+      "species": "FOBETO",
+      "name": "Fobeto",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 33,
+      "cts": [
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM14",
+          "move_key": "DREAMEATER",
+          "item_pbs_id": 301,
+          "item_name_source": "MT14"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM19",
+          "move_key": "ABRECAMINOS",
+          "item_pbs_id": 306,
+          "item_name_source": "MT19"
+        },
+        {
+          "tm_label": "TM21",
+          "move_key": "SIGNALBEAM",
+          "item_pbs_id": 308,
+          "item_name_source": "MT21"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM29",
+          "move_key": "PSYCHIC",
+          "item_pbs_id": 316,
+          "item_name_source": "MT29"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM33",
+          "move_key": "REFLECT",
+          "item_pbs_id": 320,
+          "item_name_source": "MT33"
+        },
+        {
+          "tm_label": "TM35",
+          "move_key": "LOWKICK",
+          "item_pbs_id": 322,
+          "item_name_source": "MT35"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM73",
+          "move_key": "THUNDERWAVE",
+          "item_pbs_id": 360,
+          "item_name_source": "MT73"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM79",
+          "move_key": "NASTYPLOT",
+          "item_pbs_id": 366,
+          "item_name_source": "MT79"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM96",
+          "move_key": "DRAINPUNCH",
+          "item_pbs_id": 667,
+          "item_name_source": "MT96"
+        },
+        {
+          "tm_label": "TM107",
+          "move_key": "TRICKROOM",
+          "item_pbs_id": 715,
+          "item_name_source": "MT107"
+        }
+      ]
+    },
+    {
+      "species": "CONSTELLAR",
+      "name": "Constellar",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 41,
+      "cts": [
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM10",
+          "move_key": "STEALTHROCK",
+          "item_pbs_id": 297,
+          "item_name_source": "MT10"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM13",
+          "move_key": "ICEBEAM",
+          "item_pbs_id": 300,
+          "item_name_source": "MT13"
+        },
+        {
+          "tm_label": "TM14",
+          "move_key": "DREAMEATER",
+          "item_pbs_id": 301,
+          "item_name_source": "MT14"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM21",
+          "move_key": "SIGNALBEAM",
+          "item_pbs_id": 308,
+          "item_name_source": "MT21"
+        },
+        {
+          "tm_label": "TM22",
+          "move_key": "SOLARBEAM",
+          "item_pbs_id": 309,
+          "item_name_source": "MT22"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM28",
+          "move_key": "FLY",
+          "item_pbs_id": 315,
+          "item_name_source": "MT28"
+        },
+        {
+          "tm_label": "TM29",
+          "move_key": "PSYCHIC",
+          "item_pbs_id": 316,
+          "item_name_source": "MT29"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM33",
+          "move_key": "REFLECT",
+          "item_pbs_id": 320,
+          "item_name_source": "MT33"
+        },
+        {
+          "tm_label": "TM34",
+          "move_key": "POWERGEM",
+          "item_pbs_id": 321,
+          "item_name_source": "MT34"
+        },
+        {
+          "tm_label": "TM37",
+          "move_key": "SANDSTORM",
+          "item_pbs_id": 324,
+          "item_name_source": "MT37"
+        },
+        {
+          "tm_label": "TM38",
+          "move_key": "FIREBLAST",
+          "item_pbs_id": 325,
+          "item_name_source": "MT38"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM58",
+          "move_key": "FLAMETHROWER",
+          "item_pbs_id": 345,
+          "item_name_source": "MT58"
+        },
+        {
+          "tm_label": "TM59",
+          "move_key": "INCINERATE",
+          "item_pbs_id": 346,
+          "item_name_source": "MT59"
+        },
+        {
+          "tm_label": "TM61",
+          "move_key": "WILLOWISP",
+          "item_pbs_id": 348,
+          "item_name_source": "MT61"
+        },
+        {
+          "tm_label": "TM62",
+          "move_key": "ACROBATICS",
+          "item_pbs_id": 349,
+          "item_name_source": "MT62"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM74",
+          "move_key": "GYROBALL",
+          "item_pbs_id": 361,
+          "item_name_source": "MT74"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM79",
+          "move_key": "NASTYPLOT",
+          "item_pbs_id": 366,
+          "item_name_source": "MT79"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM88",
+          "move_key": "EARTHPOWER",
+          "item_pbs_id": 375,
+          "item_name_source": "MT88"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM92",
+          "move_key": "HEATWAVE",
+          "item_pbs_id": 379,
+          "item_name_source": "MT92"
+        },
+        {
+          "tm_label": "TM107",
+          "move_key": "TRICKROOM",
+          "item_pbs_id": 715,
+          "item_name_source": "MT107"
+        }
+      ]
+    },
+    {
+      "species": "LUVOURNE",
+      "name": "Luvourne",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 27,
+      "cts": [
+        {
+          "tm_label": "TM01",
+          "move_key": "BLIZZARD",
+          "item_pbs_id": 288,
+          "item_name_source": "MT01"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM09",
+          "move_key": "HIDROARIETE",
+          "item_pbs_id": 296,
+          "item_name_source": "MT09"
+        },
+        {
+          "tm_label": "TM13",
+          "move_key": "ICEBEAM",
+          "item_pbs_id": 300,
+          "item_name_source": "MT13"
+        },
+        {
+          "tm_label": "TM14",
+          "move_key": "DREAMEATER",
+          "item_pbs_id": 301,
+          "item_name_source": "MT14"
+        },
+        {
+          "tm_label": "TM15",
+          "move_key": "SURF",
+          "item_pbs_id": 302,
+          "item_name_source": "MT15"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM20",
+          "move_key": "SCALD",
+          "item_pbs_id": 307,
+          "item_name_source": "MT20"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM29",
+          "move_key": "PSYCHIC",
+          "item_pbs_id": 316,
+          "item_name_source": "MT29"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM51",
+          "move_key": "WATERPULSE",
+          "item_pbs_id": 338,
+          "item_name_source": "MT51"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM55",
+          "move_key": "AGUAFRIA",
+          "item_pbs_id": 342,
+          "item_name_source": "MT55"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM101",
+          "move_key": "BRINCO",
+          "item_pbs_id": 679,
+          "item_name_source": "MT101"
+        },
+        {
+          "tm_label": "TM102",
+          "move_key": "VIRAJE",
+          "item_pbs_id": 680,
+          "item_name_source": "MT102"
+        },
+        {
+          "tm_label": "TM103",
+          "move_key": "PIRUETAHELADA",
+          "item_pbs_id": 681,
+          "item_name_source": "MT103"
+        },
+        {
+          "tm_label": "TM104",
+          "move_key": "SNARL",
+          "item_pbs_id": 712,
+          "item_name_source": "MT104"
+        }
+      ]
+    },
+    {
+      "species": "MAROLIER",
+      "name": "Marolier",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 29,
+      "cts": [
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM37",
+          "move_key": "SANDSTORM",
+          "item_pbs_id": 324,
+          "item_name_source": "MT37"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM40",
+          "move_key": "AERIALACE",
+          "item_pbs_id": 327,
+          "item_name_source": "MT40"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM43",
+          "move_key": "FLAMECHARGE",
+          "item_pbs_id": 330,
+          "item_name_source": "MT43"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM54",
+          "move_key": "FALSESWIPE",
+          "item_pbs_id": 341,
+          "item_name_source": "MT54"
+        },
+        {
+          "tm_label": "TM56",
+          "move_key": "IRONTAIL",
+          "item_pbs_id": 343,
+          "item_name_source": "MT56"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM97",
+          "move_key": "ARENASARDIENTES",
+          "item_pbs_id": 668,
+          "item_name_source": "MT97"
+        },
+        {
+          "tm_label": "TM106",
+          "move_key": "SUPERPOWER",
+          "item_pbs_id": 714,
+          "item_name_source": "MT106"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ]
+    },
+    {
+      "species": "SUDRASIL",
+      "name": "Sudrasil",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 0,
+      "cts": []
+    },
+    {
+      "species": "AURETOSK",
+      "name": "Auretosk",
+      "source": "Pokémon Z PBS TM inventory + compatibility",
+      "ct_count": 0,
+      "cts": []
+    }
+  ],
+  "reunion_paradoxes": [
+    {
+      "species": "SOUFFLEMIRACLE",
+      "name": "Souffle Miracle",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 49,
+      "cts": [
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM018",
+          "name": "TM018",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM018"
+        },
+        {
+          "item_id": "TM023",
+          "name": "TM023",
+          "move": "CHARGEBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM023"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM028",
+          "name": "TM028",
+          "move": "BULLDOZE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM028"
+        },
+        {
+          "item_id": "TM032",
+          "name": "TM032",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM032"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM049",
+          "name": "TM049",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM049"
+        },
+        {
+          "item_id": "TM050",
+          "name": "TM050",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM050"
+        },
+        {
+          "item_id": "TM054",
+          "name": "TM054",
+          "move": "PSYSHOCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM054"
+        },
+        {
+          "item_id": "TM059",
+          "name": "TM059",
+          "move": "ZENHEADBUTT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM059"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM074",
+          "name": "TM074",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM074"
+        },
+        {
+          "item_id": "TM075",
+          "name": "TM075",
+          "move": "LIGHTSCREEN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM075"
+        },
+        {
+          "item_id": "TM082",
+          "name": "TM082",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM082"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM098",
+          "name": "TM098",
+          "move": "SKILLSWAP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM098"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM114",
+          "name": "TM114",
+          "move": "SHADOWBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM114"
+        },
+        {
+          "item_id": "TM119",
+          "name": "TM119",
+          "move": "ENERGYBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM119"
+        },
+        {
+          "item_id": "TM120",
+          "name": "TM120",
+          "move": "PSYCHIC",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM120"
+        },
+        {
+          "item_id": "TM126",
+          "name": "TM126",
+          "move": "THUNDERBOLT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM126"
+        },
+        {
+          "item_id": "TM129",
+          "name": "TM129",
+          "move": "CALMMIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM129"
+        },
+        {
+          "item_id": "TM147",
+          "name": "TM147",
+          "move": "WILDCHARGE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM147"
+        },
+        {
+          "item_id": "TM149",
+          "name": "TM149",
+          "move": "EARTHQUAKE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM149"
+        },
+        {
+          "item_id": "TM152",
+          "name": "TM152",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM152"
+        },
+        {
+          "item_id": "TM161",
+          "name": "TM161",
+          "move": "TRICKROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM161"
+        },
+        {
+          "item_id": "TM166",
+          "name": "TM166",
+          "move": "THUNDER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM166"
+        },
+        {
+          "item_id": "TM168",
+          "name": "TM168",
+          "move": "SOLARBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM168"
+        },
+        {
+          "item_id": "TM09",
+          "name": "TM09",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM09"
+        },
+        {
+          "item_id": "TM11",
+          "name": "TM11",
+          "move": "SOLARBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM11"
+        },
+        {
+          "item_id": "TM14",
+          "name": "TM14",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM14"
+        },
+        {
+          "item_id": "TM17",
+          "name": "TM17",
+          "move": "LIGHTSCREEN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM17"
+        },
+        {
+          "item_id": "TM18",
+          "name": "TM18",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM18"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM23",
+          "name": "TM23",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM23"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM33",
+          "name": "TM33",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM33"
+        },
+        {
+          "item_id": "TM34",
+          "name": "TM34",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM34"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM40",
+          "name": "TM40",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM40"
+        },
+        {
+          "item_id": "TM52",
+          "name": "TM52",
+          "move": "BOUNCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM52"
+        },
+        {
+          "item_id": "TM70",
+          "name": "TM70",
+          "move": "TRICKROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM70"
+        },
+        {
+          "item_id": "TM72",
+          "name": "TM72",
+          "move": "MAGICROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM72"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM79",
+          "name": "TM79",
+          "move": "RETALIATE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM79"
+        },
+        {
+          "item_id": "TM81",
+          "name": "TM81",
+          "move": "BULLDOZE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM81"
+        }
+      ]
+    },
+    {
+      "species": "DANSEMIRAGE",
+      "name": "Danse Mirage",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 65,
+      "cts": [
+        {
+          "item_id": "TM002",
+          "name": "TM002",
+          "move": "CHARM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM002"
+        },
+        {
+          "item_id": "TM003",
+          "name": "TM003",
+          "move": "FAKETEARS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM003"
+        },
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM010",
+          "name": "TM010",
+          "move": "ICEFANG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM010"
+        },
+        {
+          "item_id": "TM011",
+          "name": "TM011",
+          "move": "WATERPULSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM011"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM029",
+          "name": "TM029",
+          "move": "HEX",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM029"
+        },
+        {
+          "item_id": "TM034",
+          "name": "TM034",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM034"
+        },
+        {
+          "item_id": "TM037",
+          "name": "TM037",
+          "move": "DRAININGKISS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM037"
+        },
+        {
+          "item_id": "TM043",
+          "name": "TM043",
+          "move": "FLING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM043"
+        },
+        {
+          "item_id": "TM046",
+          "name": "TM046",
+          "move": "AVALANCHE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM046"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM050",
+          "name": "TM050",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM050"
+        },
+        {
+          "item_id": "TM066",
+          "name": "TM066",
+          "move": "BODYSLAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM066"
+        },
+        {
+          "item_id": "TM069",
+          "name": "TM069",
+          "move": "ICEPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM069"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM074",
+          "name": "TM074",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM074"
+        },
+        {
+          "item_id": "TM075",
+          "name": "TM075",
+          "move": "LIGHTSCREEN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM075"
+        },
+        {
+          "item_id": "TM082",
+          "name": "TM082",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM082"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM087",
+          "name": "TM087",
+          "move": "TAUNT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM087"
+        },
+        {
+          "item_id": "TM088",
+          "name": "TM088",
+          "move": "SWORDSDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM088"
+        },
+        {
+          "item_id": "TM090",
+          "name": "TM090",
+          "move": "SPIKES",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM090"
+        },
+        {
+          "item_id": "TM092",
+          "name": "TM092",
+          "move": "IMPRISON",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM092"
+        },
+        {
+          "item_id": "TM100",
+          "name": "TM100",
+          "move": "DRAGONDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM100"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM107",
+          "name": "TM107",
+          "move": "WILLOWISP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM107"
+        },
+        {
+          "item_id": "TM108",
+          "name": "TM108",
+          "move": "CRUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM108"
+        },
+        {
+          "item_id": "TM109",
+          "name": "TM109",
+          "move": "TRICK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM109"
+        },
+        {
+          "item_id": "TM114",
+          "name": "TM114",
+          "move": "SHADOWBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM114"
+        },
+        {
+          "item_id": "TM120",
+          "name": "TM120",
+          "move": "PSYCHIC",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM120"
+        },
+        {
+          "item_id": "TM126",
+          "name": "TM126",
+          "move": "THUNDERBOLT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM126"
+        },
+        {
+          "item_id": "TM135",
+          "name": "TM135",
+          "move": "ICEBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM135"
+        },
+        {
+          "item_id": "TM143",
+          "name": "TM143",
+          "move": "BLIZZARD",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM143"
+        },
+        {
+          "item_id": "TM152",
+          "name": "TM152",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM152"
+        },
+        {
+          "item_id": "TM163",
+          "name": "TM163",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM163"
+        },
+        {
+          "item_id": "TM166",
+          "name": "TM166",
+          "move": "THUNDER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM166"
+        },
+        {
+          "item_id": "TM04",
+          "name": "TM04",
+          "move": "ICEPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM04"
+        },
+        {
+          "item_id": "TM08",
+          "name": "TM08",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM08"
+        },
+        {
+          "item_id": "TM09",
+          "name": "TM09",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM09"
+        },
+        {
+          "item_id": "TM14",
+          "name": "TM14",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM14"
+        },
+        {
+          "item_id": "TM17",
+          "name": "TM17",
+          "move": "LIGHTSCREEN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM17"
+        },
+        {
+          "item_id": "TM18",
+          "name": "TM18",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM18"
+        },
+        {
+          "item_id": "TM19",
+          "name": "TM19",
+          "move": "SAFEGUARD",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM19"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM27",
+          "name": "TM27",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM27"
+        },
+        {
+          "item_id": "TM29",
+          "name": "TM29",
+          "move": "CHARM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM29"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM33",
+          "name": "TM33",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM33"
+        },
+        {
+          "item_id": "TM35",
+          "name": "TM35",
+          "move": "HAIL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM35"
+        },
+        {
+          "item_id": "TM38",
+          "name": "TM38",
+          "move": "WILLOWISP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM38"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM44",
+          "name": "TM44",
+          "move": "IMPRISON",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM44"
+        },
+        {
+          "item_id": "TM46",
+          "name": "TM46",
+          "move": "WEATHERBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM46"
+        },
+        {
+          "item_id": "TM47",
+          "name": "TM47",
+          "move": "FAKETEARS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM47"
+        },
+        {
+          "item_id": "TM51",
+          "name": "TM51",
+          "move": "ICICLESPEAR",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM51"
+        },
+        {
+          "item_id": "TM57",
+          "name": "TM57",
+          "move": "PAYBACK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM57"
+        },
+        {
+          "item_id": "TM59",
+          "name": "TM59",
+          "move": "FLING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM59"
+        },
+        {
+          "item_id": "TM64",
+          "name": "TM64",
+          "move": "AVALANCHE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM64"
+        },
+        {
+          "item_id": "TM67",
+          "name": "TM67",
+          "move": "ICEFANG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM67"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM77",
+          "name": "TM77",
+          "move": "HEX",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM77"
+        },
+        {
+          "item_id": "TM87",
+          "name": "TM87",
+          "move": "DRAININGKISS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM87"
+        }
+      ]
+    },
+    {
+      "species": "REGNECROC",
+      "name": "Règne Croc",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 66,
+      "cts": [
+        {
+          "item_id": "TM004",
+          "name": "TM004",
+          "move": "AGILITY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM004"
+        },
+        {
+          "item_id": "TM006",
+          "name": "TM006",
+          "move": "SCARYFACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM006"
+        },
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM008",
+          "name": "TM008",
+          "move": "FIREFANG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM008"
+        },
+        {
+          "item_id": "TM009",
+          "name": "TM009",
+          "move": "THUNDERFANG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM009"
+        },
+        {
+          "item_id": "TM010",
+          "name": "TM010",
+          "move": "ICEFANG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM010"
+        },
+        {
+          "item_id": "TM018",
+          "name": "TM018",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM018"
+        },
+        {
+          "item_id": "TM024",
+          "name": "TM024",
+          "move": "FIRESPIN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM024"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM027",
+          "name": "TM027",
+          "move": "AERIALACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM027"
+        },
+        {
+          "item_id": "TM028",
+          "name": "TM028",
+          "move": "BULLDOZE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM028"
+        },
+        {
+          "item_id": "TM030",
+          "name": "TM030",
+          "move": "SNARL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM030"
+        },
+        {
+          "item_id": "TM032",
+          "name": "TM032",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM032"
+        },
+        {
+          "item_id": "TM038",
+          "name": "TM038",
+          "move": "FLAMECHARGE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM038"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM049",
+          "name": "TM049",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM049"
+        },
+        {
+          "item_id": "TM055",
+          "name": "TM055",
+          "move": "DIG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM055"
+        },
+        {
+          "item_id": "TM063",
+          "name": "TM063",
+          "move": "PSYCHICFANGS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM063"
+        },
+        {
+          "item_id": "TM066",
+          "name": "TM066",
+          "move": "BODYSLAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM066"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM074",
+          "name": "TM074",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM074"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM099",
+          "name": "TM099",
+          "move": "IRONHEAD",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM099"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM107",
+          "name": "TM107",
+          "move": "WILLOWISP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM107"
+        },
+        {
+          "item_id": "TM108",
+          "name": "TM108",
+          "move": "CRUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM108"
+        },
+        {
+          "item_id": "TM115",
+          "name": "TM115",
+          "move": "DRAGONPULSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM115"
+        },
+        {
+          "item_id": "TM117",
+          "name": "TM117",
+          "move": "HYPERVOICE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM117"
+        },
+        {
+          "item_id": "TM118",
+          "name": "TM118",
+          "move": "HEATWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM118"
+        },
+        {
+          "item_id": "TM125",
+          "name": "TM125",
+          "move": "FLAMETHROWER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM125"
+        },
+        {
+          "item_id": "TM127",
+          "name": "TM127",
+          "move": "PLAYROUGH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM127"
+        },
+        {
+          "item_id": "TM130",
+          "name": "TM130",
+          "move": "HELPINGHAND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM130"
+        },
+        {
+          "item_id": "TM134",
+          "name": "TM134",
+          "move": "REVERSAL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM134"
+        },
+        {
+          "item_id": "TM141",
+          "name": "TM141",
+          "move": "FIREBLAST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM141"
+        },
+        {
+          "item_id": "TM147",
+          "name": "TM147",
+          "move": "WILDCHARGE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM147"
+        },
+        {
+          "item_id": "TM152",
+          "name": "TM152",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM152"
+        },
+        {
+          "item_id": "TM156",
+          "name": "TM156",
+          "move": "OUTRAGE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM156"
+        },
+        {
+          "item_id": "TM157",
+          "name": "TM157",
+          "move": "OVERHEAT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM157"
+        },
+        {
+          "item_id": "TM163",
+          "name": "TM163",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM163"
+        },
+        {
+          "item_id": "TM165",
+          "name": "TM165",
+          "move": "FLAREBLITZ",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM165"
+        },
+        {
+          "item_id": "TM168",
+          "name": "TM168",
+          "move": "SOLARBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM168"
+        },
+        {
+          "item_id": "TM08",
+          "name": "TM08",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM08"
+        },
+        {
+          "item_id": "TM09",
+          "name": "TM09",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM09"
+        },
+        {
+          "item_id": "TM11",
+          "name": "TM11",
+          "move": "SOLARBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM11"
+        },
+        {
+          "item_id": "TM13",
+          "name": "TM13",
+          "move": "FIRESPIN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM13"
+        },
+        {
+          "item_id": "TM15",
+          "name": "TM15",
+          "move": "DIG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM15"
+        },
+        {
+          "item_id": "TM18",
+          "name": "TM18",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM18"
+        },
+        {
+          "item_id": "TM19",
+          "name": "TM19",
+          "move": "SAFEGUARD",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM19"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM23",
+          "name": "TM23",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM23"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM26",
+          "name": "TM26",
+          "move": "SCARYFACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM26"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM34",
+          "name": "TM34",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM34"
+        },
+        {
+          "item_id": "TM38",
+          "name": "TM38",
+          "move": "WILLOWISP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM38"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM40",
+          "name": "TM40",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM40"
+        },
+        {
+          "item_id": "TM41",
+          "name": "TM41",
+          "move": "HELPINGHAND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM41"
+        },
+        {
+          "item_id": "TM66",
+          "name": "TM66",
+          "move": "THUNDERFANG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM66"
+        },
+        {
+          "item_id": "TM67",
+          "name": "TM67",
+          "move": "ICEFANG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM67"
+        },
+        {
+          "item_id": "TM68",
+          "name": "TM68",
+          "move": "FIREFANG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM68"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM79",
+          "name": "TM79",
+          "move": "RETALIATE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM79"
+        },
+        {
+          "item_id": "TM81",
+          "name": "TM81",
+          "move": "BULLDOZE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM81"
+        },
+        {
+          "item_id": "TM85",
+          "name": "TM85",
+          "move": "SNARL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM85"
+        }
+      ]
+    },
+    {
+      "species": "CROQUEVENIN",
+      "name": "Faufile Dard",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 55,
+      "cts": [
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM014",
+          "name": "TM014",
+          "move": "ACROBATICS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM014"
+        },
+        {
+          "item_id": "TM015",
+          "name": "TM015",
+          "move": "STRUGGLEBUG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM015"
+        },
+        {
+          "item_id": "TM018",
+          "name": "TM018",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM018"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM027",
+          "name": "TM027",
+          "move": "AERIALACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM027"
+        },
+        {
+          "item_id": "TM028",
+          "name": "TM028",
+          "move": "BULLDOZE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM028"
+        },
+        {
+          "item_id": "TM036",
+          "name": "TM036",
+          "move": "ROCKTOMB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM036"
+        },
+        {
+          "item_id": "TM043",
+          "name": "TM043",
+          "move": "FLING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM043"
+        },
+        {
+          "item_id": "TM044",
+          "name": "TM044",
+          "move": "DRAGONTAIL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM044"
+        },
+        {
+          "item_id": "TM045",
+          "name": "TM045",
+          "move": "VENOSHOCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM045"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM051",
+          "name": "TM051",
+          "move": "SANDSTORM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM051"
+        },
+        {
+          "item_id": "TM055",
+          "name": "TM055",
+          "move": "DIG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM055"
+        },
+        {
+          "item_id": "TM057",
+          "name": "TM057",
+          "move": "FALSESWIPE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM057"
+        },
+        {
+          "item_id": "TM058",
+          "name": "TM058",
+          "move": "BRICKBREAK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM058"
+        },
+        {
+          "item_id": "TM060",
+          "name": "TM060",
+          "move": "UTURN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM060"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM083",
+          "name": "TM083",
+          "move": "POISONJAB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM083"
+        },
+        {
+          "item_id": "TM084",
+          "name": "TM084",
+          "move": "STOMPINGTANTRUM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM084"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM086",
+          "name": "TM086",
+          "move": "ROCKSLIDE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM086"
+        },
+        {
+          "item_id": "TM087",
+          "name": "TM087",
+          "move": "TAUNT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM087"
+        },
+        {
+          "item_id": "TM088",
+          "name": "TM088",
+          "move": "SWORDSDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM088"
+        },
+        {
+          "item_id": "TM089",
+          "name": "TM089",
+          "move": "BODYPRESS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM089"
+        },
+        {
+          "item_id": "TM090",
+          "name": "TM090",
+          "move": "SPIKES",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM090"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM105",
+          "name": "TM105",
+          "move": "XSCISSOR",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM105"
+        },
+        {
+          "item_id": "TM116",
+          "name": "TM116",
+          "move": "STEALTHROCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM116"
+        },
+        {
+          "item_id": "TM133",
+          "name": "TM133",
+          "move": "EARTHPOWER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM133"
+        },
+        {
+          "item_id": "TM148",
+          "name": "TM148",
+          "move": "SLUDGEBOMB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM148"
+        },
+        {
+          "item_id": "TM149",
+          "name": "TM149",
+          "move": "EARTHQUAKE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM149"
+        },
+        {
+          "item_id": "TM152",
+          "name": "TM152",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM152"
+        },
+        {
+          "item_id": "TM09",
+          "name": "TM09",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM09"
+        },
+        {
+          "item_id": "TM15",
+          "name": "TM15",
+          "move": "DIG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM15"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM22",
+          "name": "TM22",
+          "move": "ROCKSLIDE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM22"
+        },
+        {
+          "item_id": "TM23",
+          "name": "TM23",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM23"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM32",
+          "name": "TM32",
+          "move": "SANDSTORM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM32"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM43",
+          "name": "TM43",
+          "move": "BRICKBREAK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM43"
+        },
+        {
+          "item_id": "TM48",
+          "name": "TM48",
+          "move": "ROCKTOMB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM48"
+        },
+        {
+          "item_id": "TM56",
+          "name": "TM56",
+          "move": "UTURN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM56"
+        },
+        {
+          "item_id": "TM57",
+          "name": "TM57",
+          "move": "PAYBACK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM57"
+        },
+        {
+          "item_id": "TM59",
+          "name": "TM59",
+          "move": "FLING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM59"
+        },
+        {
+          "item_id": "TM74",
+          "name": "TM74",
+          "move": "VENOSHOCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM74"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM78",
+          "name": "TM78",
+          "move": "ACROBATICS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM78"
+        },
+        {
+          "item_id": "TM81",
+          "name": "TM81",
+          "move": "BULLDOZE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM81"
+        },
+        {
+          "item_id": "TM94",
+          "name": "TM94",
+          "move": "FALSESWIPE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM94"
+        },
+        {
+          "item_id": "TM97",
+          "name": "TM97",
+          "move": "BRUTALSWING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM97"
+        },
+        {
+          "item_id": "TM98",
+          "name": "TM98",
+          "move": "STOMPINGTANTRUM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM98"
+        }
+      ]
+    },
+    {
+      "species": "CRETEVELOCE",
+      "name": "Crête Véloce",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 31,
+      "cts": [
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM018",
+          "name": "TM018",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM018"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM027",
+          "name": "TM027",
+          "move": "AERIALACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM027"
+        },
+        {
+          "item_id": "TM032",
+          "name": "TM032",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM032"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM049",
+          "name": "TM049",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM049"
+        },
+        {
+          "item_id": "TM051",
+          "name": "TM051",
+          "move": "SANDSTORM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM051"
+        },
+        {
+          "item_id": "TM055",
+          "name": "TM055",
+          "move": "DIG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM055"
+        },
+        {
+          "item_id": "TM060",
+          "name": "TM060",
+          "move": "UTURN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM060"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM113",
+          "name": "TM113",
+          "move": "TAILWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM113"
+        },
+        {
+          "item_id": "TM150",
+          "name": "TM150",
+          "move": "STONEEDGE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM150"
+        },
+        {
+          "item_id": "TM152",
+          "name": "TM152",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM152"
+        },
+        {
+          "item_id": "TM09",
+          "name": "TM09",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM09"
+        },
+        {
+          "item_id": "TM15",
+          "name": "TM15",
+          "move": "DIG",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM15"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM23",
+          "name": "TM23",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM23"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM30",
+          "name": "TM30",
+          "move": "STEELWING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM30"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM32",
+          "name": "TM32",
+          "move": "SANDSTORM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM32"
+        },
+        {
+          "item_id": "TM34",
+          "name": "TM34",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM34"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM40",
+          "name": "TM40",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM40"
+        },
+        {
+          "item_id": "TM56",
+          "name": "TM56",
+          "move": "UTURN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM56"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM79",
+          "name": "TM79",
+          "move": "RETALIATE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM79"
+        }
+      ]
+    },
+    {
+      "species": "GENOMEDEFER",
+      "name": "Génome-de-fer",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 80,
+      "cts": [
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM011",
+          "name": "TM011",
+          "move": "WATERPULSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM011"
+        },
+        {
+          "item_id": "TM012",
+          "name": "TM012",
+          "move": "LOWKICK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM012"
+        },
+        {
+          "item_id": "TM023",
+          "name": "TM023",
+          "move": "CHARGEBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM023"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM027",
+          "name": "TM027",
+          "move": "AERIALACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM027"
+        },
+        {
+          "item_id": "TM032",
+          "name": "TM032",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM032"
+        },
+        {
+          "item_id": "TM034",
+          "name": "TM034",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM034"
+        },
+        {
+          "item_id": "TM036",
+          "name": "TM036",
+          "move": "ROCKTOMB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM036"
+        },
+        {
+          "item_id": "TM039",
+          "name": "TM039",
+          "move": "LOWSWEEP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM039"
+        },
+        {
+          "item_id": "TM043",
+          "name": "TM043",
+          "move": "FLING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM043"
+        },
+        {
+          "item_id": "TM046",
+          "name": "TM046",
+          "move": "AVALANCHE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM046"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM049",
+          "name": "TM049",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM049"
+        },
+        {
+          "item_id": "TM050",
+          "name": "TM050",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM050"
+        },
+        {
+          "item_id": "TM054",
+          "name": "TM054",
+          "move": "PSYSHOCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM054"
+        },
+        {
+          "item_id": "TM058",
+          "name": "TM058",
+          "move": "BRICKBREAK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM058"
+        },
+        {
+          "item_id": "TM059",
+          "name": "TM059",
+          "move": "ZENHEADBUTT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM059"
+        },
+        {
+          "item_id": "TM067",
+          "name": "TM067",
+          "move": "FIREPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM067"
+        },
+        {
+          "item_id": "TM068",
+          "name": "TM068",
+          "move": "THUNDERPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM068"
+        },
+        {
+          "item_id": "TM069",
+          "name": "TM069",
+          "move": "ICEPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM069"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM073",
+          "name": "TM073",
+          "move": "DRAINPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM073"
+        },
+        {
+          "item_id": "TM074",
+          "name": "TM074",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM074"
+        },
+        {
+          "item_id": "TM075",
+          "name": "TM075",
+          "move": "LIGHTSCREEN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM075"
+        },
+        {
+          "item_id": "TM081",
+          "name": "TM081",
+          "move": "GRASSKNOT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM081"
+        },
+        {
+          "item_id": "TM082",
+          "name": "TM082",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM082"
+        },
+        {
+          "item_id": "TM083",
+          "name": "TM083",
+          "move": "POISONJAB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM083"
+        },
+        {
+          "item_id": "TM084",
+          "name": "TM084",
+          "move": "STOMPINGTANTRUM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM084"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM086",
+          "name": "TM086",
+          "move": "ROCKSLIDE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM086"
+        },
+        {
+          "item_id": "TM087",
+          "name": "TM087",
+          "move": "TAUNT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM087"
+        },
+        {
+          "item_id": "TM093",
+          "name": "TM093",
+          "move": "FLASHCANNON",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM093"
+        },
+        {
+          "item_id": "TM094",
+          "name": "TM094",
+          "move": "DARKPULSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM094"
+        },
+        {
+          "item_id": "TM098",
+          "name": "TM098",
+          "move": "SKILLSWAP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM098"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM109",
+          "name": "TM109",
+          "move": "TRICK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM109"
+        },
+        {
+          "item_id": "TM114",
+          "name": "TM114",
+          "move": "SHADOWBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM114"
+        },
+        {
+          "item_id": "TM116",
+          "name": "TM116",
+          "move": "STEALTHROCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM116"
+        },
+        {
+          "item_id": "TM119",
+          "name": "TM119",
+          "move": "ENERGYBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM119"
+        },
+        {
+          "item_id": "TM120",
+          "name": "TM120",
+          "move": "PSYCHIC",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM120"
+        },
+        {
+          "item_id": "TM126",
+          "name": "TM126",
+          "move": "THUNDERBOLT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM126"
+        },
+        {
+          "item_id": "TM129",
+          "name": "TM129",
+          "move": "CALMMIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM129"
+        },
+        {
+          "item_id": "TM135",
+          "name": "TM135",
+          "move": "ICEBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM135"
+        },
+        {
+          "item_id": "TM152",
+          "name": "TM152",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM152"
+        },
+        {
+          "item_id": "TM158",
+          "name": "TM158",
+          "move": "FOCUSBLAST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM158"
+        },
+        {
+          "item_id": "TM161",
+          "name": "TM161",
+          "move": "TRICKROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM161"
+        },
+        {
+          "item_id": "TM163",
+          "name": "TM163",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM163"
+        },
+        {
+          "item_id": "TM166",
+          "name": "TM166",
+          "move": "THUNDER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM166"
+        },
+        {
+          "item_id": "TM168",
+          "name": "TM168",
+          "move": "SOLARBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM168"
+        },
+        {
+          "item_id": "TM03",
+          "name": "TM03",
+          "move": "FIREPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM03"
+        },
+        {
+          "item_id": "TM04",
+          "name": "TM04",
+          "move": "ICEPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM04"
+        },
+        {
+          "item_id": "TM05",
+          "name": "TM05",
+          "move": "THUNDERPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM05"
+        },
+        {
+          "item_id": "TM08",
+          "name": "TM08",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM08"
+        },
+        {
+          "item_id": "TM09",
+          "name": "TM09",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM09"
+        },
+        {
+          "item_id": "TM11",
+          "name": "TM11",
+          "move": "SOLARBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM11"
+        },
+        {
+          "item_id": "TM14",
+          "name": "TM14",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM14"
+        },
+        {
+          "item_id": "TM17",
+          "name": "TM17",
+          "move": "LIGHTSCREEN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM17"
+        },
+        {
+          "item_id": "TM18",
+          "name": "TM18",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM18"
+        },
+        {
+          "item_id": "TM19",
+          "name": "TM19",
+          "move": "SAFEGUARD",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM19"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM22",
+          "name": "TM22",
+          "move": "ROCKSLIDE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM22"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM27",
+          "name": "TM27",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM27"
+        },
+        {
+          "item_id": "TM33",
+          "name": "TM33",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM33"
+        },
+        {
+          "item_id": "TM34",
+          "name": "TM34",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM34"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM40",
+          "name": "TM40",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM40"
+        },
+        {
+          "item_id": "TM43",
+          "name": "TM43",
+          "move": "BRICKBREAK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM43"
+        },
+        {
+          "item_id": "TM48",
+          "name": "TM48",
+          "move": "ROCKTOMB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM48"
+        },
+        {
+          "item_id": "TM59",
+          "name": "TM59",
+          "move": "FLING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM59"
+        },
+        {
+          "item_id": "TM63",
+          "name": "TM63",
+          "move": "DRAINPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM63"
+        },
+        {
+          "item_id": "TM64",
+          "name": "TM64",
+          "move": "AVALANCHE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM64"
+        },
+        {
+          "item_id": "TM70",
+          "name": "TM70",
+          "move": "TRICKROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM70"
+        },
+        {
+          "item_id": "TM71",
+          "name": "TM71",
+          "move": "WONDERROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM71"
+        },
+        {
+          "item_id": "TM75",
+          "name": "TM75",
+          "move": "LOWSWEEP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM75"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM97",
+          "name": "TM97",
+          "move": "BRUTALSWING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM97"
+        },
+        {
+          "item_id": "TM98",
+          "name": "TM98",
+          "move": "STOMPINGTANTRUM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM98"
+        }
+      ]
+    },
+    {
+      "species": "FORGE",
+      "name": "Forge-de-fer",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 44,
+      "cts": [
+        {
+          "item_id": "TM004",
+          "name": "TM004",
+          "move": "AGILITY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM004"
+        },
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM018",
+          "name": "TM018",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM018"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM027",
+          "name": "TM027",
+          "move": "AERIALACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM027"
+        },
+        {
+          "item_id": "TM032",
+          "name": "TM032",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM032"
+        },
+        {
+          "item_id": "TM034",
+          "name": "TM034",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM034"
+        },
+        {
+          "item_id": "TM040",
+          "name": "TM040",
+          "move": "AIRCUTTER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM040"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM049",
+          "name": "TM049",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM049"
+        },
+        {
+          "item_id": "TM051",
+          "name": "TM051",
+          "move": "SANDSTORM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM051"
+        },
+        {
+          "item_id": "TM065",
+          "name": "TM065",
+          "move": "AIRSLASH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM065"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM087",
+          "name": "TM087",
+          "move": "TAUNT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM087"
+        },
+        {
+          "item_id": "TM089",
+          "name": "TM089",
+          "move": "BODYPRESS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM089"
+        },
+        {
+          "item_id": "TM090",
+          "name": "TM090",
+          "move": "SPIKES",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM090"
+        },
+        {
+          "item_id": "TM093",
+          "name": "TM093",
+          "move": "FLASHCANNON",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM093"
+        },
+        {
+          "item_id": "TM097",
+          "name": "TM097",
+          "move": "FLY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM097"
+        },
+        {
+          "item_id": "TM099",
+          "name": "TM099",
+          "move": "IRONHEAD",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM099"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM104",
+          "name": "TM104",
+          "move": "IRONDEFENSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM104"
+        },
+        {
+          "item_id": "TM105",
+          "name": "TM105",
+          "move": "XSCISSOR",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM105"
+        },
+        {
+          "item_id": "TM113",
+          "name": "TM113",
+          "move": "TAILWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM113"
+        },
+        {
+          "item_id": "TM116",
+          "name": "TM116",
+          "move": "STEALTHROCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM116"
+        },
+        {
+          "item_id": "TM164",
+          "name": "TM164",
+          "move": "BRAVEBIRD",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM164"
+        },
+        {
+          "item_id": "TM170",
+          "name": "TM170",
+          "move": "STEELBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM170"
+        },
+        {
+          "item_id": "TM06",
+          "name": "TM06",
+          "move": "FLY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM06"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM23",
+          "name": "TM23",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM23"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM27",
+          "name": "TM27",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM27"
+        },
+        {
+          "item_id": "TM30",
+          "name": "TM30",
+          "move": "STEELWING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM30"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM32",
+          "name": "TM32",
+          "move": "SANDSTORM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM32"
+        },
+        {
+          "item_id": "TM34",
+          "name": "TM34",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM34"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM40",
+          "name": "TM40",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM40"
+        },
+        {
+          "item_id": "TM49",
+          "name": "TM49",
+          "move": "SANDTOMB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM49"
+        },
+        {
+          "item_id": "TM57",
+          "name": "TM57",
+          "move": "PAYBACK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM57"
+        },
+        {
+          "item_id": "TM61",
+          "name": "TM61",
+          "move": "GUARDSWAP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM61"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM95",
+          "name": "TM95",
+          "move": "AIRSLASH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM95"
+        }
+      ]
+    },
+    {
+      "species": "FAUXDEFER",
+      "name": "Faux-de-fer",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 77,
+      "cts": [
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM011",
+          "name": "TM011",
+          "move": "WATERPULSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM011"
+        },
+        {
+          "item_id": "TM018",
+          "name": "TM018",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM018"
+        },
+        {
+          "item_id": "TM023",
+          "name": "TM023",
+          "move": "CHARGEBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM023"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM027",
+          "name": "TM027",
+          "move": "AERIALACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM027"
+        },
+        {
+          "item_id": "TM029",
+          "name": "TM029",
+          "move": "HEX",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM029"
+        },
+        {
+          "item_id": "TM030",
+          "name": "TM030",
+          "move": "SNARL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM030"
+        },
+        {
+          "item_id": "TM032",
+          "name": "TM032",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM032"
+        },
+        {
+          "item_id": "TM034",
+          "name": "TM034",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM034"
+        },
+        {
+          "item_id": "TM036",
+          "name": "TM036",
+          "move": "ROCKTOMB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM036"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM049",
+          "name": "TM049",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM049"
+        },
+        {
+          "item_id": "TM050",
+          "name": "TM050",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM050"
+        },
+        {
+          "item_id": "TM051",
+          "name": "TM051",
+          "move": "SANDSTORM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM051"
+        },
+        {
+          "item_id": "TM057",
+          "name": "TM057",
+          "move": "FALSESWIPE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM057"
+        },
+        {
+          "item_id": "TM059",
+          "name": "TM059",
+          "move": "ZENHEADBUTT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM059"
+        },
+        {
+          "item_id": "TM061",
+          "name": "TM061",
+          "move": "SHADOWCLAW",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM061"
+        },
+        {
+          "item_id": "TM062",
+          "name": "TM062",
+          "move": "FOULPLAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM062"
+        },
+        {
+          "item_id": "TM065",
+          "name": "TM065",
+          "move": "AIRSLASH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM065"
+        },
+        {
+          "item_id": "TM066",
+          "name": "TM066",
+          "move": "BODYSLAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM066"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM078",
+          "name": "TM078",
+          "move": "DRAGONCLAW",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM078"
+        },
+        {
+          "item_id": "TM082",
+          "name": "TM082",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM082"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM086",
+          "name": "TM086",
+          "move": "ROCKSLIDE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM086"
+        },
+        {
+          "item_id": "TM087",
+          "name": "TM087",
+          "move": "TAUNT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM087"
+        },
+        {
+          "item_id": "TM088",
+          "name": "TM088",
+          "move": "SWORDSDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM088"
+        },
+        {
+          "item_id": "TM094",
+          "name": "TM094",
+          "move": "DARKPULSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM094"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM105",
+          "name": "TM105",
+          "move": "XSCISSOR",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM105"
+        },
+        {
+          "item_id": "TM107",
+          "name": "TM107",
+          "move": "WILLOWISP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM107"
+        },
+        {
+          "item_id": "TM114",
+          "name": "TM114",
+          "move": "SHADOWBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM114"
+        },
+        {
+          "item_id": "TM125",
+          "name": "TM125",
+          "move": "FLAMETHROWER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM125"
+        },
+        {
+          "item_id": "TM126",
+          "name": "TM126",
+          "move": "THUNDERBOLT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM126"
+        },
+        {
+          "item_id": "TM127",
+          "name": "TM127",
+          "move": "PLAYROUGH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM127"
+        },
+        {
+          "item_id": "TM129",
+          "name": "TM129",
+          "move": "CALMMIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM129"
+        },
+        {
+          "item_id": "TM132",
+          "name": "TM132",
+          "move": "BATONPASS",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM132"
+        },
+        {
+          "item_id": "TM135",
+          "name": "TM135",
+          "move": "ICEBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM135"
+        },
+        {
+          "item_id": "TM141",
+          "name": "TM141",
+          "move": "FIREBLAST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM141"
+        },
+        {
+          "item_id": "TM143",
+          "name": "TM143",
+          "move": "BLIZZARD",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM143"
+        },
+        {
+          "item_id": "TM150",
+          "name": "TM150",
+          "move": "STONEEDGE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM150"
+        },
+        {
+          "item_id": "TM152",
+          "name": "TM152",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM152"
+        },
+        {
+          "item_id": "TM163",
+          "name": "TM163",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM163"
+        },
+        {
+          "item_id": "TM166",
+          "name": "TM166",
+          "move": "THUNDER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM166"
+        },
+        {
+          "item_id": "TM167",
+          "name": "TM167",
+          "move": "CLOSECOMBAT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM167"
+        },
+        {
+          "item_id": "TM08",
+          "name": "TM08",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM08"
+        },
+        {
+          "item_id": "TM09",
+          "name": "TM09",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM09"
+        },
+        {
+          "item_id": "TM14",
+          "name": "TM14",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM14"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM22",
+          "name": "TM22",
+          "move": "ROCKSLIDE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM22"
+        },
+        {
+          "item_id": "TM23",
+          "name": "TM23",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM23"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM27",
+          "name": "TM27",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM27"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM32",
+          "name": "TM32",
+          "move": "SANDSTORM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM32"
+        },
+        {
+          "item_id": "TM33",
+          "name": "TM33",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM33"
+        },
+        {
+          "item_id": "TM34",
+          "name": "TM34",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM34"
+        },
+        {
+          "item_id": "TM35",
+          "name": "TM35",
+          "move": "HAIL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM35"
+        },
+        {
+          "item_id": "TM38",
+          "name": "TM38",
+          "move": "WILLOWISP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM38"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM40",
+          "name": "TM40",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM40"
+        },
+        {
+          "item_id": "TM48",
+          "name": "TM48",
+          "move": "ROCKTOMB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM48"
+        },
+        {
+          "item_id": "TM52",
+          "name": "TM52",
+          "move": "BOUNCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM52"
+        },
+        {
+          "item_id": "TM57",
+          "name": "TM57",
+          "move": "PAYBACK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM57"
+        },
+        {
+          "item_id": "TM58",
+          "name": "TM58",
+          "move": "ASSURANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM58"
+        },
+        {
+          "item_id": "TM65",
+          "name": "TM65",
+          "move": "SHADOWCLAW",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM65"
+        },
+        {
+          "item_id": "TM69",
+          "name": "TM69",
+          "move": "PSYCHOCUT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM69"
+        },
+        {
+          "item_id": "TM73",
+          "name": "TM73",
+          "move": "CROSSPOISON",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM73"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM77",
+          "name": "TM77",
+          "move": "HEX",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM77"
+        },
+        {
+          "item_id": "TM79",
+          "name": "TM79",
+          "move": "RETALIATE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM79"
+        },
+        {
+          "item_id": "TM85",
+          "name": "TM85",
+          "move": "SNARL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM85"
+        },
+        {
+          "item_id": "TM94",
+          "name": "TM94",
+          "move": "FALSESWIPE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM94"
+        },
+        {
+          "item_id": "TM95",
+          "name": "TM95",
+          "move": "AIRSLASH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM95"
+        },
+        {
+          "item_id": "TM97",
+          "name": "TM97",
+          "move": "BRUTALSWING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM97"
+        }
+      ]
+    },
+    {
+      "species": "PLASMADEFER",
+      "name": "Plasma-de-fer",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 64,
+      "cts": [
+        {
+          "item_id": "TM006",
+          "name": "TM006",
+          "move": "SCARYFACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM006"
+        },
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM018",
+          "name": "TM018",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM018"
+        },
+        {
+          "item_id": "TM023",
+          "name": "TM023",
+          "move": "CHARGEBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM023"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM029",
+          "name": "TM029",
+          "move": "HEX",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM029"
+        },
+        {
+          "item_id": "TM034",
+          "name": "TM034",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM034"
+        },
+        {
+          "item_id": "TM043",
+          "name": "TM043",
+          "move": "FLING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM043"
+        },
+        {
+          "item_id": "TM045",
+          "name": "TM045",
+          "move": "VENOSHOCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM045"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM049",
+          "name": "TM049",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM049"
+        },
+        {
+          "item_id": "TM050",
+          "name": "TM050",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM050"
+        },
+        {
+          "item_id": "TM062",
+          "name": "TM062",
+          "move": "FOULPLAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM062"
+        },
+        {
+          "item_id": "TM067",
+          "name": "TM067",
+          "move": "FIREPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM067"
+        },
+        {
+          "item_id": "TM068",
+          "name": "TM068",
+          "move": "THUNDERPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM068"
+        },
+        {
+          "item_id": "TM069",
+          "name": "TM069",
+          "move": "ICEPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM069"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM072",
+          "name": "TM072",
+          "move": "ELECTROBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM072"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM087",
+          "name": "TM087",
+          "move": "TAUNT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM087"
+        },
+        {
+          "item_id": "TM092",
+          "name": "TM092",
+          "move": "IMPRISON",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM092"
+        },
+        {
+          "item_id": "TM094",
+          "name": "TM094",
+          "move": "DARKPULSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM094"
+        },
+        {
+          "item_id": "TM098",
+          "name": "TM098",
+          "move": "SKILLSWAP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM098"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM107",
+          "name": "TM107",
+          "move": "WILLOWISP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM107"
+        },
+        {
+          "item_id": "TM109",
+          "name": "TM109",
+          "move": "TRICK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM109"
+        },
+        {
+          "item_id": "TM111",
+          "name": "TM111",
+          "move": "GIGADRAIN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM111"
+        },
+        {
+          "item_id": "TM114",
+          "name": "TM114",
+          "move": "SHADOWBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM114"
+        },
+        {
+          "item_id": "TM119",
+          "name": "TM119",
+          "move": "ENERGYBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM119"
+        },
+        {
+          "item_id": "TM120",
+          "name": "TM120",
+          "move": "PSYCHIC",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM120"
+        },
+        {
+          "item_id": "TM122",
+          "name": "TM122",
+          "move": "ENCORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM122"
+        },
+        {
+          "item_id": "TM126",
+          "name": "TM126",
+          "move": "THUNDERBOLT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM126"
+        },
+        {
+          "item_id": "TM140",
+          "name": "TM140",
+          "move": "NASTYPLOT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM140"
+        },
+        {
+          "item_id": "TM148",
+          "name": "TM148",
+          "move": "SLUDGEBOMB",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM148"
+        },
+        {
+          "item_id": "TM151",
+          "name": "TM151",
+          "move": "PHANTOMFORCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM151"
+        },
+        {
+          "item_id": "TM161",
+          "name": "TM161",
+          "move": "TRICKROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM161"
+        },
+        {
+          "item_id": "TM163",
+          "name": "TM163",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM163"
+        },
+        {
+          "item_id": "TM166",
+          "name": "TM166",
+          "move": "THUNDER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM166"
+        },
+        {
+          "item_id": "TM03",
+          "name": "TM03",
+          "move": "FIREPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM03"
+        },
+        {
+          "item_id": "TM04",
+          "name": "TM04",
+          "move": "ICEPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM04"
+        },
+        {
+          "item_id": "TM05",
+          "name": "TM05",
+          "move": "THUNDERPUNCH",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM05"
+        },
+        {
+          "item_id": "TM08",
+          "name": "TM08",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM08"
+        },
+        {
+          "item_id": "TM20",
+          "name": "TM20",
+          "move": "SELFDESTRUCT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM20"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM23",
+          "name": "TM23",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM23"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM26",
+          "name": "TM26",
+          "move": "SCARYFACE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM26"
+        },
+        {
+          "item_id": "TM27",
+          "name": "TM27",
+          "move": "ICYWIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM27"
+        },
+        {
+          "item_id": "TM28",
+          "name": "TM28",
+          "move": "GIGADRAIN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM28"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM33",
+          "name": "TM33",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM33"
+        },
+        {
+          "item_id": "TM34",
+          "name": "TM34",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM34"
+        },
+        {
+          "item_id": "TM38",
+          "name": "TM38",
+          "move": "WILLOWISP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM38"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM44",
+          "name": "TM44",
+          "move": "IMPRISON",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM44"
+        },
+        {
+          "item_id": "TM57",
+          "name": "TM57",
+          "move": "PAYBACK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM57"
+        },
+        {
+          "item_id": "TM59",
+          "name": "TM59",
+          "move": "FLING",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM59"
+        },
+        {
+          "item_id": "TM70",
+          "name": "TM70",
+          "move": "TRICKROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM70"
+        },
+        {
+          "item_id": "TM71",
+          "name": "TM71",
+          "move": "WONDERROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM71"
+        },
+        {
+          "item_id": "TM74",
+          "name": "TM74",
+          "move": "VENOSHOCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM74"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM77",
+          "name": "TM77",
+          "move": "HEX",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM77"
+        },
+        {
+          "item_id": "TM86",
+          "name": "TM86",
+          "move": "PHANTOMFORCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM86"
+        }
+      ]
+    },
+    {
+      "species": "IRONASSAULT",
+      "name": "Assaut-de-fer",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 51,
+      "cts": [
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM018",
+          "name": "TM018",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM018"
+        },
+        {
+          "item_id": "TM023",
+          "name": "TM023",
+          "move": "CHARGEBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM023"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM028",
+          "name": "TM028",
+          "move": "BULLDOZE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM028"
+        },
+        {
+          "item_id": "TM032",
+          "name": "TM032",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM032"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM049",
+          "name": "TM049",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM049"
+        },
+        {
+          "item_id": "TM050",
+          "name": "TM050",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM050"
+        },
+        {
+          "item_id": "TM054",
+          "name": "TM054",
+          "move": "PSYSHOCK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM054"
+        },
+        {
+          "item_id": "TM059",
+          "name": "TM059",
+          "move": "ZENHEADBUTT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM059"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM074",
+          "name": "TM074",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM074"
+        },
+        {
+          "item_id": "TM075",
+          "name": "TM075",
+          "move": "LIGHTSCREEN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM075"
+        },
+        {
+          "item_id": "TM082",
+          "name": "TM082",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM082"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM093",
+          "name": "TM093",
+          "move": "FLASHCANNON",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM093"
+        },
+        {
+          "item_id": "TM098",
+          "name": "TM098",
+          "move": "SKILLSWAP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM098"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM114",
+          "name": "TM114",
+          "move": "SHADOWBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM114"
+        },
+        {
+          "item_id": "TM119",
+          "name": "TM119",
+          "move": "ENERGYBALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM119"
+        },
+        {
+          "item_id": "TM120",
+          "name": "TM120",
+          "move": "PSYCHIC",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM120"
+        },
+        {
+          "item_id": "TM126",
+          "name": "TM126",
+          "move": "THUNDERBOLT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM126"
+        },
+        {
+          "item_id": "TM129",
+          "name": "TM129",
+          "move": "CALMMIND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM129"
+        },
+        {
+          "item_id": "TM147",
+          "name": "TM147",
+          "move": "WILDCHARGE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM147"
+        },
+        {
+          "item_id": "TM149",
+          "name": "TM149",
+          "move": "EARTHQUAKE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM149"
+        },
+        {
+          "item_id": "TM152",
+          "name": "TM152",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM152"
+        },
+        {
+          "item_id": "TM158",
+          "name": "TM158",
+          "move": "FOCUSBLAST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM158"
+        },
+        {
+          "item_id": "TM161",
+          "name": "TM161",
+          "move": "TRICKROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM161"
+        },
+        {
+          "item_id": "TM166",
+          "name": "TM166",
+          "move": "THUNDER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM166"
+        },
+        {
+          "item_id": "TM168",
+          "name": "TM168",
+          "move": "SOLARBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM168"
+        },
+        {
+          "item_id": "TM09",
+          "name": "TM09",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM09"
+        },
+        {
+          "item_id": "TM11",
+          "name": "TM11",
+          "move": "SOLARBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM11"
+        },
+        {
+          "item_id": "TM14",
+          "name": "TM14",
+          "move": "THUNDERWAVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM14"
+        },
+        {
+          "item_id": "TM17",
+          "name": "TM17",
+          "move": "LIGHTSCREEN",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM17"
+        },
+        {
+          "item_id": "TM18",
+          "name": "TM18",
+          "move": "REFLECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM18"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM23",
+          "name": "TM23",
+          "move": "THIEF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM23"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM33",
+          "name": "TM33",
+          "move": "RAINDANCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM33"
+        },
+        {
+          "item_id": "TM34",
+          "name": "TM34",
+          "move": "SUNNYDAY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM34"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM40",
+          "name": "TM40",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM40"
+        },
+        {
+          "item_id": "TM52",
+          "name": "TM52",
+          "move": "BOUNCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM52"
+        },
+        {
+          "item_id": "TM70",
+          "name": "TM70",
+          "move": "TRICKROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM70"
+        },
+        {
+          "item_id": "TM72",
+          "name": "TM72",
+          "move": "MAGICROOM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM72"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM79",
+          "name": "TM79",
+          "move": "RETALIATE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM79"
+        },
+        {
+          "item_id": "TM81",
+          "name": "TM81",
+          "move": "BULLDOZE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM81"
+        }
+      ]
+    },
+    {
+      "species": "IRONSNIPER",
+      "name": "Canon-de-fer",
+      "source": "Re:Union DX items.dat TM item move + species.dat tutor_moves compatibility",
+      "ct_count": 38,
+      "cts": [
+        {
+          "item_id": "TM004",
+          "name": "TM004",
+          "move": "AGILITY",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM004"
+        },
+        {
+          "item_id": "TM007",
+          "name": "TM007",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM007"
+        },
+        {
+          "item_id": "TM011",
+          "name": "TM011",
+          "move": "WATERPULSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM011"
+        },
+        {
+          "item_id": "TM025",
+          "name": "TM025",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM025"
+        },
+        {
+          "item_id": "TM032",
+          "name": "TM032",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM032"
+        },
+        {
+          "item_id": "TM047",
+          "name": "TM047",
+          "move": "ENDURE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM047"
+        },
+        {
+          "item_id": "TM070",
+          "name": "TM070",
+          "move": "SLEEPTALK",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM070"
+        },
+        {
+          "item_id": "TM077",
+          "name": "TM077",
+          "move": "WATERFALL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM077"
+        },
+        {
+          "item_id": "TM085",
+          "name": "TM085",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM085"
+        },
+        {
+          "item_id": "TM093",
+          "name": "TM093",
+          "move": "FLASHCANNON",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM093"
+        },
+        {
+          "item_id": "TM099",
+          "name": "TM099",
+          "move": "IRONHEAD",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM099"
+        },
+        {
+          "item_id": "TM102",
+          "name": "TM102",
+          "move": "GUNKSHOT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM102"
+        },
+        {
+          "item_id": "TM103",
+          "name": "TM103",
+          "move": "SUBSTITUTE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM103"
+        },
+        {
+          "item_id": "TM110",
+          "name": "TM110",
+          "move": "LIQUIDATION",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM110"
+        },
+        {
+          "item_id": "TM115",
+          "name": "TM115",
+          "move": "DRAGONPULSE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM115"
+        },
+        {
+          "item_id": "TM123",
+          "name": "TM123",
+          "move": "SURF",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM123"
+        },
+        {
+          "item_id": "TM125",
+          "name": "TM125",
+          "move": "FLAMETHROWER",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM125"
+        },
+        {
+          "item_id": "TM135",
+          "name": "TM135",
+          "move": "ICEBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM135"
+        },
+        {
+          "item_id": "TM142",
+          "name": "TM142",
+          "move": "HYDROPUMP",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM142"
+        },
+        {
+          "item_id": "TM152",
+          "name": "TM152",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM152"
+        },
+        {
+          "item_id": "TM160",
+          "name": "TM160",
+          "move": "HURRICANE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM160"
+        },
+        {
+          "item_id": "TM163",
+          "name": "TM163",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM163"
+        },
+        {
+          "item_id": "TM169",
+          "name": "TM169",
+          "move": "DRACOMETEOR",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM169"
+        },
+        {
+          "item_id": "TM08",
+          "name": "TM08",
+          "move": "HYPERBEAM",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM08"
+        },
+        {
+          "item_id": "TM09",
+          "name": "TM09",
+          "move": "GIGAIMPACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM09"
+        },
+        {
+          "item_id": "TM21",
+          "name": "TM21",
+          "move": "REST",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM21"
+        },
+        {
+          "item_id": "TM24",
+          "name": "TM24",
+          "move": "SNORE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM24"
+        },
+        {
+          "item_id": "TM25",
+          "name": "TM25",
+          "move": "PROTECT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM25"
+        },
+        {
+          "item_id": "TM31",
+          "name": "TM31",
+          "move": "ATTRACT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM31"
+        },
+        {
+          "item_id": "TM35",
+          "name": "TM35",
+          "move": "HAIL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM35"
+        },
+        {
+          "item_id": "TM36",
+          "name": "TM36",
+          "move": "WHIRLPOOL",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM36"
+        },
+        {
+          "item_id": "TM39",
+          "name": "TM39",
+          "move": "FACADE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM39"
+        },
+        {
+          "item_id": "TM40",
+          "name": "TM40",
+          "move": "SWIFT",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM40"
+        },
+        {
+          "item_id": "TM45",
+          "name": "TM45",
+          "move": "DIVE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM45"
+        },
+        {
+          "item_id": "TM52",
+          "name": "TM52",
+          "move": "BOUNCE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM52"
+        },
+        {
+          "item_id": "TM55",
+          "name": "TM55",
+          "move": "BRINE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM55"
+        },
+        {
+          "item_id": "TM76",
+          "name": "TM76",
+          "move": "ROUND",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM76"
+        },
+        {
+          "item_id": "TM99",
+          "name": "TM99",
+          "move": "BREAKINGSWIPE",
+          "source_path": "assets/reunion-dx/data/source/items.dat.TM99"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Pokémon Z CT numbers and moves come from INVENTAIRE_CT_POKEMON_Z.json and the PBS compatibility lists.",
+    "Re:Union DX CT items are joined by their exact TM item ID and move field from items.dat against each species tutor_moves list in species.dat. Both legacy TMxx and numbered TMxxx identifiers are preserved where present; duplicates are not silently collapsed.",
+    "Compatibility indicates learnability by item in the source data, not that the CT item is already implemented in Pokémon Sunset Arise.",
+    "Gigantamax is excluded."
+  ]
+}
