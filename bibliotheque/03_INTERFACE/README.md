@@ -100,3 +100,9 @@ Les inventaires Galar et Royal consignent les contrôles de SHA, les exclusions 
 Le staging `assets/reunion-dx/staging/06_INTERFACE/Graphics/` contient 634 fichiers. Le miroir de bibliothèque en couvre 609 aux mêmes chemins ; 12 autres chemins sont des alias binaires déjà présents dans les rubriques Pokémon, Personnages ou Objets. Les **13 chemins réellement absents** ont été ajoutés sous `fichiers/reunion-dx/Graphics/Pictures/VPM/` (12 blobs uniques, car les deux variantes de fermeture partagent le même contenu).
 
 Le détail des 13 ajouts et des 12 alias est conservé dans [REUNION_DX_INTERFACE_MISSING_MENU_ASSETS_IMPORT_MANIFEST.json](REUNION_DX_INTERFACE_MISSING_MENU_ASSETS_IMPORT_MANIFEST.json). Le dossier `poke_updater` du staging n'est pas importé : il contient des éléments de mise à jour logicielle, pas des ressources graphiques.
+
+## MODTS — Overlays Re:Union DX
+
+Deux images de la source `assets/reunion-dx/library/Graphics/MODTS/Overlays/` manquaient au classement physique : `pokemon.png` et `pokemonOverlay.png`. Elles ont été ajoutées dans `fichiers/reunion-dx/Graphics/MODTS/Overlays/` sans modification.
+
+- [Manifeste d'import et SHA Git](REUNION_DX_MODTS_OVERLAYS_IMPORT_MANIFEST.json).
