@@ -2,7 +2,8 @@
 
 - Pokémon Z : **17/17 fiches produites**
 - Paradoxes Re:Union DX : **11/11 fiches produites**
-- Entrées Re:Union classées Jubilee et conservées séparément : **11**
+- Créations originales du manifeste Re:Union classées Jubilee : **10/10**
+- Entrées non candidates également étiquetées Jubilee dans la source : **1**
 - Gigamax : **exclu**
 - Métadonnées capture/croissance/élevage/EV/Pokédex : **28/28 espèces complètes dans les sources**
 - Origines évolutives Pokémon Z documentées : **16/17**
@@ -60,7 +61,10 @@
 | EXPX24 | EXP-X24 | FIRE/WATER | oui | 2 | EXPX24 | 4 | extracted |
 | IRONFAREWELL | Éclat-de-fer | FAIRY/ELECTRIC | oui | 2 | IRONFAREWELL | 4 | extracted |
 | RONGEFUREUR | Ronge Fureur | NORMAL/GROUND | oui | 2 | RONGEFUREUR | 4 | extracted |
-| TOGEKISS | Togekiss | FAIRY/FLYING | oui | 3 | TOGEKISS | 30 | extracted |
+
+> Ces dix entrées proviennent du champ `additional_original_species` du manifeste graphique Re:Union. Les autres entrées de catégorie Jubilee sont exclues de cette liste de créations candidates et restent consignées séparément dans le JSON.
+
+- Entrées de catégorie Jubilee non candidates : TOGEKISS
 
 > Ces entrées restent un lot de revue : leur présence dans la catégorie source Jubilee ne suffit pas à les sélectionner comme espèces/formes jouables de Sunset Arise.
 
