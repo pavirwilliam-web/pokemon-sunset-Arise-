@@ -566,3 +566,21 @@ La planche a été ouverte : atlas vertical dense de sprites extérieurs, avec f
 Les deux planches ont été ouvertes : atlas verticaux denses de sprites d'extérieur, avec objets, constructions/mobilier, décorations, végétation et quelques éléments visuellement glacés/colorés. La taille d'aperçu ne permet pas de confirmer les espèces d'arbres, buissons ou rochers, ni l'identité/différence exacte des sprites entre planches. `ExteriorInvierno3.png` et `ExteriorInvierno4.png` restent à inspecter individuellement.
 
 **Limite importante :** ces inspections confirment la nature composite des planches et leur famille saisonnière, pas un inventaire détaillé de chaque décoration. Aucun décompte d'arbres automnaux ou enneigés n'est donc ajouté à ce stade. Les originaux restent dans leurs chemins source.
+
+
+## Fin du premier passage visuel — familles Otono et Invierno
+
+### Automnal
+Les planches `ExteriorOtono2.png` et `ExteriorOtono3.png` ont été ouvertes. Avec `ExteriorOtono.png`, les trois sources de la famille Otono ont donc été inspectées. Elles sont des atlas composites d'extérieur : constructions/mobilier, objets, décorations et végétation, avec des variantes de palette et de décor. Certaines formes végétales ont des tons plus chauds, mais l'aperçu ne permet pas d'identifier sûrement chaque arbre automnal ni de compter les sprites. L'extraction par zones reste nécessaire.
+
+### Hivernal
+Les planches `ExteriorInvierno3.png` et `ExteriorInvierno4.png` ont été ouvertes. Avec `ExteriorInvierno.png` et `ExteriorInvierno2.png`, les quatre sources de la famille Invierno ont maintenant toutes été inspectées au premier passage. Elles sont des atlas composites de constructions/mobilier, objets, décorations et végétation. Plusieurs familles d'éléments semblent proches d'une planche à l'autre, mais aucun doublon binaire/visuel exact n'est affirmé. L'identification de chaque arbre, buisson ou objet enneigé nécessite des vues agrandies.
+
+### Bilan de cette étape
+- 3/3 planches Otono ouvertes.
+- 4/4 planches Invierno ouvertes.
+- Premier passage visuel terminé pour ces deux familles, mais pas encore inventaire sprite par sprite.
+- Aucun décompte d'arbres automnaux ou enneigés, aucune déduplication et aucune extraction individuelle ne sont revendiqués.
+- Les originaux restent inchangés dans `assets/pokemon-z/world/Tilesets/` ; seuls les index documentaires ont été enrichis.
+
+**Étape suivante :** procéder à une extraction/lecture agrandie par zones des planches saisonnières, puis comparer les variantes avant de créer des références d'objets individuels. Ensuite reprendre les planches des biomes montagne, jungle et désert pour chercher les éléments spécifiques manquants.
