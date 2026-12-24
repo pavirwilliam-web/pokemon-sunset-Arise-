@@ -260,3 +260,31 @@ Les noms ci-dessous proviennent de `MapInfos.rxdata`. Les IDs de tileset provien
 | 130 | EstaciÃ³n de Servicio | 6 | `ExteriorVerano2.png` |
 
 L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certijo ». Les autres cartes de ce lot utilisent les atlas indiqués dans le tableau.
+
+
+## Extension du relevé — cartes 131 à 150
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 131 | Cueva Grisalla | 2 | `InteriorZ1.png` |
+| 132 | Hospicio Caduco | 3 | `Cueva1.png` |
+| 133 | Escena Manifestacion | 8 | `ExteriorVerano3.png` |
+| 134 | Casa | 2 | `InteriorZ1.png` |
+| 135 | Centro PokÃ©mon | 7 | `InteriorZ2.png` |
+| 136 | Escena 3 | 3 | `Cueva1.png` |
+| 137 | Batalla de Kalos Este | 13 | `ExteriorPrimavera2.png` |
+| 138 | El Arma Definitiva | 13 | `ExteriorPrimavera2.png` |
+| 139 | Ciudad Grisalla | 13 | `ExteriorPrimavera2.png` |
+| 140 | Ciudad Grisalla | 13 | `ExteriorPrimavera2.png` |
+| 141 | Hospicio Caduco | 13 | `ExteriorPrimavera2.png` |
+| 142 | Escena Caldero | 2 | `InteriorZ1.png` |
+| 143 | Biblioteca Yantra | 12 | `InteriorZ4.png` |
+| 144 | Casa | 12 | `InteriorZ4.png` |
+| 145 | Palacio Luminalia | 12 | `InteriorZ4.png` |
+| 146 | Balneario Oculto | 13 | `ExteriorPrimavera2.png` |
+| 147 | El Arma Definitiva | 13 | `ExteriorPrimavera2.png` |
+| 148 | Centro PokÃ©mon | 13 | `ExteriorPrimavera2.png` |
+| 149 | BastiÃ³n PokÃ©mon | 12 | `InteriorZ4.png` |
+| 150 | Escena | 12 | `InteriorZ4.png` |
+
+**Vérification complémentaire des IDs :** la table `Tilesets.rxdata` confirme l'ID 12 = `InteriorZ4.png` et l'ID 13 = `ExteriorPrimavera2.png`. Les noms de cartes sont reproduits tels qu'extraits de `MapInfos.rxdata`, y compris les séquences d'encodage altérées déjà présentes dans la source.
