@@ -3,6 +3,7 @@
     "pbs_id": 899,
     "internal_name": "CEFIREON",
     "compatible_tm_count": 20,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM04",
@@ -90,6 +91,7 @@
     "pbs_id": 900,
     "internal_name": "MAIDIBLE",
     "compatible_tm_count": 34,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM04",
@@ -233,6 +235,7 @@
     "pbs_id": 901,
     "internal_name": "ZIPPECTRE",
     "compatible_tm_count": 19,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM04",
@@ -316,6 +319,7 @@
     "pbs_id": 902,
     "internal_name": "SOUNDOW",
     "compatible_tm_count": 18,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM04",
@@ -395,6 +399,7 @@
     "pbs_id": 996,
     "internal_name": "CHERRILIER",
     "compatible_tm_count": 24,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM03",
@@ -498,6 +503,7 @@
     "pbs_id": 997,
     "internal_name": "ROYALEON",
     "compatible_tm_count": 22,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM03",
@@ -593,6 +599,7 @@
     "pbs_id": 998,
     "internal_name": "GOURMAUS",
     "compatible_tm_count": 31,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM06",
@@ -724,6 +731,7 @@
     "pbs_id": 1007,
     "internal_name": "HALCOMBATE",
     "compatible_tm_count": 39,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM06",
@@ -887,6 +895,7 @@
     "pbs_id": 1008,
     "internal_name": "SERDUPLA",
     "compatible_tm_count": 30,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM05",
@@ -1014,6 +1023,7 @@
     "pbs_id": 1009,
     "internal_name": "ZANGHOUL",
     "compatible_tm_count": 35,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM08",
@@ -1161,6 +1171,7 @@
     "pbs_id": 1010,
     "internal_name": "FREYJYNX",
     "compatible_tm_count": 35,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM01",
@@ -1308,6 +1319,7 @@
     "pbs_id": 1011,
     "internal_name": "FOBETO",
     "compatible_tm_count": 33,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM03",
@@ -1447,6 +1459,7 @@
     "pbs_id": 1012,
     "internal_name": "CONSTELLAR",
     "compatible_tm_count": 41,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM03",
@@ -1618,6 +1631,7 @@
     "pbs_id": 1013,
     "internal_name": "LUVOURNE",
     "compatible_tm_count": 27,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM01",
@@ -1733,6 +1747,7 @@
     "pbs_id": 1014,
     "internal_name": "MAROLIER",
     "compatible_tm_count": 29,
+    "compatibility_source_status": "PBS_COMPATIBILITY_ENTRIES_FOUND",
     "compatible_tms": [
       {
         "tm": "TM06",
@@ -1856,12 +1871,14 @@
     "pbs_id": 1015,
     "internal_name": "SUDRASIL",
     "compatible_tm_count": 0,
+    "compatibility_source_status": "NO_COMPATIBILITY_ENTRY_IN_tm.txt",
     "compatible_tms": []
   },
   {
     "pbs_id": 1018,
     "internal_name": "AURETOSK",
     "compatible_tm_count": 0,
+    "compatibility_source_status": "NO_COMPATIBILITY_ENTRY_IN_tm.txt",
     "compatible_tms": []
   }
 ]
