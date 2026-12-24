@@ -512,3 +512,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 310 | BahÃ­a Azul | 26 | À confirmer dans la table source |
 
 **Note de lecture :** les 20 fichiers Map291–Map310 ont livré un champ `@tileset_id` interprétable. Deux nouveaux IDs apparaissent dans ce lot : 27 (carte 298) et 30 (carte 291). Les noms des atlas correspondant aux IDs 20 à 30 restent à confirmer dans la structure source complète; les IDs 2, 3, 7, 9 et 19 sont associés aux atlas déjà référencés. Les noms de cartes sont conservés tels qu'extraits de `MapInfos.rxdata`.
+
+
+## Extension du relevé — cartes 311 à 330
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 311 | Vieja Biblioteca | 2 | `InteriorZ1.png` |
+| 312 | Intro de verdad de la buena | 2 | `InteriorZ1.png` |
+| 313 | Cueva Desenlace | 2 | `InteriorZ1.png` |
+| 314 | Bosque Errante | 29 | À confirmer dans la table source |
+| 315 | Escena 4 | 3 | `Cueva1.png` |
+| 316 | TransiciÃ³n | 29 | À confirmer dans la table source |
+| 317 | FÃ¡brica de PokÃ©ball | 27 | À confirmer dans la table source |
+| 318 | Cueva Talasia | 27 | À confirmer dans la table source |
+| 319 | Vieja Biblioteca | 27 | À confirmer dans la table source |
+| 320 | Intro de verdad de la buena 2 | 26 | À confirmer dans la table source |
+| 321 | CafÃ© PedrÃ­n | 25 | À confirmer dans la table source |
+| 322 | Escena 5 | 25 | À confirmer dans la table source |
+| 323 | Fort LeviatÃ¡n | 28 | À confirmer dans la table source |
+| 324 | Ruta 16 | 28 | À confirmer dans la table source |
+| 325 | Bosque Errante | 27 | À confirmer dans la table source |
+| 326 | Columna Lanza | 27 | À confirmer dans la table source |
+| 327 | Ruta 6 | 27 | À confirmer dans la table source |
+| 328 | Palacio Luminalia | 27 | À confirmer dans la table source |
+| 329 | Cueva Desenlace | 26 | À confirmer dans la table source |
+| 330 | Escenas Finales | 25 | À confirmer dans la table source |
+
+**Note de lecture :** les 20 fichiers Map311–Map330 ont livré un champ `@tileset_id` interprétable. Les IDs 25, 26, 27, 28 et 29 sont observés dans ce lot, mais leurs noms d'atlas ne sont pas encore résolus. Les IDs 2 et 3 renvoient aux atlas déjà identifiés. Les noms de cartes sont conservés tels qu'extraits de `MapInfos.rxdata`, sans correction spéculative de l'encodage.
