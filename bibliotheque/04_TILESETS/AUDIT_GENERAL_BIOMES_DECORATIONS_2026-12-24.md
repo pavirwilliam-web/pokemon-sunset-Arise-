@@ -773,3 +773,34 @@ Autotiles d'eau bleue bordée, avec trois variations de teinte de bordure. Candi
 - GSC_cave_sea_1.png : mer de grotte, sous-thème de cavité aquatique et non océan ouvert.
 
 Ces découvertes complètent Ovare (ville côtière) et les phénomènes de navigation. Elles restent distinctes des cinq biomes terrestres principaux.
+
+
+
+## Réserve d'environnements secondaires — grottes, volcan, ruines et bases artificielles
+
+Cette section sépare les ressources de scénario et de zones cachées des cinq biomes terrestres principaux de l'île.
+
+### Cavernes naturelles et géologiques
+- `Caves.png` : grand atlas composite de parois, sols et formations rocheuses de plusieurs palettes (brun, gris, blanc, bleu, vert), avec éléments glacés. Ressource de réserve pour plusieurs types de cavernes, à dépouiller par zones.
+- `hoenncavetiles1.png` et `hoenncavetiles2.png` : grandes planches de cavernes de Hoenn, réserve polyvalente.
+- `Pokemon-Tilesets-Meteor Cave a.png` : rochers, amas minéraux et éléments de structure ; candidat de grotte météoritique.
+
+### Volcan et lave
+- `lava_autotile_by_dormdude.png` : autotile de lave rouge/orange en fusion, visuellement confirmé.
+- `GSC_lava_1a.png` à `GSC_lava_4b.png` : série d'autotiles de lave.
+- **Limite actuelle :** la bibliothèque fournit des surfaces de lave, mais le kit complet de volcan (parois volcaniques, roches, cratère, végétation et transitions) n'est pas encore confirmé.
+
+### Ruines et thèmes antiques
+- `Ruins interior.png` : intérieur de ruines avec murs de pierre et structures anciennes.
+- `PokemonEgyptAutoTile-1.png` à `-3.png` : autotiles d'architecture/dallage antique égyptien déjà identifiés ; à conserver comme réserve de ruines antiques/dimensionnelles, distincte du désert naturel.
+
+### Installations artificielles souterraines
+- `magma_cave.png`, `flare_cave.png`, `aqua_cave.png`, `helio_cave.png` : malgré leurs noms, les images inspectées montrent des salles techniques artificielles (panneaux, portes, consoles et murs colorés), pas des grottes naturelles de lave/eau.
+- `rocket_cave.png` : base artificielle de la Team Rocket avec portes, consoles, mobilier et équipements.
+- `Arene_poison.png` : intérieur d'arène/salle thématique avec statues et mobilier ; ce n'est pas un marais ni un biome toxique naturel.
+
+### Fissures et mondes dimensionnels — premières ressources graphiques
+- `assets/pokemon-z/world/Fogs/portal.png` et `wideportal.png` : deux petits effets de portail circulaire rose/magenta sur fond transparent, visuellement confirmés. Ce sont des effets de brume/overlay, pas des portes ou fissures complètes ; ils constituent une piste visuelle pour matérialiser les fissures dimensionnelles.
+- `Crystal_tree_flowing_day_A/B.png`, `Crystal_tree_flowing_nite_A/B.png` et la famille `Crystal_park_water*` : réserve de forêt/eau magique cristalline, à documenter comme monde secondaire possible, pas comme jungle ou océan naturel.
+
+Ces ressources secondaires sont conservées dans l'inventaire afin de pouvoir être réutilisées dans le scénario, notamment pour des lieux secrets accessibles par des fissures dimensionnelles.
