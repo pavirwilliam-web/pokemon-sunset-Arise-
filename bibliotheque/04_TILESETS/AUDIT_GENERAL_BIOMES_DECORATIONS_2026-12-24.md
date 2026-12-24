@@ -917,3 +917,12 @@ Inspection visuelle directe de plusieurs planches dans `assets/reunion-dx/librar
 - `environnements/cotier/README.md` : besoins spécifiques d'Ovare, plage, front de mer, port et navigation.
 
 La réserve urbaine n'ajoute pas un nouveau biome principal et ne remplace pas l'inventaire côtier d'Ovare.
+
+## Réserve d'intérieurs architecturaux — Pokémon Z
+
+- Inventaire du répertoire `assets/pokemon-z/world/Tilesets/` : 15 atlas composites d'intérieur (`InteriorZ1` à `InteriorZ12`, avec `InteriorZ2Aux`, `InteriorZ2BW` et `InteriorZMalvo`).
+- Inspection visuelle effectuée sur 11 planches : Z1 à Z6, Z8, Z10, Z12, Malvo et Z2BW.
+- Éléments visibles : sols/murs intérieurs, portes, cadres, fenêtres, comptoirs, tables, chaises, étagères, armoires, rangements, équipements techniques, machines, écrans et objets décoratifs. Z2BW fournit une variante monochrome. Z10/Z12 comportent aussi des motifs et effets lumineux/décors plus inhabituels.
+- Limite : atlas très denses. Aucun rôle précis (gare, hôtel, centre de soins, mairie, musée ou laboratoire) ne doit être attribué à une planche entière sans isoler les sous-ensembles et vérifier leur contexte.
+- Classement : réserve d'intérieurs et d'équipements architecturaux, à rattacher plus tard aux bâtiments appropriés. Les besoins fonctionnels restent à auditer individuellement ; la compatibilité artistique n'est pas validée.
+- Index : `bibliotheque/04_TILESETS/environnements/urbain/README.md`.
