@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT=Path(".")
 REG=ROOT/"bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json"
 ZIDX=ROOT/"bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json"
+ZICON=ROOT/"bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
 OUT=ROOT/"bibliotheque/01_POKEMON"
 SEARCH_ROOTS=[
  ROOT/"assets/pokemon",
@@ -20,6 +21,19 @@ EXTS={".png",".gif",".webp"}
 def norm(s): return re.sub(r"[^A-Z0-9]","",str(s).upper())
 reg=json.loads(REG.read_text(encoding="utf-8"))
 zidx=json.loads(ZIDX.read_text(encoding="utf-8"))
+zicon=json.loads(ZICON.read_text(encoding="utf-8"))
+known_paths=set()
+for species in zidx["original_exclusive_species"]:
+    for asset in species.get("battler_assets",[]):
+        known_paths.add(asset.get("source_path","")); known_paths.add(asset.get("library_copy_path",""))
+for asset in zicon.get("files",[]):
+    known_paths.add(asset.get("source_path","")); known_paths.add(asset.get("destination_path",""))
+for species in reg["species"]:
+    for asset in species.get("asset_files",[]):
+        known_paths.add(asset.get("source","")); known_paths.add(asset.get("library",""))
+for species in reg.get("review_candidates",[]):
+    for asset in species.get("asset_files",[]):
+        known_paths.add(asset.get("source","")); known_paths.add(asset.get("library",""))
 targets=[]
 for s in zidx["original_exclusive_species"]:
     targets.append({"id":s["internal_name"],"name":s["name"],"source":"Pokemon Z","aliases":[s["internal_name"]],"numeric_id":s["pokemon_z_id"],"missing":[k for k,v in s.get("battler_coverage",{}).items() if not v]+[k for k,v in s.get("pc_icon_coverage",{}).items() if not v]+(["footprint"] if not s.get("footprint_file") else [])+(["overworld"] if not s.get("overworld_follower_files") else [])})
@@ -40,7 +54,7 @@ for t in targets:
     aliases={norm(x) for x in t["aliases"]+[t["id"]]}
     matches=[]
     for p in files:
-        if norm(p.stem) in aliases:
+        if norm(p.stem) in aliases and p.as_posix() not in known_paths:
             matches.append(p.as_posix())
     indexed.append({
       "id":t["id"],"name":t["name"],"source":t["source"],
@@ -49,8 +63,8 @@ for t in targets:
       "match_count":len(set(matches))
     })
 payload={
- "title":"Custom Pokemon — search for alternative existing sprite files",
- "method":"Exact normalized filename stem matching across the selected asset/library trees. Numeric national IDs are deliberately not treated as matches because Pokemon Z reuses official Pokédex numbers.",
+ "title":"Custom Pokemon — search for additional sprite files outside known imports",
+ "method":"Exact normalized filename stem matching across selected asset/library trees, excluding every already indexed source and library copy. Numeric national IDs are deliberately not treated as matches because Pokemon Z reuses official Pokédex numbers.",
  "search_roots":[x.as_posix() for x in SEARCH_ROOTS],
  "image_files_scanned":len(files),
  "targets":indexed,
