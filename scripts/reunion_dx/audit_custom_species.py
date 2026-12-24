@@ -44,7 +44,10 @@ for x in species_records: unique[(norm(x["internal_name"]),str(x["form"]),norm(x
 species_records=list(unique.values())
 custom_records=[x for x in species_records if not x["official_species_name_match"] and not GMAX.search(x["internal_name"]) and ALIASES.get(norm(x["internal_name"]),norm(x["internal_name"])) not in official]
 # Keep official species with non-base forms in a separate review queue; they are not new species by default.
-custom_form_records=[x for x in species_records if x["official_species_name_match"] and str(x.get("form")) not in ("0","None","") and norm(x["form_id"])!=norm(x["internal_name"]) and not GMAX.search(x["form_id"])]
+def is_gigantamax_record(x):
+    return any(GMAX.search(str(x.get(k,""))) for k in ("internal_name","form_id","display_name","form_name","category"))
+gigantamax_excluded_forms=[x for x in species_records if is_gigantamax_record(x)]
+custom_form_records=[x for x in species_records if x["official_species_name_match"] and str(x.get("form")) not in ("0","None","") and norm(x["form_id"])!=norm(x["internal_name"]) and not is_gigantamax_record(x)]
 paradox_species=[x for x in custom_records if str(x.get("category","")).strip().lower()=="paradoxe" or str(x.get("category","")).strip().lower()=="paradox"]
 custom_targets={norm(x["internal_name"]) for x in custom_records}
 evolution_incoming={}
@@ -180,12 +183,12 @@ payload={
  "paradox_custom_species":paradox_species,
  "custom_species_evolution_incoming":evolution_incoming,
  "official_species_custom_form_review_count":len(custom_form_records),
- "official_species_custom_form_review":custom_form_records,
+ "official_species_custom_form_review":custom_form_records,\n "gigantamax_excluded_form_count":len(gigantamax_excluded_forms),\n "gigantamax_excluded_forms":gigantamax_excluded_forms,
  "paradox_mentions_in_ebdx":paradox_text,
  "candidate_count":len(rows),"candidates":rows,
  "graphics_file_count":len(assets),"library_graphics_import_count":len(import_manifest_files),"library_graphics_import_manifest":IMPORT_MANIFEST.as_posix(),"all_library_graphics_copies_match":import_manifest["all_library_copies_match"],"gigantamax_excluded":True,
  "notes":["Species identity is compared using GameData::Species#species, not the per-form #id; this prevents official forms such as ABOMASNOW1 from being miscounted as new species.",
- "Nonzero forms of official species are listed separately for review and are not automatically treated as original species.",
+ "Nonzero forms of official species are listed separately for review and are not automatically treated as original species.",\n "Gigantamax forms are excluded by name/category/form label, including forms whose internal ID does not contain GMAX.",
  "Only species records are used to identify original Pokémon; items, moves, abilities and arbitrary filenames are excluded.",
  "Filename matches indicate physical presence only; visual identity, dimensions, frames and animations remain to be checked."]
 }
@@ -194,7 +197,7 @@ lines=["# Re:Union DX — espèces originales et couverture graphique","",
 f"- Enregistrements GameData::Species décodés : **{len(species_records)}**",
 f"- Espèces personnalisées distinctes : **{len({norm(x['internal_name']) for x in custom_records})}**",
 f"- Créations Paradoxe identifiées par union species.dat + pokemon.ebdx : **{len({norm(x['internal_name']) for x in paradox_species}|ebdx_paradox_names)}**",
-f"- Formes non-base de Pokémon officiels à examiner séparément : **{len(custom_form_records)} enregistrements**",
+f"- Formes non-base de Pokémon officiels à examiner séparément : **{len(custom_form_records)} enregistrements**",\nf"- Formes Gigamax explicitement exclues : **{len(gigantamax_excluded_forms)} enregistrement(s)**",
 f"- Noms personnalisés classés Battle Paradox Pokemon dans pokemon.ebdx : **{len(ebdx_paradox_names)}**",
 f"- Fichiers graphiques examinés : **{len(assets)}**",
 f"- Ressources graphiques copiées et SHA-256 vérifiées dans la bibliothèque : **{len(import_manifest_files)}**","",
