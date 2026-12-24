@@ -5249,3 +5249,61 @@ Cette tranche approfondit le sous-système des effets secondaires des mouvements
 - Ne pas appliquer Serene Grace à Poison Touch/Toxic Chain sans règle source ; ne pas faire de Shield Dust/Covert Cloak une immunité à tous les événements post-dégâts ; ne pas transformer Sheer Force en annulation globale de tous les effets d'aptitude.
 
 **Limites :** analyse statique du snapshot épinglé et confrontation documentaire Run & Bun ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.90 — Contact, capacités réactives et objets déclenchés à l'impact (tranche 58)
+
+### A. Périmètre et distinction avec les représailles déjà couvertes
+
+Cette tranche complète §11.70 et §11.89 sans recopier le traitement d'Aftermath/Innards Out, Rough Skin, Iron Barbs et Rocky Helmet déjà établi. Elle approfondit la définition opérationnelle du contact, les capacités réactives qui modifient le lanceur ou le terrain, ainsi que les objets qui réagissent à un coup même sans contact.
+
+- **Guide Run & Bun 1.07 / B5 :** GEN9_ADVENTURE_OPPONENT_AI.md §3.2–3.5 et matrice §11.70. Le guide demande de prendre en compte les dégâts de contact et les contreparties, mais ne donne pas de barème vérifiable pour anticiper individuellement les capacités réactives ou objets déclenchés par l'impact.
+- **Référence mécanique :** snapshot Pokémon Showdown Gen 9 épinglé `fffbaec21d70695badea6bdf6b6c2d2747c56954`, principalement `sim/battle.ts`, `sim/battle-actions.ts`, `data/abilities.ts` et `data/items.ts`.
+
+### B. Ce qui constitue le contact — et ce qui peut le neutraliser
+
+1. Le test mécanique central est `checkMoveMakesContact(move, attacker, defender)` : il consulte le flag `move.flags.contact`. Le contact n'est donc pas synonyme de catégorie Physique ; c'est une propriété propre au mouvement. Une attaque spéciale peut être de contact si ses données le déclarent, et une attaque physique peut ne pas l'être.
+2. **Protective Pads** fait échouer ce test lorsque le lanceur porte l'objet. Il neutralise ainsi les réactions qui passent effectivement par `checkMoveMakesContact`, notamment les dégâts de Rocky Helmet/Rough Skin/Iron Barbs et plusieurs réactions de statut ou de capacité.
+3. Cette protection ne doit pas être propagée par simple intuition à chaque code qui lit le flag brut `move.flags.contact`. Par exemple, le handler de **Pickpocket** consulte directement ce flag dans `onAfterMoveSecondary`, tandis que Sticky Barb appelle le helper commun. Chaque interaction doit donc être vérifiée sur son chemin de code propre ; « Protective Pads bloque tout ce qui mentionne contact » serait une règle trop large.
+4. Le contact et le déclenchement sur coup sont deux axes distincts. Plusieurs capacités et objets réagissent à `DamagingHit` sans exiger le contact ; Protective Pads ne transforme pas ces effets en effets bloqués.
+
+### C. Réactions de capacité après un coup
+
+Le snapshot montre plusieurs familles, à ne pas réduire à une seule pénalité « contact » :
+
+- **Statuts infligés au lanceur sous condition de contact :** Static (paralysie, 30 %), Flame Body (brûlure, 30 %), Poison Point (poison, 30 %), Effect Spore (tirage parmi sommeil/paralysie/poison avec immunité poudre préalable) et Cute Charm (attraction, 30 %). Les statuts restent soumis à leurs propres immunités et conditions ; un contact n'assure donc pas leur application.
+- **Dégâts et changements de statistiques au contact :** Rough Skin et Iron Barbs infligent chacun 1/8 des PV max de base du lanceur ; Rocky Helmet inflige 1/6. Gooey et Tangling Hair tentent -1 Vitesse ; les handlers emploient le test de contact commun.
+- **Changement ou échange de capacité :** Mummy et Lingering Aroma remplacent la capacité du lanceur par celle du porteur sous leurs conditions respectives ; Wandering Spirit échange les capacités des deux Pokémon au contact. Les protections de capacité non remplaçable (`cantsuppress`) et l'état de la cible sont vérifiés dans les handlers.
+- **Effet conditionné par le K.-O. :** Perish Body ajoute Chant Funèbre aux deux Pokémon au contact, sauf si le lanceur porte déjà ce volatile. Le déclenchement ne se confond pas avec une simple baisse de statistiques ou un statut immédiat.
+- **Effets réactifs sans exigence de contact :** Cursed Body peut désactiver l'attaque source (tirage 30 %) ; Weak Armor réagit aux coups Physiques ; Justified au type Ténèbres ; Thermal Exchange au type Feu ; Water Compaction au type Eau ; Electromorphosis ajoute Charge ; Steam Engine réagit aux types Eau/Feu ; Sand Spit pose la météo Sable ; Seed Sower pose le Champ Herbu ; Toxic Debris pose des Pics Toxik après un coup Physique. Ces exemples confirment que « touché » ne signifie pas « contact ».
+
+### D. Objets déclenchés par l'impact
+
+- **Rocky Helmet** est bien conditionné par le contact et utilise `onDamagingHitOrder: 2`. Il ne doit pas être confondu avec les capacités Rough Skin/Iron Barbs, qui sont des handlers de capacité et déclarent un ordre différent.
+- **Jaboca Berry / Rowap Berry** réagissent respectivement à un coup Physique / Spécial et renvoient des dégâts au lanceur actif ; le handler vérifie explicitement Magic Guard et consomme la baie si les conditions sont remplies. Ce ne sont pas des effets de contact.
+- **Absorb Bulb, Cell Battery, Luminous Moss et Snowball** consomment l'objet après un coup du type correspondant et appliquent le boost défini par l'objet. Le déclencheur est le type du mouvement, pas le contact.
+- **Weakness Policy** se déclenche sur un coup super efficace admissible et applique ses boosts ; il ne requiert pas le contact.
+- **Air Balloon** est retiré sur `DamagingHit` et aussi via `AfterSubDamage` pour certains dommages secondaires. Il s'agit d'une perte d'objet à l'impact, pas d'une réaction de contact.
+- **Sticky Barb** transfère l'objet via `onHit` si le lanceur n'en porte pas et si le contact est reconnu. Ce chemin diffère des objets `onDamagingHit` : il faut conserver la distinction entre hit et damaging hit.
+
+### E. Pipeline et ordre — limites d'interprétation
+
+Dans `BattleActions.moveHit`, les effets de coup et les effets secondaires sont traités avant l'émission de l'événement `DamagingHit` pour les cibles dont le résultat de dégâts est numérique. Le code précise qu'une valeur numérique de zéro compte encore comme un coup dommageable pour certains handlers, par exemple Static. Les cibles dont le coup a été interrompu/invalidé ne sont pas ajoutées à cette liste de résultats numériques.
+
+Les handlers peuvent déclarer un ordre explicite (`onDamagingHitOrder`) et le moteur calcule également des priorités/sous-ordres selon le type d'effet. Le snapshot place notamment les capacités et les objets dans des sous-ordres distincts, avec des exceptions explicites pour Poison Touch et Perish Body. Il ne faut donc pas inventer un ordre global unique « tous les talents puis tous les objets » sans tenir compte des priorités et ordres individuels.
+
+### F. Ce que Run & Bun permet d'affirmer
+
+- Le guide B5 demande d'intégrer les dégâts de contact et les contreparties dans l'évaluation tactique (§3.2–3.5), et §11.70 avait déjà identifié le silence des sources sur l'anticipation des dégâts de contact et des représailles.
+- Les sources Run & Bun contrôlées ne donnent pas de formule dédiée et vérifiable pour Protective Pads, Static, Flame Body, Effect Spore, Cute Charm, Gooey, Tangling Hair, Mummy, Lingering Aroma, Wandering Spirit, Perish Body, ni pour les objets réactifs listés ci-dessus.
+- La présence de capacités/objets dans un set ou une rencontre ne démontre pas que le scorer anticipe leur déclenchement, leur chance, leur impact sur l'action suivante ou leur coût attendu : **UNKNOWN / SOURCE SILENT** pour le scoring spécifique.
+- Ne pas inventer une pénalité universelle pour chaque attaque de contact. Toute anticipation doit dépendre de l'effet réellement identifié, de sa condition, de son applicabilité, de l'information connue par le profil et de son impact probabiliste.
+
+### G. Contrat fonctionnel proposé, non adopté
+
+- Séparer `MoveContactClassification`, `ContactSuppressionByAttackerItem`, `DamagingHitReaction`, `ContactReaction`, `ReactiveHeldItem` et `OnHitItemTransfer`.
+- Pour chaque réaction, tracer : porteur, lanceur affecté, condition de contact ou de type/puissance, ordre/priorité, chance, immunités, protection applicable, consommation d'objet et conséquences sur les actions restantes.
+- Distinguer probabilité de toucher, réalisation du contact, déclenchement du handler, succès de l'effet secondaire et valeur tactique.
+- Ne pas déduire du snapshot Showdown une politique de score Run & Bun, ni adopter ces détails comme règle propriétaire Sunset Arise sans validation.
+
+**Limites :** analyse statique documentaire du snapshot épinglé et confrontation du guide Run & Bun ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
