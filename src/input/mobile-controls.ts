@@ -109,8 +109,8 @@ export class MobileControls extends Phaser.Events.EventEmitter {
       this.emit("direction-down", direction);
       return;
     }
-    if (key === "enter" || key === " " || key === "z") this.emit("action", "A");
-    if (key === "escape" || key === "backspace" || key === "x") this.emit("action", "B");
+    if (key === "enter" || key === " ") this.emit("action", "A");
+    if (key === "escape" || key === "backspace") this.emit("action", "B");
   }
 
   private handleKeyUp(event: KeyboardEvent): void {
@@ -133,11 +133,13 @@ export class MobileControls extends Phaser.Events.EventEmitter {
 function keyboardDirection(key: string): MoveDirection | undefined {
   switch (key) {
     case "arrowup":
-    case "w": return "up";
+    case "w":
+    case "z": return "up";
     case "arrowdown":
     case "s": return "down";
     case "arrowleft":
-    case "a": return "left";
+    case "a":
+    case "q": return "left";
     case "arrowright":
     case "d": return "right";
     default: return undefined;
