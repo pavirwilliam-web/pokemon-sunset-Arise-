@@ -62,7 +62,19 @@ Aucune musique ne doit être récupérée depuis Re:Union DX ou une autre source
 
 Priorité immédiate : rechercher des bruitages CC0 ou des ressources explicitement autorisées, vérifier chaque source et conserver les crédits. Ne pas importer de musique.
 
-## 6. État technique et règle de rangement
+## 6. Source candidate repérée — interface audio Kenney
+
+- **Pack :** Kenney — UI Audio (version 1.0).
+- **Page officielle :** https://kenney.nl/assets/ui-audio
+- **Contenu annoncé :** 50 fichiers audio.
+- **Licence annoncée sur la page officielle :** Creative Commons CC0.
+- **Usages décrits par la source :** boutons, switches et clics d'interface.
+- **Statut bibliothèque :** source repérée et référencée uniquement. Les fichiers du pack ne sont pas encore récupérés ni copiés dans le dépôt ; aucune ressource n'est donc déclarée rangée ou prête à l'emploi.
+- **Classement prévu si récupération :** `bibliotheque/07_AUDIO/fichiers/sfx/`, avec conservation de l'archive originale, de son fichier de licence et d'un manifeste des fichiers extraits.
+
+Source officielle consultée : https://kenney.nl/assets/ui-audio (50 fichiers, licence CC0 affichée sur la page).
+
+## 7. État technique et règle de rangement
 
 - Les fichiers audio actifs restent actuellement sous `assets/audio/`, car les workflows du dépôt utilisent ces chemins.
 - La présente fiche référence ces fichiers sans les dupliquer dans `bibliotheque/07_AUDIO/`.
