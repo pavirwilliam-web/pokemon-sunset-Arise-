@@ -23,7 +23,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/reunion_dx/
+            assets/reunion-dx/data/source/
+            assets/reunion-dx/library/Graphics/
+            bibliotheque/01_POKEMON/
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
