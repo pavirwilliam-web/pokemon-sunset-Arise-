@@ -37,11 +37,13 @@ jobs:
             assets/reunion-dx/library/Graphics/EBDX/Battlers/
             assets/reunion-dx/library/Graphics/Pokemon/Icons/
             assets/reunion-dx/library/Graphics/Pokemon/Icons shiny/
+            assets/reunion-dx/library/Graphics/Characters/
             assets/reunion-dx/library/Graphics/Characters/Followers/
             assets/reunion-dx/library/Graphics/Characters/Followers shiny/
             bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/
             bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/
             bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons shiny/
+            bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/
             bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/
             bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/
       - uses: actions/setup-python@v5
