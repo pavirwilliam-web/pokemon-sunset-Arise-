@@ -151,6 +151,11 @@ for record in sorted(species_records, key=lambda x: x["pbs_id"] or 0):
         "pbs_id": record["pbs_id"],
         "internal_name": record["internal_name"],
         "compatible_tm_count": len(compatible_tms),
+        "compatibility_source_status": (
+            "PBS_COMPATIBILITY_ENTRIES_FOUND"
+            if any(record["internal_name"] in pokemon_set for pokemon_set in compat_by_move.values())
+            else "NO_COMPATIBILITY_ENTRY_IN_tm.txt"
+        ),
         "compatible_tms": sorted(compatible_tms, key=lambda x: (int(x["tm"][2:]), x["move_key"]))
     })
 
