@@ -208,3 +208,15 @@ Le workflow a ouvert les 162 images du manifeste global avec Pillow et contrôl�
 - Le rapport récapitulatif est `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.md`.
 
 Cette validation confirme l'intégrité et la lisibilité des fichiers. Elle ne remplace pas le contrôle visuel des dessins, du cadrage, des directions ou de l'animation.
+
+
+## Exclusion Gigamax — règle du projet
+
+Le contrôle complet du dossier source `assets/reunion-dx/library/Graphics/` a repéré **228 fichiers Gigamax** :
+- 156 battlers EBDX ;
+- 71 icônes PC ;
+- 1 sprite de personnage.
+
+Ils restent dans l'archive source pour conserver l'intégrité de la bibliothèque Re:Union, mais **aucun des 228 fichiers n'est copié dans le miroir central Pokémon** (`bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/` : 0 fichier Gigamax).
+
+Le décodage de `species.dat` a aussi trouvé une forme officielle `SNORLAX_2`, affichée « Snorlax Gigamax ». Elle est exclue de la file des formes à examiner. Aucune forme ou ressource Gigamax ne doit être sélectionnée pour Sunset Arise.
