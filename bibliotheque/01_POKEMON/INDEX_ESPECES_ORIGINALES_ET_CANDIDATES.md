@@ -26,9 +26,9 @@ Le workflow d'indexation Pokémon Z compare les 1 018 entrées PBS à la référ
 - 1015 — Sudrasil (SUDRASIL)
 - 1018 — Auretosk (AURETOSK)
 
-Référence détaillée : `bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md` et `POKEMON_Z_EXCLUSIVES_INDEX.json`.
+Référence détaillée : `bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md` et `POKEMON_Z_EXCLUSIVES_INDEX.json`. Manifeste des icônes copiées : `POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json`, miroir central `bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/`.
 
-Réserves déjà identifiées : Sudrasil n'a pas de battlers shiny ; Cherrilier et Gourmaus déclarent deux formes mais n'ont qu'un seul quadruplet de battlers ; Constellar a une seconde série distincte non nommée dans le PBS. Les icônes PC, empreintes et overworld des 17 espèces restent à rechercher dans les sources complètes.
+Réserves déjà identifiées : Sudrasil n'a pas de battlers shiny ; Cherrilier et Gourmaus déclarent deux formes mais n'ont qu'un seul quadruplet de battlers ; Constellar a une seconde série distincte non nommée dans le PBS. Les icônes PC ont maintenant été retrouvées et copiées : 33 fichiers pour les 17 espèces (17 normales et 14 shiny), avec 33/33 copies vérifiées. Il manque encore trois icônes shiny (Soundow, Gourmaus et Sudrasil). Les empreintes et overworld restent à rechercher dans les sources complètes.
 
 ## Re:Union DX — 11 candidates Paradoxe selon l'union des deux données
 
