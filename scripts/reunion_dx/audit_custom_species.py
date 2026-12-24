@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Species-level audit of Re:Union DX source records and graphics, excluding Gigantamax."""
 from __future__ import annotations
-import csv,json,re,hashlib,shutil
+import csv,json,re,hashlib,shutil,unicodedata
 from pathlib import Path
 GRAPHICS=Path("assets/reunion-dx/library/Graphics")
 LIBRARY_GRAPHICS=Path("bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics")
@@ -13,7 +13,10 @@ KNOWN_OTHER=["IRONFAREWELL","CLONEDEFER","COUVETERREUR","CROQUEVIE","ECHODEFER",
 GMAX=re.compile(r"(?:GMAX|GIGANTAMAX|GIGAMAX)(?:$|[_-])",re.I)
 GMAX_PATH=re.compile(r"(?:GMAX|GIGANTAMAX|GIGAMAX)",re.I)
 ALIASES={"FORGEDEFER":"FORGE","REGNESABRE":"REGNECROC","NIDORANFE":"NIDORANF","NIDORANMA":"NIDORANM"}
-def norm(s): return re.sub(r"[^A-Z0-9]","",str(s).upper())
+def norm(s):
+    text=unicodedata.normalize("NFKD",str(s))
+    text="".join(ch for ch in text if not unicodedata.combining(ch))
+    return re.sub(r"[^A-Z0-9]","",text.upper())
 def walk(node,path="$"):
     yield node,path
     if isinstance(node,dict):
@@ -91,7 +94,7 @@ gigantamax_excluded_assets=sorted(p.as_posix() for p in GRAPHICS.rglob("*") if p
 gigantamax_central_assets=sorted(p.as_posix() for p in LIBRARY_GRAPHICS.rglob("*") if p.is_file() and GMAX_PATH.search(p.as_posix())) if LIBRARY_GRAPHICS.exists() else []
 asset_map={}
 for p in assets:
-    if GMAX.search(p.stem): continue
+    if GMAX_PATH.search(p.as_posix()): continue
     asset_map.setdefault(norm(p.stem),[]).append(p)
 records_by_name={}
 for x in species_records: records_by_name.setdefault(norm(x["internal_name"]),[]).append(x)
@@ -99,6 +102,22 @@ candidate_names={norm(x["internal_name"]) for x in custom_records}
 candidate_names.update(norm(x) for x in KNOWN_PARADOX)
 candidate_names.update(ebdx_paradox_names)
 candidate_names={x for x in candidate_names if x in records_by_name or x in {norm(n) for n in KNOWN_PARADOX} or x in ebdx_paradox_names}
+
+def aliases_for_species(name):
+    aliases={name}
+    for record in records_by_name.get(name,[]):
+        for field in ("display_name","form_id"):
+            value=record.get(field)
+            if value:
+                aliases.add(norm(value))
+    return sorted(x for x in aliases if x)
+
+def matched_assets_for_species(name):
+    matches={}
+    for alias in aliases_for_species(name):
+        for path in asset_map.get(alias,[]):
+            matches[path.as_posix()]={"path":path,"alias":alias}
+    return matches
 
 def file_sha(path):
     h=hashlib.sha256()
@@ -109,7 +128,9 @@ def file_sha(path):
 LIBRARY_GRAPHICS.mkdir(parents=True,exist_ok=True)
 import_manifest_files=[]
 for name in sorted(candidate_names):
-    for source in asset_map.get(name,[]):
+    for match in matched_assets_for_species(name).values():
+        source=match["path"]
+        matched_alias=match["alias"]
         relative=source.relative_to(GRAPHICS)
         destination=LIBRARY_GRAPHICS/relative
         digest=file_sha(source)
@@ -128,7 +149,7 @@ for name in sorted(candidate_names):
         elif "/Characters/" in path_text: category="character_sprite"
         else: category="other_graphics"
         import_manifest_files.append({
-          "species_internal_name":name,"source":source.as_posix(),
+          "species_internal_name":name,"matched_asset_alias":matched_alias,"source":source.as_posix(),
           "destination":destination.as_posix(),"size_bytes":source.stat().st_size,
           "sha256":digest,"category":category,"library_copy_status":"matching"
         })
@@ -153,7 +174,8 @@ categories={
  "overworld_shiny":re.compile(r"/Characters/Followers shiny/",re.I)}
 rows=[]
 for name in sorted(candidate_names):
-    found=asset_map.get(ALIASES.get(name,name),[])
+    matched=matched_assets_for_species(name)
+    found=[x["path"] for x in matched.values()]
     src=records_by_name.get(name,[])
     rows_for_name=[x for x in src if not x["official_species_name_match"]]
     rows.append({
@@ -165,7 +187,7 @@ for name in sorted(candidate_names):
       "evolutions":sorted({json.dumps(x["evolutions"],ensure_ascii=False) for x in rows_for_name}),
       "evolves_from":evolution_incoming.get(name,[]),
       "pokedex_entries":sorted({str(x.get("pokedex_entry") or "") for x in rows_for_name}),
-      "asset_files":[p.as_posix() for p in found],
+      "asset_files":[p.as_posix() for p in found],\n      "matched_asset_aliases":{alias:[p.as_posix() for p in asset_map.get(alias,[])] for alias in aliases_for_species(name) if asset_map.get(alias,[])},
       "library_graphics_files":[x["destination"] for x in import_manifest_files if x["species_internal_name"]==name],
       "library_graphics_copy_status":"matching" if all(x["library_copy_status"]=="matching" for x in import_manifest_files if x["species_internal_name"]==name) else "missing_or_mismatch",
       **{label:any(rx.search("/"+p.as_posix()) for p in found) for label,rx in categories.items()}
