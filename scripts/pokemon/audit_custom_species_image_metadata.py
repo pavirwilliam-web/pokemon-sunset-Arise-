@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT=Path(".")
 Z_INDEX=ROOT/"bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json"
 Z_ICON_MANIFEST=ROOT/"bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
+Z_FORM_REPORT=ROOT/"bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json"
 REGISTRY=ROOT/"bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json"
 OUT=ROOT/"bibliotheque/01_POKEMON"
 
@@ -68,12 +69,15 @@ def add_pair(group,species,role,source,library,expected_sha=None):
 
 z= json.loads(Z_INDEX.read_text(encoding="utf-8"))
 zi=json.loads(Z_ICON_MANIFEST.read_text(encoding="utf-8"))
+form_report=json.loads(Z_FORM_REPORT.read_text(encoding="utf-8")) if Z_FORM_REPORT.is_file() else {}
 reg=json.loads(REGISTRY.read_text(encoding="utf-8"))
 for s in z["original_exclusive_species"]:
     for a in s.get("battler_assets",[]):
         add_pair("Pokemon Z",s["name"],"battle_"+a.get("suffix","base"),a["source_path"],a["library_copy_path"],a.get("sha256"))
 for a in zi.get("files",[]):
     add_pair("Pokemon Z",a.get("internal_name"),"pc_icon_"+Path(a["source_path"]).stem,a["source_path"],a["destination_path"],a.get("sha256"))
+for a in form_report.get("pokemon_overworld_character_candidates",[]):
+    add_pair("Pokemon Z",a.get("species"),"overworld_candidate_"+a.get("filename",""),a["asset_path"],a["library_path"],a.get("sha256"))
 for s in reg["species"]:
     if s["source_game"]!="Pokemon ReUnion DX": continue
     for a in s.get("asset_files",[]):
@@ -128,7 +132,7 @@ lines += [
  "- Pokémon Z — Cherrilier et Gourmaus déclarent chacun deux formes PBS, mais une seule série de quatre battlers est indexée pour chaque espèce.",
  "- Pokémon Z — Constellar possède un second ensemble numéroté `_1` pour ses quatre battlers et ses icônes ; son association à une forme ou variante doit être confirmée.",
  "- Pokémon Z — Sudrasil ne possède que deux battlers normaux ; les vues shiny avant et arrière sont absentes.",
- "- Pokémon Z — les 17 espèces n’ont actuellement ni empreinte ni overworld confirmé dans les sources indexées.",
+ "- Pokémon Z — les 17 espèces n’ont actuellement pas d’overworld confirmé ; des fichiers Characters candidats ont été extraits pour Cherrilier, Gourmaus et Constellar, mais leur mapping de forme reste à confirmer.",
  "- ReUnion DX — Génome-de-fer et Assaut-de-fer n’ont que les battlers avant/arrière normaux ; leurs fichiers arrière font 96x96 au lieu des bandes 1728x96 observées sur les autres battlers.",
  "- ReUnion DX — Règne Croc possède une face shiny de 3456x192, soit un canevas double par rapport aux bandes 1728x96 habituelles ; contrôler le découpage des frames.",
  "- ReUnion DX — les 11 Paradoxes n’ont pas d’icône PC shiny ; Génome-de-fer et Assaut-de-fer n’ont pas non plus d’icône PC normale ni d’overworld.",
