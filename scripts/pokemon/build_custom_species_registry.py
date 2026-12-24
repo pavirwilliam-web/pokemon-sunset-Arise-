@@ -124,7 +124,18 @@ summary={
    "pokemon_z_evolution_relationships":sum(len(x.get("evolves_from",[])) for x in registry if x["source_game"]=="Pokemon Z"),
    "pokemon_z_species_with_evolution_origin":sum(bool(x.get("evolves_from")) for x in registry if x["source_game"]=="Pokemon Z"),
    "pokemon_z_species_with_multiple_declared_forms":sum(bool(x.get("forms_declared")) for x in registry if x["source_game"]=="Pokemon Z"),
-   "reunion_paradox_with_missing_categories":sum(bool(x.get("missing_categories")) for x in registry if x["source_game"]=="Pokemon ReUnion DX")
+   "reunion_paradox_with_missing_categories":sum(bool(x.get("missing_categories")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
+   "pokemon_z_full_battle_sets":sum(all(x.get("battle_sprites",{}).get(k,False) for k in ("front_normal","back_normal","front_shiny","back_shiny")) for x in registry if x["source_game"]=="Pokemon Z"),
+   "pokemon_z_pc_icon_normal":sum(bool(x.get("pc_icons",{}).get("normal")) for x in registry if x["source_game"]=="Pokemon Z"),
+   "pokemon_z_pc_icon_shiny":sum(bool(x.get("pc_icons",{}).get("shiny")) for x in registry if x["source_game"]=="Pokemon Z"),
+   "pokemon_z_footprints":sum(bool(x.get("footprint")) for x in registry if x["source_game"]=="Pokemon Z"),
+   "pokemon_z_overworld_species":sum(bool(x.get("overworld_files")) for x in registry if x["source_game"]=="Pokemon Z"),
+   "reunion_paradox_full_battle_sets":sum(all(x.get("battle_sprites",{}).get(k,False) for k in ("front_normal","back_normal","front_shiny","back_shiny")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
+   "reunion_paradox_pc_icon_normal":sum(bool(x.get("pc_icons",{}).get("normal")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
+   "reunion_paradox_pc_icon_shiny":sum(bool(x.get("pc_icons",{}).get("shiny")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
+   "reunion_paradox_overworld_species":sum(bool(x.get("overworld",{}).get("normal") and x.get("overworld",{}).get("shiny")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
+   "reunion_paradox_verified_asset_files":sum(x.get("central_library_files_verified",0) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
+   "reunion_paradox_total_asset_files":sum(x.get("central_library_files_total",0) for x in registry if x["source_game"]=="Pokemon ReUnion DX")
  },
  "source_reports":[str(POKEZ),str(REUNION),str(REUNION_MANIFEST),str(POKEZ_ICON_MANIFEST)],
  "species":registry
