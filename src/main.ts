@@ -72,11 +72,11 @@ class BootstrapScene extends Phaser.Scene {
           p1: {
             name: "Joueur",
             // Packed-team fields: nickname | species | item | ability | moves | ...
-            team: "|Bulbasaur||||tackle,growl|||||5"
+            team: "|Bulbasaur|||tackle,growl|||||5"
           },
           p2: {
             name: "Luc",
-            team: "|Charmander||||scratch,growl|||||5"
+            team: "|Charmander|||scratch,growl|||||5"
           }
         });
 

@@ -5,6 +5,7 @@ on:
     branches:
       - feat/j3-battle-session-touch-controls
       - fix/j3-packed-test-teams
+      - fix/j3-team-generator-factory
   pull_request:
     branches:
       - feat/j2-pkmn-sim-browser
@@ -15,6 +16,7 @@ on:
       - "vite.config.ts"
       - "tsconfig.json"
       - "src/**"
+      - "tests/**"
       - ".github/workflows/j3-browser-check.yml"
   workflow_dispatch:
 
@@ -33,5 +35,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Battle simulator regression test
+        run: npm test
       - name: Type-check and build
         run: npm run build

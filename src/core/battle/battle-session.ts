@@ -1,4 +1,10 @@
-import { BattleStreams } from "@pkmn/sim";
+import { BattleStreams, Teams } from "@pkmn/sim";
+import { TeamGenerators } from "@pkmn/randoms";
+
+// @pkmn/sim deliberately ships without random-team generation. Register the
+// separate factory once so the simulator can resolve any format-level team
+// generator requests. Story battles still pass their own fixed packed teams.
+Teams.setGeneratorFactory(TeamGenerators);
 
 export type BattleSide = "p1" | "p2";
 
@@ -21,7 +27,6 @@ export type BattleEvent =
   | { type: "tie"; raw: string }
   | { type: "error"; message: string; raw: string }
   | { type: "protocol"; raw: string };
-
 
 /**
  * Browser-safe boundary around the local Showdown simulator.
