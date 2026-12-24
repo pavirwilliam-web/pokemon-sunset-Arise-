@@ -71,3 +71,8 @@ Les numéros ci-dessous sont des numéros de Pokédex national. Ils indiquent de
 ## Prochaine étape
 
 Poursuivre le rapprochement des suffixes et vérifier les espèces régionales restantes dans les répertoires d'assets, sans lancer d'intégration moteur.
+
+
+## Relevé de présence daté
+
+- [Relevé de présence des fichiers — 24 décembre 2026](RELEVE_PRESENCE_FICHIERS_2026-12-24.md) : vérification des noms présents dans les quatre dossiers de combat et dans la portion consultée du dossier overworld. Les limites de pagination et les suffixes non identifiés y sont explicitement signalés.
