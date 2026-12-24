@@ -1082,3 +1082,8 @@ Les 20 cartes 351–370 ont livré un champ `@tileset_id` interprétable. Les ID
 ### Extension des correspondances — cartes 371 à 390
 
 Les 20 cartes 371–390 ont livré un champ `@tileset_id` interprétable. Les IDs observés sont 32, 36, 37, 38 et 39. Les IDs 37, 38 et 39 apparaissent pour la première fois dans ce lot. Ces IDs restent à résoudre dans la structure source; aucun atlas n'est inféré depuis les noms de lieux.
+
+
+### Extension des correspondances — cartes 391 à 410
+
+Les 20 cartes 391–410 ont livré un champ `@tileset_id` interprétable. Les IDs observés sont 2, 12, 35, 38 et 39. Les IDs 2 et 12 sont associés aux atlas connus (`InteriorZ1.png` et `InteriorZ4.png`). Les IDs 35, 38 et 39 restent à résoudre dans la structure source; aucun atlas n'est inféré depuis les noms de lieux.
