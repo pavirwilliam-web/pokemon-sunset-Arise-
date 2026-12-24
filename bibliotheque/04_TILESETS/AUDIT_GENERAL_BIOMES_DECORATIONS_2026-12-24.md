@@ -1017,3 +1017,8 @@ La lecture statique a été étendue aux cartes 101–120 (carte 106 non interpr
 ### Extension des correspondances — cartes 121 à 130
 
 Les cartes 121–130 ont été reliées à leurs tilesets. L'ID 8 (`ExteriorVerano3.png`) apparaît aussi sur la carte 123 (« Isla Certijo »). Le détail est consigné dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
+
+
+### Extension des correspondances — cartes 131 à 150
+
+Les cartes 131–150 ont été lues individuellement et associées à leur tileset. Ce lot confirme notamment l'utilisation de l'ID 13 (`ExteriorPrimavera2.png`) sur les cartes 137–141 et 146–148, ainsi que l'ID 12 (`InteriorZ4.png`) sur les cartes 143–145 et 149–150. L'ID 8 (`ExteriorVerano3.png`) est également utilisé par la carte 133. Les IDs 12 et 13 ont été contrôlés dans `Tilesets.rxdata`. Le tableau détaillé et les noms source sont consignés dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
