@@ -28,3 +28,5 @@ Le lot importé comprend 149 fichiers Pokémon Z, 154 Battlebacks Re:Union DX ho
 - [Réserve d'architecture urbaine](environnements/urbain/README.md) — villes, maisons, centres, commerces et infrastructures ; distincte des villages et du littoral d'Ovare.
 
 - [Associations entre cartes et tilesets Pokémon Z](pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md) — référentiel des 48 tilesets configurés et premières correspondances vérifiées entre cartes, IDs de tilesets et atlas graphiques.
+
+- [Index central de la végétation et des décorations naturelles](vegetation/README.md) — classement des arbres, herbes, fleurs, cultures, végétation spécialisée et manques par biome.
