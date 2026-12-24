@@ -10,6 +10,7 @@ METADATA = Path("bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source
 ASSET_ROOT = Path("assets/pokemon-z")
 LIB_TRAINERS = Path("bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction")
 LIB_BATTLERS = Path("bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers")
+LIB_POKEMON_CHARACTERS = Path("bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction")
 REPORT = Path("bibliotheque/02_PERSONNAGES/EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.json")
 REPORT_MD = Path("bibliotheque/02_PERSONNAGES/EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.md")
 SUDRASIL_REPORT = Path("bibliotheque/01_POKEMON/EXTRACTION_CIBLEE_SUDRASIL_SHINY.json")
@@ -79,6 +80,7 @@ with ZipFile(ARCHIVE) as zf:
         library_target = LIB_BATTLERS / filename
         sudrasil_rows.append({"filename": filename, "source": info.filename, "asset_path": asset_target.as_posix(), "library_path": library_target.as_posix(), "bytes": len(data), "sha256": sha(data), "asset_status": safe_copy(data, asset_target), "library_status": safe_copy(data, library_target)})
     form_variant_rows = {}
+    character_asset_rows = []
     for species_id in (996, 998, 1012):
         pattern = re.compile(rf"^{species_id}(?:[A-Za-z]*)(?:_[0-9]+[A-Za-z]*)*\.png$", re.IGNORECASE)
         found = []
@@ -88,7 +90,34 @@ with ZipFile(ARCHIVE) as zf:
             data = zf.read(info)
             found.append({"filename": Path(info.filename).name, "source": info.filename, "bytes": len(data), "sha256": sha(data)})
         form_variant_rows[str(species_id)] = found
-    
+    # Numeric Graphics/Characters files may be Pokémon overworld/follower sprites.
+    # Keep them separate from battle sprites; exact form mapping is not assumed.
+    for species_id in (996, 998, 1012):
+        for row in form_variant_rows[str(species_id)]:
+            if "/Graphics/Characters/" not in row["source"].replace("\\", "/"):
+                continue
+            info = next((x for x in zf.infolist() if x.filename == row["source"]), None)
+            if info is None:
+                continue
+            data = zf.read(info)
+            relative = Path(info.filename)
+            asset_target = Path("assets/pokemon-z/characters/targeted-extraction") / relative
+            library_target = LIB_POKEMON_CHARACTERS / relative
+            character_asset_rows.append({
+                "pokemon_z_id": species_id,
+                "species": {996:"Cherrilier",998:"Gourmaus",1012:"Constellar"}[species_id],
+                "filename": relative.name,
+                "source": info.filename,
+                "asset_path": asset_target.as_posix(),
+                "library_path": library_target.as_posix(),
+                "bytes": len(data),
+                "sha256": sha(data),
+                "asset_status": safe_copy(data, asset_target),
+                "library_status": safe_copy(data, library_target),
+                "classification": "overworld_character_candidate",
+                "form_mapping": "unconfirmed"
+            })
+
 payload = {
     "source_archive": "Pokémon Z v2.19.0",
     "protagonist_stems_requested": len(requested),
@@ -97,11 +126,13 @@ payload = {
     "protagonist_assets": rows,
     "sudrasil_shiny_files": sudrasil_rows,
     "multi_form_source_candidates": form_variant_rows,
+    "pokemon_overworld_character_candidates": character_asset_rows,
     "notes": [
-        "Only files explicitly referenced by the six protagonist metadata entries and the two missing Sudrasil shiny battlers are considered.",
+        "Only files explicitly referenced by the six protagonist metadata entries, the two missing Sudrasil shiny battlers, and the indexed 996/998/1012 Graphics/Characters variants are considered.",
         "Ambiguous same-basename matches are not imported; their candidate paths are reported for manual source selection.",
         "Existing different files are never overwritten.",
-        "Original archive-relative paths are retained for protagonist graphics."
+        "Original archive-relative paths are retained for protagonist graphics and Pokémon character candidates.",
+        "Graphics/Characters numeric species files are preserved as overworld candidates; their exact form mapping is not assigned without visual confirmation."
     ]
 }
 REPORT.parent.mkdir(parents=True, exist_ok=True)
