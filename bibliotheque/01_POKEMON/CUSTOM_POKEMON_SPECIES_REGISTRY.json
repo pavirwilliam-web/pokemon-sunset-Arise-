@@ -711,7 +711,14 @@
       "notes": [
         "The classification includes the EBDX Paradox tag where species.dat category differs.",
         "Gigantamax is excluded from the registry."
-      ]
+      ],
+      "capture_policy": {
+        "capturable_in_pokemon_sunset_arise": true,
+        "source_game_capture_rate": 0,
+        "source_game_restriction": "Impossible à capturer dans Re:Union DX.",
+        "sunset_arise_rule": "Capturable dans Pokémon Sunset Arise ; ne pas reprendre la restriction du jeu source.",
+        "sunset_arise_capture_rate": "À définir lors de l'équilibrage."
+      }
     },
     {
       "canonical_id": "IRONASSAULT",
