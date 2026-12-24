@@ -1,0 +1,519 @@
+{
+  "title": "Import miroir — créations Paradoxe originales de Pokémon Re:Union DX",
+  "date": "2026-12-24",
+  "source_root": "assets/reunion-dx/library/Graphics/",
+  "destination_root": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/",
+  "policy": "Copie à l'identique des blobs Git source vers la bibliothèque centrale. Les fichiers originaux restent inchangés. Aucun fichier n'est intégré au moteur.",
+  "candidate_species": [
+    "SOUFFLEMIRACLE",
+    "DANSEMIRAGE",
+    "REGNECROC",
+    "CROQUEVENIN",
+    "CRETEVELOCE",
+    "GENOMEDEFER",
+    "FORGE",
+    "FAUXDEFER",
+    "PLASMADEFER",
+    "IRONASSAULT",
+    "IRONSNIPER"
+  ],
+  "file_count": 70,
+  "counts": {
+    "battle": 40,
+    "icons": 9,
+    "followers": 18,
+    "character_sprites": 3
+  },
+  "files": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/DANSEMIRAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/DANSEMIRAGE.png",
+      "sha": "fa4059a47fa8b9e409b59621f2db1f3afd6b0a55",
+      "size_bytes": 8878,
+      "category": "character_sprite"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/FAUXDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/FAUXDEFER.png",
+      "sha": "2525eb7f8ec86e5e71caacbe0c0b2d88a97e2939",
+      "size_bytes": 8765,
+      "category": "character_sprite"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
+      "sha": "23bf3d13fdb8db16b6f040a10e7f895514294684",
+      "size_bytes": 10458,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
+      "sha": "b7e5dc8a3de924f1a81079c416c38d2805d2db06",
+      "size_bytes": 8490,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
+      "sha": "808b07f909afdc09b6c305f8999168d1b935f53a",
+      "size_bytes": 9152,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FAUXDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FAUXDEFER.png",
+      "sha": "b87bfdcf89804633bc89447a01f0b41aa804aa41",
+      "size_bytes": 9043,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/FORGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FORGE.png",
+      "sha": "e514e1e5ccda94fac460ad8ca0358b71cc48e151",
+      "size_bytes": 9047,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONSNIPER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/IRONSNIPER.png",
+      "sha": "7609074d737278b59dda5fe897a6eb448eee6b28",
+      "size_bytes": 7960,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PLASMADEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PLASMADEFER.png",
+      "sha": "d1ca53cb4f8b40e48a85e25a0e133457c1ed35f7",
+      "size_bytes": 9472,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/REGNECROC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/REGNECROC.png",
+      "sha": "149ee5d9b5431557471cfecbd85dc0a711235de3",
+      "size_bytes": 9364,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
+      "sha": "61169b4e4d51d73c03203c68bc0049ad16244d2b",
+      "size_bytes": 13598,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/CRETEVELOCE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CRETEVELOCE.png",
+      "sha": "fb68a66948a81fbbf7bb333be724f325be291790",
+      "size_bytes": 10149,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/CROQUEVENIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CROQUEVENIN.png",
+      "sha": "0e8e98bae19c7ef58a48b4733eac6e1046852cdb",
+      "size_bytes": 8248,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/DANSEMIRAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/DANSEMIRAGE.png",
+      "sha": "fa4059a47fa8b9e409b59621f2db1f3afd6b0a55",
+      "size_bytes": 8878,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/FAUXDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/FAUXDEFER.png",
+      "sha": "2525eb7f8ec86e5e71caacbe0c0b2d88a97e2939",
+      "size_bytes": 8765,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/FORGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/FORGE.png",
+      "sha": "108dfab0d586314b67f8c60a0f36ac631fe596e8",
+      "size_bytes": 9181,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/IRONSNIPER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/IRONSNIPER.png",
+      "sha": "1331824eba198276e4c9dc18e2080b998b2f2133",
+      "size_bytes": 7950,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PLASMADEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PLASMADEFER.png",
+      "sha": "2bc428a0803db0323be1e36bdc3242aba76b8d90",
+      "size_bytes": 9019,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/REGNECROC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/REGNECROC.png",
+      "sha": "5f57de9008a51f53bdc76fc3210eea7a0eff0302",
+      "size_bytes": 9123,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
+      "sha": "e7eefe62baf526ad7a3f2c76d07cfdf5b7d3fe76",
+      "size_bytes": 12936,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/REGNECROC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/REGNECROC.png",
+      "sha": "5f57de9008a51f53bdc76fc3210eea7a0eff0302",
+      "size_bytes": 9123,
+      "category": "character_sprite"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png",
+      "sha": "aee42dbd4cbfb52e74e7395f703170814cae7d8e",
+      "size_bytes": 26936,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CROQUEVENIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/CROQUEVENIN.png",
+      "sha": "a58734421d65aa8876a2996e951b1d19e2bbbeff",
+      "size_bytes": 23929,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/DANSEMIRAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/DANSEMIRAGE.png",
+      "sha": "c8f01c12f7002add4136e679e158029098017b4f",
+      "size_bytes": 24071,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FAUXDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/FAUXDEFER.png",
+      "sha": "b0c5ae66b53839204611835c7c0d19c582b60a86",
+      "size_bytes": 25364,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FORGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/FORGE.png",
+      "sha": "f815ce419fbbe658213f86a8209ad4f009714ebb",
+      "size_bytes": 24597,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/GENOMEDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/GENOMEDEFER.png",
+      "sha": "5f8986979eb1bd586c04a9ef1ea80e3550495c2f",
+      "size_bytes": 11754,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONASSAULT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONASSAULT.png",
+      "sha": "281c81c46c47332833839089a6a377b66cd79ce7",
+      "size_bytes": 8788,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONSNIPER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONSNIPER.png",
+      "sha": "9ab11b55d773f75476ebe5464f56abde3089c777",
+      "size_bytes": 24829,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/PLASMADEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/PLASMADEFER.png",
+      "sha": "79948d17c346be824b80d03e85aec2fe50f68295",
+      "size_bytes": 23991,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/REGNECROC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/REGNECROC.png",
+      "sha": "22e41de877828e3c1405092d12f0e529787bdd3a",
+      "size_bytes": 34356,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SOUFFLEMIRACLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/SOUFFLEMIRACLE.png",
+      "sha": "3ee2ff8841e7014b575927c01ffc2dc09c09d1d0",
+      "size_bytes": 32358,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/CRETEVELOCE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/CRETEVELOCE.png",
+      "sha": "535d8a0aaeddf5e0e61d0eaaefd9a1446ccb1d41",
+      "size_bytes": 23141,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/CROQUEVENIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/CROQUEVENIN.png",
+      "sha": "cce1ecd38df0a84fdb4bd5203f462ca5ac7d6f38",
+      "size_bytes": 22039,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/DANSEMIRAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/DANSEMIRAGE.png",
+      "sha": "12859e5cd036ba4a7a0624a5685e994555cabd54",
+      "size_bytes": 21029,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FAUXDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/FAUXDEFER.png",
+      "sha": "10a56362be2ecf0e4b1eb3cf62bc5373cd9dcf48",
+      "size_bytes": 23062,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/FORGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/FORGE.png",
+      "sha": "940371bed943444b4006a1e8acbeb233b7f9e7c0",
+      "size_bytes": 22288,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONSNIPER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/IRONSNIPER.png",
+      "sha": "e462434aca51faf5b0857c2439af53569c2a9c96",
+      "size_bytes": 24018,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/PLASMADEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/PLASMADEFER.png",
+      "sha": "26bc8e7e682d8c3a1e3742d0b78f152f6dd01ab7",
+      "size_bytes": 19446,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/REGNECROC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/REGNECROC.png",
+      "sha": "9ec472adc66798f564fd95da14fad84b9f9326d0",
+      "size_bytes": 32957,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/SOUFFLEMIRACLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/SOUFFLEMIRACLE.png",
+      "sha": "e8640c925e7f283bb9a035326902ac841703422c",
+      "size_bytes": 28215,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CRETEVELOCE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CRETEVELOCE.png",
+      "sha": "64078a9ab0e5bdc55268199af6a53af42ce29acf",
+      "size_bytes": 47374,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CROQUEVENIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CROQUEVENIN.png",
+      "sha": "8096f3283a12fd204bff2f9cd87e050a575cc5ed",
+      "size_bytes": 26444,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DANSEMIRAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DANSEMIRAGE.png",
+      "sha": "92a7fbb06eeff3692fbcba00b0901ed489f33e84",
+      "size_bytes": 23135,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FAUXDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FAUXDEFER.png",
+      "sha": "53d121e603baf79daace220dff64fcfff213393e",
+      "size_bytes": 27516,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FORGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FORGE.png",
+      "sha": "3aaed9284712a42f7a8372081fefbdfdb1f5dc76",
+      "size_bytes": 26844,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GENOMEDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/GENOMEDEFER.png",
+      "sha": "e01545ad7d939f84f1bbaa21b28153b391d55d51",
+      "size_bytes": 29647,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONASSAULT.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONASSAULT.png",
+      "sha": "c18fd31e03ffd3a857870f639ff4ffdca92eca64",
+      "size_bytes": 35550,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONSNIPER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONSNIPER.png",
+      "sha": "f9c87d2d161ebf423583fbcd9182083da08ea092",
+      "size_bytes": 26299,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
+      "sha": "ba10c8fc2d1fbaa6e7590851886cf5e14cd5492d",
+      "size_bytes": 28086,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/REGNECROC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/REGNECROC.png",
+      "sha": "1e0384627ad446ebde7612aa55a023ff89420f91",
+      "size_bytes": 43995,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
+      "sha": "c0d7642e92ae5dc3d77041dae67f88dd613360a5",
+      "size_bytes": 44386,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CRETEVELOCE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/CRETEVELOCE.png",
+      "sha": "371733f3d7a6b0f93ef0fb123e64d70c0821b614",
+      "size_bytes": 37543,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/CROQUEVENIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/CROQUEVENIN.png",
+      "sha": "e3304ffc33225ea9df72b91fe0f9a658988c5971",
+      "size_bytes": 25779,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/DANSEMIRAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/DANSEMIRAGE.png",
+      "sha": "33f696c3edb51ea8c912fbf822da913032e4f6b9",
+      "size_bytes": 21591,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FAUXDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/FAUXDEFER.png",
+      "sha": "b59639e76f52c282fb93be06b8d6dacbbe52f19f",
+      "size_bytes": 27275,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/FORGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/FORGE.png",
+      "sha": "57cb289f252ce5f42b1228d4fbb640e7520578bb",
+      "size_bytes": 23748,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONSNIPER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/IRONSNIPER.png",
+      "sha": "48db53e9decf691d3bf96f4f847c881913f3cb2a",
+      "size_bytes": 24515,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/PLASMADEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/PLASMADEFER.png",
+      "sha": "1d3ba8923fd4058d0491db47a3f1dba556ac2e81",
+      "size_bytes": 24137,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/REGNECROC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/REGNECROC.png",
+      "sha": "ef539aee5d3974c2d2e2e83d7d3ead3d174f01f7",
+      "size_bytes": 51059,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/SOUFFLEMIRACLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/SOUFFLEMIRACLE.png",
+      "sha": "17e2e7ca8a00f72ab1e6a8ec8338fc2543692f2a",
+      "size_bytes": 42358,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CRETEVELOCE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CRETEVELOCE.png",
+      "sha": "7eccf7b891b18d9b11f1a73cf7dcd81ab2709d2e",
+      "size_bytes": 2616,
+      "category": "pc_icon"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/CROQUEVENIN.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CROQUEVENIN.png",
+      "sha": "ff77dd727d7ca82e1e8a449a8a38ba12b47dd905",
+      "size_bytes": 5504,
+      "category": "pc_icon"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/DANSEMIRAGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/DANSEMIRAGE.png",
+      "sha": "f9fbea2689d5159c39d0907a7c8d3ec3ba25eed4",
+      "size_bytes": 2826,
+      "category": "pc_icon"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FAUXDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FAUXDEFER.png",
+      "sha": "d2b06e1ccb89db8d9f93ea855bdbb05f5e041f5c",
+      "size_bytes": 3010,
+      "category": "pc_icon"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FORGE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FORGE.png",
+      "sha": "15da55eb37a6f3ff7dd450b0f6f2772da2926c6a",
+      "size_bytes": 2797,
+      "category": "pc_icon"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONSNIPER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/IRONSNIPER.png",
+      "sha": "7ddd49ca4e51bd8ca4cfb5c2db0dadf07111d059",
+      "size_bytes": 2438,
+      "category": "pc_icon"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/PLASMADEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/PLASMADEFER.png",
+      "sha": "431ddf9a77b06143c57ee60f3cca63aefec72a57",
+      "size_bytes": 3040,
+      "category": "pc_icon"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/REGNECROC.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/REGNECROC.png",
+      "sha": "41e960987f29756923eeb3b3b2e4bb52825e2319",
+      "size_bytes": 2970,
+      "category": "pc_icon"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/SOUFFLEMIRACLE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/SOUFFLEMIRACLE.png",
+      "sha": "9e70c7b32e4880374dc29f4c8311f2ddcf43c8ae",
+      "size_bytes": 2995,
+      "category": "pc_icon"
+    }
+  ]
+}
