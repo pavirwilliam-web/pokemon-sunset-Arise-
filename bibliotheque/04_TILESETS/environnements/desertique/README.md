@@ -46,3 +46,9 @@ La vue agrandie de `assets/reunion-dx/library/Graphics/Tilesets/Pokemon-Tilesets
 - `desert_.png` inspectée visuellement : sols sableux jaunes, bordures et éléments de raccord/relief ; le dossier contient aussi `desertPath_.png`, ressources, murs/clôtures, fontaine, ponts statiques et animés, ainsi que `quickSand_.png`.
 - Les planches de transition comprennent désert-forêt et désert-marais. Elles constituent des raccords de palettes/environnements, pas une obligation de fusionner les biomes.
 - Classement : kit désertique secondaire candidat, distinct des planches égyptiennes/antiques déjà inventoriées. Compatibilité avec la direction artistique du jeu à tester ; ne pas remplacer le désert principal sur la seule base de sa licence.
+
+### Inspection complémentaire — ressources désertiques CC0
+
+- `desert_ [resources].png` inspectée : petits objets de décor et ressources, dont quelques éléments végétaux stylisés de petite taille ; impossible d'affirmer qu'il s'agit de cactus précis sans agrandissement.
+- `quickSand_.png` inspectée : série de motifs de sol sableux encadrés, candidat pour des cases de sable mouvant ou des transitions de terrain. Animation/comportement en jeu non vérifiés.
+- Les planches de clôtures/murs, fontaine et ponts complètent la famille de construction, mais ne constituent pas des éléments désertiques naturels.
