@@ -2,7 +2,7 @@
 
 Mise à jour : 24 décembre 2026
 
-Ce catalogue rapproche les espèces inédites de Pokémon Z et les créations relevées dans Re:Union DX. Il sert de liste de référence documentaire pour la bibliothèque Pokémon. Il recense actuellement **38 candidates distinctes** à considérer pour le Pokédex (17 Pokémon Z + 11 candidates Paradoxe Re:Union + 10 Jubilee), sans les confondre avec les autres entités de jeu. Il ne signifie pas que ces espèces sont déjà intégrées au moteur.
+Ce catalogue rapproche les espèces inédites de Pokémon Z et les créations relevées dans Re:Union DX. Il sert de liste de référence documentaire pour la bibliothèque Pokémon. Il recense actuellement **28 espèces personnalisées principales** dans le registre (17 Pokémon Z + 11 candidates Paradoxe Re:Union). Les 10 créations de catégorie Jubilee sont conservées séparément comme candidates à classifier avant promotion au Pokédex ; le vivier documentaire contient donc 38 candidates, sans compter les autres entités de jeu. Il ne signifie pas que ces espèces sont déjà intégrées au moteur.
 
 ## Pokémon Z — 17 espèces originales confirmées par le PBS
 
@@ -210,6 +210,10 @@ Le premier lot de 86 fichiers ciblait les 11 candidates Paradoxe et les 10 entr�
 
 Répertoire central : `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
 
+
+## Registre principal à 28 espèces
+
+Le registre structuré utilisé comme liste principale des créations Pokémon est `bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.md` (JSON associé : `CUSTOM_POKEMON_SPECIES_REGISTRY.json`). Il contient les 17 espèces Pokémon Z et les 11 candidates Paradoxe Re:Union, avec leurs évolutions d'origine, sprites disponibles, ressources manquantes et état des copies centrales. Les 10 Jubilee restent hors de ce registre principal en attendant leur classification.
 
 ## Règles de sélection
 
