@@ -134,7 +134,7 @@ for x in rows:
 lines += ["","## Évolutions vers des espèces personnalisées","",
  f"- Relations d’évolution depuis une espèce déjà présente vers une création personnalisée : **{len(custom_evolution_sources)}**",""]
 for evo in custom_evolution_sources:
-    lines.append(f"- {evo[\"source_display_name\"]} ({evo[\"source_species\"]}) → {evo[\"target_custom_species\"]} : {evo[\"evolution_data\"]}")
+    lines.append("- {} ({}) → {} : {}".format(evo["source_display_name"],evo["source_species"],evo["target_custom_species"],evo["evolution_data"]))
 lines += ["","## Formes originales de Pokémon officiels","",
 "Les enregistrements de formes non-base sont conservés dans le JSON avec leur identifiant, nom de forme et catégorie. Ils ne sont pas encore promus comme nouvelles espèces : il faut les comparer au catalogue des formes officielles et vérifier leurs relations de forme.",
 "","## Règles et réserves","",
