@@ -44,3 +44,13 @@ Ces éléments restent dans leurs catégories propres et ne sont pas copiés dan
 ## Règle de rangement
 
 La bibliothèque `bibliotheque/03_INTERFACE/` conserve les décisions, fiches de contrôle et chemins de référence. Les fichiers binaires originaux restent dans `assets/` pour éviter les doublons et garder une seule source de vérité.
+
+
+## Vérification d'intégrité du miroir — 24 décembre 2026
+
+- Source : assets/ui/galar/ — 122 fichiers, 121 blobs uniques.
+- Destination : bibliotheque/03_INTERFACE/fichiers/galar/ — 122 fichiers.
+- Arbres Git source et destination identiques : SHA d'arbre 3148cb8832b6ac8d9b95721fdeadae2e8bd525c7.
+- Répartition confirmée : 71 PNG, 48 BIN et 3 PAL ; aucun chemin manquant ou modifié.
+
+Cette vérification confirme la conservation des fichiers, pas leur compatibilité directe avec le moteur web/Android. Les 48 BIN et 3 PAL restent soumis au pipeline de conversion documenté dans SPECIFICATION_CONVERSION_ASSETS_GALAR.md. Le HUD dédié n'existe pas dans le pack et reste à concevoir séparément. Depuis le 24 décembre 2026, Galar/Montblanc est une réserve secondaire ; Pokémon Royal est la base principale de l'interface.
