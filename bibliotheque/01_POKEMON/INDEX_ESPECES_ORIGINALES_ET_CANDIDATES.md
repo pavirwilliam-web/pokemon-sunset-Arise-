@@ -215,6 +215,8 @@ Répertoire central : `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
 
 Le registre structuré utilisé comme liste principale des créations Pokémon est `bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.md` (JSON associé : `CUSTOM_POKEMON_SPECIES_REGISTRY.json`). Il contient les 17 espèces Pokémon Z et les 11 candidates Paradoxe Re:Union, avec leurs évolutions d'origine, sprites disponibles, ressources manquantes et état des copies centrales. Les 10 Jubilee restent hors de ce registre principal en attendant leur classification.
 
+Dossiers de données jouables : `bibliotheque/01_POKEMON/CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.md` et JSON associé. Les 28 fiches contiennent les types, stats, talents, capacités par niveau et compatibilités CT Pokémon Z ; les données de combat et d'apprentissage brutes des 11 Paradoxes Re:Union sont également extraites. Les effets de talents/capacités et les correspondances de CT restent à mapper avant intégration moteur.
+
 ## Règles de sélection
 
 - Les espèces Pokémon Z originales et les créations Re:Union identifiées ci-dessus restent dans la bibliothèque de candidats à intégrer au Pokédex de Sunset Arise.
