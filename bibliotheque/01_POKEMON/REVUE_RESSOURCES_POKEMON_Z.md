@@ -160,6 +160,6 @@ Rappel des points à résoudre :
 - Sudrasil : deux sprites shiny de combat manquants dans le lot importé.
 - Cherrilier : deux formes PBS, un seul quadruplet de battlers indexé.
 - Gourmaus : deux formes PBS, un seul quadruplet de battlers indexé.
-- Constellar : deuxième série de quatre fichiers `_1`, sans forme correspondante déclarée dans le PBS.
+- Constellar : deuxième série complète de quatre fichiers `_1` au dessin visuellement distinct ; aucune forme correspondante n'est déclarée dans le PBS consulté.
 - Auretosk : création originale sans parent d'évolution entrant référencé dans le PBS.
 - Les 16 autres espèces ont une évolution entrante explicitement déclarée ; voir le tableau des parents et méthodes dans `POKEMON_Z_EXCLUSIVES_INDEX.md`.
