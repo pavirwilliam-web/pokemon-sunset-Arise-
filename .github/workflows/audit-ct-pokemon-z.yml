@@ -1,5 +1,14 @@
 name: Auditer les CT de Pokémon Z
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-ct-pokemon-z.yml"
+      - "scripts/pokemon_z/audit_tms.py"
+      - "assets/pokemon-z/source-data/PBS/items.txt"
+      - "assets/pokemon-z/source-data/PBS/moves.txt"
+      - "assets/pokemon-z/source-data/PBS/tm.txt"
+      - "assets/pokemon-z/source-data/PBS/pokemon.txt"
   workflow_dispatch:
 permissions:
   contents: write
