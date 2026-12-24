@@ -1117,3 +1117,37 @@ Les 17 fichiers Map491–Map507 ont livré un champ `@tileset_id` interprétable
 ### Résolution de la table source des tilesets
 
 `assets/pokemon-z/source-data/Data/Tilesets.rxdata` a été décodé avec un lecteur compatible avec le format Ruby Marshal 4.8. Le flux complet (1 813 808 octets) a été consommé sans reste. La table contient 50 entrées indexées par ID ; les IDs 1 à 48 ont des noms source et des noms d'atlas, tandis que les IDs 49 et 50 ont des champs de nom vides. Les 196 lignes d'associations qui portaient encore la mention « À confirmer dans la table source » ont été résolues dans `ASSOCIATIONS_CARTES_TILESETS.md` par jointure exacte sur l'ID. Cela confirme aussi les correspondances des cartes 491–507, sans utiliser les noms de lieux pour deviner les atlas.
+
+
+## Reprise du classement — contrôle de faux positifs et atlas composites — 24/12/2026
+
+### Planches contrôlées pendant cette reprise
+
+| Source | Constat visuel | Classement documentaire |
+|---|---|---|
+| getho_cave.png | Salle sportive/arène intérieure avec terrain central et tribunes | Intérieur sportif / arène ; pas une grotte |
+| plasme_cave.png | Installation technique intérieure, cloisons, portes et consoles | Base / intérieur technique ; pas une grotte aquatique |
+| flare_base.png | Éléments industriels, machines, robot et équipements | Installation technique ; pas un volcan |
+| ilelointaine.png | Atlas insulaire composite avec sols herbeux/sableux, végétation, mobilier et bâtiments | Réserve d'île / extérieur habité ; littoral complet non confirmé |
+| gn 6.png | Atlas composite de personnages, mobilier, bâtiments et équipements modernes/techniques | Réserve urbaine/technique ; éléments naturels non isolés |
+| hoenn_tiles.png, hoenn_2.png, hoenn inner.png, GEN III TILESET.png | Atlas très longs et denses, mêlant terrains, végétation, bâtiments, objets et intérieurs | Candidats polyvalents ; aperçu global insuffisant pour confirmer une jungle tropicale ou isoler des plantes spécialisées |
+
+Les résultats détaillés sont reportés dans les index environnements/grottes/README.md, environnements/jungle/README.md, environnements/urbain/README.md et environnements/cotier/README.md.
+
+### Conséquences pour les cinq biomes retenus
+
+- **Neige :** les ressources enneigées déjà confirmées restent valides ; ce lot n'ajoute pas de nouvelle décoration enneigée.
+- **Montagne :** les composants rocheux et conifères déjà répertoriés restent polyvalents ; ce lot ne confirme toujours pas un tileset extérieur complet de montagne praticable.
+- **Automnal :** aucun nouvel arbre à feuillage automnal n'est confirmé dans ce lot.
+- **Jungle :** les quatre atlas Hoenn restent des candidats composites ; aucune canopée tropicale, liane, fougère ou grande feuille n'a été confirmée à l'échelle des aperçus.
+- **Désert :** aucun nouvel élément spécialisé n'est confirmé dans ce lot ; les palmiers et éléments arides précédemment relevés restent des candidats à contextualiser.
+
+### Thèmes de réserve à préserver séparément
+
+Les grottes naturelles, grottes glacées, grottes cristallines, installations souterraines artificielles, environnements aquatiques/sous-marins, littoraux/îles, volcans/lave, ruines et environnements urbains restent des catégories distinctes. Les planches composites ne sont pas comptées comme autant de biomes autonomes et leurs composants peuvent être référencés dans plusieurs index sans duplication des fichiers.
+
+### Limite et suite immédiate
+
+Les aperçus globaux des atlas Hoenn ne permettent pas un inventaire fiable des petits sprites. La suite est de reprendre les planches composites par zones agrandies, puis d'examiner les ressources végétales individuelles encore non classées (notamment lianes, fougères, grandes feuilles, arbres automnaux et végétation aride). Aucun binaire n'a été déplacé, renommé, modifié ou converti pendant cette reprise.
+
+Le libellé utilisateur « taille 7 » est conservé comme repère de la tâche ; aucune définition technique de cette expression n'a été trouvée dans les index consultés, donc aucune hypothèse de dimensions ou d'échelle n'est appliquée à partir de ce seul libellé.
