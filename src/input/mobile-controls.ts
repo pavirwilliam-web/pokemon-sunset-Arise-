@@ -4,7 +4,7 @@ export type MoveDirection = "up" | "down" | "left" | "right";
 export type ActionButton = "A" | "B";
 
 /**
- * On-screen D-pad and A/B buttons, with matching keyboard events.
+ * On-screen D-pad and A/B/Menu buttons, with matching keyboard events.
  * Scenes subscribe to these events to decide what an input means.
  */
 export class MobileControls extends Phaser.Events.EventEmitter {
@@ -25,6 +25,7 @@ export class MobileControls extends Phaser.Events.EventEmitter {
     this.addDirectionButton("right", "▶");
     this.addActionButton("A");
     this.addActionButton("B");
+    this.addMenuButton();
 
     this.keyDownHandler = (event) => this.handleKeyDown(event);
     this.keyUpHandler = (event) => this.handleKeyUp(event);
@@ -73,6 +74,23 @@ export class MobileControls extends Phaser.Events.EventEmitter {
     button.setData("label", text);
   }
 
+  private addMenuButton(): void {
+    const button = this.scene.add.circle(0, 0, 29, 0x1e40af, 0.94)
+      .setStrokeStyle(2, 0xf8fafc, 0.95)
+      .setInteractive({ useHandCursor: true });
+    const text = this.scene.add.text(0, 0, "MENU", {
+      color: "#ffffff",
+      fontFamily: "Arial, sans-serif",
+      fontSize: "10px",
+      fontStyle: "bold"
+    }).setOrigin(0.5);
+
+    button.on("pointerdown", () => this.emit("menu"));
+    this.root.add([button, text]);
+    button.setData("control", "MENU");
+    button.setData("label", text);
+  }
+
   private layout(): void {
     const width = this.scene.scale.width;
     const height = this.scene.scale.height;
@@ -82,7 +100,7 @@ export class MobileControls extends Phaser.Events.EventEmitter {
 
     for (const item of this.root.list) {
       if (!(item instanceof Phaser.GameObjects.Arc)) continue;
-      const control = item.getData("control") as MoveDirection | ActionButton;
+      const control = item.getData("control") as MoveDirection | ActionButton | "MENU";
       const label = item.getData("label") as Phaser.GameObjects.Text;
       let x = 0;
       let y = 0;
@@ -92,7 +110,8 @@ export class MobileControls extends Phaser.Events.EventEmitter {
       else if (control === "left") { x = left - 51; y = bottom; }
       else if (control === "right") { x = left + 51; y = bottom; }
       else if (control === "A") { x = right; y = bottom; }
-      else { x = right - 64; y = bottom - 55; }
+      else if (control === "B") { x = right - 64; y = bottom - 55; }
+      else { x = right - 64; y = bottom + 55; }
 
       item.setPosition(x, y);
       label.setPosition(x, y);
@@ -111,6 +130,7 @@ export class MobileControls extends Phaser.Events.EventEmitter {
     }
     if (key === "enter" || key === " ") this.emit("action", "A");
     if (key === "escape" || key === "backspace") this.emit("action", "B");
+    if (key === "m") this.emit("menu");
   }
 
   private handleKeyUp(event: KeyboardEvent): void {
