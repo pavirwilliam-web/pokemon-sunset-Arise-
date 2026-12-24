@@ -26,7 +26,7 @@ test("Gen 9 custom battle accepts two fixed packed teams and executes both moves
   const moved = new Set();
   const readBattle = async () => {
     for await (const chunk of streams.omniscient) {
-      for (const line of chunk.split("\\n")) {
+      for (const line of chunk.split("\n")) {
         if (line.startsWith("|error|")) throw new Error(line);
         if (!line.startsWith("|move|")) continue;
         const actor = line.split("|")[2] ?? "";
@@ -42,7 +42,7 @@ test("Gen 9 custom battle accepts two fixed packed teams and executes both moves
     `>start ${JSON.stringify({ formatid: "gen9customgame" })}`,
     `>player p1 ${JSON.stringify({ name: "Joueur", team: fixedTeam })}`,
     `>player p2 ${JSON.stringify({ name: "Luc", team: opponentTeam })}`
-  ].join("\\n"));
+  ].join("\n"));
 
   let timeoutId;
   try {
