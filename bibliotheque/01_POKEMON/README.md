@@ -102,3 +102,15 @@ Cette collection est archivée dans la bibliothèque ; cela ne signifie pas que 
 Le contrôle des sous-dossiers `Followers` et `Followers shiny` a retrouvé **77 chemins source** qui étaient déjà représentés par contenu ailleurs dans la catégorie, mais pas sous leur nom/chemin EBDX d'origine. Les 77 chemins ont été ajoutés sans nouveau contenu graphique, en réutilisant les blobs existants. La vérification confirme maintenant les 1 383 chemins `Followers` et les 1 376 chemins `Followers shiny` de la source, sans absence ni différence.
 
 - Manifeste transversal des alias : [REUNION_DX_CHARACTERS_PATH_ALIASES_IMPORT_MANIFEST.json](../02_PERSONNAGES/REUNION_DX_CHARACTERS_PATH_ALIASES_IMPORT_MANIFEST.json).
+
+
+## Chemins Pokémon Re:Union DX préservés
+
+Le contrôle exact des chemins de `assets/reunion-dx/library/Graphics/Pokemon/` a retrouvé **524 chemins** absents de leur emplacement d'origine, alors que leurs contenus étaient déjà représentés ailleurs dans 01_POKEMON. Ils ont été ajoutés comme alias Git, sans recopier de contenu graphique :
+
+- 336 empreintes (`Footprints`) ;
+- 114 icônes normales (`Icons`) ;
+- 72 icônes shiny (`Icons shiny`) ;
+- 2 ressources d'ombre (`Shadow`).
+
+[Manifeste des chemins préservés](REUNION_DX_POKEMON_PATH_ALIASES_IMPORT_MANIFEST.json). Vérification finale : 4 072/4 072 chemins source exacts et SHA identiques ; les trois fichiers supplémentaires déjà présents dans la destination sont conservés.
