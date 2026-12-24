@@ -121,7 +121,11 @@
         "BattlerEnemyY": "20",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "EEVEE"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 900,
@@ -243,7 +247,11 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "MAWILE"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 901,
@@ -362,7 +370,11 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "BANETTE"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 902,
@@ -484,7 +496,11 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "AUDINO"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 996,
@@ -608,7 +624,11 @@
         "BattlerEnemyY": "29",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "CHERRIM"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 997,
@@ -726,7 +746,11 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "EEVEE"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 998,
@@ -849,7 +873,11 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "MAUSHOLD"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1007,
@@ -969,7 +997,11 @@
         "BattlerEnemyY": "39",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "HAWLUCHA"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1008,
@@ -1092,7 +1124,11 @@
         "BattlerEnemyY": "32",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "SEVIPER"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1009,
@@ -1215,7 +1251,11 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "ZANGOOSE"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1010,
@@ -1338,7 +1378,11 @@
         "BattlerEnemyY": "27",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "JYNX"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1011,
@@ -1460,7 +1504,11 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "HYPNO"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1012,
@@ -1659,7 +1707,12 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "6",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "LUNATONE",
+        "SOLROCK"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1013,
@@ -1781,7 +1834,11 @@
         "BattlerEnemyY": "37",
         "BattlerAltitude": "14",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "LUVDISC"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1014,
@@ -1904,7 +1961,11 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "SUDOWOODO"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1015,
@@ -1995,7 +2056,11 @@
         "BattlerEnemyY": "29",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [
+        "SUDOWOODO"
+      ],
+      "evolution_reference_status": "confirmed_in_PBS_Evolutions"
     },
     {
       "pokemon_z_id": 1018,
@@ -2114,7 +2179,9 @@
         "BattlerEnemyY": "28",
         "BattlerAltitude": "0",
         "Evolutions": ""
-      }
+      },
+      "evolves_from": [],
+      "evolution_reference_status": "no_inbound_PBS_evolution_reference_found"
     }
   ],
   "official_aliases_excluded": [
