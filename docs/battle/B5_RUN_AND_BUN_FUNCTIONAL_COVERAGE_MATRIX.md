@@ -5092,3 +5092,58 @@ Sources : snapshot upstream `fffbaec21d70695badea6bdf6b6c2d2747c56954`, fichiers
 | Sunset Arise — adoption / coefficients | NON APPROUVÉ / NON TESTÉ |
 
 **Limites :** analyse statique documentaire ; aucun test, build, benchmark ou runtime. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.87 — Hazards d'entrée : couches, immunités et effets sur le remplaçant (tranche 55)
+
+**Objet :** préciser la résolution mécanique de Stealth Rock, Spikes, Toxic Spikes et Sticky Web, en séparant cette résolution après sélection du remplaçant de l'évaluation IA du switch. Complète §11.63–11.64 sans réécrire les scores Post-KO.
+
+### A. Run & Bun 1.07 — prise en compte dans le score de switch
+
+- Le guide/Post-KO décrit vitesse, OHKO/2HKO, ratio de dégâts, seuils et tie-break d'équipe ; il ne spécifie pas de calcul préalable des dégâts ou statuts causés par les hazards sur le candidat.
+- Le filtre de viabilité du switch volontaire ne prouve pas que les PV du candidat sont recalculés après Stealth Rock/Spikes, ni que Sticky Web modifie la vitesse utilisée pour son classement.
+- **Statut : UNKNOWN / SOURCE SILENT.** Ne pas ajouter de pénalité de hazard au score Post-KO ni réordonner les candidats sur des statistiques post-hazard sans source primaire.
+
+### B. Battle Planner communautaire — sélection avant hazards
+
+- Dans la branche déjà auditée, `predictAISwitchIn` / `scoreAISwitchIn` classent les candidats à partir de leur état courant, de leur vitesse et des ratios de dégâts ; l'application des hazards intervient ensuite dans `performSwitch`.
+- Le traitement secondaire des hazards et ses approximations ne démontrent pas que la sélection Run & Bun anticipe les PV perdus, le statut Toxic ou la baisse de vitesse. Le traitement de Focus Sash/Sturdy dans d'autres fonctions n'est pas une preuve qu'ils sont inclus dans le score Post-KO.
+- **Statut : SECONDARY IMPLEMENTATION ; scoring pré-hazard observé dans cette branche, mais runtime Run & Bun UNKNOWN.**
+
+### C. Showdown Gen 9 — règles de résolution au snapshot épinglé
+
+Source : `third_party/pokemon-showdown/SOURCE_MANIFEST.md`, commit `fffbaec21d70695badea6bdf6b6c2d2747c56954`, principalement `data/moves.ts`, `data/items.ts`, `data/abilities.ts`, `sim/pokemon.ts`, `sim/battle.ts`.
+
+1. **Stealth Rock.** À l'entrée, si le Pokémon ne porte pas Heavy-Duty Boots, les dégâts valent `maxHP × 2^typeMod / 8`, avec `typeMod` borné à [-6,+6]. L'efficacité Roche modifie donc les dégâts ; ce n'est pas un montant fixe par couche.
+2. **Spikes.** S'applique uniquement si `isGrounded()` et sans Heavy-Duty Boots. Les couches 1/2/3 infligent respectivement 1/8, 1/6 et 1/4 des PV max. Le calcul est distinct de Stealth Rock et ne dépend pas de l'efficacité de type.
+3. **Toxic Spikes.** S'applique aux Pokémon au sol. Un type Poison entrant absorbe et retire les Toxic Spikes du côté avant le contrôle Heavy-Duty Boots ; un type Acier ou un porteur de Boots n'est pas empoisonné. Sinon, une couche applique poison et deux couches appliquent poison grave. Le statut reste soumis aux règles ordinaires d'immunité/éligibilité.
+4. **Sticky Web.** S'applique aux Pokémon au sol sans Heavy-Duty Boots et tente -1 Vitesse via le pipeline commun des boosts. La baisse peut être bloquée ou modifiée par les capacités et états habituels ; ce n'est pas une réduction directe de la statistique de base.
+5. **Heavy-Duty Boots.** Les quatre handlers vérifiés les consultent pour neutraliser leurs effets d'entrée : dégâts SR, dégâts Spikes, statut Toxic Spikes (sauf absorption Poison traitée avant) et baisse Sticky Web. L'objet ne rend pas le Pokémon « non au sol » ; il neutralise ces handlers de hazards.
+6. **Détermination du statut au sol.** `Pokemon.isGrounded()` tient compte notamment de Gravity, Ingrain, Smack Down et Iron Ball (forçant le sol), des types Vol, Levitate, Magnet Rise, Telekinesis et Air Balloon (selon les conditions de suppression et de champ). Les Spikes/Toxic Spikes/Sticky Web ne doivent donc pas utiliser un simple test de type Sol.
+7. **Air Balloon et Levitate.** Ils interviennent via la détermination `isGrounded`, donc empêchent les effets conditionnés au sol ; ils ne bloquent pas Stealth Rock, qui vérifie les Boots et l'efficacité de type séparément. Un Pokémon Vol/Levitate peut ainsi subir Stealth Rock tout en évitant les hazards au sol.
+8. **Magic Guard.** Son handler de dégâts refuse les dommages indirects dont l'effet n'est pas un mouvement. Les dégâts de hazards proviennent des effets de side condition : le contrôle doit être conservé dans la résolution, sans assimiler Magic Guard à une immunité générale à tous les hazards (notamment aux baisses de stats ou aux statuts).
+9. **Ordre d'entrée et interactions.** Les handlers `onSwitchIn` des effets de côté sont collectés par `fieldEvent('SwitchIn')` puis ordonnés par `speedSort`; plusieurs entrées en attente sont regroupées dans le même événement. Ne pas imposer un ordre fixe SR → Spikes → Toxic Spikes → Sticky Web sans préserver le tri effectif des handlers et leurs interactions (ex. absorption Toxic Spikes).
+10. **Effets distincts.** Les hazards produisent trois familles de résultats : dégâts PV (SR/Spikes), statut (Toxic Spikes) et baisse de stage (Sticky Web). Leur éligibilité, leurs immunités, leurs arrondis et leurs conséquences sur la viabilité doivent rester séparés.
+
+### D. Contrat fonctionnel proposé pour Sunset Arise — non adopté
+
+- Conserver un `SwitchCandidateSnapshot` avant entrée et un `PostEntrySnapshot` après application des hazards ; ne pas muter rétroactivement les données du score initial.
+- Implémenter chaque hazard avec sa règle d'éligibilité : type effectiveness pour SR ; couches + grounded pour Spikes ; grounded/type Poison/Steel/Boots pour Toxic Spikes ; grounded pour Sticky Web.
+- Centraliser `isGrounded` et exposer sa cause (Flying, Levitate, Air Balloon, Gravity, Ingrain, Smack Down, Iron Ball, Magnet Rise, Telekinesis).
+- Évaluer Heavy-Duty Boots par handler ; Magic Guard dans la couche de dégâts indirects ; ne pas faire d'un seul booléen `hazardImmune` une explication complète.
+- Après entrée, recalculer PV, statut, stages et vitesse effective pour les décisions futures ; ne pas attribuer ces effets à l'IA avant qu'ils soient effectivement résolus.
+- Cas de validation futurs : SR sur faiblesses/résistances ; Spikes 1/2/3 couches ; Toxic Spikes 1/2 couches avec Poison/Steel/Boots ; Sticky Web avec Clear Body/Contrary ; Magic Guard ; Air Balloon/Levitate/Flying ; Gravity/Iron Ball/Smack Down ; double switch et absorption Toxic Spikes.
+
+### E. Statuts et conclusion IA2
+
+| Couche | Résultat |
+|---|---|
+| Run & Bun — projection des hazards dans le score Post-KO | UNKNOWN / SOURCE SILENT |
+| Battle Planner — score avant application des hazards | SECONDARY IMPLEMENTATION observée |
+| Showdown Gen 9 — règles des quatre hazards | SOURCE-VERIFIED au snapshot épinglé |
+| Ordre exact et interactions combinées pour tous scénarios | PARTIAL ; probes non exécutées |
+| Sunset Arise — adoption / scoring post-hazard | NON APPROUVÉ / NON TESTÉ |
+
+**Conclusion :** Heavy-Duty Boots neutralise les effets des quatre hazards vérifiés ; Air Balloon et Levitate ne protègent que des effets conditionnés au sol, pas de Stealth Rock ; Magic Guard relève des dégâts indirects, pas des statuts ou baisses de stage. Toxic Spikes comporte une exception importante : un entrant Poison au sol absorbe les couches avant le contrôle Boots. La sélection du remplaçant et la résolution de ses hazards restent séparées tant que le guide Run & Bun ne prouve pas le contraire.
+
+**Limites de tranche :** analyse statique documentaire et du snapshot épinglé ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
