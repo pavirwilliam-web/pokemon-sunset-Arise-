@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 INDEX=Path("bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json")
+ICON_MANIFEST=Path("bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json")
 OUT=Path("bibliotheque/01_POKEMON")
 
 def git_blob_sha(data):
@@ -79,10 +80,38 @@ for row in icon_manifest.get("files",[]):
         item.update({"readable":False,"error":f"{type(e).__name__}: {e}"})
     icon_assets.append(item)
 
+icon_manifest=json.loads(ICON_MANIFEST.read_text(encoding="utf-8"))
+icon_assets=[]
+for row in icon_manifest.get("files",[]):
+    src=Path(row["source_path"])
+    dst=Path(row["destination_path"])
+    source=src.read_bytes() if src.is_file() else None
+    mirror=dst.read_bytes() if dst.is_file() else None
+    item={
+        "pokemon_z_id":row["pokemon_z_id"],"internal_name":row["internal_name"],
+        "source_path":row["source_path"],"destination_path":row["destination_path"],
+        "expected_sha256":row["sha256"],
+        "source_sha256":sha256(source) if source is not None else None,
+        "library_sha256":sha256(mirror) if mirror is not None else None,
+        "source_and_library_identical":source is not None and mirror is not None and source==mirror
+    }
+    try:
+        with Image.open(src) as im: im.verify()
+        with Image.open(src) as im:
+            item.update({"readable":True,"format":im.format,"width":im.width,"height":im.height,"mode":im.mode,"has_alpha":("A" in im.getbands()) or ("transparency" in im.info)})
+    except Exception as e:
+        item.update({"readable":False,"error":f"{type(e).__name__}: {e}"})
+    icon_assets.append(item)
+
 payload={
-    "title":"Pokémon Z original species battler validation",
+    "title":"Pokémon Z original species battler and PC icon validation",
     "species_count":len(species),
     "battler_files_checked":len(assets),
+    "pc_icon_files_checked":len(icon_assets),
+    "readable_pc_icons":sum(1 for x in icon_assets if x.get("readable")),
+    "identical_pc_icon_copies":sum(1 for x in icon_assets if x["source_and_library_identical"]),
+    "unreadable_pc_icons":[x for x in icon_assets if not x.get("readable")],
+    "pc_icon_copy_mismatches":[x for x in icon_assets if not x["source_and_library_identical"]],
     "pc_icon_files_checked":len(icon_assets),
     "pc_icon_readable":sum(1 for x in icon_assets if x.get("readable")),
     "pc_icon_copies_identical":sum(1 for x in icon_assets if x["source_and_library_identical"]),
@@ -94,7 +123,8 @@ payload={
     "unreadable_files":[x for x in assets if not x.get("readable")],
     "copy_mismatches":[x for x in assets if not x["source_and_library_identical"]],
     "species":species,
-    "assets":assets
+    "assets":assets,
+    "pc_icons":icon_assets
 }
 (OUT/"POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 lines=[
@@ -103,7 +133,9 @@ lines=[
  f"- Espèces originales : **{len(species)}**",
  f"- Battlers examinés : **{len(assets)}**",
  f"- Images lisibles : **{payload['readable_images']}/{len(assets)}**",
- f"- Copies source/bibliothèque identiques : **{payload['identical_source_library_copies']}/{len(assets)}**",
+ f"- Copies battlers source/bibliothèque identiques : **{payload['identical_source_library_copies']}/{len(assets)}**",
+ f"- Icônes PC lisibles : **{payload['readable_pc_icons']}/{len(icon_assets)}**",
+ f"- Copies icônes PC identiques : **{payload['identical_pc_icon_copies']}/{len(icon_assets)}**",
  f"- Icônes PC lisibles : **{payload['pc_icon_readable']}/{len(icon_assets)}**",
  f"- Copies d’icônes PC identiques : **{payload['pc_icon_copies_identical']}/{len(icon_assets)}**",
  "",
