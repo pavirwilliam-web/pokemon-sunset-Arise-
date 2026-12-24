@@ -6,6 +6,7 @@ on:
       - feat/j3-battle-session-touch-controls
       - fix/j3-packed-test-teams
       - fix/j3-team-generator-factory
+      - fix/j3-fixed-team-stream-payload
   pull_request:
     branches:
       - feat/j2-pkmn-sim-browser
