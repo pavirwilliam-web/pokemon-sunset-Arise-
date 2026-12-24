@@ -5307,3 +5307,57 @@ Les handlers peuvent déclarer un ordre explicite (`onDamagingHitOrder`) et le m
 - Ne pas déduire du snapshot Showdown une politique de score Run & Bun, ni adopter ces détails comme règle propriétaire Sunset Arise sans validation.
 
 **Limites :** analyse statique documentaire du snapshot épinglé et confrontation du guide Run & Bun ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.91 — Chaînes de K.-O., sorties forcées et actions restantes (tranche 59)
+
+### A. Périmètre
+
+Complément de §11.70 (représailles et K.-O. indirects), §11.87 (hazards d'entrée) et §11.89–11.90 (effets secondaires et réactions à l'impact), sans recopier leurs inventaires. Sources : guide Run & Bun B5 §3.2–3.5 ; snapshot Pokémon Showdown Gen 9 épinglé `fffbaec21d70695badea6bdf6b6c2d2747c56954`, fichiers `sim/battle-actions.ts`, `sim/battle.ts`, `sim/battle-queue.ts`, `data/abilities.ts`, `data/items.ts`, `data/moves.ts`.
+
+### B. Multi-coups et résolution des K.-O.
+
+1. `hitStepMoveHitLoop` détermine le nombre de coups puis traite chaque impact dans une boucle. Les réactions d'impact peuvent donc intervenir par coup ; le total des dégâts est accumulé séparément.
+2. En Gen 5+, le chemin standard appelle `resolveFaints` après la boucle multi-coups, et non comme si chaque impact était un mouvement complet indépendant. Les chemins spéciaux d'évanouissement immédiat (`instafaint`) et les exceptions de génération restent distincts.
+3. Après la boucle, le moteur traite le recul, met à jour les données d'attaque, exécute les hooks `AfterMoveSecondary`, puis évalue notamment `EmergencyExit` sur les cibles encore vivantes. Il faut distinguer événement par impact, événement post-mouvement et événement de K.-O.
+4. `resolveFaints` parcourt une file de K.-O. Les hooks `Faint` interviennent pendant le traitement de chaque Pokémon ; `AfterFaint` est émis après ce traitement. Un hook peut provoquer un autre K.-O. qui rejoint la chaîne. L'ordre dépend de la file, des priorités d'événements et des règles de génération, pas d'une règle générale « tout à la fin du tour ».
+5. Une action choisie par un Pokémon K.-O. n'est pas transférée à son remplaçant. Le remplacement est une demande distincte. Un allié encore actif conserve sa propre action, sous réserve de sa légalité lorsque le moteur l'exécute.
+
+### C. Réactions au K.-O. : conditions distinctes
+
+- **Aftermath / Innards Out :** handlers `onDamagingHit` conditionnés par le K.-O. du porteur. Aftermath exige aussi un contact reconnu et inflige au lanceur un quart de ses PV max de base. Innards Out renvoie des dégâts fondés sur les dégâts reçus, avec ajustement du total pour certains mouvements non spread. Le dommage renvoyé peut provoquer un K.-O. secondaire.
+- **Moxie / Beast Boost :** hooks `onSourceAfterFaint` ; ils boostent la source uniquement si la cause du K.-O. est un effet de type mouvement (`effectType === 'Move'`). Moxie augmente l'Attaque ; Beast Boost choisit la meilleure statistique admissible. Ne pas les déclencher indistinctement sur poison, représaille de capacité, recul ou dégâts résiduels.
+- **Soul-Heart :** hook `onAnyFaint`, différent d'un boost attribué à la source du K.-O. par mouvement. Il réagit à l'événement de K.-O. d'un Pokémon du champ, selon le pipeline d'événements.
+- **Destiny Bond / Grudge :** volatiles traités lors de `onFaint`. Dans le snapshot, les deux vérifient une cause de type mouvement non `futuremove` et un lanceur encore présent. Destiny Bond peut alors mettre le lanceur K.-O. ; Grudge vide les PP de l'attaque source. Ce ne sont pas des réactions génériques à tout dommage indirect ou résiduel.
+- **Fell Stinger :** hook personnel `onAfterMoveSecondarySelf` qui vérifie que la cible est K.-O. après le mouvement et accorde +3 Attaque au lanceur. C'est un effet post-mouvement, pas un hook générique `Faint`.
+
+### D. Sorties forcées et objets de switch
+
+1. **Emergency Exit / Wimp Out :** le Pokémon doit survivre, terminer à 50 % de ses PV max ou moins et avoir commencé au-dessus de 50 %. Le déclencheur est le franchissement du seuil, non le K.-O. ; le changement doit aussi être possible et aucun autre indicateur de switch incompatible ne doit prévaloir.
+2. **Eject Button :** `onAfterMoveSecondary`, après un mouvement dommageable non Status, si le porteur touché survit et que les conditions de changement sont satisfaites. Il ne s'active pas sur le K.-O. du porteur.
+3. **Eject Pack :** le déclencheur est une baisse de statistique subie, pas le coup ni le K.-O. isolé. Le handler prépare une sortie après le mouvement (avec chemins dédiés) et exclut notamment Parting Shot.
+4. **Red Card :** après un mouvement dommageable, si porteur et attaquant sont encore vivants et que l'attaquant peut être sorti, l'objet est consommé puis le moteur tente `DragOut`. Il peut être consommé même si le phazing est ensuite empêché.
+5. **Roar / Whirlwind / Dragon Tail / Circle Throw :** les données portent `forceSwitch`. Le moteur n'établit `forceSwitchFlag` que si cible et source sont vivantes, que le camp peut changer et que `DragOut` l'autorise. Dragon Tail et Circle Throw sont dommageables, à priorité -6 ; Roar et Whirlwind sont Status, également à -6. Les immunités au phazing et les restrictions de remplacement doivent être appliquées avant de compter une sortie.
+6. Lorsqu'un switch se réalise, le moteur annule l'action encore en file de l'ancien actif remplacé (`queue.cancelAction(oldActive)`). Une demande de sortie, son acceptation et le switch effectif sont trois états distincts. Le remplaçant ne reprend pas l'action de l'ancien actif.
+
+### E. Conséquences tactiques à séparer
+
+- Distinguer probabilité de K.-O. direct, représailles conditionnées au K.-O., réactions à l'impact, boost/statut, sortie forcée et valeur du remplaçant après hazards.
+- Une chaîne doit conserver la cause, la source et la cible à chaque étape. Le premier K.-O. ne suffit pas à conclure que l'attaquant ou un allié tombera ensuite.
+- Un seuil Emergency Exit, un objet d'éjection, Red Card et un phazing ne sont ni un K.-O. ni un changement volontaire.
+- Une sortie bloquée n'annule pas l'action ; l'action de l'ancien actif est annulée seulement si le switch se réalise. Ne jamais transférer cette action au remplaçant.
+- En doubles, conserver l'identité du porteur, de la source, de la cible et du côté affecté pour `AnyFaint`, les boosts post-K.-O. et les sorties forcées. Ne pas supposer un rescoring intégral automatique des actions alliées.
+
+### F. Preuve Run & Bun et inconnues
+
+Le guide B5 demande de comparer dégâts, K.-O. probables, ordre d'action, conséquences immédiates des tours suivants et remplacements. Les sources contrôlées ne donnent toutefois pas de formule vérifiable pour les boosts Moxie/Beast Boost/Soul-Heart/Fell Stinger, la menace Destiny Bond/Grudge, le seuil Emergency Exit/Wimp Out, Eject Button/Pack, Red Card ou les chances de réussite du phazing : **UNKNOWN / SOURCE SILENT** pour ces branches spécifiques. Les scores de K.-O. déjà transcrits ailleurs dans la matrice restent inchangés. La présence d'un talent, objet ou mouvement dans un set ne prouve pas que le scorer anticipe sa chaîne d'événements. Showdown décrit une référence mécanique Gen 9, pas le scoring Run & Bun ni une règle propriétaire Sunset Arise.
+
+### G. Contrat proposé, non adopté
+
+- Décrire chaque événement avec `cause`, `source`, `target`, `effectType`, `triggerStage` (per-hit / post-move / faint / after-faint / switch), `resultingDamage`, `faintOutcome` et `switchOutcome`.
+- Séparer boucle multi-coups, file de K.-O., hooks de faint, événements post-mouvement et pipeline de switch.
+- Calculer les conséquences pré-action uniquement à partir des effets présents et des informations autorisées au profil ; ne pas utiliser commandes futures, tirages RNG cachés ou données privées non autorisées.
+- Revalider la légalité des actions encore possibles ; annuler l'action de l'ancien actif uniquement après un switch effectif ; ne jamais la transférer au remplaçant.
+- Probes runtime ultérieures : multi-coups avec K.-O. au premier impact ; Aftermath/Innards Out en chaîne ; Destiny Bond/Grudge face à une cause non-mouvement ; Soul-Heart en double K.-O. ; Fell Stinger ; franchissement ou non du seuil 50 % ; Eject Button/Pack/Red Card ; phazing bloqué/accepté ; action restante de l'ancien actif.
+
+**Limites :** analyse statique documentaire ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
