@@ -54,11 +54,11 @@ Contrôle effectué sur les fichiers physiques du tree Git de `Graphics/`, sans 
 | Règne Croc | oui | oui | oui | oui | oui | non | oui | oui |
 | Faufile Dard | oui | oui | oui | oui | oui | non | oui | oui |
 | Crête Véloce | oui | oui | oui | oui | oui | non | oui | oui |
-| Génome-de-fer | oui | oui | non | non | non | non | non | non |
+| Génome-de-fer | oui | oui | non requis | non requis | non requis | non requis | non requis | non requis |
 | Forge-de-fer | oui | oui | oui | oui | oui | non | oui | oui |
 | Faux-de-fer | oui | oui | oui | oui | oui | non | oui | oui |
 | Plasma-de-fer | oui | oui | oui | oui | oui | non | oui | oui |
-| Assaut-de-fer | oui | oui | non | non | non | non | non | non |
+| Assaut-de-fer | oui | oui | non requis | non requis | non requis | non requis | non requis | non requis |
 | Canon-de-fer | oui | oui | oui | oui | oui | non | oui | oui |
 
 ### Alias d'icônes repérés
@@ -73,21 +73,20 @@ Ils sont consignés comme alias dans le manifeste et ne sont pas comptés comme 
 
 - **40 sprites de combat** : 9 créations possèdent les quatre vues (face/dos normal + shiny) ; Génome-de-fer et Assaut-de-fer n'ont que face/dos normaux.
 - **9 icônes PC/équipe normales** présentes.
-- **0 icône PC/équipe shiny** trouvée pour les 11 créations.
-- **9 suiveurs normaux et 9 suiveurs shiny** présents.
+- **9 icônes PC/équipe normales** présentes pour les créations qui en disposent dans la source.
+- **Aucune icône PC/équipe shiny** n'est fournie dans ce lot ; ce n'est pas une ressource requise.
+- **9 suiveurs normaux et 9 suiveurs shiny** présents pour les créations qui disposent de ces sprites.
 - **3 fichiers supplémentaires** sous `Graphics/Characters/` : Danse Mirage, Règne Croc et Faux-de-fer. Leur rôle exact dans les animations de déplacement reste à contrôler.
 - **Aucune empreinte Pokémon** identifiée pour ces 11 créations dans `Graphics/Pokemon/Footprints/`.
 - La présence d'un fichier de suiveur ne valide pas encore ses directions, ses frames, son animation, ses dimensions ni son rendu dans le moteur.
 
-## Ressources manquantes prioritaires
+## Ressources absentes mais non requises
 
-1. Trouver ou produire les sprites shiny face/dos de Génome-de-fer et Assaut-de-fer.
-2. Trouver ou produire les icônes PC/équipe normales de ces deux mêmes créations.
-3. Trouver ou produire les 11 icônes PC/équipe shiny manquantes.
-4. Trouver ou produire les suiveurs normal/shiny de Génome-de-fer et Assaut-de-fer.
-5. Vérifier les dimensions, directions, frames et animations des 9 ensembles de suiveurs déjà présents.
-6. Déterminer si les empreintes sont requises et si une ressource existe hors du dossier inspecté.
-7. Décoder plus complètement les champs de forme/identifiant des données binaires avant d'attribuer des numéros de Pokédex ou de figer les relations d'évolution.
+Génome-de-fer et Assaut-de-fer disposent des sprites de combat face/dos normaux. Les sprites shiny, les icônes PC/équipe et les sprites suiveurs ne sont pas fournis pour ces deux créations. Ces absences sont acceptées pour Sunset Arise : elles ne bloquent ni leur présence dans le catalogue de ressources ni leur éventuelle utilisation comme adversaires/non-capturables. Il n'est pas prévu de rechercher ou de produire ces fichiers.
+
+Les icônes PC/équipe mentionnées dans la matrice sont les petites images utilisées pour représenter un Pokémon dans les interfaces d'équipe/boîte/PC ; ce ne sont ni les battlers de combat ni les sprites suiveurs. Les icônes shiny ne sont pas requises.
+
+Les éventuelles vérifications complémentaires des autres ressources doivent rester limitées au rangement des fichiers réellement disponibles, sans créer de nouvelles exigences de complétude.
 
 ## Autres créations originales repérées, hors classification Paradoxe
 
