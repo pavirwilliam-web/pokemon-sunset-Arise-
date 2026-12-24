@@ -62,3 +62,16 @@ Ces éléments sont classés par leur apparence réelle. Les autotiles Egypt rel
 | `gen4-vanillasunshine/Object rock.png` | Petits rochers brun-gris en plusieurs orientations | Décoration rocheuse générique |
 
 Les fleurs bleues et roses peuvent être utilisées comme touches de couleur dans plusieurs régions, mais ne suffisent pas à caractériser un biome automnal ou une jungle. L'arbre du Monde Distorsion est un décor spécial, pas un arbre naturel de biome. SeaRock relève des réserves aquatique/côtière.
+
+### Variantes florales du pack HGSS/Gen 4
+Les sept planches `Autotiles/Flowers1.png` à `Flowers7.png` et `Animations & Others/FlowersHGSS.png` ont été inspectées :
+- Flowers1 : fleurs bleues.
+- Flowers2 : fleurs mauves pâles.
+- Flowers3 : fleurs rose/saumon.
+- Flowers4 : fleurs jaunes.
+- Flowers5 : fleurs violettes.
+- Flowers6 : fleurs rose vif.
+- Flowers7 : petites fleurs orange/jaunes en touffes.
+- FlowersHGSS : bouquet/fleurs plus grandes en plusieurs couleurs.
+
+**Classement :** décoration florale polyvalente. Les couleurs peuvent servir à différencier visuellement les cartes, mais aucune planche ne permet à elle seule d'identifier une espèce végétale ou un biome précis. Ne pas affecter automatiquement les fleurs jaunes/orange à l'automne ni les fleurs violettes à la jungle.
