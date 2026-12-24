@@ -15,6 +15,8 @@ Les fichiers binaires sources ont été décodés en lecture seule pour relever 
 
 ## Identification croisée des créations Paradoxe
 
+L'index structuré des 11 candidates, de leurs catégories source et de chaque ressource disponible/manquante est maintenu dans `bibliotheque/01_POKEMON/REUNION_DX_PARADOX_INDEX.json`.
+
 Deux champs indépendants ont été rapprochés :
 1. La catégorie Pokédex `Paradoxe` dans `species.dat`.
 2. La catégorie de combat `Battle Paradox Pokemon` dans `pokemon.ebdx`.
