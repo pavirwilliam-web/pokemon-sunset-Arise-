@@ -40,7 +40,7 @@ for s in z["original_exclusive_species"]:
       "pokemon_z_id":s.get("pokemon_z_id"),
       "forms_declared":s.get("form_names",[]),
       "evolution_data":pbs.get("Evolutions",""),
-      "evolves_from":z.get("custom_species_evolution_incoming",{}).get(s["internal_name"],[]),
+      "evolves_from":s.get("evolves_from",[]),
       "battle_sprites":s.get("battler_coverage",{}),
       "battle_files":[{"source":x["source_path"],"library":x["library_copy_path"],"sha256":x["sha256"],"copy_status":x["library_copy_status"]} for x in s.get("battler_assets",[])],
       "pc_icons":s.get("pc_icon_coverage",{}),
