@@ -1,6 +1,6 @@
 # Registre central — Pokémon originaux et Paradoxe
 
-- Gigamax : **exclu**.
+- Gigamax : **exclu** — 1 forme source et 228 fichiers source écartés ; 0 copié dans la bibliothèque Pokémon.
 - Les espèces officielles ne sont pas recréées comme nouvelles espèces.
 - Les créations Pokémon Z et les Paradoxes ReUnion sont inclus séparément.
 - Les ressources manquantes restent signalées ; aucune image n'est fabriquée.
