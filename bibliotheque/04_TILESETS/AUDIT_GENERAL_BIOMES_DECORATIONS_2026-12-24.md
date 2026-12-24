@@ -901,3 +901,19 @@ Le répertoire a été parcouru via l'API GitHub : 46 PNG au total. Les 36 feuil
 - Les variantes de façade et les rangées répétées dans les feuilles ne sont pas comptées comme autant de modèles architecturaux uniques. Les suffixes et répétitions peuvent correspondre à des frames/états ; le créateur indique que les animations sont de 8 frames.
 - Les 10 autres PNG couvrent intérieurs, objets/structures de village, fourneau et couverture de pique-nique.
 - Résultat : la réserve comporte une gamme de façades et de palettes, mais le nombre exact de modèles architecturaux distincts doit être interprété avec prudence en raison des variantes et états répétés.
+
+## Nouvelle réserve — architecture urbaine et bâtiments publics
+
+Inspection visuelle directe de plusieurs planches dans `assets/reunion-dx/library/Graphics/Tilesets/` :
+- `tileset_ville_algatia.png`, `tileset_ville_celadopole.png`, `tileset_ville_parmanie.png`, `tileset_ville_route.png`, `tileset_ville_route_azuria.png`, `tileset_ville_route_5.png`, `tileset_ville_route_10.png`, `tileset_ville_route_12.png` : bases urbaines avec sols, végétation, arbres, rochers, clôtures, panneaux, mobilier et façades/bâtiments variables. Les feuilles Route 10/5/12 et Azuria apportent des variantes de façades et structures, mais ne sont pas automatiquement maritimes.
+- `tileset_ville_hoenn.png` et `tileset_ville_hoenn_2.png` : bâtiments urbains, végétation, mobilier et infrastructures modernes/techniques. Réserve urbaine, non côtière par défaut.
+- `tileset_maisons_centres_boutiques.png` : planche composite dense de façades, bâtiments commerciaux, éléments de Centre Pokémon et mobilier de service. L'identification de chaque sous-élément reste à faire.
+- `tileset_ville__route_carmin_sur_mer.png` : bâtiments et végétation urbaine, mobilier, clôtures, panneaux, voilier et structures bleues/turquoise pouvant évoquer des aménagements de bord de mer. Candidat côtier direct pour Ovare, mais pas un port complet à lui seul.
+- Ces planches doivent être comparées sur la grille, la résolution, la palette, les contours, les ombres et la perspective avant intégration.
+
+### Catégories à garder distinctes
+- `environnements/villages/README.md` : villages secondaires et pack Forest Village CC0.
+- `environnements/urbain/README.md` : villes, maisons, centres, commerces et infrastructures.
+- `environnements/cotier/README.md` : besoins spécifiques d'Ovare, plage, front de mer, port et navigation.
+
+La réserve urbaine n'ajoute pas un nouveau biome principal et ne remplace pas l'inventaire côtier d'Ovare.
