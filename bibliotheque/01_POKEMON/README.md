@@ -39,3 +39,10 @@ Ces créations restent séparées des 1 025 espèces officielles. Gigamax est ex
 - [Validation des images Re:Union DX](REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.md) — contrôle technique des 167 images inventoriées.
 
 **Limite actuelle :** ces audits établissent l'extraction et l'intégrité des données et fichiers. Ils ne certifient pas encore les effets runtime des talents/capacités personnalisés, le rendu des animations en jeu, ni l'intégration au moteur.
+
+## Formes officielles et transformations
+
+- [Formes régionales](formes_regionales/README.md) — index des formes d'Alola, Galar, Hisui et Paldea ; Pikachu officiel reste distinct de Pikachu Z Poison.
+- [Formes alternatives](formes_alternatives/README.md) — relevés initiaux des variantes officielles.
+- [Méga-Évolution](mega_evolution/README.md) — index relié à la couverture de 93 entrées / 96 formes visuelles et aux ressources EBDX.
+- [Primo-Résurgence](primo_resurgence/README.md) — icônes PC de Groudon Primo et Kyogre Primo confirmées ; sprites de combat et animations encore à rechercher.
