@@ -115,3 +115,7 @@ Ces entrées sont distinctes des 11 Paradoxes confirmés. Leurs fiches PBS les c
 - Les chaînes d'évolution déclarées par les sources doivent être conservées ; aucune nouvelle relation n'est inventée.
 
 Ce registre documente les données et fichiers dans la bibliothèque. Il ne signifie pas que les espèces sont intégrées au moteur.
+
+## Talents Pokémon Z — traduction française
+
+La traduction française des talents attribués aux 17 créations Pokémon Z est centralisée dans [POKEMON_Z_TALENTS_TRADUCTION_FR.md](POKEMON_Z_TALENTS_TRADUCTION_FR.md). Elle contient l'association espèce/talent, les 39 identifiants de talents distincts utilisés et la traduction des descriptions PBS. Les identifiants internes sont conservés ; les effets personnalisés et les conditions exactes restent à vérifier dans les scripts avant toute intégration.
