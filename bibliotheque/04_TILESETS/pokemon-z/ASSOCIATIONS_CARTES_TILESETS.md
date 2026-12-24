@@ -160,3 +160,55 @@ Les cartes 021 à 060 ont également été lues individuellement. Les noms vienn
 | 060 | Centro Pokémon | 2 | `InteriorZ1.png` |
 
 **Constat à ce stade :** parmi les cartes 001 à 060, aucune ne référence les tilesets ID 5, 6 ou 8 (les trois entrées `Exterior Verano*`). En revanche, l'ID 4 (`ExteriorOtono.png`) et l'ID 32 (`ExteriorPrimavera5.png`) sont utilisés. Cette absence est limitée aux 60 premières cartes inspectées et ne permet pas de conclure pour l'ensemble des 507 cartes.
+
+
+## Extension du relevé — cartes 061 à 100
+
+Les noms ci-dessous proviennent de `MapInfos.rxdata`. Les IDs de tileset proviennent des fichiers individuels de cartes. Les noms accentués peuvent apparaître avec un encodage incorrect dans la source extraite ; ils sont reproduits ici tels que lus, sans correction spéculative.
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 061 | BastiÃ³n PokÃ©mon | 2 | `InteriorZ1.png` |
+| 062 | Casa | 2 | `InteriorZ1.png` |
+| 063 | CafÃ© Bohemien | 2 | `InteriorZ1.png` |
+| 064 | Casa | 2 | `InteriorZ1.png` |
+| 065 | Intro de verdad | 1 | `ExteriorPrimavera.png` |
+| 066 | Carruaje | 2 | `InteriorZ1.png` |
+| 067 | Pirineos de Kalos | 1 | `ExteriorPrimavera.png` |
+| 068 | Casa Grande | 2 | `InteriorZ1.png` |
+| 069 | BastiÃ³n PokÃ©mon | 2 | `InteriorZ1.png` |
+| 070 | Ruta 6 | 4 | `ExteriorOtono.png` |
+| 071 | Escena Aster 1 | 1 | `ExteriorPrimavera.png` |
+| 072 | Escena Aster 2 | 2 | `InteriorZ1.png` |
+| 073 | Madriguera Profunda | 4 | `ExteriorOtono.png` |
+| 074 | Pueblo Profano | 4 | `ExteriorOtono.png` |
+| 075 | Pueblo Profano | non lu | — |
+| 076 | Ruta 7 Norte | 4 | `ExteriorOtono.png` |
+| 077 | Casa | 2 | `InteriorZ1.png` |
+| 078 | Cueva Refulgente | 3 | `Cueva1.png` |
+| 079 | Ruta 7 Sur | 4 | `ExteriorOtono.png` |
+| 080 | Ciudad Novarte | 5 | `ExteriorVerano.png` |
+| 081 | Taller Quemado | 9 | `InteriorZ3.png` |
+| 082 | Centro PokÃ©mon | 2 | `InteriorZ1.png` |
+| 083 | Casa | 9 | `InteriorZ3.png` |
+| 084 | BastiÃ³n PokÃ©mon | 7 | `InteriorZ2.png` |
+| 085 | BastiÃ³n PokÃ©mon | 7 | `InteriorZ2.png` |
+| 086 | Chateau Lanto | 7 | `InteriorZ2.png` |
+| 087 | BastiÃ³n PokÃ©mon | 10 | `InteriorZ2Aux.png` |
+| 088 | Chateau Lanto | 7 | `InteriorZ2.png` |
+| 089 | BastiÃ³n PokÃ©mon | 10 | `InteriorZ2Aux.png` |
+| 090 | Academia Novarte | 7 | `InteriorZ2.png` |
+| 091 | Ruta 8 Oeste | 5 | `ExteriorVerano.png` |
+| 092 | Chateau Lanto | 11 | `InteriorZ2BW.png` |
+| 093 | Casa | 9 | `InteriorZ3.png` |
+| 094 | Chateau Lanto | 11 | `InteriorZ2BW.png` |
+| 095 | Chateau Lanto | 11 | `InteriorZ2BW.png` |
+| 096 | Ruta 10 | 6 | `ExteriorVerano2.png` |
+| 097 | Ruta 9 | 6 | `ExteriorVerano2.png` |
+| 098 | Casa | 7 | `InteriorZ2.png` |
+| 099 | Colina de Tormenta | 5 | `ExteriorVerano.png` |
+| 100 | Ruta 8 Este | 5 | `ExteriorVerano.png` |
+
+**Carte 075 :** la lecture statique s'interrompt sur un marqueur Marshal non pris en charge par le décodeur limité utilisé pour ce relevé. Son tileset n'est donc pas renseigné ; aucune valeur n'est déduite.
+
+**Nouveau résultat important :** le tileset ID 5 (`ExteriorVerano.png`) est effectivement référencé par les cartes 080, 091, 099 et 100. Le tileset ID 6 (`ExteriorVerano2.png`) est référencé par les cartes 096 et 097. Dans les cartes 001 à 100, l'ID 8 (`ExteriorVerano3.png`) n'a pas encore été observé.
