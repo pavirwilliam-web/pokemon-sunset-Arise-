@@ -12,9 +12,9 @@ Les identifiants internes sont conservés strictement à l'identique. Les noms f
 | ID Z | Pokémon | Talent 1 | Talent 2 | Talent caché |
 |---:|---|---|---|---|
 | 899 | Cefireon | Paratonnerre (`LIGHTNINGROD`) | — | Œil Composé (`COMPOUNDEYES`) |
-| 900 | Maidible | Hyper Cutter (`HYPERCUTTER`) | Intimidation (`INTIMIDATE`) | Sans Force (`SHEERFORCE`) |
+| 900 | Maidible | Hyper Cutter (`HYPERCUTTER`) | Intimidation (`INTIMIDATE`) | Sans Limite (`SHEERFORCE`) |
 | 901 | Zippectre | Farceur (`PRANKSTER`) | Fouille (`FRISK`) | Corps Maudit (`CURSEDBODY`) |
-| 902 | Soundow | Régé-Force / Triage (`TRIAGE`) | Régé-Force (`REGENERATOR`) | Normalisation (`NORMALIZE`) |
+| 902 | Soundow | Prioguérison (`TRIAGE`) | Régé-Force (`REGENERATOR`) | Normalisation (`NORMALIZE`) |
 | 996 | Cherrilier | Pédant (`PEDANTE`) | — | Colérique (`BERSERK`) |
 | 997 | Royaleon | Royauté (`REALEZA`) | — | Toison Épaisse (`FURCOAT`) |
 | 998 | Gourmaus | Isograisse (`THICKFAT`) | — | Gloutonnerie (`GLUTTONY`) |
@@ -26,7 +26,7 @@ Les identifiants internes sont conservés strictement à l'identique. Les noms f
 | 1012 | Constellar | Lévitation (`LEVITATE`) | — | — |
 | 1013 | Luvourne | Multiécaille (`MULTISCALE`) | — | Écaille Spéciale (`MARVELSCALE`) |
 | 1014 | Marolier | Tête de Roc (`ROCKHEAD`) | Armurbaston (`BATTLEARMOR`) | Sans Force (`SHEERFORCE`) |
-| 1015 | Sudrasil | Fermeté (`STURDY`) | Téméraire (`RECKLESS`) | Herbogénèse (`GRASSYSURGE`) |
+| 1015 | Sudrasil | Fermeté (`STURDY`) | Téméraire (`RECKLESS`) | Créa-Herbe (`GRASSYSURGE`) |
 | 1018 | Auretosk | Aura Dorée (`AURADORADA`) | — | — |
 
 Note : Soundow possède `TRIAGE` comme premier talent et `REGENERATOR` comme second talent ; les deux sont distincts. La ligne ci-dessus conserve leurs identifiants techniques, malgré la proximité de certains libellés français.
@@ -39,7 +39,7 @@ Note : Soundow possède `TRIAGE` comme premier talent et `REGENERATOR` comme sec
 | `COMPOUNDEYES` | Ojocompuesto | Œil Composé | Augmente la précision de 30 %. Augmente également les chances de trouver des objets sur les Pokémon. |
 | `HYPERCUTTER` | Corte Fuerte | Hyper Cutter | Empêche la diminution de l'Attaque du Pokémon. |
 | `INTIMIDATE` | Intimidación | Intimidation | Diminue l'Attaque de l'adversaire. |
-| `SHEERFORCE` | Potencia Bruta | Sans Force | Les capacités ayant un effet secondaire infligent 30 % de dégâts supplémentaires, mais perdent cet effet secondaire. |
+| `SHEERFORCE` | Potencia Bruta | Sans Limite | Les capacités ayant un effet secondaire infligent 30 % de dégâts supplémentaires, mais perdent cet effet secondaire. |
 | `PRANKSTER` | Bromista | Farceur | Les capacités de statut gagnent en priorité. |
 | `FRISK` | Cacheo | Fouille | Révèle l'objet tenu par l'adversaire et augmente les chances de trouver des objets. |
 | `CURSEDBODY` | Cuerpo Maldito | Corps Maudit | Lorsqu'il reçoit une attaque adverse, le Pokémon a 30 % de chances de la neutraliser pendant 2 à 3 tours. |
@@ -72,7 +72,7 @@ Note : Soundow possède `TRIAGE` comme premier talent et `REGENERATOR` comme sec
 | `BATTLEARMOR` | Armadura Batalla | Armurbaston | Empêche le Pokémon de recevoir des coups critiques. |
 | `STURDY` | Robustez | Fermeté | Le Pokémon ne peut pas être mis K.O. en un seul coup lorsqu'il a tous ses PV. |
 | `RECKLESS` | Audaz | Téméraire | Augmente la puissance des capacités qui infligent aussi des dégâts à leur utilisateur. |
-| `GRASSYSURGE` | Herbogénesis | Herbogénèse | À son entrée au combat, crée un Champ Herbu pendant cinq tours. |
+| `GRASSYSURGE` | Herbogénesis | Créa-Herbe | À son entrée au combat, crée un Champ Herbu pendant cinq tours. |
 | `AURADORADA` | Aura Dorada | Aura Dorée | Augmente de 30 % les dégâts des attaques de type Électrik. |
 
 ## 3. Points de traduction et de validation
