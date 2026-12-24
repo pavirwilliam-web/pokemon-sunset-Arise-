@@ -669,3 +669,19 @@ Dans `Animations & Others/DistortionWorld_Tree.png`, une forme végétale sombre
 Le lot confirme des éléments hivernaux (blocs de glace et boules de neige) mais toujours aucun arbre enneigé individuel. Les arbres observés dans les planches `Object_Cut*` sont des obstacles de coupe, pas des arbres de décor. Aucune nouvelle fougère/liane tropicale, cactus ou arbre automnal n'est confirmé. Les statues, drapeaux, coffres et barrières restent dans la catégorie décor construit/interactif ; les rochers destructibles restent dans la catégorie obstacles.
 
 Aucun fichier source n'a été déplacé ni modifié.
+
+
+## Vérification complémentaire des objets individuels — Re:Union DX Characters
+
+Inspection visuelle directe de six fichiers du dossier `assets/reunion-dx/library/Graphics/Characters/` :
+- `Object tree 1.png` : arbre feuillu vert générique et petites variantes végétales ; pas de marqueur tropical/automnal.
+- `Object tree 2.png` : conifères verts sans neige visible ; candidat montagne/tempéré, pas arbre enneigé confirmé.
+- `Object rock.png` et `Object boulder.png` : rochers et blocs génériques, utilisables montagne/grotte mais ne démontrent pas de falaises.
+- `Water-Tree (1).png` : arbre/îlot entouré d'eau, réserve aquatique/côtière.
+- `Object raid den.png` : cercle de pierres et colonnes d'énergie ; objet spécial d'antre, non décor naturel.
+
+Le filtrage des 996 fichiers directement listés dans ce dossier par noms indicatifs n'a pas révélé d'autres noms évidents de cactus, palmier, fougère, liane, feuillage d'automne ou arbre enneigé. Cette recherche par nom n'est pas une preuve d'absence : les ressources peuvent être nommées autrement ou rangées dans des sous-dossiers.
+
+**Comptage à ne pas confondre :** 996 fichiers sont directement listés à la racine de `Graphics/Characters/`. Les anciens totaux récursifs 4 230/4 234 ne sont pas réconciliés avec cette portée et restent non validés. Aucun total récursif global n'est revendiqué ici.
+
+Les détails visuels sont consignés dans `objets_decoratifs/README.md`. Aucun fichier source n'a été déplacé ni modifié.
