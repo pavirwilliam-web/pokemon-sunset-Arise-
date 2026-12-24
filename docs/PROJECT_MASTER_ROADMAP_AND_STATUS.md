@@ -757,7 +757,7 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 - Départ directement chez Cynthia.
 - Trois espèces sauvages maximum ; choix libre dans les données disponibles et espèces provisoires autorisées, à signaler comme telles.
 - Starter du joueur au niveau 5 ; Pokémon de Luc au niveau 5 également.
-- Prix du soin au marché à fixer provisoirement et à rendre modifiable.
+- Prix provisoire du soin complet au marché : **100 Poképièces par passage**, valeur configurable et à rééquilibrer.
 - Sprite provisoire de Luc choisi parmi les ressources disponibles ; sélection visuelle et compatibilité moteur à confirmer.
 
 **J1 — Socle projet et page navigateur :**
