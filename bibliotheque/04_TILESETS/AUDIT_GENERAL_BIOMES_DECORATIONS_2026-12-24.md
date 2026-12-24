@@ -555,3 +555,14 @@ Les quatre autotiles `Crystal_tree_flowing_day_A/B.png` et `Crystal_tree_flowing
 
 ### Recherche des éléments tropicaux
 Cette vérification ajoute une famille de feuillages spéciaux mais ne confirme toujours aucun palmier de jungle, fougère tropicale, liane ou grande feuille de canopée. La jungle reste incomplète. Les fichiers originaux sont inchangés ; seuls les index documentaires sont enrichis.
+
+
+## Grandes planches saisonnières — inspection visuelle partielle
+
+### Automnal — `ExteriorOtono.png`
+La planche a été ouverte : atlas vertical dense de sprites extérieurs, avec familles d'objets de décor, constructions/mobilier et végétation. Elle reste une source composite automnale, mais l'aperçu ne permet pas d'identifier avec certitude chaque arbre à feuillage d'automne ni de compter les objets. `ExteriorOtono2.png` et `ExteriorOtono3.png` restent à inspecter individuellement.
+
+### Hivernal — `ExteriorInvierno.png` et `ExteriorInvierno2.png`
+Les deux planches ont été ouvertes : atlas verticaux denses de sprites d'extérieur, avec objets, constructions/mobilier, décorations, végétation et quelques éléments visuellement glacés/colorés. La taille d'aperçu ne permet pas de confirmer les espèces d'arbres, buissons ou rochers, ni l'identité/différence exacte des sprites entre planches. `ExteriorInvierno3.png` et `ExteriorInvierno4.png` restent à inspecter individuellement.
+
+**Limite importante :** ces inspections confirment la nature composite des planches et leur famille saisonnière, pas un inventaire détaillé de chaque décoration. Aucun décompte d'arbres automnaux ou enneigés n'est donc ajouté à ce stade. Les originaux restent dans leurs chemins source.
