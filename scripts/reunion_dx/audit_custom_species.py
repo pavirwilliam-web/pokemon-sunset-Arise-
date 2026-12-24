@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Species-level audit of Re:Union DX source records and graphics, excluding Gigantamax."""
 from __future__ import annotations
-import csv,json,re
+import csv,json,re,hashlib,shutil
 from pathlib import Path
 GRAPHICS=Path("assets/reunion-dx/library/Graphics")
+LIBRARY_GRAPHICS=Path("bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics")
+IMPORT_MANIFEST=Path("bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json")
 OUT=Path("bibliotheque/01_POKEMON")
 OFFICIAL_CSV=Path("work/pokeapi/pokemon_species.csv")
 KNOWN_PARADOX=["SOUFFLEMIRACLE","DANSEMIRAGE","REGNECROC","CROQUEVENIN","CRETEVELOCE","GENOMEDEFER","FORGE","FAUXDEFER","PLASMADEFER","IRONASSAULT","IRONSNIPER"]
@@ -86,6 +88,49 @@ candidate_names={norm(x["internal_name"]) for x in custom_records}
 candidate_names.update(norm(x) for x in KNOWN_PARADOX)
 candidate_names.update(ebdx_paradox_names)
 candidate_names={x for x in candidate_names if x in records_by_name or x in {norm(n) for n in KNOWN_PARADOX} or x in ebdx_paradox_names}
+
+def file_sha(path):
+    h=hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+    return h.hexdigest()
+
+LIBRARY_GRAPHICS.mkdir(parents=True,exist_ok=True)
+import_manifest_files=[]
+for name in sorted(candidate_names):
+    for source in asset_map.get(name,[]):
+        relative=source.relative_to(GRAPHICS)
+        destination=LIBRARY_GRAPHICS/relative
+        digest=file_sha(source)
+        if destination.exists() and file_sha(destination)!=digest:
+            raise SystemExit(f"Refusing to overwrite mismatched ReUnion graphics file: {destination}")
+        if not destination.exists():
+            destination.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(source,destination)
+        if file_sha(destination)!=digest:
+            raise SystemExit(f"ReUnion graphics copy verification failed: {destination}")
+        path_text=source.as_posix()
+        if "/EBDX/Battlers/" in path_text: category="battle"
+        elif "/Pokemon/Icons/" in path_text: category="pc_icon"
+        elif "Followers shiny" in path_text: category="overworld_follower_shiny"
+        elif "/Followers/" in path_text: category="overworld_follower"
+        elif "/Characters/" in path_text: category="character_sprite"
+        else: category="other_graphics"
+        import_manifest_files.append({
+          "species_internal_name":name,"source":source.as_posix(),
+          "destination":destination.as_posix(),"size_bytes":source.stat().st_size,
+          "sha256":digest,"category":category,"library_copy_status":"matching"
+        })
+import_manifest={
+ "title":"Re:Union DX — ressources graphiques des espèces personnalisées",
+ "source_root":GRAPHICS.as_posix(),"destination_root":LIBRARY_GRAPHICS.as_posix(),
+ "species_count":len(candidate_names),"file_count":len(import_manifest_files),
+ "all_library_copies_match":all(x["library_copy_status"]=="matching" for x in import_manifest_files),
+ "category_counts":{cat:sum(1 for x in import_manifest_files if x["category"]==cat) for cat in sorted({x["category"] for x in import_manifest_files})},
+ "files":import_manifest_files
+}
+IMPORT_MANIFEST.write_text(json.dumps(import_manifest,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+
 categories={
  "battle_front_normal":re.compile(r"/EBDX/Battlers/Front/",re.I),
  "battle_back_normal":re.compile(r"/EBDX/Battlers/Back/",re.I),
@@ -110,6 +155,8 @@ for name in sorted(candidate_names):
       "evolves_from":evolution_incoming.get(name,[]),
       "pokedex_entries":sorted({str(x.get("pokedex_entry") or "") for x in rows_for_name}),
       "asset_files":[p.as_posix() for p in found],
+      "library_graphics_files":[x["destination"] for x in import_manifest_files if x["species_internal_name"]==name],
+      "library_graphics_copy_status":"matching" if all(x["library_copy_status"]=="matching" for x in import_manifest_files if x["species_internal_name"]==name) else "missing_or_mismatch",
       **{label:any(rx.search("/"+p.as_posix()) for p in found) for label,rx in categories.items()}
     })
 payload={
@@ -130,7 +177,7 @@ payload={
  "official_species_custom_form_review":custom_form_records,
  "paradox_mentions_in_ebdx":paradox_text,
  "candidate_count":len(rows),"candidates":rows,
- "graphics_file_count":len(assets),"gigantamax_excluded":True,
+ "graphics_file_count":len(assets),"library_graphics_import_count":len(import_manifest_files),"library_graphics_import_manifest":IMPORT_MANIFEST.as_posix(),"all_library_graphics_copies_match":import_manifest["all_library_copies_match"],"gigantamax_excluded":True,
  "notes":["Species identity is compared using GameData::Species#species, not the per-form #id; this prevents official forms such as ABOMASNOW1 from being miscounted as new species.",
  "Nonzero forms of official species are listed separately for review and are not automatically treated as original species.",
  "Only species records are used to identify original Pokémon; items, moves, abilities and arbitrary filenames are excluded.",
@@ -143,7 +190,8 @@ f"- Espèces personnalisées distinctes : **{len({norm(x['internal_name']) for x
 f"- Créations Paradoxe identifiées par union species.dat + pokemon.ebdx : **{len({norm(x['internal_name']) for x in paradox_species}|ebdx_paradox_names)}**",
 f"- Formes non-base de Pokémon officiels à examiner séparément : **{len(custom_form_records)} enregistrements**",
 f"- Noms personnalisés classés Battle Paradox Pokemon dans pokemon.ebdx : **{len(ebdx_paradox_names)}**",
-f"- Fichiers graphiques examinés : **{len(assets)}**","",
+f"- Fichiers graphiques examinés : **{len(assets)}**",
+f"- Ressources graphiques copiées et SHA-256 vérifiées dans la bibliothèque : **{len(import_manifest_files)}**","",
 "| Nom interne | Nom affiché | Catégorie | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Overworld | Overworld shiny |",
 "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
 for x in rows:
