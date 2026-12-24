@@ -1,6 +1,9 @@
 name: J3 battle session and mobile controls check
 
 on:
+  push:
+    branches:
+      - feat/j3-battle-session-touch-controls
   pull_request:
     branches:
       - feat/j2-pkmn-sim-browser
