@@ -84,3 +84,14 @@ Les six protagonistes A–F sont déclarés dans metadata.txt. Leurs sprites dre
 - Missingno reste une ressource auxiliaire et n'est pas déclaré comme espèce originale.
 
 Les battlers restent à leurs emplacements existants. Les icônes PC correspondantes sont copiées à l'identique dans la bibliothèque centrale ; le manifeste POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json consigne leurs SHA-256. Les empreintes et suiveurs absents restent à rechercher.
+
+
+## Validation technique des icônes PC — 24 décembre 2026
+
+Le workflow a ouvert les 33 icônes PC originales avec Pillow :
+- 33/33 images lisibles.
+- 33/33 copies de la bibliothèque identiques à leur source.
+- Dimensions constatées : 128 × 64 px pour chaque icône.
+- Aucun fichier illisible et aucun écart de copie.
+
+Détail par fichier : `POKEMON_Z_EXCLUSIVE_ICON_VALIDATION.json`.
