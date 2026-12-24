@@ -8,6 +8,8 @@ on:
       - "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json"
       - "bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json"
       - "assets/pokemon-z/characters/targeted-extraction/**"
+      - "assets/pokemon-z/items/Icons/**"
+      - "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/**"
       - "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/**"
       - "bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
   workflow_dispatch:
