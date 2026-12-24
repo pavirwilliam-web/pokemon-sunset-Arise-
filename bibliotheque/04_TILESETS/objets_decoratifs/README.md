@@ -75,3 +75,13 @@ Les sept planches `Autotiles/Flowers1.png` à `Flowers7.png` et `Animations & Ot
 - FlowersHGSS : bouquet/fleurs plus grandes en plusieurs couleurs.
 
 **Classement :** décoration florale polyvalente. Les couleurs peuvent servir à différencier visuellement les cartes, mais aucune planche ne permet à elle seule d'identifier une espèce végétale ou un biome précis. Ne pas affecter automatiquement les fleurs jaunes/orange à l'automne ni les fleurs violettes à la jungle.
+
+## Effets végétaux et neige du pack overworld DS
+- `Animations & Others/Grass1.png`, `Grass2.png`, `Grass3.png` : touffes/hautes herbes vertes, avec variantes et fleurs intégrées pour Grass3.
+- `Grass4.png` : petites pousses/herbes basses.
+- `Grass5.png` : grande touffe d'herbe haute.
+- `Grass6.png` : petit élément végétal isolé avec animation/état.
+Ces ressources sont des herbes génériques et des éléments de végétation de carte. Elles peuvent servir à densifier des extérieurs, mais ne prouvent pas une jungle tropicale.
+- `All Official Overworlds/Object_Ice1.png` et `Object_Ice2.png` : blocs de glace en plusieurs états ; éléments de décor/obstacles glacés.
+- `All Official Overworlds/Object_Snowball.png` : boule de neige en plusieurs états ; objet de décor ou interaction.
+- `Animations & Others/Snow1.png` à `Snow3.png` : effets de particules de neige, à classer dans les effets météo/ambiances plutôt que dans les objets décoratifs fixes.
