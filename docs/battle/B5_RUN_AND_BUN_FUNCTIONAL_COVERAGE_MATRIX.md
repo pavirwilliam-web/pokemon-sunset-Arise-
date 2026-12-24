@@ -3343,3 +3343,82 @@ La tranche présente ne réutilise pas la référence Gen 9 comme preuve de poli
 La feuille Post-KO Run & Bun documente une comparaison vitesse / capacité de K.-O. / dégâts relatifs et des cas spéciaux, mais ne nomme pas les hazards ni les effets switch-in comme entrées du score. Le Battle Planner communautaire reproduit un sous-ensemble de ces variables et n'intègre pas explicitement les hazards, les capacités d'entrée ou les états de terrain dans son helper de sélection. Cela ne permet pas d'affirmer que le runtime Run & Bun les ignore : il peut résoudre ces effets après avoir choisi le remplaçant, ou les anticiper selon une logique non documentée.
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur les variables explicitement décrites, SOURCE SILENT / UNKNOWN sur projection des effets d'entrée ; Battle Planner = SECONDARY_IMPLEMENTATION partielle, scorer sans paramètres explicites d'entrée ; Showdown = GEN9_REFERENCE_IMPLEMENTATION déjà analysée dans les tranches précédentes ; runtime Run & Bun = UNKNOWN. Lecture statique seulement ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.67. Tranche 35 — réévaluation tactique après les effets d'entrée et validité des actions en attente
+
+**Question :** après le choix et l'entrée d'un remplaçant, l'IA recalcule-t-elle les PV, statuts, capacités, vitesses, dégâts et cibles avant de choisir ou d'exécuter l'action suivante ? Les actions déjà sélectionnées sont-elles conservées ou réévaluées ?
+
+### A. Preuve Run & Bun 1.07 : limite documentaire
+
+Le guide 1.07 documente des scores d'attaques qui dépendent notamment des dégâts estimés, de la vitesse/priorité et de la possibilité de K.-O. Il documente séparément le barème Post-KO de sélection du remplaçant. Les passages transcrits et contrôlés jusqu'ici ne décrivent toutefois pas le cycle complet suivant un switch-in : résolution des hazards et capacités d'entrée, recalcul des statistiques effectives, nouveau calcul des dégâts, puis nouvelle sélection d'action.
+
+La feuille Post-KO ne décrit que le classement du candidat ; elle n'établit ni la décision de sa première attaque, ni une réévaluation de l'action d'un partenaire déjà choisie, ni le recalcul de la file d'actions. Les effets d'entrée peuvent être résolus par le moteur avant la décision suivante sans être inclus dans le score Post-KO. Il est donc incorrect de déduire du silence documentaire que Run & Bun ignore ces effets, ou qu'il replanifie nécessairement toutes les actions.
+
+**Statut Run & Bun : SOURCE_VERIFIED** pour l'existence de scores tactiques sensibles à la vitesse et aux dégâts et d'une politique Post-KO distincte ; **SOURCE SILENT / UNKNOWN** pour le déclenchement, le périmètre et le moment d'une réévaluation après entrée.
+
+### B. Battle Planner communautaire — état projeté et action déjà choisie
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e :
+
+- performSwitch(state, side, targetSlot) synchronise les PV/statut de l'actif sortant, charge le candidat, remet ses boosts à zéro, fixe turnsOnField=-1, puis appelle applyEntryHazards. Le handler modifie effectivement les PV ou le statut du candidat dans les cas qu'il couvre. Il n'exécute pas de dispatcher général des capacités switch-in ; les lacunes déjà relevées en §11.55–§11.56 demeurent.
+- scoreAIMoves(aiMon, playerMon, state, calcDamage) lit les vitesses effectives, PV, capacités/objets et calcule les dégâts à partir des objets Pokémon et de l'état qui lui sont fournis. Le scorer ne s'appelle pas lui-même depuis performSwitch et ne déclenche pas de cycle de replanification.
+- Dans l'interface, scoreAIMoves est appelé au moment de construire/recommander les choix de mouvements à partir de l'état courant du nœud. Dans executeTurn, les priorités et vitesses des deux actifs sont calculées avant l'exécution de la première action. Si cette action est un switch, performSwitch applique le remplacement et les hazards, mais la seconde action reste l'objet d'action déjà sélectionné ; elle n'est pas rescored. Le chemin audité ne recalcule donc pas l'ordre de ce tour à partir de la vitesse du nouveau remplaçant.
+- Lors de l'exécution de la seconde action, le défenseur est récupéré depuis l'état actualisé (newState[firstMover].active). Le calculateur peut donc appliquer le mouvement déjà choisi contre le nouvel actif, mais cela ne constitue pas une nouvelle sélection tactique ni une revalidation complète de la politique de cible.
+- Les capacités d'entrée et leurs conséquences sur les adversaires/partenaires ne sont pas modélisées de façon générale par ce chemin. La conclusion porte sur cet outil secondaire uniquement.
+
+**Conclusion secondaire :** l'état local du remplaçant est partiellement actualisé par les hazards, mais l'action déjà choisie et l'ordre du tour ne sont pas recalculés après le switch dans le chemin executeTurn examiné. Le scorer peut être rappelé ultérieurement sur un nouvel état de nœud lors d'une nouvelle phase de choix ; ce rappel ultérieur ne prouve pas un replanning intra-tour.
+
+### C. Référence mécanique indépendante : Pokémon Showdown Gen 9
+
+Révision de référence épinglée : afbe26a9c78cc285ce394a07bd4b69607ef8b91b.
+
+- BattleActions.switchIn met à jour les positions actives et résout les événements de switch-out/entrée et les hazards selon les règles moteur ; il programme ensuite runSwitch pour le traitement des capacités d'entrée.
+- runSwitch regroupe les entrées contiguës, trie les Pokémon actifs selon leur vitesse effective, met à jour speedOrder, puis déclenche l'événement SwitchIn. Les handlers d'entrée peuvent donc modifier l'état du terrain ou des Pokémon après l'application des hazards. Le tri utilisé pour ordonner les événements d'entrée ne doit pas être confondu avec une re-sélection tactique de l'IA.
+- Les actions de mouvement sont résolues à partir des choix soumis et de la file du moteur. Le code audité ne fournit pas de politique IA qui réévalue spontanément le choix stratégique d'un acteur à la suite de chaque effet d'entrée. La vitesse d'entrée utilisée pour ordonner les événements SwitchIn n'est pas, à elle seule, la preuve que toutes les actions déjà en file sont reclassées.
+- Au moment de résoudre un mouvement, getTarget vérifie la position choisie et la validité de la cible dans l'état courant. Si la cible n'est plus valide ou est K.-O., le moteur peut sélectionner une cible valide selon les règles de getRandomTarget. C'est une validation/retarget mécanique à l'exécution, pas une nouvelle évaluation de la meilleure action par l'IA.
+- Le moteur peut annuler l'action d'un Pokémon qui quitte le terrain ; les actions d'autres acteurs et les règles de reprise restent gérées par la file et les requêtes du moteur. Il faut distinguer annulation mécanique, retarget de cible et replanification stratégique.
+
+**Limite :** Showdown est une référence mécanique Gen 9 indépendante. Ses événements d'entrée et sa validation de cible ne démontrent pas le comportement du runtime Run & Bun.
+
+### D. Réponses aux questions de la tranche
+
+| Question | État de preuve | Conclusion |
+|---|---|---|
+| Run & Bun choisit-il la première attaque du remplaçant après résolution de tous les effets d'entrée ? | UNKNOWN | La séquence décisionnelle complète après entrée n'est pas spécifiée dans les sources contrôlées. |
+| Run & Bun recalcule-t-il vitesse et dégâts après hazards/capacités d'entrée ? | UNKNOWN | Aucun déclencheur de recalcul après entrée n'est explicitement établi. |
+| Le Battle Planner secondaire applique-t-il des effets d'entrée avant le choix du remplaçant ? | PARTIEL | Il applique des hazards après chargement ; les capacités switch-in générales ne sont pas couvertes. |
+| Le Battle Planner rescoring la seconde action après un switch prioritaire ? | NON dans le chemin audité | Priorité/vitesse sont calculées avant la première action ; l'action suivante reste celle déjà choisie. |
+| Le Battle Planner utilise-t-il le nouvel actif comme cible de la seconde action ? | OUI dans le chemin audité | Il récupère le défenseur depuis l'état mis à jour, sans replanifier l'action. |
+| Showdown réordonne-t-il les événements switch-in selon la vitesse effective ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, runSwitch met à jour speedOrder et déclenche SwitchIn. |
+| Showdown revalide-t-il la cible au moment d'exécuter le mouvement ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, getTarget valide la position/cible et applique les règles de retarget. |
+| Cette validation de cible équivaut-elle à une nouvelle décision IA ? | NON | C'est une règle moteur d'exécution, distincte du scoring tactique. |
+
+### E. Contrat de conception à préserver pour Sunset Arise
+
+1. **Résoudre avant de décider :** après l'entrée, obtenir l'état effectif validé par le moteur (PV après hazards, statut, boosts, capacité/objet actifs, météo/terrain et vitesses effectives) avant toute nouvelle décision de l'acteur entrant.
+2. **Déclencheur explicite :** distinguer une décision initiale, une décision post-switch/post-KO, une réévaluation autorisée après événement et une action déjà soumise qui doit rester en attente.
+3. **Recalcul ciblé :** si la politique autorise une réévaluation, recalculer dégâts, vitesse/priorité pertinente, survie et utilité depuis l'état effectif, sans réutiliser des résultats calculés avant l'entrée.
+4. **Actions alliées :** ne pas modifier silencieusement l'action d'un partenaire déjà engagée. Définir séparément les événements qui l'annulent, la conservent ou autorisent une nouvelle décision ; préserver la cohérence des doubles.
+5. **Cibles :** conserver la cible tactique choisie dans la trace, puis laisser le moteur revalider la cible effective à l'exécution selon le contrat de combat. Une redirection/retarget moteur ne doit pas être présentée comme un nouveau choix IA.
+6. **Ordre d'action :** séparer le classement initial de la file, les événements d'entrée ordonnés selon les règles moteur et toute politique explicite de recalcul de l'ordre. Ne pas réordonner arbitrairement une file déjà soumise.
+7. **Traçabilité :** journaliser l'état avant/après entrée, les effets déclenchés, la version de l'état utilisée pour le scoring, les actions conservées/annulées/recalculées et le motif de toute réévaluation.
+
+### F. Probes runtime à conserver
+
+1. Remplaçant entrant sous Stealth Rock/Spikes : comparer la décision de sa première action à celle obtenue sur terrain neutre.
+2. Entrée avec Toxic Spikes ou Sticky Web : vérifier si statut/vitesse post-entrée sont intégrés aux dégâts et au score de la première décision.
+3. Entrée avec Intimidate, Download, Trace, Drizzle ou capacité de terrain : relever l'ordre des effets et le moment du calcul de la première action.
+4. En double, switch prioritaire d'un côté puis action de l'autre : vérifier si l'action adverse est conservée, si sa cible est revalidée et si son calcul de dégâts utilise le nouveau défenseur.
+5. Si un partenaire allié change de statistiques ou de statut à l'entrée, vérifier si l'action déjà choisie par l'autre allié est maintenue ou réévaluée.
+6. Vérifier les changements de vitesse dus aux capacités, boosts, paralysie, météo/terrain et Distorsion ; distinguer l'ordre des événements d'entrée de l'ordre des attaques déjà soumises.
+7. Provoquer une cible K.-O. ou indisponible entre sélection et résolution : distinguer retarget moteur, échec de mouvement et nouvelle sélection tactique.
+8. Répéter les probes avec un switch forcé et un switch volontaire ; ne pas présumer qu'ils partagent le même point de reprise.
+
+### G. Conclusion IA2 et limites
+
+Les sources primaires Run & Bun disponibles ne révèlent pas si le runtime replanifie après l'entrée d'un remplaçant. Le calculateur communautaire montre un chemin concret plus limité : hazards appliqués au remplaçant, vitesses/priorités du tour calculées avant le switch, seconde action déjà sélectionnée conservée, mais défenseur actualisé au moment de son exécution. Showdown Gen 9 apporte une référence distincte : effets d'entrée ordonnés par vitesse, puis validation de la cible à l'exécution ; cela ne signifie pas que le moteur refait le choix stratégique de l'IA.
+
+Pour Sunset Arise, la règle sûre est de résoudre d'abord les effets d'entrée et de baser toute nouvelle décision sur l'état effectif, tout en conservant les actions déjà soumises sauf annulation ou replanification explicitement autorisée. La politique de réévaluation et son périmètre restent à arbitrer et à prouver par runtime.
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur scoring vitesse/dégâts et sélection Post-KO séparée, UNKNOWN sur le cycle de réévaluation ; Battle Planner = SECONDARY_IMPLEMENTATION, hazards partiels et absence de rescoring intra-tour dans le chemin audité ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
