@@ -59,3 +59,10 @@ Inspection visuelle directe de `assets/reunion-dx/library/Graphics/Tilesets/snow
 - `tundra_.png`, `ice_.png` et `igloo_.png` inspectées visuellement : sols/parois pâles de toundra, bordures glacées et bâtiments de type igloo en plusieurs orientations/états.
 - Le dossier contient aussi chemin de toundra, ressources, clôtures/murs, fontaine et ponts statiques/animés.
 - Classement : réserve toundra/glace distincte du biome enneigé principal. Les igloos et structures sont des éléments potentiels, non une validation d'intégration sur l'île.
+
+### Inspection complémentaire — ressources de toundra CC0
+
+- `tundra_ [resources].png` inspectée : petits objets de décor/ressources avec variantes pâles, éléments rocheux ou glacés stylisés et objets posés. Les formes précises doivent être vérifiées à plus grande échelle avant de leur attribuer une fonction.
+- `tundra_ [fountain].png` : bassin/fontaine carré en pierre et eau bleue ; élément construit générique.
+- `tundra_ [fencesAndWalls].png` : clôtures, murs, portes et structures architecturales en pierre/bois.
+- Ces objets complètent la réserve de toundra mais ne remplacent pas l'inventaire des arbres enneigés déjà réalisé dans les autres packs.
