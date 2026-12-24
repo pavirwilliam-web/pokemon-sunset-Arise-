@@ -27,7 +27,7 @@ test("Gen 9 custom battle accepts two fixed packed teams and executes both moves
     for await (const chunk of streams[side]) {
       for (const line of chunk.split("\n")) {
         if (line.startsWith("|error|")) throw new Error(line);
-        if (line.startsWith("|request|")) {
+        if (line.includes("|request|")) {
           requested.add(side);
           await streams[side].write("move 1");
           return;
@@ -61,8 +61,8 @@ test("Gen 9 custom battle accepts two fixed packed teams and executes both moves
 
   await streams.omniscient.write([
     `>start ${JSON.stringify({ formatid: "gen9customgame" })}`,
-    `>player p1 ${JSON.stringify({ name: "Joueur", team: unpackedPlayer })}`,
-    `>player p2 ${JSON.stringify({ name: "Luc", team: unpackedOpponent })}`
+    `>player p1 ${JSON.stringify({ name: "Joueur", team: fixedTeam })}`,
+    `>player p2 ${JSON.stringify({ name: "Luc", team: opponentTeam })}`
   ].join("\n"));
 
   let timeoutId;
