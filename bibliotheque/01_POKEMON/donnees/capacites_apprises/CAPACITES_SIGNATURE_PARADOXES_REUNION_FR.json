@@ -1,0 +1,292 @@
+{
+  "title": "Capacités signature des Paradoxes Re:Union DX — traduction française",
+  "count": 11,
+  "moves": [
+    {
+      "species": "SOUFFLEMIRACLE",
+      "id": "RUEE",
+      "name_fr": "Tempête Saine",
+      "description_fr": "Déchaîne une puissante tempête qui réinitialise tous les changements de statistiques de la cible.",
+      "source_definition": {
+        "id": "RUEE",
+        "real_name": "Tempête Saine",
+        "type": "FAIRY",
+        "category": 1,
+        "power": 90,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "ResetTargetStatStages",
+        "flags": [
+          "CanProtect",
+          "CanMirrorMove"
+        ],
+        "effect_chance": 20,
+        "real_description": "A powerful storm which resets all of the target's stat stages.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "DANSEMIRAGE",
+      "id": "TRAGEDIE",
+      "name_fr": "Tragédie",
+      "description_fr": "Peut brûler ou geler la cible. Cette capacité est toujours super efficace pendant la nuit.",
+      "source_definition": {
+        "id": "TRAGEDIE",
+        "real_name": "Tragédie",
+        "type": "ICE",
+        "category": 1,
+        "power": 90,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "BurnOrFreezeEffectiveAtNight",
+        "flags": [
+          "CanProtect",
+          "CanMirrorMove"
+        ],
+        "effect_chance": 20,
+        "real_description": "Has a chance to burn or freeze. Always super effective at nighttime.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "REGNECROC",
+      "id": "CROCROYAL",
+      "name_fr": "Croc Royal",
+      "description_fr": "Charge la cible, augmente la Défense de l'utilisateur et ignore les protections ainsi que le clone.",
+      "source_definition": {
+        "id": "CROCROYAL",
+        "real_name": "Croc Royal",
+        "type": "STEEL",
+        "category": 0,
+        "power": 90,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "RaiseDef1Pierce",
+        "flags": [
+          "Contact",
+          "CanMirrorMove",
+          "Biting"
+        ],
+        "effect_chance": 100,
+        "real_description": "The user charges forward, raising its defense and ignoring protections and substitute.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "CROQUEVENIN",
+      "id": "DARDNOCIF",
+      "name_fr": "Dard Nocif",
+      "description_fr": "Une attaque qui soigne l'utilisateur et peut brûler, geler, endormir, paralyser ou empoisonner la cible.",
+      "source_definition": {
+        "id": "DARDNOCIF",
+        "real_name": "Dard Nocif",
+        "type": "POISON",
+        "category": 0,
+        "power": 70,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "ManyStatusAndHeal",
+        "flags": [
+          "Contact",
+          "CanProtect",
+          "CanMirrorMove"
+        ],
+        "effect_chance": 20,
+        "real_description": "An attack that heals the user and may burn, freeze, sleep, paralyze, or poison.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "CRETEVELOCE",
+      "id": "ALLEGRO",
+      "name_fr": "Impact Allegro",
+      "description_fr": "Une puissante attaque qui peut apeurer la cible.",
+      "source_definition": {
+        "id": "ALLEGRO",
+        "real_name": "Impact Allegro",
+        "type": "GROUND",
+        "category": 0,
+        "power": 90,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "FlinchTarget",
+        "flags": [
+          "Contact",
+          "CanProtect",
+          "CanMirrorMove"
+        ],
+        "effect_chance": 20,
+        "real_description": "A powerful attack that can flinch the target.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "GENOMEDEFER",
+      "id": "ANNI",
+      "name_fr": "Annihilation",
+      "description_fr": "Analyse l'ADN de la cible afin de garantir des dégâts super efficaces.",
+      "source_definition": {
+        "id": "ANNI",
+        "real_name": "Annihilation",
+        "type": "PSYCHIC",
+        "category": 1,
+        "power": 90,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "AlwaysSuperEffective",
+        "flags": [
+          "Contact",
+          "CanProtect",
+          "CanMirrorMove"
+        ],
+        "effect_chance": 0,
+        "real_description": "Analyzes the target's DNA to guarantee it will hit for super-effective damage.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "FORGE",
+      "id": "CREMATION",
+      "name_fr": "Crémation",
+      "description_fr": "Peut brûler la cible, même si celle-ci est normalement immunisée contre la brûlure.",
+      "source_definition": {
+        "id": "CREMATION",
+        "real_name": "Crémation",
+        "type": "FIRE",
+        "category": 1,
+        "power": 90,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "BurnTargetUnstoppable",
+        "flags": [
+          "CanProtect",
+          "CanMirrorMove"
+        ],
+        "effect_chance": 30,
+        "real_description": "Has a chance to burn, regardless of immunity.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "FAUXDEFER",
+      "id": "EXECUTION",
+      "name_fr": "Exécution",
+      "description_fr": "Inflige deux fois plus de dégâts aux cibles ayant moins de la moitié de leurs PV et augmente les statistiques de l'utilisateur après un K.-O.",
+      "source_definition": {
+        "id": "EXECUTION",
+        "real_name": "Exécution",
+        "type": "PSYCHIC",
+        "category": 0,
+        "power": 80,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "BrineAndGainRandomStatOnKO",
+        "flags": [
+          "CanProtect",
+          "CanMirrorMove"
+        ],
+        "effect_chance": 0,
+        "real_description": "Double damage against targets under half HP, and gains stats on a KO.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "PLASMADEFER",
+      "id": "OMBRE",
+      "name_fr": "Ombre Plasmique",
+      "description_fr": "Un rayon qui peut brûler la cible et qui peut toucher normalement les Pokémon de type Sol.",
+      "source_definition": {
+        "id": "OMBRE",
+        "real_name": "Ombre Plasmique",
+        "type": "ELECTRIC",
+        "category": 1,
+        "power": 90,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "BurnTargetIgnoreGroundImmunity",
+        "flags": [
+          "CanProtect",
+          "CanMirrorMove"
+        ],
+        "effect_chance": 20,
+        "real_description": "A beam that can burn the target. Can damage ground types normally.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "IRONASSAULT",
+      "id": "ASSAUT",
+      "name_fr": "Gatling Cuirassée",
+      "description_fr": "Une attaque qui peut installer une protection augmentant la Défense ou la Défense Spéciale de l'équipe.",
+      "source_definition": {
+        "id": "ASSAUT",
+        "real_name": "Gatling Cuirassée",
+        "type": "STEEL",
+        "category": 1,
+        "power": 90,
+        "accuracy": 100,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "SetRandomScreen",
+        "flags": [
+          "CanProtect",
+          "CanMirrorMove",
+          "Bomb"
+        ],
+        "effect_chance": 30,
+        "real_description": "An attack that can set up physical or special defense boosts for your team.",
+        "pbs_file_suffix": ""
+      }
+    },
+    {
+      "species": "IRONSNIPER",
+      "id": "ELITESHOOT",
+      "name_fr": "Tir d'élite",
+      "description_fr": "Une capacité qui ne rate jamais et inflige toujours un coup critique.",
+      "source_definition": {
+        "id": "ELITESHOOT",
+        "real_name": "Tir d'élite",
+        "type": "WATER",
+        "category": 1,
+        "power": 90,
+        "accuracy": 0,
+        "total_pp": 10,
+        "target": "NearOther",
+        "priority": 0,
+        "function_code": "AlwaysCriticalHit",
+        "flags": [
+          "CanProtect",
+          "CanMirrorMove",
+          "HighCriticalHitRate"
+        ],
+        "effect_chance": 0,
+        "real_description": "A move that never misses and is always critical.",
+        "pbs_file_suffix": ""
+      }
+    }
+  ],
+  "notes": [
+    "Les identifiants techniques et paramètres de combat source sont conservés.",
+    "Les noms français sont repris lorsqu'ils existent dans les données source ; les descriptions sont traduites pour le dossier de bibliothèque.",
+    "Les codes de fonction personnalisés devront être reliés à leur implémentation effective avant intégration."
+  ]
+}
