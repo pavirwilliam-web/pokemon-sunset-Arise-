@@ -60,7 +60,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for target in \
             assets/pokemon-z/characters/targeted-extraction \
+            assets/pokemon-z/items/Icons \
             bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction \
+            bibliotheque/01_POKEMON/fichiers/pokemon-z/icons \
             assets/pokemon-z/pokemon/battlers/1015s.png \
             assets/pokemon-z/pokemon/battlers/1015sb.png \
             bibliotheque/02_PERSONNAGES/fichiers/pokemon-z/targeted-extraction \
