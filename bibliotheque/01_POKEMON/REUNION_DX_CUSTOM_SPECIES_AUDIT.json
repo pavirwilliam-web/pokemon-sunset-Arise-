@@ -17377,6 +17377,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/AGATHION.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/AGATHION.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17410,6 +17414,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/AGIDO.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/AGIDO.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17443,6 +17451,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ANDRAS.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ANDRAS.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17476,6 +17488,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ARCHANGE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ARCHANGE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17509,6 +17525,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/ARSENE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/ARSENE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": false,
       "battle_back_normal": true,
       "battle_front_shiny": false,
@@ -17542,6 +17562,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BASS.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BASS.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17575,6 +17599,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BATTY.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BATTY.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17608,6 +17636,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BERITH.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BERITH.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17641,6 +17673,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BICORN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BICORN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17674,6 +17710,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BIGBRUTE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BIGBRUTE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17707,6 +17747,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BILLY.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BILLY.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17740,6 +17784,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BLINDSECT.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BLINDSECT.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17773,6 +17821,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BLOK.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BLOK.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17806,6 +17858,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BLUEYES.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BLUEYES.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17839,6 +17895,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BOBINEDEFER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BOBINEDEFER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17872,6 +17932,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CAVENRAGE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CAVENRAGE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17905,6 +17969,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CLONEDEFER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CLONEDEFER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17938,6 +18006,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/COUVETERREUR.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/COUVETERREUR.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -17971,6 +18043,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CRACHETOXINE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CRACHETOXINE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18010,6 +18086,16 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CRETEVELOCE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CRETEVELOCE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CRETEVELOCE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CRETEVELOCE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/CRETEVELOCE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/CRETEVELOCE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CRETEVELOCE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -18049,6 +18135,16 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CROQUEVENIN.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CROQUEVENIN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/CROQUEVENIN.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/CROQUEVENIN.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/CROQUEVENIN.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/CROQUEVENIN.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/CROQUEVENIN.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CROQUEVENIN.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/CROQUEVENIN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -18082,6 +18178,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CROQUEVIE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CROQUEVIE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18122,6 +18222,17 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DANSEMIRAGE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/DANSEMIRAGE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/DANSEMIRAGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/DANSEMIRAGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/DANSEMIRAGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/DANSEMIRAGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/DANSEMIRAGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/DANSEMIRAGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DANSEMIRAGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/DANSEMIRAGE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -18155,6 +18266,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DASH.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DASH.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18188,6 +18303,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DENTDEFER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DENTDEFER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18221,6 +18340,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DEVILER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DEVILER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18254,6 +18377,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DIALGAA.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DIALGAA.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18287,6 +18414,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ECHODEFER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ECHODEFER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18320,6 +18451,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ELECMAN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ELECMAN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18353,6 +18488,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ELEMPEROR.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ELEMPEROR.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18386,6 +18525,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ELIGOR.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ELIGOR.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18419,6 +18562,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/EXPX24.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/EXPX24.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18459,6 +18606,17 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FAUXDEFER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FAUXDEFER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/FAUXDEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/FAUXDEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FAUXDEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FAUXDEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/FAUXDEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/FAUXDEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FAUXDEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/FAUXDEFER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -18492,6 +18650,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FIREMAN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FIREMAN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18525,6 +18687,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FLASHMAN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FLASHMAN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18564,6 +18730,16 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FORGE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/FORGE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/FORGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/FORGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FORGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/FORGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/FORGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FORGE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/FORGE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -18597,6 +18773,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FROLION.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/FROLION.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18630,6 +18810,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GAIAA.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/GAIAA.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18663,6 +18847,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GEANROC.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/GEANROC.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18697,6 +18885,11 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GENOMEDEFER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/GENOMEDEFER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/GENOMEDEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/GENOMEDEFER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": false,
@@ -18731,6 +18924,11 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GRAVELER_LEADER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/GRAVELER_LEADER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/GRAVELER_LEADER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/GRAVELER_LEADER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": false,
@@ -18764,6 +18962,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GREGAR.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/GREGAR.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18797,6 +18999,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/HARPIE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/HARPIE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18830,6 +19036,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/HATHY.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/HATHY.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18863,6 +19073,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/HEELNAVI.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/HEELNAVI.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18896,6 +19110,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/INCUBUS.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/INCUBUS.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -18930,6 +19148,11 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONASSAULT.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONASSAULT.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONASSAULT.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONASSAULT.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": false,
@@ -18969,6 +19192,16 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONFAREWELL.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONFAREWELL.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/IRONFAREWELL.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/IRONFAREWELL.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/IRONFAREWELL.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/IRONFAREWELL.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/IRONFAREWELL.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONFAREWELL.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONFAREWELL.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -19008,6 +19241,16 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONSNIPER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONSNIPER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/IRONSNIPER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/IRONSNIPER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/IRONSNIPER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/IRONSNIPER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/IRONSNIPER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONSNIPER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONSNIPER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -19041,6 +19284,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/JIGSAWRY.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/JIGSAWRY.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19074,6 +19321,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KAMOSHIDA.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/KAMOSHIDA.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19107,6 +19358,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KANKRELAT.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/KANKRELAT.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19140,6 +19395,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KELDO.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/KELDO.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19173,6 +19432,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KILLPLANT.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/KILLPLANT.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19206,6 +19469,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KRABE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/KRABE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19239,6 +19506,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KRIS.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/KRIS.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19272,6 +19543,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/LADJINN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/LADJINN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19305,6 +19580,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/LANCER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/LANCER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19338,6 +19617,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/LUSTRIER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/LUSTRIER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19371,6 +19654,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MAGECHAOS.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/MAGECHAOS.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19404,6 +19691,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MAGEOMBRE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/MAGEOMBRE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19437,6 +19728,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MANDRAKE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/MANDRAKE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19470,6 +19765,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MAUDRAGON.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/MAUDRAGON.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19504,6 +19803,11 @@
         "assets/reunion-dx/library/Graphics/Pictures/Megaman.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/MEGAMAN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pictures/Megaman.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/MEGAMAN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": false,
       "battle_back_normal": true,
       "battle_front_shiny": false,
@@ -19537,6 +19841,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/METTAUR.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/METTAUR.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19570,6 +19878,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OBELISK.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/OBELISK.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19603,6 +19915,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OMBRETTE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/OMBRETTE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19636,6 +19952,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OSIRIS.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/OSIRIS.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19669,6 +19989,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PALADIN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/PALADIN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19708,6 +20032,16 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/PLASMADEFER.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PLASMADEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PLASMADEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/PLASMADEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/PLASMADEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/PLASMADEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/PLASMADEFER.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -19741,6 +20075,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PYROJACK.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/PYROJACK.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19774,6 +20112,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/REDEYES.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/REDEYES.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19814,6 +20156,17 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/REGNECROC.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/REGNECROC.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/REGNECROC.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/REGNECROC.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/REGNECROC.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/REGNECROC.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/REGNECROC.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/REGNECROC.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/REGNECROC.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/REGNECROC.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -19847,6 +20200,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RENONCE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/RENONCE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19880,6 +20237,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RONGEFUREUR.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/RONGEFUREUR.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19913,6 +20274,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RUDINN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/RUDINN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19946,6 +20311,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SCUTTLEST.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SCUTTLEST.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -19979,6 +20348,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SEIRARYU.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SEIRARYU.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20012,6 +20385,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SHADEMAN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SHADEMAN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20045,6 +20422,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SILKY.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SILKY.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20084,6 +20465,16 @@
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/SOUFFLEMIRACLE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/SOUFFLEMIRACLE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/SOUFFLEMIRACLE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/SOUFFLEMIRACLE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/SOUFFLEMIRACLE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/SOUFFLEMIRACLE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/SOUFFLEMIRACLE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": true,
       "battle_front_shiny": true,
@@ -20117,6 +20508,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPADASSIN.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SPADASSIN.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20150,6 +20545,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPAMTONNEO.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SPAMTONNEO.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20183,6 +20582,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPIKEY.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SPIKEY.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20216,6 +20619,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPOOKY.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SPOOKY.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20249,6 +20656,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SUSIE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SUSIE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20282,6 +20693,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SWORDY.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/SWORDY.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20315,6 +20730,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/TARENTULE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/TARENTULE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20348,6 +20767,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/THOUSANDRAGON.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/THOUSANDRAGON.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20381,6 +20804,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/TRUMPY.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/TRUMPY.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20414,6 +20841,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ULTIMATE.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ULTIMATE.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20448,6 +20879,11 @@
         "assets/reunion-dx/library/Graphics/Characters/William.png",
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/WILLIAM.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/William.png",
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/WILLIAM.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20481,6 +20917,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ZERA.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ZERA.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20514,6 +20954,10 @@
       "asset_files": [
         "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ZOLGA.png"
       ],
+      "library_graphics_files": [
+        "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ZOLGA.png"
+      ],
+      "library_graphics_copy_status": "matching",
       "battle_front_normal": true,
       "battle_back_normal": false,
       "battle_front_shiny": false,
@@ -20525,6 +20969,9 @@
     }
   ],
   "graphics_file_count": 18488,
+  "library_graphics_import_count": 162,
+  "library_graphics_import_manifest": "bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json",
+  "all_library_graphics_copies_match": true,
   "gigantamax_excluded": true,
   "notes": [
     "Species identity is compared using GameData::Species#species, not the per-form #id; this prevents official forms such as ABOMASNOW1 from being miscounted as new species.",
