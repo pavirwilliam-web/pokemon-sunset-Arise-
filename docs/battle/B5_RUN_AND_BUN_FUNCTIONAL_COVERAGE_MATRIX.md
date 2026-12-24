@@ -5041,3 +5041,54 @@ Le code du Battle Planner déjà épinglé 830b4c1f807299f25f7d8d88ed6f393e099e2
 **Conclusion :** le moteur ne redirige pas indistinctement toutes les attaques : le passage standard concerne les cibles mono-cibles sans suivi explicite ; Follow Me et Rage Powder partagent une priorité de mouvement mais Rage Powder possède une condition supplémentaire d'immunité poudre ; Stalwart, Propeller Tail et Snipe Shot suivent la cible au lieu d'utiliser la redirection standard. Le retargeting après K.-O. est une étape distincte. Run & Bun ne fournit pas de règle vérifiable de scoring ou de départage tactique : UNKNOWN reste le statut correct.
 
 **Limites de tranche :** lecture statique des sources du dépôt et des documents projet ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.86 — Neutralisation, suppression ponctuelle et contournement des capacités (tranche 54)
+
+**Objet :** préciser ce que recouvrent les capacités/effets qui neutralisent une capacité, l'ignorent pour une attaque, ou protègent contre cette neutralisation. Cette tranche complète §11.85 sans transformer ces règles moteur en scoring IA.
+
+### A. Run & Bun 1.07 — politique de choix non démontrée
+
+- Les éléments primaires contrôlés ne fournissent pas de barème vérifiable de sélection pour Neutralizing Gas, Gastro Acid, Mold Breaker, Teravolt, Turboblaze, Mycelium Might ou Ability Shield, ni de règle générale de prévision de leur activation.
+- Le traitement des boosts ignorés/neutralisés déjà documenté en §11.59 ne suffit pas à établir que l'IA compare globalement ces capacités, simule leur durée ou choisit une action pour les contrer.
+- **Statut Run & Bun : UNKNOWN / SOURCE SILENT** pour les scores et la stratégie de suppression/contournement. Ne pas attribuer de bonus tactique sur la seule base du rating compétitif d'une capacité dans Showdown.
+
+### B. Showdown Gen 9 — distinctions fonctionnelles au snapshot épinglé
+
+Sources : snapshot upstream `fffbaec21d70695badea6bdf6b6c2d2747c56954`, fichiers `sim/pokemon.ts`, `sim/battle.ts`, `data/abilities.ts`, `data/items.ts`, `data/moves.ts`.
+
+1. **Neutralizing Gas — suppression globale d'aptitudes actives.** Quand l'effet est actif, `Pokemon.ignoringAbility()` fait considérer comme ignorées les capacités des Pokémon actifs, à l'exception du porteur de Neutralizing Gas et des cas protégés/particuliers. Ce n'est pas une modification permanente du champ `ability` de chaque Pokémon. À la fin de la suppression, les capacités concernées sont relancées selon le traitement du moteur.
+2. **Exceptions Neutralizing Gas.** Ability Shield protège son porteur ; les capacités marquées `cantsuppress` ne sont pas neutralisées par ce mécanisme ; l'état `commanding` de Tatsugiri/Dondozo et certains états de transformation/fin d'effet ont un traitement spécifique. Gastro Acid sur le porteur de Neutralizing Gas empêche celui-ci d'être retenu comme source de suppression dans le test `ignoringAbility()`.
+3. **Gastro Acid — suppression ciblée.** Le mouvement applique le volatile `gastroacid` à une cible unique. Il échoue contre une capacité `cantsuppress` et ne s'applique pas si la cible porte Ability Shield. Il ne supprime pas globalement les autres capacités du terrain. La réactivation est gérée lorsque le volatile cesse.
+4. **Mold Breaker, Teravolt et Turboblaze — ignorance liée au mouvement.** Ces capacités marquent le mouvement avec `ignoreAbility`. La fonction `Battle.suppressingAbility(target)` et le pipeline d'événements déterminent ensuite quelles réponses de capacité sont ignorées pour ce mouvement. Le flag `breakable` de la capacité ciblée compte : il ne s'agit pas d'un effacement général de la capacité, ni d'une suppression durable. Ability Shield protège le porteur contre ce contournement.
+5. **Mycelium Might — cas spécialisé.** Pour les mouvements de catégorie Status uniquement, l'effet réduit la priorité fractionnaire de 0,1 et marque le mouvement `ignoreAbility`. Les mouvements offensifs ne reçoivent pas cette propriété de la part de Mycelium Might. Ce n'est donc ni un Mold Breaker universel, ni une règle de priorité entière.
+6. **Ability Shield — protection contextuelle.** L'objet protège son porteur de Neutralizing Gas et du contournement de capacité lié à `ignoreAbility`; il bloque également l'application de Gastro Acid dans le handler du mouvement. Il ne faut pas le modéliser comme une immunité générale aux effets de statut, ni comme une protection accordée aux alliés.
+7. **Ordre et priorité.** L'ignorance de capacité est évaluée dans le pipeline d'événements de l'attaque ; elle ne doit pas être confondue avec la priorité d'action du mouvement ou avec l'ordre des redirections. Un mouvement peut ignorer certaines capacités de la cible sans changer sa cible ni sa priorité.
+8. **Correction de précision à §11.85.** La relecture de `Battle.compareRedirectOrder` et de la collecte des handlers `RedirectTarget` précise le tri : priorité d'événement décroissante, vitesse décroissante, puis `effectOrder` croissant (ordre d'enregistrement des effets, notamment utile pour les égalités de vitesse entre capacités de redirection). En cas d'égalité parfaite sur les champs comparés, le comparateur ne fournit pas de critère supplémentaire explicite. La phrase de §11.85 indiquant que l'ordre exact des handlers restait entièrement indéterminé était donc trop prudente : le critère principal est maintenant source-vérifié, mais l'égalité parfaite et les cas de concurrence combinés restent à sonder.
+
+### C. Conséquences pour redirection et protections
+
+- La suppression globale Neutralizing Gas peut rendre inactif un handler de redirection fondé sur une capacité, sauf exception de suppression/protection applicable.
+- Mold Breaker/Teravolt/Turboblaze/Mycelium Might interviennent dans le contexte du mouvement utilisé ; ils ne doivent pas être traités comme une suppression permanente du porteur de capacité.
+- Ability Shield doit être évalué sur le Pokémon qui le porte, pas propagé à son partenaire.
+- Une redirection, une immunité, une suppression globale, un contournement ponctuel et une protection contre ce contournement sont cinq opérations distinctes. Le pipeline doit conserver leur portée et leur ordre.
+
+### D. Contrat fonctionnel proposé pour Sunset Arise — non adopté
+
+- Représenter séparément `AbilityState`, `GlobalAbilitySuppression`, `MoveIgnoresTargetAbility` et `AbilitySuppressionProtection`.
+- Pour chaque handler, exposer au minimum la capacité source, le porteur, la portée (globale ou cible du coup), les conditions `cantsuppress`/`breakable`, les protections d'objet et le début/fin de l'effet.
+- Appliquer l'ignorance de capacité dans le calcul de l'effet ciblé, sans muter durablement la capacité ni modifier artificiellement la cible.
+- Garder les priorités fractionnaires séparées des priorités entières et du tri des handlers.
+- Cas de vérification future : Neutralizing Gas avec deux porteurs ; Ability Shield ; Gastro Acid sur Neutralizing Gas ; capacité `cantsuppress` ; Mold Breaker contre capacité breakable/non-breakable ; Ability Shield contre Mold Breaker ; Mycelium Might avec move Status puis attaque ; fin de Neutralizing Gas et réactivation ; redirection pendant la suppression.
+
+### E. Statuts et conclusion IA2
+
+| Couche | Résultat |
+|---|---|
+| Run & Bun — scoring / stratégie de suppression | UNKNOWN / SOURCE SILENT |
+| Showdown Gen 9 — portée et exceptions de suppression | SOURCE-VERIFIED au snapshot épinglé |
+| Tri RedirectTarget | priorité événementielle, vitesse, effectOrder SOURCE-VERIFIED ; égalité parfaite non spécifiée par le comparateur |
+| Battle Planner — politique IA équivalente | NOT ESTABLISHED dans cette tranche |
+| Sunset Arise — adoption / coefficients | NON APPROUVÉ / NON TESTÉ |
+
+**Limites :** analyse statique documentaire ; aucun test, build, benchmark ou runtime. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
