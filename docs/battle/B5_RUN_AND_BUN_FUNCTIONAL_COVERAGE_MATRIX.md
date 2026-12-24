@@ -3659,3 +3659,83 @@ Aucune formule Run & Bun contrôlée ne confirme que le score des attaques intè
 Pour Sunset Arise, calculer séparément le risque connu avant l'action, résoudre les dégâts et représailles réels après l'impact, stabiliser les K.-O. en chaîne, puis vérifier les acteurs et actions restantes. L'implémentation Run & Bun et la politique de rescoring restent à établir par preuve runtime.
 
 **Statuts :** Run & Bun = SOURCE SILENT / UNKNOWN sur le scoring et le séquencement des représailles ; Battle Planner = SECONDARY_IMPLEMENTATION / PARTIAL, présence de données sans simulation stratégique complète démontrée ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.71. Tranche 39 — dégâts résiduels et K.-O. de fin de tour
+
+**Question :** quels effets persistants infligent des dégâts ou rendent des PV à la fin du tour, dans quel ordre sont-ils résolus, comment les K.-O. intermédiaires affectent-ils les effets suivants et les décisions du tour suivant ?
+
+### A. Run & Bun 1.07 — ce qui est documenté et ce qui reste inconnu
+
+- La matrice §11.44 transcrit déjà une preuve utile côté **scoring** : le filtre Protect / King's Shield tient compte de plusieurs effets persistants ou différés (poison, brûlure, malédiction, attraction, Perish Song, Vampigraine/Leech Seed et Yawn), avec pénalité si l'IA en souffre et refus de protéger si les dégâts résiduels après l'action provoqueraient son K.-O. Cela prouve que le guide fait intervenir le risque résiduel dans certaines décisions défensives.
+- Cette règle de scoring ne donne toutefois ni le détail du moteur de dégâts de fin de tour, ni la séquence complète entre poison, météo, capacités, objets, Vampigraine, malédiction, piégeage, Perish Song et soins.
+- Les sources primaires contrôlées ne permettent pas de vérifier les formules runtime, les arrondis, les immunités exactes, les cumuls, l'ordre des déclenchements, le moment de résolution des K.-O. ni le traitement d'un remplaçant. La présence d'un effet dans le filtre Protect n'est pas la preuve d'une simulation complète dans le scorer.
+- **Statut Run & Bun : SOURCE_VERIFIED** pour la prise en compte de certains résiduels dans le scoring de Protect ; **SOURCE SILENT / UNKNOWN** pour le pipeline runtime complet et les règles détaillées de fin de tour.
+
+### B. Battle Planner communautaire — pipeline codé et lacunes explicites
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e, fichier src/js/battle_planner_logic.js (applyEndOfTurnEffects) :
+
+- Le helper applique dans un ordre séquentiel codé : statuts (poison, poison grave, brûlure ; Poison Heal), dégâts météo (tempête de sable/grêle), interactions météo/capacités (Rain Dish, Dry Skin, Ice Body), Leftovers / Black Sludge, baies de soin, Flame Orb / Toxic Orb, effets volatils (Leech Seed, Curse, Aqua Ring, Ingrain), soin Grassy Terrain, puis décrément des durées météo/écrans/Trick Room.
+- Les statuts et dégâts météo utilisent Magic Guard dans les branches correspondantes ; les immunités de tempête de sable/grêle reposent sur les types et une liste simplifiée de capacités. Leech Seed et Curse sont codés à 1/8 et 1/4 des PV max ; Leech Seed transfère les dégâts à l'actif opposé si celui-ci peut récupérer des PV.
+- La fonction ignore les Pokémon déjà à 0 PV au début de chaque sous-étape, et pose hasFainted lorsque certaines pertes de PV atteignent zéro. Mais les effets sont traités par grands blocs fixes, non par un ordonnanceur événementiel générique ; l'implémentation ne prouve pas la fidélité à l'ordre moteur.
+- Le README du même commit classe explicitement Leech Seed, Curse, Grassy Terrain, Rain Dish / Ice Body, Dry Skin, Poison Heal, Wish, Aqua Ring, Ingrain et la distinction Snow/Hail parmi les effets de fin de tour manquants du Battle Planner. Cette déclaration de lacunes coexiste avec le helper ci-dessus : la présence d'un chemin partiel ou d'un test isolé ne signifie pas que l'ensemble du Battle Planner est complet ou cohérent.
+- Le README indique aussi que seuls Leftovers, Black Sludge, Sitrus Berry et Oran Berry ont des effets de fin de tour parmi les objets, et liste Flame Orb / Toxic Orb et les autres objets passifs comme manquants ; cela contredit le chemin partiel Flame Orb/Toxic Orb du helper. Enregistrer cette divergence interne plutôt que choisir arbitrairement l'un des deux.
+- Les tests statiques couvrent quelques cas météo / immunités, mais aucun test n'a été exécuté dans cette tranche. La lecture du code ne démontre pas que ce helper est appelé par chaque chemin de combat, ni qu'il commande la décision IA Run & Bun.
+
+**Statut : SECONDARY_IMPLEMENTATION / PARTIAL / INTERNAL_DOC_CODE_CONFLICT.** Le calculateur secondaire n'est pas un oracle Run & Bun.
+
+### C. Pokémon Showdown Gen 9 — référence indépendante du pipeline résiduel
+
+Révision épinglée : afbe26a9c78cc285ce394a07bd4b69607ef8b91b, principalement sim/battle.ts, data/conditions.ts et data/moves.ts.
+
+- L'action de fin de tour appelle fieldEvent('Residual'). Les handlers résiduels du terrain, des côtés, des Pokémon et des effets sont rassemblés puis triés selon les métadonnées d'événement (priorité, ordre, sous-ordre et vitesse / tie-break moteur). Après chaque handler exécuté, resolveFaints() est appelé : les K.-O. intermédiaires sont donc stabilisés avant de poursuivre les handlers restants. Un handler lié à un Pokémon déjà K.-O. est ignoré, sauf cas de condition de slot.
+- Ordres observés dans les handlers Gen 9 épinglés : météo de terrain 1 ; Grassy Terrain 5 (sous-ordre 2) ; Leech Seed 8 ; poison et Toxic 9 ; brûlure 10 ; Curse 12 ; piégeage partiel 13 ; Perish Song 24. Ces valeurs ordonnent des familles de handlers, pas une liste universelle exhaustive : les priorités et sous-ordres peuvent départager des effets supplémentaires.
+- Formules observées : poison 1/8 PV max ; brûlure 1/16 ; Toxic augmente son palier à chaque fin de tour jusqu'à 15, avec base 1/16 ; Leech Seed draine 1/8 et soigne son lanceur si la cible-source existe encore et peut être soignée ; Curse (branche Ghost) inflige 1/4 ; piégeage partiel utilise 1/8, ou 1/6 avec Binding Band.
+- Sandstorm inflige 1/16 aux Pokémon non immunisés ; Hail inflige 1/16 selon les règles Gen 9 de cette révision. Les types et capacités peuvent immuniser ; Magic Guard et d'autres protections d'effets indirects interviennent via les événements d'immunité. Snow (neige) n'est pas Hail : elle n'applique pas ces dégâts résiduels.
+- Grassy Terrain soigne 1/16 les Pokémon au sol non semi-invulnérables. Perish Song décrémente son compteur résiduel et, à expiration, appelle le K.-O. via faint(). Les effets persistants ne se réduisent donc pas aux dégâts : soins, compteurs, expirations et K.-O. différés font partie du pipeline.
+- Le moteur vérifie l'état K.-O. après chaque handler, puis poursuit les effets restants encore valides. Le remplacement est traité par les mécanismes de faint / switch du moteur ; ce pipeline ne signifie pas que l'IA recalcule automatiquement ses scores au milieu de la séquence résiduelle ou après chaque K.-O.
+
+**Limite :** cette révision est une référence d'implémentation Gen 9 indépendante, non une preuve des règles Run & Bun ou du runtime Sunset Arise.
+
+### D. Comparaison et conséquences pour Sunset Arise
+
+| Question | Run & Bun 1.07 | Battle Planner secondaire | Showdown Gen 9 |
+|---|---|---|---|
+| Scoring sensible au risque résiduel | Partiel : branche Protect | Partiel / non démontré comme politique générale | Hors périmètre du moteur |
+| Poison / Toxic / brûlure | Formule runtime UNKNOWN | Codés partiellement | Handlers dédiés et ordonnés |
+| Météo et immunités | Runtime UNKNOWN | Modèle simplifié | Handlers Gen 9 |
+| Leech Seed / Curse | Mention dans filtre Protect ; résolution UNKNOWN | Code partiel, README signale lacunes | Handlers dédiés |
+| Perish Song / compteurs | Mention de scoring ; runtime UNKNOWN | Pas de résolution démontrée dans le helper | Expiration déclenche faint |
+| K.-O. après chaque effet | UNKNOWN | Pas de scheduler événementiel générique démontré | resolveFaints() après chaque handler |
+| Rescoring IA automatique | UNKNOWN | Aucun lien général démontré | Non impliqué par le moteur |
+
+Contrat de conception à conserver :
+
+1. Définir un ordonnanceur résiduel explicite ; ne pas coder un ordre implicite en blocs fixes non documentés.
+2. Chaque effet doit déclarer sa cible, sa source, sa condition d'application, son ordre/sous-ordre, sa formule, ses immunités et son comportement en cas de K.-O.
+3. Résoudre les K.-O. et les déclencheurs associés après chaque effet selon le moteur autoritatif ; ignorer ensuite les handlers dont le porteur n'est plus valide.
+4. Séparer dégâts, soins, drains/transferts, compteurs, expirations, statuts et K.-O. différés.
+5. Préserver l'identité de la source pour Leech Seed, effets de piégeage et autres drains ; si la source est K.-O. ou absente, appliquer la règle propre à l'effet.
+6. Calculer les décisions IA sur l'état post-résiduel stabilisé ; ne pas attribuer un rescoring à Run & Bun sans preuve runtime. Une éventuelle politique Sunset Arise doit être explicite et arbitrée.
+7. Tester les cumuls et seuils : résiduel seul, cumul poison + météo + objet + Leech Seed/Curse, soin qui compense partiellement les dégâts, K.-O. à chaque position de l'ordre, Perish Song simultané, source Leech Seed K.-O. ou remplacée, et changement météo/terrain à expiration.
+
+### E. Probes runtime à conserver
+
+1. Poison, Toxic (stades successifs) et brûlure : formules, arrondis, immunités, Magic Guard et effets de soin.
+2. Sandstorm, Hail et Snow : immunités par type/talent/objet et distinction Gen 9 entre grêle et neige.
+3. Leech Seed : source vivante/K.-O./remplacée, cible K.-O., transfert de soin, Magic Guard et ordre avec autres drains.
+4. Curse Ghost : dégâts, Magic Guard et cumul avec statuts/météo/soins.
+5. Piégeage partiel : 1/8, Binding Band, source qui quitte le terrain ou est K.-O.
+6. Grassy Terrain, Aqua Ring, Ingrain, Rain Dish, Dry Skin, Ice Body, Poison Heal, Leftovers, Black Sludge, baies et orbes.
+7. Perish Song : compte à rebours, expiration, K.-O. simultanés, effets post-K.-O. et remplacement.
+8. Plusieurs K.-O. résiduels dans un combat double : slots concernés, ordre des remplacements, conservation des actions et moment de reprise du tour.
+9. Vérifier si Run & Bun re-sélectionne les actions après stabilisation du tour résiduel ou conserve une décision déjà soumise.
+
+### F. Conclusion IA2 et limites
+
+La source Run & Bun 1.07 prouve au moins que le risque résiduel est pris en compte dans certaines branches Protect, mais elle ne permet pas de reconstituer le scheduler ou les dégâts runtime de fin de tour. Le Battle Planner contient un helper partiel qui traite certains effets, tandis que son README documente explicitement des lacunes qui contredisent plusieurs de ces chemins partiels. Showdown Gen 9 fournit une référence événementielle claire : handlers ordonnés, résolution des K.-O. après chaque handler et compteurs différés tels que Perish Song.
+
+Pour Sunset Arise, l'exigence architecturale est un pipeline résiduel explicite et traçable, suivi d'une décision IA sur l'état stabilisé selon une politique séparée. **P1.11 ne peut pas être clôturée sur cette seule analyse documentaire.**
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur le filtre Protect / UNKNOWN sur le runtime résiduel ; Battle Planner = SECONDARY_IMPLEMENTATION / PARTIAL / INTERNAL_DOC_CODE_CONFLICT ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
