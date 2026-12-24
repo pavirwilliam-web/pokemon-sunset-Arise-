@@ -54,8 +54,8 @@ export class BattleSession {
 
     const commands = [
       `>start ${JSON.stringify({ formatid: setup.formatId })}`,
-      `>player p1 ${JSON.stringify({ name: setup.p1.name, team: p1Team })}`,
-      `>player p2 ${JSON.stringify({ name: setup.p2.name, team: p2Team })}`
+      `>player p1 ${JSON.stringify({ name: setup.p1.name, team: setup.p1.team })}`,
+      `>player p2 ${JSON.stringify({ name: setup.p2.name, team: setup.p2.team })}`
     ];
 
     await this.streams.omniscient.write(commands.join("\n"));
