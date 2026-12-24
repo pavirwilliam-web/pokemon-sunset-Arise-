@@ -892,3 +892,12 @@ La bibliothèque dispose désormais de familles documentées pour marais, forêt
 - Classement : réserve autonome de villages et lieux habités. Potentiel pour hameaux, marchés, boutiques et avant-postes. **Ne pas fusionner avec Ovare** : la ville côtière conserve son propre inventaire de bâtiments, plage, port et front de mer.
 - Statut : source CC0 et contenu général documentés ; compatibilité visuelle avec la direction artistique du jeu et choix d'utilisation en carte non validés.
 - Index dédié : `bibliotheque/04_TILESETS/environnements/villages/README.md`.
+
+### Contrôle exhaustif des façades — forestVillage_ v2.0
+
+Le répertoire a été parcouru via l'API GitHub : 46 PNG au total. Les 36 feuilles de bâtiments ont été inventoriées comme suit :
+- 30 feuilles de maisons : cinq gabarits (indices 0 à 4), chacun décliné en deux fichiers suffixés `_0` et `_1`, dans trois palettes (bleu, vert, rouge).
+- 6 feuilles de boutiques : deux fichiers par palette (bleu, vert, rouge).
+- Les variantes de façade et les rangées répétées dans les feuilles ne sont pas comptées comme autant de modèles architecturaux uniques. Les suffixes et répétitions peuvent correspondre à des frames/états ; le créateur indique que les animations sont de 8 frames.
+- Les 10 autres PNG couvrent intérieurs, objets/structures de village, fourneau et couverture de pique-nique.
+- Résultat : la réserve comporte une gamme de façades et de palettes, mais le nombre exact de modèles architecturaux distincts doit être interprété avec prudence en raison des variantes et états répétés.
