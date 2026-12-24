@@ -31,20 +31,23 @@ Manifeste détaillé des 1 316 fichiers importés : [REUNION_DX_PERSONNAGES_IMPO
 Les dossiers Re:Union DX `Graphics/Characters/Followers` et `Followers shiny` sont classés dans `01_POKEMON/fichiers/reunion-dx/Graphics/Characters/`, car il s'agit de sprites Pokémon suiveurs, pas de personnages humains. Leur import unique et les alias sont consignés dans `01_POKEMON/REUNION_DX_FOLLOWER_SPRITES_IMPORT_MANIFEST.json`.
 
 
-## Ressources source non sélectionnées
+## Couverture des ressources overworld
 
-Le sous-dossier source Graphics/Characters contient 1 461 fichiers directs hors followers : 990 ont été importés dans ce lot Personnages, et 471 restent conservés dans assets/reunion-dx/library/Graphics/Characters/ sans copie automatique. Ce reliquat mélange plusieurs types de sprites et styles ; il devra être sélectionné visuellement avant un éventuel import, afin de ne pas réintroduire des personnages de qualité ou de style non retenus.
+- `assets/characters/overworld/` : **1 070 fichiers** de sprites humains et candidats de personnages. Les 1 070 contenus sont déjà représentés dans la catégorie 02 par SHA Git, notamment sous `characters-overworld/` et `ds-human-overworlds/`. Aucun contenu source ne manque ; les chemins de destination sont organisés par familles de ressources plutôt que recopiés à la racine source.
+- `assets/pokemon/overworld/gamedatapacks/gen9/scarlet-violet/characters/` : **2 726 sprites Pokémon overworld**. Ils sont classés dans `fichiers/pokemon-overworld/gamedatapacks/gen9/scarlet-violet/characters/` ; contrôle exact : 2 726/2 726 chemins et SHA identiques.
+- La bibliothèque conserve séparément les personnages humains, les Pokémon suiveurs et les sprites Pokémon overworld. Ne pas mélanger ces trois familles.
 
-Le relevé transversal est disponible dans [REUNION_DX_GRAPHICS_SOURCE_COVERAGE_2026-12-24.md](../11_DOCUMENTATION/REUNION_DX_GRAPHICS_SOURCE_COVERAGE_2026-12-24.md).
+## Couverture finale Graphics/Characters Re:Union DX
 
+Le dossier source `assets/reunion-dx/library/Graphics/Characters/` contient **4 230 fichiers** : 1 461 fichiers directs, 1 383 Followers, 1 376 Followers shiny, 8 MSteps et 2 Shadows. Tous les contenus et chemins source sont maintenant représentés dans les catégories 01_POKEMON et 02_PERSONNAGES :
 
-## Complément Re:Union DX — Graphics/Characters
+- 990 sprites de personnages du premier import ; 378 compléments importés ensuite (334 blobs uniques).
+- 87 alias de chemins ajoutés pour préserver les noms source sans dupliquer les contenus déjà présents.
+- 6 chemins étaient déjà présents à l'identique dans les catégories Pokémon/Personnages.
+- Les 77 chemins Followers manquants à leur emplacement source ont été rétablis dans 01_POKEMON ; MSteps 8/8 et Shadows 2/2 sont exacts.
+- Vérification finale : 1 461/1 461 fichiers directs, 1 383/1 383 Followers, 1 376/1 376 Followers shiny, 8/8 MSteps et 2/2 Shadows correspondent à la source par SHA Git.
 
-Le contrôle transversal a identifié **378 chemins PNG** à la racine de `assets/reunion-dx/library/Graphics/Characters/` qui n'étaient pas encore représentés dans les catégories 01_POKEMON et 02_PERSONNAGES. Ils ont été importés sans modification dans `fichiers/reunion-dx/Graphics/Characters/`, en conservant les noms source.
-
-- [Manifeste du complément](REUNION_DX_CHARACTERS_COMPLEMENT_IMPORT_MANIFEST.json) : 378 chemins, 334 blobs uniques, SHA Git et tailles.
-- Les sous-dossiers `Followers`, `Followers shiny`, `MSteps` et `Shadows` étaient déjà couverts ; ils n'ont pas été copiés une seconde fois.
-- Vérification après import : 1 380 fichiers dans le dossier Characters de destination ; les 378 entrées du manifeste correspondent toutes à leur SHA Git attendu.
+Le manifeste transversal des alias est disponible ici : [REUNION_DX_CHARACTERS_PATH_ALIASES_IMPORT_MANIFEST.json](REUNION_DX_CHARACTERS_PATH_ALIASES_IMPORT_MANIFEST.json).
 
 
 ## Chemins Characters Re:Union DX préservés
