@@ -41,7 +41,7 @@ def load_json_dump(filename):
     return json.loads(p.read_text(encoding="utf-8"))
 
 decoded=[]
-for p in sorted(Path(".").glob("assets_reunion_dx_data_source_*.json")):
+for p in [Path("species.dat.json"), Path("pokemon.ebdx.json")]:
     decoded.append(load_json_dump(p.name))
 if len(decoded) < 2:
     raise SystemExit("Expected decoded species.dat and pokemon.ebdx JSON dumps.")
