@@ -52,10 +52,43 @@ for entry in index["original_exclusive_species"]:
         "coverage":entry["battler_coverage"],
         "missing_categories":entry["missing_battler_categories"]
     })
+# Validate PC icons as well as battle sprites, including shiny variants where present.
+ICON_MANIFEST=OUT/"POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
+icon_manifest=json.loads(ICON_MANIFEST.read_text(encoding="utf-8"))
+icon_assets=[]
+for row in icon_manifest.get("files",[]):
+    src=Path(row["source_path"])
+    dst=Path(row["destination_path"])
+    source=src.read_bytes() if src.is_file() else None
+    mirror=dst.read_bytes() if dst.is_file() else None
+    item={
+        "source_path":row["source_path"],"destination_path":row["destination_path"],
+        "expected_sha256":row["sha256"],
+        "source_sha256":sha256(source) if source is not None else None,
+        "library_sha256":sha256(mirror) if mirror is not None else None,
+        "source_and_library_identical":source is not None and mirror is not None and source==mirror,
+    }
+    try:
+        with Image.open(src) as im:
+            im.verify()
+        with Image.open(src) as im:
+            item.update({"readable":True,"format":im.format,"width":im.width,"height":im.height,
+                         "mode":im.mode,"frames":getattr(im,"n_frames",1),
+                         "has_alpha":("A" in im.getbands()) or ("transparency" in im.info)})
+    except Exception as e:
+        item.update({"readable":False,"error":f"{type(e).__name__}: {e}"})
+    icon_assets.append(item)
+
 payload={
     "title":"Pokémon Z original species battler validation",
     "species_count":len(species),
     "battler_files_checked":len(assets),
+    "pc_icon_files_checked":len(icon_assets),
+    "pc_icon_readable":sum(1 for x in icon_assets if x.get("readable")),
+    "pc_icon_copies_identical":sum(1 for x in icon_assets if x["source_and_library_identical"]),
+    "unreadable_pc_icons":[x for x in icon_assets if not x.get("readable")],
+    "pc_icon_copy_mismatches":[x for x in icon_assets if not x["source_and_library_identical"]],
+    "pc_icon_assets":icon_assets,
     "readable_images":sum(1 for x in assets if x.get("readable")),
     "identical_source_library_copies":sum(1 for x in assets if x["source_and_library_identical"]),
     "unreadable_files":[x for x in assets if not x.get("readable")],
@@ -71,6 +104,8 @@ lines=[
  f"- Battlers examinés : **{len(assets)}**",
  f"- Images lisibles : **{payload['readable_images']}/{len(assets)}**",
  f"- Copies source/bibliothèque identiques : **{payload['identical_source_library_copies']}/{len(assets)}**",
+ f"- Icônes PC lisibles : **{payload['pc_icon_readable']}/{len(icon_assets)}**",
+ f"- Copies d’icônes PC identiques : **{payload['pc_icon_copies_identical']}/{len(icon_assets)}**",
  "",
  "| Espèce | Battlers | Lisibles | Copies identiques | Face normal | Dos normal | Face shiny | Dos shiny |",
  "|---|---:|---:|---:|---|---|---|---|"
@@ -78,10 +113,14 @@ lines=[
 for row in species:
     c=row["coverage"]
     lines.append(f"| {row['name']} ({row['internal_name']}) | {row['battler_file_count']} | {row['readable_files']} | {row['identical_library_copies']} | {'oui' if c['front_normal'] else 'non'} | {'oui' if c['back_normal'] else 'non'} | {'oui' if c['front_shiny'] else 'non'} | {'oui' if c['back_shiny'] else 'non'} |")
+lines += ["","## Icônes PC — échecs de lecture",""]
+lines += ["- "+x["source_path"]+": "+x.get("error","illisible") for x in payload["unreadable_pc_icons"]] if payload["unreadable_pc_icons"] else ["Aucune icône PC illisible."]
+lines += ["","## Icônes PC — écarts de copie",""]
+lines += ["- "+x["source_path"] for x in payload["pc_icon_copy_mismatches"]] if payload["pc_icon_copy_mismatches"] else ["Aucun écart de copie pour les icônes PC."]
 lines += ["","## Échecs de lecture",""]
 lines += ["- "+x["source_path"]+": "+x.get("error","illisible") for x in payload["unreadable_files"]] if payload["unreadable_files"] else ["Aucun battler illisible."]
 lines += ["","## Écarts de copie",""]
 lines += ["- "+x["file"] for x in payload["copy_mismatches"]] if payload["copy_mismatches"] else ["Aucun écart : chaque copie de la bibliothèque est identique à sa source."]
 lines += ["","Les dimensions, modes, transparences et frames par fichier sont détaillés dans le JSON. Cette validation confirme la lisibilité et l'identité binaire, pas le rendu en jeu ni l'animation attendue."]
 (OUT/"POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
-print(f"Validated {len(species)} original species and {len(assets)} battlers; {payload['readable_images']} readable; {payload['identical_source_library_copies']} identical copies.")
+print(f"Validated {len(species)} original species, {len(assets)} battlers and {len(icon_assets)} PC icons; {payload['readable_images']} battlers readable; {payload['pc_icon_readable']} icons readable.")
