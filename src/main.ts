@@ -60,6 +60,7 @@ class BootstrapScene extends Phaser.Scene {
     testButton.on("pointerdown", async () => {
       if (testRunning) return;
       testRunning = true;
+      controls.setExplorationVisible(false);
       testButton.disableInteractive();
       battleFeedback.setColor("#fde68a");
       battleFeedback.setText("Démarrage du combat local…");
