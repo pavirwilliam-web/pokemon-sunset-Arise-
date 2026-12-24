@@ -159,3 +159,20 @@ La présence de façades et de bâtiments génériques est maintenant confirmée
 - Découper `Prueba.png` par zones pour faire un inventaire des façades, boutiques/étals et objets de rue sans confondre les frames ou variantes.
 - Inspecter les autres saisons (été, automne, hiver) pour repérer les éléments architecturaux stables et les variantes saisonnières.
 - Revenir aux atlas intérieurs Pokémon Z pour isoler les ensembles comptoirs/équipements et rechercher une fonction explicite, sans la déduire d'un appareil isolé.
+
+
+## Comparaison saisonnière — échantillon été / automne / hiver
+
+Images examinées : `ExteriorVerano.png`, `ExteriorOtono.png`, `ExteriorInvierno.png`. Cette comparaison reste une lecture visuelle des planches entières ; elle ne remplace pas un découpage tile par tile ni une comparaison pixel à pixel des variantes.
+
+- **Été — `ExteriorVerano.png` :** planche plus courte et visuellement distincte des grands atlas composites. Elle regroupe plusieurs éléments extérieurs et plusieurs structures reconnaissables : maisons/façades de styles variés, petites constructions, éléments de marché/étal, chariots, clôtures et végétation. On y voit aussi des structures plus imposantes et des éléments de décor urbain. À isoler plus tard pour déterminer quelles façades sont des variantes de bâtiments déjà connus et lesquelles sont réellement propres à cette planche.
+- **Automne — `ExteriorOtono.png` :** reprend très largement la composition et les familles d'objets des atlas extérieurs communs. Les différences ne sont pas assez établies à cette échelle pour déclarer de nouveaux modèles architecturaux. À ce stade, le traiter comme variante saisonnière/atlas composite, sans décompte additionnel de bâtiments.
+- **Hiver — `ExteriorInvierno.png` :** conserve également une grande part du décor extérieur commun, avec des éléments saisonniers ou spéciaux supplémentaires ; des éléments végétaux/cristallins rose-violet ressortent visuellement. La présence d'un bâtiment hivernal précis ou d'une station de ski n'est pas confirmée par cette seule planche.
+
+### Bilan provisoire des bâtiments
+
+Les atlas `Prueba.png` et `ExteriorVerano.png` sont les deux pistes les plus utiles à ce stade pour établir un inventaire des façades et petites constructions. Les planches Final, Epilogo, Extranjero et Raro sont des réserves composites et/ou spéciales ; les saisons automne et hiver ne justifient pas encore de nouveaux types de bâtiments. Aucune fonction publique spécialisée (gare, hôtel, mairie, musée, laboratoire, centre de soins, phare) n'est confirmée.
+
+### Suite ciblée
+
+Faire un relevé séparé des silhouettes architecturales réellement distinctes dans `Prueba.png` et `ExteriorVerano.png`, en distinguant : maison, bâtiment commercial probable, étal, structure utilitaire, bâtiment non déterminé. Garder les fonctions précises en « non identifiées » tant que les détails/indices ne les prouvent pas.
