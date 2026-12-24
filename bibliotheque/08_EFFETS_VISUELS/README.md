@@ -14,3 +14,9 @@ Le dossier physique `fichiers/reunion-dx/Graphics/` contient **1 002 fichiers** 
 Manifeste des chemins supplémentaires et alias : [REUNION_DX_GRAPHICS_EFFECTS_PATH_MANIFEST.json](REUNION_DX_GRAPHICS_EFFECTS_PATH_MANIFEST.json). Manifeste EBDX mis à jour : [REUNION_DX_EBDX_ANIMATIONS_TRANSITIONS_IMPORT_MANIFEST.json](REUNION_DX_EBDX_ANIMATIONS_TRANSITIONS_IMPORT_MANIFEST.json).
 
 Le contrôle porte sur la présence et l'identité des fichiers, pas sur la complétude fonctionnelle des séquences, leurs timings, leur association aux mouvements ou leur compatibilité moteur.
+
+## Complément MODTS — overlays
+
+Deux overlays du pack MODTS Re:Union DX ont été classés dans `fichiers/reunion-dx/Graphics/MODTS/Overlays/`, sans modification des originaux.
+
+- Manifeste : [REUNION_DX_MODTS_OVERLAYS_IMPORT_MANIFEST.json](REUNION_DX_MODTS_OVERLAYS_IMPORT_MANIFEST.json).

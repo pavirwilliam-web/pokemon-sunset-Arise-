@@ -1,0 +1,26 @@
+{
+  "source": "assets/reunion-dx/library/Graphics/MODTS/Overlays",
+  "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/MODTS/Overlays",
+  "imported_at": "2026-12-24",
+  "counts": {
+    "overlays": 2,
+    "total": 2
+  },
+  "method": "Exact source Git blobs reused without image modification.",
+  "files": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/MODTS/Overlays/pokemon.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/MODTS/Overlays/pokemon.png",
+      "sha": "a02d2a933c9fd8ef6d489206576c99d2d3666258",
+      "size": 58436,
+      "category": "visual_effect"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/MODTS/Overlays/pokemonOverlay.png",
+      "destination": "bibliotheque/08_EFFETS_VISUELS/fichiers/reunion-dx/Graphics/MODTS/Overlays/pokemonOverlay.png",
+      "sha": "e312e6492c466fc1a2e87ae6c61e3ea9543ecb31",
+      "size": 56907,
+      "category": "visual_effect"
+    }
+  ]
+}

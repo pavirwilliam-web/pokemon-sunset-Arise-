@@ -1,0 +1,55 @@
+{
+  "source": "assets/reunion-dx/library/Graphics/MODTS/Panorama and Graphics/Panoramas",
+  "destination": "bibliotheque/04_TILESETS/fichiers/reunion-dx/Graphics",
+  "imported_at": "2026-12-24",
+  "counts": {
+    "MODTS_panoramas": 5,
+    "standalone_panoramas": 1,
+    "total": 6
+  },
+  "method": "Exact source Git blobs reused without image modification.",
+  "files": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/MODTS/Panorama/pokemon.png",
+      "destination": "bibliotheque/04_TILESETS/fichiers/reunion-dx/Graphics/MODTS/Panorama/pokemon.png",
+      "sha": "fb3a739a8ad2fcc994450eab93b3e9f41ed78ff9",
+      "size": 277188,
+      "category": "tileset"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/MODTS/Panorama/trainer000.png",
+      "destination": "bibliotheque/04_TILESETS/fichiers/reunion-dx/Graphics/MODTS/Panorama/trainer000.png",
+      "sha": "4d018c2b9f9a17ad0855d7d2de6bc20a50df86ef",
+      "size": 68644,
+      "category": "tileset"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/MODTS/Panorama/trees001.png",
+      "destination": "bibliotheque/04_TILESETS/fichiers/reunion-dx/Graphics/MODTS/Panorama/trees001.png",
+      "sha": "a87bace6e599e120588a25ee49b5fae624e02ab6",
+      "size": 319819,
+      "category": "tileset"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/MODTS/Panorama/trees002.png",
+      "destination": "bibliotheque/04_TILESETS/fichiers/reunion-dx/Graphics/MODTS/Panorama/trees002.png",
+      "sha": "b2542e76a503345570f6ae40cb687b02906e2fc6",
+      "size": 319968,
+      "category": "tileset"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/MODTS/Panorama/trees003.png",
+      "destination": "bibliotheque/04_TILESETS/fichiers/reunion-dx/Graphics/MODTS/Panorama/trees003.png",
+      "sha": "4c00423bc4fe35b5ad442cfbe636722268bc93f2",
+      "size": 217412,
+      "category": "tileset"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Panoramas/[16]megamanpanorama.png",
+      "destination": "bibliotheque/04_TILESETS/fichiers/reunion-dx/Graphics/Panoramas/[16]megamanpanorama.png",
+      "sha": "0d3ab69d40209d78cae655b4f101cb708c608888",
+      "size": 1113,
+      "category": "tileset"
+    }
+  ]
+}

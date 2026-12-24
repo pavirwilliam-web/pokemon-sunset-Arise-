@@ -40,3 +40,10 @@ Le contrôle des chemins source a retrouvé **30 fichiers** présents dans `asse
 - 12 tilesets : [complément des 12 tilesets](REUNION_DX_TILESETS_COMPLEMENT_12_FICHIERS.csv).
 
 Ils sont déjà conservés dans la bibliothèque source `assets/reunion-dx/library/` : aucun binaire n'a été recopié. Les deux compléments rendent leur chemin et leur blob Git vérifiables. L'ensemble de l'index et de ses compléments référence maintenant **599 chemins** : 213 autotiles et 167 tilesets, plus les autres familles de ressources déjà répertoriées.
+
+
+## Panoramas Re:Union DX ajoutés le 24/12/2026
+
+Six ressources de panorama ont été classées dans `fichiers/reunion-dx/Graphics/` : cinq fichiers du sous-dossier MODTS/Panorama et un panorama autonome. Ces éléments restent des ressources d'environnement candidates, pas des croquis ni des cartes finales.
+
+- Manifeste : [REUNION_DX_PANORAMAS_IMPORT_MANIFEST.json](REUNION_DX_PANORAMAS_IMPORT_MANIFEST.json).

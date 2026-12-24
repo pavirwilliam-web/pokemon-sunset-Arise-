@@ -77,3 +77,10 @@ Les fichiers importés conservent les blobs source sans conversion ni retouche. 
 Le lot `assets/ui/sunset-arise/` contient **45 fichiers**. Les 45/45 contenus sont déjà représentés dans la bibliothèque d'interface : 42 dans `fichiers/complements-pokemon-z/` et 3 dans `fichiers/pokemon-z/`. Les trois fichiers dont le chemin source diffère (`Transitions/Battle.png`, `Transitions/battle1.png`, `Windowskins/Jess_Letreros/BW2.png`) sont déjà présents sous leurs chemins canoniques. Aucun nouveau binaire n'a été copié.
 
 Les **34 exclusions Pokémon Royal** restent volontairement hors du miroir UI actif et sont toutes conservées dans les archives dédiées : 32 ressources de combat et 2 ressources de titre. Le manifeste source est présent dans `fichiers/pokemon-royal/extracted-staging-rgssad/POKEMON_ROYAL_INTERFACE_MANIFEST.json` ; ne pas réimporter ces 34 fichiers dans l'interface active.
+
+## Compléments Re:Union DX classés le 24/12/2026
+
+- 16 fonds MODTS ajoutés dans `fichiers/reunion-dx/Graphics/MODTS/Backgrounds/`.
+- 1 image de StoryNodes Dracrixco ajoutée dans `fichiers/reunion-dx/Graphics/Dracrixco/`.
+- 46 Battlebacks explicitement rangés dans `Battlebacks/unused/` ont été conservés séparément, sans les confondre avec les fonds actifs.
+- Manifeste : [REUNION_DX_GRAPHICS_MISC_IMPORT_MANIFEST.json](REUNION_DX_GRAPHICS_MISC_IMPORT_MANIFEST.json).
