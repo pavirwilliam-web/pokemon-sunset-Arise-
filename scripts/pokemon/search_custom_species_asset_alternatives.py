@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Search existing asset trees for alternative files matching custom Pokemon species."""
+"""Search existing asset trees for alternative files matching custom Pokemon species.
+This report is read-only and excludes ambiguous numeric-only matches.
+"""
 from __future__ import annotations
 import json,re
 from pathlib import Path
