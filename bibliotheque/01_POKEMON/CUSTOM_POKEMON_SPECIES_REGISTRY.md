@@ -71,7 +71,9 @@
 
 ## À traiter ensuite
 
-- Les trois espèces Pokémon Z dont l'icône PC shiny est absente doivent être recherchées dans les autres sources autorisées.
+- Soundow, Gourmaus et Sudrasil n’ont pas d’icône PC shiny dans le pack indexé ; rechercher dans les autres sources autorisées.
+- Les relations d’évolution entrantes sont reprises du champ custom_species_evolution_incoming du PBS index Pokémon Z.
+- Cherrilier et Gourmaus déclarent chacun deux formes ; les battlers actuellement indexés ne fournissent qu’une série par espèce, à examiner avant toute réutilisation entre formes.
 - Sudrasil nécessite ses deux battlers shiny.
 - Les 17 espèces Pokémon Z ont encore leurs empreintes et sprites overworld à rechercher dans les archives et packs compatibles.
 - Cherrilier et Gourmaus ont plusieurs formes PBS : vérifier que chaque forme possède sa propre série de sprites ou une règle de réutilisation.
