@@ -1,0 +1,77 @@
+name: BUILD_CUSTOM_SPECIES_PLAYABILITY_DOSSIERS
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-custom-species-playability-dossiers.yml"
+      - "scripts/pokemon/build_custom_species_playability_dossiers.py"
+      - "scripts/reunion_dx/decode_marshal_sources.rb"
+      - "assets/reunion-dx/data/source/species.dat"
+      - "assets/reunion-dx/data/source/moves.dat"
+      - "assets/reunion-dx/data/source/abilities.dat"
+      - "assets/reunion-dx/data/source/types.dat"
+      - "assets/reunion-dx/data/source/pokemon.ebdx"
+      - "assets/reunion-dx/data/source/messages_french.dat_game.dat"
+      - "bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/**"
+      - "bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: custom-species-playability-dossiers
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/pokemon/
+            scripts/reunion_dx/decode_marshal_sources.rb
+            assets/reunion-dx/data/source/
+            bibliotheque/01_POKEMON/
+            bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/
+            bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Decode Re:Union source Marshal data without running game code
+        run: >-
+          ruby scripts/reunion_dx/decode_marshal_sources.rb
+          assets/reunion-dx/data/source/species.dat
+          assets/reunion-dx/data/source/moves.dat
+          assets/reunion-dx/data/source/abilities.dat
+          assets/reunion-dx/data/source/types.dat
+          assets/reunion-dx/data/source/pokemon.ebdx
+          assets/reunion-dx/data/source/messages_french.dat_game.dat
+      - name: Extract playability dossiers
+        run: python scripts/pokemon/build_custom_species_playability_dossiers.py
+      - name: Commit generated dossiers
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bibliotheque/01_POKEMON/CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.json bibliotheque/01_POKEMON/CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.md
+          if git diff --cached --quiet; then
+            echo "Playability dossiers are already current."
+            exit 0
+          fi
+          git commit -m "Build complete custom species playability dossiers"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "Playability dossiers published." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git rebase --abort || true
+          done
+          echo "::error::Could not publish playability dossiers after five safe attempts."
+          exit 1
