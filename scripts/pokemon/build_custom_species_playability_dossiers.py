@@ -9,6 +9,7 @@ OUT=ROOT/"bibliotheque/01_POKEMON"
 ZDIR=ROOT/"bibliotheque/09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z"
 PBS=ROOT/"bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/PBS/pokemon.txt"
 REGISTRY=ROOT/"bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json"
+JUBILEE_MANIFEST=ROOT/"bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json"
 Z_NAMES=["CEFIREON","MAIDIBLE","ZIPPECTRE","SOUNDOW","CHERRILIER","ROYALEON","GOURMAUS","HALCOMBATE","SERDUPLA","ZANGHOUL","FREYJYNX","FOBETO","CONSTELLAR","LUVOURNE","MAROLIER","SUDRASIL","AURETOSK"]
 PARADOX_NAMES=["SOUFFLEMIRACLE","DANSEMIRAGE","REGNECROC","CROQUEVENIN","CRETEVELOCE","GENOMEDEFER","FORGE","FAUXDEFER","PLASMADEFER","IRONASSAULT","IRONSNIPER"]
 STAT_NAMES=["HP","Attack","Defense","Speed","Special Attack","Special Defense"]
@@ -235,11 +236,20 @@ for name in PARADOX_NAMES:
         "tm_compatibility":"item_move_mapping_extracted" if tm_items else "tutor_moves_preserved; CT_item_mapping_pending"
       }
     })
-# Jubilee entries are a separate source category and are not automatically selected as playable species.
-jubilee_names=sorted(
+# The import manifest explicitly identifies the ten additional original entries.
+# A broader "Jubilee" source category also contains ordinary species (e.g. Togekiss);
+# those are not silently promoted into the custom-species candidate list.
+jubilee_manifest=load(JUBILEE_MANIFEST) or {}
+jubilee_candidate_names=set(jubilee_manifest.get("additional_original_species",[]))
+jubilee_category_names={
     name for name,records in species_index.items()
     if any(norm(x["attributes"].get("real_category"))=="JUBILEE" for x in records)
+}
+jubilee_names=sorted(
+    name for name in jubilee_candidate_names
+    if name in species_index and name in jubilee_category_names
 )
+jubilee_category_non_candidates=sorted(jubilee_category_names-jubilee_candidate_names)
 reunion_jubilee=[]
 for name in jubilee_names:
     records=species_index.get(name,[])
@@ -299,9 +309,9 @@ for name in jubilee_names:
 
 payload={
  "title":"Pokémon Sunset Arise — dossier de jouabilité des espèces originales",
- "scope":{"pokemon_z_count":len(z_species),"reunion_paradox_count":len(reunion),"reunion_jubilee_review_candidates":len(reunion_jubilee),"total_playability_dossiers":len(z_species)+len(reunion),"gigantamax":"explicitly excluded"},
+ "scope":{"pokemon_z_count":len(z_species),"reunion_paradox_count":len(reunion),"reunion_jubilee_review_candidates":len(reunion_jubilee),"jubilee_category_non_candidate_records":len(jubilee_category_non_candidates),"total_playability_dossiers":len(z_species)+len(reunion),"gigantamax":"explicitly excluded"},
  "method":"Extraction statique des PBS/catalogues Pokémon Z et des données Ruby Marshal Re:Union DX décodées sans exécuter le jeu. Les descriptions ne sont pas considérées comme preuve de l'effet exécuté.",
- "pokemon_z":z_species,"reunion_paradoxes":reunion,"reunion_jubilee_review_candidates":reunion_jubilee,"reunion_tm_item_catalog":[{"path":x["path"],"attributes":x["attributes"]} for x in item_records if str(x["attributes"].get("id","")).upper().startswith("TM") and str(x["attributes"].get("id",""))[2:].isdigit()],
+ "pokemon_z":z_species,"reunion_paradoxes":reunion,"reunion_jubilee_review_candidates":reunion_jubilee,"reunion_jubilee_category_non_candidates":jubilee_category_non_candidates,"reunion_tm_item_catalog":[{"path":x["path"],"attributes":x["attributes"]} for x in item_records if str(x["attributes"].get("id","")).upper().startswith("TM") and str(x["attributes"].get("id",""))[2:].isdigit()],
  "limitations":[
   "Les métadonnées de capture, croissance, élevage, EV, expérience, dimensions, habitat, entrées Pokédex et objets tenus sont maintenant extraites lorsque les sources les fournissent.",
   "Les effets des capacités et talents personnalisés doivent être confirmés dans les scripts de combat et callbacks.",
@@ -314,7 +324,8 @@ payload={
 lines=["# Dossiers de jouabilité — 28 espèces personnalisées","",
 f"- Pokémon Z : **{len(z_species)}/17 fiches produites**",
 f"- Paradoxes Re:Union DX : **{len(reunion)}/11 fiches produites**",
-f"- Entrées Re:Union classées Jubilee et conservées séparément : **{len(reunion_jubilee)}**",
+f"- Créations originales du manifeste Re:Union classées Jubilee : **{len(reunion_jubilee)}/10**",
+f"- Entrées non candidates également étiquetées Jubilee dans la source : **{len(jubilee_category_non_candidates)}**",
 "- Gigamax : **exclu**",
 f"- Métadonnées capture/croissance/élevage/EV/Pokédex : **{sum(1 for x in z_species+reunion if x['coverage'].get('capture_growth_breeding')=='extracted' and x['coverage'].get('ev_yield')=='extracted' and x['coverage'].get('pokedex_metadata')=='extracted')}/28 espèces complètes dans les sources**",
 f"- Origines évolutives Pokémon Z documentées : **{sum(1 for x in z_species if x.get('evolves_from'))}/17**",
@@ -343,7 +354,7 @@ for x in reunion_jubilee:
     stat_status="oui" if x["base_stats"] else "à mapper"
     form_names=", ".join(str(f.get("form_name") or f.get("form_id") or f.get("form")) for f in x["forms"]) or "—"
     lines.append(f"| {x['internal_name']} | {x['display_name'] or '—'} | {'/'.join(x['types'] or [])} | {stat_status} | {len(x['abilities'])+len(x['hidden_abilities'])} | {form_names} | {meta.get('catch_rate') if meta.get('catch_rate') is not None else '—'} | {x['coverage']['species_record']} |")
-lines += ["","> Ces entrées restent un lot de revue : leur présence dans la catégorie source Jubilee ne suffit pas à les sélectionner comme espèces/formes jouables de Sunset Arise.","","> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.","","## Contenu complet des fiches JSON",
+lines += ["","> Ces dix entrées proviennent du champ `additional_original_species` du manifeste graphique Re:Union. Les autres entrées de catégorie Jubilee sont exclues de cette liste de créations candidates et restent consignées séparément dans le JSON.","",f"- Entrées de catégorie Jubilee non candidates : {', '.join(jubilee_category_non_candidates) or 'aucune'}","","> Ces entrées restent un lot de revue : leur présence dans la catégorie source Jubilee ne suffit pas à les sélectionner comme espèces/formes jouables de Sunset Arise.","","> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.","","## Contenu complet des fiches JSON",
 "",
 "- Statistiques de base, types, talents normaux/cachés et descriptions source.",
 "- Capacités par niveau avec niveau d'apprentissage et définitions : type, catégorie, puissance, précision, PP, cible, priorité, chance d'effet, flags, code de fonction et description.",
