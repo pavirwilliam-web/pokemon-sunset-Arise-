@@ -1,0 +1,22 @@
+{
+  "title": "Re:Union DX — MODTS Overlays",
+  "created_at": "2026-12-24",
+  "source_root": "assets/reunion-dx/library/Graphics/MODTS/Overlays/",
+  "destination_root": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Overlays/",
+  "source_file_count": 2,
+  "method": "Réutilisation exacte des blobs Git source, sans conversion ni modification.",
+  "files": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/MODTS/Overlays/pokemon.png",
+      "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Overlays/pokemon.png",
+      "blob_sha": "a02d2a933c9fd8ef6d489206576c99d2d3666258",
+      "size_bytes": 58436
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/MODTS/Overlays/pokemonOverlay.png",
+      "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Overlays/pokemonOverlay.png",
+      "blob_sha": "e312e6492c466fc1a2e87ae6c61e3ea9543ecb31",
+      "size_bytes": 56907
+    }
+  ]
+}
