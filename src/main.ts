@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { Teams } from "@pkmn/sim";
 import { BattleSession, type BattleSide } from "./core/battle/battle-session";
 import { checkGen9Simulator } from "./core/battle/simulator-check";
 import { MobileControls } from "./input/mobile-controls";
@@ -71,12 +72,15 @@ class BootstrapScene extends Phaser.Scene {
           formatId: "gen9customgame",
           p1: {
             name: "Joueur",
-            // Packed-team fields: nickname | species | item | ability | moves | ...
-            team: "|Bulbasaur|||tackle,growl|||||5"
+            team: Teams.pack([
+              { species: "Bulbasaur", moves: ["tackle", "growl"], level: 5 }
+            ])
           },
           p2: {
             name: "Luc",
-            team: "|Charmander|||scratch,growl|||||5"
+            team: Teams.pack([
+              { species: "Charmander", moves: ["scratch", "growl"], level: 5 }
+            ])
           }
         });
 
