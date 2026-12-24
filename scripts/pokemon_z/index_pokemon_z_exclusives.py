@@ -302,6 +302,7 @@ payload = {
         "shiny": sum(1 for x in species_rows if x["pc_icon_coverage"]["shiny"]),
     },
     "custom_species_footprints_found": sum(1 for x in species_rows if x["footprint_file"]),
+    "custom_species_footprints_copied": sum(1 for x in species_rows if x["footprint_file"] and x["footprint_library_copy_status"] == "matching"),
     "custom_species_overworld_followers_found": sum(1 for x in species_rows if x["overworld_follower_files"]),
     "pokemon_z_overworld_character_candidate_files": sum(len(x["overworld_character_candidates"]) for x in species_rows),
     "custom_species_evolution_incoming": evolution_incoming,
@@ -311,10 +312,10 @@ payload = {
         "Nidoran female/male internal-name aliases are normalized and excluded as official species.",
         "Missingno is excluded from the Pokémon roster and retained only as an auxiliary/test asset.",
         "All indexed battler binaries remain in their existing canonical source/library locations; this workflow creates indexes and does not duplicate or move them.",
-        "Cherrilier and Gourmaus declare multiple PBS forms but their separate sprite mapping still needs visual confirmation.",
-        "Constellar has additional _1 battler variants whose exact form meaning is not defined in PBS.",
+        "Cherrilier and Gourmaus each declare two PBS forms. Seven Graphics/Characters candidates are copied for Cherrilier (normal/shiny), Gourmaus (normal only) and Constellar (two normal/shiny pairs); all remain unconfirmed overworld candidates until visually mapped.",
+        "Constellar has two distinct Graphics/Characters pairs, including _1 variants; PBS declares no FormNames for it, so their exact role remains unknown.",
         "Sudrasil currently lacks shiny front/back files in the imported battler set.",
-        "Six protagonist slots are defined in metadata.txt, but their referenced sprite files are not yet found in the currently imported Pokémon Z visual assets; a targeted archive extraction workflow remains necessary.",
+        "The targeted Pokémon Z archive extraction found 36 of 42 unique protagonist graphics; the six unresolved files are the dive offsets. Details are in EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.json.",
     ],
 }
 (OUT / "POKEMON_Z_EXCLUSIVES_INDEX.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
