@@ -24,3 +24,11 @@ Source conservée sans modification dans `assets/tilesets/environment/candidates
 - Le kit est plus structuré qu'une simple texture de marais, mais l'inventaire individuel des plantes (roseaux, nénuphars, arbres noyés) reste à confirmer par inspection agrandie des planches de ressources.
 
 **Classement :** réserve marécageuse secondaire confirmée dans la bibliothèque. Ne pas l'ajouter aux cinq biomes principaux par défaut. Candidat pertinent pour une zone secrète ou un environnement derrière une fissure dimensionnelle. Les fichiers restent des sources candidates, non des ressources validées pour intégration en carte.
+
+### Inspection des planches de ressources et décorations CC0
+
+- `swamp_ [resources].png` inspectée : petits objets de décor/ressources, éléments minéraux ou végétaux stylisés, contenants et objets posés. La planche ne montre pas clairement de grands roseaux, nénuphars ou arbres noyés ; ne pas les annoncer comme présents.
+- `swamp_ [fountain].png` : structure carrée répétée de type bassin/fontaine, avec bordure de pierre et eau bleue. Décor construit, pas une plante marécageuse.
+- `swamp_ [fencesAndWalls].png` : clôtures, murs, ouvertures et éléments architecturaux en pierre/bois.
+- Les ressources sont polyvalentes et partagées visuellement avec les autres familles du pack ; leur présence ne garantit pas qu'elles soient exclusives au marais.
+- Ponts horizontaux/verticaux et animation séparée : traversées au-dessus de l'eau ; l'animation doit être associée à la planche statique correspondante.
