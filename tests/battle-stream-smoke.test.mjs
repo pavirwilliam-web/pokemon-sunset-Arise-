@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { BattleStreams, Teams } from "@pkmn/sim";
-import { TeamGenerators } from "@pkmn/randoms";
-
-Teams.setGeneratorFactory(TeamGenerators);
 
 test("Gen 9 custom battle accepts two fixed packed teams and executes both moves", async () => {
   const fixedTeam = "|Bulbasaur|||tackle,growl|||||5";
@@ -62,8 +59,8 @@ test("Gen 9 custom battle accepts two fixed packed teams and executes both moves
 
   await streams.omniscient.write([
     `>start ${JSON.stringify({ formatid: "gen9customgame" })}`,
-    `>player p1 ${JSON.stringify({ name: "Joueur", team: fixedTeam })}`,
-    `>player p2 ${JSON.stringify({ name: "Luc", team: opponentTeam })}`
+    `>player p1 ${JSON.stringify({ name: "Joueur", team: unpackedPlayer })}`,
+    `>player p2 ${JSON.stringify({ name: "Luc", team: unpackedOpponent })}`
   ].join("\n"));
 
   let timeoutId;
