@@ -13,7 +13,7 @@ Ce document suit les ressources audio déjà présentes et les besoins restants.
 - Provenance, licence amont, autorisation rapportée par le propriétaire et SHA-256 conservés dans `assets/audio/pokemon-cries/pokeapi/`.
 - L'autorisation est consignée comme déclaration du propriétaire ; le présent document ne prétend pas constituer une vérification juridique indépendante.
 
-**Classement :** ces cris relèvent de `bibliotheque/01_POKEMON/cris/` selon la règle de la bibliothèque. Ne pas les recopier dans `07_AUDIO`.
+**Classement :** les cris sont des ressources Pokémon, mais les fichiers sont physiquement conservés sous `bibliotheque/07_AUDIO/fichiers/pokemon-cries/` pour préserver les chemins du workflow audio. `bibliotheque/01_POKEMON/cris/README.md` sert de renvoi ; ne pas créer une deuxième copie.
 
 ## 2. Bruitages de combat — présents
 
@@ -47,13 +47,13 @@ Toujours dans `assets/audio/sfx/` :
 
 Ces trois sons sont synthétisés par `scripts/generate_shiny_sfx.py`, sans échantillon audio tiers. Ils ne doivent pas être étiquetés CC0 : leur statut de licence et leur politique de redistribution restent à consigner séparément.
 
-## 4. Musiques — volontairement en attente
+## 4. Musiques — 126 pistes déjà récupérées
 
-Aucune musique ne doit être récupérée depuis Re:Union DX ou une autre source à ce stade. Le propriétaire prévoit de fournir les musiques depuis sa ROM légalement obtenue. Prévoir ensuite un inventaire par lieu, situation, combat et séquence, sans lancer d'import avant réception des fichiers et vérification de leur provenance.
+Le dossier `assets/audio/music/pokemon-bw2-soundtrack/` contient déjà **126 pistes FLAC** (trois disques), avec `IMPORT_MANIFEST.json` et `PROVENANCE.md`. Le manifeste consigne l'archive source, les empreintes SHA-256 et l'autorisation non commerciale rapportée par le propriétaire. Les fichiers sont également présents dans `bibliotheque/07_AUDIO/fichiers/music/pokemon-bw2-soundtrack/` à l'identique. Aucun réencodage n'a été effectué. La sélection par lieu/situation et les tests audio restent à faire.
 
-## 5. Ambiances et sons d'interface — à compléter
+## 5. Ambiances et sons d'interface — premiers lots présents
 
-Éléments encore à rechercher et classer :
+Déjà présents : **7 ambiances OGG** (campfire, firefly, night, ocean, rain, sakura, snow) sous `assets/audio/ambience/cc0-scenes/`, avec provenance. Les sons d'interface Kenney UI Audio sont également récupérés (51 WAV). Éléments encore à rechercher et classer :
 - ambiances extérieures et intérieures, eau, vent, pluie, neige et autres météos ;
 - déplacements et interactions : pas, portes, objets, panneaux, transitions ;
 - interface : navigation, validation, retour, ouverture/fermeture de menus, changement d'onglet et notifications ;
@@ -62,14 +62,14 @@ Aucune musique ne doit être récupérée depuis Re:Union DX ou une autre source
 
 Priorité immédiate : rechercher des bruitages CC0 ou des ressources explicitement autorisées, vérifier chaque source et conserver les crédits. Ne pas importer de musique.
 
-## 6. Source candidate repérée — interface audio Kenney
+## 6. Kenney UI Audio — déjà récupéré
 
 - **Pack :** Kenney — UI Audio (version 1.0).
 - **Page officielle :** https://kenney.nl/assets/ui-audio
 - **Contenu annoncé :** 50 fichiers audio.
 - **Licence annoncée sur la page officielle :** Creative Commons CC0.
 - **Usages décrits par la source :** boutons, switches et clics d'interface.
-- **Statut bibliothèque :** source repérée et référencée uniquement. Les fichiers du pack ne sont pas encore récupérés ni copiés dans le dépôt ; aucune ressource n'est donc déclarée rangée ou prête à l'emploi.
+- **Statut bibliothèque :** source repérée et référencée uniquement. Le dossier `assets/audio/sfx/kenney-ui-audio/` contient déjà **51 fichiers WAV** et les fichiers de licence/provenance ; le miroir bibliothèque est identique. Le pack est récupéré, mais les sons ne sont pas encore validés à l'écoute ni associés aux commandes de l'interface.
 - **Classement prévu si récupération :** `bibliotheque/07_AUDIO/fichiers/sfx/`, avec conservation de l'archive originale, de son fichier de licence et d'un manifeste des fichiers extraits.
 
 Source officielle consultée : https://kenney.nl/assets/ui-audio (50 fichiers, licence CC0 affichée sur la page).
@@ -81,3 +81,8 @@ Source officielle consultée : https://kenney.nl/assets/ui-audio (50 fichiers, l
 - Une migration vers un emplacement canonique de bibliothèque devra être faite en une opération coordonnée avec la mise à jour et le test des workflows concernés.
 - Les formats, durées, niveaux sonores, boucles, éventuelles coupures et compatibilités navigateur/mobile restent à vérifier par une passe technique dédiée.
 - Aucun fichier de voix de Re:Union DX n'est autorisé par la seule présence dans l'archive ; ne pas extraire ni réutiliser ces voix.
+
+
+## Vérification du miroir — 24 décembre 2026
+
+Les **2 701 fichiers** sous `assets/audio/` ont été comparés au miroir `bibliotheque/07_AUDIO/fichiers/` après correspondance du nom de dossier `ambience` vers `ambiances` : **2 701/2 701 blobs identiques**, aucun fichier manquant ni empreinte différente.
