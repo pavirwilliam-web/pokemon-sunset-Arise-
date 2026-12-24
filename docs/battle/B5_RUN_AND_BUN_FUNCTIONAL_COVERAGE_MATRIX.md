@@ -3504,3 +3504,79 @@ Le guide Run & Bun 1.07 confirme que le K.-O. est une donnée de scoring offensi
 Pour Sunset Arise, le contrat robuste est : invalider l'action du Pokémon K.-O., préserver les actions valides des autres acteurs, laisser le moteur vérifier l'ordre et les cibles, traiter le remplacement comme une phase distincte, puis effectuer une nouvelle décision sur l'état post-remplacement. La politique Run & Bun correspondante reste à établir par preuve runtime.
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur bonus K.-O. et barème Post-KO, UNKNOWN sur l'ordonnancement runtime ; Battle Planner = SECONDARY_IMPLEMENTATION, skip explicite de la seconde action et remplacement différé ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.69. Tranche 37 — effets déclenchés par un K.-O. : boosts, Soul-Heart et Destiny Bond
+
+**Question :** les effets déclenchés par le K.-O. modifient-ils le score tactique, l'état des combattants ou la file d'actions ? Sont-ils résolus avant l'action suivante ? Un effet de K.-O. peut-il provoquer un K.-O. en chaîne ?
+
+### A. Run & Bun 1.07 — bonus de scoring et limite documentaire
+
+La table des handlers offensifs déjà transcrite en §11.9 nomme explicitement Moxie, Beast Boost, Chilling Neigh et Grim Neigh : lorsqu'un mouvement candidat met K.-O. la cible et que le lanceur possède l'un de ces talents, le guide ajoute **+1** au bonus générique de K.-O. Il s'agit d'une composante additive du score du mouvement, non d'une preuve que l'IA simule le boost qui sera effectivement gagné après le K.-O.
+
+Le guide documente aussi une branche de scoring distincte pour Destiny Bond (§4, RB-COV-NO-15), conditionnée par la vitesse et la menace de K.-O. En revanche, les sources Run & Bun contrôlées ne détaillent pas le traitement runtime de l'événement de K.-O. pour Moxie/Beast Boost/Chilling Neigh/Grim Neigh, ne mentionnent pas Soul-Heart dans cette branche, et ne décrivent pas les chaînes de K.-O. via Destiny Bond. Elles ne permettent donc pas d'affirmer si les boosts sont appliqués avant une action restante, s'ils changent l'ordre effectif, ou si le scorer réévalue une action déjà choisie.
+
+**Statut Run & Bun : SOURCE_VERIFIED** pour le +1 de scoring des quatre talents cités et pour la branche de score Destiny Bond ; **SOURCE SILENT / UNKNOWN** pour l'orchestration runtime des effets post-K.-O., Soul-Heart et les enchaînements.
+
+### B. Battle Planner communautaire — bonus anticipé dans le score, pas de simulation d'état post-K.-O.
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé `830b4c1f807299f25f7d8d88ed6f393e099e236e`, fichier `calc/src/ai.ts` :
+
+- `scoreAIMoves` ajoute +1 au score de tout mouvement offensif qui atteint le seuil de K.-O. si le lanceur possède Moxie, Beast Boost, Chilling Neigh ou Grim Neigh. Le helper `getAISeesKill` décale également les seuils de score considérés comme K.-O. pour ces quatre talents.
+- Cette valorisation est une anticipation statique du bénéfice du talent dans le score courant. Le chemin de génération de distribution conserve des scores de mouvement et probabilités ; l'audit ne montre pas qu'il applique réellement le boost au clone du lanceur puis recalcule les dégâts des autres mouvements ou des actions restantes.
+- Aucun traitement Soul-Heart n'a été trouvé dans les occurrences pertinentes du scorer audité. Destiny Bond possède un handler de score dédié, mais cela ne simule pas la résolution de l'effet moteur ni un K.-O. mutuel.
+- Le simulateur reste une implémentation communautaire secondaire, mono-actif dans le chemin étudié ; il ne constitue pas une preuve du runtime Run & Bun.
+
+**Statut : SECONDARY_IMPLEMENTATION** pour le bonus +1 anticipé ; **NON DÉMONTRÉ** pour une projection du boost post-K.-O., un recalcul tactique en cours de file, Soul-Heart ou les chaînes Destiny Bond.
+
+### C. Pokémon Showdown Gen 9 — résolution effective des effets
+
+Révision épinglée : `afbe26a9c78cc285ce394a07bd4b69607ef8b91b`.
+
+- `Pokemon.faint()` met les PV à zéro et place le Pokémon dans `faintQueue`; le drapeau final `fainted` est traité par la résolution différée. Après la résolution du mouvement, le chemin `useMove`/actions traite les événements liés aux K.-O. puis appelle `resolveFaints()` avant la poursuite normale de la file.
+- Moxie, Beast Boost, Chilling Neigh et Grim Neigh utilisent `onSourceAfterFaint` : si le K.-O. provient d'un mouvement, le Pokémon source reçoit respectivement +1 Attaque, +1 dans sa meilleure statistique, +1 Attaque ou +1 Attaque Spéciale. Beast Boost détermine sa statistique via `getBestStat` au moment du déclenchement.
+- Soul-Heart utilise `onAnyFaint` et accorde +1 Attaque Spéciale à son porteur lors d'un événement de K.-O. C'est une réaction à un K.-O. quelconque, pas uniquement au K.-O. infligé par son propre mouvement.
+- Destiny Bond est un effet volatile avec un handler `onFaint`. Dans le cas documenté où le porteur est mis K.-O. par un mouvement adverse admissible, et où la source adverse est encore vivante, le handler met aussi cette source K.-O. ; certaines exceptions sont vérifiées (notamment attaque différée et Dynamax). Cela peut créer un second événement de K.-O. et donc d'autres réactions déclenchées par K.-O.
+- Ces boosts et K.-O. secondaires modifient l'état de combat autoritatif avant la reprise normale des actions suivantes. Les actions restantes peuvent être réordonnées par les règles mécaniques de vitesse déjà étudiées en §11.68. Cela ne signifie pas que l'IA stratégique recalcule automatiquement ses scores ou choisit de nouveaux mouvements.
+
+**Limite :** référence d'implémentation Gen 9 indépendante ; elle décrit la mécanique et le séquencement Showdown, pas le runtime Run & Bun.
+
+### D. Tableau de conclusions
+
+| Question | État de preuve | Conclusion |
+|---|---|---|
+| Le guide Run & Bun ajoute-t-il un bonus pour les talents après K.-O. ? | SOURCE_VERIFIED | Oui : +1 pour Moxie, Beast Boost, Chilling Neigh et Grim Neigh dans la branche documentée. |
+| Le Battle Planner projette-t-il le boost dans les dégâts suivants ? | NON DÉMONTRÉ | Il ajoute +1 au score courant ; aucune projection d'état post-K.-O. n'est établie dans le chemin audité. |
+| Showdown applique-t-il les boosts avant la suite normale de la file ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, via les événements de K.-O. résolus après le mouvement ; ce n'est pas un rescoring IA. |
+| Soul-Heart réagit-il à un K.-O. quelconque ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, +1 Attaque Spéciale à son porteur sur AnyFaint. Run & Bun reste silencieux dans les sources contrôlées. |
+| Destiny Bond peut-il provoquer un K.-O. en chaîne ? | GEN9_REFERENCE_IMPLEMENTATION | Oui, le porteur peut entraîner le K.-O. de l'attaquant adverse sous conditions ; les événements résultants sont résolus par le moteur. |
+| Les effets déclenchés imposent-ils une nouvelle décision IA ? | UNKNOWN / NON DÉMONTRÉ | Une mise à jour d'état ou de vitesse moteur n'est pas une nouvelle sélection stratégique. |
+
+### E. Contrat de conception à préserver pour Sunset Arise
+
+1. Résoudre les événements post-K.-O. et les chaînes d'événements jusqu'à stabilisation de l'état avant de reprendre la file normale, conformément au moteur retenu.
+2. Distinguer **bonus prédictif de scoring** (+1 documenté Run & Bun), **effet réel du talent** (boost effectif) et **recalcul tactique** (nouveau choix IA). Aucun de ces trois éléments ne doit être déduit automatiquement des deux autres.
+3. Appliquer la statistique réellement déterminée par le talent : meilleure statistique pour Beast Boost, pas un boost générique arbitraire ; préserver plafonds, capacités de blocage/inversion et règles moteur.
+4. Traiter Soul-Heart comme une réaction à l'événement K.-O. si le talent est retenu dans le contenu, sans lui attribuer le +1 de score Run & Bun réservé aux quatre talents nommés.
+5. Traiter Destiny Bond comme un effet de résolution moteur pouvant provoquer un K.-O. secondaire ; réévaluer les acteurs et actions invalidés, mais ne pas attribuer automatiquement une nouvelle action à un remplaçant.
+6. Après les boosts/K.-O. en chaîne, distinguer mise à jour mécanique de l'ordre restant et décision stratégique nouvelle. Toute politique de rescoring doit être explicite et traçable.
+7. Journaliser la chaîne : K.-O. initial, source/effet, réactions déclenchées, boosts appliqués/refusés, K.-O. secondaires, acteurs/actions invalidés, ordre final et éventuelle nouvelle phase de décision.
+
+### F. Probes runtime à conserver
+
+1. K.-O. par mouvement avec Moxie/Chilling Neigh/Grim Neigh : vérifier le boost réel, ses plafonds et le moment où il est appliqué.
+2. Beast Boost avec plusieurs statistiques candidates proches : vérifier la statistique sélectionnée et les tie-breaks.
+3. Soul-Heart lorsque le K.-O. concerne un adversaire, un allié ou le porteur lui-même ; vérifier les événements réellement couverts.
+4. Destiny Bond : K.-O. direct par mouvement, attaque différée, source déjà K.-O., allié comme source, Dynamax si applicable, et état du volatile après tentative.
+5. Destiny Bond + Moxie/Beast Boost/Soul-Heart : vérifier la chaîne et l'ordre des événements pour les deux K.-O.
+6. K.-O. avec action d'un autre acteur déjà en file : vérifier boosts, changement de vitesse, tri de la file et validité de l'action restante.
+7. Vérifier séparément si l'IA Run & Bun recalcule les scores après le boost ou conserve les décisions déjà soumises.
+8. Tester les cas de boost bloqué, inversé, plafonné ou supprimé, sans confondre l'absence de gain effectif avec le bonus prédictif du scorer.
+
+### G. Conclusion IA2 et limites
+
+Les sources Run & Bun contrôlées confirment un +1 de scoring sur K.-O. pour quatre talents précis et un score Destiny Bond distinct ; elles ne prouvent pas le séquencement runtime des boosts, Soul-Heart ou des chaînes Destiny Bond. Le Battle Planner reproduit le +1 comme anticipation dans le score, sans preuve d'une simulation du boost réel dans l'état tactique suivant. Showdown Gen 9 montre que les capacités post-K.-O. peuvent modifier l'état avant la reprise de la file et que Destiny Bond peut provoquer un K.-O. secondaire ; ce traitement moteur n'implique pas de rescoring IA automatique.
+
+Pour Sunset Arise, résoudre d'abord les effets de K.-O. et leurs chaînes, puis valider la file restante ; n'effectuer une nouvelle décision IA que selon une règle explicite. Le comportement exact Run & Bun reste à établir par preuve runtime.
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur le bonus +1 de quatre talents et le scoring Destiny Bond, UNKNOWN sur la résolution runtime ; Battle Planner = SECONDARY_IMPLEMENTATION, bonus prédictif +1 sans projection post-K.-O. démontrée ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
