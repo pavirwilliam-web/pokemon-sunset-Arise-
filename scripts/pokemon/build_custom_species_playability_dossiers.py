@@ -155,7 +155,7 @@ for name in PARADOX_NAMES:
         item_id=str(ia.get("id") or "")
         item_name=str(ia.get("real_name") or "")
         move_id=str(ia.get("move") or ia.get("move_id") or ia.get("machine_move") or "")
-        if move_id and move_id in tutor_keys and (re.search(r"\\bTM\\s*0*\\d+",item_id+" "+item_name,re.I) or "MACHINE" in (item_id+" "+item_name).upper()):
+        if move_id and move_id in tutor_keys and (item_id.upper().startswith("TM") and item_id[2:].isdigit()):
             tm_items.append({"item_id":item_id,"name":item_name,"move":move_id,"source_path":item["path"]})
     level_keys=sorted({str(x[-1]) for x in (a.get("moves") or []) if isinstance(x,(list,tuple)) and x})
     custom_move_candidates=[{"move":k,"definition":move_by_key.get(k) or move_by_key.get(norm(k))} for k in level_keys if MOVE_ALIASES.get(norm(k),norm(k)) not in official_move_ids]
@@ -182,7 +182,7 @@ payload={
  "title":"Pokémon Sunset Arise — dossier de jouabilité des espèces originales",
  "scope":{"pokemon_z_count":len(z_species),"reunion_paradox_count":len(reunion),"total":len(z_species)+len(reunion),"gigantamax":"explicitly excluded"},
  "method":"Extraction statique des PBS/catalogues Pokémon Z et des données Ruby Marshal Re:Union DX décodées sans exécuter le jeu. Les descriptions ne sont pas considérées comme preuve de l'effet exécuté.",
- "pokemon_z":z_species,"reunion_paradoxes":reunion,"reunion_tm_item_catalog":[{"path":x["path"],"attributes":x["attributes"]} for x in item_records if re.search(r"TM|MACHINE|CT",str(x["attributes"].get("id",""))+" "+str(x["attributes"].get("real_name","")),re.I)],
+ "pokemon_z":z_species,"reunion_paradoxes":reunion,"reunion_tm_item_catalog":[{"path":x["path"],"attributes":x["attributes"]} for x in item_records if str(x["attributes"].get("id","")).upper().startswith("TM") and str(x["attributes"].get("id",""))[2:].isdigit()],
  "limitations":[
   "Les effets des capacités et talents personnalisés doivent être confirmés dans les scripts de combat et callbacks.",
   "Les champs Ruby Marshal Re:Union sont conservés bruts si leur structure exacte reste à mapper.",
