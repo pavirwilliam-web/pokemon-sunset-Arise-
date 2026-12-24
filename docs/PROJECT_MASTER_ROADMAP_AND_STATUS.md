@@ -798,4 +798,7 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 - Exécution GitHub Actions observée : run `51635015606`, job `browser-build`, statut encore `in_progress` au dernier contrôle ; checkout en cours, installation et build pas encore commencés. Aucune conclusion de réussite/échec ne peut être tirée à ce stade.
 
 - Premier run CI `51635015606` terminé en échec avant installation : `actions/setup-node` ne trouvait pas de lockfile car le workflow activait `cache: npm`. Il ne s'agit pas d'un échec de compilation ; les étapes npm ont été ignorées.
-- Correction du workflow : retrait du cache npm (aucun lockfile n'est encore présent). Nouveau run PR `51635270031` déclenché ; statut `queued` au dernier contrôle. Installation et compilation restent à vérifier.
+- Correction du workflow : retrait du cache npm (aucun lockfile n'est encore présent).
+- Nouveau run CI `51635270031` terminé avec succès : checkout, configuration Node.js, installation des dépendances (`npm install`) et étape `Type-check and build` (`npm run build`) toutes terminées avec `conclusion: success`.
+- Cette réussite valide l'installation et la compilation automatisées sur runner GitHub, mais pas l'exécution réelle de la sonde dans Safari/iPhone. La validation mobile manuelle reste obligatoire.
+- **État J2 :** build CI réussi ; jalon toujours **non clôturé** en attente de l'essai runtime dans Safari sur iPhone. Ne pas commencer J3 avant cette vérification. PR #5 reste ouverte et non fusionnée ; aucun déploiement n'a été effectué.
