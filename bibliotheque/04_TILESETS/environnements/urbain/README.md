@@ -194,3 +194,27 @@ Le manifeste `assets/pokemon-z/IMPORT_MANIFEST.json` a été filtré sur le chem
 Le manifeste donne également les dimensions : la plupart des atlas ont une largeur de 256 px et une hauteur importante (jusqu'à 31 236 px pour certaines planches saisonnières/spéciales). `Prueba.png` est référencé en 256 × 10 000 px ; `Submarino.png` en 288 × 2 868 px. Ces métadonnées expliquent pourquoi un aperçu complet ne suffit pas à identifier chaque bâtiment et pourquoi les découpages doivent être réalisés sur des zones ciblées.
 
 Cette vérification réconcilie le compte physique avec le manifeste, mais **ne remplace pas une inspection visuelle case par case**. Les relevés visuels antérieurs de `Prueba.png` et `ExteriorVerano.png` restent des observations générales ; aucun décompte exact de façades distinctes ni aucune fonction publique spécialisée n'est ajouté ici. Les deux atlas `ArmaDefinitiva*` sont ajoutés à la file d'inspection, sans présumer de leur contenu.
+
+
+## Vérification de la chaîne d'import et des données de tilesets — 24/12/2026
+
+Le workflow `.github/workflows/import-pokemon-z-assets.yml` télécharge l'archive Pokémon Z v2.19.0 fournie au dépôt, puis lance `scripts/pokemon_z/extract_selected_assets.py` et `extract_source_data.py`. Le premier valide les images avec Pillow, conserve leurs dimensions/format/mode dans `assets/pokemon-z/IMPORT_MANIFEST.json`, et classe les fichiers provenant des répertoires `Tilesets`, `Autotiles`, `Panoramas` et `Fogs` dans le bucket documentaire `world`. Cela explique pourquoi les atlas sont rangés sous `assets/pokemon-z/world/Tilesets/` et non sous un bucket nommé `tilesets`.
+
+### Métadonnées confirmées pour les prochaines inspections
+
+| Fichier | Dimensions | Taille | SHA du contenu (manifeste : taille uniquement) |
+|---|---:|---:|---|
+| `Prueba.png` | 256 × 10 000 px | 554 003 octets | — |
+| `ExteriorVerano.png` | 256 × 15 433 px | 781 771 octets | — |
+| `ExteriorVerano2.png` | 256 × 19 070 px | 847 308 octets | — |
+| `ExteriorVerano3.png` | 256 × 15 722 px | 798 376 octets | — |
+| `ArmaDefinitiva.png` | 256 × 20 162 px | 512 357 octets | — |
+| `ArmaDefinitiva2.png` | 256 × 20 162 px | 743 605 octets | — |
+
+Les deux atlas `ArmaDefinitiva*` sont donc bien des images PNG validées par le processus d'import, mais leur nom ne permet pas de déterminer leur contenu ni leur utilité dans le jeu.
+
+### Données de configuration d'origine
+
+Le manifeste des données source confirme également la présence de `Data/Tilesets.rxdata` (1 813 808 octets, SHA-256 `09ddfb707bc1381ba857957020d06ce757ad422a60e4391600b0fa82dcff34e0`) et `Data/TilesetsTemp.rxdata` (1 476 304 octets, SHA-256 `b085e3b1419bd83009233ae7c5a61560afbf9c339dc4c5ea2925e2d20040fc2d`). Ils sont copiés comme données brutes et le README source précise qu'ils ne sont ni exécutés ni désérialisés. Ils pourraient contenir des associations/configurations de tilesets, mais leur contenu n'est **pas** interprété ici : aucune correspondance atlas ↔ carte ou rôle de bâtiment n'en est déduit.
+
+**Conséquence :** les images et les données de configuration sont toutes deux conservées dans le dépôt, mais leur rapprochement sémantique reste ouvert. La prochaine étape sûre est une inspection par découpes d'images lisibles, puis, dans une phase distincte et contrôlée, une lecture documentaire des structures de données sans exécuter le jeu source.
