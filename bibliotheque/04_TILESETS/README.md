@@ -25,3 +25,4 @@ Le lot importé comprend 149 fichiers Pokémon Z, 154 Battlebacks Re:Union DX ho
 - [Audit général des biomes, saisons et environnements de réserve](AUDIT_GENERAL_BIOMES_DECORATIONS_2026-12-24.md) — inclut désormais les familles printemps, été, sous-marin et extérieur spécial de Pokémon Z.
 
 - [Réserve de villages et lieux habités](environnements/villages/README.md) — maisons, boutiques, étals, tour de garde, mobilier et intérieurs Analog Studios CC0 ; catégorie documentaire séparée d'Ovare et des cinq biomes principaux.
+- [Réserve d'architecture urbaine](environnements/urbain/README.md) — villes, maisons, centres, commerces et infrastructures ; distincte des villages et du littoral d'Ovare.
