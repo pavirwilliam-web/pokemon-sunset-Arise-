@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/build-custom-pokemon-species-registry.yml"
       - "scripts/pokemon/build_custom_species_registry.py"
       - "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json"
       - "bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.json"
