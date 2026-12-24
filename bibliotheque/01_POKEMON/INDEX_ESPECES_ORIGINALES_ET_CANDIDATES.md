@@ -2,7 +2,7 @@
 
 Mise à jour : 24 décembre 2026
 
-Ce catalogue rapproche les espèces inédites de Pokémon Z et les créations relevées dans Re:Union DX. Il sert de liste de référence documentaire pour la bibliothèque Pokémon. Il ne signifie pas que ces espèces sont déjà intégrées au moteur.
+Ce catalogue rapproche les espèces inédites de Pokémon Z et les créations relevées dans Re:Union DX. Il sert de liste de référence documentaire pour la bibliothèque Pokémon. Il recense actuellement **38 candidates distinctes** à considérer pour le Pokédex (17 Pokémon Z + 11 candidates Paradoxe Re:Union + 10 Jubilee), sans les confondre avec les autres entités de jeu. Il ne signifie pas que ces espèces sont déjà intégrées au moteur.
 
 ## Pokémon Z — 17 espèces originales confirmées par le PBS
 
