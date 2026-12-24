@@ -4577,3 +4577,103 @@ La principale faiblesse identifiée dans le Battle Planner n'est pas son calcula
 Pour Sunset Arise, la probabilité de K.-O. doit venir de branches probabilistes résolues et d'une distribution finale, tandis que le score IA peut conserver séparément des heuristiques « potentiel de K.-O. » si elles sont documentées.
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur heuristiques de scoring antérieures / UNKNOWN sur pipeline critique et multi-coups ; Battle Planner = SECONDARY_IMPLEMENTATION / BOOLEAN_CRIT_INPUT / SIMPLIFIED_MULTI_HIT_AI / MAX_ROLL_KO_HEURISTIC ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.80. Tranche 48 — précision, esquive, effets de toucher et articulation avec les multi-coups
+
+**Question :** comment évaluer la chance qu'une attaque touche réellement, puis intégrer les coups réussis à la probabilité de K.-O. sans double compter les jets ?
+
+### A. Run & Bun 1.07 — preuve et inconnues
+
+- Les éléments Run & Bun 1.07 déjà transcrits décrivent des choix d'attaques, des estimations de dégâts et des bonus de score K.-O. ; ils ne suffisent pas à reconstituer un pipeline complet de précision/esquive.
+- Aucune preuve primaire contrôlée dans le corpus actuellement transcrit n'établit l'ordre exact des modificateurs de précision, le traitement des stages accuracy/evasion, les effets météo/talents/objets, ou la granularité du jet de précision pour chaque multi-coup.
+- Ne pas présenter le pipeline Showdown comme celui de Run & Bun. **SOURCE SILENT / UNKNOWN** pour l'intégration runtime exacte Run & Bun.
+
+### B. Battle Planner communautaire — limites du chemin IA inspecté
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e, fichier calc/src/ai.ts.
+- Le chemin de scoring inspecté expose des listes de mouvements multi-coups et une fonction de calcul de dégâts, mais calculateHighestDamage comporte un TODO explicite indiquant que les mouvements multi-coups doivent encore être corrigés.
+- Les recherches ciblées dans le chemin calc/src/ai.ts n'ont pas mis en évidence de pipeline complet de probabilité de toucher intégrant stages accuracy/evasion, modificateurs de talent/objet, météo et précision répétée par coup. Cette observation est limitée au chemin inspecté, pas une preuve d'absence dans tout le dépôt.
+- La couche de scoring ne doit donc pas être utilisée comme oracle pour la chance réelle de toucher. Statut : **SECONDARY_IMPLEMENTATION / ACCURACY_PIPELINE_NOT_ESTABLISHED / MULTI_HIT_ACCURACY_LIMITED**.
+
+### C. Pokémon Showdown Gen 9 — pipeline observé
+
+Révision épinglée afbe26a9c78cc285ce394a07bd4b69607ef8b91b, sim/battle-actions.ts, data/abilities.ts, data/items.ts.
+
+**1. Ordre général d'une attaque**
+- Le pipeline de hit construit des étapes ordonnées : validation de cible/type, immunités propres au mouvement, précision, protection, vol éventuel de boosts, puis boucle des coups.
+- Dans le chemin Gen 9 étudié, la précision générale est vérifiée avant la boucle multi-coups. Une fois manquée, la séquence ne passe pas aux dégâts.
+- La vérification de précision est distincte des contrôles de cible légale, immunité de type, immunité propre au mouvement, protection et résolution des dégâts. « Ne touche pas » peut donc avoir plusieurs causes, à ne pas réduire à une simple probabilité d'échec.
+
+**2. Calcul de précision et stages**
+- Le moteur commence avec move.accuracy, puis appelle l'événement ModifyAccuracy.
+- Il combine les boosts accuracy de l'attaquant et evasion de la cible ; les stages sont lus via ModifyBoost, chacun borné à [-6, +6], puis la différence est bornée à [-6, +6].
+- Pour le chemin Gen 9 étudié, stage combiné positif : précision × (3 + stage) / 3 ; stage négatif : précision × 3 / (3 - stage), avec troncature du résultat.
+- move.ignoreAccuracy et move.ignoreEvasion permettent de neutraliser séparément les deux côtés de cette combinaison. Les flags spécifiques du mouvement et les exceptions moteur restent prioritaires.
+- Le résultat passe ensuite par l'événement Accuracy; sauf résultat spécial true, le moteur tire randomChance(accuracy, 100).
+- alwaysHit et certains cas spéciaux bypassent le tirage normal ; les attaques OHKO suivent une branche dédiée et ne doivent pas être traitées comme des mouvements à précision ordinaire.
+
+**3. Modificateurs externes vérifiés dans les données Gen 9**
+- Compound Eyes : augmente la précision via ModifyAccuracy (×5325/4096).
+- Hustle : augmente l'Attaque physique (×1,5) mais réduit séparément la précision des mouvements physiques (×3277/4096). Ne pas confondre son effet statistique et son effet de précision.
+- Sand Veil : réduit la précision adverse sous Sandstorm (×3277/4096) ; Snow Cloak : même famille sous Hail/Snowscape.
+- Illuminate : empêche certaines baisses d'accuracy et marque les mouvements pour ignorer l'esquive.
+- No Guard : force le résultat de précision à true pour les attaques concernées par son porteur et neutralise certaines invulnérabilités ; ce n'est pas simplement un bonus numérique de précision.
+- Wide Lens : modifie la précision à la source (×4505/4096).
+- Zoom Lens : bonus à la source (×4915/4096) si la cible n'a pas encore agi selon la file moteur.
+- Bright Powder et Lax Incense : réduisent la précision de l'attaque reçue (×3686/4096).
+- Micle Berry : effet temporaire consommable qui augmente la précision d'une attaque admissible (×4915/4096).
+- Les modificateurs s'appliquent par événements ordonnés ; ne pas additionner naïvement leurs pourcentages. Les chaînes de modificateurs et troncatures du moteur doivent être conservées.
+
+**4. Multi-coups et précision par coup**
+- La précision générale est vérifiée avant la boucle des coups.
+- Pour les mouvements marqués multiaccuracy (ex. familles à précision distincte par coup comme Triple Kick), le moteur recalcule accuracy/evasion et refait un jet avant les coups suivants ; un échec interrompt la boucle.
+- Les mouvements multi-coups ordinaires ne doivent pas recevoir automatiquement un jet indépendant par coup si le moteur ne le fait pas.
+- Le nombre de coups, les jets de précision par coup, les dégâts et les arrêts précoces forment des branches liées. La probabilité d'obtenir n coups ne peut être calculée en multipliant mécaniquement la précision par n sans connaître la règle du mouvement.
+
+### D. Contrat de conception Sunset Arise
+
+1. Créer un résultat hitCheck distinct de damageResult : cible légale, immunité, blocage, précision effective, stage combiné, modificateurs et cause d'échec.
+2. Calculer séparément accuracy et evasion ; respecter les flags ignoreAccuracy/ignoreEvasion et les règles propres au mouvement.
+3. Centraliser les modificateurs dans un pipeline ordonné (talents, objets, météo, états de champ, événements), avec chaînes multiplicatives et arrondis documentés.
+4. Distinguer précision garantie (alwaysHit/No Guard et exceptions), probabilité numérique et échec déterministe (immunité/protection/cible illégale).
+5. Pour un mouvement multi-coups, porter une propriété de politique de précision : un jet pour toute la séquence ou un jet par coup, selon les règles validées du mouvement.
+6. Si précision par coup, construire les trajectoires : coup 1 touche, coup 2 touche/manque, etc., et arrêter à la première défaillance selon la règle.
+7. Calculer hitChance séparément de koChanceOnHit; puis koChanceOverall en agrégeant les branches jointes de précision, critique, nombre de coups et dégâts.
+8. Ne pas multiplier deux fois la précision lorsque le moteur a déjà inclus le jet dans la distribution multi-coups.
+9. Journaliser les valeurs avant/après ModifyAccuracy, stages, événements Accuracy, jet et coup concerné.
+10. Valider les cas d'ordre de tour (Zoom Lens), objets consommables (Micle Berry), météo, Hustle, No Guard, attaques OHKO, protections et multiaccuracy.
+11. Run & Bun runtime exact demeure UNKNOWN tant que la précision et la résolution des multi-coups ne sont pas observées directement.
+
+### E. Taxonomie de résultats
+
+| Résultat | Sens |
+|---|---|
+| targetLegal | La cible est autorisée par les règles de ciblage |
+| hitEligible | Pas d'immunité ou de blocage déterministe |
+| effectiveAccuracy | Précision après événements et stages |
+| hitChance | Probabilité de passer le contrôle de précision |
+| hitCountDistribution | Distribution des coups résolus |
+| koChanceOnHit | Probabilité de K.-O. conditionnelle aux branches de toucher |
+| koChanceOverall | Probabilité globale, sans double comptage |
+| missCause | Stage, talent, objet, météo, règle spéciale ou jet raté |
+
+### F. Probes prioritaires
+
+- Précision de base 100, 90, 70, 50 et valeurs frontières.
+- Stages accuracy/evasion de -6 à +6, combinaison opposée, clamp et arrondis.
+- ignoreAccuracy, ignoreEvasion, alwaysHit, No Guard et Illuminate.
+- Compound Eyes, Hustle, Sand Veil, Snow Cloak, Wide Lens, Zoom Lens, Bright Powder, Lax Incense et Micle Berry.
+- Zoom Lens avant/après action de la cible ; Micle Berry consommée et attaque OHKO exclue.
+- Précision normale d'un multi-coup et précision répétée pour Triple Kick / multiaccuracy.
+- Multi-coups avec miss intermédiaire, K.-O. au milieu, effets par coup et nombre de coups variable.
+- Immunité, protection, cible semi-invulnérable et échec déterministe : vérifier qu'ils ne sont pas modélisés comme un simple miss.
+- Vérifier que la somme des probabilités jointes (touches, critiques, coups, dégâts, KO) vaut 1 et qu'aucune précision n'est comptée deux fois.
+
+### G. Conclusion IA2 et limites
+
+Le pipeline Gen 9 sépare clairement ciblage, immunités, précision, protection et boucle multi-coups. Il combine les stages accuracy/evasion avec les événements de précision et distingue les mouvements à jet unique des mouvements à précision par coup. Les talents et objets modifient la précision par événements dédiés ; certains effets sont déterministes plutôt que probabilistes.
+
+Le Battle Planner secondaire ne fournit pas, dans le chemin IA inspecté, un oracle fiable de précision et porte un TODO explicite sur les dégâts multi-coups. Run & Bun reste à confirmer. Pour Sunset Arise, l'architecture doit représenter l'éligibilité, la précision et les dégâts dans des couches distinctes, puis agréger les branches jointes pour obtenir la chance réelle de K.-O.
+
+**Statuts :** Run & Bun = UNKNOWN sur pipeline runtime précision/esquive ; Battle Planner = SECONDARY_IMPLEMENTATION / ACCURACY_PIPELINE_NOT_ESTABLISHED / MULTI_HIT_ACCURACY_LIMITED ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
