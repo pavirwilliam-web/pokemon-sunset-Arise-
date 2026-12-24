@@ -796,3 +796,6 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 
 - Après le GO de poursuite, ajout du workflow `.github/workflows/j2-browser-check.yml` pour installer les dépendances puis exécuter `npm run build` sur GitHub Actions.
 - Exécution GitHub Actions observée : run `51635015606`, job `browser-build`, statut encore `in_progress` au dernier contrôle ; checkout en cours, installation et build pas encore commencés. Aucune conclusion de réussite/échec ne peut être tirée à ce stade.
+
+- Premier run CI `51635015606` terminé en échec avant installation : `actions/setup-node` ne trouvait pas de lockfile car le workflow activait `cache: npm`. Il ne s'agit pas d'un échec de compilation ; les étapes npm ont été ignorées.
+- Correction du workflow : retrait du cache npm (aucun lockfile n'est encore présent). Nouveau run PR `51635270031` déclenché ; statut `queued` au dernier contrôle. Installation et compilation restent à vérifier.
