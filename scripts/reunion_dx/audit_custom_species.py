@@ -48,7 +48,7 @@ ebdx_paradox_names=set()
 for node,path in walk(decoded[1].get("data",{}),decoded[1].get("source","pokemon.ebdx")):
     if isinstance(node,str) and "paradox" in node.lower():
         paradox_text.append({"path":path,"value":node[:300]})
-        match=re.search(r"pokemon\\.ebdx\\.([A-Z0-9_]+)\\.__pk__",path,re.I)
+        match=re.search(r"pokemon\.ebdx\.([A-Z0-9_]+)\.__pk__",path,re.I)
         if match and node.strip().lower()=="battle paradox pokemon": ebdx_paradox_names.add(match.group(1).upper())
     elif isinstance(node,dict):
         for k,v in node.items():
@@ -115,9 +115,9 @@ payload={
 lines=["# Re:Union DX — espèces originales et couverture graphique","",
 f"- Enregistrements GameData::Species décodés : **{len(species_records)}**",
 f"- Espèces personnalisées distinctes : **{len({norm(x['internal_name']) for x in custom_records})}**",
-f"- Espèces personnalisées classées Paradoxe : **{len({norm(x['internal_name']) for x in paradox_species})}**",
+f"- Créations Paradoxe identifiées par union species.dat + pokemon.ebdx : **{len({norm(x['internal_name']) for x in paradox_species}|ebdx_paradox_names)}**",
 f"- Formes non-base de Pokémon officiels à examiner séparément : **{len(custom_form_records)} enregistrements**",
-f"- Mentions de Paradoxe dans pokemon.ebdx : **{len(paradox_text)} occurrences textuelles à classifier**",
+f"- Noms personnalisés classés Battle Paradox Pokemon dans pokemon.ebdx : **{len(ebdx_paradox_names)}**",
 f"- Fichiers graphiques examinés : **{len(assets)}**","",
 "| Nom interne | Nom affiché | Catégorie | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Overworld | Overworld shiny |",
 "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
