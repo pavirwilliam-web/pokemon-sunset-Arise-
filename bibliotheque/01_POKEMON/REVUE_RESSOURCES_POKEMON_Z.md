@@ -148,3 +148,18 @@ Rapprochement effectué sur les champs `Evolutions=` de l'ensemble du fichier PB
 - Les 16 autres espèces ont un quadruplet de battlers normal/shiny avant/arrière, tandis que Sudrasil n'a que les deux battlers normaux. Ces constats concernent les fichiers de combat, pas encore les icônes PC, empreintes ou overworld.
 
 Aucune relation d'évolution ni forme n'a été inventée pour compléter le tableau.
+
+
+## Ressources complémentaires des 17 créations — 24 décembre 2026
+
+Le lot Pokémon Z contient 70 battlers correspondant aux 17 espèces exclusives. Ces 70 fichiers existent dans `assets/pokemon-z/pokemon/battlers/` et dans `assets/pokemon-z/interface/Battlers/` ; les SHA Git sont identiques pour les 70 fichiers. Les 70 copies de la bibliothèque centrale sont elles aussi déjà vérifiées.
+
+La recherche ciblée dans les autres familles importées de `assets/pokemon-z/` n'a retrouvé aucun fichier correspondant à ces 17 espèces pour les icônes PC/équipe, les empreintes, les followers/overworld ou les sprites de terrain. Ces catégories sont donc **non trouvées dans le lot importé**, et doivent rester listées comme ressources à récupérer/rechercher ; cela ne prouve pas leur absence de l'archive originale complète.
+
+Rappel des points à résoudre :
+- Sudrasil : deux sprites shiny de combat manquants dans le lot importé.
+- Cherrilier : deux formes PBS, un seul quadruplet de battlers indexé.
+- Gourmaus : deux formes PBS, un seul quadruplet de battlers indexé.
+- Constellar : deuxième série de quatre fichiers `_1`, sans forme correspondante déclarée dans le PBS.
+- Auretosk : création originale sans parent d'évolution entrant référencé dans le PBS.
+- Les 16 autres espèces ont une évolution entrante explicitement déclarée ; voir le tableau des parents et méthodes dans `POKEMON_Z_EXCLUSIVES_INDEX.md`.
