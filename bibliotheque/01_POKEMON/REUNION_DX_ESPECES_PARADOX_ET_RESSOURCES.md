@@ -99,13 +99,13 @@ Les formes Gigamax sont **exclues de Pokémon Sunset Arise**. Elles ne sont ni a
 
 ## Copie dans la bibliothèque centrale — 24 décembre 2026
 
-Les 70 fichiers graphiques sélectionnés ont maintenant été copiés à l'identique depuis `assets/reunion-dx/library/Graphics/` vers `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
+Les **86 fichiers graphiques** retenus pour les 11 candidates Paradoxe et les 10 entrées personnalisées complémentaires ont été copiés à l'identique depuis `assets/reunion-dx/library/Graphics/` vers `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
 
-- 40 battlers EBDX (face/dos normal et shiny selon disponibilité).
-- 9 icônes PC/équipe normales.
-- 18 sprites followers (9 normaux + 9 shiny).
+- 53 battlers EBDX (face/dos normal et shiny selon disponibilité).
+- 10 icônes PC/équipe normales.
+- 20 sprites followers (10 normaux + 10 shiny).
 - 3 sprites complémentaires sous `Characters/`.
-- **70/70 empreintes Git identiques** entre source et copie bibliothèque.
+- **70/70 fichiers du premier lot et 16/16 fichiers du lot complémentaire vérifiés par SHA Git**, soit 86/86 entrées du manifeste.
 - Manifeste de copie : `bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json`.
 
 Cette opération est un rangement dans la bibliothèque centrale. Les fichiers originaux de Re:Union DX restent inchangés et les copies ne sont pas encore intégrées aux répertoires de ressources actives du jeu.
