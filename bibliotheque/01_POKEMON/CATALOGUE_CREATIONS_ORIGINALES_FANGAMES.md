@@ -99,3 +99,7 @@ Détails et matrice : [REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md](REUNION_DX_E
 2. Re:Union DX : rechercher/produire les shiny de Génome-de-fer et Assaut-de-fer, les icônes PC manquantes et leurs suiveurs.
 3. Re:Union DX : compléter les huit entrées Jubilee qui n'ont qu'une face normale (plus les ressources manquantes des neuf entrées concernées).
 4. Vérifier visuellement dimensions, directions, frames, animations et cohérence de chaque ressource avant toute conversion ou intégration.
+
+## Pokémon Z — traduction des talents
+
+La traduction française des **39 talents distincts** utilisés par les 17 espèces originales, avec leur association par espèce et les descriptions PBS traduites, est documentée ici : [POKEMON_Z_TALENTS_TRADUCTION_FR.md](POKEMON_Z_TALENTS_TRADUCTION_FR.md). Les identifiants techniques PBS sont conservés. Les effets personnalisés restent à confronter aux scripts avant intégration.
