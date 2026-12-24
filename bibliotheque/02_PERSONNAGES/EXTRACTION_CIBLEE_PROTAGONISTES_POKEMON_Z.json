@@ -858,7 +858,7 @@
       "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/996.png",
       "bytes": 5019,
       "sha256": "ac67a5577bff5162146caacdb93d8297f87067780a3c2af3042894762fc37e24",
-      "asset_status": "imported",
+      "asset_status": "already_present_identical",
       "library_status": "imported",
       "classification": "overworld_character_candidate",
       "form_mapping": "unconfirmed"
@@ -872,7 +872,7 @@
       "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/996s.png",
       "bytes": 3996,
       "sha256": "f460dd9fca4d3ff0544c32825e8f18ee55ce413a2ce858b5cbce9909de72f298",
-      "asset_status": "imported",
+      "asset_status": "already_present_identical",
       "library_status": "imported",
       "classification": "overworld_character_candidate",
       "form_mapping": "unconfirmed"
@@ -886,7 +886,7 @@
       "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/998.png",
       "bytes": 7518,
       "sha256": "0f0caf893e3274004e2e81f4ac828181a0aae9079346fa6378db7999a9c4646a",
-      "asset_status": "imported",
+      "asset_status": "already_present_identical",
       "library_status": "imported",
       "classification": "overworld_character_candidate",
       "form_mapping": "unconfirmed"
@@ -900,7 +900,7 @@
       "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1012.png",
       "bytes": 16754,
       "sha256": "52694aa26c4bb62fac01cfb14080cdf19eb2a8bf52047a19b19b240d88f73d10",
-      "asset_status": "imported",
+      "asset_status": "already_present_identical",
       "library_status": "imported",
       "classification": "overworld_character_candidate",
       "form_mapping": "unconfirmed"
@@ -914,7 +914,7 @@
       "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1012s.png",
       "bytes": 35202,
       "sha256": "7cfecfbdc4d209efe5fdc1401f999cd33984cddbf0c0e7193536d158585cdc35",
-      "asset_status": "imported",
+      "asset_status": "already_present_identical",
       "library_status": "imported",
       "classification": "overworld_character_candidate",
       "form_mapping": "unconfirmed"
@@ -928,7 +928,7 @@
       "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1012s_1.png",
       "bytes": 36829,
       "sha256": "9f55a607f6dd809b52aae3d5a43bc8b2baf0e310bd5f8c4a7f37f2fb451b20e7",
-      "asset_status": "imported",
+      "asset_status": "already_present_identical",
       "library_status": "imported",
       "classification": "overworld_character_candidate",
       "form_mapping": "unconfirmed"
@@ -942,7 +942,7 @@
       "library_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/1012_1.png",
       "bytes": 16253,
       "sha256": "5b2067766558484f307b3a0fe8e1c972efc166ebf245bf17209ef97a70e680cf",
-      "asset_status": "imported",
+      "asset_status": "already_present_identical",
       "library_status": "imported",
       "classification": "overworld_character_candidate",
       "form_mapping": "unconfirmed"
