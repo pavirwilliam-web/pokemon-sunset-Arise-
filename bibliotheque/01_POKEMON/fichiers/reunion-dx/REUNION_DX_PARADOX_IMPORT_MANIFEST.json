@@ -17,11 +17,11 @@
     "IRONASSAULT",
     "IRONSNIPER"
   ],
-  "file_count": 70,
+  "file_count": 86,
   "counts": {
-    "battle": 40,
-    "icons": 9,
-    "followers": 18,
+    "battle": 53,
+    "icons": 10,
+    "followers": 20,
     "character_sprites": 3
   },
   "files": [
@@ -514,6 +514,131 @@
       "sha": "9e70c7b32e4880374dc29f4c8311f2ddcf43c8ae",
       "size_bytes": 2995,
       "category": "pc_icon"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONFAREWELL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/IRONFAREWELL.png",
+      "sha": "8239327c94b610120736bb5ad5dd20b96ad41235",
+      "size_bytes": 7516,
+      "category": "overworld_follower_shiny"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/IRONFAREWELL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/IRONFAREWELL.png",
+      "sha": "49b315ae603c828927d238f7a21f09e40067e222",
+      "size_bytes": 7318,
+      "category": "overworld_follower"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONFAREWELL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONFAREWELL.png",
+      "sha": "b30cac6a3a64774bdf8d8d969601b81d10e79e73",
+      "size_bytes": 15261,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONFAREWELL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/IRONFAREWELL.png",
+      "sha": "9559a7ce5c4ab6fc98315216549a933db3a82d87",
+      "size_bytes": 12373,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BOBINEDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BOBINEDEFER.png",
+      "sha": "0e9395ae938050ddf27857fce5d2827fa7461aeb",
+      "size_bytes": 8927,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CLONEDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CLONEDEFER.png",
+      "sha": "41842ec75de0ab87b821c9e49a0dd922fd6fc582",
+      "size_bytes": 28096,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/COUVETERREUR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/COUVETERREUR.png",
+      "sha": "2128e64870b7426bef50cd5744bdca20417b1ec2",
+      "size_bytes": 31850,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CRACHETOXINE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CRACHETOXINE.png",
+      "sha": "39a5e8c3a1fcb525d90714ea4a96fa9f9628bddd",
+      "size_bytes": 28576,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CROQUEVIE.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CROQUEVIE.png",
+      "sha": "1d9d2c1e22e9eb7e72cbb3690645d686d304a7b2",
+      "size_bytes": 17550,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DENTDEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DENTDEFER.png",
+      "sha": "1086180e6e06db999987289383d74e78a2509d0d",
+      "size_bytes": 14822,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ECHODEFER.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ECHODEFER.png",
+      "sha": "39318f769524f37077523153e8a9b36dae1215af",
+      "size_bytes": 27668,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/EXPX24.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/EXPX24.png",
+      "sha": "65a97d467605fe7759679ffc6c47897fd75f65f9",
+      "size_bytes": 33010,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONFAREWELL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONFAREWELL.png",
+      "sha": "ac475012af07d39408d653f97a3e4faaec56be5d",
+      "size_bytes": 20523,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RONGEFUREUR.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/RONGEFUREUR.png",
+      "sha": "72e9b1b55585c40f69adcd18b655523d4a739666",
+      "size_bytes": 15128,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONFAREWELL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/IRONFAREWELL.png",
+      "sha": "75aef6aec0a0d53c1b76c85e41c6147413433944",
+      "size_bytes": 17503,
+      "category": "battle"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONFAREWELL.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/IRONFAREWELL.png",
+      "sha": "62ef756d763967352305b43c8e38b397229a653b",
+      "size_bytes": 5157,
+      "category": "pc_icon"
     }
-  ]
+  ],
+  "additional_original_species": [
+    "IRONFAREWELL",
+    "CLONEDEFER",
+    "COUVETERREUR",
+    "CROQUEVIE",
+    "ECHODEFER",
+    "BOBINEDEFER",
+    "CRACHETOXINE",
+    "RONGEFUREUR",
+    "DENTDEFER",
+    "EXPX24"
+  ],
+  "notes": "Les espèces additionnelles sont des entrées personnalisées distinctes du lot des 11 candidates Paradoxe. Leur classification exacte (forme, évolution, crossover ou autre création) reste à établir à partir des champs complets de species.dat et pokemon.ebdx."
 }

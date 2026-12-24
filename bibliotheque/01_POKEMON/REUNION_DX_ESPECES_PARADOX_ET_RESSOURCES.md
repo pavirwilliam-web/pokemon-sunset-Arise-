@@ -103,3 +103,20 @@ Cette opération est un rangement dans la bibliothèque centrale. Les fichiers o
 ## État de validation
 
 Ce rapport établit la présence physique des fichiers et les classifications textuelles repérées dans les données sources. Il ne certifie pas encore la conformité visuelle, le bon fonctionnement en jeu, la complétude des animations, les évolutions, ni les autorisations de réutilisation. Les originaux Re:Union DX sont conservés sans modification.
+
+
+## Lot complémentaire — autres entrées personnalisées
+
+L'examen des noms internes de `species.dat` et de l'arbre graphique de Re:Union DX a également repéré dix entrées personnalisées hors du lot des 11 candidates Paradoxe :
+
+`IRONFAREWELL`, `CLONEDEFER`, `COUVETERREUR`, `CROQUEVIE`, `ECHODEFER`, `BOBINEDEFER`, `CRACHETOXINE`, `RONGEFUREUR`, `DENTDEFER` et `EXPX24`.
+
+Leur classification précise (nouvelle espèce, forme originale, évolution, personnage/crossover ou autre entrée technique) reste à confirmer par décodage des champs de données. Elles sont donc gardées comme **candidates personnalisées**, sans les fusionner avec les 11 candidates Paradoxe.
+
+### Ressources physiques repérées pour ce lot
+
+- `IRONFAREWELL` : face/dos normal, face/dos shiny, icône PC normale et suiveur normal/shiny (7 fichiers).
+- Les neuf autres entrées ont chacune un battler de face normal seulement (9 fichiers au total).
+- Aucun dos, shiny, icône PC ou suiveur n'a été repéré pour ces neuf entrées dans les chemins inspectés.
+
+**16 fichiers complémentaires** ont été copiés à l'identique dans la bibliothèque centrale, à côté du lot Paradoxe. Le manifeste de copie est étendu de 70 à 86 fichiers. Cette copie reste un rangement documentaire : aucune ressource n'est intégrée au moteur.
