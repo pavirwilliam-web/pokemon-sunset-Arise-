@@ -15,7 +15,17 @@
     "pokemon_z_species_with_evolution_origin": 16,
     "pokemon_z_species_with_multiple_declared_forms": 2,
     "reunion_paradox_with_missing_categories": 11,
-    "pokemon_z_species_with_evolution_origin": 16
+    "pokemon_z_full_battle_sets": 16,
+    "pokemon_z_pc_icon_normal": 17,
+    "pokemon_z_pc_icon_shiny": 14,
+    "pokemon_z_footprints": 0,
+    "pokemon_z_overworld_species": 0,
+    "reunion_paradox_full_battle_sets": 9,
+    "reunion_paradox_pc_icon_normal": 9,
+    "reunion_paradox_pc_icon_shiny": 0,
+    "reunion_paradox_overworld_species": 9,
+    "reunion_paradox_verified_asset_files": 70,
+    "reunion_paradox_total_asset_files": 70
   },
   "source_reports": [
     "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json",

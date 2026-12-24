@@ -6,7 +6,6 @@
 - Les ressources manquantes restent signalées ; aucune image n'est fabriquée.
 
 - Pokémon originaux Pokémon Z : **17**
-- Parmi eux, **16** ont une évolution entrante depuis un Pokémon officiel ; **17 relations** sont déclarées (Constellar a deux origines).
 - Pokémon Paradoxe ReUnion : **11**
 - Total des espèces personnalisées listées : **28**
 
@@ -73,10 +72,11 @@
 ## À traiter ensuite
 
 - Soundow, Gourmaus et Sudrasil n’ont pas d’icône PC shiny dans le pack indexé ; rechercher dans les autres sources autorisées.
-- Les relations d’évolution entrantes sont reprises du champ `custom_species_evolution_incoming` du PBS index Pokémon Z.
+- Les relations d’évolution entrantes sont reprises du champ custom_species_evolution_incoming du PBS index Pokémon Z.
 - Cherrilier et Gourmaus déclarent chacun deux formes ; les battlers actuellement indexés ne fournissent qu’une série par espèce, à examiner avant toute réutilisation entre formes.
 - Sudrasil nécessite ses deux battlers shiny.
 - Les 17 espèces Pokémon Z ont encore leurs empreintes et sprites overworld à rechercher dans les archives et packs compatibles.
+- Cherrilier et Gourmaus ont plusieurs formes PBS : vérifier que chaque forme possède sa propre série de sprites ou une règle de réutilisation.
 - Les créations Paradoxe ReUnion sans icône PC shiny ou sans overworld doivent être complétées à partir de ressources autorisées, si elles existent.
 - Les chaînes d'évolution déclarées par les sources doivent être conservées ; aucune nouvelle relation n'est inventée.
 
