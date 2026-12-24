@@ -19,3 +19,15 @@ Emplacement réservé aux ressources de cette catégorie. Déposer uniquement le
 - Complément : famille `Crystal_park_water*`, eau violette/bleutée avec reflets lumineux et variantes nocturnes. À classer comme eau magique de zone cristalline, pas comme eau naturelle de l'océan.
 
 Ces éléments sont des réserves de bibliothèque, pas des décisions d'ajout à l'île principale.
+
+
+## Réserve forestière supplémentaire — Analog Studios fantasy_ v2.0 (CC0)
+
+- Source : `assets/tilesets/environment/candidates/cc0/analog-studios-fantasy-v2/`.
+- Provenance : `PROVENANCE.md` consigne l'auteur Kevin's Mom's House / Analog Studios, le pack original Fantasy_ et la licence **CC0 1.0 Universal**.
+- Famille forêt : `forest_.png`, `forestPath_.png`, ressources, clôtures/murs, fontaine, ponts horizontaux/verticaux et planches d'animation de pont.
+- Inspection visuelle : `forest_.png` et les transitions forêt-marais confirment une famille modulaire de terrain et de raccords. Les planches complémentaires sont présentes dans la source, mais les objets individuels et leur compatibilité esthétique doivent encore être contrôlés à grande échelle.
+- La famille comprend également taïga et toundra, ainsi que des planches de transition entre plusieurs environnements. Ces catégories restent des réserves séparées : elles ne remplacent pas les cinq biomes principaux et ne doivent pas être fusionnées avec les ressources forestières déjà recensées.
+- Grille source : 16×16 pixels ; structures multi-cases possibles ; animations de pont séparées des ponts statiques.
+
+**Statut :** réserve forestière CC0 documentée, compatibilité visuelle avec la direction artistique Pokémon Sunset Arise non validée. Ne pas intégrer automatiquement aux cartes.
