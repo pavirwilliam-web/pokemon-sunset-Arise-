@@ -6,7 +6,7 @@ Ce catalogue rapproche les espèces inédites de Pokémon Z et les créations re
 
 ## Pokémon Z — 17 espèces originales confirmées par le PBS
 
-Le workflow d'indexation Pokémon Z compare les 1 018 entrées PBS à la référence officielle et retient 17 espèces originales. Les 70 battlers sont présents dans la bibliothèque centrale, lisibles **70/70** et identiques à la source **70/70**. Les 33 icônes PC (17 normales + 14 shiny + 2 variantes Constellar) sont également copiées et vérifiées.
+Le workflow d'indexation Pokémon Z compare les 1 018 entrées PBS à la référence officielle et retient 17 espèces originales. Les 70 battlers sont présents dans la bibliothèque centrale, lisibles **70/70** et identiques à la source **70/70**. Les 33 icônes PC (17 normales + 14 shiny + 2 variantes Constellar) sont copiées, lisibles **33/33** et identiques à leur source **33/33**.
 
 - 899 — Cefireon (CEFIREON)
 - 900 — Maidible (MAIDIBLE)
