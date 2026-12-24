@@ -46,3 +46,17 @@ Ces créations restent séparées des 1 025 espèces officielles. Gigamax est ex
 - [Formes alternatives](formes_alternatives/README.md) — relevés initiaux des variantes officielles.
 - [Méga-Évolution](mega_evolution/README.md) — index relié à la couverture de 93 entrées / 96 formes visuelles et aux ressources EBDX.
 - [Primo-Résurgence](primo_resurgence/README.md) — icônes PC de Groudon Primo et Kyogre Primo confirmées ; sprites de combat et animations encore à rechercher.
+
+## Compléments de sprites et icônes Pokémon — 24 décembre 2026
+
+Les ressources suivantes ont été ajoutées à la bibliothèque en réutilisant leurs arbres Git source exacts :
+
+- **6 352 GIF Pokémon Showdown** dans `fichiers/showdown/` (6 075 blobs uniques, les chemins de formes/variantes sont conservés).
+- **2 710 icônes Pokémon PokéSprite Gen 8** dans `fichiers/box/pokesprite/gen8/`.
+- **96 icônes Mega EBDX** dans `fichiers/box/mega/ebdx/`.
+- Le fichier `CREDITS.md` manquant du pack GameDataPacks Gen 9 a été ajouté ; les **3 160 autres fichiers** du pack étaient déjà présents.
+- Les deux candidats Bagon Re:Union DX du dossier `box/candidates` étaient déjà représentés et n'ont pas été dupliqués.
+
+Total ajouté : **9 159 fichiers** (6 352 GIF + 2 710 PNG + 96 PNG + 1 fichier de crédits). Les arbres Git de destination sont identiques aux arbres source. Détail : [POKEMON_SHOWDOWN_BOX_GRAPHICS_IMPORT_MANIFEST.json](POKEMON_SHOWDOWN_BOX_GRAPHICS_IMPORT_MANIFEST.json).
+
+Ces ressources sont récupérées et rangées ; leur sélection finale, association par espèce/forme, contrôle visuel et intégration au futur moteur restent distincts.
