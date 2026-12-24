@@ -19,3 +19,12 @@ Un ensemble de montagne extérieure avec falaises, pentes, sommets, sentiers et 
 
 ## Statut
 Les rochers et gravillons sont confirmés comme décorations polyvalentes. Le biome montagneux reste incomplet.
+
+
+## Décor d'altitude complémentaire — pack overworld Gen 4
+
+Source : `assets/characters/overworld/ds/source-packs/gen4-purplezaffre/Ultimate Gen 4 Overworlds Pack/Animations & Others/introMountain.png`.
+
+Inspection visuelle : panorama pixel-art montrant un grand sommet rocheux central, des reliefs/forêts lointains, un plan d'eau au premier plan et un ciel violet dramatique.
+
+**Classement :** arrière-plan/panorama de montagne confirmé, utile comme référence d'ambiance ou de décor lointain. Ce n'est pas un tileset jouable : il ne fournit pas à lui seul les falaises, pentes, sentiers et collisions nécessaires à une carte extérieure. Le manque d'un véritable tileset de montagne praticable reste donc ouvert.
