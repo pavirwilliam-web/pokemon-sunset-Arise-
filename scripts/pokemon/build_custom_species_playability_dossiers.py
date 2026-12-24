@@ -108,15 +108,17 @@ for name in Z_NAMES:
 
 # Re:Union: Ruby Marshal dumps are decoded to plain JSON objects by the existing safe decoder.
 decoded={}
-for fn in ["species.dat","moves.dat","abilities.dat","types.dat","pokemon.ebdx","messages_french.dat_game.dat"]:
+for fn in ["species.dat","moves.dat","abilities.dat","types.dat","pokemon.ebdx","messages_french.dat_game.dat","items.dat"]:
     decoded[fn]=load(fn+".json")
 species_nodes=classes(decoded["species.dat"],"GameData::Species")
 move_nodes=classes(decoded["moves.dat"],"GameData::Move")
 ability_nodes=classes(decoded["abilities.dat"],"GameData::Ability")
 type_nodes=classes(decoded["types.dat"],"GameData::Type")
+item_nodes=classes(decoded["items.dat"],"GameData::Item")
 move_by_key={str(attrs(o).get("id") or attrs(o).get("real_name") or ""):attrs(o) for o,_ in move_nodes}
 ability_by_key={str(attrs(o).get("id") or attrs(o).get("real_name") or ""):attrs(o) for o,_ in ability_nodes}
 type_by_key={str(attrs(o).get("id") or attrs(o).get("real_name") or ""):attrs(o) for o,_ in type_nodes}
+item_records=[{"path":p,"attributes":attrs(o)} for o,p in item_nodes]
 def index_by_base(nodes):
     result={}
     for obj,path in nodes:
@@ -139,16 +141,27 @@ for name in PARADOX_NAMES:
     related_moves=[]
     for k,v in learnset.items():
         for token in (v if isinstance(v,list) else []):
-            if isinstance(token,(list,tuple)) and token:
-                mk=str(token[-1])
-                related_moves.append({"source_field":k,"entry":token,"definition":move_by_key.get(mk) or move_by_key.get(norm(mk))})
+            mk=str(token[-1]) if isinstance(token,(list,tuple)) and token else str(token)
+            if mk:
+                related_moves.append({"source_field":k,"entry":token,"move":mk,"definition":move_by_key.get(mk) or move_by_key.get(norm(mk))})
+    tutor_keys=set(a.get("tutor_moves") or [])
+    tm_items=[]
+    for item in item_records:
+        ia=item["attributes"]
+        item_id=str(ia.get("id") or "")
+        item_name=str(ia.get("real_name") or "")
+        move_id=str(ia.get("move") or ia.get("move_id") or ia.get("machine_move") or "")
+        if move_id and move_id in tutor_keys and (re.search(r"\\bTM\\s*0*\\d+",item_id+" "+item_name,re.I) or "MACHINE" in (item_id+" "+item_name).upper()):
+            tm_items.append({"item_id":item_id,"name":item_name,"move":move_id,"source_path":item["path"]})
+    level_keys=sorted({str(x[-1]) for x in (a.get("moves") or []) if isinstance(x,(list,tuple)) and x})
+    custom_move_candidates=[{"move":k,"definition":move_by_key.get(k) or move_by_key.get(norm(k))} for k in level_keys if not move_by_key.get(k) and not move_by_key.get(norm(k))]
     reunion.append({
       "internal_name":name,"display_name":a.get("real_name"),"source":"Re:Union DX species.dat / moves.dat / abilities.dat / types.dat / pokemon.ebdx",
       "source_record_path":chosen["path"] if chosen else None,
       "types":a.get("types"),"base_stats":a.get("base_stats") or a.get("baseStats") or a.get("stats"),
       "abilities":[{"id":x,"definition":ability_by_key.get(str(x)) or ability_by_key.get(norm(x))} for x in ab_keys],
       "evolutions":a.get("evolutions"),"forms":[{"form":x["attributes"].get("form"),"form_id":x["attributes"].get("id"),"form_name":x["attributes"].get("real_form_name")} for x in records],
-      "pokedex_entry":a.get("real_pokedex_entry"),"learnset_fields":learnset,"resolved_move_references":related_moves,
+      "pokedex_entry":a.get("real_pokedex_entry"),"learnset_fields":learnset,"resolved_move_references":related_moves,"custom_move_candidates":custom_move_candidates,"machine_compatibility_items":tm_items,
       "ebdx_records":ebdx_index.get(name,[]),
       "raw_species_attributes":a,
       "coverage":{
@@ -158,7 +171,7 @@ for name in PARADOX_NAMES:
         "abilities":"extracted" if ab_keys else "missing",
         "learnset":"extracted" if learnset else "requires_field_mapping",
         "signature_move_effects":"requires_move_script_validation",
-        "tm_compatibility":"requires_field_mapping"
+        "tm_compatibility":"item_move_mapping_extracted" if tm_items else "tutor_moves_preserved; CT_item_mapping_pending"
       }
     })
 payload={
