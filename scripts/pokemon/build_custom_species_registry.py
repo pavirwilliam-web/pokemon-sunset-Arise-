@@ -40,7 +40,7 @@ for s in z["original_exclusive_species"]:
       "pokemon_z_id":s.get("pokemon_z_id"),
       "forms_declared":s.get("form_names",[]),
       "evolution_data":pbs.get("Evolutions",""),
-      "evolves_from":[],
+      "evolves_from":z.get("custom_species_evolution_incoming",{}).get(s["internal_name"],[]),
       "battle_sprites":s.get("battler_coverage",{}),
       "battle_files":[{"source":x["source_path"],"library":x["library_copy_path"],"sha256":x["sha256"],"copy_status":x["library_copy_status"]} for x in s.get("battler_assets",[])],
       "pc_icons":s.get("pc_icon_coverage",{}),
@@ -121,6 +121,8 @@ summary={
    "reunion_paradox_species":sum(x["source_game"]=="Pokemon ReUnion DX" for x in registry),
    "total_custom_species":len(registry),
    "pokemon_z_species_with_missing_battle_sprites":sum(bool(x.get("missing_battle_categories")) for x in registry if x["source_game"]=="Pokemon Z"),
+   "pokemon_z_evolution_relationships":sum(len(x.get("evolves_from",[])) for x in registry if x["source_game"]=="Pokemon Z"),
+   "pokemon_z_species_with_multiple_declared_forms":sum(bool(x.get("forms_declared")) for x in registry if x["source_game"]=="Pokemon Z"),
    "reunion_paradox_with_missing_categories":sum(bool(x.get("missing_categories")) for x in registry if x["source_game"]=="Pokemon ReUnion DX")
  },
  "source_reports":[str(POKEZ),str(REUNION),str(REUNION_MANIFEST),str(POKEZ_ICON_MANIFEST)],
@@ -138,6 +140,17 @@ lines=[
  f"- Pokémon originaux Pokémon Z : **{summary['counts']['pokemon_z_original_species']}**",
  f"- Pokémon Paradoxe ReUnion : **{summary['counts']['reunion_paradox_species']}**",
  f"- Total des espèces personnalisées listées : **{summary['counts']['total_custom_species']}**",
+ "",
+ "## Origine évolutive des créations Pokémon Z",
+ "",
+ "| Nouvelle espèce | Pokémon d’origine | Méthode | Paramètre |",
+ "|---|---|---|---|"
+]
+for x in registry:
+ if x["source_game"]!="Pokemon Z": continue
+ for e in x.get("evolves_from",[]):
+  lines.append("| "+" | ".join([x["display_name"],e.get("from_display_name",""),e.get("method",""),e.get("parameter","")])+" |")
+lines += [
  "",
  "## Couverture des espèces Pokémon Z",
  "",
@@ -165,7 +178,9 @@ lines += [
  "",
  "## À traiter ensuite",
  "",
- "- Les trois espèces Pokémon Z dont l'icône PC shiny est absente doivent être recherchées dans les autres sources autorisées.",
+ "- Soundow, Gourmaus et Sudrasil n’ont pas d’icône PC shiny dans le pack indexé ; rechercher dans les autres sources autorisées.",
+ "- Les relations d’évolution entrantes sont reprises du champ custom_species_evolution_incoming du PBS index Pokémon Z.",
+ "- Cherrilier et Gourmaus déclarent chacun deux formes ; les battlers actuellement indexés ne fournissent qu’une série par espèce, à examiner avant toute réutilisation entre formes.",
  "- Sudrasil nécessite ses deux battlers shiny.",
  "- Les 17 espèces Pokémon Z ont encore leurs empreintes et sprites overworld à rechercher dans les archives et packs compatibles.",
  "- Cherrilier et Gourmaus ont plusieurs formes PBS : vérifier que chaque forme possède sa propre série de sprites ou une règle de réutilisation.",
