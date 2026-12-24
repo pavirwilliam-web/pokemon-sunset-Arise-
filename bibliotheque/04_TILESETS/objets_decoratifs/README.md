@@ -97,3 +97,19 @@ Sources dans `assets/characters/overworld/ds/source-packs/gen5-purplezaffre/Ulti
 - `Object_Boulder_Unused.png` : rocher rond répété en plusieurs états. Obstacle/rocher générique ; le nom indique en outre qu'il est marqué unused dans le pack source. À garder en réserve, pas en décor actif confirmé.
 
 **Distinction importante :** ces planches contiennent quelques décors réutilisables, mais beaucoup d'objets sont des éléments de gameplay (obstacles, objets ramassables, signalétique). Ne pas les verser automatiquement dans les cinq dossiers de biomes.
+
+
+## Planches d'objets complémentaires — overworld Gen 4 (HGSS/DP)
+
+Sources : `assets/characters/overworld/ds/source-packs/gen4-purplezaffre/Ultimate Gen 4 Overworlds Pack/All Official Overworlds/`.
+
+Inspection visuelle des planches :
+- `Object_Various2.png` : statues en plusieurs variantes, barrières, portail/objet lumineux, petits objets et personnages/éléments divers. Classement principalement monuments, objets interactifs et décor construit ; pas de végétation de biome.
+- `Object_Various3.png` : drapeau et coffre/boîte. Objets de décor construit ou interaction, sans affectation à un biome naturel.
+- `Object_Statue.png` : grande statue répétée en plusieurs directions/états. Décor monumental/ruine ou site construit.
+- `Object_RockSmash.png` et `Object_RockSmash_Beta.png` : petits rochers destructibles en plusieurs états/variantes. Obstacle de gameplay, à distinguer des rochers décoratifs fixes.
+- `Object_Cut_Beta.png` : arbre compact en plusieurs états, obstacle végétal à couper. Variante beta, non retenue comme arbre décoratif de biome.
+- `Object_Ice1.png` et `Object_Ice2.png` : blocs de glace bleutés répétés en états/variantes. Décor ou obstacle de glace, utilisable en environnement enneigé ou grotte glacée, mais pas un arbre enneigé.
+- `Object_Snowball.png` : boule de neige en plusieurs états. Objet de décor/interactions hivernales.
+
+Ces planches apportent des objets construits et des obstacles de gameplay, ainsi que des éléments de glace/neige. Elles ne fournissent pas de nouvelles familles confirmées de végétation tropicale, cactus ou arbres automnaux.
