@@ -742,3 +742,20 @@ Kit cohérent de port/quais de pêche, pontons, petites embarcations pilotables,
 - `Crystal_park_water_A.png` : eau violette à reflets/cristaux ; classée réserve magique/cristalline, pas mer naturelle.
 
 Le contrôle de nommage des 166 Tilesets Re:Union DX à la racine a aussi repéré `Harbour interior.png`, mais aucun nom évident de dock/quai extérieur, phare, petit bateau pilotable ou récif corallien dans ce dossier. Cette recherche par nom n'est pas une preuve d'absence dans les planches aux noms génériques ou dans les sous-dossiers.
+
+
+## Découvertes complémentaires — port extérieur d'Ovare et fonds sous-marins
+
+### embarcadere.png — Re:Union DX
+Inspection visuelle directe de assets/reunion-dx/library/Graphics/Tilesets/embarcadere.png : segments de quai/ponton, bordures bleues, éléments d'amarrage, pontons en bois, barrières, caisses et équipements de port. La planche contient aussi un petit voilier et un très grand navire à plusieurs ponts en grandes sections. **C'est un candidat direct pour le port extérieur d'Ovare.** Les sprites de navires sont confirmés, mais leur pilotabilité n'est pas établie par la seule image.
+
+### Boat.png et Boat2.png
+Planches composites de grand navire/passager : ponts, coursives, rambardes, escaliers, cabines, mobilier et éléments techniques. Elles peuvent compléter l'aménagement des navires. Les aplats rouges/transparents visibles sur Boat2.png sont des zones de planche/découpe, pas des objets de décor.
+
+### Submarino.png — Pokémon Z
+Inspection visuelle directe : planche sous-marine riche avec parois et cavités rocheuses, fonds marins, petites formations minérales, végétation sous-marine, coraux colorés et éléments de ruines immergées. **Les coraux et plantes sous-marines sont confirmés visuellement.** Cette ressource rejoint le dossier aquatique, distinct du décor de plage et de l'océan de surface.
+
+### Water_Tiles_1.png, Water_Tiles_2.png, Water_Tiles_3.png
+Autotiles d'eau bleue bordée, avec trois variations de teinte de bordure. Candidats pour bassins, criques ou eaux enclavées ; ne pas les considérer automatiquement comme des autotiles d'océan ouvert.
+
+**État actualisé :** le port extérieur d'Ovare dispose maintenant d'une planche candidate explicite (embarcadere.png) et le fonds sous-marin possède une planche riche confirmée (Submarino.png). La navigation pilotable, le raccord exact des quais et les transitions de surface restent des vérifications techniques ultérieures.
