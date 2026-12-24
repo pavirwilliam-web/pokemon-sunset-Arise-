@@ -113,3 +113,17 @@ Inspection visuelle des planches :
 - `Object_Snowball.png` : boule de neige en plusieurs états. Objet de décor/interactions hivernales.
 
 Ces planches apportent des objets construits et des obstacles de gameplay, ainsi que des éléments de glace/neige. Elles ne fournissent pas de nouvelles familles confirmées de végétation tropicale, cactus ou arbres automnaux.
+
+
+## Vérification complémentaire — variantes Characters (24/12/2026)
+
+Inspection directe des PNG dans `assets/reunion-dx/library/Graphics/Characters/` :
+- `Object tree 1.png` : planche de petits arbres feuillus verts, avec plusieurs variantes/états et éléments végétaux bas. Décoration générique ; aucune caractéristique tropicale ou automnale suffisamment distinctive.
+- `Object tree 2.png` : planche de conifères verts répétés. Candidat polyvalent pour montagne/tempéré ; les arbres ne portent pas de neige visible, donc ne pas les classer comme arbres enneigés.
+- `Object rock.png` : rochers et petits amas de pierres en plusieurs variantes. Décoration rocheuse générique, montagne/grotte.
+- `Object boulder.png` : gros blocs rocheux ronds répétés. Décoration ou obstacle rocheux générique ; ne prouve pas un décor de falaise.
+- `Water-Tree (1).png` : quatre variantes d'un arbre/îlot entouré d'eau, visuellement dans la même famille que `Water-Tree.png`. Thème aquatique/littoral. Ne pas conclure à un doublon exact sans comparaison binaire/pixel.
+- `Object raid den.png` : anneaux de pierres avec colonnes d'énergie de plusieurs couleurs ; objet spécial/antre, pas une décoration naturelle.
+
+### Limite de comptage
+L'API de contenu GitHub renvoie 996 fichiers directement dans le dossier `Graphics/Characters/`. Le total récursif de 4 230/4 234 mentionné lors de précédentes extractions concerne une portée différente ou une méthode de comptage non réconciliée. Ces valeurs ne doivent pas être présentées comme un total vérifié unique. Le décompte récursif reste à refaire par sous-dossier.
