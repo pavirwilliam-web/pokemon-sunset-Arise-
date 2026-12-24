@@ -288,3 +288,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 150 | Escena | 12 | `InteriorZ4.png` |
 
 **Vérification complémentaire des IDs :** la table `Tilesets.rxdata` confirme l'ID 12 = `InteriorZ4.png` et l'ID 13 = `ExteriorPrimavera2.png`. Les noms de cartes sont reproduits tels qu'extraits de `MapInfos.rxdata`, y compris les séquences d'encodage altérées déjà présentes dans la source.
+
+
+## Extension du relevé — cartes 151 à 170
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 151 | BastiÃ³n PokÃ©mon | 1 | `ExteriorPrimavera.png` |
+| 152 | Escena 4 | 14 | `ExteriorPrimavera3.png` |
+| 153 | Laboratorio Flare | 2 | `InteriorZ1.png` |
+| 154 | El Arma Definitiva | 2 | `InteriorZ1.png` |
+| 155 | Casa | 13 | `ExteriorPrimavera2.png` |
+| 156 | GambÃ³n Rouge | 13 | `ExteriorPrimavera2.png` |
+| 157 | FÃ¡brica de PokÃ©ball | 13 | `ExteriorPrimavera2.png` |
+| 158 | Lugar Misterioso | 2 | `InteriorZ1.png` |
+| 159 | BastiÃ³n PokÃ©mon | 13 | `ExteriorPrimavera2.png` |
+| 160 | BastiÃ³n PokÃ©mon | 14 | `ExteriorPrimavera3.png` |
+| 161 | Palacio Luminalia | 14 | `ExteriorPrimavera3.png` |
+| 162 | Escena | 14 | `ExteriorPrimavera3.png` |
+| 163 | Casa | 14 | `ExteriorPrimavera3.png` |
+| 164 | BastiÃ³n PokÃ©mon | 2 | `InteriorZ1.png` |
+| 165 | Escena 1 | 5 | `ExteriorVerano.png` |
+| 166 | FÃ¡brica de PokÃ©ball | 13 | `ExteriorPrimavera2.png` |
+| 167 | Biblioteca Yantra | 13 | `ExteriorPrimavera2.png` |
+| 168 | Chateau Lanto | 15 | `Intro.png` |
+| 169 | Palacio Luminalia | 13 | `ExteriorPrimavera2.png` |
+| 170 | Escena Final | 15 | `Intro.png` |
+
+**Vérification des atlas :** les IDs 14 et 15 correspondent respectivement à `ExteriorPrimavera3.png` et `Intro.png` dans `Tilesets.rxdata`. Tous les fichiers `Map151.rxdata` à `Map170.rxdata` ont livré un champ `@tileset_id` interprétable par le lecteur statique. Les noms sont conservés tels que lus dans `MapInfos.rxdata`, y compris l'encodage altéré de certains caractères.
