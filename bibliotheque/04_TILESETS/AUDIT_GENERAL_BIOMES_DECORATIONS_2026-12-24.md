@@ -1032,3 +1032,8 @@ Les cartes 151–170 ont toutes livré un champ `@tileset_id` interprétable. Le
 ### Extension des correspondances — cartes 171 à 190
 
 Les cartes 171–190 ont toutes livré un champ `@tileset_id` lisible. Le lot confirme l'ID 16 (`InteriorZ5.png`) sur les cartes 172, 182–188 et 190, ainsi que l'ID 17 (`ExteriorPrimavera4.png`) sur la carte 189. L'ID 15 (`Intro.png`) est utilisé sur la carte 171. Les associations et noms de cartes sont détaillés dans le référentiel Pokémon Z.
+
+
+### Extension des correspondances — cartes 191 à 210
+
+Le lot 191–210 est intégralement lisible au niveau du champ `@tileset_id`. Il ajoute l'ID 18 (`InteriorZMalvo.png`), utilisé par les cartes 207–209. Le lot présente aussi des associations inattendues à conserver telles quelles : les cartes 198–201 (`Molino Fresco`, `Gran Hotel Luminalia`, `Academia Novarte`, `Carruaje 2`) pointent vers l'ID 3 (`Cueva1.png`), tandis que la carte 210 (`Bosque Errante`) pointe vers l'ID 2 (`InteriorZ1.png`). Ces correspondances décrivent les références des données, pas une validation visuelle de leur adéquation.
