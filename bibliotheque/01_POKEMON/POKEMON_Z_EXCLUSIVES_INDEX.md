@@ -53,7 +53,7 @@ Six slots jouables A–F sont déclarés dans metadata.txt. Les fichiers référ
 ## Points de complétude
 
 - Cherrilier et Gourmaus déclarent chacun deux formes PBS, mais une seule série de battlers est actuellement identifiée pour chacun ; confirmer si les fichiers couvrent les deux formes ou s'il manque une variante.
-- Constellar possède des variantes de fichiers suffixées _1 dont la signification n'est pas documentée.
+- Constellar possède deux séries complètes de quatre battlers ; l'inspection visuelle confirme que la série suffixée _1 présente un dessin distinct, et non une simple copie. Le PBS consulté ne nomme toutefois pas cette variante et ne permet pas de la classer comme forme alternative ou Méga.
 - Sudrasil ne possède actuellement que les battlers front/dos normaux ; les deux variantes shiny sont absentes du lot importé.
 - Les espèces officielles, dont Nidoran femelle/mâle et les espèces officielles de Paldea, sont exclues de cet index.
 - Missingno reste une ressource auxiliaire et n'est pas déclaré comme espèce originale.
