@@ -1,7 +1,7 @@
 {
   "purpose": "Copies physiques des ressources intégrées. Les originaux assets/ restent canoniques. Les ressources Royal de combat exclues sont archivées et explicitement classées.",
   "mapping_version": 3,
-  "copied_file_count": 32911,
+  "copied_file_count": 32917,
   "missing_source_roots": [
     "assets/reunion-dx/staging/02_PERSONNAGES_PNJ",
     "assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS"
@@ -72973,6 +72973,48 @@
       "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/cc0/analog-studios-forest-village-v2/tableObjects_.png",
       "size_bytes": 5334,
       "sha256": "c9eceea2e3634e067f72e34b14762cf68fca3aebc30197e2a4b2d0b79ed46ed9",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/desert-antique/PokemonEgyptAutoTile-1.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/desert-antique/PokemonEgyptAutoTile-1.png",
+      "size_bytes": 908,
+      "sha256": "a53720d9dc373ac769d52f26359681e27b0a7d6c965692370548594d06208115",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/desert-antique/PokemonEgyptAutoTile-2.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/desert-antique/PokemonEgyptAutoTile-2.png",
+      "size_bytes": 907,
+      "sha256": "d35070ba129ccccfe786879ef88f3f965e25ae45f03cebde37de2621175d5701",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/desert-antique/PokemonEgyptAutoTile-3.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/desert-antique/PokemonEgyptAutoTile-3.png",
+      "size_bytes": 519,
+      "sha256": "6b649ed71fd3407dae86ed1373e97404814c81f2ac79bc4e51dc10f27081d68a",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/forest-panorama/trees001.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/forest-panorama/trees001.png",
+      "size_bytes": 319819,
+      "sha256": "09bb86ce2dd0b14357d032123394a145eb6e61956021d6894a06d3c86716849b",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/forest-panorama/trees002.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/forest-panorama/trees002.png",
+      "size_bytes": 319968,
+      "sha256": "8ceef845c3e6dcc311f0ef798ed70df9bea54d9fb7c05f6d09374cf66ff5dfe1",
+      "classification": "standard"
+    },
+    {
+      "source": "assets/tilesets/environment/candidates/forest-panorama/trees003.png",
+      "library_path": "bibliotheque/04_TILESETS/fichiers/environment/candidates/forest-panorama/trees003.png",
+      "size_bytes": 217412,
+      "sha256": "ad0179ed97abdd0d443508e018a88d3ee79145742e99d4acbdaba95d85ff70ee",
       "classification": "standard"
     },
     {

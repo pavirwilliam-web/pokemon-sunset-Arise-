@@ -2,7 +2,7 @@
 
 Audit comparant chaque entrée de INVENTAIRE_COPIES_PHYSIQUES.json à son fichier source et à sa copie physique. Les empreintes SHA-256 sont recalculées.
 
-- Entrées examinées : **32911**
+- Entrées examinées : **32917**
 - Sources absentes : **0**
 - Copies bibliothèque absentes : **0**
 - Écarts de taille ou SHA-256 : **0**
@@ -19,7 +19,7 @@ Audit comparant chaque entrée de INVENTAIRE_COPIES_PHYSIQUES.json à son fichie
 - 01_POKEMON : **5660**
 - 02_PERSONNAGES : **3850**
 - 03_INTERFACE : **7877**
-- 04_TILESETS : **348**
+- 04_TILESETS : **354**
 - 06_OBJETS : **5788**
 - 07_AUDIO : **2565**
 - 08_EFFETS_VISUELS : **6784**

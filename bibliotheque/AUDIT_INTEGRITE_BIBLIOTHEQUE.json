@@ -1,7 +1,7 @@
 {
   "manifest_mapping_version": 3,
-  "manifest_file_count": 32911,
-  "bytes_referenced": 460721286,
+  "manifest_file_count": 32917,
+  "bytes_referenced": 461580819,
   "missing_source_roots": [
     "assets/reunion-dx/staging/02_PERSONNAGES_PNJ",
     "assets/reunion-dx/staging/04_ENVIRONNEMENT_TILESETS"
@@ -13,7 +13,7 @@
     "01_POKEMON": 5660,
     "02_PERSONNAGES": 3850,
     "03_INTERFACE": 7877,
-    "04_TILESETS": 348,
+    "04_TILESETS": 354,
     "06_OBJETS": 5788,
     "07_AUDIO": 2565,
     "08_EFFETS_VISUELS": 6784,
@@ -23,7 +23,7 @@
     "excluded_combat_environment": 32,
     "excluded_title_screen": 2,
     "interface_candidate": 1141,
-    "standard": 31736
+    "standard": 31742
   },
   "pokemon_royal": {
     "manifested_files": 1175,

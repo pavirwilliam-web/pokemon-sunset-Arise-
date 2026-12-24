@@ -2,7 +2,7 @@
 
 Les originaux restent dans assets/. Les copies sont rangées dans les rubriques correspondantes. Les ressources Royal exclues du périmètre UI (fonds, sols et plateformes de combat) sont archivées séparément et restent vérifiables.
 
-- Total de fichiers copiés : **32911**
+- Total de fichiers copiés : **32917**
 - Manifeste détaillé : [INVENTAIRE_COPIES_PHYSIQUES.json](INVENTAIRE_COPIES_PHYSIQUES.json)
 
 ## Répartition par rubrique
@@ -10,7 +10,7 @@ Les originaux restent dans assets/. Les copies sont rangées dans les rubriques 
 - 01_POKEMON : **5660** fichiers
 - 02_PERSONNAGES : **3850** fichiers
 - 03_INTERFACE : **7877** fichiers
-- 04_TILESETS : **348** fichiers
+- 04_TILESETS : **354** fichiers
 - 06_OBJETS : **5788** fichiers
 - 07_AUDIO : **2565** fichiers
 - 08_EFFETS_VISUELS : **6784** fichiers
@@ -21,7 +21,7 @@ Les originaux restent dans assets/. Les copies sont rangées dans les rubriques 
 - excluded_combat_environment : **32** fichiers
 - excluded_title_screen : **2** fichiers
 - interface_candidate : **1141** fichiers
-- standard : **31736** fichiers
+- standard : **31742** fichiers
 
 ## Sources absentes
 
