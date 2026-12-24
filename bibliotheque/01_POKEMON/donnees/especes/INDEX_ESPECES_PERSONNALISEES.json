@@ -1,0 +1,133 @@
+{
+  "title": "Index des espèces personnalisées — dossiers individuels",
+  "count": 28,
+  "pokemon_z": 17,
+  "reunion_paradoxes": 11,
+  "root": "bibliotheque/01_POKEMON/INDIVIDUELS/ESPECES_PERSONNALISEES/",
+  "files": [
+    {
+      "name": "Cefireon",
+      "folder": "cefireon"
+    },
+    {
+      "name": "Maidible",
+      "folder": "maidible"
+    },
+    {
+      "name": "Zippectre",
+      "folder": "zippectre"
+    },
+    {
+      "name": "Soundow",
+      "folder": "soundow"
+    },
+    {
+      "name": "Cherrilier",
+      "folder": "cherrilier"
+    },
+    {
+      "name": "Royaleon",
+      "folder": "royaleon"
+    },
+    {
+      "name": "Gourmaus",
+      "folder": "gourmaus"
+    },
+    {
+      "name": "Halcombate",
+      "folder": "halcombate"
+    },
+    {
+      "name": "Serdupla",
+      "folder": "serdupla"
+    },
+    {
+      "name": "Zanghoul",
+      "folder": "zanghoul"
+    },
+    {
+      "name": "Freyjynx",
+      "folder": "freyjynx"
+    },
+    {
+      "name": "Fobeto",
+      "folder": "fobeto"
+    },
+    {
+      "name": "Constellar",
+      "folder": "constellar"
+    },
+    {
+      "name": "Luvourne",
+      "folder": "luvourne"
+    },
+    {
+      "name": "Marolier",
+      "folder": "marolier"
+    },
+    {
+      "name": "Sudrasil",
+      "folder": "sudrasil"
+    },
+    {
+      "name": "Auretosk",
+      "folder": "auretosk"
+    },
+    {
+      "name": "SOUFFLEMIRACLE",
+      "folder": "soufflemiracle"
+    },
+    {
+      "name": "DANSEMIRAGE",
+      "folder": "dansemirage"
+    },
+    {
+      "name": "REGNECROC",
+      "folder": "regnecroc"
+    },
+    {
+      "name": "CROQUEVENIN",
+      "folder": "croquevenin"
+    },
+    {
+      "name": "CRETEVELOCE",
+      "folder": "creteveloce"
+    },
+    {
+      "name": "GENOMEDEFER",
+      "folder": "genomedefer"
+    },
+    {
+      "name": "FORGE",
+      "folder": "forge"
+    },
+    {
+      "name": "FAUXDEFER",
+      "folder": "fauxdefer"
+    },
+    {
+      "name": "PLASMADEFER",
+      "folder": "plasmadefer"
+    },
+    {
+      "name": "IRONASSAULT",
+      "folder": "ironassault"
+    },
+    {
+      "name": "IRONSNIPER",
+      "folder": "ironsniper"
+    }
+  ],
+  "capture_decisions": [
+    {
+      "species": "Génome-de-fer",
+      "internal_id": "GENOMEDEFER",
+      "source_capture_rate": 0,
+      "capturable_in_sunset_arise": true,
+      "capture_rate_in_sunset_arise": "à définir"
+    }
+  ],
+  "exclusions": [
+    "Gigamax"
+  ]
+}
