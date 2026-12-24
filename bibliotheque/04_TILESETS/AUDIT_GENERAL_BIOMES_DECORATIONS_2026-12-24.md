@@ -966,3 +966,10 @@ Inspection visuelle de `ExteriorVerano.png`, `ExteriorOtono.png` et `ExteriorInv
 - Hiver : décor commun avec ajouts saisonniers/spéciaux, notamment des éléments végétaux/cristallins rose-violet ; aucun bâtiment hivernal ou équipement de station de ski confirmé.
 
 Avec `Prueba.png`, `ExteriorVerano.png` est la seconde piste prioritaire pour un inventaire des silhouettes de bâtiments. Les fonctions publiques précises restent non identifiées.
+
+
+## Réconciliation du manifeste des atlas Pokémon Z — 24/12/2026
+
+Filtrage de `assets/pokemon-z/IMPORT_MANIFEST.json` sur `assets/pokemon-z/world/Tilesets/` : **49 PNG confirmés**. Répartition : 27 extérieurs saisonniers/spéciaux, 15 intérieurs `InteriorZ*`, 4 grottes `Cueva1-4`, 1 atlas sous-marin `Submarino.png` et 2 atlas spéciaux `ArmaDefinitiva.png` / `ArmaDefinitiva2.png`. Les deux derniers étaient absents du précédent résumé des familles et sont maintenant enregistrés comme réserve spéciale à inspecter, sans attribution fonctionnelle.
+
+Le manifeste indique une largeur de 256 px pour la quasi-totalité des atlas et des hauteurs pouvant dépasser 30 000 px ; `Prueba.png` mesure 256 × 10 000 px et `Submarino.png` 288 × 2 868 px. Ce sont des métadonnées du manifeste, pas une validation visuelle du contenu. Le relevé de façades de `Prueba.png` reste général : aucun nombre de bâtiments distincts ni aucune fonction de gare, hôtel, mairie, musée, laboratoire, centre de soins ou phare n'est confirmé par cette réconciliation.
