@@ -6,6 +6,7 @@ on:
       - "scripts/pokemon/search_custom_species_asset_alternatives.py"
       - "bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json"
       - "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json"
+      - "bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,6 +26,7 @@ jobs:
             scripts/pokemon/
             bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json
             bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json
+            bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json
             bibliotheque/01_POKEMON/CUSTOM_POKEMON_ALTERNATIVE_ASSET_SEARCH.json
             bibliotheque/01_POKEMON/CUSTOM_POKEMON_ALTERNATIVE_ASSET_SEARCH.md
             assets/pokemon/
