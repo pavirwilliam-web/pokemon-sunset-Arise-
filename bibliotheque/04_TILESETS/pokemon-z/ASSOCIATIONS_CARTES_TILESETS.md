@@ -624,3 +624,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 390 | Casa | 38 | À confirmer dans la table source |
 
 **Note de lecture :** les 20 fichiers Map371–Map390 ont livré un champ `@tileset_id` interprétable. Nouveaux IDs rencontrés : 37, 38 et 39. Les IDs 32 et 36 réapparaissent. Aucun nom d'atlas n'est attribué aux IDs 32 et supérieurs sans confirmation dans la table source. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`.
+
+
+## Extension du relevé — cartes 391 à 410
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 391 | Casa | 35 | À confirmer dans la table source |
+| 392 | Centro PokÃ©mon | 35 | À confirmer dans la table source |
+| 393 | Guarida Team Flare | 38 | À confirmer dans la table source |
+| 394 | BastiÃ³n PokÃ©mon | 2 | `InteriorZ1.png` |
+| 395 | Casa | 12 | `InteriorZ4.png` |
+| 396 | Vieja JugueterÃ­a | 2 | `InteriorZ1.png` |
+| 397 | Otro Lugar | 39 | À confirmer dans la table source |
+| 398 | TransiciÃ³n | 38 | À confirmer dans la table source |
+| 399 | SalÃ³n Furfrou | 2 | `InteriorZ1.png` |
+| 400 | Casa | 38 | À confirmer dans la table source |
+| 401 | Carpa | 38 | À confirmer dans la table source |
+| 402 | Ciudad Batik | 12 | `InteriorZ4.png` |
+| 403 | Restaurante Le Chonk | 38 | À confirmer dans la table source |
+| 404 | Costa Sanguina | 38 | À confirmer dans la table source |
+| 405 | Casa | 39 | À confirmer dans la table source |
+| 406 | Catedral SeÃ±orial | 2 | `InteriorZ1.png` |
+| 407 | Cueva Refulgente | 38 | À confirmer dans la table source |
+| 408 | Casa | 38 | À confirmer dans la table source |
+| 409 | Escena Liga | 39 | À confirmer dans la table source |
+| 410 | Circo Sanguino | 39 | À confirmer dans la table source |
+
+**Note de lecture :** les 20 fichiers Map391–Map410 ont livré un champ `@tileset_id` interprétable. Les IDs 2 et 12 renvoient aux atlas déjà identifiés (`InteriorZ1.png`, `InteriorZ4.png`). Les IDs 35, 38 et 39 réapparaissent; leurs noms d'atlas restent à confirmer. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`.
