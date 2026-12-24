@@ -86,3 +86,4 @@ Le contrôle direct des deux arbres Git a identifié **31 fichiers Pokémon** da
 **Ces fichiers ne sont pas encore validés comme suiveurs animés** : directions, nombre de frames, dimensions de cellule, vitesse et comportement doivent être inspectés avant de les déclarer prêts pour le jeu.
 
 - [Manifeste Characters détaillé (SHA, chemins, mapping par espèce)](../../fichiers/pokemon-z/characters/POKEMON_Z_CHARACTER_CANDIDATES_MANIFEST.json)
+**Métadonnées des 31 PNG Characters :** 20 fichiers en 256×256, 8 en 256×384, 2 en 320×320 et 1 en 256×288. Aucun ne contient de contrôles APNG ; si une animation existe, elle doit être encodée dans la feuille de sprites et son découpage n'est pas encore établi. Les copies source/bibliothèque sont toutes concordantes dans l'audit PNG.
