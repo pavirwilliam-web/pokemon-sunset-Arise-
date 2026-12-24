@@ -708,3 +708,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 450 | Torre Prisma | 41 | À confirmer dans la table source |
 
 **Note de lecture :** les 20 fichiers Map431–Map450 ont livré un champ `@tileset_id` interprétable. Les IDs 2, 3, 14 et 15 renvoient aux atlas déjà identifiés (`InteriorZ1.png`, `Cueva1.png`, `ExteriorPrimavera3.png`, `Intro.png`). Les IDs 32, 33, 36, 37, 38 et 41 restent à résoudre; aucune association n'est déduite du nom de la carte.
+
+
+## Extension du relevé — cartes 451 à 470
+
+Les noms proviennent de `MapInfos.rxdata` et les IDs du champ `@tileset_id` lu dans chaque fichier de carte. Les atlas des IDs déjà confirmés sont indiqués ; les autres restent à confirmer dans la table source.
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 451 | Almacén de Pokémon | 14 | `ExteriorPrimavera3.png` |
+| 452 | Torre Prisma | 2 | `InteriorZ1.png` |
+| 453 | Sala del Árbol Eterno | 37 | À confirmer dans la table source |
+| 454 | Escena | 37 | À confirmer dans la table source |
+| 455 | Santuario de los Reyes | 1 | `ExteriorPrimavera.png` |
+| 456 | Escena | 1 | `ExteriorPrimavera.png` |
+| 457 | Torre Prisma | 19 | `InteriorZ6.png` |
+| 458 | Pirineos de Kalos | 37 | À confirmer dans la table source |
+| 459 | Fort Leviatán | 15 | `Intro.png` |
+| 460 | Centro Pokémon | 43 | À confirmer dans la table source |
+| 461 | Bastión Pokémon | 42 | À confirmer dans la table source |
+| 462 | Ciudad Óleo | 42 | À confirmer dans la table source |
+| 463 | Palacio Luminalia | 2 | `InteriorZ1.png` |
+| 464 | Fort Leviatán | 2 | `InteriorZ1.png` |
+| 465 | Pirineos de Kalos | 40 | À confirmer dans la table source |
+| 466 | Maraña Oscura | 42 | À confirmer dans la table source |
+| 467 | Escena 1 | 42 | À confirmer dans la table source |
+| 468 | Palacio Luminalia | 31 | À confirmer dans la table source |
+| 469 | Centro Pokémon | 30 | À confirmer dans la table source |
+| 470 | Bastión Pokémon | 45 | À confirmer dans la table source |
