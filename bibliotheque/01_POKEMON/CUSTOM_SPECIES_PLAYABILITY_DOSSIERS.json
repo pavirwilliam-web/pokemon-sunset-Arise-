@@ -1516,6 +1516,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 133,
+          "from_internal_name": "EEVEE",
+          "from_display_name": "Eevee",
+          "method": "Item",
+          "parameter": "PLUMAEOLICA"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Cefireon",
@@ -4102,6 +4125,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 303,
+          "from_internal_name": "MAWILE",
+          "from_display_name": "Mawile",
+          "method": "Level",
+          "parameter": "45"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Maidible",
@@ -5761,6 +5807,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 354,
+          "from_internal_name": "BANETTE",
+          "from_display_name": "Banette",
+          "method": "Level",
+          "parameter": "40"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Zippectre",
@@ -7620,6 +7689,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 531,
+          "from_internal_name": "AUDINO",
+          "from_display_name": "Audino",
+          "method": "Level",
+          "parameter": "40"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Soundow",
@@ -9480,6 +9572,32 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 421,
+          "from_internal_name": "CHERRIM",
+          "from_display_name": "Cherrim",
+          "method": "Level",
+          "parameter": "32"
+        }
+      ],
+      "declared_forms": [
+        "Overcast Form",
+        "Sunshine Form"
+      ],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "Overcast Form,Sunshine Form",
       "source_fields": {
         "Name": "Cherrilier",
@@ -11255,6 +11373,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 133,
+          "from_internal_name": "EEVEE",
+          "from_display_name": "Eevee",
+          "method": "Item",
+          "parameter": "PELUCAREGIA"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Royaleon",
@@ -13363,6 +13504,32 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 947,
+          "from_internal_name": "MAUSHOLD",
+          "from_display_name": "Maushold",
+          "method": "Level",
+          "parameter": "38"
+        }
+      ],
+      "declared_forms": [
+        "Familia de cuatro",
+        "Familia de tres"
+      ],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "footprint": null
+      },
       "forms": "Familia de cuatro, Familia de tres",
       "source_fields": {
         "Name": "Gourmaus",
@@ -16051,6 +16218,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 701,
+          "from_internal_name": "HAWLUCHA",
+          "from_display_name": "Hawlucha",
+          "method": "Level",
+          "parameter": "55"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Halcombate",
@@ -18617,6 +18807,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 336,
+          "from_internal_name": "SEVIPER",
+          "from_display_name": "Seviper",
+          "method": "Level",
+          "parameter": "52"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Serdupla",
@@ -21389,6 +21602,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 335,
+          "from_internal_name": "ZANGOOSE",
+          "from_display_name": "Zangoose",
+          "method": "Level",
+          "parameter": "52"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Zanghoul",
@@ -23735,6 +23971,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 124,
+          "from_internal_name": "JYNX",
+          "from_display_name": "Jynx",
+          "method": "Level",
+          "parameter": "65"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Freyjynx",
@@ -26180,6 +26439,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 97,
+          "from_internal_name": "HYPNO",
+          "from_display_name": "Hypno",
+          "method": "Level",
+          "parameter": "65"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Fobeto",
@@ -28873,6 +29155,36 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 337,
+          "from_internal_name": "LUNATONE",
+          "from_display_name": "Lunatone",
+          "method": "HasInParty",
+          "parameter": "SOLROCK"
+        },
+        {
+          "from_species_id": 338,
+          "from_internal_name": "SOLROCK",
+          "from_display_name": "Solrock",
+          "method": "HasInParty",
+          "parameter": "LUNATONE"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Constellar",
@@ -31241,6 +31553,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 370,
+          "from_internal_name": "LUVDISC",
+          "from_display_name": "Luvdisc",
+          "method": "Level",
+          "parameter": "60"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Luvourne",
@@ -33347,6 +33682,29 @@
       ],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 105,
+          "from_internal_name": "MAROWAK",
+          "from_display_name": "Marowak",
+          "method": "Level",
+          "parameter": "65"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Marolier",
@@ -34616,6 +34974,29 @@
       "compatible_cts": [],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [
+        {
+          "from_species_id": 185,
+          "from_internal_name": "SUDOWOODO",
+          "from_display_name": "Sudowoodo",
+          "method": "Level",
+          "parameter": "70"
+        }
+      ],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": false,
+          "back_shiny": false
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Sudrasil",
@@ -35483,6 +35864,21 @@
       "compatible_cts": [],
       "custom_move_candidates": [],
       "evolutions": "",
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": true
+        },
+        "footprint": null
+      },
       "forms": "",
       "source_fields": {
         "Name": "Auretosk",
@@ -35589,6 +35985,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": true,
+          "shiny": true
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -38703,6 +39117,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": true,
+          "shiny": true
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -42088,6 +42520,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": true,
+          "shiny": true
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -45252,6 +45702,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": true,
+          "shiny": true
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -48142,6 +48610,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": true,
+          "shiny": true
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -50158,6 +50644,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": false,
+          "back_shiny": false
+        },
+        "pc_icons": {
+          "normal": false,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": false,
+          "shiny": false
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -53442,6 +53946,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": true,
+          "shiny": true
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -55981,6 +56503,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": true,
+          "shiny": true
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -59604,6 +60144,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": true,
+          "shiny": true
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -62662,6 +63220,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": false,
+          "back_shiny": false
+        },
+        "pc_icons": {
+          "normal": false,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": false,
+          "shiny": false
+        }
+      },
       "forms": [
         {
           "form": 0,
@@ -65704,6 +66280,24 @@
         }
       ],
       "evolutions": [],
+      "evolves_from": [],
+      "declared_forms": [],
+      "asset_coverage": {
+        "battle_sprites": {
+          "front_normal": true,
+          "back_normal": true,
+          "front_shiny": true,
+          "back_shiny": true
+        },
+        "pc_icons": {
+          "normal": true,
+          "shiny": false
+        },
+        "overworld": {
+          "normal": true,
+          "shiny": true
+        }
+      },
       "forms": [
         {
           "form": 0,
