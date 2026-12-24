@@ -183,7 +183,7 @@ summary={
 lines=[
  "# Registre central — Pokémon originaux et Paradoxe",
  "",
- "- Gigamax : **exclu**.",
+ f"- Gigamax : **exclu** — {summary['exclusions']['gigantamax_excluded_form_count']} forme source et {summary['exclusions']['gigantamax_excluded_asset_count']} fichiers source écartés ; {summary['exclusions']['gigantamax_central_asset_count']} copié dans la bibliothèque Pokémon.",
  "- Les espèces officielles ne sont pas recréées comme nouvelles espèces.",
  "- Les créations Pokémon Z et les Paradoxes ReUnion sont inclus séparément.",
  "- Les ressources manquantes restent signalées ; aucune image n'est fabriquée.",
