@@ -55,3 +55,19 @@ Les icônes d'objets PokéSprite restent dans leur bibliothèque spécialisée `
 ## Règle de cette phase
 
 Pour l'instant, la bibliothèque doit contenir les bons fichiers, leurs chemins, leur provenance et leur classement. La conception des écrans, les choix de composition, l'adaptation Phaser et l'intégration moteur sont reportés jusqu'à ce que la bibliothèque générale soit suffisamment remplie et que les dossiers soient repris un par un.
+
+
+## Import complémentaire Re:Union DX — ressources d'interface
+
+Les ressources graphiques Re:Union DX déjà sélectionnées dans le staging ont été rangées dans le miroir documentaire de cette catégorie, sans changer la décision de garder Pokémon Royal comme interface principale :
+
+- **40** éléments `Graphics/EBDX/Pictures` ;
+- **20** icônes de menus et de poches ;
+- **438** éléments `Graphics/UI` ;
+- **111** fenêtres, cadres et skins de dialogue ;
+- **14** images générales de `Graphics/Pictures` ;
+- **1** élément `TypeMatch`.
+
+Soit **624 fichiers importés**. Deux contenus binaires identiques étaient déjà présents dans la bibliothèque et n'ont pas été dupliqués. Les sprites de personnages et followers du staging ne sont pas recopiés ici : ils sont classés dans les catégories Personnages et Pokémon. L'image `overlay_item.png` est déjà classée dans 06_OBJETS.
+
+Les fichiers importés conservent les blobs source sans conversion ni retouche. Voir le [manifeste Re:Union DX Interface](REUNION_DX_INTERFACE_IMPORT_MANIFEST.json). Ces ressources restent une réserve documentaire ; leur import ne les rend pas prioritaires sur Pokémon Royal.
