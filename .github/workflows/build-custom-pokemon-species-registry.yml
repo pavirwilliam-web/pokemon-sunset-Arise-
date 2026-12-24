@@ -10,6 +10,11 @@ on:
       - "bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json"
       - "bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - AUDIT_REUNION_DX_CUSTOM_SPECIES_AND_GRAPHICS
+      - INDEX_POKEMON_Z_EXCLUSIVE_SPECIES
+    types: [completed]
 permissions:
   contents: write
 concurrency:
@@ -17,6 +22,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
