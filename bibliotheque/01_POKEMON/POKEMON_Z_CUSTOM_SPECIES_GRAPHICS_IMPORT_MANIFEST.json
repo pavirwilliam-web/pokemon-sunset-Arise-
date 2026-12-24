@@ -1,0 +1,306 @@
+{
+  "title": "Pokémon Z — icônes PC des espèces originales",
+  "source_root": "assets/pokemon-z/items/Icons",
+  "destination_root": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons",
+  "file_count": 33,
+  "all_library_copies_match": true,
+  "files": [
+    {
+      "pokemon_z_id": 899,
+      "internal_name": "CEFIREON",
+      "source_path": "assets/pokemon-z/items/Icons/icon899.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon899.png",
+      "size_bytes": 1244,
+      "sha256": "5efa4a705940f724d5da73df7a0783b7d8da76b4c20960e0b0026f8c29fc9f41",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 899,
+      "internal_name": "CEFIREON",
+      "source_path": "assets/pokemon-z/items/Icons/icon899s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon899s.png",
+      "size_bytes": 1237,
+      "sha256": "6365d6ad7282a889fb427297c414a6fca319f6c830587b8f1c499599e96e206d",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 900,
+      "internal_name": "MAIDIBLE",
+      "source_path": "assets/pokemon-z/items/Icons/icon900.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon900.png",
+      "size_bytes": 1083,
+      "sha256": "32342daf83f3746ccc147f7a4405d01430766596d72f7451b2e8696bb2a74d45",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 900,
+      "internal_name": "MAIDIBLE",
+      "source_path": "assets/pokemon-z/items/Icons/icon900s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon900s.png",
+      "size_bytes": 1255,
+      "sha256": "978801c3de51c97c0e46aaddc9f6b7da134dda49986480a49425c5af0f508ac0",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 901,
+      "internal_name": "ZIPPECTRE",
+      "source_path": "assets/pokemon-z/items/Icons/icon901.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon901.png",
+      "size_bytes": 1234,
+      "sha256": "865c8d8c7d23100eb6ccbce14ae86544a7ffdfe531f50f961fde9a6355abb276",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 901,
+      "internal_name": "ZIPPECTRE",
+      "source_path": "assets/pokemon-z/items/Icons/icon901s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon901s.png",
+      "size_bytes": 1352,
+      "sha256": "e2530e470945dc12d9adca7637f23ddb4e8b385d7d857ffaa70a651b59c41fbe",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 902,
+      "internal_name": "SOUNDOW",
+      "source_path": "assets/pokemon-z/items/Icons/icon902.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon902.png",
+      "size_bytes": 1084,
+      "sha256": "61991f068798b396874f715da98d169ef6da7cff1a3b3ccc7eaa110d390cf907",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 996,
+      "internal_name": "CHERRILIER",
+      "source_path": "assets/pokemon-z/items/Icons/icon996.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon996.png",
+      "size_bytes": 1954,
+      "sha256": "9001cff3e63c09c73128dec9bbe2c181b388b65336dea69a8633dd5a36fdcecb",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 996,
+      "internal_name": "CHERRILIER",
+      "source_path": "assets/pokemon-z/items/Icons/icon996s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon996s.png",
+      "size_bytes": 1381,
+      "sha256": "59afa03d62a6ba9516303f39ba852ffaf75f5d55d7e7aef1868a1ffe24289b63",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 997,
+      "internal_name": "ROYALEON",
+      "source_path": "assets/pokemon-z/items/Icons/icon997.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon997.png",
+      "size_bytes": 1972,
+      "sha256": "b957292733cdd493b200a5c464fb58f198881c53dd528fe18608b3dba5c53444",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 997,
+      "internal_name": "ROYALEON",
+      "source_path": "assets/pokemon-z/items/Icons/icon997s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon997s.png",
+      "size_bytes": 1393,
+      "sha256": "7fbea03325daa91e7c8d7e0a998270a95721ea7a16916341f3c18c2cd27d380d",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 998,
+      "internal_name": "GOURMAUS",
+      "source_path": "assets/pokemon-z/items/Icons/icon998.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon998.png",
+      "size_bytes": 1656,
+      "sha256": "61baa7df41bf93f6ce45501b3b500679219383c14e1b459d5b67f3c24c33b0ed",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1007,
+      "internal_name": "HALCOMBATE",
+      "source_path": "assets/pokemon-z/items/Icons/icon1007.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1007.png",
+      "size_bytes": 9791,
+      "sha256": "c9bedaa3acace95f9251ba88245961dacdfa66ef2965ebb9151396db9aa69df1",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1007,
+      "internal_name": "HALCOMBATE",
+      "source_path": "assets/pokemon-z/items/Icons/icon1007s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1007s.png",
+      "size_bytes": 7825,
+      "sha256": "c65fdf27c269a288d7055731457db1962ff28f373d6bfc5d7e2279dce98981ec",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1008,
+      "internal_name": "SERDUPLA",
+      "source_path": "assets/pokemon-z/items/Icons/icon1008.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1008.png",
+      "size_bytes": 1597,
+      "sha256": "b9ad43beafd30e0b0e8c82feb6c3bfaadb3163f0e73594c023250964bc666149",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1008,
+      "internal_name": "SERDUPLA",
+      "source_path": "assets/pokemon-z/items/Icons/icon1008s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1008s.png",
+      "size_bytes": 1322,
+      "sha256": "56e124a6bc293d0c7d1184d9dc36d9fc9021b83127c524ae705f7fb4f9472be3",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1009,
+      "internal_name": "ZANGHOUL",
+      "source_path": "assets/pokemon-z/items/Icons/icon1009.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1009.png",
+      "size_bytes": 1745,
+      "sha256": "26baa48f6710b8913eca56b19d6660acfa9c044f1933087813bce745aa8f2ec5",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1009,
+      "internal_name": "ZANGHOUL",
+      "source_path": "assets/pokemon-z/items/Icons/icon1009s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1009s.png",
+      "size_bytes": 8023,
+      "sha256": "d2701d3d2afd28fe2506c07164c6109141dd74af512c7c58232e4bd8fb68dd70",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1010,
+      "internal_name": "FREYJYNX",
+      "source_path": "assets/pokemon-z/items/Icons/icon1010.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1010.png",
+      "size_bytes": 2693,
+      "sha256": "68f40c2f288f64088d006e25874fc81dfecf4d43b59bebfe3627f6e72560d0da",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1010,
+      "internal_name": "FREYJYNX",
+      "source_path": "assets/pokemon-z/items/Icons/icon1010s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1010s.png",
+      "size_bytes": 1965,
+      "sha256": "45db9fc2ee7688a816c742045a9d08a50880ab87588612a7e679626edd360b53",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1011,
+      "internal_name": "FOBETO",
+      "source_path": "assets/pokemon-z/items/Icons/icon1011.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1011.png",
+      "size_bytes": 9554,
+      "sha256": "22c69511ef33220205bc1b0a98e7e26843d016fbcd03e426215e123033ff20ff",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1011,
+      "internal_name": "FOBETO",
+      "source_path": "assets/pokemon-z/items/Icons/icon1011s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1011s.png",
+      "size_bytes": 9207,
+      "sha256": "deb16c841ad7fccf7291cacb8294cf672611e636d7da306400f6bb6be5cedcfd",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1012,
+      "internal_name": "CONSTELLAR",
+      "source_path": "assets/pokemon-z/items/Icons/icon1012.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1012.png",
+      "size_bytes": 1983,
+      "sha256": "0e9793dc448e5796da161357bfbdf9d52076733e327138cb62ccbc51c302c9ef",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1012,
+      "internal_name": "CONSTELLAR",
+      "source_path": "assets/pokemon-z/items/Icons/icon1012_1.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1012_1.png",
+      "size_bytes": 1961,
+      "sha256": "3eff9ab51716df3bc4ac5fd885cb9810f02d53ade273d9a9c27ea77cd98c09f3",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1012,
+      "internal_name": "CONSTELLAR",
+      "source_path": "assets/pokemon-z/items/Icons/icon1012s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1012s.png",
+      "size_bytes": 13747,
+      "sha256": "83151164e8e6d84f5b42d2ddd604f1d4362fcae5b800eb2f96ef6c9a367bab08",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1012,
+      "internal_name": "CONSTELLAR",
+      "source_path": "assets/pokemon-z/items/Icons/icon1012s_1.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1012s_1.png",
+      "size_bytes": 13590,
+      "sha256": "19fba4e3cb49d7f3ae865f765c037019f5a6e084d403133c958d8c01ef2eb17e",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1013,
+      "internal_name": "LUVOURNE",
+      "source_path": "assets/pokemon-z/items/Icons/icon1013.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1013.png",
+      "size_bytes": 3485,
+      "sha256": "b3cdfe4af840747cddaca89a162c4ed4bb9b5bfbd473f7b6328296784b26377c",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1013,
+      "internal_name": "LUVOURNE",
+      "source_path": "assets/pokemon-z/items/Icons/icon1013s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1013s.png",
+      "size_bytes": 3497,
+      "sha256": "4a8159506735b8f8cedaafd02824df4d122251464a2c515a353d26c2dfe240aa",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1014,
+      "internal_name": "MAROLIER",
+      "source_path": "assets/pokemon-z/items/Icons/icon1014.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1014.png",
+      "size_bytes": 1581,
+      "sha256": "09fa3353105840228f57f700057e3c8668e7e36c1c3aefa368f00db2f6ab6b14",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1014,
+      "internal_name": "MAROLIER",
+      "source_path": "assets/pokemon-z/items/Icons/icon1014s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1014s.png",
+      "size_bytes": 1515,
+      "sha256": "8fa5ae61723193d68ef64d2d176e45e9172ea06f5ab84426fa263cdf36eb7798",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1015,
+      "internal_name": "SUDRASIL",
+      "source_path": "assets/pokemon-z/items/Icons/icon1015.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1015.png",
+      "size_bytes": 4145,
+      "sha256": "1b4433e77f41b655b079adf16e8ab950b8a2e4fbfaf2e24e86af02ae8c9d50e2",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1018,
+      "internal_name": "AURETOSK",
+      "source_path": "assets/pokemon-z/items/Icons/icon1018.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1018.png",
+      "size_bytes": 1730,
+      "sha256": "af24a8a145b1d1fa164ffa59835c14b2c6f53a4b567f0bccb354d8121947d746",
+      "library_copy_status": "matching"
+    },
+    {
+      "pokemon_z_id": 1018,
+      "internal_name": "AURETOSK",
+      "source_path": "assets/pokemon-z/items/Icons/icon1018s.png",
+      "destination_path": "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/icon1018s.png",
+      "size_bytes": 1672,
+      "sha256": "f23bdf07498a94ef231b72f50635dbfbe87e9c2b84fa8fe68382fff232280c0e",
+      "library_copy_status": "matching"
+    }
+  ]
+}
