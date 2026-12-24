@@ -1,6 +1,6 @@
 # Recherche d’autres sprites existants — Pokémon personnalisés
 
-- Fichiers image examinés : **72745**
+- Fichiers image examinés : **72759**
 - Espèces/candidats examinés : **38**
 - Cibles avec correspondance exacte par nom : **0**
 
