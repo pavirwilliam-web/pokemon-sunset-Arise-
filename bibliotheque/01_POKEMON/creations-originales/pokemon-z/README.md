@@ -60,10 +60,10 @@ Les 70 battlers et leurs copies bibliothèque ont été déclarés identiques da
 ## Compatibilités CT
 
 - La matrice PBS des CT compatibles pour les 17 espèces est intégrée aux [fiches détaillées](FICHES_DONNEES_17_ESPECES.md).
-- [Rapport d'audit des 108 CT Pokémon Z](../../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_CT_INTERNE.md) et [matrice JSON par espèce](../../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_TM_COMPATIBILITY.json).
+- [Rapport d'audit des 108 CT Pokémon Z](../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_CT_INTERNE.md) et [matrice JSON par espèce](../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_TM_COMPATIBILITY.json).
 - Sudrasil et Auretosk n'ont pas de section de compatibilité dans le `tm.txt` analysé ; leur 0 CT est une lacune de données à investiguer, pas une compatibilité nulle validée.
 ## Audit des talents PBS
 
-- [Rapport d'audit des talents](../../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.md) — 17/17 espèces, 39 talents distincts associés, aucune référence sans définition dans le PBS.
-- [Rapport JSON détaillé](../../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.json) — définitions espagnoles source et association espèce/talent.
+- [Rapport d'audit des talents](../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.md) — 17/17 espèces, 39 talents distincts associés, aucune référence sans définition dans le PBS.
+- [Rapport JSON détaillé](../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.json) — définitions espagnoles source et association espèce/talent.
 - Les descriptions traduites sont dans [POKEMON_Z_TALENTS_TRADUCTION_FR.md](../../POKEMON_Z_TALENTS_TRADUCTION_FR.md). Les effets runtime restent à vérifier dans les scripts du jeu source.
