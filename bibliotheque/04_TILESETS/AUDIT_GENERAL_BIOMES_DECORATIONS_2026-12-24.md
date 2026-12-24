@@ -859,3 +859,15 @@ Les ressources ci-dessous sont déjà présentes dans `assets/tilesets/environme
 
 ### Distinction importante
 Ces packs sont déjà importés dans la bibliothèque candidate. Leur présence et leur licence sont documentées, mais cela ne signifie pas qu'ils sont retenus pour les cartes finales. Conserver les originaux intacts ; toute conversion ou adaptation future devra être enregistrée dans un fichier distinct.
+
+### Inspection visuelle complémentaire — cave, désert, taïga et toundra CC0
+
+- `cave_/cave_.png` : plusieurs variantes de sols/parois en palettes brune, bleue/grise et orange/rouge, avec bordures et raccords. Les palettes orange/rouge ne suffisent pas à identifier une lave : les classer comme variantes de caverne tant que leur usage n'est pas confirmé.
+- `desert_/desert_.png` : sols sableux jaunes et raccords/reliefs ; famille complétée par chemin, ressources, murs/clôtures, fontaine, ponts et `quickSand_.png`.
+- `taiga_/taiga_.png` : terrain forestier vert sombre ; famille comprenant chemin, ressources, murs/clôtures, fontaine et ponts.
+- `tundra_/tundra_.png`, `ice_.png`, `igloo_.png` : terrain pâle de toundra, bordures glacées et igloos inspectés visuellement ; famille complétée par chemin, ressources, murs/clôtures, fontaine et ponts.
+- Transitions présentes : forêt-désert, marais-désert, marais-forêt, marais-taïga, taïga-forêt, toundra-forêt, toundra-taïga, ainsi que deux planches multi-palettes. Elles documentent des raccords possibles, pas la fusion obligatoire des catégories.
+- Ces familles appartiennent au pack fantasy_ CC0 1.0 Universal documenté par `PROVENANCE.md`. Elles sont des réserves candidates ; leur intégration visuelle et technique reste à tester.
+
+### Bilan de cette passe CC0
+La bibliothèque dispose désormais de familles documentées pour marais, forêt, grotte, désert, taïga et toundra, ainsi que d'un pack de donjon artificiel séparé. Cette découverte complète les réserves documentaires sans modifier les cinq biomes principaux du projet et sans valider automatiquement ces graphismes pour les cartes finales.
