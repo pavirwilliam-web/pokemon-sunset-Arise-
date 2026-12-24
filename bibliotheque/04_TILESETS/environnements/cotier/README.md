@@ -75,3 +75,22 @@ Réinspection visuelle directe :
 - Elles semblent surtout adaptées à l'aménagement et à l'intérieur/structure d'un navire, tandis que embarcadere.png fournit les éléments extérieurs de port et des silhouettes de bateaux.
 
 **Ovare :** associer potentiellement embarcadere.png (quais et navires extérieurs) à Harbour interior.png (intérieur portuaire) et aux planches Boat* (aménagements de navire), après vérification de leur compatibilité de style et de grille.
+
+
+## Complément urbain côtier — Route Carmin-sur-Mer et villes de Hoenn
+
+### tileset_ville__route_carmin_sur_mer.png
+Source : assets/reunion-dx/library/Graphics/Tilesets/tileset_ville__route_carmin_sur_mer.png.
+
+Inspection visuelle directe : planche composite de ville comprenant façades et bâtiments, arbres et végétation urbaine, clôtures, panneaux, mobilier extérieur, éléments de route et plusieurs structures liées au bord de mer. Un voilier est visible dans la planche, ainsi que des éléments bleus/turquoise pouvant évoquer des pontons ou plateformes portuaires. **Candidat pertinent pour le quartier côtier d'Ovare**, mais la planche est composite et ses éléments doivent être sélectionnés séparément ; elle ne prouve pas à elle seule un port complet ni un bateau pilotable.
+
+### tileset_ville_hoenn.png et tileset_ville_hoenn_2.png
+Inspection visuelle directe des deux planches : elles contiennent des bâtiments urbains variés, arbres, mobilier, clôtures et éléments de ville moderne. Certaines structures industrielles/techniques et plateformes turquoise sont visibles. Elles peuvent enrichir les quartiers urbains ou portuaires d'Ovare, mais leur compatibilité visuelle avec le style retenu doit être évaluée. Ne pas les classer automatiquement comme littoral : aucun élément de mer/plage n'est dominant dans ces planches.
+
+### Plage.png
+Source : assets/reunion-dx/library/Graphics/Autotiles/Plage.png.
+
+Autotile répétitif d'eau bleu clair avec bordure sable/écume très claire, en plusieurs états. Candidat de transition plage/eau peu profonde. À distinguer de Sand shore.png, qui présente une transition de sable plus directement terrestre.
+
+### GSC_whirlpool.png
+Autotile animé de tourbillon en spirale. Élément marin spécial pour courants dangereux, vortex ou événement de navigation ; ce n'est pas une texture d'océan ordinaire.
