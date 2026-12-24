@@ -191,7 +191,7 @@ Répertoire central : `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
 - Les entrées de crossover/personnages et les formes spéciales ne sont pas promues automatiquement comme nouvelles espèces.
 - Toute relation d'évolution doit provenir des données source ; ne pas en inventer.
 - Les sprites manquants doivent être recherchés dans les archives originales ou produits ultérieurement avec validation, jamais simulés par une simple copie de sprite normal.
-- Les formes Gigamax sont exclues du jeu et de tous les futurs catalogues de sélection.
+- Les formes Gigamax sont exclues du jeu et de tous les futurs catalogues de sélection. L'audit du Graphics source Re:Union a repéré 228 fichiers Gigamax (156 battlers, 71 icônes et 1 sprite de personnage) ; **0** n'a été copié dans le miroir central. La forme Snorlax Gigamax (SNORLAX_2) est également exclue des 643 formes officielles à examiner.
 - La validation des dimensions, animations, empreintes, compatibilité des formats et intégration moteur reste à faire.
 
 ## Workflows d'automatisation
