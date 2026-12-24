@@ -2,9 +2,9 @@
 
 - Enregistrements GameData::Species décodés : **1763**
 - Espèces personnalisées distinctes : **94**
-- Créations Paradoxe identifiées par union species.dat + pokemon.ebdx : **27**
+- Créations Paradoxe identifiées par union species.dat + pokemon.ebdx : **11**
 - Formes non-base de Pokémon officiels à examiner séparément : **644 enregistrements**
-- Noms personnalisés classés Battle Paradox Pokemon dans pokemon.ebdx : **25**
+- Noms personnalisés classés Battle Paradox Pokemon dans pokemon.ebdx : **9**
 - Fichiers graphiques examinés : **18488**
 
 | Nom interne | Nom affiché | Catégorie | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Overworld | Overworld shiny |
@@ -24,7 +24,6 @@
 | BLOK | Blok | Big Horn | oui | non | non | non | non | non | non | non |
 | BLUEYES | Dragon Blanc | Big Horn | oui | non | non | non | non | non | non | non |
 | BOBINEDEFER | Bobine-de-fer | Jubilee | oui | non | non | non | non | non | non | non |
-| BRUTEBONNET |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | CAVENRAGE | Cavenragé | Big Horn | oui | non | non | non | non | non | non | non |
 | CLONEDEFER | Chaos-de-fer | Jubilee | oui | non | non | non | non | non | non | non |
 | COUVETERREUR | Couve Terreur | Jubilee | oui | non | non | non | non | non | non | non |
@@ -45,30 +44,20 @@
 | FAUXDEFER | Faux-de-fer | Paradoxe | oui | oui | oui | oui | oui | non | oui | oui |
 | FIREMAN | Fireman | Big Horn | oui | non | non | non | non | non | non | non |
 | FLASHMAN | Flashman | Big Horn | oui | non | non | non | non | non | non | non |
-| FLUTTERMANE |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | FORGE | Forge-de-fer | Paradoxe | oui | oui | oui | oui | oui | non | oui | oui |
 | FROLION | Frôlion | Big Horn | oui | non | non | non | non | non | non | non |
 | GAIAA | Gaïa | Big Horn | oui | non | non | non | non | non | non | non |
 | GEANROC | Géanroc | Big Horn | oui | non | non | non | non | non | non | non |
 | GENOMEDEFER | Génome-de-fer | Paradoxe | oui | oui | non | non | non | non | non | non |
 | GRAVELERLEADER | Graveler Leader | Rock | oui | oui | non | non | non | non | non | non |
-| GREATTUSK |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | GREGAR | Gregar | Big Horn | oui | non | non | non | non | non | non | non |
 | HARPIE | Harpie | Big Horn | oui | non | non | non | non | non | non | non |
 | HATHY | Hathy | Big Horn | oui | non | non | non | non | non | non | non |
 | HEELNAVI | Heel Navi | Big Horn | oui | non | non | non | non | non | non | non |
 | INCUBUS | Incubus | Big Horn | oui | non | non | non | non | non | non | non |
 | IRONASSAULT | Assaut-de-fer | Paradoxe | oui | oui | non | non | non | non | non | non |
-| IRONBUNDLE |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | IRONFAREWELL | Éclat-de-fer | Jubilee | oui | oui | oui | oui | oui | non | oui | oui |
-| IRONHANDS |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
-| IRONJUGULIS |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
-| IRONLEAVES |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
-| IRONMOTH |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | IRONSNIPER | Canon-de-fer | Dragon | oui | oui | oui | oui | oui | non | oui | oui |
-| IRONTHORNS |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
-| IRONTREADS |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
-| IRONVALIANT |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | JIGSAWRY | Jigsawry | Big Horn | oui | non | non | non | non | non | non | non |
 | KAMOSHIDA | Kamoshida | Big Horn | oui | non | non | non | non | non | non | non |
 | KANKRELAT | Kankrelat | Big Horn | oui | non | non | non | non | non | non | non |
@@ -94,16 +83,12 @@
 | REDEYES | Dragon Noir | Big Horn | oui | non | non | non | non | non | non | non |
 | REGNECROC | Règne Croc | Paradoxe | oui | oui | oui | oui | oui | non | oui | oui |
 | RENONCE | Renoncé | Big Horn | oui | non | non | non | non | non | non | non |
-| ROARINGMOON |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | RONGEFUREUR | Ronge Fureur | Jubilee | oui | non | non | non | non | non | non | non |
 | RUDINN | Rudinn | Big Horn | oui | non | non | non | non | non | non | non |
-| SANDYSHOCKS |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
-| SCREAMTAIL |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | SCUTTLEST | Scuttlest | Big Horn | oui | non | non | non | non | non | non | non |
 | SEIRARYU | Seiraryu | Big Horn | oui | non | non | non | non | non | non | non |
 | SHADEMAN | Shademan | Big Horn | oui | non | non | non | non | non | non | non |
 | SILKY | Silky | Big Horn | oui | non | non | non | non | non | non | non |
-| SLITHERWING |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | SOUFFLEMIRACLE | Souffle Miracle | Paradoxe | oui | oui | oui | oui | oui | non | oui | oui |
 | SPADASSIN | Spadassin | Big Horn | oui | non | non | non | non | non | non | non |
 | SPAMTONNEO | Spamton NEO | Big Horn | oui | non | non | non | non | non | non | non |
@@ -115,7 +100,6 @@
 | THOUSANDRAGON | Dragancient | Big Horn | oui | non | non | non | non | non | non | non |
 | TRUMPY | Trumpy | Big Horn | oui | non | non | non | non | non | non | non |
 | ULTIMATE | Dragon Ultime | Big Horn | oui | non | non | non | non | non | non | non |
-| WALKINGWAKE |  |  | oui | oui | oui | oui | oui | oui | oui | oui |
 | WILLIAM | William | Big Horn | oui | non | non | non | non | non | non | non |
 | ZERA | Zera | Big Horn | oui | non | non | non | non | non | non | non |
 | ZOLGA | Zolga | Big Horn | oui | non | non | non | non | non | non | non |
