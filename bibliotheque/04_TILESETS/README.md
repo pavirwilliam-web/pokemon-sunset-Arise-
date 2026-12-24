@@ -30,3 +30,13 @@ Le lot importé comprend 149 fichiers Pokémon Z, 154 Battlebacks Re:Union DX ho
 - [Associations entre cartes et tilesets Pokémon Z](pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md) — référentiel des 48 tilesets configurés et premières correspondances vérifiées entre cartes, IDs de tilesets et atlas graphiques.
 
 - [Index central de la végétation et des décorations naturelles](vegetation/README.md) — classement des arbres, herbes, fleurs, cultures, végétation spécialisée et manques par biome.
+
+
+## Compléments de l'index Re:Union DX
+
+Le contrôle des chemins source a retrouvé **30 fichiers** présents dans `assets/reunion-dx/library/Graphics/` mais absents de l'index CSV initial :
+
+- 18 autotiles : [complément des 18 autotiles](REUNION_DX_AUTOTILES_COMPLEMENT_18_FICHIERS.csv) ;
+- 12 tilesets : [complément des 12 tilesets](REUNION_DX_TILESETS_COMPLEMENT_12_FICHIERS.csv).
+
+Ils sont déjà conservés dans la bibliothèque source `assets/reunion-dx/library/` : aucun binaire n'a été recopié. Les deux compléments rendent leur chemin et leur blob Git vérifiables. L'ensemble de l'index et de ses compléments référence maintenant **599 chemins** : 213 autotiles et 167 tilesets, plus les autres familles de ressources déjà répertoriées.
