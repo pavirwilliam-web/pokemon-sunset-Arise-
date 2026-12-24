@@ -114,3 +114,12 @@ Le contrôle exact des chemins de `assets/reunion-dx/library/Graphics/Pokemon/` 
 - 2 ressources d'ombre (`Shadow`).
 
 [Manifeste des chemins préservés](REUNION_DX_POKEMON_PATH_ALIASES_IMPORT_MANIFEST.json). Vérification finale : 4 072/4 072 chemins source exacts et SHA identiques ; les trois fichiers supplémentaires déjà présents dans la destination sont conservés.
+
+
+## Ressources Méga-Évolution — couverture et règle anti-doublon
+
+- Le dossier source `assets/pokemon/battle/mega/ebdx/` contient **384 sprites EBDX** (96 formes × quatre vues). Ils restent dans leur emplacement source canonique et sont suivis par les documents de [MEGA_COUVERTURE](MEGA_COUVERTURE/) ; ils ne sont pas recopiés dans `fichiers/` pour éviter de créer une seconde collection binaire.
+- Les **16 GIFs** de `assets/pokemon/battle/mega/animated/` sont déjà archivés dans `mega_evolution/animations-proprietaire/` ; leur manifeste source confirme l'identité des fichiers.
+- Les dossiers source `effects/` et `transformation/` ne contiennent pas de pack graphique complet, seulement des notices. Celles-ci sont archivées dans [11_DOCUMENTATION/provenance/pokemon/mega](../11_DOCUMENTATION/provenance/pokemon/mega/) et leur import est décrit dans [MEGA_ASSETS_SOURCE_NOTES_IMPORT_MANIFEST.json](../11_DOCUMENTATION/MEGA_ASSETS_SOURCE_NOTES_IMPORT_MANIFEST.json).
+
+Les 384 sprites EBDX, les 16 GIFs et les notices restent des ressources de bibliothèque/provenance ; cela ne signifie pas que les animations Méga sont déjà intégrées au moteur.
