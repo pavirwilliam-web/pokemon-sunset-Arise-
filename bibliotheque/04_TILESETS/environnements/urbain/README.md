@@ -218,3 +218,15 @@ Les deux atlas `ArmaDefinitiva*` sont donc bien des images PNG validées par le 
 Le manifeste des données source confirme également la présence de `Data/Tilesets.rxdata` (1 813 808 octets, SHA-256 `09ddfb707bc1381ba857957020d06ce757ad422a60e4391600b0fa82dcff34e0`) et `Data/TilesetsTemp.rxdata` (1 476 304 octets, SHA-256 `b085e3b1419bd83009233ae7c5a61560afbf9c339dc4c5ea2925e2d20040fc2d`). Ils sont copiés comme données brutes et le README source précise qu'ils ne sont ni exécutés ni désérialisés. Ils pourraient contenir des associations/configurations de tilesets, mais leur contenu n'est **pas** interprété ici : aucune correspondance atlas ↔ carte ou rôle de bâtiment n'en est déduit.
 
 **Conséquence :** les images et les données de configuration sont toutes deux conservées dans le dépôt, mais leur rapprochement sémantique reste ouvert. La prochaine étape sûre est une inspection par découpes d'images lisibles, puis, dans une phase distincte et contrôlée, une lecture documentaire des structures de données sans exécuter le jeu source.
+
+
+## Contrôle complémentaire de planches techniques et sportives — 24/12/2026
+
+Les planches suivantes ont été ouvertes et classées selon leur contenu réel, sans se fier uniquement à leur nom :
+
+- `assets/reunion-dx/library/Graphics/Tilesets/getho_cave.png` : salle sportive/arène intérieure avec terrain central, tribunes, panneaux et mobilier. À référencer dans les intérieurs sportifs/arènes, pas dans les grottes.
+- `assets/reunion-dx/library/Graphics/Tilesets/plasme_cave.png` : intérieur technique sombre avec cloisons, portes, consoles et équipements. À référencer dans les installations/base techniques, pas dans les cavernes aquatiques.
+- `assets/reunion-dx/library/Graphics/Tilesets/flare_base.png` : éléments industriels et de laboratoire, machines, portes, panneaux et robot. Réserve d'installation technique, pas de biome volcanique.
+- `assets/reunion-dx/library/Graphics/Tilesets/gn 6.png` : atlas composite comprenant des personnages/objets, mobilier, éléments de bâtiments et équipements modernes/techniques ; présence de quelques éléments végétaux ne suffit pas à le classer comme biome naturel. Conserver dans la réserve urbaine/technique jusqu'à identification détaillée des composants.
+
+Ces entrées sont des références documentaires aux originaux. Aucun fichier n'a été copié ou déplacé.
