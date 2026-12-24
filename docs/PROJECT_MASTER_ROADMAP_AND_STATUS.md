@@ -788,7 +788,7 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 - Réserve de compatibilité : `@pkmn/sim` ne fournit pas les formats de combat aléatoires ni toute la configuration de formats du serveur Showdown ; les équipes doivent être fournies par le jeu et les formats nécessaires doivent être vérifiés.
 
 **Validation non effectuée :**
-- Aucun `npm install`, lockfile, build Vite, typecheck, exécution navigateur ou test Safari/iPhone n'a été réalisé.
+- Aucun `npm install`, lockfile, build Vite, typecheck, exécution navigateur ou test Chrome sur iPhone n'a été réalisé.
 - La sonde est écrite mais son exécution réelle reste à prouver. L'ajout de la dépendance n'est pas une preuve de compatibilité runtime.
 - Aucun asset Pokémon, aucune musique et aucune ressource tierce protégée ne sont inclus dans ce changement.
 
@@ -800,5 +800,17 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 - Premier run CI `51635015606` terminé en échec avant installation : `actions/setup-node` ne trouvait pas de lockfile car le workflow activait `cache: npm`. Il ne s'agit pas d'un échec de compilation ; les étapes npm ont été ignorées.
 - Correction du workflow : retrait du cache npm (aucun lockfile n'est encore présent).
 - Nouveau run CI `51635270031` terminé avec succès : checkout, configuration Node.js, installation des dépendances (`npm install`) et étape `Type-check and build` (`npm run build`) toutes terminées avec `conclusion: success`.
-- Cette réussite valide l'installation et la compilation automatisées sur runner GitHub, mais pas l'exécution réelle de la sonde dans Safari/iPhone. La validation mobile manuelle reste obligatoire.
-- **État J2 :** build CI réussi ; jalon toujours **non clôturé** en attente de l'essai runtime dans Safari sur iPhone. Ne pas commencer J3 avant cette vérification. PR #5 reste ouverte et non fusionnée ; aucun déploiement n'a été effectué.
+- Cette réussite valide l'installation et la compilation automatisées sur runner GitHub, mais pas l'exécution réelle de la sonde dans Chrome sur iPhone. La validation mobile manuelle reste obligatoire.
+- **État J2 :** build CI réussi ; jalon toujours **non clôturé** en attente de l'essai runtime dans Chrome sur iPhone. Ne pas commencer J3 avant cette vérification. PR #5 reste ouverte et non fusionnée ; aucun déploiement n'a été effectué.
+
+
+## 48. Prévisualisation mobile Chrome — préparation manuelle (24 décembre 2026)
+
+- Le propriétaire a donné GO pour préparer une prévisualisation temporaire consultable dans Google Chrome sur iPhone.
+- Branche de préparation : `chore/j2-chrome-preview-setup`, créée depuis `feat/j2-pkmn-sim-browser`.
+- Workflow ajouté : `.github/workflows/j2-chrome-preview.yml`.
+- Le workflow est déclenchable manuellement uniquement (`workflow_dispatch`). Il construit le site avec Node.js 22, `npm install` et `npm run build`, puis prépare l'artefact GitHub Pages.
+- La publication est protégée par une entrée obligatoire `publish` dont la valeur par défaut est `no`. Le job de déploiement ne s'exécute que si l'utilisateur choisit explicitement `yes` lors du déclenchement.
+- **Aucun workflow n'a été lancé, aucun artefact n'a été produit et aucun déploiement n'a eu lieu.** Le GO reçu couvre la préparation de la configuration, pas la publication publique.
+- Le dépôt peut nécessiter l'activation de GitHub Pages avec la source « GitHub Actions » dans ses paramètres avant le premier déploiement.
+- Après vérification du workflow et de la PR, demander un accord distinct avant tout déclenchement avec `publish=yes`. Le test final J2 reste à effectuer dans Chrome sur iPhone ; J3 demeure bloqué jusque-là.
