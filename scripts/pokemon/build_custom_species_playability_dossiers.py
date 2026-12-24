@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build complete, source-grounded playability dossiers for Pokémon Z originals and Re:Union Paradoxes."""
 from __future__ import annotations
-import json,re,unicodedata
+import csv,json,re,unicodedata
 from pathlib import Path
 
 ROOT=Path(".")
@@ -11,6 +11,7 @@ PBS=ROOT/"bibliotheque/09_DONNEES_ET_MECANIQUES/fichiers/pokemon-z-source-data/P
 Z_NAMES=["CEFIREON","MAIDIBLE","ZIPPECTRE","SOUNDOW","CHERRILIER","ROYALEON","GOURMAUS","HALCOMBATE","SERDUPLA","ZANGHOUL","FREYJYNX","FOBETO","CONSTELLAR","LUVOURNE","MAROLIER","SUDRASIL","AURETOSK"]
 PARADOX_NAMES=["SOUFFLEMIRACLE","DANSEMIRAGE","REGNECROC","CROQUEVENIN","CRETEVELOCE","GENOMEDEFER","FORGE","FAUXDEFER","PLASMADEFER","IRONASSAULT","IRONSNIPER"]
 STAT_NAMES=["HP","Attack","Defense","Speed","Special Attack","Special Defense"]
+OFFICIAL_MOVES_CSV=ROOT/"work/pokeapi/moves.csv"
 
 def load(path):
     p=Path(path)
@@ -116,6 +117,9 @@ ability_nodes=classes(decoded["abilities.dat"],"GameData::Ability")
 type_nodes=classes(decoded["types.dat"],"GameData::Type")
 item_nodes=classes(decoded["items.dat"],"GameData::Item")
 move_by_key={str(attrs(o).get("id") or attrs(o).get("real_name") or ""):attrs(o) for o,_ in move_nodes}
+with OFFICIAL_MOVES_CSV.open(encoding="utf-8-sig",newline="") as f:
+    official_move_ids={norm(row["identifier"]) for row in csv.DictReader(f)}
+MOVE_ALIASES={"FAINTATTACK":"FEINTATTACK"}
 ability_by_key={str(attrs(o).get("id") or attrs(o).get("real_name") or ""):attrs(o) for o,_ in ability_nodes}
 type_by_key={str(attrs(o).get("id") or attrs(o).get("real_name") or ""):attrs(o) for o,_ in type_nodes}
 item_records=[{"path":p,"attributes":attrs(o)} for o,p in item_nodes]
@@ -154,7 +158,7 @@ for name in PARADOX_NAMES:
         if move_id and move_id in tutor_keys and (re.search(r"\\bTM\\s*0*\\d+",item_id+" "+item_name,re.I) or "MACHINE" in (item_id+" "+item_name).upper()):
             tm_items.append({"item_id":item_id,"name":item_name,"move":move_id,"source_path":item["path"]})
     level_keys=sorted({str(x[-1]) for x in (a.get("moves") or []) if isinstance(x,(list,tuple)) and x})
-    custom_move_candidates=[{"move":k,"definition":move_by_key.get(k) or move_by_key.get(norm(k))} for k in level_keys if not move_by_key.get(k) and not move_by_key.get(norm(k))]
+    custom_move_candidates=[{"move":k,"definition":move_by_key.get(k) or move_by_key.get(norm(k))} for k in level_keys if MOVE_ALIASES.get(norm(k),norm(k)) not in official_move_ids]
     reunion.append({
       "internal_name":name,"display_name":a.get("real_name"),"source":"Re:Union DX species.dat / moves.dat / abilities.dat / types.dat / pokemon.ebdx",
       "source_record_path":chosen["path"] if chosen else None,
@@ -178,7 +182,7 @@ payload={
  "title":"Pokémon Sunset Arise — dossier de jouabilité des espèces originales",
  "scope":{"pokemon_z_count":len(z_species),"reunion_paradox_count":len(reunion),"total":len(z_species)+len(reunion),"gigantamax":"explicitly excluded"},
  "method":"Extraction statique des PBS/catalogues Pokémon Z et des données Ruby Marshal Re:Union DX décodées sans exécuter le jeu. Les descriptions ne sont pas considérées comme preuve de l'effet exécuté.",
- "pokemon_z":z_species,"reunion_paradoxes":reunion,
+ "pokemon_z":z_species,"reunion_paradoxes":reunion,"reunion_tm_item_catalog":[{"path":x["path"],"attributes":x["attributes"]} for x in item_records if re.search(r"TM|MACHINE|CT",str(x["attributes"].get("id",""))+" "+str(x["attributes"].get("real_name","")),re.I)],
  "limitations":[
   "Les effets des capacités et talents personnalisés doivent être confirmés dans les scripts de combat et callbacks.",
   "Les champs Ruby Marshal Re:Union sont conservés bruts si leur structure exacte reste à mapper.",
