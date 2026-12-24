@@ -16,3 +16,10 @@ Emplacement réservé aux ressources de cette catégorie. Déposer uniquement le
 - Les ressources d'objets Pokémon Z restent dans `fichiers/pokemon-z-items/` et ne sont pas déplacées.
 
 Manifeste des 813 fichiers Re:Union DX : [REUNION_DX_ITEMS_IMPORT_MANIFEST.json](REUNION_DX_ITEMS_IMPORT_MANIFEST.json).
+
+
+## Couverture des objets Pokémon Z
+
+Le lot source `assets/pokemon-z/items/` contient **3 628 fichiers** (3 624 icônes et 4 images). Ils sont tous présents sous `fichiers/pokemon-z-items/` avec correspondance exacte des chemins relatifs et des SHA Git : **3 628/3 628**, aucun manque ni alias nécessaire.
+
+Les icônes numérotées restent à identifier sémantiquement avant leur sélection comme objets d'inventaire ; leur présence dans la bibliothèque ne valide pas automatiquement leur usage en jeu.
