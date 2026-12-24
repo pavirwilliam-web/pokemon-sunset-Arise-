@@ -428,3 +428,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 250 | Ruta 22 | 17 | `ExteriorPrimavera4.png` |
 
 **Note de lecture :** les 20 fichiers Map231–Map250 ont fourni un champ `@tileset_id` lisible. Les IDs 20 à 24 sont bien relevés, mais leur nom d'atlas n'est pas encore attribué ici : la correspondance exacte doit être confirmée dans la structure complète de `Tilesets.rxdata` plutôt que déduite de l'ordre des chaînes extraites. Les noms de cartes sont conservés tels qu'extraits de `MapInfos.rxdata`.
+
+
+## Extension du relevé — cartes 251 à 270
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 251 | Torre Maestra | 17 | `ExteriorPrimavera4.png` |
+| 252 | Ruta 9 | 17 | `ExteriorPrimavera4.png` |
+| 253 | PrisiÃ³n del Olvido | 19 | `InteriorZ6.png` |
+| 254 | Ruta 22 | 19 | `InteriorZ6.png` |
+| 255 | CorazÃ³n del Arma | 21 | À confirmer dans la table source |
+| 256 | Bosque Errante | 21 | À confirmer dans la table source |
+| 257 | Ciudad Luminalia - Norte | 1 | `ExteriorPrimavera.png` |
+| 258 | Casa de la Pintora | 23 | À confirmer dans la table source |
+| 259 | Torre Maestra | 2 | `InteriorZ1.png` |
+| 260 | Casa | 2 | `InteriorZ1.png` |
+| 261 | Sima Ardiente | 19 | `InteriorZ6.png` |
+| 262 | Pueblo Sanguino | 19 | `InteriorZ6.png` |
+| 263 | CorazÃ³n del Arma | 19 | `InteriorZ6.png` |
+| 264 | Centro PokÃ©mon | 19 | `InteriorZ6.png` |
+| 265 | Centro PokÃ©mon | 19 | `InteriorZ6.png` |
+| 266 | Escena Aster 3 | 19 | `InteriorZ6.png` |
+| 267 | TransiciÃ³n | 19 | `InteriorZ6.png` |
+| 268 | Nom non isolé de façon fiable | 23 | À confirmer dans la table source |
+| 269 | Expansiones de Luminalia - Sur | 20 | À confirmer dans la table source |
+| 270 | CorazÃ³n del Arma | 20 | À confirmer dans la table source |
+
+**Note de lecture :** les 20 fichiers Map251–Map270 ont livré un champ `@tileset_id` interprétable. Les IDs 20, 21 et 23 sont rencontrés dans ce lot; les IDs 22 et 24 déjà relevés dans le lot précédent ne sont pas encore associés à un nom d'atlas ici. Les noms sont conservés tels qu'extraits lorsqu'ils sont isolables; pour la carte 268, l'extraction de la chaîne de nom dans `MapInfos.rxdata` n'a pas permis d'isoler proprement l'entrée. Les associations décrivent les références des données et ne valident pas visuellement l'adéquation des atlas.
