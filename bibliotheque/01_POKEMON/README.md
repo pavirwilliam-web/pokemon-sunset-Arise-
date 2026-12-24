@@ -28,3 +28,14 @@ Ces créations restent séparées des 1 025 espèces officielles. Gigamax est ex
 - [Catalogue central des créations originales](creations-originales/README.md)
 - [Pokémon Z — 17 espèces originales](creations-originales/pokemon-z/README.md)
 - [Re:Union DX — 11 candidates Paradoxe et 10 entrées Jubilee](creations-originales/reunion-dx/README.md)
+
+## Dossiers de jouabilité et audits des créations originales
+
+- [Dossiers détaillés des 17 Pokémon Z et des 11 Paradoxes Re:Union DX](CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.md) — données source structurées et champs complets dans [le JSON associé](CUSTOM_SPECIES_PLAYABILITY_DOSSIERS.json). Les dix entrées Jubilee sont examinées dans une section séparée et ne sont pas ajoutées automatiquement au total des 28.
+- [Compatibilités CT des 28 espèces personnalisées](CUSTOM_SPECIES_TM_COMPATIBILITY.md) — distinction entre capacités compatibles et objets CT retrouvés dans les données source.
+- [Audit des capacités signature et des mécaniques personnalisées](CUSTOM_SPECIES_SIGNATURE_MOVES_AUDIT.md) — candidats à valider dans les scripts d'effets.
+- [Métadonnées des images PNG personnalisées](CUSTOM_POKEMON_SPRITE_IMAGE_METADATA.md) — dimensions, lisibilité des PNG et concordance des copies source/bibliothèque.
+- [Validation des battlers Pokémon Z](POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.md) et [validation des icônes PC](POKEMON_Z_EXCLUSIVE_ICON_VALIDATION.md).
+- [Validation des images Re:Union DX](REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.md) — contrôle technique des 167 images inventoriées.
+
+**Limite actuelle :** ces audits établissent l'extraction et l'intégrité des données et fichiers. Ils ne certifient pas encore les effets runtime des talents/capacités personnalisés, le rendu des animations en jeu, ni l'intégration au moteur.
