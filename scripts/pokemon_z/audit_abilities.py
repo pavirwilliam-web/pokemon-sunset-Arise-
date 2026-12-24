@@ -74,6 +74,34 @@ for entry in species:
 
 assigned_keys = normal_keys | hidden_keys
 unassigned = sorted(key_set - assigned_keys)
+
+# Dedicated source-data slice for the 17 original Pokémon Z species.
+CUSTOM_POKEMON_Z_IDS = {899, 900, 901, 902, 996, 997, 998, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1018}
+custom_species = []
+custom_ability_keys = set()
+for entry in species:
+    if entry["pbs_id"] not in CUSTOM_POKEMON_Z_IDS:
+        continue
+    fields = entry["fields"]
+    normal = [x.strip() for x in fields.get("Abilities", "").split(",") if x.strip()]
+    hidden = fields.get("HiddenAbility", "").strip()
+    custom_ability_keys.update(normal)
+    if hidden:
+        custom_ability_keys.add(hidden)
+    custom_species.append({
+        "pbs_id": entry["pbs_id"],
+        "name": fields.get("Name", ""),
+        "internal_name": fields.get("InternalName", ""),
+        "types": [x for x in (fields.get("Type1", ""), fields.get("Type2", "")) if x],
+        "normal_abilities": normal,
+        "hidden_ability": hidden or None,
+        "ability_definitions_found": all(x in key_set for x in normal + ([hidden] if hidden else []))
+    })
+custom_species.sort(key=lambda x: x["pbs_id"])
+custom_ability_details = [
+    {"id": a["id"], "key": a["key"], "name_es": a["name"], "description_es": a["description"]}
+    for a in abilities if a["key"] in custom_ability_keys
+]
 duplicate_ids = sorted(x for x, n in Counter(ids).items() if n > 1)
 duplicate_keys = sorted(x for x, n in Counter(keys).items() if n > 1)
 
@@ -94,6 +122,17 @@ report = {
         "species_without_normal_ability": len(species_without_normal),
         "same_ability_in_normal_and_hidden_fields": len(same_normal_hidden),
         "unknown_ability_assignments": len(unknown_assignments)
+    },
+    "pokemon_z_original_species": {
+        "expected_species_count": len(CUSTOM_POKEMON_Z_IDS),
+        "found_species_count": len(custom_species),
+        "species": custom_species,
+        "unique_assigned_ability_count": len(custom_ability_keys),
+        "ability_definitions": custom_ability_details,
+        "missing_species_ids": sorted(CUSTOM_POKEMON_Z_IDS - {x["pbs_id"] for x in custom_species}),
+        "unknown_ability_references": [
+            x for x in custom_species if not x["ability_definitions_found"]
+        ]
     },
     "checks": {
         "duplicate_ability_ids": duplicate_ids,
@@ -124,6 +163,17 @@ lines = [
 ]
 for key, value in report["counts"].items():
     lines.append(f"- {key} : **{value}**")
+lines += [
+    "",
+    "## 17 espèces originales Pokémon Z",
+    f"- Sections PBS trouvées : **{len(custom_species)}/{len(CUSTOM_POKEMON_Z_IDS)}**",
+    f"- Talents distincts attribués à ces espèces : **{len(custom_ability_keys)}**",
+    f"- Références de talents sans définition : **{len(report['pokemon_z_original_species']['unknown_ability_references'])}**"
+]
+for item in custom_species:
+    normal = ", ".join(item["normal_abilities"]) or "—"
+    hidden = item["hidden_ability"] or "—"
+    lines.append(f"- {item['pbs_id']} — {item['name']} ({item['internal_name']}) : {normal} ; caché : {hidden}")
 lines += ["", "## Cohérence des références"]
 for key in ("duplicate_ability_ids", "duplicate_ability_keys", "unknown_ability_assignments", "species_without_normal_ability"):
     values = report["checks"][key]
