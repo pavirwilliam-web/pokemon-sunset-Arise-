@@ -69,7 +69,7 @@ export class BattleSession {
       throw new Error("Le choix de combat ne peut pas être vide.");
     }
 
-    await this.streams[side].write(choice.startsWith(">") ? choice : `>${choice}`);
+    await this.streams[side].write(choice);
   }
 
   async *readEvents(): AsyncGenerator<BattleEvent> {
