@@ -736,3 +736,31 @@ Les noms proviennent de `MapInfos.rxdata` et les IDs du champ `@tileset_id` lu d
 | 468 | Palacio Luminalia | 31 | À confirmer dans la table source |
 | 469 | Centro Pokémon | 30 | À confirmer dans la table source |
 | 470 | Bastión Pokémon | 45 | À confirmer dans la table source |
+
+
+## Extension du relevé — cartes 471 à 490
+
+Les noms proviennent de `MapInfos.rxdata` et les IDs du champ `@tileset_id` lu dans chaque fichier de carte. Les atlas des IDs déjà confirmés sont indiqués ; les autres restent à confirmer dans la table source.
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 471 | Maraña Oscura | 45 | À confirmer dans la table source |
+| 472 | Fort Leviatán | 45 | À confirmer dans la table source |
+| 473 | Pirineos de Kalos | 45 | À confirmer dans la table source |
+| 474 | Escena 2 | 45 | À confirmer dans la table source |
+| 475 | Fondo del Lago | 45 | À confirmer dans la table source |
+| 476 | Bastión Pokémon | 45 | À confirmer dans la table source |
+| 477 | Palacio Luminalia | 45 | À confirmer dans la table source |
+| 478 | Torre Prisma | 2 | `InteriorZ1.png` |
+| 479 | Pirineos de Kalos | 46 | À confirmer dans la table source |
+| 480 | Petrocueva | 42 | À confirmer dans la table source |
+| 481 | Fondo del Lago | 42 | À confirmer dans la table source |
+| 482 | Palacio Luminalia | 42 | À confirmer dans la table source |
+| 483 | Casa | 46 | À confirmer dans la table source |
+| 484 | Escena 3 | 46 | À confirmer dans la table source |
+| 485 | Torre Prisma | 46 | À confirmer dans la table source |
+| 486 | Centro Pokémon | 45 | À confirmer dans la table source |
+| 487 | Catacumbas Septentrionales | 37 | À confirmer dans la table source |
+| 488 | Café Bohemien | 47 | À confirmer dans la table source |
+| 489 | Escena Crisanto | 16 | `InteriorZ5.png` |
+| 490 | Antigua Forja Inundada | 47 | À confirmer dans la table source |
