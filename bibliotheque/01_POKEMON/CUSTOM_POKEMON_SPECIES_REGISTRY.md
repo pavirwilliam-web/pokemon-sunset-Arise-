@@ -73,6 +73,23 @@
 | Règne Croc | oui | oui | oui | oui | oui | non | oui | oui | 8/8 |
 | Souffle Miracle | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
 
+## Autres candidats personnalisés ReUnion — catégorie Jubilee
+
+Ces entrées sont distinctes des 11 Paradoxes confirmés. Leurs fiches PBS les classent en catégorie Jubilee ; elles sont conservées à part et ne sont pas comptées dans les 28 espèces de la liste principale.
+
+| Candidat | Type(s) | Face | Dos | Face shiny | Dos shiny | Icône PC | Overworld | Fichiers présents |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Bobine-de-fer | POISON/STEEL | oui | non | non | non | non | non | 1 |
+| Chaos-de-fer | PSYCHIC/DARK | oui | non | non | non | non | non | 2 |
+| Couve Terreur | NORMAL/DRAGON | oui | non | non | non | non | non | 1 |
+| Crache Toxine | POISON/FIRE | oui | non | non | non | non | non | 1 |
+| Croque Vie | POISON/DRAGON | oui | non | non | non | non | non | 1 |
+| Dent-de-fer | NORMAL/ROCK | oui | non | non | non | non | non | 1 |
+| Echo-de-fer | FLYING/PSYCHIC | oui | non | non | non | non | non | 1 |
+| EXP-X24 | FIRE/WATER | oui | non | non | non | non | non | 1 |
+| Éclat-de-fer | FAIRY/ELECTRIC | oui | oui | oui | oui | oui | oui | 7 |
+| Ronge Fureur | NORMAL/GROUND | oui | non | non | non | non | non | 1 |
+
 ## À traiter ensuite
 
 - Soundow, Gourmaus et Sudrasil n’ont pas d’icône PC shiny dans le pack indexé ; rechercher dans les autres sources autorisées.

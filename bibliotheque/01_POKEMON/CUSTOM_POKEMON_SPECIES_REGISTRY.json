@@ -10,6 +10,10 @@
     "pokemon_z_original_species": 17,
     "reunion_paradox_species": 11,
     "total_custom_species": 28,
+    "reunion_jubilee_candidates_pending_review": 10,
+    "reunion_jubilee_full_battle_sets": 1,
+    "reunion_jubilee_pc_icon_normal": 1,
+    "reunion_jubilee_overworld_sets": 1,
     "pokemon_z_species_with_missing_battle_sprites": 1,
     "pokemon_z_evolution_relationships": 17,
     "pokemon_z_species_with_evolution_origin": 16,
@@ -2460,6 +2464,396 @@
         "All four battle poses are not yet guaranteed; consult coverage fields.",
         "No evolution relation is declared in the current PBS record."
       ]
+    }
+  ],
+  "review_candidates": [
+    {
+      "canonical_id": "BOBINEDEFER",
+      "display_name": "Bobine-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "POISON/STEEL"
+      ],
+      "pokedex_entries": [
+        "Un Pokémon conçu résister à tout ce qui bouge. Il aurait été crée pour servir d'éclaireur dans des missions périlleuses."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": false,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BOBINEDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/BOBINEDEFER.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
+    },
+    {
+      "canonical_id": "CLONEDEFER",
+      "display_name": "Chaos-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "PSYCHIC/DARK"
+      ],
+      "pokedex_entries": [
+        "Une entité crée pour détruire. Il possède sa propre conscience, et se serait fait désactiver par son créateur."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": false,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/CHAOSDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/CHAOSDEFER.png"
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CLONEDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CLONEDEFER.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
+    },
+    {
+      "canonical_id": "COUVETERREUR",
+      "display_name": "Couve Terreur",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "NORMAL/DRAGON"
+      ],
+      "pokedex_entries": [
+        "Un Pokémon qui protègera sa progéniture à n'importe quel prix. On dirait que c'est l'enfant qui est aux contrôles."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": false,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/COUVETERREUR.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/COUVETERREUR.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
+    },
+    {
+      "canonical_id": "CRACHETOXINE",
+      "display_name": "Crache Toxine",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "POISON/FIRE"
+      ],
+      "pokedex_entries": [
+        "Un Pokémon qui possèderait le venin le plus puissant de l'univers. Il est capable d'envoyer des toxines de sa bouche à plus de 10 mètres."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": false,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CRACHETOXINE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CRACHETOXINE.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
+    },
+    {
+      "canonical_id": "CROQUEVIE",
+      "display_name": "Croque Vie",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "POISON/DRAGON"
+      ],
+      "pokedex_entries": [
+        "Un Pokémon qui utilise ses longues dents pour croquer tout ce qui est vivant. Si vous l'apercevez, n'hésitez pas à prendre vos jambes à votre cou."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": false,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CROQUEVIE.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/CROQUEVIE.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
+    },
+    {
+      "canonical_id": "DENTDEFER",
+      "display_name": "Dent-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "NORMAL/ROCK"
+      ],
+      "pokedex_entries": [
+        "Un Pokémon qui serait utilisé comme espion pour recueillir des informations tellement il est rapide. Ses dents sont concues avec un metal indestructible."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": false,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DENTDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/DENTDEFER.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
+    },
+    {
+      "canonical_id": "ECHODEFER",
+      "display_name": "Echo-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "FLYING/PSYCHIC"
+      ],
+      "pokedex_entries": [
+        "Un Pokémon conçu pour émettre des sons qui peuvent se faire entendre de très loin. On raconte qu'il a été utilisé pour communiquer des messages secrets."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": false,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ECHODEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/ECHODEFER.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
+    },
+    {
+      "canonical_id": "EXPX24",
+      "display_name": "EXP-X24",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "FIRE/WATER"
+      ],
+      "pokedex_entries": [
+        "Un Pokémon qui aurait été crée avec l'utilisation d'une machine secrète. Il aurait été modifié par la suite par un certain DRESSEUR."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": false,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/EXPX24.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/EXPX24.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
+    },
+    {
+      "canonical_id": "IRONFAREWELL",
+      "display_name": "Éclat-de-fer",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "FAIRY/ELECTRIC"
+      ],
+      "pokedex_entries": [
+        "La légende raconte qu'il est porteur d'espoirs et de bonne nouvelle. En réalité, il n'est là que pour en donner l'illusion."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": true,
+        "front_shiny": true,
+        "back_shiny": true
+      },
+      "pc_icons": {
+        "normal": true,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": true,
+        "shiny": true
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers/IRONFAREWELL.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/IRONFAREWELL.png"
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/IRONFAREWELL.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/IRONFAREWELL.png"
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/IRONFAREWELL.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/IRONFAREWELL.png"
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/BackShiny/IRONFAREWELL.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/BackShiny/IRONFAREWELL.png"
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/FrontShiny/IRONFAREWELL.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/FrontShiny/IRONFAREWELL.png"
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/IRONFAREWELL.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/IRONFAREWELL.png"
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONFAREWELL.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Back/IRONFAREWELL.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
+    },
+    {
+      "canonical_id": "RONGEFUREUR",
+      "display_name": "Ronge Fureur",
+      "source_game": "Pokemon ReUnion DX",
+      "classification": "non_paradox_jubilee_candidate_pending_review",
+      "source_categories": [
+        "Jubilee"
+      ],
+      "types": [
+        "NORMAL/GROUND"
+      ],
+      "pokedex_entries": [
+        "Un Pokémon qui possèderait un grand nombre de maladies. Il serait la cause de plusieurs épidémies dans certains univers."
+      ],
+      "battle_sprites": {
+        "front_normal": true,
+        "back_normal": false,
+        "front_shiny": false,
+        "back_shiny": false
+      },
+      "pc_icons": {
+        "normal": false,
+        "shiny": false
+      },
+      "overworld": {
+        "normal": false,
+        "shiny": false
+      },
+      "asset_files": [
+        {
+          "source": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RONGEFUREUR.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/Front/RONGEFUREUR.png"
+        }
+      ],
+      "library_graphics_copy_status": "matching"
     }
   ]
 }
