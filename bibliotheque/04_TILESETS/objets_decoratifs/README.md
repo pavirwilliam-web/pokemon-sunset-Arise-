@@ -33,3 +33,19 @@ Les objets interactifs et icônes ne sont pas des décorations naturelles. Les r
 - Les 135 fichiers `berrytree*` constituent une famille de petites plantes à baies/cultures avec variantes de baies et états de croissance ; les traiter comme végétation cultivable polyvalente, pas comme 135 arbres décoratifs distincts.
 
 Le dossier `Graphics/Characters/` contient 4 230 fichiers au total dans l'arborescence actuelle, dont beaucoup de personnages et Pokémon. Le filtrage par mots-clés n'est qu'un repérage : les noms d'espèces Pokémon ou de personnages contenant des termes comme "tree", "rock", "grass" ne sont pas des objets décoratifs et ne doivent pas être ajoutés à cet inventaire.
+
+## Autotiles spéciaux inspectés
+| Fichier | Observation | Catégorie |
+|---|---|---|
+| `Autotiles/PokemonEgyptAutoTile-1.png` | Bordure architecturale avec centre turquoise | Dallage / architecture antique |
+| `PokemonEgyptAutoTile-2.png` | Sol de pierre pavée | Ruines / architecture antique |
+| `PokemonEgyptAutoTile-3.png` | Surface claire encadrée | Dallage / architecture antique |
+| `GSC_lava_1a.png` | Petit autotile animé de lave | Volcanique |
+| `lava_autotile_by_dormdude.png` | Grande surface de lave rouge animée | Volcanique |
+| `Crystal_park_water.png` | Eau violette stylisée | Parc cristallin / zone spéciale |
+| `Crystal_tree_flowing_day_A.png` | Végétation verte animée de la famille Crystal Park | Décor spécial, pas jungle confirmée |
+| `PokemonAutoTileMeteorWater.png` | Eau étoilée/irisée avec bordure rocheuse | Météoritique / surnaturel |
+| `Pokemon Autotile Clouds.png` | Couches de nuages stylisées | Céleste / aérien |
+| `PokemonTowerAutoTileClouds.png` | Nuage blanc/bleu compact | Céleste / tour aérienne |
+
+Ces éléments sont classés par leur apparence réelle. Les autotiles Egypt relèvent du dallage antique, pas d'un désert naturel complet.
