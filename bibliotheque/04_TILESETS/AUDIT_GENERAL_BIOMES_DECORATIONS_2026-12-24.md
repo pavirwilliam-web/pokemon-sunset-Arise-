@@ -622,3 +622,14 @@ Quatre atlas ont été ouverts : `hoenn_tiles.png`, `hoenn_2.png`, `hoenn inner.
 **Classement provisoire :** quatre atlas composites Hoenn polyvalents, à dépouiller par zones agrandies. Ils ne sont pas automatiquement classés comme jungle et ne constituent pas quatre biomes. Le statut de jungle tropicale complète reste « non confirmé » tant que des composants tropicaux spécifiques ne sont pas identifiés.
 
 Aucun fichier source n'a été déplacé ou modifié. Les index restent des références documentaires.
+
+
+## Planches Unys et extérieurs génériques — premier passage
+
+Les planches `Unys.png`, `Outside.png`, `Custom Outside tileset.png` et `Custom_Outside_tileset.png` ont été ouvertes.
+
+- **Unys.png :** sols, bordures, fleurs/buissons, rochers, clôtures, mobilier, bâtiments et arbres à feuillage arrondi. Végétation générique/tempérée ; aucune canopée tropicale, grande feuille ou liane clairement identifiable à l'échelle globale.
+- **Outside.png :** planche surtout composée de façades, bâtiments, mobilier urbain et éléments extérieurs, avec quelques composants végétaux. Classement polyvalent/urbain.
+- **Custom Outside tileset / Custom_Outside_tileset :** deux planches de contenu extérieur, bâtiments, sols, mobilier et décor. Leur forte proximité visuelle ne suffit pas à les déclarer identiques ; comparaison binaire et visuelle précise non réalisée.
+
+Ces quatre planches ne confirment pas une jungle tropicale. Les composants végétaux d'Unys restent candidats à la catégorie végétation générique/tempérée. Les planches restent des références vers les originaux, sans déplacement ni modification.
