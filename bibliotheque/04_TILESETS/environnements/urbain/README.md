@@ -49,7 +49,7 @@ Ne pas fusionner automatiquement ces planches avec Ovare ni avec la réserve de 
 
 ## Réserve d'intérieurs et d'équipements de bâtiments — Pokémon Z
 
-Dossier source : `assets/pokemon-z/world/Tilesets/`. Le répertoire contient 14 planches d'intérieur :
+Dossier source : `assets/pokemon-z/world/Tilesets/`. Le répertoire contient 15 planches d'intérieur :
 `InteriorZ1.png`, `InteriorZ2.png`, `InteriorZ2Aux.png`, `InteriorZ2BW.png`, `InteriorZ3.png`, `InteriorZ4.png`, `InteriorZ5.png`, `InteriorZ6.png`, `InteriorZ7.png`, `InteriorZ8.png`, `InteriorZ9.png`, `InteriorZ10.png`, `InteriorZ11.png`, `InteriorZ12.png`, ainsi que `InteriorZMalvo.png` (15 fichiers au total).
 
 ### Inspection visuelle effectuée
