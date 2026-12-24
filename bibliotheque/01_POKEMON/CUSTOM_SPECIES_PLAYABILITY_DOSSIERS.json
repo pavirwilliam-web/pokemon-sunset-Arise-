@@ -1360,6 +1360,128 @@
         }
       ],
       "tm_compatible_move_count": 21,
+      "compatible_cts": [
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM23",
+          "move_key": "AIRCUTTER",
+          "item_pbs_id": 310,
+          "item_name_source": "MT23"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM28",
+          "move_key": "FLY",
+          "item_pbs_id": 315,
+          "item_name_source": "MT28"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM40",
+          "move_key": "AERIALACE",
+          "item_pbs_id": 327,
+          "item_name_source": "MT40"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM89",
+          "move_key": "UTURN",
+          "item_pbs_id": 376,
+          "item_name_source": "MT89"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM105",
+          "move_key": "ROOST",
+          "item_pbs_id": 713,
+          "item_name_source": "MT105"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -3704,6 +3826,212 @@
         }
       ],
       "tm_compatible_move_count": 35,
+      "compatible_cts": [
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM05",
+          "move_key": "VENOSHOCK",
+          "item_pbs_id": 292,
+          "item_name_source": "MT05"
+        },
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM08",
+          "move_key": "BULKUP",
+          "item_pbs_id": 295,
+          "item_name_source": "MT08"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM38",
+          "move_key": "FIREBLAST",
+          "item_pbs_id": 325,
+          "item_name_source": "MT38"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM56",
+          "move_key": "IRONTAIL",
+          "item_pbs_id": 343,
+          "item_name_source": "MT56"
+        },
+        {
+          "tm_label": "TM58",
+          "move_key": "FLAMETHROWER",
+          "item_pbs_id": 345,
+          "item_name_source": "MT58"
+        },
+        {
+          "tm_label": "TM65",
+          "move_key": "SHADOWCLAW",
+          "item_pbs_id": 352,
+          "item_name_source": "MT65"
+        },
+        {
+          "tm_label": "TM68",
+          "move_key": "PLAYROUGH",
+          "item_pbs_id": 355,
+          "item_name_source": "MT68"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM75",
+          "move_key": "SWORDSDANCE",
+          "item_pbs_id": 362,
+          "item_name_source": "MT75"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM95",
+          "move_key": "PSICOCOLMILLO",
+          "item_pbs_id": 382,
+          "item_name_source": "MT95"
+        },
+        {
+          "tm_label": "TM96",
+          "move_key": "DRAINPUNCH",
+          "item_pbs_id": 667,
+          "item_name_source": "MT96"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -5212,6 +5540,122 @@
         }
       ],
       "tm_compatible_move_count": 21,
+      "compatible_cts": [
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM61",
+          "move_key": "WILLOWISP",
+          "item_pbs_id": 348,
+          "item_name_source": "MT61"
+        },
+        {
+          "tm_label": "TM65",
+          "move_key": "SHADOWCLAW",
+          "item_pbs_id": 352,
+          "item_name_source": "MT65"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM75",
+          "move_key": "SWORDSDANCE",
+          "item_pbs_id": 362,
+          "item_name_source": "MT75"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -6926,6 +7370,116 @@
         }
       ],
       "tm_compatible_move_count": 20,
+      "compatible_cts": [
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM13",
+          "move_key": "ICEBEAM",
+          "item_pbs_id": 300,
+          "item_name_source": "MT13"
+        },
+        {
+          "tm_label": "TM15",
+          "move_key": "SURF",
+          "item_pbs_id": 302,
+          "item_name_source": "MT15"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM21",
+          "move_key": "SIGNALBEAM",
+          "item_pbs_id": 308,
+          "item_name_source": "MT21"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM33",
+          "move_key": "REFLECT",
+          "item_pbs_id": 320,
+          "item_name_source": "MT33"
+        },
+        {
+          "tm_label": "TM38",
+          "move_key": "FIREBLAST",
+          "item_pbs_id": 325,
+          "item_name_source": "MT38"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM58",
+          "move_key": "FLAMETHROWER",
+          "item_pbs_id": 345,
+          "item_name_source": "MT58"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -8604,6 +9158,152 @@
         }
       ],
       "tm_compatible_move_count": 25,
+      "compatible_cts": [
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM05",
+          "move_key": "VENOSHOCK",
+          "item_pbs_id": 292,
+          "item_name_source": "MT05"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM19",
+          "move_key": "ABRECAMINOS",
+          "item_pbs_id": 306,
+          "item_name_source": "MT19"
+        },
+        {
+          "tm_label": "TM22",
+          "move_key": "SOLARBEAM",
+          "item_pbs_id": 309,
+          "item_name_source": "MT22"
+        },
+        {
+          "tm_label": "TM25",
+          "move_key": "SEEDBOMB",
+          "item_pbs_id": 312,
+          "item_name_source": "MT25"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM53",
+          "move_key": "ENERGYBALL",
+          "item_pbs_id": 340,
+          "item_name_source": "MT53"
+        },
+        {
+          "tm_label": "TM63",
+          "move_key": "GIGADRAIN",
+          "item_pbs_id": 350,
+          "item_name_source": "MT63"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM79",
+          "move_key": "NASTYPLOT",
+          "item_pbs_id": 366,
+          "item_name_source": "MT79"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "Overcast Form,Sunshine Form",
@@ -10210,6 +10910,140 @@
         }
       ],
       "tm_compatible_move_count": 24,
+      "compatible_cts": [
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM24",
+          "move_key": "THUNDERBOLT",
+          "item_pbs_id": 311,
+          "item_name_source": "MT24"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM34",
+          "move_key": "POWERGEM",
+          "item_pbs_id": 321,
+          "item_name_source": "MT34"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM53",
+          "move_key": "ENERGYBALL",
+          "item_pbs_id": 340,
+          "item_name_source": "MT53"
+        },
+        {
+          "tm_label": "TM55",
+          "move_key": "AGUAFRIA",
+          "item_pbs_id": 342,
+          "item_name_source": "MT55"
+        },
+        {
+          "tm_label": "TM70",
+          "move_key": "HYPERVOICE",
+          "item_pbs_id": 357,
+          "item_name_source": "MT70"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM91",
+          "move_key": "FLASHCANNON",
+          "item_pbs_id": 378,
+          "item_name_source": "MT91"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -12094,6 +12928,194 @@
         }
       ],
       "tm_compatible_move_count": 32,
+      "compatible_cts": [
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM08",
+          "move_key": "BULKUP",
+          "item_pbs_id": 295,
+          "item_name_source": "MT08"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM43",
+          "move_key": "FLAMECHARGE",
+          "item_pbs_id": 330,
+          "item_name_source": "MT43"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM57",
+          "move_key": "CUT",
+          "item_pbs_id": 344,
+          "item_name_source": "MT57"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM68",
+          "move_key": "PLAYROUGH",
+          "item_pbs_id": 355,
+          "item_name_source": "MT68"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM74",
+          "move_key": "GYROBALL",
+          "item_pbs_id": 361,
+          "item_name_source": "MT74"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM93",
+          "move_key": "WILDCHARGE",
+          "item_pbs_id": 380,
+          "item_name_source": "MT93"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM104",
+          "move_key": "SNARL",
+          "item_pbs_id": 712,
+          "item_name_source": "MT104"
+        },
+        {
+          "tm_label": "TM106",
+          "move_key": "SUPERPOWER",
+          "item_pbs_id": 714,
+          "item_name_source": "MT106"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "Familia de cuatro, Familia de tres",
@@ -14511,6 +15533,242 @@
         }
       ],
       "tm_compatible_move_count": 40,
+      "compatible_cts": [
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM08",
+          "move_key": "BULKUP",
+          "item_pbs_id": 295,
+          "item_name_source": "MT08"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM23",
+          "move_key": "AIRCUTTER",
+          "item_pbs_id": 310,
+          "item_name_source": "MT23"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM28",
+          "move_key": "FLY",
+          "item_pbs_id": 315,
+          "item_name_source": "MT28"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM35",
+          "move_key": "LOWKICK",
+          "item_pbs_id": 322,
+          "item_name_source": "MT35"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM40",
+          "move_key": "AERIALACE",
+          "item_pbs_id": 327,
+          "item_name_source": "MT40"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM54",
+          "move_key": "FALSESWIPE",
+          "item_pbs_id": 341,
+          "item_name_source": "MT54"
+        },
+        {
+          "tm_label": "TM60",
+          "move_key": "STEELWING",
+          "item_pbs_id": 347,
+          "item_name_source": "MT60"
+        },
+        {
+          "tm_label": "TM62",
+          "move_key": "ACROBATICS",
+          "item_pbs_id": 349,
+          "item_name_source": "MT62"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM67",
+          "move_key": "ALABIS",
+          "item_pbs_id": 354,
+          "item_name_source": "MT67"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM75",
+          "move_key": "SWORDSDANCE",
+          "item_pbs_id": 362,
+          "item_name_source": "MT75"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM81",
+          "move_key": "XSCISSOR",
+          "item_pbs_id": 368,
+          "item_name_source": "MT81"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM89",
+          "move_key": "UTURN",
+          "item_pbs_id": 376,
+          "item_name_source": "MT89"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM96",
+          "move_key": "DRAINPUNCH",
+          "item_pbs_id": 667,
+          "item_name_source": "MT96"
+        },
+        {
+          "tm_label": "TM105",
+          "move_key": "ROOST",
+          "item_pbs_id": 713,
+          "item_name_source": "MT105"
+        },
+        {
+          "tm_label": "TM106",
+          "move_key": "SUPERPOWER",
+          "item_pbs_id": 714,
+          "item_name_source": "MT106"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -16859,6 +18117,188 @@
         }
       ],
       "tm_compatible_move_count": 32,
+      "compatible_cts": [
+        {
+          "tm_label": "TM05",
+          "move_key": "VENOSHOCK",
+          "item_pbs_id": 292,
+          "item_name_source": "MT05"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM19",
+          "move_key": "ABRECAMINOS",
+          "item_pbs_id": 306,
+          "item_name_source": "MT19"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM32",
+          "move_key": "AQUATAIL",
+          "item_pbs_id": 319,
+          "item_name_source": "MT32"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM56",
+          "move_key": "IRONTAIL",
+          "item_pbs_id": 343,
+          "item_name_source": "MT56"
+        },
+        {
+          "tm_label": "TM57",
+          "move_key": "CUT",
+          "item_pbs_id": 344,
+          "item_name_source": "MT57"
+        },
+        {
+          "tm_label": "TM58",
+          "move_key": "FLAMETHROWER",
+          "item_pbs_id": 345,
+          "item_name_source": "MT58"
+        },
+        {
+          "tm_label": "TM63",
+          "move_key": "GIGADRAIN",
+          "item_pbs_id": 350,
+          "item_name_source": "MT63"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM81",
+          "move_key": "XSCISSOR",
+          "item_pbs_id": 368,
+          "item_name_source": "MT81"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM95",
+          "move_key": "PSICOCOLMILLO",
+          "item_pbs_id": 382,
+          "item_name_source": "MT95"
+        },
+        {
+          "tm_label": "TM101",
+          "move_key": "BRINCO",
+          "item_pbs_id": 679,
+          "item_name_source": "MT101"
+        },
+        {
+          "tm_label": "TM104",
+          "move_key": "SNARL",
+          "item_pbs_id": 712,
+          "item_name_source": "MT104"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -19384,6 +20824,218 @@
         }
       ],
       "tm_compatible_move_count": 37,
+      "compatible_cts": [
+        {
+          "tm_label": "TM08",
+          "move_key": "BULKUP",
+          "item_pbs_id": 295,
+          "item_name_source": "MT08"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM19",
+          "move_key": "ABRECAMINOS",
+          "item_pbs_id": 306,
+          "item_name_source": "MT19"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM35",
+          "move_key": "LOWKICK",
+          "item_pbs_id": 322,
+          "item_name_source": "MT35"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM40",
+          "move_key": "AERIALACE",
+          "item_pbs_id": 327,
+          "item_name_source": "MT40"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM43",
+          "move_key": "FLAMECHARGE",
+          "item_pbs_id": 330,
+          "item_name_source": "MT43"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM54",
+          "move_key": "FALSESWIPE",
+          "item_pbs_id": 341,
+          "item_name_source": "MT54"
+        },
+        {
+          "tm_label": "TM56",
+          "move_key": "IRONTAIL",
+          "item_pbs_id": 343,
+          "item_name_source": "MT56"
+        },
+        {
+          "tm_label": "TM57",
+          "move_key": "CUT",
+          "item_pbs_id": 344,
+          "item_name_source": "MT57"
+        },
+        {
+          "tm_label": "TM65",
+          "move_key": "SHADOWCLAW",
+          "item_pbs_id": 352,
+          "item_name_source": "MT65"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM68",
+          "move_key": "PLAYROUGH",
+          "item_pbs_id": 355,
+          "item_name_source": "MT68"
+        },
+        {
+          "tm_label": "TM75",
+          "move_key": "SWORDSDANCE",
+          "item_pbs_id": 362,
+          "item_name_source": "MT75"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM81",
+          "move_key": "XSCISSOR",
+          "item_pbs_id": 368,
+          "item_name_source": "MT81"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM89",
+          "move_key": "UTURN",
+          "item_pbs_id": 376,
+          "item_name_source": "MT89"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -21483,6 +23135,218 @@
         }
       ],
       "tm_compatible_move_count": 37,
+      "compatible_cts": [
+        {
+          "tm_label": "TM01",
+          "move_key": "BLIZZARD",
+          "item_pbs_id": 288,
+          "item_name_source": "MT01"
+        },
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM07",
+          "move_key": "HAIL",
+          "item_pbs_id": 294,
+          "item_name_source": "MT07"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM13",
+          "move_key": "ICEBEAM",
+          "item_pbs_id": 300,
+          "item_name_source": "MT13"
+        },
+        {
+          "tm_label": "TM14",
+          "move_key": "DREAMEATER",
+          "item_pbs_id": 301,
+          "item_name_source": "MT14"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM21",
+          "move_key": "SIGNALBEAM",
+          "item_pbs_id": 308,
+          "item_name_source": "MT21"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM29",
+          "move_key": "PSYCHIC",
+          "item_pbs_id": 316,
+          "item_name_source": "MT29"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM33",
+          "move_key": "REFLECT",
+          "item_pbs_id": 320,
+          "item_name_source": "MT33"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM51",
+          "move_key": "WATERPULSE",
+          "item_pbs_id": 338,
+          "item_name_source": "MT51"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM53",
+          "move_key": "ENERGYBALL",
+          "item_pbs_id": 340,
+          "item_name_source": "MT53"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM70",
+          "move_key": "HYPERVOICE",
+          "item_pbs_id": 357,
+          "item_name_source": "MT70"
+        },
+        {
+          "tm_label": "TM79",
+          "move_key": "NASTYPLOT",
+          "item_pbs_id": 366,
+          "item_name_source": "MT79"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM85",
+          "move_key": "ICYWIND",
+          "item_pbs_id": 372,
+          "item_name_source": "MT85"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM96",
+          "move_key": "DRAINPUNCH",
+          "item_pbs_id": 667,
+          "item_name_source": "MT96"
+        },
+        {
+          "tm_label": "TM99",
+          "move_key": "TRIPLEAXEL",
+          "item_pbs_id": 670,
+          "item_name_source": "MT99"
+        },
+        {
+          "tm_label": "TM107",
+          "move_key": "TRICKROOM",
+          "item_pbs_id": 715,
+          "item_name_source": "MT107"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -23693,6 +25557,206 @@
         }
       ],
       "tm_compatible_move_count": 34,
+      "compatible_cts": [
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM14",
+          "move_key": "DREAMEATER",
+          "item_pbs_id": 301,
+          "item_name_source": "MT14"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM19",
+          "move_key": "ABRECAMINOS",
+          "item_pbs_id": 306,
+          "item_name_source": "MT19"
+        },
+        {
+          "tm_label": "TM21",
+          "move_key": "SIGNALBEAM",
+          "item_pbs_id": 308,
+          "item_name_source": "MT21"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM29",
+          "move_key": "PSYCHIC",
+          "item_pbs_id": 316,
+          "item_name_source": "MT29"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM33",
+          "move_key": "REFLECT",
+          "item_pbs_id": 320,
+          "item_name_source": "MT33"
+        },
+        {
+          "tm_label": "TM35",
+          "move_key": "LOWKICK",
+          "item_pbs_id": 322,
+          "item_name_source": "MT35"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM49",
+          "move_key": "ICEPUNCH",
+          "item_pbs_id": 336,
+          "item_name_source": "MT49"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM73",
+          "move_key": "THUNDERWAVE",
+          "item_pbs_id": 360,
+          "item_name_source": "MT73"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM79",
+          "move_key": "NASTYPLOT",
+          "item_pbs_id": 366,
+          "item_name_source": "MT79"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM96",
+          "move_key": "DRAINPUNCH",
+          "item_pbs_id": 667,
+          "item_name_source": "MT96"
+        },
+        {
+          "tm_label": "TM107",
+          "move_key": "TRICKROOM",
+          "item_pbs_id": 715,
+          "item_name_source": "MT107"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -26103,6 +28167,254 @@
         }
       ],
       "tm_compatible_move_count": 42,
+      "compatible_cts": [
+        {
+          "tm_label": "TM03",
+          "move_key": "PSYSHOCK",
+          "item_pbs_id": 290,
+          "item_name_source": "MT03"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM10",
+          "move_key": "STEALTHROCK",
+          "item_pbs_id": 297,
+          "item_name_source": "MT10"
+        },
+        {
+          "tm_label": "TM11",
+          "move_key": "SUNNYDAY",
+          "item_pbs_id": 298,
+          "item_name_source": "MT11"
+        },
+        {
+          "tm_label": "TM13",
+          "move_key": "ICEBEAM",
+          "item_pbs_id": 300,
+          "item_name_source": "MT13"
+        },
+        {
+          "tm_label": "TM14",
+          "move_key": "DREAMEATER",
+          "item_pbs_id": 301,
+          "item_name_source": "MT14"
+        },
+        {
+          "tm_label": "TM16",
+          "move_key": "LIGHTSCREEN",
+          "item_pbs_id": 303,
+          "item_name_source": "MT16"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM21",
+          "move_key": "SIGNALBEAM",
+          "item_pbs_id": 308,
+          "item_name_source": "MT21"
+        },
+        {
+          "tm_label": "TM22",
+          "move_key": "SOLARBEAM",
+          "item_pbs_id": 309,
+          "item_name_source": "MT22"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM28",
+          "move_key": "FLY",
+          "item_pbs_id": 315,
+          "item_name_source": "MT28"
+        },
+        {
+          "tm_label": "TM29",
+          "move_key": "PSYCHIC",
+          "item_pbs_id": 316,
+          "item_name_source": "MT29"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM33",
+          "move_key": "REFLECT",
+          "item_pbs_id": 320,
+          "item_name_source": "MT33"
+        },
+        {
+          "tm_label": "TM34",
+          "move_key": "POWERGEM",
+          "item_pbs_id": 321,
+          "item_name_source": "MT34"
+        },
+        {
+          "tm_label": "TM37",
+          "move_key": "SANDSTORM",
+          "item_pbs_id": 324,
+          "item_name_source": "MT37"
+        },
+        {
+          "tm_label": "TM38",
+          "move_key": "FIREBLAST",
+          "item_pbs_id": 325,
+          "item_name_source": "MT38"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM50",
+          "move_key": "ZENHEADBUTT",
+          "item_pbs_id": 337,
+          "item_name_source": "MT50"
+        },
+        {
+          "tm_label": "TM58",
+          "move_key": "FLAMETHROWER",
+          "item_pbs_id": 345,
+          "item_name_source": "MT58"
+        },
+        {
+          "tm_label": "TM59",
+          "move_key": "INCINERATE",
+          "item_pbs_id": 346,
+          "item_name_source": "MT59"
+        },
+        {
+          "tm_label": "TM61",
+          "move_key": "WILLOWISP",
+          "item_pbs_id": 348,
+          "item_name_source": "MT61"
+        },
+        {
+          "tm_label": "TM62",
+          "move_key": "ACROBATICS",
+          "item_pbs_id": 349,
+          "item_name_source": "MT62"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM74",
+          "move_key": "GYROBALL",
+          "item_pbs_id": 361,
+          "item_name_source": "MT74"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM79",
+          "move_key": "NASTYPLOT",
+          "item_pbs_id": 366,
+          "item_name_source": "MT79"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM86",
+          "move_key": "GRASSKNOT",
+          "item_pbs_id": 373,
+          "item_name_source": "MT86"
+        },
+        {
+          "tm_label": "TM88",
+          "move_key": "EARTHPOWER",
+          "item_pbs_id": 375,
+          "item_name_source": "MT88"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM92",
+          "move_key": "HEATWAVE",
+          "item_pbs_id": 379,
+          "item_name_source": "MT92"
+        },
+        {
+          "tm_label": "TM107",
+          "move_key": "TRICKROOM",
+          "item_pbs_id": 715,
+          "item_name_source": "MT107"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -28272,6 +30584,170 @@
         }
       ],
       "tm_compatible_move_count": 29,
+      "compatible_cts": [
+        {
+          "tm_label": "TM01",
+          "move_key": "BLIZZARD",
+          "item_pbs_id": 288,
+          "item_name_source": "MT01"
+        },
+        {
+          "tm_label": "TM04",
+          "move_key": "CALMMIND",
+          "item_pbs_id": 291,
+          "item_name_source": "MT04"
+        },
+        {
+          "tm_label": "TM09",
+          "move_key": "HIDROARIETE",
+          "item_pbs_id": 296,
+          "item_name_source": "MT09"
+        },
+        {
+          "tm_label": "TM13",
+          "move_key": "ICEBEAM",
+          "item_pbs_id": 300,
+          "item_name_source": "MT13"
+        },
+        {
+          "tm_label": "TM14",
+          "move_key": "DREAMEATER",
+          "item_pbs_id": 301,
+          "item_name_source": "MT14"
+        },
+        {
+          "tm_label": "TM15",
+          "move_key": "SURF",
+          "item_pbs_id": 302,
+          "item_name_source": "MT15"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM18",
+          "move_key": "RAINDANCE",
+          "item_pbs_id": 305,
+          "item_name_source": "MT18"
+        },
+        {
+          "tm_label": "TM20",
+          "move_key": "SCALD",
+          "item_pbs_id": 307,
+          "item_name_source": "MT20"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM29",
+          "move_key": "PSYCHIC",
+          "item_pbs_id": 316,
+          "item_name_source": "MT29"
+        },
+        {
+          "tm_label": "TM30",
+          "move_key": "SHADOWBALL",
+          "item_pbs_id": 317,
+          "item_name_source": "MT30"
+        },
+        {
+          "tm_label": "TM36",
+          "move_key": "SLUDGEBOMB",
+          "item_pbs_id": 323,
+          "item_name_source": "MT36"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM51",
+          "move_key": "WATERPULSE",
+          "item_pbs_id": 338,
+          "item_name_source": "MT51"
+        },
+        {
+          "tm_label": "TM52",
+          "move_key": "FOCUSBLAST",
+          "item_pbs_id": 339,
+          "item_name_source": "MT52"
+        },
+        {
+          "tm_label": "TM55",
+          "move_key": "AGUAFRIA",
+          "item_pbs_id": 342,
+          "item_name_source": "MT55"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM77",
+          "move_key": "DAZZLINGGLEAM",
+          "item_pbs_id": 364,
+          "item_name_source": "MT77"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM87",
+          "move_key": "DARKPULSE",
+          "item_pbs_id": 374,
+          "item_name_source": "MT87"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM101",
+          "move_key": "BRINCO",
+          "item_pbs_id": 679,
+          "item_name_source": "MT101"
+        },
+        {
+          "tm_label": "TM102",
+          "move_key": "VIRAJE",
+          "item_pbs_id": 680,
+          "item_name_source": "MT102"
+        },
+        {
+          "tm_label": "TM103",
+          "move_key": "PIRUETAHELADA",
+          "item_pbs_id": 681,
+          "item_name_source": "MT103"
+        },
+        {
+          "tm_label": "TM104",
+          "move_key": "SNARL",
+          "item_pbs_id": 712,
+          "item_name_source": "MT104"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -30167,6 +32643,182 @@
         }
       ],
       "tm_compatible_move_count": 30,
+      "compatible_cts": [
+        {
+          "tm_label": "TM06",
+          "move_key": "IRONHEAD",
+          "item_pbs_id": 293,
+          "item_name_source": "MT06"
+        },
+        {
+          "tm_label": "TM12",
+          "move_key": "TAUNT",
+          "item_pbs_id": 299,
+          "item_name_source": "MT12"
+        },
+        {
+          "tm_label": "TM17",
+          "move_key": "PROTECT",
+          "item_pbs_id": 304,
+          "item_name_source": "MT17"
+        },
+        {
+          "tm_label": "TM26",
+          "move_key": "EARTHQUAKE",
+          "item_pbs_id": 313,
+          "item_name_source": "MT26"
+        },
+        {
+          "tm_label": "TM27",
+          "move_key": "RETURN",
+          "item_pbs_id": 314,
+          "item_name_source": "MT27"
+        },
+        {
+          "tm_label": "TM31",
+          "move_key": "BRICKBREAK",
+          "item_pbs_id": 318,
+          "item_name_source": "MT31"
+        },
+        {
+          "tm_label": "TM37",
+          "move_key": "SANDSTORM",
+          "item_pbs_id": 324,
+          "item_name_source": "MT37"
+        },
+        {
+          "tm_label": "TM39",
+          "move_key": "ROCKTOMB",
+          "item_pbs_id": 326,
+          "item_name_source": "MT39"
+        },
+        {
+          "tm_label": "TM40",
+          "move_key": "AERIALACE",
+          "item_pbs_id": 327,
+          "item_name_source": "MT40"
+        },
+        {
+          "tm_label": "TM41",
+          "move_key": "FIREPUNCH",
+          "item_pbs_id": 328,
+          "item_name_source": "MT41"
+        },
+        {
+          "tm_label": "TM42",
+          "move_key": "FACADE",
+          "item_pbs_id": 329,
+          "item_name_source": "MT42"
+        },
+        {
+          "tm_label": "TM43",
+          "move_key": "FLAMECHARGE",
+          "item_pbs_id": 330,
+          "item_name_source": "MT43"
+        },
+        {
+          "tm_label": "TM44",
+          "move_key": "REST",
+          "item_pbs_id": 331,
+          "item_name_source": "MT44"
+        },
+        {
+          "tm_label": "TM46",
+          "move_key": "THIEF",
+          "item_pbs_id": 333,
+          "item_name_source": "MT46"
+        },
+        {
+          "tm_label": "TM47",
+          "move_key": "HIDDENPOWER",
+          "item_pbs_id": 794,
+          "item_name_source": "MT47"
+        },
+        {
+          "tm_label": "TM48",
+          "move_key": "THUNDERPUNCH",
+          "item_pbs_id": 335,
+          "item_name_source": "MT48"
+        },
+        {
+          "tm_label": "TM54",
+          "move_key": "FALSESWIPE",
+          "item_pbs_id": 341,
+          "item_name_source": "MT54"
+        },
+        {
+          "tm_label": "TM56",
+          "move_key": "IRONTAIL",
+          "item_pbs_id": 343,
+          "item_name_source": "MT56"
+        },
+        {
+          "tm_label": "TM66",
+          "move_key": "PAYBACK",
+          "item_pbs_id": 353,
+          "item_name_source": "MT66"
+        },
+        {
+          "tm_label": "TM71",
+          "move_key": "STONEEDGE",
+          "item_pbs_id": 358,
+          "item_name_source": "MT71"
+        },
+        {
+          "tm_label": "TM78",
+          "move_key": "BULLDOZE",
+          "item_pbs_id": 365,
+          "item_name_source": "MT78"
+        },
+        {
+          "tm_label": "TM80",
+          "move_key": "ROCKSLIDE",
+          "item_pbs_id": 367,
+          "item_name_source": "MT80"
+        },
+        {
+          "tm_label": "TM83",
+          "move_key": "WORKUP",
+          "item_pbs_id": 370,
+          "item_name_source": "MT83"
+        },
+        {
+          "tm_label": "TM84",
+          "move_key": "POISONJAB",
+          "item_pbs_id": 371,
+          "item_name_source": "MT84"
+        },
+        {
+          "tm_label": "TM90",
+          "move_key": "SUBSTITUTE",
+          "item_pbs_id": 377,
+          "item_name_source": "MT90"
+        },
+        {
+          "tm_label": "TM94",
+          "move_key": "ROCKSMASH",
+          "item_pbs_id": 381,
+          "item_name_source": "MT94"
+        },
+        {
+          "tm_label": "TM97",
+          "move_key": "ARENASARDIENTES",
+          "item_pbs_id": 668,
+          "item_name_source": "MT97"
+        },
+        {
+          "tm_label": "TM106",
+          "move_key": "SUPERPOWER",
+          "item_pbs_id": 714,
+          "item_name_source": "MT106"
+        },
+        {
+          "tm_label": "TM108",
+          "move_key": "STRENGTH",
+          "item_pbs_id": 716,
+          "item_name_source": "MT108"
+        }
+      ],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -31400,6 +34052,7 @@
       "machine_moves": [],
       "tm_compatible_moves": [],
       "tm_compatible_move_count": 0,
+      "compatible_cts": [],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
@@ -32231,6 +34884,7 @@
       "machine_moves": [],
       "tm_compatible_moves": [],
       "tm_compatible_move_count": 0,
+      "compatible_cts": [],
       "custom_move_candidates": [],
       "evolutions": "",
       "forms": "",
