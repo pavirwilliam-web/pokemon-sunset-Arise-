@@ -35,7 +35,10 @@
 | Zanghoul | Zangoose | Level | 52 |
 | Zippectre | Banette | Level | 40 |
 
-## Couverture des espèces Pokémon Z
+## Candidats overworld Pokémon Z
+
+Les sprites Graphics/Characters sont conservés séparément comme candidats tant que leur correspondance de forme n’est pas confirmée.
+
 
 | Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Empreinte | Overworld |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
