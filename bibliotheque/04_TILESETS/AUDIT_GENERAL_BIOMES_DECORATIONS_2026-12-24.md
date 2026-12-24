@@ -411,3 +411,19 @@ Les planches florales du pack overworld Gen 4 ont été inspectées une par une 
 - `FlowersHGSS.png` : bouquet multicolore plus grand.
 
 Elles enrichissent le stock de décoration florale générique. Les palettes ne permettent pas de conclure à un biome automnal ou jungle ; elles restent polyvalentes jusqu'à une affectation par carte.
+
+## Nouveau lot : glace, neige et végétation overworld DS
+
+Inspection visuelle de ressources du pack HGSS/Gen 4 :
+- `All Official Overworlds/Object_Ice1.png` et `Object_Ice2.png` : blocs de glace bleus, plusieurs frames/états ; classés décor interactif/obstacle glacé.
+- `All Official Overworlds/Object_Snowball.png` : boule de neige avec états successifs ; objet de décor ou interaction.
+- `Animations & Others/Snow1.png`, `Snow2.png`, `Snow3.png` : trois effets de particules de neige, à classer comme ambiance/météo.
+- `Animations & Others/Grass1.png`, `Grass2.png`, `Grass3.png` : touffes d'herbe haute, avec fleurs intégrées dans Grass3.
+- `Grass4.png` : petites pousses/herbes basses.
+- `Grass5.png` : grande touffe d'herbe.
+- `Grass6.png` : petit élément végétal isolé/animé.
+
+Les herbes sont génériques et polyvalentes, pas une preuve de jungle. Les blocs de glace et boules de neige peuvent servir au biome enneigé ou à des grottes gelées ; les particules de neige sont des effets d'ambiance, pas des décorations fixes.
+
+### Limites inchangées
+Ce lot n'apporte toujours pas de cactus, de palmiers confirmés comme décor désertique naturel, de fougères/lianes tropicales ni d'arbres à feuillage automnal. Les ressources `Pokemon_Deerling_Autumn.png` et les autres sprites de Pokémon contenant des mots saisonniers restent des sprites Pokémon, pas des objets décoratifs.
