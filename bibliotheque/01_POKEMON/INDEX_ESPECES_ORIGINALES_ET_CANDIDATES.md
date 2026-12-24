@@ -166,17 +166,24 @@ Le décodage de `species.dat` a relevé 94 espèces personnalisées distinctes a
 
 ## Ressources Re:Union DX rangées dans la bibliothèque centrale
 
-Le manifeste `bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json` contient 86 fichiers.
+Le manifeste global `bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json` contient **162 fichiers** repérés pour les 94 entrées personnalisées de Re:Union DX.
 
 | Famille | Nombre |
 |---|---:|
-| Battlers EBDX | 53 |
+| Battlers EBDX | 127 |
 | Icônes PC normales | 10 |
-| Followers normal/shiny | 20 |
-| Sprites Characters supplémentaires | 3 |
-| **Total** | **86** |
+| Followers normaux | 10 |
+| Followers shiny | 10 |
+| Sprites Characters supplémentaires | 4 |
+| Autres graphiques | 1 |
+| **Total** | **162** |
 
-Vérification Git du 24 décembre 2026 : 86/86 fichiers du manifeste existent à la source et dans le miroir central avec le SHA Git attendu. Aucun fichier original n'a été modifié.
+Le workflow a contrôlé les 162 images : **162/162 lisibles** et **162/162 copies centrales identiques à leur source**, sans échec de décodage ni écart binaire. Les dimensions, modes, transparences et frames sont dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
+
+Le premier lot de 86 fichiers ciblait les 11 candidates Paradoxe et les 10 entrées Jubilee. Le manifeste global de 162 fichiers l'étend maintenant aux autres entrées personnalisées repérées, notamment les catégories Big Horn et les formes/entités à classifier. Ce rangement élargi ne signifie pas que les crossovers/personnages doivent rejoindre le Pokédex.
+
+Répertoire central : `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
+
 
 ## Règles de sélection
 
