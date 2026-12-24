@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/j3-battle-session-touch-controls
+      - fix/j3-packed-test-teams
   pull_request:
     branches:
       - feat/j2-pkmn-sim-browser
