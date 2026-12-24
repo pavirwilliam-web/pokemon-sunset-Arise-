@@ -122,6 +122,7 @@ summary={
    "total_custom_species":len(registry),
    "pokemon_z_species_with_missing_battle_sprites":sum(bool(x.get("missing_battle_categories")) for x in registry if x["source_game"]=="Pokemon Z"),
    "pokemon_z_evolution_relationships":sum(len(x.get("evolves_from",[])) for x in registry if x["source_game"]=="Pokemon Z"),
+   "pokemon_z_species_with_evolution_origin":sum(bool(x.get("evolves_from")) for x in registry if x["source_game"]=="Pokemon Z"),
    "pokemon_z_species_with_multiple_declared_forms":sum(bool(x.get("forms_declared")) for x in registry if x["source_game"]=="Pokemon Z"),
    "reunion_paradox_with_missing_categories":sum(bool(x.get("missing_categories")) for x in registry if x["source_game"]=="Pokemon ReUnion DX")
  },
