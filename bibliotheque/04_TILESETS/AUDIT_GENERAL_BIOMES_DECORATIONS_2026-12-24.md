@@ -834,3 +834,28 @@ Ces ressources secondaires sont conservées dans l'inventaire afin de pouvoir ê
 
 ### Marais — résultat négatif provisoire
 Le filtrage des noms dans les dossiers racine Tilesets, Autotiles et World n'a pas révélé de kit explicitement marécageux. Aucun ensemble cohérent de boue, roseaux, nénuphars et arbres noyés n'a été confirmé dans ce passage. Le dossier `environnements/marais/` reste ouvert comme réserve ; ce résultat ne prouve pas l'absence de ressources cachées dans des planches composites ou sous des noms génériques.
+
+
+## Nouvelle inspection — bibliothèques environnementales CC0 Analog Studios
+
+Les ressources ci-dessous sont déjà présentes dans `assets/tilesets/environment/candidates/cc0/`. Les fichiers sources et leurs chemins sont conservés ; aucune ressource n'a été déplacée ni modifiée.
+
+### Pack fantasy_ v2.0 — marais, forêt et biomes de transition
+- Provenance consultée : `assets/tilesets/environment/candidates/cc0/analog-studios-fantasy-v2/PROVENANCE.md`. Auteur indiqué : Kevin's Mom's House / Analog Studios. Licence annoncée : **CC0 1.0 Universal** ; le crédit est apprécié mais non obligatoire. Grille 16×16 pixels.
+- Familles présentes : grotte, désert, forêt, marais, taïga et toundra, plus plusieurs planches de transitions/combinations.
+- Marais : `swamp_.png`, `puddle_.png`, `swamp_ [resources].png`, `swamp_ [fencesAndWalls].png`, `swamp_ [fountain].png`, ponts horizontaux/verticaux et animation de pont.
+- Inspection visuelle confirmée : terrain/berges, flaques ou eau encaissée, éléments de ressources, murs/clôtures et ponts au-dessus de l'eau. Le détail botanique (roseaux, nénuphars, arbres noyés) reste à contrôler sur des agrandissements ; ne pas prétendre que ces éléments sont déjà confirmés.
+- Forêt : `forest_.png`, `forestPath_.png`, ressources, clôtures/murs, fontaine, ponts statiques et animation de pont. Les planches de transition incluent notamment forêt-marais, forêt-désert, taïga-forêt et toundra-forêt.
+- Les planches `tundra_`, `taiga_`, `desert_` et `cave_` forment aussi des réserves distinctes. Elles ne constituent pas une décision d'ajout aux cinq biomes principaux.
+- Le fichier `readMe_.txt` de l'auteur précise que les tuiles font 16×16, que certaines structures occupent plusieurs tuiles et que les animations de pont sont séparées des ponts statiques.
+- Classement : bibliothèque candidate CC0, compatible avec une exploration ultérieure ; intégration visuelle et technique dans le jeu non validée.
+
+### Pack dungeon_ v1.0 — donjons artificiels et pièges
+- Provenance consultée : `assets/tilesets/environment/candidates/cc0/analog-studios-dungeon-v1/PROVENANCE.md`. Auteur indiqué : Kevin's Mom's House / Analog Studios. Licence annoncée : **CC0 1.0 Universal**. Grille top-down 16×16 pixels.
+- Fichiers présents : `dungeon_.png`, `dungeonDecoration_0.png`, `dungeonDecoration_1.png`, variantes de tapis bleu/vert/rouge, `fire_.png`, `traps_.png`, `waterLavaAcid_.png`, `acid_.png`.
+- Inspection visuelle confirmée : murs et sols de donjon en pierre, ouvertures/portes et structures, mobilier et décorations, tapis de plusieurs couleurs, pièges, éléments de feu et variantes de sols/eaux colorées.
+- `waterLavaAcid_.png` présente trois variantes de palette (bleu, rouge/orange et vert) ; leur interprétation exacte en eau/lave/acide est cohérente avec le nom du pack, mais les usages de chaque case doivent être vérifiés avant toute intégration. `acid_.png` contient des éléments animés/techniques de petite taille dont la fonction détaillée reste à identifier.
+- Classement : réserve de donjons artificiels, temples souterrains, salles de mécanismes ou lieux dimensionnels. Ce pack n'est pas un biome naturel et ne prouve pas l'existence d'un volcan complet.
+
+### Distinction importante
+Ces packs sont déjà importés dans la bibliothèque candidate. Leur présence et leur licence sont documentées, mais cela ne signifie pas qu'ils sont retenus pour les cartes finales. Conserver les originaux intacts ; toute conversion ou adaptation future devra être enregistrée dans un fichier distinct.
