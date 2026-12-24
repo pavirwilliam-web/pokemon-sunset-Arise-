@@ -36,7 +36,7 @@ class BootstrapScene extends Phaser.Scene {
     // Temporary diagnostic feedback makes touch/keyboard input observable.
     let inputCount = 0;
     const inputFeedback = this.add
-      .text(this.scale.width / 2, 72, "Entrée détectée : aucune\nAppuis reçus : 0", {
+      .text(this.scale.width / 2, 72, "Entrée détectée : aucune\\nAppuis reçus : 0", {
         color: "#fde68a",
         backgroundColor: "#1e293b",
         fontFamily: "Arial, sans-serif",
@@ -49,11 +49,12 @@ class BootstrapScene extends Phaser.Scene {
 
     const reportInput = (label: string): void => {
       inputCount += 1;
-      inputFeedback.setText(`Entrée détectée : ${label}\nAppuis reçus : ${inputCount}`);
+      inputFeedback.setText(`Entrée détectée : ${label}\\nAppuis reçus : ${inputCount}`);
     };
 
     controls.on("direction-down", (direction: string) => reportInput(direction.toUpperCase()));
     controls.on("action", (action: string) => reportInput(`bouton ${action}`));
+    controls.on("menu", () => reportInput("MENU"));
 
     this.scale.on("resize", (gameSize: Phaser.Structs.Size) => {
       title.setPosition(gameSize.width / 2, gameSize.height / 2 - 18);
