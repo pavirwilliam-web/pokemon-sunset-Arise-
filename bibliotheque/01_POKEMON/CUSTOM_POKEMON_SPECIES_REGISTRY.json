@@ -51,6 +51,7 @@
       "display_name": "Crête Véloce",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": true
@@ -162,6 +163,7 @@
       "display_name": "Faufile Dard",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": true
@@ -283,6 +285,7 @@
       "display_name": "Danse Mirage",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": true
@@ -404,6 +407,7 @@
       "display_name": "Faux-de-fer",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": true
@@ -525,6 +529,7 @@
       "display_name": "Forge-de-fer",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": true
@@ -646,6 +651,7 @@
       "display_name": "Génome-de-fer",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": false
@@ -712,6 +718,7 @@
       "display_name": "Assaut-de-fer",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": false
@@ -778,6 +785,7 @@
       "display_name": "Canon-de-fer",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": null,
         "pokemon_ebdx_paradox_tag": true
@@ -889,6 +897,7 @@
       "display_name": "Plasma-de-fer",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": true
@@ -1000,6 +1009,7 @@
       "display_name": "Règne Croc",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": true
@@ -1121,6 +1131,7 @@
       "display_name": "Souffle Miracle",
       "source_game": "Pokemon ReUnion DX",
       "classification": "paradox_species",
+      "creation_type": "paradox_custom_species",
       "classification_sources": {
         "species_dat_category": "Paradoxe",
         "pokemon_ebdx_paradox_tag": true
@@ -1232,6 +1243,7 @@
       "display_name": "Auretosk",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "original_species",
       "types": [
         "ELECTRIC",
         "GHOST"
@@ -1297,6 +1309,7 @@
       "display_name": "Cefireon",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "FLYING"
       ],
@@ -1369,6 +1382,7 @@
       "display_name": "Cherrilier",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "POISON",
         "GRASS"
@@ -1474,6 +1488,7 @@
       "display_name": "Constellar",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "ROCK",
         "PSYCHIC"
@@ -1637,6 +1652,7 @@
       "display_name": "Fobeto",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "PSYCHIC",
         "DARK"
@@ -1710,6 +1726,7 @@
       "display_name": "Freyjynx",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "PSYCHIC",
         "ICE"
@@ -1783,6 +1800,7 @@
       "display_name": "Gourmaus",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "NORMAL",
         "FAIRY"
@@ -1875,6 +1893,7 @@
       "display_name": "Halcombate",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "FIGHTING",
         "FLYING"
@@ -1948,6 +1967,7 @@
       "display_name": "Luvourne",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "WATER",
         "DARK"
@@ -2021,6 +2041,7 @@
       "display_name": "Maidible",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "STEEL",
         "FAIRY"
@@ -2094,6 +2115,7 @@
       "display_name": "Marolier",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "GROUND",
         "STEEL"
@@ -2167,6 +2189,7 @@
       "display_name": "Royaleon",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "NORMAL"
       ],
@@ -2239,6 +2262,7 @@
       "display_name": "Serdupla",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "POISON",
         "DRAGON"
@@ -2312,6 +2336,7 @@
       "display_name": "Soundow",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "NORMAL",
         "FAIRY"
@@ -2386,6 +2411,7 @@
       "display_name": "Sudrasil",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "ROCK",
         "GRASS"
@@ -2451,6 +2477,7 @@
       "display_name": "Zanghoul",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "NORMAL",
         "GHOST"
@@ -2524,6 +2551,7 @@
       "display_name": "Zippectre",
       "source_game": "Pokemon Z",
       "classification": "original_species",
+      "creation_type": "new_evolution",
       "types": [
         "GHOST"
       ],
