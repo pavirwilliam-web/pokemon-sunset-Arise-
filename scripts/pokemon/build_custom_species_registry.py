@@ -48,6 +48,7 @@ for s in z["original_exclusive_species"]:
       "pc_icon_library_copy_status":s.get("pc_icon_library_copy_status"),
       "footprint":s.get("footprint_file"),
       "overworld_files":s.get("overworld_follower_files",[]),
+      "overworld_character_candidates":s.get("overworld_character_candidates",[]),
       "missing_battle_categories":s.get("missing_battler_categories",[]),
       "missing_pc_icon_categories":[k for k,v in s.get("pc_icon_coverage",{}).items() if not v],
       "forms_need_review":len(s.get("form_names",[]))>1,
@@ -160,6 +161,8 @@ summary={
    "pokemon_z_pc_icon_shiny":sum(bool(x.get("pc_icons",{}).get("shiny")) for x in registry if x["source_game"]=="Pokemon Z"),
    "pokemon_z_footprints":sum(bool(x.get("footprint")) for x in registry if x["source_game"]=="Pokemon Z"),
    "pokemon_z_overworld_species":sum(bool(x.get("overworld_files")) for x in registry if x["source_game"]=="Pokemon Z"),
+   "pokemon_z_overworld_candidate_species":sum(bool(x.get("overworld_character_candidates")) for x in registry if x["source_game"]=="Pokemon Z"),
+   "pokemon_z_overworld_candidate_files":sum(len(x.get("overworld_character_candidates",[])) for x in registry if x["source_game"]=="Pokemon Z"),
    "reunion_paradox_full_battle_sets":sum(all(x.get("battle_sprites",{}).get(k,False) for k in ("front_normal","back_normal","front_shiny","back_shiny")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
    "reunion_paradox_pc_icon_normal":sum(bool(x.get("pc_icons",{}).get("normal")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
    "reunion_paradox_pc_icon_shiny":sum(bool(x.get("pc_icons",{}).get("shiny")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
@@ -203,7 +206,11 @@ for x in registry:
   lines.append("| "+" | ".join([x["display_name"],e.get("from_display_name",""),e.get("method",""),e.get("parameter","")])+" |")
 lines += [
  "",
- "## Couverture des espèces Pokémon Z",
+ "## Candidats overworld Pokémon Z",
+ "",
+ "Les sprites Graphics/Characters sont conservés séparément comme candidats tant que leur correspondance de forme n’est pas confirmée.",
+ "",
+
  "",
  "| Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Empreinte | Overworld |",
  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
