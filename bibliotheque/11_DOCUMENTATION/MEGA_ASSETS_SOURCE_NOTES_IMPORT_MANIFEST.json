@@ -1,0 +1,26 @@
+{
+  "title": "Notices source des ressources Méga-Évolution",
+  "created_at": "2026-12-24",
+  "method": "Archivage documentaire exact par réutilisation des blobs Git source ; aucun binaire ni fichier graphique copié.",
+  "files": [
+    {
+      "source": "assets/pokemon/battle/mega/animated/README.md",
+      "destination": "bibliotheque/11_DOCUMENTATION/provenance/pokemon/mega/animated/README.md",
+      "blob_sha": "75024c021969ec0221cbdd6ebe84d45a3a3e1fdf",
+      "size_bytes": 2035
+    },
+    {
+      "source": "assets/pokemon/battle/mega/effects/README.md",
+      "destination": "bibliotheque/11_DOCUMENTATION/provenance/pokemon/mega/effects/README.md",
+      "blob_sha": "f826d83462553094ab403b4f959a2a68d7e778bc",
+      "size_bytes": 798
+    },
+    {
+      "source": "assets/pokemon/battle/mega/transformation/README.md",
+      "destination": "bibliotheque/11_DOCUMENTATION/provenance/pokemon/mega/transformation/README.md",
+      "blob_sha": "85e5e3fe19b557b5bfce7a14eb6a96bd5322174f",
+      "size_bytes": 861
+    }
+  ],
+  "notes": "La notice animated identifie les 16 GIF propriétaires déjà archivés dans 01_POKEMON/mega_evolution/animations-proprietaire. Les notices effects et transformation décrivent les catégories réservées et confirment qu'aucun pack graphique correspondant n'est encore présent."
+}
