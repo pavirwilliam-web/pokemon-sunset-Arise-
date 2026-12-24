@@ -1,0 +1,1161 @@
+{
+  "title": "Re:Union DX — chemins Characters préservés",
+  "created_at": "2026-12-24",
+  "policy": "Préserver les chemins source exacts même lorsque le même contenu Git était déjà archivé sous un autre chemin de la bibliothèque. Aucun nouveau contenu graphique n'est créé ; seuls des chemins supplémentaires pointent vers des blobs déjà présents.",
+  "counts": {
+    "follower_paths_added": 77,
+    "character_root_paths_added": 87,
+    "total_paths_added": 164,
+    "unique_blobs": 100
+  },
+  "files": [
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/DARMANITAN_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/DARMANITAN_2.png",
+      "blob_sha": "57c0f99cd2f8275a030ba064971a8eb9580afa7a",
+      "size_bytes": 4357,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/DARUMAKA_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/DARUMAKA_2.png",
+      "blob_sha": "24b1605b1bc3a718d86334b315e0b34aaeef588d",
+      "size_bytes": 3804,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/MABOSTIFF.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/MABOSTIFF.png",
+      "blob_sha": "992ff093ee50562dadd4ab7719e9fdfab6171aff",
+      "size_bytes": 5023,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_3_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_3_female.png",
+      "blob_sha": "5a5a8e81347ba41238f8dc1df61b1ed3068f0be3",
+      "size_bytes": 4359,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_4_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_4_female.png",
+      "blob_sha": "da5f9a032b1fbd512798b4b555ec07e3bf7866b9",
+      "size_bytes": 4224,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_5_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_5_female.png",
+      "blob_sha": "c1a0c7cc0237e40d7dd89ed52b270ac2af59117a",
+      "size_bytes": 4467,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_6_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_6_female.png",
+      "blob_sha": "787fa0bc1fb9e3b490f4287b375d7be38821fe15",
+      "size_bytes": 4449,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_7_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_7_female.png",
+      "blob_sha": "5ec743ced32f5dcf00a5191c87c9d23e4f9cfcd7",
+      "size_bytes": 4521,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_8_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_8_female.png",
+      "blob_sha": "77530c1d76fde8ffd4afb69ad565b699ae9179cb",
+      "size_bytes": 4628,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/PIKACHU_9.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/PIKACHU_9.png",
+      "blob_sha": "f31af0c3d410d6e575fc9491a6d4f69ee913f1d1",
+      "size_bytes": 4703,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/SNEASEL_1.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/SNEASEL_1.png",
+      "blob_sha": "7e630f8b2be6292df9264e5971cb6ebfa4537d4c",
+      "size_bytes": 3408,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers/TYPHLOSION_1.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers/TYPHLOSION_1.png",
+      "blob_sha": "daa8d6c2cf2a32d28794a59cd058126866a69323",
+      "size_bytes": 8578,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_15.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_15.png",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "size_bytes": 7026,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_17.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_17.png",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_18.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_18.png",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "size_bytes": 7034,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_19.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_19.png",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_2.png",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "size_bytes": 7031,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_20.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_20.png",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "size_bytes": 7033,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_21.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_21.png",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "size_bytes": 7023,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_22.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_22.png",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "size_bytes": 7026,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_23.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_23.png",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "size_bytes": 7031,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_24.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_24.png",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_25.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_25.png",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "size_bytes": 7034,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_26.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_26.png",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_27.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_27.png",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "size_bytes": 7033,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_28.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_28.png",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "size_bytes": 7023,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_29.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_29.png",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "size_bytes": 7026,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_3.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_3.png",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_30.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_30.png",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "size_bytes": 7031,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_31.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_31.png",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_32.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_32.png",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "size_bytes": 7034,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_33.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_33.png",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_34.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_34.png",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "size_bytes": 7033,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_35.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_35.png",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "size_bytes": 7023,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_36.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_36.png",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "size_bytes": 7026,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_37.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_37.png",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "size_bytes": 7031,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_38.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_38.png",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_39.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_39.png",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "size_bytes": 7034,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_4.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_4.png",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "size_bytes": 7034,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_40.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_40.png",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_41.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_41.png",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "size_bytes": 7033,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_42.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_42.png",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "size_bytes": 7023,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_43.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_43.png",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "size_bytes": 7026,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_44.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_44.png",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "size_bytes": 7031,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_45.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_45.png",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_46.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_46.png",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "size_bytes": 7034,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_47.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_47.png",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_48.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_48.png",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "size_bytes": 7033,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_49.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_49.png",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "size_bytes": 7023,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_5.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_5.png",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_50.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_50.png",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "size_bytes": 7026,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_51.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_51.png",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "size_bytes": 7031,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_52.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_52.png",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_53.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_53.png",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "size_bytes": 7034,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_54.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_54.png",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_55.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_55.png",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "size_bytes": 7033,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_56.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_56.png",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "size_bytes": 7023,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_57.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_57.png",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "size_bytes": 7026,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_58.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_58.png",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "size_bytes": 7031,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_59.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_59.png",
+      "blob_sha": "39d92b7753e9a5fd1ab3a28f116989f009b96f78",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_6.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_6.png",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "size_bytes": 7033,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_60.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_60.png",
+      "blob_sha": "b96384ee29f90bff856e637279003cbdd11c55b9",
+      "size_bytes": 7034,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_61.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_61.png",
+      "blob_sha": "01edb7d624d8c3df26b96f65663c8e9d2f524074",
+      "size_bytes": 7036,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_62.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_62.png",
+      "blob_sha": "b818f7f691f8c67373676b6f41664afd05796538",
+      "size_bytes": 7033,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_7.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_7.png",
+      "blob_sha": "7485fbc1cbef3d696326424c66e0e5298041859c",
+      "size_bytes": 7023,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_8.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_8.png",
+      "blob_sha": "7f45d79453763158d6565ccababdc4428b8a5939",
+      "size_bytes": 7026,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/ALCREMIE_9.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/ALCREMIE_9.png",
+      "blob_sha": "5523d14727bb3d428d3f88e7a82ea2ffe51ff5de",
+      "size_bytes": 7031,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/DARMANITAN_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/DARMANITAN_2.png",
+      "blob_sha": "0dba229ad1092f27136a18b7d879c9ba962fc123",
+      "size_bytes": 4412,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/DARUMAKA_2.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/DARUMAKA_2.png",
+      "blob_sha": "072bbbd4ed7c7f8e6b2e40ccb466dbb984421d57",
+      "size_bytes": 3843,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/MABOSTIFF.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/MABOSTIFF.png",
+      "blob_sha": "2c0a2a3933d912bff282f869cefe79befa948dbb",
+      "size_bytes": 5081,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_3_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_3_female.png",
+      "blob_sha": "eeea938d33770279cd14e25f9c621923397f6c38",
+      "size_bytes": 3994,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_4_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_4_female.png",
+      "blob_sha": "cf4aeaf1efbb6366445501c3496a3947b46de896",
+      "size_bytes": 4542,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_5_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_5_female.png",
+      "blob_sha": "b34a20358dde71428f92c6113b2db7e6bf951ec8",
+      "size_bytes": 4059,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_6_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_6_female.png",
+      "blob_sha": "b795012e6fa96e35d6bc60b4f3040cb68b5644e0",
+      "size_bytes": 4826,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_7_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_7_female.png",
+      "blob_sha": "6bdc0ec01a9bb210be20efc3426cf050306cec1e",
+      "size_bytes": 4131,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_8_female.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_8_female.png",
+      "blob_sha": "0195b2918d1a677290951b1d4ba145c926c6162c",
+      "size_bytes": 4246,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/Followers shiny/PIKACHU_9.png",
+      "destination": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Characters/Followers shiny/PIKACHU_9.png",
+      "blob_sha": "0551b3844d3b5b6d07715a0ff481e6164e6ce590",
+      "size_bytes": 4346,
+      "alias_type": "follower_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_JABOCABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_JABOCABERRY.png",
+      "blob_sha": "3383c5ee50767bf48035b489353313a67e756bd3",
+      "size_bytes": 2539,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_KASIBBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_KASIBBERRY.png",
+      "blob_sha": "d80bc547bd2baf00d59f248896d6f7351a384318",
+      "size_bytes": 2582,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_KEBIABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_KEBIABERRY.png",
+      "blob_sha": "19d0e35c8b2d78ba53f460085400541f41aa2631",
+      "size_bytes": 2724,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_KELPSYBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_KELPSYBERRY.png",
+      "blob_sha": "45366968a7cb3726052c9184fb4bf185af1f3f8d",
+      "size_bytes": 2870,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_LANSATBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_LANSATBERRY.png",
+      "blob_sha": "53e2760b8b6a8b11cb63452ad4bb6c6f4ad7dd9a",
+      "size_bytes": 2371,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_LEPPABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_LEPPABERRY.png",
+      "blob_sha": "0ae96d597d1d7362136962e5a9aa869a0b2609c1",
+      "size_bytes": 2599,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_LIECHIBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_LIECHIBERRY.png",
+      "blob_sha": "c9f29fa2a2d2aa7d4bfd15ebf6628e8115bdda8b",
+      "size_bytes": 2490,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_LUMBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_LUMBERRY.png",
+      "blob_sha": "18bfa3b894ee8b121b630314b6b20b6d8c14fbaf",
+      "size_bytes": 2494,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_MAGOBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_MAGOBERRY.png",
+      "blob_sha": "1fa8166206ce254ce1049d00ecf38d267e983b1d",
+      "size_bytes": 2762,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_MAGOSTBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_MAGOSTBERRY.png",
+      "blob_sha": "e923cdf78814c8dba67d40468e503ef6b812f0ba",
+      "size_bytes": 1948,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_MICLEBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_MICLEBERRY.png",
+      "blob_sha": "8d2c402c3906e8679db1202992b642e07a8af437",
+      "size_bytes": 2638,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_NANABBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_NANABBERRY.png",
+      "blob_sha": "8530f2571ce1b28655045dafda021513e189de46",
+      "size_bytes": 2757,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_NOMELBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_NOMELBERRY.png",
+      "blob_sha": "8315d8b56e498355c08b78626de1fc66ec3d6e76",
+      "size_bytes": 2622,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_OCCABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_OCCABERRY.png",
+      "blob_sha": "9d4128f94d16c222c7e4d2c50b5ce5a0b854d0c4",
+      "size_bytes": 2569,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_ORANBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_ORANBERRY.png",
+      "blob_sha": "0a00064cb3134a9bef005a7b345ff6bb5dc5a471",
+      "size_bytes": 3031,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_PAMTREBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_PAMTREBERRY.png",
+      "blob_sha": "6d3ace86ba963b4cca755faba90564f811e590a4",
+      "size_bytes": 2592,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_PASSHOBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_PASSHOBERRY.png",
+      "blob_sha": "71da5c6589ecabcd4ccc029098c5dfd90d39af6e",
+      "size_bytes": 2750,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_PAYAPABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_PAYAPABERRY.png",
+      "blob_sha": "c105108f14c2386e94867b26a02db8f69bc6b2b4",
+      "size_bytes": 2630,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_PECHABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_PECHABERRY.png",
+      "blob_sha": "026e348311d78678c22849b785c9e421d057737b",
+      "size_bytes": 2806,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_PERSIMBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_PERSIMBERRY.png",
+      "blob_sha": "2f410a2afae8253401250592acb5574fc040faa2",
+      "size_bytes": 2459,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_PETAYABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_PETAYABERRY.png",
+      "blob_sha": "15f0e6675ef6143b8c54c08724a27c54667a5586",
+      "size_bytes": 2005,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_PINAPBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_PINAPBERRY.png",
+      "blob_sha": "3ce66dd451f574df6a9627ed25127e9dc5fd62a4",
+      "size_bytes": 1816,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_POMEGBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_POMEGBERRY.png",
+      "blob_sha": "c9676ef3a0c14b7e7404f72525e5d6cbfddf0fc4",
+      "size_bytes": 1987,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_QUALOTBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_QUALOTBERRY.png",
+      "blob_sha": "3f9b8c61cbc94a9b38401726ed0e7af7d3b8350c",
+      "size_bytes": 2550,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_RABUTABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_RABUTABERRY.png",
+      "blob_sha": "deaa065755a6ed8319a6055ff4aec2e20a977056",
+      "size_bytes": 2545,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_RAWSTBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_RAWSTBERRY.png",
+      "blob_sha": "4892a8d820b7d61d8a32ae0f470d6d595a805fac",
+      "size_bytes": 2371,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_RAZZBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_RAZZBERRY.png",
+      "blob_sha": "1193e4c621774a9f04b174242bff744ea3791e7c",
+      "size_bytes": 3005,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_RINDOBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_RINDOBERRY.png",
+      "blob_sha": "e24b9bb905eb7e1f27cd885e173aaedc39a89ac8",
+      "size_bytes": 2503,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_ROWAPBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_ROWAPBERRY.png",
+      "blob_sha": "0951dca5c380d746c6f076ec52f0c18070558723",
+      "size_bytes": 2632,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_SALACBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_SALACBERRY.png",
+      "blob_sha": "66884c786dbd52b42f839f23a6e41dbe6e8769db",
+      "size_bytes": 2198,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_SHUCABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_SHUCABERRY.png",
+      "blob_sha": "16390c10eec3797b70ebbd7588202b8ff335e527",
+      "size_bytes": 2523,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_SITRUSBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_SITRUSBERRY.png",
+      "blob_sha": "862378437342bb44091dbc24edd097c50b902cb6",
+      "size_bytes": 2970,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_SPELONBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_SPELONBERRY.png",
+      "blob_sha": "957f7d2b206514cba41b10a676dcd1faca9006fd",
+      "size_bytes": 2043,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_STARFBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_STARFBERRY.png",
+      "blob_sha": "941e1a1d1fb65ad5766feda5452ca95e78694cf5",
+      "size_bytes": 2596,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_TAMATOBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_TAMATOBERRY.png",
+      "blob_sha": "948c9118135f2bf0ebf347a66fe5dcab84ce53c5",
+      "size_bytes": 2547,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_TANGABERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_TANGABERRY.png",
+      "blob_sha": "0f26bcc14cf703c3cd0eff1dcaaff9337f18c5e9",
+      "size_bytes": 2512,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_WACANBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_WACANBERRY.png",
+      "blob_sha": "b392004c437fc2fa0fe734dd62b11bfb4bcd55c5",
+      "size_bytes": 3099,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_WATMELBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_WATMELBERRY.png",
+      "blob_sha": "15bf8ef2c25d7eaa5bfe9972bcf8d4e2d00d1b88",
+      "size_bytes": 2622,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_WEPEARBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_WEPEARBERRY.png",
+      "blob_sha": "d4631b5114a50ec24351a17d5132eb4c20988a0b",
+      "size_bytes": 2612,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_WIKIBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_WIKIBERRY.png",
+      "blob_sha": "d285bac399cd7122eea703a10b964ed372d9c0a9",
+      "size_bytes": 2522,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/berrytree_YACHEBERRY.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/berrytree_YACHEBERRY.png",
+      "blob_sha": "5936b4b45e4edcdea8066b36d2e82990c444eaca",
+      "size_bytes": 1872,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dczf13w-67b058e5-1090-4261-b8b6-969efbb24d2e.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dczf13w-67b058e5-1090-4261-b8b6-969efbb24d2e.png",
+      "blob_sha": "3cc14fbe945e3f6d0f421a30abd6ab66ceb79908",
+      "size_bytes": 5329,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddie18c-ba1cb6d3-6ad5-4334-b99a-3ed7cf0a0739.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddie18c-ba1cb6d3-6ad5-4334-b99a-3ed7cf0a0739.png",
+      "blob_sha": "02d65c33f9dfceb8c4c856aeaac0676d8e3024e3",
+      "size_bytes": 5139,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddie2rf-5344a7aa-1bea-4299-8660-e6084215da5f.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddie2rf-5344a7aa-1bea-4299-8660-e6084215da5f.png",
+      "blob_sha": "ed567262b72978648a7af7da031786fae4239c4b",
+      "size_bytes": 6004,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddii7c8-4e88372b-5eee-4999-bcb3-4e8b96385785.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddii7c8-4e88372b-5eee-4999-bcb3-4e8b96385785.png",
+      "blob_sha": "04344e6d96aad4423708bdf703ace96d3b3f70e6",
+      "size_bytes": 22232,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/ddnpdv3-b33b7dd4-b587-4d4d-8f18-cdcfb2180a4a.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/ddnpdv3-b33b7dd4-b587-4d4d-8f18-cdcfb2180a4a.png",
+      "blob_sha": "e1b23041f209872859d7242c1465a7940e4a8500",
+      "size_bytes": 6439,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/dds8258-6dae55ed-f3d9-4244-bc69-d50bd3575ace.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/dds8258-6dae55ed-f3d9-4244-bc69-d50bd3575ace.png",
+      "blob_sha": "8c0903ad34661bdfd6a0768daddbe4f70becca4b",
+      "size_bytes": 8600,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/de7av62-1d44e237-c3c9-456e-971f-935a3e174224.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/de7av62-1d44e237-c3c9-456e-971f-935a3e174224.png",
+      "blob_sha": "d8f94d23573c292960bbb5d203a68a0f05df96c0",
+      "size_bytes": 95783,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/helio.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/helio.png",
+      "blob_sha": "7aa2661e1cb6f761b67b4848a6d3266fda039332",
+      "size_bytes": 5347,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trFurisodeGirl_Kali - Copie.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trFurisodeGirl_Kali - Copie.png",
+      "blob_sha": "cd5971b1afe995a013fbee17a07dda37fedcd521",
+      "size_bytes": 5495,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trFurisodeGirl_Kali.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trFurisodeGirl_Kali.png",
+      "blob_sha": "cd5971b1afe995a013fbee17a07dda37fedcd521",
+      "size_bytes": 5495,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trPunkM.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trPunkM.png",
+      "blob_sha": "442ecbd2358851a8a1475988d557a5ba99c8fb5b",
+      "size_bytes": 24890,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trRival03.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trRival03.png",
+      "blob_sha": "640f03c81f2657ba3bd5f306f2b3d13da7211bcc",
+      "size_bytes": 5068,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_BLACKBELT.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_BLACKBELT.png",
+      "blob_sha": "6cef7023a5f1c68ae66e601039438c63fb0d17bd",
+      "size_bytes": 5684,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_CHANELLER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_CHANELLER.png",
+      "blob_sha": "3cc14fbe945e3f6d0f421a30abd6ab66ceb79908",
+      "size_bytes": 5329,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_COOLTRAINER_F.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_COOLTRAINER_F.png",
+      "blob_sha": "04344e6d96aad4423708bdf703ace96d3b3f70e6",
+      "size_bytes": 22232,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_COOLTRAINER_M.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_COOLTRAINER_M.png",
+      "blob_sha": "6ddd6f475df1fd43147304e5da1ad782aa5be634",
+      "size_bytes": 20869,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_CRUSHGIRL.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_CRUSHGIRL.png",
+      "blob_sha": "b2c9ab63c70802be20b0eda8f7030981e73a0a32",
+      "size_bytes": 5494,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_PAINTER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_PAINTER.png",
+      "blob_sha": "3b84d5af97d89af1036b6505091e365e2afce6e6",
+      "size_bytes": 6115,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_POKEMANIAC.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_POKEMANIAC.png",
+      "blob_sha": "5efb9c97c95b1dd456c684522e469102555de6fb",
+      "size_bytes": 5570,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_POKEMONBREEDER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_POKEMONBREEDER.png",
+      "blob_sha": "ed567262b72978648a7af7da031786fae4239c4b",
+      "size_bytes": 6004,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_PSYCHIC_F.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_PSYCHIC_F.png",
+      "blob_sha": "3b84d5af97d89af1036b6505091e365e2afce6e6",
+      "size_bytes": 6115,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_RUINMANIAC.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_RUINMANIAC.png",
+      "blob_sha": "0ab18cd13be1715cec5f8df9fa037db026121b7b",
+      "size_bytes": 5761,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_TAMER.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_TAMER.png",
+      "blob_sha": "2fd13d4ce5fe5508a163d8678578f59386ec68cd",
+      "size_bytes": 5290,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_YOUNGCOUPLE.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_YOUNGCOUPLE.png",
+      "blob_sha": "d0db62e0bfd052597540291f68b7bcd2f6826848",
+      "size_bytes": 5094,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trainer_YOUNGCOUPLE_2.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trainer_YOUNGCOUPLE_2.png",
+      "blob_sha": "3b84d5af97d89af1036b6505091e365e2afce6e6",
+      "size_bytes": 6115,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar006.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar006.png",
+      "blob_sha": "ec8881151bc8ed7a70706f06809e0fa2cc357a20",
+      "size_bytes": 5419,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar007.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar007.png",
+      "blob_sha": "04344e6d96aad4423708bdf703ace96d3b3f70e6",
+      "size_bytes": 22232,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar007_copy.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar007_copy.png",
+      "blob_sha": "04344e6d96aad4423708bdf703ace96d3b3f70e6",
+      "size_bytes": 22232,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar012.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar012.png",
+      "blob_sha": "3cc14fbe945e3f6d0f421a30abd6ab66ceb79908",
+      "size_bytes": 5329,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar015.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar015.png",
+      "blob_sha": "f35e0702df49d349f0e47b34e45c3c40801c08f1",
+      "size_bytes": 24165,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar016.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar016.png",
+      "blob_sha": "841e7385ea4e99e4012575b5ad8a886ffa892663",
+      "size_bytes": 8135,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar017.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar017.png",
+      "blob_sha": "4d524ef2b7ebdaed92247444e459f144516a4695",
+      "size_bytes": 5152,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar018.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar018.png",
+      "blob_sha": "e1b23041f209872859d7242c1465a7940e4a8500",
+      "size_bytes": 6439,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar020.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar020.png",
+      "blob_sha": "3b84d5af97d89af1036b6505091e365e2afce6e6",
+      "size_bytes": 6115,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar021.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar021.png",
+      "blob_sha": "c881f7de9f7da2072500f827a4c358c351ca2eff",
+      "size_bytes": 5165,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar023.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar023.png",
+      "blob_sha": "3b84d5af97d89af1036b6505091e365e2afce6e6",
+      "size_bytes": 6115,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar026.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar026.png",
+      "blob_sha": "e1b23041f209872859d7242c1465a7940e4a8500",
+      "size_bytes": 6439,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar028.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar028.png",
+      "blob_sha": "840fcba9e2b04102302240bd029db4c2eadadcff",
+      "size_bytes": 6100,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar029.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar029.png",
+      "blob_sha": "840fcba9e2b04102302240bd029db4c2eadadcff",
+      "size_bytes": 6100,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar031.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar031.png",
+      "blob_sha": "6cef7023a5f1c68ae66e601039438c63fb0d17bd",
+      "size_bytes": 5684,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar035_-_copy.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar035_-_copy.png",
+      "blob_sha": "6ddd6f475df1fd43147304e5da1ad782aa5be634",
+      "size_bytes": 20869,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar041.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar041.png",
+      "blob_sha": "54d70d9c29c4155c77597de1d2877e62e63ca649",
+      "size_bytes": 5356,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar042.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar042.png",
+      "blob_sha": "4825fd15699c0aa1e4ddfd86d94f444f91e64e53",
+      "size_bytes": 5171,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/trchar048.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/trchar048.png",
+      "blob_sha": "ea87dd80a7fa161a1ff938307225508cc5312f14",
+      "size_bytes": 1413,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/violet.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/violet.png",
+      "blob_sha": "d20ecb8e7e22cc173b2f5a8510bb29c5f79f9ec8",
+      "size_bytes": 9017,
+      "alias_type": "character_root_path"
+    },
+    {
+      "source": "assets/reunion-dx/library/Graphics/Characters/voyageur.png",
+      "destination": "bibliotheque/02_PERSONNAGES/fichiers/reunion-dx/Graphics/Characters/voyageur.png",
+      "blob_sha": "cb778071684087bcc09c8f94f85a432f40e4db87",
+      "size_bytes": 5412,
+      "alias_type": "character_root_path"
+    }
+  ]
+}
