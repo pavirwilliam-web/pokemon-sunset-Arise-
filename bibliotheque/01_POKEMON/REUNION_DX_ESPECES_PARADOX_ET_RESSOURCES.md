@@ -13,6 +13,10 @@ Date du contrôle : 24 décembre 2026
 
 Les fichiers binaires sources ont été décodés en lecture seule pour relever les noms internes et catégories. Les originaux n'ont pas été modifiés.
 
+## Règle des icônes PC/équipe dérivées
+
+La règle générale de fabrication d'une icône miniature depuis le battler de face normal, lorsque l'icône source manque, est définie dans [REGLE_ICONES_DERIVEES_CREATIONS_PERSONNALISEES.md](REGLE_ICONES_DERIVEES_CREATIONS_PERSONNALISEES.md). Les icônes normales existantes doivent être conservées ; les créations non capturables Génome-de-fer et Assaut-de-fer restent exemptées conformément à la décision utilisateur.
+
 ## Identification croisée des créations Paradoxe
 
 L'index structuré des 11 candidates, de leurs catégories source et de chaque ressource disponible/manquante est maintenu dans `bibliotheque/01_POKEMON/REUNION_DX_PARADOX_INDEX.json`.
