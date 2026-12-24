@@ -78,6 +78,9 @@ for a in zi.get("files",[]):
     add_pair("Pokemon Z",a.get("internal_name"),"pc_icon_"+Path(a["source_path"]).stem,a["source_path"],a["destination_path"],a.get("sha256"))
 for a in form_report.get("pokemon_overworld_character_candidates",[]):
     add_pair("Pokemon Z",a.get("species"),"overworld_candidate_"+a.get("filename",""),a["asset_path"],a["library_path"],a.get("sha256"))
+for a in form_report.get("pokemon_footprint_candidates",[]):
+    if a.get("asset_path") and a.get("library_path"):
+        add_pair("Pokemon Z",a.get("species"),"footprint_"+a.get("filename",""),a["asset_path"],a["library_path"],a.get("sha256"))
 for s in reg["species"]:
     if s["source_game"]!="Pokemon ReUnion DX": continue
     for a in s.get("asset_files",[]):
