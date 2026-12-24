@@ -4473,3 +4473,107 @@ Le pipeline doit être un moteur de calcul explicable, séparé du scorer. Showd
 La règle d'architecture la plus importante est de ne pas confondre immunité, échec, dégâts nuls, dégâts fixes et dégâts aléatoires ; et de ne pas confondre calcul de dégâts et bonus de score IA. La probabilité de K.-O. doit être calculée sur la distribution finale admissible, pas sur un maximum théorique isolé.
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur heuristiques de scoring déjà transcrites / UNKNOWN sur pipeline runtime ; Battle Planner = SECONDARY_IMPLEMENTATION / DAMAGE_PIPELINE_PARTIAL / 16_ROLL_DISTRIBUTION ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+## 11.79. Tranche 47 — coups critiques, multi-coups et probabilités de K.-O.
+
+**Question :** comment évaluer les dégâts et la probabilité réelle de K.-O. lorsque le mouvement peut critiquer, toucher plusieurs fois ou s'arrêter avant le nombre maximal de coups ?
+
+### A. Run & Bun 1.07 — preuve et limite
+
+- Les sections antérieures documentent des estimations de dégâts, des cas probabilistes de K.-O. et des bonus de score lorsque l'attaque candidate peut mettre K.-O.
+- Les éléments primaires actuellement transcrits ne suffisent pas à établir la distribution exacte des critiques, leur éventuel tirage par coup, les distributions du nombre de coups, ni la propagation des PV après chaque coup.
+- Ne pas assimiler une branche de score « peut K.-O. » à une probabilité de K.-O. ; le score peut utiliser une condition binaire et des bonus heuristiques.
+- Les sources Run & Bun consultées restent silencieuses sur le pipeline complet critique × précision × nombre de coups × dégâts par coup × K.-O. anticipé. **UNKNOWN** pour ce runtime.
+
+### B. Battle Planner communautaire — comportements observés
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e.
+
+**1. Coups critiques**
+- Dans calc/src/mechanics/gen789.ts, le calculateur utilise un booléen move.isCrit et applique le multiplicateur critique si la cible n'a pas Battle Armor, Shell Armor ou Magma Armor.
+- Cette branche ne calcule pas une distribution de probabilité de critique par ratio ; elle calcule le scénario critique déterminé par le booléen du mouvement.
+- Le fichier calc/src/ai.ts contient des heuristiques spécifiques pour certains mouvements à haut taux de critique, avec un bonus probabiliste de score distinct. Ce bonus n'est pas une distribution complète des dégâts critiques/non critiques.
+- Un autre traitement retire un multiplicateur de 1,5 du maximum de dégâts dans certaines vérifications de K.-O., avec ajustement Sniper ; un commentaire précise que le traitement garanti critique reste à corriger. Cette approximation n'est pas un modèle général de probabilité de critique.
+
+**2. Multi-coups**
+- getMultiHitCount dans calc/src/ai.ts classe certains mouvements dans des groupes fixes de deux ou trois coups ; Skill Link force cinq coups pour un sous-ensemble codé.
+- Le traitement IA multiplie une distribution de dégâts d'un coup par le nombre de coups déterminé, puis restaure ensuite les dégâts d'affichage. Il ne simule donc pas systématiquement chaque coup avec ses propres événements, précision, PV restants, K.-O. intermédiaire et effets déclenchés.
+- Triple Axel reçoit une branche spécifique : calculs séparés avec puissances 20, 40 et 60, puis addition des tableaux de jets par index. Cette construction ne constitue pas une exploration générale de toutes les combinaisons possibles de jets par coup.
+- Le calculateur mécanique peut produire des distributions de dégâts d'un coup ; la couche IA simplifie ensuite certains multi-coups. Il faut conserver cette distinction.
+
+**3. Distribution et score de K.-O.**
+- Le scorer construit des distributions à partir des jets de dégâts, combine les choix de mouvements et calcule des probabilités de préférences/score.
+- Pour le bonus K.-O., plusieurs branches comparent le maximum des jets (highestRoll) aux PV restants : c'est une condition « au moins un jet peut tuer », pas la probabilité exacte de K.-O.
+- Des TODO explicites signalent des limites pour Explosion, Final Gambit et Rollout ; d'autres cas spéciaux ne sont pas couverts par une distribution générale.
+- Le dépôt secondaire n'est ni l'oracle Run & Bun ni une simulation complète du combat.
+
+**Statut : SECONDARY_IMPLEMENTATION / BOOLEAN_CRIT_INPUT / SIMPLIFIED_MULTI_HIT_AI / MAX_ROLL_KO_HEURISTIC.**
+
+### C. Pokémon Showdown Gen 9 — résolution moteur indépendante
+
+Révision épinglée afbe26a9c78cc285ce394a07bd4b69607ef8b91b, fichier sim/battle-actions.ts.
+
+**1. Critiques**
+- getDamage lit ModifyCritRatio, borne le ratio de critique, puis utilise un tirage aléatoire selon la table Gen 9 du chemin étudié : ratio 0 sans chance additionnelle ; ratio 1 = 1/24 ; ratio 2 = 1/8 ; ratio 3 = 1/2 ; ratio 4 = garanti, sous réserve de CriticalHit et des effets qui bloquent/modifient le critique.
+- Les critiques affectent aussi le calcul des boosts offensifs/défensifs pris en compte : le chemin ignore les pénalités offensives et les boosts défensifs positifs, sauf règles/flags spécifiques.
+- Le multiplicateur Gen 6+ est 1,5 dans le chemin standard étudié ; les capacités/objets et mouvements peuvent modifier ou empêcher le résultat.
+- Il faut séparer probabilité de critique, état critique obtenu, modificateur des statistiques, multiplicateur de dégâts et dégâts finaux.
+
+**2. Multi-coups**
+- hitStepMoveHitLoop détermine le nombre de coups ; pour certains mouvements 2–5 coups, Gen 5+ utilise la distribution 35 % / 35 % / 15 % / 15 % pour 2 / 3 / 4 / 5 coups, avec branche Loaded Dice.
+- La boucle appelle le traitement de touche/dégâts à chaque coup et met à jour le total, les dégâts de chaque coup et les événements.
+- La boucle peut s'arrêter si la cible n'a plus de PV, si l'attaquant est mis K.-O., si le coup échoue, ou si une règle de mouvement interrompt la séquence. Certains mouvements appliquent une précision distincte aux coups successifs.
+- Les dégâts par coup sont comptabilisés séparément pour Counter, Metal Burst et Mirror Coat ; le total est accumulé pour les effets comme le recul. Les K.-O. sont résolus après la boucle selon les règles de génération.
+- Une simple multiplication du dégât maximal d'un coup par le nombre maximal de coups n'est donc pas une estimation universelle.
+
+**3. Probabilité de K.-O.**
+- Pour un coup unique, si la distribution finale contient N jets équiprobables et k jets atteignant les PV restants, la probabilité conditionnelle au toucher est k/N. Il faut ensuite intégrer précision, critique et autres branches probabilistes sans compter deux fois les événements.
+- Pour multi-coups, il faut construire la distribution du total et des trajectoires de PV, en tenant compte du nombre de coups, des jets par coup, des éventuels tirages de précision, des effets déclenchés et des arrêts précoces. Ne pas supposer l'indépendance si le moteur réutilise un état ou un tirage.
+- Distinguer « peut tuer dans le meilleur jet », « K.-O. garanti si le mouvement touche », « probabilité conditionnelle au toucher » et « probabilité globale après précision et critique ».
+
+### D. Taxonomie de résultats à exposer
+
+| Résultat | Signification |
+|---|---|
+| maxRollCanKO | Au moins un scénario admissible tue |
+| minRollGuaranteesKO | Tous les scénarios admissibles tuent |
+| koChanceOnHit | Probabilité K.-O. conditionnelle au toucher |
+| koChanceOverall | Probabilité après précision, critique et autres événements |
+| hitCountDistribution | Probabilité de chaque nombre de coups |
+| multiHitDamageDistribution | Distribution du total réellement résolu |
+| earlyStopBranches | Arrêt par K.-O., échec ou effet intermédiaire |
+
+### E. Contrat de conception Sunset Arise
+
+1. Représenter les critiques comme des branches probabilistes explicites : ratio, modificateurs, blocages, état critique et effets sur les statistiques/dégâts.
+2. Distinguer calcul de dégâts critique et non critique ; agréger les distributions pondérées seulement après calcul de chaque branche.
+3. Représenter le nombre de coups comme une distribution, pas comme un simple entier maximal, lorsque le mouvement/runtime le requiert.
+4. Simuler chaque coup dans une boucle d'état : précision si requise, dégâts, PV restants, effets par coup, K.-O. et conditions d'arrêt.
+5. Pour chaque coup, utiliser les valeurs d'état pertinentes ; ne pas supposer que tous les coups partagent les mêmes stats, boosts, cibles ou effets secondaires.
+6. Pour les multi-coups, calculer la distribution du total par convolution/énumération des branches admissibles, avec dépendances et arrêts précoces explicites.
+7. Calculer maxRollCanKO, minRollGuaranteesKO, koChanceOnHit et koChanceOverall séparément.
+8. Intégrer précision, critique et nombre de coups sans double comptage ; indiquer clairement les probabilités conditionnelles.
+9. Garder le bonus de score IA séparé de la probabilité réelle de K.-O. ; le meilleur jet peut alimenter une heuristique si elle est explicitement nommée.
+10. Ajouter des fixtures pour coups fixes, 2–5 coups, Skill Link, Loaded Dice, Triple Axel, précision multi-coups, critique garanti/probabiliste/bloqué, Focus Sash/Sturdy et K.-O. au milieu de séquence.
+11. Ne pas déclarer le modèle Run & Bun fidèle sans observation primaire/runtime des distributions et des séquences.
+
+### F. Probes prioritaires
+
+- Coup unique : 16 jets, PV seuil exactement au jet, au-dessus et au-dessous.
+- Critique ratio 0–4, effets augmentant le ratio, blocage par talent, Sniper et effets qui modifient le critique.
+- Mélange critique/non critique : vérifier pondération et probabilité globale.
+- Multi-coups fixes 2 et 3 ; variables 2–5 ; Loaded Dice et Skill Link.
+- Triple Axel : puissance et précision par coup, arrêt si un coup manque.
+- K.-O. au premier coup : vérifier arrêt et nombre de coups réellement résolus.
+- Effets par coup : baisses/hausses, contact, capacités de riposte, objets consommés.
+- Sturdy, Focus Sash, Endure, Substitute et effets de survie.
+- Vérifier les distributions jointes, leurs probabilités totales (=1) et les résultats conditionnels/globaux.
+- Comparer les trajectoires Showdown et calculateur secondaire ; ne pas les assimiler à Run & Bun.
+
+### G. Conclusion IA2 et limites
+
+La principale faiblesse identifiée dans le Battle Planner n'est pas son calculateur de dégâts unitaires mais la simplification de la couche IA : booléen critique, multi-coups souvent ramenés à un multiplicateur fixe, et bonus K.-O. fondé sur le maximum des jets. Showdown résout au contraire les coups successifs dans une boucle d'état et expose des règles probabilistes distinctes. Cette référence ne prouve toujours pas le comportement de Run & Bun.
+
+Pour Sunset Arise, la probabilité de K.-O. doit venir de branches probabilistes résolues et d'une distribution finale, tandis que le score IA peut conserver séparément des heuristiques « potentiel de K.-O. » si elles sont documentées.
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur heuristiques de scoring antérieures / UNKNOWN sur pipeline critique et multi-coups ; Battle Planner = SECONDARY_IMPLEMENTATION / BOOLEAN_CRIT_INPUT / SIMPLIFIED_MULTI_HIT_AI / MAX_ROLL_KO_HEURISTIC ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
