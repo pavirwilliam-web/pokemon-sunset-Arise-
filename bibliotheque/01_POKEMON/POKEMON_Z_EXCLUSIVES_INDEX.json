@@ -3828,6 +3828,17 @@
     "Cherrilier and Gourmaus each declare two PBS forms. Seven Graphics/Characters candidates are copied for Cherrilier (normal/shiny), Gourmaus (normal only) and Constellar (two normal/shiny pairs); all remain unconfirmed overworld candidates until visually mapped.",
     "Constellar has two distinct Graphics/Characters pairs, including _1 variants; PBS declares no FormNames for it, so their exact role remains unknown.",
     "Sudrasil currently lacks shiny front/back files in the imported battler set.",
-    "The targeted Pokémon Z archive extraction found 36 of 42 unique protagonist graphics; the six unresolved files are the dive offsets. Details are in EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.json."
-  ]
+    "The targeted Pokémon Z archive extraction found 36 of 42 unique protagonist graphics; the six unresolved files are the dive offsets. Details are in EXTRACTION_CIBLEE_PROTAGONISTES_POKEMON_Z.json.",
+    "The source pack contains 649 generic footprint PNGs numbered 001-649, but none of the 17 custom Pokémon Z IDs; generic source availability is separate from custom-species footprint coverage."
+  ],
+  "generic_source_footprint_catalog": {
+    "source_root": "assets/pokemon-z/items/Icons/Footprints",
+    "source_file_count": 649,
+    "first_filename": "footprint001.png",
+    "last_filename": "footprint649.png",
+    "custom_species_expected_files_present": [],
+    "library_copy_count": 0,
+    "catalogue": "POKEMON_Z_FOOTPRINT_SOURCE_COVERAGE.json",
+    "note": "649 empreintes génériques présentes dans l'archive source, mais aucune dédiée aux 17 espèces originales. Les fichiers génériques ne sont pas encore copiés dans la bibliothèque centrale."
+  }
 }
