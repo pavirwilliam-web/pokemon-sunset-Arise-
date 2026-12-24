@@ -152,3 +152,10 @@ Le contrôle des chaînes et des champs de `species.dat` confirme que ces dix en
 Le nom interne `CLONEDEFER` porte en plus l'étiquette de combat `Battle Clone` dans `pokemon.ebdx`. Cette étiquette ne remplace pas sa catégorie Pokédex `Jubilee`. Pour les neuf autres entrées, aucune étiquette de combat équivalente n'est attribuée ici sans preuve dans les données.
 
 Leur statut dans Sunset Arise reste celui de **candidates originales Re:Union DX à examiner**, et non de Pokémon déjà validés dans le Pokédex du jeu. Il faudra encore relever leurs types, statistiques, talents, attaques, évolutions éventuelles et relations avec les espèces existantes avant de décider de leur statut final.
+
+
+## Recherche croisée des ressources complémentaires — 24 décembre 2026
+
+Les 21 candidates personnalisées Re:Union DX ont également été recherchées par nom interne dans les autres packs importés : battle, box/PC, empreintes, overworld, Showdown, sprites humains, battlers Pokémon Z et personnages de terrain Pokémon Z. **Aucune correspondance supplémentaire** n'a été trouvée dans ces familles.
+
+Le dépôt ne fournit donc pas, pour les créations Re:Union, d'autres icônes PC shiny, empreintes ou sprites overworld au-delà des 86 fichiers déjà rangés. Les manques de Génome-de-fer, Assaut-de-fer et des neuf entrées Jubilee restent à rechercher dans les archives originales complètes ou à produire plus tard. Les fichiers présents ne sont pas encore vérifiés visuellement pour leurs dimensions, directions, frames ou compatibilité d'animation.
