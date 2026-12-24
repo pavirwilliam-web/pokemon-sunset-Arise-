@@ -36,6 +36,7 @@ for s in z["original_exclusive_species"]:
       "display_name":s["name"],
       "source_game":"Pokemon Z",
       "classification":"original_species",
+      "creation_type":"new_evolution" if s.get("evolves_from") else "original_species",
       "types":s.get("types",[]),
       "pokemon_z_id":s.get("pokemon_z_id"),
       "forms_declared":s.get("form_names",[]),
@@ -82,6 +83,7 @@ for name in r.get("paradox_custom_species_names_union",[]):
       "display_name":(s.get("display_name") or (c.get("display_names") or [name])[0]),
       "source_game":"Pokemon ReUnion DX",
       "classification":"paradox_species",
+      "creation_type":"paradox_custom_species",
       "classification_sources":{
         "species_dat_category":s.get("category"),
         "pokemon_ebdx_paradox_tag":name in r.get("paradox_names_from_ebdx",[])
