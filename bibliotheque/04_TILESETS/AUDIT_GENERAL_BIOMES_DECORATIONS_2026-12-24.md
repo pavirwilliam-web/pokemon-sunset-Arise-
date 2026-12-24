@@ -1062,3 +1062,8 @@ Les cartes 271–290 ont toutes livré un champ `@tileset_id` interprétable. De
 ### Extension des correspondances — cartes 291 à 310
 
 Les cartes 291–310 ont toutes livré un champ `@tileset_id` interprétable. Deux nouveaux IDs apparaissent : 30 sur `Transición` (291) et 27 sur `Bosque Errante` (298). Le lot confirme plusieurs réutilisations d'atlas déjà identifiés : `InteriorZ1.png` (ID 2), `Cueva1.png` (ID 3), `InteriorZ3.png` (ID 9), `InteriorZ6.png` (ID 19) et `InteriorZ2.png` (ID 7). Les IDs 20 à 30 dont le nom d'atlas n'a pas été confirmé restent non attribués; les noms de lieux ne servent pas à inférer leur contenu.
+
+
+### Extension des correspondances — cartes 311 à 330
+
+Les 20 cartes 311–330 ont livré un champ `@tileset_id` interprétable. Le lot emploie les IDs 2, 3 et 25 à 29. Les IDs 2 et 3 sont associés aux atlas déjà identifiés (`InteriorZ1.png` et `Cueva1.png`). Les IDs 25 à 29 restent à résoudre dans la structure source; aucun nom d'atlas n'est déduit du nom des cartes.
