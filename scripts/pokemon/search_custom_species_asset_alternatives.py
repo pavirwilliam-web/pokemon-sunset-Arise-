@@ -99,7 +99,7 @@ lines += [
  "## Limites",
  "",
  "- Une correspondance de nom n’est pas une validation visuelle ni une autorisation de réutilisation.",
- "- Les fichiers existants déjà connus peuvent apparaître ; ils doivent être distingués des véritables alternatives.",
+ "- Les fichiers déjà indexés comme sources ou copies de bibliothèque sont exclus des résultats ; seuls les chemins supplémentaires sont listés.",
  "- Aucune ressource n’est copiée, modifiée ou générée par cette recherche."
 ]
 (OUT/"CUSTOM_POKEMON_ALTERNATIVE_ASSET_SEARCH.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
