@@ -5,18 +5,18 @@
 
 ## Documentation générale du projet
 
-Le dossier [`docs/`](../../docs/) contient **189 fichiers documentaires** recensés :
+Le dossier [`docs/`](../../docs/) contient **193 fichiers documentaires** recensés :
 
 | Emplacement | Nombre | Contenu dominant |
 |---|---:|---|
 | Racine de `docs/` | 29 | Charte, feuille de route, audits généraux, décisions et rapports de phase |
 | `docs/architecture/` | 63 | Architecture, contrats, persistance, comptes, synchronisation et multijoueur |
 | `docs/audits/` | 1 | Audit externe |
-| `docs/battle/` | 51 | Système de combat, IA, règles Gen 9, Mega et animation |
+| `docs/battle/` | 53 | Système de combat, IA, règles Gen 9, Mega et animation |
 | `docs/coordination/` | 6 | Répartition du travail et missions de Lia numéro deux |
 | `docs/resources/` | 9 | Acquisition, inventaires et audits de ressources |
 | `docs/scenario/` | 3 | Bible et décisions de scénario |
-| `docs/third-party/` | 24 | Documentation de composants et ressources tierces |
+| `docs/third-party/` | 26 | Documentation de composants et ressources tierces |
 | `docs/world-design/` | 3 | Conception du monde |
 
 Repères principaux : [feuille de route et état du projet](../../docs/PROJECT_MASTER_ROADMAP_AND_STATUS.md), [registre central des décisions](../../docs/P1_OWNER_DECISION_REGISTER.md), [audit général des ressources](../../docs/GENERAL_ASSETS_AUDIT.md), [registre de récupération](../../docs/IMPORTATION_REMAINING_WORKFLOW_REGISTER_2026-12-23.md), [coordination des IA](../../docs/coordination/AI_WORK_SPLIT.md).
