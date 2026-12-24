@@ -4989,3 +4989,55 @@ Source : `smogon/pokemon-showdown`, snapshot projet épinglé `fffbaec21d70695ba
 **Conclusion :** Lightning Rod et Storm Drain redirigent des attaques élémentaires mono-cible compatibles ; Flash Fire, Sap Sipper, Water Absorb et Volt Absorb absorbent une attaque sans redirection et produisent des bénéfices distincts ; Telepathy protège le porteur contre les attaques dommageables de ses alliés. Le Battle Planner reproduit plusieurs immunités dans le calcul de dégâts, mais ne démontre pas la redirection ni la politique IA correspondante. Les sources Run & Bun contrôlées ne donnent pas de scores dédiés : UNKNOWN reste le statut correct.
 
 **Limites de tranche :** analyse statique du snapshot Showdown épinglé, de la reconstruction communautaire et des documents projet ; aucun build, test, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.85 — Arbitrage des redirections en double, priorité, suivi de cible et K.-O. (tranche 53)
+
+**Question étudiée :** dans quelles conditions une cible mono-cible est-elle redirigée, comment plusieurs effets concurrents sont-ils résolus, et quels mouvements/capacités échappent au suivi ordinaire de cible ? Séparer la résolution mécanique Gen 9 de la politique de choix Run & Bun.
+
+### A. Run & Bun 1.07 — scoring et anticipation non établis
+
+- La transcription primaire contrôlée ne donne pas de formule de score dédiée, de tie-break entre capacités de redirection, ni de prédiction documentée des actions adverses pour **Lightning Rod, Storm Drain, Follow Me ou Rage Powder**.
+- Les bonus de score déjà publiés pour Follow Me ne prouvent pas que l'IA simule une redirection concurrente, compare les capacités présentes ou anticipe un mouvement adverse particulier.
+- **Statut Run & Bun : UNKNOWN / SOURCE SILENT** pour la sélection et la résolution tactique de redirections concurrentes. Ne pas convertir l'ordre des handlers Showdown en politique IA Run & Bun.
+
+### B. Showdown Gen 9 — chaîne de résolution vérifiée au snapshot épinglé
+
+Source : third_party/pokemon-showdown/SOURCE_MANIFEST.md, commit amont fffbaec21d70695badea6bdf6b6c2d2747c56954. Fichiers contrôlés : sim/pokemon.ts, sim/battle.ts, sim/battle-actions.ts, data/abilities.ts, data/moves.ts.
+
+1. **Périmètre mono-cible.** Dans Pokemon.getMoveTargets, le moteur appelle l'événement RedirectTarget uniquement pour la branche de cible ordinaire, lorsque le combat comporte plusieurs actifs par côté et que le mouvement ne possède pas tracksTarget. Les mouvements allAdjacent, allAdjacentFoes, all et autres cibles de groupe construisent leur liste de cibles sans passer par ce détour mono-cible. La résolution spread reste ensuite individuelle par cible.
+2. **Lightning Rod / Storm Drain.** Les handlers onAnyRedirectTarget filtrent respectivement les mouvements de type Électrik et Eau, avec une exclusion explicite des combinaisons Pledge. Ils vérifient que le porteur est une cible valide pour la catégorie de cible du mouvement. Ils peuvent donc détourner un mouvement allié ou adverse si la relation de cible le permet. Leur immunité et tentative de +1 SpA sont une étape distincte après réception : la redirection choisit la cible, l'effet onTryHit neutralise ensuite le mouvement.
+3. **Follow Me / Rage Powder.** Les deux mouvements ont priorité +2 et installent un effet d'un tour dont le handler onFoeRedirectTarget utilise la priorité d'événement 1. Follow Me vérifie que son porteur est une cible valide et n'est pas en Sky Drop. Rage Powder ajoute le contrôle d'immunité aux poudres de l'attaquant ; si cette immunité s'applique, il ne redirige pas. Il ne faut donc pas traiter Rage Powder comme un clone inconditionnel de Follow Me.
+4. **Concurrence des redirections.** Les redirections élémentaires et les redirections par effet de côté sont des handlers distincts du même pipeline d'événement ; le moteur les ordonne par son système d'événements/priorités. Le snapshot consulté n'autorise pas à résumer tous les cas par une règle universelle « Follow Me gagne », « le plus rapide gagne » ou « la capacité gagne ». La priorité des handlers, l'ordre des effets actifs et la validité effective de chaque cible doivent être conservés ; les cas de concurrence exacts exigent des probes dédiées si une fidélité bit-à-bit est recherchée.
+5. **Stalwart / Propeller Tail.** Ces capacités font suivre la cible choisie : Battle.getTarget force tracksTarget pour ces capacités, et leurs handlers onModifyMove marquent aussi le mouvement. Elles contournent ainsi le passage normal par RedirectTarget. Ce comportement ne constitue pas une immunité à tous les changements de cible d'autres systèmes.
+6. **Snipe Shot.** Le mouvement porte directement tracksTarget: true. Il ignore donc la redirection standard de getMoveTargets, indépendamment de Stalwart/Propeller Tail. Ne pas généraliser à tous les mouvements ayant un nom ou une animation de tir.
+7. **Cible mise K.-O. / retargeting.** Avant la redirection, une cible adverse déjà K.-O. peut être remplacée par une cible aléatoire valide via getRandomTarget (hors cas particuliers, dont Free-for-All). Une cible alliée K.-O. n'est pas automatiquement traitée comme un adversaire remplaçable. Après résolution, si la cible finale est K.-O. et que le mouvement n'est pas un mouvement futur, la liste de cibles peut être vide et le coup échoue. Les capacités de suivi ne doivent pas être confondues avec cette règle de retargeting de base.
+8. **Priorité et vitesse.** La priorité du mouvement et la vitesse servent à l'ordre d'action ; les handlers de redirection ont leurs propres priorités d'événement. La priorité +2 de Follow Me/Rage Powder ne donne pas à elle seule un tie-break entre deux redirections concurrentes actives. Il faut distinguer ordre d'exécution des actions, ordre des handlers de redirection et validité de cible.
+9. **Lightning Rod vs Storm Drain.** Un même mouvement n'est pas simultanément de type Eau et Électrik dans cette étape ; ces deux filtres élémentaires ne constituent donc pas une compétition directe pour une attaque standard. Une transformation de type éventuelle doit être résolue avant d'entrer dans l'événement de redirection. La compétition pertinente est plutôt entre plusieurs porteurs admissibles du même type ou entre une redirection élémentaire et un effet de redirection adverse.
+10. **Périmètre de vérification restant.** L'ordre exact entre plusieurs porteurs du même type, les égalités d'ordre événementiel, la neutralisation/suppression des capacités, les effets de priorité et les séquences où la cible disparaît pendant le pipeline restent des cas à tester dans le moteur si le propriétaire autorise ultérieurement des probes. Aucun résultat de test n'est revendiqué ici.
+
+### C. Battle Planner communautaire — preuve secondaire
+
+Le code du Battle Planner déjà épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e ne constitue pas une preuve de fidélité sur l'arbitrage Showdown décrit ci-dessus. La couverture précédente établit des heuristiques partielles d'immunité et de dégâts, mais pas un pipeline complet de redirection concurrente, de Follow Me/Rage Powder, de suivi Stalwart/Propeller Tail ou de retargeting après K.-O. Classer ces points NOT ESTABLISHED plutôt que d'inférer une règle depuis les dégâts pré-calculés.
+
+### D. Contrat fonctionnel proposé pour Sunset Arise — non adopté
+
+- Séparer ActionOrder, TargetSelection, RedirectEventResolution, TargetValidity, HitResolution et AIScoring.
+- Définir explicitement les cibles admissibles par mouvement, le statut mono-cible/spread, les capacités actives/supprimées, l'ordre des handlers et la règle de retargeting après K.-O.
+- Représenter le suivi de cible comme une propriété/exception explicite du mouvement ou du porteur ; ne pas le confondre avec une immunité, une protection ou une priorité d'action.
+- Le scorer ne doit anticiper une attaque ou un choix adverse que si une règle d'information et une méthode de prévision sont explicitement approuvées. Aucun score ni forecast ne peut être déduit des seuls handlers Showdown.
+- Prévoir des cas de test futurs : Follow Me contre Rage Powder ; redirection élémentaire contre redirection de côté ; deux porteurs Lightning Rod ou Storm Drain ; attaque alliée mono-cible ; attaque spread ; poudre contre immunité poudre ; Snipe Shot ; Stalwart/Propeller Tail ; cible initiale K.-O. avant l'action ; suppression de capacité et égalité des handlers.
+
+### E. Statuts et conclusion IA2
+
+| Couche | Résultat |
+|---|---|
+| Run & Bun — score/tie-break/forecast des redirections | UNKNOWN / SOURCE SILENT |
+| Battle Planner — pipeline complet de redirection | NOT ESTABLISHED |
+| Showdown Gen 9 — règles de cible/redirection | SOURCE-VERIFIED au snapshot épinglé |
+| Arbitrage exact de toutes les redirections concurrentes | PARTIAL ; probes non exécutées |
+| Sunset Arise — coefficients et politique IA | NON APPROUVÉ / NON TESTÉ |
+
+**Conclusion :** le moteur ne redirige pas indistinctement toutes les attaques : le passage standard concerne les cibles mono-cibles sans suivi explicite ; Follow Me et Rage Powder partagent une priorité de mouvement mais Rage Powder possède une condition supplémentaire d'immunité poudre ; Stalwart, Propeller Tail et Snipe Shot suivent la cible au lieu d'utiliser la redirection standard. Le retargeting après K.-O. est une étape distincte. Run & Bun ne fournit pas de règle vérifiable de scoring ou de départage tactique : UNKNOWN reste le statut correct.
+
+**Limites de tranche :** lecture statique des sources du dépôt et des documents projet ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
