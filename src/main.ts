@@ -111,9 +111,9 @@ class BootstrapScene extends Phaser.Scene {
 
           if (event.type === "protocol" && event.raw.startsWith("|move|")) {
             const fields = event.raw.split("|");
-            const actor = fields[2];
-            if (actor === "Joueur") executedMoves.add("p1");
-            if (actor === "Luc") executedMoves.add("p2");
+            const actor = fields[2] ?? "";
+            if (actor.startsWith("p1a:")) executedMoves.add("p1");
+            if (actor.startsWith("p2a:")) executedMoves.add("p2");
           }
 
           if (event.type === "error") {
