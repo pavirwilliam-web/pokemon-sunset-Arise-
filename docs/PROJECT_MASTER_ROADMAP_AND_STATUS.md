@@ -827,8 +827,8 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 **Limites et validations restantes :**
 - Les commandes tactiles émettent des événements ; elles ne déplacent pas encore de personnage et ne déclenchent pas de menu ou d'action de combat tant que les scènes correspondantes ne sont pas développées.
 - Aucune bataille réelle n'a encore été exécutée via BattleSession.
-- Aucun build/typecheck de cette branche n'a encore été confirmé.
+- Build CI confirmé sur les deux événements push et pull_request : runs `51640213876` et `51640219262`, tous deux `completed/success`. Dans chaque run, `npm install` et `npm run build` sont terminés avec succès.
 - Aucun essai tactile réel de ces six commandes sur Chrome iPhone n'a encore été effectué.
 - Aucun nouvel asset ni nouvelle dépendance n'a été ajouté.
 
-**État :** J3 en cours, PR et build CI à vérifier. Arrêt obligatoire à la fin du jalon ; attendre le GO du propriétaire avant J4. Ne pas fusionner dans `main`, ne pas déployer cette branche et ne pas démarrer J4 avant validation explicite.
+**État :** build CI réussi, J3 reste en attente de l'essai tactile réel sur Chrome iPhone et de la validation de la façade par un test de combat automatisé. PR #9 ouverte et non fusionnée. Aucun déploiement de cette branche n'a été effectué. Arrêt à ce jalon ; attendre le GO du propriétaire avant J4. Ne pas fusionner dans `main`.
