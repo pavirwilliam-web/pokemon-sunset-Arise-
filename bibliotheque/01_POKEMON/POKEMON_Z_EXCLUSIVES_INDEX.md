@@ -56,7 +56,13 @@
 
 Ces fichiers proviennent de l’archive source et sont classés comme candidats overworld. Leur correspondance exacte avec les formes PBS n’est pas encore confirmée ; ils ne sont pas comptés comme overworld validé.
 
-- Aucun fichier Characters Pokémon n'a encore été extrait.
+- Cherrilier (996) — 996.png — imported — mapping de forme non confirmé.
+- Cherrilier (996) — 996s.png — imported — mapping de forme non confirmé.
+- Gourmaus (998) — 998.png — imported — mapping de forme non confirmé.
+- Constellar (1012) — 1012.png — imported — mapping de forme non confirmé.
+- Constellar (1012) — 1012s.png — imported — mapping de forme non confirmé.
+- Constellar (1012) — 1012s_1.png — imported — mapping de forme non confirmé.
+- Constellar (1012) — 1012_1.png — imported — mapping de forme non confirmé.
 
 ## Protagonistes et animations de déplacement
 
