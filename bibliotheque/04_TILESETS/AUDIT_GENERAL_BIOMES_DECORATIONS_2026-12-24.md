@@ -1042,3 +1042,8 @@ Le lot 191–210 est intégralement lisible au niveau du champ `@tileset_id`. Il
 ### Extension des correspondances — cartes 211 à 230
 
 Le lot 211–230 est intégralement lisible au niveau du champ `@tileset_id`. Il ajoute l'ID 19 (`InteriorZ6.png`), utilisé par les cartes 226–228 (`Bosque Errante`, `El Arma Definitiva`, `Bosque Ladera`). Plusieurs associations méritent une vérification visuelle ultérieure : ID 17 (`ExteriorPrimavera4.png`) sur `Sima Ardiente`, `Cueva de los Reflejos` et `Prisión del Olvido`; ID 3 (`Cueva1.png`) sur `Ruta 13`; ID 19 (`InteriorZ6.png`) sur des lieux extérieurs nommés forêt. Les références sont retranscrites depuis les données, sans correction ni jugement d'adéquation.
+
+
+### Extension des correspondances — cartes 231 à 250
+
+Les cartes 231–250 ont toutes livré un champ `@tileset_id` lisible. Ce lot fait apparaître cinq nouveaux IDs (20 à 24). Leurs numéros sont consignés dans le référentiel, mais leurs noms d'atlas restent explicitement en attente de confirmation dans la structure de `Tilesets.rxdata`; aucune correspondance n'est déduite de l'ordre brut des chaînes. Les noms de lieux qui semblent extérieurs ou intérieurs ne sont pas utilisés pour corriger les IDs.
