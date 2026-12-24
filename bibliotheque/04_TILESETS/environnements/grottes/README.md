@@ -53,3 +53,10 @@ Les quatre planches `assets/pokemon-z/world/Tilesets/Cueva1.png` à `Cueva4.png`
 - Ces planches sont des sources de composants et ne doivent pas être importées intégralement dans chacun des biomes.
 
 Les planches Cueva de Pokémon Z complètent la réserve transversale `environnements/grottes/`. Elles ne créent pas un nouveau biome extérieur.
+
+
+## Revalidation visuelle — Cueva1 à Cueva4
+
+Les quatre planches Pokémon Z ont été réouvertes individuellement pendant le dépouillement actuel. La lecture confirme leur caractère composite et les familles décrites plus haut : Cueva1/Cueva2/Cueva4 pour les composants de grotte rocheuse, Cueva3 pour une palette bleu-cyan et des éléments lumineux/cristallins. Cueva3 reste un candidat de caverne spéciale ; la seule planche ne suffit pas à confirmer un environnement sous-marin complet.
+
+**Limite de l'inspection :** les aperçus globaux ne sont pas assez détaillés pour attribuer chaque petit sprite, identifier les doublons exacts ou dresser un inventaire objet par objet. Ne pas extraire ou intégrer les planches entières comme si elles formaient quatre cartes indépendantes.
