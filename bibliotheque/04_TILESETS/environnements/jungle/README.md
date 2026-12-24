@@ -44,3 +44,19 @@ Sources ouvertes :
 Les quatre planches sont des atlas composites très denses. À l'échelle globale, on distingue des familles de sols et bordures, des éléments d'eau, de végétation, de bâtiments et de décors intérieurs/extérieurs. Leur contenu n'est pas suffisamment lisible pour isoler avec certitude des palmiers, fougères, lianes, grandes feuilles ou arbres de canopée. Les planches sont donc enregistrées comme **candidates Hoenn polyvalentes**, sans les reclasser automatiquement en jungle.
 
 **Décision :** pas de confirmation d'une jungle tropicale complète à partir de ce premier passage. Un examen par zones agrandies est nécessaire avant de référencer des sprites individuels. Ne pas compter les quatre planches comme quatre environnements ou quatre biomes distincts.
+
+
+## Planches extérieures complémentaires — Unys et Outside
+
+Planches ouvertes :
+- `assets/reunion-dx/library/Graphics/Tilesets/Unys.png`
+- `assets/reunion-dx/library/Graphics/Tilesets/Outside.png`
+- `assets/reunion-dx/library/Graphics/Tilesets/Custom Outside tileset.png`
+- `assets/reunion-dx/library/Graphics/Tilesets/Custom_Outside_tileset.png`
+
+Constats au premier passage :
+- `Unys.png` contient des sols, bordures, fleurs/buissons, rochers, clôtures, mobilier, bâtiments et arbres à feuillage arrondi. Végétation plutôt générique/tempérée ; aucune canopée tropicale, grande feuille ou liane n'est clairement identifiable à l'échelle globale.
+- `Outside.png` est dominé par des constructions, façades, mobilier urbain et éléments d'extérieur, avec quelques composants végétaux. Il est surtout polyvalent/urbain.
+- Les deux planches `Custom Outside...` ont une organisation très proche et regroupent des éléments de bâtiments, sols, mobilier et décor extérieur. Elles ne sont pas déclarées doublons exacts sans comparaison des fichiers.
+
+**Classement :** ces planches restent des ressources d'extérieur polyvalentes ou urbaines, pas des preuves de jungle tropicale. Les arbres/fleurs visibles peuvent être référencés comme végétation générique après examen agrandi, mais ne doivent pas combler artificiellement le manque de plantes tropicales.
