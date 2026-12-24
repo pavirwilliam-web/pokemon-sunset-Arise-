@@ -80,7 +80,7 @@ Couverture physique :
 
 Le décodage de `species.dat` a relevé 94 espèces personnalisées distinctes après normalisation des alias Nidoran. Ce nombre ne doit pas être interprété comme 94 Pokémon supplémentaires à ajouter automatiquement au Pokédex : il comprend des entrées de crossover, des personnages et des formes spéciales.
 
-- 70 entrées de catégorie « Big Horn » : 70 entrées. Elles sont conservées comme candidats/entités de jeu à classifier ; plusieurs noms renvoient à des personnages de franchises externes.
+- 70 entrées de catégorie « Big Horn » : 70 entrées. Leurs entrées Pokédex source sont toutes des placeholders « . » ; plusieurs noms renvoient clairement à des personnages/crossovers (Mega Man, Deltarune, Yu-Gi-Oh!, etc.). Elles sont donc conservées comme entités de jeu à classifier, sans les ajouter au Pokédex Pokémon.
 - Autres entrées hors catégories Paradoxe/Jubilee/Big Horn : 3 enregistrements à classifier.
 - Les formes non-base de Pokémon officiels sont gardées séparément : 644 enregistrements à comparer aux formes officielles, sans les compter comme nouvelles espèces.
 - Les alias internes de Nidoran femelle/mâle sont rattachés aux espèces officielles et exclus du décompte personnalisé.
