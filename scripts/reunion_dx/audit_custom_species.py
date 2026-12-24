@@ -9,7 +9,7 @@ OFFICIAL_CSV=Path("work/pokeapi/pokemon_species.csv")
 KNOWN_PARADOX=["SOUFFLEMIRACLE","DANSEMIRAGE","REGNECROC","CROQUEVENIN","CRETEVELOCE","GENOMEDEFER","FORGE","FAUXDEFER","PLASMADEFER","IRONASSAULT","IRONSNIPER"]
 KNOWN_OTHER=["IRONFAREWELL","CLONEDEFER","COUVETERREUR","CROQUEVIE","ECHODEFER","BOBINEDEFER","CRACHETOXINE","RONGEFUREUR","DENTDEFER","EXPX24"]
 GMAX=re.compile(r"(?:GMAX|GIGANTAMAX|GIGAMAX)(?:$|[_-])",re.I)
-ALIASES={"FORGEDEFER":"FORGE","REGNESABRE":"REGNECROC"}
+ALIASES={"FORGEDEFER":"FORGE","REGNESABRE":"REGNECROC","NIDORANFE":"NIDORANF","NIDORANMA":"NIDORANM"}
 def norm(s): return re.sub(r"[^A-Z0-9]","",str(s).upper())
 def walk(node,path="$"):
     yield node,path
@@ -21,6 +21,7 @@ def load_dump(p): return json.loads(Path(p).read_text(encoding="utf-8"))
 decoded=[load_dump("species.dat.json"),load_dump("pokemon.ebdx.json")]
 with OFFICIAL_CSV.open(encoding="utf-8-sig",newline="") as f:
     official={norm(row["identifier"]) for row in csv.DictReader(f)}
+def canonical(name): return ALIASES.get(norm(name),norm(name))
 species_records=[]
 for obj,path in walk(decoded[0].get("data",{}),decoded[0].get("source","species.dat")):
     if not isinstance(obj,dict) or obj.get("__class__")!="GameData::Species": continue
@@ -33,7 +34,7 @@ for obj,path in walk(decoded[0].get("data",{}),decoded[0].get("source","species.
       "category":a.get("real_category"),"form":a.get("form"),
       "form_name":a.get("real_form_name"),"pbs_file_suffix":a.get("pbs_file_suffix"),
       "types":a.get("types",[]),"evolutions":a.get("evolutions",[]),
-      "source_record_path":path,"official_species_name_match":norm(base) in official
+      "source_record_path":path,"official_species_name_match":canonical(base) in official
     })
 unique={}
 for x in species_records: unique[(norm(x["internal_name"]),str(x["form"]),norm(x["form_id"]))]=x
@@ -43,9 +44,12 @@ custom_records=[x for x in species_records if not x["official_species_name_match
 custom_form_records=[x for x in species_records if x["official_species_name_match"] and str(x.get("form")) not in ("0","None","") and norm(x["form_id"])!=norm(x["internal_name"]) and not GMAX.search(x["form_id"])]
 paradox_species=[x for x in custom_records if str(x.get("category","")).strip().lower()=="paradoxe" or str(x.get("category","")).strip().lower()=="paradox"]
 paradox_text=[]
+ebdx_paradox_names=set()
 for node,path in walk(decoded[1].get("data",{}),decoded[1].get("source","pokemon.ebdx")):
     if isinstance(node,str) and "paradox" in node.lower():
         paradox_text.append({"path":path,"value":node[:300]})
+        match=re.search(r"pokemon\\.ebdx\\.([A-Z0-9_]+)\\.__pk__",path,re.I)
+        if match and node.strip().lower()=="battle paradox pokemon": ebdx_paradox_names.add(match.group(1).upper())
     elif isinstance(node,dict):
         for k,v in node.items():
             if "paradox" in str(k).lower() or (isinstance(v,str) and "paradox" in v.lower()):
@@ -59,7 +63,8 @@ records_by_name={}
 for x in species_records: records_by_name.setdefault(norm(x["internal_name"]),[]).append(x)
 candidate_names={norm(x["internal_name"]) for x in custom_records}
 candidate_names.update(norm(x) for x in KNOWN_PARADOX)
-candidate_names={x for x in candidate_names if x in records_by_name or x in {norm(n) for n in KNOWN_PARADOX}}
+candidate_names.update(ebdx_paradox_names)
+candidate_names={x for x in candidate_names if x in records_by_name or x in {norm(n) for n in KNOWN_PARADOX} or x in ebdx_paradox_names}
 categories={
  "battle_front_normal":re.compile(r"/EBDX/Battlers/Front/",re.I),
  "battle_back_normal":re.compile(r"/EBDX/Battlers/Back/",re.I),
@@ -91,7 +96,10 @@ payload={
  "species_records_decoded":len(species_records),
  "custom_species_record_count":len(custom_records),
  "custom_species_unique_count":len({norm(x["internal_name"]) for x in custom_records}),
- "paradox_custom_species_count":len({norm(x["internal_name"]) for x in paradox_species}),
+ "paradox_custom_species_count":len({norm(x["internal_name"]) for x in paradox_species}|ebdx_paradox_names),
+ "paradox_names_from_species_dat":sorted({norm(x["internal_name"]) for x in paradox_species}),
+ "paradox_names_from_ebdx":sorted(ebdx_paradox_names),
+ "paradox_custom_species_names_union":sorted({norm(x["internal_name"]) for x in paradox_species}|ebdx_paradox_names),
  "paradox_custom_species":paradox_species,
  "official_species_custom_form_review_count":len(custom_form_records),
  "official_species_custom_form_review":custom_form_records,
