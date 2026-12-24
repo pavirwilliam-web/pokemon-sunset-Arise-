@@ -775,3 +775,21 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 - J1 est donc un socle de code créé, pas encore un build vérifié ni une page testée sur appareil.
 
 **État :** J1 — code de base déposé ; vérification de build et test navigateur restent à effectuer. Continuer uniquement dans le périmètre J2 autorisé, sans prétendre que J1 est validé en pratique.
+
+## 47. Tranche J0–J7 — travail J2 (24 décembre 2026)
+
+**J2 — Vérification ciblée du simulateur Gen 9 côté navigateur :**
+- Branche : `feat/j2-pkmn-sim-browser`, créée depuis la tête de la branche J1 `feat/j1-vite-phaser-shell`.
+- Dépendance `@pkmn/sim` ajoutée et épinglée à la version exacte `0.11.3`. Le paquet est une extraction du simulateur Pokémon Showdown, fournit des types TypeScript et est conçu pour être utilisable dans le navigateur via un bundler.
+- Une sonde minimale `src/core/battle/simulator-check.ts` appelle `Dex.forGen(9)` et vérifie la présence des données Bulbizarre et Charge (Tackle).
+- La scène de démarrage importe cette sonde et affiche un état indicatif du moteur.
+- Le snapshot `third_party/pokemon-showdown/snapshot` reste conservé comme source de référence ; son propre `sim/README.md` indique que son API de package Node.js ne fonctionne pas dans les navigateurs. Il n'est donc pas importé dans le client Web.
+- Aucun système de combat, BattleSession, IA adverse, protocole de tour ou règle personnalisée n'est encore développé : ces éléments restent dans le périmètre J3 et suivants.
+- Réserve de compatibilité : `@pkmn/sim` ne fournit pas les formats de combat aléatoires ni toute la configuration de formats du serveur Showdown ; les équipes doivent être fournies par le jeu et les formats nécessaires doivent être vérifiés.
+
+**Validation non effectuée :**
+- Aucun `npm install`, lockfile, build Vite, typecheck, exécution navigateur ou test Safari/iPhone n'a été réalisé.
+- La sonde est écrite mais son exécution réelle reste à prouver. L'ajout de la dépendance n'est pas une preuve de compatibilité runtime.
+- Aucun asset Pokémon, aucune musique et aucune ressource tierce protégée ne sont inclus dans ce changement.
+
+**État J2 :** intégration statique préparée ; jalon **non clôturé** tant que le paquet n'a pas été installé, compilé et exécuté dans un navigateur mobile. Ne pas commencer J3 avant cette porte de validation.
