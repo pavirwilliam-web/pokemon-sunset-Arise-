@@ -11,444 +11,444 @@
   "method": "Exact source Git blobs reused without image modification.",
   "files": [
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/background.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/background.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/background.png",
-      "sha": "1522fc8a1613dd87d5776756e453398460cebe8c",
-      "size": 251193,
+      "blob_sha": "1522fc8a1613dd87d5776756e453398460cebe8c",
+      "size_bytes": 251193,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/bw.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/bw.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/bw.png",
-      "sha": "48fa7e23d203045e286eebd33ee83919776b4667",
-      "size": 54914,
+      "blob_sha": "48fa7e23d203045e286eebd33ee83919776b4667",
+      "size_bytes": 54914,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/clouded.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/clouded.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/clouded.png",
-      "sha": "1386e329d93197d3e4f65c849da5c8993d30ab4d",
-      "size": 361861,
+      "blob_sha": "1386e329d93197d3e4f65c849da5c8993d30ab4d",
+      "size_bytes": 361861,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/crystal.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/crystal.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/crystal.png",
-      "sha": "9559c267b9e71fb96f91fca34807a953c480453a",
-      "size": 183959,
+      "blob_sha": "9559c267b9e71fb96f91fca34807a953c480453a",
+      "size_bytes": 183959,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/dawn.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/dawn.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/dawn.png",
-      "sha": "da35cb619225294c9043316d44ebaa98f8f14a2e",
-      "size": 52027,
+      "blob_sha": "da35cb619225294c9043316d44ebaa98f8f14a2e",
+      "size_bytes": 52027,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/digital.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/digital.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/digital.png",
-      "sha": "ee648af8313ed1de128386a45bf0b2035ffc6923",
-      "size": 129204,
+      "blob_sha": "ee648af8313ed1de128386a45bf0b2035ffc6923",
+      "size_bytes": 129204,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/dusk.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/dusk.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/dusk.png",
-      "sha": "915c45b8bf60cb16920b2303813dc7b7fcb71857",
-      "size": 131042,
+      "blob_sha": "915c45b8bf60cb16920b2303813dc7b7fcb71857",
+      "size_bytes": 131042,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/ethereal.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/ethereal.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/ethereal.png",
-      "sha": "5bcb1cf293d758b31c6570ca9edd57cfb1ed667b",
-      "size": 118882,
+      "blob_sha": "5bcb1cf293d758b31c6570ca9edd57cfb1ed667b",
+      "size_bytes": 118882,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/evolution.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/evolution.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/evolution.png",
-      "sha": "abc1005ff7d727dd6a8511588945439fdf38fa4c",
-      "size": 56704,
+      "blob_sha": "abc1005ff7d727dd6a8511588945439fdf38fa4c",
+      "size_bytes": 56704,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/frlg.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/frlg.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/frlg.png",
-      "sha": "e382b3cb351d28a2ff12d2b57080505a76f800ab",
-      "size": 50809,
+      "blob_sha": "e382b3cb351d28a2ff12d2b57080505a76f800ab",
+      "size_bytes": 50809,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/radiant.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/radiant.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/radiant.png",
-      "sha": "4f21f25b44f269e757446dbf2c72353f46a7096d",
-      "size": 138865,
+      "blob_sha": "4f21f25b44f269e757446dbf2c72353f46a7096d",
+      "size_bytes": 138865,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/rainbow.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/rainbow.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/rainbow.png",
-      "sha": "33ef787311e69e90d566d3b9963801871c3eb4f5",
-      "size": 86010,
+      "blob_sha": "33ef787311e69e90d566d3b9963801871c3eb4f5",
+      "size_bytes": 86010,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/rse.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/rse.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/rse.png",
-      "sha": "6664b5c2c489e161b835ed7bc9eb8be3455a6a20",
-      "size": 51857,
+      "blob_sha": "6664b5c2c489e161b835ed7bc9eb8be3455a6a20",
+      "size_bytes": 51857,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/scrolling.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/scrolling.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/scrolling.png",
-      "sha": "c6831eddebc1309152a21f44e5f99ff965bf7b64",
-      "size": 67337,
+      "blob_sha": "c6831eddebc1309152a21f44e5f99ff965bf7b64",
+      "size_bytes": 67337,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/silhouette.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/silhouette.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/silhouette.png",
-      "sha": "e5cf1cd92881c9a4b47995b42ee54c62265ab2bb",
-      "size": 110653,
+      "blob_sha": "e5cf1cd92881c9a4b47995b42ee54c62265ab2bb",
+      "size_bytes": 110653,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/sky.png",
+      "source_path": "assets/reunion-dx/library/Graphics/MODTS/Backgrounds/sky.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/MODTS/Backgrounds/sky.png",
-      "sha": "6df2c2dd710d41444b067df2d68799d3a7362c00",
-      "size": 54815,
+      "blob_sha": "6df2c2dd710d41444b067df2d68799d3a7362c00",
+      "size_bytes": 54815,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Dracrixco/Story_Line/StoryNodes/OtherNpc.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Dracrixco/Story_Line/StoryNodes/OtherNpc.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Dracrixco/Story_Line/StoryNodes/OtherNpc.png",
-      "sha": "2ad007998ed717b2feb478508b9424ec16fdc382",
-      "size": 5505,
+      "blob_sha": "2ad007998ed717b2feb478508b9424ec16fdc382",
+      "size_bytes": 5505,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/blue1_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/blue1_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/blue1_base0.png",
-      "sha": "022b84d792ea5e5212efcbf2b40a598d9ebb33d7",
-      "size": 1059,
+      "blob_sha": "022b84d792ea5e5212efcbf2b40a598d9ebb33d7",
+      "size_bytes": 1059,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/blue1_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/blue1_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/blue1_base1.png",
-      "sha": "8f586be13eb54d117a6f806ba076306d5e6780d6",
-      "size": 1405,
+      "blob_sha": "8f586be13eb54d117a6f806ba076306d5e6780d6",
+      "size_bytes": 1405,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/blue2_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/blue2_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/blue2_base0.png",
-      "sha": "39e5f52821019f5629005bf04e9dbe232ed96147",
-      "size": 1614,
+      "blob_sha": "39e5f52821019f5629005bf04e9dbe232ed96147",
+      "size_bytes": 1614,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/blue2_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/blue2_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/blue2_base1.png",
-      "sha": "595055a929db45219defa269677dc09a2c9bd1fe",
-      "size": 1773,
+      "blob_sha": "595055a929db45219defa269677dc09a2c9bd1fe",
+      "size_bytes": 1773,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/glass1_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/glass1_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/glass1_base0.png",
-      "sha": "2c8d6c4a460ee1bcdd3a239c1ab80d30ce2034d6",
-      "size": 1091,
+      "blob_sha": "2c8d6c4a460ee1bcdd3a239c1ab80d30ce2034d6",
+      "size_bytes": 1091,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/glass1_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/glass1_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/glass1_base1.png",
-      "sha": "9c8624d2ae547282bbcff5621d092e9f97b9bca1",
-      "size": 1420,
+      "blob_sha": "9c8624d2ae547282bbcff5621d092e9f97b9bca1",
+      "size_bytes": 1420,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/glass2_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/glass2_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/glass2_base0.png",
-      "sha": "38722cc89eb964d476d14e22ef87e383e5830358",
-      "size": 1741,
+      "blob_sha": "38722cc89eb964d476d14e22ef87e383e5830358",
+      "size_bytes": 1741,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/glass2_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/glass2_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/glass2_base1.png",
-      "sha": "0d5ec6675f28191936354251970723c932f06106",
-      "size": 1806,
+      "blob_sha": "0d5ec6675f28191936354251970723c932f06106",
+      "size_bytes": 1806,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/green1_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/green1_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/green1_base0.png",
-      "sha": "069b488d6f250003ed3de35094e6f85e0f6d3705",
-      "size": 1016,
+      "blob_sha": "069b488d6f250003ed3de35094e6f85e0f6d3705",
+      "size_bytes": 1016,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/green1_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/green1_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/green1_base1.png",
-      "sha": "56e031bb66ddc4778ed71e4879b8c9e7a95a002c",
-      "size": 1357,
+      "blob_sha": "56e031bb66ddc4778ed71e4879b8c9e7a95a002c",
+      "size_bytes": 1357,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/green2_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/green2_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/green2_base0.png",
-      "sha": "9ee930a1e5ca9fe2019892a1a5f77e32f10fdd64",
-      "size": 1541,
+      "blob_sha": "9ee930a1e5ca9fe2019892a1a5f77e32f10fdd64",
+      "size_bytes": 1541,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/green2_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/green2_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/green2_base1.png",
-      "sha": "98f1b378e7cbdbfcc67f0ade4ea77fcff4425881",
-      "size": 1681,
+      "blob_sha": "98f1b378e7cbdbfcc67f0ade4ea77fcff4425881",
+      "size_bytes": 1681,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor4_bg.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor4_bg.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/indoor4_bg.png",
-      "sha": "7fe48a3164840f1a2ca0b22396acf3532bd19b13",
-      "size": 6417,
+      "blob_sha": "7fe48a3164840f1a2ca0b22396acf3532bd19b13",
+      "size_bytes": 6417,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor5_bg.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor5_bg.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/indoor5_bg.png",
-      "sha": "f1988d9ca852886373e9f3383cc50128888d1304",
-      "size": 4236,
+      "blob_sha": "f1988d9ca852886373e9f3383cc50128888d1304",
+      "size_bytes": 4236,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor6_bg.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor6_bg.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/indoor6_bg.png",
-      "sha": "1f39041f76d8443990635ce12789013164515021",
-      "size": 3790,
+      "blob_sha": "1f39041f76d8443990635ce12789013164515021",
+      "size_bytes": 3790,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor7_bg.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor7_bg.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/indoor7_bg.png",
-      "sha": "14aa7ac1c1cb30d0e24d090b7da82d1eddf91302",
-      "size": 5697,
+      "blob_sha": "14aa7ac1c1cb30d0e24d090b7da82d1eddf91302",
+      "size_bytes": 5697,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor8_bg.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/indoor8_bg.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/indoor8_bg.png",
-      "sha": "9bcbfa7af874d7495c0e49b15b659d79ebd8caf8",
-      "size": 4760,
+      "blob_sha": "9bcbfa7af874d7495c0e49b15b659d79ebd8caf8",
+      "size_bytes": 4760,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/mud_base0.png",
-      "sha": "3fa24b1e0bb31413cf11d67668bd40506657a988",
-      "size": 1226,
+      "blob_sha": "3fa24b1e0bb31413cf11d67668bd40506657a988",
+      "size_bytes": 1226,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/mud_base1.png",
-      "sha": "cefa3b4d3d18ace74cd121917dd43e65d539ad61",
-      "size": 1416,
+      "blob_sha": "cefa3b4d3d18ace74cd121917dd43e65d539ad61",
+      "size_bytes": 1416,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_eve_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_eve_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/mud_eve_base0.png",
-      "sha": "059bf5654ace715d6ac0ec93ed9bfcde36fa2020",
-      "size": 1210,
+      "blob_sha": "059bf5654ace715d6ac0ec93ed9bfcde36fa2020",
+      "size_bytes": 1210,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_eve_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_eve_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/mud_eve_base1.png",
-      "sha": "694e07e2b601a90bde570931cb842f6924af914a",
-      "size": 1427,
+      "blob_sha": "694e07e2b601a90bde570931cb842f6924af914a",
+      "size_bytes": 1427,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_night_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_night_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/mud_night_base0.png",
-      "sha": "fb2016ff20529e07f3e5bee516e3103dc8b22f2e",
-      "size": 1223,
+      "blob_sha": "fb2016ff20529e07f3e5bee516e3103dc8b22f2e",
+      "size_bytes": 1223,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_night_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/mud_night_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/mud_night_base1.png",
-      "sha": "3e113926575e284d95348eb3dea1ea460ffd97ae",
-      "size": 1418,
+      "blob_sha": "3e113926575e284d95348eb3dea1ea460ffd97ae",
+      "size_bytes": 1418,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/pink1_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/pink1_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/pink1_base0.png",
-      "sha": "5bdf8e263fa853855dd6a9974d994be939f3df01",
-      "size": 1091,
+      "blob_sha": "5bdf8e263fa853855dd6a9974d994be939f3df01",
+      "size_bytes": 1091,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/pink1_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/pink1_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/pink1_base1.png",
-      "sha": "13c7bbb2862509d33288c4a2e62f7b0ff02fafe0",
-      "size": 1444,
+      "blob_sha": "13c7bbb2862509d33288c4a2e62f7b0ff02fafe0",
+      "size_bytes": 1444,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/pink2_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/pink2_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/pink2_base0.png",
-      "sha": "f506cacfc83371de7dc939cd6145afaa9995148b",
-      "size": 1645,
+      "blob_sha": "f506cacfc83371de7dc939cd6145afaa9995148b",
+      "size_bytes": 1645,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/pink2_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/pink2_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/pink2_base1.png",
-      "sha": "4ec56c7d9150537b275992ff557d217880a2a564",
-      "size": 1752,
+      "blob_sha": "4ec56c7d9150537b275992ff557d217880a2a564",
+      "size_bytes": 1752,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/puddle_base0.png",
-      "sha": "b1fcca2e03d72cbee4c0a58b041cfa4c457414cd",
-      "size": 1864,
+      "blob_sha": "b1fcca2e03d72cbee4c0a58b041cfa4c457414cd",
+      "size_bytes": 1864,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/puddle_base1.png",
-      "sha": "888fddecad2d44f67c4c502421b5041235aa232f",
-      "size": 1894,
+      "blob_sha": "888fddecad2d44f67c4c502421b5041235aa232f",
+      "size_bytes": 1894,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_eve_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_eve_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/puddle_eve_base0.png",
-      "sha": "1ed44983c229063e6f8e8e10d4b2dccd6ee92723",
-      "size": 1816,
+      "blob_sha": "1ed44983c229063e6f8e8e10d4b2dccd6ee92723",
+      "size_bytes": 1816,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_eve_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_eve_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/puddle_eve_base1.png",
-      "sha": "a97abdca3430575eec04fb8d81013aa1bf098269",
-      "size": 1841,
+      "blob_sha": "a97abdca3430575eec04fb8d81013aa1bf098269",
+      "size_bytes": 1841,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_night_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_night_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/puddle_night_base0.png",
-      "sha": "543d726dc24385fe6da13ed10159778f485fe0e5",
-      "size": 1836,
+      "blob_sha": "543d726dc24385fe6da13ed10159778f485fe0e5",
+      "size_bytes": 1836,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_night_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/puddle_night_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/puddle_night_base1.png",
-      "sha": "33aaf3e732e54a6075256138c68043720ee127dc",
-      "size": 1803,
+      "blob_sha": "33aaf3e732e54a6075256138c68043720ee127dc",
+      "size_bytes": 1803,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/red1_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/red1_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/red1_base0.png",
-      "sha": "e01a5807a401a426a11ab763234a4d9faf6118b5",
-      "size": 1011,
+      "blob_sha": "e01a5807a401a426a11ab763234a4d9faf6118b5",
+      "size_bytes": 1011,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/red1_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/red1_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/red1_base1.png",
-      "sha": "abb30a7458c6458d1f6c30c73ad4262162410285",
-      "size": 1359,
+      "blob_sha": "abb30a7458c6458d1f6c30c73ad4262162410285",
+      "size_bytes": 1359,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/red2_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/red2_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/red2_base0.png",
-      "sha": "39cb28139b55cb21ed9b342d81fabd271c103de8",
-      "size": 1597,
+      "blob_sha": "39cb28139b55cb21ed9b342d81fabd271c103de8",
+      "size_bytes": 1597,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/red2_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/red2_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/red2_base1.png",
-      "sha": "3bf2d2b66b0a7ad8c5b80e84a262bdd20324dc01",
-      "size": 1718,
+      "blob_sha": "3bf2d2b66b0a7ad8c5b80e84a262bdd20324dc01",
+      "size_bytes": 1718,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/unused_message.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/unused_message.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/unused_message.png",
-      "sha": "46a01fd437d3e78934ad06cf6f939d4b62c52881",
-      "size": 578,
+      "blob_sha": "46a01fd437d3e78934ad06cf6f939d4b62c52881",
+      "size_bytes": 578,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/white1_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/white1_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/white1_base0.png",
-      "sha": "69978c4412820f3a34cb6de9786179e6e977632d",
-      "size": 1044,
+      "blob_sha": "69978c4412820f3a34cb6de9786179e6e977632d",
+      "size_bytes": 1044,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/white1_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/white1_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/white1_base1.png",
-      "sha": "1f4982fbba0cd60f482f71c85e82c2dc3da7d2cc",
-      "size": 1378,
+      "blob_sha": "1f4982fbba0cd60f482f71c85e82c2dc3da7d2cc",
+      "size_bytes": 1378,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/white2_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/white2_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/white2_base0.png",
-      "sha": "3a3021226fed169719fc0dff274417ecd570dddc",
-      "size": 1620,
+      "blob_sha": "3a3021226fed169719fc0dff274417ecd570dddc",
+      "size_bytes": 1620,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/white2_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/white2_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/white2_base1.png",
-      "sha": "977d39dd5ee0cfc6cc6bc6fa818ded08db359476",
-      "size": 1768,
+      "blob_sha": "977d39dd5ee0cfc6cc6bc6fa818ded08db359476",
+      "size_bytes": 1768,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/yellow1_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/yellow1_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/yellow1_base0.png",
-      "sha": "5779763c0cd254a4712820b4509a9d23df37d76b",
-      "size": 1068,
+      "blob_sha": "5779763c0cd254a4712820b4509a9d23df37d76b",
+      "size_bytes": 1068,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/yellow1_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/yellow1_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/yellow1_base1.png",
-      "sha": "2f736db884bd0c343512a0d8e04d9cbedd12df48",
-      "size": 1404,
+      "blob_sha": "2f736db884bd0c343512a0d8e04d9cbedd12df48",
+      "size_bytes": 1404,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/yellow2_base0.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/yellow2_base0.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/yellow2_base0.png",
-      "sha": "db0fa5ee63744fd5f8264e76ed697ddd5710c0b6",
-      "size": 1629,
+      "blob_sha": "db0fa5ee63744fd5f8264e76ed697ddd5710c0b6",
+      "size_bytes": 1629,
       "category": "interface"
     },
     {
-      "source": "assets/reunion-dx/library/Graphics/Battlebacks/unused/yellow2_base1.png",
+      "source_path": "assets/reunion-dx/library/Graphics/Battlebacks/unused/yellow2_base1.png",
       "destination": "bibliotheque/03_INTERFACE/fichiers/reunion-dx/Graphics/Battlebacks/unused/yellow2_base1.png",
-      "sha": "d30900a81401c7fd524c2ee5b17db7e4e578be75",
-      "size": 1726,
+      "blob_sha": "d30900a81401c7fd524c2ee5b17db7e4e578be75",
+      "size_bytes": 1726,
       "category": "interface"
     }
   ]
