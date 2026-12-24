@@ -372,3 +372,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 210 | Bosque Errante | 2 | `InteriorZ1.png` |
 
 **Note de lecture :** les 20 fichiers Map191–Map210 ont fourni un champ `@tileset_id` interprétable. L'ID 18 correspond à `InteriorZMalvo.png`, identifié dans la table source `Tilesets.rxdata`. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`, sans correction des caractères mal encodés.
+
+
+## Extension du relevé — cartes 211 à 230
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 211 | Ruta 25 | 14 | `ExteriorPrimavera3.png` |
+| 212 | Hospicio AcrÃ­lico | 16 | `InteriorZ5.png` |
+| 213 | Ruta 13 | 16 | `InteriorZ5.png` |
+| 214 | Ruta 18 | 16 | `InteriorZ5.png` |
+| 215 | Catedral SeÃ±orial | 16 | `InteriorZ5.png` |
+| 216 | Chateau Lanto | 18 | `InteriorZMalvo.png` |
+| 217 | PrisiÃ³n del Olvido | 16 | `InteriorZ5.png` |
+| 218 | Ruta 23 | 1 | `ExteriorPrimavera.png` |
+| 219 | Ruta 25 | 16 | `InteriorZ5.png` |
+| 220 | Ruta 4 | 2 | `InteriorZ1.png` |
+| 221 | Casa | 4 | `ExteriorOtono.png` |
+| 222 | Sima Ardiente | 17 | `ExteriorPrimavera4.png` |
+| 223 | Cueva de los Reflejos | 17 | `ExteriorPrimavera4.png` |
+| 224 | Casa | 17 | `ExteriorPrimavera4.png` |
+| 225 | PrisiÃ³n del Olvido | 17 | `ExteriorPrimavera4.png` |
+| 226 | Bosque Errante | 19 | `InteriorZ6.png` |
+| 227 | El Arma Definitiva | 19 | `InteriorZ6.png` |
+| 228 | Bosque Ladera | 19 | `InteriorZ6.png` |
+| 229 | Ruta 13 | 3 | `Cueva1.png` |
+| 230 | Pueblo Mosaico | 17 | `ExteriorPrimavera4.png` |
+
+**Note de lecture :** les 20 fichiers Map211–Map230 ont livré un champ `@tileset_id` lisible. L'ID 19 correspond à `InteriorZ6.png` dans la table source `Tilesets.rxdata`. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`, sans correction des caractères mal encodés. Les associations sont documentaires et ne constituent pas une validation visuelle de l'adéquation des atlas.
