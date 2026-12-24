@@ -31,3 +31,16 @@ Les autotiles `Crystal_tree_flowing_day_A.png`, `Crystal_tree_flowing_day_B.png`
 Source : `assets/reunion-dx/library/Graphics/Tilesets/haunted_woods_by_ekat99_deof84x-fullview2.png`.
 
 La planche montre une forêt dense aux tons vert sombre et bleu-vert, des rangées de conifères, des champignons rouges, des troncs/rochers et des structures de pierre/maisons. **Classement :** forêt sombre/hantée, avec composants de conifères et de décor surnaturel. Elle peut alimenter la réserve forestière/étrange, mais ne constitue pas une jungle tropicale : pas de canopée de palmiers, lianes ou grandes feuilles tropicales identifiables.
+
+
+## Premier passage visuel — planches Hoenn / Génération III
+
+Sources ouvertes :
+- `assets/reunion-dx/library/Graphics/Tilesets/hoenn_tiles.png`
+- `assets/reunion-dx/library/Graphics/Tilesets/hoenn_2.png`
+- `assets/reunion-dx/library/Graphics/Tilesets/hoenn inner.png`
+- `assets/reunion-dx/library/Graphics/Tilesets/GEN III TILESET.png`
+
+Les quatre planches sont des atlas composites très denses. À l'échelle globale, on distingue des familles de sols et bordures, des éléments d'eau, de végétation, de bâtiments et de décors intérieurs/extérieurs. Leur contenu n'est pas suffisamment lisible pour isoler avec certitude des palmiers, fougères, lianes, grandes feuilles ou arbres de canopée. Les planches sont donc enregistrées comme **candidates Hoenn polyvalentes**, sans les reclasser automatiquement en jungle.
+
+**Décision :** pas de confirmation d'une jungle tropicale complète à partir de ce premier passage. Un examen par zones agrandies est nécessaire avant de référencer des sprites individuels. Ne pas compter les quatre planches comme quatre environnements ou quatre biomes distincts.
