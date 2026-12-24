@@ -84,3 +84,13 @@ Les **34 exclusions Pokémon Royal** restent volontairement hors du miroir UI ac
 - 1 image de StoryNodes Dracrixco ajoutée dans `fichiers/reunion-dx/Graphics/Dracrixco/`.
 - 46 Battlebacks explicitement rangés dans `Battlebacks/unused/` ont été conservés séparément, sans les confondre avec les fonds actifs.
 - Manifeste : [REUNION_DX_GRAPHICS_MISC_IMPORT_MANIFEST.json](REUNION_DX_GRAPHICS_MISC_IMPORT_MANIFEST.json).
+
+
+## État de couverture et de compatibilité — 24/12/2026
+
+- **Pokémon Royal** : base UI principale retenue. Le miroir actif conserve 1 139 contenus uniques ; les 34 exclusions (32 ressources de combat et 2 images de titre) sont archivées séparément. Le runtime reste non validé faute de scripts consommateurs dans le dépôt.
+- **Galar / Montmoguri** : miroir source exact de 122 fichiers (71 PNG, 48 BIN, 3 PAL), conservé comme réserve secondaire. Les BIN/PAL nécessitent le pipeline de conversion documenté ; le pack ne fournit pas de HUD dédié.
+- **Compléments Pokémon Z Sunset Arise** : 45/45 contenus source présents dans la bibliothèque.
+- **Re:Union DX** : 624 ressources dans le manifeste d'interface, plus 63 compléments graphiques classés le 24/12/2026.
+
+Les inventaires Galar et Royal consignent les contrôles de SHA, les exclusions et les limites de compatibilité. Aucun de ces contrôles ne vaut intégration au moteur.
