@@ -88,3 +88,10 @@ Les espèces 906 à 1025 ne sont pas couvertes par le PokéSprite Gen 8 actuel p
 - Les cris sont référencés ici comme famille Pokémon, mais leur emplacement technique reste actuellement sous `assets/audio/pokemon-cries/`.
 - Une ressource ne devient « validée » qu'après provenance et droits documentés, identification espèce/forme, contrôle visuel et test technique approprié.
 - Le Pokédex régional et la sélection des espèces de la région restent en attente du document de scénario/Pokédex fourni par le propriétaire ; ne pas inventer la sélection régionale à partir des seuls packs disponibles.
+
+
+## Complément Re:Union DX — icônes, empreintes et œufs
+
+Le paquet source `assets/reunion-dx/library/Graphics/Pokemon/` a été classé dans `fichiers/reunion-dx/Graphics/Pokemon/` : 3 536 contenus binaires uniques importés, issus de 4 072 chemins source (icônes normales, icônes shiny, empreintes, œufs et ombres). Les doublons exacts et les blobs déjà présents sont consignés comme alias dans `REUNION_DX_POKEMON_GRAPHICS_IMPORT_MANIFEST.json`.
+
+Les chiffres sont des contenus importés, pas des espèces validées. La couverture shiny, les variantes et la compatibilité en jeu restent à vérifier séparément.

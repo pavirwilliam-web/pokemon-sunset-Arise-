@@ -60,3 +60,11 @@ Les ressources suivantes ont été ajoutées à la bibliothèque en réutilisant
 Total ajouté : **9 159 fichiers** (6 352 GIF + 2 710 PNG + 96 PNG + 1 fichier de crédits). Les arbres Git de destination sont identiques aux arbres source. Détail : [POKEMON_SHOWDOWN_BOX_GRAPHICS_IMPORT_MANIFEST.json](POKEMON_SHOWDOWN_BOX_GRAPHICS_IMPORT_MANIFEST.json).
 
 Ces ressources sont récupérées et rangées ; leur sélection finale, association par espèce/forme, contrôle visuel et intégration au futur moteur restent distincts.
+
+## Compléments Re:Union DX — icônes et ressources Pokémon
+
+Le lot général `Graphics/Pokemon` a été classé dans cette bibliothèque : **3 536 contenus binaires uniques** importés depuis 4 072 chemins source, couvrant les icônes normales et shiny, empreintes, œufs et ombres. Les alias binaires et contenus déjà présents sont référencés dans le manifeste, sans nouvelle copie.
+
+- [Manifeste des graphiques Pokémon](REUNION_DX_POKEMON_GRAPHICS_IMPORT_MANIFEST.json)
+
+Ces ressources restent des candidates de bibliothèque. Leur présence et leur SHA ne signifient pas que chaque sprite a été visuellement validé ou branché au moteur.
