@@ -73,3 +73,16 @@ Les 70 battlers et leurs copies bibliothèque ont été déclarés identiques da
 - [Audit des capacités signature et mécaniques personnalisées](../../CUSTOM_SPECIES_SIGNATURE_MOVES_AUDIT.md) — capacités candidates et codes d'effets à vérifier.
 - [Validation des 70 battlers Pokémon Z](../../POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.md).
 - [Validation des 33 icônes PC Pokémon Z](../../POKEMON_Z_EXCLUSIVE_ICON_VALIDATION.md).
+## Sprites Characters candidats pour overworld / suiveurs
+
+Le contrôle direct des deux arbres Git a identifié **31 fichiers Pokémon** dans `assets/pokemon-z/characters/targeted-extraction/Pokemon Z v2.19/Graphics/Characters/`, tous copiés à l'identique dans la bibliothèque (31/31 SHA Git correspondants). Ils représentent **30 contenus uniques**, car `auretosk.png` est un alias binaire exact de `1018.png`.
+
+- 17/17 espèces ont au moins un sprite Characters normal candidat.
+- 11/17 ont aussi un candidat shiny.
+- Candidats shiny absents : Maidible, Zippectre, Soundow, Gourmaus, Marolier et Sudrasil.
+- Constellar possède deux variantes supplémentaires `_1` dont le mapping forme reste à confirmer.
+- Les 36 autres fichiers du dossier source sont des sprites humains (joueur/personnages) et ne sont pas mélangés au catalogue Pokémon.
+
+**Ces fichiers ne sont pas encore validés comme suiveurs animés** : directions, nombre de frames, dimensions de cellule, vitesse et comportement doivent être inspectés avant de les déclarer prêts pour le jeu.
+
+- [Manifeste Characters détaillé (SHA, chemins, mapping par espèce)](../../fichiers/pokemon-z/characters/POKEMON_Z_CHARACTER_CANDIDATES_MANIFEST.json)
