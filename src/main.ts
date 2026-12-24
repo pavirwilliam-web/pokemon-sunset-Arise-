@@ -64,7 +64,6 @@ class BootstrapScene extends Phaser.Scene {
       testButton.disableInteractive();
       battleFeedback.setColor("#fde68a");
       battleFeedback.setText("Démarrage du combat local…");
-      controls.setExplorationVisible(false);
 
       try {
         const session = new BattleSession();
@@ -72,11 +71,12 @@ class BootstrapScene extends Phaser.Scene {
           formatId: "gen9customgame",
           p1: {
             name: "Joueur",
-            team: "Bulbasaur||||tackle,growl|||||5"
+            // Packed-team fields: nickname | species | item | ability | moves | ...
+            team: "|Bulbasaur||||tackle,growl|||||5"
           },
           p2: {
             name: "Luc",
-            team: "Charmander||||scratch,growl|||||5"
+            team: "|Charmander||||scratch,growl|||||5"
           }
         });
 
