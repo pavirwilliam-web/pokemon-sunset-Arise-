@@ -8,6 +8,10 @@
 - Pokémon originaux Pokémon Z : **17**
 - Pokémon Paradoxe ReUnion : **11**
 - Total des espèces personnalisées listées : **28**
+- Pokémon Z : **16/17** ont une origine évolutive officielle (**17 relations**).
+- Pokémon Z : **16/17** séries de combat complètes ; icônes PC normales **17/17**, shiny **14/17** ; empreintes **0/17**, overworld **0/17**.
+- Paradoxes ReUnion : **9/11** séries de combat complètes ; icônes PC normales **9/11**, shiny **0/11** ; overworld normal + shiny **9/11**.
+- Copies des fichiers graphiques Paradoxe déjà classés dans la bibliothèque : **70/70** vérifiées par comparaison des SHA-256.
 
 ## Origine évolutive des créations Pokémon Z
 
