@@ -34,3 +34,10 @@ Le thème enneigé est bien représenté par plusieurs ressources. Les quatre ti
 Les planches `ExteriorInvierno.png` et `ExteriorInvierno2.png` ont été ouvertes. Ce sont des atlas verticaux très denses de sprites d'extérieur. On y distingue plusieurs familles de petits objets, constructions/mobilier, éléments de décor et végétation ; certains éléments colorés/glacés sont visibles. À cette échelle d'aperçu, il n'est pas possible d'identifier sûrement chaque arbre, buisson, rocher ou objet hivernal, ni de conclure que deux entrées sont des doublons exacts.
 
 **Décision de classement :** conserver ces planches comme sources composites hivernales confirmées par leur famille, sans compter les objets individuels ni déclarer des arbres enneigés précis avant inspection agrandie. `ExteriorInvierno3.png` et `ExteriorInvierno4.png` restent à examiner individuellement.
+
+
+## Inspection visuelle — ExteriorInvierno3 et ExteriorInvierno4
+
+Les deux planches ont été ouvertes individuellement. Elles confirment le caractère composite de la famille Invierno : mobilier/constructions, objets d'extérieur, décorations, éléments de végétation et variantes de sprites. Les planches partagent une organisation et plusieurs familles d'éléments proches ; l'aperçu ne permet toutefois pas d'affirmer qu'il s'agit de doublons exacts, ni d'identifier chaque plante ou arbre comme spécifiquement enneigé.
+
+**État de la famille Invierno :** les quatre planches `ExteriorInvierno.png` à `ExteriorInvierno4.png` ont maintenant toutes été ouvertes. Elles restent des sources composites hivernales. Le relevé détaillé des objets et l'identification fiable des éléments enneigés nécessitent un examen agrandi, par zones de la planche.
