@@ -57,3 +57,8 @@ Les 70 battlers et leurs copies bibliothèque ont été déclarés identiques da
 
 - [Fiches de données source des 17 espèces](FICHES_DONNEES_17_ESPECES.md) — types, statistiques, talents, attaques par niveau, capacités de reproduction, formes, évolutions, taux source, groupes d'œufs et état des ressources.
 - Les compatibilités CT ne sont pas présentes dans le JSON structuré utilisé pour ces fiches ; elles restent à importer depuis l'audit PBS des CT. Ne pas confondre le champ `Compatibility` (groupes d'œufs) avec les CT.
+## Compatibilités CT
+
+- La matrice PBS des CT compatibles pour les 17 espèces est intégrée aux [fiches détaillées](FICHES_DONNEES_17_ESPECES.md).
+- [Rapport d'audit des 108 CT Pokémon Z](../../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_CT_INTERNE.md) et [matrice JSON par espèce](../../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/POKEMON_Z_EXCLUSIVE_TM_COMPATIBILITY.json).
+- Sudrasil et Auretosk n'ont pas de section de compatibilité dans le `tm.txt` analysé ; leur 0 CT est une lacune de données à investiguer, pas une compatibilité nulle validée.
