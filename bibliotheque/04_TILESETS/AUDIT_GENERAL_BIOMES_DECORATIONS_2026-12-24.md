@@ -1072,3 +1072,8 @@ Les 20 cartes 311–330 ont livré un champ `@tileset_id` interprétable. Le lot
 ### Extension des correspondances — cartes 331 à 350
 
 Les 20 cartes 331–350 ont livré un champ `@tileset_id` interprétable. Les IDs observés sont 1, 2, 3 et 25 à 31. Les IDs 1, 2 et 3 renvoient aux atlas connus (`ExteriorPrimavera.png`, `InteriorZ1.png`, `Cueva1.png`). L'ID 31 apparaît pour la première fois sur la carte 345. Les IDs 25 à 31 restent à résoudre dans la structure source; aucun atlas n'est inféré depuis les noms de lieux.
+
+
+### Extension des correspondances — cartes 351 à 370
+
+Les 20 cartes 351–370 ont livré un champ `@tileset_id` interprétable. Les IDs observés sont 2, 3, 16, 32, 33, 35 et 36. Les IDs 2, 3 et 16 renvoient aux atlas déjà identifiés (`InteriorZ1.png`, `Cueva1.png`, `InteriorZ5.png`). Les IDs 32, 33, 35 et 36 apparaissent dans ce lot et restent à résoudre dans la structure source. Aucun atlas n'est inféré depuis le nom des lieux.
