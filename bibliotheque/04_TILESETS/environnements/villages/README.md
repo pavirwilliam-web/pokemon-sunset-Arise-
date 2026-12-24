@@ -37,3 +37,24 @@ Les frames doivent être conservées et documentées avec leur ressource d'origi
 **Réserve de village/lieux habités**, distincte des cinq biomes principaux et distincte de la ville côtière Ovare. Potentiel pour hameaux forestiers, marchés, boutiques, avant-postes ou lieux habités secondaires. Ne pas décider que ces bâtiments seront utilisés à Ovare sans comparaison stylistique et fonctionnelle.
 
 La présence du pack dans la bibliothèque et sa licence CC0 ne valent pas validation graphique ou technique pour le jeu. Garder les sources intactes ; toute adaptation future devra être créée dans un fichier séparé.
+
+## Vérification exhaustive des 46 planches PNG
+
+Le contenu du répertoire a été listé depuis GitHub : **46 PNG confirmés** (plus les deux fichiers de provenance/lecture). Les planches restantes de la famille `buildings_/` ont été ouvertes visuellement, et non simplement déduites de leur nom.
+
+### Maisons — trois palettes et cinq gabarits
+
+- Palette bleue : `blueHouse_0_0.png` à `blueHouse_4_1.png`.
+- Palette verte : `greenHouse_0_0.png` à `greenHouse_4_1.png`.
+- Palette rouge : `redHouse_0_0.png` à `redHouse_4_1.png`.
+- Les suffixes `0` à `4` correspondent à cinq gabarits de façade/toiture visuellement distincts : façades compactes, maisons plus larges, et maisons à étage/volume supérieur. Chaque gabarit possède des fichiers suffixés `_0` et `_1`, qui affichent des séries répétées de la même façade ; les considérer comme états/frames ou variantes de feuille à vérifier, pas comme huit maisons différentes.
+- Les trois palettes permettent de varier l'apparence d'un même ensemble architectural. Elles ne prouvent pas trois styles architecturaux indépendants.
+
+### Boutiques
+
+- `blueShop_0.png`, `blueShop_1.png`, `greenShop_0.png`, `greenShop_1.png`, `redShop_0.png`, `redShop_1.png`.
+- Trois palettes (bleu, vert, rouge) et deux fichiers par palette. Les façades sont des bâtiments de boutique à plusieurs niveaux, avec panneau/enseigne latérale et plusieurs états répétés. Le détail exact de l'enseigne et sa fonction interactive ne sont pas documentés par le visuel seul.
+
+### Résultat du contrôle
+
+Les 46 fichiers du pack sont bien pris en compte dans l'index : bâtiments (30 planches), intérieurs (4), objets/structures de village (plusieurs planches racine), fourneau et couverture de pique-nique. Les planches de maisons et boutiques inspectées couvrent les palettes bleue, verte et rouge. Les fichiers sources sont conservés intacts.
