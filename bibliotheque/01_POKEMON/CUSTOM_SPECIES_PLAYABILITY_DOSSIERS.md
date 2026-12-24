@@ -11,21 +11,21 @@
 
 | Espèce | Types | Talents | Capacités niveau | CT | Capture | Croissance | Groupes d'œufs | Évolue depuis | Formes |
 |---|---|---:|---:|---:|---|---|---|---|---|
-| Cefireon | FLYING | 2 | 16 | 21 | 45 | Medium | Field | Eevee | — |
-| Maidible | STEEL/FAIRY | 3 | 17 | 35 | 45 | Fast | Field, Fairy | Mawile | — |
-| Zippectre | GHOST | 3 | 19 | 21 | 45 | Fast | Amorphous | Banette | — |
-| Soundow | NORMAL/FAIRY | 3 | 16 | 20 | 255 | Fast | Fairy | Audino | — |
-| Cherrilier | POISON/GRASS | 2 | 20 | 25 | 75 | Medium | Fairy, Grass | Cherrim | Overcast Form, Sunshine Form |
-| Royaleon | NORMAL | 2 | 19 | 24 | 45 | Medium | Field | Eevee | — |
-| Gourmaus | NORMAL/FAIRY | 2 | 19 | 32 | 75 | Fast | Field, Fairy | Maushold | Familia de cuatro, Familia de tres |
-| Halcombate | FIGHTING/FLYING | 3 | 19 | 40 | 128 | Medium | Humanlike | Hawlucha | — |
-| Serdupla | POISON/DRAGON | 3 | 20 | 32 | 90 | Fluctuating | Field, Dragon | Seviper | — |
-| Zanghoul | NORMAL/GHOST | 3 | 19 | 37 | 90 | Erratic | Field | Zangoose | — |
-| Freyjynx | PSYCHIC/ICE | 2 | 20 | 37 | 45 | Medium | Humanlike | Jynx | — |
-| Fobeto | PSYCHIC/DARK | 2 | 26 | 34 | 75 | Medium | Humanlike | Hypno | — |
-| Constellar | ROCK/PSYCHIC | 1 | 24 | 42 | 45 | Fast | Mineral | Lunatone, Solrock | — |
-| Luvourne | WATER/DARK | 2 | 21 | 29 | 225 | Fast | Water2 | Luvdisc | — |
-| Marolier | GROUND/STEEL | 3 | 21 | 30 | 75 | Medium | Monster | Marowak | — |
+| Cefireon | FLYING | 2 | 16 | 20 | 45 | Medium | Field | Eevee | — |
+| Maidible | STEEL/FAIRY | 3 | 17 | 34 | 45 | Fast | Field, Fairy | Mawile | — |
+| Zippectre | GHOST | 3 | 19 | 19 | 45 | Fast | Amorphous | Banette | — |
+| Soundow | NORMAL/FAIRY | 3 | 16 | 18 | 255 | Fast | Fairy | Audino | — |
+| Cherrilier | POISON/GRASS | 2 | 20 | 24 | 75 | Medium | Fairy, Grass | Cherrim | Overcast Form, Sunshine Form |
+| Royaleon | NORMAL | 2 | 19 | 22 | 45 | Medium | Field | Eevee | — |
+| Gourmaus | NORMAL/FAIRY | 2 | 19 | 31 | 75 | Fast | Field, Fairy | Maushold | Familia de cuatro, Familia de tres |
+| Halcombate | FIGHTING/FLYING | 3 | 19 | 39 | 128 | Medium | Humanlike | Hawlucha | — |
+| Serdupla | POISON/DRAGON | 3 | 20 | 30 | 90 | Fluctuating | Field, Dragon | Seviper | — |
+| Zanghoul | NORMAL/GHOST | 3 | 19 | 35 | 90 | Erratic | Field | Zangoose | — |
+| Freyjynx | PSYCHIC/ICE | 2 | 20 | 35 | 45 | Medium | Humanlike | Jynx | — |
+| Fobeto | PSYCHIC/DARK | 2 | 26 | 33 | 75 | Medium | Humanlike | Hypno | — |
+| Constellar | ROCK/PSYCHIC | 1 | 24 | 41 | 45 | Fast | Mineral | Lunatone, Solrock | — |
+| Luvourne | WATER/DARK | 2 | 21 | 27 | 225 | Fast | Water2 | Luvdisc | — |
+| Marolier | GROUND/STEEL | 3 | 21 | 29 | 75 | Medium | Monster | Marowak | — |
 | Sudrasil | ROCK/GRASS | 3 | 23 | 0 | 65 | Medium | Mineral | Sudowoodo | — |
 | Auretosk | ELECTRIC/GHOST | 1 | 21 | 0 | 10 | Fast | Undiscovered | — | — |
 
@@ -44,6 +44,8 @@
 | Plasma-de-fer | ELECTRIC/GHOST | oui | 2 | 18 | 64 | OMBRE | 4 | Parabolic | Amorphous |
 | Assaut-de-fer | STEEL/FIGHTING | oui | 2 | 21 | 51 | ASSAUT | 4 | Slow | Field |
 | Canon-de-fer | WATER/STEEL | oui | 2 | 16 | 38 | ELITESHOOT | 4 | Medium | Water1, Dragon |
+
+> Dans le JSON, `tm_compatible_move_count` compte les capacités présentes dans la table de compatibilité PBS ; `compatible_ct_count` compte uniquement les objets CT effectivement reliés à ces capacités dans `items.txt`. La colonne CT du tableau utilise ce second décompte.
 
 ## Contenu complet des fiches JSON
 
