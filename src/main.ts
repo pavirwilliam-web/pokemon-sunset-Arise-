@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { Teams } from "@pkmn/sim";
 import { BattleSession, type BattleSide } from "./core/battle/battle-session";
 import { checkGen9Simulator } from "./core/battle/simulator-check";
 import { MobileControls } from "./input/mobile-controls";
@@ -71,12 +72,39 @@ class BootstrapScene extends Phaser.Scene {
           formatId: "gen9customgame",
           p1: {
             name: "Joueur",
-            // Packed-team fields: nickname | species | item | ability | moves | ...
-            team: "|Bulbasaur||||tackle,growl|||||5"
+            team: Teams.pack([
+              {
+                name: "Bulbasaur",
+                species: "Bulbasaur",
+                item: "",
+                ability: "Overgrow",
+                moves: ["tackle", "growl"],
+                nature: "Serious",
+                teraType: "Grass",
+                gender: "M",
+                evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+                ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+                level: 5
+              }
+            ])
           },
           p2: {
             name: "Luc",
-            team: "|Charmander||||scratch,growl|||||5"
+            team: Teams.pack([
+              {
+                name: "Charmander",
+                species: "Charmander",
+                item: "",
+                ability: "Blaze",
+                moves: ["scratch", "growl"],
+                nature: "Serious",
+                teraType: "Fire",
+                gender: "M",
+                evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+                ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+                level: 5
+              }
+            ])
           }
         });
 

@@ -1,4 +1,4 @@
-import { BattleStreams } from "@pkmn/sim";
+import { BattleStreams, Teams } from "@pkmn/sim";
 
 export type BattleSide = "p1" | "p2";
 
@@ -21,7 +21,6 @@ export type BattleEvent =
   | { type: "tie"; raw: string }
   | { type: "error"; message: string; raw: string }
   | { type: "protocol"; raw: string };
-
 
 /**
  * Browser-safe boundary around the local Showdown simulator.
@@ -46,6 +45,13 @@ export class BattleSession {
     }
 
     this.started = true;
+    const p1Team = Teams.unpack(setup.p1.team);
+    const p2Team = Teams.unpack(setup.p2.team);
+    if (!p1Team?.length || !p2Team?.length) {
+      this.started = false;
+      throw new Error("Les équipes fournies ne contiennent aucun Pokémon valide.");
+    }
+
     const commands = [
       `>start ${JSON.stringify({ formatid: setup.formatId })}`,
       `>player p1 ${JSON.stringify({ name: setup.p1.name, team: setup.p1.team })}`,
@@ -63,7 +69,7 @@ export class BattleSession {
       throw new Error("Le choix de combat ne peut pas être vide.");
     }
 
-    await this.streams[side].write(choice.startsWith(">") ? choice : `>${choice}`);
+    await this.streams[side].write(choice);
   }
 
   async *readEvents(): AsyncGenerator<BattleEvent> {
