@@ -95,3 +95,10 @@ Le dossier source `assets/reunion-dx/library/Graphics/EBDX/Battlers/` contient *
 - [Manifeste de l'import complémentaire](REUNION_DX_EBDX_BATTLERS_COMPLETE_IMPORT_MANIFEST.json).
 
 Cette collection est archivée dans la bibliothèque ; cela ne signifie pas que tous les sprites sont déjà branchés au moteur du jeu.
+
+
+## Chemins de suiveurs Re:Union DX préservés
+
+Le contrôle des sous-dossiers `Followers` et `Followers shiny` a retrouvé **77 chemins source** qui étaient déjà représentés par contenu ailleurs dans la catégorie, mais pas sous leur nom/chemin EBDX d'origine. Les 77 chemins ont été ajoutés sans nouveau contenu graphique, en réutilisant les blobs existants. La vérification confirme maintenant les 1 383 chemins `Followers` et les 1 376 chemins `Followers shiny` de la source, sans absence ni différence.
+
+- Manifeste transversal des alias : [REUNION_DX_CHARACTERS_PATH_ALIASES_IMPORT_MANIFEST.json](../02_PERSONNAGES/REUNION_DX_CHARACTERS_PATH_ALIASES_IMPORT_MANIFEST.json).
