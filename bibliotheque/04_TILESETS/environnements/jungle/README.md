@@ -24,3 +24,10 @@ Aucun tileset de jungle tropicale complète n'est confirmé à ce stade. Poursui
 Les autotiles `Crystal_tree_flowing_day_A.png`, `Crystal_tree_flowing_day_B.png`, `Crystal_tree_flowing_nite_A.png` et `Crystal_tree_flowing_nite_B.png` ont été ouverts. Ils montrent des couronnes/feuillages verts lumineux le jour et des variantes bleu-gris la nuit, avec un aspect stylisé/cristallin.
 
 **Classement :** végétation de forêt magique/cristalline avec variantes jour/nuit. Ce n'est pas une preuve de jungle tropicale (pas de palmiers, lianes ou grandes feuilles reconnaissables). Conserver dans la réserve de thèmes spéciaux et ne pas l'utiliser pour combler artificiellement le manque de jungle.
+
+
+## Réinspection visuelle — forêt hantée
+
+Source : `assets/reunion-dx/library/Graphics/Tilesets/haunted_woods_by_ekat99_deof84x-fullview2.png`.
+
+La planche montre une forêt dense aux tons vert sombre et bleu-vert, des rangées de conifères, des champignons rouges, des troncs/rochers et des structures de pierre/maisons. **Classement :** forêt sombre/hantée, avec composants de conifères et de décor surnaturel. Elle peut alimenter la réserve forestière/étrange, mais ne constitue pas une jungle tropicale : pas de canopée de palmiers, lianes ou grandes feuilles tropicales identifiables.
