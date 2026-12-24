@@ -161,3 +161,39 @@ Le précédent audit confirme la présence de certaines icônes PC et de 193 var
 5. Auditer les overworlds normal/shiny et les cris par forme ; ne pas supposer qu'une forme hérite automatiquement des ressources de sa forme de base.
 
 Ce complément remplace toute interprétation selon laquelle la présence historique de quatre GIF Showdown suffit à valider le style 5G.
+
+
+## Contrôle physique des sprites statiques face/dos — 24 décembre 2026
+
+Contrôle effectué directement sur les noms des fichiers PNG (blobs Git) dans les quatre dossiers GameDataPacks Gen 9 :
+
+| Dossier | Fichiers PNG | Identifiants de base 001–1025 représentés |
+|---|---:|---:|
+| `pokefront/` | 1 559 | 1 025/1 025 |
+| `pokeback/` | 1 551 | 1 025/1 025 |
+| `pokefrontshiny/` | 1 558 | 1 025/1 025 |
+| `pokebackshiny/` | 1 551 | 1 025/1 025 |
+
+### Écarts de noms exacts entre face avant et face arrière
+
+- Face avant normale sans nom strictement identique côté arrière (11) : `0025f_3`, `0042f`, `0202f`, `0332f`, `0398f`, `0400f`, `0415f`, `0417f`, `0460f`, `0718_03`, `0876f`.
+- Face arrière normale sans nom strictement identique côté avant (3) : `0255f`, `0418f`, `0419f`.
+- Face avant shiny sans nom strictement identique côté arrière (10) : `0025sf_3`, `0042sf`, `0202sf`, `0332sf`, `0398sf`, `0400sf`, `0415sf`, `0417sf`, `0460sf`, `0876sf`.
+- Face arrière shiny sans nom strictement identique côté avant (3) : `0255sf`, `0418sf`, `0419sf`.
+
+### Interprétation prudente
+
+- Les quatre dossiers contiennent au moins un fichier pour chacun des identifiants de base 001–1025. Cela établit la présence des identifiants de base, pas la couverture de toutes les formes.
+- Les écarts portent surtout sur des noms suffixés `f` (variantes de sexe) et ne doivent pas être automatiquement qualifiés de sprites manquants : une ressource arrière peut éventuellement être commune à plusieurs variantes, mais cette équivalence n'a pas encore été validée visuellement ni par la nomenclature source.
+- Le cas `0718_03` est un nom de forme présent en face avant sans fichier de même nom dans le dossier arrière ; il doit rester signalé comme **association arrière de forme à vérifier**.
+- Les écarts shiny reproduisent les écarts de noms des familles normales. Les noms seuls ne prouvent ni l'absence d'une image équivalente, ni que l'image de base convient à la variante.
+- Ce contrôle est un rapprochement de noms et de présence Git. Il ne valide pas les dimensions, le contenu visuel, l'orientation, les pixels, la correspondance exacte des formes, ni le rendu en jeu.
+
+### Suite de l'audit
+
+1. Comparer les métadonnées et conventions de nommage de la révision source GameDataPacks épinglée (`1fe96a463dad95e78eabad24601d4fdac7f8de08`) pour les 14 écarts normaux et leurs équivalents shiny.
+2. Vérifier si les trois formes suffixées `f` présentes uniquement côté arrière peuvent légitimement partager un sprite avant commun.
+3. Vérifier spécifiquement le sprite arrière de la forme `0718_03`.
+4. Construire ensuite la matrice espèce-forme pour les formes alternatives, régionales, Paradoxe, Gigamax, Méga et Primo-Résurgence, sans extrapoler depuis le seul nombre de fichiers.
+
+Aucun PNG n'a été modifié, déplacé ou supprimé pendant ce contrôle.
