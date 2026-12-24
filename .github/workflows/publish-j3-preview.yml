@@ -3,6 +3,11 @@ name: Publish J3 mobile controls preview to GitHub Pages
 on:
   workflow_dispatch:
     inputs:
+      source_ref:
+        description: "Branche à utiliser pour construire la prévisualisation"
+        required: true
+        type: string
+        default: "fix/j3-fixed-team-stream-payload"
       publish:
         description: "Publier la prévisualisation J3 sur GitHub Pages"
         required: true
@@ -23,17 +28,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout J3 source
+      - name: Checkout selected J3 source
         uses: actions/checkout@v4
         with:
-          ref: feat/j3-battle-session-touch-controls
+          ref: ${{ inputs.source_ref }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Build browser preview
+      - name: Battle simulator regression test
+        run: npm test
+      - name: Type-check and build browser preview
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
