@@ -3,7 +3,8 @@
 - Enregistrements GameData::Species décodés : **1763**
 - Espèces personnalisées distinctes : **94**
 - Créations Paradoxe identifiées par union species.dat + pokemon.ebdx : **11**
-- Formes non-base de Pokémon officiels à examiner séparément : **644 enregistrements**
+- Formes non-base de Pokémon officiels à examiner séparément : **643 enregistrements**
+- Formes Gigamax explicitement exclues : **1 enregistrement(s)**
 - Noms personnalisés classés Battle Paradox Pokemon dans pokemon.ebdx : **9**
 - Fichiers graphiques examinés : **18488**
 - Ressources graphiques copiées et SHA-256 vérifiées dans la bibliothèque : **162**
