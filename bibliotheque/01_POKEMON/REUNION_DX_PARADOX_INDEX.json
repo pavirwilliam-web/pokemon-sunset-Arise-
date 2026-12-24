@@ -19,8 +19,8 @@
     "followers_shiny": 9,
     "extra_character_sprites": 3,
     "footprints": 0,
-    "copied_existing_asset_files": 70,
-    "sha_verified_files": 70
+    "copied_existing_asset_files": 72,
+    "sha_verified_files": 72
   },
   "entries": [
     {
@@ -287,5 +287,8 @@
       "library_status": "copied_and_sha_verified",
       "game_integration_status": "not_integrated"
     }
+  ],
+  "notes": [
+    "Correction du 24 décembre 2026 : le manifeste physique central contient 72 chemins de fichiers pour les 11 Paradoxes, tous marqués matching et vérifiés par SHA-256. Les deux lignes supplémentaires par rapport à l'ancien total 70 proviennent des icônes PC alternatives FAUFILEDARD.png et FORGEDEFER.png ; FORGEDEFER est identique par SHA-256 à FORGE.png, tandis que FAUFILEDARD possède un SHA distinct. Les sprites Characters supplémentaires de DANSEMIRAGE, FAUXDEFER et REGNECROC sont également des chemins distincts mais ont chacun un contenu identique au follower normal correspondant."
   ]
 }
