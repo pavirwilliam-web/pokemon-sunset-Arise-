@@ -4915,3 +4915,77 @@ Source : `smogon/pokemon-showdown`, commit `afbe26a9c78cc285ce394a07bd4b69607ef8
 **Conclusion :** les effets alliés ne forment pas un bonus unique. Helping Hand amplifie l'attaque du partenaire, Friend Guard protège le partenaire contre les dégâts, Coaching modifie les stages du partenaire et Intimidate applique des baisses séparées à chaque adversaire adjacent. Run & Bun documente les scores de plusieurs mouvements de soutien, mais ne fournit pas de scoring vérifiable pour Friend Guard ni une politique quantitative générale d'anticipation des effets alliés. Les inconnues restent explicitement ouvertes.
 
 **Limites de tranche :** analyse statique de sources documentaires et de code épinglé ; aucun build, test, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.84 — Redirections élémentaires, absorptions et protection des alliés (tranche 52)
+
+**Question étudiée :** distinguer les capacités qui redirigent une attaque mono-cible, celles qui absorbent un type d'attaque et celles qui protègent un partenaire contre une attaque alliée ; déterminer les preuves disponibles sur leur évaluation par Run & Bun 1.07.
+
+### A. Run & Bun 1.07 — preuve de sélection IA
+
+- La transcription primaire 1.07 contrôlée ne fournit pas de formule de score, de seuil d'éligibilité, de pondération de cible ou de règle de prédiction adverse dédiée à **Storm Drain, Lightning Rod, Flash Fire, Sap Sipper, Water Absorb, Volt Absorb ou Telepathy**.
+- Les fiches de rencontres et movesets qui mentionnent une capacité (notamment Storm Drain dans des variantes de Rival Swampert) établissent la présence de la capacité dans une équipe documentée, pas son activation dans un combat donné ni la façon dont l'IA évalue les attaques dirigées vers elle.
+- Le guide ne permet pas d'affirmer que l'IA prévoit une redirection élémentaire, cherche volontairement à frapper un allié absorbant, ou valorise les soins/boosts qui résulteraient d'une attaque. Il ne permet pas non plus de conclure que ces considérations sont absentes du runtime.
+- **Statut Run & Bun : SOURCE SILENT / UNKNOWN** pour les sept politiques de sélection, leur scoring, l'anticipation des actions alliées/adverses et le rescoring après redirection/absorption.
+
+### B. Battle Planner communautaire — mécanique de dégâts versus politique IA
+
+Source : `SynchEleven/rnb-calc-ultimate`, commit `830b4c1f807299f25f7d8d88ed6f393e099e236e`.
+
+- Dans `calc/src/ai.ts`, aucune branche dédiée aux sept capacités n'a été trouvée dans la recherche statique effectuée. Cela ne prouve pas leur absence du runtime Run & Bun.
+- Dans `calc/src/mechanics/gen789.ts`, le calcul de dégâts filtre les immunités suivantes : Sap Sipper contre Grass ; Flash Fire/Well-Baked Body contre Fire ; Dry Skin/Storm Drain/Water Absorb contre Water ; Lightning Rod/Motor Drive/Volt Absorb contre Electric. Une attaque immunisée quitte le chemin ordinaire des dégâts.
+- Le même calculateur applique un modificateur offensif ×1,5 lorsque l'attaquant possède Flash Fire actif et utilise une attaque Fire.
+- Aucune logique de redirection Lightning Rod/Storm Drain ni de protection alliée Telepathy n'a été établie dans les chemins examinés. Le test d'immunité du défenseur n'est pas un remplacement de la sélection de cible : il ne prouve pas que le moteur secondaire réoriente une attaque vers le détenteur d'une capacité.
+- Le calculateur ne démontre pas une évaluation de la valeur d'un soin de 25 %, d'un boost +1, d'une attaque alliée absorbée, ni de la préservation du partenaire par Telepathy dans le scoring IA.
+
+**Statut :** SECONDARY_IMPLEMENTATION pour les immunités élémentaires et le modificateur offensif Flash Fire dans la couche de dégâts ; RECONSTRUCTION_LIMITATION / NOT ESTABLISHED pour redirection, Telepathy et scoring IA ; aucune exécution de tests.
+
+### C. Pokémon Showdown Gen 9 — référence mécanique épinglée
+
+Source : `smogon/pokemon-showdown`, snapshot projet épinglé `fffbaec21d70695badea6bdf6b6c2d2747c56954`, principalement `data/abilities.ts`, complété par `GEN9_ACCURACY_IMMUNITIES_PROTECT_REDIRECTION.md`.
+
+**Redirection élémentaire**
+- **Lightning Rod :** intercepte les attaques Électrik mono-cible compatibles par `onAnyRedirectTarget`, si le porteur est une cible valide. Si l'attaque atteint le porteur, `onTryHit` l'annule et tente +1 SpA. Les attaques de zone ne sont pas converties en attaques mono-cible ; les mouvements combinés Pledge sont explicitement exclus du handler de redirection.
+- **Storm Drain :** même architecture pour les attaques Eau ; redirection mono-cible si cible valide, puis immunité et tentative de +1 SpA si le porteur est touché. Les attaques Pledge combinées sont également exclues du handler de redirection.
+- Le répartiteur de redirection intervient avant la finalisation de la cible. Les handlers sont ordonnés par priorité, vitesse et ordre de création en cas d'égalité pertinente. La redirection n'est pas une seconde vérification de dégâts et ne doit pas être simulée comme une simple immunité.
+- Les deux capacités peuvent rediriger des attaques provenant d'un partenaire. L'éligibilité réelle dépend du type, du ciblage, de la validité de la cible et des exceptions du mouvement.
+
+**Immunités/absorptions sans redirection**
+- **Flash Fire :** annule une attaque Fire qui atteint le porteur et active un état persistant jusqu'au retrait/fin de capacité ; les attaques Fire ultérieures du porteur voient son Atk ou SpA effectif multiplié par 1,5 selon la catégorie. Ce n'est pas une redirection et ce n'est pas une hausse de stage.
+- **Sap Sipper :** annule une attaque Grass qui atteint le porteur et tente +1 Atk. Le handler d'immunité s'applique aussi si l'attaque vient d'un allié ; ce talent n'attire pas l'attaque vers le porteur.
+- **Water Absorb :** annule une attaque Water et tente de soigner 1/4 des PV max du porteur. Aucun détournement de cible n'est déclaré par le handler.
+- **Volt Absorb :** même mécanisme pour Electric : immunité et soin tenté de 1/4 des PV max.
+- Les soins/boosts sont des effets conditionnels de réception ; si la capacité est neutralisée, contournée ou ne s'applique pas dans l'état courant, il ne faut pas présumer le résultat bénéfique. Le chemin d'immunité doit rester distinct du calcul de dégâts résistés.
+
+**Protection d'un partenaire**
+- **Telepathy :** si la cible est un allié du lanceur et que le mouvement n'est pas de catégorie Status, le mouvement n'atteint pas cette cible. Le handler ne redirige pas l'attaque ; il empêche les dégâts alliés sur le porteur. Il ne protège pas contre les attaques adverses et ne constitue pas une immunité générale aux attaques de zone.
+- La vérification se fait à la réception de l'attaque par le porteur de Telepathy. Dans une attaque de zone, la résolution doit donc rester par cible : le partenaire Telepathy peut être protégé tandis que les autres cibles touchées résolvent normalement leur propre impact.
+
+### D. Contrat fonctionnel proposé pour Sunset Arise
+
+1. Séparer les couches `TargetSelection`, `TargetRedirection`, `HitEligibility/Immunity`, `DamageCalculation` et `PostHitAbilityEffect`. Un score IA ne doit jamais simuler une redirection en mettant simplement les dégâts d'une cible à zéro.
+2. Représenter une redirection avec capacité source, type requis, classe de cible, cible d'origine, cible effective, priorité du handler, vitesse de départage et motif d'inéligibilité.
+3. Évaluer Lightning Rod et Storm Drain sur les attaques mono-cible admissibles uniquement ; conserver les attaques de zone et exceptions Pledge dans leur chemin de ciblage propre.
+4. Résoudre séparément les effets de l'attaque sur chaque cible effective. Un partenaire qui attire une attaque ne protège pas automatiquement tous les autres alliés ; l'immunité/boost/soin du porteur est une seconde étape.
+5. Modéliser Flash Fire comme immunité à la réception + état de boost offensif ×1,5 pour les attaques Fire, sans le convertir en +1 stage ni en bonus de puissance de base.
+6. Modéliser Sap Sipper comme immunité Grass + tentative de +1 Atk ; Water Absorb et Volt Absorb comme immunité de type + soin tenté de 25 % des PV max ; ne pas attribuer ces bénéfices à une attaque qui n'a pas atteint le porteur.
+7. Modéliser Telepathy comme protection de cible contre une attaque non-Status provenant d'un allié, appliquée individuellement à la cible protégée ; ne pas en faire un redirector ou un Protect universel.
+8. Côté IA, séparer `candidateTarget`, `effectiveTargetAfterRedirection`, `allyDamageRisk`, `expectedAbsorptionBenefit` et `moveScore`. Les bénéfices de soin/boost et les risques pour un partenaire ne peuvent entrer dans le score qu'avec une politique autorisée et des informations accessibles.
+9. Ne pas supposer que l'IA connaît une capacité adverse cachée, l'action future du partenaire ou la cible finale avant résolution. Utiliser uniquement capacités visibles/révélées et règles d'information approuvées ; P1-11-A/B restent en attente.
+10. Les tests futurs devront couvrir : cible mono vs spread ; move ciblant un allié vs un adversaire ; redirection concurrente Lightning Rod/Storm Drain/Follow Me ; partenaire utilisateur d'une attaque élémentaire ; Pledge ; capacité neutralisée/contournée ; PV max/full PV pour les absorptions ; Flash Fire déjà actif ; Telepathy contre attaque alliée physique/spéciale, Status et spread.
+
+### E. Statuts et conclusion IA2
+
+| Couche | Résultat |
+|---|---|
+| Run & Bun — scoring des sept capacités | UNKNOWN / SOURCE SILENT |
+| Battle Planner — immunités élémentaires | SECONDARY_IMPLEMENTATION |
+| Battle Planner — Flash Fire offensif | SECONDARY_IMPLEMENTATION |
+| Battle Planner — redirection Lightning Rod/Storm Drain | NOT ESTABLISHED |
+| Battle Planner — Telepathy | NOT ESTABLISHED |
+| Showdown Gen 9 — mécanique des sept capacités | SOURCE-VERIFIED au snapshot épinglé |
+| Sunset Arise — coefficients et politique IA | NON APPROUVÉ / NON TESTÉ |
+
+**Conclusion :** Lightning Rod et Storm Drain redirigent des attaques élémentaires mono-cible compatibles ; Flash Fire, Sap Sipper, Water Absorb et Volt Absorb absorbent une attaque sans redirection et produisent des bénéfices distincts ; Telepathy protège le porteur contre les attaques dommageables de ses alliés. Le Battle Planner reproduit plusieurs immunités dans le calcul de dégâts, mais ne démontre pas la redirection ni la politique IA correspondante. Les sources Run & Bun contrôlées ne donnent pas de scores dédiés : UNKNOWN reste le statut correct.
+
+**Limites de tranche :** analyse statique du snapshot Showdown épinglé, de la reconstruction communautaire et des documents projet ; aucun build, test, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
