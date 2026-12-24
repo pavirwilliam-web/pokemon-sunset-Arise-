@@ -11,6 +11,1878 @@
     "pokemon_sections": 1018,
     "unique_pokemon_keys": 1018
   },
+  "pokemon_z_original_species_tm_compatibility": {
+    "expected_species_count": 17,
+    "found_species_count": 17,
+    "species": [
+      {
+        "pbs_id": 899,
+        "internal_name": "CEFIREON",
+        "compatible_tm_count": 20,
+        "compatible_tms": [
+          {
+            "tm": "TM04",
+            "move_key": "CALMMIND"
+          },
+          {
+            "tm": "TM11",
+            "move_key": "SUNNYDAY"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM16",
+            "move_key": "LIGHTSCREEN"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM18",
+            "move_key": "RAINDANCE"
+          },
+          {
+            "tm": "TM23",
+            "move_key": "AIRCUTTER"
+          },
+          {
+            "tm": "TM24",
+            "move_key": "THUNDERBOLT"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM28",
+            "move_key": "FLY"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM40",
+            "move_key": "AERIALACE"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM77",
+            "move_key": "DAZZLINGGLEAM"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM89",
+            "move_key": "UTURN"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM105",
+            "move_key": "ROOST"
+          }
+        ]
+      },
+      {
+        "pbs_id": 900,
+        "internal_name": "MAIDIBLE",
+        "compatible_tm_count": 34,
+        "compatible_tms": [
+          {
+            "tm": "TM04",
+            "move_key": "CALMMIND"
+          },
+          {
+            "tm": "TM05",
+            "move_key": "VENOSHOCK"
+          },
+          {
+            "tm": "TM06",
+            "move_key": "IRONHEAD"
+          },
+          {
+            "tm": "TM08",
+            "move_key": "BULKUP"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM24",
+            "move_key": "THUNDERBOLT"
+          },
+          {
+            "tm": "TM26",
+            "move_key": "EARTHQUAKE"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM31",
+            "move_key": "BRICKBREAK"
+          },
+          {
+            "tm": "TM36",
+            "move_key": "SLUDGEBOMB"
+          },
+          {
+            "tm": "TM38",
+            "move_key": "FIREBLAST"
+          },
+          {
+            "tm": "TM39",
+            "move_key": "ROCKTOMB"
+          },
+          {
+            "tm": "TM41",
+            "move_key": "FIREPUNCH"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM46",
+            "move_key": "THIEF"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM48",
+            "move_key": "THUNDERPUNCH"
+          },
+          {
+            "tm": "TM49",
+            "move_key": "ICEPUNCH"
+          },
+          {
+            "tm": "TM50",
+            "move_key": "ZENHEADBUTT"
+          },
+          {
+            "tm": "TM56",
+            "move_key": "IRONTAIL"
+          },
+          {
+            "tm": "TM58",
+            "move_key": "FLAMETHROWER"
+          },
+          {
+            "tm": "TM65",
+            "move_key": "SHADOWCLAW"
+          },
+          {
+            "tm": "TM68",
+            "move_key": "PLAYROUGH"
+          },
+          {
+            "tm": "TM71",
+            "move_key": "STONEEDGE"
+          },
+          {
+            "tm": "TM75",
+            "move_key": "SWORDSDANCE"
+          },
+          {
+            "tm": "TM77",
+            "move_key": "DAZZLINGGLEAM"
+          },
+          {
+            "tm": "TM78",
+            "move_key": "BULLDOZE"
+          },
+          {
+            "tm": "TM80",
+            "move_key": "ROCKSLIDE"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM84",
+            "move_key": "POISONJAB"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM95",
+            "move_key": "PSICOCOLMILLO"
+          },
+          {
+            "tm": "TM96",
+            "move_key": "DRAINPUNCH"
+          }
+        ]
+      },
+      {
+        "pbs_id": 901,
+        "internal_name": "ZIPPECTRE",
+        "compatible_tm_count": 19,
+        "compatible_tms": [
+          {
+            "tm": "TM04",
+            "move_key": "CALMMIND"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM24",
+            "move_key": "THUNDERBOLT"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM46",
+            "move_key": "THIEF"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM52",
+            "move_key": "FOCUSBLAST"
+          },
+          {
+            "tm": "TM61",
+            "move_key": "WILLOWISP"
+          },
+          {
+            "tm": "TM65",
+            "move_key": "SHADOWCLAW"
+          },
+          {
+            "tm": "TM66",
+            "move_key": "PAYBACK"
+          },
+          {
+            "tm": "TM75",
+            "move_key": "SWORDSDANCE"
+          },
+          {
+            "tm": "TM77",
+            "move_key": "DAZZLINGGLEAM"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM84",
+            "move_key": "POISONJAB"
+          },
+          {
+            "tm": "TM87",
+            "move_key": "DARKPULSE"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          }
+        ]
+      },
+      {
+        "pbs_id": 902,
+        "internal_name": "SOUNDOW",
+        "compatible_tm_count": 18,
+        "compatible_tms": [
+          {
+            "tm": "TM04",
+            "move_key": "CALMMIND"
+          },
+          {
+            "tm": "TM13",
+            "move_key": "ICEBEAM"
+          },
+          {
+            "tm": "TM15",
+            "move_key": "SURF"
+          },
+          {
+            "tm": "TM16",
+            "move_key": "LIGHTSCREEN"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM21",
+            "move_key": "SIGNALBEAM"
+          },
+          {
+            "tm": "TM24",
+            "move_key": "THUNDERBOLT"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM33",
+            "move_key": "REFLECT"
+          },
+          {
+            "tm": "TM38",
+            "move_key": "FIREBLAST"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM58",
+            "move_key": "FLAMETHROWER"
+          },
+          {
+            "tm": "TM77",
+            "move_key": "DAZZLINGGLEAM"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM86",
+            "move_key": "GRASSKNOT"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          }
+        ]
+      },
+      {
+        "pbs_id": 996,
+        "internal_name": "CHERRILIER",
+        "compatible_tm_count": 24,
+        "compatible_tms": [
+          {
+            "tm": "TM03",
+            "move_key": "PSYSHOCK"
+          },
+          {
+            "tm": "TM04",
+            "move_key": "CALMMIND"
+          },
+          {
+            "tm": "TM05",
+            "move_key": "VENOSHOCK"
+          },
+          {
+            "tm": "TM11",
+            "move_key": "SUNNYDAY"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM19",
+            "move_key": "ABRECAMINOS"
+          },
+          {
+            "tm": "TM22",
+            "move_key": "SOLARBEAM"
+          },
+          {
+            "tm": "TM25",
+            "move_key": "SEEDBOMB"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM36",
+            "move_key": "SLUDGEBOMB"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM52",
+            "move_key": "FOCUSBLAST"
+          },
+          {
+            "tm": "TM53",
+            "move_key": "ENERGYBALL"
+          },
+          {
+            "tm": "TM63",
+            "move_key": "GIGADRAIN"
+          },
+          {
+            "tm": "TM77",
+            "move_key": "DAZZLINGGLEAM"
+          },
+          {
+            "tm": "TM79",
+            "move_key": "NASTYPLOT"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM84",
+            "move_key": "POISONJAB"
+          },
+          {
+            "tm": "TM86",
+            "move_key": "GRASSKNOT"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          }
+        ]
+      },
+      {
+        "pbs_id": 997,
+        "internal_name": "ROYALEON",
+        "compatible_tm_count": 22,
+        "compatible_tms": [
+          {
+            "tm": "TM03",
+            "move_key": "PSYSHOCK"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM16",
+            "move_key": "LIGHTSCREEN"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM24",
+            "move_key": "THUNDERBOLT"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM34",
+            "move_key": "POWERGEM"
+          },
+          {
+            "tm": "TM36",
+            "move_key": "SLUDGEBOMB"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM52",
+            "move_key": "FOCUSBLAST"
+          },
+          {
+            "tm": "TM53",
+            "move_key": "ENERGYBALL"
+          },
+          {
+            "tm": "TM55",
+            "move_key": "AGUAFRIA"
+          },
+          {
+            "tm": "TM70",
+            "move_key": "HYPERVOICE"
+          },
+          {
+            "tm": "TM77",
+            "move_key": "DAZZLINGGLEAM"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM86",
+            "move_key": "GRASSKNOT"
+          },
+          {
+            "tm": "TM87",
+            "move_key": "DARKPULSE"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM91",
+            "move_key": "FLASHCANNON"
+          }
+        ]
+      },
+      {
+        "pbs_id": 998,
+        "internal_name": "GOURMAUS",
+        "compatible_tm_count": 31,
+        "compatible_tms": [
+          {
+            "tm": "TM06",
+            "move_key": "IRONHEAD"
+          },
+          {
+            "tm": "TM08",
+            "move_key": "BULKUP"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM26",
+            "move_key": "EARTHQUAKE"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM31",
+            "move_key": "BRICKBREAK"
+          },
+          {
+            "tm": "TM39",
+            "move_key": "ROCKTOMB"
+          },
+          {
+            "tm": "TM41",
+            "move_key": "FIREPUNCH"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM43",
+            "move_key": "FLAMECHARGE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM46",
+            "move_key": "THIEF"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM48",
+            "move_key": "THUNDERPUNCH"
+          },
+          {
+            "tm": "TM49",
+            "move_key": "ICEPUNCH"
+          },
+          {
+            "tm": "TM50",
+            "move_key": "ZENHEADBUTT"
+          },
+          {
+            "tm": "TM57",
+            "move_key": "CUT"
+          },
+          {
+            "tm": "TM66",
+            "move_key": "PAYBACK"
+          },
+          {
+            "tm": "TM68",
+            "move_key": "PLAYROUGH"
+          },
+          {
+            "tm": "TM71",
+            "move_key": "STONEEDGE"
+          },
+          {
+            "tm": "TM74",
+            "move_key": "GYROBALL"
+          },
+          {
+            "tm": "TM78",
+            "move_key": "BULLDOZE"
+          },
+          {
+            "tm": "TM80",
+            "move_key": "ROCKSLIDE"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM84",
+            "move_key": "POISONJAB"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM93",
+            "move_key": "WILDCHARGE"
+          },
+          {
+            "tm": "TM94",
+            "move_key": "ROCKSMASH"
+          },
+          {
+            "tm": "TM104",
+            "move_key": "SNARL"
+          },
+          {
+            "tm": "TM106",
+            "move_key": "SUPERPOWER"
+          },
+          {
+            "tm": "TM108",
+            "move_key": "STRENGTH"
+          }
+        ]
+      },
+      {
+        "pbs_id": 1007,
+        "internal_name": "HALCOMBATE",
+        "compatible_tm_count": 39,
+        "compatible_tms": [
+          {
+            "tm": "TM06",
+            "move_key": "IRONHEAD"
+          },
+          {
+            "tm": "TM08",
+            "move_key": "BULKUP"
+          },
+          {
+            "tm": "TM11",
+            "move_key": "SUNNYDAY"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM18",
+            "move_key": "RAINDANCE"
+          },
+          {
+            "tm": "TM23",
+            "move_key": "AIRCUTTER"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM28",
+            "move_key": "FLY"
+          },
+          {
+            "tm": "TM31",
+            "move_key": "BRICKBREAK"
+          },
+          {
+            "tm": "TM35",
+            "move_key": "LOWKICK"
+          },
+          {
+            "tm": "TM39",
+            "move_key": "ROCKTOMB"
+          },
+          {
+            "tm": "TM40",
+            "move_key": "AERIALACE"
+          },
+          {
+            "tm": "TM41",
+            "move_key": "FIREPUNCH"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM48",
+            "move_key": "THUNDERPUNCH"
+          },
+          {
+            "tm": "TM50",
+            "move_key": "ZENHEADBUTT"
+          },
+          {
+            "tm": "TM52",
+            "move_key": "FOCUSBLAST"
+          },
+          {
+            "tm": "TM54",
+            "move_key": "FALSESWIPE"
+          },
+          {
+            "tm": "TM60",
+            "move_key": "STEELWING"
+          },
+          {
+            "tm": "TM62",
+            "move_key": "ACROBATICS"
+          },
+          {
+            "tm": "TM66",
+            "move_key": "PAYBACK"
+          },
+          {
+            "tm": "TM67",
+            "move_key": "ALABIS"
+          },
+          {
+            "tm": "TM71",
+            "move_key": "STONEEDGE"
+          },
+          {
+            "tm": "TM75",
+            "move_key": "SWORDSDANCE"
+          },
+          {
+            "tm": "TM80",
+            "move_key": "ROCKSLIDE"
+          },
+          {
+            "tm": "TM81",
+            "move_key": "XSCISSOR"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM84",
+            "move_key": "POISONJAB"
+          },
+          {
+            "tm": "TM86",
+            "move_key": "GRASSKNOT"
+          },
+          {
+            "tm": "TM89",
+            "move_key": "UTURN"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM94",
+            "move_key": "ROCKSMASH"
+          },
+          {
+            "tm": "TM96",
+            "move_key": "DRAINPUNCH"
+          },
+          {
+            "tm": "TM105",
+            "move_key": "ROOST"
+          },
+          {
+            "tm": "TM106",
+            "move_key": "SUPERPOWER"
+          },
+          {
+            "tm": "TM108",
+            "move_key": "STRENGTH"
+          }
+        ]
+      },
+      {
+        "pbs_id": 1008,
+        "internal_name": "SERDUPLA",
+        "compatible_tm_count": 30,
+        "compatible_tms": [
+          {
+            "tm": "TM05",
+            "move_key": "VENOSHOCK"
+          },
+          {
+            "tm": "TM11",
+            "move_key": "SUNNYDAY"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM18",
+            "move_key": "RAINDANCE"
+          },
+          {
+            "tm": "TM19",
+            "move_key": "ABRECAMINOS"
+          },
+          {
+            "tm": "TM26",
+            "move_key": "EARTHQUAKE"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM32",
+            "move_key": "AQUATAIL"
+          },
+          {
+            "tm": "TM36",
+            "move_key": "SLUDGEBOMB"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM46",
+            "move_key": "THIEF"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM56",
+            "move_key": "IRONTAIL"
+          },
+          {
+            "tm": "TM57",
+            "move_key": "CUT"
+          },
+          {
+            "tm": "TM58",
+            "move_key": "FLAMETHROWER"
+          },
+          {
+            "tm": "TM63",
+            "move_key": "GIGADRAIN"
+          },
+          {
+            "tm": "TM66",
+            "move_key": "PAYBACK"
+          },
+          {
+            "tm": "TM78",
+            "move_key": "BULLDOZE"
+          },
+          {
+            "tm": "TM81",
+            "move_key": "XSCISSOR"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM84",
+            "move_key": "POISONJAB"
+          },
+          {
+            "tm": "TM87",
+            "move_key": "DARKPULSE"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM94",
+            "move_key": "ROCKSMASH"
+          },
+          {
+            "tm": "TM95",
+            "move_key": "PSICOCOLMILLO"
+          },
+          {
+            "tm": "TM101",
+            "move_key": "BRINCO"
+          },
+          {
+            "tm": "TM104",
+            "move_key": "SNARL"
+          },
+          {
+            "tm": "TM108",
+            "move_key": "STRENGTH"
+          }
+        ]
+      },
+      {
+        "pbs_id": 1009,
+        "internal_name": "ZANGHOUL",
+        "compatible_tm_count": 35,
+        "compatible_tms": [
+          {
+            "tm": "TM08",
+            "move_key": "BULKUP"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM19",
+            "move_key": "ABRECAMINOS"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM31",
+            "move_key": "BRICKBREAK"
+          },
+          {
+            "tm": "TM35",
+            "move_key": "LOWKICK"
+          },
+          {
+            "tm": "TM39",
+            "move_key": "ROCKTOMB"
+          },
+          {
+            "tm": "TM40",
+            "move_key": "AERIALACE"
+          },
+          {
+            "tm": "TM41",
+            "move_key": "FIREPUNCH"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM43",
+            "move_key": "FLAMECHARGE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM46",
+            "move_key": "THIEF"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM48",
+            "move_key": "THUNDERPUNCH"
+          },
+          {
+            "tm": "TM49",
+            "move_key": "ICEPUNCH"
+          },
+          {
+            "tm": "TM54",
+            "move_key": "FALSESWIPE"
+          },
+          {
+            "tm": "TM56",
+            "move_key": "IRONTAIL"
+          },
+          {
+            "tm": "TM57",
+            "move_key": "CUT"
+          },
+          {
+            "tm": "TM65",
+            "move_key": "SHADOWCLAW"
+          },
+          {
+            "tm": "TM66",
+            "move_key": "PAYBACK"
+          },
+          {
+            "tm": "TM68",
+            "move_key": "PLAYROUGH"
+          },
+          {
+            "tm": "TM75",
+            "move_key": "SWORDSDANCE"
+          },
+          {
+            "tm": "TM78",
+            "move_key": "BULLDOZE"
+          },
+          {
+            "tm": "TM80",
+            "move_key": "ROCKSLIDE"
+          },
+          {
+            "tm": "TM81",
+            "move_key": "XSCISSOR"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM84",
+            "move_key": "POISONJAB"
+          },
+          {
+            "tm": "TM87",
+            "move_key": "DARKPULSE"
+          },
+          {
+            "tm": "TM89",
+            "move_key": "UTURN"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM94",
+            "move_key": "ROCKSMASH"
+          },
+          {
+            "tm": "TM108",
+            "move_key": "STRENGTH"
+          }
+        ]
+      },
+      {
+        "pbs_id": 1010,
+        "internal_name": "FREYJYNX",
+        "compatible_tm_count": 35,
+        "compatible_tms": [
+          {
+            "tm": "TM01",
+            "move_key": "BLIZZARD"
+          },
+          {
+            "tm": "TM03",
+            "move_key": "PSYSHOCK"
+          },
+          {
+            "tm": "TM04",
+            "move_key": "CALMMIND"
+          },
+          {
+            "tm": "TM07",
+            "move_key": "HAIL"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM13",
+            "move_key": "ICEBEAM"
+          },
+          {
+            "tm": "TM14",
+            "move_key": "DREAMEATER"
+          },
+          {
+            "tm": "TM16",
+            "move_key": "LIGHTSCREEN"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM18",
+            "move_key": "RAINDANCE"
+          },
+          {
+            "tm": "TM21",
+            "move_key": "SIGNALBEAM"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM29",
+            "move_key": "PSYCHIC"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM31",
+            "move_key": "BRICKBREAK"
+          },
+          {
+            "tm": "TM33",
+            "move_key": "REFLECT"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM46",
+            "move_key": "THIEF"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM49",
+            "move_key": "ICEPUNCH"
+          },
+          {
+            "tm": "TM50",
+            "move_key": "ZENHEADBUTT"
+          },
+          {
+            "tm": "TM51",
+            "move_key": "WATERPULSE"
+          },
+          {
+            "tm": "TM52",
+            "move_key": "FOCUSBLAST"
+          },
+          {
+            "tm": "TM53",
+            "move_key": "ENERGYBALL"
+          },
+          {
+            "tm": "TM66",
+            "move_key": "PAYBACK"
+          },
+          {
+            "tm": "TM70",
+            "move_key": "HYPERVOICE"
+          },
+          {
+            "tm": "TM79",
+            "move_key": "NASTYPLOT"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM85",
+            "move_key": "ICYWIND"
+          },
+          {
+            "tm": "TM86",
+            "move_key": "GRASSKNOT"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM96",
+            "move_key": "DRAINPUNCH"
+          },
+          {
+            "tm": "TM99",
+            "move_key": "TRIPLEAXEL"
+          },
+          {
+            "tm": "TM107",
+            "move_key": "TRICKROOM"
+          }
+        ]
+      },
+      {
+        "pbs_id": 1011,
+        "internal_name": "FOBETO",
+        "compatible_tm_count": 33,
+        "compatible_tms": [
+          {
+            "tm": "TM03",
+            "move_key": "PSYSHOCK"
+          },
+          {
+            "tm": "TM04",
+            "move_key": "CALMMIND"
+          },
+          {
+            "tm": "TM11",
+            "move_key": "SUNNYDAY"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM14",
+            "move_key": "DREAMEATER"
+          },
+          {
+            "tm": "TM16",
+            "move_key": "LIGHTSCREEN"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM18",
+            "move_key": "RAINDANCE"
+          },
+          {
+            "tm": "TM19",
+            "move_key": "ABRECAMINOS"
+          },
+          {
+            "tm": "TM21",
+            "move_key": "SIGNALBEAM"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM29",
+            "move_key": "PSYCHIC"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM31",
+            "move_key": "BRICKBREAK"
+          },
+          {
+            "tm": "TM33",
+            "move_key": "REFLECT"
+          },
+          {
+            "tm": "TM35",
+            "move_key": "LOWKICK"
+          },
+          {
+            "tm": "TM41",
+            "move_key": "FIREPUNCH"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM46",
+            "move_key": "THIEF"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM48",
+            "move_key": "THUNDERPUNCH"
+          },
+          {
+            "tm": "TM49",
+            "move_key": "ICEPUNCH"
+          },
+          {
+            "tm": "TM50",
+            "move_key": "ZENHEADBUTT"
+          },
+          {
+            "tm": "TM52",
+            "move_key": "FOCUSBLAST"
+          },
+          {
+            "tm": "TM73",
+            "move_key": "THUNDERWAVE"
+          },
+          {
+            "tm": "TM77",
+            "move_key": "DAZZLINGGLEAM"
+          },
+          {
+            "tm": "TM79",
+            "move_key": "NASTYPLOT"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM86",
+            "move_key": "GRASSKNOT"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM96",
+            "move_key": "DRAINPUNCH"
+          },
+          {
+            "tm": "TM107",
+            "move_key": "TRICKROOM"
+          }
+        ]
+      },
+      {
+        "pbs_id": 1012,
+        "internal_name": "CONSTELLAR",
+        "compatible_tm_count": 41,
+        "compatible_tms": [
+          {
+            "tm": "TM03",
+            "move_key": "PSYSHOCK"
+          },
+          {
+            "tm": "TM04",
+            "move_key": "CALMMIND"
+          },
+          {
+            "tm": "TM06",
+            "move_key": "IRONHEAD"
+          },
+          {
+            "tm": "TM10",
+            "move_key": "STEALTHROCK"
+          },
+          {
+            "tm": "TM11",
+            "move_key": "SUNNYDAY"
+          },
+          {
+            "tm": "TM13",
+            "move_key": "ICEBEAM"
+          },
+          {
+            "tm": "TM14",
+            "move_key": "DREAMEATER"
+          },
+          {
+            "tm": "TM16",
+            "move_key": "LIGHTSCREEN"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM18",
+            "move_key": "RAINDANCE"
+          },
+          {
+            "tm": "TM21",
+            "move_key": "SIGNALBEAM"
+          },
+          {
+            "tm": "TM22",
+            "move_key": "SOLARBEAM"
+          },
+          {
+            "tm": "TM26",
+            "move_key": "EARTHQUAKE"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM28",
+            "move_key": "FLY"
+          },
+          {
+            "tm": "TM29",
+            "move_key": "PSYCHIC"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM33",
+            "move_key": "REFLECT"
+          },
+          {
+            "tm": "TM34",
+            "move_key": "POWERGEM"
+          },
+          {
+            "tm": "TM37",
+            "move_key": "SANDSTORM"
+          },
+          {
+            "tm": "TM38",
+            "move_key": "FIREBLAST"
+          },
+          {
+            "tm": "TM39",
+            "move_key": "ROCKTOMB"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM50",
+            "move_key": "ZENHEADBUTT"
+          },
+          {
+            "tm": "TM58",
+            "move_key": "FLAMETHROWER"
+          },
+          {
+            "tm": "TM59",
+            "move_key": "INCINERATE"
+          },
+          {
+            "tm": "TM61",
+            "move_key": "WILLOWISP"
+          },
+          {
+            "tm": "TM62",
+            "move_key": "ACROBATICS"
+          },
+          {
+            "tm": "TM71",
+            "move_key": "STONEEDGE"
+          },
+          {
+            "tm": "TM74",
+            "move_key": "GYROBALL"
+          },
+          {
+            "tm": "TM78",
+            "move_key": "BULLDOZE"
+          },
+          {
+            "tm": "TM79",
+            "move_key": "NASTYPLOT"
+          },
+          {
+            "tm": "TM80",
+            "move_key": "ROCKSLIDE"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM86",
+            "move_key": "GRASSKNOT"
+          },
+          {
+            "tm": "TM88",
+            "move_key": "EARTHPOWER"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM92",
+            "move_key": "HEATWAVE"
+          },
+          {
+            "tm": "TM107",
+            "move_key": "TRICKROOM"
+          }
+        ]
+      },
+      {
+        "pbs_id": 1013,
+        "internal_name": "LUVOURNE",
+        "compatible_tm_count": 27,
+        "compatible_tms": [
+          {
+            "tm": "TM01",
+            "move_key": "BLIZZARD"
+          },
+          {
+            "tm": "TM04",
+            "move_key": "CALMMIND"
+          },
+          {
+            "tm": "TM09",
+            "move_key": "HIDROARIETE"
+          },
+          {
+            "tm": "TM13",
+            "move_key": "ICEBEAM"
+          },
+          {
+            "tm": "TM14",
+            "move_key": "DREAMEATER"
+          },
+          {
+            "tm": "TM15",
+            "move_key": "SURF"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM18",
+            "move_key": "RAINDANCE"
+          },
+          {
+            "tm": "TM20",
+            "move_key": "SCALD"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM29",
+            "move_key": "PSYCHIC"
+          },
+          {
+            "tm": "TM30",
+            "move_key": "SHADOWBALL"
+          },
+          {
+            "tm": "TM36",
+            "move_key": "SLUDGEBOMB"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM51",
+            "move_key": "WATERPULSE"
+          },
+          {
+            "tm": "TM52",
+            "move_key": "FOCUSBLAST"
+          },
+          {
+            "tm": "TM55",
+            "move_key": "AGUAFRIA"
+          },
+          {
+            "tm": "TM66",
+            "move_key": "PAYBACK"
+          },
+          {
+            "tm": "TM77",
+            "move_key": "DAZZLINGGLEAM"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM87",
+            "move_key": "DARKPULSE"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM101",
+            "move_key": "BRINCO"
+          },
+          {
+            "tm": "TM102",
+            "move_key": "VIRAJE"
+          },
+          {
+            "tm": "TM103",
+            "move_key": "PIRUETAHELADA"
+          },
+          {
+            "tm": "TM104",
+            "move_key": "SNARL"
+          }
+        ]
+      },
+      {
+        "pbs_id": 1014,
+        "internal_name": "MAROLIER",
+        "compatible_tm_count": 29,
+        "compatible_tms": [
+          {
+            "tm": "TM06",
+            "move_key": "IRONHEAD"
+          },
+          {
+            "tm": "TM12",
+            "move_key": "TAUNT"
+          },
+          {
+            "tm": "TM17",
+            "move_key": "PROTECT"
+          },
+          {
+            "tm": "TM26",
+            "move_key": "EARTHQUAKE"
+          },
+          {
+            "tm": "TM27",
+            "move_key": "RETURN"
+          },
+          {
+            "tm": "TM31",
+            "move_key": "BRICKBREAK"
+          },
+          {
+            "tm": "TM37",
+            "move_key": "SANDSTORM"
+          },
+          {
+            "tm": "TM39",
+            "move_key": "ROCKTOMB"
+          },
+          {
+            "tm": "TM40",
+            "move_key": "AERIALACE"
+          },
+          {
+            "tm": "TM41",
+            "move_key": "FIREPUNCH"
+          },
+          {
+            "tm": "TM42",
+            "move_key": "FACADE"
+          },
+          {
+            "tm": "TM43",
+            "move_key": "FLAMECHARGE"
+          },
+          {
+            "tm": "TM44",
+            "move_key": "REST"
+          },
+          {
+            "tm": "TM46",
+            "move_key": "THIEF"
+          },
+          {
+            "tm": "TM47",
+            "move_key": "HIDDENPOWER"
+          },
+          {
+            "tm": "TM48",
+            "move_key": "THUNDERPUNCH"
+          },
+          {
+            "tm": "TM54",
+            "move_key": "FALSESWIPE"
+          },
+          {
+            "tm": "TM56",
+            "move_key": "IRONTAIL"
+          },
+          {
+            "tm": "TM66",
+            "move_key": "PAYBACK"
+          },
+          {
+            "tm": "TM71",
+            "move_key": "STONEEDGE"
+          },
+          {
+            "tm": "TM78",
+            "move_key": "BULLDOZE"
+          },
+          {
+            "tm": "TM80",
+            "move_key": "ROCKSLIDE"
+          },
+          {
+            "tm": "TM83",
+            "move_key": "WORKUP"
+          },
+          {
+            "tm": "TM84",
+            "move_key": "POISONJAB"
+          },
+          {
+            "tm": "TM90",
+            "move_key": "SUBSTITUTE"
+          },
+          {
+            "tm": "TM94",
+            "move_key": "ROCKSMASH"
+          },
+          {
+            "tm": "TM97",
+            "move_key": "ARENASARDIENTES"
+          },
+          {
+            "tm": "TM106",
+            "move_key": "SUPERPOWER"
+          },
+          {
+            "tm": "TM108",
+            "move_key": "STRENGTH"
+          }
+        ]
+      },
+      {
+        "pbs_id": 1015,
+        "internal_name": "SUDRASIL",
+        "compatible_tm_count": 0,
+        "compatible_tms": []
+      },
+      {
+        "pbs_id": 1018,
+        "internal_name": "AURETOSK",
+        "compatible_tm_count": 0,
+        "compatible_tms": []
+      }
+    ],
+    "missing_species_ids": []
+  },
   "checks": {
     "duplicate_tm_numbers": [],
     "duplicate_move_ids": [],
