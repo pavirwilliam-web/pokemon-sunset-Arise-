@@ -54,3 +54,13 @@ Ces catégories restent distinctes des cinq biomes principaux. Une même ressour
 4. Conserver les originaux et leurs chemins ; ne pas déplacer, convertir ou intégrer les binaires à ce stade.
 
 **Limite de vocabulaire :** le repère « taille 7 » employé dans la demande n'a pas de définition enregistrée dans les index consultés. Il est conservé comme libellé de la tâche, sans en déduire une dimension, une échelle ou une taille de sprite.
+
+
+## Contrôle transversal des 133 ressources de assets/tilesets/vegetation
+
+Le dossier source contient **133 fichiers** répartis entre aquatique (2), arbres (3), automnal (6), cristallin (4), fleurs (30), herbes (14), neige (3), tropical (3) et verger (68).
+
+- 37 contenus sont déjà représentés dans 04_TILESETS par SHA Git.
+- Les 96 autres ne sont pas recopiés dans 04, car leur contenu est déjà représenté dans d'autres catégories de la bibliothèque (notamment les sprites de personnages/décorations et les tilesets Pokémon Z/Re:Union DX).
+- Contrôle transversal des catégories 01, 02, 03, 04, 06 et 08 : **133/133 contenus présents, 0 manque**.
+- Aucun binaire n'a été dupliqué. Les fichiers source restent conservés dans `assets/tilesets/vegetation/` et leur provenance est indexée dans [VEGETATION_SOURCE_COVERAGE_MANIFEST.json](VEGETATION_SOURCE_COVERAGE_MANIFEST.json).
