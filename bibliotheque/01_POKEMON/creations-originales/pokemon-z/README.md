@@ -67,3 +67,9 @@ Les 70 battlers et leurs copies bibliothèque ont été déclarés identiques da
 - [Rapport d'audit des talents](../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.md) — 17/17 espèces, 39 talents distincts associés, aucune référence sans définition dans le PBS.
 - [Rapport JSON détaillé](../../../09_DONNEES_ET_MECANIQUES/catalogues-pokemon-z/RAPPORT_AUDIT_TALENTS_INTERNE.json) — définitions espagnoles source et association espèce/talent.
 - Les descriptions traduites sont dans [POKEMON_Z_TALENTS_TRADUCTION_FR.md](../../POKEMON_Z_TALENTS_TRADUCTION_FR.md). Les effets runtime restent à vérifier dans les scripts du jeu source.
+## Audits transversaux complémentaires
+
+- [Compatibilités CT des 28 espèces personnalisées](../../CUSTOM_SPECIES_TM_COMPATIBILITY.md) — CT Pokémon Z et Re:Union rapprochées des objets source.
+- [Audit des capacités signature et mécaniques personnalisées](../../CUSTOM_SPECIES_SIGNATURE_MOVES_AUDIT.md) — capacités candidates et codes d'effets à vérifier.
+- [Validation des 70 battlers Pokémon Z](../../POKEMON_Z_EXCLUSIVE_BATTLER_VALIDATION.md).
+- [Validation des 33 icônes PC Pokémon Z](../../POKEMON_Z_EXCLUSIVE_ICON_VALIDATION.md).
