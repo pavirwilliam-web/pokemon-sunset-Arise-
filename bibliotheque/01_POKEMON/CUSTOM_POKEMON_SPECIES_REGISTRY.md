@@ -9,6 +9,28 @@
 - Pokémon Paradoxe ReUnion : **11**
 - Total des espèces personnalisées listées : **28**
 
+## Origine évolutive des créations Pokémon Z
+
+| Nouvelle espèce | Pokémon d’origine | Méthode | Paramètre |
+|---|---|---|---|
+| Cefireon | Eevee | Item | PLUMAEOLICA |
+| Cherrilier | Cherrim | Level | 32 |
+| Constellar | Lunatone | HasInParty | SOLROCK |
+| Constellar | Solrock | HasInParty | LUNATONE |
+| Fobeto | Hypno | Level | 65 |
+| Freyjynx | Jynx | Level | 65 |
+| Gourmaus | Maushold | Level | 38 |
+| Halcombate | Hawlucha | Level | 55 |
+| Luvourne | Luvdisc | Level | 60 |
+| Maidible | Mawile | Level | 45 |
+| Marolier | Marowak | Level | 65 |
+| Royaleon | Eevee | Item | PELUCAREGIA |
+| Serdupla | Seviper | Level | 52 |
+| Soundow | Audino | Level | 40 |
+| Sudrasil | Sudowoodo | Level | 70 |
+| Zanghoul | Zangoose | Level | 52 |
+| Zippectre | Banette | Level | 40 |
+
 ## Couverture des espèces Pokémon Z
 
 | Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Empreinte | Overworld |
