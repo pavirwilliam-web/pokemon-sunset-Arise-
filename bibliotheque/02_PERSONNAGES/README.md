@@ -29,3 +29,10 @@ Manifeste détaillé des 1 316 fichiers importés : [REUNION_DX_PERSONNAGES_IMPO
 ## Suiveurs Pokémon — classement séparé
 
 Les dossiers Re:Union DX `Graphics/Characters/Followers` et `Followers shiny` sont classés dans `01_POKEMON/fichiers/reunion-dx/Graphics/Characters/`, car il s'agit de sprites Pokémon suiveurs, pas de personnages humains. Leur import unique et les alias sont consignés dans `01_POKEMON/REUNION_DX_FOLLOWER_SPRITES_IMPORT_MANIFEST.json`.
+
+
+## Ressources source non sélectionnées
+
+Le sous-dossier source Graphics/Characters contient 1 461 fichiers directs hors followers : 990 ont été importés dans ce lot Personnages, et 471 restent conservés dans assets/reunion-dx/library/Graphics/Characters/ sans copie automatique. Ce reliquat mélange plusieurs types de sprites et styles ; il devra être sélectionné visuellement avant un éventuel import, afin de ne pas réintroduire des personnages de qualité ou de style non retenus.
+
+Le relevé transversal est disponible dans [REUNION_DX_GRAPHICS_SOURCE_COVERAGE_2026-12-24.md](../11_DOCUMENTATION/REUNION_DX_GRAPHICS_SOURCE_COVERAGE_2026-12-24.md).
