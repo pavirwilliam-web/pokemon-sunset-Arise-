@@ -63,6 +63,7 @@ class BootstrapScene extends Phaser.Scene {
       testButton.disableInteractive();
       battleFeedback.setColor("#fde68a");
       battleFeedback.setText("Démarrage du combat local…");
+      controls.setExplorationVisible(false);
 
       try {
         const session = new BattleSession();
@@ -135,6 +136,8 @@ class BootstrapScene extends Phaser.Scene {
         battleFeedback.setText(`ÉCHEC BattleSession : ${error instanceof Error ? error.message : String(error)}`);
         testRunning = false;
         testButton.setInteractive({ useHandCursor: true });
+      } finally {
+        controls.setExplorationVisible(true);
       }
     });
 
