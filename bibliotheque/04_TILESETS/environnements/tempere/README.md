@@ -31,3 +31,10 @@ Ces éléments sont des réserves de bibliothèque, pas des décisions d'ajout �
 - Grille source : 16×16 pixels ; structures multi-cases possibles ; animations de pont séparées des ponts statiques.
 
 **Statut :** réserve forestière CC0 documentée, compatibilité visuelle avec la direction artistique Pokémon Sunset Arise non validée. Ne pas intégrer automatiquement aux cartes.
+
+## Réserves complémentaires — taïga et transitions de biomes (Analog Studios CC0)
+
+- La famille `taiga_/` du pack fantasy_ v2.0 contient `taiga_.png`, `taigaPath_.png`, ressources, murs/clôtures, fontaine et ponts statiques/animés. `taiga_.png` a été inspectée visuellement ; elle présente une variante de terrain forestier vert sombre. Les objets individuels restent à examiner en détail.
+- Les planches de transition `taigaForest_.png`, `swampTaiga_.png`, `tundraTaiga_.png`, `tundraForest.png`, `forestDesert_.png`, `swampForest_.png` et `swampDesert_.png` sont présentes dans le pack. Elles servent à documenter les raccords visuels entre familles.
+- Les deux planches `tundraSwampTaigaForestDesert_0.png` et `_1.png` regroupent des variantes de palettes/sols. Ne pas les interpréter comme des biomes complets sans inspection des autres planches.
+- Classement : taïga, toundra et transitions restent des réserves environnementales distinctes. Elles ne changent pas la liste des cinq biomes principaux.
