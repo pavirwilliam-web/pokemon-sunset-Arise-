@@ -95,6 +95,27 @@ observed = {entry["id"]: entry["fields"].get("InternalName", "") for entry in cu
 if observed != EXPECTED:
     raise SystemExit("Custom Pokémon Z roster changed; expected review required. Observed: " + json.dumps(observed, ensure_ascii=False, sort_keys=True))
 
+# Reverse-map all evolution declarations, including official species that evolve into a Pokémon Z original.
+custom_internal_names = {normalize(x["fields"].get("InternalName", "")): x["fields"].get("Name", x["fields"].get("InternalName", "")) for x in custom}
+evolution_incoming = {key: [] for key in custom_internal_names}
+for source_entry in entries:
+    source_fields = source_entry["fields"]
+    raw_evolutions = source_fields.get("Evolutions", "").strip()
+    if not raw_evolutions:
+        continue
+    tokens = [x.strip() for x in raw_evolutions.split(",")]
+    for offset in range(0, len(tokens) - 2, 3):
+        target, method, parameter = tokens[offset:offset + 3]
+        target_key = normalize(target)
+        if target_key in evolution_incoming:
+            evolution_incoming[target_key].append({
+                "from_species_id": source_entry["id"],
+                "from_internal_name": source_fields.get("InternalName", ""),
+                "from_display_name": source_fields.get("Name", ""),
+                "method": method,
+                "parameter": parameter
+            })
+
 species_rows, file_rows, icon_manifest_rows = [], [], []
 LIBRARY_ICONS.mkdir(parents=True, exist_ok=True)
 for entry in custom:
@@ -179,6 +200,7 @@ for entry in custom:
         "footprint_file": footprint_path.as_posix() if footprint_path.is_file() else None,
         "overworld_follower_files": [p.as_posix() for p in follower_files],
         "pbs_data": fields,
+        "evolves_from": evolution_incoming.get(normalize(internal), []),
     })
 
 icon_manifest = {
@@ -257,7 +279,9 @@ payload = {
     },
     "custom_species_footprints_found": sum(1 for x in species_rows if x["footprint_file"]),
     "custom_species_overworld_followers_found": sum(1 for x in species_rows if x["overworld_follower_files"]),
+    "custom_species_evolution_incoming": evolution_incoming,
     "notes": [
+        "Evolution relations are reverse-mapped from every PBS entry, including official species entries that evolve into a Pokémon Z original.",
         "Only PBS entries whose internal names do not match the official PokeAPI species reference are included as original Pokémon Z species.",
         "Nidoran female/male internal-name aliases are normalized and excluded as official species.",
         "Missingno is excluded from the Pokémon roster and retained only as an auxiliary/test asset.",
@@ -299,6 +323,16 @@ lines = [
 for x in species_rows:
     c = x["battler_coverage"]
     lines.append(f"| {x['pokemon_z_id']} | {x['name']} | {', '.join(x['form_names']) if x['form_names'] else '—'} | {x['battler_file_count']} | {'oui' if c['front_normal'] else 'non'} | {'oui' if c['back_normal'] else 'non'} | {'oui' if c['front_shiny'] else 'non'} | {'oui' if c['back_shiny'] else 'non'} |")
+lines += [
+    "",
+    "## Relations d’évolution entrantes",
+    "",
+]
+for species_name, relations in evolution_incoming.items():
+    for relation in relations:
+        lines.append(f"- {relation['from_display_name']} ({relation['from_internal_name']}) → {species_name} : {relation['method']} / {relation['parameter']}")
+if not any(evolution_incoming.values()):
+    lines.append("- Aucune entrée PBS ne déclare actuellement une évolution vers ces 17 espèces originales.")
 lines += [
     "",
     "## Protagonistes",
