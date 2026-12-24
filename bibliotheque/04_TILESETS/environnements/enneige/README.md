@@ -41,3 +41,13 @@ Les planches `ExteriorInvierno.png` et `ExteriorInvierno2.png` ont été ouverte
 Les deux planches ont été ouvertes individuellement. Elles confirment le caractère composite de la famille Invierno : mobilier/constructions, objets d'extérieur, décorations, éléments de végétation et variantes de sprites. Les planches partagent une organisation et plusieurs familles d'éléments proches ; l'aperçu ne permet toutefois pas d'affirmer qu'il s'agit de doublons exacts, ni d'identifier chaque plante ou arbre comme spécifiquement enneigé.
 
 **État de la famille Invierno :** les quatre planches `ExteriorInvierno.png` à `ExteriorInvierno4.png` ont maintenant toutes été ouvertes. Elles restent des sources composites hivernales. Le relevé détaillé des objets et l'identification fiable des éléments enneigés nécessitent un examen agrandi, par zones de la planche.
+
+
+## Décoration enneigée isolée confirmée — snowtileset.png
+
+Inspection visuelle directe de `assets/reunion-dx/library/Graphics/Tilesets/snowtileset.png` :
+- Plusieurs arbres à cime recouverte de neige sont clairement représentés en haut de la planche, avec différentes silhouettes/variantes.
+- La planche contient aussi des rochers ou reliefs enneigés, des sols glacés/enneigés, des clôtures et éléments de construction hivernale.
+- Un petit bâtiment avec toiture enneigée est également visible.
+
+**Classement :** cette ressource confirme enfin des arbres enneigés individuels utilisables comme décor du biome Neige. Elle est plus probante pour la végétation hivernale que les grands atlas composites `ExteriorInvierno*`, qui restent à dépouiller par zones. Source conservée à son emplacement original ; aucun déplacement ni modification du PNG.
