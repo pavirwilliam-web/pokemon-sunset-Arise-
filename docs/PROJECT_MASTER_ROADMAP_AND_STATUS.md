@@ -793,3 +793,6 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 - Aucun asset Pokémon, aucune musique et aucune ressource tierce protégée ne sont inclus dans ce changement.
 
 **État J2 :** intégration statique préparée ; jalon **non clôturé** tant que le paquet n'a pas été installé, compilé et exécuté dans un navigateur mobile. Ne pas commencer J3 avant cette porte de validation.
+
+- Après le GO de poursuite, ajout du workflow `.github/workflows/j2-browser-check.yml` pour installer les dépendances puis exécuter `npm run build` sur GitHub Actions.
+- Exécution GitHub Actions observée : run `51635015606`, job `browser-build`, statut encore `in_progress` au dernier contrôle ; checkout en cours, installation et build pas encore commencés. Aucune conclusion de réussite/échec ne peut être tirée à ce stade.
