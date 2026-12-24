@@ -242,3 +242,21 @@ Les noms ci-dessous proviennent de `MapInfos.rxdata`. Les IDs de tileset provien
 **Carte 106 :** la lecture du fichier s'arrête sur un marqueur Marshal non pris en charge ; son tileset reste non renseigné. Aucun ID n'est extrapolé depuis le nom de la carte.
 
 **Résultat actualisé :** l'ID 8 (`ExteriorVerano3.png`) est maintenant confirmé sur les cartes 107 et 110 (toutes deux nommées « Ruta 11 »). L'ID 6 apparaît aussi sur 101, 102, 103, 113 et 118 ; l'ID 5 apparaît sur la carte 108. La famille complète des trois atlas `ExteriorVerano*` est donc effectivement utilisée dans les cartes 001–120.
+
+
+## Extension du relevé — cartes 121 à 130
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 121 | Ruta 9 | 6 | `ExteriorVerano2.png` |
+| 122 | Hotel ExÃ³tico | 7 | `InteriorZ2.png` |
+| 123 | Isla Certijo | 8 | `ExteriorVerano3.png` |
+| 124 | Fort LeviatÃ¡n | 9 | `InteriorZ3.png` |
+| 125 | Fort LeviatÃ¡n | 9 | `InteriorZ3.png` |
+| 126 | Fort LeviatÃ¡n | 9 | `InteriorZ3.png` |
+| 127 | Petrocueva | 3 | `Cueva1.png` |
+| 128 | Catacumbas Septentrionales | 12 | `InteriorZ4.png` |
+| 129 | CÃ¡mara DruÃ­dica | 3 | `Cueva1.png` |
+| 130 | EstaciÃ³n de Servicio | 6 | `ExteriorVerano2.png` |
+
+L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certijo ». Les autres cartes de ce lot utilisent les atlas indiqués dans le tableau.
