@@ -1,15 +1,534 @@
 {
   "title": "ReUnion DX custom species image validation",
-  "target_species_count": 21,
+  "target_species_count": 94,
   "paradox_union_count": 11,
   "jubilee_count": 10,
-  "unique_image_files_checked": 86,
-  "readable_images": 86,
+  "unique_image_files_checked": 162,
+  "custom_species_from_species_dat": 94,
+  "readable_images": 162,
   "unreadable_images": [],
-  "central_manifest_file_count": 86,
-  "central_manifest_exact_copies": 86,
+  "central_manifest_file_count": 162,
+  "central_manifest_exact_copies": 162,
   "central_manifest_copy_failures": [],
   "species": [
+    {
+      "internal_name": "AGATHION",
+      "display_names": [
+        "Agathion"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/AGATHION.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 4911,
+          "sha256": "a55e7ad85bbc40f2169eb7378a0777376fdfb05a533867c7c8c7c6c575059863",
+          "git_blob_sha": "aa94413eaf037c5cdf72ad12f1220a3a74dc107a",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "AGIDO",
+      "display_names": [
+        "Agido"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/AGIDO.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 14582,
+          "sha256": "e67d1b3227dc1fd5f5af7ce2a38fd3d2f430b319c9f1b4225dbd59db5e59e5b5",
+          "git_blob_sha": "cadbf273c2c03988a867697bdc263360b2e33feb",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "ANDRAS",
+      "display_names": [
+        "Andras"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ANDRAS.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 8161,
+          "sha256": "3c5fddb80f5a05c5f377e66f97f747c29b2fb6ed9900a32899f549315edfee2b",
+          "git_blob_sha": "60a7f21494169ec3b53d970be821baf358547bda",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "ARCHANGE",
+      "display_names": [
+        "Archange"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ARCHANGE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 11961,
+          "sha256": "999280fcce0f42a2c4f9e81dcda6706135c9ffd0084f116b61ee5d020318966c",
+          "git_blob_sha": "cafdd4924bcbd3e3ce45e6737f10748a111581f7",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "ARSENE",
+      "display_names": [
+        "Arsène"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/ARSENE.png",
+          "category": "battle_back_normal",
+          "exists": true,
+          "bytes": 4104,
+          "sha256": "dbf89f4f29b54b9473efcac69f77d61af67d33a0318e1b237a45d3ba714f8134",
+          "git_blob_sha": "08c88fde857ae13d8cf5dad49f7446847a0e6be1",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_front_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "BASS",
+      "display_names": [
+        "Bass"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BASS.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3201,
+          "sha256": "ded104474c1da6183719e530b38b809ba531cc282e3e68a37c08f8bd0be8f3d8",
+          "git_blob_sha": "10c86c2dcd228dd5a2dc692bf7d2036b27dbbe2b",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "BATTY",
+      "display_names": [
+        "Batty"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BATTY.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 5737,
+          "sha256": "2f4727a7aa59b537332e3032546ad2496a83cfb00f59db9422116322da34acc8",
+          "git_blob_sha": "db5362acd0e4a28720dae9c363d4e639768be226",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "BERITH",
+      "display_names": [
+        "Berith"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BERITH.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 9628,
+          "sha256": "c2359ec91fe9977c7973927f24c58b6d77e8ff7f8a4a5f35e9ab1f643c6e250d",
+          "git_blob_sha": "f345780615373094841c04acf2e878dbd5d34869",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "BICORN",
+      "display_names": [
+        "Bicorne"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BICORN.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 9789,
+          "sha256": "42a26a12ed6593442598eaed72beae764da422742e3883478fed1b2654d38f8b",
+          "git_blob_sha": "1400f8414a278022d1cd8817d5786e3a5cfa9519",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "BIGBRUTE",
+      "display_names": [
+        "Brutalor"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BIGBRUTE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 4214,
+          "sha256": "0853f3f1ab3a9fa491af5b40751d647f200217ebd70beafdc13174711769c3b4",
+          "git_blob_sha": "70d2ebc1aa49967465c99c7869ffbe3c1cbdaadf",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "BILLY",
+      "display_names": [
+        "Billy"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BILLY.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3354,
+          "sha256": "6869e3cee9238311a2dc44f987adfc5e3ea7489e0d5ee0e4920295175dba726c",
+          "git_blob_sha": "488a16548a3a359337e904e5ed2cde6001fbb8fb",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "BLINDSECT",
+      "display_names": [
+        "Blinsect"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BLINDSECT.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 11176,
+          "sha256": "8ad0ff743a00a10d36ad0efb6efcf9805cda508cf554ba0bd5de7f77b28a8182",
+          "git_blob_sha": "a47a2c23b48080847914411b94d08762cc285232",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "BLOK",
+      "display_names": [
+        "Blok"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BLOK.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 6256,
+          "sha256": "641dd9032d4a18c747829e49df6bb81f44a729318a685cf79c0f6f5a14192f69",
+          "git_blob_sha": "4983c1f527c8f455dd39af837c131277ae135c73",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "BLUEYES",
+      "display_names": [
+        "Dragon Blanc"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BLUEYES.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 17089,
+          "sha256": "2550b7bdea4e7560d5578a1481d8103e7ffb4e9690c80ed33cc1e96373681a95",
+          "git_blob_sha": "d194ef99c5fbc83fea6b5a2169f72c52025f90aa",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
     {
       "internal_name": "BOBINEDEFER",
       "display_names": [
@@ -31,6 +550,43 @@
           "format": "PNG",
           "width": 1296,
           "height": 48,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "CAVENRAGE",
+      "display_names": [
+        "Cavenragé"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CAVENRAGE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 16153,
+          "sha256": "d8c8704607832ff3dc5eaa90944e09bbfda05654d74b32fb9fe62280dada84dd",
+          "git_blob_sha": "e3ad168eed9e56711a59627fb72c90f32d33d856",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
           "mode": "RGBA",
           "frames": 1,
           "has_alpha": true
@@ -574,6 +1130,43 @@
       ]
     },
     {
+      "internal_name": "DASH",
+      "display_names": [
+        "Dash"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DASH.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 2865,
+          "sha256": "c59c65ad067ae23ffbd89bf898e99de232869fbb6094b7821b2d7f839336886d",
+          "git_blob_sha": "2dc0ecbe233238654632af26e0f81ef6cad1fabc",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
       "internal_name": "DENTDEFER",
       "display_names": [
         "Dent-de-fer"
@@ -593,6 +1186,80 @@
           "readable": true,
           "format": "PNG",
           "width": 2016,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "DEVILER",
+      "display_names": [
+        "Deviler"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DEVILER.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3713,
+          "sha256": "6fe1e974de95240094e3416fe835d932925c9e1b430c33e7358b1bec70980cf5",
+          "git_blob_sha": "181243f7e76ade81a77394085e14013eaa7032f2",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "DIALGAA",
+      "display_names": [
+        "Dialga Primal"
+      ],
+      "categories": [
+        "Temporal"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DIALGAA.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 27196,
+          "sha256": "5d30845be314ae885e4c80971b40b5a7d66947c5cfe8149521070ba6ddbfed9e",
+          "git_blob_sha": "76ca6c734d8da792cc06b1284110ab5bf35ff376",
+          "readable": true,
+          "format": "PNG",
+          "width": 1728,
           "height": 96,
           "mode": "RGBA",
           "frames": 1,
@@ -631,6 +1298,117 @@
           "format": "PNG",
           "width": 1728,
           "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "ELECMAN",
+      "display_names": [
+        "Elecman"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ELECMAN.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3734,
+          "sha256": "b85d0c2c49ecc20988fdf05abf0071f5706887b9bb4b91d68aa188c688c7820c",
+          "git_blob_sha": "57b597ac3b36b63d2a89fd4b33ab49105a68f2ae",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "ELEMPEROR",
+      "display_names": [
+        "Elemperor"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ELEMPEROR.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3085,
+          "sha256": "af1ed784ad2817e5c3d8f7b9098a13c1474f05b110cbbda2f5749c587d18897e",
+          "git_blob_sha": "98c5b5978d4b9d62b034e22f4e3574bf1473c27c",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "ELIGOR",
+      "display_names": [
+        "Eligor"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ELIGOR.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 12741,
+          "sha256": "0bd637f37cfdccd0f9a0c2abb7cfd86de8ca8a8ed5816882b0b06aab81ad166a",
+          "git_blob_sha": "7fe1cba2fc2b9f21b032c94e5c3b0e7f0ffb01db",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
           "mode": "RGBA",
           "frames": 1,
           "has_alpha": true
@@ -821,6 +1599,80 @@
       ]
     },
     {
+      "internal_name": "FIREMAN",
+      "display_names": [
+        "Fireman"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FIREMAN.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3495,
+          "sha256": "17571b395928520cf58f75a00995ef3a6cd580c79bcb43317c37fcd980adcf60",
+          "git_blob_sha": "802d6be07feb0bcc268f8ee1e3d06891d45acef9",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "FLASHMAN",
+      "display_names": [
+        "Flashman"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FLASHMAN.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3813,
+          "sha256": "3e9a2156d7f14498692057529f931030fc76b36bafe408ed95ff375f7d01e763",
+          "git_blob_sha": "3f3c4359fe6df03690a8b9577109c62f2e92e9c4",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
       "internal_name": "FORGE",
       "display_names": [
         "Forge-de-fer"
@@ -942,6 +1794,117 @@
       ]
     },
     {
+      "internal_name": "FROLION",
+      "display_names": [
+        "Frôlion"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FROLION.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 6289,
+          "sha256": "fbeb560d277d5738a7854a7689e12a292192bd4f443904a8ea683243a32c7ebe",
+          "git_blob_sha": "13552ff33cf6809fe849c91282f198ab6741239e",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "GAIAA",
+      "display_names": [
+        "Gaïa"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GAIAA.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 13252,
+          "sha256": "5f69212d723e040a66f2d4b4e32f6af97adafb2509eb33d326275fce2182fcbb",
+          "git_blob_sha": "4e3a14554d1e90330a013bf2765c9eb7ca78ce39",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "GEANROC",
+      "display_names": [
+        "Géanroc"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GEANROC.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 23573,
+          "sha256": "a48628542436a88dad07c49d0ef4c2b8566d910fdf4208f1c5b620d22f703434",
+          "git_blob_sha": "13e6907f4f3a96e31818e5190bee6ac867e2e561",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
       "internal_name": "GENOMEDEFER",
       "display_names": [
         "Génome-de-fer"
@@ -984,6 +1947,242 @@
       ],
       "unreadable_assets": [],
       "missing_source_graphics_categories": [
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "GRAVELERLEADER",
+      "display_names": [
+        "Graveler Leader"
+      ],
+      "categories": [
+        "Rock"
+      ],
+      "asset_count": 2,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/GRAVELER_LEADER.png",
+          "category": "battle_back_normal",
+          "exists": true,
+          "bytes": 779,
+          "sha256": "92498a2bccee39536d4c22828770181a33d4551df0045855014ef069e46a9766",
+          "git_blob_sha": "cc2ba981a2bbeb847fea4f5c49c14fa22a9149d3",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "P",
+          "frames": 1,
+          "has_alpha": true
+        },
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GRAVELER_LEADER.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 918,
+          "sha256": "a4be909a3896fa298ffb094262b0fe36852679fd017d620a4356754f86ac16fd",
+          "git_blob_sha": "24386f2ab39fe0f02b6fda20243586bbc805c4c5",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "P",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "GREGAR",
+      "display_names": [
+        "Gregar"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GREGAR.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 15877,
+          "sha256": "142523cbd93a5b11027cdc4b951e4baa17cdca762b599ee46a6db59dd8608915",
+          "git_blob_sha": "443d0f354478cd696f54e09b2cc24f30fbe5b51a",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "HARPIE",
+      "display_names": [
+        "Harpie"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/HARPIE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 5998,
+          "sha256": "9e6beb496bc0320a0c8729cee517b4a5539788eed4e7b35266f15d2bc547c6f5",
+          "git_blob_sha": "183198c6791841fdbf83fb8a6a1ec45a9dab0d3b",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "HATHY",
+      "display_names": [
+        "Hathy"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/HATHY.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 2834,
+          "sha256": "5ca38946e7419b77b735c8f77223f77e575b519c12dc3462592e43992c18cd83",
+          "git_blob_sha": "b78eb0fdacb853070b8f158b90c4c71324d8cd46",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "HEELNAVI",
+      "display_names": [
+        "Heel Navi"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/HEELNAVI.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3795,
+          "sha256": "aab9422a31e1727027f9caf48cf362b98e60002b3804e51746da483ccbc41a71",
+          "git_blob_sha": "09a6139dde320fc9396a3dfc5e115a8386fbd938",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "INCUBUS",
+      "display_names": [
+        "Incubus"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/INCUBUS.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 10338,
+          "sha256": "f36582af4dc853f9b9c99d71f3979440771730f478764a5535c6666acd2ded5c",
+          "git_blob_sha": "a09555c975293eb470ffe0642e00b833788cd4b0",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
         "battle_front_shiny",
         "battle_back_shiny",
         "pc_icon_normal",
@@ -1286,6 +2485,761 @@
       ]
     },
     {
+      "internal_name": "JIGSAWRY",
+      "display_names": [
+        "Jigsawry"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/JIGSAWRY.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 2662,
+          "sha256": "2192c00b01cec049b2f9f3a2e938f2ccc96d47839f4d0c383ddf02fd588fb482",
+          "git_blob_sha": "46dd15827f9fd249b370ef1342264cfcf7324090",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "KAMOSHIDA",
+      "display_names": [
+        "Kamoshida"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KAMOSHIDA.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 19542,
+          "sha256": "3c04260f72446da14b7afa050f28c10c179e4d07aa8f9fd8c1d0dac52947411c",
+          "git_blob_sha": "15d98baa5d40d3cc6f8f951cb214f195ddf22db1",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "KANKRELAT",
+      "display_names": [
+        "Kankrelat"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KANKRELAT.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 5202,
+          "sha256": "2272c3d13c448369e098551733346023a73b4aaa631b70d954678bddf93a726b",
+          "git_blob_sha": "6c09277e1429eb6f8a6f9669e4a53f3e146c25ea",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "KELDO",
+      "display_names": [
+        "Keldo"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KELDO.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 14998,
+          "sha256": "085faf03ab55711c13e3e659f5e2a7624108248ea3c956faac6ce572ea6dd1c9",
+          "git_blob_sha": "1a1e8dd404d33588cd049451d089ec4afd3324ac",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "KILLPLANT",
+      "display_names": [
+        "Kill Plant"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KILLPLANT.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3418,
+          "sha256": "080cbfad330df78cf257f91967eed47aaa9f291f6f5512ba867ca3990d9df8a3",
+          "git_blob_sha": "1e1bafe52a2f371c9d2d652f68723e44d5d545e5",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "KRABE",
+      "display_names": [
+        "Krabe"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KRABE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 7171,
+          "sha256": "7c901ba84c2ee845123df894eedff5014f0c9d55a255d11b92fdee492bd8bdf0",
+          "git_blob_sha": "6537edebd90ad1b26e115fb2b47b514df331bace",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "KRIS",
+      "display_names": [
+        "Kris ?"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KRIS.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 2947,
+          "sha256": "5ab465e8d43d72875aa50cc7efe5a9e8f10e98c8363ea0514e5d00f7464527ba",
+          "git_blob_sha": "0ce537a089bbeecd5ea8ac25455970c795c8b3f0",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "LADJINN",
+      "display_names": [
+        "Ladjinn"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/LADJINN.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 9580,
+          "sha256": "f364a094618bb649c49a520ac27d241e1c853569fc4ae0f4d5999a9b19506ac8",
+          "git_blob_sha": "f03df894c8decaabb1197f71ee81140e88c55e7a",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "LANCER",
+      "display_names": [
+        "Lancer"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/LANCER.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3081,
+          "sha256": "ba566d3c367545bc641ab64a93b8c471d898c63565522243df1bab4d93c4fce2",
+          "git_blob_sha": "0b9d3613fb4987af86431d4834f5d9c439224371",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "LUSTRIER",
+      "display_names": [
+        "Lustrier"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/LUSTRIER.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 8245,
+          "sha256": "4c906ed36dfa177c1ebbdd2e4b710cf0c1e3685095dafadba0688525a012105e",
+          "git_blob_sha": "5a9c8551a839c7ab9d304953daff525fdc558304",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "MAGECHAOS",
+      "display_names": [
+        "Magechaos"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MAGECHAOS.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 11622,
+          "sha256": "684c119fc55de8efa6e8514f1a5feebb7adb972cd09da375eb6e3425ee288f3a",
+          "git_blob_sha": "38a4306f1f2fdfc06a8efce5fd078e0b128422b1",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "MAGEOMBRE",
+      "display_names": [
+        "Mageombre"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MAGEOMBRE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 10542,
+          "sha256": "14829f99043fb176015d7a893a962dc133cda552b6c40c6f59a5f9baa2c28c68",
+          "git_blob_sha": "ec42b2987b7a43b3602fd9a6371cadc2f1735ed3",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "MANDRAKE",
+      "display_names": [
+        "Mandrake"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MANDRAKE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 11214,
+          "sha256": "92fc940b9c9e1a482583ec885adf6dad1fc7b41ef07e957df64b1bdd4d823b99",
+          "git_blob_sha": "a4486a2744fead2f63fd6fe8c0a2e986d7dab71a",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "MAUDRAGON",
+      "display_names": [
+        "Maudragon"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MAUDRAGON.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 10262,
+          "sha256": "a1f2aa745b595d84b9625909429e6cbef9f6e04f1538e8b984d707c1caa3e923",
+          "git_blob_sha": "efcb57b4394bc936382161ead00b6f86ddadf11a",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "MEGAMAN",
+      "display_names": [
+        "Megaman"
+      ],
+      "categories": [
+        "Temporal"
+      ],
+      "asset_count": 2,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/MEGAMAN.png",
+          "category": "battle_back_normal",
+          "exists": true,
+          "bytes": 5912,
+          "sha256": "c62d19ec527d1a43ac3ae348864e84a624bdaaca017f7133b151700939789a28",
+          "git_blob_sha": "4abefa1d4f8bc3b644d9f41b61b79320499da238",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        },
+        {
+          "path": "assets/reunion-dx/library/Graphics/Pictures/Megaman.png",
+          "category": "other",
+          "exists": true,
+          "bytes": 78999,
+          "sha256": "7b8851063fcadb0fae2b2e04ac47ba82083a4cac146cf9c3396dd1821ff43006",
+          "git_blob_sha": "2f0f1e052135ecf7292e550991a0c3b39681833c",
+          "readable": true,
+          "format": "PNG",
+          "width": 400,
+          "height": 384,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_front_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "METTAUR",
+      "display_names": [
+        "Mettaur"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/METTAUR.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 2666,
+          "sha256": "2fe89e7ef65701827ff0e6e3de4ed0232741f9dfa7039cf7d45f164c11221d76",
+          "git_blob_sha": "bb4cb4b224160c865071ed7c2e593ab46ca61de6",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "OBELISK",
+      "display_names": [
+        "Dieu Obélisk"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OBELISK.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 21571,
+          "sha256": "17cf33ca915f89cf334cd7b73f713cb552c6037d5e069f00f6f7d1e5e6491dbf",
+          "git_blob_sha": "b520bde04747ed959fca92f15035153a6870d648",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "OMBRETTE",
+      "display_names": [
+        "Ombrette"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OMBRETTE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 5716,
+          "sha256": "79ab6b64f47a84f4887b0495887ef5a3b4fb1ab3be5e4ef49d464f8e1b1d3437",
+          "git_blob_sha": "12f5aa8fe844d4072c148b9f02b54ca9c80c1781",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "OSIRIS",
+      "display_names": [
+        "Dieu Osiris"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OSIRIS.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 9407,
+          "sha256": "a53af9b6b8f9ccd9fdba558e818212ea821780b84d6f8a1cd77ee2498b1cbee6",
+          "git_blob_sha": "9037f2cd73caf06cb6468fa2e08af9c006c76fed",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "PALADIN",
+      "display_names": [
+        "Paladin"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PALADIN.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 7108,
+          "sha256": "2dc4f1fd8e4e746931b700289744a1609d35bc3116e9aaca45a315f24835d6c0",
+          "git_blob_sha": "90cd9faf88f80cea9fbc3e38ef6231077df0c1c0",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
       "internal_name": "PLASMADEFER",
       "display_names": [
         "Plasma-de-fer"
@@ -1404,6 +3358,80 @@
       "unreadable_assets": [],
       "missing_source_graphics_categories": [
         "pc_icon_shiny"
+      ]
+    },
+    {
+      "internal_name": "PYROJACK",
+      "display_names": [
+        "Pyro Jack"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PYROJACK.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 8875,
+          "sha256": "570be3f394afbd73c130054fc812623690df5c488961cbc953413d78211e9a53",
+          "git_blob_sha": "2e659305bd168c951c6c91fe315cf106f3b60a29",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "REDEYES",
+      "display_names": [
+        "Dragon Noir"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/REDEYES.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 13522,
+          "sha256": "8b6cf76f0549ebea9cfd9cfa4079172033564167f8559686bc3159a777b259ba",
+          "git_blob_sha": "3651131de1a7cd10781a336c350fecac6a0c9053",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
       ]
     },
     {
@@ -1543,6 +3571,43 @@
       ]
     },
     {
+      "internal_name": "RENONCE",
+      "display_names": [
+        "Renoncé"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RENONCE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 12682,
+          "sha256": "1c654b47cc35b5538e4fa62f409c1dac0f998dabc14680242deaf3a104a2add0",
+          "git_blob_sha": "2abdaa2a40bdbe87f2139541bb45dd0e5a1d40a3",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
       "internal_name": "RONGEFUREUR",
       "display_names": [
         "Ronge Fureur"
@@ -1563,6 +3628,191 @@
           "format": "PNG",
           "width": 1152,
           "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "RUDINN",
+      "display_names": [
+        "Rudinn"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RUDINN.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 2750,
+          "sha256": "947fc45a3aaf15f028b2b0257520d43ee336ed76d5cb1f1511afb0f891aab054",
+          "git_blob_sha": "4950d42b81d07eaf7ac0225b44d493558188319f",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "SCUTTLEST",
+      "display_names": [
+        "Scuttlest"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SCUTTLEST.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3320,
+          "sha256": "4f9f2b554906de5881d5c87a15431c0b5d3ac615b2af11b4845b2e67759249af",
+          "git_blob_sha": "e676b4d6c45274d1de5c4e5544b1b3b4b66235df",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "SEIRARYU",
+      "display_names": [
+        "Seiraryu"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SEIRARYU.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 10839,
+          "sha256": "8ba3f254391892bd4d28ff7f35046d9d5b4fb0ccf9176aee50b30ca64bd29a19",
+          "git_blob_sha": "345407138a99a67dc1c83992ae68754d7e0f06ad",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "SHADEMAN",
+      "display_names": [
+        "Shademan"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SHADEMAN.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3843,
+          "sha256": "f558a09713098f69699f554f1e73f345308aca91d3f2d72eb261f39342554d6b",
+          "git_blob_sha": "690c2069e02de3500a5263f7a7524d0cddd11045",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "SILKY",
+      "display_names": [
+        "Silky"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SILKY.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 10415,
+          "sha256": "bc2c6b66d8e9c2644151e645ea27c0b44c7bfa2bf5f37ce7e99c3dbe8f29d960",
+          "git_blob_sha": "c84275bf60ed65f4db3c74e61734cea1aa3fa1ca",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
           "mode": "RGBA",
           "frames": 1,
           "has_alpha": true
@@ -1698,6 +3948,502 @@
       "unreadable_assets": [],
       "missing_source_graphics_categories": [
         "pc_icon_shiny"
+      ]
+    },
+    {
+      "internal_name": "SPADASSIN",
+      "display_names": [
+        "Spadassin"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPADASSIN.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 11169,
+          "sha256": "91f0f2edb6f9db0b95ac0499691eb06705b0da123e3624d6eef428c51b1280bb",
+          "git_blob_sha": "394ad9e27fa7dc820e0a155f5820e3244c853fa0",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "SPAMTONNEO",
+      "display_names": [
+        "Spamton NEO"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPAMTONNEO.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 4651,
+          "sha256": "851a9395979319b927b33297d6ecd6cb3cd98ce092fcf427a36d5aa29a714a46",
+          "git_blob_sha": "df4d3d2a9a23b9a38fbb9d6c92f126a4aaf19fdd",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "SPIKEY",
+      "display_names": [
+        "Spikey"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPIKEY.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3599,
+          "sha256": "82a354979f2696116255eec56484b4099a20b14f01bbe1fc97c6ed5c7e9d6971",
+          "git_blob_sha": "f8e4d90278862026e0994ff26146cd940c2f0f2c",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "SPOOKY",
+      "display_names": [
+        "Spooky"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPOOKY.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 2885,
+          "sha256": "ebcd90ce7013c38e4fa4f4936f150668ab2db5deba18c32ee4b5fcc5063af8b1",
+          "git_blob_sha": "522a0af9f2f756ce665a30dca77f0f59cd763cf8",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "SUSIE",
+      "display_names": [
+        "Susie"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SUSIE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 2962,
+          "sha256": "a31e331d6c6d858de27dc98492a57736686a105b45d816c3f5067efb25a48e19",
+          "git_blob_sha": "34fb9df03a8f4357faa82120a10077ee3e98765e",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "SWORDY",
+      "display_names": [
+        "Swordy"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SWORDY.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3259,
+          "sha256": "c6bb967a800a7dcfb7c9b4e1ef959b6eb130082dc636fdf929ba61f7830763c4",
+          "git_blob_sha": "32bf1c59e602d747051b5f4a6d5593fc856c9abb",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "TARENTULE",
+      "display_names": [
+        "Tarentule"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/TARENTULE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 6997,
+          "sha256": "088d609c342d5a4a6dfee69d80e5b65e7f62563a1d38b77bfc660d806bde85fa",
+          "git_blob_sha": "2efdcba8a47e658da297eb2411ea400541427e5f",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "THOUSANDRAGON",
+      "display_names": [
+        "Dragancient"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/THOUSANDRAGON.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 14815,
+          "sha256": "177d7543b6929892f93417714d1ab61471097f7e72d71c0c8116b1866ead2f97",
+          "git_blob_sha": "a7c44b6843dcf1d198509be4960ff91ac75a2b73",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "TRUMPY",
+      "display_names": [
+        "Trumpy"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/TRUMPY.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 3143,
+          "sha256": "96f9115bbf52d3a944a19bdedf724097964005bc19a0bb25762b721d193ed1f8",
+          "git_blob_sha": "c0531eaa6b72e8f502a6b41e6f5f7aeaaa7a7950",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "ULTIMATE",
+      "display_names": [
+        "Dragon Ultime"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ULTIMATE.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 7539,
+          "sha256": "18ab7fa80695d2b38df468f481c42755e02e15e45c3fcb80d66b07fb12cde155",
+          "git_blob_sha": "e6d47a9faecb6a8b225c9c4a5274e40dd4282196",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "WILLIAM",
+      "display_names": [
+        "William"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 2,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/Characters/William.png",
+          "category": "character_sprite",
+          "exists": true,
+          "bytes": 2167,
+          "sha256": "78d851dcb7f6a42a67f822d645d0e9a48788284929b3396f08167baf8310406c",
+          "git_blob_sha": "2020e057c042603c7da121d8fabdd4caab4c05b4",
+          "readable": true,
+          "format": "PNG",
+          "width": 128,
+          "height": 192,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        },
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/WILLIAM.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 9481,
+          "sha256": "97e197bdc3b77e026b89a239792b2b6637eddde8099449d6d29f717b69d9c3a6",
+          "git_blob_sha": "b2a83f4267ef81473b5cb65ccddedc862ab8151c",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "ZERA",
+      "display_names": [
+        "Zera"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ZERA.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 7322,
+          "sha256": "6eb709799d35bfc59a72c45dd10444dd81df3fdcb078e9caba42126760a93f27",
+          "git_blob_sha": "89fba3f33c043c95e47069bf3cbc711846f30c7d",
+          "readable": true,
+          "format": "PNG",
+          "width": 96,
+          "height": 96,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
+      ]
+    },
+    {
+      "internal_name": "ZOLGA",
+      "display_names": [
+        "Zolga"
+      ],
+      "categories": [
+        "Big Horn"
+      ],
+      "asset_count": 1,
+      "assets": [
+        {
+          "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ZOLGA.png",
+          "category": "battle_front_normal",
+          "exists": true,
+          "bytes": 13540,
+          "sha256": "0ffdca5a739f16ba9449582620d89f07a2bda78f898b02f9d5d125d25650a793",
+          "git_blob_sha": "c9b13c210931920a75ef040cf66b3f3d136012e0",
+          "readable": true,
+          "format": "PNG",
+          "width": 100,
+          "height": 100,
+          "mode": "RGBA",
+          "frames": 1,
+          "has_alpha": true
+        }
+      ],
+      "unreadable_assets": [],
+      "missing_source_graphics_categories": [
+        "battle_back_normal",
+        "battle_front_shiny",
+        "battle_back_shiny",
+        "pc_icon_normal",
+        "pc_icon_shiny",
+        "overworld_normal",
+        "overworld_shiny"
       ]
     }
   ],
@@ -2048,6 +4794,36 @@
       "has_alpha": true
     },
     {
+      "path": "assets/reunion-dx/library/Graphics/Characters/William.png",
+      "category": "character_sprite",
+      "exists": true,
+      "bytes": 2167,
+      "sha256": "78d851dcb7f6a42a67f822d645d0e9a48788284929b3396f08167baf8310406c",
+      "git_blob_sha": "2020e057c042603c7da121d8fabdd4caab4c05b4",
+      "readable": true,
+      "format": "PNG",
+      "width": 128,
+      "height": 192,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/ARSENE.png",
+      "category": "battle_back_normal",
+      "exists": true,
+      "bytes": 4104,
+      "sha256": "dbf89f4f29b54b9473efcac69f77d61af67d33a0318e1b237a45d3ba714f8134",
+      "git_blob_sha": "08c88fde857ae13d8cf5dad49f7446847a0e6be1",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
       "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/CRETEVELOCE.png",
       "category": "battle_back_normal",
       "exists": true,
@@ -2138,6 +4914,21 @@
       "has_alpha": true
     },
     {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/GRAVELER_LEADER.png",
+      "category": "battle_back_normal",
+      "exists": true,
+      "bytes": 779,
+      "sha256": "92498a2bccee39536d4c22828770181a33d4551df0045855014ef069e46a9766",
+      "git_blob_sha": "cc2ba981a2bbeb847fea4f5c49c14fa22a9149d3",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "P",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
       "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/IRONASSAULT.png",
       "category": "battle_back_normal",
       "exists": true,
@@ -2177,6 +4968,21 @@
       "readable": true,
       "format": "PNG",
       "width": 1728,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Back/MEGAMAN.png",
+      "category": "battle_back_normal",
+      "exists": true,
+      "bytes": 5912,
+      "sha256": "c62d19ec527d1a43ac3ae348864e84a624bdaaca017f7133b151700939789a28",
+      "git_blob_sha": "4abefa1d4f8bc3b644d9f41b61b79320499da238",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
       "height": 96,
       "mode": "RGBA",
       "frames": 1,
@@ -2378,6 +5184,201 @@
       "has_alpha": true
     },
     {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/AGATHION.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 4911,
+      "sha256": "a55e7ad85bbc40f2169eb7378a0777376fdfb05a533867c7c8c7c6c575059863",
+      "git_blob_sha": "aa94413eaf037c5cdf72ad12f1220a3a74dc107a",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/AGIDO.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 14582,
+      "sha256": "e67d1b3227dc1fd5f5af7ce2a38fd3d2f430b319c9f1b4225dbd59db5e59e5b5",
+      "git_blob_sha": "cadbf273c2c03988a867697bdc263360b2e33feb",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ANDRAS.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 8161,
+      "sha256": "3c5fddb80f5a05c5f377e66f97f747c29b2fb6ed9900a32899f549315edfee2b",
+      "git_blob_sha": "60a7f21494169ec3b53d970be821baf358547bda",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ARCHANGE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 11961,
+      "sha256": "999280fcce0f42a2c4f9e81dcda6706135c9ffd0084f116b61ee5d020318966c",
+      "git_blob_sha": "cafdd4924bcbd3e3ce45e6737f10748a111581f7",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BASS.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3201,
+      "sha256": "ded104474c1da6183719e530b38b809ba531cc282e3e68a37c08f8bd0be8f3d8",
+      "git_blob_sha": "10c86c2dcd228dd5a2dc692bf7d2036b27dbbe2b",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BATTY.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 5737,
+      "sha256": "2f4727a7aa59b537332e3032546ad2496a83cfb00f59db9422116322da34acc8",
+      "git_blob_sha": "db5362acd0e4a28720dae9c363d4e639768be226",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BERITH.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 9628,
+      "sha256": "c2359ec91fe9977c7973927f24c58b6d77e8ff7f8a4a5f35e9ab1f643c6e250d",
+      "git_blob_sha": "f345780615373094841c04acf2e878dbd5d34869",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BICORN.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 9789,
+      "sha256": "42a26a12ed6593442598eaed72beae764da422742e3883478fed1b2654d38f8b",
+      "git_blob_sha": "1400f8414a278022d1cd8817d5786e3a5cfa9519",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BIGBRUTE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 4214,
+      "sha256": "0853f3f1ab3a9fa491af5b40751d647f200217ebd70beafdc13174711769c3b4",
+      "git_blob_sha": "70d2ebc1aa49967465c99c7869ffbe3c1cbdaadf",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BILLY.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3354,
+      "sha256": "6869e3cee9238311a2dc44f987adfc5e3ea7489e0d5ee0e4920295175dba726c",
+      "git_blob_sha": "488a16548a3a359337e904e5ed2cde6001fbb8fb",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BLINDSECT.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 11176,
+      "sha256": "8ad0ff743a00a10d36ad0efb6efcf9805cda508cf554ba0bd5de7f77b28a8182",
+      "git_blob_sha": "a47a2c23b48080847914411b94d08762cc285232",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BLOK.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 6256,
+      "sha256": "641dd9032d4a18c747829e49df6bb81f44a729318a685cf79c0f6f5a14192f69",
+      "git_blob_sha": "4983c1f527c8f455dd39af837c131277ae135c73",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BLUEYES.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 17089,
+      "sha256": "2550b7bdea4e7560d5578a1481d8103e7ffb4e9690c80ed33cc1e96373681a95",
+      "git_blob_sha": "d194ef99c5fbc83fea6b5a2169f72c52025f90aa",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
       "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/BOBINEDEFER.png",
       "category": "battle_front_normal",
       "exists": true,
@@ -2388,6 +5389,21 @@
       "format": "PNG",
       "width": 1296,
       "height": 48,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/CAVENRAGE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 16153,
+      "sha256": "d8c8704607832ff3dc5eaa90944e09bbfda05654d74b32fb9fe62280dada84dd",
+      "git_blob_sha": "e3ad168eed9e56711a59627fb72c90f32d33d856",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
       "mode": "RGBA",
       "frames": 1,
       "has_alpha": true
@@ -2498,6 +5514,21 @@
       "has_alpha": true
     },
     {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DASH.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 2865,
+      "sha256": "c59c65ad067ae23ffbd89bf898e99de232869fbb6094b7821b2d7f839336886d",
+      "git_blob_sha": "2dc0ecbe233238654632af26e0f81ef6cad1fabc",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
       "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DENTDEFER.png",
       "category": "battle_front_normal",
       "exists": true,
@@ -2507,6 +5538,36 @@
       "readable": true,
       "format": "PNG",
       "width": 2016,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DEVILER.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3713,
+      "sha256": "6fe1e974de95240094e3416fe835d932925c9e1b430c33e7358b1bec70980cf5",
+      "git_blob_sha": "181243f7e76ade81a77394085e14013eaa7032f2",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/DIALGAA.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 27196,
+      "sha256": "5d30845be314ae885e4c80971b40b5a7d66947c5cfe8149521070ba6ddbfed9e",
+      "git_blob_sha": "76ca6c734d8da792cc06b1284110ab5bf35ff376",
+      "readable": true,
+      "format": "PNG",
+      "width": 1728,
       "height": 96,
       "mode": "RGBA",
       "frames": 1,
@@ -2523,6 +5584,51 @@
       "format": "PNG",
       "width": 1728,
       "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ELECMAN.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3734,
+      "sha256": "b85d0c2c49ecc20988fdf05abf0071f5706887b9bb4b91d68aa188c688c7820c",
+      "git_blob_sha": "57b597ac3b36b63d2a89fd4b33ab49105a68f2ae",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ELEMPEROR.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3085,
+      "sha256": "af1ed784ad2817e5c3d8f7b9098a13c1474f05b110cbbda2f5749c587d18897e",
+      "git_blob_sha": "98c5b5978d4b9d62b034e22f4e3574bf1473c27c",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ELIGOR.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 12741,
+      "sha256": "0bd637f37cfdccd0f9a0c2abb7cfd86de8ca8a8ed5816882b0b06aab81ad166a",
+      "git_blob_sha": "7fe1cba2fc2b9f21b032c94e5c3b0e7f0ffb01db",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
       "mode": "RGBA",
       "frames": 1,
       "has_alpha": true
@@ -2558,6 +5664,36 @@
       "has_alpha": true
     },
     {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FIREMAN.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3495,
+      "sha256": "17571b395928520cf58f75a00995ef3a6cd580c79bcb43317c37fcd980adcf60",
+      "git_blob_sha": "802d6be07feb0bcc268f8ee1e3d06891d45acef9",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FLASHMAN.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3813,
+      "sha256": "3e9a2156d7f14498692057529f931030fc76b36bafe408ed95ff375f7d01e763",
+      "git_blob_sha": "3f3c4359fe6df03690a8b9577109c62f2e92e9c4",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
       "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FORGE.png",
       "category": "battle_front_normal",
       "exists": true,
@@ -2567,6 +5703,51 @@
       "readable": true,
       "format": "PNG",
       "width": 1728,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/FROLION.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 6289,
+      "sha256": "fbeb560d277d5738a7854a7689e12a292192bd4f443904a8ea683243a32c7ebe",
+      "git_blob_sha": "13552ff33cf6809fe849c91282f198ab6741239e",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GAIAA.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 13252,
+      "sha256": "5f69212d723e040a66f2d4b4e32f6af97adafb2509eb33d326275fce2182fcbb",
+      "git_blob_sha": "4e3a14554d1e90330a013bf2765c9eb7ca78ce39",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GEANROC.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 23573,
+      "sha256": "a48628542436a88dad07c49d0ef4c2b8566d910fdf4208f1c5b620d22f703434",
+      "git_blob_sha": "13e6907f4f3a96e31818e5190bee6ac867e2e561",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
       "height": 96,
       "mode": "RGBA",
       "frames": 1,
@@ -2583,6 +5764,96 @@
       "format": "PNG",
       "width": 1728,
       "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GRAVELER_LEADER.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 918,
+      "sha256": "a4be909a3896fa298ffb094262b0fe36852679fd017d620a4356754f86ac16fd",
+      "git_blob_sha": "24386f2ab39fe0f02b6fda20243586bbc805c4c5",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "P",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/GREGAR.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 15877,
+      "sha256": "142523cbd93a5b11027cdc4b951e4baa17cdca762b599ee46a6db59dd8608915",
+      "git_blob_sha": "443d0f354478cd696f54e09b2cc24f30fbe5b51a",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/HARPIE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 5998,
+      "sha256": "9e6beb496bc0320a0c8729cee517b4a5539788eed4e7b35266f15d2bc547c6f5",
+      "git_blob_sha": "183198c6791841fdbf83fb8a6a1ec45a9dab0d3b",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/HATHY.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 2834,
+      "sha256": "5ca38946e7419b77b735c8f77223f77e575b519c12dc3462592e43992c18cd83",
+      "git_blob_sha": "b78eb0fdacb853070b8f158b90c4c71324d8cd46",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/HEELNAVI.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3795,
+      "sha256": "aab9422a31e1727027f9caf48cf362b98e60002b3804e51746da483ccbc41a71",
+      "git_blob_sha": "09a6139dde320fc9396a3dfc5e115a8386fbd938",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/INCUBUS.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 10338,
+      "sha256": "f36582af4dc853f9b9c99d71f3979440771730f478764a5535c6666acd2ded5c",
+      "git_blob_sha": "a09555c975293eb470ffe0642e00b833788cd4b0",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
       "mode": "RGBA",
       "frames": 1,
       "has_alpha": true
@@ -2633,6 +5904,291 @@
       "has_alpha": true
     },
     {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/JIGSAWRY.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 2662,
+      "sha256": "2192c00b01cec049b2f9f3a2e938f2ccc96d47839f4d0c383ddf02fd588fb482",
+      "git_blob_sha": "46dd15827f9fd249b370ef1342264cfcf7324090",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KAMOSHIDA.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 19542,
+      "sha256": "3c04260f72446da14b7afa050f28c10c179e4d07aa8f9fd8c1d0dac52947411c",
+      "git_blob_sha": "15d98baa5d40d3cc6f8f951cb214f195ddf22db1",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KANKRELAT.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 5202,
+      "sha256": "2272c3d13c448369e098551733346023a73b4aaa631b70d954678bddf93a726b",
+      "git_blob_sha": "6c09277e1429eb6f8a6f9669e4a53f3e146c25ea",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KELDO.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 14998,
+      "sha256": "085faf03ab55711c13e3e659f5e2a7624108248ea3c956faac6ce572ea6dd1c9",
+      "git_blob_sha": "1a1e8dd404d33588cd049451d089ec4afd3324ac",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KILLPLANT.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3418,
+      "sha256": "080cbfad330df78cf257f91967eed47aaa9f291f6f5512ba867ca3990d9df8a3",
+      "git_blob_sha": "1e1bafe52a2f371c9d2d652f68723e44d5d545e5",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KRABE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 7171,
+      "sha256": "7c901ba84c2ee845123df894eedff5014f0c9d55a255d11b92fdee492bd8bdf0",
+      "git_blob_sha": "6537edebd90ad1b26e115fb2b47b514df331bace",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/KRIS.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 2947,
+      "sha256": "5ab465e8d43d72875aa50cc7efe5a9e8f10e98c8363ea0514e5d00f7464527ba",
+      "git_blob_sha": "0ce537a089bbeecd5ea8ac25455970c795c8b3f0",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/LADJINN.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 9580,
+      "sha256": "f364a094618bb649c49a520ac27d241e1c853569fc4ae0f4d5999a9b19506ac8",
+      "git_blob_sha": "f03df894c8decaabb1197f71ee81140e88c55e7a",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/LANCER.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3081,
+      "sha256": "ba566d3c367545bc641ab64a93b8c471d898c63565522243df1bab4d93c4fce2",
+      "git_blob_sha": "0b9d3613fb4987af86431d4834f5d9c439224371",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/LUSTRIER.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 8245,
+      "sha256": "4c906ed36dfa177c1ebbdd2e4b710cf0c1e3685095dafadba0688525a012105e",
+      "git_blob_sha": "5a9c8551a839c7ab9d304953daff525fdc558304",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MAGECHAOS.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 11622,
+      "sha256": "684c119fc55de8efa6e8514f1a5feebb7adb972cd09da375eb6e3425ee288f3a",
+      "git_blob_sha": "38a4306f1f2fdfc06a8efce5fd078e0b128422b1",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MAGEOMBRE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 10542,
+      "sha256": "14829f99043fb176015d7a893a962dc133cda552b6c40c6f59a5f9baa2c28c68",
+      "git_blob_sha": "ec42b2987b7a43b3602fd9a6371cadc2f1735ed3",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MANDRAKE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 11214,
+      "sha256": "92fc940b9c9e1a482583ec885adf6dad1fc7b41ef07e957df64b1bdd4d823b99",
+      "git_blob_sha": "a4486a2744fead2f63fd6fe8c0a2e986d7dab71a",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/MAUDRAGON.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 10262,
+      "sha256": "a1f2aa745b595d84b9625909429e6cbef9f6e04f1538e8b984d707c1caa3e923",
+      "git_blob_sha": "efcb57b4394bc936382161ead00b6f86ddadf11a",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/METTAUR.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 2666,
+      "sha256": "2fe89e7ef65701827ff0e6e3de4ed0232741f9dfa7039cf7d45f164c11221d76",
+      "git_blob_sha": "bb4cb4b224160c865071ed7c2e593ab46ca61de6",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OBELISK.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 21571,
+      "sha256": "17cf33ca915f89cf334cd7b73f713cb552c6037d5e069f00f6f7d1e5e6491dbf",
+      "git_blob_sha": "b520bde04747ed959fca92f15035153a6870d648",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OMBRETTE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 5716,
+      "sha256": "79ab6b64f47a84f4887b0495887ef5a3b4fb1ab3be5e4ef49d464f8e1b1d3437",
+      "git_blob_sha": "12f5aa8fe844d4072c148b9f02b54ca9c80c1781",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/OSIRIS.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 9407,
+      "sha256": "a53af9b6b8f9ccd9fdba558e818212ea821780b84d6f8a1cd77ee2498b1cbee6",
+      "git_blob_sha": "9037f2cd73caf06cb6468fa2e08af9c006c76fed",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PALADIN.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 7108,
+      "sha256": "2dc4f1fd8e4e746931b700289744a1609d35bc3116e9aaca45a315f24835d6c0",
+      "git_blob_sha": "90cd9faf88f80cea9fbc3e38ef6231077df0c1c0",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
       "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PLASMADEFER.png",
       "category": "battle_front_normal",
       "exists": true,
@@ -2642,6 +6198,36 @@
       "readable": true,
       "format": "PNG",
       "width": 1728,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/PYROJACK.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 8875,
+      "sha256": "570be3f394afbd73c130054fc812623690df5c488961cbc953413d78211e9a53",
+      "git_blob_sha": "2e659305bd168c951c6c91fe315cf106f3b60a29",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/REDEYES.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 13522,
+      "sha256": "8b6cf76f0549ebea9cfd9cfa4079172033564167f8559686bc3159a777b259ba",
+      "git_blob_sha": "3651131de1a7cd10781a336c350fecac6a0c9053",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
       "height": 96,
       "mode": "RGBA",
       "frames": 1,
@@ -2663,6 +6249,21 @@
       "has_alpha": true
     },
     {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RENONCE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 12682,
+      "sha256": "1c654b47cc35b5538e4fa62f409c1dac0f998dabc14680242deaf3a104a2add0",
+      "git_blob_sha": "2abdaa2a40bdbe87f2139541bb45dd0e5a1d40a3",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
       "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RONGEFUREUR.png",
       "category": "battle_front_normal",
       "exists": true,
@@ -2678,6 +6279,81 @@
       "has_alpha": true
     },
     {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/RUDINN.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 2750,
+      "sha256": "947fc45a3aaf15f028b2b0257520d43ee336ed76d5cb1f1511afb0f891aab054",
+      "git_blob_sha": "4950d42b81d07eaf7ac0225b44d493558188319f",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SCUTTLEST.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3320,
+      "sha256": "4f9f2b554906de5881d5c87a15431c0b5d3ac615b2af11b4845b2e67759249af",
+      "git_blob_sha": "e676b4d6c45274d1de5c4e5544b1b3b4b66235df",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SEIRARYU.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 10839,
+      "sha256": "8ba3f254391892bd4d28ff7f35046d9d5b4fb0ccf9176aee50b30ca64bd29a19",
+      "git_blob_sha": "345407138a99a67dc1c83992ae68754d7e0f06ad",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SHADEMAN.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3843,
+      "sha256": "f558a09713098f69699f554f1e73f345308aca91d3f2d72eb261f39342554d6b",
+      "git_blob_sha": "690c2069e02de3500a5263f7a7524d0cddd11045",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SILKY.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 10415,
+      "sha256": "bc2c6b66d8e9c2644151e645ea27c0b44c7bfa2bf5f37ce7e99c3dbe8f29d960",
+      "git_blob_sha": "c84275bf60ed65f4db3c74e61734cea1aa3fa1ca",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
       "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SOUFFLEMIRACLE.png",
       "category": "battle_front_normal",
       "exists": true,
@@ -2688,6 +6364,201 @@
       "format": "PNG",
       "width": 1728,
       "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPADASSIN.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 11169,
+      "sha256": "91f0f2edb6f9db0b95ac0499691eb06705b0da123e3624d6eef428c51b1280bb",
+      "git_blob_sha": "394ad9e27fa7dc820e0a155f5820e3244c853fa0",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPAMTONNEO.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 4651,
+      "sha256": "851a9395979319b927b33297d6ecd6cb3cd98ce092fcf427a36d5aa29a714a46",
+      "git_blob_sha": "df4d3d2a9a23b9a38fbb9d6c92f126a4aaf19fdd",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPIKEY.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3599,
+      "sha256": "82a354979f2696116255eec56484b4099a20b14f01bbe1fc97c6ed5c7e9d6971",
+      "git_blob_sha": "f8e4d90278862026e0994ff26146cd940c2f0f2c",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SPOOKY.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 2885,
+      "sha256": "ebcd90ce7013c38e4fa4f4936f150668ab2db5deba18c32ee4b5fcc5063af8b1",
+      "git_blob_sha": "522a0af9f2f756ce665a30dca77f0f59cd763cf8",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SUSIE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 2962,
+      "sha256": "a31e331d6c6d858de27dc98492a57736686a105b45d816c3f5067efb25a48e19",
+      "git_blob_sha": "34fb9df03a8f4357faa82120a10077ee3e98765e",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/SWORDY.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3259,
+      "sha256": "c6bb967a800a7dcfb7c9b4e1ef959b6eb130082dc636fdf929ba61f7830763c4",
+      "git_blob_sha": "32bf1c59e602d747051b5f4a6d5593fc856c9abb",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/TARENTULE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 6997,
+      "sha256": "088d609c342d5a4a6dfee69d80e5b65e7f62563a1d38b77bfc660d806bde85fa",
+      "git_blob_sha": "2efdcba8a47e658da297eb2411ea400541427e5f",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/THOUSANDRAGON.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 14815,
+      "sha256": "177d7543b6929892f93417714d1ab61471097f7e72d71c0c8116b1866ead2f97",
+      "git_blob_sha": "a7c44b6843dcf1d198509be4960ff91ac75a2b73",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/TRUMPY.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 3143,
+      "sha256": "96f9115bbf52d3a944a19bdedf724097964005bc19a0bb25762b721d193ed1f8",
+      "git_blob_sha": "c0531eaa6b72e8f502a6b41e6f5f7aeaaa7a7950",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ULTIMATE.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 7539,
+      "sha256": "18ab7fa80695d2b38df468f481c42755e02e15e45c3fcb80d66b07fb12cde155",
+      "git_blob_sha": "e6d47a9faecb6a8b225c9c4a5274e40dd4282196",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/WILLIAM.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 9481,
+      "sha256": "97e197bdc3b77e026b89a239792b2b6637eddde8099449d6d29f717b69d9c3a6",
+      "git_blob_sha": "b2a83f4267ef81473b5cb65ccddedc862ab8151c",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ZERA.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 7322,
+      "sha256": "6eb709799d35bfc59a72c45dd10444dd81df3fdcb078e9caba42126760a93f27",
+      "git_blob_sha": "89fba3f33c043c95e47069bf3cbc711846f30c7d",
+      "readable": true,
+      "format": "PNG",
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/EBDX/Battlers/Front/ZOLGA.png",
+      "category": "battle_front_normal",
+      "exists": true,
+      "bytes": 13540,
+      "sha256": "0ffdca5a739f16ba9449582620d89f07a2bda78f898b02f9d5d125d25650a793",
+      "git_blob_sha": "c9b13c210931920a75ef040cf66b3f3d136012e0",
+      "readable": true,
+      "format": "PNG",
+      "width": 100,
+      "height": 100,
       "mode": "RGBA",
       "frames": 1,
       "has_alpha": true
@@ -2838,6 +6709,21 @@
       "format": "PNG",
       "width": 1728,
       "height": 96,
+      "mode": "RGBA",
+      "frames": 1,
+      "has_alpha": true
+    },
+    {
+      "path": "assets/reunion-dx/library/Graphics/Pictures/Megaman.png",
+      "category": "other",
+      "exists": true,
+      "bytes": 78999,
+      "sha256": "7b8851063fcadb0fae2b2e04ac47ba82083a4cac146cf9c3396dd1821ff43006",
+      "git_blob_sha": "2f0f1e052135ecf7292e550991a0c3b39681833c",
+      "readable": true,
+      "format": "PNG",
+      "width": 400,
+      "height": 384,
       "mode": "RGBA",
       "frames": 1,
       "has_alpha": true
