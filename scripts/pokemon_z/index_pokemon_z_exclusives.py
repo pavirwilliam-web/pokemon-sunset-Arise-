@@ -13,6 +13,7 @@ LIBRARY_BATTLERS = ROOT / "bibliotheque/01_POKEMON/fichiers/pokemon-z/battlers"
 ICONS = ROOT / "assets/pokemon-z/items/Icons"
 FOOTPRINTS = ICONS / "Footprints"
 LIBRARY_ICONS = ROOT / "bibliotheque/01_POKEMON/fichiers/pokemon-z/icons"
+LIBRARY_FOOTPRINTS = LIBRARY_ICONS / "Footprints"
 ICON_MANIFEST = ROOT / "bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
 FORM_VARIANT_REPORT = ROOT / "bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json"
 OUT = ROOT / "bibliotheque/01_POKEMON"
@@ -159,6 +160,18 @@ for entry in custom:
             "library_copy_status": "matching"
         })
     footprint_path = FOOTPRINTS / f"footprint{sid:03d}.png"
+    footprint_library_path = LIBRARY_FOOTPRINTS / footprint_path.name
+    footprint_library_copy_status = "missing"
+    if footprint_path.is_file():
+        LIBRARY_FOOTPRINTS.mkdir(parents=True, exist_ok=True)
+        footprint_hash = sha256(footprint_path)
+        if footprint_library_path.exists() and sha256(footprint_library_path) != footprint_hash:
+            raise SystemExit(f"Refusing to overwrite mismatched Pokémon Z footprint: {footprint_library_path}")
+        if not footprint_library_path.exists():
+            shutil.copy2(footprint_path, footprint_library_path)
+        if sha256(footprint_library_path) != footprint_hash:
+            raise SystemExit(f"Footprint copy verification failed: {footprint_library_path}")
+        footprint_library_copy_status = "matching"
     follower_roots = [ROOT / "assets/pokemon-z", ROOT / "assets/reunion-dx/library/Graphics/Characters"]
     follower_files = []
     for follower_root in follower_roots:
@@ -205,6 +218,8 @@ for entry in custom:
         "pc_icon_coverage": {"normal": bool(icon_normal), "shiny": bool(icon_shiny)},
         "pc_icon_library_copy_status": "matching" if len(icon_files) == len([x for x in icon_manifest_rows if x["pokemon_z_id"] == sid]) else "missing_or_mismatch",
         "footprint_file": footprint_path.as_posix() if footprint_path.is_file() else None,
+        "footprint_library_file": footprint_library_path.as_posix() if footprint_path.is_file() else None,
+        "footprint_library_copy_status": footprint_library_copy_status,
         "overworld_follower_files": [p.as_posix() for p in follower_files],
         "overworld_character_candidates": overworld_candidates_by_id.get(sid, []),
         "pbs_data": fields,
