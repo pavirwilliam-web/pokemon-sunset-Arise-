@@ -280,3 +280,52 @@ Les deux restent des sources à dépouiller élément par élément, sans les at
 
 ### Conséquence
 Les noms de fichiers tels que `aqua_cave`, `flare_cave`, `helio_cave` et `magma_cave` ne sont pas fiables pour déduire leur contenu. Les classements précédents fondés uniquement sur ces noms sont remplacés par les résultats de l'inspection visuelle ci-dessus.
+
+
+## Contrôle complémentaire des autotiles Re:Union DX
+
+Comparaison exacte des noms de fichiers du dossier GitHub `assets/reunion-dx/library/Graphics/Autotiles/` avec les entrées `Graphics/Autotiles/` du fichier `REUNION_DX_IMPORT_INDEX.csv` :
+
+- Dossier source actuel : **213 fichiers**.
+- Index CSV initial : **195 entrées**.
+- Entrées CSV absentes du dossier source : **0**.
+- Fichiers présents dans le dossier source mais absents de l'index CSV : **18**.
+- Total réconcilié : **195 + 18 = 213 fichiers**.
+
+Les 18 fichiers complémentaires sont tracés dans `bibliotheque/04_TILESETS/REUNION_DX_AUTOTILES_COMPLEMENT_18_FICHIERS.csv`, avec leur taille, leur chemin et leur Git blob SHA. Le Git blob SHA est un identifiant Git, pas un SHA-256 de contenu. Ces 18 fichiers n'ont donc pas été déclarés comme ayant un SHA-256 vérifié.
+
+Les 18 fichiers se répartissent visiblement par nom en :
+- 14 ressources mer/océan GSC (variantes jour/nuit, rochers, supports de pont et cascade nocturne) ;
+- 1 eau de Sootopolis ;
+- 3 sols animés d'équipes (Flare, Plasma et Anime).
+
+**Conclusion :** l'écart 195/213 est expliqué intégralement. L'index initial ne contenait pas 18 fichiers pourtant présents dans la bibliothèque source. Aucun fichier obsolète n'a été détecté dans les 195 entrées existantes. La collection Autotiles source compte bien 213 fichiers au moment de ce contrôle.
+
+## Contrôle visuel des familles de grottes
+
+La famille `grottes_1.png` à `grottes_7.png` a été inspectée visuellement :
+- `grottes_1` : grotte rocheuse générique, avec eau souterraine, entrée, rochers, échelles/passerelles, panneaux, toiles et cristaux.
+- `grottes_2` : variante glacée bleue.
+- `grottes_3` : variante violette/rosée.
+- `grottes_4` : variante terre/brun.
+- `grottes_5` : variante sombre/organique.
+- `grottes_6` : variante ocre/jaune et verdâtre.
+- `grottes_7` : planche composite reprenant des éléments des autres planches, avec grandes zones de fond/dégradés ; ne pas la compter comme une collection totalement indépendante.
+
+La catégorie documentaire `environnements/grottes/` a été créée comme réserve transversale. Elle n'ajoute pas un nouveau biome au jeu. Les cavernes peuvent être rattachées ultérieurement à la montagne, au désert, à la neige ou à d'autres régions selon les besoins du scénario.
+
+## Catégories de réserve consolidées
+
+En plus des cinq biomes retenus, l'audit recense désormais explicitement :
+- aquatique / sous-marin ;
+- côtier / plage ;
+- marais ;
+- tempéré / forêt générique ;
+- grottes / cavernes (transversal) ;
+- volcanique / lave (ressources autotiles à distinguer des faux positifs de noms de tilesets) ;
+- forêt sombre / hantée ;
+- cristallin / météoritique ;
+- céleste / nuages et structures aériennes ;
+- technologique / intérieurs et installations.
+
+Ces thèmes sont des catégories de bibliothèque et des possibilités futures, pas des décisions d'ajout au jeu. Leur intégration attendra la décision de conception et le scénario.
