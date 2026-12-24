@@ -1022,3 +1022,8 @@ Les cartes 121–130 ont été reliées à leurs tilesets. L'ID 8 (`ExteriorVera
 ### Extension des correspondances — cartes 131 à 150
 
 Les cartes 131–150 ont été lues individuellement et associées à leur tileset. Ce lot confirme notamment l'utilisation de l'ID 13 (`ExteriorPrimavera2.png`) sur les cartes 137–141 et 146–148, ainsi que l'ID 12 (`InteriorZ4.png`) sur les cartes 143–145 et 149–150. L'ID 8 (`ExteriorVerano3.png`) est également utilisé par la carte 133. Les IDs 12 et 13 ont été contrôlés dans `Tilesets.rxdata`. Le tableau détaillé et les noms source sont consignés dans `pokemon-z/ASSOCIATIONS_CARTES_TILESETS.md`.
+
+
+### Extension des correspondances — cartes 151 à 170
+
+Les cartes 151–170 ont toutes livré un champ `@tileset_id` interprétable. Le lot confirme l'emploi de `ExteriorPrimavera3.png` (ID 14) sur les cartes 152 et 160–163, et de l'atlas `Intro.png` (ID 15) sur les cartes 168 et 170. `ExteriorPrimavera2.png` (ID 13) apparaît notamment sur 155–157, 159, 166, 167 et 169 ; `ExteriorVerano.png` (ID 5) est utilisé sur la carte 165. Les noms et associations détaillés sont ajoutés au référentiel Pokémon Z.
