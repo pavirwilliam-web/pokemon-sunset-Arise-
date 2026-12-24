@@ -25,3 +25,11 @@ Les fichiers sources restent dans `assets/reunion-dx/library/Graphics/`. Ce doss
 
 ## Règle
 Les objets interactifs et icônes ne sont pas des décorations naturelles. Les rochers et cristaux peuvent être référencés depuis plusieurs environnements sans duplication. Les cristaux restent un thème supplémentaire non retenu comme biome actuel.
+
+## Végétation inspectée dans Characters
+- `Object tree 1.png` : petites formes feuillues vertes, génériques ; ne pas les déclarer tropicales sans contexte.
+- `Object tree 2.png` : conifères verts ; candidats montagne/tempéré, sans preuve de neige.
+- `Water-Tree.png`, `Water-Tree_transparent.png`, `Water-Tree (1).png` : arbre/îlot entouré d'eau, thème aquatique/littoral. Les trois fichiers sont distincts (tailles et Git blob SHA différents), même si leur motif général est proche.
+- Les 135 fichiers `berrytree*` constituent une famille de petites plantes à baies/cultures avec variantes de baies et états de croissance ; les traiter comme végétation cultivable polyvalente, pas comme 135 arbres décoratifs distincts.
+
+Le dossier `Graphics/Characters/` contient 4 230 fichiers au total dans l'arborescence actuelle, dont beaucoup de personnages et Pokémon. Le filtrage par mots-clés n'est qu'un repérage : les noms d'espèces Pokémon ou de personnages contenant des termes comme "tree", "rock", "grass" ne sont pas des objets décoratifs et ne doivent pas être ajoutés à cet inventaire.
