@@ -944,3 +944,15 @@ Voir l'index détaillé : `environnements/urbain/README.md`. Cette absence de co
 L'arborescence de la branche `main` confirme 27 atlas extérieurs dans `assets/pokemon-z/world/Tilesets/` : 5 printemps (`ExteriorPrimavera*`), 3 été (`ExteriorVerano*`), 3 automne (`ExteriorOtono*`), 4 hiver (`ExteriorInvierno*`), 5 Final (`ExteriorFinal1`, `ExteriorFinal1Aux`, `ExteriorFinal2`, `ExteriorFinal3`, `ExteriorFinal3Aux`) et 7 autres (`ExteriorEpilogo`, `ExteriorExtranjero`, `ExteriorRaro1-3`, `Intro`, `Prueba`). Les quatre atlas `Cueva*` et `Submarino.png` sont séparés de ce compte.
 
 Cet inventaire confirme les fichiers et leurs familles de noms, mais pas leur contenu précis. L'inspection visuelle détaillée des 27 planches n'a pas été possible dans cette passe faute d'accès aux images sous une forme exploitable pour agrandissement/cadrage. Aucune fonction de bâtiment (gare, hôtel, mairie, musée, laboratoire, phare) n'est nouvellement confirmée. Voir `environnements/urbain/README.md` pour la liste complète et l'ordre de contrôle proposé.
+
+
+## Première inspection visuelle des atlas extérieurs spéciaux Pokémon Z — 24/12/2026
+
+Inspection effective des images : `ExteriorFinal1.png`, `ExteriorFinal1Aux.png`, `ExteriorFinal2.png`, `ExteriorFinal3.png`, `ExteriorEpilogo.png`, `ExteriorExtranjero.png`, `ExteriorRaro1.png`, `ExteriorRaro2.png`, `ExteriorRaro3.png`, `Intro.png`, `Prueba.png` et `ExteriorPrimavera.png` (échantillon saisonnier).
+
+- `Prueba.png` montre plusieurs façades/maisons et petites structures en bois, des éléments de type boutique/étal, des objets de rue et des éléments ressemblant à des chariots, ainsi que végétation, sols et éléments aquatiques. Il s'agit d'une réserve de bâtiments génériques confirmée visuellement, mais aucun bâtiment public spécialisé n'est identifié avec certitude.
+- Les atlas Final et Extranjero sont des planches composites très hautes qui se recoupent fortement : objets extérieurs, végétation, sols et structures/variantes. Éviter de compter les répétitions comme modèles distincts sans comparaison pixel à pixel.
+- Epilogo et Raro ajoutent des éléments atypiques et effets spéciaux ; Raro2 contient notamment un motif lumineux violet de type zone/effet. Aucun ne prouve à lui seul un bâtiment fonctionnel.
+- Intro et l'échantillon Primavera reprennent une base de décor extérieur composite. Les autres saisons doivent encore être comparées.
+
+Bilan : façades et bâtiments génériques confirmés ; gare, hôtel, mairie, musée, laboratoire complet, centre de soins et phare non confirmés. Détails et limites dans `environnements/urbain/README.md`.
