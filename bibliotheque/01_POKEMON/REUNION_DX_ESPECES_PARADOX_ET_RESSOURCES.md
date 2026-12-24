@@ -1,0 +1,92 @@
+# Pokémon Re:Union DX — créations Paradoxe et couverture des ressources
+
+Date du contrôle : 24 décembre 2026
+
+## Sources inspectées
+
+- Données espèces : `assets/reunion-dx/data/source/species.dat` (données binaires Ruby Marshal, conservées intactes).
+- Métadonnées combat : `assets/reunion-dx/data/source/pokemon.ebdx` (données binaires EBDX, conservées intactes).
+- Sprites de combat : `assets/reunion-dx/library/Graphics/EBDX/Battlers/`.
+- Icônes PC/équipe : `assets/reunion-dx/library/Graphics/Pokemon/Icons/` et `Icons shiny/`.
+- Sprites de suivi/overworld : `assets/reunion-dx/library/Graphics/Characters/Followers/` et `Followers shiny/`.
+- Autres sprites de personnages : `assets/reunion-dx/library/Graphics/Characters/`.
+
+Les fichiers binaires sources ont été décodés en lecture seule pour relever les noms internes et catégories. Les originaux n'ont pas été modifiés.
+
+## Identification croisée des créations Paradoxe
+
+Deux champs indépendants ont été rapprochés :
+1. La catégorie Pokédex `Paradoxe` dans `species.dat`.
+2. La catégorie de combat `Battle Paradox Pokemon` dans `pokemon.ebdx`.
+
+La première source identifie 10 créations : `SOUFFLEMIRACLE`, `DANSEMIRAGE`, `REGNECROC`, `CROQUEVENIN`, `CRETEVELOCE`, `GENOMEDEFER`, `FORGE`, `FAUXDEFER`, `PLASMADEFER`, `IRONASSAULT`.
+
+La seconde source identifie 9 créations parmi les entrées de combat Paradoxe : `SOUFFLEMIRACLE`, `DANSEMIRAGE`, `REGNECROC`, `CROQUEVENIN`, `CRETEVELOCE`, `FORGE`, `FAUXDEFER`, `PLASMADEFER`, `IRONSNIPER`. Elle contient également les Paradoxes officiels, qui ne sont pas des créations originales de Re:Union DX et ne sont donc pas ajoutés une seconde fois au catalogue.
+
+**Union des deux sources : 11 créations Paradoxe candidates.** L'écart de classification doit être conservé : `GENOMEDEFER` et `IRONASSAULT` sont catégorisés « Paradoxe » dans `species.dat`, mais n'ont pas la catégorie de combat attendue repérée dans `pokemon.ebdx`. `IRONSNIPER`, à l'inverse, porte la catégorie « Dragon » dans `species.dat`, mais « Battle Paradox Pokemon » dans `pokemon.ebdx`.
+
+| Nom interne | Nom affiché dans les données | Classification constatée |
+|---|---|---|
+| `SOUFFLEMIRACLE` | Souffle Miracle | Paradoxe dans les deux sources |
+| `DANSEMIRAGE` | Danse Mirage | Paradoxe dans les deux sources |
+| `REGNECROC` | Règne Croc | Paradoxe dans les deux sources |
+| `CROQUEVENIN` | Faufile Dard | Paradoxe dans les deux sources |
+| `CRETEVELOCE` | Crête Véloce | Paradoxe dans les deux sources |
+| `GENOMEDEFER` | Génome-de-fer | Paradoxe dans species.dat uniquement |
+| `FORGE` | Forge-de-fer | Paradoxe dans les deux sources |
+| `FAUXDEFER` | Faux-de-fer | Paradoxe dans les deux sources |
+| `PLASMADEFER` | Plasma-de-fer | Paradoxe dans les deux sources |
+| `IRONASSAULT` | Assaut-de-fer | Paradoxe dans species.dat uniquement |
+| `IRONSNIPER` | Canon-de-fer | Catégorie combat Paradoxe uniquement |
+
+Les noms affichés sont repris des données source ; les accents et libellés ne sont pas normalisés dans les noms internes.
+
+## Matrice de présence des ressources
+
+Contrôle effectué sur les fichiers physiques du tree Git de `Graphics/`, sans se limiter aux noms annoncés dans un manifeste.
+
+| Création | Face normale | Dos normal | Face shiny | Dos shiny | Icône PC normale | Icône PC shiny | Suiveur normal | Suiveur shiny |
+|---|---|---|---|---|---|---|---|---|
+| Souffle Miracle | oui | oui | oui | oui | oui | non | oui | oui |
+| Danse Mirage | oui | oui | oui | oui | oui | non | oui | oui |
+| Règne Croc | oui | oui | oui | oui | oui | non | oui | oui |
+| Faufile Dard | oui | oui | oui | oui | oui | non | oui | oui |
+| Crête Véloce | oui | oui | oui | oui | oui | non | oui | oui |
+| Génome-de-fer | oui | oui | non | non | non | non | non | non |
+| Forge-de-fer | oui | oui | oui | oui | oui | non | oui | oui |
+| Faux-de-fer | oui | oui | oui | oui | oui | non | oui | oui |
+| Plasma-de-fer | oui | oui | oui | oui | oui | non | oui | oui |
+| Assaut-de-fer | oui | oui | non | non | non | non | non | non |
+| Canon-de-fer | oui | oui | oui | oui | oui | non | oui | oui |
+
+### Bilan physique exact
+
+- **40 sprites de combat** : 9 créations possèdent les quatre vues (face/dos normal + shiny) ; Génome-de-fer et Assaut-de-fer n'ont que face/dos normaux.
+- **9 icônes PC/équipe normales** présentes.
+- **0 icône PC/équipe shiny** trouvée pour les 11 créations.
+- **9 suiveurs normaux et 9 suiveurs shiny** présents.
+- **3 fichiers supplémentaires** sous `Graphics/Characters/` : Danse Mirage, Règne Croc et Faux-de-fer. Leur rôle exact dans les animations de déplacement reste à contrôler.
+- **Aucune empreinte Pokémon** identifiée pour ces 11 créations dans `Graphics/Pokemon/Footprints/`.
+- La présence d'un fichier de suiveur ne valide pas encore ses directions, ses frames, son animation, ses dimensions ni son rendu dans le moteur.
+
+## Ressources manquantes prioritaires
+
+1. Trouver ou produire les sprites shiny face/dos de Génome-de-fer et Assaut-de-fer.
+2. Trouver ou produire les icônes PC/équipe normales de ces deux mêmes créations.
+3. Trouver ou produire les 11 icônes PC/équipe shiny manquantes.
+4. Trouver ou produire les suiveurs normal/shiny de Génome-de-fer et Assaut-de-fer.
+5. Vérifier les dimensions, directions, frames et animations des 9 ensembles de suiveurs déjà présents.
+6. Déterminer si les empreintes sont requises et si une ressource existe hors du dossier inspecté.
+7. Décoder plus complètement les champs de forme/identifiant des données binaires avant d'attribuer des numéros de Pokédex ou de figer les relations d'évolution.
+
+## Autres créations originales repérées, hors classification Paradoxe
+
+Les données `species.dat` contiennent aussi des entrées personnalisées avec d'autres catégories, notamment `IRONFAREWELL`, `CLONEDEFER`, `COUVETERREUR`, `CROQUEVIE`, `ECHODEFER`, `BOBINEDEFER`, `CRACHETOXINE`, `RONGEFUREUR`, `DENTDEFER` et `EXPX24`. Elles ne sont pas mélangées aux 11 candidates Paradoxe dans cette matrice. Elles constituent un lot distinct à classifier et à auditer, ainsi que les autres entrées personnalisées/crossover du fichier.
+
+## Règle d'exclusion Gigamax
+
+Les formes Gigamax sont **exclues de Pokémon Sunset Arise**. Elles ne sont ni ajoutées au catalogue des formes candidates, ni comptées comme ressources à compléter. Les éventuels fichiers suffixés `_gmax` restent hors de la sélection du jeu.
+
+## État de validation
+
+Ce rapport établit la présence physique des fichiers et les classifications textuelles repérées dans les données sources. Il ne certifie pas encore la conformité visuelle, le bon fonctionnement en jeu, la complétude des animations, les évolutions, ni les autorisations de réutilisation. Les originaux Re:Union DX sont conservés sans modification.
