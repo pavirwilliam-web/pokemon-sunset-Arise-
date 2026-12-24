@@ -3739,3 +3739,89 @@ La source Run & Bun 1.07 prouve au moins que le risque résiduel est pris en com
 Pour Sunset Arise, l'exigence architecturale est un pipeline résiduel explicite et traçable, suivi d'une décision IA sur l'état stabilisé selon une politique séparée. **P1.11 ne peut pas être clôturée sur cette seule analyse documentaire.**
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur le filtre Protect / UNKNOWN sur le runtime résiduel ; Battle Planner = SECONDARY_IMPLEMENTATION / PARTIAL / INTERNAL_DOC_CODE_CONFLICT ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.72. Tranche 40 — K.-O. résiduels multiples et remplacements en combat double
+
+**Question :** lorsqu'un ou plusieurs Pokémon actifs sont mis K.-O. par les effets résiduels, comment le moteur identifie-t-il les emplacements à remplacer, demande-t-il plusieurs remplacements, les résout-il avant la reprise du combat et conserve-t-il le reste de la boucle ?
+
+### A. Run & Bun 1.07 — scoring résiduel et orchestration des remplacements
+
+- La preuve Run & Bun déjà transcrite en §11.44 et approfondie en §11.71 montre que certains choix défensifs (Protect / King's Shield) tiennent compte du risque de K.-O. provoqué par des effets persistants, notamment poison, brûlure, malédiction, Perish Song et Leech Seed.
+- Cette preuve porte sur une branche de scoring. Elle ne décrit pas l'ordonnancement des effets résiduels, le traitement de deux K.-O. dans des slots distincts, les remplacements simultanés des deux camps, ni l'ordre d'entrée des nouveaux Pokémon.
+- Les sources primaires Run & Bun 1.07 contrôlées ne permettent pas de confirmer si un combat double peut déclencher plusieurs remplacements dans une même phase résiduelle, si les choix de remplaçants sont évalués ensemble ou séquentiellement, ni si le premier entrant modifie l'évaluation du second.
+- **Statut Run & Bun : SOURCE_VERIFIED** pour l'anticipation de certains risques résiduels dans le scoring Protect ; **SOURCE SILENT / UNKNOWN** pour la procédure de remplacement multiple et la reprise de tour en doubles.
+
+### B. Battle Planner communautaire — limite structurelle mono-actif
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e :
+
+- applyEndOfTurnEffects(state, gen) itère uniquement sur p1 et p2, et ne lit que state[side].active. Il n'existe pas de boucle de slots actifs alliés/adverses dans ce helper.
+- Après les effets, continueTurnAfterActions lit deux booléens seulement (p1FaintedAfterEOT, p2FaintedAfterEOT), puis calcule needsP1Replacement et needsP2Replacement. Le flux n'identifie donc qu'un remplacement par camp.
+- completeTurn applique le remplacement P1, puis P2, avec performSwitch ; il crée ensuite un nouveau nœud et remet les choix d'action à null pour la décision suivante. Ce n'est pas une orchestration de plusieurs slots simultanément.
+- Le tour UI conserve les deux actions déjà sélectionnées, applique les effets de fin de tour après leur résolution, puis collecte les remplacements. Le modèle est mono-actif : il ne peut pas prouver l'ordre des remplacements ou la coordination d'un double K.-O. dans un vrai combat double.
+- Le helper est exposé par le wrapper UI et appelé dans continueTurnAfterActions. Les tests de logique contiennent des cas unitaires et scénarios de fin de tour, mais ils n'établissent pas un comportement multi-slot doubles. Le rapport de couverture épinglé affiche FNDA:0 pour applyEndOfTurnEffects ; cette donnée est à distinguer de la présence de tests source et ne prouve pas à elle seule leur exécution dans cette tranche.
+- Le README du même commit indique explicitement que le support doubles IA comporte de nombreux TODO et que le Battle Planner ne gère pas plusieurs effets de fin de tour importants. Ce dépôt est un modèle secondaire partiel, pas une preuve Run & Bun.
+
+**Statut : SECONDARY_IMPLEMENTATION / MONO_ACTIVE / NOT_A_DOUBLES_ORACLE.**
+
+### C. Pokémon Showdown Gen 9 — slots, faint queue et reprise de la boucle
+
+Révision indépendante épinglée : afbe26a9c78cc285ce394a07bd4b69607ef8b91b, notamment sim/battle.ts, sim/side.ts et sim/pokemon.ts.
+
+- La boucle insère une action residual à la fin de la file du tour. Cette action appelle fieldEvent('Residual'), qui collecte les handlers résiduels et les ordonne par leurs métadonnées d'événement.
+- Après chaque handler résiduel, le moteur appelle resolveFaints(). Pokemon.faint() place le Pokémon dans faintQueue, met ses PV à zéro et marque faintQueued ; la résolution de la file exécute les événements de K.-O., finalise l'état fainted et vérifie la fin du combat. Les K.-O. sont donc traités au fil des handlers, pas seulement comme un booléen final.
+- Après l'action résiduelle, runAction inspecte les flags de switch des Pokémon actifs. checkFainted() parcourt les slots actifs de chaque camp et pose switchFlag sur chaque Pokémon K.-O. si le camp peut encore remplacer.
+- En doubles, la requête de switch est un tableau forceSwitch : une valeur booléenne par emplacement actif. Deux slots K.-O. du même camp peuvent donc être signalés dans la même requête. Les deux camps peuvent également nécessiter un remplacement.
+- makeRequest('switch') suspend la boucle. Lorsque les choix requis sont reçus, commitChoices() insère les actions de remplacement avant les actions encore en attente, puis rappelle turnLoop(). Le tour n'est donc pas implicitement terminé au moment où un remplacement est demandé.
+- La boucle n'insère beforeTurn et residual que lorsque midTurn est faux. À la reprise après la requête de switch, midTurn reste vrai : le moteur reprend la file conservée au lieu de recommencer le tour et de rejouer les résiduels.
+- Une fois la file épuisée, endTurn() clôt le tour et midTurn repasse à faux. Effets résiduels, résolution des K.-O., requête de remplacement, effets d'entrée et clôture du tour sont des étapes séparées.
+- Cette mécanique décrit Showdown Gen 9. Elle ne prouve ni que Run & Bun utilise la même architecture, ni que son IA rescrore automatiquement ses actions après les remplacements.
+
+**Limite :** référence indépendante du moteur Gen 9, pas oracle Run & Bun et pas spécification runtime de Sunset Arise.
+
+### D. Comparaison
+
+| Question | Run & Bun 1.07 | Battle Planner secondaire | Showdown Gen 9 |
+|---|---|---|---|
+| Risque de K.-O. résiduel pris en compte | Oui, branche Protect | Résolution partielle | Moteur, pas politique IA |
+| Plusieurs slots actifs par camp | Combat double documenté, orchestration UNKNOWN | Non, un actif par camp | Oui |
+| Deux K.-O. résiduels sur le même camp | UNKNOWN | Non représentés | Plusieurs entrées dans forceSwitch[] |
+| K.-O. résiduels sur les deux camps | UNKNOWN | Deux booléens mono-actifs | Requêtes de switch pour chaque camp |
+| Résolution des K.-O. au cours du pipeline | UNKNOWN | Flags PV/hasFainted | Faint queue et resolveFaints() après chaque handler |
+| Suspension puis reprise du tour | UNKNOWN | Remplacement puis nouveau nœud | Requête switch, reprise turnLoop() avec file restante |
+| Rescoring IA après remplacement | UNKNOWN | Nouvelle sélection au nœud suivant, mono-actif | Non impliqué par le moteur |
+
+### E. Contrat de conception pour Sunset Arise
+
+1. Représenter les actifs par camp et par slot, et non par un unique active par équipe.
+2. Après chaque handler résiduel, résoudre les K.-O. et leurs déclencheurs selon le moteur autoritatif ; conserver une liste ordonnée des slots devenus invalides.
+3. Calculer un masque de remplacement par camp (forceSwitch[slot] ou structure équivalente), afin de représenter zéro, un ou plusieurs slots à remplacer.
+4. Distinguer le remplacement multiple d'un camp du remplacement simultané des deux camps. Définir si les choix sont collectés en une requête, en plusieurs requêtes ou par lots.
+5. Préserver les actions valides restantes dans la file ; ne pas rejouer les actions exécutées, ne pas redémarrer les résiduels et ne pas transférer l'action d'un Pokémon K.-O. à son remplaçant sans règle explicite.
+6. Résoudre les effets d'entrée des nouveaux Pokémon avant toute décision tactique dépendant de leur état réel. Distinguer retarget moteur, reprise mécanique de la file et nouvelle sélection IA.
+7. Définir explicitement le point de clôture du tour : après tous les remplacements requis et leurs effets d'entrée, puis après épuisement de la file et des événements restants.
+8. Tracer par slot : état avant résiduel, effet ayant causé le K.-O., ordre de résolution, réserve choisie, hazards/capacités d'entrée, état stabilisé et décisions suivantes.
+
+### F. Probes et tests à conserver
+
+1. Un seul slot K.-O. par résiduel en double.
+2. Deux slots alliés K.-O. par deux handlers différents du même pipeline résiduel.
+3. Deux slots adverses K.-O. dans le même pipeline.
+4. Un slot K.-O. de chaque camp, simultanément ou à des positions différentes de l'ordre résiduel.
+5. Un effet résiduel met K.-O. le premier actif ; vérifier que les handlers suivants visant ce slot sont ignorés, mais que les handlers valides sur les autres slots continuent.
+6. Perish Song expire sur plusieurs Pokémon ; vérifier compteurs, ordre des faint events, fin de combat et nombre de réserves disponibles.
+7. Leech Seed : K.-O. de la cible ou de la source avant le handler, et remplacement ultérieur ; vérifier que le soin ne cible pas par erreur un nouveau Pokémon entrant.
+8. Un camp ne dispose pas d'assez de réserves pour remplacer tous ses slots K.-O. ; vérifier la requête, les slots passés et la condition de victoire.
+9. Les deux camps reçoivent des demandes de remplacement ; vérifier collecte des choix, ordre des switch-ins et résolution des capacités/hazards.
+10. Après remplacement, vérifier que la file restante reprend sans rejouer les actions déjà exécutées ni réexécuter le pipeline résiduel.
+11. Après l'entrée, vérifier si une nouvelle décision IA est demandée et si elle concerne uniquement les slots qui doivent encore agir.
+12. Vérifier l'égalité de traitement entre K.-O. direct, K.-O. par contact, K.-O. résiduel et chaîne de K.-O. indirects.
+
+### G. Conclusion IA2 et limites
+
+Showdown Gen 9 fournit un modèle clair de gestion multi-slot : les K.-O. sont résolus dans une faint queue après les handlers résiduels ; chaque slot K.-O. devient un indicateur de remplacement ; une requête forceSwitch[] peut couvrir plusieurs emplacements ; la boucle est suspendue puis reprise avec la file restante, sans rejouer le début du tour. Le Battle Planner secondaire ne couvre pas ce problème : son état, ses booléens et son flux de remplacement sont mono-actifs. Run & Bun 1.07 prouve la prise en compte de certains risques résiduels dans le scoring Protect, mais pas le protocole runtime de remplacements multiples en doubles.
+
+Pour Sunset Arise, le contrat doit être multi-slot, explicite et traçable. La reprise mécanique de la file, les effets d'entrée et une éventuelle nouvelle décision IA doivent être trois étapes distinctes. **P1.11 reste ouverte : cette tranche apporte une spécification comparative, pas une validation runtime.**
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur filtre Protect / UNKNOWN sur orchestration multi-slot ; Battle Planner = SECONDARY_IMPLEMENTATION / MONO_ACTIVE ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
