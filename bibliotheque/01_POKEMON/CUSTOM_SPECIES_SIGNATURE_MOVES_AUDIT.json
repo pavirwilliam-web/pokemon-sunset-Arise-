@@ -1,0 +1,3579 @@
+{
+  "title": "Pokémon Sunset Arise — audit des capacités signature candidates et mécaniques personnalisées",
+  "official_reference": "PokeAPI CSV moves.csv and abilities.csv pinned at acf7a9d3a061c6865648e8dc6ce970ae664962fc; normalized identifier comparison, with FAINTATTACK -> FEINTATTACK alias.",
+  "pokemon_z": [
+    {
+      "species": "CEFIREON",
+      "display_name": "Cefireon",
+      "types": [
+        "FLYING",
+        null
+      ],
+      "base_stats": {
+        "HP": 65,
+        "Attack": 65,
+        "Defense": 60,
+        "Speed": 130,
+        "Special Attack": 110,
+        "Special Defense": 95
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [],
+      "source_record_id": 899
+    },
+    {
+      "species": "MAIDIBLE",
+      "display_name": "Maidible",
+      "types": [
+        "STEEL",
+        "FAIRY"
+      ],
+      "base_stats": {
+        "HP": 75,
+        "Attack": 115,
+        "Defense": 105,
+        "Speed": 65,
+        "Special Attack": 55,
+        "Special Defense": 70
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "PSICOCOLMILLO",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 619,
+            "key": "PSICOCOLMILLO",
+            "name": "Psicocolmillo",
+            "function_code": "10A",
+            "power": "85",
+            "type": "PSYCHIC",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "10",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abei",
+            "description": "Causa daño y elimina los efectos de pantallas protectoras.",
+            "raw_fields": [
+              "619",
+              "PSICOCOLMILLO",
+              "Psicocolmillo",
+              "10A",
+              "85",
+              "PSYCHIC",
+              "Physical",
+              "100",
+              "10",
+              "100",
+              "00",
+              "0",
+              "abei",
+              "Causa daño y elimina los efectos de pantallas protectoras."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 900
+    },
+    {
+      "species": "ZIPPECTRE",
+      "display_name": "Zippectre",
+      "types": [
+        "GHOST",
+        null
+      ],
+      "base_stats": {
+        "HP": 84,
+        "Attack": 130,
+        "Defense": 75,
+        "Speed": 80,
+        "Special Attack": 83,
+        "Special Defense": 73
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [],
+      "source_record_id": 901
+    },
+    {
+      "species": "SOUNDOW",
+      "display_name": "Soundow",
+      "types": [
+        "NORMAL",
+        "FAIRY"
+      ],
+      "base_stats": {
+        "HP": 100,
+        "Attack": 60,
+        "Defense": 86,
+        "Speed": 50,
+        "Special Attack": 110,
+        "Special Defense": 96
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [],
+      "source_record_id": 902
+    },
+    {
+      "species": "CHERRILIER",
+      "display_name": "Cherrilier",
+      "types": [
+        "POISON",
+        "GRASS"
+      ],
+      "base_stats": {
+        "HP": 85,
+        "Attack": 85,
+        "Defense": 75,
+        "Speed": 55,
+        "Special Attack": 117,
+        "Special Defense": 83
+      },
+      "custom_ability_candidates": [
+        {
+          "id": 207,
+          "key": "PEDANTE",
+          "name": "Pedante",
+          "description": "Aumenta un 50% el daño de los ataques de tipo Psíquico."
+        }
+      ],
+      "custom_move_candidates": [
+        {
+          "move": "VINISURTIDO",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 650,
+            "key": "VINISURTIDO",
+            "name": "Vinisurtido",
+            "function_code": "013",
+            "power": "95",
+            "type": "POISON",
+            "category": "Special",
+            "accuracy": "100",
+            "pp": "20",
+            "effect_chance": "20",
+            "target": "00",
+            "priority": "0",
+            "flags": "befm",
+            "description": "Ataca con un potente chorro de vino. Puede confundir al objetivo.",
+            "raw_fields": [
+              "650",
+              "VINISURTIDO",
+              "Vinisurtido",
+              "013",
+              "95",
+              "POISON",
+              "Special",
+              "100",
+              "20",
+              "20",
+              "00",
+              "0",
+              "befm",
+              "Ataca con un potente chorro de vino. Puede confundir al objetivo."
+            ]
+          }
+        },
+        {
+          "move": "ABRECAMINOS",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 635,
+            "key": "ABRECAMINOS",
+            "name": "Abrecaminos",
+            "function_code": "01F",
+            "power": "50",
+            "type": "GRASS",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "20",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Abre un camino floral que aumenta la Velocidad del atacante.",
+            "raw_fields": [
+              "635",
+              "ABRECAMINOS",
+              "Abrecaminos",
+              "01F",
+              "50",
+              "GRASS",
+              "Physical",
+              "100",
+              "20",
+              "100",
+              "00",
+              "0",
+              "abef",
+              "Abre un camino floral que aumenta la Velocidad del atacante."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 996
+    },
+    {
+      "species": "ROYALEON",
+      "display_name": "Royaleon",
+      "types": [
+        "NORMAL",
+        null
+      ],
+      "base_stats": {
+        "HP": 110,
+        "Attack": 60,
+        "Defense": 95,
+        "Speed": 65,
+        "Special Attack": 130,
+        "Special Defense": 65
+      },
+      "custom_ability_candidates": [
+        {
+          "id": 212,
+          "key": "REALEZA",
+          "name": "Realeza",
+          "description": "Recibe bonus de daño del 50% atacando con todos los tipos y no solo con su tipo original."
+        }
+      ],
+      "custom_move_candidates": [
+        {
+          "move": "AGUAFRIA",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 628,
+            "key": "AGUAFRIA",
+            "name": "Agua Fría",
+            "function_code": "042",
+            "power": "50",
+            "type": "WATER",
+            "category": "Special",
+            "accuracy": "100",
+            "pp": "15",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "bef",
+            "description": "Lanza agua fría que reduce el Ataque del objetivo.",
+            "raw_fields": [
+              "628",
+              "AGUAFRIA",
+              "Agua Fría",
+              "042",
+              "50",
+              "WATER",
+              "Special",
+              "100",
+              "15",
+              "100",
+              "00",
+              "0",
+              "bef",
+              "Lanza agua fría que reduce el Ataque del objetivo."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 997
+    },
+    {
+      "species": "GOURMAUS",
+      "display_name": "Gourmaus",
+      "types": [
+        "NORMAL",
+        "FAIRY"
+      ],
+      "base_stats": {
+        "HP": 130,
+        "Attack": 115,
+        "Defense": 80,
+        "Speed": 55,
+        "Special Attack": 55,
+        "Special Defense": 90
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "DULCEFESTIN",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 657,
+            "key": "DULCEFESTIN",
+            "name": "Dulce Festín",
+            "function_code": "158",
+            "power": "110",
+            "type": "FAIRY",
+            "category": "Physical",
+            "accuracy": "95",
+            "pp": "10",
+            "effect_chance": "0",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Ataca con euforia azucarada. Solo puede usarse si el Pokémon ha consumido una baya.",
+            "raw_fields": [
+              "657",
+              "DULCEFESTIN",
+              "Dulce Festín",
+              "158",
+              "110",
+              "FAIRY",
+              "Physical",
+              "95",
+              "10",
+              "0",
+              "00",
+              "0",
+              "abef",
+              "Ataca con euforia azucarada. Solo puede usarse si el Pokémon ha consumido una baya."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 998
+    },
+    {
+      "species": "HALCOMBATE",
+      "display_name": "Halcombate",
+      "types": [
+        "FIGHTING",
+        "FLYING"
+      ],
+      "base_stats": {
+        "HP": 93,
+        "Attack": 120,
+        "Defense": 85,
+        "Speed": 103,
+        "Special Attack": 86,
+        "Special Defense": 78
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "HIJUMPKICK",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 85,
+            "key": "HIJUMPKICK",
+            "name": "Pat. S. Alta",
+            "function_code": "10B",
+            "power": "130",
+            "type": "FIGHTING",
+            "category": "Physical",
+            "accuracy": "90",
+            "pp": "10",
+            "effect_chance": "0",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Salta muy alto y lanza una patada. Si falla, dañará al usuario.",
+            "raw_fields": [
+              "85",
+              "HIJUMPKICK",
+              "Pat. S. Alta",
+              "10B",
+              "130",
+              "FIGHTING",
+              "Physical",
+              "90",
+              "10",
+              "0",
+              "00",
+              "0",
+              "abef",
+              "Salta muy alto y lanza una patada. Si falla, dañará al usuario."
+            ]
+          }
+        },
+        {
+          "move": "ALABIS",
+          "sources": [
+            "level_up_moves",
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 163,
+            "key": "ALABIS",
+            "name": "Ala Bis",
+            "function_code": "0BD",
+            "power": "40",
+            "type": "FLYING",
+            "category": "Physical",
+            "accuracy": "90",
+            "pp": "10",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Golpea dos veces con las dos alas.",
+            "raw_fields": [
+              "163",
+              "ALABIS",
+              "Ala Bis",
+              "0BD",
+              "40",
+              "FLYING",
+              "Physical",
+              "90",
+              "10",
+              "100",
+              "00",
+              "0",
+              "abef",
+              "Golpea dos veces con las dos alas."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 1007
+    },
+    {
+      "species": "SERDUPLA",
+      "display_name": "Serdupla",
+      "types": [
+        "POISON",
+        "DRAGON"
+      ],
+      "base_stats": {
+        "HP": 93,
+        "Attack": 115,
+        "Defense": 70,
+        "Speed": 85,
+        "Special Attack": 90,
+        "Special Defense": 70
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "ABRECAMINOS",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 635,
+            "key": "ABRECAMINOS",
+            "name": "Abrecaminos",
+            "function_code": "01F",
+            "power": "50",
+            "type": "GRASS",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "20",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Abre un camino floral que aumenta la Velocidad del atacante.",
+            "raw_fields": [
+              "635",
+              "ABRECAMINOS",
+              "Abrecaminos",
+              "01F",
+              "50",
+              "GRASS",
+              "Physical",
+              "100",
+              "20",
+              "100",
+              "00",
+              "0",
+              "abef",
+              "Abre un camino floral que aumenta la Velocidad del atacante."
+            ]
+          }
+        },
+        {
+          "move": "BRINCO",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 631,
+            "key": "BRINCO",
+            "name": "Brinco",
+            "function_code": "044",
+            "power": "50",
+            "type": "BUG",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "20",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Pega un brinco reduciendo la Velocidad del objetivo.",
+            "raw_fields": [
+              "631",
+              "BRINCO",
+              "Brinco",
+              "044",
+              "50",
+              "BUG",
+              "Physical",
+              "100",
+              "20",
+              "100",
+              "00",
+              "0",
+              "abef",
+              "Pega un brinco reduciendo la Velocidad del objetivo."
+            ]
+          }
+        },
+        {
+          "move": "PSICOCOLMILLO",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 619,
+            "key": "PSICOCOLMILLO",
+            "name": "Psicocolmillo",
+            "function_code": "10A",
+            "power": "85",
+            "type": "PSYCHIC",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "10",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abei",
+            "description": "Causa daño y elimina los efectos de pantallas protectoras.",
+            "raw_fields": [
+              "619",
+              "PSICOCOLMILLO",
+              "Psicocolmillo",
+              "10A",
+              "85",
+              "PSYCHIC",
+              "Physical",
+              "100",
+              "10",
+              "100",
+              "00",
+              "0",
+              "abei",
+              "Causa daño y elimina los efectos de pantallas protectoras."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 1008
+    },
+    {
+      "species": "ZANGHOUL",
+      "display_name": "Zanghoul",
+      "types": [
+        "NORMAL",
+        "GHOST"
+      ],
+      "base_stats": {
+        "HP": 83,
+        "Attack": 125,
+        "Defense": 80,
+        "Speed": 90,
+        "Special Attack": 65,
+        "Special Defense": 80
+      },
+      "custom_ability_candidates": [
+        {
+          "id": 237,
+          "key": "BRUTALIDAD",
+          "name": "Brutalidad",
+          "description": "Los ataques de contacto pueden aplicar Hemorragia (el objetivo tendrá el doble de prob. de recibir golpes críticos)."
+        }
+      ],
+      "custom_move_candidates": [
+        {
+          "move": "CHULERIA",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 667,
+            "key": "CHULERIA",
+            "name": "Chulería",
+            "function_code": "08E",
+            "power": "1",
+            "type": "DARK",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "10",
+            "effect_chance": "0",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Acumula poder para golpear. Cuanto más suban las características del usuario, mayor será el daño.",
+            "raw_fields": [
+              "667",
+              "CHULERIA",
+              "Chulería",
+              "08E",
+              "1",
+              "DARK",
+              "Physical",
+              "100",
+              "10",
+              "0",
+              "00",
+              "0",
+              "abef",
+              "Acumula poder para golpear. Cuanto más suban las características del usuario, mayor será el daño."
+            ]
+          }
+        },
+        {
+          "move": "ABRECAMINOS",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 635,
+            "key": "ABRECAMINOS",
+            "name": "Abrecaminos",
+            "function_code": "01F",
+            "power": "50",
+            "type": "GRASS",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "20",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Abre un camino floral que aumenta la Velocidad del atacante.",
+            "raw_fields": [
+              "635",
+              "ABRECAMINOS",
+              "Abrecaminos",
+              "01F",
+              "50",
+              "GRASS",
+              "Physical",
+              "100",
+              "20",
+              "100",
+              "00",
+              "0",
+              "abef",
+              "Abre un camino floral que aumenta la Velocidad del atacante."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 1009
+    },
+    {
+      "species": "FREYJYNX",
+      "display_name": "Freyjynx",
+      "types": [
+        "PSYCHIC",
+        "ICE"
+      ],
+      "base_stats": {
+        "HP": 75,
+        "Attack": 60,
+        "Defense": 60,
+        "Speed": 105,
+        "Special Attack": 130,
+        "Special Defense": 110
+      },
+      "custom_ability_candidates": [
+        {
+          "id": 238,
+          "key": "VOZVALQUIRIA",
+          "name": "Voz de Valquiria",
+          "description": "Los movs. de sonido pasan a ser de tipo Hielo y tienen un 30% de hacer retroceder."
+        }
+      ],
+      "custom_move_candidates": [],
+      "source_record_id": 1010
+    },
+    {
+      "species": "FOBETO",
+      "display_name": "Fobeto",
+      "types": [
+        "PSYCHIC",
+        "DARK"
+      ],
+      "base_stats": {
+        "HP": 105,
+        "Attack": 93,
+        "Defense": 70,
+        "Speed": 67,
+        "Special Attack": 100,
+        "Special Defense": 115
+      },
+      "custom_ability_candidates": [
+        {
+          "id": 239,
+          "key": "GRANPESADILLA",
+          "name": "Gran Pesadilla",
+          "description": "Reduce 1/4 los PS del rival que esté dormido al final de cada turno."
+        },
+        {
+          "id": 174,
+          "key": "ESPANTO",
+          "name": "Espanto",
+          "description": "Espanta al rival y reduce su Atq.Especial."
+        }
+      ],
+      "custom_move_candidates": [
+        {
+          "move": "CHOQUEMENTAL",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 649,
+            "key": "CHOQUEMENTAL",
+            "name": "Carga Mental",
+            "function_code": "045",
+            "power": "80",
+            "type": "PSYCHIC",
+            "category": "Special",
+            "accuracy": "100",
+            "pp": "10",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Daña la mente del enemigo y reduce su Ataque Especial.",
+            "raw_fields": [
+              "649",
+              "CHOQUEMENTAL",
+              "Carga Mental",
+              "045",
+              "80",
+              "PSYCHIC",
+              "Special",
+              "100",
+              "10",
+              "100",
+              "00",
+              "0",
+              "abef",
+              "Daña la mente del enemigo y reduce su Ataque Especial."
+            ]
+          }
+        },
+        {
+          "move": "ABRECAMINOS",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 635,
+            "key": "ABRECAMINOS",
+            "name": "Abrecaminos",
+            "function_code": "01F",
+            "power": "50",
+            "type": "GRASS",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "20",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Abre un camino floral que aumenta la Velocidad del atacante.",
+            "raw_fields": [
+              "635",
+              "ABRECAMINOS",
+              "Abrecaminos",
+              "01F",
+              "50",
+              "GRASS",
+              "Physical",
+              "100",
+              "20",
+              "100",
+              "00",
+              "0",
+              "abef",
+              "Abre un camino floral que aumenta la Velocidad del atacante."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 1011
+    },
+    {
+      "species": "CONSTELLAR",
+      "display_name": "Constellar",
+      "types": [
+        "ROCK",
+        "PSYCHIC"
+      ],
+      "base_stats": {
+        "HP": 110,
+        "Attack": 115,
+        "Defense": 120,
+        "Speed": 60,
+        "Special Attack": 75,
+        "Special Defense": 80
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "ECLIPSE",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 727,
+            "key": "ECLIPSE",
+            "name": "Eclipse",
+            "function_code": "1001",
+            "power": "90",
+            "type": "ROCK",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "10",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "bef",
+            "description": "Cambia a Constellar entre forma solar y lunar. Este mov. es físico o especial en función de la forma.",
+            "raw_fields": [
+              "727",
+              "ECLIPSE",
+              "Eclipse",
+              "1001",
+              "90",
+              "ROCK",
+              "Physical",
+              "100",
+              "10",
+              "100",
+              "00",
+              "0",
+              "bef",
+              "Cambia a Constellar entre forma solar y lunar. Este mov. es físico o especial en función de la forma."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 1012
+    },
+    {
+      "species": "LUVOURNE",
+      "display_name": "Luvourne",
+      "types": [
+        "WATER",
+        "DARK"
+      ],
+      "base_stats": {
+        "HP": 93,
+        "Attack": 60,
+        "Defense": 85,
+        "Speed": 97,
+        "Special Attack": 120,
+        "Special Defense": 95
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "CORAZONROTO",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 730,
+            "key": "CORAZONROTO",
+            "name": "Corazón Roto",
+            "function_code": "1002",
+            "power": "1",
+            "type": "FAIRY",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "1",
+            "effect_chance": "0",
+            "target": "00",
+            "priority": "0",
+            "flags": "be",
+            "description": "Falla si tienes más del 25% de salud. Destruye directamente al objetivo.",
+            "raw_fields": [
+              "730",
+              "CORAZONROTO",
+              "Corazón Roto",
+              "1002",
+              "1",
+              "FAIRY",
+              "Physical",
+              "100",
+              "1",
+              "0",
+              "00",
+              "0",
+              "be",
+              "Falla si tienes más del 25% de salud. Destruye directamente al objetivo."
+            ]
+          }
+        },
+        {
+          "move": "AGUAFRIA",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 628,
+            "key": "AGUAFRIA",
+            "name": "Agua Fría",
+            "function_code": "042",
+            "power": "50",
+            "type": "WATER",
+            "category": "Special",
+            "accuracy": "100",
+            "pp": "15",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "bef",
+            "description": "Lanza agua fría que reduce el Ataque del objetivo.",
+            "raw_fields": [
+              "628",
+              "AGUAFRIA",
+              "Agua Fría",
+              "042",
+              "50",
+              "WATER",
+              "Special",
+              "100",
+              "15",
+              "100",
+              "00",
+              "0",
+              "bef",
+              "Lanza agua fría que reduce el Ataque del objetivo."
+            ]
+          }
+        },
+        {
+          "move": "BRINCO",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 631,
+            "key": "BRINCO",
+            "name": "Brinco",
+            "function_code": "044",
+            "power": "50",
+            "type": "BUG",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "20",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Pega un brinco reduciendo la Velocidad del objetivo.",
+            "raw_fields": [
+              "631",
+              "BRINCO",
+              "Brinco",
+              "044",
+              "50",
+              "BUG",
+              "Physical",
+              "100",
+              "20",
+              "100",
+              "00",
+              "0",
+              "abef",
+              "Pega un brinco reduciendo la Velocidad del objetivo."
+            ]
+          }
+        },
+        {
+          "move": "HIDROARIETE",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 612,
+            "key": "HIDROARIETE",
+            "name": "Hidroariete",
+            "function_code": "043",
+            "power": "85",
+            "type": "WATER",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "10",
+            "effect_chance": "20",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Enviste al enemigo con fuerza acuática, puede reducir su Defensa.",
+            "raw_fields": [
+              "612",
+              "HIDROARIETE",
+              "Hidroariete",
+              "043",
+              "85",
+              "WATER",
+              "Physical",
+              "100",
+              "10",
+              "20",
+              "00",
+              "0",
+              "abef",
+              "Enviste al enemigo con fuerza acuática, puede reducir su Defensa."
+            ]
+          }
+        },
+        {
+          "move": "PIRUETAHELADA",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 632,
+            "key": "PIRUETAHELADA",
+            "name": "Pirueta Helada",
+            "function_code": "240",
+            "power": "80",
+            "type": "ICE",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "15",
+            "effect_chance": "0",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Pirueta helada causa daño y elimina cualquier campo presente en la batalla.",
+            "raw_fields": [
+              "632",
+              "PIRUETAHELADA",
+              "Pirueta Helada",
+              "240",
+              "80",
+              "ICE",
+              "Physical",
+              "100",
+              "15",
+              "0",
+              "00",
+              "0",
+              "abef",
+              "Pirueta helada causa daño y elimina cualquier campo presente en la batalla."
+            ]
+          }
+        },
+        {
+          "move": "VIRAJE",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 613,
+            "key": "VIRAJE",
+            "name": "Viraje",
+            "function_code": "0EE",
+            "power": "70",
+            "type": "WATER",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "20",
+            "effect_chance": "100",
+            "target": "00",
+            "priority": "0",
+            "flags": "abef",
+            "description": "Se lanza al enemigo para después retirarse por otro Pokémon del equipo.",
+            "raw_fields": [
+              "613",
+              "VIRAJE",
+              "Viraje",
+              "0EE",
+              "70",
+              "WATER",
+              "Physical",
+              "100",
+              "20",
+              "100",
+              "00",
+              "0",
+              "abef",
+              "Se lanza al enemigo para después retirarse por otro Pokémon del equipo."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 1013
+    },
+    {
+      "species": "MAROLIER",
+      "display_name": "Marolier",
+      "types": [
+        "GROUND",
+        "STEEL"
+      ],
+      "base_stats": {
+        "HP": 90,
+        "Attack": 90,
+        "Defense": 125,
+        "Speed": 80,
+        "Special Attack": 50,
+        "Special Defense": 90
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "CORTEPETREO",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 655,
+            "key": "CORTEPETREO",
+            "name": "Petrodaga",
+            "function_code": "000",
+            "power": "60",
+            "type": "ROCK",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "15",
+            "effect_chance": "0",
+            "target": "00",
+            "priority": "0",
+            "flags": "abefh",
+            "description": "Ataca al objetivo con un filo de roca. Suele ser crítico.",
+            "raw_fields": [
+              "655",
+              "CORTEPETREO",
+              "Petrodaga",
+              "000",
+              "60",
+              "ROCK",
+              "Physical",
+              "100",
+              "15",
+              "0",
+              "00",
+              "0",
+              "abefh",
+              "Ataca al objetivo con un filo de roca. Suele ser crítico."
+            ]
+          }
+        },
+        {
+          "move": "FERROMAZA",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 646,
+            "key": "FERROMAZA",
+            "name": "Ferromaza",
+            "function_code": "043",
+            "power": "100",
+            "type": "STEEL",
+            "category": "Physical",
+            "accuracy": "85",
+            "pp": "5",
+            "effect_chance": "30",
+            "target": "00",
+            "priority": "0",
+            "flags": "abe",
+            "description": "Ataca con una contundente maza férrea y tiene un 30% de bajar la Defensa del objetivo.",
+            "raw_fields": [
+              "646",
+              "FERROMAZA",
+              "Ferromaza",
+              "043",
+              "100",
+              "STEEL",
+              "Physical",
+              "85",
+              "5",
+              "30",
+              "00",
+              "0",
+              "abe",
+              "Ataca con una contundente maza férrea y tiene un 30% de bajar la Defensa del objetivo."
+            ]
+          }
+        },
+        {
+          "move": "FERROESPADA",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 647,
+            "key": "FERROESPADA",
+            "name": "Ferroespada",
+            "function_code": "000",
+            "power": "90",
+            "type": "STEEL",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "15",
+            "effect_chance": "0",
+            "target": "00",
+            "priority": "0",
+            "flags": "abefh",
+            "description": "Tiene mayor probabilidad de crítico.",
+            "raw_fields": [
+              "647",
+              "FERROESPADA",
+              "Ferroespada",
+              "000",
+              "90",
+              "STEEL",
+              "Physical",
+              "100",
+              "15",
+              "0",
+              "00",
+              "0",
+              "abefh",
+              "Tiene mayor probabilidad de crítico."
+            ]
+          }
+        },
+        {
+          "move": "ARENASARDIENTES",
+          "sources": [
+            "tm_compatible_moves"
+          ],
+          "definition": {
+            "id": 616,
+            "key": "ARENASARDIENTES",
+            "name": "Arenas Ardientes",
+            "function_code": "00A",
+            "power": "70",
+            "type": "GROUND",
+            "category": "Special",
+            "accuracy": "100",
+            "pp": "10",
+            "effect_chance": "30",
+            "target": "00",
+            "priority": "0",
+            "flags": "be",
+            "description": "Lanza unas arenas ardientes al objetivo que pueden causarle quemaduras.",
+            "raw_fields": [
+              "616",
+              "ARENASARDIENTES",
+              "Arenas Ardientes",
+              "00A",
+              "70",
+              "GROUND",
+              "Special",
+              "100",
+              "10",
+              "30",
+              "00",
+              "0",
+              "be",
+              "Lanza unas arenas ardientes al objetivo que pueden causarle quemaduras."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 1014
+    },
+    {
+      "species": "SUDRASIL",
+      "display_name": "Sudrasil",
+      "types": [
+        "ROCK",
+        "GRASS"
+      ],
+      "base_stats": {
+        "HP": 90,
+        "Attack": 130,
+        "Defense": 145,
+        "Speed": 60,
+        "Special Attack": 40,
+        "Special Defense": 85
+      },
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "PETROMAZAZO",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 725,
+            "key": "PETROMAZAZO",
+            "name": "Petromazazo",
+            "function_code": "1000",
+            "power": "100",
+            "type": "ROCK",
+            "category": "Physical",
+            "accuracy": "90",
+            "pp": "20",
+            "effect_chance": "0",
+            "target": "00",
+            "priority": "0",
+            "flags": "abei",
+            "description": "Este movimiento es de tipo Roca y Planta a la vez.",
+            "raw_fields": [
+              "725",
+              "PETROMAZAZO",
+              "Petromazazo",
+              "1000",
+              "100",
+              "ROCK",
+              "Physical",
+              "90",
+              "20",
+              "0",
+              "00",
+              "0",
+              "abei",
+              "Este movimiento es de tipo Roca y Planta a la vez."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 1015
+    },
+    {
+      "species": "AURETOSK",
+      "display_name": "Auretosk",
+      "types": [
+        "ELECTRIC",
+        "GHOST"
+      ],
+      "base_stats": {
+        "HP": 126,
+        "Attack": 131,
+        "Defense": 95,
+        "Speed": 131,
+        "Special Attack": 99,
+        "Special Defense": 98
+      },
+      "custom_ability_candidates": [
+        {
+          "id": 250,
+          "key": "AURADORADA",
+          "name": "Aura Dorada",
+          "description": "Aumenta el daño de tipo Eléctrico un 30%."
+        }
+      ],
+      "custom_move_candidates": [
+        {
+          "move": "RENCORREPRIMIDO",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 674,
+            "key": "RENCORREPRIMIDO",
+            "name": "Rencor Reprimido",
+            "function_code": "00C",
+            "power": "75",
+            "type": "GHOST",
+            "category": "Special",
+            "accuracy": "100",
+            "pp": "10",
+            "effect_chance": "30",
+            "target": "00",
+            "priority": "0",
+            "flags": "be",
+            "description": "Una energía rencorosa que puede llegar a congelar.",
+            "raw_fields": [
+              "674",
+              "RENCORREPRIMIDO",
+              "Rencor Reprimido",
+              "00C",
+              "75",
+              "GHOST",
+              "Special",
+              "100",
+              "10",
+              "30",
+              "00",
+              "0",
+              "be",
+              "Una energía rencorosa que puede llegar a congelar."
+            ]
+          }
+        },
+        {
+          "move": "LUZINFINITA",
+          "sources": [
+            "level_up_moves"
+          ],
+          "definition": {
+            "id": 726,
+            "key": "LUZINFINITA",
+            "name": "Luz Infinita",
+            "function_code": "159",
+            "power": "80",
+            "type": "ELECTRIC",
+            "category": "Physical",
+            "accuracy": "100",
+            "pp": "20",
+            "effect_chance": "100",
+            "target": "08",
+            "priority": "0",
+            "flags": "be",
+            "description": "Ataca formando un símbolo infinito con su cola. Aplica Caduco al rival.",
+            "raw_fields": [
+              "726",
+              "LUZINFINITA",
+              "Luz Infinita",
+              "159",
+              "80",
+              "ELECTRIC",
+              "Physical",
+              "100",
+              "20",
+              "100",
+              "08",
+              "0",
+              "be",
+              "Ataca formando un símbolo infinito con su cola. Aplica Caduco al rival."
+            ]
+          }
+        }
+      ],
+      "source_record_id": 1018
+    }
+  ],
+  "reunion_paradoxes": [
+    {
+      "species": "SOUFFLEMIRACLE",
+      "display_name": "Souffle Miracle",
+      "types": [
+        "DRAGON",
+        "FAIRY"
+      ],
+      "base_stats": {
+        "HP": 91,
+        "ATTACK": 80,
+        "DEFENSE": 75,
+        "SPECIAL_ATTACK": 134,
+        "SPECIAL_DEFENSE": 110,
+        "SPEED": 100
+      },
+      "abilities": [
+        {
+          "id": "PROTOSYNTHESIS",
+          "definition": {
+            "id": "PROTOSYNTHESIS",
+            "real_name": "Protosynthesis",
+            "real_description": "Boosts its best stat in harsh sunlight.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "PROTOSYNTHESIS"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "RUEE",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          0,
+          "HURRICANE"
+        ],
+        [
+          1,
+          "HURRICANE"
+        ],
+        [
+          0,
+          "SUNNYDAY"
+        ],
+        [
+          1,
+          "WINGATTACK"
+        ],
+        [
+          1,
+          "ROOST"
+        ],
+        [
+          1,
+          "IRONTAIL"
+        ],
+        [
+          1,
+          "POISONTAIL"
+        ],
+        [
+          1,
+          "SHEDTAIL"
+        ],
+        [
+          1,
+          "EXTREMESPEED"
+        ],
+        [
+          1,
+          "AQUARING"
+        ],
+        [
+          1,
+          "WRAP"
+        ],
+        [
+          1,
+          "DRAGONPULSE"
+        ],
+        [
+          1,
+          "TWISTER"
+        ],
+        [
+          1,
+          "THUNDERWAVE"
+        ],
+        [
+          15,
+          "DRAGONTAIL"
+        ],
+        [
+          20,
+          "AGILITY"
+        ],
+        [
+          25,
+          "SLAM"
+        ],
+        [
+          33,
+          "AQUATAIL"
+        ],
+        [
+          39,
+          "DRAGONRUSH"
+        ],
+        [
+          46,
+          "SAFEGUARD"
+        ],
+        [
+          53,
+          "RAINDANCE"
+        ],
+        [
+          62,
+          "DRAGONDANCE"
+        ],
+        [
+          71,
+          "RUEE"
+        ],
+        [
+          80,
+          "HYPERBEAM"
+        ]
+      ],
+      "egg_moves": [
+        "SPITE",
+        "DISABLE",
+        "BITE",
+        "EXTRASENSORY",
+        "THRASH",
+        "DOUBLEKICK",
+        "ZENHEADBUTT",
+        "MEGAHORN",
+        "MUDSPORT",
+        "RAGE",
+        "MEFIRST"
+      ],
+      "tutor_moves": [
+        "ANCIENTPOWER",
+        "MOONBLAST",
+        "DEFOG",
+        "PSYCHIC",
+        "ATTRACT",
+        "BOUNCE",
+        "BULLDOZE",
+        "CALMMIND",
+        "CHARGEBEAM",
+        "CONFIDE",
+        "DOUBLETEAM",
+        "DREAMEATER",
+        "EARTHQUAKE",
+        "ENDURE",
+        "ENERGYBALL",
+        "FACADE",
+        "FRUSTRATION",
+        "GIGAIMPACT",
+        "GRAVITY",
+        "HIDDENPOWER",
+        "IRONTAIL",
+        "LASTRESORT",
+        "LIGHTSCREEN",
+        "MAGICROOM",
+        "PROTECT",
+        "PSYCHIC",
+        "PSYCHUP",
+        "PSYSHOCK",
+        "RAINDANCE",
+        "REFLECT",
+        "REST",
+        "RETALIATE",
+        "RETURN",
+        "ROAR",
+        "ROLEPLAY",
+        "ROUND",
+        "SHADOWBALL",
+        "SHOCKWAVE",
+        "SIGNALBEAM",
+        "SKILLSWAP",
+        "SLEEPTALK",
+        "SNORE",
+        "SOLARBEAM",
+        "SPITE",
+        "SUBSTITUTE",
+        "SUNNYDAY",
+        "SWAGGER",
+        "SWIFT",
+        "THIEF",
+        "THROATCHOP",
+        "THUNDER",
+        "THUNDERBOLT",
+        "THUNDERWAVE",
+        "TOXIC",
+        "TRICKROOM",
+        "UPROAR",
+        "WILDCHARGE",
+        "WORKUP",
+        "ZENHEADBUTT"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "DANSEMIRAGE",
+      "display_name": "Danse Mirage",
+      "types": [
+        "ICE",
+        "FIRE"
+      ],
+      "base_stats": {
+        "HP": 70,
+        "ATTACK": 80,
+        "DEFENSE": 70,
+        "SPECIAL_ATTACK": 80,
+        "SPECIAL_DEFENSE": 70,
+        "SPEED": 110
+      },
+      "abilities": [
+        {
+          "id": "PROTOSYNTHESIS",
+          "definition": {
+            "id": "PROTOSYNTHESIS",
+            "real_name": "Protosynthesis",
+            "real_description": "Boosts its best stat in harsh sunlight.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "PROTOSYNTHESIS"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "TRAGEDIE",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          0,
+          "HEX"
+        ],
+        [
+          0,
+          "FIERYDANCE"
+        ],
+        [
+          1,
+          "HEX"
+        ],
+        [
+          1,
+          "PROTECT"
+        ],
+        [
+          0,
+          "SUNNYDAY"
+        ],
+        [
+          1,
+          "AQUASTEP"
+        ],
+        [
+          1,
+          "PETALDANCE"
+        ],
+        [
+          1,
+          "FEATHERDANCE"
+        ],
+        [
+          1,
+          "TEETERDANCE"
+        ],
+        [
+          1,
+          "LUNARDANCE"
+        ],
+        [
+          1,
+          "PROTECT"
+        ],
+        [
+          1,
+          "BITE"
+        ],
+        [
+          1,
+          "ICEFANG"
+        ],
+        [
+          1,
+          "HEADBUTT"
+        ],
+        [
+          1,
+          "CRUNCH"
+        ],
+        [
+          1,
+          "POWDERSNOW"
+        ],
+        [
+          1,
+          "ASTONISH"
+        ],
+        [
+          1,
+          "LEER"
+        ],
+        [
+          1,
+          "DOUBLETEAM"
+        ],
+        [
+          15,
+          "ICESHARD"
+        ],
+        [
+          20,
+          "DRAININGKISS"
+        ],
+        [
+          25,
+          "ICYWIND"
+        ],
+        [
+          30,
+          "FROSTBREATH"
+        ],
+        [
+          35,
+          "CONFUSERAY"
+        ],
+        [
+          40,
+          "HAIL"
+        ],
+        [
+          47,
+          "WILLOWISP"
+        ],
+        [
+          54,
+          "AURORAVEIL"
+        ],
+        [
+          61,
+          "TRAGEDIE"
+        ],
+        [
+          68,
+          "BLIZZARD"
+        ]
+      ],
+      "egg_moves": [],
+      "tutor_moves": [
+        "SWORDSDANCE",
+        "VICTORYDANCE",
+        "DRAGONDANCE",
+        "ALLYSWITCH",
+        "ATTRACT",
+        "AURORAVEIL",
+        "AVALANCHE",
+        "BLIZZARD",
+        "BLOCK",
+        "BODYSLAM",
+        "CHARM",
+        "CONFIDE",
+        "CRUNCH",
+        "DOUBLETEAM",
+        "DRAININGKISS",
+        "DREAMEATER",
+        "EMBARGO",
+        "ENDURE",
+        "FACADE",
+        "FAKETEARS",
+        "FLING",
+        "FROSTBREATH",
+        "FRUSTRATION",
+        "GIGAIMPACT",
+        "HAIL",
+        "HEX",
+        "HIDDENPOWER",
+        "HYPERBEAM",
+        "ICEBEAM",
+        "ICEFANG",
+        "ICEPUNCH",
+        "ICICLESPEAR",
+        "ICYWIND",
+        "IMPRISON",
+        "LASERFOCUS",
+        "LIGHTSCREEN",
+        "PAINSPLIT",
+        "PAYBACK",
+        "POLTERGEIST",
+        "PROTECT",
+        "PSYCHIC",
+        "PSYCHUP",
+        "RAINDANCE",
+        "REFLECT",
+        "REST",
+        "RETURN",
+        "ROUND",
+        "SAFEGUARD",
+        "SHADOWBALL",
+        "SHOCKWAVE",
+        "SIGNALBEAM",
+        "SLEEPTALK",
+        "SNATCH",
+        "SNORE",
+        "SPIKES",
+        "SPITE",
+        "SUBSTITUTE",
+        "SWAGGER",
+        "TAUNT",
+        "TELEKINESIS",
+        "THUNDER",
+        "THUNDERBOLT",
+        "THUNDERWAVE",
+        "TORMENT",
+        "TOXIC",
+        "TRICK",
+        "TRIPLEAXEL",
+        "WATERPULSE",
+        "WEATHERBALL",
+        "WILLOWISP"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "REGNECROC",
+      "display_name": "Règne Croc",
+      "types": [
+        "STEEL",
+        "FIRE"
+      ],
+      "base_stats": {
+        "HP": 110,
+        "ATTACK": 130,
+        "DEFENSE": 90,
+        "SPECIAL_ATTACK": 90,
+        "SPECIAL_DEFENSE": 80,
+        "SPEED": 70
+      },
+      "abilities": [
+        {
+          "id": "PROTOSYNTHESIS",
+          "definition": {
+            "id": "PROTOSYNTHESIS",
+            "real_name": "Protosynthesis",
+            "real_description": "Boosts its best stat in harsh sunlight.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "PROTOSYNTHESIS"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "CROCROYAL",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          0,
+          "EXTREMESPEED"
+        ],
+        [
+          0,
+          "ICEFANG"
+        ],
+        [
+          0,
+          "PSYCHICFANGS"
+        ],
+        [
+          0,
+          "THUNDERFANG"
+        ],
+        [
+          1,
+          "EXTREMESPEED"
+        ],
+        [
+          1,
+          "DRAGONRUSH"
+        ],
+        [
+          0,
+          "SUNNYDAY"
+        ],
+        [
+          1,
+          "FLAMEWHEEL"
+        ],
+        [
+          1,
+          "HELPINGHAND"
+        ],
+        [
+          1,
+          "AGILITY"
+        ],
+        [
+          1,
+          "CLOSECOMBAT"
+        ],
+        [
+          1,
+          "FIREFANG"
+        ],
+        [
+          1,
+          "RETALIATE"
+        ],
+        [
+          1,
+          "CRUNCH"
+        ],
+        [
+          1,
+          "TAKEDOWN"
+        ],
+        [
+          1,
+          "FLAMETHROWER"
+        ],
+        [
+          1,
+          "ROAR"
+        ],
+        [
+          1,
+          "PLAYROUGH"
+        ],
+        [
+          1,
+          "REVERSAL"
+        ],
+        [
+          1,
+          "FLAREBLITZ"
+        ],
+        [
+          1,
+          "EMBER"
+        ],
+        [
+          1,
+          "LEER"
+        ],
+        [
+          1,
+          "CROCROYAL"
+        ],
+        [
+          1,
+          "BITE"
+        ],
+        [
+          1,
+          "KINGSSHIELD"
+        ],
+        [
+          1,
+          "CROCROYAL"
+        ]
+      ],
+      "egg_moves": [],
+      "tutor_moves": [
+        "ICEFANG",
+        "POISONFANG",
+        "SUPERFANG",
+        "AERIALACE",
+        "AGILITY",
+        "ATTRACT",
+        "BODYSLAM",
+        "BULLDOZE",
+        "CONFIDE",
+        "COVET",
+        "CRUNCH",
+        "DIG",
+        "DOUBLETEAM",
+        "DRAGONPULSE",
+        "ENDURE",
+        "FACADE",
+        "FIREBLAST",
+        "FIREFANG",
+        "FIRESPIN",
+        "FLAMECHARGE",
+        "FLAMETHROWER",
+        "FLAREBLITZ",
+        "FRUSTRATION",
+        "GIGAIMPACT",
+        "HEATWAVE",
+        "HELPINGHAND",
+        "HIDDENPOWER",
+        "HYPERBEAM",
+        "HYPERVOICE",
+        "IRONHEAD",
+        "IRONTAIL",
+        "LASERFOCUS",
+        "OUTRAGE",
+        "OVERHEAT",
+        "PLAYROUGH",
+        "PROTECT",
+        "PSYCHICFANGS",
+        "REFLECT",
+        "REST",
+        "RETALIATE",
+        "RETURN",
+        "REVERSAL",
+        "ROAR",
+        "ROCKSMASH",
+        "ROUND",
+        "SAFEGUARD",
+        "SCARYFACE",
+        "SCORCHINGSANDS",
+        "SLEEPTALK",
+        "SNARL",
+        "SNORE",
+        "SOLARBEAM",
+        "STRENGTH",
+        "SUBSTITUTE",
+        "SUNNYDAY",
+        "SUPERPOWER",
+        "SWAGGER",
+        "SWIFT",
+        "THIEF",
+        "THUNDERFANG",
+        "TOXIC",
+        "WILDCHARGE",
+        "WILLOWISP"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "CROQUEVENIN",
+      "display_name": "Faufile Dard",
+      "types": [
+        "GROUND",
+        "POISON"
+      ],
+      "base_stats": {
+        "HP": 85,
+        "ATTACK": 130,
+        "DEFENSE": 120,
+        "SPECIAL_ATTACK": 90,
+        "SPECIAL_DEFENSE": 105,
+        "SPEED": 40
+      },
+      "abilities": [
+        {
+          "id": "PROTOSYNTHESIS",
+          "definition": {
+            "id": "PROTOSYNTHESIS",
+            "real_name": "Protosynthesis",
+            "real_description": "Boosts its best stat in harsh sunlight.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "PROTOSYNTHESIS"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "DARDNOCIF",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          1,
+          "GUILLOTINE"
+        ],
+        [
+          0,
+          "SUNNYDAY"
+        ],
+        [
+          1,
+          "THUNDERFANG"
+        ],
+        [
+          1,
+          "ICEFANG"
+        ],
+        [
+          1,
+          "TOXICSPIKES"
+        ],
+        [
+          1,
+          "FIREFANG"
+        ],
+        [
+          1,
+          "POISONJAB"
+        ],
+        [
+          1,
+          "LEECHLIFE"
+        ],
+        [
+          1,
+          "FELLSTINGER"
+        ],
+        [
+          1,
+          "KNOCKOFF"
+        ],
+        [
+          4,
+          "SANDATTACK"
+        ],
+        [
+          7,
+          "HARDEN"
+        ],
+        [
+          10,
+          "KNOCKOFF"
+        ],
+        [
+          13,
+          "ACIDARMOR"
+        ],
+        [
+          16,
+          "FURYCUTTER"
+        ],
+        [
+          19,
+          "FEINTATTACK"
+        ],
+        [
+          22,
+          "ACROBATICS"
+        ],
+        [
+          27,
+          "NIGHTSLASH"
+        ],
+        [
+          35,
+          "CRABHAMMER"
+        ],
+        [
+          40,
+          "XSCISSOR"
+        ],
+        [
+          45,
+          "SKYUPPERCUT"
+        ],
+        [
+          50,
+          "SWORDSDANCE"
+        ],
+        [
+          55,
+          "GUILLOTINE"
+        ],
+        [
+          60,
+          "DARDNOCIF"
+        ]
+      ],
+      "egg_moves": [],
+      "tutor_moves": [
+        "SPIKES",
+        "AQUATAIL",
+        "DRAGONTAIL",
+        "STOMPINGTANTRUM",
+        "WOODHAMMER",
+        "ACROBATICS",
+        "AERIALACE",
+        "AQUATAIL",
+        "VENOMDRENCH",
+        "BODYPRESS",
+        "ATTRACT",
+        "BRICKBREAK",
+        "BRUTALSWING",
+        "BUGBITE",
+        "BULLDOZE",
+        "CONFIDE",
+        "CUT",
+        "DEFOG",
+        "DIG",
+        "EARTHPOWER",
+        "EARTHQUAKE",
+        "ENDURE",
+        "FACADE",
+        "FALSESWIPE",
+        "FLING",
+        "FRUSTRATION",
+        "GIGAIMPACT",
+        "HIDDENPOWER",
+        "IRONTAIL",
+        "KNOCKOFF",
+        "PAYBACK",
+        "POISONJAB",
+        "PROTECT",
+        "REST",
+        "RETURN",
+        "ROCKPOLISH",
+        "ROCKSLIDE",
+        "ROCKSMASH",
+        "ROCKTOMB",
+        "ROUND",
+        "SANDSTORM",
+        "SLEEPTALK",
+        "SLUDGEBOMB",
+        "SNORE",
+        "STEALTHROCK",
+        "STRENGTH",
+        "STRUGGLEBUG",
+        "SUBSTITUTE",
+        "SWAGGER",
+        "SWORDSDANCE",
+        "TAUNT",
+        "THIEF",
+        "THROATCHOP",
+        "TORMENT",
+        "TOXIC",
+        "UTURN",
+        "VENOSHOCK",
+        "XSCISSOR"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "CRETEVELOCE",
+      "display_name": "Crête Véloce",
+      "types": [
+        "FLYING",
+        "GROUND"
+      ],
+      "base_stats": {
+        "HP": 95,
+        "ATTACK": 125,
+        "DEFENSE": 85,
+        "SPECIAL_ATTACK": 60,
+        "SPECIAL_DEFENSE": 75,
+        "SPEED": 130
+      },
+      "abilities": [
+        {
+          "id": "PROTOSYNTHESIS",
+          "definition": {
+            "id": "PROTOSYNTHESIS",
+            "real_name": "Protosynthesis",
+            "real_description": "Boosts its best stat in harsh sunlight.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "PROTOSYNTHESIS"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "ALLEGRO",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          0,
+          "ACCELEROCK"
+        ],
+        [
+          0,
+          "SUNNYDAY"
+        ],
+        [
+          1,
+          "CLOSECOMBAT"
+        ],
+        [
+          1,
+          "STOMP"
+        ],
+        [
+          1,
+          "HIGHJUMPKICK"
+        ],
+        [
+          1,
+          "BLAZEKICK"
+        ],
+        [
+          1,
+          "WINGATTACK"
+        ],
+        [
+          5,
+          "QUICKATTACK"
+        ],
+        [
+          9,
+          "WINGATTACK"
+        ],
+        [
+          10,
+          "MEGAKICK"
+        ],
+        [
+          13,
+          "EARTHQUAKE"
+        ],
+        [
+          18,
+          "DOUBLEKICK"
+        ],
+        [
+          23,
+          "TRIPLEKICK"
+        ],
+        [
+          28,
+          "AERIALACE"
+        ],
+        [
+          33,
+          "TAKEDOWN"
+        ],
+        [
+          41,
+          "AGILITY"
+        ],
+        [
+          49,
+          "BRAVEBIRD"
+        ],
+        [
+          57,
+          "EXTREMESPEED"
+        ],
+        [
+          61,
+          "SKYATTACK"
+        ],
+        [
+          70,
+          "ALLEGRO"
+        ]
+      ],
+      "egg_moves": [],
+      "tutor_moves": [
+        "VITALTHROW",
+        "STONEEDGE",
+        "DIG",
+        "MAGNITUDE",
+        "SANDSTORM",
+        "AERIALACE",
+        "ATTRACT",
+        "CONFIDE",
+        "DEFOG",
+        "DOUBLETEAM",
+        "ECHOEDVOICE",
+        "ENDEAVOR",
+        "ENDURE",
+        "FACADE",
+        "FRUSTRATION",
+        "GIGAIMPACT",
+        "HIDDENPOWER",
+        "LASERFOCUS",
+        "PROTECT",
+        "REST",
+        "RETALIATE",
+        "UTURN",
+        "ROUND",
+        "SLEEPTALK",
+        "SNORE",
+        "STEELWING",
+        "SUBSTITUTE",
+        "SUNNYDAY",
+        "SWAGGER",
+        "SWIFT",
+        "TAILWIND",
+        "THIEF",
+        "UPROAR",
+        "UTURN",
+        "WORKUP",
+        "DRILLPECK"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "GENOMEDEFER",
+      "display_name": "Génome-de-fer",
+      "types": [
+        "PSYCHIC",
+        "ELECTRIC"
+      ],
+      "base_stats": {
+        "HP": 50,
+        "ATTACK": 150,
+        "DEFENSE": 50,
+        "SPECIAL_ATTACK": 150,
+        "SPECIAL_DEFENSE": 50,
+        "SPEED": 150
+      },
+      "abilities": [
+        {
+          "id": "QUARKDRIVE",
+          "definition": {
+            "id": "QUARKDRIVE",
+            "real_name": "Quark Drive",
+            "real_description": "Boosts its best stat in Electric Terrain.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "ANNI",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          1,
+          "LEER"
+        ],
+        [
+          1,
+          "WRAP"
+        ],
+        [
+          0,
+          "ELECTRICTERRAIN"
+        ],
+        [
+          7,
+          "NIGHTSHADE"
+        ],
+        [
+          13,
+          "TELEPORT"
+        ],
+        [
+          19,
+          "KNOCKOFF"
+        ],
+        [
+          25,
+          "PURSUIT"
+        ],
+        [
+          31,
+          "PSYCHIC"
+        ],
+        [
+          37,
+          "SNATCH"
+        ],
+        [
+          43,
+          "PSYCHOSHIFT"
+        ],
+        [
+          49,
+          "ZENHEADBUTT"
+        ],
+        [
+          55,
+          "COSMICPOWER"
+        ],
+        [
+          61,
+          "RECOVER"
+        ],
+        [
+          69,
+          "ANNI"
+        ]
+      ],
+      "egg_moves": [],
+      "tutor_moves": [
+        "AERIALACE",
+        "ALLYSWITCH",
+        "AVALANCHE",
+        "BIND",
+        "BRICKBREAK",
+        "BRUTALSWING",
+        "CALMMIND",
+        "CHARGEBEAM",
+        "CONFIDE",
+        "CUT",
+        "DARKPULSE",
+        "DOUBLETEAM",
+        "DRAINPUNCH",
+        "DREAMEATER",
+        "ENDURE",
+        "ENERGYBALL",
+        "FACADE",
+        "FIREPUNCH",
+        "FLASHCANNON",
+        "FLING",
+        "FOCUSBLAST",
+        "FOCUSPUNCH",
+        "FRUSTRATION",
+        "GIGAIMPACT",
+        "GRASSKNOT",
+        "GRAVITY",
+        "HIDDENPOWER",
+        "HYPERBEAM",
+        "ICEBEAM",
+        "ICEPUNCH",
+        "ICYWIND",
+        "KNOCKOFF",
+        "LASERFOCUS",
+        "LIGHTSCREEN",
+        "LOWKICK",
+        "LOWSWEEP",
+        "MAGICCOAT",
+        "POISONJAB",
+        "POWERUPPUNCH",
+        "PROTECT",
+        "PSYCHIC",
+        "PSYCHUP",
+        "PSYSHOCK",
+        "RAINDANCE",
+        "RECYCLE",
+        "REFLECT",
+        "REST",
+        "RETURN",
+        "ROCKSLIDE",
+        "ROCKSMASH",
+        "ROCKTOMB",
+        "ROLEPLAY",
+        "ROUND",
+        "SAFEGUARD",
+        "SHADOWBALL",
+        "SHOCKWAVE",
+        "SIGNALBEAM",
+        "SKILLSWAP",
+        "SLEEPTALK",
+        "SNATCH",
+        "SNORE",
+        "SOLARBEAM",
+        "STEALTHROCK",
+        "STOMPINGTANTRUM",
+        "STRENGTH",
+        "SUBSTITUTE",
+        "SUNNYDAY",
+        "SWAGGER",
+        "SWIFT",
+        "TAUNT",
+        "TELEKINESIS",
+        "THROATCHOP",
+        "THUNDER",
+        "THUNDERBOLT",
+        "THUNDERPUNCH",
+        "THUNDERWAVE",
+        "TORMENT",
+        "TOXIC",
+        "TRICK",
+        "TRICKROOM",
+        "WATERPULSE",
+        "WONDERROOM",
+        "ZENHEADBUTT"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "FORGE",
+      "display_name": "Forge-de-fer",
+      "types": [
+        "STEEL",
+        "FIRE"
+      ],
+      "base_stats": {
+        "HP": 75,
+        "ATTACK": 85,
+        "DEFENSE": 150,
+        "SPECIAL_ATTACK": 110,
+        "SPECIAL_DEFENSE": 90,
+        "SPEED": 60
+      },
+      "abilities": [
+        {
+          "id": "QUARKDRIVE",
+          "definition": {
+            "id": "QUARKDRIVE",
+            "real_name": "Quark Drive",
+            "real_description": "Boosts its best stat in Electric Terrain.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "QUARKDRIVE"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "CREMATION",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          1,
+          "STEELBEAM"
+        ],
+        [
+          0,
+          "ELECTRICTERRAIN"
+        ],
+        [
+          1,
+          "FLAREBLITZ"
+        ],
+        [
+          1,
+          "SCALD"
+        ],
+        [
+          4,
+          "SANDATTACK"
+        ],
+        [
+          8,
+          "FURYATTACK"
+        ],
+        [
+          12,
+          "METALCLAW"
+        ],
+        [
+          16,
+          "AGILITY"
+        ],
+        [
+          20,
+          "WINGATTACK"
+        ],
+        [
+          24,
+          "SLASH"
+        ],
+        [
+          28,
+          "STEELWING"
+        ],
+        [
+          32,
+          "AUTOTOMIZE"
+        ],
+        [
+          36,
+          "DRILLPECK"
+        ],
+        [
+          40,
+          "METALSOUND"
+        ],
+        [
+          44,
+          "SPIKES"
+        ],
+        [
+          48,
+          "IRONDEFENSE"
+        ],
+        [
+          52,
+          "FLAMETHROWER"
+        ],
+        [
+          60,
+          "FIREBLAST"
+        ],
+        [
+          70,
+          "CREMATION"
+        ]
+      ],
+      "egg_moves": [
+        "WHIRLWIND",
+        "SKYATTACK",
+        "CURSE",
+        "AIRCUTTER",
+        "NIGHTSLASH",
+        "FEINT",
+        "ROOST"
+      ],
+      "tutor_moves": [
+        "FLASHCANNON",
+        "AIRCUTTER",
+        "AERIALACE",
+        "AGILITY",
+        "AIRSLASH",
+        "ATTRACT",
+        "BODYPRESS",
+        "BRAVEBIRD",
+        "CONFIDE",
+        "CUT",
+        "DEFOG",
+        "DOUBLETEAM",
+        "DUALWINGBEAT",
+        "ENDURE",
+        "FACADE",
+        "FLY",
+        "FRUSTRATION",
+        "GUARDSWAP",
+        "HIDDENPOWER",
+        "ICYWIND",
+        "IRONDEFENSE",
+        "IRONHEAD",
+        "PAYBACK",
+        "PROTECT",
+        "REST",
+        "RETURN",
+        "ROAR",
+        "ROOST",
+        "ROUND",
+        "SANDSTORM",
+        "SANDTOMB",
+        "SKYDROP",
+        "SLEEPTALK",
+        "SNORE",
+        "SPIKES",
+        "STEALTHROCK",
+        "STEELBEAM",
+        "STEELWING",
+        "SUBSTITUTE",
+        "SUNNYDAY",
+        "SWAGGER",
+        "SWIFT",
+        "TAILWIND",
+        "TAUNT",
+        "THIEF",
+        "TORMENT",
+        "TOXIC",
+        "XSCISSOR"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "FAUXDEFER",
+      "display_name": "Faux-de-fer",
+      "types": [
+        "DARK",
+        "PSYCHIC"
+      ],
+      "base_stats": {
+        "HP": 75,
+        "ATTACK": 145,
+        "DEFENSE": 70,
+        "SPECIAL_ATTACK": 90,
+        "SPECIAL_DEFENSE": 70,
+        "SPEED": 120
+      },
+      "abilities": [
+        {
+          "id": "QUARKDRIVE",
+          "definition": {
+            "id": "QUARKDRIVE",
+            "real_name": "Quark Drive",
+            "real_description": "Boosts its best stat in Electric Terrain.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "QUARKDRIVE"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "EXECUTION",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          1,
+          "QUICKATTACK"
+        ],
+        [
+          0,
+          "ELECTRICTERRAIN"
+        ],
+        [
+          1,
+          "LEER"
+        ],
+        [
+          5,
+          "DOUBLETEAM"
+        ],
+        [
+          10,
+          "KNOCKOFF"
+        ],
+        [
+          15,
+          "DETECT"
+        ],
+        [
+          20,
+          "TAUNT"
+        ],
+        [
+          25,
+          "SLASH"
+        ],
+        [
+          30,
+          "NIGHTSLASH"
+        ],
+        [
+          35,
+          "FOCUSENERGY"
+        ],
+        [
+          40,
+          "SUCKERPUNCH"
+        ],
+        [
+          45,
+          "SWORDSDANCE"
+        ],
+        [
+          50,
+          "FUTURESIGHT"
+        ],
+        [
+          55,
+          "LEAFBLADE"
+        ],
+        [
+          60,
+          "PSYCHOCUT"
+        ],
+        [
+          65,
+          "EXECUTION"
+        ]
+      ],
+      "egg_moves": [
+        "BITE",
+        "CURSE",
+        "DOUBLEEDGE",
+        "FEINT",
+        "MAGICCOAT",
+        "MEANLOOK"
+      ],
+      "tutor_moves": [
+        "CRUSHCLAW",
+        "AQUACUTTER",
+        "CROSSPOISON",
+        "XSCISSOR",
+        "DRAGONCLAW",
+        "AERIALACE",
+        "AIRSLASH",
+        "ASSURANCE",
+        "ATTRACT",
+        "BATONPASS",
+        "BLIZZARD",
+        "BODYSLAM",
+        "BOUNCE",
+        "BRUTALSWING",
+        "CALMMIND",
+        "CHARGEBEAM",
+        "CLOSECOMBAT",
+        "CONFIDE",
+        "CUT",
+        "DARKPULSE",
+        "DOUBLETEAM",
+        "DREAMEATER",
+        "ECHOEDVOICE",
+        "ENDURE",
+        "FACADE",
+        "FALSESWIPE",
+        "FIREBLAST",
+        "FLAMETHROWER",
+        "FOCUSENERGY",
+        "FOULPLAY",
+        "FRUSTRATION",
+        "FUTURESIGHT",
+        "GIGAIMPACT",
+        "HAIL",
+        "HEX",
+        "HIDDENPOWER",
+        "HYPERBEAM",
+        "ICEBEAM",
+        "ICYWIND",
+        "IRONTAIL",
+        "KNOCKOFF",
+        "LASERFOCUS",
+        "MAGICCOAT",
+        "MEGAHORN",
+        "PAYBACK",
+        "PLAYROUGH",
+        "PROTECT",
+        "PSYCHOCUT",
+        "PSYCHUP",
+        "RAINDANCE",
+        "REST",
+        "RETALIATE",
+        "RETURN",
+        "ROCKSLIDE",
+        "ROCKSMASH",
+        "ROCKTOMB",
+        "ROLEPLAY",
+        "ROUND",
+        "SANDSTORM",
+        "SHADOWBALL",
+        "SHADOWCLAW",
+        "SHOCKWAVE",
+        "SLEEPTALK",
+        "SNARL",
+        "SNATCH",
+        "SNORE",
+        "SPITE",
+        "STONEEDGE",
+        "STRENGTH",
+        "SUBSTITUTE",
+        "SUNNYDAY",
+        "SUPERPOWER",
+        "SWAGGER",
+        "SWIFT",
+        "SWORDSDANCE",
+        "TAUNT",
+        "THIEF",
+        "THROATCHOP",
+        "THUNDER",
+        "THUNDERBOLT",
+        "THUNDERWAVE",
+        "TORMENT",
+        "TOXIC",
+        "WATERPULSE",
+        "WILLOWISP",
+        "XSCISSOR",
+        "ZENHEADBUTT"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "PLASMADEFER",
+      "display_name": "Plasma-de-fer",
+      "types": [
+        "ELECTRIC",
+        "GHOST"
+      ],
+      "base_stats": {
+        "HP": 60,
+        "ATTACK": 55,
+        "DEFENSE": 75,
+        "SPECIAL_ATTACK": 135,
+        "SPECIAL_DEFENSE": 100,
+        "SPEED": 145
+      },
+      "abilities": [
+        {
+          "id": "QUARKDRIVE",
+          "definition": {
+            "id": "QUARKDRIVE",
+            "real_name": "Quark Drive",
+            "real_description": "Boosts its best stat in Electric Terrain.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "QUARKDRIVE"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "OMBRE",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          1,
+          "SHADOWPUNCH"
+        ],
+        [
+          0,
+          "ELECTRICTERRAIN"
+        ],
+        [
+          1,
+          "HEATWAVE"
+        ],
+        [
+          1,
+          "REFLECTTYPE"
+        ],
+        [
+          1,
+          "LICK"
+        ],
+        [
+          1,
+          "CONFUSERAY"
+        ],
+        [
+          1,
+          "HYPNOSIS"
+        ],
+        [
+          1,
+          "MEANLOOK"
+        ],
+        [
+          12,
+          "PAYBACK"
+        ],
+        [
+          16,
+          "SPITE"
+        ],
+        [
+          20,
+          "CURSE"
+        ],
+        [
+          24,
+          "HEX"
+        ],
+        [
+          30,
+          "NIGHTSHADE"
+        ],
+        [
+          36,
+          "SUCKERPUNCH"
+        ],
+        [
+          42,
+          "DARKPULSE"
+        ],
+        [
+          48,
+          "SHADOWBALL"
+        ],
+        [
+          60,
+          "FIREBLAST"
+        ],
+        [
+          68,
+          "OMBRE"
+        ]
+      ],
+      "egg_moves": [],
+      "tutor_moves": [
+        "PLASMAFISTS",
+        "CHARGEBEAM",
+        "ELECTROBALL",
+        "ZAPCANNON",
+        "ALLYSWITCH",
+        "ATTRACT",
+        "CONFIDE",
+        "CORROSIVEGAS",
+        "DARKPULSE",
+        "DOUBLETEAM",
+        "EMBARGO",
+        "ENCORE",
+        "ENDURE",
+        "ENERGYBALL",
+        "EXPLOSION",
+        "FACADE",
+        "FIREPUNCH",
+        "FLING",
+        "FOULPLAY",
+        "FRUSTRATION",
+        "GIGADRAIN",
+        "HEX",
+        "HIDDENPOWER",
+        "HYPERBEAM",
+        "ICEPUNCH",
+        "ICYWIND",
+        "IMPRISON",
+        "INFESTATION",
+        "KNOCKOFF",
+        "LASERFOCUS",
+        "NASTYPLOT",
+        "PAINSPLIT",
+        "PAYBACK",
+        "PHANTOMFORCE",
+        "POLTERGEIST",
+        "POWERUPPUNCH",
+        "PROTECT",
+        "PSYCHIC",
+        "PSYCHUP",
+        "RAINDANCE",
+        "REST",
+        "ROLEPLAY",
+        "ROUND",
+        "SCARYFACE",
+        "SELFDESTRUCT",
+        "SHADOWBALL",
+        "SKILLSWAP",
+        "SKITTERSMACK",
+        "SLEEPTALK",
+        "SLUDGEBOMB",
+        "SLUDGEWAVE",
+        "SNATCH",
+        "SNORE",
+        "SPITE",
+        "STRENGTH",
+        "SUBSTITUTE",
+        "SUNNYDAY",
+        "SWAGGER",
+        "TAUNT",
+        "TELEKINESIS",
+        "THIEF",
+        "THUNDER",
+        "THUNDERBOLT",
+        "THUNDERPUNCH",
+        "TORMENT",
+        "TOXIC",
+        "TRICK",
+        "TRICKROOM",
+        "UPROAR",
+        "VENOSHOCK",
+        "WILLOWISP",
+        "WONDERROOM"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "IRONASSAULT",
+      "display_name": "Assaut-de-fer",
+      "types": [
+        "STEEL",
+        "FIGHTING"
+      ],
+      "base_stats": {
+        "HP": 82,
+        "ATTACK": 60,
+        "DEFENSE": 105,
+        "SPECIAL_ATTACK": 145,
+        "SPECIAL_DEFENSE": 100,
+        "SPEED": 80
+      },
+      "abilities": [
+        {
+          "id": "QUARKDRIVE",
+          "definition": {
+            "id": "QUARKDRIVE",
+            "real_name": "Quark Drive",
+            "real_description": "Boosts its best stat in Electric Terrain.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "QUARKDRIVE"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "ASSAUT",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          0,
+          "ZAPCANNON"
+        ],
+        [
+          0,
+          "ELECTRICTERRAIN"
+        ],
+        [
+          1,
+          "SCALD"
+        ],
+        [
+          1,
+          "FLAMETHROWER"
+        ],
+        [
+          1,
+          "ROOST"
+        ],
+        [
+          1,
+          "EXTREMESPEED"
+        ],
+        [
+          1,
+          "AQUARING"
+        ],
+        [
+          1,
+          "WRAP"
+        ],
+        [
+          1,
+          "LEER"
+        ],
+        [
+          1,
+          "TWISTER"
+        ],
+        [
+          1,
+          "THUNDERWAVE"
+        ],
+        [
+          15,
+          "DRAGONRAGE"
+        ],
+        [
+          20,
+          "AGILITY"
+        ],
+        [
+          25,
+          "SOLARBEAM"
+        ],
+        [
+          33,
+          "DRAGONPULSE"
+        ],
+        [
+          39,
+          "DRAGONRUSH"
+        ],
+        [
+          46,
+          "SAFEGUARD"
+        ],
+        [
+          53,
+          "SUNNYDAY"
+        ],
+        [
+          62,
+          "CALMMIND"
+        ],
+        [
+          71,
+          "ASSAUT"
+        ],
+        [
+          80,
+          "HYPERBEAM"
+        ]
+      ],
+      "egg_moves": [
+        "SPITE",
+        "DISABLE",
+        "BITE",
+        "EXTRASENSORY",
+        "THRASH",
+        "DOUBLEKICK",
+        "ZENHEADBUTT",
+        "MEGAHORN",
+        "MUDSPORT",
+        "RAGE",
+        "MEFIRST"
+      ],
+      "tutor_moves": [
+        "FOCUSBLAST",
+        "ANCIENTPOWER",
+        "FLASHCANNON",
+        "DEFOG",
+        "PSYCHIC",
+        "ATTRACT",
+        "BOUNCE",
+        "BULLDOZE",
+        "CALMMIND",
+        "CHARGEBEAM",
+        "CONFIDE",
+        "DOUBLETEAM",
+        "DREAMEATER",
+        "EARTHQUAKE",
+        "ENDURE",
+        "ENERGYBALL",
+        "FACADE",
+        "FRUSTRATION",
+        "GIGAIMPACT",
+        "GRAVITY",
+        "HIDDENPOWER",
+        "IRONTAIL",
+        "LASTRESORT",
+        "LIGHTSCREEN",
+        "MAGICROOM",
+        "PROTECT",
+        "PSYCHIC",
+        "PSYCHUP",
+        "PSYSHOCK",
+        "RAINDANCE",
+        "REFLECT",
+        "REST",
+        "RETALIATE",
+        "RETURN",
+        "ROAR",
+        "ROLEPLAY",
+        "ROUND",
+        "SHADOWBALL",
+        "SHOCKWAVE",
+        "SIGNALBEAM",
+        "SKILLSWAP",
+        "SLEEPTALK",
+        "SNORE",
+        "SOLARBEAM",
+        "SPITE",
+        "SUBSTITUTE",
+        "SUNNYDAY",
+        "SWAGGER",
+        "SWIFT",
+        "THIEF",
+        "THROATCHOP",
+        "THUNDER",
+        "THUNDERBOLT",
+        "THUNDERWAVE",
+        "TOXIC",
+        "TRICKROOM",
+        "UPROAR",
+        "WILDCHARGE",
+        "WORKUP",
+        "ZENHEADBUTT"
+      ],
+      "evolutions": []
+    },
+    {
+      "species": "IRONSNIPER",
+      "display_name": "Canon-de-fer",
+      "types": [
+        "WATER",
+        "STEEL"
+      ],
+      "base_stats": {
+        "HP": 95,
+        "ATTACK": 95,
+        "DEFENSE": 105,
+        "SPECIAL_ATTACK": 95,
+        "SPECIAL_DEFENSE": 95,
+        "SPEED": 65
+      },
+      "abilities": [
+        {
+          "id": "QUARKDRIVE",
+          "definition": {
+            "id": "QUARKDRIVE",
+            "real_name": "Quark Drive",
+            "real_description": "Boosts its best stat in Electric Terrain.",
+            "flags": [],
+            "pbs_file_suffix": "Gen_9_Pack"
+          }
+        }
+      ],
+      "hidden_abilities": [
+        "QUARKDRIVE"
+      ],
+      "custom_ability_candidates": [],
+      "custom_move_candidates": [
+        {
+          "move": "ELITESHOOT",
+          "source": "species.dat moves/level-up list",
+          "definition_status": "not_found_in_moves.dat; inspect messages/scripts"
+        }
+      ],
+      "level_up_moves": [
+        [
+          1,
+          "WHIRLPOOL"
+        ],
+        [
+          1,
+          "YAWN"
+        ],
+        [
+          1,
+          "WATERGUN"
+        ],
+        [
+          1,
+          "LEER"
+        ],
+        [
+          1,
+          "SMOKESCREEN"
+        ],
+        [
+          1,
+          "DRAGONPULSE"
+        ],
+        [
+          15,
+          "FOCUSENERGY"
+        ],
+        [
+          20,
+          "DRAGONBREATH"
+        ],
+        [
+          25,
+          "BUBBLEBEAM"
+        ],
+        [
+          30,
+          "PINMISSILE"
+        ],
+        [
+          37,
+          "LASERFOCUS"
+        ],
+        [
+          44,
+          "DRAGONPULSE"
+        ],
+        [
+          51,
+          "HYDROPUMP"
+        ],
+        [
+          58,
+          "AURASPHERE"
+        ],
+        [
+          65,
+          "DARKPULSE"
+        ],
+        [
+          67,
+          "ELITESHOOT"
+        ]
+      ],
+      "egg_moves": [],
+      "tutor_moves": [
+        "AGILITY",
+        "ATTRACT",
+        "ZAPCANNON",
+        "FLAMETHROWER",
+        "BOUNCE",
+        "BREAKINGSWIPE",
+        "BRINE",
+        "DIVE",
+        "DOUBLETEAM",
+        "DRACOMETEOR",
+        "DRAGONPULSE",
+        "ENDURE",
+        "FACADE",
+        "FLASHCANNON",
+        "FLIPTURN",
+        "FOCUSENERGY",
+        "GUNKSHOT",
+        "GIGAIMPACT",
+        "HAIL",
+        "HIDDENPOWER",
+        "HURRICANE",
+        "HYDROPUMP",
+        "HYPERBEAM",
+        "ICEBEAM",
+        "IRONHEAD",
+        "LIQUIDATION",
+        "MUDDYWATER",
+        "PROTECT",
+        "REST",
+        "ROUND",
+        "SCALD",
+        "SLEEPTALK",
+        "SNORE",
+        "SUBSTITUTE",
+        "SURF",
+        "SWIFT",
+        "WATERFALL",
+        "WATERPULSE",
+        "WHIRLPOOL"
+      ],
+      "evolutions": []
+    }
+  ],
+  "rules": [
+    "A candidate is a species learnset move absent from the pinned official move identifier list; it is not automatically declared signature until its exclusivity and scripts are checked.",
+    "Pokémon Z custom move definitions and descriptions are preserved from CAPACITES.json; function_code is a source identifier, not proof of runtime behavior.",
+    "Re:Union custom move names are present in species.dat learnsets but their definitions were not found in moves.dat. Effects must be recovered from source scripts or French message data; no effect is inferred.",
+    "Official abilities such as PROTOSYNTHESIS and QUARKDRIVE are not classified as custom abilities.",
+    "Gigantamax is excluded."
+  ]
+}
