@@ -202,7 +202,7 @@ Le workflow n'a pas généré de sprites manquants et n'a pas intégré de resso
 ## Validation technique des 167 images rangées — 24 décembre 2026
 
 Le workflow a ouvert les 167 images du manifeste global avec Pillow et contrôlé les copies source/bibliothèque :
-- **162/167 images lisibles** ; aucune erreur de décodage image.
+- **167/167 images lisibles** ; aucune erreur de décodage image.
 - **167/167 copies identiques** à la source, avec SHA Git recalculé et comparaison binaire.
 - Les dimensions, formats, modes colorimétriques, transparences et nombres de frames sont consignés dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
 - Le rapport récapitulatif est `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.md`.
@@ -233,3 +233,14 @@ Les nouvelles évolutions de Pokémon existants sont donc confirmées dans les d
 
 
 La recherche par noms affichés (avec normalisation des accents) a trouvé cinq fichiers supplémentaires par rapport au premier index par identifiant interne : `BICORNE.png`, `CHAOSDEFER.png`, `FAUFILEDARD.png`, `FORGEDEFER.png` et `Gaia.png`. Deux sont des icônes PC alternatives pour Faufile Dard/Croquevenin et Forge-de-fer ; les autres sont des battlers/sprites de personnages d'entités personnalisées classées séparément.
+
+
+## Réconciliation des ressources des 11 Paradoxes — 24 décembre 2026
+
+Le manifeste central donne **72 chemins physiques** associés aux 11 Paradoxes, tous présents et identiques à leur source par SHA-256 (**72/72**). Le résumé antérieur à 70 ne comptabilisait pas les deux fichiers trouvés par recherche de noms affichés :
+- `FAUFILEDARD.png` : icône PC alternative de Faufile Dard/Croquevenin ; son SHA-256 est différent de `CROQUEVENIN.png`, donc c'est bien un visuel distinct à conserver comme variante source.
+- `FORGEDEFER.png` : deuxième chemin d'icône de Forge-de-fer ; SHA-256 identique à `FORGE.png`, donc doublon binaire, conservé sans le compter comme visuel distinct.
+
+Trois fichiers `Graphics/Characters/` supplémentaires existent pour Danse Mirage, Faux-de-fer et Règne Croc. Chacun est identique par SHA-256 à son follower normal respectif : ce sont des chemins de compatibilité distincts, pas trois dessins différents.
+
+Le total de 72 correspond aux chemins physiques, et non à 72 dessins uniques. Les 11 Paradoxes sont conservés dans le registre, mais les ressources absentes restent à rechercher : shiny PC pour les 11, et pour Génome-de-fer et Assaut-de-fer les deux battlers shiny, l'icône PC normale et les deux followers.
