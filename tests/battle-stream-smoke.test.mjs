@@ -3,8 +3,13 @@ import test from "node:test";
 import { BattleStreams, Teams } from "@pkmn/sim";
 
 test("Gen 9 custom battle accepts two fixed packed teams and executes both moves", async () => {
-  const fixedTeam = "|Bulbasaur|||tackle,growl|||||5";
-  const opponentTeam = "|Charmander|||scratch,growl|||||5";
+  // Build packed teams through the simulator API to avoid hand-written format errors.
+  const fixedTeam = Teams.pack([
+    { species: "Bulbasaur", moves: ["tackle", "growl"], level: 5 }
+  ]);
+  const opponentTeam = Teams.pack([
+    { species: "Charmander", moves: ["scratch", "growl"], level: 5 }
+  ]);
 
   // Validate the packed-team field layout before starting the simulator.
   const unpackedPlayer = Teams.unpack(fixedTeam);
