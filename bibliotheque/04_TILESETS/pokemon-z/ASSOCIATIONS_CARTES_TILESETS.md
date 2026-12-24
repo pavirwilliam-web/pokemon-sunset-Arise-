@@ -407,22 +407,22 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
 | 231 | Ruta 25 | 17 | `ExteriorPrimavera4.png` |
-| 232 | Chateau Lanto | 20 | À confirmer dans la table source |
-| 233 | PrisiÃ³n del Olvido | 20 | À confirmer dans la table source |
-| 234 | Villa Pokemon | 20 | À confirmer dans la table source |
-| 235 | Ruta 26 | 24 | À confirmer dans la table source |
-| 236 | Pueblo Collage | 24 | À confirmer dans la table source |
-| 237 | Ciudad Luminalia - Sur | 20 | À confirmer dans la table source |
-| 238 | Balneario Oculto | 22 | À confirmer dans la table source |
+| 232 | Chateau Lanto | 20 | `ExteriorOtono2.png` |
+| 233 | PrisiÃ³n del Olvido | 20 | `ExteriorOtono2.png` |
+| 234 | Villa Pokemon | 20 | `ExteriorOtono2.png` |
+| 235 | Ruta 26 | 24 | `InteriorZ7.png` |
+| 236 | Pueblo Collage | 24 | `InteriorZ7.png` |
+| 237 | Ciudad Luminalia - Sur | 20 | `ExteriorOtono2.png` |
+| 238 | Balneario Oculto | 22 | `Cueva2.png` |
 | 239 | Pueblo Cromlech | 2 | `InteriorZ1.png` |
 | 240 | Chateau Lanto | 2 | `InteriorZ1.png` |
 | 241 | PrisiÃ³n del Olvido | 2 | `InteriorZ1.png` |
-| 242 | Centro PokÃ©mon | 21 | À confirmer dans la table source |
-| 243 | El Arma Definitiva | 22 | À confirmer dans la table source |
+| 242 | Centro PokÃ©mon | 21 | `ExteriorInvierno.png` |
+| 243 | El Arma Definitiva | 22 | `Cueva2.png` |
 | 244 | Centro PokÃ©mon | 2 | `InteriorZ1.png` |
-| 245 | Ciudad Luminalia - Este | 22 | À confirmer dans la table source |
+| 245 | Ciudad Luminalia - Este | 22 | `Cueva2.png` |
 | 246 | Ruta 20 | 2 | `InteriorZ1.png` |
-| 247 | Torre Maestra | 23 | À confirmer dans la table source |
+| 247 | Torre Maestra | 23 | `ExteriorInvierno2.png` |
 | 248 | Ruta 10 | 1 | `ExteriorPrimavera.png` |
 | 249 | PrisiÃ³n del Olvido | 19 | `InteriorZ6.png` |
 | 250 | Ruta 22 | 17 | `ExteriorPrimavera4.png` |
@@ -438,10 +438,10 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 252 | Ruta 9 | 17 | `ExteriorPrimavera4.png` |
 | 253 | PrisiÃ³n del Olvido | 19 | `InteriorZ6.png` |
 | 254 | Ruta 22 | 19 | `InteriorZ6.png` |
-| 255 | CorazÃ³n del Arma | 21 | À confirmer dans la table source |
-| 256 | Bosque Errante | 21 | À confirmer dans la table source |
+| 255 | CorazÃ³n del Arma | 21 | `ExteriorInvierno.png` |
+| 256 | Bosque Errante | 21 | `ExteriorInvierno.png` |
 | 257 | Ciudad Luminalia - Norte | 1 | `ExteriorPrimavera.png` |
-| 258 | Casa de la Pintora | 23 | À confirmer dans la table source |
+| 258 | Casa de la Pintora | 23 | `ExteriorInvierno2.png` |
 | 259 | Torre Maestra | 2 | `InteriorZ1.png` |
 | 260 | Casa | 2 | `InteriorZ1.png` |
 | 261 | Sima Ardiente | 19 | `InteriorZ6.png` |
@@ -451,9 +451,9 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 265 | Centro PokÃ©mon | 19 | `InteriorZ6.png` |
 | 266 | Escena Aster 3 | 19 | `InteriorZ6.png` |
 | 267 | TransiciÃ³n | 19 | `InteriorZ6.png` |
-| 268 | Nom non isolé de façon fiable | 23 | À confirmer dans la table source |
-| 269 | Expansiones de Luminalia - Sur | 20 | À confirmer dans la table source |
-| 270 | CorazÃ³n del Arma | 20 | À confirmer dans la table source |
+| 268 | Nom non isolé de façon fiable | 23 | `ExteriorInvierno2.png` |
+| 269 | Expansiones de Luminalia - Sur | 20 | `ExteriorOtono2.png` |
+| 270 | CorazÃ³n del Arma | 20 | `ExteriorOtono2.png` |
 
 **Note de lecture :** les 20 fichiers Map251–Map270 ont livré un champ `@tileset_id` interprétable. Les IDs 20, 21 et 23 sont rencontrés dans ce lot; les IDs 22 et 24 déjà relevés dans le lot précédent ne sont pas encore associés à un nom d'atlas ici. Les noms sont conservés tels qu'extraits lorsqu'ils sont isolables; pour la carte 268, l'extraction de la chaîne de nom dans `MapInfos.rxdata` n'a pas permis d'isoler proprement l'entrée. Les associations décrivent les références des données et ne valident pas visuellement l'adéquation des atlas.
 
@@ -462,26 +462,26 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
-| 271 | Ruta 8 Oeste | 24 | À confirmer dans la table source |
-| 272 | Casa | 24 | À confirmer dans la table source |
+| 271 | Ruta 8 Oeste | 24 | `InteriorZ7.png` |
+| 272 | Casa | 24 | `InteriorZ7.png` |
 | 273 | El Arma Definitiva | 2 | `InteriorZ1.png` |
 | 274 | Casa | 2 | `InteriorZ1.png` |
 | 275 | Nom non isolé de façon fiable | 2 | `InteriorZ1.png` |
-| 276 | Escena 1 | 24 | À confirmer dans la table source |
-| 277 | Ruta 8 Este | 24 | À confirmer dans la table source |
-| 278 | Hospicio Caduco | 20 | À confirmer dans la table source |
+| 276 | Escena 1 | 24 | `InteriorZ7.png` |
+| 277 | Ruta 8 Este | 24 | `InteriorZ7.png` |
+| 278 | Hospicio Caduco | 20 | `ExteriorOtono2.png` |
 | 279 | Ciudad Fluxus | 15 | `Intro.png` |
-| 280 | ??? | 24 | À confirmer dans la table source |
-| 281 | Chateau Rosillon | 24 | À confirmer dans la table source |
-| 282 | FÃ¡brica de PokÃ©ball | 24 | À confirmer dans la table source |
-| 283 | TransiciÃ³n | 21 | À confirmer dans la table source |
-| 284 | Escena 2 | 20 | À confirmer dans la table source |
-| 285 | Escena | 21 | À confirmer dans la table source |
-| 286 | Antigua Forja Inundada | 25 | À confirmer dans la table source |
-| 287 | Gran Hotel Luminalia | 21 | À confirmer dans la table source |
-| 288 | Chateau Rosillon | 21 | À confirmer dans la table source |
+| 280 | ??? | 24 | `InteriorZ7.png` |
+| 281 | Chateau Rosillon | 24 | `InteriorZ7.png` |
+| 282 | FÃ¡brica de PokÃ©ball | 24 | `InteriorZ7.png` |
+| 283 | TransiciÃ³n | 21 | `ExteriorInvierno.png` |
+| 284 | Escena 2 | 20 | `ExteriorOtono2.png` |
+| 285 | Escena | 21 | `ExteriorInvierno.png` |
+| 286 | Antigua Forja Inundada | 25 | `InteriorZ8.png` |
+| 287 | Gran Hotel Luminalia | 21 | `ExteriorInvierno.png` |
+| 288 | Chateau Rosillon | 21 | `ExteriorInvierno.png` |
 | 289 | Escena Melia 1 | 3 | `Cueva1.png` |
-| 290 | Ciudad Romantis | 26 | À confirmer dans la table source |
+| 290 | Ciudad Romantis | 26 | `ExteriorInvierno3.png` |
 
 **Note de lecture :** les 20 fichiers Map271–Map290 ont livré un champ `@tileset_id` interprétable. Les IDs 25 et 26 apparaissent pour la première fois dans ce lot. Les IDs 20, 21, 24, 25 et 26 ne reçoivent pas de nom d'atlas tant que leur correspondance n'a pas été confirmée dans la structure source. Les entrées de nom des cartes 275 et 280 sont conservées comme non fiables/non résolues, sans reconstruction à partir des chaînes voisines.
 
@@ -490,15 +490,15 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
-| 291 | TransiciÃ³n | 30 | À confirmer dans la table source |
-| 292 | CorazÃ³n del Arma | 26 | À confirmer dans la table source |
+| 291 | TransiciÃ³n | 30 | `ExteriorInvierno4.png` |
+| 292 | CorazÃ³n del Arma | 26 | `ExteriorInvierno3.png` |
 | 293 | Pueblo Petroglifo | 2 | `InteriorZ1.png` |
-| 294 | Ruta 19 | 25 | À confirmer dans la table source |
+| 294 | Ruta 19 | 25 | `InteriorZ8.png` |
 | 295 | EstaciÃ³n Luminalia | 2 | `InteriorZ1.png` |
 | 296 | Chateau Rosillon | 9 | `InteriorZ3.png` |
-| 297 | Intro Auxiliar | 23 | À confirmer dans la table source |
-| 298 | Bosque Errante | 27 | À confirmer dans la table source |
-| 299 | Escena 3 | 23 | À confirmer dans la table source |
+| 297 | Intro Auxiliar | 23 | `ExteriorInvierno2.png` |
+| 298 | Bosque Errante | 27 | `Cueva3.png` |
+| 299 | Escena 3 | 23 | `ExteriorInvierno2.png` |
 | 300 | Ruta 9 | 3 | `Cueva1.png` |
 | 301 | Ruta 15 | 3 | `Cueva1.png` |
 | 302 | Cueva Desenlace | 2 | `InteriorZ1.png` |
@@ -509,7 +509,7 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 307 | Pueblo Cromlech | 2 | `InteriorZ1.png` |
 | 308 | Centro PokÃ©mon | 7 | `InteriorZ2.png` |
 | 309 | FÃ¡brica de PokÃ©ball | 19 | `InteriorZ6.png` |
-| 310 | BahÃ­a Azul | 26 | À confirmer dans la table source |
+| 310 | BahÃ­a Azul | 26 | `ExteriorInvierno3.png` |
 
 **Note de lecture :** les 20 fichiers Map291–Map310 ont livré un champ `@tileset_id` interprétable. Deux nouveaux IDs apparaissent dans ce lot : 27 (carte 298) et 30 (carte 291). Les noms des atlas correspondant aux IDs 20 à 30 restent à confirmer dans la structure source complète; les IDs 2, 3, 7, 9 et 19 sont associés aux atlas déjà référencés. Les noms de cartes sont conservés tels qu'extraits de `MapInfos.rxdata`.
 
@@ -521,23 +521,23 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 311 | Vieja Biblioteca | 2 | `InteriorZ1.png` |
 | 312 | Intro de verdad de la buena | 2 | `InteriorZ1.png` |
 | 313 | Cueva Desenlace | 2 | `InteriorZ1.png` |
-| 314 | Bosque Errante | 29 | À confirmer dans la table source |
+| 314 | Bosque Errante | 29 | `ExteriorOtono3.png` |
 | 315 | Escena 4 | 3 | `Cueva1.png` |
-| 316 | TransiciÃ³n | 29 | À confirmer dans la table source |
-| 317 | FÃ¡brica de PokÃ©ball | 27 | À confirmer dans la table source |
-| 318 | Cueva Talasia | 27 | À confirmer dans la table source |
-| 319 | Vieja Biblioteca | 27 | À confirmer dans la table source |
-| 320 | Intro de verdad de la buena 2 | 26 | À confirmer dans la table source |
-| 321 | CafÃ© PedrÃ­n | 25 | À confirmer dans la table source |
-| 322 | Escena 5 | 25 | À confirmer dans la table source |
-| 323 | Fort LeviatÃ¡n | 28 | À confirmer dans la table source |
-| 324 | Ruta 16 | 28 | À confirmer dans la table source |
-| 325 | Bosque Errante | 27 | À confirmer dans la table source |
-| 326 | Columna Lanza | 27 | À confirmer dans la table source |
-| 327 | Ruta 6 | 27 | À confirmer dans la table source |
-| 328 | Palacio Luminalia | 27 | À confirmer dans la table source |
-| 329 | Cueva Desenlace | 26 | À confirmer dans la table source |
-| 330 | Escenas Finales | 25 | À confirmer dans la table source |
+| 316 | TransiciÃ³n | 29 | `ExteriorOtono3.png` |
+| 317 | FÃ¡brica de PokÃ©ball | 27 | `Cueva3.png` |
+| 318 | Cueva Talasia | 27 | `Cueva3.png` |
+| 319 | Vieja Biblioteca | 27 | `Cueva3.png` |
+| 320 | Intro de verdad de la buena 2 | 26 | `ExteriorInvierno3.png` |
+| 321 | CafÃ© PedrÃ­n | 25 | `InteriorZ8.png` |
+| 322 | Escena 5 | 25 | `InteriorZ8.png` |
+| 323 | Fort LeviatÃ¡n | 28 | `submarino.png` |
+| 324 | Ruta 16 | 28 | `submarino.png` |
+| 325 | Bosque Errante | 27 | `Cueva3.png` |
+| 326 | Columna Lanza | 27 | `Cueva3.png` |
+| 327 | Ruta 6 | 27 | `Cueva3.png` |
+| 328 | Palacio Luminalia | 27 | `Cueva3.png` |
+| 329 | Cueva Desenlace | 26 | `ExteriorInvierno3.png` |
+| 330 | Escenas Finales | 25 | `InteriorZ8.png` |
 
 **Note de lecture :** les 20 fichiers Map311–Map330 ont livré un champ `@tileset_id` interprétable. Les IDs 25, 26, 27, 28 et 29 sont observés dans ce lot, mais leurs noms d'atlas ne sont pas encore résolus. Les IDs 2 et 3 renvoient aux atlas déjà identifiés. Les noms de cartes sont conservés tels qu'extraits de `MapInfos.rxdata`, sans correction spéculative de l'encodage.
 
@@ -546,24 +546,24 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
-| 331 | Ruta 11 | 26 | À confirmer dans la table source |
-| 332 | Gruta Helada | 25 | À confirmer dans la table source |
-| 333 | Bosque Errante | 26 | À confirmer dans la table source |
+| 331 | Ruta 11 | 26 | `ExteriorInvierno3.png` |
+| 332 | Gruta Helada | 25 | `InteriorZ8.png` |
+| 333 | Bosque Errante | 26 | `ExteriorInvierno3.png` |
 | 334 | Pueblo Profano | 2 | `InteriorZ1.png` |
-| 335 | BastiÃ³n PokÃ©mon | 28 | À confirmer dans la table source |
-| 336 | OrfebrerÃ­a | 28 | À confirmer dans la table source |
-| 337 | Ciudad 1 | 28 | À confirmer dans la table source |
-| 338 | Escena 1 | 29 | À confirmer dans la table source |
-| 339 | Chateau Lanto | 29 | À confirmer dans la table source |
-| 340 | Centro PokÃ©mon | 29 | À confirmer dans la table source |
-| 341 | Bosque Errante | 29 | À confirmer dans la table source |
-| 342 | Pantano Profano | 29 | À confirmer dans la table source |
-| 343 | Centro PokÃ©mon | 29 | À confirmer dans la table source |
-| 344 | BastiÃ³n PokÃ©mon | 29 | À confirmer dans la table source |
-| 345 | Ciudad 2 | 31 | À confirmer dans la table source |
+| 335 | BastiÃ³n PokÃ©mon | 28 | `submarino.png` |
+| 336 | OrfebrerÃ­a | 28 | `submarino.png` |
+| 337 | Ciudad 1 | 28 | `submarino.png` |
+| 338 | Escena 1 | 29 | `ExteriorOtono3.png` |
+| 339 | Chateau Lanto | 29 | `ExteriorOtono3.png` |
+| 340 | Centro PokÃ©mon | 29 | `ExteriorOtono3.png` |
+| 341 | Bosque Errante | 29 | `ExteriorOtono3.png` |
+| 342 | Pantano Profano | 29 | `ExteriorOtono3.png` |
+| 343 | Centro PokÃ©mon | 29 | `ExteriorOtono3.png` |
+| 344 | BastiÃ³n PokÃ©mon | 29 | `ExteriorOtono3.png` |
+| 345 | Ciudad 2 | 31 | `InteriorZ9.png` |
 | 346 | Chateau Lanto | 2 | `InteriorZ1.png` |
 | 347 | TransiciÃ³n | 1 | `ExteriorPrimavera.png` |
-| 348 | Bosque Errante | 29 | À confirmer dans la table source |
+| 348 | Bosque Errante | 29 | `ExteriorOtono3.png` |
 | 349 | Pueblo Cromlech | 3 | `Cueva1.png` |
 | 350 | Pantano Profano | 3 | `Cueva1.png` |
 
@@ -576,24 +576,24 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 |---:|---|---:|---|
 | 351 | Centro PokÃ©mon | 3 | `Cueva1.png` |
 | 352 | TransiciÃ³n | 16 | `InteriorZ5.png` |
-| 353 | Manantial Profundo | 32 | À confirmer dans la table source |
-| 354 | Ruta 11 | 36 | À confirmer dans la table source |
-| 355 | Casa | 32 | À confirmer dans la table source |
-| 356 | Bosque Errante | 32 | À confirmer dans la table source |
+| 353 | Manantial Profundo | 32 | `ExteriorPrimavera5.png` |
+| 354 | Ruta 11 | 36 | `ExteriorFinal1.png` |
+| 355 | Casa | 32 | `ExteriorPrimavera5.png` |
+| 356 | Bosque Errante | 32 | `ExteriorPrimavera5.png` |
 | 357 | Escena 2 | 2 | `InteriorZ1.png` |
-| 358 | Cueva LÃ³brega | 33 | À confirmer dans la table source |
-| 359 | Casa | 33 | À confirmer dans la table source |
-| 360 | Centro PokÃ©mon | 33 | À confirmer dans la table source |
-| 361 | Ilusiones 1 | 35 | À confirmer dans la table source |
-| 362 | Chateau Lanto | 35 | À confirmer dans la table source |
+| 358 | Cueva LÃ³brega | 33 | `ExteriorRaro1.png` |
+| 359 | Casa | 33 | `ExteriorRaro1.png` |
+| 360 | Centro PokÃ©mon | 33 | `ExteriorRaro1.png` |
+| 361 | Ilusiones 1 | 35 | `ExteriorRaro3.png` |
+| 362 | Chateau Lanto | 35 | `ExteriorRaro3.png` |
 | 363 | Ruta 17 | 2 | `InteriorZ1.png` |
 | 364 | Ruta 23 | 2 | `InteriorZ1.png` |
-| 365 | Pueblo Lienzo | 32 | À confirmer dans la table source |
-| 366 | Bosque Ladera | 32 | À confirmer dans la table source |
-| 367 | CafÃ© Soleil | 32 | À confirmer dans la table source |
-| 368 | Casa | 32 | À confirmer dans la table source |
-| 369 | Ilusiones 2 | 32 | À confirmer dans la table source |
-| 370 | Chateau Lanto | 32 | À confirmer dans la table source |
+| 365 | Pueblo Lienzo | 32 | `ExteriorPrimavera5.png` |
+| 366 | Bosque Ladera | 32 | `ExteriorPrimavera5.png` |
+| 367 | CafÃ© Soleil | 32 | `ExteriorPrimavera5.png` |
+| 368 | Casa | 32 | `ExteriorPrimavera5.png` |
+| 369 | Ilusiones 2 | 32 | `ExteriorPrimavera5.png` |
+| 370 | Chateau Lanto | 32 | `ExteriorPrimavera5.png` |
 
 **Note de lecture :** les 20 fichiers Map351–Map370 ont livré un champ `@tileset_id` interprétable. Nouveaux IDs rencontrés : 32, 33, 35 et 36. Les IDs 2, 3 et 16 sont associés à des atlas déjà identifiés. Les IDs 32, 33, 35 et 36 restent sans nom d'atlas confirmé; les noms des cartes sont conservés tels qu'extraits de `MapInfos.rxdata`.
 
@@ -602,26 +602,26 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
-| 371 | Gruta Helada | 32 | À confirmer dans la table source |
-| 372 | Pesadilla del Circo | 32 | À confirmer dans la table source |
-| 373 | EpÃ­logo | 36 | À confirmer dans la table source |
-| 374 | Catacumbas Meridionales | 38 | À confirmer dans la table source |
-| 375 | CafÃ© Concordia | 39 | À confirmer dans la table source |
-| 376 | PrisiÃ³n del Olvido | 37 | À confirmer dans la table source |
-| 377 | Ilusiones 3 | 38 | À confirmer dans la table source |
-| 378 | Pueblo BodegÃ³n | 38 | À confirmer dans la table source |
-| 379 | Casa | 38 | À confirmer dans la table source |
-| 380 | EstaciÃ³n Luminalia | 38 | À confirmer dans la table source |
-| 381 | EpÃ­logo 2 | 37 | À confirmer dans la table source |
-| 382 | GuarderÃ­a PokÃ©mon | 37 | À confirmer dans la table source |
-| 383 | CafÃ© Can Can | 38 | À confirmer dans la table source |
-| 384 | Ciudad Fractal | 32 | À confirmer dans la table source |
-| 385 | Guarida Team Flare | 38 | À confirmer dans la table source |
-| 386 | Centro PokÃ©mon | 38 | À confirmer dans la table source |
-| 387 | Gruta Helada | 32 | À confirmer dans la table source |
-| 388 | Ruta 24 | 32 | À confirmer dans la table source |
-| 389 | EpÃ­logo 3 | 38 | À confirmer dans la table source |
-| 390 | Casa | 38 | À confirmer dans la table source |
+| 371 | Gruta Helada | 32 | `ExteriorPrimavera5.png` |
+| 372 | Pesadilla del Circo | 32 | `ExteriorPrimavera5.png` |
+| 373 | EpÃ­logo | 36 | `ExteriorFinal1.png` |
+| 374 | Catacumbas Meridionales | 38 | `InteriorZ10.png` |
+| 375 | CafÃ© Concordia | 39 | `InteriorZ11.png` |
+| 376 | PrisiÃ³n del Olvido | 37 | `ExteriorFinal2.png` |
+| 377 | Ilusiones 3 | 38 | `InteriorZ10.png` |
+| 378 | Pueblo BodegÃ³n | 38 | `InteriorZ10.png` |
+| 379 | Casa | 38 | `InteriorZ10.png` |
+| 380 | EstaciÃ³n Luminalia | 38 | `InteriorZ10.png` |
+| 381 | EpÃ­logo 2 | 37 | `ExteriorFinal2.png` |
+| 382 | GuarderÃ­a PokÃ©mon | 37 | `ExteriorFinal2.png` |
+| 383 | CafÃ© Can Can | 38 | `InteriorZ10.png` |
+| 384 | Ciudad Fractal | 32 | `ExteriorPrimavera5.png` |
+| 385 | Guarida Team Flare | 38 | `InteriorZ10.png` |
+| 386 | Centro PokÃ©mon | 38 | `InteriorZ10.png` |
+| 387 | Gruta Helada | 32 | `ExteriorPrimavera5.png` |
+| 388 | Ruta 24 | 32 | `ExteriorPrimavera5.png` |
+| 389 | EpÃ­logo 3 | 38 | `InteriorZ10.png` |
+| 390 | Casa | 38 | `InteriorZ10.png` |
 
 **Note de lecture :** les 20 fichiers Map371–Map390 ont livré un champ `@tileset_id` interprétable. Nouveaux IDs rencontrés : 37, 38 et 39. Les IDs 32 et 36 réapparaissent. Aucun nom d'atlas n'est attribué aux IDs 32 et supérieurs sans confirmation dans la table source. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`.
 
@@ -630,26 +630,26 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
-| 391 | Casa | 35 | À confirmer dans la table source |
-| 392 | Centro PokÃ©mon | 35 | À confirmer dans la table source |
-| 393 | Guarida Team Flare | 38 | À confirmer dans la table source |
+| 391 | Casa | 35 | `ExteriorRaro3.png` |
+| 392 | Centro PokÃ©mon | 35 | `ExteriorRaro3.png` |
+| 393 | Guarida Team Flare | 38 | `InteriorZ10.png` |
 | 394 | BastiÃ³n PokÃ©mon | 2 | `InteriorZ1.png` |
 | 395 | Casa | 12 | `InteriorZ4.png` |
 | 396 | Vieja JugueterÃ­a | 2 | `InteriorZ1.png` |
-| 397 | Otro Lugar | 39 | À confirmer dans la table source |
-| 398 | TransiciÃ³n | 38 | À confirmer dans la table source |
+| 397 | Otro Lugar | 39 | `InteriorZ11.png` |
+| 398 | TransiciÃ³n | 38 | `InteriorZ10.png` |
 | 399 | SalÃ³n Furfrou | 2 | `InteriorZ1.png` |
-| 400 | Casa | 38 | À confirmer dans la table source |
-| 401 | Carpa | 38 | À confirmer dans la table source |
+| 400 | Casa | 38 | `InteriorZ10.png` |
+| 401 | Carpa | 38 | `InteriorZ10.png` |
 | 402 | Ciudad Batik | 12 | `InteriorZ4.png` |
-| 403 | Restaurante Le Chonk | 38 | À confirmer dans la table source |
-| 404 | Costa Sanguina | 38 | À confirmer dans la table source |
-| 405 | Casa | 39 | À confirmer dans la table source |
+| 403 | Restaurante Le Chonk | 38 | `InteriorZ10.png` |
+| 404 | Costa Sanguina | 38 | `InteriorZ10.png` |
+| 405 | Casa | 39 | `InteriorZ11.png` |
 | 406 | Catedral SeÃ±orial | 2 | `InteriorZ1.png` |
-| 407 | Cueva Refulgente | 38 | À confirmer dans la table source |
-| 408 | Casa | 38 | À confirmer dans la table source |
-| 409 | Escena Liga | 39 | À confirmer dans la table source |
-| 410 | Circo Sanguino | 39 | À confirmer dans la table source |
+| 407 | Cueva Refulgente | 38 | `InteriorZ10.png` |
+| 408 | Casa | 38 | `InteriorZ10.png` |
+| 409 | Escena Liga | 39 | `InteriorZ11.png` |
+| 410 | Circo Sanguino | 39 | `InteriorZ11.png` |
 
 **Note de lecture :** les 20 fichiers Map391–Map410 ont livré un champ `@tileset_id` interprétable. Les IDs 2 et 12 renvoient aux atlas déjà identifiés (`InteriorZ1.png`, `InteriorZ4.png`). Les IDs 35, 38 et 39 réapparaissent; leurs noms d'atlas restent à confirmer. Les noms sont conservés tels qu'extraits de `MapInfos.rxdata`.
 
@@ -658,26 +658,26 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
-| 411 | Otro Lugar | 39 | À confirmer dans la table source |
-| 412 | Batalla de Kalos Este | 39 | À confirmer dans la table source |
-| 413 | Ruta 2 | 39 | À confirmer dans la table source |
-| 414 | Catedral SeÃ±orial | 42 | À confirmer dans la table source |
-| 415 | Pesadilla del Circo | 39 | À confirmer dans la table source |
-| 416 | Escena Entrenamiento 1 | 44 | À confirmer dans la table source |
-| 417 | Santuario Prosperidad | 39 | À confirmer dans la table source |
-| 418 | Ruta 3 | 39 | À confirmer dans la table source |
-| 419 | GalerÃ­a de Arte | 39 | À confirmer dans la table source |
-| 420 | Isla Montesanto | 40 | À confirmer dans la table source |
-| 421 | Otro Lugar | 42 | À confirmer dans la table source |
-| 422 | Santuario Prosperidad | 37 | À confirmer dans la table source |
-| 423 | Escena Entrenamiento 2 | 39 | À confirmer dans la table source |
-| 424 | Ciudad Yantra | 39 | À confirmer dans la table source |
-| 425 | Escena | 39 | À confirmer dans la table source |
+| 411 | Otro Lugar | 39 | `InteriorZ11.png` |
+| 412 | Batalla de Kalos Este | 39 | `InteriorZ11.png` |
+| 413 | Ruta 2 | 39 | `InteriorZ11.png` |
+| 414 | Catedral SeÃ±orial | 42 | `ExteriorFinal3.png` |
+| 415 | Pesadilla del Circo | 39 | `InteriorZ11.png` |
+| 416 | Escena Entrenamiento 1 | 44 | `InteriorZ12.png` |
+| 417 | Santuario Prosperidad | 39 | `InteriorZ11.png` |
+| 418 | Ruta 3 | 39 | `InteriorZ11.png` |
+| 419 | GalerÃ­a de Arte | 39 | `InteriorZ11.png` |
+| 420 | Isla Montesanto | 40 | `Cueva4.png` |
+| 421 | Otro Lugar | 42 | `ExteriorFinal3.png` |
+| 422 | Santuario Prosperidad | 37 | `ExteriorFinal2.png` |
+| 423 | Escena Entrenamiento 2 | 39 | `InteriorZ11.png` |
+| 424 | Ciudad Yantra | 39 | `InteriorZ11.png` |
+| 425 | Escena | 39 | `InteriorZ11.png` |
 | 426 | Batalla de Kalos Este | 16 | `InteriorZ5.png` |
 | 427 | Cueva Grisalla | 14 | `ExteriorPrimavera3.png` |
-| 428 | Casa | 47 | À confirmer dans la table source |
-| 429 | Ciudad Yantra | 39 | À confirmer dans la table source |
-| 430 | Escena Entrenamiento 3 | 39 | À confirmer dans la table source |
+| 428 | Casa | 47 | `ArmaDefinitiva2.png` |
+| 429 | Ciudad Yantra | 39 | `InteriorZ11.png` |
+| 430 | Escena Entrenamiento 3 | 39 | `InteriorZ11.png` |
 
 **Note de lecture :** les 20 fichiers Map411–Map430 ont livré un champ `@tileset_id` interprétable. Les IDs 14 et 16 renvoient aux atlas déjà identifiés (`ExteriorPrimavera3.png` et `InteriorZ5.png`). Les IDs 37, 39, 40, 42, 44 et 47 restent à résoudre; aucune association n'est déduite du nom de la carte.
 
@@ -686,26 +686,26 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
-| 431 | Escena Mega 1 | 38 | À confirmer dans la table source |
-| 432 | Puerta Yantra | 37 | À confirmer dans la table source |
+| 431 | Escena Mega 1 | 38 | `InteriorZ10.png` |
+| 432 | Puerta Yantra | 37 | `ExteriorFinal2.png` |
 | 433 | Criptas de Luminalia | 3 | `Cueva1.png` |
-| 434 | Ruta 5 | 37 | À confirmer dans la table source |
+| 434 | Ruta 5 | 37 | `ExteriorFinal2.png` |
 | 435 | Antigua Forja Inundada | 14 | `ExteriorPrimavera3.png` |
 | 436 | Maraña Oscura | 14 | `ExteriorPrimavera3.png` |
-| 437 | Escena Mega 2 | 32 | À confirmer dans la table source |
-| 438 | Hotel Exótico | 32 | À confirmer dans la table source |
-| 439 | Pantano Profano | 32 | À confirmer dans la table source |
-| 440 | Orfanato | 32 | À confirmer dans la table source |
-| 441 | Antigua Forja Inundada | 32 | À confirmer dans la table source |
-| 442 | Puerta Yantra | 32 | À confirmer dans la table source |
-| 443 | Isla Certijo | 33 | À confirmer dans la table source |
-| 444 | Almacén de Pokémon | 33 | À confirmer dans la table source |
-| 445 | Torre Prisma | 33 | À confirmer dans la table source |
+| 437 | Escena Mega 2 | 32 | `ExteriorPrimavera5.png` |
+| 438 | Hotel Exótico | 32 | `ExteriorPrimavera5.png` |
+| 439 | Pantano Profano | 32 | `ExteriorPrimavera5.png` |
+| 440 | Orfanato | 32 | `ExteriorPrimavera5.png` |
+| 441 | Antigua Forja Inundada | 32 | `ExteriorPrimavera5.png` |
+| 442 | Puerta Yantra | 32 | `ExteriorPrimavera5.png` |
+| 443 | Isla Certijo | 33 | `ExteriorRaro1.png` |
+| 444 | Almacén de Pokémon | 33 | `ExteriorRaro1.png` |
+| 445 | Torre Prisma | 33 | `ExteriorRaro1.png` |
 | 446 | Sala del Árbol Eterno | 2 | `InteriorZ1.png` |
 | 447 | Escena | 15 | `Intro.png` |
 | 448 | Santuario de los Reyes | 14 | `ExteriorPrimavera3.png` |
-| 449 | Escena | 36 | À confirmer dans la table source |
-| 450 | Torre Prisma | 41 | À confirmer dans la table source |
+| 449 | Escena | 36 | `ExteriorFinal1.png` |
+| 450 | Torre Prisma | 41 | `ExteriorFinal1Aux.png` |
 
 **Note de lecture :** les 20 fichiers Map431–Map450 ont livré un champ `@tileset_id` interprétable. Les IDs 2, 3, 14 et 15 renvoient aux atlas déjà identifiés (`InteriorZ1.png`, `Cueva1.png`, `ExteriorPrimavera3.png`, `Intro.png`). Les IDs 32, 33, 36, 37, 38 et 41 restent à résoudre; aucune association n'est déduite du nom de la carte.
 
@@ -718,24 +718,24 @@ Les noms proviennent de `MapInfos.rxdata` et les IDs du champ `@tileset_id` lu d
 |---:|---|---:|---|
 | 451 | Almacén de Pokémon | 14 | `ExteriorPrimavera3.png` |
 | 452 | Torre Prisma | 2 | `InteriorZ1.png` |
-| 453 | Sala del Árbol Eterno | 37 | À confirmer dans la table source |
-| 454 | Escena | 37 | À confirmer dans la table source |
+| 453 | Sala del Árbol Eterno | 37 | `ExteriorFinal2.png` |
+| 454 | Escena | 37 | `ExteriorFinal2.png` |
 | 455 | Santuario de los Reyes | 1 | `ExteriorPrimavera.png` |
 | 456 | Escena | 1 | `ExteriorPrimavera.png` |
 | 457 | Torre Prisma | 19 | `InteriorZ6.png` |
-| 458 | Pirineos de Kalos | 37 | À confirmer dans la table source |
+| 458 | Pirineos de Kalos | 37 | `ExteriorFinal2.png` |
 | 459 | Fort Leviatán | 15 | `Intro.png` |
-| 460 | Centro Pokémon | 43 | À confirmer dans la table source |
-| 461 | Bastión Pokémon | 42 | À confirmer dans la table source |
-| 462 | Ciudad Óleo | 42 | À confirmer dans la table source |
+| 460 | Centro Pokémon | 43 | `ExteriorExtranjero.png` |
+| 461 | Bastión Pokémon | 42 | `ExteriorFinal3.png` |
+| 462 | Ciudad Óleo | 42 | `ExteriorFinal3.png` |
 | 463 | Palacio Luminalia | 2 | `InteriorZ1.png` |
 | 464 | Fort Leviatán | 2 | `InteriorZ1.png` |
-| 465 | Pirineos de Kalos | 40 | À confirmer dans la table source |
-| 466 | Maraña Oscura | 42 | À confirmer dans la table source |
-| 467 | Escena 1 | 42 | À confirmer dans la table source |
-| 468 | Palacio Luminalia | 31 | À confirmer dans la table source |
-| 469 | Centro Pokémon | 30 | À confirmer dans la table source |
-| 470 | Bastión Pokémon | 45 | À confirmer dans la table source |
+| 465 | Pirineos de Kalos | 40 | `Cueva4.png` |
+| 466 | Maraña Oscura | 42 | `ExteriorFinal3.png` |
+| 467 | Escena 1 | 42 | `ExteriorFinal3.png` |
+| 468 | Palacio Luminalia | 31 | `InteriorZ9.png` |
+| 469 | Centro Pokémon | 30 | `ExteriorInvierno4.png` |
+| 470 | Bastión Pokémon | 45 | `ArmaDefinitiva.png` |
 
 
 ## Extension du relevé — cartes 471 à 490
@@ -744,26 +744,26 @@ Les noms proviennent de `MapInfos.rxdata` et les IDs du champ `@tileset_id` lu d
 
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
-| 471 | Maraña Oscura | 45 | À confirmer dans la table source |
-| 472 | Fort Leviatán | 45 | À confirmer dans la table source |
-| 473 | Pirineos de Kalos | 45 | À confirmer dans la table source |
-| 474 | Escena 2 | 45 | À confirmer dans la table source |
-| 475 | Fondo del Lago | 45 | À confirmer dans la table source |
-| 476 | Bastión Pokémon | 45 | À confirmer dans la table source |
-| 477 | Palacio Luminalia | 45 | À confirmer dans la table source |
+| 471 | Maraña Oscura | 45 | `ArmaDefinitiva.png` |
+| 472 | Fort Leviatán | 45 | `ArmaDefinitiva.png` |
+| 473 | Pirineos de Kalos | 45 | `ArmaDefinitiva.png` |
+| 474 | Escena 2 | 45 | `ArmaDefinitiva.png` |
+| 475 | Fondo del Lago | 45 | `ArmaDefinitiva.png` |
+| 476 | Bastión Pokémon | 45 | `ArmaDefinitiva.png` |
+| 477 | Palacio Luminalia | 45 | `ArmaDefinitiva.png` |
 | 478 | Torre Prisma | 2 | `InteriorZ1.png` |
-| 479 | Pirineos de Kalos | 46 | À confirmer dans la table source |
-| 480 | Petrocueva | 42 | À confirmer dans la table source |
-| 481 | Fondo del Lago | 42 | À confirmer dans la table source |
-| 482 | Palacio Luminalia | 42 | À confirmer dans la table source |
-| 483 | Casa | 46 | À confirmer dans la table source |
-| 484 | Escena 3 | 46 | À confirmer dans la table source |
-| 485 | Torre Prisma | 46 | À confirmer dans la table source |
-| 486 | Centro Pokémon | 45 | À confirmer dans la table source |
-| 487 | Catacumbas Septentrionales | 37 | À confirmer dans la table source |
-| 488 | Café Bohemien | 47 | À confirmer dans la table source |
+| 479 | Pirineos de Kalos | 46 | `ExteriorFinal3Aux.png` |
+| 480 | Petrocueva | 42 | `ExteriorFinal3.png` |
+| 481 | Fondo del Lago | 42 | `ExteriorFinal3.png` |
+| 482 | Palacio Luminalia | 42 | `ExteriorFinal3.png` |
+| 483 | Casa | 46 | `ExteriorFinal3Aux.png` |
+| 484 | Escena 3 | 46 | `ExteriorFinal3Aux.png` |
+| 485 | Torre Prisma | 46 | `ExteriorFinal3Aux.png` |
+| 486 | Centro Pokémon | 45 | `ArmaDefinitiva.png` |
+| 487 | Catacumbas Septentrionales | 37 | `ExteriorFinal2.png` |
+| 488 | Café Bohemien | 47 | `ArmaDefinitiva2.png` |
 | 489 | Escena Crisanto | 16 | `InteriorZ5.png` |
-| 490 | Antigua Forja Inundada | 47 | À confirmer dans la table source |
+| 490 | Antigua Forja Inundada | 47 | `ArmaDefinitiva2.png` |
 
 
 ## Extension du relevé — cartes 491 à 507
@@ -772,20 +772,78 @@ Les IDs proviennent du champ `@tileset_id` lu dans chaque fichier de carte. Les 
 
 | Carte | Nom dans MapInfos | Tileset ID | Atlas |
 |---:|---|---:|---|
-| 491 | Escena 4 | 47 | À confirmer dans la table source |
-| 492 | Cámara Druídica | 47 | À confirmer dans la table source |
-| 493 | Casa | 47 | À confirmer dans la table source |
-| 494 | Expansiones de Luminalia - Oeste | 47 | À confirmer dans la table source |
-| 495 | Casa | 47 | À confirmer dans la table source |
-| 496 | Escena Crisanto 2 | 42 | À confirmer dans la table source |
-| 497 | Antigua Forja Inundada | 42 | À confirmer dans la table source |
-| 498 | ??? | 42 | À confirmer dans la table source |
-| 499 | Expansiones de Luminalia - Este | 47 | À confirmer dans la table source |
-| 500 | Hostal Batik | 42 | À confirmer dans la table source |
-| 501 | Estación de Servicio | 42 | À confirmer dans la table source |
-| 502 | Nom non isolé de façon fiable | 42 | À confirmer dans la table source |
+| 491 | Escena 4 | 47 | `ArmaDefinitiva2.png` |
+| 492 | Cámara Druídica | 47 | `ArmaDefinitiva2.png` |
+| 493 | Casa | 47 | `ArmaDefinitiva2.png` |
+| 494 | Expansiones de Luminalia - Oeste | 47 | `ArmaDefinitiva2.png` |
+| 495 | Casa | 47 | `ArmaDefinitiva2.png` |
+| 496 | Escena Crisanto 2 | 42 | `ExteriorFinal3.png` |
+| 497 | Antigua Forja Inundada | 42 | `ExteriorFinal3.png` |
+| 498 | ??? | 42 | `ExteriorFinal3.png` |
+| 499 | Expansiones de Luminalia - Este | 47 | `ArmaDefinitiva2.png` |
+| 500 | Hostal Batik | 42 | `ExteriorFinal3.png` |
+| 501 | Estación de Servicio | 42 | `ExteriorFinal3.png` |
+| 502 | Nom non isolé de façon fiable | 42 | `ExteriorFinal3.png` |
 | 503 | Nom non isolé de façon fiable | 1 | `ExteriorPrimavera.png` |
 | 504 | Nom non isolé de façon fiable | 1 | `ExteriorPrimavera.png` |
-| 505 | Nom non isolé de façon fiable | 48 | À confirmer dans la table source |
-| 506 | Nom non isolé de façon fiable | 48 | À confirmer dans la table source |
-| 507 | Nom non isolé de façon fiable | 48 | À confirmer dans la table source |
+| 505 | Nom non isolé de façon fiable | 48 | `ExteriorEpilogo.png` |
+| 506 | Nom non isolé de façon fiable | 48 | `ExteriorEpilogo.png` |
+| 507 | Nom non isolé de façon fiable | 48 | `ExteriorEpilogo.png` |
+
+
+## Table source `Tilesets.rxdata` — décodage vérifié
+
+Le fichier `assets/pokemon-z/source-data/Data/Tilesets.rxdata` a été relu depuis le dépôt (blob SHA `e86e68dab7b9a2076e0afa362f0520f811c59ff0`). Son en-tête est Ruby Marshal 4.8. La structure a été parcourue jusqu'à la fin du flux : 1 813 808 octets consommés, aucun octet restant. Le tableau contient 51 entrées : l'entrée d'index 0 est `nil`, puis les IDs 1 à 50. Les objets `RPG::Tileset` exposent `@id`, `@name` et `@tileset_name`.
+
+| ID | Nom source (`@name`) | Nom de fichier (`@tileset_name`) |
+|---:|---|---|
+| 1 | Exterior Primavera | `ExteriorPrimavera` |
+| 2 | Interior 1 | `InteriorZ1` |
+| 3 | Cueva 1 | `Cueva1` |
+| 4 | Exterior Otono | `ExteriorOtono` |
+| 5 | Exterior Verano | `ExteriorVerano` |
+| 6 | Exterior Verano 2 | `ExteriorVerano2` |
+| 7 | Interior 2 | `InteriorZ2` |
+| 8 | Exterior Verano 3 | `ExteriorVerano3` |
+| 9 | Interior 3 | `InteriorZ3` |
+| 10 | Interior 2Aux | `InteriorZ2Aux` |
+| 11 | Interior 2 BW | `InteriorZ2BW` |
+| 12 | Interior 4 | `InteriorZ4` |
+| 13 | Exterior Primavera 2 | `ExteriorPrimavera2` |
+| 14 | Exterior Primavera 3 | `ExteriorPrimavera3` |
+| 15 | Intro | `Intro` |
+| 16 | Interior 5 | `InteriorZ5` |
+| 17 | Exterior Primavera 4 | `ExteriorPrimavera4` |
+| 18 | Interior Malvo | `InteriorZMalvo` |
+| 19 | Interior 6 | `InteriorZ6` |
+| 20 | Exterior Otono 2 | `ExteriorOtono2` |
+| 21 | Exterior Invierno | `ExteriorInvierno` |
+| 22 | Cueva 2 | `Cueva2` |
+| 23 | Exterior Invierno 2 | `ExteriorInvierno2` |
+| 24 | Interior 7 | `InteriorZ7` |
+| 25 | Interior 8 | `InteriorZ8` |
+| 26 | Exterior Invierno 3 | `ExteriorInvierno3` |
+| 27 | Cueva 3 | `Cueva3` |
+| 28 | Submarino | `submarino` |
+| 29 | Exterior Otono 3 | `ExteriorOtono3` |
+| 30 | Exterior Invierno 4 | `ExteriorInvierno4` |
+| 31 | Interior 9 | `InteriorZ9` |
+| 32 | Exterior Primavera 5 | `ExteriorPrimavera5` |
+| 33 | Exterior Raro 1 | `ExteriorRaro1` |
+| 34 | Exterior Raro 2 | `ExteriorRaro2` |
+| 35 | Exterior Raro 3 | `ExteriorRaro3` |
+| 36 | Exterior Final 1 | `ExteriorFinal1` |
+| 37 | Exterior Final 2 | `ExteriorFinal2` |
+| 38 | Interior 10 | `InteriorZ10` |
+| 39 | Interior 11 | `InteriorZ11` |
+| 40 | Cueva 4 | `Cueva4` |
+| 41 | Exterior Final 1Aux | `ExteriorFinal1Aux` |
+| 42 | Exterior Final 3 | `ExteriorFinal3` |
+| 43 | Exterior Extranjero | `ExteriorExtranjero` |
+| 44 | Interior 12 | `InteriorZ12` |
+| 45 | ArmaDefinitiva | `ArmaDefinitiva` |
+| 46 | Exterior Final 3Aux | `ExteriorFinal3Aux` |
+| 47 | ArmaDefinitiva 2 | `ArmaDefinitiva2` |
+| 48 | Exterior Epilogo | `ExteriorEpilogo` |
+
+Les IDs 49 et 50 existent dans la table, mais leurs champs `@name` et `@tileset_name` sont vides ; ils ne sont donc pas assimilés à des atlas utilisables. Les associations de cartes sont résolues par correspondance exacte entre `@tileset_id` dans chaque `MapXXX.rxdata` et `@id` dans cette table.
