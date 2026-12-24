@@ -1,0 +1,24 @@
+{
+  "title": "Re:Union DX — import complémentaire des battlers EBDX",
+  "created_at": "2026-12-24",
+  "source_root": "assets/reunion-dx/library/Graphics/EBDX/Battlers/",
+  "source_tree_sha": "74fbb02032272fc850a7555e3b43430aa25d1663",
+  "destination_root": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/EBDX/Battlers/",
+  "source_path_count": 7224,
+  "source_paths_already_represented_by_sha_in_01_POKEMON": 1224,
+  "imported_path_count": 6000,
+  "unique_imported_blob_count": 5691,
+  "duplicate_content_paths_within_import": 309,
+  "method": "Blobs Git source réutilisés exactement, sans conversion ni modification. Tout blob déjà présent par SHA dans la catégorie 01_POKEMON a été exclu, indépendamment de son emplacement. Les 6 000 chemins restants sont ajoutés dans EBDX/Battlers.",
+  "verification": "Les SHA exacts sont conservés dans l'arbre Git du commit ; les compteurs et l'arbre source sont référencés ici.",
+  "imported_content_paths": 6000,
+  "path_aliases_added_to_preserve_source_tree": 1000,
+  "unique_blob_count_among_path_aliases": 924,
+  "total_source_paths_preserved_at_exact_relative_paths": 7224,
+  "path_alias_commit": "523df83e60a254257a2bc79d59100448cfb95ae6",
+  "final_verification": {
+    "source_paths": 7224,
+    "destination_files_including_readme_and_manifest": 7226,
+    "source_paths_missing_or_sha_mismatched": 0
+  }
+}
