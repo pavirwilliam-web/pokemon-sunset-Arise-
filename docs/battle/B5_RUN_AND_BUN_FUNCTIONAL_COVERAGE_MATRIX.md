@@ -4020,3 +4020,115 @@ Showdown Gen 9 confirme que les effets étudiés sont des mutations dépendantes
 Pour Sunset Arise, il faut fixer le modèle d'entrée (séquentiel ou groupé), les snapshots lus par chaque handler et le point de reprise tactique. **P1.11 reste ouverte : cette tranche ajoute des références et des probes, pas une validation runtime ni une décision propriétaire.**
 
 **Statuts :** Run & Bun = SOURCE_VERIFIED sur éléments de scoring antérieurs / UNKNOWN sur handlers runtime multi-entrant ; Battle Planner = SECONDARY_IMPLEMENTATION / NO_GENERAL_ENTRY_ABILITY_RESOLUTION / MONO_ACTIVE ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
+
+
+## 11.75. Tranche 43 — talents de riposte et pipeline des baisses de statistiques
+
+**Question :** lorsqu'un effet d'entrée comme Intimidate tente de baisser une statistique, dans quel ordre les protections, renvois, conversions et ripostes s'appliquent-ils ? Les boosts de riposte sont-ils eux-mêmes filtrés, et comment éviter les doubles déclenchements ou boucles ?
+
+### A. Run & Bun 1.07 — scoring connu, runtime non établi
+
+- Le guide 1.07 déjà transcrit en §11.57 documente les interactions d'Intimidate avec Substitute, Clear Body, White Smoke, Inner Focus, Own Tempo, Oblivious, Scrappy, Mirror Armor, Guard Dog, Defiant, Competitive et Rattled.
+- Cette preuve concerne des règles/branches utilisées dans l'évaluation tactique des mouvements et des capacités. Les sources primaires contrôlées ne donnent pas le pipeline runtime complet, l'ordre d'appel des hooks, la gestion des boosts partiellement bloqués, ni les protections contre les boucles de renvoi.
+- Il n'est donc pas permis d'inférer que le moteur Run & Bun exécute exactement l'ordre du moteur Showdown, ni que les bonus de riposte sont intégrés au score d'une action future.
+
+**Statut Run & Bun : SOURCE_VERIFIED** pour les interactions tactiques répertoriées en §11.57 ; **SOURCE SILENT / UNKNOWN** pour le pipeline runtime ordonné et la reprise de décision après riposte.
+
+### B. Battle Planner communautaire — absence de preuve d'exécution de la chaîne
+
+Dépôt secondaire SynchEleven/rnb-calc-ultimate, commit épinglé 830b4c1f807299f25f7d8d88ed6f393e099e236e.
+
+- Le chemin de remplacement performSwitch ne déclenche pas de dispatcher général de capacités d'entrée ; il n'est donc pas un oracle pour Intimidate et les talents de riposte.
+- La présence de métadonnées de talents ou d'un score d'attaque ne prouve pas l'exécution de TryBoost, AfterEachBoost, AfterBoost, le renvoi Mirror Armor, ou une chaîne Defiant/Competitive/Rattled.
+- Aucun test du planner n'a été exécuté pour cette tranche ; aucune preuve secondaire de l'ordre des hooks n'est retenue.
+
+**Statut : SECONDARY_IMPLEMENTATION / NO_ENTRY_ABILITY_CHAIN / NOT_EXECUTED.**
+
+### C. Pokémon Showdown Gen 9 — pipeline boost et réactions
+
+Révision indépendante épinglée : afbe26a9c78cc285ce394a07bd4b69607ef8b91b, principalement sim/battle.ts (boost) et data/abilities.ts.
+
+**Ordre général du pipeline boost**
+1. ChangeBoost reçoit une copie des boosts proposés ; des effets comme Contrary/Simple peuvent transformer les valeurs.
+2. getCappedBoost borne les changements selon les niveaux actuels.
+3. TryBoost reçoit une copie des changements bornés : protections, annulations ou renvois peuvent supprimer/modifier certains champs avant application.
+4. Chaque statistique restante est appliquée séparément via boostBy ; le niveau effectif et le plafonnement déterminent le changement réel.
+5. Après chaque statistique effectivement modifiée, AfterEachBoost est déclenché avec un objet ne contenant que cette statistique.
+6. Après traitement de l'ensemble, AfterBoost est déclenché avec l'objet de boosts préparé. L'état final et les événements doivent être distingués du simple changement initial demandé.
+
+**Protections / annulations**
+- Clear Body et White Smoke suppriment les changements négatifs venant d'une autre source ; ils ne bloquent pas les baisses auto-infligées selon leur garde source === target.
+- Inner Focus, Own Tempo, Oblivious et Scrappy ont dans cette révision un filtre spécifique aux baisses d'Attaque dont l'effet est Intimidate. Ne pas généraliser ce filtre à toute baisse de statistique.
+- Substitute est vérifié par le handler Intimidate lui-même : il empêche la baisse sur la cible protégée ; ce n'est pas une immunité universelle à tous les changements de statistiques.
+- Les filtres peuvent ne supprimer qu'une partie d'un objet de boosts multi-statistiques. Le pipeline doit conserver les autres champs encore valides.
+
+**Renvoi / conversion**
+- Mirror Armor intervient dans TryBoost. Pour chaque baisse externe admissible, il retire cette statistique du changement destiné à la cible et renvoie une baisse correspondante à la source si celle-ci a encore des PV. Le contrôle de la cause Mirror Armor empêche le renvoi récursif de la baisse réfléchie ; les statistiques déjà au plancher sont ignorées.
+- Guard Dog intercepte spécifiquement la baisse d'Attaque causée par Intimidate, supprime ce champ négatif et applique à la place +1 Attaque à la cible. Il ne transforme pas indistinctement toute baisse d'Attaque.
+- Defiant et Competitive sont des réactions AfterEachBoost : si une statistique est effectivement abaissée par une source adverse, Defiant augmente l'Attaque de 2 ; Competitive augmente l'Attaque Spéciale de 2. Une baisse annulée avant application ne doit pas être comptée comme une baisse effective pour cette réaction.
+- Rattled est un AfterBoost spécifique à Intimidate : si l'effet Intimidate a effectivement abaissé l'Attaque, il augmente la Vitesse de 1. Si l'Attaque est bloquée/convertie avant application, la condition du boost ne doit pas être supposée satisfaite.
+- Les boosts de riposte passent eux-mêmes par boost ; leurs propres protections, plafonds et hooks restent donc applicables. La cause (effect) et la source doivent être conservées correctement afin de ne pas déclencher à tort une nouvelle réaction d'Intimidate.
+
+**Conséquence d'une chaîne Intimidate**
+- Si la baisse passe : l'Attaque diminue, puis Defiant/Competitive/Rattled réagissent selon leurs conditions propres.
+- Si Clear Body/White Smoke ou une immunité Intimidate la bloque : aucune baisse effective ne doit être comptabilisée ; les réactions dépendant de cette baisse ne sont pas acquises.
+- Si Mirror Armor renvoie la baisse : la cible initiale ne subit pas cette baisse ; la source devient la cible de la baisse réfléchie, avec Mirror Armor comme cause pour empêcher une boucle.
+- Si Guard Dog la convertit : la cible gagne +1 Attaque au lieu de perdre de l'Attaque ; ce résultat n'est pas une baisse effective pour Defiant/Competitive/Rattled.
+- Si Substitute bloque Intimidate : la baisse ne passe pas sur cette cible ; les autres adversaires non protégés peuvent toutefois rester affectés.
+- Les résultats peuvent différer par cible dans un même double : l'une peut être protégée, l'autre baissée, une troisième déclencher Defiant ou Mirror Armor. Le handler doit être résolu cible par cible et pas comme un booléen global « Intimidate réussi ».
+
+**Limite d'interprétation**
+- AfterEachBoost et AfterBoost sont des événements mécaniques, pas une politique de rescoring. Les boosts résultants changent l'état moteur ; ils ne prouvent pas que les actions déjà choisies sont abandonnées, recalculées ou réordonnées par l'IA.
+- Cette lecture Showdown Gen 9 reste une référence indépendante. Elle n'établit pas l'ordre exact Run & Bun ni le comportement déjà implémenté dans Sunset Arise.
+
+### D. Comparaison
+
+| Interaction | Run & Bun 1.07 | Battle Planner secondaire | Showdown Gen 9 |
+|---|---|---|---|
+| Intimidate et protections listées | Interactions de scoring documentées | Chaîne runtime non démontrée | Handlers détaillés |
+| Clear Body / White Smoke | SOURCE_VERIFIED sur règle | Non démontré | TryBoost supprime baisses externes |
+| Inner Focus / Own Tempo / Oblivious / Scrappy | SOURCE_VERIFIED sur Intimidate | Non démontré | TryBoost ciblé Intimidate |
+| Mirror Armor | SOURCE_VERIFIED sur renvoi | Non démontré | TryBoost + renvoi anti-boucle |
+| Guard Dog | SOURCE_VERIFIED sur conversion | Non démontré | TryBoost convertit en +1 Atk |
+| Defiant / Competitive | SOURCE_VERIFIED sur riposte | Non démontré | AfterEachBoost +2 Atk / SpA |
+| Rattled | SOURCE_VERIFIED sur riposte | Non démontré | AfterBoost +1 Spe sous condition |
+| Ordre global des hooks | UNKNOWN | UNKNOWN | ChangeBoost → cap → TryBoost → application/AfterEachBoost → AfterBoost |
+| Rescoring IA | UNKNOWN | Non démontré | Non implicite |
+
+### E. Contrat de conception pour Sunset Arise
+
+1. Implémenter un pipeline de boosts unique pour tous les effets : mouvements, capacités, hazards, switch-in, objets et effets de terrain.
+2. Préserver la cause, la source, la cible et le contexte de chaque changement ; les règles spécifiques à Intimidate ne doivent pas s'appliquer à une baisse provenant d'une autre cause.
+3. Appliquer transformations et plafonds avant les protections ; laisser les filtres modifier chaque statistique indépendamment.
+4. Distinguer baisse proposée, baisse autorisée, baisse effectivement appliquée et riposte déclenchée.
+5. Exécuter Defiant/Competitive uniquement après une baisse effective pertinente ; exécuter Rattled selon son test propre sur le résultat Intimidate.
+6. Implémenter Mirror Armor avec garde anti-boucle et gestion des sources absentes/KO ; ne jamais renvoyer indéfiniment un changement.
+7. Implémenter Guard Dog comme conversion ciblée de la baisse Intimidate en +1 Attaque, pas comme immunité universelle.
+8. Résoudre chaque cible indépendamment en doubles ; tracer les cibles bloquées, baissées, renvoyées ou converties.
+9. Après la chaîne mécanique, mettre à jour l'état des boosts et vitesses ; ne décider du rescoring ou de l'ordre des actions qu'au point explicitement prévu par la politique IA.
+10. Ajouter des tests de propriété : aucun boost hors bornes, aucun double déclenchement injustifié, aucune boucle Mirror Armor, aucun Defiant/Competitive après baisse annulée, aucune réaction Rattled après baisse Intimidate bloquée.
+
+### F. Probes runtime à conserver
+
+1. Intimidate contre Clear Body et White Smoke : vérifier absence de baisse et de riposte.
+2. Intimidate contre Inner Focus, Own Tempo, Oblivious et Scrappy : vérifier blocage spécifique et autres effets éventuels.
+3. Intimidate contre Substitute : une cible protégée et une cible non protégée dans le même double.
+4. Intimidate contre Defiant : vérifier -1 Atk puis +2 Atk, plafonds et ordre des messages.
+5. Intimidate contre Competitive : vérifier +2 SpA uniquement après baisse effective.
+6. Intimidate contre Rattled : vérifier +1 Spe conditionné à la baisse d'Atk effective.
+7. Intimidate contre Mirror Armor : vérifier renvoi à la source, plancher -6 et absence de ping-pong.
+8. Intimidate contre Guard Dog : vérifier +1 Atk et absence de baisse/riposte incompatible.
+9. Intimidate sur plusieurs adversaires avec protections différentes : vérifier traitement indépendant par cible.
+10. Baisse multi-statistique partiellement bloquée par Clear Body/Mirror Armor : vérifier que les autres champs continuent.
+11. Defiant/Competitive au plafond +6 : vérifier que le plafonnement ne génère pas une fausse riposte ou un faux événement.
+12. Deux Intimidate entrants successifs/groupés contre plusieurs ripostes : vérifier chaque chaîne et le snapshot d'état.
+13. Vérifier les actions déjà soumises après modification d'Atk/Spe : conservation, réordonnancement mécanique et rescoring stratégique séparés.
+14. Vérifier les logs : source, cause, proposition, filtre, delta appliqué, riposte et état final pour chaque cible.
+
+### G. Conclusion IA2 et limites
+
+Showdown Gen 9 expose une chaîne ordonnée et différenciée : transformation des boosts, plafonnement, filtres TryBoost, application statistique par statistique, réactions AfterEachBoost puis AfterBoost. Les talents n'agissent pas tous au même stade : Clear Body/White Smoke filtrent les baisses externes ; Inner Focus/Own Tempo/Oblivious/Scrappy ciblent la baisse Intimidate ; Mirror Armor renvoie ; Guard Dog convertit ; Defiant/Competitive réagissent après baisse effective ; Rattled réagit après l'effet Intimidate sous sa condition. Le traitement doit être individuel par cible et préserver la cause pour éviter les faux déclenchements et boucles.
+
+Run & Bun 1.07 confirme les interactions tactiques, mais pas le pipeline runtime complet. Le Battle Planner n'apporte pas de preuve de cette chaîne. **P1.11 reste ouverte : cette tranche est documentaire et ne constitue ni une validation runtime ni un arbitrage propriétaire.**
+
+**Statuts :** Run & Bun = SOURCE_VERIFIED sur interactions tactiques / UNKNOWN sur ordre runtime ; Battle Planner = NO_ENTRY_ABILITY_CHAIN / NOT_EXECUTED ; Showdown = GEN9_REFERENCE_IMPLEMENTATION, lecture statique ; runtime Sunset Arise = NON TESTÉ. Aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01..09 restent ouverts.
