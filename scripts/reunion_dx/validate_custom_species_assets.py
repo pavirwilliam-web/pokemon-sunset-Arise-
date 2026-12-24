@@ -7,7 +7,7 @@ from PIL import Image, UnidentifiedImageError
 
 ROOT=Path(".")
 AUDIT=ROOT/"bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_AUDIT.json"
-MANIFEST=ROOT/"bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json"
+MANIFEST=ROOT/"bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
 OUT=ROOT/"bibliotheque/01_POKEMON"
 PARADOX_IDS=set()
 JUBILEE_IDS=set()
@@ -36,11 +36,15 @@ audit=json.loads(AUDIT.read_text(encoding="utf-8"))
 manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
 PARADOX_IDS=set(audit.get("paradox_custom_species_names_union",[]))
 JUBILEE_IDS={x["internal_name"] for x in audit.get("candidates",[]) if "Jubilee" in x.get("categories",[])}
-target_ids=sorted(PARADOX_IDS|JUBILEE_IDS)
+target_ids=sorted(x["internal_name"] for x in audit.get("candidates",[]))
 candidate_by_id={x["internal_name"]:x for x in audit.get("candidates",[])}
 asset_paths=set()
 for name in target_ids:
     asset_paths.update(candidate_by_id.get(name,{}).get("asset_files",[]))
+
+def norm(value: str) -> str:
+    import re
+    return re.sub(r"[^A-Z0-9]", "", value.upper())
 
 assets=[]
 for rel in sorted(asset_paths):
@@ -83,7 +87,7 @@ for entry in manifest.get("files",[]):
 species=[]
 for name in target_ids:
     row=candidate_by_id.get(name,{})
-    files=[x for x in assets if Path(x["path"]).stem.upper()==name]
+    files=[x for x in assets if norm(Path(x["path"]).stem)==norm(name)]
     species.append({
         "internal_name":name,
         "display_names":row.get("display_names",[]),
@@ -103,6 +107,7 @@ payload={
  "paradox_union_count":len(PARADOX_IDS),
  "jubilee_count":len(JUBILEE_IDS),
  "unique_image_files_checked":len(assets),
+ "custom_species_from_species_dat":len(target_ids),
  "readable_images":sum(1 for x in assets if x.get("readable")),
  "unreadable_images":[x for x in assets if not x.get("readable")],
  "central_manifest_file_count":len(copies),
@@ -115,7 +120,7 @@ payload={
 lines=[
  "# ReUnion DX — validation des images des espèces personnalisées",
  "",
- f"- Espèces contrôlées : **{len(target_ids)}** (union Paradoxe : {len(PARADOX_IDS)} ; Jubilee : {len(JUBILEE_IDS)})",
+ f"- Espèces personnalisées contrôlées : **{len(target_ids)}** (Paradoxe : {len(PARADOX_IDS)} ; Jubilee : {len(JUBILEE_IDS)})",
  f"- Fichiers image uniques ouverts : **{len(assets)}**",
  f"- Images lisibles : **{payload['readable_images']}/{len(assets)}**",
  f"- Copies centrales identiques au manifeste : **{payload['central_manifest_exact_copies']}/{len(copies)}**",
@@ -126,7 +131,7 @@ lines=[
 for name in target_ids:
     row=candidate_by_id.get(name,{})
     mark=lambda k:"oui" if row.get(k,False) else "non"
-    lines.append("| "+name+" | "+str(len([x for x in assets if Path(x["path"]).stem.upper()==name]))+" | "+" | ".join(mark(k) for k in [
+    lines.append("| "+name+" | "+str(len([x for x in assets if norm(Path(x["path"]).stem)==norm(name)]))+" | "+" | ".join(mark(k) for k in [
         "battle_front_normal","battle_back_normal","battle_front_shiny","battle_back_shiny",
         "pc_icon_normal","pc_icon_shiny","overworld_normal","overworld_shiny"])+" |")
 lines += ["","## Images illisibles",""]
@@ -138,7 +143,7 @@ lines += ["","## Copies centrales",""]
 if payload["central_manifest_copy_failures"]:
     lines += ["- Échec : "+x["destination"] for x in payload["central_manifest_copy_failures"]]
 else:
-    lines.append(f"Les {len(copies)} fichiers du manifeste sont présents, lisibles en octets et identiques à leur source (SHA Git et comparaison binaire).")
+    lines.append(f"Les {len(copies)} fichiers du manifeste global sont présents, lisibles en octets et identiques à leur source (SHA Git et comparaison binaire).")
 lines += ["","## Métadonnées","",
 "Les dimensions, modes colorimétriques, transparences et nombres de frames de chaque image sont détaillés dans le JSON. Cette validation confirme l'ouverture technique des fichiers, pas leur qualité artistique, le bon cadrage, les directions ou la compatibilité avec le moteur.",
 "Les images shiny PC distinctes sont simplement signalées lorsqu'elles existent ; leur nécessité fonctionnelle reste à confirmer."]
