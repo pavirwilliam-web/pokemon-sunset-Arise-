@@ -203,7 +203,7 @@ Après exclusion des fichiers utilitaires non numérotés (œufs, substitut et e
 1. Comparer les métadonnées et conventions de nommage de la révision source GameDataPacks épinglée (`1fe96a463dad95e78eabad24601d4fdac7f8de08`) pour les 14 écarts normaux et leurs équivalents shiny.
 2. Vérifier si les trois formes suffixées `f` présentes uniquement côté arrière peuvent légitimement partager un sprite avant commun.
 3. Vérifier spécifiquement le sprite arrière de la forme `0718_03`.
-4. Construire ensuite la matrice espèce-forme pour les formes alternatives, régionales, Paradoxe, Gigamax, Méga et Primo-Résurgence, sans extrapoler depuis le seul nombre de fichiers.
+4. Construire ensuite la matrice espèce-forme pour les formes alternatives, régionales, Paradoxe, Méga et Primo-Résurgence, sans extrapoler depuis le seul nombre de fichiers. Les formes Gigamax sont exclues de Sunset Arise et ne doivent pas être auditées comme candidates.
 
 Aucun PNG n'a été modifié, déplacé ou supprimé pendant ce contrôle.
 
@@ -231,3 +231,14 @@ Deux PNG non numériques nommés `0 ombre` et `0 ombre translucide` sont égalem
 Ces noms concernent des variantes Pikachu/costumes et doivent être rapprochés du mapping de formes du pack avant de conclure à des fichiers manquants. Les identifiants de base 001–1025 sont tous représentés, mais cela ne prouve pas que chaque forme, sexe, costume ou variante shiny est correctement apparié. Le contrôle ne vérifie pas encore les directions, frames, animations, dimensions ni le rendu individuel.
 
 Aucun overworld n'a été modifié, déplacé ou supprimé pendant ce contrôle.
+
+
+## Créations originales de Pokémon Z et Re:Union DX — 24 décembre 2026
+
+- Pokémon Z : conserver le catalogue séparé des **17 espèces originales/exclusives** déjà identifiées dans `POKEMON_Z_EXCLUSIVES_INDEX.md`. Leurs battlers de combat sont documentés, mais les icônes, empreintes, followers/overworld et formes multiples restent à compléter.
+- Re:Union DX : le premier décodage croisé de `species.dat` et `pokemon.ebdx` identifie **11 candidates Paradoxe originales**. Leur matrice de sprites de combat, icônes PC et followers est consignée dans `REUNION_DX_ESPECES_PARADOX_ET_RESSOURCES.md`.
+- Le rapport Re:Union distingue 9 créations avec les quatre vues de combat normal/shiny et 2 créations sans sprites shiny ; aucune des 11 n'a d'icône PC shiny.
+- Les autres créations personnalisées de Re:Union repérées dans les données restent dans un lot distinct à classifier ; elles ne sont pas confondues avec les 11 candidates Paradoxe.
+- **Gigamax exclu** : aucune forme Gigamax ne rejoint le catalogue de Sunset Arise.
+
+Le contrôle des fichiers est un contrôle de présence physique et de données source. Il ne vaut pas validation visuelle, runtime ou juridique.
