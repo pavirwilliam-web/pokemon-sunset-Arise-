@@ -115,3 +115,10 @@ Les planches suivantes ont été ouvertes visuellement dans `assets/reunion-dx/l
 4. Intérieurs portuaires/navires : `Harbour interior.png`, `Boat.png` et `Boat2.png`.
 
 Aucun de ces candidats n'est validé pour l'intégration finale. Comparer taille des pixels, palette, perspective, grille, ombres et raccords avant assemblage. Les éléments urbains génériques ne doivent pas faire disparaître les besoins propres à Ovare : plage, palmiers, front de mer, quais, port et accès à la navigation.
+
+
+## Planche insulaire complémentaire — 24/12/2026
+
+- `assets/reunion-dx/library/Graphics/Tilesets/ilelointaine.png` : atlas composite ouvert et examiné. Il rassemble des sols herbeux et sableux, des arbres et autres éléments végétaux, du mobilier et plusieurs bâtiments de styles variés, dont des structures modernes.
+- **Classement provisoire :** réserve d'île / extérieur habité à caractère insulaire, à conserver en référence. Le visuel global ne permet pas de confirmer un kit côtier complet : pas de preuve suffisante d'un quai, d'une plage aménagée ou d'un système de navigation dans cette planche.
+- Ne pas compter cette planche comme un biome jungle confirmé. Ses composants végétaux restent à isoler et à examiner à plus grande échelle avant toute affectation aux cinq biomes principaux.
