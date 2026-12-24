@@ -956,3 +956,13 @@ Inspection effective des images : `ExteriorFinal1.png`, `ExteriorFinal1Aux.png`,
 - Intro et l'échantillon Primavera reprennent une base de décor extérieur composite. Les autres saisons doivent encore être comparées.
 
 Bilan : façades et bâtiments génériques confirmés ; gare, hôtel, mairie, musée, laboratoire complet, centre de soins et phare non confirmés. Détails et limites dans `environnements/urbain/README.md`.
+
+
+### Comparaison saisonnière complémentaire — Pokémon Z
+
+Inspection visuelle de `ExteriorVerano.png`, `ExteriorOtono.png` et `ExteriorInvierno.png` :
+- Été : planche distincte plus courte, avec plusieurs façades/maisons, petites constructions, éléments de marché/étal, chariots, clôtures et végétation ; candidate utile pour un relevé architectural.
+- Automne : composition largement apparentée aux atlas extérieurs composites communs ; aucun nouveau modèle architectural n'est établi à cette échelle.
+- Hiver : décor commun avec ajouts saisonniers/spéciaux, notamment des éléments végétaux/cristallins rose-violet ; aucun bâtiment hivernal ou équipement de station de ski confirmé.
+
+Avec `Prueba.png`, `ExteriorVerano.png` est la seconde piste prioritaire pour un inventaire des silhouettes de bâtiments. Les fonctions publiques précises restent non identifiées.
