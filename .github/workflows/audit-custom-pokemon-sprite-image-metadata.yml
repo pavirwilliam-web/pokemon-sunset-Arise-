@@ -6,8 +6,16 @@ on:
       - "scripts/pokemon/audit_custom_species_image_metadata.py"
       - "bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json"
       - "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json"
+      - "bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json"
+      - "assets/pokemon-z/characters/targeted-extraction/**"
+      - "bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/**"
       - "bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json"
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - EXTRACT_MISSING_POKEMON_Z_ASSETS
+      - INDEX_POKEMON_Z_EXCLUSIVE_SPECIES
+    types: [completed]
 permissions:
   contents: write
 concurrency:
@@ -15,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   audit:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -26,6 +35,9 @@ jobs:
             scripts/pokemon/
             bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPECIES_REGISTRY.json
             bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json
+            bibliotheque/01_POKEMON/POKEMON_Z_FORM_VARIANTS_SOURCE_AUDIT.json
+            assets/pokemon-z/characters/targeted-extraction/
+            bibliotheque/01_POKEMON/fichiers/pokemon-z/characters/targeted-extraction/
             bibliotheque/01_POKEMON/POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json
             bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPRITE_IMAGE_METADATA.json
             bibliotheque/01_POKEMON/CUSTOM_POKEMON_SPRITE_IMAGE_METADATA.csv
