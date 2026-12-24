@@ -28,3 +28,10 @@ La planche `ExteriorOtono.png` a été ouverte. Il s'agit d'un atlas vertical tr
 Les deux planches ont été ouvertes individuellement. Elles confirment le caractère composite de la famille Otono : sprites de constructions et mobilier, objets d'extérieur, éléments de végétation et plusieurs variantes de palette/décor. Certaines petites formes de végétation présentent des tons plus chauds, mais l'aperçu global reste trop réduit pour attribuer avec certitude chaque sprite à un arbre automnal précis ou dresser un inventaire exhaustif.
 
 **État de la famille Otono :** les trois planches `ExteriorOtono.png`, `ExteriorOtono2.png` et `ExteriorOtono3.png` ont maintenant toutes été ouvertes. Elles sont confirmées comme sources composites d'extérieur de la famille automnale. Extraction et identification sprite par sprite restent à faire ; aucun décompte de décorations n'est annoncé.
+
+
+## Candidat complémentaire : arene_plante.png
+
+Inspection visuelle directe de `assets/reunion-dx/library/Graphics/Tilesets/arene_plante.png` : la planche représente un décor de jardin/arène végétale avec haies taillées, arbres arrondis, sol clair et amas de feuilles jaune-orangé. Plusieurs arbres restent verts/olive ; le feuillage orange visible est surtout au sol et en amas décoratifs.
+
+**Classement :** candidat de décor végétal saisonnier aux couleurs automnales, utile comme complément de parc/jardin. Ce n'est pas une preuve suffisante d'une planche d'arbres automnaux isolés. Ne pas le confondre avec un environnement naturel complet ni avec la jungle.
