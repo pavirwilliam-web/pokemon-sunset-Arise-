@@ -5147,3 +5147,59 @@ Source : `third_party/pokemon-showdown/SOURCE_MANIFEST.md`, commit `fffbaec21d70
 **Conclusion :** Heavy-Duty Boots neutralise les effets des quatre hazards vérifiés ; Air Balloon et Levitate ne protègent que des effets conditionnés au sol, pas de Stealth Rock ; Magic Guard relève des dégâts indirects, pas des statuts ou baisses de stage. Toxic Spikes comporte une exception importante : un entrant Poison au sol absorbe les couches avant le contrôle Boots. La sélection du remplaçant et la résolution de ses hazards restent séparées tant que le guide Run & Bun ne prouve pas le contraire.
 
 **Limites de tranche :** analyse statique documentaire et du snapshot épinglé ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
+
+
+## 11.88 — Statuts primaires, immunités et protections collectives (tranche 56)
+
+**Objet :** compléter §11.50 sur le scoring des mouvements de statut en séparant l'éligibilité mécanique, les protections individuelles/collectives, les volatiles et les effets secondaires. La présente tranche ne redéfinit aucun score Run & Bun.
+
+### A. Run & Bun 1.07 — scores connus, couverture des immunités non exhaustive
+
+- §11.50 conserve les scores de guide documentés pour paralysie (+7 de base, synergies conditionnelles), brûlure (+6), sommeil (+6 avec tirages de bonus conditionnels) et poison (+6 avec bonus conditionnels). Ces valeurs décrivent le scoring tactique transcrit, pas une preuve de l'ordre runtime des contrôles.
+- Le guide distingue implicitement la cible « endormissable » et les filtres de légalité/utilité, mais ne livre pas une matrice exhaustive et ordonnée des immunités par capacité, terrain, protection de côté, statut primaire et effet secondaire.
+- Les refus détaillés visibles dans le calculateur communautaire (Limber/types Ground-Electric, type Fire, Insomnia/Vital Spirit/Sweet Veil, Electric/Misty Terrain, Poison/Steel/Corrosion, Grass/Overcoat/Safety Goggles) restent **SECONDARY_IMPLEMENTATION**. Le README de cet outil signale que `statusApplyingMoves` est incomplet et que son filtre final ne couvre pas uniformément tous les mouvements.
+- **Conclusion Run & Bun :** scores des familles de statuts documentés en §11.50 ; scoring propre à Safeguard, Misty Terrain, Electric Terrain, Purifying Salt, Pastel Veil, Good as Gold, Ability Shield et aux interactions de bypass = **UNKNOWN / SOURCE SILENT**. Ne pas recopier les filtres du calculateur comme des règles du runtime.
+
+### B. Showdown Gen 9 — pipeline d'application et immunités naturelles
+
+Source : snapshot local référencé par `third_party/pokemon-showdown/SOURCE_MANIFEST.md`, commit `fffbaec21d70695badea6bdf6b6c2d2747c56954`. Lecture statique de `sim/pokemon.ts`, `sim/battle.ts`, `data/typechart.ts`, `data/abilities.ts`, `data/moves.ts` et `data/items.ts`.
+
+1. **Ordre de contrôle d'un statut primaire.** `Pokemon.setStatus` appelle d'abord `runStatusImmunity`, puis l'événement `SetStatus`, avant d'enregistrer le statut et d'exécuter ses événements de démarrage/AprèsSetStatus. `runStatusImmunity` vérifie d'abord l'immunité naturelle de type via le type chart, puis l'événement `Immunity`. Une capacité ne doit donc pas être confondue avec une immunité de type.
+2. **Immunités naturelles Gen 9 vérifiées dans le type chart :** Électrik est immunisé à la paralysie ; Feu à la brûlure ; Glace au gel ; Poison et Acier au poison et au poison grave. Corrosion constitue une exception explicite côté source : `setStatus` saute ce contrôle naturel lorsque la source possède Corrosion et tente poison/toxic. Cette exception ne transforme pas Corrosion en immunité universelle ignorée.
+3. **Immunités par capacité, porteur individuel :** Limber bloque la paralysie ; Water Veil la brûlure ; Immunity le poison/toxic ; Insomnia et Vital Spirit le sommeil et Yawn ; Purifying Salt bloque les statuts primaires appliqués par mouvement et Yawn ; Leaf Guard bloque les statuts primaires et Yawn sous soleil effectif (Sunny Day/Desolate Land). Ces capacités ont des portées et flags différents ; la cure d'un statut déjà présent via `onUpdate` est distincte du refus d'une nouvelle application.
+4. **Cas particuliers :** Comatose refuse les statuts appliqués par mouvement et porte `cantsuppress` (sans flag `breakable`) ; il ne doit pas être traité comme une immunité ordinaire contournable par Mold Breaker. Good as Gold bloque les mouvements de catégorie Status dirigés vers un autre Pokémon ; il ne constitue pas un filtre général des effets secondaires de mouvements offensifs.
+5. **Protection d'équipe :** Pastel Veil bloque poison/toxic sur son porteur et ses alliés, et soigne aussi ces statuts à l'entrée/à la mise à jour. Sweet Veil bloque sommeil et Yawn sur les alliés. Flower Veil bloque les statuts venant d'une autre source sur les alliés de type Plante. Ce sont des handlers d'équipe distincts des capacités d'immunité individuelle.
+6. **Statut primaire et volatile :** Yawn et confusion passent par l'ajout d'un volatile, avec `runStatusImmunity` puis `TryAddVolatile`; ils ne sont pas équivalents à l'enregistrement direct de `slp`. Insomnia/Vital Spirit, Purifying Salt, Leaf Guard, terrains et Safeguard ont des hooks spécifiques pour Yawn. Les protections doivent être évaluées sur l'effet réellement appliqué, pas uniquement sur le nom « sommeil ».
+
+### C. Terrain et protection de côté — portée différente
+
+- **Misty Terrain :** pour une cible au sol et non semi-invulnérable, le handler `onSetStatus` refuse l'application d'un statut ; il bloque aussi confusion et Yawn via `onTryAddVolatile`. L'éligibilité dépend de `isGrounded()`, pas du seul type Sol. Le handler ne contient pas de filtre explicite « adversaire seulement ».
+- **Electric Terrain :** pour une cible au sol et non semi-invulnérable, il bloque spécifiquement sommeil et Yawn ; il ne faut pas l'étendre à la paralysie, brûlure ou poison.
+- **Safeguard :** side condition d'équipe qui interrompt les applications de statut provenant d'une autre source que la cible ; son handler traite aussi confusion/Yawn. Infiltrator peut contourner cette protection pour les mouvements adverses concernés. Ce n'est ni une capacité portée par un Pokémon, ni une immunité naturelle.
+- Les trois protections ne sont donc pas interchangeables : Misty Terrain couvre les statuts sur cibles au sol, Electric Terrain cible sommeil/Yawn, Safeguard est une protection de côté avec une exception Infiltrator.
+
+### D. Effets secondaires, capacités ignorées et Ability Shield
+
+1. **Shield Dust / Covert Cloak.** Les deux filtrent les effets secondaires via `ModifySecondaries`; Covert Cloak n'est pas une immunité générale aux statuts primaires. Des effets d'aptitude comme Poison Touch/Toxic Chain comportent des vérifications dédiées de Shield Dust/Covert Cloak : ne pas extrapoler une protection universelle à tout effet déclenché.
+2. **Mold Breaker, Teravolt, Turboblaze et Mycelium Might.** Le mouvement peut porter `ignoreAbility`; Mycelium Might ne le fait que pour les mouvements Status et ajoute une priorité fractionnaire négative. Les handlers d'aptitudes `breakable` peuvent alors être ignorés dans les événements concernés, notamment `SetStatus` et `TryAddVolatile`.
+3. **Limite du bypass.** L'immunité naturelle du type chart est contrôlée avant l'événement `Immunity` : Mold Breaker/Mycelium Might ne la suppriment donc pas. Les side conditions Safeguard et les terrains ne sont pas des capacités du Pokémon ciblé et ne sont pas neutralisés par `ignoreAbility`. Les capacités `cantsuppress`, dont Comatose, ne sont pas assimilables aux capacités `breakable`.
+4. **Ability Shield.** L'objet protège son porteur contre la suppression contextuelle des capacités par `ignoreAbility`. Il ne protège ni les partenaires ni les immunités naturelles, terrains ou side conditions ; il ne rend pas Covert Cloak universel.
+5. **Conséquence d'architecture.** Conserver séparément `NaturalTypeStatusImmunity`, `AbilityStatusImmunity`, `TeamStatusProtection`, `TerrainStatusProtection`, `VolatileEligibility`, `SecondaryEffectSuppression` et `MoveIgnoresTargetAbility`. L'ordre et la cause de chaque refus doivent rester traçables.
+
+### E. Comparaison des couches et contrat fonctionnel proposé
+
+| Couche | Établi | Non établi |
+|---|---|---|
+| Run & Bun 1.07 | Scores de base et synergies de statut déjà consignés en §11.50 | Matrice exhaustive des immunités, ordre runtime et scoring dédié des protections |
+| Calculateur communautaire | Plusieurs filtres de statut explicitement codés | Fidélité runtime ; couverture complète ; ordre canonique |
+| Showdown Gen 9 | Type chart, hooks d'immunité, terrains, Safeguard, effets secondaires et bypass dans le snapshot | Politique de sélection IA Run & Bun |
+| Sunset Arise | Besoin de séparer éligibilité, protection et score | Coefficients, règles propriétaires et adoption : NON APPROUVÉS / NON TESTÉS |
+
+**Contrat proposé, non adopté :**
+- Résoudre l'éligibilité mécanique par cible et par effet avant d'évaluer l'utilité IA.
+- Distinguer statut primaire, volatile (Yawn/confusion), effet secondaire et effet de capacité/objet.
+- Conserver la provenance (move, capacité, objet, terrain, side condition), la cible protégée et la cause du refus.
+- Appliquer le bypass seulement aux handlers de capacités effectivement contournables ; ne jamais l'étendre aux immunités de type ou aux protections de terrain/équipe.
+- Ne pas transformer les scores de la section §11.50 ni les filtres du calculateur en règle propriétaire sans source ou décision explicite.
+
+**Limites :** analyse statique documentaire du snapshot épinglé ; aucun test, build, benchmark ou runtime exécuté. Aucun code du jeu, asset, fixture ou fichier P2 modifié. P1.11, P1-11-B et B5-DEC-01 à B5-DEC-09 restent ouverts.
