@@ -28,6 +28,32 @@ Le workflow d'indexation Pokémon Z compare les 1 018 entrées PBS à la référ
 
 Référence détaillée : `bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.md` et `POKEMON_Z_EXCLUSIVES_INDEX.json`. Manifeste des icônes copiées : `POKEMON_Z_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json`, miroir central `bibliotheque/01_POKEMON/fichiers/pokemon-z/icons/`.
 
+### Nouvelles évolutions Pokémon Z détectées dans les 1 018 entrées PBS
+
+Le rapprochement inverse de tous les champs `Evolutions` confirme **17 relations d'évolution entrantes** vers ces créations, couvrant 16 des 17 espèces (Constellar a deux sources). Auretosk n'a pas de parent déclaré.
+
+| Pokémon existant | Nouvelle évolution | Condition PBS |
+|---|---|---|
+| Évoli | Cefireon | Item : PLUMAEOLICA |
+| Mysdibule | Maidible | Niveau 45 |
+| Branette | Zippectre | Niveau 40 |
+| Audino | Soundow | Niveau 40 |
+| Ceriflor | Cherrilier | Niveau 32 |
+| Évoli | Royaleon | Item : PELUCAREGIA |
+| Famignol | Gourmaus | Niveau 38 |
+| Brutalibré | Halcombate | Niveau 55 |
+| Séviper | Serdupla | Niveau 52 |
+| Mangriff | Zanghoul | Niveau 52 |
+| Jynx | Freyjynx | Niveau 65 |
+| Hypnomade | Fobeto | Niveau 65 |
+| Séléroc | Constellar | Séléroc + Solaroc dans l'équipe |
+| Solaroc | Constellar | Solaroc + Séléroc dans l'équipe |
+| Lovdisc | Luvourne | Niveau 60 |
+| Ossatueur | Marolier | Niveau 65 |
+| Simularbre | Sudrasil | Niveau 70 |
+
+Les noms d'objets et conditions sont conservés tels que déclarés dans le PBS. Les 17 relations sont détaillées dans `POKEMON_Z_EXCLUSIVES_INDEX.json` et le tableau du rapport Markdown.
+
 Réserves déjà identifiées : Sudrasil n'a pas de battlers shiny ; Cherrilier et Gourmaus déclarent deux formes mais n'ont qu'un seul quadruplet de battlers ; Constellar a une seconde série distincte non nommée dans le PBS. Les icônes PC ont maintenant été retrouvées et copiées : 33 fichiers pour les 17 espèces (17 normales et 14 shiny), avec 33/33 copies vérifiées. Il manque encore trois icônes shiny (Soundow, Gourmaus et Sudrasil). Les empreintes et overworld restent à rechercher dans les sources complètes.
 
 ## Re:Union DX — 11 candidates Paradoxe selon l'union des deux données
