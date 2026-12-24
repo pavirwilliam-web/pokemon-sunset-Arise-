@@ -28,3 +28,10 @@ Source : `assets/characters/overworld/ds/source-packs/gen4-purplezaffre/Ultimate
 Inspection visuelle : panorama pixel-art montrant un grand sommet rocheux central, des reliefs/forêts lointains, un plan d'eau au premier plan et un ciel violet dramatique.
 
 **Classement :** arrière-plan/panorama de montagne confirmé, utile comme référence d'ambiance ou de décor lointain. Ce n'est pas un tileset jouable : il ne fournit pas à lui seul les falaises, pentes, sentiers et collisions nécessaires à une carte extérieure. Le manque d'un véritable tileset de montagne praticable reste donc ouvert.
+
+
+## Référence montagne enneigée — Route 216
+
+Source : `assets/reunion-dx/library/Graphics/Tilesets/Route 216.png`.
+
+Inspection visuelle : la planche comprend plusieurs panoramas gris/blancs de sommets enneigés et de conifères en silhouette, ainsi que des éléments d'environnement hivernal et de route. **Classement :** référence de paysage de montagne enneigée et de végétation de conifères lointains. Les panoramas peuvent soutenir l'ambiance du biome montagneux/neigeux, mais ne remplacent pas un tileset jouable de falaises, pentes et sentiers. Les arbres sont représentés en arrière-plan/silhouette ; ne pas les confondre avec des sprites d'arbres individuels plaçables.
