@@ -67,10 +67,13 @@ for name in r.get("paradox_custom_species_names_union",[]):
         dest="bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/"+rel
         entry=manifest_files.get(source)
         path=ROOT/dest
+        source_path=ROOT/source
         exists=path.is_file()
+        source_exists=source_path.is_file()
         actual_sha=sha(path) if exists else None
+        source_sha=sha(source_path) if source_exists else None
         expected_sha=entry.get("sha") if entry else None
-        files.append({"source":source,"library":dest,"exists":exists,"sha1_expected":expected_sha,"sha1_actual":actual_sha,"copy_matches":bool(exists and expected_sha and actual_sha==expected_sha)})
+        files.append({"source":source,"library":dest,"exists":exists,"source_exists":source_exists,"sha1_manifest":expected_sha,"sha1_source":source_sha,"sha1_library":actual_sha,"copy_matches":bool(exists and source_exists and actual_sha==source_sha)})
     registry.append({
       "canonical_id":name,
       "display_name":(s.get("display_name") or (c.get("display_names") or [name])[0]),
