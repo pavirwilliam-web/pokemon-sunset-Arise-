@@ -1,0 +1,22 @@
+{
+  "source": "assets/reunion-dx/RECONCILIATION_STAGING_VS_LIBRARY",
+  "destination": "bibliotheque/11_DOCUMENTATION/historique_validations/",
+  "imported_at": "2026-12-24",
+  "method": "Exact text content copied; no modification.",
+  "source_blob_shas": {
+    "markdown": "54ca720df3be48a6db3bd3474e3408e4fb4fb270",
+    "json": "80f8b84612b1d3b83ce69a4a0aa53742d35a853a"
+  },
+  "files": [
+    {
+      "source": "assets/reunion-dx/RECONCILIATION_STAGING_VS_LIBRARY.md",
+      "destination": "bibliotheque/11_DOCUMENTATION/historique_validations/REUNION_DX_RECONCILIATION_STAGING_VS_LIBRARY.md",
+      "source_blob_sha": "54ca720df3be48a6db3bd3474e3408e4fb4fb270"
+    },
+    {
+      "source": "assets/reunion-dx/RECONCILIATION_STAGING_VS_LIBRARY.json",
+      "destination": "bibliotheque/11_DOCUMENTATION/historique_validations/REUNION_DX_RECONCILIATION_STAGING_VS_LIBRARY.json",
+      "source_blob_sha": "80f8b84612b1d3b83ce69a4a0aa53742d35a853a"
+    }
+  ]
+}
