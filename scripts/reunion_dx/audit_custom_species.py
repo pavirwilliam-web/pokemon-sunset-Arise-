@@ -63,7 +63,7 @@ for p in asset_files:
 candidate_names=set(KNOWN_PARADOX+KNOWN_OTHER)
 for value,_ in all_strings:
     n=norm(value)
-    if n and n in asset_stems and n not in official and len(n)>=4:
+    if n and n in asset_stems and n not in official and len(n)>=4 and not GMAX.search(value):
         candidate_names.add(n)
 
 categories={
