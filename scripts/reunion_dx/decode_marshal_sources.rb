@@ -40,10 +40,38 @@ def plain(value, seen = Set.new, depth = 0)
   end
 end
 
+def define_missing_class(name)
+  parts = name.split("::").reject(&:empty?)
+  raise "Cannot define empty missing constant" if parts.empty?
+  parent = Object
+  parts[0...-1].each do |part|
+    unless parent.const_defined?(part, false)
+      parent.const_set(part, Module.new)
+    end
+    parent = parent.const_get(part, false)
+    raise "Expected module while defining #{name}" unless parent.is_a?(Module)
+  end
+  leaf = parts[-1]
+  parent.const_set(leaf, Class.new) unless parent.const_defined?(leaf, false)
+end
+
+def load_with_missing_data_classes(raw)
+  attempts = 0
+  begin
+    Marshal.load(raw)
+  rescue ArgumentError => e
+    match = e.message.match(/undefined class\/module ([A-Za-z0-9_:]+)/)
+    raise unless match && attempts < 40
+    define_missing_class(match[1])
+    attempts += 1
+    retry
+  end
+end
+
 ARGV.each do |path|
   begin
     raw = File.binread(path)
-    object = Marshal.load(raw)
+    object = load_with_missing_data_classes(raw)
     output = File.basename(path) + ".json"
     File.write(output, JSON.pretty_generate({"source" => path, "bytes" => raw.bytesize, "root_class" => object.class.name, "data" => plain(object)}) + "\n")
     puts "#{path}: decoded #{object.class} (#{raw.bytesize} bytes) -> #{output}"
