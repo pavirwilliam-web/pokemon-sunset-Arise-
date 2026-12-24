@@ -89,4 +89,18 @@ Les formes Gigamax sont **exclues de Pokémon Sunset Arise**. Elles ne sont ni a
 
 ## État de validation
 
+## Copie dans la bibliothèque centrale — 24 décembre 2026
+
+Les 70 fichiers graphiques sélectionnés ont maintenant été copiés à l'identique depuis `assets/reunion-dx/library/Graphics/` vers `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/`.
+
+- 40 battlers EBDX (face/dos normal et shiny selon disponibilité).
+- 9 icônes PC/équipe normales.
+- 18 sprites followers (9 normaux + 9 shiny).
+- 3 sprites complémentaires sous `Characters/`.
+- **70/70 empreintes Git identiques** entre source et copie bibliothèque.
+- Manifeste de copie : `bibliotheque/01_POKEMON/fichiers/reunion-dx/REUNION_DX_PARADOX_IMPORT_MANIFEST.json`.
+
+Cette opération est un rangement dans la bibliothèque centrale. Les fichiers originaux de Re:Union DX restent inchangés et les copies ne sont pas encore intégrées aux répertoires de ressources actives du jeu.
+
+
 Ce rapport établit la présence physique des fichiers et les classifications textuelles repérées dans les données sources. Il ne certifie pas encore la conformité visuelle, le bon fonctionnement en jeu, la complétude des animations, les évolutions, ni les autorisations de réutilisation. Les originaux Re:Union DX sont conservés sans modification.
