@@ -520,3 +520,23 @@ Les relevés documentaires antérieurs mentionnent deux totaux différents pour 
 - Les cinq biomes retenus restent inchangés : neige, montagne, automnal, jungle, désertique.
 - Aucun cactus, palmier désertique, liane/fougère tropicale ou arbre enneigé spécifique n'est ajouté sur la base de ce lot.
 - Les fichiers graphiques originaux n'ont pas été déplacés, renommés ou modifiés. Seule la documentation de classement est enrichie.
+
+
+## Lot complémentaire — végétation Gen 4 et panorama montagneux
+
+### Végétation basse
+Les planches `GrassDP1.png` à `GrassDP6.png` du pack overworld Gen 4 ont été ouvertes : elles montrent des touffes d'herbe verte, quelques fleurs et de petites formes végétales. Elles sont classées comme **végétation basse générique**, sans preuve de spécificité tropicale, désertique, automnale ou enneigée. Elles peuvent être référencées dans plusieurs environnements selon la carte et la palette, sans copie du binaire. Index : `vegetation/arbres/README.md`.
+
+### Montagne
+`introMountain.png` a été inspecté : panorama pixel-art avec sommet rocheux central, reliefs/forêts lointains, plan d'eau au premier plan et ciel violet. C'est un **panorama montagneux confirmé**, pas un tileset de terrain jouable. Le besoin d'un ensemble extérieur de montagne (falaises, pentes, sentiers, raccords et collisions) reste non couvert.
+
+### Littoral
+`Beach1.png` et `Beach2.png` ont été inspectés : deux bandes animées de vagues/plage, l'une bleue et sable clair, l'autre gris-bleutée. Elles sont ajoutées à la réserve côtière, distincte des cinq biomes retenus.
+
+### Recherche ciblée des végétaux manquants
+Un nouveau filtre de noms dans l'arborescence actuelle n'a pas révélé de ressource décorative explicite nommée cactus, palmier, fougère, liane/vigne ou arbre enneigé. Les correspondances lexicales trouvées renvoient notamment à des noms de Pokémon, personnages ou animations de cascade : elles ne sont pas des décorations de biome et sont écartées.
+
+Les besoins suivants restent donc ouverts : cactus/végétation xérophyte pour le désert ; palmiers, fougères et lianes pour la jungle ; arbres à feuillage automnal ; arbres enneigés. Cette absence concerne le dépouillement ciblé par noms et les lots inspectés, pas une preuve absolue d'absence dans toute la bibliothèque.
+
+### Contrôle des totaux Characters
+L'API GitHub indique que l'arbre récursif global est tronqué. Un comptage filtré de la réponse actuelle renvoie 4 234 chemins sous `Graphics/Characters`, mais cette réponse tronquée ne suffit pas à certifier l'exhaustivité du total. L'ancien total de 4 230 reste en conflit. Les deux chiffres sont donc conservés comme relevés non réconciliés ; aucun total définitif n'est annoncé.
