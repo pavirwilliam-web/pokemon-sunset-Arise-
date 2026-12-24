@@ -14,6 +14,7 @@ export class MobileControls extends Phaser.Events.EventEmitter {
   private readonly keyUpHandler: (event: KeyboardEvent) => void;
   private readonly heldKeys = new Set<string>();
   private explorationVisible = true;
+  private explorationVisible = true;
 
   constructor(scene: Phaser.Scene) {
     super();
@@ -157,6 +158,7 @@ export class MobileControls extends Phaser.Events.EventEmitter {
   }
 
   private handleKeyUp(event: KeyboardEvent): void {
+    if (!this.explorationVisible) return;
     const key = event.key.toLowerCase();
     this.heldKeys.delete(key);
     if (!this.explorationVisible) return;
