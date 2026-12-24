@@ -24,8 +24,8 @@
     "reunion_paradox_pc_icon_normal": 9,
     "reunion_paradox_pc_icon_shiny": 0,
     "reunion_paradox_overworld_species": 9,
-    "reunion_paradox_verified_asset_files": 70,
-    "reunion_paradox_total_asset_files": 70
+    "reunion_paradox_verified_asset_files": 72,
+    "reunion_paradox_total_asset_files": 72
   },
   "source_reports": [
     "bibliotheque/01_POKEMON/POKEMON_Z_EXCLUSIVES_INDEX.json",
@@ -242,10 +242,20 @@
           "sha256_source": "e3838420022ec6b6c600d232280e34b24880843d37e4e70fcdc25b8807a887b4",
           "sha256_library": "e3838420022ec6b6c600d232280e34b24880843d37e4e70fcdc25b8807a887b4",
           "copy_matches": true
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FAUFILEDARD.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FAUFILEDARD.png",
+          "exists": true,
+          "source_exists": true,
+          "sha256_manifest": "03dd387d02ed2a93e87336c854ec9b9d6ba8397552642b74c39ec5e829aa1eb1",
+          "sha256_source": "03dd387d02ed2a93e87336c854ec9b9d6ba8397552642b74c39ec5e829aa1eb1",
+          "sha256_library": "03dd387d02ed2a93e87336c854ec9b9d6ba8397552642b74c39ec5e829aa1eb1",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 7,
-      "central_library_files_total": 7,
+      "central_library_files_verified": 8,
+      "central_library_files_total": 8,
       "evolutions": [],
       "evolves_from": [],
       "missing_categories": [
@@ -595,10 +605,20 @@
           "sha256_source": "878793f653966bb3e69b9c9b586c6fe7f01cda1bbdcfc9da2fd0be7f521bb87b",
           "sha256_library": "878793f653966bb3e69b9c9b586c6fe7f01cda1bbdcfc9da2fd0be7f521bb87b",
           "copy_matches": true
+        },
+        {
+          "source": "assets/reunion-dx/library/Graphics/Pokemon/Icons/FORGEDEFER.png",
+          "library": "bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/Pokemon/Icons/FORGEDEFER.png",
+          "exists": true,
+          "source_exists": true,
+          "sha256_manifest": "f766ea8193a5c1f952dd934c743f5feb81e1c788d7477b85b6563535445ea29d",
+          "sha256_source": "f766ea8193a5c1f952dd934c743f5feb81e1c788d7477b85b6563535445ea29d",
+          "sha256_library": "f766ea8193a5c1f952dd934c743f5feb81e1c788d7477b85b6563535445ea29d",
+          "copy_matches": true
         }
       ],
-      "central_library_files_verified": 7,
-      "central_library_files_total": 7,
+      "central_library_files_verified": 8,
+      "central_library_files_total": 8,
       "evolutions": [],
       "evolves_from": [],
       "missing_categories": [

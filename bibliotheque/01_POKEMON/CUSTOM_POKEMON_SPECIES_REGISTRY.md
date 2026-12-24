@@ -11,7 +11,7 @@
 - Pokémon Z : **16/17** ont une origine évolutive officielle (**17 relations**).
 - Pokémon Z : **16/17** séries de combat complètes ; icônes PC normales **17/17**, shiny **14/17** ; empreintes **0/17**, overworld **0/17**.
 - Paradoxes ReUnion : **9/11** séries de combat complètes ; icônes PC normales **9/11**, shiny **0/11** ; overworld normal + shiny **9/11**.
-- Copies des fichiers graphiques Paradoxe déjà classés dans la bibliothèque : **70/70** vérifiées par comparaison des SHA-256.
+- Copies des fichiers graphiques Paradoxe déjà classés dans la bibliothèque : **72/72** vérifiées par comparaison des SHA-256.
 
 ## Origine évolutive des créations Pokémon Z
 
@@ -62,10 +62,10 @@
 | Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Overworld | Overworld shiny | Copies centrales vérifiées |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Crête Véloce | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
-| Faufile Dard | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
+| Faufile Dard | oui | oui | oui | oui | oui | non | oui | oui | 8/8 |
 | Danse Mirage | oui | oui | oui | oui | oui | non | oui | oui | 8/8 |
 | Faux-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 8/8 |
-| Forge-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
+| Forge-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 8/8 |
 | Génome-de-fer | oui | oui | non | non | non | non | non | non | 2/2 |
 | Assaut-de-fer | oui | oui | non | non | non | non | non | non | 2/2 |
 | Canon-de-fer | oui | oui | oui | oui | oui | non | oui | oui | 7/7 |
