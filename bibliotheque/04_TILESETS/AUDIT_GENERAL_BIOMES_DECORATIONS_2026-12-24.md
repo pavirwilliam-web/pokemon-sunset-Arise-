@@ -713,3 +713,21 @@ Cet audit ne doit pas se limiter aux cinq biomes terrestres principaux prévus s
 5. **Océans navigables** : la navigation océanique fait partie du jeu. Documenter séparément les eaux profondes et peu profondes, transitions mer/terre, vagues, récifs, rochers marins, îles, algues, fonds sous-marins et éléments de navigation/plages. Les thèmes marins et côtiers ne doivent pas être artificiellement rangés dans l'un des cinq biomes terrestres.
 
 **Règle de classement :** ne jamais supprimer ou ignorer un thème parce qu'il n'est pas prévu sur l'île principale. Le consigner comme réserve potentielle, en indiquant ce qui est réellement présent dans les fichiers et ce qui reste à trouver. Garder des catégories distinctes pour les cinq biomes principaux, les réserves narratives, Ovare/la côte et les océans.
+
+
+## Ovare, littoral et navigation — premier inventaire vérifié
+
+Le contrôle visuel direct des PNG Re:Union DX confirme plusieurs familles utiles en dehors des cinq biomes terrestres :
+
+- **Plages/rivages :** `Sand shore.png` fournit des variantes de sable clair avec transitions eau/sable ; `Beach_tile.png` et ses variantes fournissent des motifs de petites surfaces d'eau/bordure ; `Beach1.png` et `Beach2.png` du pack Gen 4 sont des bandes animées de vagues.
+- **Palmiers :** `Pokemon-Tilesets-Egypt001.png` contient des palmiers isolés et en groupe. Ils sont actuellement documentés comme désertique/antique ou oasis ; ils peuvent être testés pour Ovare, sous réserve de compatibilité artistique avec la ville côtière.
+- **Îlots :** `Water-Tree.png` et `Water-Tree_transparent.png` montrent des îlots arborés entourés d'eau ; ils ne représentent pas des palmiers.
+- **Océan :** `Sea deep.png`, `Sea.png`, `Sea without shore.png` et les familles `GSC_overworld_sea_*` fournissent des motifs de mer, dont certaines variantes nocturnes. Des autotiles de rochers marins et supports de pont en mer sont aussi présents.
+- **Sous-marin :** la planche `Underwater.png`, les fonds sombres, algues et rochers sous-marins sont recensés dans le README aquatique.
+- **Courants :** quatre autotiles directionnels (est, nord, sud, ouest) sont présents.
+- **Navigation/navire :** `Boat.png` et `Boat2.png` sont des planches composites d'un grand navire avec ponts, passerelles, garde-corps et éléments de cabine. Elles ne constituent pas un port complet ni une preuve de bateau pilotable.
+
+### Points encore absents ou non confirmés pour Ovare et l'océan
+Kit cohérent de port/quais de pêche, pontons, petites embarcations pilotables, parasols/chaises/cabanes de plage, récifs coralliens identifiables et ensemble d'îles tropicales à végétation adaptée. Ne pas conclure à leur absence définitive : poursuivre le dépouillement des autres planches et dossiers.
+
+**Règle maintenue :** les ressources côtières et marines constituent des catégories à part entière du jeu. Elles ne sont ni un sixième biome terrestre ni des réserves dimensionnelles par défaut.
