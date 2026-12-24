@@ -55,7 +55,7 @@ for node,path in walk(decoded[1].get("data",{}),decoded[1].get("source","pokemon
     if isinstance(node,str) and "paradox" in node.lower():
         paradox_text.append({"path":path,"value":node[:300]})
         match=re.search(r"pokemon\.ebdx\.([A-Z0-9_]+)\.__pk__",path,re.I)
-        if match and node.strip().lower()=="battle paradox pokemon": ebdx_paradox_names.add(match.group(1).upper())
+        if match and node.strip().lower()=="battle paradox pokemon" and canonical(match.group(1)) not in official: ebdx_paradox_names.add(match.group(1).upper())
     elif isinstance(node,dict):
         for k,v in node.items():
             if "paradox" in str(k).lower() or (isinstance(v,str) and "paradox" in v.lower()):
