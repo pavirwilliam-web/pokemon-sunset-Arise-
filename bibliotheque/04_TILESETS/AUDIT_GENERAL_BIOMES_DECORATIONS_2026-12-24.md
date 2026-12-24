@@ -353,3 +353,32 @@ Les trois variantes Water-Tree sont référencées dans la réserve aquatique/c�
 
 ## Limite méthodologique
 Le dépouillement des 4 230 fichiers Characters ne peut pas se faire par mots-clés seuls : la grande majorité des correspondances sont des Pokémon, personnages ou sprites d'animation. La sélection doit rester visuelle et limitée aux objets de décor identifiés. Aucun sprite Pokémon ou personnage n'est classé comme végétation sur la seule base de son nom.
+
+
+## Inspection visuelle complémentaire des autotiles spéciaux
+
+### Égypte / architecture antique
+- `PokemonEgyptAutoTile-1.png` : bordure/sol architectural avec centre turquoise.
+- `PokemonEgyptAutoTile-2.png` : surface de pierre pavée.
+- `PokemonEgyptAutoTile-3.png` : surface claire encadrée, de type sol/dallage.
+Ces autotiles confirment un thème de dallage/architecture antique, pas un désert naturel à eux seuls. Ils peuvent accompagner le tileset Egypt, mais ne valident pas dunes ou végétation désertique.
+
+### Volcanique / lave
+- `GSC_lava_1a.png` : petit autotile animé lié à la lave, à classer volcanique.
+- `lava_autotile_by_dormdude.png` : grande surface de lave rouge animée, volcanique confirmé.
+Le thème volcanique est donc réellement présent dans les autotiles, même si les planches nommées `magma_cave.png` et `flare_cave.png` inspectées précédemment sont des intérieurs technologiques et non des grottes de lave.
+
+### Cristallin / parc spécial
+- `Crystal_park_water.png` : eau violette/bleutée stylisée, thème de parc cristallin ou zone spéciale.
+- `Crystal_tree_flowing_day_A.png` : texture de végétation verte animée, associée à la famille Crystal Park ; ne pas assimiler automatiquement à une jungle.
+- `PokemonAutoTileMeteorWater.png` : eau bleue étoilée/irisée avec bordures rocheuses, thème météoritique ou surnaturel, distinct d'un plan d'eau naturel standard.
+
+### Céleste / nuages
+- `Pokemon Autotile Clouds.png` : couches de nuages stylisées.
+- `PokemonTowerAutoTileClouds.png` : nuage blanc/bleu compact, adapté à un décor aérien ou de tour céleste.
+Ces ressources renforcent la catégorie céleste/aérienne déjà recensée.
+
+## Mise à jour des conclusions
+- Le désert reste surtout soutenu par le sable et les éléments antiques ; aucun cactus/dune complet confirmé dans ce lot.
+- Le volcanique est confirmé par des autotiles de lave dédiés.
+- Les thèmes cristallin/météoritique et céleste ont plusieurs ressources concrètes, mais restent des environnements spéciaux en réserve, pas des biomes actuels.
