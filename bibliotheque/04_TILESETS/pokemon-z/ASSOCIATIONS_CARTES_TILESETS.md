@@ -540,3 +540,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 330 | Escenas Finales | 25 | À confirmer dans la table source |
 
 **Note de lecture :** les 20 fichiers Map311–Map330 ont livré un champ `@tileset_id` interprétable. Les IDs 25, 26, 27, 28 et 29 sont observés dans ce lot, mais leurs noms d'atlas ne sont pas encore résolus. Les IDs 2 et 3 renvoient aux atlas déjà identifiés. Les noms de cartes sont conservés tels qu'extraits de `MapInfos.rxdata`, sans correction spéculative de l'encodage.
+
+
+## Extension du relevé — cartes 331 à 350
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 331 | Ruta 11 | 26 | À confirmer dans la table source |
+| 332 | Gruta Helada | 25 | À confirmer dans la table source |
+| 333 | Bosque Errante | 26 | À confirmer dans la table source |
+| 334 | Pueblo Profano | 2 | `InteriorZ1.png` |
+| 335 | BastiÃ³n PokÃ©mon | 28 | À confirmer dans la table source |
+| 336 | OrfebrerÃ­a | 28 | À confirmer dans la table source |
+| 337 | Ciudad 1 | 28 | À confirmer dans la table source |
+| 338 | Escena 1 | 29 | À confirmer dans la table source |
+| 339 | Chateau Lanto | 29 | À confirmer dans la table source |
+| 340 | Centro PokÃ©mon | 29 | À confirmer dans la table source |
+| 341 | Bosque Errante | 29 | À confirmer dans la table source |
+| 342 | Pantano Profano | 29 | À confirmer dans la table source |
+| 343 | Centro PokÃ©mon | 29 | À confirmer dans la table source |
+| 344 | BastiÃ³n PokÃ©mon | 29 | À confirmer dans la table source |
+| 345 | Ciudad 2 | 31 | À confirmer dans la table source |
+| 346 | Chateau Lanto | 2 | `InteriorZ1.png` |
+| 347 | TransiciÃ³n | 1 | `ExteriorPrimavera.png` |
+| 348 | Bosque Errante | 29 | À confirmer dans la table source |
+| 349 | Pueblo Cromlech | 3 | `Cueva1.png` |
+| 350 | Pantano Profano | 3 | `Cueva1.png` |
+
+**Note de lecture :** les 20 fichiers Map331–Map350 ont livré un champ `@tileset_id` interprétable. L'ID 31 apparaît pour la première fois (carte 345). Les IDs 25 à 31 restent sans nom d'atlas confirmé; les associations déjà établies pour les IDs 1, 2 et 3 sont reprises. Les noms de cartes sont conservés tels qu'extraits de `MapInfos.rxdata`.
