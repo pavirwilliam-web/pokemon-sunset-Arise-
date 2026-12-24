@@ -15,7 +15,7 @@ class BootstrapScene extends Phaser.Scene {
       : "Moteur de combat indisponible";
 
     // The scene owns the shared touch/keyboard input layer.
-    new MobileControls(this);
+    const controls = new MobileControls(this);
 
     const title = this.add
       .text(this.scale.width / 2, this.scale.height / 2 - 18, "Pokémon Sunset Arise", {
@@ -33,9 +33,32 @@ class BootstrapScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
+    // Temporary diagnostic feedback makes touch/keyboard input observable.
+    let inputCount = 0;
+    const inputFeedback = this.add
+      .text(this.scale.width / 2, 72, "Entrée détectée : aucune\\nAppuis reçus : 0", {
+        color: "#fde68a",
+        backgroundColor: "#1e293b",
+        fontFamily: "Arial, sans-serif",
+        fontSize: "13px",
+        align: "center",
+        padding: { x: 10, y: 7 }
+      })
+      .setOrigin(0.5)
+      .setDepth(1100);
+
+    const reportInput = (label: string): void => {
+      inputCount += 1;
+      inputFeedback.setText(`Entrée détectée : ${label}\\nAppuis reçus : ${inputCount}`);
+    };
+
+    controls.on("direction-down", (direction: string) => reportInput(direction.toUpperCase()));
+    controls.on("action", (action: string) => reportInput(`bouton ${action}`));
+
     this.scale.on("resize", (gameSize: Phaser.Structs.Size) => {
       title.setPosition(gameSize.width / 2, gameSize.height / 2 - 18);
       engineStatus.setPosition(gameSize.width / 2, gameSize.height / 2 + 18);
+      inputFeedback.setPosition(gameSize.width / 2, 72);
     });
   }
 }
