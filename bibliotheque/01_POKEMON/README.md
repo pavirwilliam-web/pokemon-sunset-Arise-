@@ -77,3 +77,9 @@ Les sprites suiveurs normaux et shiny ont été classés ici : **2 662 contenus 
 - [Manifeste des suiveurs Pokémon](REUNION_DX_FOLLOWER_SPRITES_IMPORT_MANIFEST.json)
 
 Ces ressources sont conservées comme candidates de bibliothèque ; la couverture par espèce/forme, la validation visuelle et la compatibilité moteur restent à vérifier.
+
+## Graphismes Pokémon Re:Union DX déjà représentés — contrôle du 24 décembre 2026
+
+Les **4 072 fichiers** de `assets/reunion-dx/library/Graphics/Pokemon/` sont déjà représentés dans la bibliothèque : 3 548 chemins source correspondent exactement à leur chemin de destination et 524 autres chemins sont des alias binaires identiques vers des fichiers déjà présents. **Aucun nouveau binaire n'a été ajouté** pour ce lot.
+
+Le lot comprend les œufs, empreintes, icônes normales, icônes shiny et ombres. Les 524 correspondances alternatives sont documentées dans [REUNION_DX_POKEMON_GRAPHICS_COMPLETENESS_MANIFEST.json](REUNION_DX_POKEMON_GRAPHICS_COMPLETENESS_MANIFEST.json). L'overlay shiny du staging (1 fichier) est également déjà présent à son chemin canonique.
