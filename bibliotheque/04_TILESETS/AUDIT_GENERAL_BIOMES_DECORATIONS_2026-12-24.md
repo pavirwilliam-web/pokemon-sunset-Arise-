@@ -501,3 +501,22 @@ Les planches `ArmaDefinitiva.png` et `ArmaDefinitiva2.png` ont été inspectées
 
 ### Réserve des environnements spéciaux
 La catégorie technologique/scénarisée comprend désormais les planches ArmaDefinitiva, les familles ExteriorFinal et les intérieurs techniques déjà repérés. Elles ne sont pas à verser automatiquement dans les cinq biomes naturels retenus.
+
+
+## Vérification visuelle complémentaire — sous-marin et extérieurs spéciaux
+
+### Sous-marin Pokémon Z
+La planche `assets/pokemon-z/world/Tilesets/Submarino.png` a été ouverte. Elle contient des eaux turquoise, des parois rocheuses submergées, des algues/plantes aquatiques, des coraux et des éléments de structures anciennes. Le thème **sous-marin est confirmé visuellement** et reste une réserve distincte du littoral. Son index est `environnements/aquatique/README.md`.
+
+### Familles ExteriorRaro, ExteriorFinal et Epilogo
+Les aperçus des planches `ExteriorRaro1.png`, `ExteriorFinal1.png` et `ExteriorEpilogo.png` confirment qu'il s'agit de grandes planches composites de ressources extérieures (bâtiments/structures, mobilier, sols, végétation et objets). Leur contenu ne forme pas un biome naturel homogène. Elles restent classées comme réserves d'extérieurs spéciaux à dépouiller par composants. Les planches Raro2/Raro3 et Final2/Final3/Aux déjà documentées ne doivent pas être comptées comme des biomes supplémentaires.
+
+### Contrôle de cohérence du nombre de fichiers Characters
+Les relevés documentaires antérieurs mentionnent deux totaux différents pour `assets/reunion-dx/library/Graphics/Characters/` : 4 234 et 4 230 fichiers. Cet écart de quatre fichiers n'est pas encore expliqué par une comparaison exhaustive des chemins à une même révision Git. En conséquence, **aucun des deux nombres ne doit être présenté comme un total définitif** avant réconciliation. Les comptages ciblés (par exemple les 135 entrées `berrytree*`) restent des résultats de filtre, pas un inventaire visuel exhaustif.
+
+### État de progression et limites
+- La planche sous-marine est confirmée visuellement ; la catégorie aquatique reste une réserve non retenue parmi les cinq biomes du jeu.
+- Les planches Raro/Final/Epilogo sont confirmées comme composites/scénarisées, pas comme biomes naturels.
+- Les cinq biomes retenus restent inchangés : neige, montagne, automnal, jungle, désertique.
+- Aucun cactus, palmier désertique, liane/fougère tropicale ou arbre enneigé spécifique n'est ajouté sur la base de ce lot.
+- Les fichiers graphiques originaux n'ont pas été déplacés, renommés ou modifiés. Seule la documentation de classement est enrichie.
