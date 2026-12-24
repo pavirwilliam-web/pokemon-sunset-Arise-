@@ -6,9 +6,18 @@ import { TeamGenerators } from "@pkmn/randoms";
 Teams.setGeneratorFactory(TeamGenerators);
 
 test("Gen 9 custom battle accepts two fixed packed teams and executes both moves", async () => {
+  const fixedTeam = "|Bulbasaur|||tackle,growl|||||5";
+  const opponentTeam = "|Charmander|||scratch,growl|||||5";
+
+  // Validate the packed-team field layout before starting the simulator.
+  const unpackedPlayer = Teams.unpack(fixedTeam);
+  const unpackedOpponent = Teams.unpack(opponentTeam);
+  assert.equal(unpackedPlayer?.[0]?.species, "Bulbasaur");
+  assert.deepEqual(unpackedPlayer?.[0]?.moves, ["tackle", "growl"]);
+  assert.equal(unpackedOpponent?.[0]?.species, "Charmander");
+  assert.deepEqual(unpackedOpponent?.[0]?.moves, ["scratch", "growl"]);
+
   const streams = BattleStreams.getPlayerStreams(new BattleStreams.BattleStream());
-  const fixedTeam = "|Bulbasaur||||tackle,growl|||||5";
-  const opponentTeam = "|Charmander||||scratch,growl|||||5";
   const requested = new Set();
   const moved = new Set();
   const protocol = [];
@@ -18,27 +27,22 @@ test("Gen 9 custom battle accepts two fixed packed teams and executes both moves
       for (const line of chunk.split("\n")) {
         if (!line.startsWith("|")) continue;
         protocol.push(line);
-
-        if (line.startsWith("|error|")) {
-          throw new Error(line);
-        }
+        if (line.startsWith("|error|")) throw new Error(line);
 
         if (line.startsWith("|request|")) {
           const payload = line.slice("|request|".length);
+          const separator = payload.indexOf("|");
           let side;
           let requestJson = payload;
-          const separator = payload.indexOf("|");
-          if (separator > 0 && (payload.slice(0, separator) === "p1" || payload.slice(0, separator) === "p2")) {
+          if (separator > 0 && ["p1", "p2"].includes(payload.slice(0, separator))) {
             side = payload.slice(0, separator);
             requestJson = payload.slice(separator + 1);
           }
           if (!side) {
             try {
               const request = JSON.parse(requestJson);
-              if (request.side?.id === "p1" || request.side?.id === "p2") side = request.side.id;
-            } catch {
-              // The protocol line may use the side-prefixed variant.
-            }
+              if (["p1", "p2"].includes(request.side?.id)) side = request.side.id;
+            } catch {}
           }
           if (side && !requested.has(side)) {
             requested.add(side);
@@ -51,7 +55,6 @@ test("Gen 9 custom battle accepts two fixed packed teams and executes both moves
           if (actor.startsWith("p1a:")) moved.add("p1");
           if (actor.startsWith("p2a:")) moved.add("p2");
         }
-
         if (moved.size === 2) return;
       }
     }
