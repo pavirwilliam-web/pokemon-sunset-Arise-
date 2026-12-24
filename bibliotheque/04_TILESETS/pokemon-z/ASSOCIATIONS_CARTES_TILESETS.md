@@ -680,3 +680,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 430 | Escena Entrenamiento 3 | 39 | À confirmer dans la table source |
 
 **Note de lecture :** les 20 fichiers Map411–Map430 ont livré un champ `@tileset_id` interprétable. Les IDs 14 et 16 renvoient aux atlas déjà identifiés (`ExteriorPrimavera3.png` et `InteriorZ5.png`). Les IDs 37, 39, 40, 42, 44 et 47 restent à résoudre; aucune association n'est déduite du nom de la carte.
+
+
+## Extension du relevé — cartes 431 à 450
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 431 | Escena Mega 1 | 38 | À confirmer dans la table source |
+| 432 | Puerta Yantra | 37 | À confirmer dans la table source |
+| 433 | Criptas de Luminalia | 3 | `Cueva1.png` |
+| 434 | Ruta 5 | 37 | À confirmer dans la table source |
+| 435 | Antigua Forja Inundada | 14 | `ExteriorPrimavera3.png` |
+| 436 | Maraña Oscura | 14 | `ExteriorPrimavera3.png` |
+| 437 | Escena Mega 2 | 32 | À confirmer dans la table source |
+| 438 | Hotel Exótico | 32 | À confirmer dans la table source |
+| 439 | Pantano Profano | 32 | À confirmer dans la table source |
+| 440 | Orfanato | 32 | À confirmer dans la table source |
+| 441 | Antigua Forja Inundada | 32 | À confirmer dans la table source |
+| 442 | Puerta Yantra | 32 | À confirmer dans la table source |
+| 443 | Isla Certijo | 33 | À confirmer dans la table source |
+| 444 | Almacén de Pokémon | 33 | À confirmer dans la table source |
+| 445 | Torre Prisma | 33 | À confirmer dans la table source |
+| 446 | Sala del Árbol Eterno | 2 | `InteriorZ1.png` |
+| 447 | Escena | 15 | `Intro.png` |
+| 448 | Santuario de los Reyes | 14 | `ExteriorPrimavera3.png` |
+| 449 | Escena | 36 | À confirmer dans la table source |
+| 450 | Torre Prisma | 41 | À confirmer dans la table source |
+
+**Note de lecture :** les 20 fichiers Map431–Map450 ont livré un champ `@tileset_id` interprétable. Les IDs 2, 3, 14 et 15 renvoient aux atlas déjà identifiés (`InteriorZ1.png`, `Cueva1.png`, `ExteriorPrimavera3.png`, `Intro.png`). Les IDs 32, 33, 36, 37, 38 et 41 restent à résoudre; aucune association n'est déduite du nom de la carte.
