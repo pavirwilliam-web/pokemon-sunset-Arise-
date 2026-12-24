@@ -27,3 +27,10 @@ Le thème enneigé est bien représenté par plusieurs ressources. Les quatre ti
 ## Confirmation visuelle — bordure de glace
 
 `assets/reunion-dx/library/Graphics/Autotiles/Snow cave ice border.png` a été ouverte : elle représente une bordure de glace/neige pâle avec reliefs irréguliers. **Élément confirmé pour les transitions de grotte glacée et les rebords enneigés**, à distinguer d'un sol enneigé complet.
+
+
+## Première inspection visuelle — ExteriorInvierno
+
+Les planches `ExteriorInvierno.png` et `ExteriorInvierno2.png` ont été ouvertes. Ce sont des atlas verticaux très denses de sprites d'extérieur. On y distingue plusieurs familles de petits objets, constructions/mobilier, éléments de décor et végétation ; certains éléments colorés/glacés sont visibles. À cette échelle d'aperçu, il n'est pas possible d'identifier sûrement chaque arbre, buisson, rocher ou objet hivernal, ni de conclure que deux entrées sont des doublons exacts.
+
+**Décision de classement :** conserver ces planches comme sources composites hivernales confirmées par leur famille, sans compter les objets individuels ni déclarer des arbres enneigés précis avant inspection agrandie. `ExteriorInvierno3.png` et `ExteriorInvierno4.png` restent à examiner individuellement.
