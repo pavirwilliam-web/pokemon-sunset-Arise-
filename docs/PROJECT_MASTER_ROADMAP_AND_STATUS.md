@@ -802,3 +802,33 @@ La liste exhaustive des fichiers réellement servis, avec leur source/licence/au
 - Nouveau run CI `51635270031` terminé avec succès : checkout, configuration Node.js, installation des dépendances (`npm install`) et étape `Type-check and build` (`npm run build`) toutes terminées avec `conclusion: success`.
 - Cette réussite valide l'installation et la compilation automatisées sur runner GitHub, mais pas l'exécution réelle de la sonde dans Safari/iPhone. La validation mobile manuelle reste obligatoire.
 - **État J2 :** build CI réussi ; jalon toujours **non clôturé** en attente de l'essai runtime dans Safari sur iPhone. Ne pas commencer J3 avant cette vérification. PR #5 reste ouverte et non fusionnée ; aucun déploiement n'a été effectué.
+
+
+## 49. Tranche J0–J7 — démarrage de J3 : BattleSession et contrôles mobiles (24 décembre 2026)
+
+**Porte d'entrée J2 :**
+- Le propriétaire a ouvert la prévisualisation GitHub Pages dans Google Chrome sur iPhone.
+- La capture fournie montre l'écran Phaser et le statut « Moteur Gen 9 chargé ».
+- J2 est considéré validé pour le build et le chargement runtime du module dans Chrome iPhone. Cette preuve ne valide pas encore une partie jouable ni les commandes de combat.
+
+**Périmètre J3 autorisé :**
+- Construire une façade `BattleSession` autour des flux `BattleStreams` de `@pkmn/sim`.
+- Exposer les événements de protocole utiles sous forme typée.
+- Ajouter les commandes tactiles D-pad/A/B et conserver un mapping clavier, y compris AZERTY/QWERTY.
+- Ne pas démarrer la scène de combat complète, l'exploration, les rencontres, la capture, la progression ou la sauvegarde, réservées aux jalons suivants.
+
+**Travail déposé sur `feat/j3-battle-session-touch-controls` :**
+- `src/core/battle/battle-session.ts` : façade avec démarrage de session, envoi d'un choix pour p1/p2, lecture asynchrone et conversion des lignes turn/request/win/tie/error en événements typés.
+- `src/input/mobile-controls.ts` : D-pad à quatre directions, boutons A/B, événements direction-down/direction-up/action, maintien/relâchement tactile, adaptation au redimensionnement et mapping clavier flèches/WASD/ZQSD, Entrée/Espace et Échap/Retour arrière.
+- `src/main.ts` : montage du contrôleur dans la scène Phaser de démarrage afin que les commandes soient visibles dans la prévisualisation.
+- `docs/J3_BATTLE_SESSION_AND_MOBILE_CONTROLS.md` : contrats, portée et plan de vérification.
+- `.github/workflows/j3-browser-check.yml` : workflow de build/typecheck pour la PR J3.
+
+**Limites et validations restantes :**
+- Les commandes tactiles émettent des événements ; elles ne déplacent pas encore de personnage et ne déclenchent pas de menu ou d'action de combat tant que les scènes correspondantes ne sont pas développées.
+- Aucune bataille réelle n'a encore été exécutée via BattleSession.
+- Build CI confirmé sur les deux événements push et pull_request : runs `51640213876` et `51640219262`, tous deux `completed/success`. Dans chaque run, `npm install` et `npm run build` sont terminés avec succès.
+- Aucun essai tactile réel de ces six commandes sur Chrome iPhone n'a encore été effectué.
+- Aucun nouvel asset ni nouvelle dépendance n'a été ajouté.
+
+**État :** build CI réussi, J3 reste en attente de l'essai tactile réel sur Chrome iPhone et de la validation de la façade par un test de combat automatisé. PR #9 ouverte et non fusionnée. Aucun déploiement de cette branche n'a été effectué. Arrêt à ce jalon ; attendre le GO du propriétaire avant J4. Ne pas fusionner dans `main`.
