@@ -101,17 +101,17 @@ Les formes Gigamax sont **exclues de Pokémon Sunset Arise**. Elles ne sont ni a
 
 Le premier lot de **86 fichiers graphiques** (11 candidates Paradoxe + 10 entrées Jubilee) a été copié à l'identique dans la bibliothèque centrale. L'import documentaire a ensuite été élargi à l'ensemble des 94 entrées personnalisées identifiées par les données source.
 
-Le manifeste global actuel `bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json` recense **162 fichiers** copiés depuis `assets/reunion-dx/library/Graphics/` vers `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/` :
-- 127 battlers EBDX ;
-- 10 icônes PC normales ;
+Le manifeste global actuel `bibliotheque/01_POKEMON/REUNION_DX_CUSTOM_SPECIES_GRAPHICS_IMPORT_MANIFEST.json` recense **167 fichiers** copiés depuis `assets/reunion-dx/library/Graphics/` vers `bibliotheque/01_POKEMON/fichiers/reunion-dx/Graphics/` :
+- 128 battlers EBDX ;
+- 12 icônes PC normales ;
 - 10 followers normaux ;
 - 10 followers shiny ;
-- 4 sprites complémentaires sous `Characters/` ;
+- 6 sprites complémentaires sous `Characters/` ;
 - 1 autre graphique.
 
-Le workflow a vérifié **162/162 images lisibles** et **162/162 copies identiques à la source** (SHA Git et comparaison binaire). Les dimensions, formats, modes colorimétriques, transparences et frames sont dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
+Le workflow a vérifié **162/167 images lisibles** et **167/167 copies identiques à la source** (SHA Git et comparaison binaire). Les dimensions, formats, modes colorimétriques, transparences et frames sont dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
 
-Le manifeste initial des 86 fichiers reste conservé comme trace du premier lot. Le manifeste global de 162 fichiers le complète et devient la référence de copie courante.
+Le manifeste initial des 86 fichiers reste conservé comme trace du premier lot. Le manifeste global de 167 fichiers le complète et devient la référence de copie courante.
 
 Cette opération est un rangement dans la bibliothèque centrale. Les fichiers originaux de Re:Union DX restent inchangés et les copies ne sont pas encore intégrées aux répertoires de ressources actives du jeu.
 
@@ -163,7 +163,7 @@ Leur statut dans Sunset Arise reste celui de **candidates originales Re:Union DX
 
 Les 21 candidates personnalisées Re:Union DX ont également été recherchées par nom interne dans les autres packs importés : battle, box/PC, empreintes, overworld, Showdown, sprites humains, battlers Pokémon Z et personnages de terrain Pokémon Z. **Aucune correspondance supplémentaire** n'a été trouvée dans ces familles.
 
-Le dépôt ne fournit donc pas, pour les créations Re:Union, d'autres icônes PC shiny, empreintes ou sprites overworld au-delà des 162 fichiers du manifeste global désormais rangés. Les manques de Génome-de-fer, Assaut-de-fer et des neuf entrées Jubilee restent à rechercher dans les archives originales complètes ou à produire plus tard. Les fichiers présents ne sont pas encore vérifiés visuellement pour leurs dimensions, directions, frames ou compatibilité d'animation.
+Le dépôt ne fournit donc pas, pour les créations Re:Union, d'autres icônes PC shiny, empreintes ou sprites overworld au-delà des 167 fichiers du manifeste global désormais rangés. Les manques de Génome-de-fer, Assaut-de-fer et des neuf entrées Jubilee restent à rechercher dans les archives originales complètes ou à produire plus tard. Les fichiers présents ne sont pas encore vérifiés visuellement pour leurs dimensions, directions, frames ou compatibilité d'animation.
 
 
 ## Audit automatisé complet — workflow GitHub Actions du 24 décembre 2026
@@ -196,14 +196,14 @@ Le rapport machine lisible, avec les noms, catégories, types, chemins des fichi
 Le catalogue transversal des espèces originales Pokémon Z et Re:Union est maintenant :
 `bibliotheque/01_POKEMON/INDEX_ESPECES_ORIGINALES_ET_CANDIDATES.md`.
 
-Le workflow n'a pas généré de sprites manquants et n'a pas intégré de ressources au moteur. Les 162 fichiers du manifeste global restent vérifiés individuellement par SHA Git. Gigamax demeure exclu.
+Le workflow n'a pas généré de sprites manquants et n'a pas intégré de ressources au moteur. Les 167 fichiers du manifeste global restent vérifiés individuellement par SHA Git. Gigamax demeure exclu.
 
 
-## Validation technique des 162 images rangées — 24 décembre 2026
+## Validation technique des 167 images rangées — 24 décembre 2026
 
-Le workflow a ouvert les 162 images du manifeste global avec Pillow et contrôlé les copies source/bibliothèque :
-- **162/162 images lisibles** ; aucune erreur de décodage image.
-- **162/162 copies identiques** à la source, avec SHA Git recalculé et comparaison binaire.
+Le workflow a ouvert les 167 images du manifeste global avec Pillow et contrôlé les copies source/bibliothèque :
+- **162/167 images lisibles** ; aucune erreur de décodage image.
+- **167/167 copies identiques** à la source, avec SHA Git recalculé et comparaison binaire.
 - Les dimensions, formats, modes colorimétriques, transparences et nombres de frames sont consignés dans `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.json`.
 - Le rapport récapitulatif est `REUNION_DX_CUSTOM_SPECIES_IMAGE_VALIDATION.md`.
 
@@ -230,3 +230,6 @@ Le workflow a rapproché les champs `Evolutions` de tous les enregistrements :
 - Cette relation ne correspond pas à une nouvelle évolution d'un Pokémon officiel vers une espèce personnalisée ; elle décrit l'évolution sortante de l'entrée Graveler Leader.
 
 Les nouvelles évolutions de Pokémon existants sont donc confirmées dans les données PBS de Pokémon Z (17 relations), pas dans les relations d'évolution Re:Union examinées.
+
+
+La recherche par noms affichés (avec normalisation des accents) a trouvé cinq fichiers supplémentaires par rapport au premier index par identifiant interne : `BICORNE.png`, `CHAOSDEFER.png`, `FAUFILEDARD.png`, `FORGEDEFER.png` et `Gaia.png`. Deux sont des icônes PC alternatives pour Faufile Dard/Croquevenin et Forge-de-fer ; les autres sont des battlers/sprites de personnages d'entités personnalisées classées séparément.
