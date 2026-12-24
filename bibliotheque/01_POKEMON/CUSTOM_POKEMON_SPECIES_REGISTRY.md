@@ -9,7 +9,8 @@
 - Pokémon Paradoxe ReUnion : **11**
 - Total des espèces personnalisées listées : **28**
 - Pokémon Z : **16/17** ont une origine évolutive officielle (**17 relations**).
-- Pokémon Z : **16/17** séries de combat complètes ; icônes PC normales **17/17**, shiny **14/17** ; empreintes **0/17**, overworld **0/17**.
+- Pokémon Z : **16/17** séries de combat complètes ; icônes PC normales **17/17**, shiny **14/17** ; empreintes **0/17**, overworld validé **0/17**.
+- Candidats overworld Pokémon Z : **0 fichiers** sur **0 espèces**, mapping à confirmer.
 - Paradoxes ReUnion : **9/11** séries de combat complètes ; icônes PC normales **9/11**, shiny **0/11** ; overworld normal + shiny **9/11**.
 - Copies des fichiers graphiques Paradoxe déjà classés dans la bibliothèque : **72/72** vérifiées par comparaison des SHA-256.
 
@@ -39,6 +40,9 @@
 
 Les sprites Graphics/Characters sont conservés séparément comme candidats tant que leur correspondance de forme n’est pas confirmée.
 
+- Aucun fichier Graphics/Characters Pokémon extrait pour le moment.
+
+## Couverture des espèces Pokémon Z
 
 | Espèce | Face | Dos | Face shiny | Dos shiny | Icône PC | Icône PC shiny | Empreinte | Overworld |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
