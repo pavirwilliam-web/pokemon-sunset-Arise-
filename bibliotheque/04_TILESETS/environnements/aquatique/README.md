@@ -43,3 +43,13 @@ Inspection visuelle directe des ressources suivantes :
 - `water shine.png` et `water shinee.png` : effets de brillance de surface ; comparaison visuelle/technique à faire avant de les considérer comme variantes ou doublons.
 
 **Bilan provisoire :** la bibliothèque contient déjà plusieurs briques pour mer ouverte, mer profonde, rochers marins, courants et végétation sous-marine. Il reste à identifier un kit cohérent de récifs/coraux, îles tropicales, bateaux jouables et transitions complètes de navigation. Les ressources ne sont pas déplacées ni modifiées.
+
+
+## Contrôle visuel complémentaire — mer et rochers marins
+
+- `GSC_overworld_sea_1.png` : autotile de surface marine bleu-violet, avec motif d'ondulation ; famille overworld.
+- `GSC_overworld_sea_rocks_1.png` : motif d'eau avec rochers/affleurements marins répétés, utilisable pour des zones rocheuses en mer.
+- Les familles GSC sont petites et prévues comme autotiles ; leur apparence doit être testée dans le moteur/tilemap d'origine avant de décider de leur échelle et de leur compatibilité.
+
+### Eau cristalline de réserve
+- `Crystal_park_water_A.png` : eau violette/bleutée ponctuée de reflets et motifs cristallins. À classer dans le thème magique/cristallin secondaire, potentiellement intéressant pour une zone secrète ou dimensionnelle ; ne pas confondre avec l'océan naturel d'Ovare.
