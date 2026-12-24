@@ -92,3 +92,14 @@ Les planches `magma_cave.png`, `flare_cave.png`, `aqua_cave.png` et `helio_cave.
 - `cave_.png` inspectée visuellement : ensemble de sols/parois de caverne en plusieurs palettes (brun, bleu-gris et orange/rouge), avec bordures et raccords. Les variantes de couleur doivent être considérées comme des options de grotte et non automatiquement comme lave.
 - Compléments présents : ressources, clôtures/murs, fontaine, ponts statiques et animation de pont, ainsi qu'une planche de voie/rail.
 - Classement : réserve de grotte modulaire CC0 ; compatibilité artistique et détail de chaque objet à vérifier avant intégration.
+
+
+## Contrôle complémentaire des faux positifs — 24/12/2026
+
+Trois planches dont le nom contient « cave » ou « base » ont été ouvertes individuellement afin de vérifier leur nature réelle :
+
+- `assets/reunion-dx/library/Graphics/Tilesets/getho_cave.png` : atlas d'une salle sportive/arène intérieure, avec terrain central, tribunes/gradins, panneaux, portes et mobilier. **Ce n'est pas une grotte naturelle** ; classer dans les intérieurs sportifs/arènes.
+- `assets/reunion-dx/library/Graphics/Tilesets/plasme_cave.png` : atlas d'une installation intérieure technique, avec sols sombres, cloisons, portes, consoles et équipements. **Ce n'est pas une grotte aquatique** ; classer dans les bases/intérieurs techniques.
+- `assets/reunion-dx/library/Graphics/Tilesets/flare_base.png` : éléments de base/laboratoire industriel, panneaux, portes, machines et robot. **Ce n'est pas un environnement volcanique ni une caverne** ; classer dans les installations techniques.
+
+Ces vérifications confirment que le mot « cave » dans un nom de fichier ne suffit pas à le classer comme environnement souterrain naturel. Aucun binaire n'a été déplacé ou modifié.
