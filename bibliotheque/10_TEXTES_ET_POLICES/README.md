@@ -1,12 +1,7 @@
-# Dossier de bibliothèque
+# Textes et polices
 
-Emplacement réservé aux ressources de cette catégorie. Déposer uniquement les fichiers validés, avec provenance, crédits, dimensions, format et compatibilité documentés. Les animations restent intégrées au dossier de la ressource à laquelle elles appartiennent. Ne pas dupliquer les fichiers entre catégories.
+Cette catégorie centralise les textes autonomes, dialogues, descriptions, fichiers de localisation et polices qui ne sont pas déjà conservés dans un paquet spécialisé.
 
+Les polices Pokémon Royal ont été repérées et vérifiées, mais restent rangées dans leur paquet d'origine sous `03_INTERFACE/fichiers/pokemon-royal/` afin d'éviter toute duplication. Leur index transversal et leurs identifiants Git sont consignés dans [INVENTAIRE_POLICES_EXISTANTES.md](INVENTAIRE_POLICES_EXISTANTES.md).
 
-## Polices déjà présentes — 24 décembre 2026
-
-Le pack Pokémon Royal contient **17 fichiers de police** dans `assets/ui/pokemon-royal/extracted-staging-rgssad/Fonts/`. Ils sont déjà copiés à l'identique dans `bibliotheque/03_INTERFACE/fichiers/pokemon-royal/extracted-staging-rgssad/Fonts/` avec l'archive d'interface complète.
-
-L'index [INDEX_TEXTES_ET_POLICES_EXISTANTS.csv](INDEX_TEXTES_ET_POLICES_EXISTANTS.csv) référence les 17 fichiers et leurs blobs Git. Aucun doublon physique n'est ajouté dans 10_TEXTES_ET_POLICES.
-
-Les sources Galar et Sunset Arise examinées ne contiennent pas d'autre police. Les textes PBS structurés et les messages de Re:Union DX restent dans 09_DONNEES_ET_MECANIQUES ; ils ne sont pas dupliqués ici. Aucun pack de polices supplémentaire n'a été retrouvé dans les sources examinées.
+Les sous-dossiers de descriptions, dialogues, interface et localisation restent réservés aux fichiers autonomes effectivement identifiés. Ne pas y créer de contenu fictif ni recopier des ressources déjà classées ailleurs.
