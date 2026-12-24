@@ -700,3 +700,16 @@ La planche `Pokemon-Tilesets-Egypt001.png` a été rouverte : plusieurs palmiers
 La ressource `assets/reunion-dx/library/Graphics/Tilesets/arene_plante.png` a été ouverte en grand. Elle montre un décor de jardin/arène avec haies taillées, arbres arrondis vert olive, sol clair et amas de feuilles jaune-orangé. Elle peut compléter un secteur végétal aux couleurs automnales, mais **ne confirme pas une collection d'arbres automnaux individuels** : la majorité des cimes visibles restent vertes/olive et les tons orangés sont surtout au sol/amas de feuilles.
 
 Les trois planches `ExteriorOtono.png`, `ExteriorOtono2.png` et `ExteriorOtono3.png` ont également été rouvertes individuellement. Elles restent des atlas verticaux composites ; à l'échelle actuellement lisible, elles ne permettent toujours pas une identification fiable de chaque arbre ou un décompte. Aucune extraction sprite par sprite n'est revendiquée.
+
+
+## Portée générale de l'inventaire — biomes principaux, réserves narratives, côte et océans
+
+Cet audit ne doit pas se limiter aux cinq biomes terrestres principaux prévus sur l'île. Il doit inventorier **tous les thèmes et environnements représentés dans la bibliothèque**, en séparant clairement leur statut :
+
+1. **Biomes principaux de l'île** : Neige, Montagne, Automnal, Jungle et Désertique. Ce sont les cinq environnements terrestres actuellement prévus comme biomes principaux.
+2. **Thèmes secondaires / réserves narratives** : tous les autres environnements repérés dans les ressources (par exemple marais, grottes, forêt hantée/sombre, ruines antiques, volcans/lave, environnements cristallins ou magiques, etc.). Ils ne sont pas des biomes principaux de l'île, mais doivent être documentés et conservés comme possibilités de scénario.
+3. **Fissures dimensionnelles et zones cachées** : piste narrative envisagée pour accéder à des lieux secrets dont les thèmes et ambiances diffèrent de ceux de l'île principale. Les thèmes secondaires inventoriés pourront alimenter ces zones ; aucune affectation scénaristique définitive n'est décidée à ce stade.
+4. **Ville côtière d'Ovare** : prévoir un inventaire spécifique des décors urbains côtiers et de leurs transitions avec le rivage : bâtiments, quais/ports, pontons, plages, sable, palmiers, végétation littorale, rochers côtiers, eaux peu profondes et accès à la mer.
+5. **Océans navigables** : la navigation océanique fait partie du jeu. Documenter séparément les eaux profondes et peu profondes, transitions mer/terre, vagues, récifs, rochers marins, îles, algues, fonds sous-marins et éléments de navigation/plages. Les thèmes marins et côtiers ne doivent pas être artificiellement rangés dans l'un des cinq biomes terrestres.
+
+**Règle de classement :** ne jamais supprimer ou ignorer un thème parce qu'il n'est pas prévu sur l'île principale. Le consigner comme réserve potentielle, en indiquant ce qui est réellement présent dans les fichiers et ce qui reste à trouver. Garder des catégories distinctes pour les cinq biomes principaux, les réserves narratives, Ovare/la côte et les océans.
