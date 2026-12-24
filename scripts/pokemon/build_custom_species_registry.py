@@ -16,7 +16,7 @@ def load(p):
     return json.loads(p.read_text(encoding="utf-8"))
 
 def sha(path):
-    h=hashlib.sha256()
+    h=hashlib.sha1()
     with path.open("rb") as f:
         for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
     return h.hexdigest()
