@@ -731,3 +731,14 @@ Le contrôle visuel direct des PNG Re:Union DX confirme plusieurs familles utile
 Kit cohérent de port/quais de pêche, pontons, petites embarcations pilotables, parasols/chaises/cabanes de plage, récifs coralliens identifiables et ensemble d'îles tropicales à végétation adaptée. Ne pas conclure à leur absence définitive : poursuivre le dépouillement des autres planches et dossiers.
 
 **Règle maintenue :** les ressources côtières et marines constituent des catégories à part entière du jeu. Elles ne sont ni un sixième biome terrestre ni des réserves dimensionnelles par défaut.
+
+
+## Contrôle complémentaire — port intérieur, pêche et rochers marins
+
+- `Harbour interior.png` (Re:Union DX Tilesets) : planche d'intérieur portuaire/navire avec murs, sol carrelé, rangements, caisses, mobilier et éléments d'embarcation. Candidat pour l'intérieur d'un bâtiment d'Ovare ou d'un navire ; ce n'est pas un quai extérieur complet.
+- `Red_Fishing.png` et `bNPCFisher.png` (Re:Union DX Characters) : animation de personnage pêchant et sprite de PNJ pêcheur. Ce sont des ressources de personnages/animation, pas des décorations de carte.
+- `GSC_overworld_sea_1.png` : autotile de mer bleue/violette ondulée.
+- `GSC_overworld_sea_rocks_1.png` : motif d'autotile de mer avec rochers/affleurements marins.
+- `Crystal_park_water_A.png` : eau violette à reflets/cristaux ; classée réserve magique/cristalline, pas mer naturelle.
+
+Le contrôle de nommage des 166 Tilesets Re:Union DX à la racine a aussi repéré `Harbour interior.png`, mais aucun nom évident de dock/quai extérieur, phare, petit bateau pilotable ou récif corallien dans ce dossier. Cette recherche par nom n'est pas une preuve d'absence dans les planches aux noms génériques ou dans les sous-dossiers.
