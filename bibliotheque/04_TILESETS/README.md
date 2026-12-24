@@ -59,3 +59,13 @@ Le dossier source `assets/reunion-dx/library/Graphics/Battlebacks/unused/` conti
 - Ces ressources restent **non validées pour le jeu** : leur présence en réserve ne signifie pas qu'elles doivent être utilisées.
 - `unused_message.png` est conservé parce qu'il appartient au dossier source, sans être requalifié comme sol ou fond de terrain.
 - Le GIF `Test.gif` reste séparément exclu du lot physique, conformément au manifeste principal.
+
+
+## Chemins source Graphics/Battlebacks préservés
+
+Les **154 fonds principaux** de `assets/reunion-dx/library/Graphics/Battlebacks/` étaient déjà classés dans `fichiers/environnements-combat/reunion-dx/Battlebacks/`. Leurs chemins source sous `fichiers/reunion-dx/Graphics/Battlebacks/` ont été ajoutés comme alias Git, sans dupliquer les contenus.
+
+Avec les 46 ressources du sous-dossier source `unused/` archivées en réserve, les **200 chemins Battlebacks source** sont maintenant conservés sous `fichiers/reunion-dx/Graphics/Battlebacks/`.
+
+- [Manifeste des 154 alias principaux](REUNION_DX_BATTLEBACKS_GRAPHICS_PATH_ALIASES.json).
+- Les 46 ressources `unused` restent signalées comme réserve non validée pour le jeu.
