@@ -36,3 +36,20 @@ Ne pas intégrer toutes les variantes dans chaque biome. Conserver les fichiers 
 - `hoenncavetiles2.png` : planche composite apparentée, avec éléments de décor variés et larges aplats de couleurs/fonds. Ne pas compter chaque partie comme un environnement autonome.
 
 Ces trois planches sont des sources de composants souterrains à dépouiller. Le classement final doit se faire à partir des éléments isolés, pas de l'intégralité de la planche.
+
+
+## Famille Pokémon Z : Cueva1 à Cueva4 — inspection visuelle
+
+Les quatre planches `assets/pokemon-z/world/Tilesets/Cueva1.png` à `Cueva4.png` ont été ouvertes.
+
+- **Cueva1** : planche composite de grotte sombre, avec sols et bordures rocheuses, éléments de parois, entrées/structures, végétation souterraine et objets de décor. Plusieurs familles de palettes sont regroupées sur la même planche.
+- **Cueva2** : reprend une grande partie de la structure et des familles de composants de Cueva1, avec des différences de variantes et d'éléments. À traiter comme une variante/complément, pas comme un biome autonome.
+- **Cueva3** : comporte davantage de surfaces bleu-cyan et d'éléments lumineux/cristallins, avec composants de grotte et structures. Candidat de caverne spéciale/cristalline ou aquatique souterraine, à décider selon les éléments retenus.
+- **Cueva4** : planche composite de grotte avec variantes de sols, parois et éléments de décor. Plusieurs éléments sont communs aux autres Cueva.
+
+### Classement consolidé
+- Grotte rocheuse générique : Cueva1, Cueva2, Cueva4.
+- Grotte lumineuse / cristalline / cyan : Cueva3 (candidat, certains composants doivent être isolés avant d'affecter un thème précis).
+- Ces planches sont des sources de composants et ne doivent pas être importées intégralement dans chacun des biomes.
+
+Les planches Cueva de Pokémon Z complètent la réserve transversale `environnements/grottes/`. Elles ne créent pas un nouveau biome extérieur.
