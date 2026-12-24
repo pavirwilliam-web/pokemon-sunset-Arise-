@@ -112,6 +112,32 @@ for name in r.get("paradox_custom_species_names_union",[]):
       "notes":["The classification includes the EBDX Paradox tag where species.dat category differs.","Gigantamax is excluded from the registry."]
     })
 
+review_candidates=[]
+for candidate in r.get("candidates",[]):
+    if "Jubilee" not in candidate.get("categories",[]): continue
+    source_files=candidate.get("asset_files",[])
+    library_files=candidate.get("library_graphics_files",[])
+    review_candidates.append({
+      "canonical_id":candidate["internal_name"],
+      "display_name":(candidate.get("display_names") or [candidate["internal_name"]])[0],
+      "source_game":"Pokemon ReUnion DX",
+      "classification":"non_paradox_jubilee_candidate_pending_review",
+      "source_categories":candidate.get("categories",[]),
+      "types":candidate.get("types",[]),
+      "pokedex_entries":candidate.get("pokedex_entries",[]),
+      "battle_sprites":{
+        "front_normal":candidate.get("battle_front_normal",False),
+        "back_normal":candidate.get("battle_back_normal",False),
+        "front_shiny":candidate.get("battle_front_shiny",False),
+        "back_shiny":candidate.get("battle_back_shiny",False)
+      },
+      "pc_icons":{"normal":candidate.get("pc_icon_normal",False),"shiny":candidate.get("pc_icon_shiny",False)},
+      "overworld":{"normal":candidate.get("overworld_normal",False),"shiny":candidate.get("overworld_shiny",False)},
+      "asset_files":[{"source":source,"library":library_files[i] if i<len(library_files) else None} for i,source in enumerate(source_files)],
+      "library_graphics_copy_status":candidate.get("library_graphics_copy_status")
+    })
+review_candidates.sort(key=lambda x:x["canonical_id"])
+
 registry.sort(key=lambda x:(x["source_game"],x["canonical_id"]))
 summary={
  "title":"Pokémon Sunset Arise — registre des espèces originales Pokémon Z et Paradoxe ReUnion",
@@ -120,6 +146,10 @@ summary={
    "pokemon_z_original_species":sum(x["source_game"]=="Pokemon Z" for x in registry),
    "reunion_paradox_species":sum(x["source_game"]=="Pokemon ReUnion DX" for x in registry),
    "total_custom_species":len(registry),
+   "reunion_jubilee_candidates_pending_review":len(review_candidates),
+   "reunion_jubilee_full_battle_sets":sum(all(x["battle_sprites"].get(k,False) for k in ("front_normal","back_normal","front_shiny","back_shiny")) for x in review_candidates),
+   "reunion_jubilee_pc_icon_normal":sum(bool(x["pc_icons"].get("normal")) for x in review_candidates),
+   "reunion_jubilee_overworld_sets":sum(bool(x["overworld"].get("normal") and x["overworld"].get("shiny")) for x in review_candidates),
    "pokemon_z_species_with_missing_battle_sprites":sum(bool(x.get("missing_battle_categories")) for x in registry if x["source_game"]=="Pokemon Z"),
    "pokemon_z_evolution_relationships":sum(len(x.get("evolves_from",[])) for x in registry if x["source_game"]=="Pokemon Z"),
    "pokemon_z_species_with_evolution_origin":sum(bool(x.get("evolves_from")) for x in registry if x["source_game"]=="Pokemon Z"),
@@ -135,10 +165,15 @@ summary={
    "reunion_paradox_pc_icon_shiny":sum(bool(x.get("pc_icons",{}).get("shiny")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
    "reunion_paradox_overworld_species":sum(bool(x.get("overworld",{}).get("normal") and x.get("overworld",{}).get("shiny")) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
    "reunion_paradox_verified_asset_files":sum(x.get("central_library_files_verified",0) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
-   "reunion_paradox_total_asset_files":sum(x.get("central_library_files_total",0) for x in registry if x["source_game"]=="Pokemon ReUnion DX")
+   "reunion_paradox_total_asset_files":sum(x.get("central_library_files_total",0) for x in registry if x["source_game"]=="Pokemon ReUnion DX"),
+   "reunion_jubilee_candidates_pending_review":len(review_candidates),
+   "reunion_jubilee_full_battle_sets":sum(all(x["battle_sprites"].get(k,False) for k in ("front_normal","back_normal","front_shiny","back_shiny")) for x in review_candidates),
+   "reunion_jubilee_pc_icon_normal":sum(bool(x["pc_icons"].get("normal")) for x in review_candidates),
+   "reunion_jubilee_overworld_sets":sum(bool(x["overworld"].get("normal") and x["overworld"].get("shiny")) for x in review_candidates)
  },
  "source_reports":[str(POKEZ),str(REUNION),str(REUNION_MANIFEST),str(POKEZ_ICON_MANIFEST)],
- "species":registry
+ "species":registry,
+ "review_candidates":review_candidates
 }
 (OUT/"CUSTOM_POKEMON_SPECIES_REGISTRY.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 lines=[
@@ -190,6 +225,19 @@ for x in registry:
  b=x["battle_sprites"]; pc=x["pc_icons"]; ow=x["overworld"]
  yes=lambda v:"oui" if v else "non"
  lines.append("| "+" | ".join([x["display_name"],yes(b.get("front_normal")),yes(b.get("back_normal")),yes(b.get("front_shiny")),yes(b.get("back_shiny")),yes(pc.get("normal")),yes(pc.get("shiny")),yes(ow.get("normal")),yes(ow.get("shiny")),f"{x['central_library_files_verified']}/{x['central_library_files_total']}"])+" |")
+lines += [
+ "",
+ "## Autres candidats personnalisés ReUnion — catégorie Jubilee",
+ "",
+ "Ces entrées sont distinctes des 11 Paradoxes confirmés. Leurs fiches PBS les classent en catégorie Jubilee ; elles sont conservées à part et ne sont pas comptées dans les 28 espèces de la liste principale.",
+ "",
+ "| Candidat | Type(s) | Face | Dos | Face shiny | Dos shiny | Icône PC | Overworld | Fichiers présents |",
+ "|---|---|---:|---:|---:|---:|---:|---:|---:|"
+]
+for x in review_candidates:
+ b=x["battle_sprites"]; pc=x["pc_icons"]; ow=x["overworld"]
+ yes=lambda v:"oui" if v else "non"
+ lines.append("| "+" | ".join([x["display_name"],"/".join(x["types"] or []),yes(b.get("front_normal")),yes(b.get("back_normal")),yes(b.get("front_shiny")),yes(b.get("back_shiny")),yes(pc.get("normal")),yes(ow.get("normal") and ow.get("shiny")),str(len(x["asset_files"]))])+" |")
 lines += [
  "",
  "## À traiter ensuite",
