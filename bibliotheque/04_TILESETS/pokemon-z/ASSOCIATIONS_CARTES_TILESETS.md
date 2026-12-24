@@ -316,3 +316,31 @@ L'ID 8 (`ExteriorVerano3.png`) est aussi associé à la carte 123, « Isla Certi
 | 170 | Escena Final | 15 | `Intro.png` |
 
 **Vérification des atlas :** les IDs 14 et 15 correspondent respectivement à `ExteriorPrimavera3.png` et `Intro.png` dans `Tilesets.rxdata`. Tous les fichiers `Map151.rxdata` à `Map170.rxdata` ont livré un champ `@tileset_id` interprétable par le lecteur statique. Les noms sont conservés tels que lus dans `MapInfos.rxdata`, y compris l'encodage altéré de certains caractères.
+
+
+## Extension du relevé — cartes 171 à 190
+
+| Carte | Nom dans MapInfos | Tileset ID | Atlas |
+|---:|---|---:|---|
+| 171 | BastiÃ³n PokÃ©mon | 15 | `Intro.png` |
+| 172 | Escena 2 | 16 | `InteriorZ5.png` |
+| 173 | Pueblo Fresco | 13 | `ExteriorPrimavera2.png` |
+| 174 | Ruta 25 | 2 | `InteriorZ1.png` |
+| 175 | BastiÃ³n PokÃ©mon | 2 | `InteriorZ1.png` |
+| 176 | Escenas Finales P1 | 2 | `InteriorZ1.png` |
+| 177 | Sima Ardiente | 2 | `InteriorZ1.png` |
+| 178 | Pueblo Cromlech | 2 | `InteriorZ1.png` |
+| 179 | Cuartel Mosquetero | 2 | `InteriorZ1.png` |
+| 180 | Cuartel Mosquetero | 2 | `InteriorZ1.png` |
+| 181 | Casa | 2 | `InteriorZ1.png` |
+| 182 | Ruta 16 | 16 | `InteriorZ5.png` |
+| 183 | Gran Hotel Luminalia | 16 | `InteriorZ5.png` |
+| 184 | Chateau Lanto | 16 | `InteriorZ5.png` |
+| 185 | Escenas Finales P1 | 16 | `InteriorZ5.png` |
+| 186 | Cueva de la Cascada | 16 | `InteriorZ5.png` |
+| 187 | Afueras de Cromlech | 16 | `InteriorZ5.png` |
+| 188 | Ruta 3 | 16 | `InteriorZ5.png` |
+| 189 | Casa | 17 | `ExteriorPrimavera4.png` |
+| 190 | Escena | 16 | `InteriorZ5.png` |
+
+**Note de lecture :** les fichiers Map171–Map190 ont tous fourni un champ `@tileset_id` lisible. Les IDs 16 et 17 sont identifiés dans la table source des tilesets comme `InteriorZ5.png` et `ExteriorPrimavera4.png`. Les noms de cartes sont reproduits tels qu'extraits de `MapInfos.rxdata`, y compris les caractères mal encodés.
