@@ -75,3 +75,36 @@ La convention de nommage shiny n'est pas uniforme : certains fichiers portent `s
 - La présence de plusieurs fichiers ne prouve pas que chaque fichier correspond à une forme officielle distincte : certaines variantes peuvent être des poses, tailles ou variantes techniques du pack.
 - Les ressources overworld et box de ces espèces ne sont pas encore établies par ce relevé. Ne pas les déclarer complètes.
 - Les formes de Kyurem, Keldeo, Meloetta et Genesect sont incluses comme familles à rapprocher, sans interprétation des suffixes.
+
+
+## Deuxième relevé — autres familles candidates
+
+Même méthode : présence vérifiée dans les quatre dossiers de combat statique `pokefront/`, `pokeback/`, `pokefrontshiny/` et `pokebackshiny/`. Les noms listés sont les séries de fichiers observées par vue ; côté shiny, le `s` est ajouté après le numéro Pokédex et avant le suffixe éventuel.
+
+| Espèce | N° | Variantes candidates par vue normale | Variantes candidates par vue shiny |
+|---|---:|---|---|
+| Tauros | 0128 | `0128.png`, `0128_01.png` à `0128_03.png` | `0128s.png`, `0128s_01.png` à `0128s_03.png` |
+| Zarbi | 0201 | `0201.png`, `0201_01.png` à `0201_27.png` | `0201s.png`, `0201s_01.png` à `0201s_27.png` |
+| Morphéo | 0351 | `0351.png`, `0351_01.png` à `0351_03.png` | `0351s.png`, `0351s_01.png` à `0351s_03.png` |
+| Cheniti | 0412 | `0412.png`, `0412_01.png`, `0412_02.png` | `0412s.png`, `0412s_01.png`, `0412s_02.png` |
+| Cheniselle | 0413 | `0413.png`, `0413_01.png`, `0413_02.png` | `0413s.png`, `0413s_01.png`, `0413s_02.png` |
+| Sancoki | 0422 | `0422.png`, `0422_01.png` | `0422s.png`, `0422s_01.png` |
+| Tritosor | 0423 | `0423.png`, `0423_01.png` | `0423s.png`, `0423s_01.png` |
+| Bargantua | 0550 | `0550.png`, `0550_01.png`, `0550_02.png` | `0550s.png`, `0550s_01.png`, `0550s_02.png` |
+| Darumacho | 0555 | `0555.png`, `0555_01.png` à `0555_03.png` | `0555s.png`, `0555s_01.png` à `0555s_03.png` |
+| Vivaldaim | 0585 | `0585.png`, `0585_01.png` à `0585_03.png` | `0585s.png`, `0585s_01.png` à `0585s_03.png` |
+| Haydaim | 0586 | `0586.png`, `0586_01.png` à `0586_03.png` | `0586s.png`, `0586s_01.png` à `0586s_03.png` |
+| Boréas | 0641 | `0641.png`, `0641_01.png` | `0641s.png`, `0641s_01.png` |
+| Fulguris | 0642 | `0642.png`, `0642_01.png` | `0642s.png`, `0642s_01.png` |
+| Démétéros | 0645 | `0645.png`, `0645_01.png` | `0645s.png`, `0645s_01.png` |
+| Prismillon | 0666 | `0666.png`, `0666_01.png` à `0666_19.png` | `0666s.png`, `0666s_01.png` à `0666s_19.png` |
+
+### Notes de prudence
+
+- Ces familles sont candidates pour le classement des formes officielles, mais les suffixes ne sont pas encore associés à des noms de formes précis.
+- Pour Tauros, les variantes peuvent correspondre aux formes régionales et/ou aux lignées de Paldea ; le rapprochement exact reste à faire.
+- Pour Zarbi, la série étendue correspond à l'ensemble des glyphes/variantes visuelles ; ne pas la traiter comme 27 formes de combat aux statistiques distinctes.
+- Pour Cheniti/Cheniselle, Sancoki/Tritosor, Vivaldaim/Haydaim et Prismillon, les fichiers montrent plusieurs apparences, sans que ce relevé valide leur mapping individuel.
+- Boréas, Fulguris et Démétéros sont inclus comme familles à formes alternatives ; le détail des formes Avatar/Totémique reste à confirmer.
+- Les formes de Kyogre, Groudon et Rayquaza ne sont pas réintroduites ici : elles relèvent respectivement du dossier Primo-Résurgence ou du dossier Méga-Évolution déjà classés.
+- Aucun fichier n'a été copié ou renommé. Les ressources overworld, box et les données de forme ne sont pas validées par ce relevé.
