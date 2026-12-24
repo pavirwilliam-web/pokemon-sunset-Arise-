@@ -71,13 +71,13 @@ Rapprochement effectué sur les champs `Evolutions=` de l'ensemble du fichier PB
 | Royaleon | Évoli | Objet `PELUCAREGIA` |
 | Maidible | Mysdibule (Mawile) | Niveau 45 |
 | Zippectre | Branette | Niveau 40 |
-| Soundow | Audino | Niveau 40 |
+| Soundow | Nanméouïe (Audino) | Niveau 40 |
 | Cherrilier | Ceriflor (Cherrim) | Niveau 32 |
 | Gourmaus | Famignol (Maushold) | Niveau 38 |
 | Halcombate | Brutalibré (Hawlucha) | Niveau 55 |
 | Serdupla | Séviper | Niveau 52 |
 | Zanghoul | Mangriff (Zangoose) | Niveau 52 |
-| Freyjynx | Jynx | Niveau 65 |
+| Freyjynx | Lippoutou (Jynx) | Niveau 65 |
 | Fobeto | Hypnomade (Hypno) | Niveau 65 |
 | Constellar | Séléroc (Lunatone) ou Solaroc (Solrock) | Présence de l'autre espèce dans l'équipe |
 | Luvourne | Lovdisc (Luvdisc) | Niveau 60 |
