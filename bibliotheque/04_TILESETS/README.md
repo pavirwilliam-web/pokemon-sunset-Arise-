@@ -18,3 +18,6 @@ Le lot importé comprend 149 fichiers Pokémon Z, 154 Battlebacks Re:Union DX ho
 - [Audit général des biomes et décorations (24/12/2026)](AUDIT_GENERAL_BIOMES_DECORATIONS_2026-12-24.md)
 - Biomes retenus : enneigé, montagneux, automnal, jungle et désertique (index préliminaires dans `environnements/`).
 - Biomes candidats non retenus : aquatique, côtier, marais et tempéré ; autres thèmes spéciaux recensés dans l'audit.
+
+- [Index complémentaire des 18 autotiles Re:Union DX manquants de l'index initial](REUNION_DX_AUTOTILES_COMPLEMENT_18_FICHIERS.csv) — rapprochement effectué avec les 213 fichiers présents.
+- [Réserve transversale des grottes et cavernes](environnements/grottes/README.md) — catégorie documentaire, pas un biome ajouté au jeu.
