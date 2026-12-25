@@ -26,7 +26,7 @@ Depuis ce dossier :
 node tests/run.js
 ```
 
-Le runner lance chaque suite dans un processus Node isolé afin d'éviter les collisions entre modules globaux. La dernière exécution GitHub Actions vérifiée a réussi : **160 assertions ciblées passées**. L'orchestrateur est en place, mais le registre de capacités et les formules V1 ne sont pas encore complets. Ces suites ne représentent pas les six suites annoncées dans le paquet V3 : les tests V1 d'intégration et les 16 scénarios V3 ne sont pas encore dans cette branche.
+Le runner lance chaque suite dans un processus Node isolé afin d'éviter les collisions entre modules globaux. La dernière exécution GitHub Actions vérifiée a réussi : **173 assertions ciblées passées**. L'orchestrateur est en place, mais le registre de capacités et les formules V1 ne sont pas encore complets. Ces suites ne représentent pas les six suites annoncées dans le paquet V3 : les tests V1 d'intégration et les 16 scénarios V3 ne sont pas encore dans cette branche.
 
 ## Ordre de reconstruction
 
