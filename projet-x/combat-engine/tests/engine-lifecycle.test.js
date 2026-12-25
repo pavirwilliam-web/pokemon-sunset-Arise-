@@ -51,6 +51,24 @@ assert.strictEqual(captured.result.reason, 'capture');
 assert.strictEqual(captured.result.opponentUpdates.captured, true);
 assert.strictEqual(captured.result.opponentUpdates.defeated, false);
 
+
+const delayedCapturePayload = payload('delayed-capture');
+delayedCapturePayload.player.dresseur.vitesse = 1;
+delayedCapturePayload.player.team[0].vitesse = 0;
+delayedCapturePayload.opponent.team[0].vitesse = 10;
+delayedCapturePayload.opponent.team[0].programme = [
+  { capacityId: 'test-tap', priority: 1, condition: { type: 'always' } }
+];
+global.ProjetX.Constants.CAPACITIES['test-tap'] = {
+  id: 'test-tap', name: 'Tap', tag: 'Feu', cost: 0, damage: 1,
+  condition: { type: 'always' }
+};
+const delayedCaptureEngine = Engine.create(delayedCapturePayload);
+delayedCaptureEngine.advance(null);
+const delayedCapture = delayedCaptureEngine.advance({ kind: 'Capture' });
+assert.strictEqual(delayedCapture.result.reason, 'capture', 'le résultat capture survit aux actions ennemies précédentes');
+assert.strictEqual(delayedCaptureEngine.getState().sides[0].activeCreature.currentVitalite, 19);
+
 const escapeEngine = Engine.create(payload('escape-engine'), { escapeResolver: () => true });
 escapeEngine.advance(null);
 const escaped = escapeEngine.advance({ kind: 'Escape' });
@@ -97,4 +115,4 @@ invalidEngine.advance(null);
 const invalid = invalidEngine.advance({ kind: 'not-an-action' });
 assert.strictEqual(invalid.finished, false);
 assert.ok(invalid.newLog.some(entry => entry.type === 'invalid_action'));
-console.log('Engine lifecycle: 27 assertions passed');
+console.log('Engine lifecycle: 29 assertions passed');
