@@ -11,7 +11,8 @@ const suites = [
   'battle-state.test.js',
   'battle-actions.test.js',
   'battle-v2.test.js',
-  'turn-manager.test.js'
+  'turn-manager.test.js',
+  'engine-lifecycle.test.js'
 ];
 
 suites.forEach(function (suite) {
