@@ -3,7 +3,9 @@ global.window = global;
 global.ProjetX = {};
 require('../shared/talents.js');
 require('../battle/battle-hooks.js');
+require('../battle/battle-calculations.js');
 const Hooks = global.ProjetX.Hooks;
+const Calc = global.ProjetX.Calculations;
 const creature = {
   id: 'tank', talentId: 'fermete', currentVitalite: 100,
   maxVitalite: 100, _fermeteUsed: false
@@ -23,4 +25,8 @@ const noTalent = {
   id: 'plain', currentVitalite: 100, maxVitalite: 100
 };
 assert.strictEqual(Hooks.beforeDamage(noTalent, 225, { log }), 225);
-console.log('Talent hooks: 7 assertions passed');
+const applied = { id: 'applied', talentId: 'fermete', currentVitalite: 100, maxVitalite: 100 };
+const damageResult = Calc.applyDamage(applied, 225, { log });
+assert.strictEqual(damageResult.damage, 99, 'les dégâts passent par le hook Fermeté');
+assert.strictEqual(applied.currentVitalite, 1, 'Fermeté laisse la cible à 1 Vitalité');
+console.log('Talent hooks: 9 assertions passed');
