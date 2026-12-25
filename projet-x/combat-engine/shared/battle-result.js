@@ -9,7 +9,7 @@
     }
     var playerSide = state.sides[0];
     var enemySide = state.sides[1];
-    var isCapture = reason === 'capture' || state.resultReason === 'capture';
+    var isCapture = reason === 'capture';
     var team = playerSide.team.map(function (creature) {
       return {
         id: creature.id,
