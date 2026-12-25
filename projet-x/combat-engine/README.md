@@ -43,4 +43,4 @@ combat-engine/
 
 Le dépôt ne contenait pas les sources du moteur V1 ni ses fixtures/tests lorsque ce chantier a commencé. Le code V2 fourni décrit les changements, mais dépend de constantes, de calculs, du gestionnaire de tours et de résolutions V1 qui ne sont pas inclus dans ce lot. La V2 ne sera donc pas déclarée intégrée ou validée avant reconstruction et tests de ces dépendances.
 
-Voir [IMPLEMENTATION-LOG.md](IMPLEMENTATION-LOG.md) pour le suivi factuel.
+Lancer les tests disponibles depuis ce dossier avec `node tests/run.js` ou `npm test`. Les 60 assertions actuelles vérifient les modules V2 isolés ; elles ne remplacent pas encore la suite complète V1/V2 du moteur intégré.\n\nVoir [IMPLEMENTATION-LOG.md](IMPLEMENTATION-LOG.md) pour le suivi factuel.
