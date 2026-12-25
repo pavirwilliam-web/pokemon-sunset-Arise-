@@ -49,4 +49,4 @@ const options = A.buildPlayerOptions(player, state).options;
 assert.ok(options.some(x => x.kind === 'Relais' && x.payload.newCreatureIndex === 1));
 assert.ok(options.some(x => x.kind === 'Directive'));
 assert.ok(options.some(x => x.kind === 'Escape'));
-console.log('Battle actions: 10 assertions passed');
+console.log('Battle actions: 11 assertions passed');
