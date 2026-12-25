@@ -18,12 +18,6 @@ interface BattleRequest {
   active?: Array<{ moves?: BattleMove[] }>;
 }
 
-interface BattlerStatus {
-  name: string;
-  hp: number;
-  maxHp: number;
-}
-
 const DEMO_TEAMS = {
   p1: Teams.pack([{
     name: "Bulbasaur", species: "Bulbasaur", item: "", ability: "Overgrow",
