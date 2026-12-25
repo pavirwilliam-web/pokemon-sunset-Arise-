@@ -218,6 +218,40 @@ jobs:
                   draw.text((x+10,y+cell_h-49),f'{page*per_page+i+1:03d} {short}',fill='black',font=font)
                   draw.text((x+10,y+cell_h-29),label,fill=(70,70,70),font=font)
               sheet.save(target/f'contact-sheet-{page+1:02d}.jpg',quality=88)
+          # Analyse complète des GIF : toutes les frames, durées et métadonnées.
+          import csv
+          gif_dir=target/'gif-frames'; gif_dir.mkdir(exist_ok=True)
+          gif_paths=sorted({r['resolved_file'] for r in rows if r.get('resolved_file','').lower().endswith('.gif')})
+          with (gif_dir/'gif-metadata.csv').open('w',encoding='utf-8',newline='') as mf:
+              writer=csv.writer(mf); writer.writerow(['file','width','height','frames','loop','durations_ms','disposal','transparency_index'])
+              for gi,rel in enumerate(gif_paths,1):
+                  p=root/rel
+                  try:
+                      with Image.open(p) as im:
+                          n=getattr(im,'n_frames',1); w,h=im.size
+                          loop=im.info.get('loop',''); trans=im.info.get('transparency','')
+                          durations=[]; disposals=[]
+                          for fi in range(n):
+                              im.seek(fi)
+                              durations.append(im.info.get('duration',0))
+                              disposals.append(getattr(im,'disposal_method',im.info.get('disposal',None)))
+                          writer.writerow([rel,w,h,n,loop,';'.join(map(str,durations)),';'.join(map(str,disposals)),trans])
+                          for start in range(0,n,30):
+                              subset=range(start,min(start+30,n))
+                              cols=5; cw,ch=150,150
+                              sheet=Image.new('RGB',(cols*cw,6*ch),(232,232,232)); d=ImageDraw.Draw(sheet)
+                              for j,fi in enumerate(subset):
+                                  im.seek(fi); frame=im.convert('RGBA')
+                                  frame.thumbnail((cw-12,ch-32),Image.Resampling.NEAREST)
+                                  bg=Image.new('RGBA',frame.size,(215,215,215,255)); bg.alpha_composite(frame)
+                                  x=(j%cols)*cw; y=(j//cols)*ch
+                                  sheet.paste(bg.convert('RGB'),(x+(cw-frame.width)//2,y+4))
+                                  d.text((x+5,y+ch-23),f'frame {fi+1} | {durations[fi]} ms',fill='black',font=font)
+                              relname=f'gif-{gi:02d}-frames-{start+1:03d}-{min(start+30,n):03d}.jpg'
+                              sheet.save(gif_dir/relname,quality=88)
+                  except Exception as e:
+                      writer.writerow([rel,'ERROR',str(e)])
+          (gif_dir/'README.txt').write_text('Toutes les frames GIF sont présentées en ordre chronologique. Le fichier gif-metadata.csv donne dimensions, nombre de frames, boucle, durées, disposal et transparence. Les vignettes ne remplacent pas un test d’animation dans le moteur cible.\\n',encoding='utf-8')
           (target/'README.txt').write_text(
               'Planches de contrôle visuel temporaires. Chaque vignette montre la première frame pour les GIF animés. '
               'Les planches servent au tri, pas à confirmer seules les boucles, droits ou compatibilités. '
