@@ -5,6 +5,7 @@ const suites = [
   'contract-tests.js',
   'battle-result.test.js',
   'items-mega.test.js',
+  'mega-actions.test.js',
   'talents-hooks.test.js',
   'constants-v2.test.js',
   'battle-state.test.js',
