@@ -38,8 +38,7 @@
     });
 
     var activeIndex = side.activeIndex === undefined ? 0 : side.activeIndex;
-    if (!Number.isInteger(activeIndex) || activeIndex < 0 ||
-        !Array.isArray(side.team) || activeIndex >= side.team.length) {
+    if (!Number.isInteger(activeIndex) || activeIndex < 0 || activeIndex >= team.length) {
       errors.push(label + '.activeIndex est invalide.');
     }
 
