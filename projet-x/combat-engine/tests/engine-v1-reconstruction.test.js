@@ -75,4 +75,4 @@ const defeat = defeatEngine.advance({ kind: 'Calme' });
 assert.strictEqual(defeat.finished, true);
 assert.strictEqual(defeat.result.outcome, 'defeat');
 assert.strictEqual(defeat.result.reason, 'ko');
-console.log('Engine V1 reconstructed scenarios: 14 assertions passed');
+console.log('Engine V1 reconstructed scenarios: 13 assertions passed');
