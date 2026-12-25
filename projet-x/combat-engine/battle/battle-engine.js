@@ -96,7 +96,6 @@
 
     if (action.kind === 'Calme') {
       side.noAttackFlag = true;
-      side.tension = Math.max(0, side.tension - 1);
       log.push({ type: 'calme', side: sideIndex });
       return true;
     }
@@ -149,6 +148,7 @@
       } else if (Number.isFinite(state.context.escapeChance)) {
         escaped = options.rng() < Math.max(0, Math.min(1, state.context.escapeChance));
       } else {
+        // Fallback provisoire : la formule exacte de fuite V1 reste à rétablir.
         var playerSpeed = speedOf(side);
         var enemySpeed = speedOf(opponent);
         var chance = playerSpeed + enemySpeed > 0 ? playerSpeed / (playerSpeed + enemySpeed) : 0.5;
@@ -217,6 +217,8 @@
       side.changedCreatureThisTurn = false;
       side.skippedThisRound = false;
       side.usedCalmeThisRound = false;
+      side.noAttackFlag = false;
+      side.ruptureFlag = false;
     });
   }
 
