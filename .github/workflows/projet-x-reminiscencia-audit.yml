@@ -142,7 +142,12 @@ jobs:
                           if not low.startswith('graphics/'): continue
                           if low.endswith('/') or '#{' in v or '%s' in v or '%d' in v: continue
                           # Dans les scripts de combat, ne garder que les fonds de combat.
-                          if p.name.lower().startswith('pokebattle_') and 'graphics/battlebacks/' not in low: continue
+                          script_name=p.name.lower()
+                          # Les scripts Pokémon de combat ne fournissent ici que les fonds de combat.
+                          if 'pokebattle_' in script_name and 'graphics/battlebacks/' not in low: continue
+                          # Les interfaces dédiées à l'équipe, au résumé et au stockage Pokémon
+                          # ne font pas partie des ressources UI génériques à retenir.
+                          if any(k in script_name for k in ('pscreen_party','pscreen_summary','pscreen_storage')): continue
                           if any(t in low for t in skip) and 'graphics/battlebacks/' not in low: continue
                           candidates=[low] if low.endswith(exts) else [low+e for e in exts]
                           found=next((logical[x] for x in candidates if x in logical),None)
