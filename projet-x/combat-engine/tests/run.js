@@ -9,7 +9,8 @@ const suites = [
   'constants-v2.test.js',
   'battle-state.test.js',
   'battle-actions.test.js',
-  'battle-v2.test.js'
+  'battle-v2.test.js',
+  'turn-manager.test.js'
 ];
 
 suites.forEach(function (suite) {
