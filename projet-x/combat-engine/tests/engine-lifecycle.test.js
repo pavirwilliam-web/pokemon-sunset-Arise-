@@ -103,6 +103,28 @@ calmEngine.advance({ kind: 'Calme' });
 assert.strictEqual(calmEngine.getState().sides[0].noAttackFlag, false, 'Calme ne déborde pas sur le tour suivant');
 assert.strictEqual(calmEngine.getState().sides[0].usedCalmeThisRound, false);
 
+
+const markPayload = payload('mark-engine');
+markPayload.player.dresseur.vitesse = 10;
+markPayload.player.team[0].vitesse = 5;
+markPayload.player.team[0].programme = [
+  { capacityId: 'water-sequence', priority: 1, condition: { type: 'always' } }
+];
+markPayload.opponent.team[0].vitesse = 1;
+global.ProjetX.Constants.CAPACITIES['water-sequence'] = {
+  id: 'water-sequence', name: 'Water sequence', tag: 'Eau', cost: 0,
+  damage: 0, condition: { type: 'always' }
+};
+const markEngine = Engine.create(markPayload);
+markEngine.getState().sides[0].lastExecutedCapacityTag = 'Eau';
+markEngine.advance(null);
+markEngine.advance({ kind: 'Soutien', tag: 'Eau' });
+const veil = markEngine.getState().sides[1].activeCreature.activeMarks.find(mark => mark.id === 'Voile');
+assert.ok(veil, 'la marque créée pendant le round doit survivre à ce round');
+assert.strictEqual(veil.duration, 1);
+assert.strictEqual(markEngine.getState().sides[0].creatureComplicitePoints.p1, 3);
+assert.strictEqual(markEngine.getState().turn, 1);
+
 const abortEngine = Engine.create(payload('abort-engine'));
 abortEngine.advance(null);
 const aborted = abortEngine.abort();
@@ -115,4 +137,4 @@ invalidEngine.advance(null);
 const invalid = invalidEngine.advance({ kind: 'not-an-action' });
 assert.strictEqual(invalid.finished, false);
 assert.ok(invalid.newLog.some(entry => entry.type === 'invalid_action'));
-console.log('Engine lifecycle: 29 assertions passed');
+console.log('Engine lifecycle: 33 assertions passed');
