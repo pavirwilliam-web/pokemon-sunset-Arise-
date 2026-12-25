@@ -1,102 +1,181 @@
 (() => {
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+'use strict';
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d',{alpha:false});
 ctx.imageSmoothingEnabled=false;
-const W=480,H=270,world={w:900,h:640};
-const sprite=new Image(),atlas=new Image();
-sprite.src='assets/ninja_blue.png';atlas.src='assets/nature_atlas.png';
-let ready=false,atlasReady=false;
-sprite.onload=()=>ready=true;atlas.onload=()=>atlasReady=true;
-const player={x:450,y:330,speed:112,dir:0,walkTime:0,moving:false};
-const obstacles=[
- {kind:'tree',x:210,y:190,w:48,h:48,src:[0,64,48,48]},
- {kind:'tree',x:345,y:135,w:48,h:48,src:[48,64,48,48]},
- {kind:'tree',x:600,y:210,w:48,h:48,src:[0,64,48,48]},
- {kind:'tree',x:720,y:360,w:48,h:48,src:[48,64,48,48]},
- {kind:'tree',x:145,y:450,w:48,h:48,src:[0,64,48,48]},
- {kind:'rock',x:310,y:315,w:20,h:16,src:[64,48,16,16]},
- {kind:'rock',x:530,y:260,w:20,h:16,src:[80,48,16,16]},
- {kind:'rock',x:670,y:500,w:20,h:16,src:[64,48,16,16]},
- {kind:'rock',x:400,y:500,w:20,h:16,src:[80,48,16,16]}
-];
+const W=480,H=270;
+const world={w:1800,h:1260};
 const message=document.getElementById('message');
-let joy={x:0,y:0},keys={};
-const stick=document.getElementById('stick'),knob=document.getElementById('stick-knob');
+const stick=document.getElementById('stick');
+const knob=document.getElementById('stick-knob');
+const dashButton=document.getElementById('dash');
+const actionButton=document.getElementById('action');
+const player={x:900,y:630,r:7,dirX:0,dirY:1,stamina:100,walkTime:0};
+const camera={x:player.x-W/2,y:player.y-H/2};
+let joy={x:0,y:0},keys={},dashHeld=false,exhausted=false,dashTimer=0,last=performance.now();
 let stickPointer=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ponds=[
+ {x:330,y:300,rx:125,ry:72},{x:1260,y:280,rx:155,ry:88},
+ {x:530,y:950,rx:145,ry:82},{x:1450,y:900,rx:120,ry:75}
+];
+const trees=[
+ [160,170],[260,540],[460,180],[720,240],[1080,170],[1510,170],[1660,420],
+ [150,760],[360,1110],[820,1040],[1050,690],[1320,610],[1600,1120],[900,440],
+ [650,720],[1190,1080],[1720,760],[80,430],[1420,430],[470,480]
+].map(([x,y],i)=>({kind:'tree',x,y,r:19+(i%3)*2}));
+const rocks=[
+ [210,360],[570,390],[820,150],[960,340],[1140,480],[1530,590],
+ [250,900],[700,850],[980,940],[1220,790],[1600,980],[420,680]
+].map(([x,y],i)=>({kind:'rock',x,y,r:10+(i%3)*2}));
+const props=[
+ ...trees.map((o,i)=>({...o,id:'ARBRE-'+String(i+1).padStart(2,'0')})),
+ ...rocks.map((o,i)=>({...o,id:'ROCHER-'+String(i+1).padStart(2,'0')})),
+ ...ponds.map((o,i)=>({...o,kind:'water',id:'EAU-'+String(i+1).padStart(2,'0')}))
+];
 function setMessage(t){message.textContent=t;}
-function setStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=34,len=Math.hypot(dx,dy)||1;if(len>max){dx=dx/len*max;dy=dy/len*max;}joy.x=dx/max;joy.y=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`;}
+function setStick(e){
+ const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let dx=e.clientX-cx,dy=e.clientY-cy;const max=32,len=Math.hypot(dx,dy)||1;
+ if(len>max){dx=dx/len*max;dy=dy/len*max;}
+ joy.x=dx/max;joy.y=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`;
+}
+function resetStick(){stickPointer=null;joy.x=joy.y=0;knob.style.transform='translate(0,0)';}
 stick.addEventListener('pointerdown',e=>{stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);setStick(e);});
 stick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)setStick(e);});
-function resetStick(){stickPointer=null;joy.x=joy.y=0;knob.style.transform='translate(0,0)';}
 stick.addEventListener('pointerup',resetStick);stick.addEventListener('pointercancel',resetStick);
-window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key.toLowerCase()==='e')interact();});
-window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.getElementById('action').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
-function interact(){
- let near=null,best=58;
- for(const o of obstacles){const d=Math.hypot(player.x-o.x,player.y-o.y);if(d<best){best=d;near=o;}}
- if(!near){setMessage('Rien à proximité. Continue ton exploration !');return;}
- setMessage(near.kind==='tree'?'Un grand arbre se dresse devant toi.':'Un rocher bloque le passage.');
+function setDash(value){
+ dashHeld=value;
+ dashButton.classList.toggle('pressed',value);
+ if(!value){exhausted=false;dashTimer=0;}
+ else if(player.stamina>0&&!exhausted)dashTimer=.22;
 }
-// Les arbres sont dessinés en entier, mais seule la base du tronc bloque le joueur.
-// Le feuillage reste traversable : on peut passer derrière et devant l'arbre.
+dashButton.addEventListener('pointerdown',e=>{e.preventDefault();dashButton.setPointerCapture(e.pointerId);setDash(true);});
+dashButton.addEventListener('pointerup',()=>setDash(false));
+dashButton.addEventListener('pointercancel',()=>setDash(false));
+dashButton.addEventListener('lostpointercapture',()=>setDash(false));
+window.addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();keys[k]=true;
+ if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
+ if(k==='shift'&&!dashHeld)setDash(true);
+ if(k==='e'||k===' ')interact();
+});
+window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k==='shift')setDash(false);});
+window.addEventListener('blur',()=>{keys={};setDash(false);resetStick();});
+actionButton.addEventListener('pointerdown',e=>{e.preventDefault();interact();});
+function circleRectHit(cx,cy,r,x,y,w,h){
+ const px=clamp(cx,x,x+w),py=clamp(cy,y,y+h);
+ return (cx-px)**2+(cy-py)**2<r*r;
+}
 function blocked(x,y){
- const px1=x-6,px2=x+6,py1=y-3,py2=y+3;
- for(const o of obstacles){
-  let ox1,ox2,oy1,oy2;
-  if(o.kind==='tree'){
-   ox1=o.x-6;ox2=o.x+6;oy1=o.y-10;oy2=o.y+1;
-  }else{
-   ox1=o.x-o.w/2+2;ox2=o.x+o.w/2-2;oy1=o.y-7;oy2=o.y+1;
-  }
-  if(px1<ox2&&px2>ox1&&py1<oy2&&py2>oy1)return true;
+ const r=player.r;
+ if(x-r<0||y-r<0||x+r>world.w||y+r>world.h)return true;
+ for(const t of trees){
+  // Collision sur le tronc uniquement : le feuillage reste traversable.
+  if(circleRectHit(x,y,r,t.x-5,t.y+8,10,12))return true;
+ }
+ for(const o of rocks){
+  if(circleRectHit(x,y,r,o.x-o.r*.85,o.y-o.r*.55,o.r*1.7,o.r*1.1))return true;
+ }
+ for(const p of ponds){
+  const nx=(x-p.x)/(p.rx-r),ny=(y-p.y)/(p.ry-r);
+  if(nx*nx+ny*ny<1)return true;
  }
  return false;
 }
-function drawGround(camX,camY){
- ctx.fillStyle='#79a951';ctx.fillRect(0,0,W,H);
- for(let y=0;y<world.h;y+=16)for(let x=0;x<world.w;x+=16){
-  const n=(x*17+y*31)%19;
-  if(n<5){ctx.fillStyle=n%2?'#6f9f49':'#82b458';ctx.fillRect(Math.round(x-camX),Math.round(y-camY),2,2);}
-  if(n===8){ctx.fillStyle='#94bd63';ctx.fillRect(Math.round(x-camX+7),Math.round(y-camY+4),1,2);}
+function interact(){
+ let nearest=null,best=54;
+ for(const o of props){
+  let d;
+  if(o.kind==='water')d=Math.max(0,Math.hypot((player.x-o.x)/o.rx,(player.y-o.y)/o.ry)-.75)*60;
+  else d=Math.hypot(player.x-o.x,player.y-o.y);
+  if(d<best){best=d;nearest=o;}
  }
- // small patches of flowers and darker grass
- for(let i=0;i<48;i++){const x=(i*137+31)%world.w-camX,y=(i*83+19)%world.h-camY;ctx.fillStyle=i%3?'#9cbd62':'#e8d17a';ctx.fillRect(Math.round(x),Math.round(y),2,2);}
+ if(!nearest){setMessage('Aucun élément interactif à proximité.');return;}
+ if(nearest.kind==='tree')setMessage(nearest.id+' : arbre géométrique. Collision au niveau du tronc.');
+ else if(nearest.kind==='rock')setMessage(nearest.id+' : rocher solide, passage bloqué.');
+ else setMessage(nearest.id+' : plan d’eau. Traversée bloquée.');
 }
-function drawObject(o,camX,camY){
- const x=Math.round(o.x-o.w/2-camX),y=Math.round(o.y-o.h-camY);
- if(atlasReady){ctx.drawImage(atlas,o.src[0],o.src[1],o.src[2],o.src[3],x,y-o.h,o.w,o.h);}
- else {ctx.fillStyle=o.kind==='tree'?'#356b37':'#777b70';ctx.fillRect(x,y-o.h,o.w,o.h);}
+function drawGround(){
+ ctx.fillStyle='#83aa61';ctx.fillRect(0,0,world.w,world.h);
+ for(let y=24;y<world.h;y+=48)for(let x=24;x<world.w;x+=48){
+  const n=((x*13+y*7)%17);
+  ctx.fillStyle=n<5?'#789e56':n<9?'#8bb36a':'#82a65d';
+  ctx.fillRect(x,y,2,2);
+  if(n===3){ctx.fillStyle='#b3bd70';ctx.fillRect(x+7,y+4,2,2);}
+ }
+ // Bordure de zone simple et lisible.
+ ctx.strokeStyle='#45683d';ctx.lineWidth=8;ctx.strokeRect(4,4,world.w-8,world.h-8);
 }
-function drawPlayer(camX,camY){
- const x=Math.round(player.x-camX-16),y=Math.round(player.y-camY-28);
- if(ready){
-  const frame=player.moving?Math.floor(player.walkTime*9)%4:0;
-  const col=player.dir;const row=player.moving?Math.floor(player.walkTime*6)%4:0;
-  ctx.drawImage(sprite,col*16,row*16,16,16,x,y,32,32);
- }else{ctx.fillStyle='#243b68';ctx.fillRect(x+8,y+8,16,20);}
+function drawPond(p,i){
+ ctx.fillStyle='#557d4b';ctx.beginPath();ctx.ellipse(p.x,p.y+5,p.rx+8,p.ry+8,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#6d9b9c';ctx.beginPath();ctx.ellipse(p.x,p.y,p.rx,p.ry,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#83b3b0';ctx.beginPath();ctx.ellipse(p.x-p.rx*.18,p.y-p.ry*.2,p.rx*.55,p.ry*.32,-.12,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#c0d3a0';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(p.x,p.y,p.rx-3,p.ry-3,0,0,Math.PI*2);ctx.stroke();
+}
+function drawTree(t,i){
+ // Forme volontairement géométrique, sans image externe.
+ ctx.fillStyle='#594b32';ctx.fillRect(t.x-5,t.y+4,10,17);
+ ctx.fillStyle='#315b35';ctx.beginPath();ctx.arc(t.x+2,t.y+1,t.r,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#477b40';ctx.beginPath();ctx.arc(t.x-7,t.y-5,t.r*.72,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#65924a';ctx.beginPath();ctx.arc(t.x+8,t.y-8,t.r*.55,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#294b30';ctx.fillRect(t.x-5,t.y+17,10,3);
+}
+function drawRock(o){
+ ctx.fillStyle='#59645d';ctx.beginPath();
+ ctx.moveTo(o.x-o.r,o.y+o.r*.35);ctx.lineTo(o.x-o.r*.62,o.y-o.r*.62);
+ ctx.lineTo(o.x+o.r*.18,o.y-o.r);ctx.lineTo(o.x+o.r,o.y-o.r*.2);
+ ctx.lineTo(o.x+o.r*.72,o.y+o.r*.65);ctx.lineTo(o.x-o.r*.6,o.y+o.r*.75);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#879087';ctx.beginPath();ctx.moveTo(o.x-o.r*.62,o.y-o.r*.62);ctx.lineTo(o.x+o.r*.18,o.y-o.r);ctx.lineTo(o.x+o.r*.25,o.y+o.r*.08);ctx.lineTo(o.x-o.r*.35,o.y+o.r*.18);ctx.closePath();ctx.fill();
+}
+function drawPlayer(){
+ const x=player.x,y=player.y;
+ ctx.fillStyle='#24372a66';ctx.beginPath();ctx.ellipse(x,y+7,10,5,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#2d3d8b';ctx.fillRect(x-6,y-9,12,15);
+ ctx.fillStyle='#e2c89a';ctx.fillRect(x-4,y-14,8,6);
+ ctx.fillStyle='#f7f1d9';ctx.fillRect(x+(player.dirX<-.2?-4:1),y-12,2,2);
+ ctx.fillStyle='#18251b';ctx.fillRect(x-7,y-10,14,2);
+ // Jauge circulaire d'énergie verte, attachée au joueur.
+ const pct=clamp(player.stamina/100,0,1);
+ ctx.lineWidth=3;ctx.strokeStyle='#263b2b';ctx.beginPath();ctx.arc(x+18,y-10,8,-Math.PI/2,Math.PI*1.5);ctx.stroke();
+ ctx.strokeStyle='#58d46b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x+18,y-10,8,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);ctx.stroke();
 }
 function draw(){
- const camX=Math.max(0,Math.min(world.w-W,player.x-W/2)),camY=Math.max(0,Math.min(world.h-H,player.y-H/2));
- drawGround(camX,camY);
- // Objects are sorted by their foot position so the player can pass behind/in front.
- const things=obstacles.map(o=>({y:o.y,draw:()=>drawObject(o,camX,camY)}));
- things.push({y:player.y,draw:()=>drawPlayer(camX,camY)});
- things.sort((a,b)=>a.y-b.y);for(const t of things)t.draw();
- // soft map-edge shade
- const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#15271944');g.addColorStop(.18,'#15271900');g.addColorStop(.82,'#15271900');g.addColorStop(1,'#15271944');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));
+ drawGround();for(let i=0;i<ponds.length;i++)drawPond(ponds[i],i);
+ const list=[...trees.map(o=>({y:o.y+20,fn:()=>drawTree(o)})),...rocks.map(o=>({y:o.y+o.r,fn:()=>drawRock(o)})),{y:player.y+8,fn:drawPlayer}];
+ list.sort((a,b)=>a.y-b.y);for(const item of list)item.fn();
+ ctx.restore();
 }
-let last=performance.now();
-function loop(now){const dt=Math.min((now-last)/1000,.04);last=now;
- let dx=joy.x+(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0),dy=joy.y+(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0);
+function update(dt){
+ let dx=joy.x+(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);
+ let dy=joy.y+(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0);
  const len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len;}
- player.moving=Math.hypot(dx,dy)>.12;
- if(player.moving){
-  player.walkTime+=dt;
-  if(Math.abs(dx)>Math.abs(dy))player.dir=dx<0?2:3;else player.dir=dy<0?1:0;
-  const nx=Math.max(18,Math.min(world.w-18,player.x+dx*player.speed*dt)),ny=Math.max(18,Math.min(world.h-18,player.y+dy*player.speed*dt));
-  if(!blocked(nx,player.y))player.x=nx;if(!blocked(player.x,ny))player.y=ny;
+ const moving=Math.hypot(dx,dy)>.12;
+ if(moving){player.dirX=dx;player.dirY=dy;player.walkTime+=dt;}
+ let speed=104;
+ if(dashHeld&&!exhausted&&player.stamina>0&&moving){
+  if(dashTimer>0){speed=430;dashTimer=Math.max(0,dashTimer-dt);}
+  else speed=224;
+  const before=player.stamina;
+  player.stamina=Math.max(0,player.stamina-34*dt);
+  if(before>0&&player.stamina<=0){exhausted=true;setMessage('Énergie épuisée : retour automatique à la marche.');}
  }
- draw();requestAnimationFrame(loop);
+ if(!dashHeld&&!exhausted)player.stamina=Math.min(100,player.stamina+24*dt);
+ if(exhausted&&!dashHeld)player.stamina=Math.min(100,player.stamina+24*dt);
+ const mx=dx*speed*dt,my=dy*speed*dt;
+ if(moving){
+  // Résolution par axe : permet de glisser le long des obstacles sans traverser.
+  if(!blocked(player.x+mx,player.y))player.x+=mx;
+  if(!blocked(player.x,player.y+my))player.y+=my;
+ }
+ const targetX=clamp(player.x-W/2,0,world.w-W),targetY=clamp(player.y-H/2,0,world.h-H);
+ camera.x+=(targetX-camera.x)*Math.min(1,dt*8);
+ camera.y+=(targetY-camera.y)*Math.min(1,dt*8);
+}
+function loop(now){
+ const dt=Math.min((now-last)/1000,.04);last=now;
+ update(dt);draw();requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 })();
