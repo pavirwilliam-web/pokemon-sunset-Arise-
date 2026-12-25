@@ -52,4 +52,8 @@ assert.strictEqual(sw.activeCreature.id, 's2');
 assert.strictEqual(sw.lastExecutedCapacityTag, null);
 sw.team[1].currentVitalite = 0;
 assert.strictEqual(V.autoSwitchIfNeeded(sw, switchLog), false);
-console.log('Battle V2 helpers: 24 assertions passed');
+
+const capturedState = { sides: [p, e], result: 'side0Wins', resultReason: 'capture' };
+assert.strictEqual(V.checkVictory(capturedState), 'side0Wins', 'une capture est terminale et ne peut être écrasée');
+assert.strictEqual(V.victoryReason(capturedState, 'side0Wins'), 'capture', 'la raison capture est préservée');
+console.log('Battle V2 helpers: 26 assertions passed');
