@@ -12,6 +12,7 @@ La branche `projet-x/combat-engine-v2` contient actuellement :
 - un registre d'objets et un registre de talents, dont Fermeté ;
 - un registre de profils Méga et les contrôles d'affichage de l'action Méga ;
 - les hooks avant dégâts, un premier module de calculs et un ordonnanceur d'entités ;
+- un premier orchestrateur autonome avec création, prompt initial, tours, pause/reprise, fuite, capture, abort et résultat structuré ;
 - les modules V2 isolés d'état, d'actions et de règles ;
 - des tests ciblés pour le contrat, les résultats, les objets, Fermeté, Méga, l'ordonnancement, l'état, les actions et les helpers V2.
 
@@ -25,7 +26,7 @@ Depuis ce dossier :
 node tests/run.js
 ```
 
-Le runner lance chaque suite dans un processus Node isolé afin d'éviter les collisions entre modules globaux. La dernière exécution GitHub Actions vérifiée a réussi : **127 assertions ciblées passées**. Ces suites ne représentent pas les six suites annoncées dans le paquet V3 : les tests V1 d'intégration et les 16 scénarios V3 ne sont pas encore dans cette branche.
+Le runner lance chaque suite dans un processus Node isolé afin d'éviter les collisions entre modules globaux. La dernière exécution GitHub Actions vérifiée a réussi : **148 assertions ciblées passées**. L'orchestrateur est en place, mais le registre de capacités et les formules V1 ne sont pas encore complets. Ces suites ne représentent pas les six suites annoncées dans le paquet V3 : les tests V1 d'intégration et les 16 scénarios V3 ne sont pas encore dans cette branche.
 
 ## Ordre de reconstruction
 
