@@ -23,4 +23,4 @@ const noTalent = {
   id: 'plain', currentVitalite: 100, maxVitalite: 100
 };
 assert.strictEqual(Hooks.beforeDamage(noTalent, 225, { log }), 225);
-console.log('Talent hooks: 8 assertions passed');
+console.log('Talent hooks: 7 assertions passed');
