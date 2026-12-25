@@ -23,10 +23,10 @@ function payload(id) {
     encounterType: 'wild',
     player: {
       dresseur: { id: 'player', lien: 10, maxLien: 10, impact: 1, garde: 1, vitesse: 5, capacities: [] },
-      team: [{ id: 'p1', speciesId: 'emberling', level: 4, vitesse: 5, currentVitalite: 20, maxVitalite: 20, programme: [] }]
+      team: [{ id: 'p1', speciesId: 'emberling', level: 4, vitesse: 5, currentVitalite: 20, maxVitalite: 20, programme: [{ capacityId: 'unregistered', priority: 1, condition: { type: 'always' } }] }]
     },
     opponent: {
-      team: [{ id: 'w1', speciesId: 'mistling', level: 3, vitesse: 3, currentVitalite: 10, maxVitalite: 10, programme: [] }]
+      team: [{ id: 'w1', speciesId: 'mistling', level: 3, vitesse: 3, currentVitalite: 10, maxVitalite: 10, programme: [{ capacityId: 'unregistered', priority: 1, condition: { type: 'always' } }] }]
     },
     context: {}
   };
