@@ -130,9 +130,9 @@ jobs:
               for p in sorted(sr.rglob('*.rb')):
                   for n,line in enumerate(p.read_text(encoding='utf-8',errors='replace').splitlines(),1):
                       for m in re.finditer(r"['\"]([^'\"]+)['\"]",line):
-                          v=m.group(1).strip(); low=v.lower().replace('\\\\','/')
+                          v=m.group(1).strip(); low=v.lower().replace(chr(92), '/')
                           # Ignore les extensions isolées et les chaînes qui ne sont pas des chemins.
-                          if '/' not in low and '\\\\' not in v: continue
+                          if '/' not in low: continue
                           if not (('graphics/' in low) or low.endswith(exts)): continue
                           if any(t in low for t in skip) and 'battlebacks/' not in low: continue
                           if '#{' in v or '%s' in v or '%d' in v: continue
