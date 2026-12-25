@@ -7,8 +7,6 @@
     CONTRACT_VERSION: 1,
     MAX_ELAN: 3,
     MAX_TENSION: 10,
-    XP_PAR_VICTOIRE: 20,
-    TURN_LIMIT: 100
   };
 
   var TAGS = ['Feu', 'Eau', 'Vent', 'Ombre', 'Lien', 'Rupture'];
