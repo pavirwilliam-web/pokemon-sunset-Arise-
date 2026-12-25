@@ -52,4 +52,4 @@ assert.strictEqual(sw.activeCreature.id, 's2');
 assert.strictEqual(sw.lastExecutedCapacityTag, null);
 sw.team[1].currentVitalite = 0;
 assert.strictEqual(V.autoSwitchIfNeeded(sw, switchLog), false);
-console.log('Battle V2 helpers: 21 assertions passed');
+console.log('Battle V2 helpers: 24 assertions passed');
