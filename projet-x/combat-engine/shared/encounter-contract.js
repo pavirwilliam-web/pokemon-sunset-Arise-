@@ -14,14 +14,18 @@
       errors.push(label + ' doit être un objet.');
       return;
     }
-    if (!Array.isArray(side.team) || side.team.length < 1) {
-      errors.push(label + '.team doit contenir au moins une créature.');
+    if (!Array.isArray(side.team)) {
+      errors.push(label + '.team doit être un tableau.');
       return;
     }
-    if (side.team.length > MAX_TEAM_SIZE) {
+    var team = side.team;
+    if (team.length < 1) {
+      errors.push(label + '.team doit contenir au moins une créature.');
+    }
+    if (team.length > MAX_TEAM_SIZE) {
       errors.push(label + '.team ne peut pas dépasser 5 créatures.');
     }
-    side.team.forEach(function (creature, index) {
+    team.forEach(function (creature, index) {
       var prefix = label + '.team[' + index + ']';
       if (!isObject(creature)) {
         errors.push(prefix + ' doit être un objet.');
