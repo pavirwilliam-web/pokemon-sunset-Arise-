@@ -356,6 +356,22 @@ jobs:
               encoding='utf-8')
           print(f'Prepared {len(paths)} visual candidates in {(len(paths)+per_page-1)//per_page} sheets.')
           PY
+      - name: Publier l'archive source téléchargée
+        uses: actions/upload-artifact@v4
+        with:
+          name: reminiscencia-source-original
+          path: ${{ runner.temp }}/reminiscencia/source/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publier tous les fichiers extraits de Réminiscence
+        uses: actions/upload-artifact@v4
+        with:
+          name: reminiscencia-source-extracted
+          path: ${{ runner.temp }}/reminiscencia/extracted/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Publier les rapports d'audit uniquement
         uses: actions/upload-artifact@v4
         with:
