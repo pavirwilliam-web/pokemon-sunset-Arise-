@@ -30,3 +30,5 @@ Le workflow `.github/workflows/projet-x-pages.yml` publie uniquement le contenu 
 
 ## Limites
 C'est une base de prototypage du déplacement, pas encore un jeu complet. Le fonctionnement doit encore être vérifié sur un vrai téléphone.
+
+Publication Pages : chaque mise à jour du prototype déclenche le workflow de déploiement.
