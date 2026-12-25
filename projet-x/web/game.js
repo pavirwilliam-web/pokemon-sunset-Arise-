@@ -7,13 +7,15 @@ const W=480,H=270;
 const world={w:1800,h:1260};
 const message=document.getElementById('message');
 const stick=document.getElementById('stick');
+const leftZone=document.getElementById('left-zone');
 const knob=document.getElementById('stick-knob');
 const dashButton=document.getElementById('dash');
 const actionButton=document.getElementById('action');
-const player={x:900,y:630,r:7,dirX:0,dirY:1,stamina:100,walkTime:0};
+const STAMINA_MAX=60;
+const player={x:900,y:630,r:7,dirX:0,dirY:1,stamina:STAMINA_MAX,walkTime:0};
 const camera={x:player.x-W/2,y:player.y-H/2};
-let joy={x:0,y:0},keys={},dashHeld=false,exhausted=false,dashTimer=0,last=performance.now();
-let stickPointer=null;
+let joy={x:0,y:0},keys={},sprintActive=false,exhausted=false,dashTimer=0,last=performance.now();
+let stickPointer=null,joyOrigin={x:0,y:0};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ponds=[
  {x:330,y:300,rx:125,ry:72},{x:1260,y:280,rx:155,ry:88},
@@ -35,34 +37,36 @@ const props=[
 ];
 function setMessage(t){message.textContent=t;}
 function setStick(e){
- const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
- let dx=e.clientX-cx,dy=e.clientY-cy;const max=32,len=Math.hypot(dx,dy)||1;
+ let dx=e.clientX-joyOrigin.x,dy=e.clientY-joyOrigin.y;
+ const max=32,len=Math.hypot(dx,dy)||1;
  if(len>max){dx=dx/len*max;dy=dy/len*max;}
  joy.x=dx/max;joy.y=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`;
 }
-function resetStick(){stickPointer=null;joy.x=joy.y=0;knob.style.transform='translate(0,0)';}
-stick.addEventListener('pointerdown',e=>{stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);setStick(e);});
-stick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)setStick(e);});
-stick.addEventListener('pointerup',resetStick);stick.addEventListener('pointercancel',resetStick);
-function setDash(value){
- dashHeld=value;
- dashButton.classList.toggle('pressed',value);
- if(!value){exhausted=false;dashTimer=0;}
- else if(player.stamina>0&&!exhausted)dashTimer=.22;
+function placeStick(x,y){
+ const bounds=leftZone.getBoundingClientRect();
+ const px=clamp(x-bounds.left,48,bounds.width-48),py=clamp(y-bounds.top,48,bounds.height-48);
+ stick.style.left=px+'px';stick.style.top=py+'px';
+ joyOrigin={x:bounds.left+px,y:bounds.top+py};
+ stick.classList.add('visible');
 }
-dashButton.addEventListener('pointerdown',e=>{e.preventDefault();dashButton.setPointerCapture(e.pointerId);setDash(true);});
-dashButton.addEventListener('pointerup',()=>setDash(false));
-dashButton.addEventListener('pointercancel',()=>setDash(false));
-dashButton.addEventListener('lostpointercapture',()=>setDash(false));
-window.addEventListener('keydown',e=>{
- const k=e.key.toLowerCase();keys[k]=true;
- if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
- if(k==='shift'&&!dashHeld)setDash(true);
- if(k==='e'||k===' ')interact();
+function resetStick(){
+ stickPointer=null;joy.x=joy.y=0;knob.style.transform='translate(0,0)';
+ stick.classList.remove('visible');
+ sprintActive=false;dashTimer=0;exhausted=false;
+}
+leftZone.addEventListener('pointerdown',e=>{
+ if(stickPointer!==null)return;
+ e.preventDefault();stickPointer=e.pointerId;leftZone.setPointerCapture(e.pointerId);
+ placeStick(e.clientX,e.clientY);setStick(e);
 });
-window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k==='shift')setDash(false);});
-window.addEventListener('blur',()=>{keys={};setDash(false);resetStick();});
-actionButton.addEventListener('pointerdown',e=>{e.preventDefault();interact();});
+leftZone.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)setStick(e);});
+leftZone.addEventListener('pointerup',e=>{if(e.pointerId===stickPointer)resetStick();});
+leftZone.addEventListener('pointercancel',e=>{if(e.pointerId===stickPointer)resetStick();});
+function activateSprint(){
+ if(player.stamina>0&&!exhausted){sprintActive=true;dashTimer=.10;dashButton.classList.add('pressed');}
+}
+function stopSprint(){sprintActive=false;dashTimer=0;dashButton.classList.remove('pressed');}
+dashButton.addEventListener('pointerdown',e=>{e.preventDefault();activateSprint();});
 function circleRectHit(cx,cy,r,x,y,w,h){
  const px=clamp(cx,x,x+w),py=clamp(cy,y,y+h);
  return (cx-px)**2+(cy-py)**2<r*r;
@@ -135,37 +139,31 @@ function drawPlayer(){
  ctx.fillStyle='#e2c89a';ctx.fillRect(x-4,y-14,8,6);
  ctx.fillStyle='#f7f1d9';ctx.fillRect(x+(player.dirX<-.2?-4:1),y-12,2,2);
  ctx.fillStyle='#18251b';ctx.fillRect(x-7,y-10,14,2);
- // Jauge circulaire d'énergie verte, attachée au joueur.
- const pct=clamp(player.stamina/100,0,1);
- ctx.lineWidth=3;ctx.strokeStyle='#263b2b';ctx.beginPath();ctx.arc(x+18,y-10,8,-Math.PI/2,Math.PI*1.5);ctx.stroke();
- ctx.strokeStyle='#58d46b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x+18,y-10,8,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);ctx.stroke();
-}
-function draw(){
- ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));
- drawGround();for(let i=0;i<ponds.length;i++)drawPond(ponds[i],i);
- const list=[...trees.map(o=>({y:o.y+20,fn:()=>drawTree(o)})),...rocks.map(o=>({y:o.y+o.r,fn:()=>drawRock(o)})),{y:player.y+8,fn:drawPlayer}];
- list.sort((a,b)=>a.y-b.y);for(const item of list)item.fn();
- ctx.restore();
-}
-function update(dt){
+ // La jauge n'existe visuellement que pendant une course active.
+ if(sprintActive){
+  const pct=clamp(player.stamina/STAMINA_MAX,0,1);
+  ctx.lineWidth=3;ctx.strokeStyle='#263b2b';ctx.beginPath();ctx.arc(x+18,y-10,8,-Math.PI/2,Math.PI*1.5);ctx.stroke();
+  ctx.strokeStyle='#58d46b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x+18,y-10,8,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);ctx.stroke();
+ }function update(dt){
  let dx=joy.x+(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);
  let dy=joy.y+(keys.arrowdown||keys.s?1:0)-(keys.arrowup||keys.w?1:0);
  const len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len;}
  const moving=Math.hypot(dx,dy)>.12;
  if(moving){player.dirX=dx;player.dirY=dy;player.walkTime+=dt;}
+ // Un tap lance la course. Elle ne dure que tant que le joueur dirige son personnage.
+ if(!moving&&sprintActive)stopSprint();
  let speed=104;
- if(dashHeld&&!exhausted&&player.stamina>0&&moving){
-  if(dashTimer>0){speed=430;dashTimer=Math.max(0,dashTimer-dt);}
-  else speed=224;
-  const before=player.stamina;
-  player.stamina=Math.max(0,player.stamina-34*dt);
-  if(before>0&&player.stamina<=0){exhausted=true;setMessage('Énergie épuisée : retour automatique à la marche.');}
+ if(sprintActive&&!exhausted&&player.stamina>0&&moving){
+  if(dashTimer>0){speed=250;dashTimer=Math.max(0,dashTimer-dt);}
+  else speed=154;
+  player.stamina=Math.max(0,player.stamina-42*dt);
+  if(player.stamina<=0){exhausted=true;stopSprint();setMessage('Énergie épuisée : retour à la marche.');}
+ }else{
+  player.stamina=Math.min(STAMINA_MAX,player.stamina+30*dt);
+  if(player.stamina>=STAMINA_MAX){exhausted=false;}
  }
- if(!dashHeld&&!exhausted)player.stamina=Math.min(100,player.stamina+24*dt);
- if(exhausted&&!dashHeld)player.stamina=Math.min(100,player.stamina+24*dt);
  const mx=dx*speed*dt,my=dy*speed*dt;
  if(moving){
-  // Résolution par axe : permet de glisser le long des obstacles sans traverser.
   if(!blocked(player.x+mx,player.y))player.x+=mx;
   if(!blocked(player.x,player.y+my))player.y+=my;
  }
@@ -173,9 +171,4 @@ function update(dt){
  camera.x+=(targetX-camera.x)*Math.min(1,dt*8);
  camera.y+=(targetY-camera.y)*Math.min(1,dt*8);
 }
-function loop(now){
- const dt=Math.min((now-last)/1000,.04);last=now;
- update(dt);draw();requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-})();
+;
