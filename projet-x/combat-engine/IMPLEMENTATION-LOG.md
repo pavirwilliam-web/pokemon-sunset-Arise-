@@ -51,3 +51,15 @@
 - La suite `battle-state.test.js` vérifie désormais la conservation de l'objet Méga et les états initiaux associés (17 assertions annoncées).
 - Les correctifs B à D ne peuvent pas être appliqués sans reconstruire d'abord le module de résultat et le moteur V1 manquants. Le correctif E ne peut pas être appliqué car le fichier `v3-tests.js` n'existe pas dans la branche.
 - Aucun résultat d'exécution Node n'est revendiqué pour cette mise à jour. La validation locale de la syntaxe et des tests reste à effectuer une fois les sources nécessaires réunies.
+
+## Deuxième lot — contrat, résultats et revue V3
+
+- Ajout de `shared/constants.js` comme registre de base explicitement provisoire. Les valeurs V1 non récupérées (matrice de dégâts, capacités, progression XP, limite de tours) ne sont pas inventées ; les tables numériques restent à compléter.
+- Ajout de `shared/encounter-contract.js` selon le schéma connu : `contractVersion/encounterId/encounterType/player/opponent/context`, équipes de 1 à 5 créatures, programmes de 1 à 3 capacités et dresseur requis pour les côtés concernés.
+- Ajout de `shared/battle-result.js`. Une capture est désormais distinguée d'une défaite de l'adversaire (`captured: true`, `defeated: false`). Les gains XP restent à zéro tant que la formule V1 exacte n'est pas récupérée.
+- Ajout des suites ciblées `contract-tests.js` et `battle-result.test.js`, puis intégration au runner.
+- Correctif capture V2 : `checkVictory` respecte désormais un résultat terminal déjà défini ; `victoryReason` conserve la raison `capture`.
+- La suite V2 ajoute deux assertions pour empêcher l'écrasement d'un résultat de capture.
+- Ajout de `.github/workflows/projet-x-combat-engine.yml` pour exécuter syntaxe et runner sur les futurs pushs de la branche.
+- Les assertions écrites dans les suites présentes sont : contrat 17, résultat 9, constantes V2 12, état 17, actions 11, helpers V2 26. **Ce sont des assertions définies, pas encore un résultat d'exécution.** Aucun passage Node/GitHub Actions n'est revendiqué à cette étape.
+- Les modules `battle-calculations.js`, `battle-turn-manager.js`, `battle-engine.js`, les systèmes items/talents/Méga et les suites V1/V3 intégrées restent à construire.
