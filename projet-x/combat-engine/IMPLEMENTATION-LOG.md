@@ -14,8 +14,8 @@
 - Ajout de `shared/constants-v2.js` : table Complicité 0–9, seuils, bonus de Séquence, Relais -2 Tension, marques Brume et Écho.
 - Le module expose `applyTo(v1Constants)` : il ajoute les règles V2 sans muter l'objet V1 reçu.
 - `COMPLICITE_PAR_VICTOIRE` est fixé à 1, conformément à la section V2 du README fourni (bonus de victoire +1).
-- Ajout de `tests/constants-v2.test.js` et d'une commande npm dédiée.
-- Vérification locale avec Node.js v22.16.0 : **12 assertions réussies** sur les tables, les marques et l'absence de mutation du registre V1.
+- Ajout de `battle/battle-state.js`, `battle/battle-actions.js`, de leurs suites de tests, et d'une commande `npm test`.
+- Vérification locale avec Node.js v22.16.0 : **36 assertions réussies** (12 règles V2, 13 état d'équipe/Complicité, 11 actions).
 
 ## Dépendances V1 à reconstruire avant d'intégrer V2 au moteur
 
