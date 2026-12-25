@@ -3,20 +3,22 @@
 **Projet X est indépendant de Pokémon Sunset Arise.** Il est hébergé dans le même dépôt uniquement pour des raisons pratiques.
 
 ## Prototype actuel
-- Personnage représenté par des formes géométriques simples (aucun sprite).
+- Personnage et décor dessinés avec des formes géométriques simples, sans anciens sprites ni ressources externes.
 - Monde de test avec arbres, rochers et plans d'eau.
-- Joystick tactile et commandes clavier (flèches / WASD).
+- Joystick tactile repositionnable à chaque appui dans toute la moitié gauche de l'écran.
+- Commandes clavier : flèches ou WASD ; interaction clavier avec E ou Espace.
 - Caméra qui suit le personnage dans une carte plus grande que l'écran.
-- Collisions : tronc des arbres, rochers, plans d'eau et limites de la carte.
-- Bouton A pour interagir et identifier les éléments proches.
-- Bouton DASH : accélération initiale très rapide, puis sprint tant qu'il est maintenu.
-- Jauge d'énergie circulaire verte près du personnage ; elle diminue pendant le dash/sprint. À zéro, le personnage revient à la marche. L'énergie se recharge après relâchement.
+- Collisions avec les troncs des arbres, les rochers, les plans d'eau et les limites de la carte. Le feuillage reste traversable.
+- Bouton A pour identifier l'élément le plus proche.
+- Bouton DASH : un appui déclenche une très courte accélération, puis une course moins rapide. La course continue uniquement tant que le joueur se déplace ; relâcher le joystick arrête la course et ramène à la marche.
+- Énergie maximale de 60, consommée à 42 unités/s pendant le déplacement en course et rechargée à 30 unités/s hors course.
+- Jauge circulaire verte cachée au repos et visible uniquement pendant la course.
 
-## Architecture prévue pour les futurs graphismes
-Le rendu est séparé des données du monde et des contrôles. Les arbres, rochers, plans d'eau et personnage sont actuellement dessinés par formes géométriques dans `game.js`. Les futurs sprites pourront remplacer les fonctions de dessin sans devoir réécrire le déplacement, les collisions, la caméra ou la logique d'énergie.
+## Architecture des futurs graphismes
+Le rendu est séparé des données du monde et des contrôles. Les formes géométriques sont dessinées dans `game.js` ; les fonctions de rendu pourront être remplacées par des sprites ultérieurement sans réécrire les déplacements, collisions, caméra ou énergie.
 
 ## Lancer
 Ouvrir `index.html` dans un navigateur moderne, ou utiliser le site GitHub Pages du dépôt.
 
 ## Limites
-Prototype de déplacement : pas encore de combat, d'inventaire, de sauvegarde ni de scénario. Les contrôles et collisions sont implémentés dans le prototype, mais doivent encore être vérifiés sur appareils réels et sur différentes tailles d'écran.
+Prototype de déplacement : pas encore de combat, d'inventaire, de sauvegarde ni de scénario. Les commandes et collisions doivent encore être vérifiées sur appareils réels et différentes tailles d'écran.
