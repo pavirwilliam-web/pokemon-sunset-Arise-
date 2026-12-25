@@ -154,6 +154,8 @@ jobs:
                           if any(t in low for t in skip) and 'graphics/battlebacks/' not in low: continue
                           # Retirer les illustrations de Pokémon identifiées visuellement dans la passe précédente.
                           if low in ('graphics/pictures/gacha/hoopa1','graphics/pictures/gacha/hoopa2','graphics/pictures/testback','graphics/pictures/testfront','graphics/pictures/testscreen'): continue
+                          # Les planches d’icônes de badges et de catégories Pokémon sont documentées à part.
+                          if low in ('graphics/pictures/badges','graphics/pictures/category'): continue
                           candidates=[low] if low.endswith(exts) else [low+e for e in exts]
                           found=next((logical[x] for x in candidates if x in logical),None)
                           if not found: continue
