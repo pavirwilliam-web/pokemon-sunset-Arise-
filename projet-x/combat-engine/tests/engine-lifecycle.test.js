@@ -75,4 +75,4 @@ invalidEngine.advance(null);
 const invalid = invalidEngine.advance({ kind: 'not-an-action' });
 assert.strictEqual(invalid.finished, false);
 assert.ok(invalid.newLog.some(entry => entry.type === 'invalid_action'));
-console.log('Engine lifecycle: 18 assertions passed');
+console.log('Engine lifecycle: 21 assertions passed');
