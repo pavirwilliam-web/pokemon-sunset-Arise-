@@ -127,3 +127,10 @@
 - Ajout d'une régression de Séquence Eau : vérifie la pose de Voile, sa durée restante de 1 et les 3 points de Complicité.
 - GitHub Actions run **#53** sur le commit `f652683` : **success**.
 - Résultat global des suites présentes : **160 assertions réussies**. Le cycle de vie compte maintenant 33 assertions.
+
+## Septième lot — scénarios V1 reconstruits
+
+- Ajout de `engine-v1-reconstruction.test.js` : victoire par Frappe/K.O., combat de dresseur sans fuite, victoire par perte de Lien et défaite par K.O. de l'équipe joueur.
+- Ces scénarios sont des tests reconstruits à partir des règles récupérables ; ils ne sont pas présentés comme les tests V1 originaux inchangés.
+- GitHub Actions run **#58** sur le commit `cf85f46` : **success**.
+- Total vérifié : **173 assertions réussies** sur toutes les suites actuellement présentes.
