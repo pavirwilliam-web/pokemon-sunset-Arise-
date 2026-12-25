@@ -9,6 +9,10 @@ on:
       - '.github/workflows/projet-x-combat-engine.yml'
   workflow_dispatch:
 
+concurrency:
+  group: projet-x-combat-engine-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
