@@ -1,0 +1,78 @@
+const assert = require('assert');
+global.window = global;
+global.ProjetX = {};
+require('../shared/constants.js');
+require('../shared/encounter-contract.js');
+require('../shared/battle-result.js');
+require('../shared/items.js');
+require('../shared/talents.js');
+require('../shared/mega-profiles.js');
+require('../battle/battle-calculations.js');
+require('../battle/battle-state.js');
+require('../battle/battle-hooks.js');
+require('../battle/battle-turn-manager.js');
+require('../battle/battle-actions.js');
+require('../battle/battle-v2.js');
+require('../battle/battle-engine.js');
+const Engine = global.ProjetX.BattleEngine;
+
+function payload(id) {
+  return {
+    contractVersion: 1,
+    encounterId: id,
+    encounterType: 'wild',
+    player: {
+      dresseur: { id: 'player', lien: 10, maxLien: 10, impact: 1, garde: 1, vitesse: 5, capacities: [] },
+      team: [{ id: 'p1', speciesId: 'emberling', level: 4, vitesse: 5, currentVitalite: 20, maxVitalite: 20, programme: [] }]
+    },
+    opponent: {
+      team: [{ id: 'w1', speciesId: 'mistling', level: 3, vitesse: 3, currentVitalite: 10, maxVitalite: 10, programme: [] }]
+    },
+    context: {}
+  };
+}
+
+const captureEngine = Engine.create(payload('capture-engine'));
+const prompt = captureEngine.advance(null);
+assert.strictEqual(prompt.awaitingInput, true);
+assert.strictEqual(prompt.finished, false);
+assert.ok(prompt.inputPrompt.options.some(option => option.kind === 'Capture'));
+assert.ok(prompt.inputPrompt.options.some(option => option.kind === 'Escape'));
+const paused = captureEngine.pause();
+assert.strictEqual(paused.paused, true);
+assert.strictEqual(paused.awaitingInput, false);
+const stillPaused = captureEngine.advance({ kind: 'Capture' });
+assert.strictEqual(stillPaused.paused, true);
+const resumed = captureEngine.resume();
+assert.strictEqual(resumed.awaitingInput, true);
+const captured = captureEngine.advance({ kind: 'Capture' });
+assert.strictEqual(captured.finished, true);
+assert.strictEqual(captured.result.reason, 'capture');
+assert.strictEqual(captured.result.opponentUpdates.captured, true);
+assert.strictEqual(captured.result.opponentUpdates.defeated, false);
+
+const escapeEngine = Engine.create(payload('escape-engine'), { escapeResolver: () => true });
+escapeEngine.advance(null);
+const escaped = escapeEngine.advance({ kind: 'Escape' });
+assert.strictEqual(escaped.finished, true);
+assert.strictEqual(escaped.result.outcome, 'escape');
+
+const failedEscapeEngine = Engine.create(payload('failed-escape'), { escapeResolver: () => false });
+failedEscapeEngine.advance(null);
+const failedEscape = failedEscapeEngine.advance({ kind: 'Escape' });
+assert.strictEqual(failedEscape.finished, false);
+assert.ok(failedEscape.newLog.some(entry => entry.type === 'escape_failed'));
+
+const abortEngine = Engine.create(payload('abort-engine'));
+abortEngine.advance(null);
+const aborted = abortEngine.abort();
+assert.strictEqual(aborted.finished, true);
+assert.strictEqual(aborted.aborted, true);
+assert.strictEqual(aborted.result, null);
+
+const invalidEngine = Engine.create(payload('invalid-engine'));
+invalidEngine.advance(null);
+const invalid = invalidEngine.advance({ kind: 'not-an-action' });
+assert.strictEqual(invalid.finished, false);
+assert.ok(invalid.newLog.some(entry => entry.type === 'invalid_action'));
+console.log('Engine lifecycle: 18 assertions passed');
