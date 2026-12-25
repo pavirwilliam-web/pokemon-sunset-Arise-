@@ -258,6 +258,67 @@ jobs:
               'Aucun asset source individuel n’est publié dans le dépôt.\n',encoding='utf-8')
           print(f'{len(paths)} fichiers préparés en {(len(paths)+per_page-1)//per_page} planches.')
           PY
+      - name: Préparer les planches des sprites humains et PNJ
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          import os, math, csv
+          root=Path(os.environ['RUNNER_TEMP'])/'reminiscencia'/'extracted'
+          out=Path('audit-output')/'human-sprite-review'
+          out.mkdir(parents=True,exist_ok=True)
+          graphics=[]
+          for base in root.rglob('Graphics/Characters'):
+              graphics.extend(p for p in base.rglob('*') if p.is_file() and p.suffix.lower() in {'.png','.gif','.jpg','.jpeg','.bmp','.webp'})
+          # Complément ciblé : portraits/illustrations humaines nommés, hors interfaces de mini-jeu Pokémon.
+          picture_roots=[]
+          for base in root.rglob('Graphics/Pictures'):
+              picture_roots.append(base)
+          human_terms=('athan','athan','anthony','kyle','lucius','suine','antonio','celtaya','trainer','mugshot','portrait','npc')
+          extras=[]
+          for base in picture_roots:
+              for p in base.rglob('*'):
+                  if not p.is_file() or p.suffix.lower() not in {'.png','.gif','.jpg','.jpeg','.bmp','.webp'}: continue
+                  rel=p.relative_to(root).as_posix().lower()
+                  if '/pokemonamie/' in rel or '/gacha/' in rel or '/dating' in rel or '/skilltree/' in rel: continue
+                  if any(term in p.name.lower() or term in rel for term in human_terms):
+                      extras.append(p)
+          paths=sorted(set(graphics+extras),key=lambda p:p.relative_to(root).as_posix().lower())
+          try: font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',11)
+          except: font=ImageFont.load_default()
+          cols,per_page=4,20
+          cw,ch=300,245
+          rows=[]
+          for page in range((len(paths)+per_page-1)//per_page):
+              subset=paths[page*per_page:(page+1)*per_page]
+              sheet=Image.new('RGB',(cols*cw,math.ceil(len(subset)/cols)*ch),(235,235,235))
+              d=ImageDraw.Draw(sheet)
+              for j,p in enumerate(subset):
+                  x=(j%cols)*cw; y=(j//cols)*ch
+                  d.rectangle((x+3,y+3,x+cw-3,y+ch-3),fill='white',outline=(150,150,150))
+                  try:
+                      with Image.open(p) as im:
+                          frames=getattr(im,'n_frames',1); im.seek(0)
+                          original=im.size; frame=im.convert('RGBA')
+                          frame.thumbnail((cw-20,ch-65),Image.Resampling.NEAREST)
+                          bg=Image.new('RGBA',frame.size,(205,205,205,255)); bg.alpha_composite(frame)
+                          sheet.paste(bg.convert('RGB'),(x+10+(cw-20-frame.width)//2,y+8))
+                          dims=f'{original[0]}x{original[1]} | {frames} frame(s)'
+                      error=''
+                  except Exception as e:
+                      dims='IMAGE ERROR'; error=str(e)
+                  rel=p.relative_to(root).as_posix()
+                  d.text((x+9,y+ch-48),rel[:48],fill='black',font=font)
+                  d.text((x+9,y+ch-29),dims,fill=(70,70,70),font=font)
+                  rows.append([rel,p.stat().st_size,dims,error])
+              sheet.save(out/f'characters-contact-{page+1:02d}.jpg',quality=88)
+          with (out/'candidate-index.csv').open('w',newline='',encoding='utf-8-sig') as f:
+              w=csv.writer(f); w.writerow(['path','bytes','dimensions_frames','error']); w.writerows(rows)
+          (out/'README.txt').write_text(
+              'Temporary visual triage only. Includes all Graphics/Characters files because this folder is mixed (human, Pokémon, objects, shadows); Pokémon entries must be excluded from reuse. Also includes narrowly name-matched human picture assets, excluding Pokémon Amie, Gacha, Dating and Skill Tree. Thumbnails show first frame only for GIFs. Native dimensions and frame counts are indexed in candidate-index.csv. No source assets are committed.\\n',
+              encoding='utf-8')
+          print(f'Prepared {len(paths)} visual candidates in {(len(paths)+per_page-1)//per_page} sheets.')
+          PY
       - name: Publier les rapports d'audit uniquement
         uses: actions/upload-artifact@v4
         with:
