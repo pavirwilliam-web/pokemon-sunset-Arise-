@@ -7,6 +7,7 @@ on:
       - fix/j3-packed-test-teams
       - fix/j3-team-generator-factory
       - fix/j3-fixed-team-stream-payload
+      - fix/j3-read-player-request-streams
   pull_request:
     branches:
       - feat/j2-pkmn-sim-browser
