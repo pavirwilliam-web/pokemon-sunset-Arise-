@@ -10,9 +10,12 @@ header strong{font-size:12px;letter-spacing:.15em}
 #joystick.visible{display:grid}
 #joystick:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#fff}
 #knob{width:42px;height:42px;border-radius:50%;background:#eee9d5e8;border:2px solid #40583a;box-shadow:0 3px 8px #0008}
-#buttons{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom) + 28px);display:flex;align-items:flex-end;gap:14px}
+#buttons{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom) + 28px);display:flex;align-items:flex-end;gap:10px}
 button{width:66px;height:66px;border:2px solid #f1edcf;border-radius:50%;color:#fff;font-weight:900;font-size:13px;box-shadow:0 4px 0 #101a12,0 6px 12px #0007;touch-action:none}
 button:active,button.active{transform:translateY(3px);box-shadow:0 1px 0 #101a12,0 3px 6px #0007}
-#dash{background:#597b3e}#action{width:58px;height:58px;background:#9b7440;font-size:23px}
+#dash{background:#597b3e}
+#action{width:58px;height:58px;background:#9b7440;font-size:23px}
+#menu{width:58px;height:58px;background:#526b83;font-size:10px;letter-spacing:.02em}
 #hint{position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom) + 7px);font-size:9px;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none}
+@media(max-width:380px){#buttons{right:12px;gap:7px}button{width:58px;height:58px}#action,#menu{width:52px;height:52px}}
 @media(min-width:700px){#buttons{right:32px;bottom:28px}#hint{bottom:8px}#joystick{width:90px;height:90px}#knob{width:36px;height:36px}}
