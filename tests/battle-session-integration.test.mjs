@@ -18,7 +18,7 @@ test("BattleSession reads both player request streams and executes both choices"
   const run = async () => {
     for await (const event of session.readEvents()) {
       if (event.type === "request") {
-        const match = event.raw.match(/^\\|request\\|(p[12])\\|(.+)$/);
+        const match = event.raw.match(/^\|request\|(p[12])\|(.+)$/);
         assert.ok(match, `La demande joueur doit identifier son côté : ${event.raw}`);
         const side = match[1];
         const request = JSON.parse(match[2]);
