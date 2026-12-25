@@ -78,6 +78,13 @@ assert.strictEqual(megaEngine.getState().sides[0].activeCreature.speciesId, 'emb
 assert.strictEqual(megaEngine.getState().sides[0].dresseur.usedMegaThisCombat, true);
 assert.ok(!megaStep.inputPrompt.options.some(option => option.kind === 'Mega'));
 
+
+const calmEngine = Engine.create(payload('calm-engine'));
+calmEngine.advance(null);
+calmEngine.advance({ kind: 'Calme' });
+assert.strictEqual(calmEngine.getState().sides[0].noAttackFlag, false, 'Calme ne déborde pas sur le tour suivant');
+assert.strictEqual(calmEngine.getState().sides[0].usedCalmeThisRound, false);
+
 const abortEngine = Engine.create(payload('abort-engine'));
 abortEngine.advance(null);
 const aborted = abortEngine.abort();
@@ -90,4 +97,4 @@ invalidEngine.advance(null);
 const invalid = invalidEngine.advance({ kind: 'not-an-action' });
 assert.strictEqual(invalid.finished, false);
 assert.ok(invalid.newLog.some(entry => entry.type === 'invalid_action'));
-console.log('Engine lifecycle: 25 assertions passed');
+console.log('Engine lifecycle: 27 assertions passed');
