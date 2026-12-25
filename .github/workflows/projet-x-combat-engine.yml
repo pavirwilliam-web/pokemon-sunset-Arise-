@@ -23,7 +23,12 @@ jobs:
       - run: node --check shared/constants.js
       - run: node --check shared/encounter-contract.js
       - run: node --check shared/battle-result.js
+      - run: node --check shared/items.js
+      - run: node --check shared/talents.js
+      - run: node --check shared/mega-profiles.js
+      - run: node --check battle/battle-calculations.js
       - run: node --check battle/battle-state.js
+      - run: node --check battle/battle-hooks.js
       - run: node --check battle/battle-actions.js
       - run: node --check battle/battle-v2.js
       - run: node --check tests/run.js
