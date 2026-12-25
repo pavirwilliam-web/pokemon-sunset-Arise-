@@ -8,15 +8,15 @@ let ready=false,atlasReady=false;
 sprite.onload=()=>ready=true;atlas.onload=()=>atlasReady=true;
 const player={x:450,y:330,speed:112,dir:0,walkTime:0,moving:false};
 const obstacles=[
- {kind:'tree',x:210,y:190,w:34,h:43,src:[0,96,32,48]},
- {kind:'tree',x:345,y:135,w:34,h:43,src:[32,96,32,48]},
- {kind:'tree',x:600,y:210,w:34,h:43,src:[0,96,32,48]},
- {kind:'tree',x:720,y:360,w:34,h:43,src:[32,96,32,48]},
- {kind:'tree',x:145,y:450,w:34,h:43,src:[0,96,32,48]},
- {kind:'rock',x:300,y:315,w:20,h:16,src:[64,48,16,16]},
- {kind:'rock',x:520,y:260,w:20,h:16,src:[80,48,16,16]},
- {kind:'rock',x:660,y:500,w:20,h:16,src:[64,48,16,16]},
- {kind:'rock',x:390,y:500,w:20,h:16,src:[80,48,16,16]}
+ {kind:'tree',x:210,y:190,w:48,h:48,src:[0,64,48,48]},
+ {kind:'tree',x:345,y:135,w:48,h:48,src:[48,64,48,48]},
+ {kind:'tree',x:600,y:210,w:48,h:48,src:[0,64,48,48]},
+ {kind:'tree',x:720,y:360,w:48,h:48,src:[48,64,48,48]},
+ {kind:'tree',x:145,y:450,w:48,h:48,src:[0,64,48,48]},
+ {kind:'rock',x:310,y:315,w:20,h:16,src:[64,48,16,16]},
+ {kind:'rock',x:530,y:260,w:20,h:16,src:[80,48,16,16]},
+ {kind:'rock',x:670,y:500,w:20,h:16,src:[64,48,16,16]},
+ {kind:'rock',x:400,y:500,w:20,h:16,src:[80,48,16,16]}
 ];
 const message=document.getElementById('message');
 let joy={x:0,y:0},keys={};
@@ -32,13 +32,24 @@ window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowU
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 document.getElementById('action').addEventListener('pointerdown',e=>{e.preventDefault();interact();});
 function interact(){
- let near=null,best=54;
- for(const o of obstacles){const d=Math.hypot(player.x-(o.x+o.w/2),player.y-(o.y+o.h/2));if(d<best){best=d;near=o;}}
+ let near=null,best=58;
+ for(const o of obstacles){const d=Math.hypot(player.x-o.x,player.y-o.y);if(d<best){best=d;near=o;}}
  if(!near){setMessage('Rien à proximité. Continue ton exploration !');return;}
  setMessage(near.kind==='tree'?'Un grand arbre se dresse devant toi.':'Un rocher bloque le passage.');
 }
+// Les arbres sont dessinés en entier, mais seule la base du tronc bloque le joueur.
+// Le feuillage reste traversable : on peut passer derrière et devant l'arbre.
 function blocked(x,y){
- for(const o of obstacles){const cx=o.x+o.w/2,cy=o.y+o.h*.78,rx=o.kind==='tree'?14:12,ry=o.kind==='tree'?12:10;if(Math.abs(x-cx)<rx+5&&Math.abs(y-cy)<ry+5)return true;}
+ const px1=x-6,px2=x+6,py1=y-3,py2=y+3;
+ for(const o of obstacles){
+  let ox1,ox2,oy1,oy2;
+  if(o.kind==='tree'){
+   ox1=o.x-6;ox2=o.x+6;oy1=o.y-10;oy2=o.y+1;
+  }else{
+   ox1=o.x-o.w/2+2;ox2=o.x+o.w/2-2;oy1=o.y-7;oy2=o.y+1;
+  }
+  if(px1<ox2&&px2>ox1&&py1<oy2&&py2>oy1)return true;
+ }
  return false;
 }
 function drawGround(camX,camY){
@@ -52,7 +63,7 @@ function drawGround(camX,camY){
  for(let i=0;i<48;i++){const x=(i*137+31)%world.w-camX,y=(i*83+19)%world.h-camY;ctx.fillStyle=i%3?'#9cbd62':'#e8d17a';ctx.fillRect(Math.round(x),Math.round(y),2,2);}
 }
 function drawObject(o,camX,camY){
- const x=Math.round(o.x-camX),y=Math.round(o.y-camY);
+ const x=Math.round(o.x-o.w/2-camX),y=Math.round(o.y-o.h-camY);
  if(atlasReady){ctx.drawImage(atlas,o.src[0],o.src[1],o.src[2],o.src[3],x,y-o.h,o.w,o.h);}
  else {ctx.fillStyle=o.kind==='tree'?'#356b37':'#777b70';ctx.fillRect(x,y-o.h,o.w,o.h);}
 }
@@ -68,7 +79,7 @@ function draw(){
  const camX=Math.max(0,Math.min(world.w-W,player.x-W/2)),camY=Math.max(0,Math.min(world.h-H,player.y-H/2));
  drawGround(camX,camY);
  // Objects are sorted by their foot position so the player can pass behind/in front.
- const things=obstacles.map(o=>({y:o.y+o.h,draw:()=>drawObject(o,camX,camY)}));
+ const things=obstacles.map(o=>({y:o.y,draw:()=>drawObject(o,camX,camY)}));
  things.push({y:player.y,draw:()=>drawPlayer(camX,camY)});
  things.sort((a,b)=>a.y-b.y);for(const t of things)t.draw();
  // soft map-edge shade
