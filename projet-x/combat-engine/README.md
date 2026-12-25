@@ -9,8 +9,11 @@ La branche `projet-x/combat-engine-v2` contient actuellement :
 - un registre V1 provisoire et explicitement incomplet dans `shared/constants.js` ;
 - un validateur de contrat de rencontre dans `shared/encounter-contract.js` ;
 - un constructeur de résultat structuré dans `shared/battle-result.js`, avec distinction capture/victoire ;
+- un registre d'objets et un registre de talents, dont Fermeté ;
+- un registre de profils Méga et les contrôles d'affichage de l'action Méga ;
+- les hooks avant dégâts, un premier module de calculs et un ordonnanceur d'entités ;
 - les modules V2 isolés d'état, d'actions et de règles ;
-- des tests ciblés pour le contrat, les résultats, l'état, les actions et les helpers V2.
+- des tests ciblés pour le contrat, les résultats, les objets, Fermeté, Méga, l'ordonnancement, l'état, les actions et les helpers V2.
 
 **Ce n'est pas encore un moteur de combat complet.** Les modules V1 de calcul, d'ordonnancement et de résolution (`battle-calculations.js`, `battle-turn-manager.js`, `battle-engine.js`) ne sont pas encore reconstruits. Les registres chiffrés de dégâts, les capacités V1 et les formules XP originales ne sont pas récupérés ; ils ne doivent pas être remplacés par des valeurs inventées.
 
@@ -22,7 +25,7 @@ Depuis ce dossier :
 node tests/run.js
 ```
 
-Le runner charge les modules de contrat et de résultat, puis exécute les suites présentes. Les suites actuelles ne représentent pas les six suites annoncées dans le paquet V3 : les tests V1 d'intégration et les 16 scénarios V3 ne sont pas encore dans cette branche.
+Le runner lance chaque suite dans un processus Node isolé afin d'éviter les collisions entre modules globaux. Les assertions présentes sont réparties dans les suites ciblées ; leur nombre déclaré n'est pas une preuve de réussite tant que GitHub Actions n'a pas terminé. Ces suites ne représentent pas les six suites annoncées dans le paquet V3 : les tests V1 d'intégration et les 16 scénarios V3 ne sont pas encore dans cette branche.
 
 ## Ordre de reconstruction
 
