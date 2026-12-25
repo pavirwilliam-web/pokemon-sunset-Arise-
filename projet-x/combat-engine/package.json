@@ -4,7 +4,7 @@
   "private": true,
   "description": "Moteur de combat autonome de Projet X",
   "scripts": {
-    "test": "node tests/constants-v2.test.js && node tests/battle-state.test.js",
+    "test": "node tests/constants-v2.test.js && node tests/battle-state.test.js && node tests/battle-actions.test.js",
     "test:v2-rules": "node tests/constants-v2.test.js"
   }
 }
