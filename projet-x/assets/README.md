@@ -1,7 +1,9 @@
 # Ressources graphiques — Projet X
 
-Ce dossier est réservé aux ressources propres à **Projet X**, jeu indépendant et séparé de Pokémon Sunset Arise.
+Ce dossier reste réservé aux ressources propres à **Projet X**, jeu indépendant et séparé de Pokémon Sunset Arise.
 
-Le prototype initial dessine provisoirement le décor et le personnage par code (formes pixel-art originales). Aucun fichier graphique, sprite, son, donnée ou autre ressource de Pokémon Sunset Arise n'est réutilisé ici.
+La version navigateur utilise désormais de véritables ressources externes intégrées dans `projet-x/web/assets/` :
+- personnage Ninja Blue et atlas d'environnement issus de [Pixel-Boy / Ninja Adventure](https://github.com/pixel-boy/NinjaAdventure) ;
+- provenance et licence indiquées dans [le README du prototype navigateur](../web/README.md).
 
-Les futures ressources externes devront être accompagnées de leur source, de leur licence et des crédits nécessaires avant intégration.
+Aucun fichier graphique, sprite, son ou donnée de Pokémon Sunset Arise n'est réutilisé dans Projet X.
