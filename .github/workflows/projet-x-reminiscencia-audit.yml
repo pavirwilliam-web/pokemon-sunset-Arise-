@@ -174,6 +174,51 @@ jobs:
           (out/'SCRIPT_RESOURCE_REFERENCES.md').write_text('\n'.join(md),encoding='utf-8')
           print(f'Confirmed references: {len(rows)} across {len(by)} scripts')
           PY
+      - name: Générer des planches de contrôle visuel temporaires
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          import csv, io, os, json, math
+          out=Path('audit-output')
+          root=Path(os.environ['RUNNER_TEMP'])/'reminiscencia'/'extracted'
+          with (out/'script-resource-references.csv').open(encoding='utf-8-sig',newline='') as f:
+              rows=list(csv.DictReader(f))
+          paths=sorted(set(r['resolved_file'] for r in rows))
+          target=out/'visual-review'; target.mkdir(exist_ok=True)
+          cols, per_page=4, 20
+          cell_w, cell_h=300, 245
+          try: font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',11)
+          except: font=ImageFont.load_default()
+          for page in range((len(paths)+per_page-1)//per_page):
+              subset=paths[page*per_page:(page+1)*per_page]
+              sheet=Image.new('RGB',(cols*cell_w,math.ceil(len(subset)/cols)*cell_h),(238,238,238))
+              draw=ImageDraw.Draw(sheet)
+              for i,rel in enumerate(subset):
+                  p=root/rel
+                  x=(i%cols)*cell_w; y=(i//cols)*cell_h
+                  draw.rectangle((x+4,y+4,x+cell_w-4,y+cell_h-4),fill='white',outline=(160,160,160))
+                  try:
+                      with Image.open(p) as im:
+                          frames=getattr(im,'n_frames',1)
+                          im.seek(0)
+                          im=im.convert('RGBA')
+                          original=im.size
+                          im.thumbnail((cell_w-20,cell_h-65),Image.Resampling.NEAREST)
+                          bg=Image.new('RGBA',im.size,(215,215,215,255)); bg.alpha_composite(im)
+                          sheet.paste(bg.convert('RGB'),(x+10+(cell_w-20-im.width)//2,y+10))
+                          label=f'{original[0]}x{original[1]} | {frames} frame(s)'
+                  except Exception as e:
+                      label='IMAGE ERROR: '+str(e)[:60]
+                  draw.text((x+10,y+cell_h-49),rel,fill='black',font=font)
+                  draw.text((x+10,y+cell_h-29),label,fill=(70,70,70),font=font)
+              sheet.save(target/f'contact-sheet-{page+1:02d}.jpg',quality=88)
+          (target/'README.txt').write_text(
+              'Planches de contrôle visuel temporaires. Chaque vignette montre la première frame pour les GIF animés. '
+              'Les planches servent au tri, pas à confirmer seules les boucles, droits ou compatibilités. '
+              'Aucun asset source individuel n’est publié dans le dépôt.\n',encoding='utf-8')
+          print(f'{len(paths)} fichiers préparés en {(len(paths)+per_page-1)//per_page} planches.')
+          PY
       - name: Publier les rapports d'audit uniquement
         uses: actions/upload-artifact@v4
         with:
