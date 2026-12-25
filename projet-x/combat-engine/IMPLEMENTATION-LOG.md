@@ -113,3 +113,10 @@
 - Le registre d'objets et les profils Méga sont extensibles mais ne contiennent pas encore le catalogue complet des objets/profils du jeu.
 - Fermeté est branchée au hook de dégâts ; les autres talents ne sont pas implémentés.
 - Les 8 tests V1 complets, les 12 scénarios d'intégration V1, les 12 scénarios V2 intégrés et les 16 scénarios V3 annoncés restent à reconstruire/valider. Les 148 assertions actuelles ne remplacent pas ces suites.
+
+## Cinquième lot — non-régression du moteur
+
+- Le test de cycle de vie a été étendu pour couvrir l'activation Méga réelle via l'orchestrateur (profil, transformation de forme, usage unique), la portée de Calme sur un seul round et la conservation d'une capture même après une action ennemie antérieure.
+- Le fallback de fuite fondé sur la vitesse est explicitement marqué provisoire ; la formule V1 exacte devra remplacer ce fallback quand la source d'origine sera rétablie.
+- Calme ne modifie plus arbitrairement la Tension : son effet documenté dans le code disponible est de suspendre l'action de la créature pour le round courant. Les drapeaux Calme/Rupture sont réinitialisés en fin de round.
+- GitHub Actions run **#49** sur le commit `336ff5f` : **success**, avec **156 assertions réussies** (dont 29 pour le cycle de vie).
