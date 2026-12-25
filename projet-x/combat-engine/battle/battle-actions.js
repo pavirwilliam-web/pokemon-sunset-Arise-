@@ -4,6 +4,7 @@
   var C = root.ProjetX.Constants;
   var Calc = root.ProjetX.Calculations;
   var StateMod = root.ProjetX.State;
+  var MegaProfiles = root.ProjetX.MegaProfiles;
 
   function orderedSlots(creature) {
     return (creature.programme || []).map(function (slot, index) {
@@ -141,6 +142,15 @@
           payload: { kind: 'Directive', slotIndex: s, newPriority: 2 }
         });
       }
+    }
+
+    var megaProfileId = side.activeCreature.megaProfileId || side.activeCreature.megaId;
+    if (megaProfileId && MegaProfiles && MegaProfiles.canActivate(side, megaProfileId)) {
+      options.push({
+        kind: 'Mega',
+        label: 'Méga-évolution',
+        payload: { kind: 'Mega', profileId: megaProfileId }
+      });
     }
 
     if (opp.isWild) options.push({ kind: 'Escape', label: 'Fuir', payload: { kind: 'Escape' } });
