@@ -120,9 +120,17 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import csv, re, os
+          import csv, re, os, json
           root=Path(os.environ['RUNNER_TEMP'])/'reminiscencia'/'extracted'
           out=Path('audit-output')
+          inv=json.loads((out/'inventory.json').read_text(encoding='utf-8'))
+          actual={x['path'].lower():x['path'] for x in inv}
+          # Les deux premiers dossiers sont l'enveloppe de l'archive, pas le chemin logique du jeu.
+          logical={}
+          for p in actual:
+              marker='/graphics/'
+              i=p.find(marker)
+              if i>=0: logical[p[i+1:]]=actual[p]
           rows=[]
           skip=('battlers/','battlersalt/','iconpoke/','pokemonamie/','moves/','attacks/')
           exts=('.png','.gif','.jpg','.jpeg','.bmp','.webp','.ogg','.wav','.mp3','.mid')
@@ -130,28 +138,33 @@ jobs:
               for p in sorted(sr.rglob('*.rb')):
                   for n,line in enumerate(p.read_text(encoding='utf-8',errors='replace').splitlines(),1):
                       for m in re.finditer(r"['\"]([^'\"]+)['\"]",line):
-                          v=m.group(1).strip(); low=v.lower().replace(chr(92), '/')
-                          # Ignore les extensions isolées et les chaînes qui ne sont pas des chemins.
-                          if '/' not in low: continue
-                          if not (('graphics/' in low) or low.endswith(exts)): continue
-                          if any(t in low for t in skip) and 'battlebacks/' not in low: continue
-                          if '#{' in v or '%s' in v or '%d' in v: continue
-                          rows.append({'script':p.name,'line':n,'reference':v})
-          # Dédupliquer les occurrences strictement identiques sans fusionner les lignes distinctes.
-          rows=list({(r['script'],r['line'],r['reference']):r for r in rows}.values())
+                          v=m.group(1).strip(); low=v.lower().replace(chr(92),'/')
+                          if not low.startswith('graphics/'): continue
+                          if low.endswith('/') or '#{' in v or '%s' in v or '%d' in v: continue
+                          # Dans les scripts de combat, ne garder que les fonds de combat.
+                          if p.name.lower().startswith('pokebattle_') and 'graphics/battlebacks/' not in low: continue
+                          if any(t in low for t in skip) and 'graphics/battlebacks/' not in low: continue
+                          candidates=[low] if low.endswith(exts) else [low+e for e in exts]
+                          found=next((logical[x] for x in candidates if x in logical),None)
+                          if not found: continue
+                          rows.append({'script':p.name,'line':n,'reference':v,'resolved_file':found})
+          rows=list({(r['script'],r['line'],r['reference'],r['resolved_file']):r for r in rows}.values())
           rows.sort(key=lambda x:(x['script'],x['line'],x['reference']))
           with (out/'script-resource-references.csv').open('w',newline='',encoding='utf-8-sig') as f:
-              w=csv.DictWriter(f,fieldnames=['script','line','reference']); w.writeheader(); w.writerows(rows)
-          md=['# Références de ressources trouvées dans les scripts','',f'Références textuelles extraites : {len(rows)}','',
-              'Seules les chaînes de chemins/noms sont exportées, pas le code source. Les références doivent encore être validées.','']
+              w=csv.DictWriter(f,fieldnames=['script','line','reference','resolved_file']); w.writeheader(); w.writerows(rows)
+          md=['# Références de ressources non-Pokémon confirmées par l’inventaire','',
+              f'Références confirmées : {len(rows)}',
+              f'Scripts concernés : {len(set(r["script"] for r in rows))}','',
+              'Chaque ligne correspond à un fichier présent dans inventory.json. Les dossiers seuls, références dynamiques et fichiers absents sont écartés.',
+              'Dans les scripts PokeBattle_, seules les références Graphics/Battlebacks/ sont conservées.','']
           by={}
           for r in rows: by.setdefault(r['script'],[]).append(r)
           for script,items in sorted(by.items()):
               md += [f'## {script}','']
-              md += [f"- Ligne {x['line']} : `{x['reference']}`" for x in items]
+              md += [f"- Ligne {x['line']} : `{x['reference']}` → `{x['resolved_file']}`" for x in items]
               md += ['']
           (out/'SCRIPT_RESOURCE_REFERENCES.md').write_text('\n'.join(md),encoding='utf-8')
-          print(f'References found: {len(rows)}')
+          print(f'Confirmed references: {len(rows)} across {len(by)} scripts')
           PY
       - name: Publier les rapports d'audit uniquement
         uses: actions/upload-artifact@v4
