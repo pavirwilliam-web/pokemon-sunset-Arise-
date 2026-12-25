@@ -53,7 +53,7 @@ function drawGround(camX,camY){
 }
 function drawObject(o,camX,camY){
  const x=Math.round(o.x-camX),y=Math.round(o.y-camY);
- if(atlasReady){ctx.drawImage(atlas,o.src[0],o.src[1],o.src[2],o.src[3],x,y-o.h+o.src[3],o.w,o.h);}
+ if(atlasReady){ctx.drawImage(atlas,o.src[0],o.src[1],o.src[2],o.src[3],x,y-o.h,o.w,o.h);}
  else {ctx.fillStyle=o.kind==='tree'?'#356b37':'#777b70';ctx.fillRect(x,y-o.h,o.w,o.h);}
 }
 function drawPlayer(camX,camY){
