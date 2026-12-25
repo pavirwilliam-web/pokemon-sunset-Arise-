@@ -94,3 +94,22 @@
 - Total : **127 assertions réussies** dans les suites ciblées actuellement présentes.
 - Deux régressions découvertes par CI ont été corrigées avant cette exécution verte : portée de la variable `team` dans le validateur et détection de capture qui lisait à tort `state.resultReason` pour un résultat de défaite ultérieur.
 - Cette validation ne couvre toujours pas le moteur complet : les suites V1 de combat/intégration et les 16 scénarios V3 annoncés ne sont pas encore implémentés. Le moteur `battle-engine.js` reste à construire.
+
+## Quatrième lot — orchestrateur de combat autonome
+
+- Ajout de `battle/battle-engine.js` avec `create`, `advance`, `pause`, `resume`, `abort` et `getState`.
+- `advance(null)` expose le prompt initial ; les étapes retournent `awaitingInput`, `inputPrompt`, `finished`, `result`, `paused`, `aborted` et `newLog`.
+- L'orchestrateur valide les actions proposées, ordonne les entités, traite les actions de dresseur et les capacités créatures, vérifie la victoire après chaque action et finalise les captures sans écraser leur raison.
+- L'action Capture est désormais proposée pour une rencontre sauvage. L'action Méga est proposée uniquement si un profil existe et si l'objet Méga est disponible.
+- Le test de cycle de vie couvre prompt, pause/reprise, capture, fuite réussie/échouée, abort et action invalide.
+- GitHub Actions run **#43** sur le commit `7244122` : **success**. Syntaxe et `node tests/run.js` réussis.
+- Sortie : 19 contrat + 9 résultat + 13 objets/Méga + 3 options Méga + 9 talents/hooks + 16 constantes V2 + 17 état + 11 actions + 26 helpers V2 + 4 ordonnanceur + 21 cycle de vie = **148 assertions réussies**.
+
+### Limites actuelles du moteur
+
+- Le cycle de vie et l'orchestration existent, mais les formules V1 exactes de dégâts, relations de tags, conversions, effets détaillés, IA et fuite ne sont pas toutes rétablies.
+- Le registre `CAPACITIES` reste vide par défaut ; les capacités doivent être définies avec leurs données avant d'avoir un combat complet.
+- Le module de calcul actuel ne gère qu'un petit sous-ensemble de conditions et les dégâts déclarés directement sur une capacité.
+- Le registre d'objets et les profils Méga sont extensibles mais ne contiennent pas encore le catalogue complet des objets/profils du jeu.
+- Fermeté est branchée au hook de dégâts ; les autres talents ne sont pas implémentés.
+- Les 8 tests V1 complets, les 12 scénarios d'intégration V1, les 12 scénarios V2 intégrés et les 16 scénarios V3 annoncés restent à reconstruire/valider. Les 148 assertions actuelles ne remplacent pas ces suites.
