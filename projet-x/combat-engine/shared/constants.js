@@ -36,6 +36,9 @@
     TERRAIN_REGISTRY: TERRAIN_REGISTRY
   };
   var V2 = root.ProjetX && root.ProjetX.V2Rules;
+  if (!V2 && typeof module !== 'undefined' && module.exports) {
+    V2 = require('./constants-v2.js');
+  }
   var merged = V2 && typeof V2.applyTo === 'function' ? V2.applyTo(base) : base;
 
   root.ProjetX = root.ProjetX || {};
