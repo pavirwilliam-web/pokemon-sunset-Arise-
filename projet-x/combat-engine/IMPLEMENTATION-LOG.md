@@ -8,28 +8,36 @@
 - Aucun fichier V1 correspondant aux modules référencés par la Phase 3 n'a été trouvé dans le dépôt.
 - Les sources du prototype navigateur sont hors périmètre et ne doivent pas être modifiées.
 
-## Dépendances V1 à reconstruire avant d'intégrer V2
+## Première livraison technique
+
+- Création de l'espace autonome `projet-x/combat-engine/`.
+- Ajout de `shared/constants-v2.js` : table Complicité 0–9, seuils, bonus de Séquence, Relais -2 Tension, marques Brume et Écho.
+- Le module expose `applyTo(v1Constants)` : il ajoute les règles V2 sans muter l'objet V1 reçu.
+- `COMPLICITE_PAR_VICTOIRE` est fixé à 1, conformément à la section V2 du README fourni (bonus de victoire +1).
+- Ajout de `tests/constants-v2.test.js` et d'une commande npm dédiée.
+- Vérification locale avec Node.js v22.16.0 : **12 assertions réussies** sur les tables, les marques et l'absence de mutation du registre V1.
+
+## Dépendances V1 à reconstruire avant d'intégrer V2 au moteur
 
 1. Contrat d'entrée d'une rencontre et validation stricte des équipes.
-2. Registre des constantes, tags, capacités, marques et terrains.
+2. Registre V1 complet des constantes, tags, capacités, marques et terrains.
 3. Calculs de dégâts, conditions, effets et vitesses.
 4. Ordonnancement des entités et résolution des tours.
 5. État du combat, actions du dresseur et moteur déterministe.
 6. Construction du résultat final et tests V1.
 
-## Points V2 déjà repérés dans le code fourni
+## Points V2 à traiter dans le moteur
 
-- `COMPLICITE_PAR_VICTOIRE` est consommé par `finalize()`, mais sa valeur n'est pas incluse dans les ajouts proposés aux constantes.
-- La marque `Echo` est utilisée par la résonance Lien, mais son entrée de registre doit être définie explicitement, comme Brume.
 - `forcedTag` doit être propagé jusqu'au tag effectif réellement utilisé par la capacité et par la séquence.
 - La Complicité et les points de progression doivent rester attachés à l'identifiant de chaque créature, même après Relais ou auto-switch.
 - Le changement d'actif après KO doit être cohérent avec la file d'entités du tour : une créature appelée en remplacement ne doit pas obtenir implicitement une seconde action.
 - Les actions Relais et Directive doivent être validées côté moteur, pas seulement masquées/affichées par l'interface.
 - Les cas de victoire doivent être évalués après chaque action, sans permettre à une équipe entièrement KO de continuer à agir.
+- Les tests de Séquence doivent vérifier le bonus concret, pas seulement la présence d'un journal non vide.
 
-## Critères de validation
+## Critères de validation finale
 
-- Les tests V1 d'origine passent inchangés.
+- Les tests V1 d'origine passent inchangés, si les sources originales sont récupérées.
 - Les tests V2 couvrent réellement les assertions annoncées (en particulier Séquence, Confiance, auto-switch et non-régression).
 - Des tests supplémentaires couvrent les entrées invalides, les limites d'équipe, le Relais vers un KO, les verrous épuisés, les marques à durée 1 et les deux équipes éliminées.
 - `node tests/run.js` passe depuis ce dossier.
