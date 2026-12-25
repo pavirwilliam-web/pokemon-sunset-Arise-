@@ -60,7 +60,9 @@
         impact: setup.dresseur.impact,
         garde: setup.dresseur.garde,
         vitesse: setup.dresseur.vitesse,
-        capacities: setup.dresseur.capacities.slice()
+        capacities: setup.dresseur.capacities.slice(),
+        hasMegaItem: !!setup.dresseur.hasMegaItem,
+        usedMegaThisCombat: false
       };
     }
 
@@ -84,7 +86,9 @@
       firstCapUsedThisCombat: false,
       usedConfianceThisCombat: false,
       verrousRemaining: complicite.maxVerrous,
-      creatureComplicitePoints: {}
+      creatureComplicitePoints: {},
+      _lockedCapacityId: null,
+      usedMegaThisCombat: false
     };
   }
 
