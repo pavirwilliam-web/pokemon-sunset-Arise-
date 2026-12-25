@@ -2,29 +2,26 @@
 
 > **Projet X est un jeu indépendant, distinct de Pokémon Sunset Arise.** Il est hébergé dans le même dépôt GitHub uniquement pour des raisons pratiques d'organisation. Il ne fait pas partie de Pokémon Sunset Arise, ne reprend pas sa direction artistique, son scénario, ses données, ses mécaniques ni ses ressources.
 
-## Prototype 0.1 — petite carte explorable
+## Prototype navigateur — version prioritaire
 
-Premier objectif : un personnage animé en pixel art qui se déplace sur une petite clairière, avec arbres et rochers, collisions, joystick virtuel et bouton d'interaction.
+Le prototype jouable est maintenant dans **`projet-x/web/`**. Il fonctionne en HTML5/JavaScript, sans moteur à installer, sans Xogot et sans connexion à une application externe.
 
-- Moteur : Godot 4.x (GDScript).
-- Cible prioritaire : iPhone / Xogot.
-- Vue : 2D de dessus.
-- Ressources visuelles initiales : formes pixel-art dessinées par le code, originales et temporaires ; aucun asset Pokémon ou Sunset Arise n'est utilisé.
-- Commandes : joystick tactile à gauche, interaction à droite ; clavier pris en charge pour les tests sur ordinateur.
+- Petite clairière pixel art avec arbres, rochers et végétation.
+- Personnage issu d'une spritesheet GitHub, avec animation de marche sur quatre directions.
+- Joystick tactile, bouton d'interaction et commandes clavier.
+- Caméra de suivi et collisions simples.
+- Ressources graphiques intégrées dans `projet-x/web/assets/`.
 
-## Ouvrir dans Xogot
+Pour consulter les fichiers : [ouvrir le prototype navigateur](web/).
 
-1. Ouvrir le dépôt GitHub.
-2. Entrer dans le dossier `projet-x/`.
-3. Télécharger le dossier comme projet (ou cloner le dépôt puis ouvrir `projet-x/project.godot`).
-4. Ouvrir `project.godot` dans Xogot / Godot 4.
+## Ancien essai Godot
 
-## Contrôles
+Les fichiers `project.godot`, `scenes/` et `scripts/` à la racine de `projet-x/` sont conservés comme essai technique secondaire. **Ils ne sont pas nécessaires pour utiliser la version navigateur.** Tu n'as pas besoin de Xogot.
 
-- Joystick virtuel : déplacement dans huit directions.
-- Bouton **INTERAGIR** : affiche un message lorsqu'on se trouve près d'un objet interactif.
-- Clavier : flèches ou ZQSD/WASD ; touche E pour interagir.
+## Ressources et crédits
+
+Les ressources du prototype navigateur proviennent du dépôt [Pixel-Boy / Ninja Adventure](https://github.com/pixel-boy/NinjaAdventure). La fiche du pack dans le catalogue [Free-Game-Dev-Assets](https://github.com/TMHSDigital/Free-Game-Dev-Assets/blob/main/catalog/2d/ninja-adventure.md) indique la licence CC0 1.0. Les sources et fichiers utilisés sont détaillés dans `web/README.md`.
 
 ## État
 
-Prototype initial en préparation. Le code doit encore être ouvert et testé dans Xogot sur l'appareil cible avant de considérer le prototype comme validé.
+Le code et les images sont enregistrés dans GitHub. La validation du rendu et du tactile sur un vrai navigateur mobile n'a pas encore été effectuée dans un appareil distant ; le prototype est conçu pour fonctionner dans un navigateur moderne.
