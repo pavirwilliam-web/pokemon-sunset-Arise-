@@ -55,6 +55,43 @@ jobs:
             echo "Aucune archive directement extractible. Le fichier peut être un exécutable/format propriétaire ou protégé." | tee audit-output/EXTRACTION_LIMITATION.txt
           fi
 
+      - name: Extraire les passages ciblés du moteur de sprites humains
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, re
+          root=Path(os.environ['RUNNER_TEMP'])/'reminiscencia'/'extracted'
+          out=Path('audit-output'); out.mkdir(exist_ok=True)
+          wanted={'game_character.rb','sprite_character.rb','game_event.rb'}
+          found=[p for p in root.rglob('*.rb') if p.name.lower() in wanted]
+          report=['# Extraits ciblés du moteur de personnages','',
+                  'Extraction limitée aux scripts Game_Character, Sprite_Character et Game_Event.',
+                  'Les extraits servent à comprendre le chargement des graphismes, les directions, les patterns et les dimensions des cellules ; ils ne prouvent pas une compatibilité avec un autre moteur.','']
+          terms=re.compile(r'character_name|character_hue|character\\.name|character_name|\\.pattern|pattern\\b|direction\\b|bitmap|graphic|filename|\\.gif|\\.png|\\.bmp|src_rect|\\box\\s*=|\\boy\\s*=',re.I)
+          for p in sorted(found):
+              lines=p.read_text(encoding='utf-8',errors='replace').splitlines()
+              report += [f'## {p.relative_to(root).as_posix()}','']
+              windows=[]
+              for i,line in enumerate(lines):
+                  if terms.search(line):
+                      a=max(0,i-5); b=min(len(lines),i+9)
+                      if windows and a<=windows[-1][1]+2: windows[-1]=(windows[-1][0],max(windows[-1][1],b))
+                      else: windows.append((a,b))
+              emitted=0
+              for a,b in windows:
+                  if emitted>=450: break
+                  chunk=lines[a:min(b,a+min(60,450-emitted))]
+                  report += [f'### Lignes {a+1}-{a+len(chunk)}']+['    '+line for line in chunk]+['']
+                  emitted += len(chunk)
+              if not windows: report += ['Aucune occurrence des termes de recherche ciblés.','']
+          if not found:
+              report += ['Aucun des trois scripts n’a été trouvé par nom exact.','', 'Fichiers Ruby ressemblants :']
+              for p in sorted(root.rglob('*.rb')):
+                  if any(k in p.name.lower() for k in ('character','sprite','event')):
+                      report.append('- '+p.relative_to(root).as_posix())
+          (out/'character-engine-excerpts.md').write_text('\\n'.join(report)+'\\n',encoding='utf-8')
+          print(f'Found {len(found)} target scripts; excerpts written.')
+          PY
       - name: Inventorier, identifier et contrôler les ressources
         run: |
           python - <<'PY'
