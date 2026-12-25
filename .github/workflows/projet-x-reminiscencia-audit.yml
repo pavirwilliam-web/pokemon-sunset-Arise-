@@ -63,7 +63,7 @@ jobs:
           root=Path(os.environ['RUNNER_TEMP'])/'reminiscencia'/'extracted'
           out=Path('audit-output'); out.mkdir(exist_ok=True)
           wanted={'game_character.rb','sprite_character.rb','game_event.rb'}
-          found=[p for p in root.rglob('*.rb') if p.name.lower() in wanted]
+          found=[p for p in root.rglob('*.rb') if re.sub(r'^\d+\s*', '', p.name.lower()) in wanted]
           report=['# Extraits ciblés du moteur de personnages','',
                   'Extraction limitée aux scripts Game_Character, Sprite_Character et Game_Event.',
                   'Les extraits servent à comprendre le chargement des graphismes, les directions, les patterns et les dimensions des cellules ; ils ne prouvent pas une compatibilité avec un autre moteur.','']
