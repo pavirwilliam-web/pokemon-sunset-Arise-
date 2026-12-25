@@ -1,0 +1,122 @@
+name: Audit Pokémon Réminiscence (source officielle)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mega_url:
+        description: "Lien MEGA du téléchargement officiel"
+        required: true
+        type: string
+        default: "https://mega.nz/file/18knUYiZ#qQZId5qZiWHoQOQp5bQVPYGe6F4ymLaQoRxj2qbpdUQ"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Installer les outils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y megatools p7zip-full file
+          python -m pip install --upgrade pip
+          python -m pip install pillow
+
+      - name: Télécharger l'archive officielle depuis MEGA
+        env:
+          MEGA_URL: ${{ inputs.mega_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/reminiscencia/source" "$RUNNER_TEMP/reminiscencia/extracted" audit-output
+          megadl --path "$RUNNER_TEMP/reminiscencia/source" "$MEGA_URL"
+          find "$RUNNER_TEMP/reminiscencia/source" -maxdepth 1 -type f -printf '%f\t%s octets\n' | tee audit-output/archive.txt
+          test "$(find "$RUNNER_TEMP/reminiscencia/source" -maxdepth 1 -type f | wc -l)" -gt 0
+
+      - name: Vérifier et extraire les formats d'archives reconnus
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=("$RUNNER_TEMP"/reminiscencia/source/*)
+          for f in "${files[@]}"; do
+            file "$f" | tee -a audit-output/file-types.txt
+            if 7z t "$f" >/dev/null 2>&1; then
+              7z x "$f" "-o$RUNNER_TEMP/reminiscencia/extracted" -y
+              echo "EXTRACTED: $(basename "$f")" >> audit-output/extraction.txt
+            else
+              echo "NOT_A_SUPPORTED_ARCHIVE: $(basename "$f")" >> audit-output/extraction.txt
+            fi
+          done
+          if [ -z "$(find "$RUNNER_TEMP/reminiscencia/extracted" -type f -print -quit)" ]; then
+            echo "Aucune archive directement extractible. Le fichier peut être un exécutable/format propriétaire ou protégé." | tee audit-output/EXTRACTION_LIMITATION.txt
+          fi
+
+      - name: Inventorier, identifier et contrôler les ressources
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib, json, mimetypes, csv, os
+          root=Path(os.environ["RUNNER_TEMP"])/"reminiscencia"/"extracted"
+          out=Path("audit-output"); out.mkdir(exist_ok=True)
+          rows=[]
+          for p in sorted(root.rglob("*")):
+              if not p.is_file(): continue
+              rel=p.relative_to(root).as_posix()
+              ext=p.suffix.lower()
+              h=hashlib.sha256()
+              with p.open("rb") as f:
+                  for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+              row={"path":rel,"name":p.name,"extension":ext,"bytes":p.stat().st_size,
+                   "sha256":h.hexdigest(),"mime":mimetypes.guess_type(p.name)[0] or "unknown",
+                   "category":"other","width":None,"height":None,"frames":"unknown",
+                   "alpha":"unknown","directions":"unknown","notes":[]}
+              low=rel.lower()
+              if ext in {".png",".jpg",".jpeg",".bmp",".gif",".webp",".tif",".tiff"}:
+                  row["category"]="image"
+                  try:
+                      with Image.open(p) as im:
+                          row["width"],row["height"]=im.size
+                          row["frames"]=getattr(im,"n_frames",1)
+                          row["alpha"]="yes" if "A" in im.getbands() or "transparency" in im.info else "no"
+                          if row["frames"]>1: row["notes"].append("animated image; inspect frame timing/order")
+                          if row["width"] and row["height"] and row["width"]%4==0 and row["height"]%4==0:
+                              row["notes"].append("dimensions divisible by 4; possible sprite sheet, grid not assumed")
+                  except Exception as e: row["notes"].append("image decode error: "+str(e))
+              elif ext in {".ogg",".wav",".mp3",".mid",".midi",".flac"}: row["category"]="audio"
+              elif ext in {".txt",".md",".json",".xml",".yaml",".yml",".ini",".csv",".toml"}: row["category"]="text_or_data"
+              elif ext in {".rb",".rvdata",".rxdata",".dat",".bin",".exe",".dll"}: row["category"]="game_data_or_binary"
+              elif any(k in low for k in ("character","chara","actor","npc","trainer","player")): row["category"]="character_candidate"
+              elif any(k in low for k in ("chest","treasure","object","item","event","overworld")): row["category"]="object_or_overworld_candidate"
+              rows.append(row)
+          (out/"inventory.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+          with (out/"inventory.csv").open("w",newline="",encoding="utf-8-sig") as f:
+              w=csv.DictWriter(f,fieldnames=list(rows[0]) if rows else ["path"])
+              w.writeheader()
+              for r in rows:
+                  r["notes"]="; ".join(r["notes"]); w.writerow(r)
+          groups={}
+          for r in rows: groups[r["category"]]=groups.get(r["category"],0)+1
+          lines=["# Audit des ressources – Pokémon Réminiscence","",
+                 f"Fichiers analysés : {len(rows)}","",
+                 "## Répartition par catégorie",""]
+          lines += [f"- {k} : {v}" for k,v in sorted(groups.items())]
+          lines += ["","## Limites de l'analyse",
+                    "- Les dimensions, formats, transparences, hashes et nombres de frames sont relevés automatiquement.",
+                    "- Les noms de dossiers/fichiers ne prouvent pas à eux seuls le rôle réel d'un sprite.",
+                    "- Les directions, grilles de spritesheets, pivots et séquences doivent être confirmés visuellement avant intégration.",
+                    "- Les effets des objets ne sont documentés que si des données/scripts lisibles les décrivent ; une image seule ne permet pas de les déduire.",
+                    "- Les données propriétaires, chiffrées ou compilées sont signalées mais ne sont pas décompilées par cet audit.",
+                    "- Aucun fichier de jeu extrait n'est publié dans le dépôt ; seul le rapport d'inventaire est conservé comme artefact."]
+          (out/"REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+          print(f"Inventaire terminé : {len(rows)} fichiers.")
+          PY
+
+      - name: Publier les rapports d'audit uniquement
+        uses: actions/upload-artifact@v4
+        with:
+          name: reminiscencia-audit-report
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 14
