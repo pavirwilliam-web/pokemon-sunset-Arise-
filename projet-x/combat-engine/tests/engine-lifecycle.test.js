@@ -63,6 +63,21 @@ const failedEscape = failedEscapeEngine.advance({ kind: 'Escape' });
 assert.strictEqual(failedEscape.finished, false);
 assert.ok(failedEscape.newLog.some(entry => entry.type === 'escape_failed'));
 
+
+const megaPayload = payload('mega-engine');
+megaPayload.player.dresseur.hasMegaItem = true;
+megaPayload.player.team[0].megaProfileId = 'emberling-mega';
+global.ProjetX.MegaProfiles.register({
+  id: 'emberling-mega', speciesId: 'emberling', formId: 'emberling-mega-form'
+});
+const megaEngine = Engine.create(megaPayload);
+const megaPrompt = megaEngine.advance(null);
+assert.ok(megaPrompt.inputPrompt.options.some(option => option.kind === 'Mega'));
+const megaStep = megaEngine.advance({ kind: 'Mega', profileId: 'emberling-mega' });
+assert.strictEqual(megaEngine.getState().sides[0].activeCreature.speciesId, 'emberling-mega-form');
+assert.strictEqual(megaEngine.getState().sides[0].dresseur.usedMegaThisCombat, true);
+assert.ok(!megaStep.inputPrompt.options.some(option => option.kind === 'Mega'));
+
 const abortEngine = Engine.create(payload('abort-engine'));
 abortEngine.advance(null);
 const aborted = abortEngine.abort();
@@ -75,4 +90,4 @@ invalidEngine.advance(null);
 const invalid = invalidEngine.advance({ kind: 'not-an-action' });
 assert.strictEqual(invalid.finished, false);
 assert.ok(invalid.newLog.some(entry => entry.type === 'invalid_action'));
-console.log('Engine lifecycle: 21 assertions passed');
+console.log('Engine lifecycle: 25 assertions passed');
