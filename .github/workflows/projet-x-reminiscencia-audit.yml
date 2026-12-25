@@ -131,9 +131,14 @@ jobs:
                   for n,line in enumerate(p.read_text(encoding='utf-8',errors='replace').splitlines(),1):
                       for m in re.finditer(r"['\"]([^'\"]+)['\"]",line):
                           v=m.group(1).strip(); low=v.lower().replace('\\\\','/')
+                          # Ignore les extensions isolées et les chaînes qui ne sont pas des chemins.
+                          if '/' not in low and '\\\\' not in v: continue
                           if not (('graphics/' in low) or low.endswith(exts)): continue
                           if any(t in low for t in skip) and 'battlebacks/' not in low: continue
+                          if '#{' in v or '%s' in v or '%d' in v: continue
                           rows.append({'script':p.name,'line':n,'reference':v})
+          # Dédupliquer les occurrences strictement identiques sans fusionner les lignes distinctes.
+          rows=list({(r['script'],r['line'],r['reference']):r for r in rows}.values())
           rows.sort(key=lambda x:(x['script'],x['line'],x['reference']))
           with (out/'script-resource-references.csv').open('w',newline='',encoding='utf-8-sig') as f:
               w=csv.DictWriter(f,fieldnames=['script','line','reference']); w.writeheader(); w.writerows(rows)
