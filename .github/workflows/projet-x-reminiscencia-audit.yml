@@ -153,7 +153,7 @@ jobs:
                           if leaf in ('types','types_en','types_ico','shiny','battlemessage','battlefightbuttonssummary','ball_small','ball_large','vsball'): continue
                           if any(t in low for t in skip) and 'graphics/battlebacks/' not in low: continue
                           # Retirer les illustrations de Pokémon identifiées visuellement dans la passe précédente.
-                          if any(low.endswith(x) for x in ('graphics/pictures/gacha/hoopa1.png','graphics/pictures/gacha/hoopa2.png','graphics/pictures/testback.png','graphics/pictures/testfront.png','graphics/pictures/testscreen.png')): continue
+                          if low in ('graphics/pictures/gacha/hoopa1','graphics/pictures/gacha/hoopa2','graphics/pictures/testback','graphics/pictures/testfront','graphics/pictures/testscreen'): continue
                           candidates=[low] if low.endswith(exts) else [low+e for e in exts]
                           found=next((logical[x] for x in candidates if x in logical),None)
                           if not found: continue
