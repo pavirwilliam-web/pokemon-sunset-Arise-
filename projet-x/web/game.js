@@ -60,7 +60,7 @@ function drawPlayer(camX,camY){
  const x=Math.round(player.x-camX-16),y=Math.round(player.y-camY-28);
  if(ready){
   const frame=player.moving?Math.floor(player.walkTime*9)%4:0;
-  const col=player.dir;const row=player.moving?1+frame%3:0;
+  const col=player.dir;const row=player.moving?Math.floor(player.walkTime*6)%4:0;
   ctx.drawImage(sprite,col*16,row*16,16,16,x,y,32,32);
  }else{ctx.fillStyle='#243b68';ctx.fillRect(x+8,y+8,16,20);}
 }
