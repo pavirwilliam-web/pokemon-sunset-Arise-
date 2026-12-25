@@ -25,8 +25,10 @@ export type BattleEvent =
 /**
  * Browser-safe boundary around the local Showdown simulator.
  *
- * This class owns the simulator streams and exposes only explicit start,
- * player-choice and typed protocol-reading operations to game scenes.
+ * Battle protocol output is split across the omniscient stream and the two
+ * player streams. In particular, actionable |request| payloads are delivered
+ * to the relevant player stream, so reading only omniscient can leave the
+ * caller waiting forever for a choice request.
  */
 export class BattleSession {
   private readonly streams = BattleStreams.getPlayerStreams(
@@ -81,12 +83,41 @@ export class BattleSession {
     }
 
     this.reading = true;
+    const sources = [
+      { side: undefined, iterator: this.streams.omniscient[Symbol.asyncIterator]() },
+      { side: "p1" as const, iterator: this.streams.p1[Symbol.asyncIterator]() },
+      { side: "p2" as const, iterator: this.streams.p2[Symbol.asyncIterator]() }
+    ];
+
     try {
-      for await (const chunk of this.streams.omniscient) {
-        for (const line of chunk.split("\n")) {
-          const event = parseBattleLine(line);
+      const pending = new Map<number, Promise<{
+        index: number;
+        result: IteratorResult<string>;
+      }>>();
+
+      const scheduleRead = (index: number): void => {
+        pending.set(index, sources[index].iterator.next().then(result => ({ index, result })));
+      };
+
+      sources.forEach((_, index) => scheduleRead(index));
+
+      while (pending.size > 0) {
+        const { index, result } = await Promise.race(pending.values());
+        pending.delete(index);
+        if (result.done) continue;
+
+        const side = sources[index].side;
+        for (const line of result.value.split("\n")) {
+          // Player streams carry their own request JSON. Add the side envelope
+          // expected by the existing protocol consumer without changing payload.
+          const normalizedLine = side && line.startsWith("|request|")
+            ? `|request|${side}|${line.slice("|request|".length)}`
+            : line;
+          const event = parseBattleLine(normalizedLine);
           if (event) yield event;
         }
+
+        scheduleRead(index);
       }
     } finally {
       this.reading = false;
