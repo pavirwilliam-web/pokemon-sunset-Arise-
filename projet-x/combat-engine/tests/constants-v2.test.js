@@ -21,4 +21,4 @@ assert.strictEqual(merged.MARK_REGISTRY.Echo.duration, 1);
 assert.strictEqual(BaseConstants.RELAIS_TENSION_DROP, 2, 'le point d’entrée constants charge V2');
 assert.strictEqual(BaseConstants.COMPLICITE_ABILITIES[5].confiance, true);
 assert.strictEqual(BaseConstants.MARK_REGISTRY.Brume.duration, 1);
-console.log('V2 rules: 13 assertions passed');
+console.log('V2 rules: 16 assertions passed');
