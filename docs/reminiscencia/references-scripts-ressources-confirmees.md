@@ -60,3 +60,8 @@ Les fonds de combat restent dans le périmètre autorisé, mais leurs dimensions
 - Le rapport CSV détaillé et l'inventaire complet restent dans l'artefact GitHub Actions, avec une rétention limitée ; ce document conserve la synthèse méthodologique.
 
 **Conclusion :** cette passe fournit une liste de références techniquement reliées à des fichiers présents. Elle constitue un index de candidats à examiner, pas une liste blanche d'intégration.
+
+
+## Mise à jour
+
+Ce document décrit la passe 7, conservée comme historique. La passe visuelle suivante, avec exclusions d'images Pokémon et planches de contrôle, est documentée dans [l'examen visuel initial](examen-visuel-premiere-passe.md). Pour les nombres et classifications les plus récents, utiliser ce dernier document.
