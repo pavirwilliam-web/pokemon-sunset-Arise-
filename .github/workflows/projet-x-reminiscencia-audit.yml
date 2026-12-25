@@ -1,6 +1,9 @@
 name: Audit Pokémon Réminiscence (source officielle)
 
 on:
+  push:
+    paths:
+      - '.github/workflows/projet-x-reminiscencia-audit.yml'
   workflow_dispatch:
     inputs:
       mega_url:
@@ -26,7 +29,7 @@ jobs:
 
       - name: Télécharger l'archive officielle depuis MEGA
         env:
-          MEGA_URL: ${{ inputs.mega_url }}
+          MEGA_URL: ${{ inputs.mega_url || 'https://mega.nz/file/18knUYiZ#qQZId5qZiWHoQOQp5bQVPYGe6F4ymLaQoRxj2qbpdUQ' }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/reminiscencia/source" "$RUNNER_TEMP/reminiscencia/extracted" audit-output
@@ -113,6 +116,38 @@ jobs:
           print(f"Inventaire terminé : {len(rows)} fichiers.")
           PY
 
+      - name: Relier les scripts aux ressources non-Pokémon
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import csv, re, os
+          root=Path(os.environ['RUNNER_TEMP'])/'reminiscencia'/'extracted'
+          out=Path('audit-output')
+          rows=[]
+          skip=('battlers/','battlersalt/','iconpoke/','pokemonamie/','moves/','attacks/')
+          exts=('.png','.gif','.jpg','.jpeg','.bmp','.webp','.ogg','.wav','.mp3','.mid')
+          for sr in root.rglob('Data/export'):
+              for p in sorted(sr.rglob('*.rb')):
+                  for n,line in enumerate(p.read_text(encoding='utf-8',errors='replace').splitlines(),1):
+                      for m in re.finditer(r"['\"]([^'\"]+)['\"]",line):
+                          v=m.group(1).strip(); low=v.lower().replace('\\\\','/')
+                          if not (('graphics/' in low) or low.endswith(exts)): continue
+                          if any(t in low for t in skip) and 'battlebacks/' not in low: continue
+                          rows.append({'script':p.name,'line':n,'reference':v})
+          rows.sort(key=lambda x:(x['script'],x['line'],x['reference']))
+          with (out/'script-resource-references.csv').open('w',newline='',encoding='utf-8-sig') as f:
+              w=csv.DictWriter(f,fieldnames=['script','line','reference']); w.writeheader(); w.writerows(rows)
+          md=['# Références de ressources trouvées dans les scripts','',f'Références textuelles extraites : {len(rows)}','',
+              'Seules les chaînes de chemins/noms sont exportées, pas le code source. Les références doivent encore être validées.','']
+          by={}
+          for r in rows: by.setdefault(r['script'],[]).append(r)
+          for script,items in sorted(by.items()):
+              md += [f'## {script}','']
+              md += [f"- Ligne {x['line']} : `{x['reference']}`" for x in items]
+              md += ['']
+          (out/'SCRIPT_RESOURCE_REFERENCES.md').write_text('\n'.join(md),encoding='utf-8')
+          print(f'References found: {len(rows)}')
+          PY
       - name: Publier les rapports d'audit uniquement
         uses: actions/upload-artifact@v4
         with:
