@@ -24,6 +24,7 @@
   }
 
   function checkVictory(state) {
+    if (state && state.result && state.result !== 'ongoing') return state.result;
     var s0 = state.sides[0], s1 = state.sides[1];
     if (state.result === 'escape') return 'escape';
     var s0Over = s0.tension > s0.maxTension;
@@ -45,6 +46,7 @@
   }
 
   function victoryReason(state, victory) {
+    if (state && state.resultReason === 'capture') return 'capture';
     if (victory === 'escape') return 'escape_success';
     if (victory === 'draw') return 'turn_limit';
     var loser = victory === 'side0Wins' ? state.sides[1] : state.sides[0];
