@@ -63,3 +63,15 @@
 - Ajout de `.github/workflows/projet-x-combat-engine.yml` pour exécuter syntaxe et runner sur les futurs pushs de la branche.
 - Les assertions écrites dans les suites présentes sont : contrat 17, résultat 9, constantes V2 12, état 17, actions 11, helpers V2 26. **Ce sont des assertions définies, pas encore un résultat d'exécution.** Aucun passage Node/GitHub Actions n'est revendiqué à cette étape.
 - Les modules `battle-calculations.js`, `battle-turn-manager.js`, `battle-engine.js`, les systèmes items/talents/Méga et les suites V1/V3 intégrées restent à construire.
+
+## Troisième lot — talents, objets, Méga et ordonnancement
+
+- Ajout de `shared/items.js` : registre extensible et primitives de présence/consommation d'objets (aucune table d'objets de jeu n'est inventée).
+- Ajout de `shared/talents.js` et `battle/battle-hooks.js` : définition de Fermeté et hook `beforeDamage`. Fermeté ne s'active qu'une fois, seulement à PV maximum, et laisse 1 Vitalité si le coup aurait mis K.O.
+- Ajout de `battle/battle-calculations.js` : évaluateur de conditions minimal et application des dégâts à travers les hooks. Les conditions et formules V1 complètes restent à rétablir.
+- Ajout de `shared/mega-profiles.js` : registre extensible, vérification de l'objet Méga et activation unique par combat.
+- `battle/battle-actions.js` propose maintenant l'action Méga seulement si le profil de la créature est enregistré et que l'objet est disponible. Le profil peut être référencé par `megaProfileId` ou `megaId`.
+- Ajout de `battle/battle-turn-manager.js` pour collecter les entités actives et produire un ordre déterministe par vitesse. La priorité exacte V1 et les règles de départage originales restent à confirmer.
+- Le runner exécute chaque fichier de test dans un processus Node isolé pour éviter que les suites qui réinitialisent `global.ProjetX` se perturbent.
+- Les suites présentes déclarent actuellement 124 assertions ciblées. Des exécutions GitHub Actions ont été déclenchées, mais leur statut doit être lu avant de parler de tests réussis.
+- Le moteur principal `battle-engine.js` n'est toujours pas intégré ; les tests de combat de bout en bout et les 16 scénarios V3 n'existent pas encore.
