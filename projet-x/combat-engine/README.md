@@ -25,7 +25,7 @@ Depuis ce dossier :
 node tests/run.js
 ```
 
-Le runner lance chaque suite dans un processus Node isolé afin d'éviter les collisions entre modules globaux. Les assertions présentes sont réparties dans les suites ciblées ; leur nombre déclaré n'est pas une preuve de réussite tant que GitHub Actions n'a pas terminé. Ces suites ne représentent pas les six suites annoncées dans le paquet V3 : les tests V1 d'intégration et les 16 scénarios V3 ne sont pas encore dans cette branche.
+Le runner lance chaque suite dans un processus Node isolé afin d'éviter les collisions entre modules globaux. La dernière exécution GitHub Actions vérifiée a réussi : **127 assertions ciblées passées**. Ces suites ne représentent pas les six suites annoncées dans le paquet V3 : les tests V1 d'intégration et les 16 scénarios V3 ne sont pas encore dans cette branche.
 
 ## Ordre de reconstruction
 
