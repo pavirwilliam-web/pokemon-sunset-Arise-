@@ -132,10 +132,22 @@ class BootstrapScene extends Phaser.Scene {
               }
             }
 
-            if (side && !requestedSides.has(side)) {
-              requestedSides.add(side);
-              await session.choose(side, "move 1");
-              battleFeedback.setText(`Choix envoyé : ${requestedSides.size}/2`);
+            if (side) {
+              let request: { teamPreview?: boolean } | undefined;
+              try {
+                request = JSON.parse(payload) as { teamPreview?: boolean };
+              } catch {
+                throw new Error(`Demande de combat illisible pour ${side} : JSON invalide.`);
+              }
+
+              if (request.teamPreview) {
+                await session.choose(side, "team 1");
+                battleFeedback.setText(`Équipe confirmée : ${side.toUpperCase()}`);
+              } else if (!requestedSides.has(side)) {
+                requestedSides.add(side);
+                await session.choose(side, "move 1");
+                battleFeedback.setText(`Premier choix de combat envoyé : ${requestedSides.size}/2`);
+              }
             }
           }
 
