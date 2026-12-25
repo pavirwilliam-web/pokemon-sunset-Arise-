@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#17251b">
-<title>Projet X — Prototype jouable</title>
+<meta name="theme-color" content="#18251b">
+<title>Projet X — Prototype géométrique</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="game-shell">
-  <canvas id="game" width="480" height="270" aria-label="Prototype de jeu Projet X"></canvas>
+  <canvas id="game" width="480" height="270" aria-label="Prototype géométrique de Projet X"></canvas>
   <div class="hud">
-    <div class="brand">PROJET X <span>prototype</span></div>
-    <div id="message" role="status">Explore la clairière.</div>
+    <div class="brand">PROJET X <span>prototype de déplacement</span></div>
+    <div id="message" role="status">Explore la zone. L'eau et les obstacles bloquent le passage.</div>
     <div class="controls">
       <div id="stick" class="stick" aria-label="Joystick de déplacement"><div id="stick-knob"></div></div>
-      <button id="action" class="action" aria-label="Interagir">A</button>
+      <div class="right-controls">
+        <button id="dash" class="dash" aria-label="Maintenir pour dasher puis sprinter">DASH</button>
+        <button id="action" class="action" aria-label="Interagir">A</button>
+      </div>
     </div>
-    <div class="help">Joystick pour marcher · A pour interagir</div>
+    <div class="help">Joystick : déplacement · Maintenir DASH : accélération · A : interaction</div>
   </div>
 </main>
 <script src="game.js"></script>
