@@ -29,6 +29,7 @@ jobs:
       - run: node --check battle/battle-calculations.js
       - run: node --check battle/battle-state.js
       - run: node --check battle/battle-hooks.js
+      - run: node --check battle/battle-turn-manager.js
       - run: node --check battle/battle-actions.js
       - run: node --check battle/battle-v2.js
       - run: node --check tests/run.js
