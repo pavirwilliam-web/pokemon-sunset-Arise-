@@ -75,3 +75,22 @@
 - Le runner exécute chaque fichier de test dans un processus Node isolé pour éviter que les suites qui réinitialisent `global.ProjetX` se perturbent.
 - Les suites présentes déclarent actuellement 124 assertions ciblées. Des exécutions GitHub Actions ont été déclenchées, mais leur statut doit être lu avant de parler de tests réussis.
 - Le moteur principal `battle-engine.js` n'est toujours pas intégré ; les tests de combat de bout en bout et les 16 scénarios V3 n'existent pas encore.
+
+## Première exécution CI réussie
+
+- GitHub Actions : workflow `Projet X combat engine tests`, run **#34**, commit testé `66cb73e`.
+- Résultat : **success**, syntax checks réussis et `node tests/run.js` terminé avec code 0.
+- Sortie vérifiée :
+  - Contract tests : 19 assertions
+  - Battle result : 9
+  - Items and Mega profiles : 13
+  - Mega actions : 3
+  - Talent hooks : 9
+  - V2 rules : 16
+  - Battle state : 17
+  - Battle actions : 11
+  - Battle V2 helpers : 26
+  - Turn manager : 4
+- Total : **127 assertions réussies** dans les suites ciblées actuellement présentes.
+- Deux régressions découvertes par CI ont été corrigées avant cette exécution verte : portée de la variable `team` dans le validateur et détection de capture qui lisait à tort `state.resultReason` pour un résultat de défaite ultérieur.
+- Cette validation ne couvre toujours pas le moteur complet : les suites V1 de combat/intégration et les 16 scénarios V3 annoncés ne sont pas encore implémentés. Le moteur `battle-engine.js` reste à construire.
