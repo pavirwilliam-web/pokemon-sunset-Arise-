@@ -42,3 +42,12 @@
 - Des tests supplémentaires couvrent les entrées invalides, les limites d'équipe, le Relais vers un KO, les verrous épuisés, les marques à durée 1 et les deux équipes éliminées.
 - `node tests/run.js` passe depuis ce dossier.
 - Aucun changement à `projet-x/web/game.js` n'est nécessaire pour tester le moteur.
+
+## Revue du paquet de tests V3 fourni
+
+- Vérification des chemins sur la branche : `shared/battle-result.js`, `battle/battle-engine.js` et `tests/v3-tests.js` sont absents. Le runner actuel ne charge que les quatre suites V2 isolées.
+- Les six suites annoncées (contrats basiques/complets, moteur V1, intégration V1, V2 et V3) ne sont donc pas présentes dans cette branche. Il serait incorrect d'annoncer leur exécution ou le résultat « 6 passed ».
+- Correctif applicable au code existant : `State.makeSide` conserve maintenant `dresseur.hasMegaItem`, initialise `dresseur.usedMegaThisCombat`, `side.usedMegaThisCombat` et `side._lockedCapacityId`.
+- La suite `battle-state.test.js` vérifie désormais la conservation de l'objet Méga et les états initiaux associés (17 assertions annoncées).
+- Les correctifs B à D ne peuvent pas être appliqués sans reconstruire d'abord le module de résultat et le moteur V1 manquants. Le correctif E ne peut pas être appliqué car le fichier `v3-tests.js` n'existe pas dans la branche.
+- Aucun résultat d'exécution Node n'est revendiqué pour cette mise à jour. La validation locale de la syntaxe et des tests reste à effectuer une fois les sources nécessaires réunies.
