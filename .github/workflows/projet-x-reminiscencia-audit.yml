@@ -148,6 +148,9 @@ jobs:
                           # Les interfaces dédiées à l'équipe, au résumé et au stockage Pokémon
                           # ne font pas partie des ressources UI génériques à retenir.
                           if any(k in script_name for k in ('pscreen_party','pscreen_summary','pscreen_storage')): continue
+                          if any(k in script_name for k in ('pscreen_pokedex','giverandompoke')): continue
+                          leaf=low.rsplit('/',1)[-1].rsplit('.',1)[0]
+                          if leaf in ('types','types_en','types_ico','shiny','battlemessage','battlefightbuttonssummary','ball_small','ball_large','vsball'): continue
                           if any(t in low for t in skip) and 'graphics/battlebacks/' not in low: continue
                           candidates=[low] if low.endswith(exts) else [low+e for e in exts]
                           found=next((logical[x] for x in candidates if x in logical),None)
