@@ -120,3 +120,10 @@
 - Le fallback de fuite fondé sur la vitesse est explicitement marqué provisoire ; la formule V1 exacte devra remplacer ce fallback quand la source d'origine sera rétablie.
 - Calme ne modifie plus arbitrairement la Tension : son effet documenté dans le code disponible est de suspendre l'action de la créature pour le round courant. Les drapeaux Calme/Rupture sont réinitialisés en fin de round.
 - GitHub Actions run **#49** sur le commit `336ff5f` : **success**, avec **156 assertions réussies** (dont 29 pour le cycle de vie).
+
+## Sixième lot — durée des marques et capture terminale
+
+- Correction du cycle des marques : seules les marques présentes au début du round perdent une unité de durée à la fin de ce round. Une marque de durée 1 posée pendant le round reste donc active jusqu'au round suivant.
+- Ajout d'une régression de Séquence Eau : vérifie la pose de Voile, sa durée restante de 1 et les 3 points de Complicité.
+- GitHub Actions run **#53** sur le commit `f652683` : **success**.
+- Résultat global des suites présentes : **160 assertions réussies**. Le cycle de vie compte maintenant 33 assertions.
