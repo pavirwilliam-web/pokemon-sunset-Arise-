@@ -58,9 +58,17 @@ func _process(delta: float) -> void:
     queue_redraw()
 
 func _get_movement_input() -> Vector2:
-    var keyboard := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+    var keyboard := Vector2.ZERO
+    if Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_Q):
+        keyboard.x -= 1.0
+    if Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D):
+        keyboard.x += 1.0
+    if Input.is_key_pressed(KEY_UP) or Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_Z):
+        keyboard.y -= 1.0
+    if Input.is_key_pressed(KEY_DOWN) or Input.is_key_pressed(KEY_S):
+        keyboard.y += 1.0
     if keyboard.length() > 0.05:
-        return keyboard
+        return keyboard.normalized()
     return joystick_vector
 
 func _collides(point: Vector2) -> bool:
