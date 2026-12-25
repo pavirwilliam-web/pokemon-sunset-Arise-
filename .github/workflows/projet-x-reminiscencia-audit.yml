@@ -152,6 +152,8 @@ jobs:
                           leaf=low.rsplit('/',1)[-1].rsplit('.',1)[0]
                           if leaf in ('types','types_en','types_ico','shiny','battlemessage','battlefightbuttonssummary','ball_small','ball_large','vsball'): continue
                           if any(t in low for t in skip) and 'graphics/battlebacks/' not in low: continue
+                          # Retirer les illustrations de Pokémon identifiées visuellement dans la passe précédente.
+                          if any(low.endswith(x) for x in ('graphics/pictures/gacha/hoopa1.png','graphics/pictures/gacha/hoopa2.png','graphics/pictures/testback.png','graphics/pictures/testfront.png','graphics/pictures/testscreen.png')): continue
                           candidates=[low] if low.endswith(exts) else [low+e for e in exts]
                           found=next((logical[x] for x in candidates if x in logical),None)
                           if not found: continue
@@ -210,7 +212,8 @@ jobs:
                           label=f'{original[0]}x{original[1]} | {frames} frame(s)'
                   except Exception as e:
                       label='IMAGE ERROR: '+str(e)[:60]
-                  draw.text((x+10,y+cell_h-49),rel,fill='black',font=font)
+                  short=rel.split('/Graphics/',1)[-1]
+                  draw.text((x+10,y+cell_h-49),f'{page*per_page+i+1:03d} {short}',fill='black',font=font)
                   draw.text((x+10,y+cell_h-29),label,fill=(70,70,70),font=font)
               sheet.save(target/f'contact-sheet-{page+1:02d}.jpg',quality=88)
           (target/'README.txt').write_text(
