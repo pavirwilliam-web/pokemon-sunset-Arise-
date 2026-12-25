@@ -182,6 +182,14 @@
   }
 
   function executeRound(state, playerAction, options, log) {
+    var marksAtStart = [];
+    state.sides.forEach(function (side) {
+      side.team.forEach(function (creature) {
+        (creature.activeMarks || []).forEach(function (mark) {
+          marksAtStart.push({ creature: creature, mark: mark });
+        });
+      });
+    });
     var order = TurnManager.buildTurnOrder(state);
     for (var i = 0; i < order.length; i++) {
       var entity = order[i];
@@ -207,13 +215,14 @@
     }
 
     state.turn += 1;
+    marksAtStart.forEach(function (entry) {
+      var creature = entry.creature;
+      if (!Array.isArray(creature.activeMarks)) return;
+      var markIndex = creature.activeMarks.indexOf(entry.mark);
+      if (markIndex >= 0) entry.mark.duration -= 1;
+      creature.activeMarks = creature.activeMarks.filter(function (mark) { return mark.duration > 0; });
+    });
     state.sides.forEach(function (side) {
-      [side.activeCreature].forEach(function (creature) {
-        if (!creature || !Array.isArray(creature.activeMarks)) return;
-        creature.activeMarks = creature.activeMarks.map(function (mark) {
-          return Object.assign({}, mark, { duration: mark.duration - 1 });
-        }).filter(function (mark) { return mark.duration > 0; });
-      });
       side.changedCreatureThisTurn = false;
       side.skippedThisRound = false;
       side.usedCalmeThisRound = false;
