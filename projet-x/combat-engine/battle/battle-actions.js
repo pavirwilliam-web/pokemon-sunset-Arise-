@@ -153,7 +153,10 @@
       });
     }
 
-    if (opp.isWild) options.push({ kind: 'Escape', label: 'Fuir', payload: { kind: 'Escape' } });
+    if (opp.isWild) {
+      options.push({ kind: 'Capture', label: 'Capturer', payload: { kind: 'Capture' } });
+      options.push({ kind: 'Escape', label: 'Fuir', payload: { kind: 'Escape' } });
+    }
     return { kind: 'player_action', options: options };
   }
 
