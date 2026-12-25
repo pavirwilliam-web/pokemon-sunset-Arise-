@@ -1,0 +1,9 @@
+{
+  "name": "projet-x-combat-engine",
+  "version": "0.2.0-dev",
+  "private": true,
+  "description": "Moteur de combat autonome de Projet X",
+  "scripts": {
+    "test:v2-rules": "node tests/constants-v2.test.js"
+  }
+}
