@@ -8,7 +8,8 @@ const stick=document.querySelector('#joystick'),knob=document.querySelector('#kn
 const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('#action');
 const world={w:2200,h:1500},player={x:1100,y:750,r:10,dx:0,dy:1,energy:100,frame:0,animTime:0,moving:false,traversal:traversal.createTraversalState()};
 const camera={x:0,y:0},input={x:0,y:0},keys={};
-const narrowPassages=[{id:'Faille étroite',axis:'horizontal',start:1450,end:1770,center:950,width:34,entryTolerance:16,normalRadius:10,narrowRadius:4}];\nconst climbRoutes=[{id:'Escalade du promontoire',axis:'vertical',start:690,end:470,center:1260,width:38,entryTolerance:20,startElevation:0,endElevation:2}];
+const narrowPassages=[{id:'Faille étroite',axis:'horizontal',start:1450,end:1770,center:950,width:34,entryTolerance:16,normalRadius:10,narrowRadius:4}];
+const climbRoutes=[{id:'Escalade du promontoire',axis:'vertical',start:690,end:470,center:1260,width:38,entryTolerance:20,startElevation:0,endElevation:2}];
 const walkSprite=new Image(),runSprite=new Image();walkSprite.src='assets/athan/athan-walk.png';runSprite.src='assets/athan/athan-run.png';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ponds=[{x:420,y:390,rx:150,ry:90},{x:1700,y:330,rx:180,ry:100},{x:600,y:1190,rx:175,ry:95},{x:1740,y:1120,rx:145,ry:90}];
