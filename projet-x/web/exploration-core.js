@@ -131,6 +131,30 @@
     return (coordinate - route.end) * direction >= -margin;
   }
 
+
+  function isInsideWater(x, y, water, margin = 0) {
+    if (!water || ![x, y, water.x, water.y, water.rx, water.ry, margin].every(Number.isFinite) || water.rx <= 0 || water.ry <= 0) {
+      throw new TypeError('Valid water coordinates, radii, and margin are required.');
+    }
+    const rx = water.rx + margin;
+    const ry = water.ry + margin;
+    if (rx <= 0 || ry <= 0) return false;
+    const dx = (x - water.x) / rx;
+    const dy = (y - water.y) / ry;
+    return dx * dx + dy * dy <= 1;
+  }
+
+  function findSwimEntry(x, y, dx, dy, waters, lookAhead = 18) {
+    if (![x, y, dx, dy, lookAhead].every(Number.isFinite) || lookAhead < 0) {
+      throw new TypeError('Swim entry movement values must be finite and lookAhead non-negative.');
+    }
+    if (dx === 0 && dy === 0) return null;
+    for (const water of waters || []) {
+      if (isInsideWater(x + dx * lookAhead, y + dy * lookAhead, water)) return water;
+    }
+    return null;
+  }
+
   function normalizeVector(x, y) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) throw new TypeError('Vector values must be finite.');
     const length = Math.hypot(x, y);
@@ -138,5 +162,5 @@
     return { x: x / length, y: y / length };
   }
 
-  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, normalizeVector });
+  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector });
 });
