@@ -35,6 +35,12 @@ jobs:
               assert b"tRNS" in data, f"{name}: transparency missing"
               print(f"OK {name}: {width}x{height}, transparent PNG")
           PY
+      - name: Browser rendering test (Chromium)
+        working-directory: projet-x/web
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node tests/athan-browser.test.cjs
       - name: Check prototype references
         run: |
           grep -q "assets/athan/athan-walk.png" projet-x/web/game.js
