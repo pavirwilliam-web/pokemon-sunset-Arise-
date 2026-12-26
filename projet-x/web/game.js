@@ -248,5 +248,24 @@ function render(){
   const names={clear:'Dégagé',rain:'Pluie',fog:'Brouillard',snow:'Neige',storm:'Orage'};
   environmentLabel.textContent=clock+' · '+day.period+' · '+names[weather.type];
 }
+
+if(new URLSearchParams(window.location.search).get('e2e')==='1'){
+  Object.defineProperty(window,'__PROJET_X_E2E__',{value:Object.freeze({
+    snapshot:()=>({x:player.x,y:player.y,mode:player.traversal.mode,elevation:player.traversal.elevation,energy:player.energy,elapsedSeconds,paused}),
+    setPosition:(x,y)=>{
+      if(!Number.isFinite(x)||!Number.isFinite(y))throw new TypeError('E2E coordinates must be finite.');
+      player.x=x;player.y=y;player.traversal.mode=traversal.MODES.WALK;player.traversal.elevation=0;
+      delete player.traversal.activePassage;delete player.traversal.narrowRadius;delete player.traversal.activeClimb;delete player.traversal.flightTarget;
+      stopDash();
+    },
+    setInput:(x,y)=>{input.x=x;input.y=y},
+    step:(seconds)=>{
+      if(!Number.isFinite(seconds)||seconds<0||seconds>10)throw new RangeError('E2E step must be between 0 and 10 seconds.');
+      const count=Math.max(1,Math.ceil(seconds/.04)),dt=seconds/count;
+      for(let i=0;i<count;i++){if(!paused)update(dt)}
+      last=performance.now();render();
+    }
+  }),configurable:false});
+}
 function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;if(!paused)update(dt);render();requestAnimationFrame(frame)}requestAnimationFrame(frame);
 })();
