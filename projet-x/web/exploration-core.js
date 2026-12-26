@@ -184,6 +184,15 @@
       y - radius >= platform.y && y + radius <= platform.y + platform.height;
   }
 
+  function overlapsPlatform(x, y, platform, radius = 0) {
+    if (![x, y, radius, platform?.x, platform?.y, platform?.width, platform?.height].every(Number.isFinite) || radius < 0 || platform.width <= 0 || platform.height <= 0) {
+      throw new TypeError('Platform bounds and collision radius must be valid.');
+    }
+    const nearestX = Math.max(platform.x, Math.min(x, platform.x + platform.width));
+    const nearestY = Math.max(platform.y, Math.min(y, platform.y + platform.height));
+    return Math.hypot(x - nearestX, y - nearestY) < radius;
+  }
+
   function getShadowProjectionY(mode, elevation, playerY, groundY, offset = 8) {
     if (![elevation, playerY, groundY, offset].every(Number.isFinite) || elevation < 0) {
       throw new TypeError('Shadow projection values must be finite and elevation non-negative.');
@@ -195,10 +204,10 @@
     if (!traversal || !Object.values(MODES).includes(traversal.mode) || !Number.isFinite(traversal.elevation)) {
       throw new TypeError('A valid traversal state is required.');
     }
-    const insidePlatform = (platforms || []).some(platform => isInsidePlatform(x, y, platform, radius));
+    const list = platforms || [];
     if (traversal.mode !== MODES.WALK) return true;
-    if (traversal.elevation > 0.05) return insidePlatform;
-    return !insidePlatform;
+    if (traversal.elevation > 0.05) return list.some(platform => isInsidePlatform(x, y, platform, radius));
+    return !list.some(platform => overlapsPlatform(x, y, platform, radius));
   }
 
   function canLandAt(x, y, obstacles, waters, radius = 10) {
@@ -211,5 +220,5 @@
     return true;
   }
 
-  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector, getFlightElevation, isInsidePlatform, getShadowProjectionY, canWalkOnPlatform, canLandAt });
+  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector, getFlightElevation, isInsidePlatform, overlapsPlatform, getShadowProjectionY, canWalkOnPlatform, canLandAt });
 });
