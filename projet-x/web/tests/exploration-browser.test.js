@@ -58,6 +58,37 @@ afterEach(async () => {
   if (page) await page.close();
 });
 
+
+test('landscape touch controls use an ABXY diamond with separate menu and contextual button', async () => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  const bounds = await page.evaluate(() => {
+    const rect = id => {
+      const { x, y, width, height } = document.querySelector(id).getBoundingClientRect();
+      return { x, y, width, height, cx: x + width / 2, cy: y + height / 2 };
+    };
+    return {
+      y: rect('#attack-right'),
+      x: rect('#attack-left'),
+      b: rect('#dash'),
+      a: rect('#action'),
+      flight: rect('#flight'),
+      menu: rect('#menu')
+    };
+  });
+  assert.ok(bounds.y.cy < bounds.x.cy, 'Y must be above X');
+  assert.ok(bounds.a.cy > bounds.x.cy, 'A must be below X');
+  assert.ok(bounds.x.cx < bounds.b.cx, 'X must be left of B');
+  assert.ok(Math.abs(bounds.y.cx - (bounds.x.cx + bounds.b.cx) / 2) < 2,
+    'Y must be centered over the left/right buttons');
+  assert.ok(bounds.flight.cx < bounds.x.cx, 'the contextual button must sit outside the left side of the diamond');
+  assert.ok(bounds.menu.cy < bounds.y.cy, 'the menu must remain above the face-button cluster');
+  assert.equal(await page.locator('#attack-right').innerText(), 'Y');
+  assert.equal(await page.locator('#attack-left').innerText(), 'X');
+  assert.equal(await page.locator('#dash').innerText(), 'B');
+  assert.equal(await page.locator('#action').innerText(), 'A');
+  assert.equal(await page.locator('#fullscreen').count(), 1);
+});
+
 test('renders the game canvas and French environment HUD', async () => {
   await page.locator('#world').waitFor({ state: 'visible' });
   assert.match(await page.locator('#environment').innerText(), /jour|nuit|matin|soir/);
@@ -100,6 +131,8 @@ test('pause freezes simulation and resume restores it', async () => {
   const during = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
   assert.equal(during.elapsedSeconds, before.elapsedSeconds);
   await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#fullscreen').evaluate(element => element === document.activeElement), true);
+  await page.keyboard.press('Shift+Tab');
   assert.equal(await page.locator('#resume').evaluate(element => element === document.activeElement), true);
   await page.locator('#resume').click();
   await page.evaluate(() => window.__PROJET_X_E2E__.step(0.5));
