@@ -101,7 +101,7 @@ test('rejects invalid water geometry', () => {
 
 
 test('game loop can enter a climb route from walking mode', () => {
-  assert.match(gameSource, /mode===traversal\.MODES\.WALK\|\|player\.traversal\.mode===traversal\.MODES\.CLIMB\)updateClimbing\(x,y\)/);
+  assert.match(gameSource, /function activateContextAction\(\)[\s\S]*?player\.traversal\.mode=traversal\.MODES\.CLIMB/);
 });
 
 test('traversal entry does not cancel an active dash and dash overrides swim speed', () => {
