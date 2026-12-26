@@ -232,14 +232,18 @@
     }
     const list = platforms || [];
     if (traversal.mode === MODES.CLIMB || traversal.mode === MODES.NARROW || traversal.mode === MODES.SWIM) return true;
+    // Platform bounds are authored and rendered in surface (screen-world) coordinates.
+    // The player position is stored on the ground plane, so project it to the
+    // current elevation before testing any platform footprint.
+    const surfaceY = getScreenY(y, traversal.elevation, traversal.verticalPixelsPerLevel ?? 32);
     if (traversal.mode === MODES.WALK) {
       if (traversal.elevation <= 0.05) {
-        return !list.some(platform => overlapsPlatform(x, y, platform, radius));
+        return !list.some(platform => overlapsPlatform(x, surfaceY, platform, radius));
       }
-      return Boolean(findPlatformAt(x, y, list, radius, traversal.elevation));
+      return Boolean(findPlatformAt(x, surfaceY, list, radius, traversal.elevation));
     }
     if (traversal.mode === MODES.FLY || traversal.mode === MODES.GLIDE) {
-      return !list.some(platform => overlapsPlatform(x, y, platform, radius) &&
+      return !list.some(platform => overlapsPlatform(x, surfaceY, platform, radius) &&
         traversal.elevation < (platform.elevation ?? 0) - 0.05);
     }
     return true;
