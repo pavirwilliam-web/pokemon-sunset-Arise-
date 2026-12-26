@@ -46,6 +46,7 @@ function updateNarrowPassage(dx,dy){
     }
     return;
   }
+  if(player.traversal.mode!==traversal.MODES.WALK)return;
   const candidate=traversal.findNarrowPassageEntry(player.x,player.y,dx,dy,narrowPassages);
   if(candidate){
     player.traversal.mode=traversal.MODES.NARROW;
