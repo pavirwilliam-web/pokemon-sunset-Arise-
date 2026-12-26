@@ -48,6 +48,7 @@ function releaseStick(){joyPointer=null;input.x=input.y=0;knob.style.transform='
 function releaseAllInput(){releaseStick();for(const key of Object.keys(keys))keys[key]=false}
 function togglePause(force){paused=typeof force==='boolean'?force:!paused;if(paused)releaseAllInput();pauseMenu.hidden=!paused;menuBtn.setAttribute('aria-label',paused?'Fermer le menu pause':'Mettre le jeu en pause');if(paused)resumeBtn.focus();else{last=performance.now();menuBtn.focus()}}
 menuBtn.addEventListener('click',()=>togglePause());resumeBtn.addEventListener('click',()=>togglePause(false));
+pauseMenu.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();resumeBtn.focus()}});
 zone.addEventListener('pointerdown',e=>{if(joyPointer!==null)return;e.preventDefault();joyPointer=e.pointerId;zone.setPointerCapture(e.pointerId);placeStick(e.clientX,e.clientY);moveStick(e)});
 zone.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)moveStick(e)});
 zone.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)releaseStick()});
