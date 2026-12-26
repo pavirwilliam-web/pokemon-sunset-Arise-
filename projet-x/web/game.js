@@ -18,8 +18,27 @@ const rocks=[[240,450],[700,500],[990,250],[1120,440],[1430,550],[1900,700],[280
 let joyPointer=null,joyCenter={x:0,y:0},dashTimer=0,sprinting=false,last=performance.now(),elapsedSeconds=0;
 const weatherSequence=['clear','rain','fog','snow','storm'];
 const weatherParticles=Array.from({length:90},(_,i)=>({x:(i*137.5)%1200,y:(i*83.7)%900,seed:i}));
-function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
-addEventListener('resize',resize);resize();
+const gameRoot=document.querySelector('#game');
+let viewport={width:1,height:1,dpr:1};
+function resize(){
+  const rect=gameRoot.getBoundingClientRect();
+  const width=Math.max(1,rect.width||document.documentElement.clientWidth||window.innerWidth||1);
+  const height=Math.max(1,rect.height||document.documentElement.clientHeight||window.innerHeight||1);
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const pixelWidth=Math.max(1,Math.round(width*dpr));
+  const pixelHeight=Math.max(1,Math.round(height*dpr));
+  if(canvas.width!==pixelWidth)canvas.width=pixelWidth;
+  if(canvas.height!==pixelHeight)canvas.height=pixelHeight;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  viewport={width,height,dpr};
+}
+function scheduleResize(){requestAnimationFrame(resize)}
+if('ResizeObserver' in window){const gameResizeObserver=new ResizeObserver(scheduleResize);gameResizeObserver.observe(gameRoot)}
+window.addEventListener('resize',scheduleResize,{passive:true});
+window.addEventListener('orientationchange',()=>{scheduleResize();setTimeout(scheduleResize,120);setTimeout(scheduleResize,350)},{passive:true});
+window.addEventListener('pageshow',scheduleResize,{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',scheduleResize,{passive:true});
+resize();
 function message(t){status.textContent=t}
 function stopDash(){sprinting=false;dashTimer=0;dashBtn.classList.remove('active')}
 function placeStick(x,y){const r=zone.getBoundingClientRect();const px=clamp(x-r.left,55,r.width-55),py=clamp(y-r.top,55,r.height-55);stick.style.left=px+'px';stick.style.top=py+'px';stick.classList.add('visible');joyCenter={x:r.left+px,y:r.top+py}}
@@ -169,7 +188,7 @@ function update(dt){
   if(player.traversal.mode===traversal.MODES.CLIMB)finishClimbing();
   finishSwimming();
   updateFlight(dt);
-  const tx=clamp(player.x-innerWidth/2,0,world.w-innerWidth),ty=clamp(player.y-innerHeight/2,0,world.h-innerHeight);
+  const tx=clamp(player.x-viewport.width/2,0,world.w-viewport.width),ty=clamp(player.y-viewport.height/2,0,world.h-viewport.height);
   camera.x+=(tx-camera.x)*Math.min(1,dt*9);camera.y+=(ty-camera.y)*Math.min(1,dt*9);
 }
 function drawClimbRoute(r){ctx.fillStyle='#59634e';ctx.fillRect(r.center-r.width/2-10,r.end,r.width+20,r.start-r.end);ctx.fillStyle='#9b9b82';ctx.fillRect(r.center-r.width/2,r.end,r.width,r.start-r.end);ctx.strokeStyle='#6e725e';ctx.lineWidth=5;for(let y=r.end+12;y<r.start;y+=24){ctx.beginPath();ctx.moveTo(r.center-r.width/2,y);ctx.lineTo(r.center+r.width/2,y);ctx.stroke()}ctx.fillStyle='#d6c99c';ctx.fillRect(r.center-r.width/2-15,r.end-8,r.width+30,9);ctx.fillStyle='#52614b';ctx.fillRect(r.center-r.width/2-15,r.start,r.width+30,10)}
@@ -181,7 +200,7 @@ function drawRock(o){ctx.fillStyle='#58635d';ctx.beginPath();ctx.moveTo(o.x-o.r,
 function facingRow(){if(Math.abs(player.dy)>Math.abs(player.dx))return player.dy>=0?0:3;return player.dx<0?1:2}
 function drawPlayer(){const x=player.x,y=player.y,screenY=traversal.getScreenY(y,player.traversal.elevation,player.traversal.verticalPixelsPerLevel);ctx.fillStyle='#24372a66';ctx.beginPath();ctx.ellipse(x,y+8,13,6,0,0,Math.PI*2);ctx.fill();const sprite=sprinting&&runSprite.complete&&runSprite.naturalWidth?runSprite:walkSprite;if(sprite.complete&&sprite.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,(player.moving?player.frame:0)*32,facingRow()*48,32,48,x-24,screenY-62,48,72)}else{ctx.fillStyle='#293b88';ctx.fillRect(x-7,screenY-11,14,18);ctx.fillStyle='#e7cda1';ctx.fillRect(x-5,screenY-19,10,9);ctx.fillStyle='#18251b';ctx.fillRect(x-7,screenY-19,14,3)}if(sprinting){const p=player.energy/100;ctx.lineWidth=4;ctx.strokeStyle='#263b2b';ctx.beginPath();ctx.arc(x+29,screenY-48,8,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#58d46b';ctx.beginPath();ctx.arc(x+29,screenY-48,8,-Math.PI/2,-Math.PI/2+Math.PI*2*p);ctx.stroke()}}
 function drawWeatherOverlay(weather){
-  const w=innerWidth,h=innerHeight;
+  const w=viewport.width,h=viewport.height;
   if(weather==='fog'){ctx.fillStyle='rgba(205,215,202,.22)';ctx.fillRect(0,0,w,h)}
   if(weather==='rain'||weather==='storm'){
     ctx.strokeStyle=weather==='storm'?'rgba(190,215,230,.42)':'rgba(190,220,235,.32)';ctx.lineWidth=1.2;
@@ -195,14 +214,14 @@ function drawWeatherOverlay(weather){
   if(weather==='storm'&&Math.floor(elapsedSeconds*2)%19===0){ctx.fillStyle='rgba(230,240,255,.12)';ctx.fillRect(0,0,w,h)}
 }
 function render(){
-  ctx.clearRect(0,0,innerWidth,innerHeight);ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));
+  ctx.clearRect(0,0,viewport.width,viewport.height);ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));
   ground();ponds.forEach(drawPond);narrowPassages.forEach(drawNarrowPassage);climbRoutes.forEach(drawClimbRoute);
   const items=[...trees.map(o=>({y:o.y+22,fn:()=>drawTree(o)})),...rocks.map(o=>({y:o.y+o.r,fn:()=>drawRock(o)})),{y:player.y+8,fn:drawPlayer}];
   items.sort((a,b)=>a.y-b.y).forEach(o=>o.fn());ctx.restore();
   const day=window.ExplorationEnvironment.getDayCycle(elapsedSeconds);
   const weather=window.ExplorationEnvironment.getWeather(elapsedSeconds,180,weatherSequence);
   const nightAlpha=(1-day.daylight)*.48;
-  if(nightAlpha>.01){ctx.fillStyle='rgba(13,24,58,'+nightAlpha.toFixed(3)+')';ctx.fillRect(0,0,innerWidth,innerHeight)}
+  if(nightAlpha>.01){ctx.fillStyle='rgba(13,24,58,'+nightAlpha.toFixed(3)+')';ctx.fillRect(0,0,viewport.width,viewport.height)}
   drawWeatherOverlay(weather.type);
   const clock=String(day.hour).padStart(2,'0')+':'+String(day.minute).padStart(2,'0');
   const names={clear:'Dégagé',rain:'Pluie',fog:'Brouillard',snow:'Neige',storm:'Orage'};
