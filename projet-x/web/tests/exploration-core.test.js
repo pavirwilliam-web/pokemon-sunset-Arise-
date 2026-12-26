@@ -161,6 +161,11 @@ test('game integrates flight controls, environment cycles and screen-space effec
 
 
 
+test('storm lightning is a brief pulse rather than a sustained half-second flash', () => {
+  assert.match(gameSource, /const lightningPhase=elapsedSeconds%9\.5/);
+  assert.match(gameSource, /weather==='storm'&&lightningPhase<0\.08/);
+});
+
 test('loads the environment module before game.js so the renderer can start', () => {
   const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
   const coreScript = html.indexOf('src="exploration-core.js"');
