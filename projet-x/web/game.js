@@ -249,7 +249,7 @@ function render(){
   environmentLabel.textContent=clock+' · '+day.period+' · '+names[weather.type];
 }
 
-if(new URLSearchParams(window.location.search).get('e2e')==='1'){
+if(new URLSearchParams(window.location.search).get('e2e')==='1'&&['localhost','127.0.0.1'].includes(window.location.hostname)){
   Object.defineProperty(window,'__PROJET_X_E2E__',{value:Object.freeze({
     snapshot:()=>({x:player.x,y:player.y,mode:player.traversal.mode,elevation:player.traversal.elevation,energy:player.energy,elapsedSeconds,paused}),
     setPosition:(x,y)=>{
