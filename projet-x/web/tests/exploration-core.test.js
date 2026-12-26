@@ -208,3 +208,35 @@ test('keeps elevated walking inside a real upper platform and blocks its edges',
   assert.ok(gameSource.includes("const elevatedWalking=player.traversal.mode===traversal.MODES.WALK&&player.traversal.elevation>0.05"));
   assert.ok(gameSource.includes("traversal.isInsidePlatform(x,y,p,player.r)"));
 });
+
+
+test('simulates climb exit, elevated platform walking, glide, water and obstacle height transitions', () => {
+  const route = { axis: 'vertical', start: 690, end: 470, center: 1260, width: 38, entryTolerance: 20, startElevation: 0, endElevation: 3 };
+  const platform = { x: 1130, y: 350, width: 260, height: 140, elevation: 3 };
+  const pond = { x: 1260, y: 410, rx: 55, ry: 30 };
+  const tree = { x: 1260, y: 410, r: 24, baseElevation: 0, height: 2 };
+  const state = core.createTraversalState();
+
+  assert.equal(core.findClimbEntry(1260, 690, 0, -1, [route]), route);
+  state.mode = core.MODES.CLIMB;
+  for (let y = 690; y >= 470; y -= 10) {
+    assert.deepEqual(core.constrainClimbMovement(1280, y, route), { x: 1260, y });
+    state.elevation = core.getClimbElevation(1260, y, route);
+  }
+  assert.equal(core.isPastClimbExit(1260, 470, route), true);
+  state.elevation = route.endElevation;
+  state.mode = core.MODES.WALK;
+  assert.equal(state.elevation, 3);
+  assert.equal(core.isInsidePlatform(1260, 470, platform, 10), true);
+  assert.equal(core.isInsidePlatform(1260, 495, platform, 10), false);
+
+  assert.equal(core.obstacleBlocksTraversal(state, tree), false);
+  assert.equal(core.canLandAt(1260, 410, [tree], [pond], 10), false);
+  assert.equal(core.canLandAt(1260, 470, [], [], 10), true);
+
+  state.mode = core.MODES.GLIDE;
+  for (let i = 0; i < 20; i++) state.elevation = core.getFlightElevation(state.elevation, 0, 0.2, 0.8);
+  assert.equal(state.elevation, 0);
+  assert.equal(core.obstacleBlocksTraversal(state, tree), true);
+  assert.equal(core.findSwimEntry(1260, 470, 0, -1, [pond]), pond);
+});
