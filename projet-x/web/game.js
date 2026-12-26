@@ -5,7 +5,7 @@ const traversal=window.ExplorationCore;
 if(!traversal)throw new Error('ExplorationCore must load before game.js.');
 const status=document.querySelector('#status'),zone=document.querySelector('#touch-left');
 const stick=document.querySelector('#joystick'),knob=document.querySelector('#knob');
-const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('#action'),flightBtn=document.querySelector('#flight'),menuBtn=document.querySelector('#menu'),pauseMenu=document.querySelector('#pause-menu'),resumeBtn=document.querySelector('#resume'),environmentLabel=document.querySelector('#environment');
+const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('#action'),attackLeftBtn=document.querySelector('#attack-left'),attackRightBtn=document.querySelector('#attack-right'),flightBtn=document.querySelector('#flight'),menuBtn=document.querySelector('#menu'),pauseMenu=document.querySelector('#pause-menu'),resumeBtn=document.querySelector('#resume'),fullscreenBtn=document.querySelector('#fullscreen'),environmentLabel=document.querySelector('#environment');
 const world={w:2200,h:1500},player={x:1100,y:750,r:10,dx:0,dy:1,energy:100,frame:0,animTime:0,moving:false,traversal:traversal.createTraversalState()};
 const camera={x:0,y:0},input={x:0,y:0},keys={};
 const narrowPassages=[{id:'Faille étroite',axis:'horizontal',start:1450,end:1770,center:950,width:34,entryTolerance:16,normalRadius:10,narrowRadius:4}];
@@ -48,6 +48,31 @@ function releaseStick(){joyPointer=null;input.x=input.y=0;knob.style.transform='
 function releaseAllInput(){releaseStick();for(const key of Object.keys(keys))keys[key]=false}
 function togglePause(force){paused=typeof force==='boolean'?force:!paused;if(paused)releaseAllInput();pauseMenu.hidden=!paused;menuBtn.setAttribute('aria-label',paused?'Fermer le menu pause':'Mettre le jeu en pause');if(paused)resumeBtn.focus();else{last=performance.now();menuBtn.focus()}}
 menuBtn.addEventListener('click',()=>togglePause());resumeBtn.addEventListener('click',()=>togglePause(false));
+function syncFullscreenButton(){
+  const active=Boolean(document.fullscreenElement);
+  fullscreenBtn.textContent=active?'QUITTER LE PLEIN ÉCRAN':'PLEIN ÉCRAN';
+  fullscreenBtn.setAttribute('aria-pressed',String(active));
+}
+async function toggleFullscreen(){
+  if(document.fullscreenElement){
+    try{await document.exitFullscreen()}catch{message('Impossible de quitter le plein écran depuis ce navigateur.')}
+    return;
+  }
+  if(typeof gameRoot.requestFullscreen==='function'){
+    try{
+      await gameRoot.requestFullscreen({navigationUI:'hide'});
+      if(screen.orientation&&typeof screen.orientation.lock==='function'){
+        try{await screen.orientation.lock('landscape')}catch{}
+      }
+    }catch{message('Le plein écran n’a pas pu être activé. Essaie depuis le navigateur principal.')}
+    return;
+  }
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+  message(standalone?'Projet X est déjà lancé en mode application.':'Sur iPhone : ouvre Partager dans Safari puis Ajouter à l’écran d’accueil pour jouer sans les barres du navigateur.');
+}
+fullscreenBtn.addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',syncFullscreenButton);
+syncFullscreenButton();
 pauseMenu.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();resumeBtn.focus()}});
 zone.addEventListener('pointerdown',e=>{if(joyPointer!==null)return;e.preventDefault();joyPointer=e.pointerId;zone.setPointerCapture(e.pointerId);placeStick(e.clientX,e.clientY);moveStick(e)});
 zone.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)moveStick(e)});
@@ -87,6 +112,9 @@ flightBtn.addEventListener('pointerdown',e=>{e.preventDefault();flight()});
 
 function action(){let best=null,dist=68;const all=[...trees,...rocks,...ponds.map((p,i)=>({...p,id:'Plan d’eau '+(i+1),water:true}))];for(const o of all){const d=o.water?Math.max(0,Math.hypot((player.x-o.x)/o.rx,(player.y-o.y)/o.ry)-.72)*75:Math.hypot(player.x-o.x,player.y-o.y);if(d<dist){dist=d;best=o}}message(best?best.id+(best.water?' : l’eau bloque le passage.':' : obstacle solide.'):'Rien à proximité pour interagir.')}
 actionBtn.addEventListener('pointerdown',e=>{e.preventDefault();action()});
+function attack(hand){message('Attaque de la main '+hand+' : commande prête, système de combat à intégrer séparément.')}
+attackLeftBtn.addEventListener('pointerdown',e=>{e.preventDefault();attack('gauche')});
+attackRightBtn.addEventListener('pointerdown',e=>{e.preventDefault();attack('droite')});
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape'&&!e.repeat){togglePause();return}if(paused)return;keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if((k==='e'||k===' ')&&!e.repeat)action();if(k==='shift'&&!e.repeat)dash();if(k==='f'&&!e.repeat)flight()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key.toLowerCase()==='shift')stopDash()});
 function blocked(x,y,ignoreWater=false){const r=traversal.getEffectiveCollisionRadius(player.traversal,player.r);if(x<r||y<r||x>world.w-r||y>world.h-r)return true;for(const t of trees)if(Math.hypot(x-t.x,y-(t.y+10))<r+9&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:2}))return true;for(const o of rocks)if(Math.hypot(x-o.x,y-o.y)<r+o.r*.78&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:1}))return true;if(!ignoreWater)for(const p of ponds){const a=(x-p.x)/(p.rx-r),b=(y-p.y)/(p.ry-r);if(a*a+b*b<1)return true}return false}
