@@ -218,7 +218,33 @@ function drawPond(p){ctx.fillStyle='#52794a';ctx.beginPath();ctx.ellipse(p.x,p.y
 function drawTree(t){ctx.fillStyle='#604b31';ctx.fillRect(t.x-6,t.y+3,12,23);ctx.fillStyle='#315c35';ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4a7b40';ctx.beginPath();ctx.arc(t.x-10,t.y-8,t.r*.68,0,Math.PI*2);ctx.fill();ctx.fillStyle='#65934b';ctx.beginPath();ctx.arc(t.x+11,t.y-10,t.r*.52,0,Math.PI*2);ctx.fill()}
 function drawRock(o){ctx.fillStyle='#58635d';ctx.beginPath();ctx.moveTo(o.x-o.r,o.y+o.r*.3);ctx.lineTo(o.x-o.r*.6,o.y-o.r*.65);ctx.lineTo(o.x+o.r*.2,o.y-o.r);ctx.lineTo(o.x+o.r,o.y-o.r*.15);ctx.lineTo(o.x+o.r*.65,o.y+o.r*.65);ctx.closePath();ctx.fill();ctx.fillStyle='#89938a';ctx.beginPath();ctx.moveTo(o.x-o.r*.55,o.y-o.r*.55);ctx.lineTo(o.x+o.r*.2,o.y-o.r);ctx.lineTo(o.x+o.r*.2,o.y);ctx.closePath();ctx.fill()}
 function facingRow(){if(Math.abs(player.dy)>Math.abs(player.dx))return player.dy>=0?0:3;return player.dx<0?1:2}
-function drawPlayer(){const x=player.x,y=player.y,screenY=traversal.getScreenY(y,player.traversal.elevation,player.traversal.verticalPixelsPerLevel);ctx.fillStyle='#24372a66';ctx.beginPath();ctx.ellipse(x,screenY+8,13,6,0,0,Math.PI*2);ctx.fill();const sprite=sprinting&&runSprite.complete&&runSprite.naturalWidth?runSprite:walkSprite;if(sprite.complete&&sprite.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,(player.moving?player.frame:0)*32,facingRow()*48,32,48,x-24,screenY-62,48,72)}else{ctx.fillStyle='#293b88';ctx.fillRect(x-7,screenY-11,14,18);ctx.fillStyle='#e7cda1';ctx.fillRect(x-5,screenY-19,10,9);ctx.fillStyle='#18251b';ctx.fillRect(x-7,screenY-19,14,3)}if(sprinting){const p=player.energy/100;ctx.lineWidth=4;ctx.strokeStyle='#263b2b';ctx.beginPath();ctx.arc(x+29,screenY-48,8,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#58d46b';ctx.beginPath();ctx.arc(x+29,screenY-48,8,-Math.PI/2,-Math.PI/2+Math.PI*2*p);ctx.stroke()}}
+function getPlayerRenderProjection(){
+  const groundY=player.y,elevation=player.traversal.elevation;
+  const playerY=traversal.getScreenY(groundY,elevation,player.traversal.verticalPixelsPerLevel);
+  const heightRatio=clamp(elevation/3,0,1);
+  return {groundY,playerY,shadowY:groundY+8,shadowScale:1-heightRatio*.22,shadowAlpha:.42-heightRatio*.2};
+}
+function drawPlayer(){
+  const x=player.x,{playerY,shadowY,shadowScale,shadowAlpha}=getPlayerRenderProjection();
+  ctx.fillStyle='rgba(36,55,42,'+shadowAlpha.toFixed(3)+')';
+  ctx.beginPath();
+  ctx.ellipse(x,shadowY,13*shadowScale,6*shadowScale,0,0,Math.PI*2);
+  ctx.fill();
+  const sprite=sprinting&&runSprite.complete&&runSprite.naturalWidth?runSprite:walkSprite;
+  if(sprite.complete&&sprite.naturalWidth){
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(sprite,(player.moving?player.frame:0)*32,facingRow()*48,32,48,x-24,playerY-62,48,72);
+  }else{
+    ctx.fillStyle='#293b88';ctx.fillRect(x-7,playerY-11,14,18);
+    ctx.fillStyle='#e7cda1';ctx.fillRect(x-5,playerY-19,10,9);
+    ctx.fillStyle='#18251b';ctx.fillRect(x-7,playerY-19,14,3);
+  }
+  if(sprinting){
+    const p=player.energy/100;
+    ctx.lineWidth=4;ctx.strokeStyle='#263b2b';ctx.beginPath();ctx.arc(x+29,playerY-48,8,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle='#58d46b';ctx.beginPath();ctx.arc(x+29,playerY-48,8,-Math.PI/2,-Math.PI/2+Math.PI*2*p);ctx.stroke();
+  }
+}
 function drawWeatherOverlay(weather){
   const w=viewport.width,h=viewport.height;
   if(weather==='fog'){ctx.fillStyle='rgba(205,215,202,.22)';ctx.fillRect(0,0,w,h)}
@@ -251,7 +277,7 @@ function render(){
 
 if(new URLSearchParams(window.location.search).get('e2e')==='1'&&['localhost','127.0.0.1'].includes(window.location.hostname)){
   Object.defineProperty(window,'__PROJET_X_E2E__',{value:Object.freeze({
-    snapshot:()=>({x:player.x,y:player.y,mode:player.traversal.mode,elevation:player.traversal.elevation,energy:player.energy,elapsedSeconds,paused}),
+    snapshot:()=>{const projection=getPlayerRenderProjection();return {x:player.x,y:player.y,mode:player.traversal.mode,elevation:player.traversal.elevation,energy:player.energy,elapsedSeconds,paused,playerScreenY:projection.playerY,shadowScreenY:projection.shadowY}},
     setPosition:(x,y)=>{
       if(!Number.isFinite(x)||!Number.isFinite(y))throw new TypeError('E2E coordinates must be finite.');
       player.x=x;player.y=y;player.traversal.mode=traversal.MODES.WALK;player.traversal.elevation=0;
