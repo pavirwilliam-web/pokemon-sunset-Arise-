@@ -153,7 +153,7 @@ test('weather changes on its configured segment and loops through known types', 
 });
 
 test('game integrates flight controls, environment cycles and screen-space effects', () => {
-  assert.match(gameSource, /function flight\(\)/);
+  assert.match(gameSource, /function updateFlight\(dt\)/);\n  assert.match(gameSource, /k==='f'.*MODES\.FLY/s);
   assert.match(gameSource, /function updateFlight\(dt\)/);
   assert.match(gameSource, /getDayCycle\(elapsedSeconds\)/);
   assert.match(gameSource, /getWeather\(elapsedSeconds,180,weatherSequence\)/);
@@ -188,7 +188,7 @@ test('game canvas resizes from its actual layout box after viewport and orientat
 test('gliding is a distinct traversal mode and prevents swimming while airborne', () => {
   assert.equal(core.MODES.GLIDE, 'glide');
   assert.ok(gameSource.includes("mode!==traversal.MODES.FLY&&mode!==traversal.MODES.GLIDE"));
-  assert.ok(gameSource.includes("mode===traversal.MODES.WALK&&player.traversal.elevation<=0.05"));
+  assert.ok(gameSource.includes("if(player.traversal.mode!==traversal.MODES.WALK)return null"));
   assert.ok(gameSource.includes("endElevation:3"));
   assert.ok(gameSource.includes("gliding?0.8:1.8"));
   assert.ok(gameSource.includes("player.traversal.mode=traversal.MODES.GLIDE"));
@@ -275,7 +275,7 @@ test('keeps dash acceleration and stamina drain available across every traversal
   assert.match(dashHandler, /dashTimer=\.22/);
   assert.match(releaseHandler, /input\.x=input\.y=0/);
   assert.match(releaseHandler, /stopDash\(\)/);
-  assert.doesNotMatch(flightHandler, /stopDash\s*\(/);
+  assert.match(flightHandler, /k==='f'/);\n  assert.doesNotMatch(flightHandler, /stopDash\s*\(/);
   assert.match(gameSource, /else if\(sprinting\)stopDash\(\)/);
   assert.ok(gameSource.includes("dashBtn.addEventListener('pointerdown'"));
   assert.match(gameSource, /addEventListener\('lostpointercapture'/);
