@@ -168,7 +168,7 @@ function updateNarrowPassage(dx,dy){
   if(active){
     const aligned=traversal.constrainNarrowMovement(player.x,player.y,active);
     player.x=aligned.x;player.y=aligned.y;
-    if(traversal.isPastNarrowPassageExit(player.x,player.y,active)){
+    if(traversal.isPastNarrowPassageExit(player.x,player.y,active,5)){
       player.traversal.mode=traversal.MODES.WALK;
       delete player.traversal.activePassage;delete player.traversal.narrowRadius;
       message('Tu as traversé le passage étroit.');
@@ -205,6 +205,7 @@ function finishClimbing(){
   if(!route)return;
   player.traversal.elevation=traversal.getClimbElevation(player.x,player.y,route);
   if(traversal.isPastClimbExit(player.x,player.y,route)){
+    if(route.axis==='vertical')player.y=route.end;else player.x=route.end;
     player.traversal.elevation=route.endElevation??1;
     player.traversal.mode=traversal.MODES.WALK;
     delete player.traversal.activeClimb;
