@@ -228,7 +228,8 @@ function drawWeatherOverlay(weather){
     ctx.fillStyle='rgba(255,255,255,.78)';
     for(const p of weatherParticles){const x=(p.x-camera.x*.08+Math.sin(elapsedSeconds+p.seed)*12)%w;const y=(p.y+elapsedSeconds*34+p.seed*9)%h;ctx.beginPath();ctx.arc(x,y,1.2+(p.seed%3)*.45,0,Math.PI*2);ctx.fill()}
   }
-  if(weather==='storm'&&Math.floor(elapsedSeconds*2)%19===0){ctx.fillStyle='rgba(230,240,255,.12)';ctx.fillRect(0,0,w,h)}
+  const lightningPhase=elapsedSeconds%9.5;
+  if(weather==='storm'&&lightningPhase<0.08){ctx.fillStyle='rgba(230,240,255,.16)';ctx.fillRect(0,0,w,h)}
 }
 function render(){
   ctx.clearRect(0,0,viewport.width,viewport.height);ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));
