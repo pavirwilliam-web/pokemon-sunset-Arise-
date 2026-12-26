@@ -1,48 +1,44 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17251b;color:#fff;font-family:system-ui,-apple-system,sans-serif;touch-action:none}
-#game{--face-size:58px;--cluster-gap:8px;--cluster-size:190px;position:fixed;inset:0;width:100vw;height:100%;height:100dvh;min-height:100svh;overflow:hidden;background:#17251b}
+#game{--face-size:54px;--cluster-gap:3px;--cluster-size:168px;position:fixed;inset:0;width:100vw;height:100%;height:100dvh;min-height:100svh;overflow:hidden;background:#17251b}
 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated}
-header{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;text-shadow:0 2px 4px #000}
+header{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:14px;right:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none;text-shadow:0 2px 4px #000}
 header strong{font-size:12px;letter-spacing:.15em}
-#readouts{display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:72%}
+#readouts{display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:65%}
 #environment{padding:5px 9px;border:1px solid #ffffff44;border-radius:8px;background:#17251bcf;font-size:10px;text-align:right}
-#status{max-width:65%;padding:7px 10px;border:1px solid #ffffff55;border-radius:8px;background:#17251bd9;font-size:11px;text-align:right}
+#status{max-width:100%;padding:7px 10px;border:1px solid #ffffff55;border-radius:8px;background:#17251bd9;font-size:11px;text-align:right}
 #touch-left{position:absolute;left:0;top:0;bottom:0;width:56%;touch-action:none}
 #joystick{display:none;position:absolute;width:104px;height:104px;border:2px solid #f4f0d999;border-radius:50%;background:#18291d99;transform:translate(-50%,-50%);pointer-events:none;place-items:center}
 #joystick.visible{display:grid}
 #joystick:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#fff}
 #knob{width:42px;height:42px;border-radius:50%;background:#eee9d5e8;border:2px solid #40583a;box-shadow:0 3px 8px #0008}
-
-/* Losange ABXY : Y en haut, X à gauche, B à droite, A en bas. */
-#buttons{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom) + 28px);width:var(--cluster-size);height:var(--cluster-size);display:grid;grid-template-columns:repeat(3,var(--face-size));grid-template-rows:repeat(3,var(--face-size));gap:var(--cluster-gap);align-items:center;justify-items:center}
-button{width:var(--face-size);height:var(--face-size);padding:0;border:2px solid #f1edcf;border-radius:50%;color:#fff;font-family:inherit;font-weight:900;font-size:13px;box-shadow:0 4px 0 #101a12,0 6px 12px #0007;touch-action:none}
+button{width:var(--face-size);height:var(--face-size);min-width:var(--face-size);min-height:var(--face-size);padding:0;border:2px solid #f1edcf;border-radius:50%;color:#fff;font-family:inherit;font-weight:900;font-size:13px;box-shadow:0 4px 0 #101a12,0 6px 12px #0007;touch-action:none}
 button:active,button.active{transform:translateY(3px);box-shadow:0 1px 0 #101a12,0 3px 6px #0007}
+#buttons{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 24px);width:var(--cluster-size);height:var(--cluster-size);display:grid;grid-template-columns:repeat(3,var(--face-size));grid-template-rows:repeat(3,var(--face-size));gap:var(--cluster-gap);align-items:center;justify-items:center}
 #attack-right{grid-column:2;grid-row:1;background:#536f9b}
 #attack-left{grid-column:1;grid-row:2;background:#a66b2d}
-#dash{grid-column:3;grid-row:2;width:66px;height:66px;background:#597b3e;font-size:15px}
-#action{grid-column:2;grid-row:3;background:#9b7440;font-size:23px}
-#flight{position:absolute;right:calc(20px + var(--cluster-size) + 12px);bottom:calc(env(safe-area-inset-bottom) + 96px);width:58px;height:58px;background:#477f91;font-size:11px}
-#menu{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:20px;width:58px;height:58px;background:#526b83;font-size:10px;letter-spacing:.02em}
-#hint{position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom) + 7px);font-size:9px;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none}
+#dash{grid-column:3;grid-row:2;background:#597b3e}
+#action{grid-column:2;grid-row:3;background:#9b7440;font-size:20px}
+#context-action{position:absolute;right:calc(18px + var(--cluster-size) + 12px);bottom:calc(env(safe-area-inset-bottom) + 78px);background:#477f91;font-size:10px}
+#context-action[hidden]{display:none}
+#menu{position:absolute;top:calc(env(safe-area-inset-top) + 88px);right:18px;background:#526b83;font-size:9px;letter-spacing:0}
+#hint{position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom) + 5px);font-size:9px;text-shadow:0 1px 3px #000;opacity:.85;pointer-events:none}
 @media(max-width:380px){
-  #game{--face-size:52px;--cluster-gap:7px;--cluster-size:170px}
+  #game{--face-size:48px;--cluster-gap:3px;--cluster-size:150px}
   #buttons{right:12px;bottom:calc(env(safe-area-inset-bottom) + 20px)}
-  #dash{width:58px;height:58px}
-  #action,#attack-left,#attack-right{width:52px;height:52px}
-  #flight{right:calc(12px + var(--cluster-size) + 8px);bottom:calc(env(safe-area-inset-bottom) + 84px);width:52px;height:52px}
-  #menu{right:12px;width:52px;height:52px}
-  #readouts{max-width:68%}
+  #context-action{right:calc(12px + var(--cluster-size) + 8px);bottom:calc(env(safe-area-inset-bottom) + 68px)}
+  #menu{right:12px;top:calc(env(safe-area-inset-top) + 88px)}
+  #readouts{max-width:62%}
   #environment{font-size:9px}
 }
 @media(min-width:700px){
   #buttons{right:32px;bottom:28px}
-  #flight{right:calc(32px + var(--cluster-size) + 12px);bottom:96px}
-  #menu{right:32px}
+  #context-action{right:calc(32px + var(--cluster-size) + 12px);bottom:82px}
+  #menu{right:32px;top:88px}
   #hint{bottom:8px}
   #joystick{width:90px;height:90px}
   #knob{width:36px;height:36px}
 }
-
 #pause-menu{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:#08130dcc;backdrop-filter:blur(4px)}
 #pause-menu[hidden]{display:none}
 .pause-panel{width:min(100%,320px);padding:26px 22px;border:2px solid #d9d5b7;border-radius:16px;background:#263d2b;box-shadow:0 12px 40px #0009;text-align:center}
