@@ -148,3 +148,87 @@ Le premier rapport `SCRIPT_RESOURCE_REFERENCES.md` n'est pas exhaustif pour l'in
 - Run 17 : `51848846357`.
 - Artefact : `reminiscencia-audit-report`.
 - Fichiers d'audit : `inventory.json`, `inventory.csv`, `SCRIPT_RESOURCE_REFERENCES.md`, planches visuelles et métadonnées GIF.
+
+
+---
+
+# Passe d'analyse ciblée — interfaces (Pokémon reportés)
+
+## Périmètre de cette passe
+
+Cette passe porte sur les interfaces du joueur et les écrans de navigation/systèmes annexes. **L'analyse détaillée des interfaces Pokémon (icônes Pokémon, équipe, résumé, stockage, Pokédex et écrans de combat Pokémon) est reportée à une étape ultérieure**, conformément à l'ordre demandé. Les fichiers correspondants restent préservés dans l'inventaire global et ne sont ni supprimés ni déclarés inutiles.
+
+Les nombres ci-dessous viennent du CSV de l'archive d'audit. Ils comptent les fichiers présents dans les dossiers ; ils ne signifient pas que chaque image a déjà été inspectée individuellement ou que son usage en jeu est entièrement prouvé.
+
+## Catalogue fonctionnel des interfaces repérées
+
+| Famille | Ressources / chemins connus | Ce que cela semble fournir | État de connaissance |
+|---|---|---|---|
+| Menu principal | `Graphics/Pictures/Main Menu/` (24 fichiers), `CajaMenu.png`, `CajaMenu_EN.png` | Boutons et éléments de navigation du menu principal, avec variantes linguistiques. | Famille identifiée ; composition exacte de chaque bouton à confirmer visuellement. |
+| Pause / menu en jeu | `pause.png`, `pause_alt.png`, flèches et sélecteurs | Bandeau/commande de pause et navigation dans les options en cours de partie. Les deux variantes doivent rester disponibles. | Références de scripts trouvées pour pause et pause_alt. |
+| Fenêtres / cadres | `Graphics/Windowskins/` (117 fichiers) | Cadres de texte, panneaux, choix, fenêtres et variantes de styles inspirées de différentes générations Pokémon. | Présence et dimensions inventoriées ; rendu et compatibilité de chaque skin à comparer. |
+| Dialogue générique | `CajaTexto.png`, `CajaTextoNormal.png`, Windowskins de parole et de choix | Fond/cadre de dialogue et présentation de texte. | Ressources présentes ; association exacte entre scripts et skins à compléter. |
+| Dialogue illustré / portraits | `Graphics/Pictures/Mugshots/` (592 fichiers, sous-dossiers compris) | Portraits de personnages et expressions pour les dialogues/scènes. | Famille repérée ; les portraits eux-mêmes ne sont pas tous à analyser dans cette passe d'interfaces. |
+| Bulles de personnages | `AthanBubbles/`, `AthanExtraBubbles/`, `FuuoBubblesAnim/`, `MahiBubblesAnim/`, `PrimichanBubblesAnim/` | Bulles illustrées et séquences de réactions propres à certains personnages, avec variantes shiny présentes dans certains sous-dossiers. | Familles comptées et repérées ; séquences et conditions d'affichage à vérifier. |
+| Aide / commandes | `HelpUI/` (24 fichiers), `helpbg.png`, `helpadventurebg.png`, `helpArrowKeys.png`, `helpCkey.png`, `helpXkey.png`, `helpZkey.png`, `helpF5key.png` | Écrans d'aide et pictogrammes de touches/commandes. | Références de scripts identifiées pour le fond d'aide et les icônes de touches. |
+| Options | `Opciones/` (2 fichiers), `CajaMejoras.png` / `CajaMejoras_EN.png` | Éléments graphiques de réglages et d'options. | Famille repérée ; liste des paramètres et comportement à documenter depuis les scripts. |
+| Carte consultable | `Mapa/` (14 fichiers), `mapbg.png`, `mapCursor.png`, `mapFly.png`, `mapRegion0.png`, `mapRegion1.png`, `mapPlayer000.png`, `mapPlayer001.png`, `mapHiddenBerth.png`, `mapHiddenFaraday.png` | Écran de carte, curseur, position du joueur, repères de régions, lieux cachés et déplacement rapide. | Références de scripts confirmées pour le curseur et le déplacement rapide ; sous-famille carte inventoriée. |
+| Mini-carte | `minimap_tiles.png`, `mm cursors.png`, `Map_Mouse.png` | Tuiles, curseurs et pointeur pour une mini-carte ou une navigation cartographique. | Rôle plausible par nom et dimensions ; raccord exact à l'écran à confirmer. |
+| Sac / inventaire | `Bolsa/` (10 fichiers), `bagbg1.png`, `bagbg2.png`, `bagbg3.png`, `bagbg5.png`, `bagReg.PNG`, `bagSel.png`, `bagSlider.png` | Fonds du sac, sélection de catégorie/objet et barre de défilement. | Références de scripts trouvées pour bagReg, bagSel et bagSlider. |
+| Boutique | `martScreen.png`, `martSel.png` | Fond de boutique et élément de sélection d'une entrée/option. | Références de scripts trouvées pour les deux ressources. |
+| Aide au voyage / améliorations | `CajaViaje.png`, `CajaViaje_EN.png`, `CajaAyuda.png`, `CajaAyuda_EN.png`, `CajaMejoras.png`, `CajaMejoras_EN.png` | Boutons ou panneaux d'accès à des fonctions de voyage, d'aide et d'amélioration. | Références de scripts repérées ; fonction précise de chaque panneau à confirmer dans son écran complet. |
+| Sauvegarde / chargement | `loadPanels.png`, `loadbg.png` | Panneaux de sauvegarde/chargement et fond associé. | Références de scripts trouvées pour loadPanels. |
+| Nommer / saisie | `namingbg.png`, `naming2bg.png`, `namingTab1.png` à `namingTab3.png`, `namingControls.png`, `namingMode.png`, `namingShadow.png`, `namingStorage.png`, `NamingCursor1.png` à `NamingCursor3.png` | Écran de saisie de nom, onglets, contrôles, curseur et panneaux de stockage. | Plusieurs références de scripts trouvées ; famille fonctionnelle clairement identifiable. |
+| Notifications / objets obtenus | `Object.png`, `ObjectLogro.png`, `ObjectWarning.png`, `reminderbg.png`, `reminderButtons.png`, `reminderSel.png` | Fenêtres d'objet obtenu, récompense/succès, avertissement et rappel. | Ressources présentes ; déclencheurs et textes à vérifier. |
+| Succès | `Logros/` (38 fichiers au total, dont sous-dossier `img/`) | Icônes et éléments visuels des succès/réalisations. | Famille identifiée ; écran complet à reconstituer. |
+| Écran de fin / game over | `gameover.png`, `gameover_alt.png`, `Fin.png`, `hallfamebars.png`, `hallfamebg.png` | Défaite/fin de partie et présentation de résultats ou palmarès. | Ressources repérées ; variante et contexte d'utilisation à confirmer. |
+| Lecteur musical | `jukeboxbg.png` | Fond d'une interface de jukebox/lecteur musical. | Référence de script trouvée ; commandes et contrôles graphiques à inventorier. |
+| Cadeau mystère / échange | `mysteryGiftbg.png`, `tradebg.png` | Fonds pour écran de cadeau mystère et échange. | Présence confirmée ; détails d'écran à reporter à l'analyse de ces systèmes. |
+| Éclosion / évolution | `hatchbg.png`, `evolutionbg.gif`, `evolutionbg_test.png` | Fonds/animation d'éclosion et d'évolution. | Référence de script trouvée pour evolutionbg ; GIF à inspecter en lecture complète avant réutilisation. |
+| Capacités de terrain | `hiddenMovebg.png`, `hiddenMoveStrobes.png` | Panneau et effets d'activation d'une capacité de terrain. | Références de scripts trouvées ; conserver comme interface système. |
+| Efficacité en combat | `EffectivenessCheck/` (10 fichiers), `upEffectiveArrow.gif`, `downEffectiveArrow.gif` | Indicateurs de résultat/efficacité. | Famille repérée ; le système de combat sera traité dans une passe séparée. |
+| Jukebox, gacha et mini-jeux | `Gacha/` (4 fichiers), `Tile Puzzle/` (26 fichiers), `Poffin/` (14 fichiers), `SkillTree/` (9 fichiers) | Interfaces de systèmes secondaires/mini-jeux. | À garder en réserve ; pas de décision d'intégration à ce stade. |
+
+## Windowskins : structure constatée
+
+Les 117 fichiers de `Graphics/Windowskins/` se répartissent entre :
+- 15 skins/fichiers de base ou de style nommés (par exemple `001-Blue01`, `BW`, `BW2`, `DPP`, `HGSS`, `LetsGO`, `ORAS`, `SM`, `XY`, `Window`, `Windowskin`, `Windowskin2`, `SpeechShow`, `SignShow2To`) ;
+- 28 images `choice*` pour les choix et leurs variantes ;
+- 20 images `speech dp*`, 20 images `speech hgss*`, 20 images `speech pl*`, plus des variantes `speech em`, `speech frlg`, `speech rs`, `speech ug*` ;
+- 10 variantes dans `Jess_Letreros/` ;
+- des éléments complémentaires tels que `darkBox`, `empty`, `goldskin` et `signskin`.
+
+Ce décompte décrit les noms et groupes du dossier, pas une certification que tous les fichiers sont interchangeables. Les skins de parole et de choix doivent être comparés par rendu, notamment pour les bordures, coins et marges de découpe.
+
+## Ressources d'écran racine à ne pas perdre
+
+Le dossier `Graphics/Pictures/` contient 322 fichiers directement à sa racine, en plus des sous-dossiers. Il mélange de vraies pièces d'interface et des illustrations de scènes. Les éléments d'interface repérés comprennent notamment :
+- navigation : `arrows.png`, `uparrow.PNG`, `downarrow.png`, `downarrow_alt.png`, `leftarrow.png`, `rightarrow.png`, `rightarrow2.png`, `selarrow.png`, `selarrowwhite.png`, `selarr.png` ;
+- inventaire et objets : `bag*`, `category.png`, `categoryIcon.png`, `item.png`, `mail.png`, `keyitembg.png`, `heartscale.png` ;
+- commandes et navigation : `FastForward*.png`, `help*`, `pause*`, `Map_Mouse.png`, `mm cursors.png` ;
+- fenêtres et retours : `Caja*.png`, `Object*.png`, `Ventanitadescripcion.png`, `ventanitastats.png`, `windowskin.png` ;
+- sauvegarde et saisie : `load*`, `naming*` ;
+- écrans système : `gameover*`, `hallfame*`, `jukeboxbg.png`, `mysteryGiftbg.png`, `reminder*`, `mart*`, `tradebg.png`.
+
+Les autres images racine en 640×480 ou formats proches comprennent de nombreuses illustrations de scénario, overlays, fonds et animations de scène : elles ne doivent pas être classées automatiquement comme éléments d'interface.
+
+## Ressources à conserver sans les analyser maintenant
+
+Pour respecter le périmètre de cette étape, les interfaces exclusivement liées à l'équipe Pokémon, aux fiches/résumés, à la boîte PC, au Pokédex, aux icônes Pokémon et à l'interface de combat Pokémon sont **réservées pour une passe ultérieure**. Elles restent dans la bibliothèque source et seront analysées après validation du catalogue des interfaces générales.
+
+## Limites et niveau de validation
+
+- **Inventaire physique :** les chemins, dimensions et nombres de frames des images sont présents dans le CSV.
+- **Usage confirmé par script :** certaines ressources (pause, aide, sac, carte, boutique, nommage, chargement, évolution, capacités de terrain, game over) sont citées dans `SCRIPT_RESOURCE_REFERENCES.md`.
+- **Usage déduit du nom/dossier :** plusieurs familles (mini-carte, succès, rappels, jukebox, échange, cadeau mystère, fenêtres de voyage) ont une fonction plausible mais demandent confirmation.
+- **Inspection visuelle :** les planches globales de l'archive sont des planches de tri, pas des planches spécifiques à chaque interface ; elles ne suffisent pas à valider chaque écran ou chaque état.
+- **Compatibilité Projet X :** aucune ressource n'est encore déclarée « intégrable telle quelle » avant vérification de la résolution cible, du système d'affichage, des découpes, des états et des textes.
+
+## Ordre de travail retenu
+
+1. Terminer le catalogue des interfaces générales ci-dessus.
+2. Examiner visuellement chaque famille et relier ses images aux classes/scripts qui les affichent.
+3. Documenter les dimensions, états, variantes de langue et dépendances.
+4. Classer chaque ressource : réutilisation directe, adaptation, référence graphique ou réserve.
+5. Définir les écrans manquants de Projet X, dont l'écran Équipement du personnage.
+6. Reprendre ensuite, dans une passe distincte, les interfaces Pokémon.
