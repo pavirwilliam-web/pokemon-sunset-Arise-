@@ -199,8 +199,7 @@ function update(dt){
     const mx=x*speed*dt,my=y*speed*dt;
     const airborne=player.traversal.mode===traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE;
     const swimming=player.traversal.mode===traversal.MODES.SWIM;
-    const elevatedWalking=player.traversal.mode===traversal.MODES.WALK&&player.traversal.elevation>0.05;
-    const canWalkAt=(x,y)=>!elevatedWalking||upperPlatforms.some(p=>traversal.isInsidePlatform(x,y,p,player.r));
+    const canWalkAt=(x,y)=>traversal.canWalkOnPlatform(x,y,player.traversal,upperPlatforms,player.r);
     if(!blocked(player.x+mx,player.y,airborne||swimming)&&canWalkAt(player.x+mx,player.y))player.x+=mx;
     if(!blocked(player.x,player.y+my,airborne||swimming)&&canWalkAt(player.x,player.y+my))player.y+=my;
   }
@@ -221,8 +220,10 @@ function facingRow(){if(Math.abs(player.dy)>Math.abs(player.dx))return player.dy
 function getPlayerRenderProjection(){
   const groundY=player.y,elevation=player.traversal.elevation;
   const playerY=traversal.getScreenY(groundY,elevation,player.traversal.verticalPixelsPerLevel);
-  const heightRatio=clamp(elevation/3,0,1);
-  return {groundY,playerY,shadowY:groundY+8,shadowScale:1-heightRatio*.22,shadowAlpha:.42-heightRatio*.2};
+  const airborne=player.traversal.mode===traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE;
+  const heightRatio=airborne?clamp(elevation/3,0,1):0;
+  const shadowY=traversal.getShadowProjectionY(player.traversal.mode,elevation,playerY,groundY,8);
+  return {groundY,playerY,shadowY,shadowScale:1-heightRatio*.22,shadowAlpha:.42-heightRatio*.2};
 }
 function drawPlayer(){
   const x=player.x,{playerY,shadowY,shadowScale,shadowAlpha}=getPlayerRenderProjection();
