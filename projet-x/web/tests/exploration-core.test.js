@@ -111,3 +111,9 @@ test('traversal entry does not cancel an active dash and dash overrides swim spe
   for (const block of transitionBlocks) assert.doesNotMatch(block, /stopDash\s*\(/);
   assert.match(gameSource, /let speed=player\.traversal\.mode===traversal\.MODES\.SWIM\?105:150;if\(sprinting&&moving&&player\.energy>0\)\{speed=dashTimer>0\?285:220/);
 });
+
+test('narrow passage entry cannot override swimming or climbing', () => {
+  const block = gameSource.match(/function updateNarrowPassage\(dx,dy\)\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(block);
+  assert.match(block, /if\(player\.traversal\.mode!==traversal\.MODES\.WALK\)return;/);
+});
