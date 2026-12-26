@@ -53,3 +53,24 @@ test('detects passage exits and restores normal collision radius', () => {
   assert.equal(core.getEffectiveCollisionRadius({ mode: 'narrow', narrowRadius: 4 }, 10), 4);
   assert.equal(core.getEffectiveCollisionRadius({ mode: 'walk' }, 10), 10);
 });
+
+test('detects climbing entry only at the foot of a route and in its direction', () => {
+  const route = { axis: 'vertical', start: 100, end: 0, center: 50, width: 30 };
+  assert.equal(core.findClimbEntry(50, 101, 0, -1, [route]), route);
+  assert.equal(core.findClimbEntry(50, 101, 0, 1, [route]), null);
+  assert.equal(core.findClimbEntry(90, 101, 0, -1, [route]), null);
+});
+
+test('constrains climbing to its route and interpolates logical elevation', () => {
+  const route = { axis: 'vertical', start: 100, end: 0, center: 50, startElevation: 0, endElevation: 2 };
+  assert.deepEqual(core.constrainClimbMovement(70, 50, route), { x: 50, y: 50 });
+  assert.equal(core.getClimbProgress(50, 50, route), 0.5);
+  assert.equal(core.getClimbElevation(50, 50, route), 1);
+  assert.equal(core.getClimbElevation(50, 0, route), 2);
+});
+
+test('detects reaching the upper end of a climb route', () => {
+  const route = { axis: 'vertical', start: 100, end: 0, center: 50 };
+  assert.equal(core.isPastClimbExit(50, 7, route, 8), true);
+  assert.equal(core.isPastClimbExit(50, 20, route, 8), false);
+});
