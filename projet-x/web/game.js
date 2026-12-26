@@ -165,7 +165,7 @@ function updateFlight(dt){
   const nextElevation=traversal.getFlightElevation(previousElevation,target,dt,gliding?0.8:1.8);
   if(gliding){
     const landingPlatform=traversal.findLandingPlatform(
-      player.x,player.y,previousElevation,nextElevation,upperPlatforms,player.r
+      player.x,traversal.getScreenY(player.y,previousElevation,player.traversal.verticalPixelsPerLevel),previousElevation,nextElevation,upperPlatforms,player.r
     );
     if(landingPlatform){
       player.traversal.elevation=landingPlatform.elevation;
