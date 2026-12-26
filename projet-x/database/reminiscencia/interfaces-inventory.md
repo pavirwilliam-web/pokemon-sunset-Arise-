@@ -126,6 +126,12 @@ Cet écran est une **création spécifique à Projet X** : Réminiscence fournit
 - `Graphics/Titles` — 15 ressources.
 - Particules, météo, overlays, animations d'évolution, transitions et effets visuels : conserver et classer par usage.
 
+## Limite repérée dans le premier croisement avec les scripts
+
+Le premier rapport `SCRIPT_RESOURCE_REFERENCES.md` n'est pas exhaustif pour l'interface Pokémon : le filtre de ce premier passage excluait explicitement `IconPoke` et les références de certains scripts d'équipe, de résumé, de stockage et de Pokédex. Cela n'enlève aucun fichier de l'inventaire physique, mais signifie que leur usage réel dans les scripts n'a pas encore été entièrement relié.
+
+**Conséquence :** les 1 444 icônes Pokémon et les composants d'équipe/résumé sont bien conservés dans le périmètre, mais leur validation script par script et leurs planches visuelles dédiées constituent une passe complémentaire obligatoire. Ne pas marquer ces familles comme vérifiées tant que cette passe n'est pas terminée.
+
 ## Méthode de réanalyse et livrables à produire
 
 1. Générer des planches visuelles séparées par famille : Windowskins, menus, sac, carte, bulles, portraits, icônes générales, icônes Pokémon, équipe/résumé, combat, tilesets/autotiles, transitions et effets.
