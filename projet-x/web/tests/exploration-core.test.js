@@ -177,3 +177,13 @@ test('game canvas resizes from its actual layout box after viewport and orientat
   assert.match(gameSource, /ctx\.clearRect\(0,0,viewport\.width,viewport\.height\)/);
   assert.doesNotMatch(gameSource, /camera\.x-innerWidth\/2|camera\.y-innerHeight\/2/);
 });
+
+test('gliding is a distinct traversal mode and prevents swimming while airborne', () => {
+  assert.equal(core.MODES.GLIDE, 'glide');
+  assert.match(gameSource, /mode!==traversal\\.MODES\\.FLY&&mode!==traversal\\.MODES\\.GLIDE/);
+  assert.match(gameSource, /mode===traversal\\.MODES\\.WALK&&player\\.traversal\\.elevation<=0\\.05/);
+  assert.match(gameSource, /endElevation:3/);
+  assert.match(gameSource, /gliding\\?0\\.8:1\\.8/);
+  assert.match(gameSource, /player\\.traversal\\.mode=traversal\\.MODES\\.GLIDE/);
+  assert.match(gameSource, /const airborne=player\\.traversal\\.mode===traversal\\.MODES\\.FLY\\|\\|player\\.traversal\\.mode===traversal\\.MODES\\.GLIDE/);
+});
