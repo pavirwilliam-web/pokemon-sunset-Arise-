@@ -161,7 +161,22 @@ function updateFlight(dt){
   const gliding=mode===traversal.MODES.GLIDE;
   const target=gliding?0:(player.traversal.flightTarget??3);
   if(gliding&&player.traversal.elevation<=0.65&&!traversal.canLandAt(player.x,player.y,[...trees,...rocks],ponds,player.r))return;
-  player.traversal.elevation=traversal.getFlightElevation(player.traversal.elevation,target,dt,gliding?0.8:1.8);
+  const previousElevation=player.traversal.elevation;
+  const nextElevation=traversal.getFlightElevation(previousElevation,target,dt,gliding?0.8:1.8);
+  if(gliding){
+    const landingPlatform=upperPlatforms
+      .filter(platform=>previousElevation>=platform.elevation&&nextElevation<=platform.elevation)
+      .sort((a,b)=>b.elevation-a.elevation)
+      .find(platform=>traversal.isInsidePlatform(player.x,player.y,platform,player.r));
+    if(landingPlatform){
+      player.traversal.elevation=landingPlatform.elevation;
+      player.traversal.mode=traversal.MODES.WALK;
+      delete player.traversal.flightTarget;
+      message('Atterrissage sur la plateforme.');
+      return;
+    }
+  }
+  player.traversal.elevation=nextElevation;
   if(gliding&&player.traversal.elevation<=0.001){
     player.traversal.elevation=0;
     player.traversal.mode=traversal.MODES.WALK;
