@@ -160,6 +160,15 @@ test('game integrates flight controls, environment cycles and screen-space effec
 });
 
 
+
+test('loads the environment module before game.js so the renderer can start', () => {
+  const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
+  const coreScript = html.indexOf('src="exploration-core.js"');
+  const environmentScript = html.indexOf('src="environment.js"');
+  const gameScript = html.indexOf('src="game.js"');
+  assert.ok(coreScript >= 0 && environmentScript > coreScript && gameScript > environmentScript);
+});
+
 test('game canvas resizes from its actual layout box after viewport and orientation changes', () => {
   assert.match(gameSource, /gameRoot\.getBoundingClientRect\(\)/);
   assert.match(gameSource, /new ResizeObserver\(scheduleResize\)/);
