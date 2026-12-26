@@ -152,6 +152,7 @@ function updateFlight(dt){
   if(mode!==traversal.MODES.FLY&&mode!==traversal.MODES.GLIDE)return;
   const gliding=mode===traversal.MODES.GLIDE;
   const target=gliding?0:(player.traversal.flightTarget??3);
+  if(gliding&&player.traversal.elevation<=0.65&&!traversal.canLandAt(player.x,player.y,[...trees,...rocks],ponds,player.r))return;
   player.traversal.elevation=traversal.getFlightElevation(player.traversal.elevation,target,dt,gliding?0.8:1.8);
   if(gliding&&player.traversal.elevation<=0.001){
     player.traversal.elevation=0;
