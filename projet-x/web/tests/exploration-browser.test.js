@@ -83,6 +83,7 @@ test('keyboard movement changes the player position', async () => {
   try {
     await desktopPage.goto(`${baseUrl}/?e2e=1`);
     await desktopPage.waitForFunction(() => Boolean(window.__PROJET_X_E2E__));
+    await desktopPage.bringToFront();
     const before = await desktopPage.evaluate(() => window.__PROJET_X_E2E__.snapshot());
     await desktopPage.keyboard.down('ArrowRight');
     await desktopPage.waitForTimeout(180);
