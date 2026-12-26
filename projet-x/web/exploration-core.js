@@ -184,6 +184,23 @@
       y - radius >= platform.y && y + radius <= platform.y + platform.height;
   }
 
+  function getShadowProjectionY(mode, elevation, playerY, groundY, offset = 8) {
+    if (![elevation, playerY, groundY, offset].every(Number.isFinite) || elevation < 0) {
+      throw new TypeError('Shadow projection values must be finite and elevation non-negative.');
+    }
+    return mode === MODES.FLY || mode === MODES.GLIDE ? groundY + offset : playerY + offset;
+  }
+
+  function canWalkOnPlatform(x, y, traversal, platforms, radius = 10) {
+    if (!traversal || !Object.values(MODES).includes(traversal.mode) || !Number.isFinite(traversal.elevation)) {
+      throw new TypeError('A valid traversal state is required.');
+    }
+    const insidePlatform = (platforms || []).some(platform => isInsidePlatform(x, y, platform, radius));
+    if (traversal.mode !== MODES.WALK) return true;
+    if (traversal.elevation > 0.05) return insidePlatform;
+    return !insidePlatform;
+  }
+
   function canLandAt(x, y, obstacles, waters, radius = 10) {
     if (![x, y, radius].every(Number.isFinite) || radius <= 0) throw new TypeError('Landing coordinates and radius must be valid.');
     if ((waters || []).some(water => isInsideWater(x, y, water, -radius * 0.35))) return false;
@@ -194,5 +211,5 @@
     return true;
   }
 
-  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector, getFlightElevation, isInsidePlatform, canLandAt });
+  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector, getFlightElevation, isInsidePlatform, getShadowProjectionY, canWalkOnPlatform, canLandAt });
 });
