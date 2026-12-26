@@ -232,3 +232,44 @@ Pour respecter le périmètre de cette étape, les interfaces exclusivement lié
 4. Classer chaque ressource : réutilisation directe, adaptation, référence graphique ou réserve.
 5. Définir les écrans manquants de Projet X, dont l'écran Équipement du personnage.
 6. Reprendre ensuite, dans une passe distincte, les interfaces Pokémon.
+
+
+## Passe visuelle 1 — premiers constats confirmés sur les planches
+
+Les planches générales `visual-review/contact-sheet-01.jpg` à `contact-sheet-07.jpg` ont été examinées. Elles donnent un premier aperçu visuel des ressources, mais ne constituent pas une validation exhaustive : elles présentent une sélection d'images issue du tri général, et non chaque fichier de chaque famille d'interface.
+
+### Éléments désormais confirmés visuellement
+
+| Élément | Constat visuel | Utilité / conséquence pour Projet X |
+|---|---|---|
+| Boutons de menu | Les images `Titulo/Continuar.png`, `Titulo/Opciones.png` et `Titulo/Salir.png` sont des boutons horizontaux bruns arrondis, avec texte blanc pixelisé et bordure double. | Bonne référence de cohérence pour les boutons de navigation. Le bouton Équipement pourra reprendre ce langage, après vérification du menu réellement utilisé en jeu. |
+| Menu principal | `Main Menu/Background.png` montre un fond bleu sombre à motif répétitif ; `Main Menu/Flecha.png` est un curseur/flèche vertical en plusieurs états ; une image de personnages Athan/Kyle est également présente dans ce dossier. | Le menu associe un fond décoratif, un curseur animé et des éléments illustrés. Il ne faut pas traiter le dossier comme une simple collection de boutons. |
+| Boutons de fonctions | `CajaAyuda.png`, `CajaMejoras.png` et `CajaViaje.png` sont des bandeaux horizontaux d'environ 198×42 px, avec libellés espagnols et petite touche de commande à droite. | Ce sont des composants de navigation réutilisables comme référence de dimensions et de hiérarchie visuelle. Les libellés devront être traduits/adaptés pour Projet X, sans modifier les originaux. |
+| Aide | `HelpUI/fondo.png` est un fond illustré ; `HelpUI/descFondo.png` est un panneau sombre ; `HelpUI/unknown.png` est un bandeau de titre ; `HelpUI/Flecha.png` est une colonne de flèches animées. Les touches C, X, Z et F5 sont aussi fournies en images séparées. | Le système d'aide est composé de plusieurs couches et pictogrammes de touches, pas d'une image unique. |
+| Carte du monde | `Mapa/base_shade.png` est une carte illustrée de plusieurs îles/territoires sur fond océanique ; `Mapa/Pergamino.png` est un élément vertical décoratif ; `Mapa/arrow.gif` est une flèche animée ; `Mapa/darkthingy.png` est une forme d'ombre/masque. | La famille carte comprend une vraie représentation du monde et des pièces d'interface. Préserver séparément la carte, son masque, ses curseurs et ses décorations. |
+| Curseur de carte / vol | `mapCursor.png` présente deux cadres rouges de sélection ; `mapFly.png` montre un pictogramme de déplacement rapide. | Ces deux fichiers sont des éléments fonctionnels distincts, à relier aux actions de sélection et de voyage rapide. |
+| Sac | `bagReg.PNG` est une petite icône de commande F5 ; `bagSel.png` est une longue barre de sélection avec flèche ; `bagSlider.png` est un curseur vertical bleu. | La famille sac contient des composants de navigation/contrôle, pas seulement des fonds. Vérifier leur rôle dans le script avant de les renommer. |
+| Boutique | `martScreen.png` montre deux panneaux beige encadrés sur fond gris ; `martSel.png` est une barre horizontale de sélection. | Le visuel de boutique repose sur des panneaux et une sélection séparée. À réutiliser comme référence d'écran de service. |
+| Chargement | `loadPanels.png` montre plusieurs panneaux rectangulaires superposés/empilés, avec zones d'accent cyan dans la planche. | Probable assemblage de panneaux d'emplacements/slots ; inspecter le script avant d'affirmer le nombre ou la fonction exacte des slots. |
+| Notifications | `Object.png`, `ObjectLogro.png` et `ObjectWarning.png` sont trois bandeaux horizontaux beige, beige décoré et sombre, de hauteurs différentes (57, 88 et 126 px). | Il existe plusieurs niveaux de notification : objet, succès et avertissement. Conserver les trois variantes comme composants distincts. |
+| Options | `Opciones/Libro.png` et `Libro2.png` montrent une interface en forme de livre ouvert/carnet, avec lignes de réglages. | L'écran Options a une identité visuelle dédiée ; ne pas le remplacer automatiquement par une simple fenêtre générique. |
+| Jukebox | `jukeboxbg.png` montre un appareil/écran stylisé avec une zone centrale d'affichage et un bandeau supérieur. | Il s'agit d'un écran dédié, pas d'un simple fond décoratif. Les boutons/commandes restent à repérer. |
+| Capacités de terrain | `hiddenMovebg.png` est une bannière orange à motif Poké Ball ; `hiddenMoveStrobes.png` est un petit élément d'effet. | Conserver ensemble le panneau et son effet, sans fusionner leurs fichiers. |
+| Évolution | `evolutionbg.gif` est une animation de fond turquoise/rose (9 frames dans l'inventaire). | Ressource animée ; la durée, la boucle et le déclenchement doivent être vérifiés avant adaptation. |
+| Avance rapide | `FastForward.png`, `FastForward2.png`, `FastForward3.png` montrent trois états/dessins de flèches de vitesse. | Probables états d'un même contrôle ; conserver les trois et comparer leurs usages dans les scripts. |
+| Écran de titre | Le dossier `Titulo/` contient des boutons Continuer/Options/Sortir, une flèche, le logo et des éléments animés. | L'écran titre est un ensemble de couches et de composants. Les boutons ont une base visuelle réutilisable pour d'autres menus. |
+
+### Conclusions de cette première inspection
+
+1. Le style de l'interface Réminiscence est composite : plusieurs familles utilisent des palettes et cadres différents (brun, bleu, beige, orange, gris/noir). Il ne faut donc pas imposer un seul Windowskin à tous les écrans.
+2. Plusieurs composants sont découpés en images séparées (fond, curseur, bouton, pictogramme, panneau, masque). Pour l'implémentation, il faudra documenter les assemblages et leurs états, pas seulement l'image finale.
+3. Les libellés espagnols visibles dans certains boutons sont intégrés dans les images. Pour une interface française, il faudra probablement créer des copies localisées ou reconstruire ces boutons, plutôt que simplement changer la langue du texte du moteur.
+4. Les planches générales montrent aussi des illustrations de scénario, personnages, fonds et effets. Elles ne doivent pas être ajoutées au catalogue des interfaces simplement parce qu'elles sont dans `Graphics/Pictures`.
+5. Aucun de ces constats ne certifie encore la compatibilité avec la résolution, le moteur ou le système d'interface de Projet X. On confirme ici le contenu visuel et la fonction probable, pas l'intégration technique.
+
+### À faire dans la prochaine passe visuelle
+
+- Générer des planches dédiées, avec toutes les images de `Main Menu`, `HelpUI`, `Mapa`, `Bolsa`, `Windowskins` et les composants UI racine concernés.
+- Ouvrir les GIFs d'interface image par image et relever leur nombre de frames, boucle et cadence.
+- Comparer les états normaux/sélectionnés et les variantes linguistiques.
+- Extraire les références exactes de scripts pour les menus, la carte, le sac, la boutique, les options et le chargement afin de reconstruire chaque écran à partir de ses composants.
