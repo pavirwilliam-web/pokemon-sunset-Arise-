@@ -158,3 +158,12 @@ test('game integrates flight controls, environment cycles and screen-space effec
   assert.match(gameSource, /drawWeatherOverlay\(weather\.type\)/);
   assert.match(gameSource, /player\.traversal\.mode===traversal\.MODES\.FLY/);
 });
+
+\ntest('game canvas resizes from its actual layout box after viewport and orientation changes', () => {
+  assert.match(gameSource, /gameRoot\.getBoundingClientRect\(\)/);
+  assert.match(gameSource, /new ResizeObserver\(scheduleResize\)/);
+  assert.match(gameSource, /addEventListener\('orientationchange'/);
+  assert.match(gameSource, /visualViewport\.addEventListener\('resize'/);
+  assert.match(gameSource, /ctx\.clearRect\(0,0,viewport\.width,viewport\.height\)/);
+  assert.doesNotMatch(gameSource, /camera\.x-innerWidth\/2|camera\.y-innerHeight\/2/);
+});
