@@ -33,3 +33,23 @@ test('normalizes movement vectors and preserves short vectors', () => {
   assert.deepEqual(core.normalizeVector(0.3, 0.4), { x: 0.3, y: 0.4 });
   assert.deepEqual(core.normalizeVector(0, 0), { x: 0, y: 0 });
 });
+
+test('detects entry into a horizontal narrow passage only when aligned', () => {
+  const passage = { axis: 'horizontal', start: 100, end: 200, center: 50, width: 20, entryTolerance: 12 };
+  assert.equal(core.findNarrowPassageEntry(101, 50, 1, 0, [passage]), passage);
+  assert.equal(core.findNarrowPassageEntry(101, 50, 0, 1, [passage]), null);
+  assert.equal(core.findNarrowPassageEntry(101, 80, 1, 0, [passage]), null);
+});
+
+test('constrains movement to the passage axis', () => {
+  assert.deepEqual(core.constrainNarrowMovement(120, 88, { axis: 'horizontal', center: 50 }), { x: 120, y: 50 });
+  assert.deepEqual(core.constrainNarrowMovement(88, 120, { axis: 'vertical', center: 70 }), { x: 70, y: 120 });
+});
+
+test('detects passage exits and restores normal collision radius', () => {
+  const passage = { axis: 'horizontal', start: 100, end: 200, center: 50 };
+  assert.equal(core.isPastNarrowPassageExit(209, 50, passage, 8), true);
+  assert.equal(core.isPastNarrowPassageExit(190, 50, passage, 8), false);
+  assert.equal(core.getEffectiveCollisionRadius({ mode: 'narrow', narrowRadius: 4 }, 10), 4);
+  assert.equal(core.getEffectiveCollisionRadius({ mode: 'walk' }, 10), 10);
+});
