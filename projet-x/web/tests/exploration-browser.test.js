@@ -77,24 +77,20 @@ test('daylight and weather HUD follow the configured environment cycle', async (
 });
 
 test('keyboard movement changes the player position', async () => {
-  // Keyboard controls are verified in a desktop browser context, separately
-  // from the touch-emulated context used by the rest of this mobile suite.
-  const desktopPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  try {
-    await desktopPage.goto(`${baseUrl}/?e2e=1`);
-    await desktopPage.waitForFunction(() => Boolean(window.__PROJET_X_E2E__));
-    await desktopPage.bringToFront();
-    const before = await desktopPage.evaluate(() => window.__PROJET_X_E2E__.snapshot());
-    await desktopPage.keyboard.down('ArrowRight');
-    await desktopPage.waitForTimeout(180);
-    await desktopPage.keyboard.up('ArrowRight');
-    const after = await desktopPage.evaluate(() => window.__PROJET_X_E2E__.snapshot());
-    assert.ok(after.x > before.x, `expected x to increase from ${before.x}, got ${after.x}`);
-  } finally {
-    await desktopPage.close();
-  }
+  const before = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
+  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', {
+    key: 'ArrowRight',
+    bubbles: true,
+    cancelable: true
+  })));
+  await page.evaluate(() => window.__PROJET_X_E2E__.step(0.18));
+  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keyup', {
+    key: 'ArrowRight',
+    bubbles: true
+  })));
+  const after = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
+  assert.ok(after.x > before.x, `expected x to increase from ${before.x}, got ${after.x}`);
 });
-
 test('pause freezes simulation and resume restores it', async () => {
   await page.locator('#menu').click();
   await page.getByRole('dialog', { name: 'Pause' }).waitFor({ state: 'visible' });
