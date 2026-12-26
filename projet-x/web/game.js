@@ -9,7 +9,7 @@ const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('
 const world={w:2200,h:1500},player={x:1100,y:750,r:10,dx:0,dy:1,energy:100,frame:0,animTime:0,moving:false,traversal:traversal.createTraversalState()};
 const camera={x:0,y:0},input={x:0,y:0},keys={};
 const narrowPassages=[{id:'Faille étroite',axis:'horizontal',start:1450,end:1770,center:950,width:34,entryTolerance:16,normalRadius:10,narrowRadius:4}];
-const climbRoutes=[{id:'Escalade du promontoire',axis:'vertical',start:690,end:470,center:1260,width:38,entryTolerance:20,startElevation:0,endElevation:2}];
+const climbRoutes=[{id:'Escalade du promontoire',axis:'vertical',start:690,end:470,center:1260,width:38,entryTolerance:20,startElevation:0,endElevation:3}];
 const walkSprite=new Image(),runSprite=new Image();walkSprite.src='assets/athan/athan-walk.png';runSprite.src='assets/athan/athan-run.png';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ponds=[{x:420,y:390,rx:150,ry:90},{x:1700,y:330,rx:180,ry:100},{x:600,y:1190,rx:175,ry:95},{x:1740,y:1120,rx:145,ry:90}];
@@ -51,23 +51,29 @@ zone.addEventListener('pointercancel',e=>{if(e.pointerId===joyPointer)releaseSti
 function dash(){if(player.energy<=1){message('Énergie épuisée : laisse-la se recharger.');return}sprinting=true;dashTimer=.22;dashBtn.classList.add('active');message('Dash ! Maintiens le déplacement pour continuer à courir.')}
 dashBtn.addEventListener('pointerdown',e=>{e.preventDefault();dash()});
 function flight(){
-  if(player.traversal.mode===traversal.MODES.FLY){
-    const obstacles=[...trees,...rocks];
-    if(!traversal.canLandAt(player.x,player.y,obstacles,ponds,player.r)){
-      message('Atterrissage impossible ici : éloigne-toi des obstacles et de l’eau.');
-      return;
-    }
-    player.traversal.flightTarget=0;
-    message('Atterrissage en cours.');
+  const mode=player.traversal.mode;
+  if(mode===traversal.MODES.GLIDE){
+    message('Tu planes déjà vers le sol.');
     return;
   }
-  if(player.traversal.mode!==traversal.MODES.WALK){
+  if(mode===traversal.MODES.FLY||(mode===traversal.MODES.WALK&&player.traversal.elevation>0.05)){
+    const obstacles=[...trees,...rocks];
+    if(!traversal.canLandAt(player.x,player.y,obstacles,ponds,player.r)){
+      message('Pour planer jusqu’au sol, rejoins une zone dégagée hors de l’eau et des obstacles.');
+      return;
+    }
+    player.traversal.mode=traversal.MODES.GLIDE;
+    player.traversal.flightTarget=0;
+    message('Glide activé : tu redescends doucement vers le sol.');
+    return;
+  }
+  if(mode!==traversal.MODES.WALK){
     message('Le décollage est impossible pendant cette traversée.');
     return;
   }
   player.traversal.mode=traversal.MODES.FLY;
-  player.traversal.flightTarget=2;
-  message('Décollage ! Le vol reste en vue de dessus.');
+  player.traversal.flightTarget=3;
+  message('Décollage ! Tu prends de la hauteur.');
 }
 flightBtn.addEventListener('pointerdown',e=>{e.preventDefault();flight()});
 
@@ -142,14 +148,16 @@ function finishSwimming(){
 }
 
 function updateFlight(dt){
-  if(player.traversal.mode!==traversal.MODES.FLY)return;
-  const target=player.traversal.flightTarget??2;
-  player.traversal.elevation=traversal.getFlightElevation(player.traversal.elevation,target,dt,1.8);
-  if(target===0&&player.traversal.elevation<=0.001){
+  const mode=player.traversal.mode;
+  if(mode!==traversal.MODES.FLY&&mode!==traversal.MODES.GLIDE)return;
+  const gliding=mode===traversal.MODES.GLIDE;
+  const target=gliding?0:(player.traversal.flightTarget??3);
+  player.traversal.elevation=traversal.getFlightElevation(player.traversal.elevation,target,dt,gliding?0.8:1.8);
+  if(gliding&&player.traversal.elevation<=0.001){
     player.traversal.elevation=0;
     player.traversal.mode=traversal.MODES.WALK;
     delete player.traversal.flightTarget;
-    message('Atterrissage terminé.');
+    message('Glide terminé : tu as rejoint le sol.');
   }
 }
 function update(dt){
@@ -157,7 +165,7 @@ function update(dt){
   let x=input.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
   let y=input.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
   const direction=traversal.normalizeVector(x,y);x=direction.x;y=direction.y;
-  if(player.traversal.mode===traversal.MODES.WALK)updateSwimming(x,y);
+  if(player.traversal.mode===traversal.MODES.WALK&&player.traversal.elevation<=0.05)updateSwimming(x,y);
   if(player.traversal.mode===traversal.MODES.NARROW){
     if(player.traversal.activePassage.axis==='horizontal')y=0;else x=0;
   }
@@ -172,7 +180,7 @@ function update(dt){
   if(moving){player.animTime+=dt;player.frame=Math.floor(player.animTime*9)%8}
   else{player.frame=0;player.animTime=0}
   if(moving){player.dx=x;player.dy=y}else if(sprinting)stopDash();
-  let speed=player.traversal.mode===traversal.MODES.SWIM?105:player.traversal.mode===traversal.MODES.FLY?175:150;
+  let speed=player.traversal.mode===traversal.MODES.SWIM?105:(player.traversal.mode===traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE)?175:150;
   if(sprinting&&moving&&player.energy>0){
     speed=dashTimer>0?285:220;dashTimer=Math.max(0,dashTimer-dt);
     player.energy=Math.max(0,player.energy-38*dt);
@@ -180,7 +188,7 @@ function update(dt){
   }else player.energy=Math.min(100,player.energy+25*dt);
   if(moving){
     const mx=x*speed*dt,my=y*speed*dt;
-    const airborne=player.traversal.mode===traversal.MODES.FLY;
+    const airborne=player.traversal.mode===traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE||player.traversal.elevation>0.05;
     const swimming=player.traversal.mode===traversal.MODES.SWIM;
     if(!blocked(player.x+mx,player.y,airborne||swimming))player.x+=mx;
     if(!blocked(player.x,player.y+my,airborne||swimming))player.y+=my;
