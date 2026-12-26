@@ -84,7 +84,18 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAllI
 function dash(){if(player.energy<=1){message('Énergie épuisée : laisse-la se recharger.');return}sprinting=true;dashTimer=.22;dashBtn.classList.add('active');message('Dash ! Maintiens le déplacement pour continuer à courir.')}
 dashBtn.addEventListener('pointerdown',e=>{e.preventDefault();dash()});
 function getContextAction(){
-  if(player.traversal.mode!==traversal.MODES.WALK||player.traversal.elevation>0.05)return null;
+  if(player.traversal.mode!==traversal.MODES.WALK)return null;
+  const elevation=player.traversal.elevation;
+  if(elevation>0.05){
+    for(const route of climbRoutes){
+      const topElevation=route.endElevation??1;
+      if(Math.abs(elevation-topElevation)>0.25)continue;
+      const reverseRoute={...route,start:route.end,end:route.start,startElevation:topElevation,endElevation:route.startElevation??0};
+      const climb=traversal.findClimbEntry(player.x,player.y,player.dx,player.dy,[reverseRoute]);
+      if(climb)return {type:'climb',label:'DESCENDRE',target:climb};
+    }
+    return null;
+  }
   const water=traversal.findSwimEntry(player.x,player.y,player.dx,player.dy,ponds,28);
   if(water)return {type:'swim',label:'NAGER',target:water};
   const climb=traversal.findClimbEntry(player.x,player.y,player.dx,player.dy,climbRoutes);
@@ -111,7 +122,7 @@ function activateContextAction(){
     player.traversal.activeClimb=available.target;
     if(available.target.axis==='vertical')player.x=available.target.center;else player.y=available.target.center;
     player.traversal.elevation=available.target.startElevation??0;
-    message('Escalade activée.');
+    message((available.label==='DESCENDRE'?'Descente':'Escalade')+' activée.');
   }else if(available.type==='passage'){
     player.traversal.mode=traversal.MODES.NARROW;
     player.traversal.activePassage=available.target;
@@ -197,7 +208,7 @@ function finishClimbing(){
     player.traversal.elevation=route.endElevation??1;
     player.traversal.mode=traversal.MODES.WALK;
     delete player.traversal.activeClimb;
-    message('Tu as atteint le niveau supérieur.');
+    message((route.endElevation??1)<(route.startElevation??0)?'Tu es redescendu au sol.':'Tu as atteint le niveau supérieur.');
   }
 }
 
@@ -283,7 +294,25 @@ function update(dt){
   const tx=clamp(player.x-viewport.width/2,0,world.w-viewport.width),ty=clamp(player.y-viewport.height/2,0,world.h-viewport.height);
   camera.x+=(tx-camera.x)*Math.min(1,dt*9);camera.y+=(ty-camera.y)*Math.min(1,dt*9);
 }
-function drawUpperPlatform(p){ctx.fillStyle='#40533d';ctx.fillRect(p.x-8,p.y+10,p.width+16,p.height+8);ctx.fillStyle='#625b45';ctx.fillRect(p.x,p.y+8,p.width,p.height);ctx.fillStyle='#78965a';ctx.fillRect(p.x,p.y,p.width,p.height);ctx.fillStyle='#91ad69';ctx.fillRect(p.x+5,p.y+5,p.width-10,p.height-10);ctx.strokeStyle='#526f48';ctx.lineWidth=5;ctx.strokeRect(p.x+2,p.y+2,p.width-4,p.height-4);ctx.fillStyle='#a6bd78';for(let x=p.x+18;x<p.x+p.width-10;x+=34)for(let y=p.y+18;y<p.y+p.height-10;y+=29)ctx.fillRect(x+((y/29)%2)*7,y,3,3)}
+function drawUpperPlatform(p){
+  const faceDepth=42;
+  ctx.fillStyle='rgba(31,45,34,.38)';
+  ctx.beginPath();ctx.ellipse(p.x+p.width*.52,p.y+p.height+faceDepth+12,p.width*.62,22,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#344536';
+  ctx.beginPath();ctx.moveTo(p.x-5,p.y+p.height-2);ctx.lineTo(p.x+p.width+5,p.y+p.height-2);ctx.lineTo(p.x+p.width+5,p.y+p.height+faceDepth);ctx.lineTo(p.x-5,p.y+p.height+faceDepth);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#665640';
+  ctx.fillRect(p.x,p.y+p.height-2,p.width,faceDepth-5);
+  ctx.fillStyle='#806d4d';
+  for(let row=0;row<3;row++){const yy=p.y+p.height+7+row*11;ctx.fillRect(p.x+8+(row%2)*13,yy,p.width-22,2)}
+  ctx.fillStyle='#4c5940';
+  ctx.fillRect(p.x-7,p.y+p.height-7,p.width+14,9);
+  ctx.fillStyle='#78965a';ctx.fillRect(p.x,p.y,p.width,p.height);
+  ctx.fillStyle='#91ad69';ctx.fillRect(p.x+5,p.y+5,p.width-10,p.height-10);
+  ctx.strokeStyle='#526f48';ctx.lineWidth=5;ctx.strokeRect(p.x+2,p.y+2,p.width-4,p.height-4);
+  ctx.fillStyle='#a6bd78';
+  for(let x=p.x+18;x<p.x+p.width-10;x+=34)for(let y=p.y+18;y<p.y+p.height-10;y+=29)ctx.fillRect(x+((y/29)%2)*7,y,3,3);
+  ctx.fillStyle='#c4d18a';ctx.fillRect(p.x+8,p.y+7,p.width-16,3);
+}
 function drawClimbRoute(r){ctx.fillStyle='#59634e';ctx.fillRect(r.center-r.width/2-10,r.end,r.width+20,r.start-r.end);ctx.fillStyle='#9b9b82';ctx.fillRect(r.center-r.width/2,r.end,r.width,r.start-r.end);ctx.strokeStyle='#6e725e';ctx.lineWidth=5;for(let y=r.end+12;y<r.start;y+=24){ctx.beginPath();ctx.moveTo(r.center-r.width/2,y);ctx.lineTo(r.center+r.width/2,y);ctx.stroke()}ctx.fillStyle='#d6c99c';ctx.fillRect(r.center-r.width/2-15,r.end-8,r.width+30,9);ctx.fillStyle='#52614b';ctx.fillRect(r.center-r.width/2-15,r.start,r.width+30,10)}
 function drawNarrowPassage(p){ctx.fillStyle='#52614b';ctx.fillRect(p.start,p.center-p.width/2-9,p.end-p.start,p.width+18);ctx.fillStyle='#8a8b75';ctx.fillRect(p.start,p.center-p.width/2-5,p.end-p.start,p.width+10);ctx.fillStyle='#9b9b82';ctx.fillRect(p.start,p.center-p.width/2,p.end-p.start,p.width);ctx.fillStyle='#6e8060';for(let x=p.start+12;x<p.end-8;x+=28){ctx.fillRect(x,p.center-p.width/2-8,13,5);ctx.fillRect(x+12,p.center+p.width/2+3,10,5)}ctx.fillStyle='#d7d4ae';ctx.fillRect(p.start-5,p.center-7,8,14);ctx.fillRect(p.end-3,p.center-7,8,14)}
 function ground(){ctx.fillStyle='#83a961';ctx.fillRect(0,0,world.w,world.h);for(let y=20;y<world.h;y+=44)for(let x=20;x<world.w;x+=44){const v=(x*7+y*11)%19;ctx.fillStyle=v<6?'#789b55':v<11?'#8db36b':'#82a65f';ctx.fillRect(x,y,2,2)}ctx.strokeStyle='#45663d';ctx.lineWidth=9;ctx.strokeRect(4,4,world.w-8,world.h-8)}
