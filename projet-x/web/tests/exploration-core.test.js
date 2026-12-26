@@ -213,7 +213,7 @@ test('keeps elevated walking inside a real upper platform and blocks its edges',
 test('simulates climb exit, elevated platform walking, glide, water and obstacle height transitions', () => {
   const route = { axis: 'vertical', start: 690, end: 470, center: 1260, width: 38, entryTolerance: 20, startElevation: 0, endElevation: 3 };
   const platform = { x: 1130, y: 350, width: 260, height: 140, elevation: 3 };
-  const pond = { x: 1260, y: 410, rx: 55, ry: 30 };
+  const pond = { x: 1260, y: 410, rx: 55, ry: 50 };
   const tree = { x: 1260, y: 410, r: 24, baseElevation: 0, height: 2 };
   const state = core.createTraversalState();
 
