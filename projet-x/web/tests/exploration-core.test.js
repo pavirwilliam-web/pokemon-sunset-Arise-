@@ -159,7 +159,8 @@ test('game integrates flight controls, environment cycles and screen-space effec
   assert.match(gameSource, /player\.traversal\.mode===traversal\.MODES\.FLY/);
 });
 
-\ntest('game canvas resizes from its actual layout box after viewport and orientation changes', () => {
+
+test('game canvas resizes from its actual layout box after viewport and orientation changes', () => {
   assert.match(gameSource, /gameRoot\.getBoundingClientRect\(\)/);
   assert.match(gameSource, /new ResizeObserver\(scheduleResize\)/);
   assert.match(gameSource, /addEventListener\('orientationchange'/);
