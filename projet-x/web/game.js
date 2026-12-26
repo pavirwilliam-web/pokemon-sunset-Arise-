@@ -73,7 +73,7 @@ async function toggleFullscreen(){
 fullscreenBtn.addEventListener('click',toggleFullscreen);
 document.addEventListener('fullscreenchange',syncFullscreenButton);
 syncFullscreenButton();
-pauseMenu.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();resumeBtn.focus()}});
+pauseMenu.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();if(document.activeElement===resumeBtn)fullscreenBtn.focus();else resumeBtn.focus()}});
 zone.addEventListener('pointerdown',e=>{if(joyPointer!==null)return;e.preventDefault();joyPointer=e.pointerId;zone.setPointerCapture(e.pointerId);placeStick(e.clientX,e.clientY);moveStick(e)});
 zone.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)moveStick(e)});
 zone.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)releaseStick()});
