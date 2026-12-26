@@ -322,8 +322,8 @@ test('pause dialog moves keyboard focus into the dialog and restores it on resum
 });
 
 
-test('pause dialog traps Tab navigation on its only available action', () => {
-  assert.ok(gameSource.includes("pauseMenu.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();resumeBtn.focus()}})"));
+test('pause dialog traps Tab navigation between resume and fullscreen', () => {
+  assert.ok(gameSource.includes("pauseMenu.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();if(document.activeElement===resumeBtn)fullscreenBtn.focus();else resumeBtn.focus()}})"));
 });
 
 
