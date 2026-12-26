@@ -315,7 +315,7 @@ test('pause menu releases movement, freezes simulation and supports resume', () 
 
 test('pause dialog moves keyboard focus into the dialog and restores it on resume', () => {
   assert.match(gameSource, /if\(paused\)resumeBtn\.focus\(\);else\{last=performance\.now\(\);menuBtn\.focus\(\)\}/);
-  assert.match(htmlSource, /id="pause-menu" hidden[^>]*aria-label="Menu pause"[^>]*aria-modal="true"[^>]*role="dialog"/);
+  assert.match(htmlSource, /id="pause-menu" hidden[^>]*aria-labelledby="pause-title"[^>]*aria-describedby="pause-description"[^>]*aria-modal="true"[^>]*role="dialog"/);
 });
 
 
