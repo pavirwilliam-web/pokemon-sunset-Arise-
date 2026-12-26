@@ -24,7 +24,7 @@ const mimeTypes = {
 before(async () => {
   server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
-    const filePath = path.resolve(webRoot, '.' + (pathname.replace(/^\\/+/, '') || 'index.html'));
+    const filePath = path.resolve(webRoot, pathname.replace(/^\/+/, '') || 'index.html');
     if (filePath !== webRoot && !filePath.startsWith(webRoot + path.sep)) {
       response.writeHead(403).end('Forbidden');
       return;
