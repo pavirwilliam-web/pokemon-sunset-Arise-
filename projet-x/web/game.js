@@ -5,7 +5,7 @@ const traversal=window.ExplorationCore;
 if(!traversal)throw new Error('ExplorationCore must load before game.js.');
 const status=document.querySelector('#status'),zone=document.querySelector('#touch-left');
 const stick=document.querySelector('#joystick'),knob=document.querySelector('#knob');
-const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('#action'),flightBtn=document.querySelector('#flight'),environmentLabel=document.querySelector('#environment');
+const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('#action'),flightBtn=document.querySelector('#flight'),menuBtn=document.querySelector('#menu'),pauseMenu=document.querySelector('#pause-menu'),resumeBtn=document.querySelector('#resume'),environmentLabel=document.querySelector('#environment');
 const world={w:2200,h:1500},player={x:1100,y:750,r:10,dx:0,dy:1,energy:100,frame:0,animTime:0,moving:false,traversal:traversal.createTraversalState()};
 const camera={x:0,y:0},input={x:0,y:0},keys={};
 const narrowPassages=[{id:'Faille étroite',axis:'horizontal',start:1450,end:1770,center:950,width:34,entryTolerance:16,normalRadius:10,narrowRadius:4}];
@@ -16,7 +16,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ponds=[{x:420,y:390,rx:150,ry:90},{x:1700,y:330,rx:180,ry:100},{x:600,y:1190,rx:175,ry:95},{x:1740,y:1120,rx:145,ry:90}];
 const trees=[[170,190],[320,690],[600,180],[820,390],[1200,170],[1510,210],[2000,240],[2050,650],[230,1110],[940,1260],[1300,990],[1580,760],[1950,1320],[1040,580],[700,850],[80,520],[1810,520],[420,900],[1450,460],[1120,1080],[330,300],[1890,900]].map(([x,y],i)=>({x,y,r:24,id:'Arbre '+(i+1)}));
 const rocks=[[240,450],[700,500],[990,250],[1120,440],[1430,550],[1900,700],[280,950],[800,1030],[1050,900],[1360,850],[1850,1050],[520,720],[1550,1280]].map(([x,y],i)=>({x,y,r:13+(i%3)*4,id:'Rocher '+(i+1)}));
-let joyPointer=null,joyCenter={x:0,y:0},dashTimer=0,sprinting=false,last=performance.now(),elapsedSeconds=0;
+let joyPointer=null,joyCenter={x:0,y:0},dashTimer=0,sprinting=false,paused=false,last=performance.now(),elapsedSeconds=0;
 const weatherSequence=['clear','rain','fog','snow','storm'];
 const weatherParticles=Array.from({length:90},(_,i)=>({x:(i*137.5)%1200,y:(i*83.7)%900,seed:i}));
 const gameRoot=document.querySelector('#game');
@@ -46,6 +46,8 @@ function placeStick(x,y){const r=zone.getBoundingClientRect();const px=clamp(x-r
 function moveStick(e){let x=e.clientX-joyCenter.x,y=e.clientY-joyCenter.y;const n=Math.hypot(x,y)||1;if(n>34){x=x/n*34;y=y/n*34}input.x=x/34;input.y=y/34;knob.style.transform='translate('+x+'px,'+y+'px)'}
 function releaseStick(){joyPointer=null;input.x=input.y=0;knob.style.transform='translate(0,0)';stick.classList.remove('visible');stopDash()}
 function releaseAllInput(){releaseStick();for(const key of Object.keys(keys))keys[key]=false}
+function togglePause(force){paused=typeof force==='boolean'?force:!paused;if(paused)releaseAllInput();pauseMenu.hidden=!paused;menuBtn.setAttribute('aria-label',paused?'Fermer le menu pause':'Mettre le jeu en pause');if(!paused)last=performance.now()}
+menuBtn.addEventListener('click',()=>togglePause());resumeBtn.addEventListener('click',()=>togglePause(false));
 zone.addEventListener('pointerdown',e=>{if(joyPointer!==null)return;e.preventDefault();joyPointer=e.pointerId;zone.setPointerCapture(e.pointerId);placeStick(e.clientX,e.clientY);moveStick(e)});
 zone.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)moveStick(e)});
 zone.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)releaseStick()});
@@ -84,7 +86,7 @@ flightBtn.addEventListener('pointerdown',e=>{e.preventDefault();flight()});
 
 function action(){let best=null,dist=68;const all=[...trees,...rocks,...ponds.map((p,i)=>({...p,id:'Plan d’eau '+(i+1),water:true}))];for(const o of all){const d=o.water?Math.max(0,Math.hypot((player.x-o.x)/o.rx,(player.y-o.y)/o.ry)-.72)*75:Math.hypot(player.x-o.x,player.y-o.y);if(d<dist){dist=d;best=o}}message(best?best.id+(best.water?' : l’eau bloque le passage.':' : obstacle solide.'):'Rien à proximité pour interagir.')}
 actionBtn.addEventListener('pointerdown',e=>{e.preventDefault();action()});
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if((k==='e'||k===' ')&&!e.repeat)action();if(k==='shift'&&!e.repeat)dash();if(k==='f'&&!e.repeat)flight()});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape'&&!e.repeat){togglePause();return}if(paused)return;keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if((k==='e'||k===' ')&&!e.repeat)action();if(k==='shift'&&!e.repeat)dash();if(k==='f'&&!e.repeat)flight()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key.toLowerCase()==='shift')stopDash()});
 function blocked(x,y,ignoreWater=false){const r=traversal.getEffectiveCollisionRadius(player.traversal,player.r);if(x<r||y<r||x>world.w-r||y>world.h-r)return true;for(const t of trees)if(Math.hypot(x-t.x,y-(t.y+10))<r+9&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:2}))return true;for(const o of rocks)if(Math.hypot(x-o.x,y-o.y)<r+o.r*.78&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:1}))return true;if(!ignoreWater)for(const p of ponds){const a=(x-p.x)/(p.rx-r),b=(y-p.y)/(p.ry-r);if(a*a+b*b<1)return true}return false}
 function updateNarrowPassage(dx,dy){
@@ -245,5 +247,5 @@ function render(){
   const names={clear:'Dégagé',rain:'Pluie',fog:'Brouillard',snow:'Neige',storm:'Orage'};
   environmentLabel.textContent=clock+' · '+day.period+' · '+names[weather.type];
 }
-function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;update(dt);render();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;if(!paused)update(dt);render();requestAnimationFrame(frame)}requestAnimationFrame(frame);
 })();
