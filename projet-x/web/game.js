@@ -5,7 +5,7 @@ const traversal=window.ExplorationCore;
 if(!traversal)throw new Error('ExplorationCore must load before game.js.');
 const status=document.querySelector('#status'),zone=document.querySelector('#touch-left');
 const stick=document.querySelector('#joystick'),knob=document.querySelector('#knob');
-const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('#action');
+const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('#action'),flightBtn=document.querySelector('#flight'),environmentLabel=document.querySelector('#environment');
 const world={w:2200,h:1500},player={x:1100,y:750,r:10,dx:0,dy:1,energy:100,frame:0,animTime:0,moving:false,traversal:traversal.createTraversalState()};
 const camera={x:0,y:0},input={x:0,y:0},keys={};
 const narrowPassages=[{id:'Faille étroite',axis:'horizontal',start:1450,end:1770,center:950,width:34,entryTolerance:16,normalRadius:10,narrowRadius:4}];
@@ -15,7 +15,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ponds=[{x:420,y:390,rx:150,ry:90},{x:1700,y:330,rx:180,ry:100},{x:600,y:1190,rx:175,ry:95},{x:1740,y:1120,rx:145,ry:90}];
 const trees=[[170,190],[320,690],[600,180],[820,390],[1200,170],[1510,210],[2000,240],[2050,650],[230,1110],[940,1260],[1300,990],[1580,760],[1950,1320],[1040,580],[700,850],[80,520],[1810,520],[420,900],[1450,460],[1120,1080],[330,300],[1890,900]].map(([x,y],i)=>({x,y,r:24,id:'Arbre '+(i+1)}));
 const rocks=[[240,450],[700,500],[990,250],[1120,440],[1430,550],[1900,700],[280,950],[800,1030],[1050,900],[1360,850],[1850,1050],[520,720],[1550,1280]].map(([x,y],i)=>({x,y,r:13+(i%3)*4,id:'Rocher '+(i+1)}));
-let joyPointer=null,joyCenter={x:0,y:0},dashTimer=0,sprinting=false,last=performance.now();
+let joyPointer=null,joyCenter={x:0,y:0},dashTimer=0,sprinting=false,last=performance.now(),elapsedSeconds=0;\nconst weatherSequence=['clear','rain','fog','snow','storm'];\nconst weatherParticles=Array.from({length:90},(_,i)=>({x:(i*137.5)%1200,y:(i*83.7)%900,seed:i}));
 function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
 function message(t){status.textContent=t}
@@ -29,9 +29,30 @@ zone.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)releaseStick()
 zone.addEventListener('pointercancel',e=>{if(e.pointerId===joyPointer)releaseStick()});
 function dash(){if(player.energy<=1){message('Énergie épuisée : laisse-la se recharger.');return}sprinting=true;dashTimer=.22;dashBtn.classList.add('active');message('Dash ! Maintiens le déplacement pour continuer à courir.')}
 dashBtn.addEventListener('pointerdown',e=>{e.preventDefault();dash()});
+function flight(){
+  if(player.traversal.mode===traversal.MODES.FLY){
+    const obstacles=[...trees,...rocks];
+    if(!traversal.canLandAt(player.x,player.y,obstacles,ponds,player.r)){
+      message('Atterrissage impossible ici : éloigne-toi des obstacles et de l’eau.');
+      return;
+    }
+    player.traversal.flightTarget=0;
+    message('Atterrissage en cours.');
+    return;
+  }
+  if(player.traversal.mode!==traversal.MODES.WALK){
+    message('Le décollage est impossible pendant cette traversée.');
+    return;
+  }
+  player.traversal.mode=traversal.MODES.FLY;
+  player.traversal.flightTarget=2;
+  message('Décollage ! Le vol reste en vue de dessus.');
+}
+flightBtn.addEventListener('pointerdown',e=>{e.preventDefault();flight()});
+
 function action(){let best=null,dist=68;const all=[...trees,...rocks,...ponds.map((p,i)=>({...p,id:'Plan d’eau '+(i+1),water:true}))];for(const o of all){const d=o.water?Math.max(0,Math.hypot((player.x-o.x)/o.rx,(player.y-o.y)/o.ry)-.72)*75:Math.hypot(player.x-o.x,player.y-o.y);if(d<dist){dist=d;best=o}}message(best?best.id+(best.water?' : l’eau bloque le passage.':' : obstacle solide.'):'Rien à proximité pour interagir.')}
 actionBtn.addEventListener('pointerdown',e=>{e.preventDefault();action()});
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if((k==='e'||k===' ')&&!e.repeat)action();if(k==='shift'&&!e.repeat)dash()});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if((k==='e'||k===' ')&&!e.repeat)action();if(k==='shift'&&!e.repeat)dash();if(k==='f'&&!e.repeat)flight()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key.toLowerCase()==='shift')stopDash()});
 function blocked(x,y,ignoreWater=false){const r=traversal.getEffectiveCollisionRadius(player.traversal,player.r);if(x<r||y<r||x>world.w-r||y>world.h-r)return true;for(const t of trees)if(Math.hypot(x-t.x,y-(t.y+10))<r+9&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:2}))return true;for(const o of rocks)if(Math.hypot(x-o.x,y-o.y)<r+o.r*.78&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:1}))return true;if(!ignoreWater)for(const p of ponds){const a=(x-p.x)/(p.rx-r),b=(y-p.y)/(p.ry-r);if(a*a+b*b<1)return true}return false}
 function updateNarrowPassage(dx,dy){
@@ -99,7 +120,56 @@ function finishSwimming(){
   }
 }
 
-function update(dt){let x=input.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),y=input.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);const n=Math.hypot(x,y);const direction=traversal.normalizeVector(x,y);x=direction.x;y=direction.y;if(player.traversal.mode===traversal.MODES.WALK)updateSwimming(x,y);if(player.traversal.mode===traversal.MODES.NARROW){if(player.traversal.activePassage.axis==='horizontal')y=0;else x=0}updateNarrowPassage(x,y);if(player.traversal.mode===traversal.MODES.WALK||player.traversal.mode===traversal.MODES.CLIMB)updateClimbing(x,y);if(player.traversal.mode===traversal.MODES.CLIMB){if(player.traversal.activeClimb.axis==='vertical')x=0;else y=0}else if(player.traversal.mode===traversal.MODES.NARROW){if(player.traversal.activePassage.axis==='horizontal')y=0;else x=0}const moving=Math.hypot(x,y)>.1;player.moving=moving;if(moving){player.animTime+=dt;player.frame=Math.floor(player.animTime*9)%8}else{player.frame=0;player.animTime=0}if(moving){player.dx=x;player.dy=y}else if(sprinting)stopDash();let speed=player.traversal.mode===traversal.MODES.SWIM?105:150;if(sprinting&&moving&&player.energy>0){speed=dashTimer>0?285:220;dashTimer=Math.max(0,dashTimer-dt);player.energy=Math.max(0,player.energy-38*dt);if(player.energy===0){stopDash();message('Énergie vide : retour à la marche.')}}else player.energy=Math.min(100,player.energy+25*dt);if(moving){const mx=x*speed*dt,my=y*speed*dt;if(!blocked(player.x+mx,player.y,player.traversal.mode===traversal.MODES.SWIM))player.x+=mx;if(!blocked(player.x,player.y+my,player.traversal.mode===traversal.MODES.SWIM))player.y+=my}if(player.traversal.mode===traversal.MODES.CLIMB)finishClimbing();finishSwimming();const tx=clamp(player.x-innerWidth/2,0,world.w-innerWidth),ty=clamp(player.y-innerHeight/2,0,world.h-innerHeight);camera.x+=(tx-camera.x)*Math.min(1,dt*9);camera.y+=(ty-camera.y)*Math.min(1,dt*9)}
+function updateFlight(dt){
+  if(player.traversal.mode!==traversal.MODES.FLY)return;
+  const target=player.traversal.flightTarget??2;
+  player.traversal.elevation=traversal.getFlightElevation(player.traversal.elevation,target,dt,1.8);
+  if(target===0&&player.traversal.elevation<=0.001){
+    player.traversal.elevation=0;
+    player.traversal.mode=traversal.MODES.WALK;
+    delete player.traversal.flightTarget;
+    message('Atterrissage terminé.');
+  }
+}
+function update(dt){
+  elapsedSeconds+=dt;
+  let x=input.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+  let y=input.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+  const direction=traversal.normalizeVector(x,y);x=direction.x;y=direction.y;
+  if(player.traversal.mode===traversal.MODES.WALK)updateSwimming(x,y);
+  if(player.traversal.mode===traversal.MODES.NARROW){
+    if(player.traversal.activePassage.axis==='horizontal')y=0;else x=0;
+  }
+  updateNarrowPassage(x,y);
+  if(player.traversal.mode===traversal.MODES.WALK||player.traversal.mode===traversal.MODES.CLIMB)updateClimbing(x,y);
+  if(player.traversal.mode===traversal.MODES.CLIMB){
+    if(player.traversal.activeClimb.axis==='vertical')x=0;else y=0;
+  }else if(player.traversal.mode===traversal.MODES.NARROW){
+    if(player.traversal.activePassage.axis==='horizontal')y=0;else x=0;
+  }
+  const moving=Math.hypot(x,y)>.1;player.moving=moving;
+  if(moving){player.animTime+=dt;player.frame=Math.floor(player.animTime*9)%8}
+  else{player.frame=0;player.animTime=0}
+  if(moving){player.dx=x;player.dy=y}else if(sprinting)stopDash();
+  let speed=player.traversal.mode===traversal.MODES.SWIM?105:player.traversal.mode===traversal.MODES.FLY?175:150;
+  if(sprinting&&moving&&player.energy>0){
+    speed=dashTimer>0?285:220;dashTimer=Math.max(0,dashTimer-dt);
+    player.energy=Math.max(0,player.energy-38*dt);
+    if(player.energy===0){stopDash();message('Énergie vide : retour à la marche.')}
+  }else player.energy=Math.min(100,player.energy+25*dt);
+  if(moving){
+    const mx=x*speed*dt,my=y*speed*dt;
+    const airborne=player.traversal.mode===traversal.MODES.FLY;
+    const swimming=player.traversal.mode===traversal.MODES.SWIM;
+    if(!blocked(player.x+mx,player.y,airborne||swimming))player.x+=mx;
+    if(!blocked(player.x,player.y+my,airborne||swimming))player.y+=my;
+  }
+  if(player.traversal.mode===traversal.MODES.CLIMB)finishClimbing();
+  finishSwimming();
+  updateFlight(dt);
+  const tx=clamp(player.x-innerWidth/2,0,world.w-innerWidth),ty=clamp(player.y-innerHeight/2,0,world.h-innerHeight);
+  camera.x+=(tx-camera.x)*Math.min(1,dt*9);camera.y+=(ty-camera.y)*Math.min(1,dt*9);
+}
 function drawClimbRoute(r){ctx.fillStyle='#59634e';ctx.fillRect(r.center-r.width/2-10,r.end,r.width+20,r.start-r.end);ctx.fillStyle='#9b9b82';ctx.fillRect(r.center-r.width/2,r.end,r.width,r.start-r.end);ctx.strokeStyle='#6e725e';ctx.lineWidth=5;for(let y=r.end+12;y<r.start;y+=24){ctx.beginPath();ctx.moveTo(r.center-r.width/2,y);ctx.lineTo(r.center+r.width/2,y);ctx.stroke()}ctx.fillStyle='#d6c99c';ctx.fillRect(r.center-r.width/2-15,r.end-8,r.width+30,9);ctx.fillStyle='#52614b';ctx.fillRect(r.center-r.width/2-15,r.start,r.width+30,10)}
 function drawNarrowPassage(p){ctx.fillStyle='#52614b';ctx.fillRect(p.start,p.center-p.width/2-9,p.end-p.start,p.width+18);ctx.fillStyle='#8a8b75';ctx.fillRect(p.start,p.center-p.width/2-5,p.end-p.start,p.width+10);ctx.fillStyle='#9b9b82';ctx.fillRect(p.start,p.center-p.width/2,p.end-p.start,p.width);ctx.fillStyle='#6e8060';for(let x=p.start+12;x<p.end-8;x+=28){ctx.fillRect(x,p.center-p.width/2-8,13,5);ctx.fillRect(x+12,p.center+p.width/2+3,10,5)}ctx.fillStyle='#d7d4ae';ctx.fillRect(p.start-5,p.center-7,8,14);ctx.fillRect(p.end-3,p.center-7,8,14)}
 function ground(){ctx.fillStyle='#83a961';ctx.fillRect(0,0,world.w,world.h);for(let y=20;y<world.h;y+=44)for(let x=20;x<world.w;x+=44){const v=(x*7+y*11)%19;ctx.fillStyle=v<6?'#789b55':v<11?'#8db36b':'#82a65f';ctx.fillRect(x,y,2,2)}ctx.strokeStyle='#45663d';ctx.lineWidth=9;ctx.strokeRect(4,4,world.w-8,world.h-8)}
@@ -108,6 +178,33 @@ function drawTree(t){ctx.fillStyle='#604b31';ctx.fillRect(t.x-6,t.y+3,12,23);ctx
 function drawRock(o){ctx.fillStyle='#58635d';ctx.beginPath();ctx.moveTo(o.x-o.r,o.y+o.r*.3);ctx.lineTo(o.x-o.r*.6,o.y-o.r*.65);ctx.lineTo(o.x+o.r*.2,o.y-o.r);ctx.lineTo(o.x+o.r,o.y-o.r*.15);ctx.lineTo(o.x+o.r*.65,o.y+o.r*.65);ctx.closePath();ctx.fill();ctx.fillStyle='#89938a';ctx.beginPath();ctx.moveTo(o.x-o.r*.55,o.y-o.r*.55);ctx.lineTo(o.x+o.r*.2,o.y-o.r);ctx.lineTo(o.x+o.r*.2,o.y);ctx.closePath();ctx.fill()}
 function facingRow(){if(Math.abs(player.dy)>Math.abs(player.dx))return player.dy>=0?0:3;return player.dx<0?1:2}
 function drawPlayer(){const x=player.x,y=player.y,screenY=traversal.getScreenY(y,player.traversal.elevation,player.traversal.verticalPixelsPerLevel);ctx.fillStyle='#24372a66';ctx.beginPath();ctx.ellipse(x,y+8,13,6,0,0,Math.PI*2);ctx.fill();const sprite=sprinting&&runSprite.complete&&runSprite.naturalWidth?runSprite:walkSprite;if(sprite.complete&&sprite.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,(player.moving?player.frame:0)*32,facingRow()*48,32,48,x-24,screenY-62,48,72)}else{ctx.fillStyle='#293b88';ctx.fillRect(x-7,screenY-11,14,18);ctx.fillStyle='#e7cda1';ctx.fillRect(x-5,screenY-19,10,9);ctx.fillStyle='#18251b';ctx.fillRect(x-7,screenY-19,14,3)}if(sprinting){const p=player.energy/100;ctx.lineWidth=4;ctx.strokeStyle='#263b2b';ctx.beginPath();ctx.arc(x+29,screenY-48,8,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#58d46b';ctx.beginPath();ctx.arc(x+29,screenY-48,8,-Math.PI/2,-Math.PI/2+Math.PI*2*p);ctx.stroke()}}
-function render(){ctx.clearRect(0,0,innerWidth,innerHeight);ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));ground();ponds.forEach(drawPond);narrowPassages.forEach(drawNarrowPassage);climbRoutes.forEach(drawClimbRoute);const items=[...trees.map(o=>({y:o.y+22,fn:()=>drawTree(o)})),...rocks.map(o=>({y:o.y+o.r,fn:()=>drawRock(o)})),{y:player.y+8,fn:drawPlayer}];items.sort((a,b)=>a.y-b.y).forEach(o=>o.fn());ctx.restore()}
+function drawWeatherOverlay(weather){
+  const w=innerWidth,h=innerHeight;
+  if(weather==='fog'){ctx.fillStyle='rgba(205,215,202,.22)';ctx.fillRect(0,0,w,h)}
+  if(weather==='rain'||weather==='storm'){
+    ctx.strokeStyle=weather==='storm'?'rgba(190,215,230,.42)':'rgba(190,220,235,.32)';ctx.lineWidth=1.2;
+    const speed=weather==='storm'?420:300;
+    for(const p of weatherParticles){const x=(p.x-camera.x*.18+elapsedSeconds*speed*.35)%w;const y=(p.y+elapsedSeconds*speed+p.seed*17)%h;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5,y+13);ctx.stroke()}
+  }
+  if(weather==='snow'){
+    ctx.fillStyle='rgba(255,255,255,.78)';
+    for(const p of weatherParticles){const x=(p.x-camera.x*.08+Math.sin(elapsedSeconds+p.seed)*12)%w;const y=(p.y+elapsedSeconds*34+p.seed*9)%h;ctx.beginPath();ctx.arc(x,y,1.2+(p.seed%3)*.45,0,Math.PI*2);ctx.fill()}
+  }
+  if(weather==='storm'&&Math.floor(elapsedSeconds*2)%19===0){ctx.fillStyle='rgba(230,240,255,.12)';ctx.fillRect(0,0,w,h)}
+}
+function render(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));
+  ground();ponds.forEach(drawPond);narrowPassages.forEach(drawNarrowPassage);climbRoutes.forEach(drawClimbRoute);
+  const items=[...trees.map(o=>({y:o.y+22,fn:()=>drawTree(o)})),...rocks.map(o=>({y:o.y+o.r,fn:()=>drawRock(o)})),{y:player.y+8,fn:drawPlayer}];
+  items.sort((a,b)=>a.y-b.y).forEach(o=>o.fn());ctx.restore();
+  const day=window.ExplorationEnvironment.getDayCycle(elapsedSeconds);
+  const weather=window.ExplorationEnvironment.getWeather(elapsedSeconds,180,weatherSequence);
+  const nightAlpha=(1-day.daylight)*.48;
+  if(nightAlpha>.01){ctx.fillStyle='rgba(13,24,58,'+nightAlpha.toFixed(3)+')';ctx.fillRect(0,0,innerWidth,innerHeight)}
+  drawWeatherOverlay(weather.type);
+  const clock=String(day.hour).padStart(2,'0')+':'+String(day.minute).padStart(2,'0');
+  const names={clear:'Dégagé',rain:'Pluie',fog:'Brouillard',snow:'Neige',storm:'Orage'};
+  environmentLabel.textContent=clock+' · '+day.period+' · '+names[weather.type];
+}
 function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;update(dt);render();requestAnimationFrame(frame)}requestAnimationFrame(frame);
 })();
