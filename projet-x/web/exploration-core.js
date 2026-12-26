@@ -47,6 +47,42 @@
     );
   }
 
+  function findNarrowPassageEntry(x, y, dx, dy, passages) {
+    for (const passage of passages || []) {
+      const half = passage.width / 2;
+      const tolerance = passage.entryTolerance ?? 12;
+      if (passage.axis === 'horizontal') {
+        const nearEnd = Math.min(Math.abs(x - passage.start), Math.abs(x - passage.end)) <= tolerance;
+        if (nearEnd && Math.abs(y - passage.center) <= half + 8 && Math.abs(dx) > Math.abs(dy) && dx !== 0) return passage;
+      } else if (passage.axis === 'vertical') {
+        const nearEnd = Math.min(Math.abs(y - passage.start), Math.abs(y - passage.end)) <= tolerance;
+        if (nearEnd && Math.abs(x - passage.center) <= half + 8 && Math.abs(dy) > Math.abs(dx) && dy !== 0) return passage;
+      }
+    }
+    return null;
+  }
+
+  function constrainNarrowMovement(x, y, passage) {
+    if (!passage) return { x, y };
+    if (passage.axis === 'horizontal') return { x, y: passage.center };
+    if (passage.axis === 'vertical') return { x: passage.center, y };
+    throw new RangeError('Narrow passage axis must be horizontal or vertical.');
+  }
+
+  function isPastNarrowPassageExit(x, y, passage, margin = 8) {
+    if (!passage) return false;
+    if (passage.axis === 'horizontal') return x < passage.start - margin || x > passage.end + margin;
+    if (passage.axis === 'vertical') return y < passage.start - margin || y > passage.end + margin;
+    throw new RangeError('Narrow passage axis must be horizontal or vertical.');
+  }
+
+  function getEffectiveCollisionRadius(traversal, normalRadius) {
+    if (!Number.isFinite(normalRadius) || normalRadius <= 0) throw new RangeError('Collision radius must be positive.');
+    return traversal && traversal.mode === MODES.NARROW
+      ? Math.min(normalRadius, traversal.narrowRadius ?? normalRadius * 0.45)
+      : normalRadius;
+  }
+
   function normalizeVector(x, y) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) throw new TypeError('Vector values must be finite.');
     const length = Math.hypot(x, y);
@@ -54,5 +90,5 @@
     return { x: x / length, y: y / length };
   }
 
-  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, normalizeVector });
+  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, normalizeVector });
 });
