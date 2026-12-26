@@ -15,7 +15,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ponds=[{x:420,y:390,rx:150,ry:90},{x:1700,y:330,rx:180,ry:100},{x:600,y:1190,rx:175,ry:95},{x:1740,y:1120,rx:145,ry:90}];
 const trees=[[170,190],[320,690],[600,180],[820,390],[1200,170],[1510,210],[2000,240],[2050,650],[230,1110],[940,1260],[1300,990],[1580,760],[1950,1320],[1040,580],[700,850],[80,520],[1810,520],[420,900],[1450,460],[1120,1080],[330,300],[1890,900]].map(([x,y],i)=>({x,y,r:24,id:'Arbre '+(i+1)}));
 const rocks=[[240,450],[700,500],[990,250],[1120,440],[1430,550],[1900,700],[280,950],[800,1030],[1050,900],[1360,850],[1850,1050],[520,720],[1550,1280]].map(([x,y],i)=>({x,y,r:13+(i%3)*4,id:'Rocher '+(i+1)}));
-let joyPointer=null,joyCenter={x:0,y:0},dashTimer=0,sprinting=false,last=performance.now(),elapsedSeconds=0;\nconst weatherSequence=['clear','rain','fog','snow','storm'];\nconst weatherParticles=Array.from({length:90},(_,i)=>({x:(i*137.5)%1200,y:(i*83.7)%900,seed:i}));
+let joyPointer=null,joyCenter={x:0,y:0},dashTimer=0,sprinting=false,last=performance.now(),elapsedSeconds=0;
+const weatherSequence=['clear','rain','fog','snow','storm'];\nconst weatherParticles=Array.from({length:90},(_,i)=>({x:(i*137.5)%1200,y:(i*83.7)%900,seed:i}));
 function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
 function message(t){status.textContent=t}
