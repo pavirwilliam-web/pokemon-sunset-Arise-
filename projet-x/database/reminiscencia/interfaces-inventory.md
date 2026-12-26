@@ -398,3 +398,106 @@ Les planches montrent aussi des ressources qui ressemblent à des interfaces mai
 Le catalogue identifie désormais les principaux assemblages et composants généraux : titre/menu, aide, options, fenêtres, saisie, dialogue/notifications, carte, sac, boutique, chargement/sauvegarde, jukebox, transitions et interfaces annexes. Les références de scripts confirment plusieurs chargements concrets, mais l'artefact ne contient pas les assets source eux-mêmes : les planches donnent des aperçus de première frame et ne permettent pas encore de tester les écrans en fonctionnement.
 
 **État de validation :** les fonctions visuelles probables sont mieux établies ; la reconstruction exacte des écrans, l'ordre d'empilement des couches, les conditions d'affichage et les états interactifs restent à confirmer dans les scripts complets. Aucune interface générale n'est déclarée intégrable sans adaptation avant ce contrôle.
+
+
+## Passe visuelle 4 — architecture des dialogues, portraits et bulles
+
+Cette passe classe les ressources de dialogue sans faire l'audit des personnages. Les images de portraits sont considérées comme des composants d'interface associés au texte ; l'analyse de leur contenu narratif ou de l'aptitude des personnages à être jouables reste hors périmètre.
+
+### A. Dialogue générique : moteur de fenêtres et de texte
+
+Les scripts présents dans l'export identifient une chaîne de rendu plus large qu'une seule image de boîte de dialogue :
+
+| Script | Rôle déduit du nom et de sa place dans l'export | Ce qu'il faut vérifier avant intégration |
+|---|---|---|
+| `0460 Window.rb` | Classe de fenêtre de base. | Dimensions, marges, bordures, opacité, origine et découpage des skins. |
+| `0470 SpriteWindow_OLD.rb` | Ancienne implémentation de fenêtres dessinées en sprites. | Dépendances historiques et fonctions encore utilisées. |
+| `0480 SpriteWindow_MK.rb` | Implémentation alternative/plus récente de fenêtres en sprites. | Différences exactes avec OLD ; ne pas supposer qu'elles sont interchangeables. |
+| `0490 DrawText.rb` | Rendu du texte dans les fenêtres. | Police, alignement, retours, vitesse, couleur, ombre et pagination. |
+| `0500 Messages.rb` | Gestion des messages et des fenêtres de message. | Types de message, choix, sons, déclenchement et conditions d'affichage. |
+| `1910 Textlog.rb` | Historique/registre des messages affichés. | Navigation dans l'historique, conservation et limites. |
+| `2060 Mugshots(Dcha).rb` / `2070 Mugshots(Izda).rb` | Gestion de portraits placés à droite ou à gauche. | Ancrage, priorité, remplacement, expressions et synchronisation avec le texte. |
+
+**Point de vigilance :** les références de ressources déjà extraites confirment notamment le chargement de `Windowskin`, `goldskin` et `empty` par `Messages.rb`. Cela prouve qu'au moins plusieurs styles de fenêtre sont gérés par le système de messages, mais ne suffit pas à reconstituer tous les types de fenêtres ni leurs paramètres. Les scripts complets ne sont pas inclus dans l'artefact de rapport actuellement disponible ; cette partie est donc une cartographie des modules et de leurs dépendances connues, pas une validation ligne par ligne du code.
+
+### B. Portraits de dialogue (Mugshots)
+
+Le dossier `Graphics/Pictures/Mugshots/` contient **592 fichiers**. Il s'agit d'une bibliothèque d'images de portrait utilisée pour accompagner les dialogues et certaines scènes d'interface.
+
+Les noms de fichiers indiquent plusieurs variantes d'expression et d'état, par exemple :
+- portraits de base ou nommés simplement ;
+- variantes émotionnelles (ex. `Angery`, `Smile`, `Write`) ;
+- variantes avec suffixes `Mouth`, `Arms` ou combinaisons de ces éléments ;
+- variantes shiny pour certains portraits.
+
+La présence de fichiers de bouche et de bras séparés suggère des compositions ou animations par couches pour certaines expressions. Ce point doit être confirmé dans les scripts `Mugshots(Dcha)` et `Mugshots(Izda)` avant de décider si les couches doivent être assemblées à la volée ou si chaque image est affichée indépendamment.
+
+**Classement Projet X :**
+1. conserver la bibliothèque complète et ses noms/chemins ;
+2. identifier les portraits de base, expressions et couches animables ;
+3. garder les versions droite et gauche comme deux modes d'affichage d'un même système ;
+4. créer ultérieurement une interface de dialogue générique indépendante des portraits spécifiques, afin que le texte reste fonctionnel même sans illustration.
+
+### C. Bulles et dialogues illustrés propres aux personnages
+
+Le dossier comporte plusieurs familles distinctes dont les volumes sont établis par l'inventaire :
+
+| Famille | Fichiers recensés | Interprétation prudente |
+|---|---:|---|
+| `AthanBubbles/` | 196 | Ensemble de bulles/écrans illustrés associés à Athan, avec variantes normales et sous-dossier shiny. |
+| `AthanExtraBubbles/` | 34 | Série complémentaire de bulles/illustrations associées à Athan. |
+| `FuuoBubblesAnim/` | 50 | Ressources d'animation de bulles associées à Fuuo ; les noms `Loop*` indiquent des éléments de séquence. |
+| `MahiBubblesAnim/` | 100 | Ressources d'animation de bulles associées à Mahi ; éléments de séquence `Loop*`. |
+| `PrimichanBubblesAnim/` | 70 | Ressources d'animation de bulles associées à Primichan ; éléments de séquence `Loop*`. |
+| **Total** | **450** | Volume combiné de ces cinq familles, sans compter les portraits Mugshots. |
+
+Les scripts `2556 Fuuo Bubbles.rb`, `2557 Mahi Bubbles.rb` et `2557 Primichan Bubbles.rb` confirment l'existence de modules dédiés à ces animations. Les ressources Athan sont séparées en deux dossiers, dont l'un comporte des variantes shiny. Il faut donc garder ces familles intactes et ne pas les réduire à une seule bulle standard.
+
+**Distinction à respecter :**
+- les bulles animées de personnage sont des compositions illustrées/scénarisées ;
+- les bulles rondes animées de `Titulo/Bubbles.gif` et `Bubbles_EN.gif` sont des entrées du menu titre ;
+- les fenêtres `Windowskin` sont les cadres génériques qui portent du texte ;
+- les portraits `Mugshots` sont des illustrations affichées à côté ou dans le dialogue.
+
+Ces quatre systèmes ne sont pas interchangeables.
+
+### D. Notifications : trois gabarits identifiés, usages partiellement confirmés
+
+| Ressource | Dimensions | Fonction visuelle | Référence de script connue |
+|---|---:|---|---|
+| `Object.png` | 322×57 | Bandeau court beige, cadre brun. | `FastItemGet.rb` le charge pour l'obtention d'objet. |
+| `ObjectLogro.png` | 322×88 | Bandeau plus haut, ornementé, associé visuellement à une notification de succès. | Plusieurs références de scripts, dont des systèmes de récompenses/succès. |
+| `ObjectWarning.png` | 322×126 | Panneau sombre et plus grand, adapté à un avertissement ou message important. | `Map Scroll.rb` le charge. |
+
+Le catalogue doit garder ces trois gabarits séparés. Les dimensions, la composition et le contexte de chargement sont différents. Le déclencheur et le contenu exacts de chaque notification doivent être confirmés dans les scripts complets.
+
+### E. Éléments d'interface liés aux messages
+
+- `heartscale.png` est référencé dans `MoveRelearner.rb` avec le panneau de rappel : c'est un élément graphique de ce système, pas un cadre de dialogue générique.
+- `itemBack.png` apparaît dans les scripts de boutique et d'utilitaires : il s'agit d'un fond/élément d'icône d'objet, à classer dans l'interface d'objets plutôt que dans les fenêtres de message.
+- `empty.png` est chargé par `Messages.rb` et doit être conservé comme ressource fonctionnelle même si son apparence est volontairement vide/transparente.
+- Les flèches de sélection et curseurs génériques doivent être documentés à part des skins ; leur présence conditionne la navigation dans les choix et listes.
+
+### F. Recommandation de structure pour Projet X
+
+Pour éviter un couplage entre texte et illustration, l'interface de dialogue de Projet X devra être conçue en couches indépendantes :
+
+1. **Conteneur de message** : fond, cadre, marges et opacité.
+2. **Texte** : police, couleur, vitesse, pagination et choix.
+3. **Portrait optionnel** : côté gauche/droit, expression et éventuelles couches animées.
+4. **Indicateur de continuation** : curseur, flèche ou symbole de validation.
+5. **Historique** : accès facultatif aux messages précédents.
+6. **Notifications distinctes** : objet obtenu, succès, avertissement ou information contextuelle.
+7. **Bulles scénarisées** : système spécialisé séparé, activé seulement lorsque la scène le demande.
+
+Cette séparation permet de reprendre le style de Réminiscence sans imposer à chaque dialogue un portrait ou une animation particulière. Le nouveau menu d'équipement du personnage pourra employer le même langage de cadres, de textes et de curseurs, sans dépendre du système de dialogue.
+
+### État de la passe 4
+
+- Inventaire des cinq familles de bulles : **compté** (450 fichiers).
+- Inventaire Mugshots : **compté** (592 fichiers).
+- Existence des modules de fenêtres, texte, messages, historique et portraits : **confirmée par l'inventaire des scripts**.
+- Fonction exacte de chaque état de portrait et animation : **à confirmer dans les scripts complets**.
+- Reconstruction de l'ordre d'empilement et test interactif : **non effectué**.
+
+La prochaine passe doit terminer les interfaces générales en examinant plus précisément les assemblages carte/minicarte, sac, sauvegarde/chargement, options et écran titre à partir de leurs scripts. Les ressources Pokémon restent hors périmètre.
