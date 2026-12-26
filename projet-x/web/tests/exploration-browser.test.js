@@ -210,7 +210,35 @@ test('contextual action must be pressed to start passage, climbing and swimming'
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'swim');
 });
 
-test('narrow passage can be traversed completely in both directions without extending collision beyond its visible ends', async () => {\n  await page.evaluate(() => {\n    const e2e = window.__PROJET_X_E2E__;\n    e2e.setPosition(1440, 950);\n    e2e.setInput(1, 0);\n    e2e.step(0.04);\n  });\n  assert.equal(await page.locator('#context-action').innerText(), 'PASSER');\n  await page.locator('#context-action').click();\n  await page.evaluate(() => { window.__PROJET_X_E2E__.setInput(1, 0); window.__PROJET_X_E2E__.step(2.8); });\n  let state = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());\n  assert.equal(state.mode, 'walk', 'the player should leave narrow mode immediately after clearing the visible end cap');\n  assert.ok(state.x > 1775, `expected to clear the passage end, got x=${state.x}`);\n\n  await page.evaluate(() => {\n    const e2e = window.__PROJET_X_E2E__;\n    e2e.setPosition(1780, 950);\n    e2e.setInput(-1, 0);\n    e2e.step(0.04);\n  });\n  assert.equal(await page.locator('#context-action').innerText(), 'PASSER', 'the passage must also be enterable from the opposite end');\n  await page.locator('#context-action').click();\n  await page.evaluate(() => { window.__PROJET_X_E2E__.setInput(-1, 0); window.__PROJET_X_E2E__.step(2.8); });\n  state = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());\n  assert.equal(state.mode, 'walk', 'reverse traversal should also exit narrow mode');\n  assert.ok(state.x < 1450, `expected to clear the passage start, got x=${state.x}`);\n});\n\ntest('flight control and dash button affect traversal and stamina', async () => {
+test('narrow passage can be traversed completely in both directions without extending collision beyond its visible ends', async () => {
+  await page.evaluate(() => {
+    const e2e = window.__PROJET_X_E2E__;
+    e2e.setPosition(1440, 950);
+    e2e.setInput(1, 0);
+    e2e.step(0.04);
+  });
+  assert.equal(await page.locator('#context-action').innerText(), 'PASSER');
+  await page.locator('#context-action').click();
+  await page.evaluate(() => { window.__PROJET_X_E2E__.setInput(1, 0); window.__PROJET_X_E2E__.step(2.8); });
+  let state = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
+  assert.equal(state.mode, 'walk', 'the player should leave narrow mode immediately after clearing the visible end cap');
+  assert.ok(state.x > 1775, `expected to clear the passage end, got x=${state.x}`);
+
+  await page.evaluate(() => {
+    const e2e = window.__PROJET_X_E2E__;
+    e2e.setPosition(1780, 950);
+    e2e.setInput(-1, 0);
+    e2e.step(0.04);
+  });
+  assert.equal(await page.locator('#context-action').innerText(), 'PASSER', 'the passage must also be enterable from the opposite end');
+  await page.locator('#context-action').click();
+  await page.evaluate(() => { window.__PROJET_X_E2E__.setInput(-1, 0); window.__PROJET_X_E2E__.step(2.8); });
+  state = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
+  assert.equal(state.mode, 'walk', 'reverse traversal should also exit narrow mode');
+  assert.ok(state.x < 1450, `expected to clear the passage start, got x=${state.x}`);
+});
+
+test('flight control and dash button affect traversal and stamina', async () => {
   await page.evaluate(() => window.__PROJET_X_E2E__.setPosition(1000, 1000));
   await page.keyboard.press('f');
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'fly');
