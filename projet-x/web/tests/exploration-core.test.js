@@ -243,15 +243,19 @@ test('simulates climb exit, elevated platform walking, glide, water and obstacle
 
 
 test('keeps dash acceleration and stamina drain available across every traversal mode', () => {
-  const baseSpeed = gameSource.match(/let speed=player\\.traversal\\.mode===traversal\\.MODES\\.SWIM\\?105:[^;]+;/)?.[0];
-  const dashMovement = gameSource.match(/if\\(sprinting&&moving&&player\\.energy>0\\)\\{([\\s\\S]*?)\\n  \\}else player\\.energy/)?.[1];
-  assert.ok(baseSpeed && dashMovement);
-  assert.match(baseSpeed, /MODES\\.SWIM\\?105/);
-  assert.match(baseSpeed, /MODES\\.FLY\\|\\|player\\.traversal\\.mode===traversal\\.MODES\\.GLIDE\\)\\?175:150/);
-  assert.match(dashMovement, /speed=dashTimer>0\\?285:220/);
-  assert.match(dashMovement, /dashTimer=Math\\.max\\(0,dashTimer-dt\\)/);
-  assert.match(dashMovement, /player\\.energy=Math\\.max\\(0,player\\.energy-38\\*dt\\)/);
-  assert.match(dashMovement, /if\\(player\\.energy===0\\)\\{stopDash\\(\\)/);
+  const speedStart = gameSource.indexOf('let speed=');
+  const speedEnd = gameSource.indexOf(';', speedStart);
+  const baseSpeed = gameSource.slice(speedStart, speedEnd + 1);
+  const dashStart = gameSource.indexOf('if(sprinting&&moving&&player.energy>0){');
+  const dashEnd = gameSource.indexOf('}else player.energy', dashStart);
+  const dashMovement = gameSource.slice(dashStart, dashEnd);
+  assert.ok(speedStart >= 0 && dashStart >= 0 && dashEnd > dashStart);
+  assert.ok(baseSpeed.includes('traversal.MODES.SWIM?105'));
+  assert.ok(baseSpeed.includes('traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE)?175:150'));
+  assert.ok(dashMovement.includes('speed=dashTimer>0?285:220'));
+  assert.ok(dashMovement.includes('dashTimer=Math.max(0,dashTimer-dt)'));
+  assert.ok(dashMovement.includes('player.energy=Math.max(0,player.energy-38*dt)'));
+  assert.ok(dashMovement.includes('if(player.energy===0){stopDash()'));
 
   const dashHandler = gameSource.match(/function dash\(\)\{([\s\S]*?)\n\}/)?.[1];
   const releaseHandler = gameSource.match(/function releaseStick\(\)\{([\s\S]*?)\n\}/)?.[1];
@@ -263,7 +267,7 @@ test('keeps dash acceleration and stamina drain available across every traversal
   assert.match(releaseHandler, /stopDash\(\)/);
   assert.doesNotMatch(flightHandler, /stopDash\s*\(/);
   assert.match(gameSource, /else if\(sprinting\)stopDash\(\)/);
-  assert.match(gameSource, /dashBtn\.addEventListener\('pointerdown'/);
+  assert.ok(gameSource.includes("dashBtn.addEventListener('pointerdown'"));
 
   for (const mode of Object.values(core.MODES)) {
     const state = core.createTraversalState({ mode });
