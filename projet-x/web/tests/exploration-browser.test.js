@@ -163,6 +163,33 @@ test('contextual action must be pressed to start passage, climbing and swimming'
   assert.equal(await page.locator('#context-action').innerText(), 'GRIMPER');
   await page.locator('#context-action').click();
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'climb');
+  await page.evaluate(() => {
+    const e2e = window.__PROJET_X_E2E__;
+    e2e.setInput(0, -1);
+    e2e.step(1.8);
+    e2e.setInput(0, 0);
+  });
+  const topState = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
+  assert.equal(topState.mode, 'walk', 'climbing should finish on the platform');
+  assert.ok(topState.elevation >= 2.9, 'the player should remain at platform height');
+  await page.evaluate(() => {
+    const e2e = window.__PROJET_X_E2E__;
+    e2e.setInput(0, 1);
+    e2e.step(0.04);
+  });
+  assert.equal(await page.locator('#context-action').innerText(), 'DESCENDRE',
+    'the same climb route must offer a reverse action from the platform');
+  await page.locator('#context-action').click();
+  assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'climb');
+  await page.evaluate(() => {
+    const e2e = window.__PROJET_X_E2E__;
+    e2e.setInput(0, 1);
+    e2e.step(1.8);
+    e2e.setInput(0, 0);
+  });
+  const bottomState = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
+  assert.equal(bottomState.mode, 'walk', 'descending should return to normal ground movement');
+  assert.ok(bottomState.elevation <= 0.05, 'descending should return to ground level');
 
   await page.evaluate(() => {
     const e2e = window.__PROJET_X_E2E__;
