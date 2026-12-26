@@ -49,6 +49,9 @@ zone.addEventListener('pointerdown',e=>{if(joyPointer!==null)return;e.preventDef
 zone.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)moveStick(e)});
 zone.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)releaseStick()});
 zone.addEventListener('pointercancel',e=>{if(e.pointerId===joyPointer)releaseStick()});
+zone.addEventListener('lostpointercapture',e=>{if(e.pointerId===joyPointer)releaseStick()});
+window.addEventListener('blur',releaseStick);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseStick()});
 function dash(){if(player.energy<=1){message('Énergie épuisée : laisse-la se recharger.');return}sprinting=true;dashTimer=.22;dashBtn.classList.add('active');message('Dash ! Maintiens le déplacement pour continuer à courir.')}
 dashBtn.addEventListener('pointerdown',e=>{e.preventDefault();dash()});
 function flight(){
