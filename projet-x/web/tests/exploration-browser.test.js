@@ -77,12 +77,21 @@ test('daylight and weather HUD follow the configured environment cycle', async (
 });
 
 test('keyboard movement changes the player position', async () => {
-  const before = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
-  await page.keyboard.down('ArrowRight');
-  await page.waitForTimeout(180);
-  await page.keyboard.up('ArrowRight');
-  const after = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
-  assert.ok(after.x > before.x, `expected x to increase from ${before.x}, got ${after.x}`);
+  // Keyboard controls are verified in a desktop browser context, separately
+  // from the touch-emulated context used by the rest of this mobile suite.
+  const desktopPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  try {
+    await desktopPage.goto(`${baseUrl}/?e2e=1`);
+    await desktopPage.waitForFunction(() => Boolean(window.__PROJET_X_E2E__));
+    const before = await desktopPage.evaluate(() => window.__PROJET_X_E2E__.snapshot());
+    await desktopPage.keyboard.down('ArrowRight');
+    await desktopPage.waitForTimeout(180);
+    await desktopPage.keyboard.up('ArrowRight');
+    const after = await desktopPage.evaluate(() => window.__PROJET_X_E2E__.snapshot());
+    assert.ok(after.x > before.x, `expected x to increase from ${before.x}, got ${after.x}`);
+  } finally {
+    await desktopPage.close();
+  }
 });
 
 test('pause freezes simulation and resume restores it', async () => {
