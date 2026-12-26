@@ -286,14 +286,14 @@ test('keeps dash acceleration and stamina drain available across every traversal
 });
 
 test('releases joystick and dash on every pointer termination path', () => {
-  const release = gameSource.match(/function releaseStick\\(\\)\\{([\\s\\S]*?)\\n\\}/)?.[1];
+  const release = gameSource.match(/function releaseStick\(\)\{([\s\S]*?)\n\}/)?.[1];
   assert.ok(release);
   assert.match(release, /joyPointer=null/);
-  assert.match(release, /input\\.x=input\\.y=0/);
-  assert.match(release, /stopDash\\(\\)/);
-  assert.match(gameSource, /zone\\.addEventListener\\('pointerup',e=>\\{if\\(e\\.pointerId===joyPointer\\)releaseStick\\(\\)\\}\\)/);
-  assert.match(gameSource, /zone\\.addEventListener\\('pointercancel',e=>\\{if\\(e\\.pointerId===joyPointer\\)releaseStick\\(\\)\\}\\)/);
-  assert.match(gameSource, /zone\\.addEventListener\\('lostpointercapture',e=>\\{if\\(e\\.pointerId===joyPointer\\)releaseStick\\(\\)\\}\\)/);
-  assert.match(gameSource, /zone\\.addEventListener\\('pointerdown'/);
-  assert.match(gameSource, /zone\\.addEventListener\\('pointermove'/);
+  assert.match(release, /input\.x=input\.y=0/);
+  assert.match(release, /stopDash\(\)/);
+  assert.ok(gameSource.includes("zone.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)releaseStick()})"));
+  assert.ok(gameSource.includes("zone.addEventListener('pointercancel',e=>{if(e.pointerId===joyPointer)releaseStick()})"));
+  assert.ok(gameSource.includes("zone.addEventListener('lostpointercapture',e=>{if(e.pointerId===joyPointer)releaseStick()})"));
+  assert.ok(gameSource.includes("zone.addEventListener('pointerdown'"));
+  assert.ok(gameSource.includes("zone.addEventListener('pointermove'"));
 });
