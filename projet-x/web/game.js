@@ -204,7 +204,7 @@ function finishClimbing(){
   const route=player.traversal.activeClimb;
   if(!route)return;
   player.traversal.elevation=traversal.getClimbElevation(player.x,player.y,route);
-  if(traversal.isPastClimbExit(player.x,player.y,route)){
+  if(traversal.isPastClimbExit(player.x,player.y,route,0)){
     if(route.axis==='vertical')player.y=route.end;else player.x=route.end;
     player.traversal.elevation=route.endElevation??1;
     player.traversal.mode=traversal.MODES.WALK;
