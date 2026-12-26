@@ -358,13 +358,12 @@ test('platform collision separates ground, elevated walking, flight and landing 
   assert.equal(core.canWalkOnPlatform(150, 150, climbing, platforms, 10), true);
 });
 
-test('glide lands on an elevated platform when descending through its surface height', () => {
+test('glide lands on an elevated platform only when descending through its surface inside its bounds', () => {
   const platform = { x: 100, y: 100, width: 200, height: 120, elevation: 3 };
-  const state = core.createTraversalState({ mode: core.MODES.GLIDE, elevation: 3.2 });
-  const nextElevation = core.getFlightElevation(state.elevation, 0, 0.5, 0.8);
-  assert.ok(state.elevation >= platform.elevation && nextElevation <= platform.elevation);
-  assert.equal(core.findPlatformAt(150, 150, [platform], 10), platform);
-  assert.equal(core.findPlatformAt(95, 150, [platform], 10), null);
+  assert.equal(core.findLandingPlatform(150, 150, 3.2, 2.8, [platform], 10), platform);
+  assert.equal(core.findLandingPlatform(95, 150, 3.2, 2.8, [platform], 10), null);
+  assert.equal(core.findLandingPlatform(150, 150, 2.8, 2.4, [platform], 10), null);
+  assert.equal(core.findLandingPlatform(150, 150, 3.2, 3.1, [platform], 10), null);
 });
 
 test('keeps the shadow on the current surface while climbing or walking on an elevated platform', () => {
