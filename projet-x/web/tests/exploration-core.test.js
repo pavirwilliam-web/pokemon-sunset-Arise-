@@ -106,12 +106,9 @@ test('game loop can enter a climb route from walking mode', () => {
 
 test('traversal entry does not cancel an active dash and dash overrides swim speed', () => {
   const transitionBlocks = [
-    gameSource.match(/function updateNarrowPassage\(dx,dy\)\{([\s\S]*?)
-\}/)?.[1],
-    gameSource.match(/function updateClimbing\(dx,dy\)\{([\s\S]*?)
-\}/)?.[1],
-    gameSource.match(/function updateSwimming\(dx,dy\)\{([\s\S]*?)
-\}/)?.[1]
+    gameSource.match(/function updateNarrowPassage\(dx,dy\)\{([\s\S]*?)\n\}/)?.[1],
+    gameSource.match(/function updateClimbing\(dx,dy\)\{([\s\S]*?)\n\}/)?.[1],
+    gameSource.match(/function updateSwimming\(dx,dy\)\{([\s\S]*?)\n\}/)?.[1]
   ];
   assert.ok(transitionBlocks.every(Boolean));
   for (const block of transitionBlocks) assert.doesNotMatch(block, /stopDash\s*\(/);
@@ -120,8 +117,7 @@ test('traversal entry does not cancel an active dash and dash overrides swim spe
 });
 
 test('narrow passage entry cannot override swimming or climbing', () => {
-  const block = gameSource.match(/function updateNarrowPassage\(dx,dy\)\{([\s\S]*?)
-\}/)?.[1];
+  const block = gameSource.match(/function updateNarrowPassage\(dx,dy\)\{([\s\S]*?)\n\}/)?.[1];
   assert.ok(block);
   assert.match(block, /if\(player\.traversal\.mode!==traversal\.MODES\.WALK\)return;/);
 });
@@ -271,10 +267,8 @@ test('keeps dash acceleration and stamina drain available across every traversal
   assert.ok(dashMovement.includes('player.energy=Math.max(0,player.energy-38*dt)'));
   assert.ok(dashMovement.includes('if(player.energy===0){stopDash()'));
 
-  const dashHandler = gameSource.match(/function dash\(\)\{([\s\S]*?)
-\}/)?.[1];
-  const releaseHandler = gameSource.match(/function releaseStick\(\)\{([\s\S]*?)
-\}/)?.[1];
+  const dashHandler = gameSource.match(/function dash\(\)\{([\s\S]*?)\n\}/)?.[1];
+  const releaseHandler = gameSource.match(/function releaseStick\(\)\{([\s\S]*?)\n\}/)?.[1];
   const flightHandler = gameSource.match(/addEventListener\('keydown',e=>\{const k=e\.key\.toLowerCase\(\);([\s\S]*?)\}\);/)?.[1];
   assert.ok(dashHandler && releaseHandler && flightHandler);
   assert.match(dashHandler, /sprinting=true/);
@@ -298,8 +292,7 @@ test('keeps dash acceleration and stamina drain available across every traversal
 });
 
 test('releases joystick and dash on every pointer termination path', () => {
-  const release = gameSource.match(/function releaseStick\(\)\{([\s\S]*?)
-\}/)?.[1];
+  const release = gameSource.match(/function releaseStick\(\)\{([\s\S]*?)\n\}/)?.[1];
   assert.ok(release);
   assert.match(release, /joyPointer=null/);
   assert.match(release, /input\.x=input\.y=0/);
