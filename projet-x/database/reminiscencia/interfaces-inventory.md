@@ -680,3 +680,102 @@ Cette décomposition est une grille d'analyse, pas l'affirmation que chaque effe
 - Interfaces de succès, avertissement, rappel, capacités de terrain, évolution, éclosion, cadeau mystère, échange, jukebox et fin : **familles et ressources principales recensées** ; reconstruction interactive complète non effectuée.
 
 La prochaine étape est une consolidation de l'inventaire général : repérer les familles restantes non encore classées, relier chaque animation/effet aux scripts disponibles, et produire une liste claire des composants conservés avant d'ouvrir l'audit détaillé des interfaces Pokémon.
+
+## Passe visuelle 7 — interfaces spécialisées, mini-jeux et effets de scène à conserver
+
+Cette passe complète l'inventaire général avec des familles qui ne sont pas des menus universels, mais qui constituent des écrans, des interactions ou des retours visuels réutilisables. Leur caractère spécialisé ne justifie pas leur exclusion. Les ressources d'origine doivent rester intactes ; toute adaptation Projet X sera une copie séparée.
+
+### A. Cartes de bénédiction
+
+Le dossier `Graphics/Pictures/Blessings/` contient 29 fichiers :
+- fonds `Background.png` et `BackgroundExtra.png` (670×480) ;
+- titres `title.png` et `title_EN.png` ;
+- dos, cartes et variantes `card0..3`, `cardAthan`, `cardMozu`, cadre de sélection `sel.png` (160×232) ;
+- portraits/poses d'Anthony (`AnthonyNods1..3`) et série de sept images `LuciusFrames0/Lucius1..7` ;
+- icônes de commande A/C/Z, favoris, compteur `coinBox.png`, flèche animée `downarrow.gif` (8 frames) et effet lumineux `light.png`.
+
+Le script `2552 BlessingCards.rb` référence notamment les fonds, le titre, le dos, le sélecteur, la flèche, les poses d'Anthony, la lumière et les commandes. Cette famille doit être classée comme **interface spécialisée de cartes/choix et récompenses**, avec ses portraits et animations conservés. Le rôle précis de chaque carte et les règles de sélection ne sont pas reconstitués ici.
+
+### B. Compte à rebours / présentation d'événement
+
+Le dossier `Graphics/Pictures/Countdown/` comprend :
+- `background.gif` : 640×480, 18 frames ;
+- `backgroundNight.gif` : 640×480, 8 frames ;
+- `sign.png` : 640×480.
+
+Les trois ressources sont référencées dans `2221 KyleTeam& Lista Dungeons.rb`. Les deux GIF sont des fonds animés distincts (jour et nuit) ; le panneau est un élément séparé. À conserver comme **écran de compte à rebours ou d'annonce d'événement**, sans déduire le minutage, le déclencheur ou le comportement interactif à partir des seuls visuels.
+
+### C. Mini-jeu de simulation de relations
+
+Le dossier `Graphics/Pictures/DatingSimStuff/` rassemble 116 fichiers. Les planches montrent une interface spécialisée complète, pas une simple collection de portraits :
+- fond animé `background.gif` (640×480, 18 frames) et flèche animée ;
+- écrans et panneaux de construction (`build_bar`, `build_chart`, `build_select_bar)), tâches (`gender_bar`, `stat_bar`, `clean_bar`, `info_chart`), soutien (`support_bar`, `support_info`, `puntos_totales`) et résultats (`results_screen.png`) ;
+- barres de sélection, choix localisés ES/EN et marqueur d'objectif ;
+- séries de mini-portraits par personnage, portraits de choix, icônes de statut, icônes et marqueurs de lieux, bulle et flèche animée.
+
+Les références de scripts confirment plusieurs écrans séparés : `2472 Dating Sim Main Screen.rb`, `2473 Dating Sim Task Screen.rb`, `2474 Dating Sim Build Screen.rb`, `2475 Dating Sim Results Screen.rb` et `2476 Dating Sim Support Screen.rb`. `2471 Dating Sim Hashes.rb` référence également `ObjectLogro.png`, ce qui relie le système à la notification de succès déjà recensée.
+
+Classement : **mini-système d'interface complet à conserver en réserve spécialisée**. Conserver ensemble les panneaux, barres, fonds animés, localisations, portraits, marqueurs et icônes ; ne pas dissocier les mini-portraits de leur système au motif qu'ils ne sont pas les Mugshots de dialogue généraux. Cette famille ne devient pas automatiquement un menu principal de Projet X.
+
+### D. Gacha / tirage Hoopa
+
+Le dossier `Graphics/Pictures/Gacha/` contient quatre ressources :
+- `Ring.gif` (640×480, 10 frames) ;
+- `Fires.gif` (640×480, 19 frames) ;
+- `Hoopa1.png` et `Hoopa2.png` (256×320).
+
+Le script `2555 Hoopa Gacha.rb` référence les deux GIF. Conserver les deux animations, les deux illustrations de Hoopa et leurs relations potentielles comme **présentation de tirage/interaction aléatoire**. La séquence complète, les récompenses et les conditions de déclenchement ne sont pas vérifiées.
+
+### E. Arbre de compétences / progression
+
+Le dossier `Graphics/Pictures/SkillTree/` contient neuf fichiers : `Background.png`, `paper.png`, `scroll_thingy.png`, `selector.gif` et cinq illustrations `chara0..4.png`. Le script `2554 Scroll Tree.rb` référence le fond, le composant de défilement et le sélecteur animé.
+
+Classement : **interface spécialisée de progression/arbre**, à préserver comme système autonome. Les cinq illustrations de personnages font partie de la composition et doivent rester associées à cette famille. Le graphe des compétences, les nœuds, les coûts et les interactions ne sont pas déduits de ces seuls éléments.
+
+### F. Mini-jeu de puzzle à tuiles
+
+Le dossier `Graphics/Pictures/Tile Puzzle/` contient 26 ressources : un fond générique, quatre fonds thématiques (`bgAerodactyl`, `bgHooh`, `bgMew`, `bgOmanyte`), un curseur et plusieurs planches de tuiles de 192×192 pour Aerodactyl, Ho-Oh, Kabuto, Mew et Omanyte, avec variantes numérotées.
+
+Le script `1540 PMinigame_TilePuzzles.rb` référence le curseur. Conserver les fonds, les planches de tuiles, les variantes et le curseur ensemble comme **kit d'interface de mini-jeu**. Les règles du puzzle et la fonction exacte des suffixes `_1.._3` ne sont pas confirmées par le seul rapport de références.
+
+### G. Autres animations et effets de scène — réserve audiovisuelle
+
+Ces ressources ne sont pas toutes des interfaces à proprement parler. Elles doivent néanmoins rester recensées, car elles peuvent servir de transitions, d'effets de scène, de feedback ou de références visuelles dans une phase ultérieure :
+
+- `Graphics/Pictures/megaCutIn/` : `cutin1.png`, `cutin2.png` et `KyleMega.gif` (16 frames), associés au script `2491 MegaCutin.rb`. Il s'agit d'une présentation animée de personnage liée à une action de combat ; la conserver dans une réserve de transitions/cut-ins, sans ouvrir ici l'audit des interfaces Pokémon.
+- `Graphics/Pictures/FinalEscena/` : fond animé `background.gif` (8 frames), grande image de nuages, séquences Lugia `Ready`, `Attack`, `Brillo`, versions normales et shiny (GIF de 16 frames) et images fixes intermédiaires. Le script `2575 FinalSceneSea.rb` référence le fond et les nuages. Conserver toutes les variantes normales/shiny et les étapes d'animation.
+- `Graphics/Pictures/LuciusFireAnim/` : 113 images réparties entre séquence principale, `BubbleVer`, `ShinyVer` et `ShinyBubbleVer`, avec 28 images numérotées dans chaque série de variantes. À traiter comme séquence de scène/effet de personnage, pas comme écran de menu ; conserver chaque série et sa variante sans fusion.
+- `Graphics/Pictures/Rayitos/` : cinq images d'effets lumineux ; `Particles/` : deux ressources de particules. Conserver comme réserve d'effets, sans présumer leur usage précis.
+- `NightSea.gif` (8 frames), `NightClouds.png`, `NightThunder.png`, `LluviaOverlay.png`, `LavaOverlay.png`, `FireParticle1.png`, `FireParticle2.png`, `LE.PNG` et `waterpondbubble.png` : éléments d'ambiance, de météo, de milieu ou de feedback environnemental. Certains sont reliés à des scripts de scène ou de carte, mais leur rôle d'interface n'est pas établi pour chacun.
+- `FastForward.png`, `FastForward2.png`, `FastForward3.png` restent les indicateurs visuels de vitesse déjà relevés en passe 3 ; ils sont chargés par `PSystem_System.rb`.
+
+Ne pas transformer automatiquement chaque effet de scène en composant d'interface. La règle est de les garder dans l'inventaire audiovisuel général et de les relier à leur script lorsqu'une référence existe.
+
+### H. Périmètre réservé pour la future passe Pokémon
+
+Certains éléments visibles dans les planches appartiennent à des écrans ou systèmes Pokémon spécialisés (par exemple les ressources de `Poffin/`, `PokemonAmie/`, `Summary/`, `EffectivenessCheck/`, les éléments de combat et les cut-ins de Méga-Évolution). Ils ne sont pas audités en détail dans cette consolidation générale, conformément au découpage de travail : ils restent dans l'inventaire source et seront traités dans la passe dédiée aux interfaces Pokémon. Leur report ne signifie ni exclusion ni suppression.
+
+### Tableau de consolidation de la passe 7
+
+| Famille | Références/ressources | Classement provisoire |
+|---|---|---|
+| Cartes de bénédiction | `Blessings/`, `2552 BlessingCards.rb` | Interface spécialisée à conserver ; composition et interactions à approfondir. |
+| Compte à rebours | `Countdown/`, `2221 KyleTeam& Lista Dungeons.rb` | Écran événementiel animé à conserver. |
+| Simulation de relations | `DatingSimStuff/`, scripts `2471..2476` | Ensemble d'écrans spécialisés à conserver en réserve. |
+| Gacha Hoopa | `Gacha/`, `2555 Hoopa Gacha.rb` | Présentation de tirage à conserver. |
+| Arbre de compétences | `SkillTree/`, `2554 Scroll Tree.rb` | Interface de progression à conserver. |
+| Puzzle à tuiles | `Tile Puzzle/`, `1540 PMinigame_TilePuzzles.rb` | Kit de mini-jeu à conserver. |
+| Cut-in de personnage | `megaCutIn/`, `2491 MegaCutin.rb` | Animation de transition/action ; réserve audiovisuelle. |
+| Scène finale Lugia | `FinalEscena/`, `2575 FinalSceneSea.rb` | Séquence de scène animée à conserver. |
+| Effets de feu Lucius | `LuciusFireAnim/` | Séquence d'effet/animation à conserver, rôle exact à confirmer. |
+| Lumières/particules/météo | `Rayitos/`, `Particles/`, overlays et éléments de scène | Réserve audiovisuelle à conserver et relier aux scripts. |
+
+### État et limites de la passe 7
+
+- Les familles et leurs volumes/fichiers ont été contrôlés dans l'inventaire physique ; les planches de contact ont permis de vérifier visuellement les grandes compositions.
+- Les références de scripts citées sont celles présentes dans `SCRIPT_RESOURCE_REFERENCES.md` ; elles confirment des chargements de ressources précis, pas le fonctionnement complet de chaque système.
+- Les scripts Ruby complets n'étant pas présents dans l'artefact de revue, les règles, séquences exactes, conditions, minutages et interactions ne sont pas revendiqués comme testés.
+- Aucun test runtime ni reconstruction interactive n'a été effectué.
+- Les ressources Pokémon spécialisées sont reportées à leur passe dédiée, mais restent à préserver dans l'inventaire général des fichiers source.
+
+La consolidation générale couvre désormais les menus et écrans courants, les dialogues/portraits, la carte, le sac, les options, les notifications et récompenses, ainsi que plusieurs interfaces annexes et mini-jeux. Une vérification finale des familles restantes et des ressources sans classement explicite reste nécessaire avant de considérer cette phase générale comme close.
