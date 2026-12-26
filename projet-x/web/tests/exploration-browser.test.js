@@ -212,7 +212,7 @@ test('flight control and dash button affect traversal and stamina', async () => 
   await page.keyboard.press('f');
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'fly');
   await page.evaluate(() => window.__PROJET_X_E2E__.step(1));
-  await page.locator('#flight').click();
+  await page.keyboard.press('f');
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'glide');
 
   await page.evaluate(() => {
@@ -232,7 +232,7 @@ test('flight lifts the player above a ground-projected shadow and glide closes t
   const grounded = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
   assert.equal(grounded.playerScreenY, grounded.shadowScreenY - 8);
 
-  await page.locator('#flight').click();
+  await page.keyboard.press('f');
   await page.evaluate(() => window.__PROJET_X_E2E__.step(0.6));
   const airborne = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
   assert.ok(airborne.elevation > 0);
@@ -240,7 +240,7 @@ test('flight lifts the player above a ground-projected shadow and glide closes t
     'the airborne sprite must be visibly above its ground shadow');
   assert.equal(airborne.y, grounded.y, 'takeoff must not fake height by changing world Y');
 
-  await page.locator('#flight').click();
+  await page.keyboard.press('f');
   await page.evaluate(() => window.__PROJET_X_E2E__.step(0.5));
   const gliding = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
   assert.ok(gliding.elevation < airborne.elevation, 'glide must descend on the elevation axis');
