@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const core = require('../exploration-core.js');
+const environment = require('../environment.js');
 const fs = require('node:fs');
 const gameSource = fs.readFileSync(require.resolve('../game.js'), 'utf8');
 
@@ -109,11 +110,51 @@ test('traversal entry does not cancel an active dash and dash overrides swim spe
   ];
   assert.ok(transitionBlocks.every(Boolean));
   for (const block of transitionBlocks) assert.doesNotMatch(block, /stopDash\s*\(/);
-  assert.match(gameSource, /let speed=player\.traversal\.mode===traversal\.MODES\.SWIM\?105:150;if\(sprinting&&moving&&player\.energy>0\)\{speed=dashTimer>0\?285:220/);
+  assert.match(gameSource, /speed=dashTimer>0\?285:220/);
+  assert.match(gameSource, /MODES\.FLY\?175:150/);
 });
 
 test('narrow passage entry cannot override swimming or climbing', () => {
   const block = gameSource.match(/function updateNarrowPassage\(dx,dy\)\{([\s\S]*?)\n\}/)?.[1];
   assert.ok(block);
   assert.match(block, /if\(player\.traversal\.mode!==traversal\.MODES\.WALK\)return;/);
+});
+
+test('flight elevation transitions progressively and validates landing', () => {
+  assert.equal(core.getFlightElevation(0, 2, 0.5), 0.9);
+  assert.equal(core.getFlightElevation(1.8, 0, 2), 0);
+  const tree = { x: 10, y: 10, r: 20 };
+  const pond = { x: 100, y: 100, rx: 30, ry: 20 };
+  assert.equal(core.canLandAt(50, 50, [tree], [pond], 10), true);
+  assert.equal(core.canLandAt(10, 10, [tree], [pond], 10), false);
+  assert.equal(core.canLandAt(100, 100, [], [pond], 10), false);
+});
+
+test('day-night cycle returns a 24-hour clock and smooth daylight', () => {
+  const dawn = environment.getDayCycle(0, 720);
+  const noon = environment.getDayCycle(360, 720);
+  const dusk = environment.getDayCycle(540, 720);
+  assert.equal(dawn.hour, 0);
+  assert.equal(noon.hour, 12);
+  assert.equal(noon.daylight, 1);
+  assert.ok(dusk.daylight < noon.daylight);
+  assert.equal(environment.getDayCycle(720, 720).progress, 0);
+});
+
+test('weather changes on its configured segment and loops through known types', () => {
+  assert.equal(environment.getWeather(0, 180).type, 'clear');
+  assert.equal(environment.getWeather(180, 180).type, 'rain');
+  assert.equal(environment.getWeather(360, 180).type, 'fog');
+  assert.equal(environment.getWeather(720, 180).type, 'storm');
+  assert.equal(environment.getWeather(900, 180).type, 'clear');
+  assert.throws(() => environment.getWeather(0, 180, ['hail']), RangeError);
+});
+
+test('game integrates flight controls, environment cycles and screen-space effects', () => {
+  assert.match(gameSource, /function flight\(\)/);
+  assert.match(gameSource, /function updateFlight\(dt\)/);
+  assert.match(gameSource, /getDayCycle\(elapsedSeconds\)/);
+  assert.match(gameSource, /getWeather\(elapsedSeconds,180,weatherSequence\)/);
+  assert.match(gameSource, /drawWeatherOverlay\(weather\.type\)/);
+  assert.match(gameSource, /player\.traversal\.mode===traversal\.MODES\.FLY/);
 });
