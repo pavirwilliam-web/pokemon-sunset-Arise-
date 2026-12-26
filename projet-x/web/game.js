@@ -103,6 +103,7 @@ function activateContextAction(){
   const available=getContextAction();
   if(!available){message('Aucune traversée disponible à proximité.');syncContextAction();return;}
   if(available.type==='swim'){
+    player.x+=player.dx*14;player.y+=player.dy*14;
     player.traversal.mode=traversal.MODES.SWIM;
     message('Nage activée. Tu peux maintenant avancer dans l’eau.');
   }else if(available.type==='climb'){
