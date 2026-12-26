@@ -779,3 +779,70 @@ Certains éléments visibles dans les planches appartiennent à des écrans ou s
 - Les ressources Pokémon spécialisées sont reportées à leur passe dédiée, mais restent à préserver dans l'inventaire général des fichiers source.
 
 La consolidation générale couvre désormais les menus et écrans courants, les dialogues/portraits, la carte, le sac, les options, les notifications et récompenses, ainsi que plusieurs interfaces annexes et mini-jeux. Une vérification finale des familles restantes et des ressources sans classement explicite reste nécessaire avant de considérer cette phase générale comme close.
+
+
+## Passe 8 — systèmes environnementaux : météo et cycle jour-nuit
+
+### Décision de périmètre pour Projet X
+
+Les ressources météorologiques et jour/nuit de Pokémon Réminiscence ne sont **pas** une simple réserve décorative. Projet X prévoit un cycle météorologique et un cycle jour-nuit : ces fichiers sont donc à préserver comme ressources candidates pour des systèmes environnementaux réels du jeu. Ils doivent rester dans la bibliothèque, avec leurs originaux intacts ; toute conversion, recoloration, découpe, adaptation de résolution ou intégration devra se faire sur une copie distincte.
+
+La conservation porte sur l'ensemble de la chaîne environnementale, et pas uniquement sur les images les plus évidentes :
+- visuels de pluie, neige, nuages, brouillard, orage, éclairs, vent, particules et autres phénomènes ;
+- fonds et couches d'ambiance diurnes/nocturnes, ciel, mer, nuages et variations de luminosité ;
+- overlays plein écran, autotiles, tilesets, fogs et couches de carte ;
+- animations GIF et images constituant des séquences ;
+- musiques d'ambiance, sons continus et effets sonores météorologiques identifiables ;
+- éléments de transition et ressources associées aux changements d'état environnemental.
+
+### Ressources visuelles identifiées dans l'inventaire physique
+
+| Famille | Fichiers source confirmés | Dimensions / animation relevées | Classement Projet X |
+|---|---|---|---|
+| Pluie | `Graphics/Pictures/LluviaOverlay.png` | 640×480, image fixe | Overlay de pluie à conserver pour adaptation éventuelle. |
+| Pluie — terrain | `Graphics/Tilesets/Lluvia.png` | 256×3904 | Tileset environnemental à conserver ; ne pas confondre avec un overlay d'écran. |
+| Pluie — autotiles | `Graphics/Autotiles/LluviaAutotileSet.png`, `LluviaAutotileSet2.png` | 384×128 chacun | Autotiles à conserver pour les surfaces/environnements concernés. |
+| Neige | `Graphics/Pictures/VNSnow.png`, `Graphics/Pictures/FondosVN/VNSnow.png`, `VNSnowNight.png` | 640×480 chacun | Effets/fonds neigeux ; conserver les variantes et leurs chemins distincts. |
+| Nuit — nuages | `Graphics/Pictures/NightClouds.png` | 1152×480 | Couche de ciel nocturne à conserver. |
+| Nuit — mer | `Graphics/Pictures/NightSea.gif` | 640×1134, 8 frames | Animation d'ambiance nocturne à conserver intégralement. |
+| Nuit — orage | `Graphics/Pictures/NightThunder.png` | 696×480 | Effet d'orage nocturne à conserver. |
+| Mer nocturne de scène | `Graphics/Pictures/Countdown/backgroundNight.gif`, `Graphics/Pictures/FondosVN/backgroundNight.gif` | 640×480, 8 frames ; mêmes empreintes dans l'inventaire | Fonds animés nocturnes ; vérifier leur relation/doublon logique avant toute réorganisation, sans supprimer les chemins source. |
+| Nuages de scène | `Graphics/Pictures/FinalEscena/Clouds.png` | 2304×648 | Couche nuageuse panoramique ; conserver comme ressource d'ambiance, sans la déclarer automatiquement système météo. |
+| Overlay de lave | `Graphics/Pictures/LavaOverlay.png` | 640×480 | Effet environnemental de milieu chaud/volcanique, à conserver séparément de la météo. |
+| Lumière | `Graphics/Pictures/LE.PNG` | 64×64 | Ressource lumineuse à préserver ; rôle exact et mode de superposition à confirmer. |
+| Feu / particules | `Graphics/Pictures/FireParticle1.png`, `FireParticle2.png`, `Particles/particle1.png`, `particle2.png` | 14×14, 14×14, 44×44, 172×172 | Particules environnementales à conserver ; affectation précise à confirmer. |
+| Brouillard / couches de carte | Dossier `Graphics/Fogs/` : notamment `Niebla.png`, `Nubes.png`, `Clouds.png`, `Bosque*.png`, `Palmeral*.png`, `Petalos.png`, `PetalosGIF.gif` et les autres fichiers du dossier | Formats variés ; `PetalosGIF.gif` : 20 frames | Conserver le dossier complet. Séparer les brouillards/nuages réutilisables des couches propres à un décor ou à une scène après examen détaillé. |
+
+Les éléments nommés « nuit » sont des références visuelles pertinentes pour le cycle jour-nuit, mais ils ne prouvent pas à eux seuls l'existence d'un système horaire dans le jeu source. De même, les images neigeuses de fonds VN ne sont pas automatiquement des effets de neige sur la carte : leur fonction doit être respectée et leur réemploi adapté.
+
+### Ressources audio environnementales identifiées
+
+À conserver et à écouter/classer dans une passe audio dédiée :
+- `Audio/BGM/Lluvia.ogg` : piste identifiée par son nom comme ambiance de pluie.
+- `Audio/BGM/Wind.ogg` : piste identifiée par son nom comme ambiance de vent.
+- `Audio/BGS/NEWStorm.ogg` : couche sonore identifiée comme orage/tempête.
+- `Audio/SE/PRSFX- Rain.ogg`, `Rain Dance.ogg`, `Sandstorm.ogg`, `Sunny.ogg`, `Sunny Day.ogg`, `Thunder.ogg`, `Wind.ogg`, `Icy Wind1.ogg`, `Icy Wind2.ogg`, `Powder Snow1.ogg` et `Powder Snow2.ogg` : effets sonores présents dans la banque d'effets. Certains noms correspondent aussi à des capacités Pokémon ; ne pas les affecter automatiquement à la météo de carte sans vérification d'écoute et de référence script.
+- Les autres sons de vent, tonnerre, pluie, neige ou tempête présents dans `Audio/SE/` restent dans l'inventaire à examiner ; aucun son ne doit être écarté sur la seule base de son nom.
+
+### Règles de réemploi pour le cycle de Projet X
+
+1. **Préserver les originaux** : pas de remplacement ni de modification destructive des fichiers source.
+2. **Séparer les couches** : météo (pluie/neige/orage/brouillard/vent/soleil), heure (aube/jour/crépuscule/nuit) et ambiance locale (forêt, mer, volcan, grotte, etc.) sont des dimensions différentes qui peuvent se combiner.
+3. **Préserver les animations** : conserver toutes les frames, l'ordre et les durées des GIF ; ne pas réduire une animation à une image fixe.
+4. **Conserver les sons associés** : les pistes BGM/BGS et SE identifiables doivent rester disponibles, avec leur rôle confirmé ultérieurement.
+5. **Ne pas inventer une couverture** : l'existence d'une ressource pluie ou nuit ne garantit pas que toutes les météos ou toutes les phases horaires soient représentées. Les manques seront listés après l'audit complet.
+6. **Prévoir l'adaptation** : les formats, dimensions, transparences, couches et modes de rendu seront comparés au moteur de Projet X avant intégration.
+7. **Ne pas confondre météo de carte et météo de combat** : les effets sonores de capacités comme Rain Dance, Sunny Day ou Sandstorm peuvent être des ressources de combat ; leur présence ne prouve pas qu'ils servent au système météorologique extérieur.
+
+### Limites de vérification
+
+Les noms, chemins, dimensions, nombre de frames et empreintes proviennent de l'inventaire physique extrait. Les références de scripts disponibles confirment notamment le chargement de `NightSea`, `NightClouds` et `NightThunder` dans des scripts de scène ; elles ne démontrent pas une implémentation complète de cycle jour-nuit ou de météo dynamique. Les scripts Ruby complets et un test runtime n'étant pas disponibles dans l'artefact de revue, le fonctionnement, le minutage, les transitions, les conditions d'apparition et les associations audio/visuelles restent à vérifier.
+
+### Tableau de décision de la passe 8
+
+| Système Projet X | Décision | État |
+|---|---|---|
+| Cycle météorologique | Conserver les effets visuels, couches de carte, animations et sons météo candidats | Ressources repérées ; couverture complète et associations à auditer |
+| Cycle jour-nuit | Conserver les fonds/couches nocturnes, nuages, mer, éclairs, lumières et animations | Plusieurs ressources identifiées ; phases diurnes/aube/crépuscule à rechercher |
+| Ambiances locales | Conserver les fogs, particules, overlays et effets propres aux environnements | Inventaire à affiner par décor et fonction |
+| Transitions météo/heure | Conserver toute ressource de fondu, variation lumineuse ou transition candidate | Fonctionnement exact non vérifié |
