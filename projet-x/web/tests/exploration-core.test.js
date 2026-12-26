@@ -243,14 +243,15 @@ test('simulates climb exit, elevated platform walking, glide, water and obstacle
 
 
 test('keeps dash acceleration and stamina drain available across every traversal mode', () => {
-  const speedLine = gameSource.match(/let speed=player\.traversal\.mode===traversal\.MODES\.SWIM\?105:[\s\S]*?;\n  if\(sprinting&&moving&&player\.energy>0\)/)?.[0];
-  assert.ok(speedLine);
-  assert.match(speedLine, /MODES\.SWIM\?105/);
-  assert.match(speedLine, /MODES\.FLY\|\|player\.traversal\.mode===traversal\.MODES\.GLIDE\)\?175:150/);
-  assert.match(speedLine, /speed=dashTimer>0\?285:220/);
-  assert.match(speedLine, /dashTimer=Math\.max\(0,dashTimer-dt\)/);
-  assert.match(speedLine, /player\.energy=Math\.max\(0,player\.energy-38\*dt\)/);
-  assert.match(speedLine, /if\(player\.energy===0\)\{stopDash\(\)/);
+  const baseSpeed = gameSource.match(/let speed=player\\.traversal\\.mode===traversal\\.MODES\\.SWIM\\?105:[^;]+;/)?.[0];
+  const dashMovement = gameSource.match(/if\\(sprinting&&moving&&player\\.energy>0\\)\\{([\\s\\S]*?)\\n  \\}else player\\.energy/)?.[1];
+  assert.ok(baseSpeed && dashMovement);
+  assert.match(baseSpeed, /MODES\\.SWIM\\?105/);
+  assert.match(baseSpeed, /MODES\\.FLY\\|\\|player\\.traversal\\.mode===traversal\\.MODES\\.GLIDE\\)\\?175:150/);
+  assert.match(dashMovement, /speed=dashTimer>0\\?285:220/);
+  assert.match(dashMovement, /dashTimer=Math\\.max\\(0,dashTimer-dt\\)/);
+  assert.match(dashMovement, /player\\.energy=Math\\.max\\(0,player\\.energy-38\\*dt\\)/);
+  assert.match(dashMovement, /if\\(player\\.energy===0\\)\\{stopDash\\(\\)/);
 
   const dashHandler = gameSource.match(/function dash\(\)\{([\s\S]*?)\n\}/)?.[1];
   const releaseHandler = gameSource.match(/function releaseStick\(\)\{([\s\S]*?)\n\}/)?.[1];
