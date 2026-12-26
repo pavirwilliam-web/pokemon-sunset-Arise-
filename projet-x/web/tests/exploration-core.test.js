@@ -74,3 +74,22 @@ test('detects reaching the upper end of a climb route', () => {
   assert.equal(core.isPastClimbExit(50, 7, route, 8), true);
   assert.equal(core.isPastClimbExit(50, 20, route, 8), false);
 });
+
+
+test('detects water entry from the shoreline in the movement direction', () => {
+  const pond = { x: 100, y: 100, rx: 40, ry: 20 };
+  assert.equal(core.findSwimEntry(50, 100, 1, 0, [pond]), pond);
+  assert.equal(core.findSwimEntry(50, 100, -1, 0, [pond]), null);
+  assert.equal(core.findSwimEntry(50, 100, 0, 0, [pond]), null);
+});
+
+test('checks elliptical water boundaries and optional margins', () => {
+  const pond = { x: 0, y: 0, rx: 40, ry: 20 };
+  assert.equal(core.isInsideWater(20, 0, pond), true);
+  assert.equal(core.isInsideWater(0, 21, pond), false);
+  assert.equal(core.isInsideWater(0, 21, pond, 2), true);
+});
+
+test('rejects invalid water geometry', () => {
+  assert.throws(() => core.isInsideWater(0, 0, { x: 0, y: 0, rx: 0, ry: 20 }), TypeError);
+});
