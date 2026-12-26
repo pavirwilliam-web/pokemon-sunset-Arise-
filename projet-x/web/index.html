@@ -15,9 +15,9 @@
   <canvas id="world" aria-label="Monde de jeu Projet X"></canvas>
   <header><strong>PROJET X</strong><div id="readouts"><span id="environment">12:00 · jour · Dégagé</span><span id="status">Explore la clairière</span></div></header>
   <div id="touch-left" aria-label="Joystick tactile"><div id="joystick"><div id="knob"></div></div></div>
-  <div id="buttons"><button id="dash" type="button">DASH</button><button id="flight" type="button">VOL</button><button id="action" type="button">A</button><button id="menu" type="button" aria-label="Mettre le jeu en pause">MENU</button></div>
-  <section id="pause-menu" hidden aria-labelledby="pause-title" aria-describedby="pause-description" aria-modal="true" role="dialog"><div class="pause-panel"><h1 id="pause-title">Pause</h1><p id="pause-description">La partie est en pause.</p><button id="resume" type="button">REPRENDRE</button></div></section>
-  <div id="hint">Joystick : déplacement · DASH : accélération/course · VOL : décollage/glide · A : interaction</div>
+  <div id="buttons" aria-label="Commandes principales"><button id="attack-right" type="button" aria-label="Attaque de la main droite">Y</button><button id="attack-left" type="button" aria-label="Attaque de la main gauche">X</button><button id="dash" type="button" aria-label="Dash">B</button><button id="action" type="button" aria-label="Interaction">A</button></div><button id="flight" type="button" aria-label="Commande contextuelle de déplacement">VOL</button><button id="menu" type="button" aria-label="Mettre le jeu en pause">MENU</button>
+  <section id="pause-menu" hidden aria-labelledby="pause-title" aria-describedby="pause-description" aria-modal="true" role="dialog"><div class="pause-panel"><h1 id="pause-title">Pause</h1><p id="pause-description">La partie est en pause.</p><button id="resume" type="button">REPRENDRE</button><button id="fullscreen" type="button" aria-pressed="false">PLEIN ÉCRAN</button></div></section>
+  <div id="hint">Joystick : déplacement · Y : main droite · X : main gauche · B : dash · A : interaction · VOL : commande contextuelle</div>
 </main>
 <script src="exploration-core.js"></script>
 <script src="environment.js"></script>
