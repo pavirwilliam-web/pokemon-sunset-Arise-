@@ -54,10 +54,10 @@
       const tolerance = passage.entryTolerance ?? 12;
       if (passage.axis === 'horizontal') {
         const nearEnd = Math.min(Math.abs(x - passage.start), Math.abs(x - passage.end)) <= tolerance;
-        if (nearEnd && Math.abs(y - passage.center) <= half + 8 && Math.abs(dx) > Math.abs(dy) && dx !== 0) return passage;
+        if (nearEnd && Math.abs(y - passage.center) <= half + (passage.entryAlignmentPadding ?? passage.edgePadding ?? 8) && Math.abs(dx) > Math.abs(dy) && dx !== 0) return passage;
       } else if (passage.axis === 'vertical') {
         const nearEnd = Math.min(Math.abs(y - passage.start), Math.abs(y - passage.end)) <= tolerance;
-        if (nearEnd && Math.abs(x - passage.center) <= half + 8 && Math.abs(dy) > Math.abs(dx) && dy !== 0) return passage;
+        if (nearEnd && Math.abs(x - passage.center) <= half + (passage.entryAlignmentPadding ?? passage.edgePadding ?? 8) && Math.abs(dy) > Math.abs(dx) && dy !== 0) return passage;
       }
     }
     return null;
@@ -91,12 +91,12 @@
       if (route.axis === 'vertical') {
         const direction = Math.sign(route.end - route.start);
         const nearStart = Math.abs(y - route.start) <= tolerance;
-        const aligned = Math.abs(x - route.center) <= halfWidth + 8;
+        const aligned = Math.abs(x - route.center) <= halfWidth + (route.entryAlignmentPadding ?? 8);
         if (nearStart && aligned && dy * direction > 0 && Math.abs(dy) > Math.abs(dx)) return route;
       } else if (route.axis === 'horizontal') {
         const direction = Math.sign(route.end - route.start);
         const nearStart = Math.abs(x - route.start) <= tolerance;
-        const aligned = Math.abs(y - route.center) <= halfWidth + 8;
+        const aligned = Math.abs(y - route.center) <= halfWidth + (route.entryAlignmentPadding ?? 8);
         if (nearStart && aligned && dx * direction > 0 && Math.abs(dx) > Math.abs(dy)) return route;
       }
     }
