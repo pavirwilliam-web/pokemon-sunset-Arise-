@@ -201,7 +201,7 @@ test('walking after climbing keeps the elevated platform height without treating
   assert.ok(gameSource.includes("player.traversal.mode=traversal.MODES.WALK;"));
   assert.ok(gameSource.includes("const airborne=player.traversal.mode===traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE;"));
   assert.ok(gameSource.includes("ctx.ellipse(x,shadowY,13*shadowScale,6*shadowScale,0,0,Math.PI*2)"));
-  assert.ok(gameSource.includes("shadowY:groundY+8"));
+  assert.ok(gameSource.includes("traversal.getShadowProjectionY(player.traversal.mode,elevation,playerY,groundY,8)"));
   assert.ok(gameSource.includes("playerY=traversal.getScreenY(groundY,elevation,player.traversal.verticalPixelsPerLevel)"));
 });
 
@@ -214,8 +214,7 @@ test('keeps elevated walking inside a real upper platform and blocks its edges',
   assert.throws(() => core.isInsidePlatform(150, 150, { ...platform, width: 0 }), TypeError);
   assert.ok(gameSource.includes("const upperPlatforms=[{id:'Plateforme du promontoire',x:1130,y:350,width:260,height:140,elevation:3}]"));
   assert.ok(gameSource.includes("upperPlatforms.forEach(drawUpperPlatform)"));
-  assert.ok(gameSource.includes("const elevatedWalking=player.traversal.mode===traversal.MODES.WALK&&player.traversal.elevation>0.05"));
-  assert.ok(gameSource.includes("traversal.isInsidePlatform(x,y,p,player.r)"));
+  assert.ok(gameSource.includes("traversal.canWalkOnPlatform(x,y,player.traversal,upperPlatforms,player.r)"));
 });
 
 
@@ -323,4 +322,30 @@ test('pause dialog moves keyboard focus into the dialog and restores it on resum
 
 test('pause dialog traps Tab navigation on its only available action', () => {
   assert.ok(gameSource.includes("pauseMenu.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();resumeBtn.focus()}})"));
+});
+
+
+test('keeps the shadow on the current surface while climbing or walking on an elevated platform', () => {
+  const climbPlayerY = core.getScreenY(500, 1.5);
+  assert.equal(core.getShadowProjectionY(core.MODES.CLIMB, 1.5, climbPlayerY, 500), climbPlayerY + 8);
+  assert.equal(core.getShadowProjectionY(core.MODES.WALK, 3, core.getScreenY(470, 3), 470), core.getScreenY(470, 3) + 8);
+});
+
+test('keeps flight and glide shadows projected onto the ground', () => {
+  const playerY = core.getScreenY(500, 2);
+  assert.equal(core.getShadowProjectionY(core.MODES.FLY, 2, playerY, 500), 508);
+  assert.equal(core.getShadowProjectionY(core.MODES.GLIDE, 2, playerY, 500), 508);
+});
+
+test('blocks ground-level walking onto an elevated platform but allows climbing arrival and movement above', () => {
+  const platform = { x: 100, y: 100, width: 200, height: 120, elevation: 3 };
+  const platforms = [platform];
+  const ground = core.createTraversalState();
+  const elevated = core.createTraversalState({ elevation: 3 });
+  const climbing = core.createTraversalState({ mode: core.MODES.CLIMB, elevation: 2 });
+  assert.equal(core.canWalkOnPlatform(150, 150, ground, platforms, 10), false);
+  assert.equal(core.canWalkOnPlatform(90, 150, ground, platforms, 10), true);
+  assert.equal(core.canWalkOnPlatform(150, 150, elevated, platforms, 10), true);
+  assert.equal(core.canWalkOnPlatform(90, 150, elevated, platforms, 10), false);
+  assert.equal(core.canWalkOnPlatform(150, 150, climbing, platforms, 10), true);
 });
