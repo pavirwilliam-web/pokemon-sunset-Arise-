@@ -52,7 +52,7 @@ function updateNarrowPassage(dx,dy){
     player.traversal.activePassage=candidate;
     player.traversal.narrowRadius=candidate.narrowRadius;
     const aligned=traversal.constrainNarrowMovement(player.x,player.y,candidate);
-    player.x=aligned.x;player.y=aligned.y;stopDash();
+    player.x=aligned.x;player.y=aligned.y;
     message('Tu te faufiles dans un passage étroit.');
   }
 }
@@ -64,7 +64,6 @@ function updateClimbing(dx,dy){
     player.traversal.mode=traversal.MODES.CLIMB;
     player.traversal.activeClimb=route;
     player.traversal.elevation=route.startElevation??0;
-    stopDash();
     message('Tu escalades le promontoire.');
   }
   const route=player.traversal.activeClimb;
@@ -88,7 +87,6 @@ function updateSwimming(dx,dy){
     const water=traversal.findSwimEntry(player.x,player.y,dx,dy,ponds);
     if(!water)return;
     player.traversal.mode=traversal.MODES.SWIM;
-    stopDash();
     message('Tu entres dans l’eau. Déplacement à la nage.');
   }
 }
