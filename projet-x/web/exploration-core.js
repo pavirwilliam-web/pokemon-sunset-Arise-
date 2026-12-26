@@ -176,6 +176,14 @@
     return approach(current, target, deltaSeconds * rate);
   }
 
+  function isInsidePlatform(x, y, platform, radius = 0) {
+    if (![x, y, radius, platform?.x, platform?.y, platform?.width, platform?.height].every(Number.isFinite) || radius < 0 || platform.width <= 0 || platform.height <= 0) {
+      throw new TypeError('Platform bounds and collision radius must be valid.');
+    }
+    return x - radius >= platform.x && x + radius <= platform.x + platform.width &&
+      y - radius >= platform.y && y + radius <= platform.y + platform.height;
+  }
+
   function canLandAt(x, y, obstacles, waters, radius = 10) {
     if (![x, y, radius].every(Number.isFinite) || radius <= 0) throw new TypeError('Landing coordinates and radius must be valid.');
     if ((waters || []).some(water => isInsideWater(x, y, water, -radius * 0.35))) return false;
@@ -186,5 +194,5 @@
     return true;
   }
 
-  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector, getFlightElevation, canLandAt });
+  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector, getFlightElevation, isInsidePlatform, canLandAt });
 });
