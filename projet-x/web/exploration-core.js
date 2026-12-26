@@ -162,5 +162,28 @@
     return { x: x / length, y: y / length };
   }
 
-  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector });
+
+  function approach(value, target, amount) {
+    if (![value, target, amount].every(Number.isFinite) || amount < 0) throw new TypeError('Approach values must be finite and amount non-negative.');
+    return value < target ? Math.min(target, value + amount) : Math.max(target, value - amount);
+  }
+
+  function getFlightElevation(current, target, deltaSeconds, rate = 1.8) {
+    if (![current, target, deltaSeconds, rate].every(Number.isFinite) || current < 0 || target < 0 || deltaSeconds < 0 || rate <= 0) {
+      throw new RangeError('Flight elevation parameters are invalid.');
+    }
+    return approach(current, target, deltaSeconds * rate);
+  }
+
+  function canLandAt(x, y, obstacles, waters, radius = 10) {
+    if (![x, y, radius].every(Number.isFinite) || radius <= 0) throw new TypeError('Landing coordinates and radius must be valid.');
+    if ((waters || []).some(water => isInsideWater(x, y, water, -radius * 0.35))) return false;
+    for (const obstacle of obstacles || []) {
+      const distance = Math.hypot(x - obstacle.x, y - obstacle.y);
+      if (distance < radius + (obstacle.r ?? 0)) return false;
+    }
+    return true;
+  }
+
+  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector, getFlightElevation, canLandAt });
 });
