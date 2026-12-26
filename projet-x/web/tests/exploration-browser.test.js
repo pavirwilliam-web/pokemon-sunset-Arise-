@@ -172,6 +172,8 @@ test('contextual action must be pressed to start passage, climbing and swimming'
   const topState = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
   assert.equal(topState.mode, 'walk', 'climbing should finish on the platform');
   assert.ok(topState.elevation >= 2.9, 'the player should remain at platform height');
+  assert.equal(topState.y, 470, 'the player should snap to the visible upper endpoint of the climb route');
+  assert.equal(topState.playerScreenY, 374, 'the elevated player projection should line up with the projected route endpoint');
   await page.evaluate(() => {
     const e2e = window.__PROJET_X_E2E__;
     e2e.setInput(0, 1);
@@ -190,6 +192,7 @@ test('contextual action must be pressed to start passage, climbing and swimming'
   const bottomState = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
   assert.equal(bottomState.mode, 'walk', 'descending should return to normal ground movement');
   assert.ok(bottomState.elevation <= 0.05, 'descending should return to ground level');
+  assert.equal(bottomState.y, 690, 'descending should snap to the visible lower endpoint of the climb route');
 
   await page.evaluate(() => {
     const e2e = window.__PROJET_X_E2E__;
