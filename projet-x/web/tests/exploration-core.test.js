@@ -268,6 +268,10 @@ test('keeps dash acceleration and stamina drain available across every traversal
   assert.doesNotMatch(flightHandler, /stopDash\s*\(/);
   assert.match(gameSource, /else if\(sprinting\)stopDash\(\)/);
   assert.ok(gameSource.includes("dashBtn.addEventListener('pointerdown'"));
+  assert.match(gameSource, /addEventListener\('lostpointercapture'/);
+  assert.match(gameSource, /window\.addEventListener\('blur',releaseStick\)/);
+  assert.match(gameSource, /document\.addEventListener\('visibilitychange'/);
+  assert.match(gameSource, /if\(document\.hidden\)releaseStick\(\)/);
 
   for (const mode of Object.values(core.MODES)) {
     const state = core.createTraversalState({ mode });
