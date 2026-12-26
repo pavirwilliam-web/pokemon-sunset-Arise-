@@ -10,6 +10,7 @@
     SWIM: 'swim',
     CLIMB: 'climb',
     FLY: 'fly',
+    GLIDE: 'glide',
     NARROW: 'narrow'
   });
 
