@@ -605,3 +605,78 @@ Le menu principal `Main Menu/` possède un fond bleu à motif (670×480) et une 
 - Test en jeu, reconstruction complète des écrans et lecture exhaustive des scripts : **non effectués**.
 
 La prochaine passe générale pourra traiter les interfaces restantes et les systèmes annexes (jukebox, notifications, succès, fin de partie, cadeau mystère/échange, rappel de capacités et mini-jeux), puis consolider la liste générale avant d'ouvrir la passe dédiée aux interfaces Pokémon.
+
+## Passe visuelle 6 — retours d'action, obtention d'objets et interfaces annexes
+
+Cette passe ajoute explicitement les animations de récompense et les retours visuels déclenchés par les actions du joueur. Une interface ne se limite pas aux menus statiques : les animations, effets et sons qui informent le joueur d'une action réussie font partie du système d'interface au sens large (feedback/retour d'action).
+
+### A. Obtention d'objet : deux implémentations à préserver
+
+L'inventaire source contient deux scripts distincts :
+- `1950 FancyItemGet.rb` ;
+- `1960 FastItemGet.rb`.
+
+Le rapport de références de ressources associe `1960 FastItemGet.rb` à `Graphics/Pictures/Object.png` (ligne 133 du script). `Object.png` est un bandeau beige de 322×57 pixels, à transparence, une seule image. Il est donc confirmé comme élément du retour visuel d'obtention d'objet, mais **il ne constitue pas à lui seul l'animation complète**.
+
+La présence de deux scripts nommés `FancyItemGet` et `FastItemGet` montre qu'il existe au moins deux parcours/présentations d'obtention d'objet : une présentation dite « Fancy » et une présentation dite « Fast ». Il faut préserver les deux systèmes et ne pas supposer que « Fast » est un simple réglage de vitesse de « Fancy » : leurs différences exactes ne peuvent pas être établies sans le contenu intégral des scripts.
+
+**Ressources audio directement liées à cette action :**
+- `Audio/SE/ItemGet.ogg` ;
+- `Audio/SE/MiningItemGet.ogg`.
+
+Ces deux effets sonores sont présents dans l'inventaire physique. Le second indique un retour audio distinct pour l'obtention liée à l'activité minière. Leur déclenchement exact dans les scripts n'est pas confirmé par l'extrait de références disponible ; les conserver néanmoins dans la sous-famille « obtention/récompense » pour vérification lors de la passe audio.
+
+**Règle de conservation Projet X :** préserver les deux scripts comme références de comportement, le bandeau `Object.png`, les éventuelles ressources complémentaires découvertes dans les scripts complets, ainsi que les deux effets sonores. Ne pas réduire cette fonctionnalité à une simple notification textuelle.
+
+### B. Décomposer le retour d'obtention en éléments indépendants
+
+Pour le futur système Projet X, documenter séparément, lorsque présents :
+1. déclencheur d'obtention (objet trouvé, récompense de quête, objet ramassé dans le monde, minage, cadeau, etc.) ;
+2. animation de présentation (apparition, déplacement, zoom, éclat, particules, temporisation ou disparition) ;
+3. panneau de notification (fond, cadre, texte et quantité) ;
+4. icône ou illustration de l'objet ;
+5. effet sonore correspondant ;
+6. fermeture, validation ou enchaînement vers l'action suivante.
+
+Cette décomposition est une grille d'analyse, pas l'affirmation que chaque effet existe dans Réminiscence. Les ressources exactes et la séquence de chaque variante restent à extraire des scripts complets et à vérifier en exécution.
+
+### C. Autres retours visuels et systèmes de récompense
+
+- `ObjectLogro.png` (322×88) est référencé par `2170 Logros.rb` et par `2231 Interacciones Personajes.rb`. Il doit être conservé comme notification distincte du bandeau d'objet `Object.png`.
+- Le dossier `Graphics/Pictures/Logros/` contient un fond principal, un fond secondaire, une zone de texte, un sélecteur, un slider et des icônes de succès (dont une icône masquée). Garder l'écran complet et les icônes individuellement.
+- `ObjectWarning.png` (322×126) est chargé par `2450 Map Scroll.rb`. Le conserver comme retour d'avertissement séparé, sans l'assimiler à une récompense.
+- Les panneaux `reminderbg.png`, `reminderSel.png` et `reminderButtons.png` composent l'interface de rappel de capacité ; les références du script `MoveRelearner.rb` confirment leur emploi.
+- `hiddenMovebg.png` (512×160) et `hiddenMoveStrobes.png` (52×32) forment une famille de présentation/activation des capacités de terrain, associée au module `PField_HiddenMoves.rb`.
+- `evolutionbg.gif` (640×480, 9 frames) est une animation de fond d'évolution ; `evolutionbg_test.png` est une image fixe de test. Garder le GIF animé et la version de test séparément.
+- `hatchbg.png` (512×384) est le fond de l'écran d'éclosion. Le conserver avec les autres ressources de l'événement, sans conclure que le fond représente à lui seul toute l'animation.
+- `mysteryGiftbg.png` (512×384) est associé au script `PScreen_MysteryGift.rb`.
+- `tradebg.png` (16×320) est un élément graphique très étroit associé à l'échange ; sa fonction exacte doit être vérifiée dans le script/écran complet.
+- `jukeboxbg.png` (512×384) est associé à `PScreen_Jukebox.rb`. Conserver ce fond et le script comme référence ; les contrôles de lecture restent à inventorier.
+- `gameover.png`, `gameover_alt.png`, `Athan_gameover.png`, `Kyle_gameover.png`, ainsi que les variantes shiny présentes, doivent être gardés comme présentations de fin/défaite. Les illustrations propres aux personnages restent des variantes distinctes.
+- `hallfamebars.png` et `hallfamebg.png` sont les composants graphiques du palmarès ; conserver les deux malgré la petite dimension de `hallfamebg.png`.
+
+### D. Classement fonctionnel
+
+| Famille | Ressources principales | Classement provisoire |
+|---|---|---|
+| Obtention d'objet « Fancy » | `1950 FancyItemGet.rb` et dépendances à relever | Système de feedback à préserver ; dépendances exactes inconnues. |
+| Obtention d'objet « Fast » | `1960 FastItemGet.rb`, `Object.png` | Système de feedback à préserver ; chargement de `Object.png` confirmé. |
+| Sons d'obtention | `ItemGet.ogg`, `MiningItemGet.ogg` | Ressources audio à préserver et relier aux déclencheurs. |
+| Succès/récompenses | `Logros/`, `ObjectLogro.png` | Écran et notifications à préserver. |
+| Avertissements | `ObjectWarning.png` | Retour d'information distinct. |
+| Rappel de capacité | `reminderbg`, `reminderSel`, `reminderButtons` | Interface système confirmée par références. |
+| Capacités de terrain | `hiddenMovebg`, `hiddenMoveStrobes` | Présentation d'action à préserver. |
+| Évolution/éclosion | `evolutionbg.gif`, `evolutionbg_test.png`, `hatchbg.png` | Écrans/animations événementiels à préserver. |
+| Cadeau mystère/échange | `mysteryGiftbg.png`, `tradebg.png` | Interfaces annexes à préserver ; détails à compléter. |
+| Jukebox | `jukeboxbg.png` | Interface annexe à préserver ; contrôles à inventorier. |
+| Fin/défaite/palmarès | `gameover*`, `hallfame*` | Présentations de fin à préserver, variantes séparées. |
+
+### État de la passe 6 et limites
+
+- Existence des deux modules d'obtention d'objet : **confirmée par l'inventaire des scripts**.
+- Chargement de `Object.png` par `FastItemGet.rb` : **confirmé par le rapport de références (ligne 133)**.
+- Présence des effets sonores `ItemGet.ogg` et `MiningItemGet.ogg` : **confirmée dans l'inventaire physique**.
+- Séquence exacte des animations Fancy/Fast, images additionnelles, durée et conditions de déclenchement : **non vérifiées**, car les scripts complets et assets source ne sont pas présents dans l'artefact de revue.
+- Interfaces de succès, avertissement, rappel, capacités de terrain, évolution, éclosion, cadeau mystère, échange, jukebox et fin : **familles et ressources principales recensées** ; reconstruction interactive complète non effectuée.
+
+La prochaine étape est une consolidation de l'inventaire général : repérer les familles restantes non encore classées, relier chaque animation/effet aux scripts disponibles, et produire une liste claire des composants conservés avant d'ouvrir l'audit détaillé des interfaces Pokémon.
