@@ -273,3 +273,63 @@ Les planches générales `visual-review/contact-sheet-01.jpg` à `contact-sheet-
 - Ouvrir les GIFs d'interface image par image et relever leur nombre de frames, boucle et cadence.
 - Comparer les états normaux/sélectionnés et les variantes linguistiques.
 - Extraire les références exactes de scripts pour les menus, la carte, le sac, la boutique, les options et le chargement afin de reconstruire chaque écran à partir de ses composants.
+
+
+## Passe visuelle 2 — composants de saisie, cadres et états de fenêtre
+
+Cette passe s'appuie sur les planches de contrôle visuel 08 à 11 de l'artefact Run 17 et sur le croisement des références de scripts. Elle reste limitée aux interfaces générales ; aucune interface Pokémon n'est analysée ici.
+
+### Saisie et navigation dans les menus
+
+| Ressource | Constat visuel / données | Fonction étayée | Décision Projet X |
+|---|---|---|---|
+| `namingControls.png` (480×206) | Bandeau large découpé en zones de commandes ; les libellés visibles indiquent des actions de saisie et de validation. | Le script `TextEntry.rb` le charge avec l'écran de saisie. | Conserver comme composant de contrôle ; refaire les libellés si les commandes Projet X diffèrent. |
+| `namingMode.png` (180×44) | Trois petits boutons jaunes alignés, libellés espagnols. | Présentation/sélection du mode de saisie ; chargé par `TextEntry.rb`. | Conserver les états et produire une version localisée séparée si nécessaire. |
+| `namingTab1.png`, `namingTab2.png`, `namingTab3.png` (472×220 chacun) | Trois grands panneaux quadrillés de couleurs distinctes : rose, jaune et bleu. | Onglets ou pages de saisie ; les trois sont explicitement chargés par `TextEntry.rb`. | Garder les trois thèmes comme variantes d'un même composant, sans les fusionner. |
+| `namingStorage.png` (144×40) | Petite rangée de quatre écrans/appareils. | Élément d'interface secondaire chargé par `TextEntry.rb`, probablement lié à la sélection de caractères/stockage ; rôle précis à confirmer dans le script complet. | Conserver ; ne pas surinterpréter sa fonction avant lecture du flux complet. |
+| `namingShadow.png` (44×14) | Petit élément d'ombre. | Utilisé à plusieurs endroits par `TextEntry.rb`. | Conserver comme couche décorative indépendante. |
+| `NamingCursor1.png` à `NamingCursor3.png` | Trois curseurs séparés relevés dans les références du script. | États/variantes de curseur de saisie. | Conserver les trois ; comparer leur cadence et leur état d'affichage. |
+| `pause.png`, `pause_alt.png` (160×28 chacun) | Deux bandes horizontales très fines, avec motifs de flèches/indications répétées. | Chargées dans les scripts de fenêtre/moteur ; les deux variantes sont utilisées par `SpriteWindow_MK.rb`. | Conserver les deux variantes. Ce sont des composants de commande/indication, pas des fonds d'écran de pause complets. |
+| `reminderButtons.png` (152×32) | Deux boutons turquoise avec flèches opposées. | Chargé avec `reminderbg` et `reminderSel` par `MoveRelearner.rb`. | Conserver le trio comme interface de sélection/rappel. |
+| `reminderSel.png` (258×144) | Panneau beige/brun avec une zone de sélection. | Élément de sélection du système de rappel de capacités, confirmé par le script. | Conserver comme panneau fonctionnel ; son usage peut inspirer d'autres listes. |
+| `reminderbg.png` (640×480) | Fond beige encadré occupant le format écran. | Fond du système de rappel, confirmé par `MoveRelearner.rb`. | Conserver comme écran dédié ; ne pas le confondre avec une fenêtre générique. |
+
+### Windowskins et cadres de choix
+
+L'inspection des planches 09 à 11 précise un point important : le dossier `Graphics/Windowskins/` mélange plusieurs formats de composants et ne doit pas être traité comme un lot de 117 cadres interchangeables.
+
+- `001-Blue01.png` (192×128) et `Windowskin.png` (192×128) sont des feuilles de composants de fenêtre. La planche montre notamment des zones de fond, des contrôles directionnels et des éléments d'état ; elles doivent être découpées/interprétées selon le système de fenêtres du moteur.
+- `Windowskin2.png`, `Window.png`, `SpeechShow.png`, `SignShow2To.png` et les variantes de style restent des feuilles distinctes à comparer.
+- Les 28 fichiers `choice 1.png` à `choice 28.png` font chacun 48×48. Visuellement, ce sont de petits cadres carrés décoratifs de styles et couleurs variés, et non des fenêtres de dialogue complètes. Les scripts `PScreen_Options.rb` et `PScreen_Options_NEW.rb` chargent les variantes `choice 2` à `choice 28` : leur présence est donc directement liée au système d'options.
+- Les variantes `choice dp.png` et `choice ug.png` sont également à préserver même si leur usage exact n'est pas confirmé dans cette extraction.
+- Les familles `speech dp 1..20`, `speech hgss 1..20` et `speech pl 1..20` sont des variantes de 96×48 ; les variantes `speech em`, `speech frlg`, `speech rs`, `speech ug*` et les skins de panneaux d'enseignes complètent le dossier.
+- Les fichiers `Jess_Letreros/*` ont des dimensions très hétérogènes (par exemple 144×480, 256×96, 768×192) : ce sont des références de styles/enseignes à conserver séparément, pas des skins standards à appliquer sans adaptation.
+- `goldskin.png` (48×48) est utilisé dans les scripts de boutique (`PScreen_Mart_OLD.rb` et `Tiendas.rb`) ; `empty.png` et `darkBox.png` sont des composants additionnels à conserver.
+
+**Conséquence d'implémentation :** avant de réutiliser un Windowskin, il faudra identifier le format de découpe attendu par la classe de fenêtre cible (coins, bords, centre, curseur, flèches, opacité et couleurs). Les fichiers 48×48 de choix ne remplacent pas une feuille de fenêtre 192×128.
+
+### Transitions et éléments visuels de changement d'écran
+
+Les planches 09 montrent plusieurs ressources du dossier `Graphics/Transitions/` :
+- `black_curve.png`, `black_half.png`, `black_square.png` et `black_wedge_1..4.png` sont des masques géométriques noirs de dimensions variées, adaptés à des transitions de fermeture/ouverture par forme.
+- `smGlow1.png` est un anneau lumineux coloré.
+- `vs.png` est un logo « VS » ; `vsFlash.png` est un élément de flash associé.
+- `water_1.png` et `water_2.png` présentent des effets d'eau. Ils sont à classer comme effets/transitions, pas comme composants de menu.
+
+Ces ressources sont préservées dans le catalogue général, mais leur compatibilité dépendra du mécanisme de transition de Projet X.
+
+### Avance rapide et contrôles système
+
+Les trois images `FastForward.png`, `FastForward2.png` et `FastForward3.png` (références script confirmées dans `PSystem_System.rb` et `Turbo Anim.rb`) forment une famille de contrôles d'avance rapide. Le script dédié les charge dans une séquence : elles doivent être conservées comme états/frames d'un même indicateur plutôt que comme trois icônes indépendantes.
+
+### Conclusions de la passe 2
+
+1. L'écran de saisie de nom est un assemblage complet de fond, onglets, contrôles, modes, curseurs, ombres et élément de stockage. Il est plus riche qu'une simple boîte de texte.
+2. Les cadres de choix et les feuilles Windowskin sont de nature différente. Les fichiers `choice 2..28` sont effectivement référencés par les deux scripts d'options, tandis que `001-Blue01` est référencé par les scripts de fenêtres et `Windowskin`/`goldskin` par les scripts de messages et de boutique.
+3. La boutique et le système de rappel disposent de panneaux/éléments de sélection propres ; il faut conserver les assemblages complets plutôt que récupérer seulement les fonds.
+4. Les images `pause` sont de petites bandes de commande et ne suffisent pas à reconstruire à elles seules un écran pause.
+5. Les transitions forment une famille à part entière : elles ne doivent pas être rangées dans les menus même si elles accompagnent les changements d'écran.
+
+### Prochaine passe visuelle
+
+La suite doit porter sur les familles de dialogues génériques et de notifications, puis sur les écrans système non-Pokémon : menu principal et titre (inventaire complet des composants), options et aides (assemblage et états), carte et sac (écrans complets), sauvegarde/chargement, boutique, jukebox, notifications et écrans de fin. Les bulles et portraits de personnages seront répertoriés comme interfaces de dialogue illustré, sans faire ici l'audit des personnages eux-mêmes.
