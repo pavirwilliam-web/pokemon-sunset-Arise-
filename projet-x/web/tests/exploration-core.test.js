@@ -4,6 +4,8 @@ const core = require('../exploration-core.js');
 const environment = require('../environment.js');
 const fs = require('node:fs');
 const gameSource = fs.readFileSync(require.resolve('../game.js'), 'utf8');
+const htmlSource = fs.readFileSync(require.resolve('../index.html'), 'utf8');
+const styleSource = fs.readFileSync(require.resolve('../style.css'), 'utf8');
 
 test('creates a default walking traversal state', () => {
   assert.deepEqual(core.createTraversalState(), { mode: 'walk', elevation: 0, bodyHeight: 1, verticalPixelsPerLevel: 32 });
@@ -296,4 +298,16 @@ test('releases joystick and dash on every pointer termination path', () => {
   assert.ok(gameSource.includes("zone.addEventListener('lostpointercapture',e=>{if(e.pointerId===joyPointer)releaseStick()})"));
   assert.ok(gameSource.includes("zone.addEventListener('pointerdown'"));
   assert.ok(gameSource.includes("zone.addEventListener('pointermove'"));
+});
+
+
+test('pause menu releases movement, freezes simulation and supports resume', () => {
+  assert.match(gameSource, /function togglePause\(force\)\{paused=typeof force==='boolean'\?force:!paused;if\(paused\)releaseAllInput\(\);pauseMenu\.hidden=!paused/);
+  assert.ok(gameSource.includes("menuBtn.addEventListener('click',()=>togglePause())"));
+  assert.ok(gameSource.includes("resumeBtn.addEventListener('click',()=>togglePause(false))"));
+  assert.match(gameSource, /if\(k==='escape'&&!e\.repeat\)\{togglePause\(\);return\}/);
+  assert.match(gameSource, /if\(!paused\)update\(dt\);render\(\)/);
+  assert.match(htmlSource, /id="pause-menu" hidden[^>]*role="dialog"/);
+  assert.match(htmlSource, /id="resume"/);
+  assert.match(styleSource, /#pause-menu\[hidden\]\{display:none\}/);
 });
