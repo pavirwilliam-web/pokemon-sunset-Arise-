@@ -45,13 +45,14 @@ function stopDash(){sprinting=false;dashTimer=0;dashBtn.classList.remove('active
 function placeStick(x,y){const r=zone.getBoundingClientRect();const px=clamp(x-r.left,55,r.width-55),py=clamp(y-r.top,55,r.height-55);stick.style.left=px+'px';stick.style.top=py+'px';stick.classList.add('visible');joyCenter={x:r.left+px,y:r.top+py}}
 function moveStick(e){let x=e.clientX-joyCenter.x,y=e.clientY-joyCenter.y;const n=Math.hypot(x,y)||1;if(n>34){x=x/n*34;y=y/n*34}input.x=x/34;input.y=y/34;knob.style.transform='translate('+x+'px,'+y+'px)'}
 function releaseStick(){joyPointer=null;input.x=input.y=0;knob.style.transform='translate(0,0)';stick.classList.remove('visible');stopDash()}
+function releaseAllInput(){releaseStick();for(const key of Object.keys(keys))keys[key]=false}
 zone.addEventListener('pointerdown',e=>{if(joyPointer!==null)return;e.preventDefault();joyPointer=e.pointerId;zone.setPointerCapture(e.pointerId);placeStick(e.clientX,e.clientY);moveStick(e)});
 zone.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)moveStick(e)});
 zone.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)releaseStick()});
 zone.addEventListener('pointercancel',e=>{if(e.pointerId===joyPointer)releaseStick()});
 zone.addEventListener('lostpointercapture',e=>{if(e.pointerId===joyPointer)releaseStick()});
-window.addEventListener('blur',releaseStick);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseStick()});
+window.addEventListener('blur',releaseAllInput);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAllInput()});
 function dash(){if(player.energy<=1){message('Énergie épuisée : laisse-la se recharger.');return}sprinting=true;dashTimer=.22;dashBtn.classList.add('active');message('Dash ! Maintiens le déplacement pour continuer à courir.')}
 dashBtn.addEventListener('pointerdown',e=>{e.preventDefault();dash()});
 function flight(){
