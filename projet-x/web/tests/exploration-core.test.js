@@ -192,6 +192,8 @@ test('gliding is a distinct traversal mode and prevents swimming while airborne'
   assert.ok(gameSource.includes("endElevation:3"));
   assert.ok(gameSource.includes("gliding?0.8:1.8"));
   assert.ok(gameSource.includes("player.traversal.mode=traversal.MODES.GLIDE"));
+  assert.match(gameSource, /const landingPlatform=upperPlatforms/);
+  assert.match(gameSource, /message\('Atterrissage sur la plateforme\.'/);
   assert.ok(gameSource.includes("const airborne=player.traversal.mode===traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE"));
   assert.ok(gameSource.includes("if(gliding&&player.traversal.elevation<=0.65"));
 });
@@ -325,27 +327,44 @@ test('pause dialog traps Tab navigation on its only available action', () => {
 });
 
 
-test('blocks ground movement as soon as the player collision circle overlaps the raised platform', () => {
+test('platform collision separates ground, elevated walking, flight and landing levels', () => {
   const platform = { x: 100, y: 100, width: 200, height: 120, elevation: 3 };
+  const platforms = [platform];
   const ground = core.createTraversalState();
   const elevated = core.createTraversalState({ elevation: 3 });
-  const route = [];
+  const lowFlight = core.createTraversalState({ mode: core.MODES.FLY, elevation: 1 });
+  const highFlight = core.createTraversalState({ mode: core.MODES.FLY, elevation: 3 });
+  const glide = core.createTraversalState({ mode: core.MODES.GLIDE, elevation: 3.2 });
   let x = 80;
   let blockedAt = null;
   for (let step = 0; step < 20; step++) {
     const nextX = x + 2;
-    if (!core.canWalkOnPlatform(nextX, 150, ground, [platform], 10)) {
+    if (!core.canWalkOnPlatform(nextX, 150, ground, platforms, 10)) {
       blockedAt = nextX;
       break;
     }
     x = nextX;
   }
   assert.equal(blockedAt, 92);
-  assert.equal(core.overlapsPlatform(92, 150, platform, 10), true);
-  assert.equal(core.canWalkOnPlatform(150, 150, elevated, [platform], 10), true);
-  assert.equal(core.canWalkOnPlatform(95, 150, elevated, [platform], 10), false);
+  assert.equal(core.canWalkOnPlatform(150, 150, elevated, platforms, 10), true);
+  assert.equal(core.canWalkOnPlatform(150, 105, elevated, platforms, 10), false);
+  assert.equal(core.canWalkOnPlatform(95, 150, elevated, platforms, 10), false);
+  assert.equal(core.canWalkOnPlatform(150, 150, lowFlight, platforms, 10), false);
+  assert.equal(core.canWalkOnPlatform(150, 150, highFlight, platforms, 10), true);
+  assert.equal(core.findPlatformAt(150, 150, platforms, 10, 3), platform);
+  assert.equal(core.findPlatformAt(95, 150, platforms, 10, 3), null);
+  assert.equal(core.canWalkOnPlatform(150, 150, glide, platforms, 10), true);
   const climbing = core.createTraversalState({ mode: core.MODES.CLIMB, elevation: 2 });
-  assert.equal(core.canWalkOnPlatform(150, 150, climbing, [platform], 10), true);
+  assert.equal(core.canWalkOnPlatform(150, 150, climbing, platforms, 10), true);
+});
+
+test('glide lands on an elevated platform when descending through its surface height', () => {
+  const platform = { x: 100, y: 100, width: 200, height: 120, elevation: 3 };
+  const state = core.createTraversalState({ mode: core.MODES.GLIDE, elevation: 3.2 });
+  const nextElevation = core.getFlightElevation(state.elevation, 0, 0.5, 0.8);
+  assert.ok(state.elevation >= platform.elevation && nextElevation <= platform.elevation);
+  assert.equal(core.findPlatformAt(150, 150, [platform], 10), platform);
+  assert.equal(core.findPlatformAt(95, 150, [platform], 10), null);
 });
 
 test('keeps the shadow on the current surface while climbing or walking on an elevated platform', () => {
