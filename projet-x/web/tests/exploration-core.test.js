@@ -200,7 +200,9 @@ test('walking after climbing keeps the elevated platform height without treating
   assert.ok(gameSource.includes("player.traversal.elevation=route.endElevation??1;"));
   assert.ok(gameSource.includes("player.traversal.mode=traversal.MODES.WALK;"));
   assert.ok(gameSource.includes("const airborne=player.traversal.mode===traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE;"));
-  assert.ok(gameSource.includes("ctx.ellipse(x,screenY+8,13,6,0,0,Math.PI*2)"));
+  assert.ok(gameSource.includes("ctx.ellipse(x,shadowY,13*shadowScale,6*shadowScale,0,0,Math.PI*2)"));
+  assert.ok(gameSource.includes("shadowY:groundY+8"));
+  assert.ok(gameSource.includes("playerY=traversal.getScreenY(groundY,elevation,player.traversal.verticalPixelsPerLevel)"));
 });
 
 
