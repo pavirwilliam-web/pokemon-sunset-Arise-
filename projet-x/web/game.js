@@ -164,10 +164,9 @@ function updateFlight(dt){
   const previousElevation=player.traversal.elevation;
   const nextElevation=traversal.getFlightElevation(previousElevation,target,dt,gliding?0.8:1.8);
   if(gliding){
-    const landingPlatform=upperPlatforms
-      .filter(platform=>previousElevation>=platform.elevation&&nextElevation<=platform.elevation)
-      .sort((a,b)=>b.elevation-a.elevation)
-      .find(platform=>traversal.isInsidePlatform(player.x,player.y,platform,player.r));
+    const landingPlatform=traversal.findLandingPlatform(
+      player.x,player.y,previousElevation,nextElevation,upperPlatforms,player.r
+    );
     if(landingPlatform){
       player.traversal.elevation=landingPlatform.elevation;
       player.traversal.mode=traversal.MODES.WALK;
