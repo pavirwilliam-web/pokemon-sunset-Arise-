@@ -1,0 +1,10 @@
+{
+  "name": "Projet X",
+  "short_name": "Projet X",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#17251b",
+  "theme_color": "#17251b",
+  "lang": "fr"
+}
