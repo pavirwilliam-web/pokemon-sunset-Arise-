@@ -237,8 +237,8 @@ test('simulates climb exit, elevated platform walking, glide, water and obstacle
   state.elevation = route.endElevation;
   state.mode = core.MODES.WALK;
   assert.equal(state.elevation, 3);
-  assert.equal(core.isInsidePlatform(1260, 470, platform, 10), true);
-  assert.equal(core.isInsidePlatform(1260, 495, platform, 10), false);
+  assert.equal(core.isInsidePlatform(1260, core.getScreenY(470, 3), platform, 10), true);
+  assert.equal(core.isInsidePlatform(1260, core.getScreenY(495, 3), platform, 10), false);
 
   assert.equal(core.obstacleBlocksTraversal(state, tree), false);
   assert.equal(core.canLandAt(1260, 410, [tree], [pond], 10), false);
@@ -346,9 +346,9 @@ test('platform collision separates ground, elevated walking, flight and landing 
     x = nextX;
   }
   assert.equal(blockedAt, 92);
-  assert.equal(core.canWalkOnPlatform(150, 150, elevated, platforms, 10), true);
-  assert.equal(core.canWalkOnPlatform(150, 105, elevated, platforms, 10), false);
-  assert.equal(core.canWalkOnPlatform(95, 150, elevated, platforms, 10), false);
+  assert.equal(core.canWalkOnPlatform(150, 246, elevated, platforms, 10), true);
+  assert.equal(core.canWalkOnPlatform(150, 201, elevated, platforms, 10), false);
+  assert.equal(core.canWalkOnPlatform(95, 246, elevated, platforms, 10), false);
   assert.equal(core.canWalkOnPlatform(150, 150, lowFlight, platforms, 10), false);
   assert.equal(core.canWalkOnPlatform(150, 150, highFlight, platforms, 10), true);
   assert.equal(core.findPlatformAt(150, 150, platforms, 10, 3), platform);
@@ -386,7 +386,34 @@ test('blocks ground-level walking onto an elevated platform but allows climbing 
   const climbing = core.createTraversalState({ mode: core.MODES.CLIMB, elevation: 2 });
   assert.equal(core.canWalkOnPlatform(150, 150, ground, platforms, 10), false);
   assert.equal(core.canWalkOnPlatform(90, 150, ground, platforms, 10), true);
-  assert.equal(core.canWalkOnPlatform(150, 150, elevated, platforms, 10), true);
-  assert.equal(core.canWalkOnPlatform(90, 150, elevated, platforms, 10), false);
+  assert.equal(core.canWalkOnPlatform(150, 246, elevated, platforms, 10), true);
+  assert.equal(core.canWalkOnPlatform(90, 246, elevated, platforms, 10), false);
   assert.equal(core.canWalkOnPlatform(150, 150, climbing, platforms, 10), true);
+});
+
+
+test('uses the rendered elevated foot position for the actual promontory platform collision', () => {
+  const platform = { x: 1130, y: 350, width: 260, height: 140, elevation: 3 };
+  const route = { axis: 'vertical', start: 690, end: 470, center: 1260, width: 38, startElevation: 0, endElevation: 3 };
+  const elevated = core.createTraversalState({ mode: core.MODES.WALK, elevation: 3 });
+  const logicalYAtClimbExit = route.end;
+  const renderedFootY = core.getScreenY(logicalYAtClimbExit, elevated.elevation, elevated.verticalPixelsPerLevel);
+  assert.equal(renderedFootY, 374);
+  assert.equal(core.isInsidePlatform(1260, renderedFootY, platform, 10), true);
+  assert.equal(core.canWalkOnPlatform(1260, logicalYAtClimbExit, elevated, [platform], 10), true);
+  // Moving beyond the visible upper edge must be blocked at the same pixel boundary.
+  assert.equal(core.canWalkOnPlatform(1260, 435, elevated, [platform], 10), false);
+  // Moving beyond the visible right edge must also be blocked.
+  assert.equal(core.canWalkOnPlatform(1395, logicalYAtClimbExit, elevated, [platform], 10), false);
+});
+
+test('uses the projected flight position for platform obstruction and glide landing', () => {
+  const platform = { x: 1130, y: 350, width: 260, height: 140, elevation: 3 };
+  const lowFlight = core.createTraversalState({ mode: core.MODES.FLY, elevation: 2 });
+  const highFlight = core.createTraversalState({ mode: core.MODES.FLY, elevation: 3 });
+  const logicalY = 470;
+  assert.equal(core.canWalkOnPlatform(1260, logicalY, lowFlight, [platform], 10), false);
+  assert.equal(core.canWalkOnPlatform(1260, logicalY, highFlight, [platform], 10), true);
+  assert.equal(core.findLandingPlatform(1260, core.getScreenY(logicalY, 3.2), 3.2, 2.8, [platform], 10), platform);
+  assert.match(gameSource, /player\.x,traversal\.getScreenY\(player\.y,previousElevation,player\.traversal\.verticalPixelsPerLevel\),previousElevation,nextElevation,upperPlatforms,player\.r/);
 });
