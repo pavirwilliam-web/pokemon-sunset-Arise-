@@ -24,7 +24,7 @@ const mimeTypes = {
 before(async () => {
   server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
-    const filePath = path.resolve(webRoot, `.\u0024{pathname.replace(/^\\/+/, '') || 'index.html'}`);
+    const filePath = path.resolve(webRoot, '.' + (pathname.replace(/^\\/+/, '') || 'index.html'));
     if (filePath !== webRoot && !filePath.startsWith(webRoot + path.sep)) {
       response.writeHead(403).end('Forbidden');
       return;
@@ -62,6 +62,18 @@ test('renders the game canvas and French environment HUD', async () => {
   await page.locator('#world').waitFor({ state: 'visible' });
   assert.match(await page.locator('#environment').innerText(), /jour|nuit|matin|soir/);
   assert.equal(await page.locator('#pause-menu').isHidden(), true);
+});
+
+
+test('daylight and weather HUD follow the configured environment cycle', async () => {
+  await page.evaluate(() => window.__PROJET_X_E2E__.setElapsedSeconds(0));
+  assert.match(await page.locator('#environment').innerText(), /Dégagé/);
+  await page.evaluate(() => window.__PROJET_X_E2E__.setElapsedSeconds(180));
+  assert.match(await page.locator('#environment').innerText(), /Pluie/);
+  await page.evaluate(() => window.__PROJET_X_E2E__.setElapsedSeconds(360));
+  assert.match(await page.locator('#environment').innerText(), /Brouillard/);
+  await page.evaluate(() => window.__PROJET_X_E2E__.setElapsedSeconds(720));
+  assert.match(await page.locator('#environment').innerText(), /nuit|soir/i);
 });
 
 test('keyboard movement changes the player position', async () => {
