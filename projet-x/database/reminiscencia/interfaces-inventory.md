@@ -501,3 +501,107 @@ Cette séparation permet de reprendre le style de Réminiscence sans imposer à 
 - Reconstruction de l'ordre d'empilement et test interactif : **non effectué**.
 
 La prochaine passe doit terminer les interfaces générales en examinant plus précisément les assemblages carte/minicarte, sac, sauvegarde/chargement, options et écran titre à partir de leurs scripts. Les ressources Pokémon restent hors périmètre.
+
+
+## Passe visuelle 5 — carte, sac, sauvegarde, options et titre
+
+Cette passe poursuit l'audit des interfaces générales à partir des planches visuelles 04 à 07, de l'inventaire physique et des références de ressources extraites des scripts. Les interfaces Pokémon restent reportées. Les observations visuelles portent sur les aperçus de planches ; elles ne remplacent pas un test du jeu ni une lecture des scripts complets.
+
+### A. Carte du monde et mini-carte : plusieurs systèmes à distinguer
+
+**Carte globale illustrée — dossier `Graphics/Pictures/Mapa/` (14 fichiers recensés).**
+
+Les aperçus montrent une composition cartographique en plusieurs couches :
+- `base_shade.png` (640×480) : carte illustrée des îles/territoires, visible comme base colorée.
+- `island1.png` à `island4.png` et leurs variantes `island*black.png` : quatre familles de cartes d'îles et leurs versions assombries sont présentes dans l'inventaire ; conserver chaque paire comme états distincts.
+- `Pergamino.png` (108×480) : bande verticale de parchemin, élément de présentation latéral.
+- `darkthingy.png` (292×72) : élément sombre horizontal, vraisemblablement un panneau ou masque de composition ; rôle exact à confirmer.
+- `arrow.gif` (30×42, 8 frames) et `bigarrow.png` (160×56) : deux ressources de flèche de tailles/formats différents ; ne pas les fusionner.
+- `baseUNUSED.png` : conserver même si le nom indique UNUSED ; le nom seul ne justifie pas l'exclusion.
+
+Le script `1980 Mapa Global.rb` référence explicitement `Pergamino`, `base_shade`, `darkthingy` et `arrow.gif`. Cela confirme un assemblage en couches, mais pas l'ordre complet ni les interactions de la carte.
+
+**Carte régionale / écran consultable.**
+
+L'inventaire contient également :
+- `mapbg.png` (512×384) ;
+- `mapRegion0.PNG` et `mapRegion1.png` (480×320) ;
+- `mapPlayer000.png` et `mapPlayer001.png` (32×32) ;
+- `mapHiddenBerth.png` et `mapHiddenFaraday.png` (80×80) ;
+- `mapCursor.png` (64×32) et `mapFly.png` (64×32).
+
+Le script `1270 PScreen_RegionMap.rb` référence le curseur et l'icône de déplacement rapide. Le rôle des deux cartes régionales, des marqueurs joueur et des lieux cachés est cohérent avec leurs noms et dimensions, mais leurs conditions d'affichage restent à confirmer dans le code complet.
+
+**Mini-carte intégrée à l'exploration.**
+
+`minimap_tiles.png` (18×24) est référencé par `0270 Tilemap_Perspective.rb`. L'inventaire contient aussi `Map_Mouse.png` (20×27) et `mm cursors.png`. Ces éléments doivent rester dans une sous-famille mini-carte/pointeurs, distincte de la carte globale et de l'écran régional.
+
+**Décision Projet X :** conserver les cartes illustrées, leurs états assombris, les marqueurs, les curseurs, les flèches, les couches de parchemin et les ressources de mini-carte. Les regrouper sous un système cartographique avec trois sous-ensembles séparés : carte globale, carte régionale consultable et mini-carte d'exploration.
+
+### B. Sac et inventaire général
+
+Le sac comporte plusieurs couches graphiques qui doivent être conservées ensemble :
+- `bagbg1.png`, `bagbg2.png`, `bagbg3.png` et `bagbg5.png` (640×480 chacun) : fonds distincts du sac ;
+- `Graphics/Pictures/Bolsa/` (10 fichiers) : cinq panneaux nommés `bolsa1`, `bolsa2`, `bolsa3`, `bolsa5` et `medicina`, chacun avec une variante `_empty` ;
+- `bagSel.png` (282×44) : bande de sélection horizontale avec flèche ;
+- `bagReg.PNG` (44×24) : petit indicateur F5 ;
+- `bagSlider.png` (32×46) : élément de curseur/scroll vertical ;
+- `leftarrow.png` et `rightarrow.png` : flèches latérales référencées dans le script du sac.
+
+Les références extraites de `1250 PScreen_Bag.rb` confirment le chargement de `bagSel`, `bagReg`, `leftarrow`, `rightarrow` et `bagSlider`. Les quatre fonds `bagbg*` et les dix panneaux `Bolsa` sont bien présents physiquement dans l'inventaire ; leur association exacte aux catégories/poches n'est pas prouvée par le rapport de références disponible.
+
+**Décision Projet X :** conserver les quatre fonds, les cinq panneaux et leurs variantes vides, les flèches, la sélection et le slider. Les variantes `_empty` ne sont pas des doublons à supprimer : elles représentent potentiellement un état d'interface différent. Cette famille concerne le sac et les objets généraux ; elle ne doit pas être confondue avec les écrans d'équipe ou de stockage Pokémon, reportés à la passe Pokémon.
+
+### C. Sauvegarde et chargement
+
+Les deux éléments visuels repérés sont :
+- `loadPanels.png` (408×536) : composition verticale contenant plusieurs panneaux sombres encadrés, avec des zones de séparation et des accents cyan ;
+- `loadbg.png` (512×384) : fond distinct.
+
+`PScreen_Load.rb` et `PScreen_Load_NEW.rb` référencent `loadPanels.png`. Le script NEW référence également les composants de titre/menu (`Continuar`, `Opciones`, `Salir`, `LOGOINTRO`, `Sombra`, les bulles animées et les illustrations de personnages). Le visuel de `loadPanels` ne permet pas à lui seul de déduire le nombre de sauvegardes, le contenu de chaque zone ni la présence de métadonnées de progression.
+
+**Décision Projet X :** conserver fond et panneaux comme une composition de chargement/sauvegarde ; ne pas fixer de nombre de slots ou de champs affichés avant vérification du code complet.
+
+### D. Options et commandes
+
+La famille `Graphics/Pictures/Opciones/` contient deux pages illustrées :
+- `Libro.png` (640×480) : page de carnet intitulée « Opciones » ;
+- `Libro2.png` (640×480) : carnet ouvert présentant deux pages intitulées « Controles ».
+
+`1560 Cambiar Controles.rb` référence `Libro2.png`. Le script `1330 PScreen_Options.rb` référence les images `choice 2.png` à `choice 28.png` dans `Graphics/Windowskins/`. Ces images de choix (48×48 chacune, selon l'inventaire précédent) sont des éléments de sélection et non des écrans d'options complets. Le script `PScreen_Options_NEW.rb` est également présent dans le dossier source, mais le rapport de références extrait ici ne fournit pas une preuve complète de toutes ses dépendances.
+
+Les touches de `Graphics/Pictures/Teclas/` (10 fichiers) sont de petits pictogrammes de commande. Les icônes `helpCkey`, `helpF5key`, `helpXkey`, `helpZkey` et `helpArrowKeys` forment une autre famille d'aide aux commandes ; conserver les deux familles sans supposer qu'elles ont le même usage.
+
+**Décision Projet X :** conserver les deux pages de carnet, les pictogrammes de touches, les choix 2–28 et leurs variantes. Les paramètres proposés par l'écran d'options et leur fonctionnement exact restent à documenter à partir des scripts complets.
+
+### E. Écran titre et navigation principale — précisions
+
+Les planches confirment trois boutons graphiques distincts (`Continuar.png`, `Opciones.png`, `Salir.png`, 184×48) et une flèche de navigation `Flecha.png` (40×224) dans `Titulo/`. Le bouton `Continuar.png` affiche « Jugar » dans l'aperçu : le nom de fichier ne correspond donc pas nécessairement au libellé visible dans toutes les versions. Les deux compositions `Bubbles.gif` et `Bubbles_EN.gif` (640×480, 8 frames) présentent des catégories animées du menu, tandis que `big_bubble_0.gif` (640×480, 8 frames) est une composition animée plus large.
+
+Le menu principal `Main Menu/` possède un fond bleu à motif (670×480) et une flèche verticale (40×224). Les planches montrent aussi des illustrations de personnages dans ces dossiers : elles doivent être préservées, mais classées comme illustrations/personnages de présentation et non comme boutons de navigation.
+
+**Décision Projet X :** garder les boutons, les flèches, les animations de bulles, les fonds, les logos et les illustrations de présentation comme éléments distincts. Les textes espagnols/anglais doivent rester associés à leurs fichiers source ; une adaptation linguistique future sera une copie dérivée.
+
+### F. Classement de réutilisation après cette passe
+
+| Famille | Classement provisoire | Motif / réserve |
+|---|---|---|
+| Carte globale et carte régionale | À adapter / référence | Compositions multi-couches ; marqueurs et navigation à relier au code. |
+| Mini-carte | À adapter / référence | Tuiles et pointeurs identifiés ; intégration exacte non testée. |
+| Sac général | À adapter | Fonds, panneaux vides/non vides, sélection et défilement à assembler. |
+| Sauvegarde/chargement | À adapter / référence | Fond et panneaux repérés ; slots et champs non déduits. |
+| Options/commandes | À adapter / référence | Pages de carnet, touches et choix séparés ; paramètres exacts non établis. |
+| Titre/menu principal | Référence visuelle et composants adaptables | Boutons, flèches, animations et fonds séparés ; textes à adapter. |
+
+### État de la passe 5
+
+- Carte globale : ressources de base, parchemin, ombrage et flèches repérées visuellement ; quatre familles d'îles et variantes assombries présentes dans l'inventaire.
+- Carte régionale : fonds, régions, marqueurs et curseur identifiés ; références script confirmées pour curseur et déplacement rapide.
+- Mini-carte : tuile référencée par `Tilemap_Perspective.rb` ; pointeurs et curseurs supplémentaires conservés.
+- Sac : fonds et panneaux physiques recensés ; composants de sélection et de défilement référencés dans le script.
+- Sauvegarde/chargement : fond et composition de panneaux recensés ; structure des emplacements non déduite.
+- Options : carnet de réglages/commandes et composants de choix identifiés.
+- Titre/menu : boutons, flèches, bulles animées et illustrations distingués.
+- Test en jeu, reconstruction complète des écrans et lecture exhaustive des scripts : **non effectués**.
+
+La prochaine passe générale pourra traiter les interfaces restantes et les systèmes annexes (jukebox, notifications, succès, fin de partie, cadeau mystère/échange, rappel de capacités et mini-jeux), puis consolider la liste générale avant d'ouvrir la passe dédiée aux interfaces Pokémon.
