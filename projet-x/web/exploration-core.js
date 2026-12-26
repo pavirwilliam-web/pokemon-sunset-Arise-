@@ -200,14 +200,35 @@
     return mode === MODES.FLY || mode === MODES.GLIDE ? groundY + offset : playerY + offset;
   }
 
+  function findPlatformAt(x, y, platforms, radius = 10, elevation = null) {
+    if (![x, y, radius].every(Number.isFinite) || radius < 0 ||
+        (elevation !== null && !Number.isFinite(elevation))) {
+      throw new TypeError('Platform lookup coordinates, radius, and elevation must be valid.');
+    }
+    return (platforms || [])
+      .filter(platform => (elevation === null || Math.abs((platform.elevation ?? 0) - elevation) <= 0.25) &&
+        isInsidePlatform(x, y, platform, radius))
+      .sort((a, b) => (b.elevation ?? 0) - (a.elevation ?? 0))[0] || null;
+  }
+
   function canWalkOnPlatform(x, y, traversal, platforms, radius = 10) {
-    if (!traversal || !Object.values(MODES).includes(traversal.mode) || !Number.isFinite(traversal.elevation)) {
+    if (!traversal || !Object.values(MODES).includes(traversal.mode) ||
+        !Number.isFinite(traversal.elevation) || !Number.isFinite(traversal.bodyHeight)) {
       throw new TypeError('A valid traversal state is required.');
     }
     const list = platforms || [];
-    if (traversal.mode !== MODES.WALK) return true;
-    if (traversal.elevation > 0.05) return list.some(platform => isInsidePlatform(x, y, platform, radius));
-    return !list.some(platform => overlapsPlatform(x, y, platform, radius));
+    if (traversal.mode === MODES.CLIMB || traversal.mode === MODES.NARROW || traversal.mode === MODES.SWIM) return true;
+    if (traversal.mode === MODES.WALK) {
+      if (traversal.elevation <= 0.05) {
+        return !list.some(platform => overlapsPlatform(x, y, platform, radius));
+      }
+      return Boolean(findPlatformAt(x, y, list, radius, traversal.elevation));
+    }
+    if (traversal.mode === MODES.FLY || traversal.mode === MODES.GLIDE) {
+      return !list.some(platform => overlapsPlatform(x, y, platform, radius) &&
+        traversal.elevation < (platform.elevation ?? 0) - 0.05);
+    }
+    return true;
   }
 
   function canLandAt(x, y, obstacles, waters, radius = 10) {
@@ -220,5 +241,5 @@
     return true;
   }
 
-  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector, getFlightElevation, isInsidePlatform, overlapsPlatform, getShadowProjectionY, canWalkOnPlatform, canLandAt });
+  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, isInsideWater, findSwimEntry, normalizeVector, getFlightElevation, isInsidePlatform, overlapsPlatform, getShadowProjectionY, findPlatformAt, canWalkOnPlatform, canLandAt });
 });
