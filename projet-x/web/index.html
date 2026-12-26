@@ -10,10 +10,10 @@
 <body>
 <main id="game">
   <canvas id="world" aria-label="Monde de jeu Projet X"></canvas>
-  <header><strong>PROJET X</strong><span id="status">Explore la clairière</span></header>
+  <header><strong>PROJET X</strong><div id="readouts"><span id="environment">12:00 · jour · Dégagé</span><span id="status">Explore la clairière</span></div></header>
   <div id="touch-left" aria-label="Joystick tactile"><div id="joystick"><div id="knob"></div></div></div>
-  <div id="buttons"><button id="dash" type="button">DASH</button><button id="action" type="button">A</button><button id="menu" type="button" aria-label="Ouvrir le menu">MENU</button></div>
-  <div id="hint">Joystick : déplacement · DASH : accélération/course · A : interaction · MENU : menu</div>
+  <div id="buttons"><button id="dash" type="button">DASH</button><button id="flight" type="button">VOL</button><button id="action" type="button">A</button><button id="menu" type="button" aria-label="Ouvrir le menu">MENU</button></div>
+  <div id="hint">Joystick : déplacement · DASH : accélération/course · VOL : décollage/atterrissage · A : interaction</div>
 </main>
 <script src="exploration-core.js"></script>
 <script src="game.js"></script>
