@@ -129,7 +129,28 @@ attackLeftBtn.addEventListener('pointerdown',e=>{e.preventDefault();attack('gauc
 attackRightBtn.addEventListener('pointerdown',e=>{e.preventDefault();attack('droite')});
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape'&&!e.repeat){togglePause();return}if(paused)return;keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if((k==='e'||k===' ')&&!e.repeat)action();if(k==='shift'&&!e.repeat)dash();if(k==='f'&&!e.repeat){player.traversal.mode===traversal.MODES.FLY?(player.traversal.mode=traversal.MODES.GLIDE,player.traversal.flightTarget=0):player.traversal.mode===traversal.MODES.WALK?(player.traversal.mode=traversal.MODES.FLY,player.traversal.flightTarget=3):null;message('Commande de vol clavier activée.')}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key.toLowerCase()==='shift')stopDash()});
-function blocked(x,y,ignoreWater=false){const r=traversal.getEffectiveCollisionRadius(player.traversal,player.r);if(x<r||y<r||x>world.w-r||y>world.h-r)return true;for(const t of trees)if(Math.hypot(x-t.x,y-(t.y+10))<r+9&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:2}))return true;for(const o of rocks)if(Math.hypot(x-o.x,y-o.y)<r+o.r*.78&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:1}))return true;if(!ignoreWater)for(const p of ponds){const a=(x-p.x)/(p.rx-r),b=(y-p.y)/(p.ry-r);if(a*a+b*b<1)return true}return false}
+function blocked(x,y,ignoreWater=false){
+  const r=traversal.getEffectiveCollisionRadius(player.traversal,player.r);
+  if(x<r||y<r||x>world.w-r||y>world.h-r)return true;
+  if(player.traversal.mode===traversal.MODES.WALK){
+    for(const route of climbRoutes){
+      if(route.axis==='vertical'&&Math.abs(x-route.center)<=route.width/2+8){
+        if(route.end<route.start&&player.y>=route.start&&y<route.start)return true;
+        if(route.end>route.start&&player.y<=route.start&&y>route.start)return true;
+      }else if(route.axis==='horizontal'&&Math.abs(y-route.center)<=route.width/2+8){
+        if(route.end<route.start&&player.x>=route.start&&x<route.start)return true;
+        if(route.end>route.start&&player.x<=route.start&&x>route.start)return true;
+      }
+    }
+    for(const passage of narrowPassages){
+      if(passage.axis==='horizontal'&&Math.abs(y-passage.center)<=passage.width/2+8){
+        if(player.x<=passage.start&&x>passage.start||player.x>=passage.end&&x<passage.end)return true;
+      }else if(passage.axis==='vertical'&&Math.abs(x-passage.center)<=passage.width/2+8){
+        if(player.y<=passage.start&&y>passage.start||player.y>=passage.end&&y<passage.end)return true;
+      }
+    }
+  }
+  for(const t of trees)if(Math.hypot(x-t.x,y-(t.y+10))<r+9&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:2}))return true;for(const o of rocks)if(Math.hypot(x-o.x,y-o.y)<r+o.r*.78&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:1}))return true;if(!ignoreWater)for(const p of ponds){const a=(x-p.x)/(p.rx-r),b=(y-p.y)/(p.ry-r);if(a*a+b*b<1)return true}return false}
 function updateNarrowPassage(dx,dy){
   const active=player.traversal.activePassage;
   if(active){
