@@ -269,7 +269,7 @@ test('keeps dash acceleration and stamina drain available across every traversal
 
   const dashHandler = gameSource.match(/function dash\(\)\{([\s\S]*?)\n\}/)?.[1];
   const releaseHandler = gameSource.match(/function releaseStick\(\)\{([\s\S]*?)\n\}/)?.[1];
-  const flightHandler = gameSource.match(/function flight\(\)\{([\s\S]*?)\n\}/)?.[1];
+  const flightHandler = gameSource.match(/addEventListener\('keydown',e=>\{([\s\S]*?)\}\);/)?.[1];
   assert.ok(dashHandler && releaseHandler && flightHandler);
   assert.match(dashHandler, /sprinting=true/);
   assert.match(dashHandler, /dashTimer=\.22/);
