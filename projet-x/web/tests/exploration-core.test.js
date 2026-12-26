@@ -269,7 +269,8 @@ test('keeps dash acceleration and stamina drain available across every traversal
   assert.match(gameSource, /else if\(sprinting\)stopDash\(\)/);
   assert.ok(gameSource.includes("dashBtn.addEventListener('pointerdown'"));
   assert.match(gameSource, /addEventListener\('lostpointercapture'/);
-  assert.match(gameSource, /window\.addEventListener\('blur',releaseStick\)/);
+  assert.match(gameSource, /function releaseAllInput\(\)\{releaseStick\(\);for\(const key of Object\.keys\(keys\)\)keys\[key\]=false\}/);
+  assert.match(gameSource, /window\.addEventListener\('blur',releaseAllInput\)/);
   assert.match(gameSource, /document\.addEventListener\('visibilitychange'/);
   assert.match(gameSource, /if\(document\.hidden\)releaseStick\(\)/);
 
