@@ -288,7 +288,8 @@ function update(dt){
     if(!blocked(player.x+mx,player.y,airborne||swimming)&&canWalkAt(player.x+mx,player.y))player.x+=mx;
     if(!blocked(player.x,player.y+my,airborne||swimming)&&canWalkAt(player.x,player.y+my))player.y+=my;
   }
-  if(player.traversal.mode===traversal.MODES.NARROW)updateNarrowPassage(x,y);\n  if(player.traversal.mode===traversal.MODES.CLIMB)finishClimbing();
+  if(player.traversal.mode===traversal.MODES.NARROW)updateNarrowPassage(x,y);
+  if(player.traversal.mode===traversal.MODES.CLIMB)finishClimbing();
   finishSwimming();
   updateFlight(dt);
   syncContextAction();
@@ -314,7 +315,18 @@ function drawUpperPlatform(p){
   for(let x=p.x+18;x<p.x+p.width-10;x+=34)for(let y=p.y+18;y<p.y+p.height-10;y+=29)ctx.fillRect(x+((y/29)%2)*7,y,3,3);
   ctx.fillStyle='#c4d18a';ctx.fillRect(p.x+8,p.y+7,p.width-16,3);
 }
-function drawClimbRoute(r){\n  const startElevation=r.startElevation??0,endElevation=r.endElevation??1;\n  const screenStart=traversal.getScreenY(r.start,startElevation,player.traversal.verticalPixelsPerLevel);\n  const screenEnd=traversal.getScreenY(r.end,endElevation,player.traversal.verticalPixelsPerLevel);\n  const top=Math.min(screenStart,screenEnd),bottom=Math.max(screenStart,screenEnd),edge=r.edgePadding??10;\n  ctx.fillStyle='#59634e';ctx.fillRect(r.center-r.width/2-edge,top,r.width+edge*2,bottom-top);\n  ctx.fillStyle='#9b9b82';ctx.fillRect(r.center-r.width/2,top,r.width,bottom-top);\n  ctx.strokeStyle='#6e725e';ctx.lineWidth=5;\n  for(let y=top+12;y<bottom;y+=24){ctx.beginPath();ctx.moveTo(r.center-r.width/2,y);ctx.lineTo(r.center+r.width/2,y);ctx.stroke()}\n  ctx.fillStyle='#d6c99c';ctx.fillRect(r.center-r.width/2-15,screenEnd-8,r.width+30,9);\n  ctx.fillStyle='#52614b';ctx.fillRect(r.center-r.width/2-15,screenStart,r.width+30,10);\n}
+function drawClimbRoute(r){
+  const startElevation=r.startElevation??0,endElevation=r.endElevation??1;
+  const screenStart=traversal.getScreenY(r.start,startElevation,player.traversal.verticalPixelsPerLevel);
+  const screenEnd=traversal.getScreenY(r.end,endElevation,player.traversal.verticalPixelsPerLevel);
+  const top=Math.min(screenStart,screenEnd),bottom=Math.max(screenStart,screenEnd),edge=r.edgePadding??10;
+  ctx.fillStyle='#59634e';ctx.fillRect(r.center-r.width/2-edge,top,r.width+edge*2,bottom-top);
+  ctx.fillStyle='#9b9b82';ctx.fillRect(r.center-r.width/2,top,r.width,bottom-top);
+  ctx.strokeStyle='#6e725e';ctx.lineWidth=5;
+  for(let y=top+12;y<bottom;y+=24){ctx.beginPath();ctx.moveTo(r.center-r.width/2,y);ctx.lineTo(r.center+r.width/2,y);ctx.stroke()}
+  ctx.fillStyle='#d6c99c';ctx.fillRect(r.center-r.width/2-15,screenEnd-8,r.width+30,9);
+  ctx.fillStyle='#52614b';ctx.fillRect(r.center-r.width/2-15,screenStart,r.width+30,10);
+}
 function drawNarrowPassage(p){const edge=p.edgePadding??9,cap=p.endCap??5;ctx.fillStyle='#52614b';ctx.fillRect(p.start,p.center-p.width/2-edge,p.end-p.start,p.width+edge*2);ctx.fillStyle='#8a8b75';ctx.fillRect(p.start,p.center-p.width/2-5,p.end-p.start,p.width+10);ctx.fillStyle='#9b9b82';ctx.fillRect(p.start,p.center-p.width/2,p.end-p.start,p.width);ctx.fillStyle='#6e8060';for(let x=p.start+12;x<p.end-8;x+=28){ctx.fillRect(x,p.center-p.width/2-8,13,5);ctx.fillRect(x+12,p.center+p.width/2+3,10,5)}ctx.fillStyle='#d7d4ae';ctx.fillRect(p.start-cap,p.center-7,cap+3,14);ctx.fillRect(p.end-3,p.center-7,cap+3,14)}
 function ground(){ctx.fillStyle='#83a961';ctx.fillRect(0,0,world.w,world.h);for(let y=20;y<world.h;y+=44)for(let x=20;x<world.w;x+=44){const v=(x*7+y*11)%19;ctx.fillStyle=v<6?'#789b55':v<11?'#8db36b':'#82a65f';ctx.fillRect(x,y,2,2)}ctx.strokeStyle='#45663d';ctx.lineWidth=9;ctx.strokeRect(4,4,world.w-8,world.h-8)}
 function drawPond(p){ctx.fillStyle='#52794a';ctx.beginPath();ctx.ellipse(p.x,p.y+7,p.rx+8,p.ry+8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#639697';ctx.beginPath();ctx.ellipse(p.x,p.y,p.rx,p.ry,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8bb8b0';ctx.beginPath();ctx.ellipse(p.x-p.rx*.2,p.y-p.ry*.22,p.rx*.5,p.ry*.27,-.2,0,Math.PI*2);ctx.fill()}
