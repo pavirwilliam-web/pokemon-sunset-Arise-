@@ -1,0 +1,43 @@
+name: Validate Projet X Athan prototype
+
+on:
+  push:
+    branches:
+      - projet-x/athan-player
+    paths:
+      - "projet-x/web/**"
+      - ".github/workflows/projet-x-athan-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check projet-x/web/game.js
+      - name: Check player assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          for name in ("athan-walk.png", "athan-run.png"):
+              path = Path("projet-x/web/assets/athan") / name
+              data = path.read_bytes()
+              assert data[:8] == b"\x89PNG\r\n\x1a\n", f"{name}: invalid PNG"
+              width, height = struct.unpack(">II", data[16:24])
+              assert (width, height) == (256, 192), f"{name}: unexpected size {width}x{height}"
+              assert b"tRNS" in data, f"{name}: transparency missing"
+              print(f"OK {name}: {width}x{height}, transparent PNG")
+          PY
+      - name: Check prototype references
+        run: |
+          grep -q "assets/athan/athan-walk.png" projet-x/web/game.js
+          grep -q "assets/athan/athan-run.png" projet-x/web/game.js
+          grep -q "function facingRow()" projet-x/web/game.js
+          echo "Athan walk/run sheets and four-direction renderer are wired."
