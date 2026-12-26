@@ -71,7 +71,7 @@ test('landscape touch controls use equal-sized ABXY buttons and a separate conte
       context: rect('#context-action'), menu: rect('#menu'), hud: rect('#readouts')
     };
   });
-  for (const control of [bounds.y, bounds.x, bounds.b, bounds.a, bounds.context, bounds.menu]) {
+  for (const control of [bounds.y, bounds.x, bounds.b, bounds.a, bounds.menu]) {
     assert.equal(control.width, bounds.a.width, 'all touch controls must share the same width');
     assert.equal(control.height, bounds.a.height, 'all touch controls must share the same height');
   }
@@ -173,6 +173,9 @@ test('contextual action must be pressed to start passage, climbing and swimming'
   });
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'walk');
   assert.equal(await page.locator('#context-action').innerText(), 'NAGER');
+  const contextualSize = await page.locator('#context-action').evaluate(element => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height }));
+  const mainSize = await page.locator('#action').evaluate(element => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height }));
+  assert.deepEqual(contextualSize, mainSize, 'contextual button must match the other touch controls');
   await page.locator('#context-action').click();
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'swim');
 });
