@@ -259,6 +259,7 @@ if(new URLSearchParams(window.location.search).get('e2e')==='1'){
       stopDash();
     },
     setInput:(x,y)=>{input.x=x;input.y=y},
+    setElapsedSeconds:(value)=>{if(!Number.isFinite(value)||value<0)throw new RangeError('E2E elapsed time must be non-negative.');elapsedSeconds=value;render()},
     step:(seconds)=>{
       if(!Number.isFinite(seconds)||seconds<0||seconds>10)throw new RangeError('E2E step must be between 0 and 10 seconds.');
       const count=Math.max(1,Math.ceil(seconds/.04)),dt=seconds/count;
