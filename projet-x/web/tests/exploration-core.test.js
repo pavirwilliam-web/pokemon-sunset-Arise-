@@ -159,7 +159,6 @@ test('weather changes on its configured segment and loops through known types', 
 test('game integrates flight controls, environment cycles and screen-space effects', () => {
   assert.match(gameSource, /function updateFlight\(dt\)/);
   assert.match(gameSource, /k==='f'.*MODES\.FLY/s);
-  assert.match(gameSource, /function updateFlight\(dt\)/);
   assert.match(gameSource, /getDayCycle\(elapsedSeconds\)/);
   assert.match(gameSource, /getWeather\(elapsedSeconds,180,weatherSequence\)/);
   assert.match(gameSource, /drawWeatherOverlay\(weather\.type\)/);
@@ -276,7 +275,7 @@ test('keeps dash acceleration and stamina drain available across every traversal
 \}/)?.[1];
   const releaseHandler = gameSource.match(/function releaseStick\(\)\{([\s\S]*?)
 \}/)?.[1];
-  const flightHandler = gameSource.match(/addEventListener\('keydown',e=>\{([\s\S]*?)\}\);/)?.[1];
+  const flightHandler = gameSource.match(/addEventListener\('keydown',e=>\{const k=e\.key\.toLowerCase\(\);([\s\S]*?)\}\);/)?.[1];
   assert.ok(dashHandler && releaseHandler && flightHandler);
   assert.match(dashHandler, /sprinting=true/);
   assert.match(dashHandler, /dashTimer=\.22/);
