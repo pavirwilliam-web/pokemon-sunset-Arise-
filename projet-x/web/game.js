@@ -5,7 +5,7 @@ const traversal=window.ExplorationCore;
 if(!traversal)throw new Error('ExplorationCore must load before game.js.');
 const status=document.querySelector('#status'),zone=document.querySelector('#touch-left');
 const stick=document.querySelector('#joystick'),knob=document.querySelector('#knob');
-const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('#action'),attackLeftBtn=document.querySelector('#attack-left'),attackRightBtn=document.querySelector('#attack-right'),flightBtn=document.querySelector('#flight'),menuBtn=document.querySelector('#menu'),pauseMenu=document.querySelector('#pause-menu'),resumeBtn=document.querySelector('#resume'),fullscreenBtn=document.querySelector('#fullscreen'),environmentLabel=document.querySelector('#environment');
+const dashBtn=document.querySelector('#dash'),actionBtn=document.querySelector('#action'),attackLeftBtn=document.querySelector('#attack-left'),attackRightBtn=document.querySelector('#attack-right'),contextBtn=document.querySelector('#context-action'),menuBtn=document.querySelector('#menu'),pauseMenu=document.querySelector('#pause-menu'),resumeBtn=document.querySelector('#resume'),fullscreenBtn=document.querySelector('#fullscreen'),environmentLabel=document.querySelector('#environment');
 const world={w:2200,h:1500},player={x:1100,y:750,r:10,dx:0,dy:1,energy:100,frame:0,animTime:0,moving:false,traversal:traversal.createTraversalState()};
 const camera={x:0,y:0},input={x:0,y:0},keys={};
 const narrowPassages=[{id:'Faille étroite',axis:'horizontal',start:1450,end:1770,center:950,width:34,entryTolerance:16,normalRadius:10,narrowRadius:4}];
@@ -83,39 +83,49 @@ window.addEventListener('blur',releaseAllInput);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAllInput()});
 function dash(){if(player.energy<=1){message('Énergie épuisée : laisse-la se recharger.');return}sprinting=true;dashTimer=.22;dashBtn.classList.add('active');message('Dash ! Maintiens le déplacement pour continuer à courir.')}
 dashBtn.addEventListener('pointerdown',e=>{e.preventDefault();dash()});
-function flight(){
-  const mode=player.traversal.mode;
-  if(mode===traversal.MODES.GLIDE){
-    message('Tu planes déjà vers le sol.');
-    return;
-  }
-  if(mode===traversal.MODES.FLY){
-    const obstacles=[...trees,...rocks];
-    if(!traversal.canLandAt(player.x,player.y,obstacles,ponds,player.r)){
-      message('Pour planer jusqu’au sol, rejoins une zone dégagée hors de l’eau et des obstacles.');
-      return;
-    }
-    player.traversal.mode=traversal.MODES.GLIDE;
-    player.traversal.flightTarget=0;
-    message('Glide activé : tu redescends doucement vers le sol.');
-    return;
-  }
-  if(mode!==traversal.MODES.WALK){
-    message('Le décollage est impossible pendant cette traversée.');
-    return;
-  }
-  player.traversal.mode=traversal.MODES.FLY;
-  player.traversal.flightTarget=3;
-  message('Décollage ! Tu prends de la hauteur.');
+function getContextAction(){
+  if(player.traversal.mode!==traversal.MODES.WALK||player.traversal.elevation>0.05)return null;
+  const water=traversal.findSwimEntry(player.x,player.y,player.dx,player.dy,ponds,28);
+  if(water)return {type:'swim',label:'NAGER',target:water};
+  const climb=traversal.findClimbEntry(player.x,player.y,player.dx,player.dy,climbRoutes);
+  if(climb)return {type:'climb',label:'GRIMPER',target:climb};
+  const passage=traversal.findNarrowPassageEntry(player.x,player.y,player.dx,player.dy,narrowPassages);
+  if(passage)return {type:'passage',label:'PASSER',target:passage};
+  return null;
 }
-flightBtn.addEventListener('pointerdown',e=>{e.preventDefault();flight()});
+function syncContextAction(){
+  const available=getContextAction();
+  contextBtn.hidden=!available;
+  if(available){contextBtn.textContent=available.label;contextBtn.setAttribute('aria-label',available.label);}
+  return available;
+}
+function activateContextAction(){
+  const available=getContextAction();
+  if(!available){message('Aucune traversée disponible à proximité.');syncContextAction();return;}
+  if(available.type==='swim'){
+    player.traversal.mode=traversal.MODES.SWIM;
+    message('Nage activée. Tu peux maintenant avancer dans l’eau.');
+  }else if(available.type==='climb'){
+    player.traversal.mode=traversal.MODES.CLIMB;
+    player.traversal.activeClimb=available.target;
+    player.traversal.elevation=available.target.startElevation??0;
+    message('Escalade activée.');
+  }else if(available.type==='passage'){
+    player.traversal.mode=traversal.MODES.NARROW;
+    player.traversal.activePassage=available.target;
+    player.traversal.narrowRadius=available.target.narrowRadius;
+    message('Passage étroit activé.');
+  }
+  syncContextAction();
+}
+contextBtn.addEventListener('pointerdown',e=>{e.preventDefault();activateContextAction()});
 
 function action(){let best=null,dist=68;const all=[...trees,...rocks,...ponds.map((p,i)=>({...p,id:'Plan d’eau '+(i+1),water:true}))];for(const o of all){const d=o.water?Math.max(0,Math.hypot((player.x-o.x)/o.rx,(player.y-o.y)/o.ry)-.72)*75:Math.hypot(player.x-o.x,player.y-o.y);if(d<dist){dist=d;best=o}}message(best?best.id+(best.water?' : l’eau bloque le passage.':' : obstacle solide.'):'Rien à proximité pour interagir.')}
 actionBtn.addEventListener('pointerdown',e=>{e.preventDefault();action()});
 function attack(hand){message('Attaque de la main '+hand+' : commande prête, système de combat à intégrer séparément.')}
 attackLeftBtn.addEventListener('pointerdown',e=>{e.preventDefault();attack('gauche')});
 attackRightBtn.addEventListener('pointerdown',e=>{e.preventDefault();attack('droite')});
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape'&&!e.repeat){togglePause();return}if(paused)return;keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if((k==='e'||k===' ')&&!e.repeat)action();if(k==='shift'&&!e.repeat)dash();if(k==='f'&&!e.repeat)flight()});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape'&&!e.repeat){togglePause();return}if(paused)return;keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if((k==='e'||k===' ')&&!e.repeat)action();if(k==='shift'&&!e.repeat)dash();if(k==='f'&&!e.repeat){player.traversal.mode===traversal.MODES.FLY?(player.traversal.mode=traversal.MODES.GLIDE,player.traversal.flightTarget=0):player.traversal.mode===traversal.MODES.WALK?(player.traversal.mode=traversal.MODES.FLY,player.traversal.flightTarget=3):null;message('Commande de vol clavier activée.')}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key.toLowerCase()==='shift')stopDash()});
 function blocked(x,y,ignoreWater=false){const r=traversal.getEffectiveCollisionRadius(player.traversal,player.r);if(x<r||y<r||x>world.w-r||y>world.h-r)return true;for(const t of trees)if(Math.hypot(x-t.x,y-(t.y+10))<r+9&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:2}))return true;for(const o of rocks)if(Math.hypot(x-o.x,y-o.y)<r+o.r*.78&&traversal.obstacleBlocksTraversal(player.traversal,{baseElevation:0,height:1}))return true;if(!ignoreWater)for(const p of ponds){const a=(x-p.x)/(p.rx-r),b=(y-p.y)/(p.ry-r);if(a*a+b*b<1)return true}return false}
 function updateNarrowPassage(dx,dy){
@@ -216,12 +226,9 @@ function update(dt){
   let x=input.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
   let y=input.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
   const direction=traversal.normalizeVector(x,y);x=direction.x;y=direction.y;
-  if(player.traversal.mode===traversal.MODES.WALK&&player.traversal.elevation<=0.05)updateSwimming(x,y);
   if(player.traversal.mode===traversal.MODES.NARROW){
     if(player.traversal.activePassage.axis==='horizontal')y=0;else x=0;
   }
-  updateNarrowPassage(x,y);
-  if(player.traversal.mode===traversal.MODES.WALK||player.traversal.mode===traversal.MODES.CLIMB)updateClimbing(x,y);
   if(player.traversal.mode===traversal.MODES.CLIMB){
     if(player.traversal.activeClimb.axis==='vertical')x=0;else y=0;
   }else if(player.traversal.mode===traversal.MODES.NARROW){
@@ -248,6 +255,7 @@ function update(dt){
   if(player.traversal.mode===traversal.MODES.CLIMB)finishClimbing();
   finishSwimming();
   updateFlight(dt);
+  syncContextAction();
   const tx=clamp(player.x-viewport.width/2,0,world.w-viewport.width),ty=clamp(player.y-viewport.height/2,0,world.h-viewport.height);
   camera.x+=(tx-camera.x)*Math.min(1,dt*9);camera.y+=(ty-camera.y)*Math.min(1,dt*9);
 }
