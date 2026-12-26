@@ -64,7 +64,7 @@ function flight(){
     message('Tu planes déjà vers le sol.');
     return;
   }
-  if(mode===traversal.MODES.FLY||(mode===traversal.MODES.WALK&&player.traversal.elevation>0.05)){
+  if(mode===traversal.MODES.FLY){
     const obstacles=[...trees,...rocks];
     if(!traversal.canLandAt(player.x,player.y,obstacles,ponds,player.r)){
       message('Pour planer jusqu’au sol, rejoins une zone dégagée hors de l’eau et des obstacles.');
