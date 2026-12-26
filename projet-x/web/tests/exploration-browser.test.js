@@ -59,7 +59,7 @@ afterEach(async () => {
 });
 
 
-test('landscape touch controls use an ABXY diamond with separate menu and contextual button', async () => {
+test('landscape touch controls use equal-sized ABXY buttons and a separate contextual action', async () => {
   await page.setViewportSize({ width: 844, height: 390 });
   const bounds = await page.evaluate(() => {
     const rect = id => {
@@ -67,25 +67,25 @@ test('landscape touch controls use an ABXY diamond with separate menu and contex
       return { x, y, width, height, cx: x + width / 2, cy: y + height / 2 };
     };
     return {
-      y: rect('#attack-right'),
-      x: rect('#attack-left'),
-      b: rect('#dash'),
-      a: rect('#action'),
-      flight: rect('#flight'),
-      menu: rect('#menu')
+      y: rect('#attack-right'), x: rect('#attack-left'), b: rect('#dash'), a: rect('#action'),
+      context: rect('#context-action'), menu: rect('#menu'), hud: rect('#readouts')
     };
   });
+  for (const control of [bounds.y, bounds.x, bounds.b, bounds.a, bounds.context, bounds.menu]) {
+    assert.equal(control.width, bounds.a.width, 'all touch controls must share the same width');
+    assert.equal(control.height, bounds.a.height, 'all touch controls must share the same height');
+  }
   assert.ok(bounds.y.cy < bounds.x.cy, 'Y must be above X');
   assert.ok(bounds.a.cy > bounds.x.cy, 'A must be below X');
   assert.ok(bounds.x.cx < bounds.b.cx, 'X must be left of B');
-  assert.ok(Math.abs(bounds.y.cx - (bounds.x.cx + bounds.b.cx) / 2) < 2,
-    'Y must be centered over the left/right buttons');
-  assert.ok(bounds.flight.cx < bounds.x.cx, 'the contextual button must sit outside the left side of the diamond');
-  assert.ok(bounds.menu.cy < bounds.y.cy, 'the menu must remain above the face-button cluster');
+  assert.ok(Math.abs(bounds.y.cx - (bounds.x.cx + bounds.b.cx) / 2) < 2);
+  assert.ok(bounds.menu.y >= bounds.hud.y + bounds.hud.height, 'menu must sit below the HUD');
+  assert.equal(await page.locator('#context-action').isHidden(), true, 'context action starts hidden');
   assert.equal(await page.locator('#attack-right').innerText(), 'Y');
   assert.equal(await page.locator('#attack-left').innerText(), 'X');
   assert.equal(await page.locator('#dash').innerText(), 'B');
   assert.equal(await page.locator('#action').innerText(), 'A');
+  assert.equal(await page.locator('#flight').count(), 0, 'the permanent VOL button must be removed');
   assert.equal(await page.locator('#fullscreen').count(), 1);
 });
 
@@ -140,13 +140,16 @@ test('pause freezes simulation and resume restores it', async () => {
   assert.ok(resumed.elapsedSeconds > during.elapsedSeconds);
 });
 
-test('enters narrow passage, climbing route and swimming mode', async () => {
+test('contextual action must be pressed to start passage, climbing and swimming', async () => {
   await page.evaluate(() => {
     const e2e = window.__PROJET_X_E2E__;
     e2e.setPosition(1440, 950);
     e2e.setInput(1, 0);
     e2e.step(0.04);
   });
+  assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'walk');
+  assert.equal(await page.locator('#context-action').innerText(), 'PASSER');
+  await page.locator('#context-action').click();
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'narrow');
 
   await page.evaluate(() => {
@@ -156,6 +159,9 @@ test('enters narrow passage, climbing route and swimming mode', async () => {
     e2e.setInput(0, -1);
     e2e.step(0.04);
   });
+  assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'walk');
+  assert.equal(await page.locator('#context-action').innerText(), 'GRIMPER');
+  await page.locator('#context-action').click();
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'climb');
 
   await page.evaluate(() => {
@@ -165,12 +171,15 @@ test('enters narrow passage, climbing route and swimming mode', async () => {
     e2e.setInput(1, 0);
     e2e.step(0.04);
   });
+  assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'walk');
+  assert.equal(await page.locator('#context-action').innerText(), 'NAGER');
+  await page.locator('#context-action').click();
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'swim');
 });
 
 test('flight control and dash button affect traversal and stamina', async () => {
   await page.evaluate(() => window.__PROJET_X_E2E__.setPosition(1000, 1000));
-  await page.locator('#flight').click();
+  await page.keyboard.press('f');
   assert.equal((await page.evaluate(() => window.__PROJET_X_E2E__.snapshot())).mode, 'fly');
   await page.evaluate(() => window.__PROJET_X_E2E__.step(1));
   await page.locator('#flight').click();
