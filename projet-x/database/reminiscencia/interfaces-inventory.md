@@ -333,3 +333,68 @@ Les trois images `FastForward.png`, `FastForward2.png` et `FastForward3.png` (r�
 ### Prochaine passe visuelle
 
 La suite doit porter sur les familles de dialogues génériques et de notifications, puis sur les écrans système non-Pokémon : menu principal et titre (inventaire complet des composants), options et aides (assemblage et états), carte et sac (écrans complets), sauvegarde/chargement, boutique, jukebox, notifications et écrans de fin. Les bulles et portraits de personnages seront répertoriés comme interfaces de dialogue illustré, sans faire ici l'audit des personnages eux-mêmes.
+
+
+## Passe visuelle 3 — titre, aide, boutique, sauvegarde et notifications
+
+Cette passe complète l'observation des planches 02 à 07. Elle permet de mieux distinguer les véritables composants d'interface des illustrations de personnages et des systèmes annexes présents dans le même dossier `Graphics/Pictures`.
+
+### Écran titre et menu principal
+
+La famille `Graphics/Pictures/Titulo/` constitue un ensemble de composants distinct du dossier `Main Menu/` :
+
+- `Continuar.png`, `Opciones.png` et `Salir.png` sont des boutons bruns arrondis avec texte blanc pixelisé (184×48). `Continuar.png` porte le libellé « Jugar » dans la version observée ; ce bouton est donc un bon modèle de bouton de navigation, mais son texte doit être adapté au contexte Projet X.
+- `Flecha.png` (40×224) est une bande verticale contenant plusieurs flèches ; elle sert de ressource de curseur/animation.
+- `Logo.png` (640×480) est le visuel du logo dans un fond transparent/clair selon la planche ; `LOGOINTRO.png` est une composition d'introduction distincte.
+- `Sombra.png` (1408×30) est une bande d'ombre/décoration.
+- `Bubbles.gif` (640×480, 8 frames) montre des bulles rondes portant des catégories de menu (histoire, extra, etc.) en espagnol ; `Bubbles_EN.gif` est la variante anglaise. Ce sont des boutons/entrées de menu animés, pas des bulles de dialogue de personnage.
+- `big_bubble_0.gif` (640×480, 8 frames) est une composition animée de présentation/identité visuelle, à distinguer des boutons individuels.
+- `Main Menu/Background.png` et `Main Menu/Flecha.png` sont des ressources de menu séparées : le fond bleu à motif répétitif et la flèche verticale animée forment une autre composition. Le dossier contient aussi une illustration de personnages ; cette illustration ne doit pas être classée comme composant de navigation.
+
+**Décision :** conserver le menu titre et le menu principal comme deux compositions/familles liées, sans présumer qu'ils utilisent exactement le même système de navigation. Garder les boutons localisés ES/EN et leurs animations comme variantes distinctes.
+
+### Aide et commandes
+
+Les planches confirment la structure en couches du système d'aide :
+- `HelpUI/fondo.png` (640×480) : fond illustré de l'écran d'aide.
+- `HelpUI/descFondo.png` (640×480) : panneau/fond de zone de description.
+- `HelpUI/unknown.png` (358×48) : bandeau horizontal de titre/entrée, visible avec un libellé de remplacement.
+- `HelpUI/Flecha.png` (40×320, 1 image dans l'inventaire) : colonne de flèches répétées.
+- `helpbg.png` (512×384) : panneau/fond complémentaire de l'aide.
+- `helpArrowKeys.png` (72×44) et `helpCkey.png`, `helpF5key.png`, `helpXkey.png`, `helpZkey.png` (44×42 chacun) : touches illustrées et groupe de flèches directionnelles.
+
+Les scripts `Ayudas UI.rb` et `Pantalla Final y Controles.rb` chargent plusieurs éléments de `HelpUI`. Les icônes de touches doivent être considérées comme des éléments d'une légende de commandes ; elles ne remplacent pas la logique d'entrée du moteur.
+
+### Boutique et écran de chargement
+
+- `martScreen.png` (640×480) présente deux zones beige encadrées sur un fond gris : un panneau carré à droite et un panneau horizontal en bas. `martSel.png` (312×34) est une barre de sélection horizontale. Les scripts `Tiendas.rb` et `PScreen_Mart_OLD.rb` référencent ces deux ressources ; le skin `goldskin.png` est aussi utilisé par les boutiques. La boutique est donc un assemblage de fond, sélection et fenêtre, et non une seule image.
+- `loadPanels.png` (408×536) est une composition verticale de plusieurs panneaux sombres, avec des zones soulignées/cyan ; `PScreen_Load.rb` et `PScreen_Load_NEW.rb` la chargent. `loadbg.png` est un fond distinct. Le nombre et le rôle précis des zones ne sont pas déduits de la seule image : il faut suivre le script de chargement avant de parler de slots de sauvegarde.
+
+### Notifications et rappels
+
+Les trois bandeaux de notification sont visuellement distincts :
+- `Object.png` (322×57) : bandeau beige simple.
+- `ObjectLogro.png` (322×88) : bandeau beige plus haut, avec décor floral.
+- `ObjectWarning.png` (322×126) : panneau sombre, plus haut, pour avertissement/notification particulière.
+
+Leurs dimensions et leur rendu indiquent des gabarits différents ; ils ne doivent pas être ramenés à un seul panneau redimensionné. `Object.png` est chargé par `FastItemGet.rb` et `ObjectWarning.png` est référencé par `Map Scroll.rb`. Le rôle exact de chaque texte et le déclencheur de `ObjectLogro.png` restent à confirmer dans les scripts correspondants.
+
+### Carte, sac et jukebox — précisions visuelles
+
+- `mapCursor.png` (64×32) contient deux cadres de sélection rouges de tailles différentes ; `mapFly.png` (64×32) est un pictogramme distinct de déplacement rapide. Ces images ne constituent pas la carte elle-même.
+- `bagSel.png` (282×44) est une longue barre de sélection avec flèche ; `bagReg.PNG` (44×24) est un petit indicateur F5 ; `bagSlider.png` (32×46) est le curseur vertical. Les trois sont référencés dans `PScreen_Bag.rb` et `PScreen_Bag_NEW.rb`.
+- `jukeboxbg.png` (512×384) montre un lecteur/appareil avec un écran central et une commande « Salir » ; le script `PScreen_Jukebox.rb` le charge. L'image de fond ne suffit pas à identifier toutes les commandes de lecture : celles-ci restent à relever séparément.
+
+### Séparation des familles et réserves
+
+Les planches montrent aussi des ressources qui ressemblent à des interfaces mais appartiennent à des systèmes spécifiques :
+- `DatingSimStuff/` contient ses propres barres, fiches de résultats, menus et mini-bulles de portrait ; les conserver dans la réserve « système annexe », sans les utiliser comme système de dialogue général par défaut.
+- `SkillTree/` contient un fond, un sélecteur et une barre de défilement dédiés à l'arbre de compétences ; conserver l'ensemble en réserve.
+- `Titulo/Bubbles.gif` et `Bubbles_EN.gif` sont des boutons/catégories du menu titre, alors que les dossiers `AthanBubbles`, `FuuoBubblesAnim`, `MahiBubblesAnim` et `PrimichanBubblesAnim` correspondent à des bulles de personnage. Ne pas mélanger ces deux notions.
+- Les portraits, illustrations de game over, personnages et fonds de scène visibles sur les planches ne sont pas des composants d'interface simplement parce qu'ils se trouvent dans `Graphics/Pictures`.
+
+### Bilan consolidé des trois premières passes visuelles
+
+Le catalogue identifie désormais les principaux assemblages et composants généraux : titre/menu, aide, options, fenêtres, saisie, dialogue/notifications, carte, sac, boutique, chargement/sauvegarde, jukebox, transitions et interfaces annexes. Les références de scripts confirment plusieurs chargements concrets, mais l'artefact ne contient pas les assets source eux-mêmes : les planches donnent des aperçus de première frame et ne permettent pas encore de tester les écrans en fonctionnement.
+
+**État de validation :** les fonctions visuelles probables sont mieux établies ; la reconstruction exacte des écrans, l'ordre d'empilement des couches, les conditions d'affichage et les états interactifs restent à confirmer dans les scripts complets. Aucune interface générale n'est déclarée intégrable sans adaptation avant ce contrôle.
