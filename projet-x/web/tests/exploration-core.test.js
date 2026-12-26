@@ -325,6 +325,29 @@ test('pause dialog traps Tab navigation on its only available action', () => {
 });
 
 
+test('blocks ground movement as soon as the player collision circle overlaps the raised platform', () => {
+  const platform = { x: 100, y: 100, width: 200, height: 120, elevation: 3 };
+  const ground = core.createTraversalState();
+  const elevated = core.createTraversalState({ elevation: 3 });
+  const route = [];
+  let x = 80;
+  let blockedAt = null;
+  for (let step = 0; step < 20; step++) {
+    const nextX = x + 2;
+    if (!core.canWalkOnPlatform(nextX, 150, ground, [platform], 10)) {
+      blockedAt = nextX;
+      break;
+    }
+    x = nextX;
+  }
+  assert.equal(blockedAt, 92);
+  assert.equal(core.overlapsPlatform(92, 150, platform, 10), true);
+  assert.equal(core.canWalkOnPlatform(150, 150, elevated, [platform], 10), true);
+  assert.equal(core.canWalkOnPlatform(95, 150, elevated, [platform], 10), false);
+  const climbing = core.createTraversalState({ mode: core.MODES.CLIMB, elevation: 2 });
+  assert.equal(core.canWalkOnPlatform(150, 150, climbing, [platform], 10), true);
+});
+
 test('keeps the shadow on the current surface while climbing or walking on an elevated platform', () => {
   const climbPlayerY = core.getScreenY(500, 1.5);
   assert.equal(core.getShadowProjectionY(core.MODES.CLIMB, 1.5, climbPlayerY, 500), climbPlayerY + 8);
