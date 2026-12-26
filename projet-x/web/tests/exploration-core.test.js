@@ -317,3 +317,8 @@ test('pause dialog moves keyboard focus into the dialog and restores it on resum
   assert.match(gameSource, /if\(paused\)resumeBtn\.focus\(\);else\{last=performance\.now\(\);menuBtn\.focus\(\)\}/);
   assert.match(htmlSource, /id="pause-menu" hidden[^>]*aria-label="Menu pause"[^>]*aria-modal="true"[^>]*role="dialog"/);
 });
+
+
+test('pause dialog traps Tab navigation on its only available action', () => {
+  assert.ok(gameSource.includes("pauseMenu.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();resumeBtn.focus()}})"));
+});
