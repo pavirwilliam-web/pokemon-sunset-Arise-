@@ -166,7 +166,7 @@ test('contextual action must be pressed to start passage, climbing and swimming'
   await page.evaluate(() => {
     const e2e = window.__PROJET_X_E2E__;
     e2e.setInput(0, -1);
-    e2e.step(1.8);
+    e2e.step(1.48);
     e2e.setInput(0, 0);
   });
   const topState = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
@@ -186,7 +186,7 @@ test('contextual action must be pressed to start passage, climbing and swimming'
   await page.evaluate(() => {
     const e2e = window.__PROJET_X_E2E__;
     e2e.setInput(0, 1);
-    e2e.step(1.8);
+    e2e.step(1.48);
     e2e.setInput(0, 0);
   });
   const bottomState = await page.evaluate(() => window.__PROJET_X_E2E__.snapshot());
