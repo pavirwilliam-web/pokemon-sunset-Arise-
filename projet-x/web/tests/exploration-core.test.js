@@ -195,3 +195,16 @@ test('walking after climbing keeps the elevated platform height without treating
   assert.ok(gameSource.includes("const airborne=player.traversal.mode===traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE;"));
   assert.ok(gameSource.includes("ctx.ellipse(x,screenY+8,13,6,0,0,Math.PI*2)"));
 });
+
+
+test('keeps elevated walking inside a real upper platform and blocks its edges', () => {
+  const platform = { x: 100, y: 100, width: 200, height: 120, elevation: 3 };
+  assert.equal(core.isInsidePlatform(150, 150, platform, 10), true);
+  assert.equal(core.isInsidePlatform(105, 150, platform, 10), false);
+  assert.equal(core.isInsidePlatform(300, 150, platform, 10), false);
+  assert.throws(() => core.isInsidePlatform(150, 150, { ...platform, width: 0 }), TypeError);
+  assert.ok(gameSource.includes("const upperPlatforms=[{id:'Plateforme du promontoire',x:1130,y:350,width:260,height:140,elevation:3}]"));
+  assert.ok(gameSource.includes("upperPlatforms.forEach(drawUpperPlatform)"));
+  assert.ok(gameSource.includes("const elevatedWalking=player.traversal.mode===traversal.MODES.WALK&&player.traversal.elevation>0.05"));
+  assert.ok(gameSource.includes("traversal.isInsidePlatform(x,y,p,player.r)"));
+});
