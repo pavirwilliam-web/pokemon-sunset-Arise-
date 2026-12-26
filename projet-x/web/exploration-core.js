@@ -83,6 +83,54 @@
       : normalRadius;
   }
 
+  function findClimbEntry(x, y, dx, dy, routes) {
+    for (const route of routes || []) {
+      const tolerance = route.entryTolerance ?? 16;
+      const halfWidth = route.width / 2;
+      if (route.axis === 'vertical') {
+        const direction = Math.sign(route.end - route.start);
+        const nearStart = Math.abs(y - route.start) <= tolerance;
+        const aligned = Math.abs(x - route.center) <= halfWidth + 8;
+        if (nearStart && aligned && dy * direction > 0 && Math.abs(dy) > Math.abs(dx)) return route;
+      } else if (route.axis === 'horizontal') {
+        const direction = Math.sign(route.end - route.start);
+        const nearStart = Math.abs(x - route.start) <= tolerance;
+        const aligned = Math.abs(y - route.center) <= halfWidth + 8;
+        if (nearStart && aligned && dx * direction > 0 && Math.abs(dx) > Math.abs(dy)) return route;
+      }
+    }
+    return null;
+  }
+
+  function constrainClimbMovement(x, y, route) {
+    if (!route) return { x, y };
+    if (route.axis === 'vertical') return { x: route.center, y };
+    if (route.axis === 'horizontal') return { x, y: route.center };
+    throw new RangeError('Climb route axis must be horizontal or vertical.');
+  }
+
+  function getClimbProgress(x, y, route) {
+    if (!route || !['horizontal', 'vertical'].includes(route.axis)) throw new TypeError('A valid climb route is required.');
+    const coordinate = route.axis === 'vertical' ? y : x;
+    const progress = (coordinate - route.start) / (route.end - route.start);
+    return Math.max(0, Math.min(1, progress));
+  }
+
+  function getClimbElevation(x, y, route) {
+    const progress = getClimbProgress(x, y, route);
+    const start = route.startElevation ?? 0;
+    const end = route.endElevation ?? 1;
+    if (![start, end].every(Number.isFinite) || start < 0 || end < 0) throw new RangeError('Climb elevations must be finite and non-negative.');
+    return start + (end - start) * progress;
+  }
+
+  function isPastClimbExit(x, y, route, margin = 8) {
+    if (!route) return false;
+    const coordinate = route.axis === 'vertical' ? y : x;
+    const direction = Math.sign(route.end - route.start);
+    return (coordinate - route.end) * direction >= -margin;
+  }
+
   function normalizeVector(x, y) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) throw new TypeError('Vector values must be finite.');
     const length = Math.hypot(x, y);
@@ -90,5 +138,5 @@
     return { x: x / length, y: y / length };
   }
 
-  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, normalizeVector });
+  return Object.freeze({ MODES, createTraversalState, getScreenY, overlapsHeight, obstacleBlocksTraversal, findNarrowPassageEntry, constrainNarrowMovement, isPastNarrowPassageExit, getEffectiveCollisionRadius, findClimbEntry, constrainClimbMovement, getClimbProgress, getClimbElevation, isPastClimbExit, normalizeVector });
 });
