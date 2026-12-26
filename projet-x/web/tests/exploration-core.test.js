@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const core = require('../exploration-core.js');
+const fs = require('node:fs');
+const gameSource = fs.readFileSync(require.resolve('../game.js'), 'utf8');
 
 test('creates a default walking traversal state', () => {
   assert.deepEqual(core.createTraversalState(), { mode: 'walk', elevation: 0, bodyHeight: 1, verticalPixelsPerLevel: 32 });
@@ -92,4 +94,20 @@ test('checks elliptical water boundaries and optional margins', () => {
 
 test('rejects invalid water geometry', () => {
   assert.throws(() => core.isInsideWater(0, 0, { x: 0, y: 0, rx: 0, ry: 20 }), TypeError);
+});
+
+
+test('game loop can enter a climb route from walking mode', () => {
+  assert.match(gameSource, /mode===traversal\.MODES\.WALK\|\|player\.traversal\.mode===traversal\.MODES\.CLIMB\)updateClimbing\(x,y\)/);
+});
+
+test('traversal entry does not cancel an active dash and dash overrides swim speed', () => {
+  const transitionBlocks = [
+    gameSource.match(/function updateNarrowPassage\(dx,dy\)\{([\s\S]*?)\n\}/)?.[1],
+    gameSource.match(/function updateClimbing\(dx,dy\)\{([\s\S]*?)\n\}/)?.[1],
+    gameSource.match(/function updateSwimming\(dx,dy\)\{([\s\S]*?)\n\}/)?.[1]
+  ];
+  assert.ok(transitionBlocks.every(Boolean));
+  for (const block of transitionBlocks) assert.doesNotMatch(block, /stopDash\s*\(/);
+  assert.match(gameSource, /let speed=player\.traversal\.mode===traversal\.MODES\.SWIM\?105:150;if\(sprinting&&moving&&player\.energy>0\)\{speed=dashTimer>0\?285:220/);
 });
