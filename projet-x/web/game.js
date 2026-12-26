@@ -108,11 +108,13 @@ function activateContextAction(){
   }else if(available.type==='climb'){
     player.traversal.mode=traversal.MODES.CLIMB;
     player.traversal.activeClimb=available.target;
+    if(available.target.axis==='vertical')player.x=available.target.center;else player.y=available.target.center;
     player.traversal.elevation=available.target.startElevation??0;
     message('Escalade activée.');
   }else if(available.type==='passage'){
     player.traversal.mode=traversal.MODES.NARROW;
     player.traversal.activePassage=available.target;
+    if(available.target.axis==='horizontal')player.y=available.target.center;else player.x=available.target.center;
     player.traversal.narrowRadius=available.target.narrowRadius;
     message('Passage étroit activé.');
   }
