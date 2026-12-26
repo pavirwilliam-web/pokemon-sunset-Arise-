@@ -272,7 +272,7 @@ test('keeps dash acceleration and stamina drain available across every traversal
   assert.match(gameSource, /function releaseAllInput\(\)\{releaseStick\(\);for\(const key of Object\.keys\(keys\)\)keys\[key\]=false\}/);
   assert.match(gameSource, /window\.addEventListener\('blur',releaseAllInput\)/);
   assert.match(gameSource, /document\.addEventListener\('visibilitychange'/);
-  assert.match(gameSource, /if\(document\.hidden\)releaseStick\(\)/);
+  assert.match(gameSource, /if\(document\.hidden\)releaseAllInput\(\)/);
 
   for (const mode of Object.values(core.MODES)) {
     const state = core.createTraversalState({ mode });
