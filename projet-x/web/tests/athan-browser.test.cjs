@@ -34,7 +34,7 @@ const server = http.createServer((req, res) => {
       const img=new Image(); img.onload=()=>resolve({url,width:img.naturalWidth,height:img.naturalHeight}); img.onerror=()=>resolve({url,error:true}); img.src=url;
     }))));
     if (loaded.some(x=>x.error||x.width!==256||x.height!==192)) throw new Error('Chargement/dimensions spritesheets: '+JSON.stringify(loaded));
-    for (const d of [{key:'s',row:0,name:'bas'},{key:'a',row:1,name:'gauche'},{key:'w',row:2,name:'haut'},{key:'d',row:3,name:'droite'}]) {
+    for (const d of [{key:'s',row:0,name:'bas'},{key:'a',row:1,name:'gauche'},{key:'w',row:3,name:'haut'},{key:'d',row:2,name:'droite'}]) {
       await page.keyboard.down(d.key); await page.waitForTimeout(180); await page.keyboard.up(d.key);
       const row=await page.evaluate(()=>{const x=window.__athanDraws.filter(v=>v.src.includes('athan-walk.png')).at(-1);return x?x.sy/48:null;});
       if(row!==d.row) throw new Error('Direction '+d.name+': ligne attendue '+d.row+', obtenue '+row);
