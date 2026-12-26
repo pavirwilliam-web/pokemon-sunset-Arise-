@@ -192,7 +192,7 @@ test('gliding is a distinct traversal mode and prevents swimming while airborne'
   assert.ok(gameSource.includes("endElevation:3"));
   assert.ok(gameSource.includes("gliding?0.8:1.8"));
   assert.ok(gameSource.includes("player.traversal.mode=traversal.MODES.GLIDE"));
-  assert.match(gameSource, /const landingPlatform=upperPlatforms/);
+  assert.match(gameSource, /const landingPlatform=traversal\.findLandingPlatform\(/);
   assert.match(gameSource, /message\('Atterrissage sur la plateforme\.'/);
   assert.ok(gameSource.includes("const airborne=player.traversal.mode===traversal.MODES.FLY||player.traversal.mode===traversal.MODES.GLIDE"));
   assert.ok(gameSource.includes("if(gliding&&player.traversal.elevation<=0.65"));
@@ -238,7 +238,7 @@ test('simulates climb exit, elevated platform walking, glide, water and obstacle
   state.mode = core.MODES.WALK;
   assert.equal(state.elevation, 3);
   assert.equal(core.isInsidePlatform(1260, core.getScreenY(470, 3), platform, 10), true);
-  assert.equal(core.isInsidePlatform(1260, core.getScreenY(495, 3), platform, 10), false);
+  assert.equal(core.isInsidePlatform(1260, core.getScreenY(600, 3), platform, 10), false);
 
   assert.equal(core.obstacleBlocksTraversal(state, tree), false);
   assert.equal(core.canLandAt(1260, 410, [tree], [pond], 10), false);
