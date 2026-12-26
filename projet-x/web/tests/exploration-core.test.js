@@ -1,0 +1,35 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const core = require('../exploration-core.js');
+
+test('creates a default walking traversal state', () => {
+  assert.deepEqual(core.createTraversalState(), { mode: 'walk', elevation: 0, bodyHeight: 1, verticalPixelsPerLevel: 32 });
+});
+
+test('rejects unknown modes and invalid elevation', () => {
+  assert.throws(() => core.createTraversalState({ mode: 'teleport' }), RangeError);
+  assert.throws(() => core.createTraversalState({ elevation: -1 }), RangeError);
+});
+
+test('projects logical elevation into screen space without changing ground coordinates', () => {
+  assert.equal(core.getScreenY(240, 0), 240);
+  assert.equal(core.getScreenY(240, 2), 176);
+});
+
+test('detects vertical overlap with ground obstacles', () => {
+  assert.equal(core.overlapsHeight(0, 1, 0, 2), true);
+  assert.equal(core.overlapsHeight(2, 1, 0, 2), false);
+  assert.equal(core.obstacleBlocksTraversal(core.createTraversalState({ elevation: 2 }), { height: 2 }), false);
+});
+
+test('keeps zero-height obstacles non-blocking and honors non-solid obstacles', () => {
+  const state = core.createTraversalState();
+  assert.equal(core.obstacleBlocksTraversal(state, { height: 0 }), false);
+  assert.equal(core.obstacleBlocksTraversal(state, { height: 2, solid: false }), false);
+});
+
+test('normalizes movement vectors and preserves short vectors', () => {
+  assert.deepEqual(core.normalizeVector(3, 4), { x: 0.6, y: 0.8 });
+  assert.deepEqual(core.normalizeVector(0.3, 0.4), { x: 0.3, y: 0.4 });
+  assert.deepEqual(core.normalizeVector(0, 0), { x: 0, y: 0 });
+});
